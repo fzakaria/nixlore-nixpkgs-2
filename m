@@ -1,31 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "roblabla" <roblabla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prs: init at 0.2.2
-Date: Sat, 27 Feb 2021 13:17:16 +0000
-Message-ID: <114561.rc584121040@nixpkgs.nixlore.dev>
-In-Reply-To: <114561.patch.38aa907d46c4@nixpkgs.nixlore.dev>
-References: <114561@nixpkgs.nixlore.dev> <114561.patch.38aa907d46c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yara: 4.0.1 -> 4.0.5
+Date: Sat, 27 Feb 2021 14:03:52 +0000
+Message-ID: <114562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114561#discussion_r584121040
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114562
+X-GitHub-Login: roblabla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/prs/default.nix b/pkgs/tools/security/prs/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    repo = "prs";
-> +    rev = "v${version}";
-> +    sha256 = "0nicvcc94ks7mvbjjf0iyym952v5c1wifwjfh7bq5rf7kswj3j0p";
-> +  };
-> +
-> +  cargoSha256 = "1rrlzy55yvfidica0v36rhn5yigc7aj3fc18dmmsv203v91n6c25";
-> +
-> +  #cargoBuildFlags = [ "--features" "backend-gpgme" ];
+###### Motivation for this change
 
-I get
-```
-error: --features is not allowed in the root of a virtual workspace
-```
-if I enable this.
+Latest libyara has some new API changes that are necessary to build an app I'm trying to package (imhex).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114562
+base-commit: 1b4517f711cabe80e23bed3ea8b65701fe3c3802
