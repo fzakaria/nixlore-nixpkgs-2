@@ -1,15 +1,37 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocaml: fix assembler detection for aarch64-darwin
-Date: Sat, 27 Feb 2021 09:43:14 +0000
-Message-ID: <114525.merged.1614418994@nixpkgs.nixlore.dev>
-In-Reply-To: <114525@nixpkgs.nixlore.dev>
-References: <114525@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "adoptopenjdk-bin: add support for GTK+ Look and Feel"
+Date: Sat, 27 Feb 2021 09:45:53 +0000
+Message-ID: <114544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114525
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114544
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2e1a7b94f3c85c982da8cd659e7a8d563fd3cbc0.
+This reverts commit 714eca6967a0017b3228966871a9a3803ab3effb.
+
+Closes https://github.com/NixOS/nixpkgs/issues/114495 (fixes openjdk15)
+
+cc @taku0
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114544
+base-commit: 062613abd52ee48187795c8da612b348f89fda4d
