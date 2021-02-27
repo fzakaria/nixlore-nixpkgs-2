@@ -1,17 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vimiv-qt: init at 0.8.0
-Date: Sat, 27 Feb 2021 09:03:49 +0000
-Message-ID: <114507.c787040505@nixpkgs.nixlore.dev>
-In-Reply-To: <114507@nixpkgs.nixlore.dev>
-References: <114507@nixpkgs.nixlore.dev>
+Date: Sat, 27 Feb 2021 09:04:30 +0000
+Message-ID: <114507.rc584093468@nixpkgs.nixlore.dev>
+In-Reply-To: <114507.patch.e9b96bfaca29@nixpkgs.nixlore.dev>
+References: <114507@nixpkgs.nixlore.dev> <114507.patch.e9b96bfaca29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114507#issuecomment-787040505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114507#discussion_r584093468
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> At the moment updates have to be done manually. I am not monitoring the development of vimiv-qt. How will I know when the package is outdated? I know that there are automated ways using bots. What is the preferrable way to get notified about updates as a maintainer?
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -10774,4 +10774,14 @@
+>      github = "benneti";
+>      githubId = 11725645;
+>    };
+> +  dschrempf= {
 
-There is @r-ryantm and you can monitor https://repology.org/. There are no notifications for updates.
+Please put this into a separate commit with the message ``maintainers: add dschrempf``.
+
+```suggestion
+  dschrempf = {
+```
