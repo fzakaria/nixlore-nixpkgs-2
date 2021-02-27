@@ -1,31 +1,24 @@
-From: "Hunter Jones" <hjones2199@gmail.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] kstars: update license to gpl2Plus
-Date: Sat, 27 Feb 2021 19:37:44 +0000
-Message-ID: <114586.patch.62249b7904ce@nixpkgs.nixlore.dev>
-In-Reply-To: <114586@nixpkgs.nixlore.dev>
-References: <114586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: open temporary file in binary mode to avoid ecoding issues
+Date: Sat, 27 Feb 2021 19:59:00 +0000
+Message-ID: <114582.rc584183844@nixpkgs.nixlore.dev>
+In-Reply-To: <114582.rc584175815@nixpkgs.nixlore.dev>
+References: <114582@nixpkgs.nixlore.dev> <114582.rc584175815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114586/commits/62249b7904cee7581e6eb046ee77b268926bca10
-X-GitHub-Login: hjones2199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114582#discussion_r584183844
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/astronomy/kstars/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+> @@ -105,7 +105,7 @@ def write_entry(profile, generation, machine_id):
+>  
+>      with open("%s/kernel-params" % (generation_dir)) as params_file:
+>          kernel_params = kernel_params + params_file.read()
+> -    with open(tmp_path, 'w') as f:
+> +    with open(tmp_path, 'wb') as f:
 
-diff --git a/pkgs/applications/science/astronomy/kstars/default.nix b/pkgs/applications/science/astronomy/kstars/default.nix
-index 1839a91e2feb..47c69d7451f7 100644
---- a/pkgs/applications/science/astronomy/kstars/default.nix
-+++ b/pkgs/applications/science/astronomy/kstars/default.nix
-@@ -53,7 +53,7 @@ mkDerivation rec {
-       The display includes up to 100 million stars, 13.000 deep-sky objects, all 8 planets, the Sun and Moon, and thousands of comets, asteroids, supernovae, and satellites.
-       For students and teachers, it supports adjustable simulation speeds in order to view phenomena that happen over long timescales, the KStars Astrocalculator to predict conjunctions, and many common astronomical calculations.
-     '';
--    license = licenses.gpl2;
-+    license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ timput hjones2199 ];
-   };
+Yes, this has to be changed everywhere. Is there better way to do this than prefixing every string with `b`?
+I don't see any place where we actually have to use strings..
