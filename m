@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "MrRacoon" <MrRacoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ceph: bluestore doesn't work
-Date: Fri, 26 Feb 2021 23:26:48 +0000
-Message-ID: <112589.closed.1614382008@nixpkgs.nixlore.dev>
-In-Reply-To: <112589@nixpkgs.nixlore.dev>
-References: <112589@nixpkgs.nixlore.dev>
+Subject: Re: ec2_sd_config filters field not generated correctly in yaml
+Date: Sat, 27 Feb 2021 01:31:28 +0000
+Message-ID: <112919.c786978745@nixpkgs.nixlore.dev>
+In-Reply-To: <112919@nixpkgs.nixlore.dev>
+References: <112919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112589
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112919#issuecomment-786978745
+X-GitHub-Login: MrRacoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Looks like this was fixed via: #86239
