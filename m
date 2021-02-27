@@ -1,66 +1,34 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/52] xfce.xfce4-mailwatch-plugin: 1.2.0 -> 1.3.0
-Date: Sat, 27 Feb 2021 15:31:43 +0000
-Message-ID: <114567.patch.a04ea8e44d12@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/52] xfce.xfce4-notifyd: 0.6.1 -> 0.6.2
+Date: Sat, 27 Feb 2021 15:31:44 +0000
+Message-ID: <114567.patch.949c9764681a@nixpkgs.nixlore.dev>
 In-Reply-To: <114567@nixpkgs.nixlore.dev>
 References: <114567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114567/commits/a04ea8e44d12c2e23b477f01941742ef1965fabb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114567/commits/949c9764681ae09aa910cee3932e3f916c95bb60
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../xfce4-mailwatch-plugin/default.nix             | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-mailwatch-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-mailwatch-plugin/default.nix
-index df31ea3b9b59..b9f4481be32c 100644
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-mailwatch-plugin/default.nix
-+++ b/pkgs/desktops/xfce/panel-plugins/xfce4-mailwatch-plugin/default.nix
-@@ -1,5 +1,5 @@
--{ lib, stdenv, fetchurl, pkg-config, intltool, libxfce4util, xfce4-panel, libxfce4ui,
--  gtk2, exo, gnutls, libgcrypt, xfce }:
-+{ lib, stdenv, fetchurl, pkg-config, intltool, xfce4-panel, libxfce4ui,
-+  exo, gnutls, libgcrypt, xfce }:
+diff --git a/pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix b/pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix
+index c9a614888404..64ab34d2b6fe 100644
+--- a/pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix
++++ b/pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix
+@@ -4,9 +4,9 @@
+ mkXfceDerivation {
+   category = "apps";
+   pname = "xfce4-notifyd";
+-  version = "0.6.1";
++  version = "0.6.2";
  
- let
-   category = "panel-plugins";
-@@ -7,11 +7,11 @@ in
+-  sha256 = "18d2q5b54df8j2281lash8gm0826c6apn39q4igfz2zfcyqjh1if";
++  sha256 = "1q8n7dffyqbfyy6vpqlmnsfpavlc7iz6hhv1h27fkwzswy2rx28s";
  
- stdenv.mkDerivation rec {
-   pname  = "xfce4-mailwatch-plugin";
--  version = "1.2.0";
-+  version = "1.3.0";
+   buildInputs = [ exo gtk3 glib libnotify libxfce4ui libxfce4util xfce4-panel xfconf ];
  
-   src = fetchurl {
-     url = "mirror://xfce/src/${category}/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
--    sha256 = "1bfw3smwivr9mzdyq768biqrl4aq94zqi3xjzq6kqnd8561cqjk2";
-+    sha256 = "0bmykjhd3gs1737fl3zn5gg6f3vlncak2xqz89zv5018znz1xy90";
-   };
- 
-   nativeBuildInputs = [
-@@ -20,11 +20,9 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
--    libxfce4util
-     libxfce4ui
-     xfce4-panel
--    gtk2
--    exo # needs exo with gtk2 support
-+    exo
-     gnutls
-     libgcrypt
-   ];
-@@ -38,7 +36,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     homepage = "https://docs.xfce.org/panel-plugins/xfce4-mailwatch-plugin";
-     description = "Mail watcher plugin for Xfce panel";
--    license = licenses.gpl2;
-+    license = licenses.gpl2Only;
-     platforms = platforms.linux;
-     maintainers = [ ];
-   };
