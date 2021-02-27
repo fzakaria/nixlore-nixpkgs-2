@@ -1,31 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exa: 0.9.0 -> unstable-2021-01-14
-Date: Sat, 27 Feb 2021 11:21:55 +0000
-Message-ID: <114550.c787057792@nixpkgs.nixlore.dev>
-In-Reply-To: <114550@nixpkgs.nixlore.dev>
-References: <114550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flite: improve cross-compilation support
+Date: Sat, 27 Feb 2021 11:27:18 +0000
+Message-ID: <114553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114550#issuecomment-787057792
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114553
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114550` at 1e1cfd1d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built:
+Flite has a hardcoded reference to `ar`. I've sent in a PR to the upstream project and want to apply the patch here already for the time being. If the PR is accepted and a new release is cut, we can remove this patch again.
 
-- exa <https://gist.github.com/a7c64aca5e2a83994bd64e2f6a690457>
+###### Things done
 
-  1 suggestion:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: unused-argument
+I've also tested building using `nix build .#pkgsCross.aarch64-multiplatform.flite` (on master, not on staging -> presumably that shouldn't matter, but I've started a build to be sure).
 
-Unused argument: `fetchpatch`.
-Near pkgs/tools/misc/exa/default.nix:1:33:
-```
-  |
-1 | { lib, stdenv, fetchFromGitHub, fetchpatch, rustPlatform, cmake, pandoc, perl, pkg-config, zlib
-  |                                 ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114553
+base-commit: afc28939f735ca941338c2ea3fefc055be24a70d
