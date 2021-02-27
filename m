@@ -1,23 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "meithecatte" <meithecatte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: open temporary file in binary mode to avoid ecoding issues
-Date: Sat, 27 Feb 2021 19:03:36 +0000
-Message-ID: <114582.rc584175815@nixpkgs.nixlore.dev>
-In-Reply-To: <114582.patch.853892e9642f@nixpkgs.nixlore.dev>
-References: <114582@nixpkgs.nixlore.dev> <114582.patch.853892e9642f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sameboy: 0.13.6 -> 0.14.1
+Date: Sat, 27 Feb 2021 19:05:31 +0000
+Message-ID: <114583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114582#discussion_r584175815
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114583
+X-GitHub-Login: meithecatte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-> @@ -105,7 +105,7 @@ def write_entry(profile, generation, machine_id):
->  
->      with open("%s/kernel-params" % (generation_dir)) as params_file:
->          kernel_params = kernel_params + params_file.read()
-> -    with open(tmp_path, 'w') as f:
-> +    with open(tmp_path, 'wb') as f:
+###### Things done
 
-You will also need to change all write calls below to do bytes but I don't see how this solves encoding issues because it would just shift encoding issues to the string-to-byte conversion step.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114583
+base-commit: 4cf436c6ab06f36f96e66043138f6f4cfd8b88cd
