@@ -1,34 +1,36 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/52] xfce.thunar: 1.8.15 -> 4.16.6
-Date: Sat, 27 Feb 2021 15:32:28 +0000
-Message-ID: <114567.patch.6e94e7f3d19d@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/52] xfce.xfdashboard: 0.7.7 -> 0.9.1
+Date: Sat, 27 Feb 2021 15:32:29 +0000
+Message-ID: <114567.patch.696dab76628f@nixpkgs.nixlore.dev>
 In-Reply-To: <114567@nixpkgs.nixlore.dev>
 References: <114567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114567/commits/6e94e7f3d19defd18fd654ed7cb4064542df70f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114567/commits/696dab76628f70d842fbb9169d71f83791ef818c
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/xfce/core/thunar/default.nix | 4 ++--
+ pkgs/desktops/xfce/applications/xfdashboard/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/core/thunar/default.nix b/pkgs/desktops/xfce/core/thunar/default.nix
-index 00da58f6628b..cc94683ddde4 100644
---- a/pkgs/desktops/xfce/core/thunar/default.nix
-+++ b/pkgs/desktops/xfce/core/thunar/default.nix
-@@ -21,9 +21,9 @@
- let unwrapped = mkXfceDerivation {
-   category = "xfce";
-   pname = "thunar";
--  version = "1.8.15";
-+  version = "4.16.6";
+diff --git a/pkgs/desktops/xfce/applications/xfdashboard/default.nix b/pkgs/desktops/xfce/applications/xfdashboard/default.nix
+index a9610125b5b5..837361669480 100644
+--- a/pkgs/desktops/xfce/applications/xfdashboard/default.nix
++++ b/pkgs/desktops/xfce/applications/xfdashboard/default.nix
+@@ -17,11 +17,11 @@
+ mkXfceDerivation {
+   category = "apps";
+   pname = "xfdashboard";
+-  version = "0.7.7";
++  version = "0.9.1";
+   rev-prefix = "";
+   odd-unstable = false;
  
--  sha256 = "1y9d88i0kwl7ak4d65gy3qf4bpkiyaqxd4g6px3v1ykf274k8al8";
-+  sha256 = "12zqwazsqdmghy4h2c4fwxha069l07d46i512395y22h7n6655rn";
+-  sha256 = "0b9pl3k8wl7svwhb9knhvr86gjg2904n788l8cbczwy046ql7pyc";
++  sha256 = "14k774wxbk3w0ci2mmm6bhq4i742qahd0j0dr40iwmld55473zgd";
  
-   nativeBuildInputs = [
-     docbook_xsl
+   buildInputs = [
+     clutter
