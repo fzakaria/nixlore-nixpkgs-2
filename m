@@ -1,63 +1,30 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] openjfx-modular-sdk, openjfx-sdk: update homepage
-Date: Sat, 27 Feb 2021 12:36:09 +0000
-Message-ID: <114559.patch.3cb1d6633361@nixpkgs.nixlore.dev>
-In-Reply-To: <114559@nixpkgs.nixlore.dev>
-References: <114559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [20.09] firefox: 85.0.1 -> 86.0; nss_latest: 3.56 -> 3.61; rust-cbindgen_latest: rename from rust-cbindgen_0_15; 0.15.0 -> 0.17.0
+Date: Sat, 27 Feb 2021 13:03:52 +0000
+Message-ID: <114560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114559/commits/3cb1d663336102bf09fc38d6c5720b45d2f6afa0
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114560
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/openjdk/openjfx/11.nix | 4 ++--
- pkgs/development/compilers/openjdk/openjfx/16.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/openjdk/openjfx/11.nix b/pkgs/development/compilers/openjdk/openjfx/11.nix
-index 374cebfe4bd6..dc44c6c7b0f5 100644
---- a/pkgs/development/compilers/openjdk/openjfx/11.nix
-+++ b/pkgs/development/compilers/openjdk/openjfx/11.nix
-@@ -115,7 +115,7 @@ in {
-     passthru.deps = deps;
- 
-     meta = with lib; {
--      homepage = "http://openjdk.java.net/projects/openjfx/";
-+      homepage = "https://openjdk.java.net/projects/openjfx/";
-       license = licenses.gpl2Classpath;
-       description = "The next-generation Java client toolkit; unpacked SDK";
-       maintainers = with maintainers; [ abbradar ];
-@@ -131,7 +131,7 @@ in {
-     '';
- 
-     meta = with lib; {
--      homepage = "http://openjdk.java.net/projects/openjfx/";
-+      homepage = "https://openjdk.java.net/projects/openjfx/";
-       license = licenses.gpl2Classpath;
-       description = "The next-generation Java client toolkit; packed SDK";
-       maintainers = with maintainers; [ abbradar ];
-diff --git a/pkgs/development/compilers/openjdk/openjfx/16.nix b/pkgs/development/compilers/openjdk/openjfx/16.nix
-index 9fded7703cdd..8076323751d7 100644
---- a/pkgs/development/compilers/openjdk/openjfx/16.nix
-+++ b/pkgs/development/compilers/openjdk/openjfx/16.nix
-@@ -115,7 +115,7 @@ in {
-     passthru.deps = deps;
- 
-     meta = with lib; {
--      homepage = "http://openjdk.java.net/projects/openjfx/";
-+      homepage = "https://openjdk.java.net/projects/openjfx/";
-       license = licenses.gpl2Classpath;
-       description = "The next-generation Java client toolkit; unpacked SDK";
-       maintainers = with maintainers; [ abbradar ];
-@@ -131,7 +131,7 @@ in {
-     '';
- 
-     meta = with lib; {
--      homepage = "http://openjdk.java.net/projects/openjfx/";
-+      homepage = "https://openjdk.java.net/projects/openjfx/";
-       license = licenses.gpl2Classpath;
-       description = "The next-generation Java client toolkit; packed SDK";
-       maintainers = with maintainers; [ abbradar ];
+https://www.mozilla.org/en-US/firefox/86.0/releasenotes/
+
+ESR has already been pushed to 20.09 in fbc078d2451d67b3091ead72ddece78a3d48c226. Thanks @vcunat!
+
+Renames `rust-cbindgen_0_15` to `rust-cbindgen_latest`, as is already the case with nss. Firefox is the sole consumer in nixpkgs, so this should be fine and better maintainable.
+
+###### Things done
+
+- [x] Completed nixos tests
+- [ ] Tested on aarch64
+- [x] Tested on x86_64 X11
+- [x] Tested on x86_64 Wayland(cherry picked from commit c76ad6f1af6ad2b24b00c71c097215afe666d302)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114560
+base-commit: 894b7be470e0f364ceac3025ac45402fefade95c
