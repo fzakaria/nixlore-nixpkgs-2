@@ -1,33 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.asteval: 0.9.22 -> 0.9.23
-Date: Sat, 27 Feb 2021 21:23:42 +0000
-Message-ID: <114591.c787149848@nixpkgs.nixlore.dev>
-In-Reply-To: <114591@nixpkgs.nixlore.dev>
-References: <114591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] thin-provisioning-tools: extraneous dependency on binutils
+Date: Sat, 27 Feb 2021 21:25:06 +0000
+Message-ID: <114595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114591#issuecomment-787149848
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114595
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114591` at b4ce0e16 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  4 packages built:
+https://github.com/NixOS/nixpkgs/pull/96010#discussion_r584189795
+cc @Ericson2314 
 
-- jrnl <https://gist.github.com/c6e2a05733e518e13bfedbe01fbcdc49>
-- python37Packages.asteval <https://gist.github.com/0b751f2c6a85a74ca3f9f0acc2f28afe>
-- python38Packages.asteval <https://gist.github.com/67e6a3356ef305b0899db989d634e3c9>
-- python39Packages.asteval <https://gist.github.com/57326d8e2950bcc4e11aa0eafb0c06a9>
+I cant remember why I introduced the dependency in the first place, and it builds fine in static.
 
---------
+###### Things done
 
-Result of `nixpkgs-review pr 114591` at b4ce0e16 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  4 packages built:
-
-- jrnl <https://gist.github.com/8ffeb429fff4fc9f91471f8938c2c5b4>
-- python37Packages.asteval <https://gist.github.com/eecc096fb79f987ea2cdb63041ec9e4a>
-- python38Packages.asteval <https://gist.github.com/7e6e21a886d0ab13cc3c71e28851b675>
-- python39Packages.asteval <https://gist.github.com/9ff4cb2ebd68cd734336d29e0873323a>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114595
+base-commit: cf0e9da7aea2afce0815a0790bae8ba20b27ee80
