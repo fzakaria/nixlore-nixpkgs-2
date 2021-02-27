@@ -1,15 +1,21 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Sat, 27 Feb 2021 11:03:27 +0000
-Message-ID: <114452.c787055096@nixpkgs.nixlore.dev>
-In-Reply-To: <114452@nixpkgs.nixlore.dev>
-References: <114452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.libversion: 1.2.1 -> 1.2.2
+Date: Sat, 27 Feb 2021 11:04:54 +0000
+Message-ID: <114547.c787055269@nixpkgs.nixlore.dev>
+In-Reply-To: <114547@nixpkgs.nixlore.dev>
+References: <114547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452#issuecomment-787055096
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114547#issuecomment-787055269
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pandas needs https://github.com/pandas-dev/pandas/pull/39990 which is a bit annoying to cherry-pick but will be part of 1.2.3 to be released soon https://github.com/pandas-dev/pandas/issues/39698
+Result of `nixpkgs-review pr 114547` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- python37Packages.libversion
+- python38Packages.libversion
+- python39Packages.libversion
