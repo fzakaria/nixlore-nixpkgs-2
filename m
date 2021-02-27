@@ -1,186 +1,39 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wxwidgets_3_4: init at 3.4.0
-Date: Sun, 13 Dec 2026 22:59:06 +0000
-Message-ID: <602109.patch.adc22ca86e5b@nixpkgs.nixlore.dev>
-In-Reply-To: <602109@nixpkgs.nixlore.dev>
-References: <602109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aiohttp: 3.7.3 -> 3.7.4
+Date: Sat, 27 Feb 2021 12:07:11 +0000
+Message-ID: <114556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602109/commits/adc22ca86e5b41f567dc9b150b04d562039e65e6
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114556
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wx/wxwidgets_3_4/package.nix | 161 ++++++++++++++++++++++
- 1 file changed, 161 insertions(+)
- create mode 100644 pkgs/by-name/wx/wxwidgets_3_4/package.nix
 
-diff --git a/pkgs/by-name/wx/wxwidgets_3_4/package.nix b/pkgs/by-name/wx/wxwidgets_3_4/package.nix
-new file mode 100644
-index 000000000000..3efc1cdc3f29
---- /dev/null
-+++ b/pkgs/by-name/wx/wxwidgets_3_4/package.nix
-@@ -0,0 +1,161 @@
-+{
-+  lib,
-+  stdenv,
-+  curl,
-+  expat,
-+  fetchFromGitHub,
-+  gspell,
-+  gst_all_1,
-+  gtk3,
-+  libGL,
-+  libGLU,
-+  libsm,
-+  libxinerama,
-+  libxtst,
-+  libxxf86vm,
-+  libnotify,
-+  libpng,
-+  libsecret,
-+  libtiff,
-+  libjpeg_turbo,
-+  libxkbcommon,
-+  zlib,
-+  pcre2,
-+  pkg-config,
-+  xorgproto,
-+  compat30 ? false,
-+  compat32 ? true,
-+  withMesa ? !stdenv.hostPlatform.isDarwin,
-+  withWebKit ? true,
-+  withEGL ? true,
-+  withPrivateFonts ? false,
-+  webkitgtk_4_1,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "wxwidgets";
-+  version = "3.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "wxWidgets";
-+    repo = "wxWidgets";
-+    tag = "v${finalAttrs.version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-dfyxNDNNTbur6CuRBITw+G+wzBluZueVfx7Z94NEMU4=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [
-+    gst_all_1.gst-plugins-base
-+    gst_all_1.gstreamer
-+    libpng
-+    libtiff
-+    libjpeg_turbo
-+    zlib
-+    pcre2
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    curl
-+    gspell # wxTextCtrl spell checking
-+    gtk3
-+    libsm
-+    libxinerama
-+    libxtst
-+    libxxf86vm
-+    libnotify # wxNotificationMessage backend
-+    libsecret # wxSecretStore backend
-+    libxkbcommon # proper key codes in key events
-+    xorgproto
-+  ]
-+  ++ lib.optional withMesa libGLU
-+  ++ lib.optional (withWebKit && stdenv.hostPlatform.isLinux) webkitgtk_4_1
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    expat
-+  ];
-+
-+  configureFlags = [
-+    "--disable-precomp-headers"
-+    # This is the default option, but be explicit
-+    "--disable-monolithic"
-+    "--enable-mediactrl"
-+    "--with-nanosvg"
-+    "--disable-rpath"
-+    "--enable-repro-build"
-+    "--enable-webrequest"
-+    (if compat30 then "--enable-compat30" else "--disable-compat30")
-+    (if compat32 then "--enable-compat32" else "--disable-compat32")
-+  ]
-+  ++ lib.optional withMesa "--with-opengl"
-+  ++ lib.optional (!withEGL) "--disable-glcanvasegl"
-+  ++ lib.optional withPrivateFonts "--enable-privatefonts"
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    "--with-macosx-version-min=${stdenv.hostPlatform.darwinMinVersion}"
-+    "--with-osx_cocoa"
-+    "--with-libiconv"
-+    "--with-urlsession" # for wxWebRequest
-+  ]
-+  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-+    "--with-libcurl" # for wxWebRequest
-+  ]
-+  ++ lib.optionals withWebKit [
-+    "--enable-webview"
-+    "--enable-webviewwebkit"
-+  ];
-+
-+  env = lib.optionalAttrs (!stdenv.hostPlatform.isDarwin) {
-+    SEARCH_LIB = toString [
-+      "${libGLU.out}/lib"
-+      "${libGL.out}/lib"
-+    ];
-+  };
-+
-+  postInstall = "
-+    pushd $out/include
-+    ln -s wx-*/* .
-+    popd
-+  ";
-+
-+  enableParallelBuilding = true;
-+
-+  passthru = {
-+    inherit
-+      compat30
-+      compat32
-+      withEGL
-+      withPrivateFonts
-+      ;
-+  };
-+
-+  # wx-config runs on the build platform
-+  postFixup = ''
-+    patchShebangs --build $out/lib/wx/config
-+  '';
-+
-+  meta = {
-+    homepage = "https://www.wxwidgets.org/";
-+    description = "Cross-Platform C++ GUI Library";
-+    longDescription = ''
-+      wxWidgets gives you a single, easy-to-use API for writing GUI applications
-+      on multiple platforms that still utilize the native platform's controls
-+      and utilities. Link with the appropriate library for your platform and
-+      compiler, and your application will adopt the look and feel appropriate to
-+      that platform. On top of great GUI functionality, wxWidgets gives you:
-+      online help, network programming, streams, clipboard and drag and drop,
-+      multithreading, image loading and saving in a variety of popular formats,
-+      database support, HTML viewing and printing, and much more.
-+    '';
-+    license = with lib.licenses; [
-+      lgpl2Plus
-+      wxWindowsException31
-+    ];
-+    maintainers = with lib.maintainers; [
-+      fliegendewurst
-+      wegank
-+    ];
-+    platforms = lib.platforms.unix;
-+  };
-+})
+###### Motivation for this change
+
+https://github.com/aio-libs/aiohttp/blob/master/CHANGES.rst#374-2021-02-25
+
+Clean up package, reenable tests, allow local networking for darwin for
+loopback network tests, actually enable xdist, disable coverage.
+
+Fixes: CVE-2021-21330
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114556
+base-commit: 0c98cef61305a4f46f114de249498e307598eb0c
