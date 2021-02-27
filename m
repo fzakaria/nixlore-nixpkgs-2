@@ -1,15 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jdnixx" <jdnixx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: support -m32 on ppc64le
-Date: Sat, 27 Feb 2021 22:23:36 +0000
-Message-ID: <112843.merged.1614464616@nixpkgs.nixlore.dev>
-In-Reply-To: <112843@nixpkgs.nixlore.dev>
-References: <112843@nixpkgs.nixlore.dev>
+Subject: Re: MEGAsync - Segmentation fault
+Date: Sat, 27 Feb 2021 23:36:05 +0000
+Message-ID: <112572.c787204254@nixpkgs.nixlore.dev>
+In-Reply-To: <112572@nixpkgs.nixlore.dev>
+References: <112572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112843
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112572#issuecomment-787204254
+X-GitHub-Login: jdnixx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 766246c6dfbd12eb730d383938a397bfef7037bd.
+> Does anyone know how to specify an older version of cryptopp, as a stopgap until this is fixed upstream? I'm in desperate need of getting Megasync to work again.
+> 
+> The overlay above isn't working for me on Unstable.
+
+@JonathanReeve can't you just use michojel's overlay above, or an older version of the megasync package entirely?
+
+The latter is what I'm doing rn, just stick this in your `configuration.nix`:
+
+```
+environment.systemPackages = 
+        let OLDMEGASYNC = import (pkgs.fetchzip {
+        url = "https://github.com/NixOS/nixpkgs/archive/4a7f99d55d299453a9c2397f90b33d1120669775.tar.gz";
+        sha256 = "14sdgw2am5k66im2vwb8139k5zxiywh3wy6bgfqbrqx2p4zlc3m7"; }) { config = { allowUnfree=true; }; }; in
+  with pkgs; [
+        ...
+        OLDMEGASYNC.megasync
+  ];
+```
+
+Which pins commit 4a7f99d55d299453a9c2397f90b33d1120669775 (which still uses megasync 4.3.5.0)
