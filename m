@@ -1,32 +1,75 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pytest-sanic: 1.6.2 -> 1.7.0
-Date: Sat, 27 Feb 2021 23:14:06 +0000
-Message-ID: <114604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pytest-sanic: 1.6.2 -> 1.7.0
+Date: Sat, 27 Feb 2021 23:14:07 +0000
+Message-ID: <114604.patch.d7397e50dc5c@nixpkgs.nixlore.dev>
+In-Reply-To: <114604@nixpkgs.nixlore.dev>
+References: <114604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114604/commits/d7397e50dc5c100466976289fba004b7780c3f69
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.7.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114604
-base-commit: 9be5456c668aba325ea8ed4646b8f72921a3f0b5
+ .../python-modules/pytest-sanic/default.nix   | 35 +++++++++++++------
+ 1 file changed, 24 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-sanic/default.nix b/pkgs/development/python-modules/pytest-sanic/default.nix
+index 0044a13d2c9a..e2353c4840bb 100644
+--- a/pkgs/development/python-modules/pytest-sanic/default.nix
++++ b/pkgs/development/python-modules/pytest-sanic/default.nix
+@@ -1,28 +1,41 @@
+ { lib
++, async_generator
+ , buildPythonPackage
+-, fetchPypi
++, doCheck ? true
++, fetchFromGitHub
++, httpx
+ , pytest
+-, aiohttp
+-, async_generator
++, pytestCheckHook
++, sanic
++, websockets
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pytest-sanic";
+-  version = "1.6.2";
++  version = "1.7.0";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "6428ed8cc2e6cfa05b92689a8589149aacdc1f0640fcf9673211aa733e6a5209";
++  src = fetchFromGitHub {
++    owner = "yunstanford";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1zpgnw1lqbll59chv4hgcn31mdql1nv4gw9crbihky3ly3d3ncqi";
+   };
+ 
+   propagatedBuildInputs = [
+-    pytest
+-    aiohttp
+     async_generator
++    httpx
++    pytest
++    websockets
+   ];
+ 
+-  # circular dependency on sanic
+-  doCheck = false;
++  checkInputs = [
++    sanic
++    pytestCheckHook
++  ];
++
++  inherit doCheck;
++
++  pythonImportsCheck = [ "pytest_sanic" ];
+ 
+   meta = with lib; {
+     description = "A pytest plugin for Sanic";
