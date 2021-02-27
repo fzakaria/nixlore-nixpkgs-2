@@ -1,15 +1,15 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jmol: 14.31.18 -> 14.31.24
-Date: Fri, 26 Feb 2021 19:55:04 +0000
-Message-ID: <109985.r599896138@nixpkgs.nixlore.dev>
-In-Reply-To: <109985@nixpkgs.nixlore.dev>
-References: <109985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klayout: 0.26.8 -> 0.26.9
+Date: Sat, 27 Feb 2021 01:37:23 +0000
+Message-ID: <110008.merged.1614389843@nixpkgs.nixlore.dev>
+In-Reply-To: <110008@nixpkgs.nixlore.dev>
+References: <110008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109985#pullrequestreview-599896138
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110008
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The SageMath project postponed the update to version 3.4, but Nixpkgs has already been ahead of upstream as I have already mentioned. Thus I have no strong objections against this PR if it is desired.
+Merged into master as 64f189c8a04963387ceaa6998214b74815359157.
