@@ -1,15 +1,17 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add meshio, expose gmsh python api, add exdown, and add pygmsh
-Date: Fri, 26 Feb 2021 20:43:44 +0000
-Message-ID: <100135.c786884047@nixpkgs.nixlore.dev>
-In-Reply-To: <100135@nixpkgs.nixlore.dev>
-References: <100135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/plasma: use upstream xsession/wayland files
+Date: Sat, 27 Feb 2021 15:41:44 +0000
+Message-ID: <100057.c787091822@nixpkgs.nixlore.dev>
+In-Reply-To: <100057@nixpkgs.nixlore.dev>
+References: <100057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100135#issuecomment-786884047
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100057#issuecomment-787091822
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing since I have not had time to work on these packages.
+I have tested it on my pc with my personal plasma configuration.
+It does not look like it has most problems besides the one I've mentioned.
+As I've said the setup is now handled in `services.xserver.displayManager.setupCommands`, which only xinit and xpra do not respect.
