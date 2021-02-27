@@ -1,36 +1,64 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pytankerkoenig: init at 0.0.7
-Date: Sat, 27 Feb 2021 20:04:26 +0000
-Message-ID: <114587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pytankerkoenig: init at 0.0.7
+Date: Sat, 27 Feb 2021 20:04:27 +0000
+Message-ID: <114587.patch.d1b0794a291d@nixpkgs.nixlore.dev>
+In-Reply-To: <114587@nixpkgs.nixlore.dev>
+References: <114587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114587/commits/d1b0794a291d6105aedad9ca2edd3b66537fe31a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python module to get fuel data from tankerkoenig.de
-
-https://github.com/ultrara1n/pytankerkoenig
-
-This is a Home  Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114587
-base-commit: 322e538df89e26cb5753aaf5f40fcc25821f3f4c
+ .../python-modules/pytankerkoenig/default.nix | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytankerkoenig/default.nix
+
+diff --git a/pkgs/development/python-modules/pytankerkoenig/default.nix b/pkgs/development/python-modules/pytankerkoenig/default.nix
+new file mode 100644
+index 000000000000..0a6403107ab8
+--- /dev/null
++++ b/pkgs/development/python-modules/pytankerkoenig/default.nix
+@@ -0,0 +1,25 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  pname = "pytankerkoenig";
++  version = "0.0.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "021fg1a4n3527fz86zxfbsi0jrk0dnai1y92q6hwh5za68lrs710";
++  };
++
++  # Tests require an API key and network access
++  doCheck = false;
++  pythonImportsCheck = [ "pytankerkoenig" ];
++
++  meta = with lib; {
++    description = "Python module to get fuel data from tankerkoenig.de";
++    homepage = "https://github.com/ultrara1n/pytankerkoenig";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c8229a8c61bf..bec605713ed9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6101,6 +6101,8 @@ in {
+ 
+   pytaglib = callPackage ../development/python-modules/pytaglib { };
+ 
++  pytankerkoenig = callPackage ../development/python-modules/pytankerkoenig { };
++
+   pyte = callPackage ../development/python-modules/pyte { };
+ 
+   pytelegrambotapi = callPackage ../development/python-modules/pyTelegramBotAPI { };
