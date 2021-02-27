@@ -1,15 +1,20 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thin-provisioning-tools: extraneous dependency on binutils
-Date: Sat, 27 Feb 2021 21:38:07 +0000
-Message-ID: <114595.c787151445@nixpkgs.nixlore.dev>
-In-Reply-To: <114595@nixpkgs.nixlore.dev>
-References: <114595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.vultr: 1.5.0 -> 2.1.3
+Date: Sat, 27 Feb 2021 21:39:11 +0000
+Message-ID: <114593.c787152203@nixpkgs.nixlore.dev>
+In-Reply-To: <114593@nixpkgs.nixlore.dev>
+References: <114593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114595#issuecomment-787151445
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114593#issuecomment-787152203
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That. is a lot more rebuilds than I expected. Should I retarget for staging?
+Result of `nixpkgs-review pr 114593` at ded490e0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- terraform-full
+- terraform-providers.vultr <https://gist.github.com/1a2a2809bfd3ad17b017cc8579a4fbf7>
