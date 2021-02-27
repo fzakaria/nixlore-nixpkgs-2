@@ -1,51 +1,34 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/52] xfce.xfce4-datetime-plugin: 0.8.0 -> 0.8.1
-Date: Sat, 27 Feb 2021 15:32:14 +0000
-Message-ID: <114567.patch.67ea4a4d5418@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/52] xfce.xfce4-namebar-plugin: fix for the data dir fix
+Date: Sat, 27 Feb 2021 15:32:15 +0000
+Message-ID: <114567.patch.933a3eb0a194@nixpkgs.nixlore.dev>
 In-Reply-To: <114567@nixpkgs.nixlore.dev>
 References: <114567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114567/commits/67ea4a4d5418c268e41b168777f001a1e0e48dab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114567/commits/933a3eb0a194d71e7d8ff1542e1dd661dee13211
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../xfce/panel-plugins/xfce4-datetime-plugin/default.nix  | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ .../xfce/panel-plugins/xfce4-namebar-plugin/default.nix      | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-datetime-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-datetime-plugin/default.nix
-index 304b9d9076db..44d255c5fa64 100644
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-datetime-plugin/default.nix
-+++ b/pkgs/desktops/xfce/panel-plugins/xfce4-datetime-plugin/default.nix
-@@ -3,17 +3,16 @@
- , intltool
- , libxfce4ui
- , xfce4-panel
--, gtk3
- , gettext
- }:
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-namebar-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-namebar-plugin/default.nix
+index 407f349d9bfc..ec57a7260f6d 100644
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-namebar-plugin/default.nix
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-namebar-plugin/default.nix
+@@ -16,9 +16,8 @@ stdenv.mkDerivation rec {
+   buildInputs = [ gtk3 libwnck3 libxfce4util xfce4-panel ];
  
- mkXfceDerivation {
-   category = "panel-plugins";
-   pname = "xfce4-datetime-plugin";
--  version = "0.8.0";
-+  version = "0.8.1";
+   postPatch = ''
+-    for f in src/preferences.vala src/namebar.vala; do
+-      substituteInPlace $f --replace 'var dirs = Environment.get_system_data_dirs()' "string[] dirs = { \"$out/share\" }"
+-    done
++    substituteInPlace src/namebar.vala --replace 'var dirs = Environment.get_system_data_dirs()' "string[] dirs = { \"$out/share\" }"
++    substituteInPlace src/preferences.vala --replace 'var dir_strings = Environment.get_system_data_dirs()' "string[] dir_strings = { \"$out/share\" }"
+   '';
  
--  rev-prefix = "datetime-";
--  sha256 = "12drh7y70d70r93lpv43fkj5cbyl0vciz4a41nxrknrfbhxrvyah";
-+  rev-prefix = "xfce4-datetime-plugin-";
-+  sha256 = "06h13bmh2sni4qbr3kfnqaa5dq5f48h4xkywrm9pa6h2nyvn4rma";
- 
-   nativeBuildInputs = [
-     gettext
-@@ -21,7 +20,6 @@ mkXfceDerivation {
-   ];
- 
-   buildInputs = [
--    gtk3
-     libxfce4ui
-     xfce4-panel
-   ];
+   passthru.updateScript = xfce.updateScript {
