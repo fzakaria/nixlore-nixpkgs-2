@@ -1,31 +1,36 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iana-etc: 20200729 -> 20210225
-Date: Sat, 27 Feb 2021 09:15:01 +0000
-Message-ID: <114542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iana-etc: 20200729 -> 20210225
+Date: Sat, 27 Feb 2021 09:15:02 +0000
+Message-ID: <114542.patch.63963400dcde@nixpkgs.nixlore.dev>
+In-Reply-To: <114542@nixpkgs.nixlore.dev>
+References: <114542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114542/commits/63963400dcdea9f58f835b14acbe6f1a8bd3cdbf
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114542
-base-commit: 103d77e02fcdc262923fe30e46dd4b8799d945ce
+ pkgs/data/misc/iana-etc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/misc/iana-etc/default.nix b/pkgs/data/misc/iana-etc/default.nix
+index 421054fa17f0..60735eb4782c 100644
+--- a/pkgs/data/misc/iana-etc/default.nix
++++ b/pkgs/data/misc/iana-etc/default.nix
+@@ -1,11 +1,11 @@
+ { lib, fetchzip }:
+ 
+ let
+-  version = "20200729";
++  version = "20210225";
+ in fetchzip {
+   name = "iana-etc-${version}";
+   url = "https://github.com/Mic92/iana-etc/releases/download/${version}/iana-etc-${version}.tar.gz";
+-  sha256 = "05cymmisfvpyd7fwzc6axvm5fsi1v6hzs0pjr4xp1i95wvpz7qpm";
++  sha256 = "sha256-NVvZG3EJEYOXFDTBXD5m9sg/8msyMiBMkiZr+ZxWZ/g=";
+ 
+   postFetch = ''
+     tar -xzvf $downloadedFile --strip-components=1
