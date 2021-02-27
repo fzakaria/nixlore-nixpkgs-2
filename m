@@ -1,54 +1,33 @@
-From: "Ivan Babrou" <github@ivan.computer>
+From: "bb2020" <bb2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.watchdog: fix flaky test on macOS
-Date: Sat, 27 Feb 2021 18:28:47 +0000
-Message-ID: <114580.patch.83d3f74babf8@nixpkgs.nixlore.dev>
-In-Reply-To: <114580@nixpkgs.nixlore.dev>
-References: <114580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/minidlna: add startupDelay option
+Date: Sat, 27 Feb 2021 18:35:00 +0000
+Message-ID: <114581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114580/commits/83d3f74babf8131e0b6254cf8648e100c4d7c3d2
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114581
+X-GitHub-Login: bb2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/watchdog/default.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/watchdog/default.nix b/pkgs/development/python-modules/watchdog/default.nix
-index 6930be7d65a9..31f41c50097a 100644
---- a/pkgs/development/python-modules/watchdog/default.nix
-+++ b/pkgs/development/python-modules/watchdog/default.nix
-@@ -1,6 +1,7 @@
- { lib, stdenv
- , buildPythonPackage
- , fetchPypi
-+, fetchpatch
- , argh
- , pathtools
- , pyyaml
-@@ -11,13 +12,21 @@
- 
- buildPythonPackage rec {
-   pname = "watchdog";
--  version = "2.0.0";
-+  version = "2.0.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-/UtWz74NDZxPxDGs7KdXAKfxLTc33C6csuwrpkloBCU=";
-+    sha256 = "sha256-Uy/t2ZPnVVRnH6o2zQTFgM7T+uCEJUp3mvu9iq8AVms=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      # Fix test flakiness on Apple Silicon, remove after upgrade to 2.0.6.
-+      url = "https://github.com/gorakhargosh/watchdog/commit/331fd7c2c819663be39bc146e78ce67553f265fa.patch";
-+      sha256 = "sha256-pLkZmbPN3qRNHs53OP0HIyDxqYCPPo6yOcBLD3aO2YE=";
-+    })
-+  ];
-+
-   buildInputs = lib.optionals stdenv.isDarwin
-     [ pkgs.darwin.apple_sdk.frameworks.CoreServices ];
- 
+This PR tries to solve the race condition when `minidlna` starts before network paths from `mediaDirs` are mounted.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114581
+base-commit: a2b0ea6865b2346ceb015259c76e111dcca039c5
