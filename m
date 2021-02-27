@@ -1,39 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.bx-python: 0.8.9 -> 0.8.10
-Date: Sat, 27 Feb 2021 17:19:34 +0000
-Message-ID: <114575.patch.9d895039059b@nixpkgs.nixlore.dev>
-In-Reply-To: <114575@nixpkgs.nixlore.dev>
-References: <114575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.azure-mgmt-web: 1.0.0 -> 2.0.0
+Date: Sat, 27 Feb 2021 17:19:49 +0000
+Message-ID: <114573.r600175445@nixpkgs.nixlore.dev>
+In-Reply-To: <114573@nixpkgs.nixlore.dev>
+References: <114573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114575/commits/9d895039059b9055dafa79c12a02f83eccf000fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114573#pullrequestreview-600175445
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bx-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/bx-python/default.nix b/pkgs/development/python-modules/bx-python/default.nix
-index 57ace67d3f26..395978396a59 100644
---- a/pkgs/development/python-modules/bx-python/default.nix
-+++ b/pkgs/development/python-modules/bx-python/default.nix
-@@ -3,14 +3,14 @@
- 
- buildPythonPackage rec {
-   pname = "bx-python";
--  version = "0.8.9";
-+  version = "0.8.10";
-   disabled = isPy27;
- 
-   src = fetchFromGitHub {
-     owner = "bxlab";
-     repo = "bx-python";
-     rev = "v${version}";
--    sha256 = "0bsqnw8rv08586wksvx2a8dawvhyzvz5pzsh9y3217b6wxq98dnq";
-+    sha256 = "09q5nrv0w9b1bclc7g80bih87ikffhvia22d6cpdc747wjrzz8il";
-   };
- 
-   nativeBuildInputs = [ cython ];
+LGTM
+
+Result of nixpkgs-review pr 114573 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- azure-cli
+- python37Packages.azure-mgmt-web
+- python38Packages.azure-mgmt-web
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
