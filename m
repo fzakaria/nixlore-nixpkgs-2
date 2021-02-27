@@ -1,15 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flite: improve cross-compilation support
-Date: Sat, 27 Feb 2021 17:36:41 +0000
-Message-ID: <114553.reopened.1614447401@nixpkgs.nixlore.dev>
-In-Reply-To: <114553@nixpkgs.nixlore.dev>
-References: <114553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.graphtage: init at 0.2.5
+Date: Sat, 27 Feb 2021 17:37:48 +0000
+Message-ID: <114546.rc584164674@nixpkgs.nixlore.dev>
+In-Reply-To: <114546.patch.082f18c8bde9@nixpkgs.nixlore.dev>
+References: <114546@nixpkgs.nixlore.dev> <114546.patch.082f18c8bde9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114546#discussion_r584164674
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/development/python-modules/graphtage/default.nix b/pkgs/development/python-modules/graphtage/default.nix
+> @@ -0,0 +1,48 @@
+> +{ buildPythonPackage
+> +, fetchFromGitHub
+> +, lib
+> +, pytestCheckHook
+> +, pythonOlder
+> +  # Python dependencies
+
+This comment can be removed.
