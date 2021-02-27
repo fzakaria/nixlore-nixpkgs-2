@@ -1,13 +1,13 @@
-From: "stevenroose" <stevenroose@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Second attempt at adding PeerTube package
-Date: Sat, 27 Feb 2021 20:18:37 +0000
-Message-ID: <106492.rc584185934@nixpkgs.nixlore.dev>
+Date: Sat, 27 Feb 2021 20:24:33 +0000
+Message-ID: <106492.rc584186526@nixpkgs.nixlore.dev>
 In-Reply-To: <106492.rc582338477@nixpkgs.nixlore.dev>
 References: <106492@nixpkgs.nixlore.dev> <106492.rc582338477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106492#discussion_r584185934
-X-GitHub-Login: stevenroose
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106492#discussion_r584186526
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,6 @@ Content-Transfer-Encoding: 8bit
 >        shadow = 318;
 > +      peertube = 319;
 
-I think in this case it would be hard, because the user needs to externally set the permission of some directories to be owned accessible by that user. I don't intend to do the full PeerTube configuration in the nixos module.
+That's why systemd provides
+
+> RuntimeDirectory=, StateDirectory=, CacheDirectory=, LogsDirectory= or ConfigurationDirectory=
