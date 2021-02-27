@@ -1,17 +1,15 @@
-From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Spotifyd rust packages
-Date: Sat, 27 Feb 2021 15:39:13 +0000
-Message-ID: <114309.c787091479@nixpkgs.nixlore.dev>
-In-Reply-To: <114309@nixpkgs.nixlore.dev>
-References: <114309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gsm: support for cross-compilation
+Date: Sat, 27 Feb 2021 15:45:02 +0000
+Message-ID: <114555.merged.1614440702@nixpkgs.nixlore.dev>
+In-Reply-To: <114555@nixpkgs.nixlore.dev>
+References: <114555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114309#issuecomment-787091479
-X-GitHub-Login: jshcmpbll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114555
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andir Very good point and I apologize for not adding a comment in the code for future contributors to validate the package not just compiles but works. 
-
-I was talking with @sarcasticadmin yesterday and he mentioned there should be some unit testing around this to prevent these issues in the future. I don't have much experience in that but its definitely something I'd like to learn more about and am willing to give it a shot.
+Merged into staging as 7ad8fdca00135c735b607a90c47c24ba2096144a.
