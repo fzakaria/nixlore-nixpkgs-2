@@ -1,37 +1,30 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mons: rewrite xrandr path
-Date: Sat, 27 Feb 2021 21:26:50 +0000
-Message-ID: <114597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mons: add thiagokokada as maintainer
+Date: Sat, 27 Feb 2021 21:26:51 +0000
+Message-ID: <114597.patch.3081bd0ca972@nixpkgs.nixlore.dev>
+In-Reply-To: <114597@nixpkgs.nixlore.dev>
+References: <114597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114597/commits/3081bd0ca972974f343abaedd13cfe0014379a6b
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`mons` tries to detect if `xrandr` is installed in the `PATH`, failing otherwise. However, this is not the way that packages are generally packaged in nixpkgs.
-
-This commit changes it to hardcode the path of `xrandr` explicitly instead of depending of `xrandr` being declared in `PATH`.
-
-Also adding myself as maintainer.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114597
-base-commit: 8cfe583b8712a1cf4d6e09f39875351e4d50e5f8
+ pkgs/tools/misc/mons/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/mons/default.nix b/pkgs/tools/misc/mons/default.nix
+index 71a12c887968..a24e4869829c 100644
+--- a/pkgs/tools/misc/mons/default.nix
++++ b/pkgs/tools/misc/mons/default.nix
+@@ -22,6 +22,6 @@ stdenv.mkDerivation rec {
+     description = "POSIX Shell script to quickly manage 2-monitors display";
+     homepage = "https://github.com/Ventto/mons.git";
+     license = licenses.mit;
+-    maintainers = [ maintainers.mschneider ];
++    maintainers = with maintainers; [ mschneider thiagokokada ];
+   };
+ }
