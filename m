@@ -1,31 +1,39 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ThibautMarty" <ThibautMarty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-gammu: init at 3.1
-Date: Sat, 27 Feb 2021 15:12:38 +0000
-Message-ID: <114564.c787088050@nixpkgs.nixlore.dev>
-In-Reply-To: <114564@nixpkgs.nixlore.dev>
-References: <114564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] herbstluftwm: 0.9.1 -> 0.9.2
+Date: Sat, 27 Feb 2021 15:18:57 +0000
+Message-ID: <114566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114564#issuecomment-787088050
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114566
+X-GitHub-Login: ThibautMarty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114564` at 1f04109d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  3 packages built:
+New release.
 
-- python37Packages.python-gammu <https://gist.github.com/bfc797db8e4b047c510829719ad9c308>
-- python38Packages.python-gammu <https://gist.github.com/fa6d87b1b7cd4b8b37626640baec04e2>
-- python39Packages.python-gammu <https://gist.github.com/3a31b2bd5db6050a81a3873a16aa4f84>
+###### Things done
 
---------
+This release introduces window titles and now depends on freetype and libXft.
 
-Result of `nixpkgs-review pr 114564` at 1f04109d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I disabled the test `test_title_different_letters_are_drawn` for now because it is broken in sandboxed build, probably because of font issue. The NixOS test passse and the screenshot contains a title. I'm using this release for a couple of days now without any issue.
 
-  3 packages built:
+I also fixed the build of the documentation when cross-compiling. It was an instance of #49526 issue + using `nativeBuildInputs` instead of `depsBuildBuild`.
 
-- python37Packages.python-gammu <https://gist.github.com/9b6f569f404ddb0aa45828c16c5a13c3>
-- python38Packages.python-gammu <https://gist.github.com/916267e6e5f03ca9965fc5568568106a>
-- python39Packages.python-gammu <https://gist.github.com/618a439380d286f6cfdf223231029be8>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114566
+base-commit: 9e731ddb49d7536ef98c1f31b239a9cd76b5a8a7
