@@ -1,54 +1,29 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "rpgwaiter" <rpgwaiter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sub-batch: 0.3.0 -> 0.4.0
-Date: Sat, 27 Feb 2021 00:07:29 +0000
-Message-ID: <114520.c786959288@nixpkgs.nixlore.dev>
-In-Reply-To: <114520@nixpkgs.nixlore.dev>
-References: <114520@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cyberpunk-neon: init at unstable-2021-02-02
+Date: Sat, 27 Feb 2021 00:42:14 +0000
+Message-ID: <114522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114520#issuecomment-786959288
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114522
+X-GitHub-Login: rpgwaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114520` at b8f9a306 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+I wanted to add the desktop theme I use to nixpkgs
 
-  2 packages built:
+###### Things done
 
-- alass <https://gist.github.com/2f5e298b24977161d598182b1364fdaa>
-- sub-batch <https://gist.github.com/8b6052db3e0671ed58590fb2e68a8d7e>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
 
-  1 suggestion:
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/video/alass/default.nix:30:5:
-```
-   |
-30 |     license = licenses.gpl3;
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 114520` at b8f9a306 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- alass <https://gist.github.com/d3166f9d42cb6634ac73b00591b0c7d0>
-- sub-batch <https://gist.github.com/cff7c4f98ef29aa319df08775864c893>
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/video/alass/default.nix:30:5:
-```
-   |
-30 |     license = licenses.gpl3;
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114522
+base-commit: 12755505866f5c593d9fcb8b8e92c82557819152
