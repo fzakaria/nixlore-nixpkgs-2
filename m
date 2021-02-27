@@ -1,68 +1,82 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] python3Packages.requests-kerberos: fix build
-Date: Sat, 27 Feb 2021 17:56:10 +0000
-Message-ID: <114579.patch.7e6569016577@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] python3Packages.aws-adfs: fix build
+Date: Sat, 27 Feb 2021 17:56:11 +0000
+Message-ID: <114579.patch.1a4f4b884999@nixpkgs.nixlore.dev>
 In-Reply-To: <114579@nixpkgs.nixlore.dev>
 References: <114579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114579/commits/7e656901657741394fec75905c3cb11ffc7e269e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114579/commits/1a4f4b884999f60d1f2518b7a3ea968285ada140
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../requests-kerberos/default.nix             | 30 +++++++++++++++----
- 1 file changed, 24 insertions(+), 6 deletions(-)
+ .../python-modules/aws-adfs/default.nix       | 41 +++++++++++++++----
+ 1 file changed, 34 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/requests-kerberos/default.nix b/pkgs/development/python-modules/requests-kerberos/default.nix
-index 73272990e0f2..0a023dab8714 100644
---- a/pkgs/development/python-modules/requests-kerberos/default.nix
-+++ b/pkgs/development/python-modules/requests-kerberos/default.nix
-@@ -1,4 +1,12 @@
--{ lib, fetchFromGitHub, buildPythonPackage, requests, pykerberos, mock }:
+diff --git a/pkgs/development/python-modules/aws-adfs/default.nix b/pkgs/development/python-modules/aws-adfs/default.nix
+index efe4780c0a4f..2f9cd1a0b19c 100644
+--- a/pkgs/development/python-modules/aws-adfs/default.nix
++++ b/pkgs/development/python-modules/aws-adfs/default.nix
+@@ -1,6 +1,19 @@
+-{ lib, buildPythonPackage, fetchPypi
+-, pytest, pytestrunner, pytestcov, mock, glibcLocales, lxml, botocore
+-, requests, requests-kerberos, click, configparser, fido2, isPy27 }:
 +{ lib
-+, fetchFromGitHub
++, botocore
 +, buildPythonPackage
-+, cryptography
-+, requests
-+, pykerberos
-+, pytestCheckHook
++, click
++, configparser
++, fetchPypi
++, fido2
++, glibcLocales
++, isPy27
++, lxml
 +, mock
++, pyopenssl
++, pytestCheckHook
++, requests
++, requests-kerberos
 +}:
  
  buildPythonPackage rec {
-   pname = "requests-kerberos";
-@@ -12,16 +20,26 @@ buildPythonPackage rec {
-     sha256 = "1qw96aw84nljh9cip372mfv50p1yyirfgigavvavgpc3c5g278s6";
+   pname = "aws-adfs";
+@@ -12,8 +25,25 @@ buildPythonPackage rec {
+     sha256 = "6a78bd31477ea9988166215ae86abcbfe1413bee20373ecdf0dd170b7290db55";
    };
  
--  checkInputs = [ mock ];
--  propagatedBuildInputs = [ requests pykerberos ];
 +  propagatedBuildInputs = [
-+    cryptography
++    botocore
++    click
++    configparser
++    fido2
++    lxml
++    pyopenssl
 +    requests
-+    pykerberos
++    requests-kerberos
 +  ];
 +
 +  checkInputs = [
++    glibcLocales
 +    mock
 +    pytestCheckHook
 +  ];
- 
-   # they have a setup.py which mentions a test suite that doesn't exist...
-   patches = [ ./fix_setup.patch ];
- 
-+  pythonImportsCheck = [ "requests_kerberos" ];
 +
+   # Relax version constraint
+-  patchPhase = ''
++  postPatch = ''
+     sed -i 's/coverage < 4/coverage/' setup.py
+   '';
+ 
+@@ -23,9 +53,6 @@ buildPythonPackage rec {
+   # Required for python3 tests, along with glibcLocales
+   LC_ALL = "en_US.UTF-8";
+ 
+-  checkInputs = [ glibcLocales pytest pytestrunner pytestcov mock ];
+-  propagatedBuildInputs = [ botocore lxml requests requests-kerberos click configparser fido2 ];
+-
+   pythonImportsCheck = [ "aws_adfs" ];
+ 
    meta = with lib; {
--    description = "An authentication handler for using Kerberos with Python Requests.";
--    homepage    = "https://github.com/requests/requests-kerberos";
--    license     = licenses.isc;
-+    description = "An authentication handler for using Kerberos with Python Requests";
-+    homepage = "https://github.com/requests/requests-kerberos";
-+    license = licenses.isc;
-     maintainers = with maintainers; [ catern ];
-   };
- }
