@@ -1,27 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.diskcache: 5.1.0 -> 5.2.1, python3Packages.pandas: 1.2.2 -> 1.2.3
-Date: Sat, 27 Feb 2021 20:18:14 +0000
-Message-ID: <114473.rc584185891@nixpkgs.nixlore.dev>
-In-Reply-To: <114473.rc583869480@nixpkgs.nixlore.dev>
-References: <114473@nixpkgs.nixlore.dev> <114473.rc583869480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: use perl.withPackages when possible
+Date: Sat, 27 Feb 2021 20:50:50 +0000
+Message-ID: <114297.rc584189462@nixpkgs.nixlore.dev>
+In-Reply-To: <114297.patch.61b7cab4811e@nixpkgs.nixlore.dev>
+References: <114297@nixpkgs.nixlore.dev> <114297.patch.61b7cab4811e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114473#discussion_r584185891
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114297#discussion_r584189462
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
-> @@ -8,35 +9,41 @@
+> diff --git a/pkgs/misc/screensavers/xscreensaver/default.nix b/pkgs/misc/screensavers/xscreensaver/default.nix
+> @@ -38,11 +38,13 @@ stdenv.mkDerivation rec {
 > [...]
->  , glibcLocales
->  , hypothesis
->  , pytestCheckHook
-> +, pytest-xdist
-> +, pytest-asyncio
->  # Darwin inputs
->  , runtimeShell
->  , libcxx ? null
+> -              ]}"
+> +
+> +      substituteInPlace $out/bin/xscreensaver-getimage-file \
+> +        --replace '${perl}' '${perl.withPackages (p: with p;
+> +          [ EncodeLocale HTTPDate HTTPMessage IOSocketSSL
+> +            LWP LWPProtocolHttps MozillaCA NetHTTP
+> +            NetSSLeay TryTiny URI
+> +          ])}'
 
-Thanks, updated.
+```suggestion
+         --replace '${perl}' '${perl.withPackages (p: [ p.LWPProtocolHttps ])}'
+```
+
+the list is merely deps of LWPProtocolHttps
