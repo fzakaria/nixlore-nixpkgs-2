@@ -1,35 +1,37 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/52] xfce.xfce4-screenshooter: 1.9.7 -> 1.9.8
-Date: Sat, 27 Feb 2021 15:31:46 +0000
-Message-ID: <114567.patch.167e959a9c85@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/52] xfce.xfce4-session: 4.14.2 -> 4.16.0
+Date: Sat, 27 Feb 2021 15:31:47 +0000
+Message-ID: <114567.patch.9692f0da73f0@nixpkgs.nixlore.dev>
 In-Reply-To: <114567@nixpkgs.nixlore.dev>
 References: <114567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114567/commits/167e959a9c854a8835869c98e612173c4cb411ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114567/commits/9692f0da73f0a32f6db6d4f7e12ce28d102db793
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../xfce/applications/xfce4-screenshooter/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/xfce/core/xfce4-session/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix b/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix
-index 8c0fa3e3edb6..3098b9c756ea 100644
---- a/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix
-+++ b/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix
-@@ -3,10 +3,10 @@
+diff --git a/pkgs/desktops/xfce/core/xfce4-session/default.nix b/pkgs/desktops/xfce/core/xfce4-session/default.nix
+index c7442a01957a..0d4c0615898c 100644
+--- a/pkgs/desktops/xfce/core/xfce4-session/default.nix
++++ b/pkgs/desktops/xfce/core/xfce4-session/default.nix
+@@ -1,11 +1,11 @@
+-{ mkXfceDerivation, polkit, exo, libxfce4util, libxfce4ui, xfconf, iceauth, gtk3, glib, libwnck3, xorg, xfce4-session }:
++{ mkXfceDerivation, polkit, exo, libxfce4util, libxfce4ui, xfconf, iceauth, gtk3, glib, libwnck3, xfce4-session }:
+ 
  mkXfceDerivation {
-   category = "apps";
-   pname = "xfce4-screenshooter";
--  version = "1.9.7";
-+  version = "1.9.8";
-   odd-unstable = false;
+   category = "xfce";
+   pname = "xfce4-session";
+-  version = "4.14.2";
++  version = "4.16.0";
  
--  sha256 = "14vbd7iigaw57hl47rnixk873c20q5clqynzkm9zzpqc568dxixd";
-+  sha256 = "0pbzjcaxm8gk0s75s99kvzygmih4yghp7ngf2mxymjiywcxqr40d";
+-  sha256 = "1gr6j96l792v33lbh7rqpbdjmy8m68hy14bsndx6bykv10zvmgx2";
++  sha256 = "0b8vkcqn2arjp6qdwmzr0f84n8fjgy2kbf9h4gq03400ar1l111c";
  
-   buildInputs = [ exo gtk3 libsoup libxfce4ui libxfce4util xfce4-panel glib-networking ];
+   buildInputs = [ exo gtk3 glib libxfce4ui libxfce4util libwnck3 xfconf polkit iceauth ];
  
