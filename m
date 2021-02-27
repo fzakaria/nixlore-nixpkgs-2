@@ -1,51 +1,38 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] php: composer2 as default composer
-Date: Sat, 27 Feb 2021 11:50:14 +0000
-Message-ID: <114554.c787061054@nixpkgs.nixlore.dev>
-In-Reply-To: <114554@nixpkgs.nixlore.dev>
-References: <114554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poke: init at 1.0
+Date: Sat, 27 Feb 2021 12:02:07 +0000
+Message-ID: <114523.c787062560@nixpkgs.nixlore.dev>
+In-Reply-To: <114523@nixpkgs.nixlore.dev>
+References: <114523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114554#issuecomment-787061054
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114523#issuecomment-787062560
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114554` at ad990d49 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+LGTM. I've seen a talk about this a while ago, very cool tool and great to see it getting released and added to nixpkgs!
 
-  10 packages built:
+Unfortunately, can't be cross-compiled due to dependencies not supporting cross compilation :(. Nothing to do about it.
 
-- adminer <https://gist.github.com/a107b22696e7c41e4f3bfd617e4cbe77>
-- php73Packages.composer <https://gist.github.com/b4db96ab339b91a1f4e5443488a6d52f>
-- php73Packages.composer1 <https://gist.github.com/1e54ef1555272ff8017eaa0f49404544>
-- php73Packages.php-parallel-lint <https://gist.github.com/367e3371a581d8020a006d1fbf0d6177>
-- phpPackages.composer <https://gist.github.com/c2e72b072531e943c63d7e5c9af49655> (php74Packages.composer)
-- phpPackages.composer1 <https://gist.github.com/2bedf0a607756f28b3a308352e406934> (php74Packages.composer1)
-- phpPackages.php-parallel-lint <https://gist.github.com/f6cb40e6cbb25cc5be00c7eb780d66c4> (php74Packages.php-parallel-lint)
-- php80Packages.composer <https://gist.github.com/1c4a3b5d0dbe847ec77fe5992829b02b>
-- php80Packages.composer1 <https://gist.github.com/0373cabb2237d9701b7588fdb7308939>
-- php80Packages.php-parallel-lint <https://gist.github.com/9045371f8ecf4e2c907700d45ed1c466>
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/php-packages/composer/1.x.nix:18:3:
+Cross build log
 ```
-   |
-18 |   installPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/php-packages/composer/default.nix:18:3:
-```
-   |
-18 |   installPhase = ''
-   |   ^
+rick@nixos-asus:~/tmp/review-poke$ nix build .#pkgsCross.aarch64-multiplatform.poke
+error: --- Error --- nix-daemon
+builder for '/nix/store/vvaikggwz92z8bmxrg1189z0la0j27p4-expect-5.45.4-aarch64-unknown-linux-gnu.drv' failed with exit code 1; last 10 log lines:
+  checking if stty reads stdout... no
+  checking if running Solaris... no
+  checking for memmove... yes
+  checking for sysconf... yes
+  checking for strftime... yes
+  checking for strchr... yes
+  checking for timezone... yes
+  checking for siglongjmp... yes
+  checking for memcpy... yes
+  checking if WNOHANG requires _POSIX_SOURCE... configure: error: Expect can't be cross compiled
+error: --- Error --- nix-daemon
+1 dependencies of derivation '/nix/store/7rdv71km193rfv2811a802i2kasl1gpn-dejagnu-1.6.2-aarch64-unknown-linux-gnu.drv' failed to build
+error: --- Error ----------------------------------------------------------------------------------------------- nix
+1 dependencies of derivation '/nix/store/vjbap3pn7lxnrbkc39q0nlzahm52cycv-poke-1.0-aarch64-unknown-linux-gnu.drv' failed to build
 ```
