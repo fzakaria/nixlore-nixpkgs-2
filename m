@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pymfy: init at 0.9.4
-Date: Sat, 27 Feb 2021 09:27:03 +0000
-Message-ID: <113799.c787043143@nixpkgs.nixlore.dev>
-In-Reply-To: <113799@nixpkgs.nixlore.dev>
-References: <113799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.twinkly-client: init at 0.0.2
+Date: Sat, 27 Feb 2021 09:27:12 +0000
+Message-ID: <113785.c787043164@nixpkgs.nixlore.dev>
+In-Reply-To: <113785@nixpkgs.nixlore.dev>
+References: <113785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113799#issuecomment-787043143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113785#issuecomment-787043164
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
