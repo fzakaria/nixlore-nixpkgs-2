@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "meithecatte" <meithecatte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytest-sanic: 1.6.2 -> 1.7.0
-Date: Sat, 27 Feb 2021 23:37:06 +0000
-Message-ID: <114604.rc584205514@nixpkgs.nixlore.dev>
-In-Reply-To: <114604.patch.d7397e50dc5c@nixpkgs.nixlore.dev>
-References: <114604@nixpkgs.nixlore.dev> <114604.patch.d7397e50dc5c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sameboy: 0.13.6 -> 0.14.1
+Date: Sat, 27 Feb 2021 23:38:59 +0000
+Message-ID: <114583.rc584205768@nixpkgs.nixlore.dev>
+In-Reply-To: <114583.rc584205062@nixpkgs.nixlore.dev>
+References: <114583@nixpkgs.nixlore.dev> <114583.rc584205062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114604#discussion_r584205514
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114583#discussion_r584205768
+X-GitHub-Login: meithecatte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-sanic/default.nix b/pkgs/development/python-modules/pytest-sanic/default.nix
-> @@ -1,28 +1,33 @@
+> diff --git a/pkgs/misc/emulators/sameboy/default.nix b/pkgs/misc/emulators/sameboy/default.nix
+> @@ -2,34 +2,30 @@
 > [...]
->      aiohttp
->      async_generator
-> +    httpx
-> +    pytest
-> +    websockets
->    ];
+> -  makeFlags = "CONF=release DATA_DIR=$(out)/share/sameboy/";
+> +  makeFlags = [ "CONF=release" "CAN_INSTALL=true" "PREFIX=$(out)"
+> +                "DATA_DIR=$(out)/share/sameboy/" ];
 >  
->    # circular dependency on sanic
+> -  patchPhase = ''
+> +  postPatch = ''
+>      sed 's/-Werror //g' -i Makefile
+>      sed 's@"libgtk-3.so"@"${gtk3}/lib/libgtk-3.so"@g' -i OpenDialog/gtk.c
 
-Maybe we can resolve this circular dependency by using a sanic without tests?
+Pushed a fix.
