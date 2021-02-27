@@ -1,30 +1,36 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [20.09] firefox: 85.0.1 -> 86.0; nss_latest: 3.56 -> 3.61; rust-cbindgen_latest: rename from rust-cbindgen_0_15; 0.15.0 -> 0.17.0
-Date: Sat, 27 Feb 2021 13:03:52 +0000
-Message-ID: <114560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] firefox: 85.0.1 -> 85.0.2
+Date: Sat, 27 Feb 2021 13:03:53 +0000
+Message-ID: <114560.patch.208371f2de81@nixpkgs.nixlore.dev>
+In-Reply-To: <114560@nixpkgs.nixlore.dev>
+References: <114560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114560/commits/208371f2de815c7ba58214e11bb17077868a85f2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://www.mozilla.org/en-US/firefox/86.0/releasenotes/
-
-ESR has already been pushed to 20.09 in fbc078d2451d67b3091ead72ddece78a3d48c226. Thanks @vcunat!
-
-Renames `rust-cbindgen_0_15` to `rust-cbindgen_latest`, as is already the case with nss. Firefox is the sole consumer in nixpkgs, so this should be fine and better maintainable.
-
-###### Things done
-
-- [x] Completed nixos tests
-- [ ] Tested on aarch64
-- [x] Tested on x86_64 X11
-- [x] Tested on x86_64 Wayland(cherry picked from commit c76ad6f1af6ad2b24b00c71c097215afe666d302)
-
+(cherry picked from commit c76ad6f1af6ad2b24b00c71c097215afe666d302)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114560
-base-commit: 894b7be470e0f364ceac3025ac45402fefade95c
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 5f4e937af295..21fd64a1fc0a 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -7,10 +7,10 @@ in
+ rec {
+   firefox = commonCP rec {
+     pname = "firefox";
+-    ffversion = "85.0.1";
++    ffversion = "85.0.2";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
+-      sha512 = "0i0x1jvwrjvbdz90dgmf7lw3qj56y37nf5h3qs55263d0jgvnkqfc5dgjfzrq51z5a546lmbs4p97qiaf2p3d5wiv3lx8cw43n74axd";
++      sha512 = "2m46li5ni1m4xv42h99rn2hhhv2mqy229wihmzxmgvws1rh2h11yf6x2a07akkjrsp2dmwxmmkhmf9dhakgj9i55z5qqi99azyx07df";
+     };
+ 
+     meta = {
