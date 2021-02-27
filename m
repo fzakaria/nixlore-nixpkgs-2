@@ -1,24 +1,18 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: open temporary file in binary mode to avoid ecoding issues
-Date: Sat, 27 Feb 2021 19:59:00 +0000
-Message-ID: <114582.rc584183844@nixpkgs.nixlore.dev>
-In-Reply-To: <114582.rc584175815@nixpkgs.nixlore.dev>
-References: <114582@nixpkgs.nixlore.dev> <114582.rc584175815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.watchdog: fix flaky test on macOS
+Date: Sat, 27 Feb 2021 20:03:02 +0000
+Message-ID: <114580.c787127650@nixpkgs.nixlore.dev>
+In-Reply-To: <114580@nixpkgs.nixlore.dev>
+References: <114580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114582#discussion_r584183844
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114580#issuecomment-787127650
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-> @@ -105,7 +105,7 @@ def write_entry(profile, generation, machine_id):
->  
->      with open("%s/kernel-params" % (generation_dir)) as params_file:
->          kernel_params = kernel_params + params_file.read()
-> -    with open(tmp_path, 'w') as f:
-> +    with open(tmp_path, 'wb') as f:
+Both failed packages seem broken in master already:
 
-Yes, this has to be changed everywhere. Is there better way to do this than prefixing every string with `b`?
-I don't see any place where we actually have to use strings..
+* https://hydra.nixos.org/job/nixpkgs/trunk/archivy.x86_64-linux
+* https://hydra.nixos.org/job/nixpkgs/trunk/python38Packages.labelbox.x86_64-linux
