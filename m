@@ -1,20 +1,17 @@
-From: "Vskilet" <Vskilet@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nextcloud21: init at 21.0.0, set as default version
-Date: Fri, 26 Feb 2021 22:39:39 +0000
-Message-ID: <113958.c786933279@nixpkgs.nixlore.dev>
-In-Reply-To: <113958@nixpkgs.nixlore.dev>
-References: <113958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pymfy: init at 0.9.4
+Date: Sat, 27 Feb 2021 09:27:03 +0000
+Message-ID: <113799.c787043143@nixpkgs.nixlore.dev>
+In-Reply-To: <113799@nixpkgs.nixlore.dev>
+References: <113799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113958#issuecomment-786933279
-X-GitHub-Login: Vskilet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113799#issuecomment-787043143
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I started to test this today and I've an error in `nextcloud-setup-start` service :
-```
-Fatal error: Allowed memory size of 536870912 bytes exhausted (tried to allocate 20480 bytes) in /nix/store/j08fjf3yy6hdfvavrhlvd4bixv7hw8zx-nextcloud-21.0.0/lib/private/AppFramework/Utility/SimpleContainer.php on line 133
-```
+> @fabaff please resolve the merge conflict.
 
-I haven't not much investigating but I found [this](https://github.com/nextcloud/server/issues/25742) : I'll try to set `--define apc.enable_cli=1`.
+@SuperSandro2000, done.
