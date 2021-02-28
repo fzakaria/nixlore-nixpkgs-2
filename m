@@ -1,39 +1,53 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] agate: 2.5.2 -> 2.5.3
-Date: Sun, 28 Feb 2021 14:37:25 +0000
-Message-ID: <114665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] agate: 2.5.2 -> 2.5.3
+Date: Sun, 28 Feb 2021 14:37:26 +0000
+Message-ID: <114665.patch.602464de7790@nixpkgs.nixlore.dev>
+In-Reply-To: <114665@nixpkgs.nixlore.dev>
+References: <114665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114665/commits/602464de779024ac2ec92c7e979dc71cd8f723f0
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump agate to `2.5.3`
-
-Also added installCheck since agate now has `--version` and `--help` doesn't always exit `1`
-
-agate also added rust tests that are passing
-
-Replaces #114620
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114665
-base-commit: 77cd85e8ee0b1ab5f8b38768aae6c80a5198f9b9
+ pkgs/servers/gemini/agate/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/gemini/agate/default.nix b/pkgs/servers/gemini/agate/default.nix
+index 9890f4ac06c6..a5028159b04f 100644
+--- a/pkgs/servers/gemini/agate/default.nix
++++ b/pkgs/servers/gemini/agate/default.nix
+@@ -2,19 +2,27 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "agate";
+-  version = "2.5.2";
++  version = "2.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "mbrubeck";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-IapgDqRZ7VMWerusWcv++Ky4yWgGLMaq8rFhbPshFjE=";
++    sha256 = "sha256-EhIBkAPy+sZ629yxJ8GCVhEQx7gQypMFYquGpQJkke0=";
+   };
+ 
+-  cargoSha256 = "sha256-+Ch6nEGxYm2L4S9FkIkenDQovMZvQUJGOu5mR9T8r/Y=";
++  cargoSha256 = "sha256-nRrFC/6CgXZR78aJQVw2y2sKUmRpz8Rofo0N4vgeekg=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ Security ];
+ 
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++    $out/bin/agate --help
++    $out/bin/agate --version 2>&1 | grep "agate ${version}"
++    runHook postInstallCheck
++  '';
++
+   meta = with lib; {
+     homepage = "https://proxy.vulpes.one/gemini/qwertqwefsday.eu/agate.gmi";
+     changelog = "https://proxy.vulpes.one/gemini/qwertqwefsday.eu/agate.gmi";
