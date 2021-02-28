@@ -1,50 +1,15 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] miniserve: 0.10.4 -> 0.11.0
-Date: Sun, 28 Feb 2021 03:14:42 +0000
-Message-ID: <114613.patch.35ee057f0d37@nixpkgs.nixlore.dev>
-In-Reply-To: <114613@nixpkgs.nixlore.dev>
-References: <114613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grpc: 1.35.0 -> 1.36.1
+Date: Sun, 28 Feb 2021 03:49:26 +0000
+Message-ID: <114611.c787300565@nixpkgs.nixlore.dev>
+In-Reply-To: <114611@nixpkgs.nixlore.dev>
+References: <114611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114613/commits/35ee057f0d3702971370379cade7905673326fa3
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114611#issuecomment-787300565
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/svenstaro/miniserve/releases/tag/v0.11.0
----
- pkgs/tools/misc/miniserve/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/tools/misc/miniserve/default.nix b/pkgs/tools/misc/miniserve/default.nix
-index 7fb66e22e98d..81437378c327 100644
---- a/pkgs/tools/misc/miniserve/default.nix
-+++ b/pkgs/tools/misc/miniserve/default.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , rustPlatform
- , fetchFromGitHub
- , pkg-config
-@@ -8,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "miniserve";
--  version = "0.10.4";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "svenstaro";
-     repo = "miniserve";
-     rev = "v${version}";
--    sha256 = "0hskb72gnp66vkyxsqnxhjcqgvjj7wbd2nm5wxp94abc5l1fiigv";
-+    sha256 = "sha256-/vtiHRHsbF7lfn9tfgfKhm5YwofjSJniNNnKahphHFg=";
-   };
- 
--  cargoSha256 = "0s1gdngpf6gxz2lyapblxxmc6aydg2i9kmrfvngkbmqh4as1a2vl";
-+  cargoSha256 = "sha256-gwy/LeVznZyawliXnkULyyVSXATk0sjSTUZPHO2K+9o=";
- 
-   nativeBuildInputs = [ pkg-config zlib ];
-   buildInputs = lib.optionals stdenv.isDarwin [ Security ];
+Yeah, this makes `or-tools` fail with ``/nix/store/cp1sa3xxvl71cypiinw2c62i5s33chlr-binutils-2.35.1/bin/ld: /nix/store/wv2mvvxpi6ic18j93vhbqgglffw0raqh-abseil-cpp-20200923.3/lib/libabsl_status.a(status.cc.o):(.rodata+0xc0): multiple definition of `absl::lts_2020_09_23::Status::kMovedFromString'; objs/lp_data/mps_reader.o:(.rodata._ZN4absl14lts_2020_09_236Status16kMovedFromStringE[_ZN4absl14lts_2020_09_236Status16kMovedFromStringE]+0x0): first defined here``.
