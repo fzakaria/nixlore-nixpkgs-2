@@ -1,24 +1,28 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: open temporary file in binary mode to avoid ecoding issues
-Date: Sun, 28 Feb 2021 08:41:07 +0000
-Message-ID: <114582.rc584260333@nixpkgs.nixlore.dev>
-In-Reply-To: <114582.rc584175815@nixpkgs.nixlore.dev>
-References: <114582@nixpkgs.nixlore.dev> <114582.rc584175815@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] [20.09] Staging
+Date: Sun, 28 Feb 2021 08:42:03 +0000
+Message-ID: <114626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114582#discussion_r584260333
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114626
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-> @@ -105,7 +105,7 @@ def write_entry(profile, generation, machine_id):
->  
->      with open("%s/kernel-params" % (generation_dir)) as params_file:
->          kernel_params = kernel_params + params_file.read()
-> -    with open(tmp_path, 'w') as f:
-> +    with open(tmp_path, 'wb') as f:
+###### Motivation for this change
 
-Ah the file name is never used for actually displaying the entry (as per the [spec](https://systemd.io/BOOT_LOADER_SPECIFICATION/)), right?
-So we can just use any encoding we like really, something like [this](https://github.com/acg/python-percentcoding) maybe.
+Gather and deliver staging changes.
+
+###### Things done
+
+  - [x] [base:staging](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen+base%3Astaging-20.09)
+  - [x] [base:release](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen+base%3Arelease-20.09) (if mass-rebuild)
+  - [x] [base: wrong branch](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen+base%3Anixos-20.09)
+  - [ ] let it build on hydra
+
+https://hydra.nixos.org/jobset/nixpkgs/staging-20.09
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114626
+base-commit: d303eee16ce8dee5c0b5b8e5f6323f561c189ec5
