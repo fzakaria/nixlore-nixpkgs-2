@@ -1,32 +1,64 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [staging-next] Python fixes
-Date: Sun, 28 Feb 2021 11:05:47 +0000
-Message-ID: <114639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.pyfma: fix tests
+Date: Sun, 28 Feb 2021 11:05:48 +0000
+Message-ID: <114639.patch.4ae5073bf0ee@nixpkgs.nixlore.dev>
+In-Reply-To: <114639@nixpkgs.nixlore.dev>
+References: <114639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114639/commits/4ae5073bf0ee34450c97101b170d0f5c3078a015
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Some python packages fail to build in https://github.com/NixOS/nixpkgs/pull/114452.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114639
-base-commit: 00e61cf60efa10f7bb939ed9a3ee0ef18556c6bf
+ .../python-modules/pyfma/default.nix            | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyfma/default.nix b/pkgs/development/python-modules/pyfma/default.nix
+index eda9dc5796aa..405098113acb 100644
+--- a/pkgs/development/python-modules/pyfma/default.nix
++++ b/pkgs/development/python-modules/pyfma/default.nix
+@@ -1,15 +1,19 @@
+ { lib
+ , buildPythonPackage
++, isPy27
+ , fetchPypi
+ , pybind11
++, exdown
+ , numpy
+-, pytest
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pyfma";
+   version = "0.1.2";
+ 
++  disabled = isPy27;
++
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "3a9e2503fd01baa4978af5f491b79b7646d7872df9ecc7ab63ba10c250c50d8a";
+@@ -20,17 +24,12 @@ buildPythonPackage rec {
+   ];
+ 
+   checkInputs = [
++    exdown
+     numpy
+-    pytest
++    pytestCheckHook
+   ];
+ 
+-  preBuild = ''
+-    export HOME=$(mktemp -d)
+-  '';
+-
+-  checkPhase = ''
+-    pytest test
+-  '';
++  pythonImportsCheck = [ "pyfma" ];
+ 
+   meta = with lib; {
+     description = "Fused multiply-add for Python";
