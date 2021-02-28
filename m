@@ -1,27 +1,19 @@
-From: "benneti" <benneti@users.noreply.github.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] git-credential-gopass: init at 1.12.0
-Date: Sun, 28 Feb 2021 17:40:53 +0000
-Message-ID: <114457.rc584330817@nixpkgs.nixlore.dev>
-In-Reply-To: <114457.rc583789328@nixpkgs.nixlore.dev>
-References: <114457@nixpkgs.nixlore.dev> <114457.rc583789328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squashfs: use -no-hardlinks for reproducible squashfs images
+Date: Sun, 28 Feb 2021 18:01:58 +0000
+Message-ID: <114454.r600285656@nixpkgs.nixlore.dev>
+In-Reply-To: <114454@nixpkgs.nixlore.dev>
+References: <114454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114457#discussion_r584330817
-X-GitHub-Login: benneti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114454#pullrequestreview-600285656
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/gopass/git-credential.nix b/pkgs/tools/security/gopass/git-credential.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Manage git credentials using gopass";
-> +    homepage = "https://github.com/gopasspw/git-credential-gopass";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ benneti ];
-> +    platforms = platforms.unix;
+Approved.
 
-That's clear.
+Nice, LGTM!
+
+Reviewed-by: ruuda <ruuda@users.noreply.github.com>
