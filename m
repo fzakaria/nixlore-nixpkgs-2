@@ -1,19 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [20.09] firefox: 85.0.1 -> 86.0; nss_latest: 3.56 -> 3.61; rust-cbindgen_latest: rename from rust-cbindgen_0_15; 0.15.0 -> 0.17.0
-Date: Sun, 28 Feb 2021 09:27:47 +0000
-Message-ID: <114560.r600238410@nixpkgs.nixlore.dev>
-In-Reply-To: <114560@nixpkgs.nixlore.dev>
-References: <114560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-deny: 0.8.7 -> 0.8.8
+Date: Sun, 28 Feb 2021 09:28:54 +0000
+Message-ID: <114630.c787422855@nixpkgs.nixlore.dev>
+In-Reply-To: <114630@nixpkgs.nixlore.dev>
+References: <114630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114560#pullrequestreview-600238410
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114630#issuecomment-787422855
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+On 28-02-2021 01:16:45, R. RyanTM wrote:
+> https://github.com/NixOS/nixpkgs/pull/114630.patch
 
-Diff looks good.  I switched my default to this 20.09 version, all OK in a few hours of usage so far (x86_64 NixOS, X11).  Also aarch64 version builds.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Diff LGTM
