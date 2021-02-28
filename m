@@ -1,17 +1,21 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "bennyandresen" <bennyandresen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/auto-upgrade: add persistent option
-Date: Sun, 28 Feb 2021 14:56:14 +0000
-Message-ID: <107957.c787465348@nixpkgs.nixlore.dev>
-In-Reply-To: <107957@nixpkgs.nixlore.dev>
-References: <107957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pure-maps: init at 2.6.0
+Date: Sun, 28 Feb 2021 17:13:37 +0000
+Message-ID: <107836.r600280541@nixpkgs.nixlore.dev>
+In-Reply-To: <107836@nixpkgs.nixlore.dev>
+References: <107836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107957#issuecomment-787465348
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107836#pullrequestreview-600280541
+X-GitHub-Login: bennyandresen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tex Now that #107959 can you fix the merge conflict again?
+Approved.
 
-@SuperSandro2000 Do you know someone that can help reviewing this PR?
+Based on most on most of the comments and building the package myself and the iterations it already went through, this LGTM.
+
+/status needs_merger
+
+Reviewed-by: bennyandresen <bennyandresen@users.noreply.github.com>
