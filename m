@@ -1,22 +1,24 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages: make meta.position point to the right location
-Date: Sun, 28 Feb 2021 11:40:00 +0000
-Message-ID: <114647@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages: make meta.position point to the right location
+Date: Sun, 28 Feb 2021 11:40:01 +0000
+Message-ID: <114647.patch.d7e5571e1de8@nixpkgs.nixlore.dev>
+In-Reply-To: <114647@nixpkgs.nixlore.dev>
+References: <114647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114647/commits/d7e5571e1de8709c16db811131c2397c0290fe4a
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently on master `meta.position` points to `lib/attrsets.nix:362` for
-all perlPackages. The culprit turns out to be `lib.recursiveUpdate` which
+Currently on master meta.position points to lib/attrsets.nix:362 for
+all perlPackages. The culprit turns out to be lib.recursiveUpdate which
 does the heavy lifting of merging the meta set provided in
 perl-packages.nix and the preset values for homepage and platforms.
-This function internally uses `lib.zipAttrsWithNames`.
+This function internally uses lib.zipAttrsWithNames.
 
-The fix is just removing `lib.recursiveUpdate` and merging the meta set
+The fix is just removing lib.recursiveUpdate and merging the meta set
 manually because the rest of the stuff we are looking to merge in
 buildPerlPackage is not nested.
 
@@ -29,23 +31,38 @@ However the removal of the `name` and `version` redefinitions there are
 a pending TODO, so this should fix itself at some point. Also it is
 entirely possible to just add descriptions for the remaining
 perlPackages without one (which wouldn't be good anyways)!
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114647
-base-commit: 5a0fc991018d7015e102ecffd3e142da631e7fdc
+ pkgs/development/perl-modules/generic/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/perl-modules/generic/default.nix b/pkgs/development/perl-modules/generic/default.nix
+index c7b57eae9067..f7ef429ff626 100644
+--- a/pkgs/development/perl-modules/generic/default.nix
++++ b/pkgs/development/perl-modules/generic/default.nix
+@@ -10,8 +10,6 @@ assert attrs?pname -> !(attrs?name);
+  else
+   (x: x))
+ toPerlModule(stdenv.mkDerivation (
+-  (
+-  lib.recursiveUpdate
+   {
+     outputs = [ "out" "devdoc" ];
+ 
+@@ -31,11 +29,13 @@ toPerlModule(stdenv.mkDerivation (
+     # https://metacpan.org/pod/release/XSAWYERX/perl-5.26.0/pod/perldelta.pod#Removal-of-the-current-directory-%28%22.%22%29-from-@INC
+     PERL_USE_UNSAFE_INC = "1";
+ 
+-    meta.homepage = "https://metacpan.org/release/${lib.getName attrs}"; # TODO: phase-out `attrs.name`
+-    meta.platforms = perl.meta.platforms;
++    meta = {
++      homepage = "https://metacpan.org/release/${lib.getName attrs}"; # TODO: phase-out `attrs.name`
++      platforms = perl.meta.platforms;
++    } // (attrs.meta or {});
+   }
+-  attrs
+-  )
++  //
++  (builtins.removeAttrs attrs [ "meta" ])
+   //
+   {
+     pname = "perl${perl.version}-${lib.getName attrs}"; # TODO: phase-out `attrs.name`
