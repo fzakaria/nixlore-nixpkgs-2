@@ -1,23 +1,52 @@
-From: "miallo" <miallo@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: open temporary file in binary mode to avoid ecoding issues
-Date: Sun, 28 Feb 2021 10:20:26 +0000
-Message-ID: <114582.rc584272687@nixpkgs.nixlore.dev>
-In-Reply-To: <114582.rc584175815@nixpkgs.nixlore.dev>
-References: <114582@nixpkgs.nixlore.dev> <114582.rc584175815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skanlite: name -> pname, update homepage & license
+Date: Sun, 28 Feb 2021 10:26:01 +0000
+Message-ID: <114633.c787429639@nixpkgs.nixlore.dev>
+In-Reply-To: <114633@nixpkgs.nixlore.dev>
+References: <114633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114582#discussion_r584272687
-X-GitHub-Login: miallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114633#issuecomment-787429639
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-> @@ -105,7 +105,7 @@ def write_entry(profile, generation, machine_id):
->  
->      with open("%s/kernel-params" % (generation_dir)) as params_file:
->          kernel_params = kernel_params + params_file.read()
-> -    with open(tmp_path, 'w') as f:
-> +    with open(tmp_path, 'wb') as f:
+Result of `nixpkgs-review pr 114633` at df7f8c0a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-As long as we can somehow deal with it, I would think it is best to hide the ugly implementation details of a ~35 year old filesystem that many users probably never actively interact with. If there are deeper reasons than the systemd-boot entries, I would totally agree to limit the characterset, but otherwise I think unicode is great (especially for an international audience) :)
+  1 package built:
+
+- skanlite <https://gist.github.com/b60e6b0698ef300ecc15a333451bf843>
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/office/skanlite/default.nix:26:5:
+```
+   |
+26 |     license     = licenses.gpl2;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 114633` at df7f8c0a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- skanlite <https://gist.github.com/3a7afdca897c80e684f7872d107db3fe>
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/office/skanlite/default.nix:26:5:
+```
+   |
+26 |     license     = licenses.gpl2;
+   |     ^
+```
