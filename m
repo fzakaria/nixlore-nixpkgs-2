@@ -1,15 +1,16 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-gc: add persistent and randomizeDelaySec options
-Date: Sun, 28 Feb 2021 09:21:21 +0000
-Message-ID: <107959.merged.1614504081@nixpkgs.nixlore.dev>
-In-Reply-To: <107959@nixpkgs.nixlore.dev>
-References: <107959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pure-maps: init at 2.6.0
+Date: Sun, 28 Feb 2021 13:07:14 +0000
+Message-ID: <107836.c787449618@nixpkgs.nixlore.dev>
+In-Reply-To: <107836@nixpkgs.nixlore.dev>
+References: <107836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107959
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107836#issuecomment-787449618
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df3d5609998e47a98138259816a0db774d901189.
+/marvin opt-in
+/status needs_reviewer
