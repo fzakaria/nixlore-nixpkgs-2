@@ -1,35 +1,102 @@
 From: "robertoszek" <robertoszek@robertoszek.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add robertoszek
-Date: Sun, 28 Feb 2021 15:10:22 +0000
-Message-ID: <114670.patch.d4cced08b90f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pleroma-bot: init at 0.8.6
+Date: Sun, 28 Feb 2021 15:10:23 +0000
+Message-ID: <114670.patch.14b60caa6eba@nixpkgs.nixlore.dev>
 In-Reply-To: <114670@nixpkgs.nixlore.dev>
 References: <114670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114670/commits/d4cced08b90f4c6b0f5ead3a39a2a53fa271253c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114670/commits/14b60caa6eba65191c3586e9a917c99b5dcb8726
 X-GitHub-Login: robertoszek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+added pythonImportsCheck
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2d122346fca5..22d8c2b960ef 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8039,6 +8039,12 @@
-     githubId = 3708689;
-     name = "Roberto Di Remigio";
-   };
-+  robertoszek = {
-+    email = "robertoszek@robertoszek.xyz";
-+    github = "robertoszek";
-+    githubId = 1080963;
-+    name = "Roberto";
+Update pkgs/development/python-modules/pleroma-bot/default.nix
+
+Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
+
+Update pkgs/top-level/all-packages.nix
+
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+
+changed fetcher and added checkInput tests
+
+Update pkgs/development/python-modules/pleroma-bot/default.nix
+
+Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
+
+change to pytestCheckHook
+
+Update pkgs/development/python-modules/pleroma-bot/default.nix
+
+Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
+
+formatting with nixpkgs-fmt
+
+attribute ordering
+
+use version
+
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+---
+ .../python-modules/pleroma-bot/default.nix    | 34 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pleroma-bot/default.nix
+
+diff --git a/pkgs/development/python-modules/pleroma-bot/default.nix b/pkgs/development/python-modules/pleroma-bot/default.nix
+new file mode 100644
+index 000000000000..1dca45eca762
+--- /dev/null
++++ b/pkgs/development/python-modules/pleroma-bot/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++, requests-mock
++, oauthlib
++, requests_oauthlib
++, requests
++, pyaml
++}:
++
++buildPythonPackage rec {
++  pname = "pleroma-bot";
++  version = "0.8.6";
++
++  src = fetchFromGitHub {
++    owner = "robertoszek";
++    repo = "pleroma-bot";
++    rev = version;
++    sha256 = "1q0xhgqq41zbqiawpd4kbdx41zhwxxp5ipn1c2rc8d7pjyb5p75w";
 +  };
-   robgssp = {
-     email = "robgssp@gmail.com";
-     github = "robgssp";
++
++  propagatedBuildInputs = [ pyaml requests requests_oauthlib oauthlib ];
++  checkInputs = [ pytestCheckHook requests-mock ];
++
++  pythonImportsCheck = [ "pleroma_bot" ];
++
++  meta = with lib; {
++    homepage = "https://robertoszek.github.io/pleroma-bot/";
++    description = "Bot for mirroring one or multiple Twitter accounts in Pleroma/Mastodon";
++    license = licenses.mit;
++    maintainers = with maintainers; [ robertoszek ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 78aa21f044fd..466c316367dc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24041,6 +24041,8 @@ in
+      stdenv = stdenv_32bit;
+   };
+ 
++  pleroma-bot = python3Packages.callPackage ../development/python-modules/pleroma-bot { };
++
+   polybar = callPackage ../applications/misc/polybar { };
+ 
+   polybarFull = callPackage ../applications/misc/polybar {
