@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcsfuse: 0.33.0 -> 0.33.2
-Date: Sun, 28 Feb 2021 12:36:11 +0000
-Message-ID: <114652.patch.72fbd6b75943@nixpkgs.nixlore.dev>
-In-Reply-To: <114652@nixpkgs.nixlore.dev>
-References: <114652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qtwebkit: Fix build with icu 68
+Date: Sun, 28 Feb 2021 12:37:20 +0000
+Message-ID: <114653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114652/commits/72fbd6b759432bb32ee7de265891b485cc5f8c65
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114653
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/gcsfuse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/filesystems/gcsfuse/default.nix b/pkgs/tools/filesystems/gcsfuse/default.nix
-index e9248fface10..e39a3d33dacb 100644
---- a/pkgs/tools/filesystems/gcsfuse/default.nix
-+++ b/pkgs/tools/filesystems/gcsfuse/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "gcsfuse";
--  version = "0.33.0";
-+  version = "0.33.2";
- 
-   src = fetchFromGitHub {
-     owner = "googlecloudplatform";
-     repo = "gcsfuse";
-     rev = "v${version}";
--    sha256 = "sha256-BZOKZMSUpMSoxmgk/S2MOJfKeYSuqw9YdS3v+Jy/kaU=";
-+    sha256 = "sha256-y40JWfD6selBo2IP7VgASmlNUDhXwOdQIRlRHPi3Nh0=";
-   };
- 
-   goPackagePath = "github.com/googlecloudplatform/gcsfuse";
+Qtwebkit currently doesn't build on master.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114653
+base-commit: 84916855681807d0cbccb959dbf55b3b93d13c03
