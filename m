@@ -1,15 +1,21 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rofi: Add option to symlink dmenu
-Date: Sun, 28 Feb 2021 06:15:27 +0000
-Message-ID: <107146.c787402998@nixpkgs.nixlore.dev>
-In-Reply-To: <107146@nixpkgs.nixlore.dev>
-References: <107146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdt-ls: init at 0.67.0
+Date: Sun, 28 Feb 2021 07:21:25 +0000
+Message-ID: <107424.c787409726@nixpkgs.nixlore.dev>
+In-Reply-To: <107424@nixpkgs.nixlore.dev>
+References: <107424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107146#issuecomment-787402998
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107424#issuecomment-787409726
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requires a rebase. The previous change added a gappsWrapper which may mess/conflict with the symlink. Should it symlink the wrapped rofi?
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
