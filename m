@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "alesya-h" <alesya-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] openssl: 1.1.1i -> 1.1.1j
-Date: Sun, 28 Feb 2021 08:46:05 +0000
-Message-ID: <113596.c787418034@nixpkgs.nixlore.dev>
-In-Reply-To: <113596@nixpkgs.nixlore.dev>
-References: <113596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nxpmicro-mfgtools: add udev rules
+Date: Sun, 28 Feb 2021 11:21:09 +0000
+Message-ID: <113682.c787436222@nixpkgs.nixlore.dev>
+In-Reply-To: <113682@nixpkgs.nixlore.dev>
+References: <113682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113596#issuecomment-787418034
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113682#issuecomment-787436222
+X-GitHub-Login: alesya-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @mweinelt !
+@SuperSandro2000 is there anything else left to do or can you merge this?
