@@ -1,17 +1,21 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.alerta: 8.3.0 -> 8.4.0
-Date: Sun, 28 Feb 2021 23:03:01 +0000
-Message-ID: <114610.c787541029@nixpkgs.nixlore.dev>
-In-Reply-To: <114610@nixpkgs.nixlore.dev>
-References: <114610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-direnv: fix NIX_BIN_PREFIX substitution in built direnvrc
+Date: Sun, 28 Feb 2021 23:13:25 +0000
+Message-ID: <114622.rc584377557@nixpkgs.nixlore.dev>
+In-Reply-To: <114622.rc584257615@nixpkgs.nixlore.dev>
+References: <114622@nixpkgs.nixlore.dev> <114622.rc584257615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114610#issuecomment-787541029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114622#discussion_r584377557
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Mic92 Are you using alerta? See #112125.
+> diff --git a/pkgs/tools/misc/nix-direnv/default.nix b/pkgs/tools/misc/nix-direnv/default.nix
+> @@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+>    # getting sourced, not executed:
+>    postPatch = ''
+>      substituteInPlace direnvrc \
 
-No, sorry. But I thought about the same when seeing the command line interface.
+Yes. Sorry use the normal nix package here but just insert a line rather than text replacement.
