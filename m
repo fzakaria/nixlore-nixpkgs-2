@@ -1,32 +1,43 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "mbbx6spp" <mbbx6spp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.base:_0.14.0_=E2=86=92_0.14.1?=
-Date: Sun, 28 Feb 2021 20:53:25 +0000
-Message-ID: <114696.patch.be99d085e3cd@nixpkgs.nixlore.dev>
-In-Reply-To: <114696@nixpkgs.nixlore.dev>
-References: <114696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] purescript: 0.13.8 -> 0.14.0
+Date: Sun, 28 Feb 2021 20:54:14 +0000
+Message-ID: <114697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114696/commits/be99d085e3cd4b15de6c94bfb8833e3bd464d70c
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114697
+X-GitHub-Login: mbbx6spp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/janestreet/0.14.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/ocaml-modules/janestreet/0.14.nix b/pkgs/development/ocaml-modules/janestreet/0.14.nix
-index 5632cfbb7c3c..c46b87e92f88 100644
---- a/pkgs/development/ocaml-modules/janestreet/0.14.nix
-+++ b/pkgs/development/ocaml-modules/janestreet/0.14.nix
-@@ -158,7 +158,8 @@ rec {
- 
-   base = janePackage {
-     pname = "base";
--    hash = "1d5ynzzq58g9qammhba5dasrg734p9vndq28a7kg80bdxb8gh3kp";
-+    version = "0.14.1";
-+    hash = "1hizjxmiqlj2zzkwplzjamw9rbnl0kh44sxgjpzdij99qnfkzylf";
-     minimumOCamlVersion = "4.07";
-     meta.description = "Full standard library replacement for OCaml";
-     buildInputs = [ dune-configurator ];
+PureScript's stable v0.14.0 compiler was released 2021-02-25. Changelog here: https://github.com/purescript/purescript/releases/tag/v0.14.0
+
+Tested locally for NixOS/Linux case and used SHA256 from output of `nix-prefetch-url` for macOS build:
+
+```
+$ nix-build . -A purescript
+/nix/store/05679ldkf328fsclliryp5hd5qg67kb2-purescript-0.14.0
+
+$ ./result/bin/purs --version
+0.14.0
+```
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114697
+base-commit: 721564d3721368a86a18f384b7e09e37ef3f0286
