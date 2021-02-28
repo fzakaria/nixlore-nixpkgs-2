@@ -1,15 +1,19 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grpc: 1.35.0 -> 1.36.1
-Date: Sun, 28 Feb 2021 03:49:26 +0000
-Message-ID: <114611.c787300565@nixpkgs.nixlore.dev>
-In-Reply-To: <114611@nixpkgs.nixlore.dev>
-References: <114611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newsflash: 1.2.2 -> 1.3.0
+Date: Sun, 28 Feb 2021 03:56:34 +0000
+Message-ID: <114609.c787313161@nixpkgs.nixlore.dev>
+In-Reply-To: <114609@nixpkgs.nixlore.dev>
+References: <114609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114611#issuecomment-787300565
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114609#issuecomment-787313161
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, this makes `or-tools` fail with ``/nix/store/cp1sa3xxvl71cypiinw2c62i5s33chlr-binutils-2.35.1/bin/ld: /nix/store/wv2mvvxpi6ic18j93vhbqgglffw0raqh-abseil-cpp-20200923.3/lib/libabsl_status.a(status.cc.o):(.rodata+0xc0): multiple definition of `absl::lts_2020_09_23::Status::kMovedFromString'; objs/lp_data/mps_reader.o:(.rodata._ZN4absl14lts_2020_09_236Status16kMovedFromStringE[_ZN4absl14lts_2020_09_236Status16kMovedFromStringE]+0x0): first defined here``.
+Result of `nixpkgs-review pr 114609` at df4f3e90 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- newsflash <https://gist.github.com/e44b4b6007b288268f085c705bb89081>
