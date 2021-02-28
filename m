@@ -1,31 +1,29 @@
-From: "benneti" <benneti@users.noreply.github.com>
+From: "Benedikt Tissot" <benedikt.tissot@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] .*gopass.*: remove platform from buildGoModule
-Date: Sun, 28 Feb 2021 17:28:30 +0000
-Message-ID: <114682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] git-credential-gopass: remove redundant platforms
+Date: Sun, 28 Feb 2021 17:28:31 +0000
+Message-ID: <114682.patch.540c6fb9c4bb@nixpkgs.nixlore.dev>
+In-Reply-To: <114682@nixpkgs.nixlore.dev>
+References: <114682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114682/commits/540c6fb9c4bb8307bade7c119f48f3c0670e0988
 X-GitHub-Login: benneti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-per suggestion from @SuperSandro2000 remove the redundant meta.platform in gopass, gopass-jsonapi, git-credential-gopass.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114682
-base-commit: c0c5ffac3bb4ca617a4dedb4c01939c5a212882a
+ pkgs/tools/security/gopass/git-credential.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/tools/security/gopass/git-credential.nix b/pkgs/tools/security/gopass/git-credential.nix
+index e4c1d8c9ac72..fb0da2c1a093 100644
+--- a/pkgs/tools/security/gopass/git-credential.nix
++++ b/pkgs/tools/security/gopass/git-credential.nix
+@@ -37,6 +37,5 @@ buildGoModule rec {
+     homepage = "https://github.com/gopasspw/git-credential-gopass";
+     license = licenses.mit;
+     maintainers = with maintainers; [ benneti ];
+-    platforms = platforms.unix;
+   };
+ }
