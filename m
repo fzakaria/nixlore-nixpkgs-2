@@ -1,31 +1,33 @@
-From: "KaiHa" <KaiHa@users.noreply.github.com>
+From: "Kai Harries" <kai.harries@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Systemtap: 4.1 -> 4.5
-Date: Sun, 28 Feb 2021 19:16:37 +0000
-Message-ID: <114691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Systemtap: 4.1 -> 4.5
+Date: Sun, 28 Feb 2021 19:16:38 +0000
+Message-ID: <114691.patch.14783d58ab74@nixpkgs.nixlore.dev>
+In-Reply-To: <114691@nixpkgs.nixlore.dev>
+References: <114691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114691/commits/14783d58ab74784f12e549c0847ce379c2aec927
 X-GitHub-Login: KaiHa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114691
-base-commit: 06667df72b73dd4a9b7351bc49bc9f7b654711ce
+ pkgs/development/tools/profiling/systemtap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/profiling/systemtap/default.nix b/pkgs/development/tools/profiling/systemtap/default.nix
+index 641c1581b051..b828dbfc7156 100644
+--- a/pkgs/development/tools/profiling/systemtap/default.nix
++++ b/pkgs/development/tools/profiling/systemtap/default.nix
+@@ -6,8 +6,8 @@ let
+   ## fetchgit info
+   url = "git://sourceware.org/git/systemtap.git";
+   rev = "release-${version}";
+-  sha256 = "0mmpiq7bsrwhp7z07a1pwka4q6d2fbmdx5wp83nxj31rvdxhqwnw";
+-  version = "4.1";
++  sha256 = "sha256-3LgqMBCnUG2UmsekaIvV43lBpSPEocEXmFV9WpE7wE0=";
++  version = "4.5";
+ 
+   inherit (kernel) stdenv;
+ 
