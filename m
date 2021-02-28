@@ -1,16 +1,17 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pure-maps: init at 2.6.0
-Date: Sun, 28 Feb 2021 13:07:16 +0000
-Message-ID: <107836.c787449622@nixpkgs.nixlore.dev>
-In-Reply-To: <107836@nixpkgs.nixlore.dev>
-References: <107836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/auto-upgrade: add persistent option
+Date: Sun, 28 Feb 2021 14:56:14 +0000
+Message-ID: <107957.c787465348@nixpkgs.nixlore.dev>
+In-Reply-To: <107957@nixpkgs.nixlore.dev>
+References: <107957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107836#issuecomment-787449622
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107957#issuecomment-787465348
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+@tex Now that #107959 can you fix the merge conflict again?
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+@SuperSandro2000 Do you know someone that can help reviewing this PR?
