@@ -1,31 +1,41 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: =?utf-8?q?Samuel_Gr=C3=A4fenstein?= <git@samuelgrf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wpsoffice: update description, homepage
-Date: Sun, 28 Feb 2021 10:26:19 +0000
-Message-ID: <114634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wpsoffice: update description, homepage
+Date: Sun, 28 Feb 2021 10:26:20 +0000
+Message-ID: <114634.patch.3e3d07997d40@nixpkgs.nixlore.dev>
+In-Reply-To: <114634@nixpkgs.nixlore.dev>
+References: <114634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114634/commits/3e3d07997d40b28758ba6058eba56747cddc9555
 X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114634
-base-commit: d0328678e91b1bb89d6a184c63bc3f21f81dbfe2
+ pkgs/applications/office/wpsoffice/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/office/wpsoffice/default.nix b/pkgs/applications/office/wpsoffice/default.nix
+index e0f156f06c95..fad87d44912f 100644
+--- a/pkgs/applications/office/wpsoffice/default.nix
++++ b/pkgs/applications/office/wpsoffice/default.nix
+@@ -55,13 +55,13 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ autoPatchelfHook dpkg wrapGAppsHook wrapQtAppsHook ];
+ 
+-  meta = {
+-    description = "Office program originally named Kingsoft Office";
+-    homepage = "http://wps-community.org/";
++  meta = with lib; {
++    description = "Office suite, formerly Kingsoft Office";
++    homepage = "https://www.wps.com/";
+     platforms = [ "x86_64-linux" ];
+     hydraPlatforms = [];
+-    license = lib.licenses.unfreeRedistributable;
+-    maintainers = with lib.maintainers; [ mlatus th0rgal ];
++    license = licenses.unfreeRedistributable;
++    maintainers = with maintainers; [ mlatus th0rgal ];
+   };
+ 
+   buildInputs = with xorg; [
