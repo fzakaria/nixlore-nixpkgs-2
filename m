@@ -1,30 +1,34 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectx: 0.9.2 -> 0.9.3
-Date: Sun, 28 Feb 2021 15:24:14 +0000
-Message-ID: <114668.r600271243@nixpkgs.nixlore.dev>
-In-Reply-To: <114668@nixpkgs.nixlore.dev>
-References: <114668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome-tour: fix build
+Date: Sun, 28 Feb 2021 15:26:10 +0000
+Message-ID: <114673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114668#pullrequestreview-600271243
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114673
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Fixes https://github.com/NixOS/nixpkgs/issues/114659
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/114668#issuecomment-787468631)
-- [ ] all depending packages build
-- [x] tested on x86_64
-```bash
-...ew/pr-114668]$  ./results/kubectx/bin/kubectx -h
-USAGE:
-  kubectx                       : list the contexts
-  kubectx <NAME>                : switch to context <NAME>
-  kubectx -                     : switch to the previous context
-[...]
-```
-Update looks good to me.
+There might be other packages broken, so I'm going to see if the gnome test builds locally.
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114673
+base-commit: 77cd85e8ee0b1ab5f8b38768aae6c80a5198f9b9
