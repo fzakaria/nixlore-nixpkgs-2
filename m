@@ -1,39 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "aaschmid" <aaschmid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argocd: 1.8.5 -> 1.8.6
-Date: Sun, 28 Feb 2021 08:02:36 +0000
-Message-ID: <114621.patch.f361a1a90250@nixpkgs.nixlore.dev>
-In-Reply-To: <114621@nixpkgs.nixlore.dev>
-References: <114621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-direnv: fix NIX_BIN_PREFIX substitution in built direnvrc
+Date: Sun, 28 Feb 2021 08:04:25 +0000
+Message-ID: <114622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114621/commits/f361a1a90250f8c020032bf0fda1f9ddcfc500d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114622
+X-GitHub-Login: aaschmid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/argocd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
-index f1fb506ee9f3..f1c98e0ed84c 100644
---- a/pkgs/applications/networking/cluster/argocd/default.nix
-+++ b/pkgs/applications/networking/cluster/argocd/default.nix
-@@ -2,14 +2,14 @@
- 
- buildGoModule rec {
-   pname = "argocd";
--  version = "1.8.5";
-+  version = "1.8.6";
-   commit = "28aea3dfdede00443b52cc584814d80e8f896200";
- 
-   src = fetchFromGitHub {
-     owner = "argoproj";
-     repo = "argo-cd";
-     rev = "v${version}";
--    sha256 = "sha256-JjxibnGSDTjd0E9L3X2wnl9G713IYBs+O449RdrT19w=";
-+    sha256 = "sha256-kJ3/1owK5T+FbcvjmK2CO+i/KwmVZRSGzF6fCt8J9E8=";
-   };
- 
-   vendorSha256 = "sha256-rZ/ox180h9scocheYtMmKkoHY2/jH+I++vYX8R0fdlA=";
+* Reason: statically set `${NIX_BIN_PREFIX}` within generated `direnvrc`.
+* Before it only replaced the `-z ${NIX_BIN_PREFIX:-}` check
+  which therefore never was `true`. So, also `NIX_BIN_PREFIX` never got
+  set such that its usage later always failed execution with
+  `NIX_BIN_PREFIX: unbound variable`. With the fix, the line containing
+  the check will no long be replaced.
+* Solves https://github.com/nix-community/nix-direnv/issues/70
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on `nix-darwin`
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114622
+base-commit: 1897d5421999a8839c7f96397dd0c56d037ba966
