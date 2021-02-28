@@ -1,43 +1,45 @@
-From: "mbbx6spp" <mbbx6spp@users.noreply.github.com>
+From: "Susan Potter" <me@susanpotter.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] purescript: 0.13.8 -> 0.14.0
-Date: Sun, 28 Feb 2021 20:54:14 +0000
-Message-ID: <114697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] purescript: 0.13.8 -> 0.14.0
+Date: Sun, 28 Feb 2021 20:54:15 +0000
+Message-ID: <114697.patch.b49d57551385@nixpkgs.nixlore.dev>
+In-Reply-To: <114697@nixpkgs.nixlore.dev>
+References: <114697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114697/commits/b49d5755138547d383b53d8faae29cfbd3cccbf8
 X-GitHub-Login: mbbx6spp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-PureScript's stable v0.14.0 compiler was released 2021-02-25. Changelog here: https://github.com/purescript/purescript/releases/tag/v0.14.0
-
-Tested locally for NixOS/Linux case and used SHA256 from output of `nix-prefetch-url` for macOS build:
-
-```
-$ nix-build . -A purescript
-/nix/store/05679ldkf328fsclliryp5hd5qg67kb2-purescript-0.14.0
-
-$ ./result/bin/purs --version
-0.14.0
-```
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114697
-base-commit: 721564d3721368a86a18f384b7e09e37ef3f0286
+ .../development/compilers/purescript/purescript/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/purescript/purescript/default.nix b/pkgs/development/compilers/purescript/purescript/default.nix
+index 8a7fb96723a7..8683657c05db 100644
+--- a/pkgs/development/compilers/purescript/purescript/default.nix
++++ b/pkgs/development/compilers/purescript/purescript/default.nix
+@@ -18,19 +18,19 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "purescript";
+-  version = "0.13.8";
++  version = "0.14.0";
+ 
+   src =
+     if stdenv.isDarwin
+     then
+     fetchurl {
+       url = "https://github.com/${pname}/${pname}/releases/download/v${version}/macos.tar.gz";
+-      sha256 = "058w8w24g7xbdkn5l97jfj9dcg81vkfh3w8112anj982lynk6391";
++      sha256 = "0dfnn5ar7zgvgvxcvw5f6vwpkgkwa017y07s7mvdv44zf4hzsj3s";
+     }
+     else
+     fetchurl {
+       url = "https://github.com/${pname}/${pname}/releases/download/v${version}/linux64.tar.gz";
+-      sha256 = "01xb9sl6rmg02ypdrv4n0mkzmdr5y9rajcdmg9c3j46q7z6q9mxy";
++      sha256 = "1l3i7mxlzb2dkq6ff37rvnaarikxzxj0fg9i2kk26s8pz7vpqgjh";
+     };
+ 
+ 
