@@ -1,17 +1,21 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gnome3: Package all the Gnome extensions
-Date: Sun, 28 Feb 2021 00:34:19 +0000
-Message-ID: <108414.c787210157@nixpkgs.nixlore.dev>
-In-Reply-To: <108414@nixpkgs.nixlore.dev>
-References: <108414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bedops: init 2.4.39
+Date: Sun, 28 Feb 2021 05:43:47 +0000
+Message-ID: <108433.rc584238339@nixpkgs.nixlore.dev>
+In-Reply-To: <108433.patch.ed92157b900b@nixpkgs.nixlore.dev>
+References: <108433@nixpkgs.nixlore.dev> <108433.patch.ed92157b900b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108414#issuecomment-787210157
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108433#discussion_r584238339
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace I've thought about this again, and I really don't like using the UUIDs as primary identifiers. These will be the names that people will see (and have to look for) in the search. They are bulky, inconsistent in their casing and comparatively hard to discover. So I somewhat retract my claim about not caring about this.
+> diff --git a/pkgs/applications/science/biology/bedops/default.nix b/pkgs/applications/science/biology/bedops/default.nix
+> @@ -0,0 +1,51 @@
+> +{ stdenv, fetchFromGitHub, zlib, bzip2, jansson, makeWrapper }:
 
-My proposal for using the informal ID from the extension's URL still stands. But if you prefer, I propose to try remove the number from the name unless there are some collisions.
+```suggestion
+{ lib, stdenv, fetchFromGitHub, zlib, bzip2, jansson, makeWrapper }:
+```
