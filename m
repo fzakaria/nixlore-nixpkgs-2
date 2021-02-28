@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flameshot: 0.8.5 -> 0.9.0
-Date: Sun, 28 Feb 2021 19:34:27 +0000
-Message-ID: <114649.merged.1614540867@nixpkgs.nixlore.dev>
-In-Reply-To: <114649@nixpkgs.nixlore.dev>
-References: <114649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmopolitan: init at 0.3
+Date: Sun, 28 Feb 2021 19:34:41 +0000
+Message-ID: <114628.c787508951@nixpkgs.nixlore.dev>
+In-Reply-To: <114628@nixpkgs.nixlore.dev>
+References: <114628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114649
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114628#issuecomment-787508951
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed95819c9d42ae9bf4d9fabba60595c251bb54da.
+> Wait you didn't change anything. Tooling issues?
+
+Forgot to push. Incoming......
