@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.python-magic: 0.4.18 -> 0.4.20
-Date: Sun, 28 Feb 2021 11:41:00 +0000
-Message-ID: <112786.rc584282565@nixpkgs.nixlore.dev>
+Date: Sun, 28 Feb 2021 11:41:24 +0000
+Message-ID: <112786.rc584282610@nixpkgs.nixlore.dev>
 In-Reply-To: <112786.patch.e040a832ac36@nixpkgs.nixlore.dev>
 References: <112786@nixpkgs.nixlore.dev> <112786.patch.e040a832ac36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112786#discussion_r584282565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112786#discussion_r584282610
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
