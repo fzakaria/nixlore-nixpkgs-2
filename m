@@ -1,36 +1,42 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.asysocks: 0.1.0 -> 0.1.1
-Date: Sun, 28 Feb 2021 22:18:06 +0000
-Message-ID: <114701.c787533731@nixpkgs.nixlore.dev>
-In-Reply-To: <114701@nixpkgs.nixlore.dev>
-References: <114701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver: 7.3.5 -> 21.0.0
+Date: Sun, 28 Feb 2021 22:20:48 +0000
+Message-ID: <114693.c787534243@nixpkgs.nixlore.dev>
+In-Reply-To: <114693@nixpkgs.nixlore.dev>
+References: <114693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114701#issuecomment-787533731
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114693#issuecomment-787534243
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114701` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 114693` at fe2de715 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  18 packages built:
+  1 package built:
 
-- python37Packages.asysocks
-- python37Packages.lsassy
-- python37Packages.minikerberos
-- python37Packages.msldap
-- python37Packages.pypykatz
-- python37Packages.winsspi
-- python38Packages.asysocks
-- python38Packages.lsassy
-- python38Packages.minikerberos
-- python38Packages.msldap
-- python38Packages.pypykatz
-- python38Packages.winsspi
-- python39Packages.asysocks
-- python39Packages.lsassy
-- python39Packages.minikerberos
-- python39Packages.msldap
-- python39Packages.pypykatz
-- python39Packages.winsspi
+- dbeaver <https://gist.github.com/7ec26437c2619590a191b343678fab94>
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/applications/misc/dbeaver/default.nix:82:3:
+```
+   |
+82 |   buildPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/misc/dbeaver/default.nix:86:3:
+```
+   |
+86 |   installPhase =
+   |   ^
+```
