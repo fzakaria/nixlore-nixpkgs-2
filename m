@@ -1,17 +1,19 @@
-From: "leungbk" <leungbk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add remacs 0.1
-Date: Sun, 28 Feb 2021 20:56:49 +0000
-Message-ID: <114606.c787521657@nixpkgs.nixlore.dev>
-In-Reply-To: <114606@nixpkgs.nixlore.dev>
-References: <114606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 1.8.5 -> 1.8.6
+Date: Sun, 28 Feb 2021 21:14:42 +0000
+Message-ID: <114621.c787524324@nixpkgs.nixlore.dev>
+In-Reply-To: <114621@nixpkgs.nixlore.dev>
+References: <114621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114606#issuecomment-787521657
-X-GitHub-Login: leungbk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114621#issuecomment-787524324
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is some ongoing work packaging emacs-ng: https://github.com/nix-community/emacs-overlay/issues/114
+Result of `nixpkgs-review pr 114621` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think packaging that makes more sense than packaging remacs 0.1, which is based on Emacs 26.
+  1 package built:
+
+- argocd
