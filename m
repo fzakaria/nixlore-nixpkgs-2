@@ -1,25 +1,17 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] tor-browser-bundle-bin: 10.0.9 -> 10.0.12
-Date: Sun, 28 Feb 2021 22:57:51 +0000
-Message-ID: <114699.r600316397@nixpkgs.nixlore.dev>
-In-Reply-To: <114699@nixpkgs.nixlore.dev>
-References: <114699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.alerta: 8.3.0 -> 8.4.0
+Date: Sun, 28 Feb 2021 23:03:01 +0000
+Message-ID: <114610.c787541029@nixpkgs.nixlore.dev>
+In-Reply-To: <114610@nixpkgs.nixlore.dev>
+References: <114610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114699#pullrequestreview-600316397
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114610#issuecomment-787541029
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @Mic92 Are you using alerta? See #112125.
 
-Result of `nixpkgs-review pr 114699` [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- torbrowser (tor-browser-bundle-bin)
-
-Manually tested by surfing a `.onion` with it, no issues.
-
-Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
+No, sorry. But I thought about the same when seeing the command line interface.
