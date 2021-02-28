@@ -1,23 +1,29 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-tour: fix build
-Date: Sun, 28 Feb 2021 15:43:58 +0000
-Message-ID: <114673.rc584316322@nixpkgs.nixlore.dev>
-In-Reply-To: <114673.rc584315072@nixpkgs.nixlore.dev>
-References: <114673@nixpkgs.nixlore.dev> <114673.rc584315072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pleroma-bot: init at 0.8.6
+Date: Sun, 28 Feb 2021 15:44:30 +0000
+Message-ID: <114670.rc584316379@nixpkgs.nixlore.dev>
+In-Reply-To: <114670.patch.14b60caa6eba@nixpkgs.nixlore.dev>
+References: <114670@nixpkgs.nixlore.dev> <114670.patch.14b60caa6eba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114673#discussion_r584316322
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114670#discussion_r584316379
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/core/gnome-tour/default.nix b/pkgs/desktops/gnome-3/core/gnome-tour/default.nix
-> @@ -15,9 +16,11 @@
->  , gnome3
->  , libhandy
->  , librsvg
-> +, rustc
-> +, cargo
+> diff --git a/pkgs/development/python-modules/pleroma-bot/default.nix b/pkgs/development/python-modules/pleroma-bot/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  version = "0.8.6";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "85056df457a49f2adbd36349d821c9401003d91a753de6456ceb805770e38c13";
+> +  };
+> +
+> +  doCheck = false;
 
-cargo doesn't come from rustPlatform, so I thought "they're inherited for a reason".
+The upstream repo contains [`tests`](https://github.com/robertoszek/pleroma-bot/tree/master/pleroma_bot/tests). If they are mocking network access properly, perhaps we could run them.
+
+If it's not possible to run the tests, at least a `pythonImportsCheck` should be added.
