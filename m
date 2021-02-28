@@ -1,15 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.grpcio: remove cctools from build inputs
-Date: Sun, 28 Feb 2021 16:37:55 +0000
-Message-ID: <114616.c787480298@nixpkgs.nixlore.dev>
-In-Reply-To: <114616@nixpkgs.nixlore.dev>
-References: <114616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/52] xfce: update to version 4.16
+Date: Sun, 28 Feb 2021 16:38:38 +0000
+Message-ID: <114567.r600277633@nixpkgs.nixlore.dev>
+In-Reply-To: <114567@nixpkgs.nixlore.dev>
+References: <114567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114616#issuecomment-787480298
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114567#pullrequestreview-600277633
+X-GitHub-Login: jD91mZM2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased, please reopen the pull request to restart CI
+Approved.
+
+I haven't tried anything, but it looks good (vala appmenu requires installing it globally to test, and I'm not using xfce-panel anymore anyways)
+
+Reviewed-by: jD91mZM2 <jD91mZM2@users.noreply.github.com>
