@@ -1,27 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wd15" <wd15@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.tqdm: 4.54.1 -> 4.58.0
-Date: Sun, 28 Feb 2021 19:54:43 +0000
-Message-ID: <114500.rc584351386@nixpkgs.nixlore.dev>
-In-Reply-To: <114500.rc583879870@nixpkgs.nixlore.dev>
-References: <114500@nixpkgs.nixlore.dev> <114500.rc583879870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.sfepy: 2019.4 -> 2020.4
+Date: Sun, 28 Feb 2021 20:00:06 +0000
+Message-ID: <114501.rc584352219@nixpkgs.nixlore.dev>
+In-Reply-To: <114501.rc584092237@nixpkgs.nixlore.dev>
+References: <114501@nixpkgs.nixlore.dev> <114501.rc584092237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114500#discussion_r584351386
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114501#discussion_r584352219
+X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tqdm/default.nix b/pkgs/development/python-modules/tqdm/default.nix
-> @@ -7,22 +7,32 @@
-> [...]
->    ];
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -7229,7 +7231,7 @@ in {
 >  
-> -  checkInputs = [ nose coverage glibcLocales flake8 pytestCheckHook ];
-> +  checkInputs = [
-> +    nose
-> +    coverage
-> +    glibcLocales
-> +    flake8
+>    sexpdata = callPackage ../development/python-modules/sexpdata { };
+>  
+> -  sfepy = callPackage ../development/python-modules/sfepy { };
+> +  sfepy = disabledIf (!pythonAtLeast "3.8") (callPackage ../development/python-modules/sfepy { });
 
-I meant to ask if all of them are still required because upstream did not list them as requirement.
+Done. Makes more sense to keep the logic in `default.nix`.
