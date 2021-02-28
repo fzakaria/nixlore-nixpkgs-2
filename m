@@ -1,29 +1,33 @@
-From: "Benedikt Tissot" <benedikt.tissot@googlemail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gopass-jsonapi: remove redundant platforms
-Date: Sun, 28 Feb 2021 17:28:33 +0000
-Message-ID: <114682.patch.34bee7e8d8fa@nixpkgs.nixlore.dev>
-In-Reply-To: <114682@nixpkgs.nixlore.dev>
-References: <114682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doctl: 1.56.0 -> 1.57.0
+Date: Sun, 28 Feb 2021 17:30:59 +0000
+Message-ID: <114640.r600282238@nixpkgs.nixlore.dev>
+In-Reply-To: <114640@nixpkgs.nixlore.dev>
+References: <114640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114682/commits/34bee7e8d8fa3cf3ed0e0fb67319121158e52afb
-X-GitHub-Login: benneti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114640#pullrequestreview-600282238
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gopass/jsonapi.nix | 1 -
- 1 file changed, 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/tools/security/gopass/jsonapi.nix b/pkgs/tools/security/gopass/jsonapi.nix
-index 5070cbe3f0d9..e060adbf5bcf 100644
---- a/pkgs/tools/security/gopass/jsonapi.nix
-+++ b/pkgs/tools/security/gopass/jsonapi.nix
-@@ -38,6 +38,5 @@ buildGoModule rec {
-     homepage = "https://www.gopass.pw/";
-     license = licenses.mit;
-     maintainers = with maintainers; [ maxhbr ];
--    platforms = platforms.unix;
-   };
- }
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/114640#issuecomment-787487229)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+```bash
+...ew/pr-114640]$ ./results/doctl/bin/doctl version
+doctl version 1.57.0-release
+...ew/pr-114640]$ ./results/doctl/bin/doctl auth init
+Please authenticate doctl for use with your DigitalOcean account. You can generate a token in the control panel at https://cloud.digitalocean.com/account/api/tokens
+
+Enter your access token: 
+Validating token... OK
+```
+
+Update looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
