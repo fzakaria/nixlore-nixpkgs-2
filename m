@@ -1,35 +1,46 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gnustep.(base|gui): fix icu 68 compatibility
-Date: Sun, 28 Feb 2021 14:52:26 +0000
-Message-ID: <114667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnustep.base: fix icu 68 compatibility
+Date: Sun, 28 Feb 2021 14:52:27 +0000
+Message-ID: <114667.patch.47bae87b758f@nixpkgs.nixlore.dev>
+In-Reply-To: <114667@nixpkgs.nixlore.dev>
+References: <114667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114667/commits/47bae87b758fc2ed20317b48f8db1592739f0d46
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Doesn't compile on master after #107774 / https://github.com/unicode-org/icu/commit/c3fe7e09d844
-
-We could also stick with icu 67.x instead.
-
-cc @marsam (please tell me if I should stop pinging you on these)
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)) (sogo)
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114667
-base-commit: e72375464b32eac1d749e4905c17baf68320c73b
+ pkgs/desktops/gnustep/base/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnustep/base/default.nix b/pkgs/desktops/gnustep/base/default.nix
+index 8cc68b755693..8fe232dff7b4 100644
+--- a/pkgs/desktops/gnustep/base/default.nix
++++ b/pkgs/desktops/gnustep/base/default.nix
+@@ -1,7 +1,7 @@
+ { aspell, audiofile
+ , gsmakeDerivation
+ , cups
+-, fetchurl
++, fetchurl, fetchpatch
+ , gmp, gnutls
+ , libffi, binutils-unwrapped
+ , libjpeg, libtiff, libpng, giflib, libungif
+@@ -33,7 +33,13 @@ gsmakeDerivation {
+     portaudio
+     libiberty
+   ];
+-  patches = [ ./fixup-paths.patch ];
++  patches = [
++    ./fixup-paths.patch
++    (fetchpatch {  # for icu68 compatibility, remove with next update(?)
++      url = "https://github.com/gnustep/libs-base/commit/06fa7792a51cb970e5d010a393cb88eb127830d7.patch";
++      sha256 = "150n1sa34av9ywc04j36jvj7ic9x6pgr123rbn2mx5fj76q23852";
++    })
++  ];
+ 
+   meta = {
+     description = "An implementation of AppKit and Foundation libraries of OPENSTEP and Cocoa";
