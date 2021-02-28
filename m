@@ -1,58 +1,32 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/lxd: make start timeout configurable
-Date: Sun, 28 Feb 2021 11:50:00 +0000
-Message-ID: <114648.patch.b9dc818bd55e@nixpkgs.nixlore.dev>
-In-Reply-To: <114648@nixpkgs.nixlore.dev>
-References: <114648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ergo: 4.0.0 -> 4.0.7
+Date: Sun, 28 Feb 2021 11:53:58 +0000
+Message-ID: <114646.c787440295@nixpkgs.nixlore.dev>
+In-Reply-To: <114646@nixpkgs.nixlore.dev>
+References: <114646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114648/commits/b9dc818bd55ef4314da10d09297d7f51f0d3e6a9
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114646#issuecomment-787440295
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/lxd.nix | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 114646` at 36b2c1ee run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/virtualisation/lxd.nix b/nixos/modules/virtualisation/lxd.nix
-index d7e94cc3b39b..d686cb503d86 100644
---- a/nixos/modules/virtualisation/lxd.nix
-+++ b/nixos/modules/virtualisation/lxd.nix
-@@ -74,6 +74,17 @@ in {
-           for details.
-         '';
-       };
-+
-+      startTimeout = mkOption {
-+        type = types.int;
-+        default = 600;
-+        apply = toString;
-+        description = ''
-+          Time to wait (in seconds) for LXD to become ready to process requests.
-+          If LXD does not reply within the configured time, lxd.service will be
-+          considered failed and systemd will attempt to restart it.
-+        '';
-+      };
-     };
-   };
- 
-@@ -120,7 +131,7 @@ in {
- 
-       serviceConfig = {
-         ExecStart = "@${cfg.package}/bin/lxd lxd --group lxd";
--        ExecStartPost = "${cfg.package}/bin/lxd waitready --timeout=600";
-+        ExecStartPost = "${cfg.package}/bin/lxd waitready --timeout=${cfg.startTimeout}";
-         ExecStop = "${cfg.package}/bin/lxd shutdown";
- 
-         KillMode = "process"; # when stopping, leave the containers alone
-@@ -130,7 +141,7 @@ in {
-         TasksMax = "infinity";
- 
-         Restart = "on-failure";
--        TimeoutStartSec = "600s";
-+        TimeoutStartSec = "${cfg.startTimeout}s";
-         TimeoutStopSec = "30s";
- 
-         # By default, `lxd` loads configuration files from hard-coded
+  1 package built:
+
+- ergo <https://gist.github.com/c5932f7e0500fd1e2132e5673ddf8e2d>
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/blockchains/ergo/default.nix:16:3:
+```
+   |
+16 |   installPhase = ''
+   |   ^
+```
