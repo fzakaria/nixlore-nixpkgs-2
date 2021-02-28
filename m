@@ -1,15 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cryptpad: allow config with attrset
-Date: Wed, 24 Feb 2021 23:13:20 +0000
-Message-ID: <89384.c785456016@nixpkgs.nixlore.dev>
-In-Reply-To: <89384@nixpkgs.nixlore.dev>
-References: <89384@nixpkgs.nixlore.dev>
+Subject: Re: Investigate deduplication to reduce storage and transfer
+Date: Sun, 28 Feb 2021 03:01:50 +0000
+Message-ID: <89380.c787224572@nixpkgs.nixlore.dev>
+In-Reply-To: <89380@nixpkgs.nixlore.dev>
+References: <89380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89384#issuecomment-785456016
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89380#issuecomment-787224572
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well I can fix it up, but it probably doesn't matter since there doesn't seem to much interest anyway.
+The next step here I've planned is to make a proof of concept for a bup-caching nix substituter via FUSE.
