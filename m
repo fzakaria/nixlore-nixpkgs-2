@@ -1,27 +1,17 @@
-From: "robertoszek" <robertoszek@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pleroma-bot: init at 0.8.6
-Date: Sun, 28 Feb 2021 16:58:40 +0000
-Message-ID: <114670.rc584325648@nixpkgs.nixlore.dev>
-In-Reply-To: <114670.rc584316805@nixpkgs.nixlore.dev>
-References: <114670@nixpkgs.nixlore.dev> <114670.rc584316805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnbd: init at 1.7.2
+Date: Sun, 28 Feb 2021 16:59:37 +0000
+Message-ID: <114612.c787483558@nixpkgs.nixlore.dev>
+In-Reply-To: <114612@nixpkgs.nixlore.dev>
+References: <114612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114670#discussion_r584325648
-X-GitHub-Login: robertoszek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114612#issuecomment-787483558
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pleroma-bot/default.nix b/pkgs/development/python-modules/pleroma-bot/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    sha256 = "85056df457a49f2adbd36349d821c9401003d91a753de6456ceb805770e38c13";
-> +  };
-> +
-> +  doCheck = false;
-> +  propagatedBuildInputs = [ pyaml requests requests_oauthlib oauthlib ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/robertoszek/pleroma-bot";
+Looks good, cross-compilation (aarch64) also seems to work properly:
 
-I wasn't completely sure what the ```homepage``` value should've been in this case. This clears things up, thanks.
+`nix build https://github.com/AndersonTorres/nixpkgs/archive/new-libnbd.zip#pkgsCross.aarch64-multiplatform.libnbd`
