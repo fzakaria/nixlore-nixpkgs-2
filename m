@@ -1,15 +1,19 @@
-From: "benneti" <benneti@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] .*gopass.*: remove platform from buildGoModule
-Date: Sun, 28 Feb 2021 17:40:07 +0000
-Message-ID: <114682.c787489644@nixpkgs.nixlore.dev>
-In-Reply-To: <114682@nixpkgs.nixlore.dev>
-References: <114682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] disfetch: 1.14 -> 1.18
+Date: Sun, 28 Feb 2021 17:40:31 +0000
+Message-ID: <114636.c787489714@nixpkgs.nixlore.dev>
+In-Reply-To: <114636@nixpkgs.nixlore.dev>
+References: <114636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114682#issuecomment-787489644
-X-GitHub-Login: benneti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114636#issuecomment-787489714
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know whether I should test any binaries as this triggers no rebuilds only changes the meta fields.
+Result of `nixpkgs-review pr 114636` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- disfetch
