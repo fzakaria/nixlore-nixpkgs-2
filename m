@@ -1,28 +1,36 @@
-From: "robertoszek" <robertoszek@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pleroma-bot: init at 0.8.6
-Date: Sun, 28 Feb 2021 17:33:32 +0000
-Message-ID: <114670.rc584329786@nixpkgs.nixlore.dev>
-In-Reply-To: <114670.rc584315566@nixpkgs.nixlore.dev>
-References: <114670@nixpkgs.nixlore.dev> <114670.rc584315566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doppler: 3.22.1 -> 3.23.0
+Date: Sun, 28 Feb 2021 17:33:34 +0000
+Message-ID: <114641.r600282479@nixpkgs.nixlore.dev>
+In-Reply-To: <114641@nixpkgs.nixlore.dev>
+References: <114641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114670#discussion_r584329786
-X-GitHub-Login: robertoszek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114641#pullrequestreview-600282479
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pleroma-bot/default.nix b/pkgs/development/python-modules/pleroma-bot/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  version = "0.8.6";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "85056df457a49f2adbd36349d821c9401003d91a753de6456ceb805770e38c13";
-> +  };
-> +
-> +  doCheck = false;
+Approved.
 
-I was a bit confused as to what was the best source for the package. If I retrieved the archive from PyPI, no tests were included.
-I've now changed it to ```fetchFromGitHub``` and added the pytest tests.
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/114641#issuecomment-787488385)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+```bash
+...ew/pr-114641]$ ./results/doppler/bin/doppler -v
+v3.23.0
+...
+ew/pr-114641]$ ./results/doppler/bin/doppler changelog
+CLI v3.23.0
+· Add support for Apple silicon, aka ARM-based Macs
+
+CLI v3.22.1
+· Display error when specified configuration dir doesn't exist
+[...]
+```
+
+Update looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
