@@ -1,31 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pleroma-bot: init at 0.8.6
-Date: Sun, 28 Feb 2021 15:47:29 +0000
-Message-ID: <114670.rc584316805@nixpkgs.nixlore.dev>
-In-Reply-To: <114670.patch.14b60caa6eba@nixpkgs.nixlore.dev>
-References: <114670@nixpkgs.nixlore.dev> <114670.patch.14b60caa6eba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pandas: fix scipy coo_matrix test
+Date: Sun, 28 Feb 2021 15:49:00 +0000
+Message-ID: <114590.r600273355@nixpkgs.nixlore.dev>
+In-Reply-To: <114590@nixpkgs.nixlore.dev>
+References: <114590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114670#discussion_r584316805
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114590#pullrequestreview-600273355
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pleroma-bot/default.nix b/pkgs/development/python-modules/pleroma-bot/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    sha256 = "85056df457a49f2adbd36349d821c9401003d91a753de6456ceb805770e38c13";
-> +  };
-> +
-> +  doCheck = false;
-> +  propagatedBuildInputs = [ pyaml requests requests_oauthlib oauthlib ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/robertoszek/pleroma-bot";
+Approved.
 
-The upstream project has a separate documentation website in addition to their GitHub presence.
-
-```suggestion
-    homepage = "https://robertoszek.github.io/pleroma-bot/";
-```
+Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
