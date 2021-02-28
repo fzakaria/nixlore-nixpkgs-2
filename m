@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpsoffice: update description, homepage
-Date: Sun, 28 Feb 2021 15:42:33 +0000
-Message-ID: <114634.merged.1614526953@nixpkgs.nixlore.dev>
-In-Reply-To: <114634@nixpkgs.nixlore.dev>
-References: <114634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.identify: enable tests
+Date: Sun, 28 Feb 2021 15:43:20 +0000
+Message-ID: <114642.merged.1614527000@nixpkgs.nixlore.dev>
+In-Reply-To: <114642@nixpkgs.nixlore.dev>
+References: <114642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114634
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114642
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf19d3f2ac113767eccd4df442be9a94e428f2c5.
+Merged into master as 51d4dc261922c4cfa1f4c40932264df5650b8d1e.
