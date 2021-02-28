@@ -1,15 +1,25 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ngiger" <ngiger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_cosmopolitan_libc_for_"=CE=B1c=CF=84=C2=B5=CE=B1lly_p=CE=B4?= =?utf-8?q?r=CF=84=CE=B1bl=CE=B5_=CE=B5x=CE=B5c=C2=B5=CF=84=CE=B1bl=CE=B5"?= =?utf-8?q?s?=
-Date: Sun, 28 Feb 2021 19:06:37 +0000
-Message-ID: <113195.c787504502@nixpkgs.nixlore.dev>
-In-Reply-To: <113195@nixpkgs.nixlore.dev>
-References: <113195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postrunner: init at 1.0.5
+Date: Sun, 28 Feb 2021 19:31:00 +0000
+Message-ID: <113317.rc584348356@nixpkgs.nixlore.dev>
+In-Reply-To: <113317.rc579150704@nixpkgs.nixlore.dev>
+References: <113317@nixpkgs.nixlore.dev> <113317.rc579150704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113195#issuecomment-787504502
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113317#discussion_r584348356
+X-GitHub-Login: ngiger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes I noticed that too. When I compile the program and run the binary once, it changes itself to only be compatible with that operating system and the binary is not portable anymore. It can only be portable when it hasn't been executed yet.
+> diff --git a/pkgs/applications/misc/postrunner/Gemfile b/pkgs/applications/misc/postrunner/Gemfile
+> @@ -0,0 +1,2 @@
+> +source 'https://rubygems.org'
+> +gem 'postrunner'
+
+I pinned the version there. But I think this violates an assumption of the bundler-update-script (see pkgs/development/ruby-modules/bundler-update-script/default.nix).
+But  bundler-update-script is not documented and I am still a novice NixOS user.
+I would appreciate if @nicknovitski could answer this question.
+I would suggest to add
+in https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/ruby.section.md#packaging-executables-that-require-wrapping 
+a few lines to mention the purpose of bundler-update-script and when it is called. Probably somewhere via another script at a given point for each NixOS release.
