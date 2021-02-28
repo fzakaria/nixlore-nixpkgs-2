@@ -1,41 +1,24 @@
-From: =?utf-8?q?Samuel_Gr=C3=A4fenstein?= <git@samuelgrf.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wpsoffice: update description, homepage
-Date: Sun, 28 Feb 2021 10:26:20 +0000
-Message-ID: <114634.patch.3e3d07997d40@nixpkgs.nixlore.dev>
-In-Reply-To: <114634@nixpkgs.nixlore.dev>
-References: <114634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pandas: fix scipy coo_matrix test
+Date: Sun, 28 Feb 2021 10:27:16 +0000
+Message-ID: <114590.rc584273412@nixpkgs.nixlore.dev>
+In-Reply-To: <114590.patch.ff16227351e6@nixpkgs.nixlore.dev>
+References: <114590@nixpkgs.nixlore.dev> <114590.patch.ff16227351e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114634/commits/3e3d07997d40b28758ba6058eba56747cddc9555
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114590#discussion_r584273412
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/wpsoffice/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
+> @@ -34,6 +34,9 @@ buildPythonPackage rec {
+>      inherit pname version;
+>      sha256 = "06vhk75hmzgv1sfbjzgnsw9x10h7y6bd6s6z7d6lfnn7wcgc83zi";
+>    };
+> +
 
-diff --git a/pkgs/applications/office/wpsoffice/default.nix b/pkgs/applications/office/wpsoffice/default.nix
-index e0f156f06c95..fad87d44912f 100644
---- a/pkgs/applications/office/wpsoffice/default.nix
-+++ b/pkgs/applications/office/wpsoffice/default.nix
-@@ -55,13 +55,13 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ autoPatchelfHook dpkg wrapGAppsHook wrapQtAppsHook ];
- 
--  meta = {
--    description = "Office program originally named Kingsoft Office";
--    homepage = "http://wps-community.org/";
-+  meta = with lib; {
-+    description = "Office suite, formerly Kingsoft Office";
-+    homepage = "https://www.wps.com/";
-     platforms = [ "x86_64-linux" ];
-     hydraPlatforms = [];
--    license = lib.licenses.unfreeRedistributable;
--    maintainers = with lib.maintainers; [ mlatus th0rgal ];
-+    license = licenses.unfreeRedistributable;
-+    maintainers = with maintainers; [ mlatus th0rgal ];
-   };
- 
-   buildInputs = with xorg; [
+```suggestion
+
+```
