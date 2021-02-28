@@ -1,37 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.identify: 1.5.14 -> 1.6.1
-Date: Sun, 28 Feb 2021 06:08:00 +0000
-Message-ID: <114615.c787402281@nixpkgs.nixlore.dev>
-In-Reply-To: <114615@nixpkgs.nixlore.dev>
-References: <114615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.grpcio: remove cctools from build inputs
+Date: Sun, 28 Feb 2021 06:29:04 +0000
+Message-ID: <114616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114615#issuecomment-787402281
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114616
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114615` at 196b4ead run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  6 packages built:
+This fixes `aarch64-darwin` build in #105026. Without this the `strip` in `PATH` is the one from `darwin.cctools`, which doesn't preserve code signatures, resulting in code that cannot run and pass `pythonImportsCheckPhase`.
 
-- pre-commit <https://gist.github.com/ca81cfafc1d5a201a3dead30fdd00b64> (python38Packages.pre-commit)
-- python37Packages.identify <https://gist.github.com/5b0cd9a36fca8b7b92fa233b796595c6>
-- python37Packages.pre-commit <https://gist.github.com/aa1f03fa14c8d18c406e0f2b528d8640>
-- python38Packages.identify <https://gist.github.com/836bf3d04730e8a3512414a060c48804>
-- python39Packages.identify <https://gist.github.com/1b8c7e5ba9cdb7b335820795d06476e6>
-- python39Packages.pre-commit <https://gist.github.com/09098a3f1355bdbb80555352731b6e91>
+The dependency on cctools was introduced in #44902 in 2018, but it doesn't seem to be necessary on `x86_64-darwin` today.
 
-  1 suggestion:
+###### Things done
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS (aarch64 and x86_64)
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/identify/default.nix:17:3:
-```
-   |
-17 |   meta = with lib; {
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114616
+base-commit: 466606e5a42a88d8a98f25ef167e9a35232fe98e
