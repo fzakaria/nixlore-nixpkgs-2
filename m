@@ -1,16 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Osmscout server
-Date: Sun, 28 Feb 2021 13:06:38 +0000
-Message-ID: <108354.c787449547@nixpkgs.nixlore.dev>
-In-Reply-To: <108354@nixpkgs.nixlore.dev>
-References: <108354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gnome3: Package all the Gnome extensions
+Date: Sun, 28 Feb 2021 22:40:24 +0000
+Message-ID: <108414.c787537650@nixpkgs.nixlore.dev>
+In-Reply-To: <108414@nixpkgs.nixlore.dev>
+References: <108414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108354#issuecomment-787449547
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108414#issuecomment-787537650
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+I went ahead and renamed all the packages according to my previous comment. I really like the new names a lot more. I did a quick check and there don't seem to be any name collisions so far.
