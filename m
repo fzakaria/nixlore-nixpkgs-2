@@ -1,71 +1,83 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.python-dotenv: switch to pytestCheckHook
-Date: Sun, 28 Feb 2021 17:19:29 +0000
-Message-ID: <114680.patch.21dd525bc97f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pydantic: 1.7.3 -> 1.8
+Date: Sun, 28 Feb 2021 17:19:30 +0000
+Message-ID: <114680.patch.e888cbbd8829@nixpkgs.nixlore.dev>
 In-Reply-To: <114680@nixpkgs.nixlore.dev>
 References: <114680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114680/commits/21dd525bc97fb57877df9daffd17669b5fb9513d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114680/commits/e888cbbd8829ce6e9f5631e3ca57a107891abaeb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-dotenv/default.nix  | 29 ++++++++++++-------
- 1 file changed, 19 insertions(+), 10 deletions(-)
+ .../python-modules/pydantic/default.nix       | 31 ++++++++++---------
+ 1 file changed, 16 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-dotenv/default.nix b/pkgs/development/python-modules/python-dotenv/default.nix
-index e654826e0bc2..1d8a9a85457b 100644
---- a/pkgs/development/python-modules/python-dotenv/default.nix
-+++ b/pkgs/development/python-modules/python-dotenv/default.nix
-@@ -1,29 +1,38 @@
--{ lib, buildPythonPackage, fetchPypi, isPy27
-+{ lib
-+, buildPythonPackage
- , click
-+, fetchPypi
- , ipython
+diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
+index 9bf4bede1faf..d3c6e37bbe4b 100644
+--- a/pkgs/development/python-modules/pydantic/default.nix
++++ b/pkgs/development/python-modules/pydantic/default.nix
+@@ -1,44 +1,45 @@
+ { lib
+ , buildPythonPackage
+-, fetchFromGitHub
+-, ujson
+ , email_validator
+-, typing-extensions
+-, python
+-, isPy3k
 -, pytest
--, sh
--, typing
- , mock
+-, pytestcov
++, fetchFromGitHub
+ , pytest-mock
 +, pytestCheckHook
++, python-dotenv
 +, pythonOlder
-+, sh
++, typing-extensions
++, ujson
  }:
  
  buildPythonPackage rec {
-   pname = "python-dotenv";
-   version = "0.15.0";
-+  disabled = pythonOlder "3.5";
+   pname = "pydantic";
+-  version = "1.7.3";
+-  disabled = !isPy3k;
++  version = "1.8";
++  disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "587825ed60b1711daea4832cf37524dfd404325b7db5e25ebe88c495c9f807a0";
+   src = fetchFromGitHub {
+     owner = "samuelcolvin";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "xihEDmly0vprmA+VdeCoGXg9PjWRPmBWAwk/9f2DLts=";
++    sha256 = "sha256-+HfnM/IrFlUyQJdiOYyaJUNenh8dLtd8CUJWSbn6hwQ=";
    };
  
--  propagatedBuildInputs = [ click ] ++ lib.optionals isPy27 [ typing ];
-+  propagatedBuildInputs = [ click ];
-+
-+  checkInputs = [
-+    ipython
-+    mock
+   propagatedBuildInputs = [
+-    ujson
+     email_validator
++    python-dotenv
+     typing-extensions
++    ujson
+   ];
+ 
+   checkInputs = [
+-    pytest
+-    pytestcov
+     pytest-mock
 +    pytestCheckHook
-+    sh
-+  ];
+   ];
  
--  checkInputs = [ ipython mock pytest sh ];
-+  disabledTests = [
-+    "cli"
-+  ];
- 
--  # cli tests are impure
 -  checkPhase = ''
--    pytest tests/ -k 'not cli'
--  '';
-+  pythonImportsCheck = [ "dotenv" ];
+-    pytest
++  preCheck = ''
++    export HOME=$(mktemp -d)
+   '';
  
++  pythonImportsCheck = [ "pydantic" ];
++
    meta = with lib; {
-     description = "Add .env support to your django/flask apps in development and deployments";
+     homepage = "https://github.com/samuelcolvin/pydantic";
+     description = "Data validation and settings management using Python type hinting";
