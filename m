@@ -1,20 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "benneti" <benneti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exa: 0.9.0 -> unstable-2021-01-14
-Date: Sun, 28 Feb 2021 16:34:54 +0000
-Message-ID: <114550.c787479822@nixpkgs.nixlore.dev>
-In-Reply-To: <114550@nixpkgs.nixlore.dev>
-References: <114550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] git-credential-gopass: init at 1.12.0
+Date: Sun, 28 Feb 2021 17:40:53 +0000
+Message-ID: <114457.rc584330817@nixpkgs.nixlore.dev>
+In-Reply-To: <114457.rc583789328@nixpkgs.nixlore.dev>
+References: <114457@nixpkgs.nixlore.dev> <114457.rc583789328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114550#issuecomment-787479822
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114457#discussion_r584330817
+X-GitHub-Login: benneti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> why would you want to use the old version of exa?
+> diff --git a/pkgs/tools/security/gopass/git-credential.nix b/pkgs/tools/security/gopass/git-credential.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Manage git credentials using gopass";
+> +    homepage = "https://github.com/gopasspw/git-credential-gopass";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ benneti ];
+> +    platforms = platforms.unix;
 
-*I* wouldn't but there must be a reason why the developers haven't released the current unstable version yet and some people value stability more than I do.  
-Keep in mind that this PR will make it into nixos-stable in ~3 months which will likely not have unstable updates backported to it.
-
-There isn't any maintenance overhead here either as the only maintenance that would have to be done to the old version would be replacing it with something very similar to the unstable one once a new version becomes available.
+That's clear.
