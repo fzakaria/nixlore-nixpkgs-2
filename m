@@ -1,47 +1,15 @@
-From: "Ivan Babrou" <github@ivan.computer>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_11.libcxx: backport block.h fix from llvm12
-Date: Sun, 28 Feb 2021 18:21:06 +0000
-Message-ID: <114686.patch.d85965dcf50d@nixpkgs.nixlore.dev>
-In-Reply-To: <114686@nixpkgs.nixlore.dev>
-References: <114686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_11.libcxx: backport block.h fix from llvm12
+Date: Sun, 28 Feb 2021 18:22:13 +0000
+Message-ID: <114608.c787497148@nixpkgs.nixlore.dev>
+In-Reply-To: <114608@nixpkgs.nixlore.dev>
+References: <114608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114686/commits/d85965dcf50d5ef5f2681a0ca93ac2f8fec2f51c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114608#issuecomment-787497148
 X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a concrete example, this fixes graphviz compilation:
-
-* https://gitlab.com/graphviz/graphviz/-/issues/1785
----
- pkgs/development/compilers/llvm/11/libc++/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/llvm/11/libc++/default.nix b/pkgs/development/compilers/llvm/11/libc++/default.nix
-index 0bb1ae33acd9..6adb824f539d 100644
---- a/pkgs/development/compilers/llvm/11/libc++/default.nix
-+++ b/pkgs/development/compilers/llvm/11/libc++/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetch, cmake, python3, libcxxabi, llvm, fixDarwinDylibNames, version
-+{ lib, stdenv, fetch, fetchpatch, cmake, python3, libcxxabi, llvm, fixDarwinDylibNames, version
- , enableShared ? !stdenv.hostPlatform.isStatic
- }:
- 
-@@ -15,7 +15,14 @@ stdenv.mkDerivation {
-     mv llvm-* llvm
-   '';
- 
--  patches = lib.optional stdenv.hostPlatform.isMusl ../../libcxx-0001-musl-hacks.patch;
-+  patches = [
-+    (fetchpatch {
-+      # Backported from LLVM 12, avoids clashes with commonly used "block.h" header.
-+      url = "https://github.com/llvm/llvm-project/commit/19bc9ea480b60b607a3e303f20c7a3a2ea553369.patch";
-+      sha256 = "sha256-aWa66ogmPkG0xHzSfcpD0qZyZQcNKwLV44js4eiun78=";
-+      stripLen = 1;
-+    })
-+  ] ++ lib.optional stdenv.hostPlatform.isMusl ../../libcxx-0001-musl-hacks.patch;
- 
-   preConfigure = lib.optionalString stdenv.hostPlatform.isMusl ''
-     patchShebangs utils/cat_files.py
+I'm not sure hot to retarget PR without picking up unrelated commits, so here's a new one: #114686.
