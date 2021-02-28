@@ -1,39 +1,71 @@
 From: "Misha Gusarov" <dottedmag@dottedmag.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add dottedmag
-Date: Sun, 28 Feb 2021 10:36:53 +0000
-Message-ID: <114635.patch.a44728d4590a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libxcrypt: init at 4.4.18
+Date: Sun, 28 Feb 2021 10:36:54 +0000
+Message-ID: <114635.patch.4d6786891290@nixpkgs.nixlore.dev>
 In-Reply-To: <114635@nixpkgs.nixlore.dev>
 References: <114635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114635/commits/a44728d4590a3f28779a8fa74d9a4f51174a5887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114635/commits/4d6786891290d20fcc824366e01af25621584294
 X-GitHub-Login: dottedmag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Closes #114632
+Related to #112371
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../libraries/libxcrypt/default.nix           | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/libraries/libxcrypt/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2d122346fca5..2770e20c0087 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2417,6 +2417,16 @@
-     githubId = 6806011;
-     name = "Robert Schütz";
-   };
-+  dottedmag = {
-+    email = "dottedmag@dottedmag.net";
-+    github = "dottedmag";
-+    githubId = 16120;
-+    name = "Misha Gusarov";
-+    keys = [{
-+      longkeyid = "rsa4096/0x9D20F6503E338888";
-+      fingerprint = "A8DF 1326 9E5D 9A38 E57C  FAC2 9D20 F650 3E33 8888";
-+    }];
+diff --git a/pkgs/development/libraries/libxcrypt/default.nix b/pkgs/development/libraries/libxcrypt/default.nix
+new file mode 100644
+index 000000000000..4df5bde22871
+--- /dev/null
++++ b/pkgs/development/libraries/libxcrypt/default.nix
+@@ -0,0 +1,30 @@
++{ lib, stdenv, fetchFromGitHub, autoconf, automake, libtool, pkg-config, perl }:
++
++stdenv.mkDerivation rec {
++  pname = "libxcrypt";
++  version = "4.4.18";
++
++  src = fetchFromGitHub {
++    owner = "besser82";
++    repo = "libxcrypt";
++    rev = "v${version}";
++    sha256 = "4015bf1b3a2aab31da5a544424be36c1a0f0ffc1eaa219c0e7b048e4cdcbbfe1";
 +  };
-   doublec = {
-     email = "chris.double@double.co.nz";
-     github = "doublec";
++
++  preConfigure = ''
++    patchShebangs autogen.sh
++    ./autogen.sh
++  '';
++
++  nativeBuildInputs = [ autoconf automake libtool pkg-config perl ];
++
++  doCheck = true;
++
++  meta = with lib; {
++    description = "Extended crypt library for descrypt, md5crypt, bcrypt, and others";
++    homepage = "https://github.com/besser82/libxcrypt/";
++    platforms = platforms.all;
++    maintainers = with maintainers; [ dottedmag ];
++    license = licenses.lgpl21Plus;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 78aa21f044fd..e42ed1a0a005 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15778,6 +15778,8 @@ in
+ 
+   libx86 = callPackage ../development/libraries/libx86 {};
+ 
++  libxcrypt = callPackage ../development/libraries/libxcrypt { };
++
+   libxdg_basedir = callPackage ../development/libraries/libxdg-basedir { };
+ 
+   libxkbcommon = libxkbcommon_8;
