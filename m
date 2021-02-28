@@ -1,31 +1,35 @@
-From: "robertoszek" <robertoszek@users.noreply.github.com>
+From: "robertoszek" <robertoszek@robertoszek.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pleroma-bot: init at 0.8.6
-Date: Sun, 28 Feb 2021 15:10:21 +0000
-Message-ID: <114670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add robertoszek
+Date: Sun, 28 Feb 2021 15:10:22 +0000
+Message-ID: <114670.patch.d4cced08b90f@nixpkgs.nixlore.dev>
+In-Reply-To: <114670@nixpkgs.nixlore.dev>
+References: <114670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114670/commits/d4cced08b90f4c6b0f5ead3a39a2a53fa271253c
 X-GitHub-Login: robertoszek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114670
-base-commit: 6148f08e0f8f6c60c6bbccf1dec6e5b39cfe0baa
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2d122346fca5..22d8c2b960ef 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8039,6 +8039,12 @@
+     githubId = 3708689;
+     name = "Roberto Di Remigio";
+   };
++  robertoszek = {
++    email = "robertoszek@robertoszek.xyz";
++    github = "robertoszek";
++    githubId = 1080963;
++    name = "Roberto";
++  };
+   robgssp = {
+     email = "robgssp@gmail.com";
+     github = "robgssp";
