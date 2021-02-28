@@ -1,35 +1,48 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "Charles Strahan" <charles@cstrahan.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qemu: add support for JACK audio
-Date: Sun, 28 Feb 2021 23:16:53 +0000
-Message-ID: <114704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qemu: add support for JACK audio
+Date: Sun, 28 Feb 2021 23:16:54 +0000
+Message-ID: <114704.patch.63fbef3bda14@nixpkgs.nixlore.dev>
+In-Reply-To: <114704@nixpkgs.nixlore.dev>
+References: <114704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114704/commits/63fbef3bda14797bb44375482a17fee770a069f5
 X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I want to use JACK for audio. This allows adding the support that came in qemu 5.1.0 for using JACK for guest audio playback as described here: https://forum.level1techs.com/t/qemu-native-jack-audio-support/156494
-
-I'm still building, but I'd like to get the PR open now.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114704
-base-commit: 8cfe583b8712a1cf4d6e09f39875351e4d50e5f8
+ pkgs/applications/virtualization/qemu/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index dd1a2da01711..3a52d3f207f9 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -9,6 +9,7 @@
+ , alsaSupport ? lib.hasSuffix "linux" stdenv.hostPlatform.system && !nixosTestRunner
+ , pulseSupport ? !stdenv.isDarwin && !nixosTestRunner, libpulseaudio
+ , sdlSupport ? !stdenv.isDarwin && !nixosTestRunner, SDL2, SDL2_image
++, jackSupport ? !stdenv.isDarwin && !nixosTestRunner, libjack2
+ , gtkSupport ? !stdenv.isDarwin && !xenSupport && !nixosTestRunner, gtk3, gettext, vte, wrapGAppsHook
+ , vncSupport ? !nixosTestRunner, libjpeg, libpng
+ , smartcardSupport ? !nixosTestRunner, libcacard
+@@ -34,7 +35,8 @@ with lib;
+ let
+   audio = optionalString alsaSupport "alsa,"
+     + optionalString pulseSupport "pa,"
+-    + optionalString sdlSupport "sdl,";
++    + optionalString sdlSupport "sdl,"
++    + optionalString jackSupport "jack,";
+ 
+ in
+ 
+@@ -64,6 +66,7 @@ stdenv.mkDerivation rec {
+     ++ optionals numaSupport [ numactl ]
+     ++ optionals pulseSupport [ libpulseaudio ]
+     ++ optionals sdlSupport [ SDL2 SDL2_image ]
++    ++ optionals jackSupport [ libjack2 ]
+     ++ optionals gtkSupport [ gtk3 gettext vte ]
+     ++ optionals vncSupport [ libjpeg libpng ]
+     ++ optionals smartcardSupport [ libcacard ]
