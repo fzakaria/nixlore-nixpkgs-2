@@ -1,36 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "DianaOlympos" <DianaOlympos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jackett: 0.17.311 -> 0.17.598
-Date: Sun, 28 Feb 2021 14:19:55 +0000
-Message-ID: <114662.patch.f35fbf2f793f@nixpkgs.nixlore.dev>
-In-Reply-To: <114662@nixpkgs.nixlore.dev>
-References: <114662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] erlang: 23.1.4 -> 23.2.6, 22.3 -> 22.3.4.16, 21.3.8.3 -> 21.3.8.21
+Date: Sun, 28 Feb 2021 14:21:50 +0000
+Message-ID: <114589.c787460163@nixpkgs.nixlore.dev>
+In-Reply-To: <114589@nixpkgs.nixlore.dev>
+References: <114589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114662/commits/f35fbf2f793f18f7791aa3f635fad4603d8a0674
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114589#issuecomment-787460163
+X-GitHub-Login: DianaOlympos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/jackett/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Why do we still run erlangR20?
 
-diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
-index fd8b1202fd00..afaed812c9a3 100644
---- a/pkgs/servers/jackett/default.nix
-+++ b/pkgs/servers/jackett/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jackett";
--  version = "0.17.311";
-+  version = "0.17.598";
- 
-   src = fetchurl {
-     url = "https://github.com/Jackett/Jackett/releases/download/v${version}/Jackett.Binaries.Mono.tar.gz";
--    sha256 = "sha256-hYOjKWtClhiU3rXzcPW7rkVqSNhA02bpONMcZ1s1ZYE=";
-+    sha256 = "sha256-G66P/sYodD15OxuFD+peF92jSeog70Rh10mkjYRhnl0=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+but urgh that seems not normal that they break @happysalada . I do not have a mac, so you will have to have a look at it
