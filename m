@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] turbovnc: init at 2.2.5
-Date: Sun, 28 Feb 2021 02:58:07 +0000
-Message-ID: <113657.merged.1614481087@nixpkgs.nixlore.dev>
-In-Reply-To: <113657@nixpkgs.nixlore.dev>
-References: <113657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] steam: fix proton versions with pressure-vessel
+Date: Sun, 28 Feb 2021 06:42:21 +0000
+Message-ID: <114024.c787405142@nixpkgs.nixlore.dev>
+In-Reply-To: <114024@nixpkgs.nixlore.dev>
+References: <114024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113657
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114024#issuecomment-787405142
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53ffeb59ff6ebaa68c1bffdb7e935d34f9d8b3ad.
+I can't get vsync to work, could this be breaking it? @LuigiPiucco
