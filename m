@@ -1,36 +1,79 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.elmax: init at 0.1.0
-Date: Sun, 28 Feb 2021 19:12:45 +0000
-Message-ID: <114690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.elmax: init at 0.1.0
+Date: Sun, 28 Feb 2021 19:12:46 +0000
+Message-ID: <114690.patch.4ee567fec53d@nixpkgs.nixlore.dev>
+In-Reply-To: <114690@nixpkgs.nixlore.dev>
+References: <114690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114690/commits/4ee567fec53d4e23ab2c6197f1979d725f293bc8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python API client for the Elmax Cloud services
-
-https://github.com/home-assistant-ecosystem/python-elmax
-
-This will become a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114690
-base-commit: 6c05b987f94bb3b1fbf45d833b8233fc08e10011
+ .../python-modules/elmax/default.nix          | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/elmax/default.nix
+
+diff --git a/pkgs/development/python-modules/elmax/default.nix b/pkgs/development/python-modules/elmax/default.nix
+new file mode 100644
+index 000000000000..4abd06303bc8
+--- /dev/null
++++ b/pkgs/development/python-modules/elmax/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, httpx
++, poetry-core
++, pythonOlder
++, yarl
++}:
++
++buildPythonPackage rec {
++  pname = "elmax";
++  version = "0.1.0";
++  format = "pyproject";
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "home-assistant-ecosystem";
++    repo = "python-elmax";
++    rev = version;
++    sha256 = "0np3ixw8khrzb7hd8ly8xv349vnas0myfv9s0ahic58r1l9lcwa4";
++  };
++
++  nativeBuildInputs = [ poetry-core ];
++
++  propagatedBuildInputs = [
++    httpx
++    yarl
++  ];
++
++  # Project has no tests
++  doCheck = false;
++  pythonImportsCheck = [ "elmax" ];
++
++  meta = with lib; {
++    description = "Python API client for the Elmax Cloud services";
++    homepage = "https://github.com/home-assistant-ecosystem/python-elmax";
++    license = with licenses; [ asl20 ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 205813ddb1c5..53e7fee96a77 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2061,6 +2061,8 @@ in {
+ 
+   eliot = callPackage ../development/python-modules/eliot { };
+ 
++  elmax = callPackage ../development/python-modules/elmax { };
++
+   emailthreads = callPackage ../development/python-modules/emailthreads { };
+ 
+   email_validator = callPackage ../development/python-modules/email-validator { };
