@@ -1,28 +1,19 @@
-From: "robertoszek" <robertoszek@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pleroma-bot: init at 0.8.6
-Date: Sun, 28 Feb 2021 17:32:00 +0000
-Message-ID: <114670.rc584329599@nixpkgs.nixlore.dev>
-In-Reply-To: <114670.rc584316379@nixpkgs.nixlore.dev>
-References: <114670@nixpkgs.nixlore.dev> <114670.rc584316379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doppler: 3.22.1 -> 3.23.0
+Date: Sun, 28 Feb 2021 17:32:08 +0000
+Message-ID: <114641.c787488385@nixpkgs.nixlore.dev>
+In-Reply-To: <114641@nixpkgs.nixlore.dev>
+References: <114641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114670#discussion_r584329599
-X-GitHub-Login: robertoszek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114641#issuecomment-787488385
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pleroma-bot/default.nix b/pkgs/development/python-modules/pleroma-bot/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  version = "0.8.6";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "85056df457a49f2adbd36349d821c9401003d91a753de6456ceb805770e38c13";
-> +  };
-> +
-> +  doCheck = false;
+Result of `nixpkgs-review pr 114641` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Understood, I changed it to ```fetchFromGitHub``` and added the pytest tests. 
-The package builds successfully and the tests pass.
+  1 package built:
+
+- doppler
