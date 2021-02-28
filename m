@@ -1,32 +1,54 @@
-From: "Mephistophiles" <Mephistophiles@users.noreply.github.com>
+From: "Maxim Zhukov" <mussitantesmortem@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] i3status-rust: 0.14.3 -> 0.14.7
-Date: Sun, 28 Feb 2021 17:13:34 +0000
-Message-ID: <114679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] i3status-rust: 0.14.3 -> 0.14.7
+Date: Sun, 28 Feb 2021 17:13:35 +0000
+Message-ID: <114679.patch.50885e913f89@nixpkgs.nixlore.dev>
+In-Reply-To: <114679@nixpkgs.nixlore.dev>
+References: <114679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114679/commits/50885e913f8949a9551d4b3b595b1608ae123383
 X-GitHub-Login: Mephistophiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upgrade to latest: https://github.com/greshake/i3status-rust/releases/tag/v0.14.7
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://github.com/greshake/i3status-rust/releases/tag/v0.14.7
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114679
-base-commit: ddf21160e30fbd75c344a8939cc6d518f88409a1
+ pkgs/applications/window-managers/i3/status-rust.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/i3/status-rust.nix b/pkgs/applications/window-managers/i3/status-rust.nix
+index be7e88a25019..88d035bce661 100644
+--- a/pkgs/applications/window-managers/i3/status-rust.nix
++++ b/pkgs/applications/window-managers/i3/status-rust.nix
+@@ -6,25 +6,26 @@
+ , dbus
+ , libpulseaudio
+ , notmuch
++, openssl
+ , ethtool
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "i3status-rust";
+-  version = "0.14.3";
++  version = "0.14.7";
+ 
+   src = fetchFromGitHub {
+     owner = "greshake";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1k9dgmd4wz9950kr35da31rhph43gmvg8dif7hg1xw41xch6bi60";
++    sha256 = "1ndqh4bzwim32n8psgsgdd47xmlb45rhvcwla1wm506byb21nk4c";
+   };
+ 
+-  cargoSha256 = "0qqkcgl9iz4kxl1a2vv2p7vy7wxn970y28jynf3n7hfp16i3liy2";
++  cargoSha256 = "098dzwqwbhcyswm73m880z0w03i7xrq56x79vfyvacw4k27q2zm9";
+ 
+   nativeBuildInputs = [ pkg-config makeWrapper ];
+ 
+-  buildInputs = [ dbus libpulseaudio notmuch ];
++  buildInputs = [ dbus libpulseaudio notmuch openssl ];
+ 
+   cargoBuildFlags = [
+     "--features=notmuch"
