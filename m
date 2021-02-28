@@ -1,47 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gleam: 0.14.0 -> 0.14.1
-Date: Sun, 28 Feb 2021 13:07:07 +0000
-Message-ID: <114658.patch.657f09e96fce@nixpkgs.nixlore.dev>
-In-Reply-To: <114658@nixpkgs.nixlore.dev>
-References: <114658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/lxd: cleanup and misc fixes
+Date: Sun, 28 Feb 2021 13:08:15 +0000
+Message-ID: <114648.rc584293076@nixpkgs.nixlore.dev>
+In-Reply-To: <114648.rc584287970@nixpkgs.nixlore.dev>
+References: <114648@nixpkgs.nixlore.dev> <114648.rc584287970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114658/commits/657f09e96fce5f41f76cd29f9baf21956b69b178
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114648#discussion_r584293076
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/gleam/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/virtualisation/lxd.nix b/nixos/modules/virtualisation/lxd.nix
+> @@ -81,40 +81,58 @@ in {
+> [...]
+> -        mkdir -m 0755 -p /var/lib/lxc/rootfs
+> -      '';
+> +      path = optional cfg.zfsSupport config.boot.zfs.package;
+>  
+>        serviceConfig = {
+>          ExecStart = "@${cfg.package}/bin/lxd lxd --group lxd";
+> -        Type = "simple";
+> +        ExecStartPost = "${cfg.package}/bin/lxd waitready --timeout=600";
 
-diff --git a/pkgs/development/compilers/gleam/default.nix b/pkgs/development/compilers/gleam/default.nix
-index 4f724929232d..5e6621dbe717 100644
---- a/pkgs/development/compilers/gleam/default.nix
-+++ b/pkgs/development/compilers/gleam/default.nix
-@@ -2,13 +2,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gleam";
--  version = "0.14.0";
-+  version = "0.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "gleam-lang";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ujQ7emfGhzpRGeZ6RGZ57hFX4aIflTcwE9IEUMYb/ZI=";
-+    sha256 = "sha256-KAcb+YNfdNc5LJIApuzjXKnPTFOK0C5Jui32nij4O4U=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [ openssl ] ++
-     lib.optionals stdenv.isDarwin [ Security ];
- 
--  cargoSha256 = "sha256-/SudEQynLkLl7Y731Uqm9AkEugTCnq4PFFRQcwz+qL8=";
-+  cargoSha256 = "sha256-Hxat6UZziIxHGLPydnnmgzdwtvjaeeqOgD+ZC823uJU=";
- 
-   meta = with lib; {
-     description = "A statically typed language for the Erlang VM";
+Added a `startTimeout` option. Does the description looks good?
