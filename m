@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.skybellpy: init at 0.6.3
-Date: Sun, 28 Feb 2021 13:19:44 +0000
-Message-ID: <112991.rc584294485@nixpkgs.nixlore.dev>
-In-Reply-To: <112991.rc584155859@nixpkgs.nixlore.dev>
-References: <112991@nixpkgs.nixlore.dev> <112991.rc584155859@nixpkgs.nixlore.dev>
+Date: Sun, 28 Feb 2021 13:19:47 +0000
+Message-ID: <112991.rc584294500@nixpkgs.nixlore.dev>
+In-Reply-To: <112991.rc584155917@nixpkgs.nixlore.dev>
+References: <112991@nixpkgs.nixlore.dev> <112991.rc584155917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112991#discussion_r584294485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112991#discussion_r584294500
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,5 +16,9 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,49 @@
 > +{ lib
 > +, asynctest
+> +, buildPythonPackage
+> +, colorlog
+> +, fetchFromGitHub
+> +, pytest-cov
 
-Thanks, removed.
+Done
