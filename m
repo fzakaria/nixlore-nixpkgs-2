@@ -1,42 +1,36 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: console.earlySetup does not build
-Date: Sun, 28 Feb 2021 21:17:26 +0000
-Message-ID: <114698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] tor-browser-bundle-bin: 10.0.9 -> 10.0.12
+Date: Sun, 28 Feb 2021 21:19:41 +0000
+Message-ID: <114699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114698
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114699
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The following config fails during build:
-```
-{ config, lib, pkgs, ... }:
-{
-        console.earlySetup = true;
-        console.keyMap = "de-latin1";
-        console.font = "ter-v32b.psf.gz";
-        console.packages = [ pkgs.terminus_font ];
-}
-```
-```
-'/nix/store/d1isq56iqbwwdj3fpa6clwc23scr1lxa-extra-utils/bin/fsck.ext4' -> 'e2fsck'
-cp: missing destination file operand after '/nix/store/d1isq56iqbwwdj3fpa6clwc23scr1lxa-extra-utils/share/consolefonts/font.psf'
-Try 'cp --help' for more information.
-builder for '/nix/store/5dzsywbjgqzvd5mz6w91drpil7dfh69c-extra-utils.drv' failed with exit code 1
-```
+Update to latest release
+https://blog.torproject.org/new-release-tor-browser-10012
 
-I may have a fix that I'm testing locally.
+(cherry picked from commit b0202dd63f1e3fdc61670a1403a01508258c6d59)
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: console.earlySetup
-# a list of nixos modules affected by the problem
-module:
-```
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/114698
+GitHub: https://github.com/NixOS/nixpkgs/pull/114699
+base-commit: df8e3bd110921621d175fad88c9e67909b7cb3d3
