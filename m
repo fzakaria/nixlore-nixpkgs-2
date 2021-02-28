@@ -1,32 +1,32 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gammy: 0.9.63 -> 0.9.64
-Date: Sun, 28 Feb 2021 12:47:10 +0000
-Message-ID: <114651.c787446967@nixpkgs.nixlore.dev>
-In-Reply-To: <114651@nixpkgs.nixlore.dev>
-References: <114651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcsfuse: 0.33.0 -> 0.33.2
+Date: Sun, 28 Feb 2021 12:51:04 +0000
+Message-ID: <114652.c787447462@nixpkgs.nixlore.dev>
+In-Reply-To: <114652@nixpkgs.nixlore.dev>
+References: <114652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114651#issuecomment-787446967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114652#issuecomment-787447462
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114651` at 1ff47316 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 114652` at 72fbd6b7 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- gammy <https://gist.github.com/c7f499cc99fa86646177497c1af0669e>
+- gcsfuse <https://gist.github.com/d51e03c421a7b034b21a404eaa75fe7a>
 
   1 suggestion:
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
-`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+Package does not have a maintainer. Consider adding yourself?
 
-Near pkgs/tools/misc/gammy/default.nix:25:5:
+Near pkgs/tools/filesystems/gcsfuse/default.nix:30:5:
 ```
    |
-25 |     license = licenses.gpl3;
+30 |     maintainers = [];
    |     ^
 ```
