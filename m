@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sub-batch: 0.3.0 -> 0.4.0
-Date: Sun, 28 Feb 2021 13:38:21 +0000
-Message-ID: <114520.rc584296889@nixpkgs.nixlore.dev>
-In-Reply-To: <114520.patch.09caeaeb3d93@nixpkgs.nixlore.dev>
-References: <114520@nixpkgs.nixlore.dev> <114520.patch.09caeaeb3d93@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poke: init at 1.0
+Date: Sun, 28 Feb 2021 13:41:40 +0000
+Message-ID: <114523.rc584297309@nixpkgs.nixlore.dev>
+In-Reply-To: <114523.rc584296525@nixpkgs.nixlore.dev>
+References: <114523@nixpkgs.nixlore.dev> <114523.rc584296525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114520#discussion_r584296889
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114523#discussion_r584297309
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/alass/default.nix b/pkgs/applications/video/alass/default.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/applications/editors/poke/default.nix b/pkgs/applications/editors/poke/default.nix
+> @@ -0,0 +1,73 @@
 > [...]
-> +  };
+> +    texinfo
+> +  ] ++ lib.optional guiSupport makeWrapper;
 > +
-> +  cargoSha256 = "sha256-6CVa/ypz37bm/3R0Gi65ovu4SIwWcgVde3Z2W1R16mk=";
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  postInstall = ''
-> +    wrapProgram "$out/bin/alass-cli" --prefix PATH : "${ffmpeg}/bin"
+> +  buildInputs = [ boehmgc readline ]
+> +  ++ lib.optional guiSupport tk
+> +  ++ lib.optional miSupport json_c
+> +  ++ lib.optional textStylingSupport gettext
+> +  ++ lib.optional (!isCross) dejagnu;
 
-```suggestion
-    wrapProgram "$out/bin/alass-cli" --prefix PATH : "${lib.makeBinPath [ ffmpeg ]}
-```
+I just tried removing the parenthesis, but they're required.
