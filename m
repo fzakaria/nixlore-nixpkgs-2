@@ -1,23 +1,19 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud-client: segfault on startup
-Date: Sun, 28 Feb 2021 00:25:57 +0000
-Message-ID: <114468.c787209385@nixpkgs.nixlore.dev>
-In-Reply-To: <114468@nixpkgs.nixlore.dev>
-References: <114468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.xlsx: unbreak
+Date: Sun, 28 Feb 2021 00:54:31 +0000
+Message-ID: <114521.r600206938@nixpkgs.nixlore.dev>
+In-Reply-To: <114521@nixpkgs.nixlore.dev>
+References: <114521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114468#issuecomment-787209385
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114521#pullrequestreview-600206938
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh heck, this update supposed to help with #103680 with similar problems.
+Approved.
 
-Could you try to move cache?
+Confirmed for `x86_64-linux`.
 
-```
-mv .cache/Nextcloud/ .cache/Nextcloud_old
-```
-
-Also, if its important remove your Nextcloud instance URL from you first log.
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
