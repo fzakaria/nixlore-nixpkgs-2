@@ -1,27 +1,27 @@
-From: "wd15" <wd15@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.sfepy: 2019.4 -> 2020.4
-Date: Sun, 28 Feb 2021 20:03:13 +0000
-Message-ID: <114501.rc584352500@nixpkgs.nixlore.dev>
-In-Reply-To: <114501.rc584092214@nixpkgs.nixlore.dev>
-References: <114501@nixpkgs.nixlore.dev> <114501.rc584092214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.tqdm: 4.54.1 -> 4.58.0
+Date: Sun, 28 Feb 2021 20:03:39 +0000
+Message-ID: <114500.rc584352538@nixpkgs.nixlore.dev>
+In-Reply-To: <114500.rc583879870@nixpkgs.nixlore.dev>
+References: <114500@nixpkgs.nixlore.dev> <114500.rc583879870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114501#discussion_r584352500
-X-GitHub-Login: wd15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114500#discussion_r584352538
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/meshio/default.nix b/pkgs/development/python-modules/meshio/default.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/development/python-modules/tqdm/default.nix b/pkgs/development/python-modules/tqdm/default.nix
+> @@ -7,22 +7,32 @@
 > [...]
-> +    netcdf4
-> +    h5py
-> +  ];
-> +
+>    ];
+>  
+> -  checkInputs = [ nose coverage glibcLocales flake8 pytestCheckHook ];
 > +  checkInputs = [
-> +    exdown
-> +    pytestCheckHook
-> +  ];
+> +    nose
+> +    coverage
+> +    glibcLocales
+> +    flake8
 
-Done.
+Sorry, misunderstood you there. You are right, those inputs can be removed. I've also discovered some optional tests which I've also enabled (don't seem particularly expensive).
