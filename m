@@ -1,27 +1,34 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lxd: cleanup and misc fixes
-Date: Sun, 28 Feb 2021 13:04:48 +0000
-Message-ID: <114648.rc584292575@nixpkgs.nixlore.dev>
-In-Reply-To: <114648.rc584287737@nixpkgs.nixlore.dev>
-References: <114648@nixpkgs.nixlore.dev> <114648.rc584287737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nawk: 20180827 -> unstable-2021-02-15, fix noweb and nawk cross-complation
+Date: Sun, 28 Feb 2021 13:05:39 +0000
+Message-ID: <114657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114648#discussion_r584292575
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114657
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/lxd.nix b/nixos/modules/virtualisation/lxd.nix
-> @@ -81,40 +81,58 @@ in {
-> [...]
->  
-> +    systemd.sockets.lxd = {
-> +      description = "LXD UNIX socket";
-> +      wantedBy = [ "sockets.target" ];
-> +
-> +      socketConfig = {
-> +        ListenStream = "/var/lib/lxd/unix.socket";
-> +        SocketMode = "0660" ;
+###### Motivation for this change
+Fix cross-compilation of noweb and nawk. Test with
+```ShellSession
+$ nix build .#pkgsCross.raspberryPi.noweb
+```
+###### Things done
 
-Fixed, thank you.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114657
+base-commit: ad47086deaac249f140a42fb892c2bcd91b816f3
