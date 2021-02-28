@@ -1,68 +1,36 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages: make meta.position point to the right location
-Date: Sun, 28 Feb 2021 11:40:01 +0000
-Message-ID: <114647.patch.d7e5571e1de8@nixpkgs.nixlore.dev>
-In-Reply-To: <114647@nixpkgs.nixlore.dev>
-References: <114647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/lxd: cleanup and misc fixes
+Date: Sun, 28 Feb 2021 11:49:58 +0000
+Message-ID: <114648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114647/commits/d7e5571e1de8709c16db811131c2397c0290fe4a
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114648
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently on master meta.position points to lib/attrsets.nix:362 for
-all perlPackages. The culprit turns out to be lib.recursiveUpdate which
-does the heavy lifting of merging the meta set provided in
-perl-packages.nix and the preset values for homepage and platforms.
-This function internally uses lib.zipAttrsWithNames.
+###### Motivation for this change
 
-The fix is just removing lib.recursiveUpdate and merging the meta set
-manually because the rest of the stuff we are looking to merge in
-buildPerlPackage is not nested.
+Mainly removing udev-settle as part of https://github.com/NixOS/nixpkgs/issues/73095.
+Changes:
 
-Note that this fix only corrects the situation for perlPackages that set
-meta.description: If meta.description is missing, stdenv.mkDerivation
-tries to find name and version which are currently always redefined in
-buildPerlPackage, so meta.position will point to
-`pkgs/development/perl-modules/generic/default.nix` in those cases.
-However the removal of the `name` and `version` redefinitions there are
-a pending TODO, so this should fix itself at some point. Also it is
-entirely possible to just add descriptions for the remaining
-perlPackages without one (which wouldn't be good anyways)!
+- Actually use the zfsSupport option
+- Add documentation URI to lxd.service
+- Add lxd.socket to enable socket activatation
+- Add proper dependencies and remove systemd-udev-settle from lxd.service
+- Set up /var/lib/lxc/rootfs using systemd.tmpfiles
+- Configure safe start and shutdown of lxd.service
+- Configure restart on failures of lxd.service
+
+###### Things done
+
+- [x] Tested via `nixosTests.lxd nixosTests.lxd-nftables`
+- [x] Tested socket activation works (via `lxc list`)
+- [x] Tested starting/stopping lxd.service works
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/perl-modules/generic/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/perl-modules/generic/default.nix b/pkgs/development/perl-modules/generic/default.nix
-index c7b57eae9067..f7ef429ff626 100644
---- a/pkgs/development/perl-modules/generic/default.nix
-+++ b/pkgs/development/perl-modules/generic/default.nix
-@@ -10,8 +10,6 @@ assert attrs?pname -> !(attrs?name);
-  else
-   (x: x))
- toPerlModule(stdenv.mkDerivation (
--  (
--  lib.recursiveUpdate
-   {
-     outputs = [ "out" "devdoc" ];
- 
-@@ -31,11 +29,13 @@ toPerlModule(stdenv.mkDerivation (
-     # https://metacpan.org/pod/release/XSAWYERX/perl-5.26.0/pod/perldelta.pod#Removal-of-the-current-directory-%28%22.%22%29-from-@INC
-     PERL_USE_UNSAFE_INC = "1";
- 
--    meta.homepage = "https://metacpan.org/release/${lib.getName attrs}"; # TODO: phase-out `attrs.name`
--    meta.platforms = perl.meta.platforms;
-+    meta = {
-+      homepage = "https://metacpan.org/release/${lib.getName attrs}"; # TODO: phase-out `attrs.name`
-+      platforms = perl.meta.platforms;
-+    } // (attrs.meta or {});
-   }
--  attrs
--  )
-+  //
-+  (builtins.removeAttrs attrs [ "meta" ])
-   //
-   {
-     pname = "perl${perl.version}-${lib.getName attrs}"; # TODO: phase-out `attrs.name`
+GitHub: https://github.com/NixOS/nixpkgs/pull/114648
+base-commit: 00529f5bba7e4adbcd475e320b3b05332a8ed3ad
