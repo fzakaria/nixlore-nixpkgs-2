@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agate: 2.5.2 -> 2.5.3
-Date: Sun, 28 Feb 2021 17:42:29 +0000
-Message-ID: <114665.merged.1614534149@nixpkgs.nixlore.dev>
-In-Reply-To: <114665@nixpkgs.nixlore.dev>
-References: <114665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lean: 3.26.0 -> 3.27.0
+Date: Sun, 28 Feb 2021 17:46:05 +0000
+Message-ID: <114672.merged.1614534365@nixpkgs.nixlore.dev>
+In-Reply-To: <114672@nixpkgs.nixlore.dev>
+References: <114672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114665
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114672
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16d180a5db9c27a99fb0e56a05920939eb0c1a02.
+Merged into master as da653923e16218150d09e6a5d5e7111adb7ab34d.
