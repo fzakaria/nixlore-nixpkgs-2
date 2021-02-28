@@ -1,33 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "robertoszek" <robertoszek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doctl: 1.56.0 -> 1.57.0
-Date: Sun, 28 Feb 2021 17:30:59 +0000
-Message-ID: <114640.r600282238@nixpkgs.nixlore.dev>
-In-Reply-To: <114640@nixpkgs.nixlore.dev>
-References: <114640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pleroma-bot: init at 0.8.6
+Date: Sun, 28 Feb 2021 17:32:00 +0000
+Message-ID: <114670.rc584329599@nixpkgs.nixlore.dev>
+In-Reply-To: <114670.rc584316379@nixpkgs.nixlore.dev>
+References: <114670@nixpkgs.nixlore.dev> <114670.rc584316379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114640#pullrequestreview-600282238
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114670#discussion_r584329599
+X-GitHub-Login: robertoszek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pleroma-bot/default.nix b/pkgs/development/python-modules/pleroma-bot/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  version = "0.8.6";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "85056df457a49f2adbd36349d821c9401003d91a753de6456ceb805770e38c13";
+> +  };
+> +
+> +  doCheck = false;
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/114640#issuecomment-787487229)
-- [ ] all depending packages build
-- [x] tested on x86_64
-
-```bash
-...ew/pr-114640]$ ./results/doctl/bin/doctl version
-doctl version 1.57.0-release
-...ew/pr-114640]$ ./results/doctl/bin/doctl auth init
-Please authenticate doctl for use with your DigitalOcean account. You can generate a token in the control panel at https://cloud.digitalocean.com/account/api/tokens
-
-Enter your access token: 
-Validating token... OK
-```
-
-Update looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Understood, I changed it to ```fetchFromGitHub``` and added the pytest tests. 
+The package builds successfully and the tests pass.
