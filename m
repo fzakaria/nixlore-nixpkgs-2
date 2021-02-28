@@ -1,35 +1,46 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "Ivan Babrou" <github@ivan.computer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.gssapi: 1.6.10 -> 1.6.12
-Date: Sun, 28 Feb 2021 22:25:04 +0000
-Message-ID: <114702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.gssapi: 1.6.10 -> 1.6.12
+Date: Sun, 28 Feb 2021 22:25:05 +0000
+Message-ID: <114702.patch.b6fa405edd7c@nixpkgs.nixlore.dev>
+In-Reply-To: <114702@nixpkgs.nixlore.dev>
+References: <114702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114702/commits/b6fa405edd7c8c90f7724a896b4e708a854252f5
 X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This includes a fix for Python 3.8 in #105026:
-
-* https://github.com/pythongssapi/python-gssapi/pull/39
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114702
-base-commit: 8cfe583b8712a1cf4d6e09f39875351e4d50e5f8
+ pkgs/development/python-modules/gssapi/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/gssapi/default.nix b/pkgs/development/python-modules/gssapi/default.nix
+index e5149f6025ad..f4bbbfd4ddeb 100644
+--- a/pkgs/development/python-modules/gssapi/default.nix
++++ b/pkgs/development/python-modules/gssapi/default.nix
+@@ -17,20 +17,20 @@
+ 
+ buildPythonPackage rec {
+   pname = "gssapi";
+-  version = "1.6.10";
++  version = "1.6.12";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "pythongssapi";
+     repo = "python-${pname}";
+     rev = "v${version}";
+-    sha256 = "11w8z9ik6zzv3pw3319mz91cgbfkgx0mffxbapqnhilzij2jad4q";
++    sha256 = "sha256-x86/KMcXChPLzoCqR9xwemusWktf/seHLQmEKLco3GQ=";
+   };
+ 
+   # It's used to locate headers
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace "get_output('krb5-config gssapi --prefix')" "'${lib.getDev krb5Full}'"
++      --replace 'get_output(f"{kc} gssapi --prefix")' '"${lib.getDev krb5Full}"'
+   '';
+ 
+   nativeBuildInputs = [
