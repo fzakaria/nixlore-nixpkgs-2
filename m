@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "robertoszek" <robertoszek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apt-cacher-ng: 3.6 -> 3.6.1
-Date: Sun, 28 Feb 2021 16:57:12 +0000
-Message-ID: <114677.patch.d201c8631edc@nixpkgs.nixlore.dev>
-In-Reply-To: <114677@nixpkgs.nixlore.dev>
-References: <114677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pleroma-bot: init at 0.8.6
+Date: Sun, 28 Feb 2021 16:58:40 +0000
+Message-ID: <114670.rc584325648@nixpkgs.nixlore.dev>
+In-Reply-To: <114670.rc584316805@nixpkgs.nixlore.dev>
+References: <114670@nixpkgs.nixlore.dev> <114670.rc584316805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114677/commits/d201c8631edca0f9566cfd7d97fcd7a1158b560e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114670#discussion_r584325648
+X-GitHub-Login: robertoszek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/apt-cacher-ng/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pleroma-bot/default.nix b/pkgs/development/python-modules/pleroma-bot/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    sha256 = "85056df457a49f2adbd36349d821c9401003d91a753de6456ceb805770e38c13";
+> +  };
+> +
+> +  doCheck = false;
+> +  propagatedBuildInputs = [ pyaml requests requests_oauthlib oauthlib ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/robertoszek/pleroma-bot";
 
-diff --git a/pkgs/servers/http/apt-cacher-ng/default.nix b/pkgs/servers/http/apt-cacher-ng/default.nix
-index 72c6286af3f2..4ed03450af76 100644
---- a/pkgs/servers/http/apt-cacher-ng/default.nix
-+++ b/pkgs/servers/http/apt-cacher-ng/default.nix
-@@ -15,11 +15,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "apt-cacher-ng";
--  version = "3.6";
-+  version = "3.6.1";
- 
-   src = fetchurl {
-     url = "http://ftp.debian.org/debian/pool/main/a/apt-cacher-ng/apt-cacher-ng_${version}.orig.tar.xz";
--    sha256 = "sha256-/4jA5acNpHpdQ9kb/1A9thtoUCqsYFxSCr4JLmFYdt4=";
-+    sha256 = "sha256-avyjp4KH7l6OZxnMVDv1U/MIWcadqyPPtnLYzEYkqlA=";
-   };
- 
-   nativeBuildInputs = [ cmake doxygen pkg-config ];
+I wasn't completely sure what the ```homepage``` value should've been in this case. This clears things up, thanks.
