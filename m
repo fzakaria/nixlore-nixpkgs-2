@@ -1,36 +1,43 @@
-From: "KaiHa" <KaiHa@users.noreply.github.com>
+From: "Kai Harries" <kai.harries@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd-boot-builder.py: ignore profile names with invalid chars
-Date: Sun, 28 Feb 2021 10:59:42 +0000
-Message-ID: <114637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd-boot-builder: gracefully ignore errors during entry creation
+Date: Sun, 28 Feb 2021 10:59:43 +0000
+Message-ID: <114637.patch.e2be5dc1f4f1@nixpkgs.nixlore.dev>
+In-Reply-To: <114637@nixpkgs.nixlore.dev>
+References: <114637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114637/commits/e2be5dc1f4f12eaab10ae2311d293c114868ca1b
 X-GitHub-Login: KaiHa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ignore profiles that have chars in their names that are not valid in
-filenames on vfat filesystems.
+Catch and ignore errors during writing of the boot entries.  These
+errors could stem from profile names that are not valid filenames on
+vfat filesystems.
 
 fixes #114552
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114637
-base-commit: c1180834cf5a9cd8b73fcf58a4efc81661620c76
+ .../boot/loader/systemd-boot/systemd-boot-builder.py     | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+index 6bee900c6830..c47a5a81fb2e 100644
+--- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
++++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+@@ -222,9 +222,12 @@ def main():
+         gens += get_generations(profile)
+     remove_old_entries(gens)
+     for gen in gens:
+-        write_entry(*gen, machine_id)
+-        if os.readlink(system_dir(*gen)) == args.default_config:
+-            write_loader_conf(*gen)
++        try:
++            write_entry(*gen, machine_id)
++            if os.readlink(system_dir(*gen)) == args.default_config:
++                write_loader_conf(*gen)
++        except OSError as e:
++            print("ignoring profile '{}' in the list of boot entries because of the following error:\n{}".format(profile, e), file=sys.stderr)
+ 
+     memtest_entry_file = "@efiSysMountPoint@/loader/entries/memtest86.conf"
+     if os.path.exists(memtest_entry_file):
