@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libxcrypt: init at 4.4.18
-Date: Sun, 28 Feb 2021 15:53:58 +0000
-Message-ID: <114635.merged.1614527638@nixpkgs.nixlore.dev>
-In-Reply-To: <114635@nixpkgs.nixlore.dev>
-References: <114635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lean: 3.26.0 -> 3.27.0
+Date: Sun, 28 Feb 2021 15:57:39 +0000
+Message-ID: <114672.c787474081@nixpkgs.nixlore.dev>
+In-Reply-To: <114672@nixpkgs.nixlore.dev>
+References: <114672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114635
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114672#issuecomment-787474081
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2aaaa3ba8638fc40099a0377a13f686fe402d8cd.
+Result of `nixpkgs-review pr 114672` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- lean (lean3)
