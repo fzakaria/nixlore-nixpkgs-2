@@ -1,23 +1,21 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] angr dependencies: 9.0.5739 -> 9.0.5903
-Date: Sun, 28 Feb 2021 11:40:41 +0000
-Message-ID: <114046.rc584282523@nixpkgs.nixlore.dev>
-In-Reply-To: <114046.rc584163052@nixpkgs.nixlore.dev>
-References: <114046@nixpkgs.nixlore.dev> <114046.rc584163052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pymfy: init at 0.9.4
+Date: Sun, 28 Feb 2021 12:17:19 +0000
+Message-ID: <113799.c787443244@nixpkgs.nixlore.dev>
+In-Reply-To: <113799@nixpkgs.nixlore.dev>
+References: <113799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114046#discussion_r584282523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113799#issuecomment-787443244
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ailment/default.nix b/pkgs/development/python-modules/ailment/default.nix
-> @@ -28,5 +29,7 @@ buildPythonPackage rec {
->      homepage = "https://github.com/angr/ailment";
->      license = with licenses; [ bsd2 ];
->      maintainers = with maintainers; [ fab ];
-> +    # pyyex is not available for aarch64
-> +    broken = stdenv.isAarch64;
+Result of `nixpkgs-review pr 113799` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Removed, thanks
+  3 packages built:
+
+- python37Packages.pymfy
+- python38Packages.pymfy
+- python39Packages.pymfy
