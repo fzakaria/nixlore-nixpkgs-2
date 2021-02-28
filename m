@@ -1,63 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.identify: enable tests
-Date: Sun, 28 Feb 2021 11:19:32 +0000
-Message-ID: <114642.patch.3a78ef0d6df5@nixpkgs.nixlore.dev>
-In-Reply-To: <114642@nixpkgs.nixlore.dev>
-References: <114642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsproxy: 0.34.1 -> 0.35.1
+Date: Sun, 28 Feb 2021 11:22:52 +0000
+Message-ID: <114638.c787436378@nixpkgs.nixlore.dev>
+In-Reply-To: <114638@nixpkgs.nixlore.dev>
+References: <114638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114642/commits/3a78ef0d6df54f82eed454e11c136286e6448922
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114638#issuecomment-787436378
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/identify/default.nix       | 25 +++++++++++++------
- 1 file changed, 18 insertions(+), 7 deletions(-)
+Result of `nixpkgs-review pr 114638` at c75fd03b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/identify/default.nix b/pkgs/development/python-modules/identify/default.nix
-index 7da30166eda0..cb4d538da3dd 100644
---- a/pkgs/development/python-modules/identify/default.nix
-+++ b/pkgs/development/python-modules/identify/default.nix
-@@ -1,22 +1,33 @@
--{ lib, buildPythonPackage, fetchPypi }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pytestCheckHook
-+, editdistance
-+}:
- 
- buildPythonPackage rec {
-   pname = "identify";
-   version = "1.6.1";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "7b435803dc79a0f0ce887887a62ad360f3a9e8162ac0db9ee649d5d24085bf30";
-+
-+  src = fetchFromGitHub {
-+    owner = "pre-commit";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1sqhqqjp53dwm8yq4nrgggxbvzs3szbg49z5sj2ss9xzlgmimclm";
-   };
- 
--  pythonImportsCheck = [ "identify" ];
-+  checkInputs = [
-+    editdistance
-+    pytestCheckHook
-+  ];
- 
--  # Tests not included in PyPI tarball
--  doCheck = false;
-+  pythonImportsCheck = [ "identify" ];
- 
-   meta = with lib; {
-     description = "File identification library for Python";
-     homepage = "https://github.com/chriskuehl/identify";
-     license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-   };
- }
+  1 package built:
+
+- dnsproxy <https://gist.github.com/38a6bdb8c0aaebe8c5d3ce800eb2155a>
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/networking/dnsproxy/default.nix:21:5:
+```
+   |
+21 |     license = licenses.gpl3;
+   |     ^
+```
