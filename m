@@ -1,41 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.elmax: 0.1.0 -> 0.1.1
-Date: Sun, 28 Feb 2021 23:15:13 +0000
-Message-ID: <114703.patch.39cc74dbd84a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] home-assistant: allow later httpx releases
+Date: Sun, 28 Feb 2021 23:15:14 +0000
+Message-ID: <114703.patch.98cd269c3f34@nixpkgs.nixlore.dev>
 In-Reply-To: <114703@nixpkgs.nixlore.dev>
 References: <114703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114703/commits/39cc74dbd84afd1d6caf4c03b4a9cd2c5bf6e3c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114703/commits/98cd269c3f340dee35832ef1ee3641598db96600
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/elmax/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/home-assistant/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/elmax/default.nix b/pkgs/development/python-modules/elmax/default.nix
-index 4abd06303bc8..7ec3b8d1c112 100644
---- a/pkgs/development/python-modules/elmax/default.nix
-+++ b/pkgs/development/python-modules/elmax/default.nix
-@@ -9,15 +9,15 @@
- 
- buildPythonPackage rec {
-   pname = "elmax";
--  version = "0.1.0";
-+  version = "0.1.1";
-   format = "pyproject";
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "home-assistant-ecosystem";
-     repo = "python-elmax";
-     rev = version;
--    sha256 = "0np3ixw8khrzb7hd8ly8xv349vnas0myfv9s0ahic58r1l9lcwa4";
-+    sha256 = "sha256-vDISJ/CVOjpM+GPF2TCm3/AMFTWTM0b/+ZPCpAEvNvY=";
-   };
- 
-   nativeBuildInputs = [ poetry-core ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index d5f609eed9dc..2ddd4a45323c 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -87,6 +87,7 @@ in with py.pkgs; buildPythonApplication rec {
+       --replace "bcrypt==3.1.7" "bcrypt>=3.1.7" \
+       --replace "awesomeversion==21.2.2" "awesomeversion>=21.2.2" \
+       --replace "cryptography==3.2" "cryptography" \
++      --replace "httpx==0.16.1" "httpx>=0.16.1" \
+       --replace "pip>=8.0.3,<20.3" "pip" \
+       --replace "pytz>=2020.5" "pytz>=2020.4" \
+       --replace "pyyaml==5.4.1" "pyyaml" \
