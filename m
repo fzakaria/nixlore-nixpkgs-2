@@ -1,33 +1,35 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.identify: 1.5.14 -> 1.6.1
-Date: Sun, 28 Feb 2021 10:17:31 +0000
-Message-ID: <114615.r600242457@nixpkgs.nixlore.dev>
-In-Reply-To: <114615@nixpkgs.nixlore.dev>
-References: <114615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmopolitan: init at 0.3
+Date: Sun, 28 Feb 2021 10:17:41 +0000
+Message-ID: <114628.rc584272336@nixpkgs.nixlore.dev>
+In-Reply-To: <114628.patch.5203f119314b@nixpkgs.nixlore.dev>
+References: <114628@nixpkgs.nixlore.dev> <114628.patch.5203f119314b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114615#pullrequestreview-600242457
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114628#discussion_r584272336
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/cosmopolitan/default.nix b/pkgs/development/libraries/cosmopolitan/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  dontConfigure = true;
+> +  dontFixup = true;
+> +  nativeBuildInputs = [ makeWrapper ];
+> +  enableParallelBuilding = true;
+> +  preBuild = ''
+> +    makeFlagsArray=(SHELL=/bin/sh "MKDIR=mkdir -p")
+> +  '';
+> +  installPhase = ''
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/114615#issuecomment-787428336)
-- [ ] all depending packages build
-- [x] tested on x86_64
+```suggestion
+  enableParallelBuilding = true;
 
-```bash
-...ew/pr-114615/results/python38Packages.identify/lib/python3.8/site-packages]$ python
-Python 3.8.8 (default, Feb 19 2021, 11:04:50) 
-[GCC 10.2.0] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> from identify import identify
->>> identify.tags_from_path('/run/current-system/sw/bin/bash')
-{'symlink'}
+  preBuild = ''
+    makeFlagsArray=(SHELL=/bin/sh "MKDIR=mkdir -p")
+  '';
+
+  installPhase = ''
 ```
-
-Update looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
