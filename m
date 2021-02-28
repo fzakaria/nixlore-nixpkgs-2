@@ -1,33 +1,31 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustPlatform.cargoBuildHook: do not use when buildPhase is set
-Date: Sun, 28 Feb 2021 15:09:35 +0000
-Message-ID: <114669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustPlatform.cargoBuildHook: do not use when buildPhase is set
+Date: Sun, 28 Feb 2021 15:09:36 +0000
+Message-ID: <114669.patch.fa0af36c2766@nixpkgs.nixlore.dev>
+In-Reply-To: <114669@nixpkgs.nixlore.dev>
+References: <114669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114669/commits/fa0af36c2766340dc8f8e55592b201a2652495b5
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 See #114659.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114669
-base-commit: 539bc499c25d02bc59965d56c27faf81c7e2e9f8
+ pkgs/build-support/rust/hooks/cargo-build-hook.sh | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/rust/hooks/cargo-build-hook.sh b/pkgs/build-support/rust/hooks/cargo-build-hook.sh
+index 54f4512d67ca..0714e0db76f8 100644
+--- a/pkgs/build-support/rust/hooks/cargo-build-hook.sh
++++ b/pkgs/build-support/rust/hooks/cargo-build-hook.sh
+@@ -32,4 +32,6 @@ cargoBuildHook() {
+     echo "Finished cargoBuildHook"
+ }
+ 
+-buildPhase=cargoBuildHook
++if [ -z "${buildPhase-}" ]; then
++  buildPhase=cargoBuildHook
++fi
