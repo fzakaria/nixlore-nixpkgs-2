@@ -1,19 +1,15 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lxd: cleanup and misc fixes
-Date: Sun, 28 Feb 2021 14:01:45 +0000
-Message-ID: <114648.r600262401@nixpkgs.nixlore.dev>
-In-Reply-To: <114648@nixpkgs.nixlore.dev>
-References: <114648@nixpkgs.nixlore.dev>
+Subject: Re: gnome-tour: build fails to find generated resources
+Date: Sun, 28 Feb 2021 14:02:40 +0000
+Message-ID: <114659.c787457351@nixpkgs.nixlore.dev>
+In-Reply-To: <114659@nixpkgs.nixlore.dev>
+References: <114659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114648#pullrequestreview-600262401
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114659#issuecomment-787457351
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks great, thanks!
-
-Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
+Gonna try to just switch it to `cargoSetupHook`. We should probably update gnome docs for Rust+Gnome packages
