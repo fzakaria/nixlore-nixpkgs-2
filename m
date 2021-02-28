@@ -1,34 +1,71 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-tour: fix build
-Date: Sun, 28 Feb 2021 15:26:10 +0000
-Message-ID: <114673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-tour: fix build
+Date: Sun, 28 Feb 2021 15:26:11 +0000
+Message-ID: <114673.patch.69ea22c3da1a@nixpkgs.nixlore.dev>
+In-Reply-To: <114673@nixpkgs.nixlore.dev>
+References: <114673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114673/commits/69ea22c3da1a488ec5c7683ba55d146fdb5174d7
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes https://github.com/NixOS/nixpkgs/issues/114659
-
-There might be other packages broken, so I'm going to see if the gnome test builds locally.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114673
-base-commit: 77cd85e8ee0b1ab5f8b38768aae6c80a5198f9b9
+ pkgs/desktops/gnome-3/core/gnome-tour/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/core/gnome-tour/default.nix b/pkgs/desktops/gnome-3/core/gnome-tour/default.nix
+index 2b84442620db..61f8761ce817 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-tour/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-tour/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, stdenv
+ , rustPlatform
+ , gettext
+ , meson
+@@ -15,9 +16,11 @@
+ , gnome3
+ , libhandy
+ , librsvg
++, rustc
++, cargo
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++stdenv.mkDerivation rec {
+   pname = "gnome-tour";
+   version = "3.38.0";
+ 
+@@ -30,6 +33,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   nativeBuildInputs = [
+     appstream-glib
++    cargo
+     desktop-file-utils
+     gettext
+     glib # glib-compile-resources
+@@ -37,6 +41,8 @@ rustPlatform.buildRustPackage rec {
+     ninja
+     pkg-config
+     python3
++    rustPlatform.cargoSetupHook
++    rustc
+     wrapGAppsHook
+   ];
+ 
+@@ -48,12 +54,6 @@ rustPlatform.buildRustPackage rec {
+     librsvg
+   ];
+ 
+-  # Don't use buildRustPackage phases, only use it for rust deps setup
+-  configurePhase = null;
+-  buildPhase = null;
+-  checkPhase = null;
+-  installPhase = null;
+-
+   postPatch = ''
+     chmod +x build-aux/meson_post_install.py
+     patchShebangs build-aux/meson_post_install.py
