@@ -1,15 +1,34 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] kubernetes: 1.9.5 -> 1.20.4
-Date: Mon, 01 Mar 2021 13:06:01 +0000
-Message-ID: <114722.c787934558@nixpkgs.nixlore.dev>
-In-Reply-To: <114722@nixpkgs.nixlore.dev>
-References: <114722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/libvirtd: remove systemd-udev-settle
+Date: Mon, 01 Mar 2021 13:06:13 +0000
+Message-ID: <114748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114722#issuecomment-787934558
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114748
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Concede to #114737
+###### Motivation for this change
+
+Removing systemd-udev-settle as part of #73095.
+
+This dependency has been added in 65eae4d, when NixOS switched to
+systemd, as a substitute for the previous udevtrigger and hasn't been
+touched since. It's probably unneeded as the upstream unit[1] doesn't
+do it and I haven't found any mention of any problem in NixOS or the
+upstream issue trackers.
+
+[1]: https://gitlab.com/libvirt/libvirt/-/blob/master/src/remote/libvirtd.service.in
+
+
+###### Things done
+
+- [ ] Tested this doesn't break the libvirtd.service
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114748
+base-commit: e72375464b32eac1d749e4905c17baf68320c73b
