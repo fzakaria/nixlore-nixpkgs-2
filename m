@@ -1,32 +1,28 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/anbox: remove systemd-udev-settle
-Date: Mon, 01 Mar 2021 18:32:00 +0000
-Message-ID: <114772.patch.879fcdf7784c@nixpkgs.nixlore.dev>
-In-Reply-To: <114772@nixpkgs.nixlore.dev>
-References: <114772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umr: init at unstable-2021-02-18
+Date: Mon, 01 Mar 2021 18:32:49 +0000
+Message-ID: <114754.rc584954107@nixpkgs.nixlore.dev>
+In-Reply-To: <114754.rc584876188@nixpkgs.nixlore.dev>
+References: <114754@nixpkgs.nixlore.dev> <114754.rc584876188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114772/commits/879fcdf7784c611d3e24ca0bb994c3abf7290905
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114754#discussion_r584954107
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The anbox session manager seems to start without issues when
-systemd-udev-settle is masked or the dependency removed.
----
- nixos/modules/virtualisation/anbox.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/development/misc/umr/default.nix b/pkgs/development/misc/umr/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    libpciaccess
+> +    llvmPackages.llvm
+> +    ncurses
+> +  ];
+> +
+> +  # Remove static libraries (there are no dynamic libraries in there)
+> +  postInstall = ''
+> +    rm -r $out/lib
 
-diff --git a/nixos/modules/virtualisation/anbox.nix b/nixos/modules/virtualisation/anbox.nix
-index da5df3580734..7b096bd1a9fb 100644
---- a/nixos/modules/virtualisation/anbox.nix
-+++ b/nixos/modules/virtualisation/anbox.nix
-@@ -98,7 +98,6 @@ in
-       environment.XDG_RUNTIME_DIR="${anboxloc}";
- 
-       wantedBy = [ "multi-user.target" ];
--      after = [ "systemd-udev-settle.service" ];
-       preStart = let
-         initsh = pkgs.writeText "nixos-init" (''
-           #!/system/bin/sh
+No, seems like there is no such option. `umrcore` needs to be built as a dependency of `umr` and the `CMakeLists.txt` unconditionally install it.
+I don’t know if there is a way to tell CMake to skip installing some targets.
