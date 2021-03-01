@@ -1,41 +1,33 @@
-From: "bdeenm" <50838159+bdeenm@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add files via upload
-Date: Mon, 01 Mar 2021 10:12:50 +0000
-Message-ID: <114734.patch.60948312d5ba@nixpkgs.nixlore.dev>
-In-Reply-To: <114734@nixpkgs.nixlore.dev>
-References: <114734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] virtualbox: fix build on linux 5.11
+Date: Mon, 01 Mar 2021 10:14:17 +0000
+Message-ID: <114735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114734/commits/60948312d5ba557952a11e8feb5f320a2caabfe9
-X-GitHub-Login: bdeenm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114735
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update stm32cubemx version
----
- pkgs/development/tools/misc/stm32cubemx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/misc/stm32cubemx/default.nix b/pkgs/development/tools/misc/stm32cubemx/default.nix
-index 3b754e4c91bb..749def2a208d 100644
---- a/pkgs/development/tools/misc/stm32cubemx/default.nix
-+++ b/pkgs/development/tools/misc/stm32cubemx/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, requireFile, makeDesktopItem, libicns, imagemagick, jre, fetchzip }:
- 
- let
--  version = "6.0.1";
-+  version = "6.1.1";
-   desktopItem = makeDesktopItem {
-     name = "stm32CubeMX";
-     exec = "stm32cubemx";
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchzip {
-     url = "https://sw-center.st.com/packs/resource/library/stm32cube_mx_v${builtins.replaceStrings ["."] [""] version}.zip";
--    sha256 = "15vxca1pgpgxgiz4wisrw0lylffdwnn4n46z9n0q37f8hmzlrk8f";
-+    sha256 = "0hkak00ssk0vv9b4yszqkrczqd77kgnmp2pzsmk3vr4jxz1ld3a9";
-     stripRoot= false;
-   };
- 
+Fixes building of Virtualbox when using Linux 5.11. This is already fixed upstream (https://www.virtualbox.org/ticket/20198) but no new version has been released yet.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114735
+base-commit: 5f7a2783db5d7082d1cbab492c60fbff48e2b5cb
