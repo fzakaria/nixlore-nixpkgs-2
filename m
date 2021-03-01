@@ -1,38 +1,32 @@
-From: "ryneeverett" <ryneeverett@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tartube: 2.3.085 -> 2.3.110
-Date: Mon, 01 Mar 2021 01:22:53 +0000
-Message-ID: <114715.patch.4ad6a1244053@nixpkgs.nixlore.dev>
-In-Reply-To: <114715@nixpkgs.nixlore.dev>
-References: <114715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging] cargo/hooks: allow hooks to be disabled
+Date: Mon, 01 Mar 2021 01:29:31 +0000
+Message-ID: <114716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114715/commits/4ad6a124405308606ba4e516eae4ffaaced52d3d
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114716
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/tartube/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+For `gnome-tour` we want meson to do the build, however, there was no way to conditionally disable the buildRustPackage hooks
 
-diff --git a/pkgs/applications/video/tartube/default.nix b/pkgs/applications/video/tartube/default.nix
-index 3619d4ee5e32..69f777541a46 100644
---- a/pkgs/applications/video/tartube/default.nix
-+++ b/pkgs/applications/video/tartube/default.nix
-@@ -15,13 +15,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "tartube";
--  version = "2.3.085";
-+  version = "2.3.110";
- 
-   src = fetchFromGitHub {
-     owner = "axcore";
-     repo = "tartube";
-     rev = "v${version}";
--    sha256 = "bkz64nj6748552ZMRcL/I1lUXGpZjaATUEqv3Kkphck=";
-+    sha256 = "0sdbd2lsc4bvgkwi55arjwbzwmq05abfmv6vsrvz4gsdv8s8wha5";
-   };
- 
-   nativeBuildInputs = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114716
+base-commit: 913394a1d92829cd0ea7114607279ec390a185a6
