@@ -1,33 +1,27 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: =?utf-8?q?Bastian_K=C3=B6cher?= <info@kchr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rust-analyzer: 2021-02-22 -> 2021-03-01
-Date: Mon, 01 Mar 2021 11:23:56 +0000
-Message-ID: <114739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rust-analyzer: 2021-02-22 -> 2021-03-01
+Date: Mon, 01 Mar 2021 11:23:57 +0000
+Message-ID: <114739.patch.d8ce2df744a7@nixpkgs.nixlore.dev>
+In-Reply-To: <114739@nixpkgs.nixlore.dev>
+References: <114739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114739/commits/d8ce2df744a7a92ee45ec2a98796a2053df5996c
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-CC @oxalica @lovesegfault
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114739
-base-commit: 9a55d0b373e631dcfd5a6cf4ce8f1c14c9f888ac
+ .../node-packages/node-packages.nix           | 4643 +++++++++--------
+ .../tools/rust/rust-analyzer/default.nix      |    6 +-
+ .../rust-analyzer/build-deps/package.json     |    6 +-
+ 3 files changed, 2373 insertions(+), 2282 deletions(-)
+
+[nixlore: this patch is 464260 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+diff --git a/pkgs/development/tools/rust/rust-analyzer/default.nix b/pkgs/development/tools/rust/rust-analyzer/default.nix
+diff --git a/pkgs/misc/vscode-extensions/rust-analyzer/build-deps/package.json b/pkgs/misc/vscode-extensions/rust-analyzer/build-deps/package.json
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/d8ce2df744a7a92ee45ec2a98796a2053df5996c.patch
