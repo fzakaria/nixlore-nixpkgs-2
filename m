@@ -1,15 +1,17 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/gitlab: Clean config dir, switch to puma, split PreStart script and more
-Date: Mon, 01 Mar 2021 12:37:53 +0000
-Message-ID: <113635.merged.1614602273@nixpkgs.nixlore.dev>
-In-Reply-To: <113635@nixpkgs.nixlore.dev>
-References: <113635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fish: 3.1.2 -> 3.2.0
+Date: Mon, 01 Mar 2021 14:05:12 +0000
+Message-ID: <113932.c787974007@nixpkgs.nixlore.dev>
+In-Reply-To: <113932@nixpkgs.nixlore.dev>
+References: <113932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113635
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113932#issuecomment-787974007
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e72375464b32eac1d749e4905c17baf68320c73b.
+Fish 3.2.0 is out: https://github.com/fish-shell/fish-shell/releases/tag/3.2.0
+
+I've added a commit to use the 3.2.0 release.
