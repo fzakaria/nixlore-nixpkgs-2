@@ -1,15 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sage: adapt eclib test expected output, revert cypari2 update
-Date: Mon, 01 Mar 2021 13:55:17 +0000
-Message-ID: <114747.c787966730@nixpkgs.nixlore.dev>
-In-Reply-To: <114747@nixpkgs.nixlore.dev>
-References: <114747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyuv: 1.2.0 -> 1.4.0
+Date: Mon, 01 Mar 2021 14:07:18 +0000
+Message-ID: <114738.merged.1614607638@nixpkgs.nixlore.dev>
+In-Reply-To: <114738@nixpkgs.nixlore.dev>
+References: <114738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114747#issuecomment-787966730
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114738
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build sage
+Merged into master as ea61c060174ee7250a3ee759cb4ac53fcdd87a4f.
