@@ -1,15 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gnome3: Package all the Gnome extensions
-Date: Sun, 28 Feb 2021 22:40:24 +0000
-Message-ID: <108414.c787537650@nixpkgs.nixlore.dev>
-In-Reply-To: <108414@nixpkgs.nixlore.dev>
-References: <108414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] fix string escaping
+Date: Mon, 01 Mar 2021 05:27:09 +0000
+Message-ID: <108086.c787649297@nixpkgs.nixlore.dev>
+In-Reply-To: <108086@nixpkgs.nixlore.dev>
+References: <108086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108414#issuecomment-787537650
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108086#issuecomment-787649297
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I went ahead and renamed all the packages according to my previous comment. I really like the new names a lot more. I did a quick check and there don't seem to be any name collisions so far.
+I cannot, I have no full nixpkgs git repo locally (checking out will eat monthly packet of mobile Internet) and GitHub web ui has no squash
