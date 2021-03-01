@@ -1,68 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gssapi: 1.6.10 -> 1.6.12
-Date: Mon, 01 Mar 2021 11:21:49 +0000
-Message-ID: <114702.c787872625@nixpkgs.nixlore.dev>
-In-Reply-To: <114702@nixpkgs.nixlore.dev>
-References: <114702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust-analyzer: 2021-02-22 -> 2021-03-01
+Date: Mon, 01 Mar 2021 11:23:56 +0000
+Message-ID: <114739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114702#issuecomment-787872625
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114739
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+###### Motivation for this change
 
-Result of `nixpkgs-review pr 114702` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
 
-9 packages built:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- python37Packages.aioasuswrt
-- python37Packages.asyncssh
-- python37Packages.gssapi
-- python38Packages.aioasuswrt
-- python38Packages.asyncssh
-- python38Packages.gssapi
-- python39Packages.aioasuswrt
-- python39Packages.asyncssh
-- python39Packages.gssapi
+CC @oxalica @lovesegfault
 
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-python37Packages.gssapi:
-
-warning: maintainers-missing
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/gssapi/default.nix:74:3:
-```
-   |
-74 |   meta = with lib; {
-   |   ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
-warning: duplicate-check-inputs
-Dependencies listed in `propagatedBuildInputs` should not be repeated in `checkInputs`.
-
-Detected duplicates:
-
-- python3.7-six-1.15.0
-
-Near pkgs/development/python-modules/gssapi/default.nix:50:3:
-```
-   |
-50 |   checkInputs = [
-   |   ^
-```
-Near pkgs/development/python-modules/gssapi/default.nix:41:3:
-```
-   |
-41 |   propagatedBuildInputs =  [
-   |   ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/duplicate-check-inputs.md
-
-Please remove six from checkInputs.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114739
+base-commit: 9a55d0b373e631dcfd5a6cf4ce8f1c14c9f888ac
