@@ -1,27 +1,29 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urserver: 3.6.0.745 -> 3.9.0.2465
-Date: Mon, 01 Mar 2021 12:24:56 +0000
-Message-ID: <114727.rc584669678@nixpkgs.nixlore.dev>
-In-Reply-To: <114727.rc584574911@nixpkgs.nixlore.dev>
-References: <114727@nixpkgs.nixlore.dev> <114727.rc584574911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pleroma-bot: init at 0.8.6
+Date: Mon, 01 Mar 2021 12:25:37 +0000
+Message-ID: <114670.rc584670137@nixpkgs.nixlore.dev>
+In-Reply-To: <114670.patch.14b60caa6eba@nixpkgs.nixlore.dev>
+References: <114670@nixpkgs.nixlore.dev> <114670.patch.14b60caa6eba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114727#discussion_r584669678
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114670#discussion_r584670137
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/urserver/default.nix b/pkgs/servers/urserver/default.nix
-> @@ -9,11 +9,11 @@
+> diff --git a/pkgs/development/python-modules/pleroma-bot/default.nix b/pkgs/development/python-modules/pleroma-bot/default.nix
+> @@ -0,0 +1,34 @@
 > [...]
->    pname = "urserver";
-> -  version = "3.6.0.745";
-> +  version = "3.9.0.2465";
->  
->    src = fetchurl {
-> -    url = "https://www.unifiedremote.com/static/builds/server/linux-x64/745/urserver-${version}.tar.gz";
-> -    sha256 = "1ib9317bg9n4knwnlbrn1wfkyrjalj8js3a6h7zlcl8h8xc0szc8";
-> +    url = "https://www.unifiedremote.com/static/builds/server/linux-x64/2465/urserver-${version}.tar.gz";
+> +buildPythonPackage rec {
+> +  pname = "pleroma-bot";
+> +  version = "0.8.6";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "robertoszek";
+> +    repo = "pleroma-bot";
+> +    rev = "0.8.6";
 
-Made an attempt, feel free to correct me.
+```suggestion
+    rev = version;
+```
