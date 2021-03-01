@@ -1,31 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] megasync: 4.3.5.0 -> 4.4.0.0
-Date: Mon, 01 Mar 2021 20:07:46 +0000
-Message-ID: <114776.c788235257@nixpkgs.nixlore.dev>
-In-Reply-To: <114776@nixpkgs.nixlore.dev>
-References: <114776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] remove many unused inputs; amule, python27Packages.requests: mark broken; Revert "qemu: guard desktop file removal"
+Date: Mon, 01 Mar 2021 20:08:00 +0000
+Message-ID: <114768.r601121014@nixpkgs.nixlore.dev>
+In-Reply-To: <114768@nixpkgs.nixlore.dev>
+References: <114768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114776#issuecomment-788235257
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114768#pullrequestreview-601121014
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114776` at d41b0ba8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+LGTM for python-jq, which is the only thing I've touched in here (I think)
 
-- megasync <https://gist.github.com/23f640135594ce8d1b13178c7265ef04>
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `fetchpatch`.
-Near pkgs/applications/misc/megasync/default.nix:10:3:
-```
-   |
-10 | , fetchpatch
-   |   ^
-```
+Reviewed-by: benley <benley@users.noreply.github.com>
