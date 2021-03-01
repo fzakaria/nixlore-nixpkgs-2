@@ -1,24 +1,46 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.httpx: 0.16.1 -> 0.17.0
-Date: Mon, 01 Mar 2021 09:06:36 +0000
-Message-ID: <114703.rc584544770@nixpkgs.nixlore.dev>
-In-Reply-To: <114703.rc584525510@nixpkgs.nixlore.dev>
-References: <114703@nixpkgs.nixlore.dev> <114703.rc584525510@nixpkgs.nixlore.dev>
+Date: Mon, 01 Mar 2021 09:09:40 +0000
+Message-ID: <114703.c787787724@nixpkgs.nixlore.dev>
+In-Reply-To: <114703@nixpkgs.nixlore.dev>
+References: <114703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114703#discussion_r584544770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114703#issuecomment-787787724
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-httpx/default.nix b/pkgs/development/python-modules/pytest-httpx/default.nix
-> @@ -13,6 +13,11 @@ buildPythonPackage rec {
->  
->    propagatedBuildInputs = [ httpx pytest ];
->  
-> +  postPatch = ''
-> +    # https://github.com/Colin-b/pytest_httpx/issues/35
-> +    substituteInPlace setup.py --replace "httpx==0.16.*" "httpx>=0.16.*"
+Result of `nixpkgs-review pr 114703` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Oh, nice that they already providing an update.
+  28 packages built:
+
+- datasette (python38Packages.datasette)
+- google-music-scripts
+- home-assistant
+- python37Packages.PyRMVtransport
+- python37Packages.axis
+- python37Packages.datasette
+- python37Packages.elmax
+- python37Packages.entrance
+- python37Packages.entrance-with-router-features
+- python37Packages.fastapi
+- python37Packages.google-music
+- python37Packages.httpx
+- python37Packages.pytest-httpx
+- python37Packages.respx
+- python37Packages.sanic
+- python37Packages.sanic-auth
+- python38Packages.PyRMVtransport
+- python38Packages.axis
+- python38Packages.elmax
+- python38Packages.entrance
+- python38Packages.entrance-with-router-features
+- python38Packages.fastapi
+- python38Packages.google-music
+- python38Packages.httpx
+- python38Packages.pytest-httpx
+- python38Packages.respx
+- python38Packages.sanic
+- python38Packages.sanic-auth
