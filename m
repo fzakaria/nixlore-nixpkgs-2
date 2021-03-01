@@ -1,46 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.httpx: 0.16.1 -> 0.17.0
-Date: Mon, 01 Mar 2021 09:09:40 +0000
-Message-ID: <114703.c787787724@nixpkgs.nixlore.dev>
-In-Reply-To: <114703@nixpkgs.nixlore.dev>
-References: <114703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmopolitan: init at 0.3
+Date: Mon, 01 Mar 2021 09:16:23 +0000
+Message-ID: <114628.rc584551084@nixpkgs.nixlore.dev>
+In-Reply-To: <114628.rc584366172@nixpkgs.nixlore.dev>
+References: <114628@nixpkgs.nixlore.dev> <114628.rc584366172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114703#issuecomment-787787724
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114628#discussion_r584551084
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114703` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/cosmopolitan/default.nix b/pkgs/development/libraries/cosmopolitan/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    owner = "jart";
+> +    repo = "cosmopolitan";
+> +    rev = "94afa982c35d4322999b5591f6d41d5cfc3f19a5";
+> +    sha256 = "sha256-LaXkFMoArg5LUw4AdyhOqxzSJLdQCwHVBK2+lXVmxuI=";
+> +  };
+> +
+> +  postPatch = ''
+> +    sed -i -e "s|/usr/bin/env bash|/bin/sh|" build/findtmp
 
-  28 packages built:
-
-- datasette (python38Packages.datasette)
-- google-music-scripts
-- home-assistant
-- python37Packages.PyRMVtransport
-- python37Packages.axis
-- python37Packages.datasette
-- python37Packages.elmax
-- python37Packages.entrance
-- python37Packages.entrance-with-router-features
-- python37Packages.fastapi
-- python37Packages.google-music
-- python37Packages.httpx
-- python37Packages.pytest-httpx
-- python37Packages.respx
-- python37Packages.sanic
-- python37Packages.sanic-auth
-- python38Packages.PyRMVtransport
-- python38Packages.axis
-- python38Packages.elmax
-- python38Packages.entrance
-- python38Packages.entrance-with-router-features
-- python38Packages.fastapi
-- python38Packages.google-music
-- python38Packages.httpx
-- python38Packages.pytest-httpx
-- python38Packages.respx
-- python38Packages.sanic
-- python38Packages.sanic-auth
+You're correct.
