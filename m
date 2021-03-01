@@ -1,29 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: console.earlySetup does not build
-Date: Mon, 01 Mar 2021 09:30:07 +0000
-Message-ID: <114698.c787802725@nixpkgs.nixlore.dev>
-In-Reply-To: <114698@nixpkgs.nixlore.dev>
-References: <114698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] kubernetes: 1.9.5 -> 1.20.4
+Date: Mon, 01 Mar 2021 09:32:33 +0000
+Message-ID: <114722.c787804457@nixpkgs.nixlore.dev>
+In-Reply-To: <114722@nixpkgs.nixlore.dev>
+References: <114722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114698#issuecomment-787802725
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114722#issuecomment-787804457
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@collares: Yeah, I think you're not supposed to put the suffix in the font name. 
-```
-   console.font
-           The font used for the virtual
-           consoles. Leave empty to use
-           whatever the setfont program
-           considers the default font.
-
-           Type: string
-
-           Default: "Lat2-Terminus16"
-
-           Example: "LatArCyrHeb-16"
-
-```
+The title should be "kubernetes: 1.19.5 -> 1.20.4" (note 19 instead of 20)
