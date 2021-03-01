@@ -1,45 +1,56 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "Yurii Matsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] kubernetes: 1.19.5 -> 1.20.4 (dockerd -> containerd)
-Date: Mon, 01 Mar 2021 11:10:06 +0000
-Message-ID: <114737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] kubernetes: 1.19.5 -> 1.20.4
+Date: Mon, 01 Mar 2021 11:10:07 +0000
+Message-ID: <114737.patch.fc750b2000a1@nixpkgs.nixlore.dev>
+In-Reply-To: <114737@nixpkgs.nixlore.dev>
+References: <114737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114737/commits/fc750b2000a1cfb31cc4cf2a409f16f243d2f9c0
 X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-This is an alternative to #109275 and #114722
-
-Since docker 20.X has removed dockershim and Kubernetes as well has deprecated docker as container-runtime, it seemed sensible to switch to containerd as default runtime for the NixOS module.
-
-The standard RBAC and DNS tests pass on my machine: `nix-build nixos/release.nix -A tests.kubernetes.rbac.singlenode -A tests.kubernetes.rbac.multinode -A tests.kubernetes.dns.singlenode -A tests.kubernetes.dns.multinode`
-
-The PR is WIP because it still lacks documentation. Notably rel-notes, but probably also updates to sec-kubernetes in the manual.
-
-Also, I'd like reviewers input to the question of how production ready the container runtime should be configured? Currently, I've gone with a minimal containerd.toml and minimal systemd parameters for the service. For production workloads, one likely want to configure things like ulimiits, oom-scores, cgroup params etc. Some of these settings are already set explicitly for `virtualisation.docker`, so users might expect this to be taken care of upstream.
-
-Let me hear your thoughts.
-
-cc @saschagrunert  @srhb
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114737
-base-commit: a72f92cc89582f89d9f71ebaef04ae4bca47f3af
+ .../networking/cluster/kubernetes/default.nix             | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/kubernetes/default.nix b/pkgs/applications/networking/cluster/kubernetes/default.nix
+index d4ec9cf5ef30..184f36c69f7a 100644
+--- a/pkgs/applications/networking/cluster/kubernetes/default.nix
++++ b/pkgs/applications/networking/cluster/kubernetes/default.nix
+@@ -20,13 +20,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "kubernetes";
+-  version = "1.19.5";
++  version = "1.20.4";
+ 
+   src = fetchFromGitHub {
+     owner = "kubernetes";
+     repo = "kubernetes";
+     rev = "v${version}";
+-    sha256 = "15bv620fj4x731f2z2a9dcdss18rk379kc40g49bpqsdn42jjx2z";
++    sha256 = "0nni351ya688dphdkpyq94p3wjw2kigg85kmalwdpv5wpz1abl5g";
+   };
+ 
+   nativeBuildInputs = [ removeReferencesTo makeWrapper which go rsync installShellFiles ];
+@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
+ 
+   postBuild = ''
+     ./hack/update-generated-docs.sh
+-    (cd build/pause && cc pause.c -o pause)
++    (cd build/pause/linux && cc pause.c -o pause)
+   '';
+ 
+   installPhase = ''
+@@ -61,7 +61,7 @@ stdenv.mkDerivation rec {
+       install -D _output/local/go/bin/''${p##*/} -t $out/bin
+     done
+ 
+-    install -D build/pause/pause -t $pause/bin
++    install -D build/pause/linux/pause -t $pause/bin
+     installManPage docs/man/man1/*.[1-9]
+ 
+     cp cluster/addons/addon-manager/kube-addons.sh $out/bin/kube-addons
