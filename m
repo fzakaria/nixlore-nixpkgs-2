@@ -1,27 +1,36 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urserver: 3.6.0.745 -> 3.9.0.2465
-Date: Mon, 01 Mar 2021 18:10:43 +0000
-Message-ID: <114727.rc584939098@nixpkgs.nixlore.dev>
-In-Reply-To: <114727.rc584908259@nixpkgs.nixlore.dev>
-References: <114727@nixpkgs.nixlore.dev> <114727.rc584908259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pyvicare: init at 0.2.5
+Date: Mon, 01 Mar 2021 18:13:53 +0000
+Message-ID: <114771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114727#discussion_r584939098
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114771
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/urserver/default.nix b/pkgs/servers/urserver/default.nix
-> @@ -9,11 +9,11 @@
-> [...]
->    pname = "urserver";
-> -  version = "3.6.0.745";
-> +  version = "3.9.0.2465";
->  
->    src = fetchurl {
-> -    url = "https://www.unifiedremote.com/static/builds/server/linux-x64/745/urserver-${version}.tar.gz";
-> -    sha256 = "1ib9317bg9n4knwnlbrn1wfkyrjalj8js3a6h7zlcl8h8xc0szc8";
-> +    url = "https://www.unifiedremote.com/static/builds/server/linux-x64/${builtins.elemAt (builtins.splitVersion "${version}") 3}/urserver-${version}.tar.gz";
+###### Motivation for this change
+Python Library to access Viessmann ViCare API
 
-I get `undefined variable 'elemAt'`? Same for `splitVersion` of course. The `"${...}"` can indeed be removed.
+https://github.com/somm15/PyViCare
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114771
+base-commit: 82f8784f6a0b6c7fc6c57a734d9a49baff70e33e
