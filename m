@@ -1,51 +1,31 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.w3lib: Fix build failure with Python 3.8.8
-Date: Mon, 01 Mar 2021 19:56:04 +0000
-Message-ID: <114778.patch.9e18a6780f6a@nixpkgs.nixlore.dev>
-In-Reply-To: <114778@nixpkgs.nixlore.dev>
-References: <114778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megasync: 4.3.5.0 -> 4.4.0.0
+Date: Mon, 01 Mar 2021 20:07:46 +0000
+Message-ID: <114776.c788235257@nixpkgs.nixlore.dev>
+In-Reply-To: <114776@nixpkgs.nixlore.dev>
+References: <114776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114778/commits/9e18a6780f6a7f929a38bbf1391fd30ca85c0d10
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114776#issuecomment-788235257
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In Python 3.6.13, 3.7.10, 3.8.8, and 3.9.2, urllib.parse.parse_qsl no
-longer treats ; as a separator by default to fix CVE-2021-23336
-(https://bugs.python.org/issue42967). This broke one of the tests for
-w3lib (https://github.com/scrapy/w3lib/issues/164).
+Result of `nixpkgs-review pr 114776` at d41b0ba8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
----
- pkgs/development/python-modules/w3lib/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+  1 package built:
 
-diff --git a/pkgs/development/python-modules/w3lib/default.nix b/pkgs/development/python-modules/w3lib/default.nix
-index 0c80423e36a2..e49202184b0b 100644
---- a/pkgs/development/python-modules/w3lib/default.nix
-+++ b/pkgs/development/python-modules/w3lib/default.nix
-@@ -3,6 +3,7 @@
- , fetchPypi
- , six
- , pytest
-+, fetchpatch
- }:
- 
- buildPythonPackage rec {
-@@ -14,6 +15,14 @@ buildPythonPackage rec {
-     sha256 = "1pv02lvvmgz2qb61vz1jkjc04fgm4hpfvaj5zm4i3mjp64hd1mha";
-   };
- 
-+  patches = [
-+    # Remove test broken by Python CVE-2021-23336 fix
-+    (fetchpatch {
-+      url = "https://github.com/scrapy/w3lib/pull/165/commits/78054f19bfe20555792b0f336b423921fe88b994.patch";
-+      sha256 = "1fb40gk2dk6rlap7nxm5sii3id054plx0yq2gkzcs10gpv1a8vpc";
-+    })
-+  ];
-+
-   buildInputs = [ six pytest ];
- 
-   meta = with lib; {
+- megasync <https://gist.github.com/23f640135594ce8d1b13178c7265ef04>
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/applications/misc/megasync/default.nix:10:3:
+```
+   |
+10 | , fetchpatch
+   |   ^
+```
