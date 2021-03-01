@@ -1,32 +1,22 @@
-From: "tgunnoe" <tgunnoe@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/sourcehut: init
-Date: Sun, 28 Feb 2021 20:27:50 +0000
-Message-ID: <113244.rc584355606@nixpkgs.nixlore.dev>
-In-Reply-To: <113244.patch.6d76ab1e4e9f@nixpkgs.nixlore.dev>
-References: <113244@nixpkgs.nixlore.dev> <113244.patch.6d76ab1e4e9f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_cosmopolitan_libc_for_"=CE=B1c=CF=84=C2=B5=CE=B1lly_p=CE=B4?= =?utf-8?q?r=CF=84=CE=B1bl=CE=B5_=CE=B5x=CE=B5c=C2=B5=CF=84=CE=B1bl=CE=B5"?= =?utf-8?q?s?=
+Date: Mon, 01 Mar 2021 00:52:20 +0000
+Message-ID: <113195.c787565868@nixpkgs.nixlore.dev>
+In-Reply-To: <113195@nixpkgs.nixlore.dev>
+References: <113195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#discussion_r584355606
-X-GitHub-Login: tgunnoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113195#issuecomment-787565868
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/sourcehut/git.nix b/nixos/modules/services/misc/sourcehut/git.nix
-> @@ -0,0 +1,220 @@
-> [...]
-> +        ];
-> +      };
-> +    };
-> +
-> +    systemd = {
-> +      tmpfiles.rules = [
-> +        # /var/log is owned by root
-> +        "f /var/log/gitsrht-shell 0644 ${user} ${user} -"
+A hack around the problem:
 
-```suggestion
-        "f /var/log/gitsrht-shell 0644 ${user} ${user} -"
-        "f /var/log/gitsrht-update-hook 0644 ${user} ${user} -"
-        "f /var/log/gitsrht-dispatch 0644 ${user} ${user} -"
 ```
-I encountered not having a `/var/log/gitsrht-update-hook` and gitsrht unable to write to it. Then I found [this page](https://man.sr.ht/git.sr.ht/configuration.md#ssh-dispatch) that talks about the other as well.
+#!@shell@
+cp @original@ $TMP/@name@
+chmod +w $TMP/@name@
+exec @name@ "$@"
+```
