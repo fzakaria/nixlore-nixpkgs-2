@@ -1,108 +1,94 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] dwarf-fortress/themes: update
-Date: Mon, 01 Mar 2021 00:19:29 +0000
-Message-ID: <114710.patch.c9b4921952ea@nixpkgs.nixlore.dev>
-In-Reply-To: <114710@nixpkgs.nixlore.dev>
-References: <114710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptopp: run configure.sh before make
+Date: Mon, 01 Mar 2021 00:24:15 +0000
+Message-ID: <114707.c787556578@nixpkgs.nixlore.dev>
+In-Reply-To: <114707@nixpkgs.nixlore.dev>
+References: <114707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114710/commits/c9b4921952ea89fdc082f2df0c75ff6fc26b6606
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114707#issuecomment-787556578
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/dwarf-fortress/themes/themes.json | 40 ++++++++++----------
- 1 file changed, 20 insertions(+), 20 deletions(-)
+Result of `nixpkgs-review pr 114707` at 5b91e71e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/games/dwarf-fortress/themes/themes.json b/pkgs/games/dwarf-fortress/themes/themes.json
-index 8b0b9127d5b1..1b2449addf40 100644
---- a/pkgs/games/dwarf-fortress/themes/themes.json
-+++ b/pkgs/games/dwarf-fortress/themes/themes.json
-@@ -1,8 +1,8 @@
- [
-   {
-     "name": "afro-graphics",
--    "version": "47.04",
--    "sha256": "1x1ir0qi3g8wgzwm1pnrkrqb6lhnjq87vs30l8kva6y5wr4sz7q0"
-+    "version": "47.05",
-+    "sha256": "0gqrxb4bbx1h93xjz4ygd7yp8g5barj2zc6y7xvr94ww8b9a2r28"
-   },
-   {
-     "name": "autoreiv",
-@@ -21,13 +21,13 @@
-   },
-   {
-     "name": "gemset",
--    "version": "47.04",
--    "sha256": "015nkkdnpykhz6a1n8qi3wgap19a4wavz4n2xbvfa4g770lcjd92"
-+    "version": "47.05",
-+    "sha256": "1ivsbj71w3zwxnaz0405xhqhn4yzdfziijc0s0vmbmcphhhqnjaj"
-   },
-   {
-     "name": "ironhand",
--    "version": "47.04",
--    "sha256": "0x3hi1isgc2cv7c3qz87rm7ik0kbd748djpnghvjdqpj3a0n1ih2"
-+    "version": "47.05",
-+    "sha256": "003yrwishkzf6nvr6xlldbnd3x7rf5ds7l91mc0npdq1lcl0br9w"
-   },
-   {
-     "name": "jolly-bastion",
-@@ -36,33 +36,33 @@
-   },
-   {
-     "name": "mayday",
--    "version": "47.04a",
--    "sha256": "1hpj40762n81grsddg3nc5jxc0bqmy2xamxvsgxzb2bx0b7akz0w"
-+    "version": "47.05",
-+    "sha256": "17sdvr9a98xx5r2nrr3m4jlddvlb4h6qlch8r23g9g4mj0hsifnj"
-   },
-   {
-     "name": "meph",
--    "version": "47.04_v5.5.0_V1.1.2",
--    "sha256": "0q8hfm66rag61qd2hab7lsr4nyg52bn1hvy6bl7z6kv4yj5cra50"
-+    "version": "47.05_v5.5.1-V",
-+    "sha256": "1kiqxiqw686dii5x7zav2nsw15csg0grv4h8hrb764rl4fw6x9nl"
-   },
-   {
-     "name": "obsidian",
--    "version": "47.04a",
--    "sha256": "0y5kmj362i9y8w1n5d1nx80yq88c0xqps9i02gvnls6r421a4nms"
-+    "version": "47.05",
-+    "sha256": "1dkwdwm52fsj4gqqqr5vppbsk8a4kd3i7d3qawawgl0qn6q139xs"
-   },
-   {
-     "name": "phoebus",
--    "version": "47.04a",
--    "sha256": "1ihbqs5a3b8pydbcynblvgw2bxkgr9hhpmgjlji7a7zvz8m6h6pw"
-+    "version": "47.05",
-+    "sha256": "18pn3dqyk9hp82gva92c6y3vk52s366rrx74rdnvahswdr5dmq4d"
-   },
-   {
-     "name": "rally-ho",
--    "version": "47.04",
--    "sha256": "0pmvpfbj07ll674lw7mjgkb4kgjk4mxr82fjq4ppvwrnzx6vi2g0"
-+    "version": "47.05",
-+    "sha256": "1h3jqq0yq2rbzbl70sq85lgdpwswczpay16kqfwq1n8zdisl4gqn"
-   },
-   {
-     "name": "spacefox",
--    "version": "47.04",
--    "sha256": "0sk3k5bcpfl2xind4vfrgzbcqqbw0mg47pm3d3h44vi6hl3bdaqj"
-+    "version": "47.05a",
-+    "sha256": "1y1rbsxr1m0mb2k02q6gh24c4nyqc9lw98dvfckp2bzc5f9cx3ks"
-   },
-   {
-     "name": "taffer",
-@@ -76,8 +76,8 @@
-   },
-   {
-     "name": "vettlingr",
--    "version": "1.4a",
--    "sha256": "1p4y0dm52rb49dnmcnivddlsd94m4gr1pxn04fpjbrvck22klgpj"
-+    "version": "47.05",
-+    "sha256": "0s1vy3ssp1hk8f6wlkz09xy5v747dpbsgw5vi6i1mq3lnlcy68vq"
-   },
-   {
-     "name": "wanderlust",
+  2 packages marked as broken and skipped:
+
+- libsForQt512.plasma-vault
+- ring-daemon
+
+  10 packages failed to build:
+
+- amule <https://gist.github.com/2162efe77a0468e9f771a9aa19334c7a>
+- amuleDaemon <https://gist.github.com/b34912e31ea7fe95c59119375d099370>
+- amuleGui <https://gist.github.com/9d865df7c731a5273ad42a4809485190>
+- cryfs <https://gist.github.com/30ddff1e049044d39c1aa14801c03e9e>
+- cryptopp <https://gist.github.com/b4395a2c9cd34385e9a83bd974c4ce2e>
+- libsForQt5.plasma-vault <https://gist.github.com/03f3f814e055998f9796d2adf81b9853> (libsForQt515.plasma-vault ,plasma5Packages.plasma-vault)
+- libsForQt514.plasma-vault <https://gist.github.com/49842d996e7039f7d12b5d13cfda95ba>
+- megacmd <https://gist.github.com/a5f43ef068fff8d70382a675c8a97c0c>
+- megasync <https://gist.github.com/49a9b12e9fde17c34155ff74b1929226>
+- rockbox_utility <https://gist.github.com/24bc3e41b34c9bf09536b04f77532108>
+
+  2 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `nasm`.
+Near pkgs/development/libraries/crypto++/default.nix:1:33:
+```
+  |
+1 | { lib, stdenv, fetchFromGitHub, nasm, which
+  |                                 ^
+```
+- warning: unused-argument
+
+Unused argument: `which`.
+Near pkgs/development/libraries/crypto++/default.nix:1:39:
+```
+  |
+1 | { lib, stdenv, fetchFromGitHub, nasm, which
+  |                                       ^
+```
+--------
+
+Result of `nixpkgs-review pr 114707` at 5b91e71e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- libsForQt512.plasma-vault
+- ring-daemon
+
+  8 packages failed to build:
+
+- amule <https://gist.github.com/6b59e56360bf0d3cd0edb51dcf42bd0b>
+- amuleDaemon <https://gist.github.com/3105aac2a8164d23aa36b970750c6458>
+- amuleGui <https://gist.github.com/b348a03d347979171966522aed1463d3>
+- cryfs <https://gist.github.com/c264359dfa8ae9ac145d52aee790a142>
+- cryptopp <https://gist.github.com/c4b6d77a779c3071f0052481724e4c2e>
+- libsForQt5.plasma-vault <https://gist.github.com/54f422bed8d31c74806b4ea9884f3f3c> (libsForQt515.plasma-vault ,plasma5Packages.plasma-vault)
+- libsForQt514.plasma-vault <https://gist.github.com/04f680999efab7bc6cdd864124e99809>
+- rockbox_utility <https://gist.github.com/a7a3ac62fcd458c8a7bab68406ca8d75>
+
+  2 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `nasm`.
+Near pkgs/development/libraries/crypto++/default.nix:1:33:
+```
+  |
+1 | { lib, stdenv, fetchFromGitHub, nasm, which
+  |                                 ^
+```
+- warning: unused-argument
+
+Unused argument: `which`.
+Near pkgs/development/libraries/crypto++/default.nix:1:39:
+```
+  |
+1 | { lib, stdenv, fetchFromGitHub, nasm, which
+  |                                       ^
+```
