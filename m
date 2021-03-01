@@ -1,15 +1,15 @@
 From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: console.earlySetup does not build
-Date: Mon, 01 Mar 2021 22:36:20 +0000
-Message-ID: <114698.closed.1614638180@nixpkgs.nixlore.dev>
-In-Reply-To: <114698@nixpkgs.nixlore.dev>
-References: <114698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix console.earlySetup
+Date: Mon, 01 Mar 2021 22:36:35 +0000
+Message-ID: <114700.c788354718@nixpkgs.nixlore.dev>
+In-Reply-To: <114700@nixpkgs.nixlore.dev>
+References: <114700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114700#issuecomment-788354718
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+this PR is no longer relevant...
