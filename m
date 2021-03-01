@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkit-qt-1: 0.112 -> 0.113 and drop the old qt4 version
-Date: Mon, 01 Mar 2021 09:50:06 +0000
-Message-ID: <114726.rc584573917@nixpkgs.nixlore.dev>
-In-Reply-To: <114726.rc584483850@nixpkgs.nixlore.dev>
-References: <114726@nixpkgs.nixlore.dev> <114726.rc584483850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urserver: 3.6.0.745 -> 3.9.0.2465
+Date: Mon, 01 Mar 2021 09:51:39 +0000
+Message-ID: <114727.rc584574911@nixpkgs.nixlore.dev>
+In-Reply-To: <114727.patch.a8ce931064b7@nixpkgs.nixlore.dev>
+References: <114727@nixpkgs.nixlore.dev> <114727.patch.a8ce931064b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114726#discussion_r584573917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114727#discussion_r584574911
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/polkit-qt-1/default.nix b/pkgs/development/libraries/polkit-qt-1/default.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/servers/urserver/default.nix b/pkgs/servers/urserver/default.nix
+> @@ -9,11 +9,11 @@
 > [...]
-> +, cmake
-> +, pkg-config
-> +, polkit
-> +, glib
-> +, pcre
-> +, libselinux
-> +, libsepol
-> +, utillinux
+>    pname = "urserver";
+> -  version = "3.6.0.745";
+> +  version = "3.9.0.2465";
+>  
+>    src = fetchurl {
+> -    url = "https://www.unifiedremote.com/static/builds/server/linux-x64/745/urserver-${version}.tar.gz";
+> -    sha256 = "1ib9317bg9n4knwnlbrn1wfkyrjalj8js3a6h7zlcl8h8xc0szc8";
+> +    url = "https://www.unifiedremote.com/static/builds/server/linux-x64/2465/urserver-${version}.tar.gz";
 
-ofborg and hydra do not allow using aliases and utillinux is an alias to util-linux. Same with pkgconfig and pkg-config.
+Can we take the patch release number from version and put it in here?
