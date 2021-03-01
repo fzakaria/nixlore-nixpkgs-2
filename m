@@ -1,40 +1,32 @@
-From: "Jan Solanti" <jhs@psonet.com>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] spirv-tools: 2020.2 -> 2020.7
-Date: Mon, 01 Mar 2021 01:03:20 +0000
-Message-ID: <114714.patch.5549f168bf11@nixpkgs.nixlore.dev>
-In-Reply-To: <114714@nixpkgs.nixlore.dev>
-References: <114714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tartube: 2.3.085 -> 2.3.110
+Date: Mon, 01 Mar 2021 01:22:52 +0000
+Message-ID: <114715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114714/commits/5549f168bf11e96f0597f9820df01fd1010c392b
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114715
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/spirv-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Version bump.
 
-diff --git a/pkgs/development/tools/spirv-tools/default.nix b/pkgs/development/tools/spirv-tools/default.nix
-index 57f04b00c0d2..38dc7377e6c8 100644
---- a/pkgs/development/tools/spirv-tools/default.nix
-+++ b/pkgs/development/tools/spirv-tools/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchFromGitHub, cmake, python3, spirv-headers }:
- let
-   # Update spirv-headers rev in lockstep according to DEPs file
--  version = "2020.2";
-+  version = "2020.7";
- in
- 
- stdenv.mkDerivation rec {
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-     owner = "KhronosGroup";
-     repo = "SPIRV-Tools";
-     rev = "v${version}";
--    sha256 = "00b7xgyrcb2qq63pp3cnw5q1xqx2d9rfn65lai6n6r89s1vh3vg6";
-+    sha256 = "FCRCZ4jHMvcMJhpxKMQdYcIAauRHLqVIP2/5CLdXPkk=";
-   };
- 
-   nativeBuildInputs = [ cmake python3 ];
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114715
+base-commit: 6ed55034eec21f50c33afe7b4c4f5c13d49eba72
