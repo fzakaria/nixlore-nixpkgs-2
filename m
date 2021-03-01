@@ -1,92 +1,53 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shattered-pixel-dungeon: 0.9.1d -> 0.9.2
-Date: Mon, 01 Mar 2021 15:53:11 +0000
-Message-ID: <114760.c788057387@nixpkgs.nixlore.dev>
-In-Reply-To: <114760@nixpkgs.nixlore.dev>
-References: <114760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sage: adapt eclib test expected output, revert cypari2 update
+Date: Mon, 01 Mar 2021 15:53:40 +0000
+Message-ID: <114747.c788057786@nixpkgs.nixlore.dev>
+In-Reply-To: <114747@nixpkgs.nixlore.dev>
+References: <114747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114760#issuecomment-788057387
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114747#issuecomment-788057786
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114760` at 1cb701f5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@omasanori @timokau @7c6f434c This is now ready for review. Note that I initially tried to upgrade to eclib 20210226, but this new version causes extra test failures so we must be careful to not let other people update it for the time being. I reported this at https://github.com/JohnCremona/eclib/issues/64, and the conclusion is that Sage requires a patch to set precision parameters properly under eclib 20210226.
 
-  1 package built:
+The eclib 20210226 extra failures are:
 
-- shattered-pixel-dungeon <https://gist.github.com/6e5685136e816cbb197b60bbd0c5b8bc>
-
-  3 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/games/shattered-pixel-dungeon/default.nix:59:3:
 ```
-   |
-59 |   buildPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/games/shattered-pixel-dungeon/default.nix:68:3:
-```
-   |
-68 |   installPhase = ''
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/games/shattered-pixel-dungeon/default.nix:84:5:
-```
-   |
-84 |     license = licenses.gpl3;
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 114760` at 1cb701f5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- shattered-pixel-dungeon <https://gist.github.com/8d8423dcbf509bbce5a847b42e608cbe>
-
-  3 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/games/shattered-pixel-dungeon/default.nix:59:3:
-```
-   |
-59 |   buildPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/games/shattered-pixel-dungeon/default.nix:68:3:
-```
-   |
-68 |   installPhase = ''
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/games/shattered-pixel-dungeon/default.nix:84:5:
-```
-   |
-84 |     license = licenses.gpl3;
-   |     ^
+sage -t --long --random-seed=0 /nix/store/k9x5qwik8cdr9vm782v5ha116j097qn4-sage-src-9.2/src/sage/schemes/elliptic_curves/ell_rational_field.py
+**********************************************************************
+File "/nix/store/k9x5qwik8cdr9vm782v5ha116j097qn4-sage-src-9.2/src/sage/schemes/elliptic_curves/ell_rational_field.py", line 1877, in sage.schemes.elliptic_curves.ell_rational_field.EllipticCurve_rational_field.?
+Failed example:
+    r, s, G = E.simon_two_descent(); r,s
+Expected:
+    (8, 8)
+Got:
+    After 10 attempts at enlargement, giving up!
+    --points not proved 5-saturated,
+    5-saturation failed!
+    Failed to saturate MW basis at primes [ 5 ]
+    5 After 10 attempts at enlargement, giving up!
+    --points not proved 5-saturated,
+    5-saturation failed!
+    Failed to saturate MW basis at primes [ 5 ]
+    5 After 10 attempts at enlargement, giving up!
+    --points not proved 5-saturated,
+    5-saturation failed!
+    Failed to saturate MW basis at primes [ 5 ]
+    (8, 8)
+**********************************************************************
+File "/nix/store/k9x5qwik8cdr9vm782v5ha116j097qn4-sage-src-9.2/src/sage/schemes/elliptic_curves/ell_rational_field.py", line 1883, in sage.schemes.elliptic_curves.ell_rational_field.EllipticCurve_rational_field.?
+Failed example:
+    E.simon_two_descent()
+Expected:
+    (2, 3, [(-1/4 : 2377/8 : 1), (323/4 : 1891/8 : 1)])
+Got:
+    5 (2, 3, [(-1/4 : 2377/8 : 1), (323/4 : 1891/8 : 1)])
+**********************************************************************
+1 item had failures:
+   2 of  88 in sage.schemes.elliptic_curves.ell_rational_field.EllipticCurve_rational_field.?
+    [849 tests, 2 failures, 195.74 s]
 ```
