@@ -1,38 +1,41 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/libvirtd: remove systemd-udev-settle
-Date: Mon, 01 Mar 2021 13:06:14 +0000
-Message-ID: <114748.patch.e3202496cf43@nixpkgs.nixlore.dev>
-In-Reply-To: <114748@nixpkgs.nixlore.dev>
-References: <114748@nixpkgs.nixlore.dev>
+Subject: trezor-suite: ERR_CERT_AUTHORITY_INVALID
+Date: Mon, 01 Mar 2021 13:22:41 +0000
+Message-ID: <114749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114748/commits/e3202496cf43f3a97e4c8b387a637f115729b25a
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114749
+X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This dependency has been added in 65eae4d, when NixOS switched to
-systemd, as a substitute for the previous udevtrigger and hasn't been
-touched since. It's probably unneeded as the upstream unit[1] doesn't
-do it and I haven't found any mention of any problem in NixOS or the
-upstream issue trackers.
+**Describe the bug**
+When running trezor-suite, it shows this error:
+```
+2021-03-01T13:05:12.455Z - ERROR(auto-updater): An error happened: Error: net::ERR_CERT_AUTHORITY_INVALID
+2021-03-01T13:05:12.552Z - ERROR(console-log): auto-updater Error: Uncaught Error: net::ERR_CERT_AUTHORITY_INVALID - file:///_next/static/chunks/pages/_app-bcc300a3dd226ea8c0ab.js:1
+```
+I think adding pkgs.cacerts to `extraPkgs` as described [here in the nixpkgs manual](https://nixos.org/manual/nixpkgs/stable/#ssec-pkgs-appimageTools-wrapping) might fix this, but I wanted to have some feedback first as I don't have a way to test it as the error only comes up with the cached package.
 
-[1]: https://gitlab.com/libvirt/libvirt/-/blob/master/src/remote/libvirtd.service.in
+**To Reproduce**
+Steps to reproduce the behavior:
+1. install via configuration.nix or in user profile
+2. run `trezor-suite` or start with `.desktop` file
+
+**Additional context**
+It runs fine when I build it on my machine with `nix-build -A trezor-suite`, but not when running the hydra-built package
+
+**Notify maintainers**
+
+@prusnak
+
+**Metadata**
+```
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.17, NixOS, 20.09.20210222.6c49557 (Nightingale)`
+```
+
 ---
- nixos/modules/virtualisation/libvirtd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
-index 1d6a9457dde4..6357baf29e01 100644
---- a/nixos/modules/virtualisation/libvirtd.nix
-+++ b/nixos/modules/virtualisation/libvirtd.nix
-@@ -213,7 +213,7 @@ in {
- 
-     systemd.services.libvirtd = {
-       requires = [ "libvirtd-config.service" ];
--      after = [ "systemd-udev-settle.service" "libvirtd-config.service" ]
-+      after = [ "libvirtd-config.service" ]
-               ++ optional vswitch.enable "ovs-vswitchd.service";
- 
-       environment.LIBVIRTD_ARGS = escapeShellArgs (
+GitHub: https://github.com/NixOS/nixpkgs/issues/114749
