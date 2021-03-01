@@ -1,17 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "JonathanReeve" <JonathanReeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] elasticmq-server: 0.14.6 -> 1.2.0, add passthru.tests
-Date: Sat, 27 Feb 2021 22:09:18 +0000
-Message-ID: <97299.r600198760@nixpkgs.nixlore.dev>
-In-Reply-To: <97299@nixpkgs.nixlore.dev>
-References: <97299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protege: init at 5.5.0
+Date: Mon, 01 Mar 2021 17:41:03 +0000
+Message-ID: <97365.c788137409@nixpkgs.nixlore.dev>
+In-Reply-To: <97365@nixpkgs.nixlore.dev>
+References: <97365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97299#pullrequestreview-600198760
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97365#issuecomment-788137409
+X-GitHub-Login: JonathanReeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I'd love to see this package included. What can be done to fix it up? One thing is, I notice it doesn't build unless I also include `appimagekit`, which provides the `desktop-file-validate' binary it needs. 
 
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+But then it seems to give lots of errors while running it, so I'm not sure what's going on here.
