@@ -1,54 +1,31 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.nvim-ale-diagnostic: init at 2021-03-01
-Date: Mon, 01 Mar 2021 23:30:30 +0000
-Message-ID: <114788.patch.1e5fed697af4@nixpkgs.nixlore.dev>
-In-Reply-To: <114788@nixpkgs.nixlore.dev>
-References: <114788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vms-empire: 1.15 -> 1.16
+Date: Mon, 01 Mar 2021 23:31:53 +0000
+Message-ID: <114789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114788/commits/1e5fed697af4391057d9deda2645ebc448e0eb62
-X-GitHub-Login: onsails
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114789
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 5dc582ca350d..ad33bd7473a0 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -2938,6 +2938,18 @@ let
-     meta.homepage = "https://github.com/ChristianChiarulli/nvcode-color-schemes.vim/";
-   };
- 
-+  nvim-ale-diagnostic = buildVimPluginFrom2Nix {
-+    pname = "nvim-ale-diagnostic";
-+    version = "2021-03-01";
-+    src = fetchFromGitHub {
-+      owner = "nathunsmitty";
-+      repo = "nvim-ale-diagnostic";
-+      rev = "0d1d7a7ba78e9ad0b57060ba7372c486cb341139";
-+      sha256 = "0pd47yxac81dxp3w3a5pf5k16pc5j9m2pqwdf5nnxwy0by94nak9";
-+    };
-+    meta.homepage = "https://github.com/nathunsmitty/nvim-ale-diagnostic/";
-+  };
-+
-   nvim-cm-racer = buildVimPluginFrom2Nix {
-     pname = "nvim-cm-racer";
-     version = "2017-07-27";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index bfe9006506b3..c216d2a7d446 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -373,6 +373,7 @@ nanotech/jellybeans.vim
- natebosch/vim-lsc
- nathanaelkane/vim-indent-guides
- nathangrigg/vim-beancount
-+nathunsmitty/nvim-ale-diagnostic@main
- navicore/vissort.vim
- nbouscal/vim-stylish-haskell
- ncm2/float-preview.nvim
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114789
+base-commit: 544139a32bd150cdca8ca0bfa35e8fb9c8aada19
