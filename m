@@ -1,39 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mob: 1.2.0 -> 1.3.0
-Date: Mon, 01 Mar 2021 15:34:53 +0000
-Message-ID: <114759.patch.4b78eae861ca@nixpkgs.nixlore.dev>
-In-Reply-To: <114759@nixpkgs.nixlore.dev>
-References: <114759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pymediaroom: init at 0.6.4.1
+Date: Mon, 01 Mar 2021 15:35:40 +0000
+Message-ID: <114757.c788040839@nixpkgs.nixlore.dev>
+In-Reply-To: <114757@nixpkgs.nixlore.dev>
+References: <114757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114759/commits/4b78eae861ca3ad925b3e3f177d039de03f82e26
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114757#issuecomment-788040839
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mob/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 114757` at e4b18f11 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/mob/default.nix b/pkgs/applications/misc/mob/default.nix
-index 12843ffb98c6..75013f0931f4 100644
---- a/pkgs/applications/misc/mob/default.nix
-+++ b/pkgs/applications/misc/mob/default.nix
-@@ -2,14 +2,14 @@
- 
- buildGoPackage rec {
-   pname = "mob";
--  version = "1.2.0";
-+  version = "1.3.0";
-   goPackagePath = "github.com/remotemobprogramming/mob";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "remotemobprogramming";
-     repo = pname;
--    sha256 = "sha256-hBzSf3UUW2FUp1jG1sPt7vN1iDybdMox/h6xHVrM7DY=";
-+    sha256 = "sha256-uzWr6wWO6niocJ8yLc1Uu9Wt/FXlCuQrC0RJkgVlphM=";
-   };
- 
-   meta = with lib; {
+  3 packages built:
+
+- python37Packages.pymediaroom <https://gist.github.com/cde1f93185bf0f6ec395030bf4294a81>
+- python38Packages.pymediaroom <https://gist.github.com/7a9bed40dd75ef21d7d44011c1ec4500>
+- python39Packages.pymediaroom <https://gist.github.com/8564f50cd19bdeb812c401356dc59b1e>
