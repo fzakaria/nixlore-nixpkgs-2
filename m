@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urserver: 3.6.0.745 -> 3.9.0.2465
-Date: Mon, 01 Mar 2021 09:51:39 +0000
-Message-ID: <114727.rc584574911@nixpkgs.nixlore.dev>
-In-Reply-To: <114727.patch.a8ce931064b7@nixpkgs.nixlore.dev>
-References: <114727@nixpkgs.nixlore.dev> <114727.patch.a8ce931064b7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-criterion: init at 1.0.0
+Date: Mon, 01 Mar 2021 09:52:12 +0000
+Message-ID: <114728.rc584575283@nixpkgs.nixlore.dev>
+In-Reply-To: <114728.patch.1a96fcd85f70@nixpkgs.nixlore.dev>
+References: <114728@nixpkgs.nixlore.dev> <114728.patch.1a96fcd85f70@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114727#discussion_r584574911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114728#discussion_r584575283
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/urserver/default.nix b/pkgs/servers/urserver/default.nix
-> @@ -9,11 +9,11 @@
+> diff --git a/pkgs/development/tools/rust/cargo-criterion/default.nix b/pkgs/development/tools/rust/cargo-criterion/default.nix
+> @@ -0,0 +1,25 @@
 > [...]
->    pname = "urserver";
-> -  version = "3.6.0.745";
-> +  version = "3.9.0.2465";
->  
->    src = fetchurl {
-> -    url = "https://www.unifiedremote.com/static/builds/server/linux-x64/745/urserver-${version}.tar.gz";
-> -    sha256 = "1ib9317bg9n4knwnlbrn1wfkyrjalj8js3a6h7zlcl8h8xc0szc8";
-> +    url = "https://www.unifiedremote.com/static/builds/server/linux-x64/2465/urserver-${version}.tar.gz";
+> +
+> +  meta = with lib; {
+> +    description = "Cargo extension for running Criterion.rs benchmarks";
+> +    homepage = "https://github.com/bheisler/cargo-criterion";
+> +    license = with licenses; [
+> +      asl20 # or
+> +      mit
+> +    ];
 
-Can we take the patch release number from version and put it in here?
+```suggestion
+    license = with licenses; [ asl20 /* or */ mit ];
+```
