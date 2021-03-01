@@ -1,27 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdu: enable tests and fix version output
-Date: Mon, 01 Mar 2021 08:13:19 +0000
-Message-ID: <113304.rc584513872@nixpkgs.nixlore.dev>
-In-Reply-To: <113304.rc584507960@nixpkgs.nixlore.dev>
-References: <113304@nixpkgs.nixlore.dev> <113304.rc584507960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zrepl: init
+Date: Mon, 01 Mar 2021 14:01:01 +0000
+Message-ID: <113090.c787970816@nixpkgs.nixlore.dev>
+In-Reply-To: <113090@nixpkgs.nixlore.dev>
+References: <113090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113304#discussion_r584513872
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113090#issuecomment-787970816
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/gdu/default.nix b/pkgs/tools/system/gdu/default.nix
-> @@ -15,18 +16,26 @@ buildGoModule rec {
-> [...]
->  
->    nativeBuildInputs = [ installShellFiles ];
->  
-> +  buildFlagsArray = [
-> +    "-ldflags="
-> +    "-s"
-> +    "-w"
-> +    "-X github.com/dundee/gdu/v${lib.strings.substring 0 1 version}/build.Version=${version}"
+@cole-h 
 
-Thanks
+I never got around to finishing it, but if you want to build something with structured config options, here's a start: https://github.com/Baughn/machine-config/tree/master/zrepl
