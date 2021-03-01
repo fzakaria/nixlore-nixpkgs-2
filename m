@@ -1,19 +1,17 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] remove many unused inputs; amule, python27Packages.requests: mark broken; Revert "qemu: guard desktop file removal"
-Date: Mon, 01 Mar 2021 20:08:00 +0000
-Message-ID: <114768.r601121014@nixpkgs.nixlore.dev>
-In-Reply-To: <114768@nixpkgs.nixlore.dev>
-References: <114768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver: 7.3.5 -> 21.0.0
+Date: Mon, 01 Mar 2021 20:16:35 +0000
+Message-ID: <114693.c788241269@nixpkgs.nixlore.dev>
+In-Reply-To: <114693@nixpkgs.nixlore.dev>
+References: <114693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114768#pullrequestreview-601121014
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114693#issuecomment-788241269
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+By the way, I wasn't running on `nix-on-droid`, but on Mobile NixOS, "bare metal" on the Linux OS, like any other standard enough aarch64-linux target.
 
-LGTM for python-jq, which is the only thing I've touched in here (I think)
-
-Reviewed-by: benley <benley@users.noreply.github.com>
+And I confirm it works as expected still.
