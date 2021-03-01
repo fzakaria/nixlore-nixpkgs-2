@@ -1,26 +1,27 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] fish: 3.1.2 -> 3.2.0
-Date: Mon, 01 Mar 2021 21:49:43 +0000
-Message-ID: <113932.rc585074365@nixpkgs.nixlore.dev>
-In-Reply-To: <113932.rc585023667@nixpkgs.nixlore.dev>
-References: <113932@nixpkgs.nixlore.dev> <113932.rc585023667@nixpkgs.nixlore.dev>
+Date: Mon, 01 Mar 2021 21:53:44 +0000
+Message-ID: <113932.rc585076809@nixpkgs.nixlore.dev>
+In-Reply-To: <113932.patch.641a8c02dad8@nixpkgs.nixlore.dev>
+References: <113932@nixpkgs.nixlore.dev> <113932.patch.641a8c02dad8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113932#discussion_r585074365
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113932#discussion_r585076809
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/fish/dont-codesign-on-mac.diff b/pkgs/shells/fish/dont-codesign-on-mac.diff
-> @@ -4,9 +4,9 @@ index 7d220a032..786b60e6e 100644
->  +++ b/CMakeLists.txt
->  @@ -183,7 +183,6 @@ ENDFUNCTION(CODESIGN_ON_MAC target)
->   # Define a function to link dependencies.
-> - FUNCTION(FISH_LINK_DEPS_AND_SIGN target)
-> -   TARGET_LINK_LIBRARIES(${target} fishlib)
-> --  CODESIGN_ON_MAC(${target})
-> - ENDFUNCTION(FISH_LINK_DEPS_AND_SIGN)
-> + function(FISH_LINK_DEPS_AND_SIGN target)
+> diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
+> @@ -139,13 +139,38 @@ let
+> [...]
+> +      sha256 = "sha256-TwKT7Z9qa3fkfUHvq+YvMxnobvyL+DzFhzMET7xvkhE=";
+>      };
+>  
+> -    # We don't have access to the codesign executable, so we patch this out.
+> -    # For more information, see: https://github.com/fish-shell/fish-shell/issues/6952
+> -    patches = lib.optional stdenv.isDarwin ./dont-codesign-on-mac.diff;
+> +    # Fix FHS paths in tests
+> +    postPatch = ''
 
-Thanks! Deleted the patch and added the flag.
+Can this also go in 6944e359dc35bf6c0b80a358c4601d2ead852a18 (`fish: execute fish tests`)?
