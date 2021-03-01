@@ -1,25 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spirv-tools: 2020.2 -> 2020.7
-Date: Mon, 01 Mar 2021 09:58:41 +0000
-Message-ID: <114714.rc584579863@nixpkgs.nixlore.dev>
-In-Reply-To: <114714.patch.9e9062b54c2b@nixpkgs.nixlore.dev>
-References: <114714@nixpkgs.nixlore.dev> <114714.patch.9e9062b54c2b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dwarf-fortress: 0.47.04 -> 0.47.05
+Date: Mon, 01 Mar 2021 09:59:27 +0000
+Message-ID: <114710.rc584580398@nixpkgs.nixlore.dev>
+In-Reply-To: <114710.patch.eb41bf549b60@nixpkgs.nixlore.dev>
+References: <114710@nixpkgs.nixlore.dev> <114710.patch.eb41bf549b60@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114714#discussion_r584579863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114710#discussion_r584580398
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/spirv-headers/default.nix b/pkgs/development/libraries/spirv-headers/default.nix
-> @@ -2,13 +2,13 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "spirv-headers";
-> -  version = "1.5.3";
-> +  version = "2020-01-27";
+> diff --git a/pkgs/games/dwarf-fortress/dfhack/default.nix b/pkgs/games/dwarf-fortress/dfhack/default.nix
+> @@ -58,6 +58,13 @@ let
+> [...]
+> +    "0.47.05" = {
+> +      dfHackRelease = "0.47.05-beta1";
+> +      sha256 = "sha256-i/LPUBnkHPkPJPWuMl/QuaKve8wg+1T/P9YEYoCzK/8=";
+> +      xmlRev = "d531710a807ea842ca0cf40a583eccfa88e1dfbb";
+> +      prerelease = false;
+> +    };
+> +
+>    };
 
 ```suggestion
-  version = "unstable-2020-01-27";
+    };
+  };
 ```
