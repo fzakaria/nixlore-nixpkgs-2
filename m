@@ -1,15 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skanlite: name -> pname, update homepage & license
-Date: Mon, 01 Mar 2021 14:32:59 +0000
-Message-ID: <114633.merged.1614609179@nixpkgs.nixlore.dev>
-In-Reply-To: <114633@nixpkgs.nixlore.dev>
-References: <114633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nawk: 20180827 -> unstable-2021-02-15, fix noweb and nawk cross-complation
+Date: Mon, 01 Mar 2021 14:33:19 +0000
+Message-ID: <114657.c787993978@nixpkgs.nixlore.dev>
+In-Reply-To: <114657@nixpkgs.nixlore.dev>
+References: <114657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114657#issuecomment-787993978
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 301d4939bab1b586d38932cc0cd2a6ed07ba7cfd.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 114657` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- nawk
+- noweb
