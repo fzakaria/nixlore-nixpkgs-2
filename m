@@ -1,20 +1,18 @@
-From: "starcraft66" <starcraft66@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] steam: fix proton versions with pressure-vessel
-Date: Mon, 01 Mar 2021 03:18:16 +0000
-Message-ID: <114024.c787607457@nixpkgs.nixlore.dev>
-In-Reply-To: <114024@nixpkgs.nixlore.dev>
-References: <114024@nixpkgs.nixlore.dev>
+Subject: Re: ansible-lint build fails w/ PyYAML deprecation warning
+Date: Mon, 01 Mar 2021 11:26:53 +0000
+Message-ID: <113807.c787875489@nixpkgs.nixlore.dev>
+In-Reply-To: <113807@nixpkgs.nixlore.dev>
+References: <113807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114024#issuecomment-787607457
-X-GitHub-Login: starcraft66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113807#issuecomment-787875489
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LuigiPiucco 
-> I have not tested with 20.09 and just overriding steam and the module. I build my config from master with nix flakes. Could you try it?
+Can confirm for python38Packages.ansible-lint installed from unstable channel.
 
-I ported my config to flakes and switched to unstable which has all of the commits in this PR merged. Games still don't run and the proton debug log once again indicates that DXVK can't find a video adapter.
-
-My config is here: https://github.com/starcraft66/os-config
+**Metadata**
+system: "x86_64-linux", multi-user?: yes, version: nix-env (Nix) 2.4pre20201205_a5d85d0, channels(user): "unstable-21.03pre262100.fdef43e2c2f", nixpkgs: /nix/store/59i5ssr4p1pii3kwln10asc6r18hq0la-source
