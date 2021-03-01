@@ -1,23 +1,34 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] cargo/hooks: allow hooks to be disabled
-Date: Mon, 01 Mar 2021 04:11:17 +0000
-Message-ID: <114716.rc584435865@nixpkgs.nixlore.dev>
-In-Reply-To: <114716.patch.b6b8e2a58301@nixpkgs.nixlore.dev>
-References: <114716@nixpkgs.nixlore.dev> <114716.patch.b6b8e2a58301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.soco: 0.21.2 -> 0.21.2
+Date: Mon, 01 Mar 2021 04:14:15 +0000
+Message-ID: <114723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114716#discussion_r584435865
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114723
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/hooks/cargo-build-hook.sh b/pkgs/build-support/rust/hooks/cargo-build-hook.sh
-> @@ -32,4 +32,6 @@ cargoBuildHook() {
->      echo "Finished cargoBuildHook"
->  }
->  
-> -buildPhase=cargoBuildHook
-> +if [ -z "${dontUseCargoBuild-}" ] && [ -z "${buildPhase-}" ]; then
+###### Motivation for this change
+Fixes the build that is currently broken in master.
 
-Name bikeshedding: `dontCargoBuild`? To bring it in line with e.g. `dontConfigure`, `dontBuild`, etc.
+I also ended up cleaning the derivation.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114723
+base-commit: a48cf5c9ad7ad8159992ab601d7ab6fd86436fbf
