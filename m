@@ -1,40 +1,25 @@
-From: "LuigiPiucco" <LuigiPiucco@users.noreply.github.com>
+From: "smcv" <smcv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] steam: fix proton versions with pressure-vessel
-Date: Mon, 01 Mar 2021 19:19:11 +0000
-Message-ID: <114024.c788202673@nixpkgs.nixlore.dev>
+Date: Mon, 01 Mar 2021 19:48:03 +0000
+Message-ID: <114024.c788222168@nixpkgs.nixlore.dev>
 In-Reply-To: <114024@nixpkgs.nixlore.dev>
 References: <114024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114024#issuecomment-788202673
-X-GitHub-Login: LuigiPiucco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114024#issuecomment-788222168
+X-GitHub-Login: smcv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@starcraft66, I've analysed your config and nothing jumps out as a potential cause. The only thing a bit strange is that on `nixpkgs-unstable`, the last two commits aren't applied, but they were just documentation anyway. I'd suggest using `master` instead of `nixpkgs-unstable` in the future, though.
+> `print_dir_tree("/overrides")`
 
-To try and find the problem, we need more info. First, I will shortly create a branch with `vulkan-loader`, maybe we luck out and that's what's missing (I don't think that's the case, but trying won't hurt). In the more likely case there's something else, I ask that you run:
-```sh
-# ~/steam.log may be modified to /tmp/steam.log if you prefer
-PRESSURE_VESSEL_VERBOSE=1 CAPSULE_DEBUG=all steam 2>&1 | tee ~/steam.log
-```
-after completely stopping Steam, then try to start a game, wait for it to fail to the end, close steam. Post `~/steam.log` in a gist or whatever is most convenient, link it here.
+You don't need this. If you do a **Help -> System Information** in Steam itself, it will produce JSON reports describing:
 
-An additional step, if you're willing, is to modify the proton file you're using (the location varies with your version, common paths are `~/.steam/root/compatibilitytools.d/<Proton name and version>/proton` and `~/.steam/root/steamapps/common/<Proton name and version>/proton`) to define a function:
-```py
-def print_dir_tree(rootDir):
-    list_dirs = os.walk(rootDir)
-    for root, dirs, files in list_dirs:
-        for d in dirs:
-            print(os.path.join(root, d))
-        for f in files:
-            print(os.path.join(root, f))
-```
-And then call it after `if __name__ == "main":`
-```py
-print_dir_tree("/overrides")
-```
-If you do this before launching the game, it will add to the log the list of things it actually loaded.
+* the state of the system in the `LD_LIBRARY_PATH` Steam Runtime (used for native Linux games by default)
+* the state of the system in the scout container runtime (used for native Linux games on an opt-in basis) if installed
+* the state of the system in the soldier container runtime (used for Proton 5.13+, and maybe future native Linux games) if installed
 
-Edit: Here's the branch: https://github.com/LuigiPiucco/nixpkgs/tree/pressure-vessel
+For the container runtimes, these include a listing of what's in `/overrides`.
+
+The reports are primarily intended for Valve bug reporting, but they should be equally useful for distros. They're produced by the `steam-runtime-system-info` tool, which is part of the same project as pressure-vessel.
