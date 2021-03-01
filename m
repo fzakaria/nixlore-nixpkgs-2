@@ -1,27 +1,17 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] acme: Determine offline whether renewal is due
-Date: Mon, 01 Mar 2021 22:43:17 +0000
-Message-ID: <114752.rc585103637@nixpkgs.nixlore.dev>
-In-Reply-To: <114752.rc585034413@nixpkgs.nixlore.dev>
-References: <114752@nixpkgs.nixlore.dev> <114752.rc585034413@nixpkgs.nixlore.dev>
+Date: Mon, 01 Mar 2021 22:49:48 +0000
+Message-ID: <114752.c788366532@nixpkgs.nixlore.dev>
+In-Reply-To: <114752@nixpkgs.nixlore.dev>
+References: <114752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114752#discussion_r585103637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114752#issuecomment-788366532
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-> @@ -274,6 +274,31 @@ let
-> [...]
-> +          [[ -n "$expiration_line" ]]
-> +
-> +          expiration_date="$(date -d "$expiration_line" +%s)"
-> +          now="$(date +%s)"
-> +          expiration_s=$[expiration_date - now]
-> +          expiration_days=$[expiration_s / (3600 * 24)]   # rounds down
-> +
-> +          [[ 1 = $[expiration_days > ${toString cfg.validMinDays} ] ]]
+Initially I wrote the expiry function with explicit conditionals and custom error messages, but that did not improve readability of the log because of the duplication with `set -x` diagnostics which were turned on previously.
 
-My head was stuck between `$[ ]`s. I've applied it, thanks!
+I've clarified the reliance on `set -e` with a little comment that I believe should be enough to point newcomers in the right direction while not adding too much noise.
