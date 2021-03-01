@@ -1,15 +1,21 @@
-From: "michojel" <michojel@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MEGAsync - Segmentation fault
-Date: Mon, 01 Mar 2021 19:37:57 +0000
-Message-ID: <112572.c788215762@nixpkgs.nixlore.dev>
-In-Reply-To: <112572@nixpkgs.nixlore.dev>
-References: <112572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.skybellpy: init at 0.6.3
+Date: Mon, 01 Mar 2021 21:30:02 +0000
+Message-ID: <112991.c788308377@nixpkgs.nixlore.dev>
+In-Reply-To: <112991@nixpkgs.nixlore.dev>
+References: <112991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112572#issuecomment-788215762
-X-GitHub-Login: michojel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112991#issuecomment-788308377
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like 4.4.0.0 addressed the issues. Works for me at least. See #114776
+Result of `nixpkgs-review pr 112991` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- python37Packages.skybellpy
+- python38Packages.skybellpy
+- python39Packages.skybellpy
