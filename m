@@ -1,46 +1,29 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixUnstable: 2.4pre20201205_a5d85d0 -> 2.4pre20210308_1c0e3e4
-Date: Mon, 01 Mar 2021 23:45:15 +0000
-Message-ID: <114786.c788405622@nixpkgs.nixlore.dev>
-In-Reply-To: <114786@nixpkgs.nixlore.dev>
-References: <114786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.qtah*: Fix build and mark as unbroken
+Date: Mon, 01 Mar 2021 23:46:48 +0000
+Message-ID: <114791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114786#issuecomment-788405622
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114791
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114786` at ff6a54d1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Fixes qtah* packages
 
-  1 package failed to build:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- hydra-unstable <https://gist.github.com/0a22f85c2fef1436bdf673eb312911eb>
-
-  3 packages built:
-
-- nix-update <https://gist.github.com/cd8a7afdc19f488f586bdbf67436dc37>
-- nixFlakes <https://gist.github.com/567c20af63462f6df737d74a42ec80da> (nixUnstable)
-- nixpkgs-review <https://gist.github.com/95fb9ba948e532847f9b86457cc93358>
-
-  2 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/tools/package-management/nix/default.nix:203:16:
-```
-    |
-203 |     patches = [(
-    |                ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/tools/package-management/nix/default.nix:66:17:
-```
-   |
-66 |                 ./aws-sdk-cpp-TransferManager-ContentEncoding.patch
-   |                 ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114791
+base-commit: 3139ebc4406036ddfe26bd184bc613b260c51a86
