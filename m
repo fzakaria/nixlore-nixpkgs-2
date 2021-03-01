@@ -1,29 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-criterion: init at 1.0.0
-Date: Mon, 01 Mar 2021 09:52:12 +0000
-Message-ID: <114728.rc584575283@nixpkgs.nixlore.dev>
-In-Reply-To: <114728.patch.1a96fcd85f70@nixpkgs.nixlore.dev>
-References: <114728@nixpkgs.nixlore.dev> <114728.patch.1a96fcd85f70@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-play: init at 0.5.0
+Date: Mon, 01 Mar 2021 09:52:25 +0000
+Message-ID: <114713.c787816836@nixpkgs.nixlore.dev>
+In-Reply-To: <114713@nixpkgs.nixlore.dev>
+References: <114713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114728#discussion_r584575283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114713#issuecomment-787816836
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cargo-criterion/default.nix b/pkgs/development/tools/rust/cargo-criterion/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "Cargo extension for running Criterion.rs benchmarks";
-> +    homepage = "https://github.com/bheisler/cargo-criterion";
-> +    license = with licenses; [
-> +      asl20 # or
-> +      mit
-> +    ];
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-```suggestion
-    license = with licenses; [ asl20 /* or */ mit ];
-```
+Result of `nixpkgs-review pr 114713` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- cargo-play
