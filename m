@@ -1,15 +1,33 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnustep.(base|gui): fix icu 68 compatibility
-Date: Mon, 01 Mar 2021 01:57:51 +0000
-Message-ID: <114667.c787582695@nixpkgs.nixlore.dev>
-In-Reply-To: <114667@nixpkgs.nixlore.dev>
-References: <114667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.FutureAsyncAwait: 0.48 -> 0.49
+Date: Mon, 01 Mar 2021 02:03:21 +0000
+Message-ID: <114718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114667#issuecomment-787582695
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114718
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please continue pinging me on all the icu 68 related issues :)
+###### Motivation for this change
+
+https://metacpan.org/release/PEVANS/Future-AsyncAwait-0.49
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114718
+base-commit: c069272a4b648cf676a7810108bd2b9a2dbb9d57
