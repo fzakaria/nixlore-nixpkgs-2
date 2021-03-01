@@ -1,36 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 1.27.0 -> 1.28.0
-Date: Mon, 01 Mar 2021 15:46:41 +0000
-Message-ID: <114761.patch.5a34d7aefc7e@nixpkgs.nixlore.dev>
-In-Reply-To: <114761@nixpkgs.nixlore.dev>
-References: <114761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aiopylgtv: init at 0.4.0
+Date: Mon, 01 Mar 2021 15:47:10 +0000
+Message-ID: <114758.c788050614@nixpkgs.nixlore.dev>
+In-Reply-To: <114758@nixpkgs.nixlore.dev>
+References: <114758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114761/commits/5a34d7aefc7e09b5d900e446bcf1fa4efeca7e64
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114758#issuecomment-788050614
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/matrix-synapse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 114758` at d9723cb4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 9fce836326e8..8adea7df4a28 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -12,11 +12,11 @@ let
- in
- buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.27.0";
-+  version = "1.28.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1kpkxgyzz35ga4ld7cbjr0pfbhrcbrfmp9msnwjqllmsmy0g5bas";
-+    sha256 = "296129822cce76297b757231ba0ef14f77446041e2fc810f5ffe9a4fba96e82f";
-   };
- 
-   patches = [
+  3 packages built:
+
+- python37Packages.aiopylgtv <https://gist.github.com/2748562c1a251c0b3a6352217ce582bf>
+- python38Packages.aiopylgtv <https://gist.github.com/4922e01f4a766d77f8864089e7cc35fa>
+- python39Packages.aiopylgtv <https://gist.github.com/d9f550ae3aa8e6841aaa1e7c78ca8576>
