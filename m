@@ -1,24 +1,33 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/52] xfce: update to version 4.16
-Date: Mon, 01 Mar 2021 16:49:24 +0000
-Message-ID: <114567.c788099847@nixpkgs.nixlore.dev>
-In-Reply-To: <114567@nixpkgs.nixlore.dev>
-References: <114567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.jaraco-classes: add pythonNamespace back
+Date: Mon, 01 Mar 2021 16:50:28 +0000
+Message-ID: <114764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114567#issuecomment-788099847
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114764
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`mousepad` is not working for me:
+See https://github.com/NixOS/nixpkgs/pull/114639#discussion_r584802038
 
-``` console
-$ result/bin/mousepad 
+###### Motivation for this change
 
-(process:25308): GLib-GIO-CRITICAL **: 13:48:25.458: g_settings_schema_list_keys: assertion 'schema != NULL' failed
+###### Things done
 
-(process:25308): GLib-GIO-CRITICAL **: 13:48:25.458: g_settings_schema_list_children: assertion 'schema != NULL' failed
-Segmentation fault (core dumped)
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114764
+base-commit: d58effee8097fd27d88da43a9642c08e3cd08545
