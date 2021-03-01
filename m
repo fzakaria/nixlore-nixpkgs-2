@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Revert_"minecraft:_2.2.1441_=E2=86=92_2.2.1867"?=
-Date: Mon, 01 Mar 2021 17:27:49 +0000
-Message-ID: <114765.merged.1614619669@nixpkgs.nixlore.dev>
-In-Reply-To: <114765@nixpkgs.nixlore.dev>
-References: <114765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkit-qt-1: 0.112 -> 0.113 and drop the old qt4 version
+Date: Mon, 01 Mar 2021 17:30:03 +0000
+Message-ID: <114726.r600989025@nixpkgs.nixlore.dev>
+In-Reply-To: <114726@nixpkgs.nixlore.dev>
+References: <114726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114765
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114726#pullrequestreview-600989025
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 462f36b9a6bdeecf159bc0e8efd2d0ddbe66548d.
+Approved.
+
+Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
