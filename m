@@ -1,21 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pymediaroom: init at 0.6.4.1
-Date: Mon, 01 Mar 2021 15:18:16 +0000
-Message-ID: <114757.c788028133@nixpkgs.nixlore.dev>
-In-Reply-To: <114757@nixpkgs.nixlore.dev>
-References: <114757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [staging-next] Python fixes
+Date: Mon, 01 Mar 2021 15:21:40 +0000
+Message-ID: <114639.r600847557@nixpkgs.nixlore.dev>
+In-Reply-To: <114639@nixpkgs.nixlore.dev>
+References: <114639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114757#issuecomment-788028133
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114639#pullrequestreview-600847557
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114757` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+```
+/nix/store/ccln8rzag3hhnq2ry8d7gmrh0q1sbyj3-python3.8-pyfma-0.1.2
+/nix/store/phkap9693kfi1rs0ksdkijf63c9n64sm-python3.8-exdown-0.7.1
+/nix/store/r2qmc2kxryad3qp0y508sppzvngl6glh-python3.8-jaraco.classes-3.1.1
+/nix/store/nfcj0cbsm41yz9da8l7byb80290530an-python3.8-ptpython-3.0.16
+/nix/store/v0xqh53iwp13lakxdcf6dmjf5vm29bvl-python3.8-accupy-0.3.4
+```
 
-- python37Packages.pymediaroom
-- python38Packages.pymediaroom
-- python39Packages.pymediaroom
+Looks good. Is this ready?
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
