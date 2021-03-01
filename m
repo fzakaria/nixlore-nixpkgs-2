@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umr: init at unstable-2021-02-18
-Date: Mon, 01 Mar 2021 16:46:09 +0000
-Message-ID: <114754.rc584876188@nixpkgs.nixlore.dev>
-In-Reply-To: <114754.patch.e6b86a37eb2e@nixpkgs.nixlore.dev>
-References: <114754@nixpkgs.nixlore.dev> <114754.patch.e6b86a37eb2e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-play: init at 0.5.0
+Date: Mon, 01 Mar 2021 16:47:20 +0000
+Message-ID: <114713.merged.1614617240@nixpkgs.nixlore.dev>
+In-Reply-To: <114713@nixpkgs.nixlore.dev>
+References: <114713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114754#discussion_r584876188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114713
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/misc/umr/default.nix b/pkgs/development/misc/umr/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    libpciaccess
-> +    llvmPackages.llvm
-> +    ncurses
-> +  ];
-> +
-> +  # Remove static libraries (there are no dynamic libraries in there)
-> +  postInstall = ''
-> +    rm -r $out/lib
-
-Is there a build option to not compile them at all?
+Merged into master as 3b23771fcdfd58a6b320470546fda33b78993e90.
