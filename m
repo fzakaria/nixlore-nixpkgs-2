@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bdeenm" <bdeenm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix console.earlySetup
-Date: Mon, 01 Mar 2021 10:11:34 +0000
-Message-ID: <114700.c787828317@nixpkgs.nixlore.dev>
-In-Reply-To: <114700@nixpkgs.nixlore.dev>
-References: <114700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add files via upload
+Date: Mon, 01 Mar 2021 10:12:49 +0000
+Message-ID: <114734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114700#issuecomment-787828317
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114734
+X-GitHub-Login: bdeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Works-for-me™ for nixos-20.09
+update stm32cubemx version. Tested
 
-and on unstable which is more important here?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114734
+base-commit: 5f7a2783db5d7082d1cbab492c60fbff48e2b5cb
