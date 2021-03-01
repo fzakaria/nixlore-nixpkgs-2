@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "michojel" <michojel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] buildRustPackage: factor out setting up cargoBuildHook, add maturinBuildHook
-Date: Sun, 28 Feb 2021 17:20:17 +0000
-Message-ID: <112804.c787486638@nixpkgs.nixlore.dev>
-In-Reply-To: <112804@nixpkgs.nixlore.dev>
-References: <112804@nixpkgs.nixlore.dev>
+Subject: Re: MEGAsync - Segmentation fault
+Date: Mon, 01 Mar 2021 19:37:57 +0000
+Message-ID: <112572.c788215762@nixpkgs.nixlore.dev>
+In-Reply-To: <112572@nixpkgs.nixlore.dev>
+References: <112572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112804#issuecomment-787486638
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112572#issuecomment-788215762
+X-GitHub-Login: michojel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it landed at once with the breakage during the last `staging-next` merge.  And now `gnome-tour` is fixed as well 🎉
+Looks like 4.4.0.0 addressed the issues. Works for me at least. See #114776
