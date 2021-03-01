@@ -1,38 +1,50 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ibus-engines.bamboo: 0.6.8 -> 0.6.9
-Date: Mon, 01 Mar 2021 07:55:13 +0000
-Message-ID: <114730.patch.469eb7ebc5f6@nixpkgs.nixlore.dev>
-In-Reply-To: <114730@nixpkgs.nixlore.dev>
-References: <114730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-criterion: init at 1.0.0
+Date: Mon, 01 Mar 2021 07:56:16 +0000
+Message-ID: <114728.c787738297@nixpkgs.nixlore.dev>
+In-Reply-To: <114728@nixpkgs.nixlore.dev>
+References: <114728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114730/commits/469eb7ebc5f601750f1ea9557f1930f0c6c6dad3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114728#issuecomment-787738297
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 114728` at 7124cd24 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
-index 9f5f9956b0e3..623c29124ff1 100644
---- a/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ibus-bamboo";
--  version = "0.6.8";
-+  version = "0.6.9";
- 
-   src = fetchFromGitHub {
-     owner = "BambooEngine";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "17zgxqlsjkqyjywynqzmymw310aypcsjdrwnc7hx7v7xwal8iwjk";
-+    sha256 = "sha256-7UXURvZX5UrpLHFYgBnuTX/sKQkubnBlvkSD/WBa4ZU=";
-   };
- 
-   nativeBuildInputs = [
+  1 package built:
+
+- cargo-criterion <https://gist.github.com/281cceea9ece898cdc73ec30020b2848>
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `stdenv`.
+Near pkgs/development/tools/rust/cargo-criterion/default.nix:1:8:
+```
+  |
+1 | { lib, stdenv, fetchFromGitHub, rustPlatform }:
+  |        ^
+```
+--------
+
+Result of `nixpkgs-review pr 114728` at 7124cd24 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cargo-criterion <https://gist.github.com/570c1bda31f40223df38aa3ac193e349>
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `stdenv`.
+Near pkgs/development/tools/rust/cargo-criterion/default.nix:1:8:
+```
+  |
+1 | { lib, stdenv, fetchFromGitHub, rustPlatform }:
+  |        ^
+```
