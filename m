@@ -1,36 +1,40 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgxps: 0.3.1 -> 0.3.2
-Date: Mon, 01 Mar 2021 13:24:38 +0000
-Message-ID: <114750.r600725266@nixpkgs.nixlore.dev>
-In-Reply-To: <114750@nixpkgs.nixlore.dev>
-References: <114750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] acme: Determine offline whether renewal is due
+Date: Mon, 01 Mar 2021 13:33:02 +0000
+Message-ID: <114752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114750#pullrequestreview-600725266
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114752
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-[changes](https://ftp.gnome.org/pub/GNOME/sources/libgxps/0.3/libgxps-0.3.2.news) look okay:
+Alleviate #85794 by using offline operations unless a renewal is required.
+The acme service units will only fail if they actually need network access and are unlucky with the network during switching.
 
-> libgxps 0.3.2 (16 February 2021)
-> ================================
-> 
-> New features:
-> 
-> - Add support to wdp images on Windows using WIC API (Vittorio Vaselli)
-> 
-> Bug fixes:
-> 
-> - Fix a crash in tools when the surface is NULL on conversion end ([#3](https://gitlab.gnome.org/GNOME/libgxps/issues/3), Qiuhao Li)
-> 
-> Build:
-> 
-> - Improve dependency check on Windows (Chun-wei Fan)
-> - Don't assume that cross builds can't generate gir (maxice8)
->
+NOTE: currently the acme test fails (#114751) but if I exclude the previously offending cases, the test suite still succeeds.
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+I have also tested both the skipping and renewal behavior on a real system with the production Let's Encrypt service.
+
+cc @NixOS/acme
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114752
+base-commit: da69061d077a07ccffdf1ec10a95a5e77aff3478
