@@ -1,44 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] etcd_3_4: 3.4.14 -> 3.4.15
-Date: Mon, 01 Mar 2021 00:14:20 +0000
-Message-ID: <114709.patch.0199f23f0210@nixpkgs.nixlore.dev>
-In-Reply-To: <114709@nixpkgs.nixlore.dev>
-References: <114709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] dwarf-fortress: 0.47.04 -> 0.47.05
+Date: Mon, 01 Mar 2021 00:19:24 +0000
+Message-ID: <114710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114709/commits/0199f23f0210e29bbefef461bf33913c08334873
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114710
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/etcd/3.4.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Can't get the game to launch without seg faulting
 
-diff --git a/pkgs/servers/etcd/3.4.nix b/pkgs/servers/etcd/3.4.nix
-index dc9fc0898dff..f533b4537ad3 100644
---- a/pkgs/servers/etcd/3.4.nix
-+++ b/pkgs/servers/etcd/3.4.nix
-@@ -2,10 +2,10 @@
- 
- buildGoModule rec {
-   pname = "etcd";
--  version = "3.4.14";
-+  version = "3.4.15";
- 
-   deleteVendor = true;
--  vendorSha256 = "0jlnh4789xa2dhbyp33k9r278kc588ykggamnnfqivb27s2646bc";
-+  vendorSha256 = "sha256-1q5tYNDmlgHdPgL2Pn5BS8z3SwW2E3OaZkKPAtnhJZY=";
- 
-   doCheck = false;
- 
-@@ -13,7 +13,7 @@ buildGoModule rec {
-     owner = "etcd-io";
-     repo = "etcd";
-     rev = "v${version}";
--    sha256 = "0s6xwc8yczjdf6xysb6m0pp31hxjqdqjw24bliq08094jprhj31f";
-+    sha256 = "sha256-jJC2+zv0io0ZulLVaPMrDD7qkOxGfGtFyZvJ2hTmU24=";
-   };
- 
-   buildPhase = ''
+maybe @shazow @bbigras  you could help?
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114710
+base-commit: 22043960a569bdf40f9cc8a14647cf9ec0523ee0
