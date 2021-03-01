@@ -1,17 +1,34 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/52] xfce: update to version 4.16
-Date: Mon, 01 Mar 2021 22:20:27 +0000
-Message-ID: <114567.c788342719@nixpkgs.nixlore.dev>
-In-Reply-To: <114567@nixpkgs.nixlore.dev>
-References: <114567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gitleaks: 7.2.0 -> 7.2.2
+Date: Mon, 01 Mar 2021 22:32:17 +0000
+Message-ID: <114783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114567#issuecomment-788342719
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114783
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have found a fix for it: we have to allow checking parent sources when looking up the mousepad schema when the function `g_settings_schema_source_lookup` is called.
+###### Motivation for this change
+Update to latest upstream release 7.2.2
 
-[Reported upstream](https://gitlab.xfce.org/apps/mousepad/-/issues/101).
+Change log: https://github.com/zricethezav/gitleaks/releases/tag/v7.2.2
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114783
+base-commit: da69061d077a07ccffdf1ec10a95a5e77aff3478
