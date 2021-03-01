@@ -1,15 +1,27 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spirv-headers: 1.5.3 -> 2020-01-27
-Date: Mon, 01 Mar 2021 00:59:46 +0000
-Message-ID: <114366.c787567606@nixpkgs.nixlore.dev>
-In-Reply-To: <114366@nixpkgs.nixlore.dev>
-References: <114366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poke: init at 1.0
+Date: Mon, 01 Mar 2021 01:54:54 +0000
+Message-ID: <114523.rc584403374@nixpkgs.nixlore.dev>
+In-Reply-To: <114523.rc584223222@nixpkgs.nixlore.dev>
+References: <114523@nixpkgs.nixlore.dev> <114523.rc584223222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114366#issuecomment-787567606
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114523#discussion_r584403374
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating to untagged rev that is specified in the DEPS file of spirv-tools instead since spirv-tools does not build with the last tagged one.
+> diff --git a/pkgs/applications/editors/poke/default.nix b/pkgs/applications/editors/poke/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +    license = licenses.gpl3Plus;
+> +    maintainers = with maintainers; [ metadark ];
+> +    platforms = platforms.unix;
+> +  };
+> +}
+> +
+> +# TODO: Enable guiSupport by default once it's more than just a stub
+> +# TODO: Add nbdSupport, requires packaging libndb
+
+@MetaDark now libnbd is upstream. Wanna try?
