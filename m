@@ -1,81 +1,56 @@
-From: "Johan Thomsen" <jth@dbc.dk>
+From: "Yurii Matsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] kubernetes: the addon-manager now consists of two files sourcing eachother
-Date: Mon, 01 Mar 2021 04:11:12 +0000
-Message-ID: <114722.patch.1b095dc16a2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] kubernetes: 1.19.5 -> 1.20.1
+Date: Mon, 01 Mar 2021 04:11:13 +0000
+Message-ID: <114722.patch.c20d75349109@nixpkgs.nixlore.dev>
 In-Reply-To: <114722@nixpkgs.nixlore.dev>
 References: <114722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114722/commits/1b095dc16a2e4b408e697b10a3eaa8218bdd865a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114722/commits/c20d7534910979a03bf2502a7069cc25e30866ee
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/kubernetes/default.nix | 11 ++++++++-
- .../fixup-addonmanager-lib-path.patch         | 23 +++++++++++++++++++
- 2 files changed, 33 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/networking/cluster/kubernetes/fixup-addonmanager-lib-path.patch
+ .../networking/cluster/kubernetes/default.nix             | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/kubernetes/default.nix b/pkgs/applications/networking/cluster/kubernetes/default.nix
-index d4ec9cf5ef30..61857d935026 100644
+index 61857d935026..1431ac927350 100644
 --- a/pkgs/applications/networking/cluster/kubernetes/default.nix
 +++ b/pkgs/applications/networking/cluster/kubernetes/default.nix
-@@ -33,6 +33,8 @@ stdenv.mkDerivation rec {
+@@ -20,13 +20,13 @@
  
-   outputs = [ "out" "man" "pause" ];
+ stdenv.mkDerivation rec {
+   pname = "kubernetes";
+-  version = "1.19.5";
++  version = "1.20.1";
  
-+  patches = [ ./fixup-addonmanager-lib-path.patch ];
-+
-   postPatch = ''
-     # go env breaks the sandbox
-     substituteInPlace "hack/lib/golang.sh" \
-@@ -64,10 +66,17 @@ stdenv.mkDerivation rec {
-     install -D build/pause/pause -t $pause/bin
+   src = fetchFromGitHub {
+     owner = "kubernetes";
+     repo = "kubernetes";
+     rev = "v${version}";
+-    sha256 = "15bv620fj4x731f2z2a9dcdss18rk379kc40g49bpqsdn42jjx2z";
++    sha256 = "05xrmwsfrbsp143a1d72abkrx43p0spbs1a8pxqicg0fn344b6qm";
+   };
+ 
+   nativeBuildInputs = [ removeReferencesTo makeWrapper which go rsync installShellFiles ];
+@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
+ 
+   postBuild = ''
+     ./hack/update-generated-docs.sh
+-    (cd build/pause && cc pause.c -o pause)
++    (cd build/pause/linux && cc pause.c -o pause)
+   '';
+ 
+   installPhase = ''
+@@ -63,7 +63,7 @@ stdenv.mkDerivation rec {
+       install -D _output/local/go/bin/''${p##*/} -t $out/bin
+     done
+ 
+-    install -D build/pause/pause -t $pause/bin
++    install -D build/pause/linux/pause -t $pause/bin
      installManPage docs/man/man1/*.[1-9]
  
--    cp cluster/addons/addon-manager/kube-addons.sh $out/bin/kube-addons
-+    # Unfortunately, kube-addons-main.sh only looks for the lib file in either the current working dir
-+    # or in /opt. We have to patch this for now.
-+    substitute cluster/addons/addon-manager/kube-addons-main.sh $out/bin/kube-addons \
-+      --subst-var out
-+
-+    chmod +x $out/bin/kube-addons
-     patchShebangs $out/bin/kube-addons
-     wrapProgram $out/bin/kube-addons --set "KUBECTL_BIN" "$out/bin/kubectl"
- 
-+    cp cluster/addons/addon-manager/kube-addons.sh $out/bin/kube-addons-lib.sh
-+
-     cp ${./mk-docker-opts.sh} $out/bin/mk-docker-opts.sh
- 
-     for tool in kubeadm kubectl; do
-diff --git a/pkgs/applications/networking/cluster/kubernetes/fixup-addonmanager-lib-path.patch b/pkgs/applications/networking/cluster/kubernetes/fixup-addonmanager-lib-path.patch
-new file mode 100644
-index 000000000000..ef2904bdcfe7
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/kubernetes/fixup-addonmanager-lib-path.patch
-@@ -0,0 +1,23 @@
-+diff --git a/cluster/addons/addon-manager/kube-addons-main.sh b/cluster/addons/addon-manager/kube-addons-main.sh
-+index 849973470d1..e4fef30eaea 100755
-+--- a/cluster/addons/addon-manager/kube-addons-main.sh
-++++ b/cluster/addons/addon-manager/kube-addons-main.sh
-+@@ -17,17 +17,7 @@
-+ # Import required functions. The addon manager is installed to /opt in
-+ # production use (see the Dockerfile)
-+ # Disabling shellcheck following files as the full path would be required.
-+-if [ -f "kube-addons.sh" ]; then
-+-  # shellcheck disable=SC1091
-+-  source "kube-addons.sh"
-+-elif [ -f "/opt/kube-addons.sh" ]; then
-+-  # shellcheck disable=SC1091
-+-  source "/opt/kube-addons.sh"
-+-else
-+-  # If the required source is missing, we have to fail.
-+-  log ERR "== Could not find kube-addons.sh (not in working directory or /opt) at $(date -Is) =="
-+-  exit 1
-+-fi
-++source "@out@/bin/kube-addons-lib.sh"
-+ 
-+ # The business logic for whether a given object should be created
-+ # was already enforced by salt, and /etc/kubernetes/addons is the
+     # Unfortunately, kube-addons-main.sh only looks for the lib file in either the current working dir
