@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdu: enable tests and fix version output
-Date: Mon, 01 Mar 2021 22:11:19 +0000
-Message-ID: <113304.merged.1614636679@nixpkgs.nixlore.dev>
-In-Reply-To: <113304@nixpkgs.nixlore.dev>
-References: <113304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.qtest: 2.11.1 -> 2.11.2
+Date: Mon, 01 Mar 2021 23:34:40 +0000
+Message-ID: <113395.merged.1614641680@nixpkgs.nixlore.dev>
+In-Reply-To: <113395@nixpkgs.nixlore.dev>
+References: <113395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113304
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113395
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c28d606da1992e25f55864af686891758d0141c0.
+Merged into master as 8ea1ce75929f6d852911061e20717522e00ea47c.
