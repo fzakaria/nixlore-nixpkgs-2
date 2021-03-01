@@ -1,31 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jorsn" <jorsn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] brltty: 6.1 -> 6.3; nixos/brltty: use upstream units
-Date: Mon, 01 Mar 2021 12:43:00 +0000
-Message-ID: <114745.c787920668@nixpkgs.nixlore.dev>
-In-Reply-To: <114745@nixpkgs.nixlore.dev>
-References: <114745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crate2nix: 0.8.0 -> 0.9.0
+Date: Mon, 01 Mar 2021 12:43:37 +0000
+Message-ID: <114746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114745#issuecomment-787920668
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114746
+X-GitHub-Login: jorsn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114745` at 07b17a4f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  3 packages built:
+- https://github.com/kolloch/crate2nix/issues/164
+- https://github.com/kolloch/crate2nix/issues/168
 
-- brltty <https://gist.github.com/2983e9fc9be31cef0d3ed1c0528ce9f1>
-- orca <https://gist.github.com/3471ef9e2bc7eabcd885c96bdb2f4134> (gnome3.orca)
-- pantheon.elementary-session-settings <https://gist.github.com/5efdb82e9c8f8e11935200ef18c50d81>
+###### Things done
 
---------
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"` ***(is only `crate2nix`)***
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+      ***346 kB***
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Result of `nixpkgs-review pr 114745` at 07b17a4f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- brltty <https://gist.github.com/9d03d50e3d5ee2a43480da75b2232069>
-- orca <https://gist.github.com/d77f3e4a4148afb0e386729f9988c153> (gnome3.orca)
-- pantheon.elementary-session-settings <https://gist.github.com/2b39c7cab7557c5a85f58c4e14ff905f>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114746
+base-commit: e72375464b32eac1d749e4905c17baf68320c73b
