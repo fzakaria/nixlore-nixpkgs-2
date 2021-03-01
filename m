@@ -1,27 +1,27 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "robertoszek" <robertoszek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmopolitan: init at 0.3
-Date: Mon, 01 Mar 2021 09:16:23 +0000
-Message-ID: <114628.rc584551084@nixpkgs.nixlore.dev>
-In-Reply-To: <114628.rc584366172@nixpkgs.nixlore.dev>
-References: <114628@nixpkgs.nixlore.dev> <114628.rc584366172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pleroma-bot: init at 0.8.6
+Date: Mon, 01 Mar 2021 09:16:30 +0000
+Message-ID: <114670.rc584551148@nixpkgs.nixlore.dev>
+In-Reply-To: <114670.rc584510880@nixpkgs.nixlore.dev>
+References: <114670@nixpkgs.nixlore.dev> <114670.rc584510880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114628#discussion_r584551084
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114670#discussion_r584551148
+X-GitHub-Login: robertoszek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/cosmopolitan/default.nix b/pkgs/development/libraries/cosmopolitan/default.nix
-> @@ -0,0 +1,57 @@
+> diff --git a/pkgs/development/python-modules/pleroma-bot/default.nix b/pkgs/development/python-modules/pleroma-bot/default.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> +    owner = "jart";
-> +    repo = "cosmopolitan";
-> +    rev = "94afa982c35d4322999b5591f6d41d5cfc3f19a5";
-> +    sha256 = "sha256-LaXkFMoArg5LUw4AdyhOqxzSJLdQCwHVBK2+lXVmxuI=";
+> +    repo   = "pleroma-bot";
+> +    rev    = "0.8.6";
+> +    sha256 = "1q0xhgqq41zbqiawpd4kbdx41zhwxxp5ipn1c2rc8d7pjyb5p75w";
 > +  };
 > +
-> +  postPatch = ''
-> +    sed -i -e "s|/usr/bin/env bash|/bin/sh|" build/findtmp
+> +  checkInputs = [ pytestCheckHook ];
+> +
+> +  buildInputs = [ requests-mock ];
 
-You're correct.
+Thanks for the explanation, your guidance has been immensely helpful 👍
