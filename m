@@ -1,19 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.tqdm: 4.54.1 -> 4.58.0
-Date: Mon, 01 Mar 2021 11:43:08 +0000
-Message-ID: <114500.c787884572@nixpkgs.nixlore.dev>
-In-Reply-To: <114500@nixpkgs.nixlore.dev>
-References: <114500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php73Extensions.xdebug: 3.0.2 -> 3.0.3
+Date: Mon, 01 Mar 2021 13:35:05 +0000
+Message-ID: <114256.merged.1614605705@nixpkgs.nixlore.dev>
+In-Reply-To: <114256@nixpkgs.nixlore.dev>
+References: <114256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114500#issuecomment-787884572
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114256
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Can't reproduce the failure of `apache-airflow` anymore
-* broken on `master` as well:
-  * `pytorch-metric-learning`
-  * `shap`
-  * `textacy`
+Merged into master as c0e1556a7e837bf8acec2cd17a3df7dd644f21e8.
