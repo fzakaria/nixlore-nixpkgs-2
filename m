@@ -1,25 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-direnv: fix NIX_BIN_PREFIX substitution in built direnvrc
-Date: Mon, 01 Mar 2021 10:25:38 +0000
-Message-ID: <114622.rc584597612@nixpkgs.nixlore.dev>
-In-Reply-To: <114622.patch.d81d591d13df@nixpkgs.nixlore.dev>
-References: <114622@nixpkgs.nixlore.dev> <114622.patch.d81d591d13df@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver: 7.3.5 -> 21.0.0
+Date: Mon, 01 Mar 2021 10:45:08 +0000
+Message-ID: <114693.c787848443@nixpkgs.nixlore.dev>
+In-Reply-To: <114693@nixpkgs.nixlore.dev>
+References: <114693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114622#discussion_r584597612
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114693#issuecomment-787848443
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/nix-direnv/default.nix b/pkgs/tools/misc/nix-direnv/default.nix
-> @@ -14,9 +14,8 @@ stdenv.mkDerivation rec {
->    # Substitute instead of wrapping because the resulting file is
->    # getting sourced, not executed:
->    postPatch = ''
-> -    substituteInPlace direnvrc \
-> -      --replace "\''${NIX_BIN_PREFIX:-}" "\''${NIX_BIN_PREFIX:-${nix}/bin/}" \
-> -      --replace "grep" "${gnugrep}/bin/grep"
-> +    sed -i "1a NIX_BIN_PREFIX=${nix}/bin/" direnvrc
+Added `-P desktop,all-platforms` to both maven commands to build both profiles.
 
-On the second thought it might be actually a bad idea to use nix stable here because it will prevent nixFlakes user to use `use flake` as it hard codes the nix version. I don't see any downside into the other direction.
+Previously a build on aarch64 (nix-on-droid) resulted in a x86_64 binary (as @samueldr mentioned) and now results in a proper aarch64 binary (`dbeaver: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /nix/store/081f9rv8l22zhsns0gdw6mgpd5fcdffh-glibc-2.32-37/lib/ld-linux-aarch64.so.1 ...`).
+
+I also added the missing runHook's to `buildPhase`/`installPhase`.
