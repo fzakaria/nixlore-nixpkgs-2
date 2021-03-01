@@ -1,21 +1,23 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitleaks: 7.2.0 -> 7.2.2
-Date: Mon, 01 Mar 2021 23:13:03 +0000
-Message-ID: <114783.c788381915@nixpkgs.nixlore.dev>
-In-Reply-To: <114783@nixpkgs.nixlore.dev>
-References: <114783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] cargo/hooks: allow hooks to be disabled
+Date: Mon, 01 Mar 2021 23:21:15 +0000
+Message-ID: <114716.rc585123400@nixpkgs.nixlore.dev>
+In-Reply-To: <114716.rc584435865@nixpkgs.nixlore.dev>
+References: <114716@nixpkgs.nixlore.dev> <114716.rc584435865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114783#issuecomment-788381915
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114716#discussion_r585123400
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With 7.2.0, I noticed that it gives some unhelpful message when you try to ask it what its version is:
-```
-$ gitleaks --version
-Gitleaks uses LDFLAGS to pull most recent version. Build with 'make build' for version
-```
+> diff --git a/pkgs/build-support/rust/hooks/cargo-build-hook.sh b/pkgs/build-support/rust/hooks/cargo-build-hook.sh
+> @@ -32,4 +32,6 @@ cargoBuildHook() {
+>      echo "Finished cargoBuildHook"
+>  }
+>  
+> -buildPhase=cargoBuildHook
+> +if [ -z "${dontUseCargoBuild-}" ] && [ -z "${buildPhase-}" ]; then
 
-Is there a simple change to the nix expression that would fix that?
+I think the meson hook also does a `dontUseMesonConfigure`. Not very pleasant, but I guess it's used in more than one place and isn't too bad.
