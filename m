@@ -1,15 +1,34 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptopp: run configure.sh before make
-Date: Mon, 01 Mar 2021 00:41:06 +0000
-Message-ID: <114707.c787562233@nixpkgs.nixlore.dev>
-In-Reply-To: <114707@nixpkgs.nixlore.dev>
-References: <114707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spicetify-cli: 1.2.0 -> 1.2.1
+Date: Mon, 01 Mar 2021 00:42:08 +0000
+Message-ID: <114711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114707#issuecomment-787562233
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114711
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `amule` failure is from #110901.
+###### Motivation for this change
+https://github.com/khanhas/spicetify-cli/releases/tag/v1.2.1
+
+small fixes
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114711
+base-commit: 6ed55034eec21f50c33afe7b4c4f5c13d49eba72
