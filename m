@@ -1,17 +1,17 @@
-From: "luc65r" <luc65r@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tartube: 2.3.085 -> 2.3.110
-Date: Mon, 01 Mar 2021 10:10:33 +0000
-Message-ID: <114715.r600571004@nixpkgs.nixlore.dev>
-In-Reply-To: <114715@nixpkgs.nixlore.dev>
-References: <114715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix console.earlySetup
+Date: Mon, 01 Mar 2021 10:11:34 +0000
+Message-ID: <114700.c787828317@nixpkgs.nixlore.dev>
+In-Reply-To: <114700@nixpkgs.nixlore.dev>
+References: <114700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114715#pullrequestreview-600571004
-X-GitHub-Login: luc65r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114700#issuecomment-787828317
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Works-for-me™ for nixos-20.09
 
-Reviewed-by: luc65r <luc65r@users.noreply.github.com>
+and on unstable which is more important here?
