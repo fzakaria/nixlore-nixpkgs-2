@@ -1,15 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross-compilation support for systemd broken
-Date: Mon, 01 Mar 2021 22:40:57 +0000
-Message-ID: <114687.c788358306@nixpkgs.nixlore.dev>
-In-Reply-To: <114687@nixpkgs.nixlore.dev>
-References: <114687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitleaks: 7.2.0 -> 7.2.2
+Date: Mon, 01 Mar 2021 22:41:24 +0000
+Message-ID: <114783.c788358656@nixpkgs.nixlore.dev>
+In-Reply-To: <114783@nixpkgs.nixlore.dev>
+References: <114783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114687#issuecomment-788358306
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114783#issuecomment-788358656
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah yes, I just saw something like this. The wrapped python isn't get spliced for some reason. I guess we can use `buildPackages.python.pkgs.wrapPython` until we figure it out?
+Result of `nixpkgs-review pr 114783` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- gitleaks
