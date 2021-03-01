@@ -1,27 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kubernetes: 1.19.5 -> 1.20.4 (dockerd -> containerd)
-Date: Mon, 01 Mar 2021 20:27:14 +0000
-Message-ID: <114737.rc585026226@nixpkgs.nixlore.dev>
-In-Reply-To: <114737.patch.7b5c38e97384@nixpkgs.nixlore.dev>
-References: <114737@nixpkgs.nixlore.dev> <114737.patch.7b5c38e97384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acme: Determine offline whether renewal is due
+Date: Mon, 01 Mar 2021 20:40:48 +0000
+Message-ID: <114752.rc585034413@nixpkgs.nixlore.dev>
+In-Reply-To: <114752.patch.f0e20e09750f@nixpkgs.nixlore.dev>
+References: <114752@nixpkgs.nixlore.dev> <114752.patch.f0e20e09750f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114737#discussion_r585026226
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114752#discussion_r585034413
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/kubernetes/default.nix b/pkgs/applications/networking/cluster/kubernetes/default.nix
-> @@ -53,21 +55,28 @@ stdenv.mkDerivation rec {
+> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+> @@ -274,6 +274,31 @@ let
 > [...]
+> +          [[ -n "$expiration_line" ]]
 > +
-> +    chmod +x $out/bin/kube-addons
->      patchShebangs $out/bin/kube-addons
->      wrapProgram $out/bin/kube-addons --set "KUBECTL_BIN" "$out/bin/kubectl"
->  
-> +    cp cluster/addons/addon-manager/kube-addons.sh $out/bin/kube-addons-lib.sh
+> +          expiration_date="$(date -d "$expiration_line" +%s)"
+> +          now="$(date +%s)"
+> +          expiration_s=$[expiration_date - now]
+> +          expiration_days=$[expiration_s / (3600 * 24)]   # rounds down
 > +
->      cp ${./mk-docker-opts.sh} $out/bin/mk-docker-opts.sh
+> +          [[ 1 = $[expiration_days > ${toString cfg.validMinDays} ] ]]
 
-Looks like this line can be dropped and the `mk-docker-opts.sh` file can be removed from the repo?
+Why not just `[[ $expiration_days -ge ${toString cfg.validMinDays} ]]`?
