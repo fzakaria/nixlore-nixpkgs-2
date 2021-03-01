@@ -1,36 +1,29 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/24] amule: remove unused inputs, cleanup
-Date: Mon, 01 Mar 2021 17:57:42 +0000
-Message-ID: <114768.patch.e7dd8edf7ea2@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/24] pythonPackages.powerline: remove unused inputs
+Date: Mon, 01 Mar 2021 17:57:43 +0000
+Message-ID: <114768.patch.4509c025e16d@nixpkgs.nixlore.dev>
 In-Reply-To: <114768@nixpkgs.nixlore.dev>
 References: <114768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114768/commits/e7dd8edf7ea285e5100aa1f88bbc512491dd2e3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114768/commits/4509c025e16dd64b4ee0ae7ad5e15f22d02b894c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/p2p/amule/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/powerline/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/p2p/amule/default.nix b/pkgs/tools/networking/p2p/amule/default.nix
-index 4ab93b7574a7..78a07031e027 100644
---- a/pkgs/tools/networking/p2p/amule/default.nix
-+++ b/pkgs/tools/networking/p2p/amule/default.nix
-@@ -2,11 +2,8 @@
- , enableDaemon ? false # build amule daemon
- , httpServer ? false # build web interface for the daemon
- , client ? false # build amule remote gui
--, fetchFromGitHub, fetchpatch, stdenv, lib, zlib, wxGTK, perl, cryptopp, libupnp, gettext, libpng ? null
--, autoreconfHook, pkg-config, makeWrapper, libX11 ? null }:
--
--assert httpServer -> libpng != null;
--assert client -> libX11 != null;
-+, fetchFromGitHub, stdenv, lib, zlib, wxGTK, perl, cryptopp, libupnp, gettext, libpng
-+, autoreconfHook, pkg-config, makeWrapper, libX11 }:
- 
- stdenv.mkDerivation rec {
-   pname = "amule";
+diff --git a/pkgs/development/python-modules/powerline/default.nix b/pkgs/development/python-modules/powerline/default.nix
+index 1ad17d0459dd..63f5feada595 100644
+--- a/pkgs/development/python-modules/powerline/default.nix
++++ b/pkgs/development/python-modules/powerline/default.nix
+@@ -1,6 +1,5 @@
+ { lib
+ , fetchFromGitHub
+-, python
+ , buildPythonPackage
+ , socat
+ , psutil
