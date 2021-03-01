@@ -1,36 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Thomas Bereknyei" <tomberek@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] privoxy: 3.0.31 -> 3.0.32
-Date: Mon, 01 Mar 2021 23:38:48 +0000
-Message-ID: <114790.patch.7bbebae7ac27@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] privoxy: update license
+Date: Mon, 01 Mar 2021 23:38:49 +0000
+Message-ID: <114790.patch.fb6959ba76d4@nixpkgs.nixlore.dev>
 In-Reply-To: <114790@nixpkgs.nixlore.dev>
 References: <114790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114790/commits/7bbebae7ac278a6a805e6c5ae11b91c7136498f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114790/commits/fb6959ba76d4183fbbd82ddf5513bf19fc3324ee
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/privoxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/privoxy/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/networking/privoxy/default.nix b/pkgs/tools/networking/privoxy/default.nix
-index efb57e7d247d..fc47ea0f5bfa 100644
+index fc47ea0f5bfa..85a8cd5d7684 100644
 --- a/pkgs/tools/networking/privoxy/default.nix
 +++ b/pkgs/tools/networking/privoxy/default.nix
-@@ -3,11 +3,11 @@
- stdenv.mkDerivation rec {
- 
-   pname = "privoxy";
--  version = "3.0.31";
-+  version = "3.0.32";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/ijbswa/Sources/${version}%20%28stable%29/${pname}-${version}-stable-src.tar.gz";
--    sha256 = "sha256-B3cpo6rHkiKk6NiKZQ2QKNFv1LDWA42o9fXkcSDQBOs=";
-+    sha256 = "sha256-xh3kAIxiRF7Bjx8nBAfL8jcuq6k76szcnjI4uy3v7tc=";
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     homepage = "https://www.privoxy.org/";
+     description = "Non-caching web proxy with advanced filtering capabilities";
+-    license = licenses.gpl2;
++    license = licenses.gpl2Plus;
+     platforms = platforms.all;
+     maintainers = [ maintainers.phreedom ];
    };
- 
-   hardeningEnable = [ "pie" ];
