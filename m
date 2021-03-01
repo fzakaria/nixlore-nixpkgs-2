@@ -1,36 +1,28 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkgmap: 4601 -> 4604
-Date: Mon, 01 Mar 2021 15:50:31 +0000
-Message-ID: <114762.patch.9b177cfd135d@nixpkgs.nixlore.dev>
-In-Reply-To: <114762@nixpkgs.nixlore.dev>
-References: <114762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.numba: 0.51.0 -> 0.52.0
+Date: Mon, 01 Mar 2021 15:52:44 +0000
+Message-ID: <114572.rc584832113@nixpkgs.nixlore.dev>
+In-Reply-To: <114572.patch.e714a4c37608@nixpkgs.nixlore.dev>
+References: <114572@nixpkgs.nixlore.dev> <114572.patch.e714a4c37608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114762/commits/9b177cfd135dea56fed8ab9182d49a086ee43a63
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114572#discussion_r584832113
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mkgmap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
+> @@ -11,14 +11,14 @@
+>  }:
+>  
+>  buildPythonPackage rec {
+> -  version = "0.51.2";
+> +  version = "0.52.0";
+>    pname = "numba";
+>    # uses f-strings
+>    disabled = pythonOlder "3.6";
 
-diff --git a/pkgs/applications/misc/mkgmap/default.nix b/pkgs/applications/misc/mkgmap/default.nix
-index ae82a324df56..bd5d96c599ce 100644
---- a/pkgs/applications/misc/mkgmap/default.nix
-+++ b/pkgs/applications/misc/mkgmap/default.nix
-@@ -14,11 +14,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "mkgmap";
--  version = "4601";
-+  version = "4604";
- 
-   src = fetchurl {
-     url = "http://www.mkgmap.org.uk/download/mkgmap-r${version}-src.tar.gz";
--    sha256 = "TQ2Ee0sy9q4PUvY3TD6zaQ9oy1xgsw5OAw4RQ7ecCUM=";
-+    sha256 = "HmQwi3kIVhZOQpSfG3V48vUTbncsJLb/YCqsXrmtmQM=";
-   };
- 
-   patches = [
+```
+builder for '/nix/store/kdjihdn27rcqyadj6j7fp6rlyfmi6x67-python3.9-numba-0.52.0.drv' failed with exit code 1; last 10 log lines:                                                              building                                                                                                                                                                                    Executing setuptoolsBuildPhase                                                                                                                                                              Traceback (most recent call last):                                                                                                                                                            File "/build/numba-0.52.0/nix_run_setup", line 8, in <module>                                                                                                                                 exec(compile(getattr(tokenize, 'open', open)(__file__).read().replace('\\r\\n', '\\n'), __file__, 'exec'))                                                                                File "setup.py", line 50, in <module>                                                                                                                                                         _guard_py_ver()                                                                                                                                                                           File "setup.py", line 47, in _guard_py_ver                                                                                                                                                    raise RuntimeError(msg.format(cur_py, min_py, max_py))                                                                                                                                  RuntimeError: Cannot install on Python version 3.9.2; only versions >=3.6,<3.9 are supported.
+```
