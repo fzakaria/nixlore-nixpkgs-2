@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] cargo/hooks: allow hooks to be disabled
-Date: Mon, 01 Mar 2021 05:55:09 +0000
-Message-ID: <114716.c787665576@nixpkgs.nixlore.dev>
-In-Reply-To: <114716@nixpkgs.nixlore.dev>
-References: <114716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etcd_3_4: 3.4.14 -> 3.4.15
+Date: Mon, 01 Mar 2021 06:35:46 +0000
+Message-ID: <114709.merged.1614580546@nixpkgs.nixlore.dev>
+In-Reply-To: <114709@nixpkgs.nixlore.dev>
+References: <114709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114716#issuecomment-787665576
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114709
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lookgs good to me. Could you also add the `dont`s to the `buildRustPackage` documentation? I think I also agree with @cole-h 's nitpick about the naming.
+Merged into master as 9ea5f231a864f0d3c0eaa6a3a29c6b1131442f8c.
