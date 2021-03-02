@@ -1,17 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dwarf-fortress: 0.47.04 -> 0.47.05
-Date: Tue, 02 Mar 2021 14:38:49 +0000
-Message-ID: <114710.c788955094@nixpkgs.nixlore.dev>
-In-Reply-To: <114710@nixpkgs.nixlore.dev>
-References: <114710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_5_11: 5.11.1 -> 5.11.2
+Date: Tue, 02 Mar 2021 14:40:25 +0000
+Message-ID: <114831.c788956168@nixpkgs.nixlore.dev>
+In-Reply-To: <114831@nixpkgs.nixlore.dev>
+References: <114831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114710#issuecomment-788955094
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114831#issuecomment-788956168
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have to go into PRINT_MODE:TEXT to avoid an SDL initialization failure. I'm running on wayland/sway if that matters.
-
-Latest commit in this PR segfaults for me as well.
+@ofborg test kernel-latest latestKernel.login
