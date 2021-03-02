@@ -1,56 +1,36 @@
-From: "jonas-schievink" <jonas-schievink@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: oci-containers: `podman top` fails to find `nsenter`
-Date: Tue, 02 Mar 2021 19:29:44 +0000
-Message-ID: <114877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] webkitgtk: 2.30.3 -> 2.30.5
+Date: Tue, 02 Mar 2021 19:33:03 +0000
+Message-ID: <114878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114877
-X-GitHub-Login: jonas-schievink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114878
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`podman top` does not work on containers defined via `virtualisation.oci-containers`:
-```
-# podman top db6d407809d0
-Error: error executing "nsenter -U -t 1 cat /proc/1/status": exec: "nsenter": executable file not found in $PATH
-```
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Define any container in `virtualisation.oci-containers.containers` and set `virtualisation.oci-containers.backend = "podman";`
-2. Make sure it's running
-3. Run `podman top <container-id>` (or `--latest`)
+###### Motivation for this change
+https://webkitgtk.org/2020/12/15/webkitgtk2.30.4-released.html
+https://webkitgtk.org/2021/02/11/webkitgtk2.30.5-released.html
+https://webkitgtk.org/security/WSA-2021-0001.html
 
-**Expected behavior**
-Output similar to this:
-```
-USER   PID   PPID   %CPU    ELAPSED       TTY   TIME   COMMAND
-root   1     0      0.000   7.12211378s   ?     0s     sleep 10 
-```
-**Notify maintainers**
+> Processing maliciously crafted web content may lead to arbitrary code execution
 
-@NixOS/podman
+###### Things done
 
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"aarch64-linux"`
- - host os: `Linux 5.4.79, NixOS, 21.05pre273435.0aeba64fb26 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(root): `"nixos-21.05pre273435.0aeba64fb26"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-- virtualisation.oci-containers
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/114877
+GitHub: https://github.com/NixOS/nixpkgs/pull/114878
+base-commit: f4c885a79a8d4b66277fcb20022b86eb743320fd
