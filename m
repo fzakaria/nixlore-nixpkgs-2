@@ -1,38 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] indilib: 1.8.8 -> 1.8.9
-Date: Tue, 02 Mar 2021 23:40:59 +0000
-Message-ID: <114917.patch.8f440ea9c8a3@nixpkgs.nixlore.dev>
-In-Reply-To: <114917@nixpkgs.nixlore.dev>
-References: <114917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ssm-agent: 2.3.1319.0 -> 3.0.755.0
+Date: Tue, 02 Mar 2021 23:49:57 +0000
+Message-ID: <114874.rc585996793@nixpkgs.nixlore.dev>
+In-Reply-To: <114874.patch.29b99a22a5e0@nixpkgs.nixlore.dev>
+References: <114874@nixpkgs.nixlore.dev> <114874.patch.29b99a22a5e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114917/commits/8f440ea9c8a37eb07aa02e12d182f12005f46705
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114874#discussion_r585996793
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/indilib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/cluster/ssm-agent/default.nix b/pkgs/applications/networking/cluster/ssm-agent/default.nix
+> @@ -1,63 +1,109 @@
+> [...]
+> +
+> +    # They used constants from another package that I couldn't figure
+> +    # out how to resolve, so hardcoded the constants.
+> +    ./0002-version-gen-don-t-use-unnecessary-constants.patch
+> +  ];
+> +
+> +  preConfigure = ''
+> +    rm -rf ./Tools/src/goreportcard
 
-diff --git a/pkgs/development/libraries/indilib/default.nix b/pkgs/development/libraries/indilib/default.nix
-index 035356ac861a..d7b292d65528 100644
---- a/pkgs/development/libraries/indilib/default.nix
-+++ b/pkgs/development/libraries/indilib/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "indilib";
--  version = "1.8.8";
-+  version = "1.8.9";
- 
-   src = fetchFromGitHub {
-     owner = "indilib";
-     repo = "indi";
-     rev = "v${version}";
--    sha256 = "sha256-WTRfV6f764tDGKnQVd1jeYN/qXa/VRTFK0mMalc+9aU=";
-+    sha256 = "sha256-W6LfrKL56K1B6srEfbNcq1MZwg7Oj8qoJkQ83ZhYhFs=";
-   };
- 
-   patches = [
+```suggestion
+    rm -r ./Tools/src/goreportcard
+```
