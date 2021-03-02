@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python37Packages.azure-mgmt-media: 3.0.0 -> 3.1.0
-Date: Tue, 02 Mar 2021 07:42:45 +0000
-Message-ID: <114532.c788692798@nixpkgs.nixlore.dev>
+Date: Tue, 02 Mar 2021 07:44:10 +0000
+Message-ID: <114532.c788693459@nixpkgs.nixlore.dev>
 In-Reply-To: <114532@nixpkgs.nixlore.dev>
 References: <114532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114532#issuecomment-788692798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114532#issuecomment-788693459
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
