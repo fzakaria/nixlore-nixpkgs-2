@@ -1,21 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.azure-mgmt-cosmosdb: 6.0.0 -> 6.1.0
-Date: Tue, 02 Mar 2021 15:57:56 +0000
-Message-ID: <114859.c789012821@nixpkgs.nixlore.dev>
-In-Reply-To: <114859@nixpkgs.nixlore.dev>
-References: <114859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sagemaker: 2.26.0 -> 2.27.0
+Date: Tue, 02 Mar 2021 15:58:14 +0000
+Message-ID: <114863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114859#issuecomment-789012821
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114863
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114859` at 95e761a6 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update
 
-  3 packages built:
+###### Things done
 
-- azure-cli <https://gist.github.com/1e1271718b2ce56d3aa00091d0eb2027>
-- python37Packages.azure-mgmt-cosmosdb <https://gist.github.com/f9f7502734b8b27b7cf4d39407c92c26>
-- python38Packages.azure-mgmt-cosmosdb <https://gist.github.com/ab7ffc1839220923fd284e2da33b5a3e>
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114863
+base-commit: 8c7c2c31b20c22e45ef64dc6c7404eded5cdd041
