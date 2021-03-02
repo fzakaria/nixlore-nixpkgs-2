@@ -1,72 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apostrophe: 2.2.0.3 -> 2.3
-Date: Tue, 02 Mar 2021 13:13:48 +0000
-Message-ID: <114834.c788899550@nixpkgs.nixlore.dev>
-In-Reply-To: <114834@nixpkgs.nixlore.dev>
-References: <114834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dockle: 0.3.10 -> 0.3.11
+Date: Tue, 02 Mar 2021 13:14:43 +0000
+Message-ID: <114841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114834#issuecomment-788899550
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114841
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114834` at e8a15480 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built:
+Bump dockle to 0.3.11
 
-- apostrophe <https://gist.github.com/220fc373aa4e1548d389eac3f8b0bcaf>
+Set buildFlagsArray in bash
 
-  2 suggestions:
+###### Things done
 
-- warning: meson-cmake <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/meson-cmake.md>
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Meson uses CMake as a fallback dependency resolution method and it likely is not necessary here. The message about cmake not being found is purely informational.
-
-Near pkgs/applications/editors/apostrophe/default.nix:26:3:
-```
-   |
-26 |   nativeBuildInputs = [ meson ninja cmake pkg-config desktop-file-utils
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/editors/apostrophe/default.nix:52:5:
-```
-   |
-52 |     license = licenses.gpl3;
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 114834` at e8a15480 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- apostrophe <https://gist.github.com/ca373fe521d9435db216c949795bee93>
-
-  2 suggestions:
-
-- warning: meson-cmake <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/meson-cmake.md>
-
-Meson uses CMake as a fallback dependency resolution method and it likely is not necessary here. The message about cmake not being found is purely informational.
-
-Near pkgs/applications/editors/apostrophe/default.nix:26:3:
-```
-   |
-26 |   nativeBuildInputs = [ meson ninja cmake pkg-config desktop-file-utils
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/editors/apostrophe/default.nix:52:5:
-```
-   |
-52 |     license = licenses.gpl3;
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114841
+base-commit: 92990bf4f2274017b7162c31f10e7a4c2764157a
