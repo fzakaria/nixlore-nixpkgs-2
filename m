@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.cypari2: 2.1.1 -> 2.1.2
-Date: Tue, 02 Mar 2021 08:14:36 +0000
-Message-ID: <114815.patch.98ecdb7b65db@nixpkgs.nixlore.dev>
-In-Reply-To: <114815@nixpkgs.nixlore.dev>
-References: <114815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencascade-occt: 7.5.0 -> 7.5.1
+Date: Tue, 02 Mar 2021 08:16:13 +0000
+Message-ID: <114779.c788711935@nixpkgs.nixlore.dev>
+In-Reply-To: <114779@nixpkgs.nixlore.dev>
+References: <114779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114815/commits/98ecdb7b65dbe2f51be001e782e9816e22952a02
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114779#issuecomment-788711935
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cypari2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/cypari2/default.nix b/pkgs/development/python-modules/cypari2/default.nix
-index a7115d1e940d..8c189848fc3b 100644
---- a/pkgs/development/python-modules/cypari2/default.nix
-+++ b/pkgs/development/python-modules/cypari2/default.nix
-@@ -11,11 +11,11 @@
- buildPythonPackage rec {
-   pname = "cypari2";
-   # upgrade may break sage, please test the sage build or ping @timokau on upgrade
--  version = "2.1.1";
-+  version = "2.1.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "df1ef62e771ec36e5a456f5fc8b51bc6745b70f0efdd0c7a30c3f0b5f1fb93db";
-+    sha256 = "03cd45edab8716ebbfdb754e65fea72e873c73dc91aec098fe4a01e35324ac7a";
-   };
- 
-   # This differs slightly from the default python installPhase in that it pip-installs
+Freecad crashes for me.
