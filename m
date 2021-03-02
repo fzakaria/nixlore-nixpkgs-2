@@ -1,86 +1,62 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] development/interpreters/lua-5: remove unused files
-Date: Tue, 02 Mar 2021 14:33:10 +0000
-Message-ID: <114847.patch.c2a89d5bcad0@nixpkgs.nixlore.dev>
-In-Reply-To: <114847@nixpkgs.nixlore.dev>
-References: <114847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trilium: 0.43.4 -> 0.45.10
+Date: Tue, 02 Mar 2021 14:38:40 +0000
+Message-ID: <114844.c788954977@nixpkgs.nixlore.dev>
+In-Reply-To: <114844@nixpkgs.nixlore.dev>
+References: <114844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114847/commits/c2a89d5bcad09a052016e4f7a64f8f82259959ab
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114844#issuecomment-788954977
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These nix expressions from the lua-5 directory are imported nowhere and
-can be removed safely.
----
- .../interpreters/lua-5/filesystem.nix         | 26 -------------------
- .../interpreters/lua-5/sockets.nix            | 25 ------------------
- 2 files changed, 51 deletions(-)
- delete mode 100644 pkgs/development/interpreters/lua-5/filesystem.nix
- delete mode 100644 pkgs/development/interpreters/lua-5/sockets.nix
+Result of `nixpkgs-review pr 114844` at 63b1af7a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/interpreters/lua-5/filesystem.nix b/pkgs/development/interpreters/lua-5/filesystem.nix
-deleted file mode 100644
-index d4e68b5cb762..000000000000
---- a/pkgs/development/interpreters/lua-5/filesystem.nix
-+++ /dev/null
-@@ -1,26 +0,0 @@
--{ stdenv, fetchurl, lua5 }:
--
--stdenv.mkDerivation {
--  version = "1.6.2";
--  pname = "lua-filesystem";
--  isLibrary = true;
--  src = fetchurl {
--    url = "https://github.com/keplerproject/luafilesystem/archive/v1_6_2.tar.gz";
--    sha256 = "1n8qdwa20ypbrny99vhkmx8q04zd2jjycdb5196xdhgvqzk10abz";
--  };
--
--  buildInputs = [ lua5 ];
--
--  preBuild = ''
--    makeFlagsArray=(
--      PREFIX=$out
--      LUA_LIBDIR="$out/lib/lua/${lua5.luaversion}"
--      LUA_INC="-I${lua5}/include");
--  '';
--
--  meta = {
--    homepage = "https://github.com/keplerproject/luafilesystem";
--    hydraPlatforms = lib.platforms.linux;
--    maintainers = [ ];
--  };
--}
-diff --git a/pkgs/development/interpreters/lua-5/sockets.nix b/pkgs/development/interpreters/lua-5/sockets.nix
-deleted file mode 100644
-index d16f068883ac..000000000000
---- a/pkgs/development/interpreters/lua-5/sockets.nix
-+++ /dev/null
-@@ -1,25 +0,0 @@
--{ stdenv, fetchurl, lua5 }:
--
--stdenv.mkDerivation rec {
--  pname = "lua-sockets";
--  version = "2.0.2";
--  src = fetchurl {
--      url = "http://files.luaforge.net/releases/luasocket/luasocket/luasocket-${version}/luasocket-${version}.tar.gz";
--      sha256 = "19ichkbc4rxv00ggz8gyf29jibvc2wq9pqjik0ll326rrxswgnag";
--  };
--
--  luaver = lua5.luaversion;
--  patchPhase = ''
--      sed -e "s,^INSTALL_TOP_SHARE.*,INSTALL_TOP_SHARE=$out/share/lua/${lua5.luaversion}," \
--          -e "s,^INSTALL_TOP_LIB.*,INSTALL_TOP_LIB=$out/lib/lua/${lua5.luaversion}," \
--          -i config
--  '';
--
--  buildInputs = [ lua5 ];
--
--  meta = {
--    homepage = "http://w3.impa.br/~diego/software/luasocket/";
--    hydraPlatforms = lib.platforms.linux;
--    maintainers = [ ];
--  };
--}
+  2 packages built:
+
+- trilium-desktop <https://gist.github.com/eb6cb791063fe23d49b912afadac671e>
+- trilium-server <https://gist.github.com/9fe4db4e7a093d5b3d75dc3a8f0429e4>
+
+  4 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/office/trilium/default.nix:98:17:
+```
+   |
+98 |     patches = [ ./0001-Use-console-logger-instead-of-rolling-files.patch ] ;
+   |                 ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/office/trilium/default.nix:60:5:
+```
+   |
+60 |     installPhase = ''
+   |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/office/trilium/default.nix:99:5:
+```
+   |
+99 |     installPhase = ''
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`agpl3` is a deprecated license, check if project uses `agpl3Plus` or `agpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/office/trilium/default.nix:17:5:
+```
+   |
+17 |     license = licenses.agpl3;
+   |     ^
+```
