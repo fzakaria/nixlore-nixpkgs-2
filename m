@@ -1,32 +1,32 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cypress: from 6.0.0 to 6.5.0
-Date: Tue, 02 Mar 2021 21:23:02 +0000
-Message-ID: <114889.c789225930@nixpkgs.nixlore.dev>
-In-Reply-To: <114889@nixpkgs.nixlore.dev>
-References: <114889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsproxy: 0.35.1 -> 0.35.2
+Date: Tue, 02 Mar 2021 21:24:18 +0000
+Message-ID: <114890.c789226668@nixpkgs.nixlore.dev>
+In-Reply-To: <114890@nixpkgs.nixlore.dev>
+References: <114890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114889#issuecomment-789225930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114890#issuecomment-789226668
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114889` at bf6d8c3c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 114890` at 08adf362 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- cypress <https://gist.github.com/4fece0f35fa6f519f309ea160cbf3694>
+- dnsproxy <https://gist.github.com/ffe06ab2e7e9bec383d7c68beebfa1e9>
 
   1 suggestion:
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
 
-Near pkgs/development/web/cypress/default.nix:25:3:
+Near pkgs/tools/networking/dnsproxy/default.nix:21:5:
 ```
    |
-25 |   installPhase = ''
-   |   ^
+21 |     license = licenses.gpl3;
+   |     ^
 ```
