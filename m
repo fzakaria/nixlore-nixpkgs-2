@@ -1,32 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golint: 20181026 -> 20201208
-Date: Tue, 02 Mar 2021 07:50:56 +0000
-Message-ID: <114807.r601512769@nixpkgs.nixlore.dev>
-In-Reply-To: <114807@nixpkgs.nixlore.dev>
-References: <114807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.qtah*: Fix build and mark as unbroken
+Date: Tue, 02 Mar 2021 07:58:48 +0000
+Message-ID: <114791.c788701404@nixpkgs.nixlore.dev>
+In-Reply-To: <114791@nixpkgs.nixlore.dev>
+References: <114791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114807#pullrequestreview-601512769
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114791#issuecomment-788701404
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I've also found hoppy-runtime, and hoppy-docs which also can be made "unbroken". Gosh searching in the huge yaml list is the new hardest problem in CS.
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/114807#issuecomment-788696418)
-- [ ] all depending packages build
-- [x] tested on x86_64
+> Is it proper to add wrapQtAppsHook or use dontWrapQtApps for Qt libraries? The manual doesn't say, and qtah-cpp-qt5 and qtah-qt5 only have Qt libraries, not executables. qtah-examples has an executable. (And yes, it doesn't look simple to add dontWrapQtApps to the derivation...)
 
-```bash
-...
-ew/pr-114807]$ ./results/golint/bin/golint -h
-Usage of ./results/golint/bin/golint:
-        golint [flags] # runs on package in current directory
-        golint [flags] [packages]
-[...]
-```
+> How much does it matter whether wrapQtAppsHook is in nativeBuildInputs in particular? Here and also in my repo's qtah-examples derivation, buildDepends seems to work but that makes it end up in propagatedBuildInputs instead. It doesn't seem like there's a perfect fit for nativeBuildInputs though (buildTools perhaps).
 
-Update looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+I have no idea what I'm doing to be honest :D I just chose path of the least resistance to kick start it. Anyone any suggestions? If not I will later look around qt things in nixpkgs to see if there is anything better we can do. Anyway I think `nativeBuildInputs` should work. Let me try that.
