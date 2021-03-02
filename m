@@ -1,36 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.google-cloud-speech: 2.0.1 -> 2.1.0
-Date: Tue, 02 Mar 2021 16:58:35 +0000
-Message-ID: <114867.patch.22e0b02624e2@nixpkgs.nixlore.dev>
-In-Reply-To: <114867@nixpkgs.nixlore.dev>
-References: <114867@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.base:_0.14.0_=E2=86=92_0.14.1?=
+Date: Tue, 02 Mar 2021 17:02:01 +0000
+Message-ID: <114696.c789059222@nixpkgs.nixlore.dev>
+In-Reply-To: <114696@nixpkgs.nixlore.dev>
+References: <114696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114867/commits/22e0b02624e2a91efe156a841e181a00797effd0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114696#issuecomment-789059222
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-speech/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 114696` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/google-cloud-speech/default.nix b/pkgs/development/python-modules/google-cloud-speech/default.nix
-index c57329eebcc3..65ad31af2eb2 100644
---- a/pkgs/development/python-modules/google-cloud-speech/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-speech/default.nix
-@@ -11,11 +11,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-speech";
--  version = "2.0.1";
-+  version = "2.1.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0ch85h5xrb15fcml5v0f30s0niw02k4v8gi7i8a40161yj882hm7";
-+    sha256 = "4a77a79e990004af96e789565b174f9b971f00afa23142f6673722dae0910b0c";
-   };
- 
-   propagatedBuildInputs = [ libcst google-api-core proto-plus ];
+  17 packages built:
+
+- acgtk
+- dune-release
+- eff
+- framac
+- jackline
+- libbap
+- ocaml-crunch
+- ocamlformat (ocamlformat_0_16_0)
+- ocamlformat_0_14_3
+- ocamlformat_0_15_0
+- ocamlformat_0_15_1
+- patdiff
+- python37Packages.bap
+- python38Packages.bap
+- python39Packages.bap
+- satysfi
+- why3
