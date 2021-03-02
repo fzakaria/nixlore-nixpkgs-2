@@ -1,29 +1,21 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] buildMix: fix: initial try
-Date: Tue, 02 Mar 2021 02:46:26 +0000
-Message-ID: <112477.rc585207276@nixpkgs.nixlore.dev>
-In-Reply-To: <112477.patch.481832b32db4@nixpkgs.nixlore.dev>
-References: <112477@nixpkgs.nixlore.dev> <112477.patch.481832b32db4@nixpkgs.nixlore.dev>
+Date: Tue, 02 Mar 2021 03:19:45 +0000
+Message-ID: <112477.c788548407@nixpkgs.nixlore.dev>
+In-Reply-To: <112477@nixpkgs.nixlore.dev>
+References: <112477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477#discussion_r585207276
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477#issuecomment-788548407
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/beam.section.md b/doc/languages-frameworks/beam.section.md
-> @@ -56,11 +56,117 @@ Mix functions similarly to Rebar3, except we use `buildMix` instead of `buildReb
-> [...]
-> +      ExecReload = ''
-> +        ${release}/bin/${release_name} restart
-> +      '';
-> +      Restart = "on-failure";
-> +      RestartSec = 5;
-> +      StartLimitBurst = 3;
-> +      StartLimitInterval = 10;
-> +      environment = {
-
-environment shouldn't be in serviceConfig
-
-it needs to be directly in the service, like so: `systemd.services.${release_name}.environment = {}`
+@mkg20001 do you know in which step this is happening?
+Is this on `mix deps.get`? Maybe it's just a matter of passing a flag to it? https://hexdocs.pm/mix/Mix.Tasks.Deps.Get.html#content
+For example --no-archives-check ?
+Is this on `mix deps.compile`?
+Here is the list of flags
+https://hexdocs.pm/mix/Mix.Tasks.Compile.html
+perhaps we also have to do the archives check here?
