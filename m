@@ -1,99 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vim: add nvim-ale-diagnostic
-Date: Tue, 02 Mar 2021 00:27:40 +0000
-Message-ID: <114788.r601298678@nixpkgs.nixlore.dev>
-In-Reply-To: <114788@nixpkgs.nixlore.dev>
-References: <114788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] joypixels: 6.0.0 -> 6.5.0
+Date: Tue, 02 Mar 2021 00:28:29 +0000
+Message-ID: <114796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114788#pullrequestreview-601298678
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114796
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+New emoji for Unicode 13.1 publish in 2021. Version bump.
 
-Result of nixpkgs-review pr 114788 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  77 packages built:
+###### Things done
 
-- spacevim
-- vimPlugins.Coqtail
-- vimPlugins.Recover-vim
-- vimPlugins.ale
-- vimPlugins.aniseed
-- vimPlugins.asyncomplete-vim
-- vimPlugins.awesome-vim-colorschemes
-- vimPlugins.chadtree
-- vimPlugins.coc-denite
-- vimPlugins.coc-explorer
-- vimPlugins.coc-fzf
-- vimPlugins.coc-lua
-- vimPlugins.coc-nvim
-- vimPlugins.compe-conjure
-- vimPlugins.compe-tabnine
-- vimPlugins.conjure
-- vimPlugins.dashboard-nvim
-- vimPlugins.defx-nvim
-- vimPlugins.denite-nvim
-- vimPlugins.deoplete-fish
-- vimPlugins.deoplete-khard
-- vimPlugins.deoplete-nvim
-- vimPlugins.deoplete-tabnine
-- vimPlugins.echodoc-vim
-- vimPlugins.fern-vim
-- vimPlugins.git-messenger-vim
-- vimPlugins.gitsigns-nvim
-- vimPlugins.gruvbox-community
-- vimPlugins.hop-nvim
-- vimPlugins.jedi-vim
-- vimPlugins.julia-vim
-- vimPlugins.lh-vim-lib
-- vimPlugins.lightline-bufferline
-- vimPlugins.lspsaga-nvim
-- vimPlugins.lualine-nvim
-- vimPlugins.minimap-vim
-- vimPlugins.neogit
-- vimPlugins.nerdcommenter
-- vimPlugins.nerdtree
-- vimPlugins.nvcode-color-schemes-vim
-- vimPlugins.nvim-ale-diagnostic
-- vimPlugins.nvim-compe
-- vimPlugins.nvim-dap
-- vimPlugins.nvim-gdb
-- vimPlugins.nvim-highlite
-- vimPlugins.nvim-jdtls
-- vimPlugins.nvim-lspconfig
-- vimPlugins.nvim-peekup
-- vimPlugins.nvim-scrollview
-- vimPlugins.nvim-tree-lua
-- vimPlugins.nvim-treesitter
-- vimPlugins.onedark-vim
-- vimPlugins.plenary-nvim
-- vimPlugins.snippets-nvim
-- vimPlugins.sonokai
-- vimPlugins.telescope-nvim
-- vimPlugins.vim-clap
-- vimPlugins.vim-closer
-- vimPlugins.vim-dadbod
-- vimPlugins.vim-elixir
-- vimPlugins.vim-fugitive
-- vimPlugins.vim-hexokinase
-- vimPlugins.vim-illuminate
-- vimPlugins.vim-lsc
-- vimPlugins.vim-lsp
-- vimPlugins.vim-matchup
-- vimPlugins.vim-pandoc
-- vimPlugins.vim-polyglot
-- vimPlugins.vim-rooter
-- vimPlugins.vim-snippets
-- vimPlugins.vim-tmux-focus-events
-- vimPlugins.vim-vsnip
-- vimPlugins.vimspector
-- vimPlugins.vimtex
-- vimPlugins.vimux
-- vimPlugins.vista-vim
-- vimPlugins.zephyr-nvim
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114796
+base-commit: 65e8a7789093e30840a70b78d677cce66a0b595a
