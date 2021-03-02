@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotifyd: 0.2.24 -> 0.3.0
-Date: Mon, 01 Mar 2021 02:06:31 +0000
-Message-ID: <109681.c787585418@nixpkgs.nixlore.dev>
-In-Reply-To: <109681@nixpkgs.nixlore.dev>
-References: <109681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.myjwt: init at 1.4.0
+Date: Tue, 02 Mar 2021 21:55:13 +0000
+Message-ID: <109645.c789247657@nixpkgs.nixlore.dev>
+In-Reply-To: <109645@nixpkgs.nixlore.dev>
+References: <109645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109681#issuecomment-787585418
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109645#issuecomment-789247657
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andir I'm so sorry. This was a half-automatized update, I forgot to test it thoroughly. I'll be more careful in the future.
+Marked as broken on darwin
