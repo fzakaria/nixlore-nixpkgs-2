@@ -1,36 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.desktop-notifier: 3.2.2 -> 3.2.3
-Date: Tue, 02 Mar 2021 06:49:48 +0000
-Message-ID: <114811.patch.ea3fce1f6314@nixpkgs.nixlore.dev>
-In-Reply-To: <114811@nixpkgs.nixlore.dev>
-References: <114811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.google-cloud-bigquery: 2.9.0 -> 2.10.0
+Date: Tue, 02 Mar 2021 06:55:53 +0000
+Message-ID: <114810.c788665817@nixpkgs.nixlore.dev>
+In-Reply-To: <114810@nixpkgs.nixlore.dev>
+References: <114810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114811/commits/ea3fce1f6314148fc27422c8314f2a5ea4fea2c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114810#issuecomment-788665817
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/desktop-notifier/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 114810` at ad9faced run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/desktop-notifier/default.nix b/pkgs/development/python-modules/desktop-notifier/default.nix
-index 22289195651f..ab4189c8f51d 100644
---- a/pkgs/development/python-modules/desktop-notifier/default.nix
-+++ b/pkgs/development/python-modules/desktop-notifier/default.nix
-@@ -10,11 +10,11 @@
- 
- buildPythonPackage rec {
-   pname = "desktop-notifier";
--  version = "3.2.2";
-+  version = "3.2.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0b333594af6e54677f9620480226dbc88ec6dd7c004352de9268d01aa49467f4";
-+    sha256 = "cf359450efc0944ac4db3106e50faa9d49dcef072307c3531e6af2c8a10cd523";
-   };
- 
-   propagatedBuildInputs = [
+  1 package marked as broken and skipped:
+
+- python39Packages.google-cloud-bigquery
+
+  2 packages built:
+
+- python37Packages.google-cloud-bigquery <https://gist.github.com/43391ef5f7f38737e642f90616030092>
+- python38Packages.google-cloud-bigquery <https://gist.github.com/a75e3251fe7234a305df77bc13b2dab8>
