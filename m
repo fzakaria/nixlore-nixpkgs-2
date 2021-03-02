@@ -1,42 +1,21 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pillow: 8.1.0 -> 8.1.1
-Date: Tue, 02 Mar 2021 23:08:57 +0000
-Message-ID: <114909.patch.d1c569ff8da8@nixpkgs.nixlore.dev>
-In-Reply-To: <114909@nixpkgs.nixlore.dev>
-References: <114909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.glasgow: unstable-2020-06-29 -> unstable-2021-03-02
+Date: Tue, 02 Mar 2021 23:11:28 +0000
+Message-ID: <114901.c789290320@nixpkgs.nixlore.dev>
+In-Reply-To: <114901@nixpkgs.nixlore.dev>
+References: <114901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114909/commits/d1c569ff8da86032510d3cb091fc5b0207f41026
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114901#issuecomment-789290320
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://pillow.readthedocs.io/en/stable/releasenotes/8.1.1.html
+Result of `nixpkgs-review pr 114901` at a3a043a6 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixes: CVE-2021-25289, CVE-2021-25290, CVE-2021-25291, CVE-2021-25292,
-CVE-2021-25293
----
- pkgs/development/python-modules/pillow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  3 packages failed to build:
 
-diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
-index 5597f459219b..60af19347fad 100644
---- a/pkgs/development/python-modules/pillow/default.nix
-+++ b/pkgs/development/python-modules/pillow/default.nix
-@@ -5,13 +5,13 @@
- 
- import ./generic.nix (rec {
-   pname = "Pillow";
--  version = "8.1.0";
-+  version = "8.1.1";
- 
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1fnvc07m15fv59bdlkds1q7rl9jrr3cbbn69sfqvzvdpjbknhxl8";
-+    sha256 = "1fnvc07m15fv59bdlkds1q7rl9jrr3cbbn69sfqvzvdpjbknhxl9";
-   };
- 
-   meta = with lib; {
+- glasgow <https://gist.github.com/4b3ea70f46966c1651ccd30da2181ec5> (python38Packages.glasgow)
+- python37Packages.glasgow <https://gist.github.com/0a34e6f491861401ce6af79e4766fb35>
+- python39Packages.glasgow <https://gist.github.com/a35d287eb0894187739044a56adef426>
