@@ -1,23 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "alerque" <alerque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tie: fix cross-compilation
-Date: Tue, 02 Mar 2021 15:32:07 +0000
-Message-ID: <114856.rc585665846@nixpkgs.nixlore.dev>
-In-Reply-To: <114856.rc585663320@nixpkgs.nixlore.dev>
-References: <114856@nixpkgs.nixlore.dev> <114856.rc585663320@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_sile:_0.10.14_=E2=86=92_0.10.15?=
+Date: Tue, 02 Mar 2021 15:33:53 +0000
+Message-ID: <114858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114856#discussion_r585665846
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114858
+X-GitHub-Login: alerque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/tie/default.nix b/pkgs/development/tools/misc/tie/default.nix
-> @@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
->    };
->  
->    buildPhase = ''
-> -    cc tie.c -o tie
-> +    ${stdenv.cc.targetPrefix}cc tie.c -O2 -o tie
-
-`-O2` is already used even though this is a manual call to `cc`?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114858
+base-commit: 8c7c2c31b20c22e45ef64dc6c7404eded5cdd041
