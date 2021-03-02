@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-google-auth: 0.0.36 -> 0.0.37
-Date: Tue, 02 Mar 2021 16:40:06 +0000
-Message-ID: <114864.merged.1614703206@nixpkgs.nixlore.dev>
-In-Reply-To: <114864@nixpkgs.nixlore.dev>
-References: <114864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] catatonit: init at 0.1.5, fix podman --init
+Date: Tue, 02 Mar 2021 16:54:01 +0000
+Message-ID: <114821.rc585737083@nixpkgs.nixlore.dev>
+In-Reply-To: <114821.rc585437666@nixpkgs.nixlore.dev>
+References: <114821@nixpkgs.nixlore.dev> <114821.rc585437666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114864
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114821#discussion_r585737083
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 559754a8aa64181f8de3ec8228b5ac3236c6f684.
+> diff --git a/pkgs/applications/virtualization/catatonit/default.nix b/pkgs/applications/virtualization/catatonit/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    (fetchpatch {
+> +      url = "https://github.com/openSUSE/catatonit/commit/75014b1c3099245b7d0f44f24d7f6dc4888a45fd.patch";
+> +      sha256 = "sha256-9VMNUT1U90ocjvE7EXYfLxuodDwTXXHYg89qqa5Jq0g=";
+> +    })
+> +  ];
+> +
+> +  nativeBuildInputs = [ autoreconfHook ];
+> +  buildInputs = lib.optionals (!stdenv.hostPlatform.isMusl) [ glibc glibc.static ];
+
+I find that a bit odd but I'll take your word for it. Thanks for humoring me :)
