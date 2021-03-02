@@ -1,17 +1,22 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Agda fails to build Hello world
-Date: Tue, 02 Mar 2021 07:12:37 +0000
-Message-ID: <114787.c788675212@nixpkgs.nixlore.dev>
-In-Reply-To: <114787@nixpkgs.nixlore.dev>
-References: <114787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitleaks: 7.2.0 -> 7.2.2
+Date: Tue, 02 Mar 2021 07:38:44 +0000
+Message-ID: <114783.c788690739@nixpkgs.nixlore.dev>
+In-Reply-To: <114783@nixpkgs.nixlore.dev>
+References: <114783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114787#issuecomment-788675212
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114783#issuecomment-788690739
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce on nixos-21.03pre268206.536fe36e23a with an equivalent `nix-shell`.
+> Is there a simple change to the nix expression that would fix that?
 
-On an unrelated note: We now have an agda label :tada:
+Yes, there is.Thanks for bringing is issue up.
+
+```bash
+...pkgs]$ ./result/bin/gitleaks --version
+7.2.2
+```
