@@ -1,15 +1,17 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencascade-occt: 7.5.0 -> 7.5.1
-Date: Tue, 02 Mar 2021 08:16:13 +0000
-Message-ID: <114779.c788711935@nixpkgs.nixlore.dev>
-In-Reply-To: <114779@nixpkgs.nixlore.dev>
-References: <114779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] php: various fixes
+Date: Tue, 02 Mar 2021 08:16:44 +0000
+Message-ID: <114592.r601529460@nixpkgs.nixlore.dev>
+In-Reply-To: <114592@nixpkgs.nixlore.dev>
+References: <114592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114779#issuecomment-788711935
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114592#pullrequestreview-601529460
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Freecad crashes for me.
+Changes requested.
+
+Great stuff! Just one minor thing, then I think this is ready to merge :)
