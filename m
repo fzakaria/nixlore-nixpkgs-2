@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwacom: 1.8 -> 1.9
-Date: Tue, 02 Mar 2021 15:10:49 +0000
-Message-ID: <114352.merged.1614697849@nixpkgs.nixlore.dev>
-In-Reply-To: <114352@nixpkgs.nixlore.dev>
-References: <114352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libtpms: 0.7.4 -> 0.8.0
+Date: Tue, 02 Mar 2021 16:39:19 +0000
+Message-ID: <114491.c789043001@nixpkgs.nixlore.dev>
+In-Reply-To: <114491@nixpkgs.nixlore.dev>
+References: <114491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114352
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114491#issuecomment-789043001
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f80cf8ff62a6665de906518e026fa1fc98e819ac.
+@SuperSandro2000 any update on this?
