@@ -1,52 +1,35 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: magnetophonDSP.MBDistortion build is broken
-Date: Tue, 02 Mar 2021 15:19:36 +0000
-Message-ID: <114854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Build julia 1.5 on macos
+Date: Tue, 02 Mar 2021 15:19:54 +0000
+Message-ID: <114855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114854
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114855
+X-GitHub-Login: idontgetoutmuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-The build of `magnetophonDSP.MBDistortion` currently fails on `master`:
-```
-                start L5 typeAnnotation
+julia 1.5.3 does not build macos.
 
-                end L5 typeAnnotation (duration : 0.00382304)
+Please do NOT merge as I have commented some things out and hard-coded other things. I'd appreciate some help on what I should do :-)
 
-                start sharingAnalysis
+###### Things done
 
-                end sharingAnalysis (duration : 0.000597)
-
-                start occurrences analysis
-
-                end occurrences analysis (duration : 0.00136018)
-
-        end prepare (duration : 0.0209589)
-ERROR : path '/MBdistortion/frequency_bands/low/Drive' is already used
-builder for '/nix/store/zqm71jig6i55d13b2rnivfds7q7am3xm-MBdistortion-1.1.1.drv' fail
-ed with exit code 1
-error: build of '/nix/store/zqm71jig6i55d13b2rnivfds7q7am3xm-MBdistortion-1.1.1.drv' 
-failed
-```
-**Notify maintainers**
-
-@magnetophon
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: magnetophonDSP.MBDistortion
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/114854
+GitHub: https://github.com/NixOS/nixpkgs/pull/114855
+base-commit: 8c7c2c31b20c22e45ef64dc6c7404eded5cdd041
