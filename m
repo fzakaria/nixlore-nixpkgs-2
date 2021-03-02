@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] development/interpreters/lua-5: remove unused files
-Date: Tue, 02 Mar 2021 14:33:09 +0000
-Message-ID: <114847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] development/interpreters/lua-5: remove unused files
+Date: Tue, 02 Mar 2021 14:33:10 +0000
+Message-ID: <114847.patch.c2a89d5bcad0@nixpkgs.nixlore.dev>
+In-Reply-To: <114847@nixpkgs.nixlore.dev>
+References: <114847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114847/commits/c2a89d5bcad09a052016e4f7a64f8f82259959ab
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,73 @@ Content-Transfer-Encoding: 8bit
 
 These nix expressions from the lua-5 directory are imported nowhere and
 can be removed safely.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114847
-base-commit: 50262492cd0c047cfc28191aad5e73b0fda199a4
+ .../interpreters/lua-5/filesystem.nix         | 26 -------------------
+ .../interpreters/lua-5/sockets.nix            | 25 ------------------
+ 2 files changed, 51 deletions(-)
+ delete mode 100644 pkgs/development/interpreters/lua-5/filesystem.nix
+ delete mode 100644 pkgs/development/interpreters/lua-5/sockets.nix
+
+diff --git a/pkgs/development/interpreters/lua-5/filesystem.nix b/pkgs/development/interpreters/lua-5/filesystem.nix
+deleted file mode 100644
+index d4e68b5cb762..000000000000
+--- a/pkgs/development/interpreters/lua-5/filesystem.nix
++++ /dev/null
+@@ -1,26 +0,0 @@
+-{ stdenv, fetchurl, lua5 }:
+-
+-stdenv.mkDerivation {
+-  version = "1.6.2";
+-  pname = "lua-filesystem";
+-  isLibrary = true;
+-  src = fetchurl {
+-    url = "https://github.com/keplerproject/luafilesystem/archive/v1_6_2.tar.gz";
+-    sha256 = "1n8qdwa20ypbrny99vhkmx8q04zd2jjycdb5196xdhgvqzk10abz";
+-  };
+-
+-  buildInputs = [ lua5 ];
+-
+-  preBuild = ''
+-    makeFlagsArray=(
+-      PREFIX=$out
+-      LUA_LIBDIR="$out/lib/lua/${lua5.luaversion}"
+-      LUA_INC="-I${lua5}/include");
+-  '';
+-
+-  meta = {
+-    homepage = "https://github.com/keplerproject/luafilesystem";
+-    hydraPlatforms = lib.platforms.linux;
+-    maintainers = [ ];
+-  };
+-}
+diff --git a/pkgs/development/interpreters/lua-5/sockets.nix b/pkgs/development/interpreters/lua-5/sockets.nix
+deleted file mode 100644
+index d16f068883ac..000000000000
+--- a/pkgs/development/interpreters/lua-5/sockets.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{ stdenv, fetchurl, lua5 }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "lua-sockets";
+-  version = "2.0.2";
+-  src = fetchurl {
+-      url = "http://files.luaforge.net/releases/luasocket/luasocket/luasocket-${version}/luasocket-${version}.tar.gz";
+-      sha256 = "19ichkbc4rxv00ggz8gyf29jibvc2wq9pqjik0ll326rrxswgnag";
+-  };
+-
+-  luaver = lua5.luaversion;
+-  patchPhase = ''
+-      sed -e "s,^INSTALL_TOP_SHARE.*,INSTALL_TOP_SHARE=$out/share/lua/${lua5.luaversion}," \
+-          -e "s,^INSTALL_TOP_LIB.*,INSTALL_TOP_LIB=$out/lib/lua/${lua5.luaversion}," \
+-          -i config
+-  '';
+-
+-  buildInputs = [ lua5 ];
+-
+-  meta = {
+-    homepage = "http://w3.impa.br/~diego/software/luasocket/";
+-    hydraPlatforms = lib.platforms.linux;
+-    maintainers = [ ];
+-  };
+-}
