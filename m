@@ -1,56 +1,51 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] darwin/xcode: remove -arch flags
-Date: Tue, 02 Mar 2021 08:24:42 +0000
-Message-ID: <114817.patch.8feb949ab540@nixpkgs.nixlore.dev>
-In-Reply-To: <114817@nixpkgs.nixlore.dev>
-References: <114817@nixpkgs.nixlore.dev>
+Subject: Re: julia fails to build on macos
+Date: Tue, 02 Mar 2021 08:25:37 +0000
+Message-ID: <114766.c788718051@nixpkgs.nixlore.dev>
+In-Reply-To: <114766@nixpkgs.nixlore.dev>
+References: <114766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114817/commits/8feb949ab540130063d1c57db7244024887c4ed9
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114766#issuecomment-788718051
+X-GitHub-Login: idontgetoutmuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are now provided by the standard bintools and cc wrappers.
----
- pkgs/os-specific/darwin/xcode/sdk-pkgs.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+That's very useful - thanks for investigating - but I tried this on a catalina machine I had and it failed :( I think you must be using nixos-20.03 or earlier.
+```
+dom@MacBook-Pro depot % $(nix-build '<nixpkgs>' -A julia)/bin/julia
+$(nix-build '<nixpkgs>' -A julia)/bin/julia
+error: Package ‘julia-1.0.4’ in /nix/store/4gi6vkv28h2c68jaw90dyqnfnypxwx65-nixpkgs-20.09.3341.df8e3bd1109/nixpkgs/pkgs/development/compilers/julia/shared.nix:204 is marked as broken, refusing to evaluate.
 
-diff --git a/pkgs/os-specific/darwin/xcode/sdk-pkgs.nix b/pkgs/os-specific/darwin/xcode/sdk-pkgs.nix
-index 16ed52ea81e7..cabac19ba867 100644
---- a/pkgs/os-specific/darwin/xcode/sdk-pkgs.nix
-+++ b/pkgs/os-specific/darwin/xcode/sdk-pkgs.nix
-@@ -14,12 +14,6 @@ let
- 
- minSdkVersion = targetPlatform.minSdkVersion or "9.0";
- 
--iosPlatformArch = { parsed, ... }: {
--  armv7a  = "armv7";
--  aarch64 = "arm64";
--  x86_64  = "x86_64";
--}.${parsed.cpu.name};
--
- in
- 
- rec {
-@@ -35,9 +29,7 @@ rec {
-   binutils = wrapBintoolsWith {
-     libc = targetIosSdkPkgs.libraries;
-     bintools = binutils-unwrapped;
--    extraBuildCommands = ''
--      echo "-arch ${iosPlatformArch targetPlatform}" >> $out/nix-support/libc-ldflags
--    '' + lib.optionalString (sdk.platform == "iPhoneSimulator") ''
-+    extraBuildCommands = lib.optionalString (sdk.platform == "iPhoneSimulator") ''
-       echo "-platform_version ios-sim ${minSdkVersion} ${sdk.version}" >> $out/nix-support/libc-ldflags
-     '' + lib.optionalString (sdk.platform == "iPhoneOS") ''
-       echo "-platform_version ios ${minSdkVersion} ${sdk.version}" >> $out/nix-support/libc-ldflags
-@@ -52,7 +44,7 @@ rec {
-     extraBuildCommands = ''
-       tr '\n' ' ' < $out/nix-support/cc-cflags > cc-cflags.tmp
-       mv cc-cflags.tmp $out/nix-support/cc-cflags
--      echo "-target ${targetPlatform.config} -arch ${iosPlatformArch targetPlatform}" >> $out/nix-support/cc-cflags
-+      echo "-target ${targetPlatform.config}" >> $out/nix-support/cc-cflags
-       echo "-isystem ${sdk}/usr/include${lib.optionalString (lib.versionAtLeast "10" sdk.version) " -isystem ${sdk}/usr/include/c++/4.2.1/ -stdlib=libstdc++"}" >> $out/nix-support/cc-cflags
-     '' + lib.optionalString (sdk.platform == "iPhoneSimulator") ''
-       echo "-mios-simulator-version-min=${minSdkVersion}" >> $out/nix-support/cc-cflags
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+(use '--show-trace' to show detailed location information)
+```
+and
+```
+dom@MacBook-Pro depot % nix-channel --list
+nix-channel --list
+nixpkgs https://nixos.org/channels/nixos-20.03
+dom@MacBook-Pro depot % $(nix-build '<nixpkgs>' -A julia)/bin/julia
+$(nix-build '<nixpkgs>' -A julia)/bin/julia
+               _
+   _       _ _(_)_     |  Documentation: https://docs.julialang.org
+  (_)     | (_) (_)    |
+   _ _   _| |_  __ _   |  Type "?" for help, "]?" for Pkg help.
+  | | | | | | |/ _` |  |
+  | | |_| | | | (_| |  |  Version 1.0.4 (2019-05-16)
+ _/ |\__'_|_|_|\__'_|  |  
+|__/                   |
+
+┌ Warning: Terminal not fully functional
+└ @ Base client.jl:346
+julia> 
+```
+This is a really old version of julia - I guess we can look at the diff between 20.03 and 20.09 and unstable.
