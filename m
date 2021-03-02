@@ -1,30 +1,17 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Agda fails to build Hello world
-Date: Tue, 02 Mar 2021 13:36:11 +0000
-Message-ID: <114787.c788913775@nixpkgs.nixlore.dev>
-In-Reply-To: <114787@nixpkgs.nixlore.dev>
-References: <114787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grpc: 1.35.0 -> 1.36.1
+Date: Tue, 02 Mar 2021 13:39:42 +0000
+Message-ID: <114611.c788916088@nixpkgs.nixlore.dev>
+In-Reply-To: <114611@nixpkgs.nixlore.dev>
+References: <114611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114787#issuecomment-788913775
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114611#issuecomment-788916088
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So the correct version of Hello world is the following:
-```
-module leftpad where
+Thanks for reviewing! yes we probably need to provide two variants
 
-open import IO
-open import Level
-
-main = run {0ℓ} (putStrLn "Hello, World!")
-```
-And also you need an `.agda-lib` file in the project root:
-```
-name: <library name>
-depend:
-    standard-library
-include: src
-```
+@GrahamcOfBorg build or-tools
