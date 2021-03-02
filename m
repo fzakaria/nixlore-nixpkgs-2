@@ -1,35 +1,47 @@
-From: "rloewe" <rloewe@users.noreply.github.com>
+From: =?utf-8?q?Ren=C3=A9_L=C3=B8we_Jacobsen?= <rlj@rloewe.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elasticsearch: Fix broken unfree version
-Date: Tue, 02 Mar 2021 11:08:09 +0000
-Message-ID: <114830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elasticsearch: Fix broken unfree version
+Date: Tue, 02 Mar 2021 11:08:10 +0000
+Message-ID: <114830.patch.704a0ab8c37b@nixpkgs.nixlore.dev>
+In-Reply-To: <114830@nixpkgs.nixlore.dev>
+References: <114830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114830/commits/704a0ab8c37b9dc3ab2cebde1feb8e70adb1f091
 X-GitHub-Login: rloewe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 The current unfree versions are broken because makeWrapper is not a part
 of nativeBuildInputs. The bug was introduced in #112276.
-
-See https://github.com/NixOS/nixpkgs/pull/112276#issuecomment-783408090 for more information.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114830
-base-commit: 80308388cd77ee58823c9b6f24b46892cd359145
+ pkgs/servers/search/elasticsearch/6.x.nix | 2 +-
+ pkgs/servers/search/elasticsearch/7.x.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/search/elasticsearch/6.x.nix b/pkgs/servers/search/elasticsearch/6.x.nix
+index b3ad305687af..3558fd5935e4 100644
+--- a/pkgs/servers/search/elasticsearch/6.x.nix
++++ b/pkgs/servers/search/elasticsearch/6.x.nix
+@@ -62,7 +62,7 @@ stdenv.mkDerivation (rec {
+   };
+ } // optionalAttrs enableUnfree {
+   dontPatchELF = true;
+-  nativeBuildInputs = [ autoPatchelfHook ];
++  nativeBuildInputs = [ makeWrapper autoPatchelfHook ];
+   runtimeDependencies = [ zlib ];
+   postFixup = ''
+     for exe in $(find $out/modules/x-pack-ml/platform/linux-x86_64/bin -executable -type f); do
+diff --git a/pkgs/servers/search/elasticsearch/7.x.nix b/pkgs/servers/search/elasticsearch/7.x.nix
+index ffe8a75412bd..f808b6985b47 100644
+--- a/pkgs/servers/search/elasticsearch/7.x.nix
++++ b/pkgs/servers/search/elasticsearch/7.x.nix
+@@ -73,7 +73,7 @@ stdenv.mkDerivation (rec {
+   };
+ } // optionalAttrs enableUnfree {
+   dontPatchELF = true;
+-  nativeBuildInputs = [ autoPatchelfHook ];
++  nativeBuildInputs = [ makeWrapper autoPatchelfHook ];
+   runtimeDependencies = [ zlib ];
+   postFixup = ''
+     for exe in $(find $out/modules/x-pack-ml/platform/linux-x86_64/bin -executable -type f); do
