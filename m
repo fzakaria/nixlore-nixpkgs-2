@@ -1,25 +1,20 @@
-From: "khumba" <khumba@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.qtah*: Fix build and mark as unbroken
-Date: Tue, 02 Mar 2021 05:57:19 +0000
-Message-ID: <114791.c788636027@nixpkgs.nixlore.dev>
-In-Reply-To: <114791@nixpkgs.nixlore.dev>
-References: <114791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golint: 20181026 -> 20201208
+Date: Tue, 02 Mar 2021 06:04:51 +0000
+Message-ID: <114807.c788639892@nixpkgs.nixlore.dev>
+In-Reply-To: <114807@nixpkgs.nixlore.dev>
+References: <114807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114791#issuecomment-788636027
-X-GitHub-Login: khumba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114807#issuecomment-788639892
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @turboMaCk, thanks kindly for fixing this.  I'm fine with this as is, but there are some things I don't understand:
+Result of `nixpkgs-review pr 114807` at dacd8129 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Is it proper to add `wrapQtAppsHook` or use `dontWrapQtApps` for Qt libraries?  The manual doesn't say, and `qtah-cpp-qt5` and `qtah-qt5` only have Qt libraries, not executables.  `qtah-examples` has an executable.  (And yes, it doesn't look simple to add `dontWrapQtApps` to the derivation...)
+  2 packages built:
 
-How much does it matter whether `wrapQtAppsHook` is in `nativeBuildInputs` in particular?  Here and also in my repo's qtah-examples derivation, `buildDepends` seems to work but that makes it end up in `propagatedBuildInputs` instead.  It doesn't seem like there's a perfect fit for `nativeBuildInputs` though (`buildTools` perhaps).
-
-Just points of curiousity though :).
-
-> haskell-src, hoppy-std, and hoppy-generator
-
-Would you mind unmarking hoppy-runtime and hoppy-docs too please?  The former at least is required for Qtah.
+- golint <https://gist.github.com/4c131254d7b821ba6635b1ba5ad59527>
+- vimPlugins.vim-go <https://gist.github.com/1d29c1b4fbd550af103b1455e7e34d1f>
