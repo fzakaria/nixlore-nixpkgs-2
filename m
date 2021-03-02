@@ -1,22 +1,28 @@
-From: "vobloeb" <vobloeb@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: llvm_11: build from git
-Date: Tue, 02 Mar 2021 11:03:13 +0000
-Message-ID: <114828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffmpeg: 4.3.1 -> 4.3.2
+Date: Tue, 02 Mar 2021 11:04:18 +0000
+Message-ID: <114829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114828
-X-GitHub-Login: vobloeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114829
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`llvm` is currenly built from individual tarballs instead of upstream monorepo
+###### Motivation for this change
+https://nvd.nist.gov/vuln/detail/CVE-2020-35964
+https://nvd.nist.gov/vuln/detail/CVE-2020-35965
 
-The flaws of this approach are:
+Closes https://github.com/NixOS/nixpkgs/issues/109157
 
-1. there are boilerplate to reconstruct fragments of git monorepo in every subproject's .nix file. For example https://github.com/NixOS/nixpkgs/blob/9ddb9c0021ede97e981c3dee2250bbd1abc50c6f/pkgs/development/compilers/llvm/11/clang/default.nix#L14-L20
-2. there are difficulties with cherry-picking upstream patches because directory structure is altered, so nixpkgs has to host .patch-files instead of using `fetchpatch` from upstream git repo: https://github.com/NixOS/nixpkgs/tree/9ddb9c0021ede97e981c3dee2250bbd1abc50c6f/pkgs/development/compilers/llvm/11
-3. it is not possible to use bleeding edge features which are already on git's `master` but not yet in the latest tarballed release. `chromiumDev` often needs them. With git repo, `llvm_11.override{src = ...}` would work.
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/114828
+GitHub: https://github.com/NixOS/nixpkgs/pull/114829
+base-commit: f14c5a6d92428469dfb9983b3eccdb6fb097cdf3
