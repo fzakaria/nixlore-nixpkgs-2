@@ -1,33 +1,35 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "dottedmag" <dottedmag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libical: fix cross-compilation again
-Date: Tue, 02 Mar 2021 00:00:46 +0000
-Message-ID: <114793.patch.618bcb8cdbbb@nixpkgs.nixlore.dev>
-In-Reply-To: <114793@nixpkgs.nixlore.dev>
-References: <114793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux-pam: Optionally build with libxcrypt
+Date: Tue, 02 Mar 2021 00:03:21 +0000
+Message-ID: <114794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114793/commits/618bcb8cdbbb28130052eef0edac77aec46e7eb4
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114794
+X-GitHub-Login: dottedmag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The naming of CMake option required to enable cross-compiling was revised when
-the patch was accepted upstream.
----
- pkgs/development/libraries/libical/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libical/default.nix b/pkgs/development/libraries/libical/default.nix
-index 51e2ff52ff6e..fa396e966506 100644
---- a/pkgs/development/libraries/libical/default.nix
-+++ b/pkgs/development/libraries/libical/default.nix
-@@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
-     "-DGOBJECT_INTROSPECTION=True"
-     "-DICAL_GLIB_VAPI=True"
-   ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
--    "-DIMPORT_GLIB_SRC_GENERATOR=${lib.getDev buildPackages.libical}/lib/cmake/LibIcal/GlibSrcGenerator.cmake"
-+    "-DIMPORT_ICAL_GLIB_SRC_GENERATOR=${lib.getDev buildPackages.libical}/lib/cmake/LibIcal/IcalGlibSrcGenerator.cmake"
-   ];
- 
-   patches = [
+This change enables support for new password hashing functions in PAM.
+
+A part of #112371.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114794
+base-commit: 8ea1ce75929f6d852911061e20717522e00ea47c
