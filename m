@@ -1,36 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jackett: 0.17.598 -> 0.17.606
-Date: Tue, 02 Mar 2021 23:58:20 +0000
-Message-ID: <114921.patch.3b6fe1d600fa@nixpkgs.nixlore.dev>
-In-Reply-To: <114921@nixpkgs.nixlore.dev>
-References: <114921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] sage dependency updates
+Date: Tue, 02 Mar 2021 23:59:26 +0000
+Message-ID: <114881.rc586000673@nixpkgs.nixlore.dev>
+In-Reply-To: <114881.patch.9723df462e30@nixpkgs.nixlore.dev>
+References: <114881@nixpkgs.nixlore.dev> <114881.patch.9723df462e30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114921/commits/3b6fe1d600fa6de9aa9f5a030304c00d73c32c86
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114881#discussion_r586000673
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/jackett/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/arb/default.nix b/pkgs/development/libraries/arb/default.nix
+> @@ -1,12 +1,12 @@
+> [...]
+>    src = fetchFromGitHub {
+>      owner = "fredrik-johansson";
+>      repo = pname;
+>      rev = version;
+> -    sha256 = "05lpy3hkl5f8ik19aw40cqydrb932xaf2n8hbq9ib5dnk7f010p1";
+> +    sha256 = "sha256-J/LQVZ8gmssazE7ru89EtvW6cVjaLEHgUHuwjW1nuOE=";
+>    };
+>    buildInputs = [mpir gmp mpfr flint];
 
-diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
-index 40c129296356..b33ab7b505e0 100644
---- a/pkgs/servers/jackett/default.nix
-+++ b/pkgs/servers/jackett/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jackett";
--  version = "0.17.598";
-+  version = "0.17.606";
- 
-   src = fetchurl {
-     url = "https://github.com/Jackett/Jackett/releases/download/v${version}/Jackett.Binaries.Mono.tar.gz";
--    sha256 = "sha256-G66P/sYodD15OxuFD+peF92jSeog70Rh10mkjYRhnl0=";
-+    sha256 = "sha256-SWZMS5O1hp9RsFlivfegqoiCLLd9PZthxbrn6IL+FzI=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+```suggestion
+  buildInputs = [ mpir gmp mpfr flint ];
+```
