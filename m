@@ -1,35 +1,42 @@
-From: "dottedmag" <dottedmag@users.noreply.github.com>
+From: "Misha Gusarov" <dottedmag@dottedmag.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux-pam: Optionally build with libxcrypt
-Date: Tue, 02 Mar 2021 00:03:21 +0000
-Message-ID: <114794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-pam: Optionally build with libxcrypt
+Date: Tue, 02 Mar 2021 00:03:22 +0000
+Message-ID: <114794.patch.e3dd2def91d0@nixpkgs.nixlore.dev>
+In-Reply-To: <114794@nixpkgs.nixlore.dev>
+References: <114794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114794/commits/e3dd2def91d06804640116af8abbe0c5b5949b05
 X-GitHub-Login: dottedmag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This change enables support for new password hashing functions in PAM.
+This enables support for new password hashing functions in PAM.
 
 A part of #112371.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114794
-base-commit: 8ea1ce75929f6d852911061e20717522e00ea47c
+ pkgs/os-specific/linux/pam/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
+index a697bb17a43c..fb993699494f 100644
+--- a/pkgs/os-specific/linux/pam/default.nix
++++ b/pkgs/os-specific/linux/pam/default.nix
+@@ -1,5 +1,6 @@
+ { lib, stdenv, buildPackages, fetchurl, flex, cracklib, db4, gettext
+ , nixosTests
++, withLibxcrypt ? false, libxcrypt
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -17,7 +18,8 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ flex ]
+     ++ lib.optional stdenv.buildPlatform.isDarwin gettext;
+ 
+-  buildInputs = [ cracklib db4 ];
++  buildInputs = [ cracklib db4 ]
++    ++ lib.optional withLibxcrypt libxcrypt;
+ 
+   enableParallelBuilding = true;
+ 
