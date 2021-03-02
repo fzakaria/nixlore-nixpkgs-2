@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osu-lazer: 2021.220.0 -> 2021.226.0
-Date: Tue, 02 Mar 2021 05:35:10 +0000
-Message-ID: <114780.merged.1614663310@nixpkgs.nixlore.dev>
-In-Reply-To: <114780@nixpkgs.nixlore.dev>
-References: <114780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babl: 0.1.84 -> 0.1.86
+Date: Tue, 02 Mar 2021 05:37:28 +0000
+Message-ID: <114684.c788626042@nixpkgs.nixlore.dev>
+In-Reply-To: <114684@nixpkgs.nixlore.dev>
+References: <114684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114780
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114684#issuecomment-788626042
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24cf56b03fe57509b8db58b6d5d405377a2a504b.
+@ofborg eval
