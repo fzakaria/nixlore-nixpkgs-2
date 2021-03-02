@@ -1,42 +1,32 @@
-From: "Misha Gusarov" <dottedmag@dottedmag.net>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux-pam: Optionally build with libxcrypt
-Date: Tue, 02 Mar 2021 00:03:22 +0000
-Message-ID: <114794.patch.e3dd2def91d0@nixpkgs.nixlore.dev>
-In-Reply-To: <114794@nixpkgs.nixlore.dev>
-References: <114794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] privoxy: 3.0.31 -> 3.0.32
+Date: Tue, 02 Mar 2021 00:06:04 +0000
+Message-ID: <114790.c788416050@nixpkgs.nixlore.dev>
+In-Reply-To: <114790@nixpkgs.nixlore.dev>
+References: <114790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114794/commits/e3dd2def91d06804640116af8abbe0c5b5949b05
-X-GitHub-Login: dottedmag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114790#issuecomment-788416050
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This enables support for new password hashing functions in PAM.
+Result of `nixpkgs-review pr 114790` at 7bbebae7 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-A part of #112371.
----
- pkgs/os-specific/linux/pam/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+  1 package built:
 
-diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
-index a697bb17a43c..fb993699494f 100644
---- a/pkgs/os-specific/linux/pam/default.nix
-+++ b/pkgs/os-specific/linux/pam/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv, buildPackages, fetchurl, flex, cracklib, db4, gettext
- , nixosTests
-+, withLibxcrypt ? false, libxcrypt
- }:
- 
- stdenv.mkDerivation rec {
-@@ -17,7 +18,8 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ flex ]
-     ++ lib.optional stdenv.buildPlatform.isDarwin gettext;
- 
--  buildInputs = [ cracklib db4 ];
-+  buildInputs = [ cracklib db4 ]
-+    ++ lib.optional withLibxcrypt libxcrypt;
- 
-   enableParallelBuilding = true;
- 
+- privoxy <https://gist.github.com/772e404ea470b181d976be747d951905>
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/networking/privoxy/default.nix:27:5:
+```
+   |
+27 |     license = licenses.gpl2;
+   |     ^
+```
