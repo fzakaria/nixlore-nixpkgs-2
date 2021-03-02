@@ -1,15 +1,19 @@
-From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] delete unreferenced development/tools/scaff
-Date: Tue, 02 Mar 2021 11:25:20 +0000
-Message-ID: <114804.c788837332@nixpkgs.nixlore.dev>
-In-Reply-To: <114804@nixpkgs.nixlore.dev>
-References: <114804@nixpkgs.nixlore.dev>
+Subject: Re: Agda fails to build Hello world
+Date: Tue, 02 Mar 2021 11:32:36 +0000
+Message-ID: <114787.c788841479@nixpkgs.nixlore.dev>
+In-Reply-To: <114787@nixpkgs.nixlore.dev>
+References: <114787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114804#issuecomment-788837332
-X-GitHub-Login: jD91mZM2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114787#issuecomment-788841479
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why was this closed?
+> 
+> 
+> But `Unsolved metas` is a some kind of error?
+
+see https://github.com/agda/agda/issues/4250. In particular the message ~28 days ago. This is an agda issue, not a nix issue
