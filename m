@@ -1,33 +1,37 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atheme: 7.2.10-r2 -> 7.2.11
-Date: Tue, 02 Mar 2021 20:52:55 +0000
-Message-ID: <114887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atheme: 7.2.10-r2 -> 7.2.11
+Date: Tue, 02 Mar 2021 20:52:56 +0000
+Message-ID: <114887.patch.b5fc00619cb7@nixpkgs.nixlore.dev>
+In-Reply-To: <114887@nixpkgs.nixlore.dev>
+References: <114887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114887/commits/b5fc00619cb73d0042fd74db5936ec84883e7220
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/atheme/atheme/releases/tag/v7.2.11
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114887
-base-commit: 544139a32bd150cdca8ca0bfa35e8fb9c8aada19
+ pkgs/servers/irc/atheme/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/irc/atheme/default.nix b/pkgs/servers/irc/atheme/default.nix
+index a95a2ad27c36..eb6f9345b2d0 100644
+--- a/pkgs/servers/irc/atheme/default.nix
++++ b/pkgs/servers/irc/atheme/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "atheme";
+-  version = "7.2.10-r2";
++  version = "7.2.11";
+ 
+   src = fetchgit {
+     url = "https://github.com/atheme/atheme.git";
+     rev = "v${version}";
+-    sha256 = "1yasfvbmixj4zzfv449hlcp0ms5c250lrshdy6x6l643nbnix4y9";
++    sha256 = "15fs48cgzxblh2g4abl5v647ndfx9hg8cih2x67v3y7s9wz68wk2";
+     leaveDotGit = true;
+   };
+ 
