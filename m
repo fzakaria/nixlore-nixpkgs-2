@@ -1,22 +1,23 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeek: 3.2.4 -> 4.0.0
-Date: Tue, 02 Mar 2021 14:24:58 +0000
-Message-ID: <114836.c788945634@nixpkgs.nixlore.dev>
-In-Reply-To: <114836@nixpkgs.nixlore.dev>
-References: <114836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-pam: Optionally build with libxcrypt
+Date: Tue, 02 Mar 2021 14:25:36 +0000
+Message-ID: <114794.r601872212@nixpkgs.nixlore.dev>
+In-Reply-To: <114794@nixpkgs.nixlore.dev>
+References: <114794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114836#issuecomment-788945634
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114794#pullrequestreview-601872212
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114836` at a626c5a5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+* [x] Diff LGTM
+* [x] Commits LGTM
+* [x] Builds via ``nix-review`` (no changes) & manually with ``withLibxcrypt ? true``. /nix/store/hdn5jf56f8smb7z0w0jjwr85hw5rxyji-linux-pam-1.5.1
 
-- python37Packages.zeek <https://gist.github.com/7d81337d027f552a361a78ce3bdb8248>
-- python38Packages.zeek <https://gist.github.com/eb3663d0d0edad282307480ce87f379f>
-- python39Packages.zeek <https://gist.github.com/c1ef4a7344de767c7bbecb14f0858f19>
-- zeek <https://gist.github.com/ac648f9c3cc35e29cb8e844d4ae77e10>
+On a side note, this package could use a maintainer.
+
+Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
