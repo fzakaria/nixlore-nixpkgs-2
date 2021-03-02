@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element-web: 1.7.21 -> 1.7.22
-Date: Tue, 02 Mar 2021 21:19:10 +0000
-Message-ID: <114892.patch.1ae9025a8a08@nixpkgs.nixlore.dev>
-In-Reply-To: <114892@nixpkgs.nixlore.dev>
-References: <114892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-cpp: add missing dependency
+Date: Tue, 02 Mar 2021 21:21:02 +0000
+Message-ID: <114888.c789224713@nixpkgs.nixlore.dev>
+In-Reply-To: <114888@nixpkgs.nixlore.dev>
+References: <114888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114892/commits/1ae9025a8a083d8b4ddb1e9655a7ea03b99b235f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114888#issuecomment-789224713
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/element/element-web.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 114888` at dd5f27ad run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-web.nix b/pkgs/applications/networking/instant-messengers/element/element-web.nix
-index 285e525efbbf..c61df7d35474 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-web.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/element-web.nix
-@@ -12,11 +12,11 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "element-web";
--  version = "1.7.21";
-+  version = "1.7.22";
- 
-   src = fetchurl {
-     url = "https://github.com/vector-im/element-web/releases/download/v${version}/element-v${version}.tar.gz";
--    sha256 = "sha256-JJXl+jDlXw8fZ1ZeeAACvilbqG9zanCmBsHy6BEla8M=";
-+    sha256 = "sha256-qcAIgkif/vRVCCUAEeusXbc4TivGhwW9zXOiAQ1KSqk=";
-   };
- 
-   installPhase = ''
+  1 package built:
+
+- google-cloud-cpp <https://gist.github.com/0c5ccdd8f796cfb73282178112a56281>
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/libraries/google-cloud-cpp/default.nix:76:5:
+```
+   |
+76 |     maintainers = with maintainers; [ ];
+   |     ^
+```
