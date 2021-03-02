@@ -1,21 +1,33 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.qtah*: Fix build and mark as unbroken
-Date: Tue, 02 Mar 2021 07:58:48 +0000
-Message-ID: <114791.c788701404@nixpkgs.nixlore.dev>
-In-Reply-To: <114791@nixpkgs.nixlore.dev>
-References: <114791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aws-c-io: depend on Security.framework on darwin
+Date: Tue, 02 Mar 2021 07:59:30 +0000
+Message-ID: <114814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114791#issuecomment-788701404
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114814
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've also found hoppy-runtime, and hoppy-docs which also can be made "unbroken". Gosh searching in the huge yaml list is the new hardest problem in CS.
+###### Motivation for this change
 
-> Is it proper to add wrapQtAppsHook or use dontWrapQtApps for Qt libraries? The manual doesn't say, and qtah-cpp-qt5 and qtah-qt5 only have Qt libraries, not executables. qtah-examples has an executable. (And yes, it doesn't look simple to add dontWrapQtApps to the derivation...)
+This is needed on `aarch64-darwin` with newer SDK in #105026.
 
-> How much does it matter whether wrapQtAppsHook is in nativeBuildInputs in particular? Here and also in my repo's qtah-examples derivation, buildDepends seems to work but that makes it end up in propagatedBuildInputs instead. It doesn't seem like there's a perfect fit for nativeBuildInputs though (buildTools perhaps).
+###### Things done
 
-I have no idea what I'm doing to be honest :D I just chose path of the least resistance to kick start it. Anyone any suggestions? If not I will later look around qt things in nixpkgs to see if there is anything better we can do. Anyway I think `nativeBuildInputs` should work. Let me try that.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS (aarch64)
+   - [x] other Linux distributions (aarch64)
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114814
+base-commit: 7f59c462bcc67ca31f7941db7b4217c89196e95c
