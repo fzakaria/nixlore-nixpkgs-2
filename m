@@ -1,37 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.pikepdf: 2.5.2 -> 2.8.0
-Date: Tue, 02 Mar 2021 09:40:58 +0000
-Message-ID: <114823.patch.0926a69acf54@nixpkgs.nixlore.dev>
-In-Reply-To: <114823@nixpkgs.nixlore.dev>
-References: <114823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.pglast: 1.14 -> 1.17
+Date: Tue, 02 Mar 2021 09:43:24 +0000
+Message-ID: <114822.c788772686@nixpkgs.nixlore.dev>
+In-Reply-To: <114822@nixpkgs.nixlore.dev>
+References: <114822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114823/commits/0926a69acf542d7c39c214e26ab43a95261cd3f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114822#issuecomment-788772686
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pikepdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 114822` at e1ffe750 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
-index 8ed27ea962ed..565822c33558 100644
---- a/pkgs/development/python-modules/pikepdf/default.nix
-+++ b/pkgs/development/python-modules/pikepdf/default.nix
-@@ -23,12 +23,12 @@
- 
- buildPythonPackage rec {
-   pname = "pikepdf";
--  version = "2.5.2";
-+  version = "2.8.0";
-   disabled = ! isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-j8PpeyTa+9SxrAV8jxRMGEZ85V00KhqMQmiIkOrVjvM=";
-+    sha256 = "74ff96fddd21cd4c0830eb549137ea9eccbdbff8cef4f684322b9afb8e42ccb5";
-   };
- 
-   buildInputs = [
+  3 packages built:
+
+- python37Packages.pglast <https://gist.github.com/5c6936d3d8d62d9be76197d8b91ea4d5>
+- python38Packages.pglast <https://gist.github.com/dc094c3f5ad944d49c09f9055ac2226d>
+- python39Packages.pglast <https://gist.github.com/5117d427ae5a782e19baa20364f12d48>
+
+  1 suggestion:
+
+- warning: python-explicit-check-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-explicit-check-phase.md>
+
+Consider using `pytestCheckHook` in `checkInputs` rather than `checkPhase = "pytest";`.
+
+Near pkgs/development/python-modules/pglast/default.nix:27:3:
+```
+   |
+27 |   checkPhase = ''
+   |   ^
+```
