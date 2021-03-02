@@ -1,35 +1,32 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-loki: add buildinfo
-Date: Tue, 02 Mar 2021 23:14:34 +0000
-Message-ID: <114911.patch.89aba1d889f7@nixpkgs.nixlore.dev>
-In-Reply-To: <114911@nixpkgs.nixlore.dev>
-References: <114911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] serf: use latest scons
+Date: Tue, 02 Mar 2021 23:16:21 +0000
+Message-ID: <114912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114911/commits/89aba1d889f7e5007fa3157893fc913febb48809
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114912
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise, no version output is shown with `--version` or during log
-messages.
----
- pkgs/servers/monitoring/loki/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
+scons_3_1_2 depends on python2
 
-diff --git a/pkgs/servers/monitoring/loki/default.nix b/pkgs/servers/monitoring/loki/default.nix
-index 99f83e1bfbd3..370006a591e8 100644
---- a/pkgs/servers/monitoring/loki/default.nix
-+++ b/pkgs/servers/monitoring/loki/default.nix
-@@ -26,6 +26,10 @@ buildGoModule rec {
- 
-   passthru.tests = { inherit (nixosTests) loki; };
- 
-+  buildFlagsArray = let t = "github.com/grafana/loki/pkg/build"; in ''
-+    -ldflags=-s -w -X ${t}.Version=${version} -X ${t}.BuildUser=nix@nixpkgs -X ${t}.BuildDate=unknown -X ${t}.Branch=unknown -X ${t}.Revision=unknown
-+  '';
-+
-   doCheck = true;
- 
-   meta = with lib; {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114912
+base-commit: 28c0ac19dbc2fbca6ec419ad40f5d89eeff0d03e
