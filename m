@@ -1,17 +1,26 @@
-From: "Pacman99" <Pacman99@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] calls: 0.2.0 -> 0.3.1, callaudiod: 0.0.4 -> 0.1.0
-Date: Tue, 02 Mar 2021 22:19:34 +0000
-Message-ID: <114879.c789261374@nixpkgs.nixlore.dev>
-In-Reply-To: <114879@nixpkgs.nixlore.dev>
-References: <114879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] element: 1.7.21 -> 1.7.22
+Date: Tue, 02 Mar 2021 22:21:56 +0000
+Message-ID: <114899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114879#issuecomment-789261374
-X-GitHub-Login: Pacman99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114899
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also I got around to running this app on my pinephone and realized `evolution-data-server` needs to be built with phone number support for calls to match contacts. 
+###### Motivation for this change
+https://github.com/vector-im/element-web/releases/tag/v1.7.22
+https://nvd.nist.gov/vuln/detail/CVE-2021-21320
 
-So should I add phone number support to evolution-data-server by default or make it optional and override evolution-data-server just for calls.
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114899
+base-commit: 25c7c6ac31d18285f079f7f8b768588ab3cf94a9
