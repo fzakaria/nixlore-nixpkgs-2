@@ -1,30 +1,17 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/version-management/git-repo/default.nix
-Date: Tue, 02 Mar 2021 12:14:30 +0000
-Message-ID: <114835.patch.e7e490113371@nixpkgs.nixlore.dev>
-In-Reply-To: <114835@nixpkgs.nixlore.dev>
-References: <114835@nixpkgs.nixlore.dev>
+Subject: Re: Agda fails to build Hello world
+Date: Tue, 02 Mar 2021 12:26:29 +0000
+Message-ID: <114787.c788872355@nixpkgs.nixlore.dev>
+In-Reply-To: <114787@nixpkgs.nixlore.dev>
+References: <114787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114835/commits/e7e490113371ef1679ccccd71185d641e5ada39b
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114787#issuecomment-788872355
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/git-repo/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> But `Unsolved metas` is a some kind of error?
 
-diff --git a/pkgs/applications/version-management/git-repo/default.nix b/pkgs/applications/version-management/git-repo/default.nix
-index 0c56f62c2a90..72f6d67c2f1d 100644
---- a/pkgs/applications/version-management/git-repo/default.nix
-+++ b/pkgs/applications/version-management/git-repo/default.nix
-@@ -45,6 +45,7 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = "https://android.googlesource.com/tools/repo";
-     license = licenses.asl20;
-+    maintainers = [ ];
-     platforms = platforms.unix;
-   };
- }
+Yes, it means that Agda failed to resolved some meta variables (like types, or kinds of types). But this is a good sign in your case, it means that at least running Agda succeeded, and it found a type error.
