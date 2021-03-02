@@ -1,15 +1,34 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.secretstorage: 3.3.0 -> 3.3.1
-Date: Tue, 02 Mar 2021 15:08:17 +0000
-Message-ID: <114842.merged.1614697697@nixpkgs.nixlore.dev>
-In-Reply-To: <114842@nixpkgs.nixlore.dev>
-References: <114842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Fix string escaping
+Date: Tue, 02 Mar 2021 15:09:30 +0000
+Message-ID: <114853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114842
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114853
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c7c2c31b20c22e45ef64dc6c7404eded5cdd041.
+###### Motivation for this change
+Remix #108086 on behalf of the original author
+
+ping @kvtb @taku0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114853
+base-commit: 8c7c2c31b20c22e45ef64dc6c7404eded5cdd041
