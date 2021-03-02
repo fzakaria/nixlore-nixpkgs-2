@@ -1,15 +1,17 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.base:_0.14.0_=E2=86=92_0.14.1?=
-Date: Tue, 02 Mar 2021 17:02:12 +0000
-Message-ID: <114696.merged.1614704532@nixpkgs.nixlore.dev>
-In-Reply-To: <114696@nixpkgs.nixlore.dev>
-References: <114696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.asyncwhois: 0.2.4 -> 0.3.0
+Date: Tue, 02 Mar 2021 17:08:09 +0000
+Message-ID: <114845.r602059602@nixpkgs.nixlore.dev>
+In-Reply-To: <114845@nixpkgs.nixlore.dev>
+References: <114845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114696
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114845#pullrequestreview-602059602
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0ed0b8a62467e93f1a1559350e0b051d04dbab9.
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
