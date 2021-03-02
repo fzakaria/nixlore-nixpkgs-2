@@ -1,21 +1,45 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.glasgow: unstable-2020-06-29 -> unstable-2021-03-02
-Date: Tue, 02 Mar 2021 23:11:28 +0000
-Message-ID: <114901.c789290320@nixpkgs.nixlore.dev>
-In-Reply-To: <114901@nixpkgs.nixlore.dev>
-References: <114901@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] citrix_workspace: remove myself (ma27) from maintainer list
+Date: Tue, 02 Mar 2021 23:11:33 +0000
+Message-ID: <114910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114901#issuecomment-789290320
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114910
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114901` at a3a043a6 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  3 packages failed to build:
+The customer project where this was needed is over soon and I don't
+expect another project with this requirement anytime soon. Since there's
+no way to test new versions now, it doesn't make any sense to be a
+maintainer here for now.
 
-- glasgow <https://gist.github.com/4b3ea70f46966c1651ccd30da2181ec5> (python38Packages.glasgow)
-- python37Packages.glasgow <https://gist.github.com/0a34e6f491861401ce6af79e4766fb35>
-- python39Packages.glasgow <https://gist.github.com/a35d287eb0894187739044a56adef426>
+--------
+
+I filed this as PR on purpose as a heads-up to find a new maintainer (or probably more). CCing
+
+* @obadz who IIRC uses this
+* @garry-cairns who originally packaged citrix_workspace
+
+EDIT: of course I'm happy to do reviews and answer questions in the future, but I won't have a way to use/test this soon, so we'll need to find another person :)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114910
+base-commit: 28c0ac19dbc2fbca6ec419ad40f5d89eeff0d03e
