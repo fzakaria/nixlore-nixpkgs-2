@@ -1,29 +1,23 @@
-From: "starcraft66" <starcraft66@users.noreply.github.com>
+From: "LuigiPiucco" <LuigiPiucco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] steam: fix proton versions with pressure-vessel
-Date: Tue, 02 Mar 2021 00:37:28 +0000
-Message-ID: <114024.c788446600@nixpkgs.nixlore.dev>
+Date: Tue, 02 Mar 2021 02:14:50 +0000
+Message-ID: <114024.c788522589@nixpkgs.nixlore.dev>
 In-Reply-To: <114024@nixpkgs.nixlore.dev>
 References: <114024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114024#issuecomment-788446600
-X-GitHub-Login: starcraft66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114024#issuecomment-788522589
+X-GitHub-Login: LuigiPiucco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LuigiPiucco I rebuilt my system and changed my `nixpkgs` input to your branch (https://github.com/LuigiPiucco/nixpkgs/tree/pressure-vessel) it took a while to rebuild and I had to remove `docker-compose` and `onedrived` because they didn't build.
+> I did the following hack which I think _should_ be equivalent
 
-I tried running Call of Duty: Modern Warfare 2 Multiplayer and it produced the exact same error regarding DXVK not finding a video adapter. I tried smcv's suggestion but opening **Help -> System Information** just yielded `CClientJobGatherRuntimeInformation: read output failed` after listing my system specifications.
-
-I tried to call `steam-runtime-system-info` but it wasn't in my path (unsurprisingly) so I did the following hack which I think *should* be equivalent, correct me if I'm wrong:
+I don't think it is, the `steam-runtime-system-info` is managed by steam and should be in `~/.steam/root/steamapps/common/SteamLinuxRuntime_soldier/pressure-vessel/bin`. Run it like so:
+```sh
+steam-run ~/.steam/root/steamapps/common/SteamLinuxRuntime_soldier/pressure-vessel/bin/steam-runtime-system-info
 ```
-find /nix/store -name steam-runtime-system-info
-# Select one of the results
-steam-run /nix/store/czdhc6j2ri2axl7bb88093z2y6dakr8i-steam-runtime/amd64/usr/bin/steam-runtime-system-info
-```
-> Post ~/steam.log in a gist or whatever is most convenient, link it here.
+From your logs, the only problem I can find is that the 32 bit nvidia ICD fails to load, which is because I think I forgot to apply the edit that created it from a previous version. But that should only matter for 32 bit games. And regardless of that, I've just noticed the same error on my machine, and 32 bit games still work.
 
-[Here](https://gist.github.com/starcraft66/701bd6ebdad9351ee6015605f10ff7aa)'s a gist of that file and the output from `steam-runtime-system-info`. BTW, this is running with Proton-GE-6.1 but selecting Proton vanilla 5.13 (or any other version of proton) produces the same error:
-
-https://user-images.githubusercontent.com/1858154/109578514-4f267b00-7ac5-11eb-92ff-9e33d55f21dd.png
+I'm going to add the ICD tomorrow (it's late where I live). The last things we can try are looking at proton's log with `WINEDEBUG=+loaddll` and deleting the game's prefix in `~/.steam/root/steamapps/compatdata/<App id>`. The latter helped me in the past with DXVK errors, but that was early on and with a different compatibility strategy. As a last resort, running with `LD_DEBUG=all` and looking at the proton log near the failure might yield some answers.
