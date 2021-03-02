@@ -1,36 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.entrance: 1.1.14 -> 1.1.15
-Date: Tue, 02 Mar 2021 07:11:45 +0000
-Message-ID: <114813.patch.55c7e78ccd85@nixpkgs.nixlore.dev>
-In-Reply-To: <114813@nixpkgs.nixlore.dev>
-References: <114813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.desktop-notifier: 3.2.2 -> 3.2.3
+Date: Tue, 02 Mar 2021 07:12:12 +0000
+Message-ID: <114811.c788674991@nixpkgs.nixlore.dev>
+In-Reply-To: <114811@nixpkgs.nixlore.dev>
+References: <114811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114813/commits/55c7e78ccd858a3287e52b1818bb511a8fab527a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114811#issuecomment-788674991
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/entrance/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 114811` at ea3fce1f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/entrance/default.nix b/pkgs/development/python-modules/entrance/default.nix
-index 2f0f80bcf7a5..ca6158bd5e96 100644
---- a/pkgs/development/python-modules/entrance/default.nix
-+++ b/pkgs/development/python-modules/entrance/default.nix
-@@ -18,11 +18,11 @@ in
- 
- buildPythonPackage rec {
-   pname = "entrance";
--  version = "1.1.14";
-+  version = "1.1.15";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "d1fc9d128ce05837d7e149413fbec71bcf84d9ca510accea56761d3f4bd0a021";
-+    sha256 = "5b354ecf03226edae567511c8a8db95038cc9c3da20fcfcf5546d1e197eb3aef";
-   };
- 
-   # The versions of `sanic` and `websockets` in nixpkgs only support 3.6 or later
+  6 packages built:
+
+- maestral <https://gist.github.com/14042239a05c06cc2b5c400e7ecd482d> (python38Packages.maestral)
+- maestral-gui <https://gist.github.com/4d9a8d2f066579767e8bcec2f0b93622>
+- python37Packages.desktop-notifier <https://gist.github.com/33f0124f598ffcbe33ead66efb64d2fe>
+- python37Packages.maestral <https://gist.github.com/cef812fc443008607a4e0c8da9eb63d4>
+- python38Packages.desktop-notifier <https://gist.github.com/7c3c74dde5ed3eee6ec6d8e034433499>
+- python39Packages.desktop-notifier <https://gist.github.com/1636ab040825361984c10c5dad7b08d3>
