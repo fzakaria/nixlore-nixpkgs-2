@@ -1,49 +1,33 @@
-From: "Ivan Babrou" <github@ivan.computer>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pinentry_mac: make it compile on arm64
-Date: Tue, 02 Mar 2021 21:25:19 +0000
-Message-ID: <114893.patch.4aff0e523a40@nixpkgs.nixlore.dev>
-In-Reply-To: <114893@nixpkgs.nixlore.dev>
-References: <114893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] licensee: 9.15.0 -> 9.15.1
+Date: Tue, 02 Mar 2021 21:28:05 +0000
+Message-ID: <114894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114893/commits/4aff0e523a409f51f61de96627b04ff294a5aeb5
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114894
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/pinentry/mac.nix | 6 ++++++
- pkgs/top-level/all-packages.nix      | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/pinentry/mac.nix b/pkgs/tools/security/pinentry/mac.nix
-index 9c328d472c4b..27917ffbbf17 100644
---- a/pkgs/tools/security/pinentry/mac.nix
-+++ b/pkgs/tools/security/pinentry/mac.nix
-@@ -14,6 +14,12 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [ xcbuildHook ];
-   buildInputs = [ libiconv ncurses Cocoa ];
- 
-+  preBuild = ''
-+    # Only build for what we care about (also allows arm64)
-+    substituteInPlace pinentry-mac.xcodeproj/project.pbxproj \
-+      --replace "i386 x86_64 ppc" "${stdenv.targetPlatform.darwinArch}"
-+  '';
-+
-   installPhase = ''
-     mkdir -p $out/Applications
-     mv Products/Release/pinentry-mac.app $out/Applications
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 36e77b1bc5f7..719649455e87 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7142,7 +7142,7 @@ in
- 
-   pinentry_mac = callPackage ../tools/security/pinentry/mac.nix {
-     inherit (darwin.apple_sdk.frameworks) Cocoa;
--    xcbuildHook = xcbuild6Hook;
-+    xcbuildHook = if stdenv.targetPlatform.isAarch64 then xcbuildHook else xcbuild6Hook;
-   };
- 
-   pingtcp = callPackage ../tools/networking/pingtcp { };
+<https://github.com/licensee/licensee/releases/tag/v9.15.1>
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114894
+base-commit: 544139a32bd150cdca8ca0bfa35e8fb9c8aada19
