@@ -1,15 +1,15 @@
-From: "acairncross" <acairncross@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abseil-cpp: Factor out version specific attrs
-Date: Tue, 02 Mar 2021 21:27:53 +0000
-Message-ID: <113796.closed.1614720473@nixpkgs.nixlore.dev>
-In-Reply-To: <113796@nixpkgs.nixlore.dev>
-References: <113796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mitmproxy: 5.3.0 -> 6.0.2
+Date: Tue, 02 Mar 2021 21:55:59 +0000
+Message-ID: <113948.merged.1614722159@nixpkgs.nixlore.dev>
+In-Reply-To: <113948@nixpkgs.nixlore.dev>
+References: <113948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113796
-X-GitHub-Login: acairncross
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113948
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 25c7c6ac31d18285f079f7f8b768588ab3cf94a9.
