@@ -1,27 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "bdesham" <bdesham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfyaml: 0.5.7 -> 0.6
-Date: Tue, 02 Mar 2021 01:52:09 +0000
-Message-ID: <114798.c788513268@nixpkgs.nixlore.dev>
-In-Reply-To: <114798@nixpkgs.nixlore.dev>
-References: <114798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pinboard-notes-backup: unbreak
+Date: Tue, 02 Mar 2021 02:01:52 +0000
+Message-ID: <114799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114798#issuecomment-788513268
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114799
+X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114798` at c29648c3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package failed to build:
+The package became broken because its dependency bounds were too strict.
 
-- libfyaml <https://gist.github.com/3f971b30ca629e83c1f7281f192b6d86>
+###### Things done
 
---------
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Result of `nixpkgs-review pr 114798` at c29648c3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- libfyaml <https://gist.github.com/d3ab4076331267b5495765bde496f564>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114799
+base-commit: 2e33b7afb5918b097427d367eb483e675a9c8e99
