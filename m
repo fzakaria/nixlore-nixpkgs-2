@@ -1,40 +1,68 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.hdmedians: 0.14.1 -> 0.14.2
-Date: Tue, 02 Mar 2021 18:47:25 +0000
-Message-ID: <114868.c789130101@nixpkgs.nixlore.dev>
-In-Reply-To: <114868@nixpkgs.nixlore.dev>
-References: <114868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ssm-agent: 2.3.1319.0 -> 3.0.755.0
+Date: Tue, 02 Mar 2021 18:49:57 +0000
+Message-ID: <114874.c789131611@nixpkgs.nixlore.dev>
+In-Reply-To: <114874@nixpkgs.nixlore.dev>
+References: <114874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114868#issuecomment-789130101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114874#issuecomment-789131611
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114868` at f6669640 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 114874` at 77879e39 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages failed to build:
+  1 package built:
 
-- python37Packages.scikit-bio <https://gist.github.com/0ecc615e5087418c72483c526da827bd>
-- python38Packages.scikit-bio <https://gist.github.com/3eb249889fe57ac892cd9dab60c08f7c>
-- python39Packages.scikit-bio <https://gist.github.com/7fd12d024dc03d4c63ad7b29bfdd82fc>
+- ssm-agent <https://gist.github.com/912e287dd3bb85812bf3ae03923d73bd>
 
-  3 packages built:
+  2 suggestions:
 
-- python37Packages.hdmedians <https://gist.github.com/243bff70aa92c611c028eb669216af7c>
-- python38Packages.hdmedians <https://gist.github.com/85baba3620bada1d1adac308a736c76c>
-- python39Packages.hdmedians <https://gist.github.com/9cdbe23f5826d95d628f5ef425a95c44>
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
 
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/development/python-modules/hdmedians/default.nix:32:5:
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/cluster/ssm-agent/default.nix:42:5:
 ```
    |
-32 |     license = licenses.gpl3;
+42 |     ./0001-Disable-NIC-tests-that-fail-in-the-Nix-sandbox.patch
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/cluster/ssm-agent/default.nix:43:5:
+```
+   |
+43 |     ./0002-version-gen-don-t-use-unnecessary-constants.patch
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 114874` at 77879e39 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- ssm-agent <https://gist.github.com/dc8ca7406edc7382f90891084d75e876>
+
+  2 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/cluster/ssm-agent/default.nix:42:5:
+```
+   |
+42 |     ./0001-Disable-NIC-tests-that-fail-in-the-Nix-sandbox.patch
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/cluster/ssm-agent/default.nix:43:5:
+```
+   |
+43 |     ./0002-version-gen-don-t-use-unnecessary-constants.patch
    |     ^
 ```
