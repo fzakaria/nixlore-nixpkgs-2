@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package neovide: a fancy rust neovim GUI
-Date: Mon, 01 Mar 2021 17:55:55 +0000
-Message-ID: <111972.c788147244@nixpkgs.nixlore.dev>
-In-Reply-To: <111972@nixpkgs.nixlore.dev>
-References: <111972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Darwin platform versions
+Date: Tue, 02 Mar 2021 07:57:21 +0000
+Message-ID: <111988.c788700571@nixpkgs.nixlore.dev>
+In-Reply-To: <111988@nixpkgs.nixlore.dev>
+References: <111988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111972#issuecomment-788147244
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111988#issuecomment-788700571
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nope you can check the linked issue, it's difficult.
+This is ready for review. Still outstanding: how to represent the absence of value for `darwin*` flags on platforms that aren't darwin.
