@@ -1,17 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.pyxbe: init at 0.0.2, python3Packages.angr: init at 9.0.5739
-Date: Sun, 28 Feb 2021 11:52:28 +0000
-Message-ID: <112434.c787440103@nixpkgs.nixlore.dev>
-In-Reply-To: <112434@nixpkgs.nixlore.dev>
-References: <112434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages.haskell-language-server: 0.8.0 -> 0.9.0
+Date: Tue, 02 Mar 2021 00:31:23 +0000
+Message-ID: <112409.c788441067@nixpkgs.nixlore.dev>
+In-Reply-To: <112409@nixpkgs.nixlore.dev>
+References: <112409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112434#issuecomment-787440103
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112409#issuecomment-788441067
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build failure of `pyvex` on aarch64 should be fixed with #114046. Thus `angr` will not be available on aarch64 for now.
-
-This depends on #114046 or any other PR that updates the requirements.
+@maralorn thanks for your diligent work on updating hls. Do you have more insight as to when/how each release gets uploaded to hackage ? https://hackage.haskell.org/package/haskell-language-server I am especially interestd about 1.0 since it delivers new sexy features.
