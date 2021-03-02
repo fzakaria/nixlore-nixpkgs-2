@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "trepetti" <trepetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hwdata: 0.344 -> 0.345
-Date: Tue, 02 Mar 2021 23:26:08 +0000
-Message-ID: <114913.patch.d4af8e8663e6@nixpkgs.nixlore.dev>
-In-Reply-To: <114913@nixpkgs.nixlore.dev>
-References: <114913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.rfcat: init at 1.9.5
+Date: Tue, 02 Mar 2021 23:33:18 +0000
+Message-ID: <114914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114913/commits/d4af8e8663e6fc2db2ace69cda2363fe57aa8432
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114914
+X-GitHub-Login: trepetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/hwdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/hwdata/default.nix b/pkgs/os-specific/linux/hwdata/default.nix
-index bd52f37e62f8..8a4a967d3a55 100644
---- a/pkgs/os-specific/linux/hwdata/default.nix
-+++ b/pkgs/os-specific/linux/hwdata/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hwdata";
--  version = "0.344";
-+  version = "0.345";
- 
-   src = fetchFromGitHub {
-     owner = "vcrhonek";
-     repo = "hwdata";
-     rev = "v${version}";
--    sha256 = "0rsnm94r814shr86jk6f2323i1n4p58inkgkx7362yz9k4a8ir7a";
-+    sha256 = "sha256-EXEKmx23ier1qCpc8P5H87EDVqxR+HLSQJEtdMHj3h4=";
-   };
- 
-   preConfigure = "patchShebangs ./configure";
+Add rfcat: the Swiss Army knife of sub-GHz ISM band radio. Useful for RF protocol debugging and compatible with the popular YARD Stick One from Great Scott Gadgets. Tested on Python 2.7 and 3.8.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114914
+base-commit: f1c25b73f3d357750a6f473d7cc718c26006bb60
