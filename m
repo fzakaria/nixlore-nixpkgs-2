@@ -1,33 +1,49 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] treewide: Fix various tools wrappers "with packages"
-Date: Tue, 02 Mar 2021 22:39:18 +0000
-Message-ID: <114902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buildEnv: Support `nativeBuildInputs` too
+Date: Tue, 02 Mar 2021 22:39:19 +0000
+Message-ID: <114902.patch.4f6ec19dbc32@nixpkgs.nixlore.dev>
+In-Reply-To: <114902@nixpkgs.nixlore.dev>
+References: <114902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114902/commits/4f6ec19dbc322d7ce8df9108b76e0db79682353e
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Since #112276, we should always put `makeWrapper` in
+`nativeBuildInputs`. But `buildEnv` was saying put it in `buildInputs`.
+That's wrong!
 
-Fixes #114687. See each commit message for minor details.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fix the instructions, and make the right thing possible.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114902
-base-commit: 09d0e10e95600320c64d7c98da554b07f25e0363
+ pkgs/build-support/buildenv/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/buildenv/default.nix b/pkgs/build-support/buildenv/default.nix
+index 7f2427777f92..5fafc36273a0 100644
+--- a/pkgs/build-support/buildenv/default.nix
++++ b/pkgs/build-support/buildenv/default.nix
+@@ -36,8 +36,9 @@ lib.makeOverridable
+ , # Shell commands to run after building the symlink tree.
+   postBuild ? ""
+ 
+-, # Additional inputs. Handy e.g. if using makeWrapper in `postBuild`.
+-  buildInputs ? []
++# Additional inputs
++, nativeBuildInputs ? [] # Handy e.g. if using makeWrapper in `postBuild`.
++, buildInputs ? []
+ 
+ , passthru ? {}
+ , meta ? {}
+@@ -53,7 +54,8 @@ in
+ runCommand name
+   rec {
+     inherit manifest ignoreCollisions checkCollisionContents passthru
+-            meta pathsToLink extraPrefix postBuild buildInputs;
++            meta pathsToLink extraPrefix postBuild
++            nativeBuildInputs buildInputs;
+     pkgs = builtins.toJSON (map (drv: {
+       paths =
+         # First add the usual output(s): respect if user has chosen explicitly,
