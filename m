@@ -1,15 +1,33 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: $shell conflicts with $SHELL under certain conditions: rename $shell in stdenv
-Date: Tue, 02 Mar 2021 18:11:21 +0000
-Message-ID: <114873.c789106129@nixpkgs.nixlore.dev>
-In-Reply-To: <114873@nixpkgs.nixlore.dev>
-References: <114873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ssm-agent: 2.3.1319.0 -> 3.0.755.0
+Date: Tue, 02 Mar 2021 18:13:26 +0000
+Message-ID: <114874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114873#issuecomment-789106129
-X-GitHub-Login: armijnhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114874
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra my guess is that this could potentially be an intrusive change
+Co-authored-by: Cole Helbling <cole.e.helbling@outlook.com>
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114874
+base-commit: e0e4484f2c028d2269f5ebad0660a51bbe46caa4
