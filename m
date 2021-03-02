@@ -1,32 +1,29 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] catatonit: init at 0.1.5, fix podman --init
-Date: Tue, 02 Mar 2021 10:30:53 +0000
-Message-ID: <114821.c788804108@nixpkgs.nixlore.dev>
-In-Reply-To: <114821@nixpkgs.nixlore.dev>
-References: <114821@nixpkgs.nixlore.dev>
+Subject: Re: julia fails to build on macos
+Date: Tue, 02 Mar 2021 10:34:19 +0000
+Message-ID: <114766.c788806395@nixpkgs.nixlore.dev>
+In-Reply-To: <114766@nixpkgs.nixlore.dev>
+References: <114766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114821#issuecomment-788804108
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114766#issuecomment-788806395
+X-GitHub-Login: idontgetoutmuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding it to the wrapper didn't work so it can be added here.
-```diff
-diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
-index 997edf77ba9..4c7e365ac0f 100644
---- a/nixos/modules/virtualisation/containers.nix
-+++ b/nixos/modules/virtualisation/containers.nix
-@@ -118,8 +118,9 @@ in
-       [network]
-       cni_plugin_dirs = ["${pkgs.cni-plugins}/bin/"]
- 
--      ${lib.optionalString (cfg.ociSeccompBpfHook.enable == true) ''
-       [engine]
-+      init_path = "${pkgs.catatonit}/bin/catatonit"
-+      ${lib.optionalString (cfg.ociSeccompBpfHook.enable == true) ''
-       hooks_dir = [
-         "${config.boot.kernelPackages.oci-seccomp-bpf-hook}",
-       ]
+I tried against HEAD turning off the checks and setting
+
+```
+      "USE_SYSTEM_BLAS=0"
+```
+
+because I think the blas that comes with macos is probably the wrong thing to use - see this discussion: https://github.com/JuliaLang/LinearAlgebra.jl/issues/521
+
+But this gives me a different build error
+
+```
+make: *** [Makefile:60: julia-deps] Error 2
+builder for '/nix/store/6adcbvidll19h8i9zwgl8hjn5v8qg6bf-julia-1.5.3.drv' failed with exit code 2
+error: build of '/nix/store/6adcbvidll19h8i9zwgl8hjn5v8qg6bf-julia-1.5.3.drv' failed
 ```
