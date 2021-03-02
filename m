@@ -1,33 +1,35 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "cheriimoya" <cheriimoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.virtualenv: disable tests failing on python2
-Date: Tue, 02 Mar 2021 08:43:46 +0000
-Message-ID: <114818.patch.db561e2839eb@nixpkgs.nixlore.dev>
-In-Reply-To: <114818@nixpkgs.nixlore.dev>
-References: <114818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildRustPackage: Add cargoTestFlags
+Date: Tue, 02 Mar 2021 08:50:35 +0000
+Message-ID: <114819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114818/commits/db561e2839eb7f322d469719874b89b822cd5271
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114819
+X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They try to find the `python3` executable.
----
- pkgs/development/python-modules/virtualenv/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
+This PR has been reopened from #114219 as i targeted the master branch instead of staging.
+> I am currently trying to package the (mozilla sync server)[https://github.com/mozilla-services/syncstorage-rs]. Therefore i need to pass --features grpcio/openssl to cargo in cargoBuildFlags. The crate gets compiled with the desired feature.
 
-diff --git a/pkgs/development/python-modules/virtualenv/default.nix b/pkgs/development/python-modules/virtualenv/default.nix
-index 538ff18c2f43..280737e57f3a 100644
---- a/pkgs/development/python-modules/virtualenv/default.nix
-+++ b/pkgs/development/python-modules/virtualenv/default.nix
-@@ -75,6 +75,9 @@ buildPythonPackage rec {
-   disabledTests = [
-     "test_can_build_c_extensions"
-     "test_xonsh" # imports xonsh, which is not in pythonPackages
-+    # tests search `python3`, fail on python2, pypy
-+    "test_python_via_env_var"
-+    "test_python_multi_value_prefer_newline_via_env_var"
-   ];
- 
-   pythonImportsCheck = [ "virtualenv" ];
+> When running the tests, however, the crate gets compiled again, this time without the openssl feature. This change adds an attribute cargoTestFlags so passing flags to cargo test is possible.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114819
+base-commit: b9b22451f022a445c4176af19a29f830025dc62a
