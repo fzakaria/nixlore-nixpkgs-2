@@ -1,15 +1,15 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Osmscout server
-Date: Mon, 01 Mar 2021 22:27:57 +0000
-Message-ID: <108354.c788348328@nixpkgs.nixlore.dev>
-In-Reply-To: <108354@nixpkgs.nixlore.dev>
-References: <108354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] fix string escaping
+Date: Tue, 02 Mar 2021 10:44:23 +0000
+Message-ID: <108086.c788812506@nixpkgs.nixlore.dev>
+In-Reply-To: <108086@nixpkgs.nixlore.dev>
+References: <108086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108354#issuecomment-788348328
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108086#issuecomment-788812506
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/status needs_merger
+@kvtb could you [allow us to edit your branch](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/allowing-changes-to-a-pull-request-branch-created-from-a-fork)? I will try to squash and (force-)push if I can.
