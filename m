@@ -1,24 +1,42 @@
-From: "KaiHa" <KaiHa@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-boot-builder.py: ignore profile names with invalid chars
-Date: Tue, 02 Mar 2021 19:22:36 +0000
-Message-ID: <114637.rc585842926@nixpkgs.nixlore.dev>
-In-Reply-To: <114637.rc585336766@nixpkgs.nixlore.dev>
-References: <114637@nixpkgs.nixlore.dev> <114637.rc585336766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-udev-rules: 20201003 -> 20210302
+Date: Tue, 02 Mar 2021 19:23:55 +0000
+Message-ID: <114876.c789153350@nixpkgs.nixlore.dev>
+In-Reply-To: <114876@nixpkgs.nixlore.dev>
+References: <114876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114637#discussion_r585842926
-X-GitHub-Login: KaiHa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114876#issuecomment-789153350
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-> @@ -219,7 +219,10 @@ def main():
-> 
->      gens = get_generations()
->      for profile in get_profiles():
-> -        gens += get_generations(profile)
-> +        if set(profile) & set(r'><:"/\|?*'):
-> +            print("ignoring profile '{}' as it contains characters that are not valid for filenames on vfat filesystems".format(profile), file=sys.stderr)
+Result of `nixpkgs-review pr 114876` at aff14c28 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yes, you are right.  I have forgotten that this is Python and that we ask here for forgiveness and not for permission ;)
+  1 package built:
+
+- android-udev-rules <https://gist.github.com/9c325f442bd42498301d36c9eedceb40>
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/os-specific/linux/android-udev-rules/default.nix:18:3:
+```
+   |
+18 |   installPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/os-specific/linux/android-udev-rules/default.nix:26:5:
+```
+   |
+26 |     license = licenses.gpl3;
+   |     ^
+```
