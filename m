@@ -1,27 +1,21 @@
-From: "fare" <fare@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Update Gambit, Gerbil, Glow
-Date: Tue, 02 Mar 2021 04:26:38 +0000
-Message-ID: <114449.rc585242358@nixpkgs.nixlore.dev>
-In-Reply-To: <114449.rc584284722@nixpkgs.nixlore.dev>
-References: <114449@nixpkgs.nixlore.dev> <114449.rc584284722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.azure-mgmt-media: 3.0.0 -> 3.1.0
+Date: Tue, 02 Mar 2021 07:42:45 +0000
+Message-ID: <114532.c788692798@nixpkgs.nixlore.dev>
+In-Reply-To: <114532@nixpkgs.nixlore.dev>
+References: <114532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114449#discussion_r585242358
-X-GitHub-Login: fare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114532#issuecomment-788692798
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gerbil/gerbil-support.nix b/pkgs/development/compilers/gerbil/gerbil-support.nix
-> @@ -1,53 +1,112 @@
-> [...]
-> +selfPop (gerbil-support: with gerbil-support; {
-> +  inherit POP;
-> +
-> +  prePackages-unstable =
-> +    let names = ["gerbil-libp2p" "smug-gerbil"
-> +                 "gerbil-utils" "gerbil-crypto" "gerbil-poo" "gerbil-persist" "gerbil-ethereum"
-> +                 "glow-lang"];
-> +        pk = name: callPackage "${./.}/${name}.nix" (unpop prePackage-defaults);
+Result of `nixpkgs-review pr 114532` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I don't understand at all what you mean. What is an "import from store"?
+  3 packages built:
+
+- azure-cli
+- python37Packages.azure-mgmt-media
+- python38Packages.azure-mgmt-media
