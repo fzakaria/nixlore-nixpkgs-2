@@ -1,33 +1,30 @@
-From: "bdesham" <bdesham@users.noreply.github.com>
+From: "Benjamin Esham" <benjamin@esham.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pinboard-notes-backup: unbreak
-Date: Tue, 02 Mar 2021 02:01:52 +0000
-Message-ID: <114799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pinboard-notes-backup: unbreak
+Date: Tue, 02 Mar 2021 02:01:53 +0000
+Message-ID: <114799.patch.36322ecc47e1@nixpkgs.nixlore.dev>
+In-Reply-To: <114799@nixpkgs.nixlore.dev>
+References: <114799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114799/commits/36322ecc47e17fe56df9769dc6b89194c7216607
 X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The package became broken because its dependency bounds were too strict.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114799
-base-commit: 2e33b7afb5918b097427d367eb483e675a9c8e99
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 903afad10e6d..2a908d2d9bda 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -8850,7 +8850,6 @@ broken-packages:
+   - piet
+   - pig
+   - pinboard
+-  - pinboard-notes-backup
+   - pinch
+   - pinch-gen
+   - pinchot
