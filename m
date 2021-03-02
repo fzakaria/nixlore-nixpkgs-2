@@ -1,77 +1,36 @@
-From: "Andrey Golovizin" <ag@sologoc.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] catatonit: init at 0.1.5
-Date: Tue, 02 Mar 2021 09:19:05 +0000
-Message-ID: <114821.patch.be38dc44f38b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/containers: add catatonit / init_path
+Date: Tue, 02 Mar 2021 09:19:06 +0000
+Message-ID: <114821.patch.4b11122749d7@nixpkgs.nixlore.dev>
 In-Reply-To: <114821@nixpkgs.nixlore.dev>
 References: <114821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114821/commits/be38dc44f38b7bc3ee7caa743564d5233339d569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114821/commits/4b11122749d7b0ce41a0a39e19d33eb6406e45dc
 X-GitHub-Login: erosennin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Andrey Golovizin <ag@sologoc.com>
----
- .../virtualization/catatonit/default.nix      | 37 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/applications/virtualization/catatonit/default.nix
+https://github.com/containers/common/blob/master/docs/containers.conf.5.md
 
-diff --git a/pkgs/applications/virtualization/catatonit/default.nix b/pkgs/applications/virtualization/catatonit/default.nix
-new file mode 100644
-index 000000000000..8ecc5f56fe6a
---- /dev/null
-+++ b/pkgs/applications/virtualization/catatonit/default.nix
-@@ -0,0 +1,37 @@
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, glibc }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "catatonit";
-+  version = "0.1.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "openSUSE";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "ciJ1MI7jr5P2PgxIykQ+BiwNUO8lQHGt0+U8CNbc5bI=";
-+  };
-+
-+  patches = [
-+    # Fix compilation with musl
-+    (fetchpatch {
-+      url = "https://github.com/openSUSE/catatonit/commit/75014b1c3099245b7d0f44f24d7f6dc4888a45fd.patch";
-+      sha256 = "sha256-9VMNUT1U90ocjvE7EXYfLxuodDwTXXHYg89qqa5Jq0g=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [ autoreconfHook ];
-+  buildInputs = lib.optionals (!stdenv.hostPlatform.isMusl) [ glibc glibc.static ];
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    readelf -d $out/bin/catatonit | grep 'There is no dynamic section in this file.'
-+  '';
-+
-+  meta = with lib; {
-+    description = "A container init that is so simple it's effectively brain-dead";
-+    homepage = "https://github.com/openSUSE/catatonit";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ erosennin ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cd33fdf584fb..fad5af8867ca 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -197,6 +197,8 @@ in
-     inherit (python3Packages) sphinx;
-   };
+- Also drop unneeded true from ociSeccompBpfHook
+---
+ nixos/modules/virtualisation/containers.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
+index 997edf77ba99..148d0221998f 100644
+--- a/nixos/modules/virtualisation/containers.nix
++++ b/nixos/modules/virtualisation/containers.nix
+@@ -118,8 +118,9 @@ in
+       [network]
+       cni_plugin_dirs = ["${pkgs.cni-plugins}/bin/"]
  
-+  catatonit = callPackage ../applications/virtualization/catatonit { };
-+
-   cen64 = callPackage ../misc/emulators/cen64 { };
- 
-   cereal = callPackage ../development/libraries/cereal { };
+-      ${lib.optionalString (cfg.ociSeccompBpfHook.enable == true) ''
+       [engine]
++      init_path = "${pkgs.catatonit}/bin/catatonit"
++      ${lib.optionalString (cfg.ociSeccompBpfHook.enable) ''
+       hooks_dir = [
+         "${config.boot.kernelPackages.oci-seccomp-bpf-hook}",
+       ]
