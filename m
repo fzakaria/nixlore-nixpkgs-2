@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pspg: 4.2.1 -> 4.3.0
-Date: Tue, 02 Mar 2021 02:03:48 +0000
-Message-ID: <114800.patch.2d086b86b3af@nixpkgs.nixlore.dev>
-In-Reply-To: <114800@nixpkgs.nixlore.dev>
-References: <114800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome-passwordsafe: 3.99.2 -> 5.0
+Date: Tue, 02 Mar 2021 02:04:09 +0000
+Message-ID: <114801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114800/commits/2d086b86b3af942e62c74747a9140209e249a180
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114801
+X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/pspg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update gnome-passwordsafe to latest release.
 
-diff --git a/pkgs/tools/misc/pspg/default.nix b/pkgs/tools/misc/pspg/default.nix
-index a943f94a1827..64cc91f170ba 100644
---- a/pkgs/tools/misc/pspg/default.nix
-+++ b/pkgs/tools/misc/pspg/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pspg";
--  version = "4.2.1";
-+  version = "4.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "okbob";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-r6qD7KyuBj67c+nhaRLHP5B46JV8VP9MKCloqYLua+Q=";
-+    sha256 = "sha256-564ZHrok5RVFR9OYPpd6WjSZKieNFhnvUbBklayGOb0=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+###### Things done
+Update rev, remove pykeepass override.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114801
+base-commit: 4e365df3c87248d6e677ea05c1e479a42929d329
