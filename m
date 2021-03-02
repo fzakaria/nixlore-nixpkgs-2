@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libical: fix cross-compilation again
-Date: Tue, 02 Mar 2021 00:37:10 +0000
-Message-ID: <114793.merged.1614645430@nixpkgs.nixlore.dev>
-In-Reply-To: <114793@nixpkgs.nixlore.dev>
-References: <114793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.qtah*: Fix build and mark as unbroken
+Date: Tue, 02 Mar 2021 00:43:27 +0000
+Message-ID: <114791.c788452383@nixpkgs.nixlore.dev>
+In-Reply-To: <114791@nixpkgs.nixlore.dev>
+References: <114791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114793
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114791#issuecomment-788452383
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1be5e4529fbefdb671fcc632e60494f6d0dddaa9.
+It looks like `qtah-generator` depends on `haskell-src`, `hoppy-std`, and `hoppy-generator`, which are all marked broken.  Could you mark these unbroken as well?
