@@ -1,39 +1,27 @@
-From: "Ignacio Torres Masdeu" <i@itorres.net>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.secretstorage: 3.3.0 -> 3.3.1
-Date: Tue, 02 Mar 2021 13:20:35 +0000
-Message-ID: <114842.patch.88aeab1d2792@nixpkgs.nixlore.dev>
-In-Reply-To: <114842@nixpkgs.nixlore.dev>
-References: <114842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caf: 0.17.6 -> 0.18.0
+Date: Tue, 02 Mar 2021 13:24:56 +0000
+Message-ID: <114840.c788906342@nixpkgs.nixlore.dev>
+In-Reply-To: <114840@nixpkgs.nixlore.dev>
+References: <114840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114842/commits/88aeab1d27920a9945870a37f96653887f247db1
-X-GitHub-Login: itorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114840#issuecomment-788906342
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/secretstorage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 114840` at d17691ba run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/secretstorage/default.nix b/pkgs/development/python-modules/secretstorage/default.nix
-index 157876476761..5b7b7ea27972 100644
---- a/pkgs/development/python-modules/secretstorage/default.nix
-+++ b/pkgs/development/python-modules/secretstorage/default.nix
-@@ -2,14 +2,14 @@
- 
- buildPythonPackage rec {
-   pname = "secretstorage";
--  version = "3.3.0";
-+  version = "3.3.1";
- 
-   disabled = pythonOlder "3.5";
- 
-   src = fetchPypi {
-     pname = "SecretStorage";
-     inherit version;
--    sha256 = "1aj669d5s8pmr6y2d286fxd13apnxzw0ivd1dr6xdni9i3rdxkrh";
-+    sha256 = "15ginv4gzxrx77n7517xnvf2jcpqc6ran12s951hc85zlr8nqrpx";
-   };
- 
-   propagatedBuildInputs = [
+  1 package failed to build:
+
+- caf <https://gist.github.com/efc39a0e1699f5950dfe6ecac810747d>
+
+--------
+
+Result of `nixpkgs-review pr 114840` at d17691ba run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- caf <https://gist.github.com/c5c125949d9b9d62eac83e79c528e366>
