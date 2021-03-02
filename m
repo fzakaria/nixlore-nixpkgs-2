@@ -1,50 +1,38 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] stella: 6.5.1 -> 6.5.2
-Date: Tue, 02 Mar 2021 21:31:48 +0000
-Message-ID: <114895.patch.7a6be9dca9b2@nixpkgs.nixlore.dev>
-In-Reply-To: <114895@nixpkgs.nixlore.dev>
-References: <114895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zigbee2mqtt: 1.16.2 -> 1.18.1
+Date: Tue, 02 Mar 2021 21:32:50 +0000
+Message-ID: <114896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114895/commits/7a6be9dca9b281dce6ac860af14253d7d181b3e6
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114896
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/stella/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/emulators/stella/default.nix b/pkgs/misc/emulators/stella/default.nix
-index f6a3d65c4bde..ff90ae8908be 100644
---- a/pkgs/misc/emulators/stella/default.nix
-+++ b/pkgs/misc/emulators/stella/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "stella";
--  version = "6.5.1";
-+  version = "6.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "stella-emu";
-     repo = pname;
-     rev = version;
--    sha256 = "2O7pN0xByEbWVL32VZw9191tG+kCMOuivJZRpXssQIw=";
-+    hash = "sha256-CDLMOqSgRx75tjBoLycis/cckCNwgdlb9TRBlD3Dd04=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -35,8 +35,8 @@ stdenv.mkDerivation rec {
- 
-       As of its 3.5 release, Stella is officially donationware.
-     '';
--    license = licenses.gpl2;
--    maintainers = [ maintainers.AndersonTorres ];
--    platforms = platforms.linux;
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ AndersonTorres ];
-+    platforms = platforms.unix;
-   };
- }
+https://github.com/Koenkk/zigbee2mqtt/releases/tag/1.18.1
+https://github.com/Koenkk/zigbee2mqtt/releases/tag/1.18.0
+https://github.com/Koenkk/zigbee2mqtt/releases/tag/1.17.1
+https://github.com/Koenkk/zigbee2mqtt/releases/tag/1.17.0
+
+I acknowledge the update script is somehow broken. I don't yet understand how and why. Probably why this hasn't been updated in a while.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114896
+base-commit: 544139a32bd150cdca8ca0bfa35e8fb9c8aada19
