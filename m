@@ -1,27 +1,27 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "erosennin" <erosennin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kubernetes: 1.19.5 -> 1.20.4 (dockerd -> containerd)
-Date: Tue, 02 Mar 2021 10:26:51 +0000
-Message-ID: <114737.rc585444202@nixpkgs.nixlore.dev>
-In-Reply-To: <114737.rc585025783@nixpkgs.nixlore.dev>
-References: <114737@nixpkgs.nixlore.dev> <114737.rc585025783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] catatonit: init at 0.1.5, fix podman --init
+Date: Tue, 02 Mar 2021 10:27:01 +0000
+Message-ID: <114821.rc585444332@nixpkgs.nixlore.dev>
+In-Reply-To: <114821.rc585437666@nixpkgs.nixlore.dev>
+References: <114821@nixpkgs.nixlore.dev> <114821.rc585437666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114737#discussion_r585444202
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114821#discussion_r585444332
+X-GitHub-Login: erosennin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/kubernetes/default.nix b/nixos/modules/services/cluster/kubernetes/default.nix
-> @@ -222,14 +245,27 @@ in {
+> diff --git a/pkgs/applications/virtualization/catatonit/default.nix b/pkgs/applications/virtualization/catatonit/default.nix
+> @@ -0,0 +1,37 @@
 > [...]
-> -        enable = mkDefault true;
-> -
-> -        # kubernetes needs access to logs
-> -        logDriver = mkDefault "json-file";
-> -
-> -        # iptables must be disabled for kubernetes
-> -        extraOptions = "--iptables=false --ip-masq=false";
-> +      systemd.services.containerd =
+> +    (fetchpatch {
+> +      url = "https://github.com/openSUSE/catatonit/commit/75014b1c3099245b7d0f44f24d7f6dc4888a45fd.patch";
+> +      sha256 = "sha256-9VMNUT1U90ocjvE7EXYfLxuodDwTXXHYg89qqa5Jq0g=";
+> +    })
+> +  ];
+> +
+> +  nativeBuildInputs = [ autoreconfHook ];
+> +  buildInputs = lib.optionals (!stdenv.hostPlatform.isMusl) [ glibc glibc.static ];
 
-Will look into separating this now.
+Without `glibc.static` the executable would be linked to `/nix/store/.../libc.so.6` dynamically (checked it). We want a fully static binary so it can work inside any container.
