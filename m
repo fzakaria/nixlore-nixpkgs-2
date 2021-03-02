@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] awscli: 1.19.17 -> 1.19.18
-Date: Tue, 02 Mar 2021 19:46:05 +0000
-Message-ID: <114865.merged.1614714365@nixpkgs.nixlore.dev>
-In-Reply-To: <114865@nixpkgs.nixlore.dev>
-References: <114865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] webkitgtk: 2.30.3 -> 2.30.5
+Date: Tue, 02 Mar 2021 19:47:08 +0000
+Message-ID: <114878.c789167670@nixpkgs.nixlore.dev>
+In-Reply-To: <114878@nixpkgs.nixlore.dev>
+References: <114878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114865
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114878#issuecomment-789167670
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4fcfce627815489d2028e792584592af1a6ec86.
+We can probably remove https://github.com/NixOS/nixpkgs/commit/d2aeeb0d20054a1ba2b9924b11471604488655f7 now (ICU compat).
