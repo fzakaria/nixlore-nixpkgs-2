@@ -1,54 +1,25 @@
-From: "Ivan Babrou" <github@ivan.computer>
+From: "miallo" <miallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-c-io: depend on Security.framework on darwin
-Date: Tue, 02 Mar 2021 07:59:31 +0000
-Message-ID: <114814.patch.fbc1d07e79a8@nixpkgs.nixlore.dev>
-In-Reply-To: <114814@nixpkgs.nixlore.dev>
-References: <114814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-boot-builder.py: ignore profile names with invalid chars
+Date: Tue, 02 Mar 2021 08:00:34 +0000
+Message-ID: <114637.rc585336766@nixpkgs.nixlore.dev>
+In-Reply-To: <114637.patch.e2be5dc1f4f1@nixpkgs.nixlore.dev>
+References: <114637@nixpkgs.nixlore.dev> <114637.patch.e2be5dc1f4f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114814/commits/fbc1d07e79a88d4be12675ca2b3ce3d5011c30d4
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114637#discussion_r585336766
+X-GitHub-Login: miallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed on `aarch64-darwin` with newer SDK.
----
- pkgs/development/libraries/aws-c-io/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                 | 4 +++-
- 2 files changed, 5 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+> @@ -219,7 +219,10 @@ def main():
+> 
+>      gens = get_generations()
+>      for profile in get_profiles():
+> -        gens += get_generations(profile)
+> +        if set(profile) & set(r'><:"/\|?*'):
+> +            print("ignoring profile '{}' as it contains characters that are not valid for filenames on vfat filesystems".format(profile), file=sys.stderr)
 
-diff --git a/pkgs/development/libraries/aws-c-io/default.nix b/pkgs/development/libraries/aws-c-io/default.nix
-index e2074cc835a6..9c7fcf11af83 100644
---- a/pkgs/development/libraries/aws-c-io/default.nix
-+++ b/pkgs/development/libraries/aws-c-io/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, cmake, aws-c-cal, aws-c-common, s2n }:
-+{ lib, stdenv, fetchFromGitHub, cmake, aws-c-cal, aws-c-common, s2n, Security }:
- 
- stdenv.mkDerivation rec {
-   pname = "aws-c-io";
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake ];
- 
--  buildInputs = [ aws-c-cal aws-c-common s2n ];
-+  buildInputs = [ aws-c-cal aws-c-common s2n] ++ lib.optionals stdenv.isDarwin [ Security ];
- 
-   cmakeFlags = [
-     "-DBUILD_SHARED_LIBS=ON"
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4c8698a1701f..7f8b35aee21e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13287,7 +13287,9 @@ in
- 
-   aws-c-event-stream = callPackage ../development/libraries/aws-c-event-stream { };
- 
--  aws-c-io = callPackage ../development/libraries/aws-c-io { };
-+  aws-c-io = callPackage ../development/libraries/aws-c-io {
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+  };
- 
-   aws-checksums = callPackage ../development/libraries/aws-checksums { };
- 
+Wouldn't it be easier to wrap the `write_entry` (or the `open`) in a `try-except OSError` block? I guess there are more unicode chars out there that can be dangerous...
+And maybe something like "ignoring profile '{}' _in the list of boot entries_"? Otherwise the message from `nixos-rebuild` might be a bit confusing, because the profile itself actually exists.
