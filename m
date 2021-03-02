@@ -1,37 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vit: 2.0.0 -> 2.1.0
-Date: Tue, 02 Mar 2021 12:42:15 +0000
-Message-ID: <114838.patch.92fe0d4f61f2@nixpkgs.nixlore.dev>
-In-Reply-To: <114838@nixpkgs.nixlore.dev>
-References: <114838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mrsh: 2020-11-04 -> 2021-01-10
+Date: Tue, 02 Mar 2021 12:43:20 +0000
+Message-ID: <114839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114838/commits/92fe0d4f61f26a430c703681efadb5541e40b10c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114839
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/vit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/vit/default.nix b/pkgs/applications/misc/vit/default.nix
-index 3ae4aacb872b..d5c454a06e85 100644
---- a/pkgs/applications/misc/vit/default.nix
-+++ b/pkgs/applications/misc/vit/default.nix
-@@ -8,12 +8,12 @@ with python3Packages;
- 
- buildPythonApplication rec {
-   pname = "vit";
--  version = "2.0.0";
-+  version = "2.1.0";
-   disabled = lib.versionOlder python.version "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "5282d8076d9814d9248071aec8784cffbd968601542533ccb28ca61d1d08205e";
-+    sha256 = "fd34f0b827953dfdecdc39f8416d41c50c24576c33a512a047a71c1263eb3e0f";
-   };
- 
-   propagatedBuildInputs = [
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114839
+base-commit: c29dc9a55c040d23ea2a97edb71a5abe63d47496
