@@ -1,37 +1,32 @@
-From: "Pacman99" <Pacman99@users.noreply.github.com>
+From: "dcbaker" <dcbaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] calls: 0.2.0 -> 0.3.1, callaudiod: 0.0.4 -> 0.1.0
-Date: Tue, 02 Mar 2021 19:34:10 +0000
-Message-ID: <114879.rc585850337@nixpkgs.nixlore.dev>
-In-Reply-To: <114879.patch.d3d57b16d4d1@nixpkgs.nixlore.dev>
-References: <114879@nixpkgs.nixlore.dev> <114879.patch.d3d57b16d4d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] asciidoctor: 2.0.10 -> 2.0.12
+Date: Tue, 02 Mar 2021 19:36:42 +0000
+Message-ID: <114880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114879#discussion_r585850337
-X-GitHub-Login: Pacman99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114880
+X-GitHub-Login: dcbaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/calls/default.nix b/pkgs/applications/networking/calls/default.nix
-> @@ -68,14 +74,15 @@ stdenv.mkDerivation rec {
->      "-Dgtk_doc=false"
->    ];
->  
-> -  doCheck = true;
-> +  doCheck = false;
+###### Motivation for this change
 
-There was a new check added in the last update called manager and I get this error, that I don't know how to fix:
-```
---- command ---
-19:26:54 GSETTINGS_BACKEND='memory' G_TEST_SRCDIR='/build/source/tests' MALLOC_CHECK_='2' G_TEST_BUILDDIR='/build/source/build/tests' G_DEBUG='gc-friendly,fatal-warnings' PYTHONDONTWRITEBYTECODE='yes' /build/source/build/tests/manager
---- stdout ---
-# random seed: R02S083552078a96d849a5575aea64448b9d
-1..3
-# Start of Calls tests
-# Start of Manager tests
-Bail out! GLib-GIO-FATAL-ERROR: No GSettings schemas are installed on the system
---- stderr ---
 
-(/build/source/build/tests/manager:2496): GLib-GIO-ERROR **: 19:26:54.365: No GSettings schemas are installed on the system
--------
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114880
+base-commit: 54c7a0f42287f63c2db8086a8ad46ac981364378
