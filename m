@@ -1,38 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] python3Packages.zha-quirks: 0.0.53 -> 0.0.54
-Date: Wed, 03 Mar 2021 21:21:35 +0000
-Message-ID: <115016.patch.58b8e6142d4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] python3Packages.zigpy-znp: 0.3.0 -> 0.4.0
+Date: Wed, 03 Mar 2021 21:21:36 +0000
+Message-ID: <115016.patch.ba2a85549287@nixpkgs.nixlore.dev>
 In-Reply-To: <115016@nixpkgs.nixlore.dev>
 References: <115016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115016/commits/58b8e6142d4ea955a1175b36a31a9f50d914380d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115016/commits/ba2a85549287c6ce9188b8ecb4de7e7ff365b05f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zha-quirks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/zigpy-znp/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
-index 3141f666a63a..bc4599f08fbb 100644
---- a/pkgs/development/python-modules/zha-quirks/default.nix
-+++ b/pkgs/development/python-modules/zha-quirks/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/development/python-modules/zigpy-znp/default.nix b/pkgs/development/python-modules/zigpy-znp/default.nix
+index 1a1c639a4738..2543d0675852 100644
+--- a/pkgs/development/python-modules/zigpy-znp/default.nix
++++ b/pkgs/development/python-modules/zigpy-znp/default.nix
+@@ -17,13 +17,13 @@
  
  buildPythonPackage rec {
-   pname = "zha-quirks";
--  version = "0.0.53";
-+  version = "0.0.54";
+   pname = "zigpy-znp";
+-  version = "0.3.0";
++  version = "0.4.0";
  
    src = fetchFromGitHub {
-     owner = "zigpy";
-     repo = "zha-device-handlers";
-     rev = version;
--    sha256 = "16n99r7bjd3lnxn72lfnxg44n7mkv196vdhkw2sf1nq1an4ks1nc";
-+    sha256 = "1xc4rky9x2n15rsb18vyg4lb2897k14gkz03khgf8gp37bg2dk5h";
+     owner = "zha-ng";
+     repo = "zigpy-znp";
+     rev = "v${version}";
+-    sha256 = "18dav2n5fqdigf8dl7gcqa9z8l6p2ig6l5q78gqg2wj7wjpncwyj";
++    sha256 = "1g5jssdnibhb4i4k1js9iy9w40cipf1gdnyp847x0bv6wblzx8rl";
    };
  
-   propagatedBuildInputs = [ aiohttp zigpy ];
+   propagatedBuildInputs = [
+@@ -45,11 +45,6 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  disabledTests = [
+-    # zigpy-znp was too slow to sync up with the zigpy 0.29 release and has API breakage, remove >0.3.0
+-    "test_force_remove"
+-  ];
+-
+   meta = with lib; {
+     description = "A library for zigpy which communicates with TI ZNP radios";
+     homepage = "https://github.com/zha-ng/zigpy-znp";
