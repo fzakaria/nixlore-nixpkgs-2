@@ -1,31 +1,58 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/20] remove many unused inputs; mark some packages broken; serf: switch to pname + version
-Date: Wed, 03 Mar 2021 15:27:52 +0000
-Message-ID: <114989@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/20] cloud-init: remove unused input, cleanup
+Date: Wed, 03 Mar 2021 15:27:53 +0000
+Message-ID: <114989.patch.e1da8ae536f6@nixpkgs.nixlore.dev>
+In-Reply-To: <114989@nixpkgs.nixlore.dev>
+References: <114989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114989/commits/e1da8ae536f606aac84cec772a13ec6a52eef22a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114989
-base-commit: 1d9d858989baed75a2931c3f67a959b0dfc89c33
+ pkgs/tools/virtualization/cloud-init/default.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/virtualization/cloud-init/default.nix b/pkgs/tools/virtualization/cloud-init/default.nix
+index 24ecb7f99c37..dfd3321b6b62 100644
+--- a/pkgs/tools/virtualization/cloud-init/default.nix
++++ b/pkgs/tools/virtualization/cloud-init/default.nix
+@@ -8,7 +8,6 @@
+ , requests
+ , jsonschema
+ , jsonpatch
+-, pytest
+ , httpretty
+ , dmidecode
+ , pytestCheckHook
+@@ -17,11 +16,9 @@
+ , openssh
+ }:
+ 
+-let version = "20.3";
+-
+-in buildPythonApplication {
++buildPythonApplication rec {
+   pname = "cloud-init";
+-  inherit version;
++  version = "20.3";
+   namePrefix = "";
+ 
+   src = fetchFromGitHub {
+@@ -81,10 +78,10 @@ in buildPythonApplication {
+     export TMPDIR=/tmp
+   '';
+ 
+-  meta = {
++  meta = with lib; {
+     homepage = "https://cloudinit.readthedocs.org";
+     description = "Provides configuration and customization of cloud instance";
+-    maintainers = [ lib.maintainers.madjar lib.maintainers.phile314 ];
+-    platforms = lib.platforms.all;
++    maintainers = with maintainers; [ madjar phile314 ];
++    platforms = platforms.all;
+   };
+ }
