@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atheme: 7.2.10-r2 -> 7.2.11
-Date: Wed, 03 Mar 2021 02:00:22 +0000
-Message-ID: <114887.merged.1614736822@nixpkgs.nixlore.dev>
-In-Reply-To: <114887@nixpkgs.nixlore.dev>
-References: <114887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] darwin: introduce darwinArch, apply in {cc,bintools}-wrappers
+Date: Wed, 03 Mar 2021 02:00:25 +0000
+Message-ID: <114817.c789366524@nixpkgs.nixlore.dev>
+In-Reply-To: <114817@nixpkgs.nixlore.dev>
+References: <114817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114887
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114817#issuecomment-789366524
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d83eabaa9ae0bb8aa6615230b1e9848c47ea147.
+@thefloweringash looks like https://github.com/thefloweringash/nixpkgs/commit/178ad9a5ec604a724068699813e4ad9bd27e2ccd indeed fixes the issue.
