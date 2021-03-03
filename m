@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] remove many unused inputs; mark some packages broken; serf: switch to pname + version
-Date: Wed, 03 Mar 2021 18:21:19 +0000
-Message-ID: <114989.merged.1614795679@nixpkgs.nixlore.dev>
-In-Reply-To: <114989@nixpkgs.nixlore.dev>
-References: <114989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lilypond: 2.20.0 -> 2.22.0
+Date: Wed, 03 Mar 2021 18:29:06 +0000
+Message-ID: <114947.c789959023@nixpkgs.nixlore.dev>
+In-Reply-To: <114947@nixpkgs.nixlore.dev>
+References: <114947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114989
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114947#issuecomment-789959023
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58a54171977ed0919fbf4ce421b874d8366f4adf.
+Thanks!
