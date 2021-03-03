@@ -1,49 +1,39 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/20] calligra: remove unused input
-Date: Wed, 03 Mar 2021 15:28:05 +0000
-Message-ID: <114989.patch.bc4afe3260eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/20] calamares: remove enableParallelBuilding, remove unused input
+Date: Wed, 03 Mar 2021 15:28:06 +0000
+Message-ID: <114989.patch.e19f06147670@nixpkgs.nixlore.dev>
 In-Reply-To: <114989@nixpkgs.nixlore.dev>
 References: <114989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114989/commits/bc4afe3260ebdbebe69c7707c582bc97cfe2f4cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114989/commits/e19f06147670c7bd5538ad0b32eb64a63a9518bd
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/calligra/default.nix | 23 +++++++++----------
- 1 file changed, 11 insertions(+), 12 deletions(-)
+ pkgs/tools/misc/calamares/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/office/calligra/default.nix b/pkgs/applications/office/calligra/default.nix
-index a8ca37df36ad..e54a3cbad4cd 100644
---- a/pkgs/applications/office/calligra/default.nix
-+++ b/pkgs/applications/office/calligra/default.nix
-@@ -1,15 +1,14 @@
--{
--  mkDerivation, lib, fetchurl, extra-cmake-modules, kdoctools, makeWrapper,
--  boost, qtwebkit, qtx11extras, shared-mime-info,
--  breeze-icons, kactivities, karchive, kcodecs, kcompletion, kconfig, kconfigwidgets,
--  kcoreaddons, kdbusaddons, kdiagram, kguiaddons, khtml, ki18n,
--  kiconthemes, kitemviews, kjobwidgets, kcmutils, kdelibs4support, kio, kross,
--  knotifications, knotifyconfig, kparts, ktextwidgets, kwallet, kwidgetsaddons,
--  kwindowsystem, kxmlgui, sonnet, threadweaver,
--  kcontacts, akonadi, akonadi-calendar, akonadi-contacts,
--  eigen, git, gsl, ilmbase, kproperty, kreport, lcms2, marble, pcre, libgit2, libodfgen,
--  librevenge, libvisio, libwpd, libwpg, libwps, okular, openexr, openjpeg, phonon,
--  poppler, pstoedit, qca-qt5, vc
-+{ mkDerivation, lib, fetchurl, extra-cmake-modules, kdoctools
-+, boost, qtwebkit, qtx11extras, shared-mime-info
-+, breeze-icons, kactivities, karchive, kcodecs, kcompletion, kconfig, kconfigwidgets
-+, kcoreaddons, kdbusaddons, kdiagram, kguiaddons, khtml, ki18n
-+, kiconthemes, kitemviews, kjobwidgets, kcmutils, kdelibs4support, kio, kross
-+, knotifications, knotifyconfig, kparts, ktextwidgets, kwallet, kwidgetsaddons
-+, kwindowsystem, kxmlgui, sonnet, threadweaver
-+, kcontacts, akonadi, akonadi-calendar, akonadi-contacts
-+, eigen, git, gsl, ilmbase, kproperty, kreport, lcms2, marble, pcre, libgit2, libodfgen
-+, librevenge, libvisio, libwpd, libwpg, libwps, okular, openexr, openjpeg, phonon
-+, poppler, pstoedit, qca-qt5, vc
- # TODO: package Spnav, m2mml LibEtonyek, Libqgit2
+diff --git a/pkgs/tools/misc/calamares/default.nix b/pkgs/tools/misc/calamares/default.nix
+index e79774da9177..90abc7659203 100644
+--- a/pkgs/tools/misc/calamares/default.nix
++++ b/pkgs/tools/misc/calamares/default.nix
+@@ -1,6 +1,6 @@
+ { lib, fetchurl, boost, cmake, extra-cmake-modules, kparts, kpmcore
+ , kservice, libatasmart, libxcb, libyamlcpp, parted, polkit-qt, python, qtbase
+-, qtquickcontrols, qtsvg, qttools, qtwebengine, util-linux, glibc, tzdata
++, qtquickcontrols, qtsvg, qttools, qtwebengine, util-linux, tzdata
+ , ckbcomp, xkeyboard_config, mkDerivation
  }:
  
+@@ -21,8 +21,6 @@ mkDerivation rec {
+     qtquickcontrols qtsvg qttools qtwebengine.dev util-linux
+   ];
+ 
+-  enableParallelBuilding = false;
+-
+   cmakeFlags = [
+     "-DPYTHON_LIBRARY=${python}/lib/lib${python.libPrefix}.so"
+     "-DPYTHON_INCLUDE_DIR=${python}/include/${python.libPrefix}"
