@@ -1,21 +1,24 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Wed, 03 Mar 2021 02:21:54 +0000
-Message-ID: <114452.c789375759@nixpkgs.nixlore.dev>
-In-Reply-To: <114452@nixpkgs.nixlore.dev>
-References: <114452@nixpkgs.nixlore.dev>
+Subject: Re: pkgsMusl.pkgsStatic.stdenv is broken
+Date: Wed, 03 Mar 2021 04:39:58 +0000
+Message-ID: <114510.c789423176@nixpkgs.nixlore.dev>
+In-Reply-To: <114510@nixpkgs.nixlore.dev>
+References: <114510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452#issuecomment-789375759
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114510#issuecomment-789423176
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh, looks like `python-magic` is broken:
+Isn't `pkgsStatic` already musl? I ask, but I know it is.
 
-* https://hydra.nixos.org/job/nixpkgs/staging-next/python39Packages.python_magic.aarch64-linux
+```
+nix-repl> pkgsStatic.targetPlatform.isMusl
+true
+```
 
-As well as `jq`:
+I'm not sure what the difference *should* be when comparing `pkgsMusl.pkgsStatic.*` vs. `pkgsStatic.*` *considering pkgsStatic is using musl*.
 
-* https://hydra.nixos.org/job/nixpkgs/staging-next/python39Packages.jq.aarch64-linux
+To me, it *feels* like `pkgsMusl.pkgsStatic` should be a no-op, but obviously (as I'm observing) it is not.
