@@ -1,16 +1,15 @@
-From: "adamlwgriffiths" <adamlwgriffiths@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] raylib: init at 3.5.0
-Date: Tue, 02 Mar 2021 21:51:35 +0000
-Message-ID: <98030.c789245685@nixpkgs.nixlore.dev>
+Date: Wed, 03 Mar 2021 01:59:04 +0000
+Message-ID: <98030.c789365981@nixpkgs.nixlore.dev>
 In-Reply-To: <98030@nixpkgs.nixlore.dev>
 References: <98030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98030#issuecomment-789245685
-X-GitHub-Login: adamlwgriffiths
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98030#issuecomment-789365981
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the helpful comments!
-I'll look at getting the patch to fix the examples in tonight.
+@adamlwgriffiths please squash the suggestions into the original commit, maintaining only two (the one adding you to the maintainers and the other creating the expression).
