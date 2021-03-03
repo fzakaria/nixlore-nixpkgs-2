@@ -1,39 +1,40 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav M" <dywedir@gra.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pijul: 1.0.0-alpha.38 -> 1.0.0-alpha.46
-Date: Wed, 03 Mar 2021 07:30:20 +0000
-Message-ID: <114959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pijul: 1.0.0-alpha.38 -> 1.0.0-alpha.46
+Date: Wed, 03 Mar 2021 07:30:21 +0000
+Message-ID: <114959.patch.e2f5dca46afb@nixpkgs.nixlore.dev>
+In-Reply-To: <114959@nixpkgs.nixlore.dev>
+References: <114959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114959/commits/e2f5dca46afbfbe3a75cf76b5fe20a825b526303
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-> Pierre-Étienne Meunier: Just released Pijul-1.0.0-alpha.39, using the new backend. This is the final repository format for 1.0.
-
-> Pierre-Étienne Meunier: Existing repositories are incompatible with this new format, but the change format and the protocol stay the same, hence cloning/pushing/pulling over the network still works.
-
-> Pierre-Étienne Meunier: ...We just changed the storage backend, so your old repositories might have trouble. Cloning them from the Nest should work.
-
-> Pierre-Étienne Meunier: You can install Pijul 1.0.0-alpha.38, push your repositories to the Nest, install the latest Pijul and clone them back.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114959
-base-commit: 694721374b47b881c816fd5cb870c36c26102bf5
+ pkgs/applications/version-management/pijul/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/pijul/default.nix b/pkgs/applications/version-management/pijul/default.nix
+index eaad772f7349..776a794d649d 100644
+--- a/pkgs/applications/version-management/pijul/default.nix
++++ b/pkgs/applications/version-management/pijul/default.nix
+@@ -13,14 +13,14 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "pijul";
+-  version = "1.0.0-alpha.38";
++  version = "1.0.0-alpha.46";
+ 
+   src = fetchCrate {
+     inherit version pname;
+-    sha256 = "0f14jkr1yswwyqz0l47b0287vpyz0g1qmksr3hkskhbmwlkf1q2b";
++    sha256 = "0x095g26qdch1m3izkn8ynwk1xg1qyz9ia8di23j61k7z2rqk0j5";
+   };
+ 
+-  cargoSha256 = "08p2dq48d1islk02xz1j39402fqxfh4isf8qi219aivl0yciwjn3";
++  cargoSha256 = "0cw1y4vmhn70a94512mppk0kfh9xdfm0v4rp3zm00y06jzq1a1fp";
+ 
+   cargoBuildFlags = lib.optional gitImportSupport "--features=git";
+ 
