@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: refactor to build using app.asar
-Date: Wed, 03 Mar 2021 15:19:31 +0000
-Message-ID: <114322.merged.1614784771@nixpkgs.nixlore.dev>
-In-Reply-To: <114322@nixpkgs.nixlore.dev>
-References: <114322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipewire: 0.3.21 -> 0.3.23
+Date: Wed, 03 Mar 2021 16:35:02 +0000
+Message-ID: <114482.rc586570719@nixpkgs.nixlore.dev>
+In-Reply-To: <114482.patch.b012ecaae7a2@nixpkgs.nixlore.dev>
+References: <114482@nixpkgs.nixlore.dev> <114482.patch.b012ecaae7a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114322
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114482#discussion_r586570719
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e029e4148fdf4ea0b09ced03c74a9854df554215.
+> diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+> @@ -72,6 +73,26 @@ let
+>        ./pipewire-pulse-path.patch
+>        # Add flag to specify configuration directory (different from the installation directory).
+>        ./pipewire-config-dir.patch
+> +
+> +      # Various quality of life improvements that didn't make it into 0.3.22
+
+With this many patches should we just go to a revision on master? Releases are so frequent that we probably get 0.3.23 soon.
