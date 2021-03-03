@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.diskcache: 5.1.0 -> 5.2.1, python3Packages.pandas: 1.2.2 -> 1.2.3
-Date: Wed, 03 Mar 2021 14:45:04 +0000
-Message-ID: <114473.rc586475669@nixpkgs.nixlore.dev>
+Date: Wed, 03 Mar 2021 14:56:56 +0000
+Message-ID: <114473.rc586485837@nixpkgs.nixlore.dev>
 In-Reply-To: <114473.rc586401413@nixpkgs.nixlore.dev>
 References: <114473@nixpkgs.nixlore.dev> <114473.rc586401413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114473#discussion_r586475669
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114473#discussion_r586485837
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 >      "--skip-slow"
 >      "--skip-network"
 
-Several times I've had failing tests with pandas due to xdist so I suggest setting `-n0`, thereby disabling concurrent tests.
+> Should not that rather be `"-n" "auto"`?
+
+What is the difference?
