@@ -1,25 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: Remove google_default_client_{id,secret}
-Date: Wed, 03 Mar 2021 12:17:17 +0000
-Message-ID: <114977.c789673692@nixpkgs.nixlore.dev>
-In-Reply-To: <114977@nixpkgs.nixlore.dev>
-References: <114977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gops: 0.3.15 -> 0.3.16
+Date: Wed, 03 Mar 2021 12:21:03 +0000
+Message-ID: <114832.merged.1614774063@nixpkgs.nixlore.dev>
+In-Reply-To: <114832@nixpkgs.nixlore.dev>
+References: <114832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114977#issuecomment-789673692
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114832
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We might also want to apply this patch: https://git.archlinux.org/svntogit/packages.git/tree/trunk/use-oauth2-client-switches-as-default.patch?id=3a82378691710ede4ec4ea7a701773747767d41c
-
-https://git.archlinux.org/svntogit/packages.git/commit/?id=3a82378691710ede4ec4ea7a701773747767d41c
-```diff
-+  # Use the --oauth2-client-id= and --oauth2-client-secret= switches for
-+  # setting GOOGLE_DEFAULT_CLIENT_ID and GOOGLE_DEFAULT_CLIENT_SECRET at
-+  # runtime -- this allows signing into Chromium without baked-in values
-+  patch -Np1 -i ../use-oauth2-client-switches-as-default.patch
-```
-
-Thoughts?
+Merged into master as 49f51c686ae3ba0c0d2cce8a74a55be96a376776.
