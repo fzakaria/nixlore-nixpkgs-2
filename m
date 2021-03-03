@@ -1,39 +1,31 @@
-From: "ajs124" <git@ajs124.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdg-desktop-portal-kde: drop unused python dependency
-Date: Wed, 03 Mar 2021 00:31:33 +0000
-Message-ID: <114929.patch.57cf15c64d2d@nixpkgs.nixlore.dev>
-In-Reply-To: <114929@nixpkgs.nixlore.dev>
-References: <114929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.rfcat: init at 1.9.5
+Date: Wed, 03 Mar 2021 00:36:03 +0000
+Message-ID: <114914.c789328033@nixpkgs.nixlore.dev>
+In-Reply-To: <114914@nixpkgs.nixlore.dev>
+References: <114914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114929/commits/57cf15c64d2dd85b0598ae52973069c904d3e4ec
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114914#issuecomment-789328033
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/plasma-5/xdg-desktop-portal-kde.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 114914` at d8a4c246 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/desktops/plasma-5/xdg-desktop-portal-kde.nix b/pkgs/desktops/plasma-5/xdg-desktop-portal-kde.nix
-index 2b0450928f5a..aade506483f8 100644
---- a/pkgs/desktops/plasma-5/xdg-desktop-portal-kde.nix
-+++ b/pkgs/desktops/plasma-5/xdg-desktop-portal-kde.nix
-@@ -1,6 +1,6 @@
- {
-   mkDerivation, lib,
--  extra-cmake-modules, gettext, kdoctools, python,
-+  extra-cmake-modules, gettext, kdoctools,
-   cups, epoxy, mesa, pcre, pipewire, wayland, wayland-protocols,
-   kcoreaddons, knotifications, kwayland, kwidgetsaddons, kwindowsystem,
-   kirigami2, kdeclarative, plasma-framework, plasma-wayland-protocols, kio,
-@@ -10,7 +10,7 @@
- mkDerivation {
-   name = "xdg-desktop-portal-kde";
-   meta.broken = lib.versionOlder qtbase.version "5.15.0";
--  nativeBuildInputs = [ extra-cmake-modules gettext kdoctools python ];
-+  nativeBuildInputs = [ extra-cmake-modules gettext kdoctools ];
-   buildInputs = [
-     cups epoxy mesa pcre pipewire wayland wayland-protocols
- 
+  3 packages built:
+
+- python37Packages.rfcat <https://gist.github.com/2777a62a81da6e71f06665e23377d717>
+- python38Packages.rfcat <https://gist.github.com/d7632c028f355c174e16c56827dd5a04>
+- python39Packages.rfcat <https://gist.github.com/a8775a134ddd004b8a8eb63a41c064c7>
+
+--------
+
+Result of `nixpkgs-review pr 114914` at 1e722001 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- python37Packages.rfcat <https://gist.github.com/d4f98f0baea41ce136cea3e59ad80939>
+- python38Packages.rfcat <https://gist.github.com/484872eab7ad1ce8fce6999a821c841e>
+- python39Packages.rfcat <https://gist.github.com/af676824a5d6123a6c9bec3952963468>
