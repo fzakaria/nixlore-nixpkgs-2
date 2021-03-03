@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flavours: 0.3.5 -> 0.3.6
-Date: Wed, 03 Mar 2021 12:16:39 +0000
-Message-ID: <114826.merged.1614773799@nixpkgs.nixlore.dev>
-In-Reply-To: <114826@nixpkgs.nixlore.dev>
-References: <114826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: Remove google_default_client_{id,secret}
+Date: Wed, 03 Mar 2021 12:17:17 +0000
+Message-ID: <114977.c789673692@nixpkgs.nixlore.dev>
+In-Reply-To: <114977@nixpkgs.nixlore.dev>
+References: <114977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114826
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114977#issuecomment-789673692
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09ed39bf5b7fd0a34f336253ec45be7596526c35.
+We might also want to apply this patch: https://git.archlinux.org/svntogit/packages.git/tree/trunk/use-oauth2-client-switches-as-default.patch?id=3a82378691710ede4ec4ea7a701773747767d41c
+
+https://git.archlinux.org/svntogit/packages.git/commit/?id=3a82378691710ede4ec4ea7a701773747767d41c
+```diff
++  # Use the --oauth2-client-id= and --oauth2-client-secret= switches for
++  # setting GOOGLE_DEFAULT_CLIENT_ID and GOOGLE_DEFAULT_CLIENT_SECRET at
++  # runtime -- this allows signing into Chromium without baked-in values
++  patch -Np1 -i ../use-oauth2-client-switches-as-default.patch
+```
+
+Thoughts?
