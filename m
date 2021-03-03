@@ -1,15 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] erlang: 23.1.4 -> 23.2.6, 22.3 -> 22.3.4.16, 21.3.8.3 -> 21.3.8.21
+Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: support debug builds
 Date: Wed, 03 Mar 2021 19:32:49 +0000
-Message-ID: <114589.c789999353@nixpkgs.nixlore.dev>
-In-Reply-To: <114589@nixpkgs.nixlore.dev>
-References: <114589@nixpkgs.nixlore.dev>
+Message-ID: <115008.reopened.1614799969@nixpkgs.nixlore.dev>
+In-Reply-To: <115008@nixpkgs.nixlore.dev>
+References: <115008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114589#issuecomment-789999353
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115008
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lgtm on NixOS. Any outstanding issues, @SuperSandro2000?
+Reopened.
