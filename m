@@ -1,30 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.diskcache: 5.1.0 -> 5.2.1, python3Packages.pandas: 1.2.2 -> 1.2.3
-Date: Wed, 03 Mar 2021 13:07:46 +0000
-Message-ID: <114473.rc586401413@nixpkgs.nixlore.dev>
-In-Reply-To: <114473.patch.7274dc66d1a3@nixpkgs.nixlore.dev>
-References: <114473@nixpkgs.nixlore.dev> <114473.patch.7274dc66d1a3@nixpkgs.nixlore.dev>
+Date: Wed, 03 Mar 2021 13:08:15 +0000
+Message-ID: <114473.r602868467@nixpkgs.nixlore.dev>
+In-Reply-To: <114473@nixpkgs.nixlore.dev>
+References: <114473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114473#discussion_r586401413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114473#pullrequestreview-602868467
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
-> @@ -55,51 +62,47 @@ buildPythonPackage rec {
-> [...]
-> +                "['pandas/src/klib', 'pandas/src', '$cpp_sdk']"
-> +  '';
->  
->    doCheck = !stdenv.isAarch64; # upstream doesn't test this architecture
->  
->    pytestFlagsArray = [
->      "--skip-slow"
->      "--skip-network"
-
-```suggestion
-    "--skip-network"
-    "-n auto" # or any other sensible value that works
-```
+Changes requested.
