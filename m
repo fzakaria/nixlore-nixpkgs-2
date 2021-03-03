@@ -1,30 +1,30 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/20] cloud-utils: remove unused inputs
-Date: Wed, 03 Mar 2021 15:27:54 +0000
-Message-ID: <114989.patch.25aa76bb6bdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/20] qemu: remove not require enableParallelBuild
+Date: Wed, 03 Mar 2021 15:27:55 +0000
+Message-ID: <114989.patch.993fb95e7832@nixpkgs.nixlore.dev>
 In-Reply-To: <114989@nixpkgs.nixlore.dev>
 References: <114989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114989/commits/25aa76bb6bdc5f9fc2500618d2e924cb2ff12a0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114989/commits/993fb95e7832e62e8de93735ffcd2006bc693fc5
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/cloud-utils/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/virtualization/qemu/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/cloud-utils/default.nix b/pkgs/tools/misc/cloud-utils/default.nix
-index b10259f24fc2..32ef248ca854 100644
---- a/pkgs/tools/misc/cloud-utils/default.nix
-+++ b/pkgs/tools/misc/cloud-utils/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchurl, makeWrapper
- , gawk, gnused, util-linux, file
--, wget, python3, qemu-utils, euca2ools
-+, wget, python3, qemu-utils
- , e2fsprogs, cdrkit
- , gptfdisk }:
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index b4b16e216893..4124b8e111fd 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -77,7 +77,6 @@ stdenv.mkDerivation rec {
+     ++ optionals libiscsiSupport [ libiscsi ]
+     ++ optionals smbdSupport [ samba ];
  
+-  enableParallelBuilding = true;
+   dontUseMesonConfigure = true; # meson's configurePhase isn't compatible with qemu build
+ 
+   outputs = [ "out" "ga" ];
