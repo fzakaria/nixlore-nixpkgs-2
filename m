@@ -1,47 +1,23 @@
-From: "adamlwgriffiths" <adamlwgriffiths@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] raylib: init at 3.5.0
-Date: Wed, 03 Mar 2021 08:30:12 +0000
-Message-ID: <98030.c789535986@nixpkgs.nixlore.dev>
+Date: Wed, 03 Mar 2021 18:20:22 +0000
+Message-ID: <98030.c789952983@nixpkgs.nixlore.dev>
 In-Reply-To: <98030@nixpkgs.nixlore.dev>
 References: <98030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98030#issuecomment-789535986
-X-GitHub-Login: adamlwgriffiths
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98030#issuecomment-789952983
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know you edited your comment to remove the request to add the patch, but I went a long anyway (why else do anything eh?).
-I'm having trouble though, and I can't seem to break through what's wrong.
+@adamlwgriffiths, ah, this is a confusing history.
 
-I've added the following section
-```
-  patches = [
-    (fetchpatch {
-      # fixes examples not compiling in 3.5.0
-      url = "https://patch-diff.githubusercontent.com/raw/raysan5/raylib/pull/1470.patch";
-      sha256 = "be4d519ec2ac93bb6e7b18a50447a0900dc105182496deec69c3a2469b43ad53";
-    })
-  ];
-```
+1. fetchpatch is not identical to fetchurl. The fetchpatch function reads the patch and strips the irrelevant information contained in it. Only after that stripping it calculates the hash.
 
-But now I get the following error:
+    This is similar to removing the comments of a Python source code: the program runs the exact same way, but the hash of the source code changes.
 
-```hash mismatch in fixed-output derivation '/nix/store/c2vnjrkabkz2wasqzr7nfsf0k9z2a0nm-1470.patch':
-  wanted: sha256:0lxd8fdld8n3d7ndx5i4302w23chl13h998qgdpbp4xcqag52kdy
-  got:    sha256:1ff5l839wl8dxwrs2bwky7kqa8kk9qmsflg31sk5vbil68dzbzg0
-error: build of '/nix/store/d93f74mbshikx2chdx3zffnfhyr5ni9p-source.drv', '/nix/store/n9l2mk70cfl030b08dylb94483y9jxy7-1470.patch.drv' failed
-```
+    Therefore, the results of an independent "sha256 my-patch.diff" will not be the same as the Nix expects.
 
-It seems thats the resulting hash of the patched source and derivation file, as changing the derivation also changes the hash.
-But I can't find any examples in nixpkgs or any documentation online that talks about this being a problem.
-The hash for raylib hasn't changed, and the hash for the patch should be valid.
-```
-$ wget https://patch-diff.githubusercontent.com/raw/raysan5/raylib/pull/1470.patch
-$ sha256sum 1470.patch 
-be4d519ec2ac93bb6e7b18a50447a0900dc105182496deec69c3a2469b43ad53  1470.patch
-```
-
-Setting the patch's hash to another value still causes the same issue. I get a different "wanted" hash, but the same "got" hash.
-Confused.
+2. In Nixpkgs, we use the infamous *Trust On First Use* protocol. We put a fake hash sum and do a first try. The program will complain about a wrong hash and will provide you the "got" hash (tnis is the truly correct hash). Then you copy that got hash in the sha256 argument of fetchpatch.
