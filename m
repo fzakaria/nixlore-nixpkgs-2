@@ -1,31 +1,33 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/top-level/aliases.nix
-Date: Wed, 03 Mar 2021 16:42:21 +0000
-Message-ID: <114997.patch.b92f9b713fc5@nixpkgs.nixlore.dev>
-In-Reply-To: <114997@nixpkgs.nixlore.dev>
-References: <114997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [20.09] chromium: 88.0.4324.182 -> 89.0.4389.72
+Date: Wed, 03 Mar 2021 16:43:45 +0000
+Message-ID: <114998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114997/commits/b92f9b713fc55a78439dd95199e290cbb9e76460
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114998
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/aliases.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 8183208cdf70..7963127787c2 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -340,7 +340,7 @@ mapAliases ({
-   liblapackWithoutAtlas = lapack-reference; # added 2018-11-05
-   liblastfm = libsForQt5.liblastfm; # added 2020-06-14
-   liblrdf = lrdf; # added 2018-04-25
--  libosmpbf = throw ("libosmpbf has been removed because it is no longer required by osrm-backend");
-+  libosmpbf = throw "libosmpbf was removed because it is no longer required by osrm-backend";
-   libqrencode = qrencode;  # added 2019-01-01
-   librdf = lrdf; # added 2020-03-22
-   librecad2 = librecad;  # backwards compatibility alias, added 2015-10
+Backport of #114973.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114998
+base-commit: c14bb3039f25d463cd24a47d88b4a86b33561788
