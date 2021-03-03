@@ -1,35 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pborzenkov" <pborzenkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] calibre-web: init at 0.6.11
-Date: Wed, 03 Mar 2021 18:43:35 +0000
-Message-ID: <113994.c789968026@nixpkgs.nixlore.dev>
-In-Reply-To: <113994@nixpkgs.nixlore.dev>
-References: <113994@nixpkgs.nixlore.dev>
+Date: Wed, 03 Mar 2021 18:55:32 +0000
+Message-ID: <113994.rc586695700@nixpkgs.nixlore.dev>
+In-Reply-To: <113994.rc586684032@nixpkgs.nixlore.dev>
+References: <113994@nixpkgs.nixlore.dev> <113994.rc586684032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113994#issuecomment-789968026
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113994#discussion_r586695700
+X-GitHub-Login: pborzenkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/servers/calibre-web/default.nix b/pkgs/servers/calibre-web/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +    Wand
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Web app for browsing, reading and downloading eBooks stored in a Calibre database";
+> +    maintainers = with maintainers; [ pborzenkov ];
+> +    homepage = "https://github.com/janeczku/calibre-web";
+> +    license = licenses.gpl3;
 
-Result of `nixpkgs-review pr 113994` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+The README doesn't have any info, but some of the files in the repo has the following phrase in the header comment:
 
-1 package blacklisted:
+> either version 3 of the License, or (at your option) any later version.
 
-- tests.nixos-functions.nixos-test
-
-1 package built:
-
-- calibre-web
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-calibre-web:
-
-warning: no-python-tests
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md
+So I'll update the PR with `gpl3Plus`.
