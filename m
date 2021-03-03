@@ -1,15 +1,19 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "akirak" <akirak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pari: 2.11.4 -> 2.13.0
-Date: Tue, 02 Mar 2021 21:12:46 +0000
-Message-ID: <102699.c789219259@nixpkgs.nixlore.dev>
-In-Reply-To: <102699@nixpkgs.nixlore.dev>
-References: <102699@nixpkgs.nixlore.dev>
+Subject: Re: Add CELPA to Emacs package lists
+Date: Wed, 03 Mar 2021 16:20:35 +0000
+Message-ID: <103047.c789836671@nixpkgs.nixlore.dev>
+In-Reply-To: <103047@nixpkgs.nixlore.dev>
+References: <103047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102699#issuecomment-789219259
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103047#issuecomment-789836671
+X-GitHub-Login: akirak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@collares Ah, I overlooked that one. Thanks!
+> I would put it first. It has a smaller number of packages and they are newer than the others.
+
+ I am personally against this. It [overrides the recipe of yasnippet](https://github.com/conao3/celpa/blob/master/recipes/yasnippet) to use conao3's fork, which means it is not 100% compliant with the current ELPA/MELPA/etc. ecosystem. Yasnippet seems to be inactive now, but [the original repository](https://github.com/joaotavora/yasnippet) has received one bugfix commit which is unavailable in his fork yet. This can happen in other packages too.
+
+Because he is creating another Emacs world, how about creating another [overlay](https://github.com/nix-community/emacs-overlay) for CELPA?
