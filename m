@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Updates Home Assistant dependencies
-Date: Wed, 03 Mar 2021 22:35:44 +0000
-Message-ID: <115020.merged.1614810944@nixpkgs.nixlore.dev>
-In-Reply-To: <115020@nixpkgs.nixlore.dev>
-References: <115020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] home-assistant: 2021.2.3 -> 2021.3.0
+Date: Wed, 03 Mar 2021 22:40:51 +0000
+Message-ID: <115016.c790124117@nixpkgs.nixlore.dev>
+In-Reply-To: <115016@nixpkgs.nixlore.dev>
+References: <115016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115020
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115016#issuecomment-790124117
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d485a4db259470c19872ef6bf13ef4a0c5b2bb3c.
+Oh, I was not paying attention to this PR. You already updated the some of dependencies.
+
+I will close #115020.
