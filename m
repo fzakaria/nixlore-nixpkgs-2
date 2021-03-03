@@ -1,31 +1,41 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openjfx15: python2 -> python3, ffmpeg_3 -> ffmpeg
-Date: Wed, 03 Mar 2021 01:51:19 +0000
-Message-ID: <114940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openjfx15: python2 -> python3, ffmpeg_3 -> ffmpeg
+Date: Wed, 03 Mar 2021 01:51:20 +0000
+Message-ID: <114940.patch.fa8551634e00@nixpkgs.nixlore.dev>
+In-Reply-To: <114940@nixpkgs.nixlore.dev>
+References: <114940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114940/commits/fa8551634e0018c8b6b253152da6e03935c1eb49
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114940
-base-commit: 2602555416544b5db261a9f8d7e96a147382e583
+ pkgs/development/compilers/openjdk/openjfx/15.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/openjdk/openjfx/15.nix b/pkgs/development/compilers/openjdk/openjfx/15.nix
+index f9059ae2fc43..655b29f6535d 100644
+--- a/pkgs/development/compilers/openjdk/openjfx/15.nix
++++ b/pkgs/development/compilers/openjdk/openjfx/15.nix
+@@ -1,6 +1,6 @@
+ { stdenv, lib, fetchFromGitHub, writeText, openjdk11_headless, gradleGen
+ , pkg-config, perl, cmake, gperf, gtk2, gtk3, libXtst, libXxf86vm, glib, alsaLib
+-, ffmpeg_3, python, ruby }:
++, ffmpeg, python3, ruby }:
+ 
+ let
+   major = "15";
+@@ -21,8 +21,8 @@ let
+       sha256 = "019glq8rhn6amy3n5jc17vi2wpf1pxpmmywvyz1ga8n09w7xscq1";
+     };
+ 
+-    buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsaLib ffmpeg_3 ];
+-    nativeBuildInputs = [ gradle_ perl pkg-config cmake gperf python ruby ];
++    buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsaLib ffmpeg ];
++    nativeBuildInputs = [ gradle_ perl pkg-config cmake gperf python3 ruby ];
+ 
+     dontUseCmakeConfigure = true;
+ 
