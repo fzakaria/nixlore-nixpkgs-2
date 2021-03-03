@@ -1,82 +1,91 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] icewm: cleanup
-Date: Wed, 03 Mar 2021 01:07:12 +0000
-Message-ID: <114932.patch.548cba4ab549@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] librep: cleanup
+Date: Wed, 03 Mar 2021 01:07:13 +0000
+Message-ID: <114932.patch.5f935b5625b9@nixpkgs.nixlore.dev>
 In-Reply-To: <114932@nixpkgs.nixlore.dev>
 References: <114932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114932/commits/548cba4ab5495404d7451f2c5be34f5aff9be560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114932/commits/5f935b5625b9d5decaf2018830c6c43b9d1045c2
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../window-managers/icewm/default.nix         | 21 ++++++++++++-------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+ pkgs/development/libraries/librep/default.nix | 50 ++++++++++++-------
+ 1 file changed, 31 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/icewm/default.nix b/pkgs/applications/window-managers/icewm/default.nix
-index 571c13e94619..8f1a920296ae 100644
---- a/pkgs/applications/window-managers/icewm/default.nix
-+++ b/pkgs/applications/window-managers/icewm/default.nix
-@@ -1,8 +1,8 @@
--{ lib, stdenv
+diff --git a/pkgs/development/libraries/librep/default.nix b/pkgs/development/libraries/librep/default.nix
+index 74c45f00adcf..cd007c5fe57a 100644
+--- a/pkgs/development/libraries/librep/default.nix
++++ b/pkgs/development/libraries/librep/default.nix
+@@ -1,37 +1,49 @@
+-{ lib, stdenv, fetchurl
+-, pkg-config, autoreconfHook
+-, readline, texinfo
+-, gdbm, gmp, libffi }:
+-
+-with lib;
 +{ lib
 +, stdenv
- , fetchFromGitHub
- , cmake
- , pkg-config
--, perl
- , asciidoc
- , expat
- , fontconfig
-@@ -34,21 +34,26 @@
- , libxcb
- , mkfontdir
- , pcre
-+, perl
- }:
++, fetchurl
++, autoreconfHook
++, gdbm
++, gmp
++, libffi
++, pkg-config
++, readline
++, texinfo
++}:
  
  stdenv.mkDerivation rec {
-   pname = "icewm";
--  version = "2.1.2";
-+  version = "2.2.0";
+   pname = "librep";
+   version = "0.92.7";
+-  sourceName = "librep_${version}";
  
-   src = fetchFromGitHub {
-     owner  = "bbidulock";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-n9mLD1WrHsO9W1rxopFQENxQEHp/sxuixV3PxLp2vOY=";
-+    hash = "sha256-STM8t311lf0xIqs2Onmwg48xgE7V9VZrUfJrUzYRxL4=";
+   src = fetchurl {
+-    url = "https://download.tuxfamily.org/librep/${sourceName}.tar.xz";
++    url = "https://download.tuxfamily.org/${pname}/${pname}_${version}.tar.xz";
+     sha256 = "1bmcjl1x1rdh514q9z3hzyjmjmwwwkziipjpjsl301bwmiwrd8a8";
    };
  
--  nativeBuildInputs = [ cmake pkg-config perl asciidoc ];
--
+-  nativeBuildInputs = [ autoreconfHook pkg-config ];
+-  buildInputs = [ readline texinfo ];
+-  propagatedBuildInputs = [ gdbm gmp libffi ];
 +  nativeBuildInputs = [
-+    asciidoc
-+    cmake
-+    perl
++    autoreconfHook
 +    pkg-config
++    texinfo
 +  ];
-   buildInputs = [
-     expat
-     fontconfig
-@@ -90,6 +95,7 @@ stdenv.mkDerivation rec {
-   '';
++  buildInputs = [
++    gdbm
++    gmp
++    libffi
++    readline
++  ];
  
-   meta = with lib; {
-+    homepage = "https://www.ice-wm.org/";
-     description = "A simple, lightweight X window manager";
+   setupHook = ./setup-hook.sh;
+ 
+-  meta = {
++  meta = with lib;{
++    homepage = "http://sawfish.tuxfamily.org/";
+     description = "Fast, lightweight, and versatile Lisp environment";
      longDescription = ''
-       IceWM is a window manager for the X Window System. The goal of IceWM is
-@@ -104,8 +110,7 @@ stdenv.mkDerivation rec {
-       includes an optional external background wallpaper manager with
-       transparency support, a simple session manager and a system tray.
-     '';
--    homepage = "https://www.ice-wm.org/";
--    license = licenses.lgpl2;
-+    license = licenses.lgpl2Only;
+-      librep is a Lisp system for UNIX, comprising an
+-      interpreter, a byte-code compiler, and a virtual
+-      machine. It can serve as an application extension language
+-      but is also suitable for standalone scripts.
+-     '';
+-    homepage = "http://sawfish.wikia.com";
+-    license = licenses.gpl2;
++      librep is a Lisp system for UNIX, comprising an interpreter, a byte-code
++      compiler, and a virtual machine. It can serve as an application extension
++      language but is also suitable for standalone scripts.
++    '';
++    license = licenses.gpl2Plus;
      maintainers = [ maintainers.AndersonTorres ];
-     platforms = platforms.linux;
++    platforms = platforms.unix;
    };
+ }
+ # TODO: investigate fetchFromGithub
