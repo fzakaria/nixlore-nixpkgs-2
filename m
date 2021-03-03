@@ -1,39 +1,66 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] python3Packages.plexapi: 4.3.1 -> 4.4.0
-Date: Wed, 03 Mar 2021 21:21:42 +0000
-Message-ID: <115016.patch.63a7edfc2489@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] nixos/home-assistant: disable tests on the package by default
+Date: Wed, 03 Mar 2021 21:21:43 +0000
+Message-ID: <115016.patch.1050f1487b34@nixpkgs.nixlore.dev>
 In-Reply-To: <115016@nixpkgs.nixlore.dev>
 References: <115016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115016/commits/63a7edfc2489f9c859ab4b08a074289d2ff23ec3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115016/commits/1050f1487b34270dd9e8f362f54a15f1f5e01d9f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+We are running over 6000 tests by now and they take around 5 minutes
+on faster machines and tests alot of components that endusers will not
+actually be using. It is sufficient if we run them on package upgrades
+and in the passthrough test.
 ---
- pkgs/development/python-modules/plexapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/misc/home-assistant.nix | 12 +++++++++---
+ nixos/tests/home-assistant.nix                 |  2 ++
+ 2 files changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/plexapi/default.nix b/pkgs/development/python-modules/plexapi/default.nix
-index 5251ff1de0ec..810bd1ffed15 100644
---- a/pkgs/development/python-modules/plexapi/default.nix
-+++ b/pkgs/development/python-modules/plexapi/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
+index 1f2e13f37325..f53c49a1ee6d 100644
+--- a/nixos/modules/services/misc/home-assistant.nix
++++ b/nixos/modules/services/misc/home-assistant.nix
+@@ -183,8 +183,14 @@ in {
+     };
  
- buildPythonPackage rec {
-   pname = "PlexAPI";
--  version = "4.3.1";
-+  version = "4.4.0";
-   disabled = isPy27;
- 
-   src = fetchFromGitHub {
-     owner = "pkkid";
-     repo = "python-plexapi";
-     rev = version;
--    sha256 = "sha256-gRXNOGd9YGcGysKbAtiNwi5NxPvv39F6PEXBjiYbVq4=";
-+    sha256 = "0wzdzi5afncinavz5g77ximdr9y2ndzwb0gl819n0l6pnvbxdwp2";
-   };
- 
-   propagatedBuildInputs = [
+     package = mkOption {
+-      default = pkgs.home-assistant;
+-      defaultText = "pkgs.home-assistant";
++      default = pkgs.home-assistant.overrideAttrs (oldAttrs: {
++        doInstallCheck = false;
++      });
++      defaultText = literalExample ''
++        pkgs.home-assistant.overrideAttrs (oldAttrs: {
++          doInstallCheck = false;
++        })
++      '';
+       type = types.package;
+       example = literalExample ''
+         pkgs.home-assistant.override {
+@@ -192,7 +198,7 @@ in {
+         }
+       '';
+       description = ''
+-        Home Assistant package to use.
++        Home Assistant package to use. By default the tests are disabled, as they take a considerable amout of time to complete.
+         Override <literal>extraPackages</literal> or <literal>extraComponents</literal> in order to add additional dependencies.
+         If you specify <option>config</option> and do not set <option>autoExtraComponents</option>
+         to <literal>false</literal>, overriding <literal>extraComponents</literal> will have no effect.
+diff --git a/nixos/tests/home-assistant.nix b/nixos/tests/home-assistant.nix
+index 131f50747fef..726c7eb6acb6 100644
+--- a/nixos/tests/home-assistant.nix
++++ b/nixos/tests/home-assistant.nix
+@@ -24,6 +24,8 @@ in {
+     services.home-assistant = {
+       inherit configDir;
+       enable = true;
++      # includes the package with all tests enabled
++      package = pkgs.home-assistant;
+       config = {
+         homeassistant = {
+           name = "Home";
