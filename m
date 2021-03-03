@@ -1,17 +1,22 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] darwin: introduce darwinArch, apply in {cc,bintools}-wrappers
-Date: Wed, 03 Mar 2021 01:45:31 +0000
-Message-ID: <114817.c789360979@nixpkgs.nixlore.dev>
-In-Reply-To: <114817@nixpkgs.nixlore.dev>
-References: <114817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] sage dependency updates
+Date: Wed, 03 Mar 2021 01:48:40 +0000
+Message-ID: <114881.rc586045368@nixpkgs.nixlore.dev>
+In-Reply-To: <114881.patch.9723df462e30@nixpkgs.nixlore.dev>
+References: <114881@nixpkgs.nixlore.dev> <114881.patch.9723df462e30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114817#issuecomment-789360979
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114881#discussion_r586045368
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like it broke stdenv on `x86_64-darwin`:
+> diff --git a/pkgs/development/libraries/arb/default.nix b/pkgs/development/libraries/arb/default.nix
+> @@ -1,14 +1,22 @@
+> -{lib, stdenv, fetchFromGitHub, mpir, gmp, mpfr, flint}:
+> +{lib
 
-I was so sure it had been tested as part of the `apple-silicon` branch. I'm building `staging` now to debug. I'm hoping it'll be fixed by the commit titled `darwin.bootstrap_cmds: use correct arch in "mig"`.
+```suggestion
+{ lib
+```
