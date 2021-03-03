@@ -1,36 +1,74 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.ge25519: init at 0.2.0
-Date: Wed, 03 Mar 2021 13:02:35 +0000
-Message-ID: <114980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.bitlist: init at 0.3.1
+Date: Wed, 03 Mar 2021 13:02:36 +0000
+Message-ID: <114980.patch.390684da02cf@nixpkgs.nixlore.dev>
+In-Reply-To: <114980@nixpkgs.nixlore.dev>
+References: <114980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114980/commits/390684da02cf154c25355212c86609c335414486
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python implementation of Ed25519 group elements and operations
-
-https://github.com/nthparty/ge25519
-
-This is a dependency of the latest `aiocoap` release. For easier processing the update of `aiocoap` is splitted.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114980
-base-commit: f2ed6d87a40ad55c5b71dd95bbf3287900e42ae9
+ .../python-modules/bitlist/default.nix        | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bitlist/default.nix
+
+diff --git a/pkgs/development/python-modules/bitlist/default.nix b/pkgs/development/python-modules/bitlist/default.nix
+new file mode 100644
+index 000000000000..ac8cf39cff2f
+--- /dev/null
++++ b/pkgs/development/python-modules/bitlist/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, nose
++, parts
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "bitlist";
++  version = "0.3.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "04dz64r21a39p8wph5qlhvs5y873qgk6xxjlzw8n695b8jm3ixir";
++  };
++
++  propagatedBuildInputs = [
++    parts
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    nose
++  ];
++
++  pythonImportsCheck = [ "bitlist" ];
++
++  meta = with lib; {
++    description = "Python library for working with little-endian list representation of bit strings";
++    homepage = "https://github.com/lapets/bitlist";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 810ecb9b86f9..de94696c610c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -979,6 +979,8 @@ in {
+ 
+   bitcoin-price-api = callPackage ../development/python-modules/bitcoin-price-api { };
+ 
++  bitlist = callPackage ../development/python-modules/bitlist { };
++
+   bitmath = callPackage ../development/python-modules/bitmath { };
+ 
+   bitstring = callPackage ../development/python-modules/bitstring { };
