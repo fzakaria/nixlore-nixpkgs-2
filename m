@@ -1,17 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] erlang: 23.1.4 -> 23.2.6, 22.3 -> 22.3.4.16, 21.3.8.3 -> 21.3.8.21
-Date: Wed, 03 Mar 2021 19:31:50 +0000
-Message-ID: <114589.r603270695@nixpkgs.nixlore.dev>
-In-Reply-To: <114589@nixpkgs.nixlore.dev>
-References: <114589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: support debug builds
+Date: Wed, 03 Mar 2021 19:32:18 +0000
+Message-ID: <115008.c789999056@nixpkgs.nixlore.dev>
+In-Reply-To: <115008@nixpkgs.nixlore.dev>
+References: <115008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114589#pullrequestreview-603270695
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115008#issuecomment-789999056
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: yurrriq <yurrriq@users.noreply.github.com>
+Rebased, please reopen the pull request to restart CI
