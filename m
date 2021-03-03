@@ -1,15 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 88.0.4324.182 -> 89.0.4389.72
-Date: Wed, 03 Mar 2021 11:35:35 +0000
-Message-ID: <114973.merged.1614771335@nixpkgs.nixlore.dev>
-In-Reply-To: <114973@nixpkgs.nixlore.dev>
-References: <114973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.poetry-core: 1.0.0 -> 1.0.2
+Date: Wed, 03 Mar 2021 11:43:12 +0000
+Message-ID: <114970.rc586348055@nixpkgs.nixlore.dev>
+In-Reply-To: <114970.patch.b1d4fe6b8443@nixpkgs.nixlore.dev>
+References: <114970@nixpkgs.nixlore.dev> <114970.patch.b1d4fe6b8443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114973
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114970#discussion_r586348055
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fc24d14bb95b396258afa130518238591e396e7.
+> diff --git a/pkgs/development/python-modules/check-manifest/default.nix b/pkgs/development/python-modules/check-manifest/default.nix
+> @@ -14,13 +24,21 @@ buildPythonPackage rec {
+> [...]
+> -  propagatedBuildInputs = [ build pep517 toml ];
+> +  propagatedBuildInputs = [
+> +    build
+> +    pep517
+> +    toml
+> +  ];
+>  
+> -  checkInputs = [ mock breezy git pytestCheckHook ];
+
+The commit message doesn't make sense. It is already using `pytestCheckHook`.
