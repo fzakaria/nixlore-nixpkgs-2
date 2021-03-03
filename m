@@ -1,36 +1,40 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "loewenheim" <loewenheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] drone-runner-exec: init at unstable-2020-04-19
-Date: Wed, 03 Mar 2021 18:39:29 +0000
-Message-ID: <115003.c789965693@nixpkgs.nixlore.dev>
-In-Reply-To: <115003@nixpkgs.nixlore.dev>
-References: <115003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kakoune.cr: init at unstable-2021-04-30
+Date: Wed, 03 Mar 2021 18:44:56 +0000
+Message-ID: <115011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115003#issuecomment-789965693
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115011
+X-GitHub-Login: loewenheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+###### Motivation for this change
+I would like to have [kakoune.cr](https://github.com/alexherbo2/kakoune.cr) in `nixpkgs`.
 
-Result of `nixpkgs-review pr 115003` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- drone-runner-exec
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-drone-runner-exec:
-
-warning: unused-argument
-Unused argument: `stdenv`.
-Near pkgs/development/tools/continuous-integration/drone-runner-exec/default.nix:2:3:
+This is still a draft; it doesn't build for reasons that are a mystery to me. To be more concrete, when it gets to the building phase, this happens:
+```shell
+Resolving dependencies
+Could not find commit a5df8025fd3ab182ae2511d525f708cbbe0ed43a for shard "fifo" in the repository https://github.com/alexherbo2/fifo.cr.git
 ```
-  |
-2 | , stdenv
-  |   ^
-```
+I don't understand what "could not find commit" is supposed to mean. As far as I can tell it's set up exactly like `crystal2nix`, which builds without issue.
+
+@alexherbo2 @manveru @peterhoeg
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115011
+base-commit: b78ece588c779013953a775954e0b9694b1d6150
