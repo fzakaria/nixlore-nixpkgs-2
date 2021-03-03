@@ -1,17 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strace: assert isLinux to avoid eval error on darwin
-Date: Wed, 03 Mar 2021 13:34:48 +0000
-Message-ID: <114974.c789717651@nixpkgs.nixlore.dev>
-In-Reply-To: <114974@nixpkgs.nixlore.dev>
-References: <114974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spidermonkey_78: fix build on armv7l
+Date: Wed, 03 Mar 2021 13:35:09 +0000
+Message-ID: <114942.c789717852@nixpkgs.nixlore.dev>
+In-Reply-To: <114942@nixpkgs.nixlore.dev>
+References: <114942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114974#issuecomment-789717651
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114942#issuecomment-789717852
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Isn't it enough to check for supported platforms for your querying?
-
-I am also evaluating buildInputs
+@lopsided98 This builds fine when checking out your branch. Can you fix the eval error when rebasing on the target branch? After that we can merge this.
