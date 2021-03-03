@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocaml-ng.ocamlPackages=5F4=5F11.ocaml:_4.11.1_?= =?utf-8?q?=E2=86=92_4.11.2?=
-Date: Wed, 03 Mar 2021 17:05:13 +0000
-Message-ID: <114272.merged.1614791113@nixpkgs.nixlore.dev>
-In-Reply-To: <114272@nixpkgs.nixlore.dev>
-References: <114272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide: add missing lib inputs
+Date: Wed, 03 Mar 2021 17:49:02 +0000
+Message-ID: <114290.c789931116@nixpkgs.nixlore.dev>
+In-Reply-To: <114290@nixpkgs.nixlore.dev>
+References: <114290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114272
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114290#issuecomment-789931116
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ec43e04cc00af534325f1ed342d8ab7a90b5d13.
+I'm not sold on the beets changes to be honest. I'd prefer if we didn't add the plugins attrset to the pkgs top-level, and instead kept it in `beets.passthru.plugins`.
+
+I'm not willing to die on this hill though, if others feel strongly.
