@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kstars: 3.5.1 -> 3.5.2
-Date: Wed, 03 Mar 2021 18:36:08 +0000
-Message-ID: <115010.patch.c340d7c85df3@nixpkgs.nixlore.dev>
-In-Reply-To: <115010@nixpkgs.nixlore.dev>
-References: <115010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] drone-runner-exec: init at unstable-2020-04-19
+Date: Wed, 03 Mar 2021 18:39:29 +0000
+Message-ID: <115003.c789965693@nixpkgs.nixlore.dev>
+In-Reply-To: <115003@nixpkgs.nixlore.dev>
+References: <115003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115010/commits/c340d7c85df3bd0e8bd02b131d899bb28ebfe691
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115003#issuecomment-789965693
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/astronomy/kstars/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/applications/science/astronomy/kstars/default.nix b/pkgs/applications/science/astronomy/kstars/default.nix
-index 33f00979c972..16be42ac87be 100644
---- a/pkgs/applications/science/astronomy/kstars/default.nix
-+++ b/pkgs/applications/science/astronomy/kstars/default.nix
-@@ -14,11 +14,11 @@
- 
- mkDerivation rec {
-   pname = "kstars";
--  version = "3.5.1";
-+  version = "3.5.2";
- 
-   src = fetchurl {
-     url = "mirror://kde/stable/kstars/kstars-${version}.tar.xz";
--    sha256 = "sha256-gf+yaXiYQFuO1/nvdP6OOuD4QrRtPAQTwQZAbYNKxUU=";
-+    sha256 = "sha256-iX7rMQbctdK3AeH4ZvH+T4rv1ZHwn55urJh150KoXXU=";
-   };
- 
-   patches = [
+Result of `nixpkgs-review pr 115003` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- drone-runner-exec
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+drone-runner-exec:
+
+warning: unused-argument
+Unused argument: `stdenv`.
+Near pkgs/development/tools/continuous-integration/drone-runner-exec/default.nix:2:3:
+```
+  |
+2 | , stdenv
+  |   ^
+```
