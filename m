@@ -1,23 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "mario23174" <mario23174@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-output-monitor: Add nom-build script
-Date: Wed, 03 Mar 2021 09:40:41 +0000
-Message-ID: <114903.rc586262826@nixpkgs.nixlore.dev>
-In-Reply-To: <114903.rc586007352@nixpkgs.nixlore.dev>
-References: <114903@nixpkgs.nixlore.dev> <114903.rc586007352@nixpkgs.nixlore.dev>
+Subject: Re: D-Bus setup failed: Connection ":1.144" is not allowed to own the service "org.bluez" due to security policies in the configuration file
+Date: Wed, 03 Mar 2021 09:41:32 +0000
+Message-ID: <114964.c789580025@nixpkgs.nixlore.dev>
+In-Reply-To: <114964@nixpkgs.nixlore.dev>
+References: <114964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114903#discussion_r586262826
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114964#issuecomment-789580025
+X-GitHub-Login: mario23174
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/nix/nix-output-monitor/default.nix b/pkgs/tools/nix/nix-output-monitor/default.nix
-> @@ -25,6 +26,10 @@ mkDerivation {
->      ansi-terminal async attoparsec base containers directory HUnit mtl
->      nix-derivation process relude stm text time unix
->    ];
-> +  postInstall = ''
-> +    echo -e "#!/bin/sh\n${expect}/bin/unbuffer nix-build \"\$@\" 2>&1 | exec $out/bin/nom" > $out/bin/nom-build
-
-If thought about that, but was un-optimistic. I’ll try.
+bluetoothd[4371]: src/main.c:parse_controller_config() Key file does not have key “LEAutoconnecttimeout” in group “Controller”
