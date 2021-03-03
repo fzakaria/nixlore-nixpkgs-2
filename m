@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium: Remove google_default_client_{id,secret}
-Date: Wed, 03 Mar 2021 12:14:34 +0000
-Message-ID: <114977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: Remove google_default_client_{id,secret}
+Date: Wed, 03 Mar 2021 12:14:35 +0000
+Message-ID: <114977.patch.dc9f2c5e7022@nixpkgs.nixlore.dev>
+In-Reply-To: <114977@nixpkgs.nixlore.dev>
+References: <114977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114977/commits/dc9f2c5e70222889658d5cb126f9d89689c4e28b
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,23 +24,28 @@ passing the flag --allow-browser-signin=false)
 
 [0]: https://blog.chromium.org/2021/01/limiting-private-api-availability-in.html
 [1]: https://groups.google.com/a/chromium.org/g/chromium-packagers/c/SG6jnsP4pWM/
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114977
-base-commit: 64648916c0902a97516546ea931bbca2ad3085aa
+ .../applications/networking/browsers/chromium/common.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index d93fc5ceb405..6c77ed3d1818 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -250,13 +250,10 @@ let
+       symbol_level = 0;
+       fieldtrial_testing_like_official_build = true;
+ 
+-      # Google API keys, see:
+-      #   http://www.chromium.org/developers/how-tos/api-keys
+-      # Note: These are for NixOS/nixpkgs use ONLY. For your own distribution,
+-      # please get your own set of keys.
++      # Google API key, see: https://www.chromium.org/developers/how-tos/api-keys
++      # Note: The API key is for NixOS/nixpkgs use ONLY.
++      # For your own distribution, please get your own set of keys.
+       google_api_key = "AIzaSyDGi15Zwl11UNe6Y-5XW_upsfyw31qwZPI";
+-      google_default_client_id = "404761575300.apps.googleusercontent.com";
+-      google_default_client_secret = "9rIFQjfnkykEmqb6FfjJQD1D";
+     } // optionalAttrs proprietaryCodecs {
+       # enable support for the H.264 codec
+       proprietary_codecs = true;
