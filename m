@@ -1,25 +1,72 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37: remove win64 workaround to fix aarch64-darwin
-Date: Wed, 03 Mar 2021 19:16:06 +0000
-Message-ID: <114530.c789988882@nixpkgs.nixlore.dev>
-In-Reply-To: <114530@nixpkgs.nixlore.dev>
-References: <114530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipewire: 0.3.21 -> 0.3.23
+Date: Wed, 03 Mar 2021 19:41:50 +0000
+Message-ID: <114482.c790005020@nixpkgs.nixlore.dev>
+In-Reply-To: <114482@nixpkgs.nixlore.dev>
+References: <114482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114530#issuecomment-789988882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114482#issuecomment-790005020
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The aarch64 issue is not specifically mentioned, because Python 3.7 and older is not officially supported:
-> 
-> * [bugs.python.org/issue41100](https://bugs.python.org/issue41100)
-> 
-> ![image](https://user-images.githubusercontent.com/89186/109378206-80186d00-7885-11eb-82f4-90842fcb1a3c.png)
-> 
-> The commit I'm backporting is also from 2018, while aarch64-darwin is more of a 2020 thing:
-> 
-> * [python/cpython@e6b247c](https://github.com/python/cpython/commit/e6b247c8e524dbe5fc03b3492f628d0d5348bc49)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Can you link the upstream commit and maybe the issue?
+Result of `nixpkgs-review pr 114482` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages marked as broken and skipped:
+
+- libsForQt512.xdg-desktop-portal-kde
+- libsForQt514.xdg-desktop-portal-kde
+
+1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+26 packages built:
+
+- adapta-gtk-theme
+- adoptopenjdk-icedtea-web
+- chrome-gnome-shell
+- firefox-esr-78-unwrapped (firefoxPackages.firefox-esr-78)
+- xulrunner (firefox-unwrapped)
+- gnome3.gnome-control-center (gnome3.gnome_control_center)
+- gnome3.gnome-remote-desktop
+- gnome3.gnome-session (gnome3.gnome_session)
+- gnome3.gnome-shell (gnome3.gnome_shell)
+- gnome3.gnome-terminal (gnome3.gnome_terminal)
+- gnome3.gnome-tweaks (gnome3.gnome-tweak-tool)
+- gnome3.gpaste
+- gnome3.mutter
+- gnome3.pomodoro
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.night-theme-switcher
+- gnomeExtensions.system-monitor
+- libsForQt5.xdg-desktop-portal-kde (libsForQt515.xdg-desktop-portal-kde ,plasma5Packages.xdg-desktop-portal-kde)
+- pantheon.elementary-session-settings
+- pipewire
+- pulseeffects-pw
+- slimerjs
+- xdg-desktop-portal
+- xdg-desktop-portal-gtk
+- xdg-desktop-portal-wlr
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+adapta-gtk-theme:
+
+warning: unclear-gpl
+`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/data/themes/adapta/default.nix:45:5:
+```
+   |
+45 |     license = with licenses; [ gpl2 cc-by-sa-30 ];
+   |     ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
