@@ -1,37 +1,32 @@
-From: "ajs124" <git@ajs124.de>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jsoncpp: python2 -> python3
-Date: Wed, 03 Mar 2021 00:23:03 +0000
-Message-ID: <114926.patch.e86de0a95da7@nixpkgs.nixlore.dev>
-In-Reply-To: <114926@nixpkgs.nixlore.dev>
-References: <114926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] newt: python2 -> python3
+Date: Wed, 03 Mar 2021 00:23:23 +0000
+Message-ID: <114927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114926/commits/e86de0a95da78bdca61828ed6788be5b69e0a6de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114927
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/jsoncpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://www.python.org/doc/sunset-python-2/
 
-diff --git a/pkgs/development/libraries/jsoncpp/default.nix b/pkgs/development/libraries/jsoncpp/default.nix
-index b7754a186d1e..90d3f1da6e63 100644
---- a/pkgs/development/libraries/jsoncpp/default.nix
-+++ b/pkgs/development/libraries/jsoncpp/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, cmake, python, validatePkgConfig, fetchpatch }:
-+{ lib, stdenv, fetchFromGitHub, cmake, python3, validatePkgConfig, fetchpatch }:
- 
- stdenv.mkDerivation rec {
-   pname = "jsoncpp";
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
-     export LD_LIBRARY_PATH="$PWD/lib''${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH"
-   '';
- 
--  nativeBuildInputs = [ cmake python validatePkgConfig ];
-+  nativeBuildInputs = [ cmake python3 validatePkgConfig ];
- 
-   cmakeFlags = [
-     "-DBUILD_SHARED_LIBS=ON"
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114927
+base-commit: 9acbfe993e3d670ed2b0e24790b5139288253f6a
