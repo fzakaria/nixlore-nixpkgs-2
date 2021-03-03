@@ -1,80 +1,69 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.ge25519: init at 0.2.0
-Date: Wed, 03 Mar 2021 13:02:38 +0000
-Message-ID: <114980.patch.7cdb73244947@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.fountains: init at 0.2.1
+Date: Wed, 03 Mar 2021 13:02:39 +0000
+Message-ID: <114980.patch.e83c692f972c@nixpkgs.nixlore.dev>
 In-Reply-To: <114980@nixpkgs.nixlore.dev>
 References: <114980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114980/commits/7cdb7324494760a016f8772954eef10de71e3b79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114980/commits/e83c692f972cb8b3190f85ed8705f1d2eddc4c53
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ge25519/default.nix        | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/ge25519/default.nix
+ .../python-modules/fountains/default.nix      | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fountains/default.nix
 
-diff --git a/pkgs/development/python-modules/ge25519/default.nix b/pkgs/development/python-modules/ge25519/default.nix
+diff --git a/pkgs/development/python-modules/fountains/default.nix b/pkgs/development/python-modules/fountains/default.nix
 new file mode 100644
-index 000000000000..0e8d3722fbec
+index 000000000000..b706930b3ef3
 --- /dev/null
-+++ b/pkgs/development/python-modules/ge25519/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/fountains/default.nix
+@@ -0,0 +1,30 @@
 +{ lib
-+, bitlist
 +, buildPythonPackage
-+, fe25519
 +, fetchPypi
-+, fountains
-+, nose
-+, parts
-+, pytestCheckHook
++, bitlist
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ge25519";
-+  version = "0.2.0";
++  pname = "fountains";
++  version = "0.2.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1wgv0vqg8iv9y5d7if14gmcgslwd5zzgk322w9jaxdfbndldddik";
++    sha256 = "0jk5y099g6ggaq5lwp0jlg4asyhcdxnl3him3ibmzc1k9nnknp30";
 +  };
 +
 +  propagatedBuildInputs = [
-+    fe25519
-+    parts
 +    bitlist
-+    fountains
 +  ];
 +
-+  checkInputs = [
-+    nose
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "ge25519" ];
++  # Project has no test
++  doCheck = false;
++  pythonImportsCheck = [ "fountains" ];
 +
 +  meta = with lib; {
-+    description = "Python implementation of Ed25519 group elements and operations";
-+    homepage = "https://github.com/nthparty/ge25519";
++    description = "Python library for generating and embedding data for unit testing";
++    homepage = "https://github.com/reity/fountains";
 +    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 137826f0e7c4..bd6cc68d213e 100644
+index bd6cc68d213e..65a8db8108e9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2530,6 +2530,8 @@ in {
+@@ -2446,6 +2446,8 @@ in {
+   foundationdb60 = callPackage ../servers/foundationdb/python.nix { foundationdb = pkgs.foundationdb60; };
+   foundationdb61 = callPackage ../servers/foundationdb/python.nix { foundationdb = pkgs.foundationdb61; };
  
-   gdrivefs = callPackage ../development/python-modules/gdrivefs { };
- 
-+  ge25519 = callPackage ../development/python-modules/ge25519 { };
++  fountains = callPackage ../development/python-modules/fountains { };
 +
-   geant4 = disabledIf (!isPy3k) (toPythonModule (pkgs.geant4.override {
-     enablePython = true;
-     python3 = python;
+   foxdot = callPackage ../development/python-modules/foxdot { };
+ 
+   fpdf = callPackage ../development/python-modules/fpdf { };
