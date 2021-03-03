@@ -1,28 +1,16 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/development/tools/continuous-integration/drone-runner-exec/default.nix
-Date: Wed, 03 Mar 2021 17:09:39 +0000
-Message-ID: <115003.patch.829b8efb0577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] drone-runner-exec: init at unstable-2020-04-19
+Date: Wed, 03 Mar 2021 17:10:52 +0000
+Message-ID: <115003.c789896946@nixpkgs.nixlore.dev>
 In-Reply-To: <115003@nixpkgs.nixlore.dev>
 References: <115003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115003/commits/829b8efb05770a553f0b1939cd308ac29929519e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115003#issuecomment-789896946
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/drone-runner-exec/default.nix   | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/development/tools/continuous-integration/drone-runner-exec/default.nix b/pkgs/development/tools/continuous-integration/drone-runner-exec/default.nix
-index d2cce5abe3cf..373c6183725d 100644
---- a/pkgs/development/tools/continuous-integration/drone-runner-exec/default.nix
-+++ b/pkgs/development/tools/continuous-integration/drone-runner-exec/default.nix
-@@ -1,5 +1,4 @@
- { lib
--, stdenv
- , buildGoModule
- , fetchFromGitHub
- }:
+I use this for several month now in my own CI: https://github.com/Mic92/dotfiles/
+Example configuration: https://github.com/Mic92/dotfiles/blob/c42148d4e08061ddb7bf7b84756c12099a3364bb/nixos/eve/modules/drone.nix#L43
