@@ -1,33 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.ge25519: init at 0.2.0
-Date: Wed, 03 Mar 2021 13:24:59 +0000
-Message-ID: <114980.c789711787@nixpkgs.nixlore.dev>
-In-Reply-To: <114980@nixpkgs.nixlore.dev>
-References: <114980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-occ: replace sudo with su
+Date: Wed, 03 Mar 2021 13:31:43 +0000
+Message-ID: <114966.c789715719@nixpkgs.nixlore.dev>
+In-Reply-To: <114966@nixpkgs.nixlore.dev>
+References: <114966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114980#issuecomment-789711787
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114966#issuecomment-789715719
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114980` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+The change is in not using sudo to change user, but rather use su.
 
-  15 packages built:
+It does not run it as root, the actual things that should be executed, but rather you run the script as root, so it can do the 'su' part.
 
-- python37Packages.bitlist
-- python37Packages.fe25519
-- python37Packages.fountains
-- python37Packages.ge25519
-- python37Packages.parts
-- python38Packages.bitlist
-- python38Packages.fe25519
-- python38Packages.fountains
-- python38Packages.ge25519
-- python38Packages.parts
-- python39Packages.bitlist
-- python39Packages.fe25519
-- python39Packages.fountains
-- python39Packages.ge25519
-- python39Packages.parts
+The difference is here, not to depend on sudo to change user, as it is not required and causes issues for people without sudo installed.
+
+On 3 March 2021 13.05.52 CET, Aaron Andersen <notifications@github.com> wrote:
+>> This script just needs to be run as root, and then it would work just fine.
+>
+>That statement doesn't sound true to me at all... but I haven't actually checked. It seems like there would be a ton of implications if you run this as another user than currently intended...
+>
+>--
+>You are receiving this because you authored the thread.
+>Reply to this email directly or view it on GitHub:
+>https://github.com/NixOS/nixpkgs/pull/114966#issuecomment-789667114
