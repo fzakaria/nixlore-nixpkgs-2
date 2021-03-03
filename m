@@ -1,22 +1,16 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ilspy: init at 7.0-rc2
-Date: Sat, 27 Feb 2021 15:03:17 +0000
-Message-ID: <91255.rc584136630@nixpkgs.nixlore.dev>
-In-Reply-To: <91255.rc525731186@nixpkgs.nixlore.dev>
-References: <91255@nixpkgs.nixlore.dev> <91255.rc525731186@nixpkgs.nixlore.dev>
+Subject: Re: Screensharing support in Wayland with Chromium/Chrome (tracking issue)
+Date: Wed, 03 Mar 2021 13:32:28 +0000
+Message-ID: <91218.c789716251@nixpkgs.nixlore.dev>
+In-Reply-To: <91218@nixpkgs.nixlore.dev>
+References: <91218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91255#discussion_r584136630
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91218#issuecomment-789716251
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -5474,6 +5474,12 @@
->      githubId = 136037;
->      name = "Matthew Maurer";
->    };
-> +  mausch = {
-
-I'm already a maintainer via another package that was merged before this PR, so I've now removed this change from this PR.
+In case anyone's interested to test this: #114979 (but be aware that `chromium` takes **very** long to build and that you need to cherry-pick (at least) `9f38162b3033a57f114e7601df95f257e94eb002` if you test on `nixos-unstable`).
+Switching to PipeWire 0.3 might help with this issue but it shouldn't magically fix those `GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No such interface ...` errors.
