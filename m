@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: update multiple output section with more example paths
-Date: Wed, 03 Mar 2021 00:27:20 +0000
-Message-ID: <113062.merged.1614731240@nixpkgs.nixlore.dev>
-In-Reply-To: <113062@nixpkgs.nixlore.dev>
-References: <113062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaformatter: init at 1.3.4
+Date: Wed, 03 Mar 2021 02:21:29 +0000
+Message-ID: <113407.c789375604@nixpkgs.nixlore.dev>
+In-Reply-To: <113407@nixpkgs.nixlore.dev>
+References: <113407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113062
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113407#issuecomment-789375604
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d83c76ef5b437d38afaff1fc2e4b221643a51946.
+Any chance this gets merged?
