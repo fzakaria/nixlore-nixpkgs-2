@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Package.mocket: 3.9.39 -> 3.9.40
-Date: Tue, 02 Mar 2021 23:06:16 +0000
-Message-ID: <113406.rc585977260@nixpkgs.nixlore.dev>
-In-Reply-To: <113406.rc577753769@nixpkgs.nixlore.dev>
-References: <113406@nixpkgs.nixlore.dev> <113406.rc577753769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: update multiple output section with more example paths
+Date: Wed, 03 Mar 2021 00:27:20 +0000
+Message-ID: <113062.merged.1614731240@nixpkgs.nixlore.dev>
+In-Reply-To: <113062@nixpkgs.nixlore.dev>
+References: <113062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113406#discussion_r585977260
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113062
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pook/default.nix b/pkgs/development/python-modules/pook/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +
-> +  propagatedBuildInputs = [
-> +    aiohttp
-> +    furl
-> +    jsonschema
-> +    mock
-> +    requests
-> +    xmltodict
-
-Yes, it should. And it seems that the minimal supported Python release is 3.5 (as `aiohttp` is used).
+Merged into master as d83c76ef5b437d38afaff1fc2e4b221643a51946.
