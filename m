@@ -1,83 +1,32 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kernelPatches - patches don't apply? "diff: no such file or directory"
-Date: Wed, 03 Mar 2021 21:10:21 +0000
-Message-ID: <115015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdnf: 0.58.0 -> 0.60.0
+Date: Wed, 03 Mar 2021 21:17:26 +0000
+Message-ID: <115013.c790061009@nixpkgs.nixlore.dev>
+In-Reply-To: <115013@nixpkgs.nixlore.dev>
+References: <115013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115015
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115013#issuecomment-790061009
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+Result of `nixpkgs-review pr 115013` at 03461272 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```nix
-{ pkgs, lib, config, ...}:
-{
-    config = {
-      # ...
-      boot.kernelPackages = lib.mkForce pkgs.linuxPackages_latest;
-      boot.kernelPatches = [{
-        name = "pinebook-disable-dp";
+  2 packages built:
 
-        # https://patchwork.kernel.org/project/linux-rockchip/patch/20200924063042.41545-1-jhp@endlessos.org/
-        patch = ''
-          diff --git a/arch/arm64/boot/dts/rockchip/rk3399-pinebook-pro.dts b/arch/arm64/boot/dts/rockchip/rk3399-pinebook-pro.dts
-          index 06d48338c836..d624c595c533 100644
-          --- a/arch/arm64/boot/dts/rockchip/rk3399-pinebook-pro.dts
-          +++ b/arch/arm64/boot/dts/rockchip/rk3399-pinebook-pro.dts
-          @@ -380,7 +380,7 @@  mains_charger: dc-charger {
-          };
-          
-          &cdn_dp {
-          -	status = "okay";
-          +	status = "disabled";
-          };
-          
-          &cpu_b0 {
-        '';
-      }];
-    };
-}
+- libdnf <https://gist.github.com/f844beaff301b34c4ee945cfdfba9590>
+- microdnf <https://gist.github.com/1aa0dd8b39d978d0e91e559e49ce3a27>
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/tools/package-management/libdnf/default.nix:15:45:
 ```
-
-results in:
-
+   |
+15 |   patches = lib.optionals stdenv.isDarwin [ ./darwin.patch ];
+   |                                             ^
 ```
-linux-config> patching script interpreter paths in scripts/ld-version.sh                                                              
-linux-config> scripts/ld-version.sh: interpreter directive changed from "#!/usr/bin/awk -f" to "/nix/store/lr892zp6955x0ggk5z17ccl0wi7
-96r9b-gawk-5.1.0/bin/awk -f"                                                                                                          
-linux-config> applying patch /nix/store/mnlqwys9dxznjcvq4w3s0435s9ql8qv8-bridge-stp-helper.patch                                      
-linux-config> patching file net/bridge/br_private.h                                                                                   
-linux-config> Hunk #1 succeeded at 46 with fuzz 2 (offset 7 lines).                                                                   
-linux-config> applying patch /nix/store/mbz5gln1q4swlzmqs2399br98qjif9kn-request-key-helper.patch                                     
-linux-config> patching file security/keys/request_key.c                                                                               
-linux-config> applying patch diff                                                                                                     
-linux-config> /nix/store/7prnyvk0p8i298b7171bkbdr1kj192kn-stdenv-linux/setup: line 960: diff: No such file or directory               
-error: --- Error --- nix-daemon                                                                                                       
-builder for '/nix/store/3mfwpy1kmywhb04kkz87mnqmfi9kilb2-linux-config-5.11.2.drv' failed with exit code 1; last 10 log lines:         
-  stripping FHS paths in `./sound/Makefile'...                                                                                        
-  patching script interpreter paths in scripts/ld-version.sh                                                                          
-  scripts/ld-version.sh: interpreter directive changed from "#!/usr/bin/awk -f" to "/nix/store/lr892zp6955x0ggk5z17ccl0wi796r9b-gawk-5
-.1.0/bin/awk -f"                                                                                                                      
-  applying patch /nix/store/mnlqwys9dxznjcvq4w3s0435s9ql8qv8-bridge-stp-helper.patch                                                  
-  patching file net/bridge/br_private.h                                                                                               
-  Hunk #1 succeeded at 46 with fuzz 2 (offset 7 lines).                                                                               
-  applying patch /nix/store/mbz5gln1q4swlzmqs2399br98qjif9kn-request-key-helper.patch                                                 
-  patching file security/keys/request_key.c                                                                                           
-  applying patch diff                                                                                                                 
-  /nix/store/7prnyvk0p8i298b7171bkbdr1kj192kn-stdenv-linux/setup: line 960: diff: No such file or director
-```
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Try to specify a patch in `boot.kernelPatches`
-
-**Expected behavior**
-It works.
-
-This is on `nixos-unstable-small`: e061350a361df9667490c5914fb72a58dd927bca but I see IRC logs of people hitting this in 2019 and 2020.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/115015
