@@ -1,16 +1,18 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnustep.base fails with undeclared identifier
-Date: Wed, 03 Mar 2021 18:54:50 +0000
-Message-ID: <114982.c789975037@nixpkgs.nixlore.dev>
-In-Reply-To: <114982@nixpkgs.nixlore.dev>
-References: <114982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] erlang: 23.1.4 -> 23.2.6, 22.3 -> 22.3.4.16, 21.3.8.3 -> 21.3.8.21
+Date: Wed, 03 Mar 2021 18:57:47 +0000
+Message-ID: <114589.c789976965@nixpkgs.nixlore.dev>
+In-Reply-To: <114589@nixpkgs.nixlore.dev>
+References: <114589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114982#issuecomment-789975037
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114589#issuecomment-789976965
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After bisecting, this commit https://github.com/NixOS/nixpkgs/commit/c0b3169d4a48bcd8da29157e1cc2c412873e51d6 seems to introduce the failure.
-It's Icu's update from 67.1 to 68.2
+Smoke testing on NixOS locally:
+- [x] R21
+- [x] R22
+- [x] R23
