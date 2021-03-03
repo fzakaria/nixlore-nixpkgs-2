@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-loki: add buildinfo
-Date: Wed, 03 Mar 2021 14:37:11 +0000
-Message-ID: <114911.merged.1614782231@nixpkgs.nixlore.dev>
-In-Reply-To: <114911@nixpkgs.nixlore.dev>
-References: <114911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiomultiprocess: 0.8.0 -> 0.9.0
+Date: Wed, 03 Mar 2021 14:39:48 +0000
+Message-ID: <114984.c789760961@nixpkgs.nixlore.dev>
+In-Reply-To: <114984@nixpkgs.nixlore.dev>
+References: <114984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114911
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114984#issuecomment-789760961
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1c25b73f3d357750a6f473d7cc718c26006bb60.
+Result of `nixpkgs-review pr 114984` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python37Packages.aiomultiprocess
+- python38Packages.aiomultiprocess
+- python39Packages.aiomultiprocess
+- theharvester
