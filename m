@@ -1,63 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.check-manifest: update style and add pythonImportsCheck
-Date: Wed, 03 Mar 2021 10:13:01 +0000
-Message-ID: <114970.patch.b1d4fe6b8443@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.poetry-core: 1.0.0 -> 1.0.2
+Date: Wed, 03 Mar 2021 10:13:02 +0000
+Message-ID: <114970.patch.a7bfe15bfe5f@nixpkgs.nixlore.dev>
 In-Reply-To: <114970@nixpkgs.nixlore.dev>
 References: <114970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114970/commits/b1d4fe6b84432779e90aae3938acd81d0d08dedf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114970/commits/a7bfe15bfe5f308fd880102657d393e8d5123a43
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/check-manifest/default.nix | 26 ++++++++++++++++---
- 1 file changed, 22 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/poetry-core/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/check-manifest/default.nix b/pkgs/development/python-modules/check-manifest/default.nix
-index 42b903db7dee..de833e18be8e 100644
---- a/pkgs/development/python-modules/check-manifest/default.nix
-+++ b/pkgs/development/python-modules/check-manifest/default.nix
-@@ -1,4 +1,14 @@
--{ lib, buildPythonPackage, fetchPypi, pep517, toml, mock, breezy, git, build, pytestCheckHook }:
-+{ lib
-+, breezy
-+, build
-+, buildPythonPackage
-+, fetchPypi
-+, git
-+, mock
-+, pep517
-+, pytestCheckHook
-+, toml
-+}:
+diff --git a/pkgs/development/python-modules/poetry-core/default.nix b/pkgs/development/python-modules/poetry-core/default.nix
+index d5d4e36d3a37..80c4b5acfe8c 100644
+--- a/pkgs/development/python-modules/poetry-core/default.nix
++++ b/pkgs/development/python-modules/poetry-core/default.nix
+@@ -13,14 +13,14 @@
  
  buildPythonPackage rec {
-   pname = "check-manifest";
-@@ -14,13 +24,21 @@ buildPythonPackage rec {
-     substituteInPlace tests.py --replace "test_build_sdist" "no_test_build_sdist"
-   '';
+   pname = "poetry-core";
+-  version = "1.0.0";
++  version = "1.0.2";
+   format = "pyproject";
  
--  propagatedBuildInputs = [ build pep517 toml ];
-+  propagatedBuildInputs = [
-+    build
-+    pep517
-+    toml
-+  ];
+   src = fetchFromGitHub {
+     owner = "python-poetry";
+     repo = pname;
+     rev = version;
+-    sha256 = "02pqkwzbg43xz2zsw8q7m0sfkj8wbw07in83gy0bk0znhljhp0vw";
++    sha256 = "sha256-OE6oc/3HYrMmgPnINxvSZ27m8YeZk5Gnn9ok8GlSIZ0=";
+   };
  
--  checkInputs = [ mock breezy git pytestCheckHook ];
-+  checkInputs = [
-+    breezy
-+    git
-+    mock
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [ "check_manifest" ];
- 
--
-   meta = with lib; {
-     homepage = "https://github.com/mgedmin/check-manifest";
-     description = "Check MANIFEST.in in a Python source package for completeness";
+   nativeBuildInputs = [
