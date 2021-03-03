@@ -1,22 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "trepetti" <trepetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiomultiprocess: 0.8.0 -> 0.9.0
-Date: Wed, 03 Mar 2021 14:39:48 +0000
-Message-ID: <114984.c789760961@nixpkgs.nixlore.dev>
-In-Reply-To: <114984@nixpkgs.nixlore.dev>
-References: <114984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.rfcat: init at 1.9.5
+Date: Wed, 03 Mar 2021 14:42:15 +0000
+Message-ID: <114914.rc586473367@nixpkgs.nixlore.dev>
+In-Reply-To: <114914.rc586459069@nixpkgs.nixlore.dev>
+References: <114914@nixpkgs.nixlore.dev> <114914.rc586459069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114984#issuecomment-789760961
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114914#discussion_r586473367
+X-GitHub-Login: trepetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114984` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/rfcat/default.nix b/pkgs/development/python-modules/rfcat/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    future
+> +    ipython
+> +    numpy
+> +    pyserial
+> +    pyusb
+> +  ];
+> +
+> +  fixupPhase = "" + lib.optionalString hostPlatform.isLinux ''
 
-  4 packages built:
-
-- python37Packages.aiomultiprocess
-- python38Packages.aiomultiprocess
-- python39Packages.aiomultiprocess
-- theharvester
+Fixed. Thanks!
