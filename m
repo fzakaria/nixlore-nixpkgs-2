@@ -1,69 +1,46 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] chromium: 88.0.4324.182 -> 89.0.4389.72
-Date: Wed, 03 Mar 2021 16:43:51 +0000
-Message-ID: <114998.patch.fca3d68619f8@nixpkgs.nixlore.dev>
-In-Reply-To: <114998@nixpkgs.nixlore.dev>
-References: <114998@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildPythonPackage: Fix after #112276
+Date: Wed, 03 Mar 2021 16:46:02 +0000
+Message-ID: <114999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114998/commits/fca3d68619f8da6a15083f114c98f76150f5cba6
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114999
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2021/03/stable-channel-update-for-desktop.html
+###### Motivation for this change
 
-This update includes 47 security fixes. Google is aware of reports that
-an exploit for CVE-2021-21166 exists in the wild.
+Fix #114952
 
-CVEs:
-CVE-2021-21159 CVE-2021-21160 CVE-2021-21161 CVE-2021-21162
-CVE-2021-21163 CVE-2021-21164 CVE-2021-21165 CVE-2021-21166
-CVE-2021-21167 CVE-2021-21168 CVE-2021-21169 CVE-2021-21170
-CVE-2021-21171 CVE-2021-21172 CVE-2021-21173 CVE-2021-21174
-CVE-2021-21175 CVE-2021-21176 CVE-2021-21177 CVE-2021-21178
-CVE-2021-21179 CVE-2021-21180 CVE-2020-27844 CVE-2021-21181
-CVE-2021-21182 CVE-2021-21183 CVE-2021-21184 CVE-2021-21185
-CVE-2021-21186 CVE-2021-21187 CVE-2021-21188 CVE-2021-21189
-CVE-2021-21190
+Before it was using the wrong `makeWrapper`, the one that expected to
+run on the target platform and produce packages for the "super-target".
 
-(cherry picked from commit 9f38162b3033a57f114e7601df95f257e94eb002)
+The "super target" (sliding off the end of the platforms list) is
+defined to be the same as the target, to cap it with a loop so there is
+no sliding off. However, `targetPackages.targetPackages` is *not*
+similarly defined. Per the bottom of `pkgs/stdenv/booter.nix` it is an
+almost-empty package set that just exists as a hack to help some things
+with exotic `depsTargetTarget`.
+
+In particular, that rump "super `targetPackages`" does not contain a
+`runtimeShell`, and that's the source of our eval-time error.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../browsers/chromium/upstream-info.json       | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 89647f477577..7573e08313bc 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,20 +1,20 @@
- {
-   "stable": {
--    "version": "88.0.4324.182",
--    "sha256": "10av060ix6lgsvv99lyvyy03r0m3zwdg4hddbi6dycrdxk1iyh9h",
--    "sha256bin64": "1rjg23xiybpnis93yb5zkvglm3r4fds9ip5mgl6f682z5x0yj05b",
-+    "version": "89.0.4389.72",
-+    "sha256": "0kxwq1m6zdsq3ns2agvk1hqkhwlv1693h41rlmvhy3nim9jhnsll",
-+    "sha256bin64": "1h2dxgr660xy1rv52ck8ps6av0l5jdhj2k29lvs190ccpxaycglb",
-     "deps": {
-       "gn": {
--        "version": "2020-11-05",
-+        "version": "2021-01-07",
-         "url": "https://gn.googlesource.com/gn",
--        "rev": "53d92014bf94c3893886470a1c7c1289f8818db0",
--        "sha256": "1xcm07qjk6m2czi150fiqqxql067i832adck6zxrishm70c9jbr9"
-+        "rev": "595e3be7c8381d4eeefce62a63ec12bae9ce5140",
-+        "sha256": "08y7cjlgjdbzja5ij31wxc9i191845m01v1hc7y176svk9y0hj1d"
-       }
-     },
-     "chromedriver": {
--      "version": "88.0.4324.96",
--      "sha256_linux": "0hhy3c50hlnic6kz19565s8wv2yn7k45hxnkxbvb46zhcc5s2z41",
--      "sha256_darwin": "11mzcmp6dr8wzyv7v2jic7l44lr77phi4y3z1ghszhfdz5dil5xp"
-+      "version": "89.0.4389.23",
-+      "sha256_linux": "169inx1xl7750mdd1g7yji72m33kvpk7h1dy4hyj0qignrifdm0r",
-+      "sha256_darwin": "1a84nn4rnd215h4sjghmw03mdr49wyab8j4vlnv3xp516yn07gr3"
-     }
-   },
-   "beta": {
+GitHub: https://github.com/NixOS/nixpkgs/pull/114999
+base-commit: e0a6314775cca8a617b791663fb76c0e108ea88e
