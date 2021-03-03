@@ -1,31 +1,23 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/lxd: fixup of 4adcb006
-Date: Wed, 03 Mar 2021 00:20:56 +0000
-Message-ID: <114925.patch.24e45e308d57@nixpkgs.nixlore.dev>
-In-Reply-To: <114925@nixpkgs.nixlore.dev>
-References: <114925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-output-monitor: Add nom-build script
+Date: Wed, 03 Mar 2021 00:22:16 +0000
+Message-ID: <114903.rc586009306@nixpkgs.nixlore.dev>
+In-Reply-To: <114903.rc586007352@nixpkgs.nixlore.dev>
+References: <114903@nixpkgs.nixlore.dev> <114903.rc586007352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114925/commits/24e45e308d577be2ecff3d305282d8bf05607598
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114903#discussion_r586009306
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/lxd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/tools/nix/nix-output-monitor/default.nix b/pkgs/tools/nix/nix-output-monitor/default.nix
+> @@ -25,6 +26,10 @@ mkDerivation {
+>      ansi-terminal async attoparsec base containers directory HUnit mtl
+>      nix-derivation process relude stm text time unix
+>    ];
+> +  postInstall = ''
+> +    echo -e "#!/bin/sh\n${expect}/bin/unbuffer nix-build \"\$@\" 2>&1 | exec $out/bin/nom" > $out/bin/nom-build
 
-diff --git a/nixos/modules/virtualisation/lxd.nix b/nixos/modules/virtualisation/lxd.nix
-index d686cb503d86..96e8d68ae50e 100644
---- a/nixos/modules/virtualisation/lxd.nix
-+++ b/nixos/modules/virtualisation/lxd.nix
-@@ -97,7 +97,7 @@ in {
-     # does a bunch of unrelated things.
-     systemd.tmpfiles.rules = [ "d /var/lib/lxc/rootfs 0755 root root -" ];
- 
--    security.apparmor.packages = [ pkgs.lxcPackage ];
-+    security.apparmor.packages = [ cfg.lxcPackage ];
-     security.apparmor.profiles = [
-       "${cfg.lxcPackage}/etc/apparmor.d/lxc-containers"
-       "${cfg.lxcPackage}/etc/apparmor.d/usr.bin.lxc-start"
+idk, I don‘t know of a disadvantage and I don‘t see that we need the running bash process after nom has been started. Also maybe exit code propagation?
