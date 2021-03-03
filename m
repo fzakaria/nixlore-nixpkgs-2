@@ -1,17 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tgunnoe" <tgunnoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Package.mocket: 3.9.39 -> 3.9.40
-Date: Wed, 03 Mar 2021 21:21:33 +0000
-Message-ID: <113406.c790063348@nixpkgs.nixlore.dev>
-In-Reply-To: <113406@nixpkgs.nixlore.dev>
-References: <113406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos/sourcehut: init
+Date: Wed, 03 Mar 2021 22:15:24 +0000
+Message-ID: <113244.c790111491@nixpkgs.nixlore.dev>
+In-Reply-To: <113244@nixpkgs.nixlore.dev>
+References: <113244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113406#issuecomment-790063348
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#issuecomment-790111491
+X-GitHub-Login: tgunnoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> All packages fail to build because python3Packages.furl fails to build https://termbin.com/lkli
+> > @tomberek do you know how to setup the oauth for the git service so that it can answer this type of query?
+> > https://man.sr.ht/git.sr.ht/#setting-a-custom-readme
+> > I only get the response `Authentication error: Invalid or expired OAuth token` from the graphql api.
+> > Why did you remove the gitsrht-api package? In any case, I was able to re-include it and include a basic service for it, but I'm still confused as to this error because I get no logging outputs.
+> 
+> There is a legacy OAuth and an OAuth 2.0 in dev. So there is some juggling going on right now between the REST and GraphQL API. I didn't remove it on purpose (maybe i dropped in in the PR shuffle). I did notice that for some services i had to go to https://meta.srht.domain/oauth and register an associated service to work together. This needs more documentation/testing.
 
-Thanks a lot for bringing this up. With `nix-build -A python3Packages.furl` the tests seems to pass at least locally for me. I have the failing tests excluded for now.
+Yep, I am in the process of figuring it out.
