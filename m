@@ -1,23 +1,30 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-output-monitor: Add nom-build script
-Date: Wed, 03 Mar 2021 12:26:16 +0000
-Message-ID: <114903.rc586374571@nixpkgs.nixlore.dev>
-In-Reply-To: <114903.rc586007352@nixpkgs.nixlore.dev>
-References: <114903@nixpkgs.nixlore.dev> <114903.rc586007352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mrsh: 2020-11-04 -> 2021-01-10
+Date: Wed, 03 Mar 2021 12:26:30 +0000
+Message-ID: <114839.rc586374737@nixpkgs.nixlore.dev>
+In-Reply-To: <114839.patch.106d36c3f1a5@nixpkgs.nixlore.dev>
+References: <114839@nixpkgs.nixlore.dev> <114839.patch.106d36c3f1a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114903#discussion_r586374571
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114839#discussion_r586374737
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/nix/nix-output-monitor/default.nix b/pkgs/tools/nix/nix-output-monitor/default.nix
-> @@ -25,6 +26,10 @@ mkDerivation {
->      ansi-terminal async attoparsec base containers directory HUnit mtl
->      nix-derivation process relude stm text time unix
->    ];
-> +  postInstall = ''
-> +    echo -e "#!/bin/sh\n${expect}/bin/unbuffer nix-build \"\$@\" 2>&1 | exec $out/bin/nom" > $out/bin/nom-build
+> diff --git a/pkgs/shells/mrsh/default.nix b/pkgs/shells/mrsh/default.nix
+> @@ -1,14 +1,14 @@
+>  { lib, stdenv, fetchFromGitHub, meson, ninja, pkg-config, readline }:
+>  
+>  stdenv.mkDerivation rec {
+> -  pname   = "mrsh";
+> -  version = "2020-11-04";
+> +  pname = "mrsh-unstable";
+> +  version = "2021-01-10";
 
-Thanks for the feedback, I have rewritten the function with your hints. Looks much better now.
+```suggestion
+  pname = "mrsh";
+  version = "unstable-2021-01-10";
+```
+
+There is only one version of mrsh in nixpkgs.
