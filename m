@@ -1,52 +1,25 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ralph-amissah" <ralph-amissah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kora-icon-theme: 1.4.1 -> 1.4.2
-Date: Wed, 03 Mar 2021 17:18:45 +0000
-Message-ID: <115000.c789902648@nixpkgs.nixlore.dev>
-In-Reply-To: <115000@nixpkgs.nixlore.dev>
-References: <115000@nixpkgs.nixlore.dev>
+Subject: Re: ldc 1.24.0 has stopped building on nixpkgs unstable
+Date: Wed, 03 Mar 2021 17:18:53 +0000
+Message-ID: <114875.c789902731@nixpkgs.nixlore.dev>
+In-Reply-To: <114875@nixpkgs.nixlore.dev>
+References: <114875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115000#issuecomment-789902648
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114875#issuecomment-789902731
+X-GitHub-Login: ralph-amissah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115000` at a96298b8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Thank you for your response.
 
-  1 package built:
+I was waiting for ldc to work again before I sent a bug report for dmd.
 
-- kora-icon-theme <https://gist.github.com/6c904ca925d9e39007ab7b9898990852>
+(I think you will find that) **dmd has not built on nixpkgs unstable for months**, and ldc is not used in its build so it seems unlikely that you introduce any new problem here. At least this has been the case for me, and is the reason that I have had to modify dub's default.nix locally to build with ldc (ldmd2) if only that is made available to it in shell.nix That is a fairly minor modification hat may be useful more generally and perhaps I should share that too.
 
-  1 suggestion:
+I will see what happens when I try to update to v1.25.0.
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+To sum up, without having looked yet, I hazard the guess that you are not further breaking dmd (which is already broken) by updating ldc to 1.25.1; and if updating ldc to 1.25.1 works, it may indeed be all that is needed to fix this particular problem, i.e. ldc building.
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/data/icons/kora-icon-theme/default.nix:26:3:
-```
-   |
-26 |   installPhase = ''
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 115000` at a96298b8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- kora-icon-theme <https://gist.github.com/da67b34332239f34acc798fcf375a9ce>
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/data/icons/kora-icon-theme/default.nix:26:3:
-```
-   |
-26 |   installPhase = ''
-   |   ^
-```
+cc @ThomasMader @lionello here for dmd as well as ldc.
