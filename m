@@ -1,39 +1,36 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/20] pythonPackages.pysvn: mark broken on darwin, use https for download
-Date: Wed, 03 Mar 2021 15:28:03 +0000
-Message-ID: <114989.patch.e3dbed8e382b@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/20] serf: switch to pname + version
+Date: Wed, 03 Mar 2021 15:28:04 +0000
+Message-ID: <114989.patch.c2d20af5e5ca@nixpkgs.nixlore.dev>
 In-Reply-To: <114989@nixpkgs.nixlore.dev>
 References: <114989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114989/commits/e3dbed8e382b5eb13f72151898c1b4995471a6c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114989/commits/c2d20af5e5ca8d4ee6256a69fd2899f9a851ebdf
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pysvn/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/serf/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysvn/default.nix b/pkgs/development/python-modules/pysvn/default.nix
-index 9e9948607093..37e3490a54c7 100644
---- a/pkgs/development/python-modules/pysvn/default.nix
-+++ b/pkgs/development/python-modules/pysvn/default.nix
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-   format = "other";
+diff --git a/pkgs/development/libraries/serf/default.nix b/pkgs/development/libraries/serf/default.nix
+index 092ab62ed7c8..5b603e6a0c7f 100644
+--- a/pkgs/development/libraries/serf/default.nix
++++ b/pkgs/development/libraries/serf/default.nix
+@@ -2,10 +2,11 @@
+ , pkg-config, libiconv }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "serf-1.3.9";
++  pname = "serf";
++  version = "1.3.9";
  
    src = fetchurl {
--    url = "http://pysvn.barrys-emacs.org/source_kits/${pname}-${version}.tar.gz";
-+    url = "https://pysvn.barrys-emacs.org/source_kits/${pname}-${version}.tar.gz";
-     sha256 = "sRPa4wNyjDmGdF1gTOgLS0pnrdyZwkkH4/9UCdh/R9Q=";
+-    url = "https://www.apache.org/dist/serf/${name}.tar.bz2";
++    url = "https://www.apache.org/dist/serf/${pname}-${version}.tar.bz2";
+     sha256 = "1k47gbgpp52049andr28y28nbwh9m36bbb0g8p0aka3pqlhjv72l";
    };
  
-@@ -79,5 +79,7 @@ buildPythonPackage rec {
-     description = "Python bindings for Subversion";
-     homepage = "http://pysvn.tigris.org/";
-     license = licenses.asl20;
-+    # g++: command not found
-+    broken = stdenv.isDarwin;
-   };
- }
