@@ -1,66 +1,73 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] nixos/home-assistant: disable tests on the package by default
-Date: Wed, 03 Mar 2021 21:21:43 +0000
-Message-ID: <115016.patch.1050f1487b34@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] home-assistant: 2021.3.0 -> 2021.3.2
+Date: Wed, 03 Mar 2021 21:21:44 +0000
+Message-ID: <115016.patch.9ad62a752e5a@nixpkgs.nixlore.dev>
 In-Reply-To: <115016@nixpkgs.nixlore.dev>
 References: <115016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115016/commits/1050f1487b34270dd9e8f362f54a15f1f5e01d9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115016/commits/9ad62a752e5a98071eaa22123f505c3180593294
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are running over 6000 tests by now and they take around 5 minutes
-on faster machines and tests alot of components that endusers will not
-actually be using. It is sufficient if we run them on package upgrades
-and in the passthrough test.
 ---
- nixos/modules/services/misc/home-assistant.nix | 12 +++++++++---
- nixos/tests/home-assistant.nix                 |  2 ++
- 2 files changed, 11 insertions(+), 3 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ pkgs/servers/home-assistant/default.nix            | 4 ++--
+ pkgs/servers/home-assistant/frontend.nix           | 4 ++--
+ 3 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
-index 1f2e13f37325..f53c49a1ee6d 100644
---- a/nixos/modules/services/misc/home-assistant.nix
-+++ b/nixos/modules/services/misc/home-assistant.nix
-@@ -183,8 +183,14 @@ in {
-     };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index e9788f699545..2fec4927e47e 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
-     package = mkOption {
--      default = pkgs.home-assistant;
--      defaultText = "pkgs.home-assistant";
-+      default = pkgs.home-assistant.overrideAttrs (oldAttrs: {
-+        doInstallCheck = false;
-+      });
-+      defaultText = literalExample ''
-+        pkgs.home-assistant.overrideAttrs (oldAttrs: {
-+          doInstallCheck = false;
-+        })
-+      '';
-       type = types.package;
-       example = literalExample ''
-         pkgs.home-assistant.override {
-@@ -192,7 +198,7 @@ in {
-         }
-       '';
-       description = ''
--        Home Assistant package to use.
-+        Home Assistant package to use. By default the tests are disabled, as they take a considerable amout of time to complete.
-         Override <literal>extraPackages</literal> or <literal>extraComponents</literal> in order to add additional dependencies.
-         If you specify <option>config</option> and do not set <option>autoExtraComponents</option>
-         to <literal>false</literal>, overriding <literal>extraComponents</literal> will have no effect.
-diff --git a/nixos/tests/home-assistant.nix b/nixos/tests/home-assistant.nix
-index 131f50747fef..726c7eb6acb6 100644
---- a/nixos/tests/home-assistant.nix
-+++ b/nixos/tests/home-assistant.nix
-@@ -24,6 +24,8 @@ in {
-     services.home-assistant = {
-       inherit configDir;
-       enable = true;
-+      # includes the package with all tests enabled
-+      package = pkgs.home-assistant;
-       config = {
-         homeassistant = {
-           name = "Home";
+ {
+-  version = "2021.3.0";
++  version = "2021.3.2";
+   components = {
+     "abode" = ps: with ps; [ abodepy ];
+     "accuweather" = ps: with ps; [ accuweather ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 108e2b578aed..fa38b7678564 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -61,7 +61,7 @@ let
+   extraBuildInputs = extraPackages py.pkgs;
+ 
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "2021.3.0";
++  hassVersion = "2021.3.2";
+ 
+ in with py.pkgs; buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -80,7 +80,7 @@ in with py.pkgs; buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     rev = version;
+-    sha256 = "19hdsnzrkkw1fihccmfjsgcg1m7l22a19sbmlh2dy272ckbnhj9r";
++    sha256 = "09z2sds9my4vq0vmryjpzi7fv787zjfikfkd711d34c140bgcjch";
+   };
+ 
+   # leave this in, so users don't have to constantly update their downstream patch handling
+diff --git a/pkgs/servers/home-assistant/frontend.nix b/pkgs/servers/home-assistant/frontend.nix
+index ac660d87aefd..6a4f4420ff17 100644
+--- a/pkgs/servers/home-assistant/frontend.nix
++++ b/pkgs/servers/home-assistant/frontend.nix
+@@ -4,11 +4,11 @@ buildPythonPackage rec {
+   # the frontend version corresponding to a specific home-assistant version can be found here
+   # https://github.com/home-assistant/home-assistant/blob/master/homeassistant/components/frontend/manifest.json
+   pname = "home-assistant-frontend";
+-  version = "20210302.3";
++  version = "20210302.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-VJVYGg3xJC6npxYWw2h0Rb4jaeriOksN1NvAWVQzK50=";
++    sha256 = "sha256-+SKXLOuvMYfNyR++uQMMY4M5deRgm2w3AhMM/DP470k=";
+   };
+ 
+   # there is nothing to strip in this package
