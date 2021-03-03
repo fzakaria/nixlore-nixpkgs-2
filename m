@@ -1,23 +1,27 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37: remove win64 workaround to fix aarch64-darwin
-Date: Wed, 03 Mar 2021 19:54:33 +0000
-Message-ID: <114530.c790013092@nixpkgs.nixlore.dev>
-In-Reply-To: <114530@nixpkgs.nixlore.dev>
-References: <114530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spirv-headers: 1.5.3 -> 2020-01-27
+Date: Wed, 03 Mar 2021 19:56:22 +0000
+Message-ID: <114366.rc586735265@nixpkgs.nixlore.dev>
+In-Reply-To: <114366.rc583722772@nixpkgs.nixlore.dev>
+References: <114366@nixpkgs.nixlore.dev> <114366.rc583722772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114530#issuecomment-790013092
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114366#discussion_r586735265
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 you quoted the upstream commit right above your question:
+> diff --git a/pkgs/development/libraries/spirv-headers/default.nix b/pkgs/development/libraries/spirv-headers/default.nix
+> @@ -2,13 +2,13 @@
+> [...]
+> +  version = "1.5.4.raytracing.fixed";
+>  
+>    src = fetchFromGitHub {
+>      owner = "KhronosGroup";
+>      repo = "SPIRV-Headers";
+>      rev = version;
+> -    sha256 = "069sivqajp7z4p44lmrz23lvf237xpkjxd4lzrg27836pwqcz9bj";
+> +    hash = "sha256:WKDiLHSe5v2Ieh9Q1nad4lgvTHY6Ji5PkdJkxXAV94k=";
 
-* https://github.com/python/cpython/commit/e6b247c8e524dbe5fc03b3492f628d0d5348bc49
-
-It links to the following issue:
-
-* https://bugs.python.org/issue35523
-
-Looks like Fedora carried this very patch since 2012.
+No, not really. Both should be fine but ``sha256 = "sha256:`` shouldn't be used.
