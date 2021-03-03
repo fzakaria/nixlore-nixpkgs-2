@@ -1,33 +1,37 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darwin.bootstrap_cmds: use correct arch in "mig"
-Date: Wed, 03 Mar 2021 02:05:45 +0000
-Message-ID: <114944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darwin.bootstrap_cmds: use correct arch in "mig"
+Date: Wed, 03 Mar 2021 02:05:46 +0000
+Message-ID: <114944.patch.e6be0f45ef5f@nixpkgs.nixlore.dev>
+In-Reply-To: <114944@nixpkgs.nixlore.dev>
+References: <114944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114944/commits/e6be0f45ef5fc3295f134e6c48933d16f67e3acc
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix darwin stdenv in staging after breaking it in #114817
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114944
-base-commit: d39fafe40933de071535f28084b8503bfa9204b8
+ .../darwin/apple-source-releases/bootstrap_cmds/default.nix   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/bootstrap_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/bootstrap_cmds/default.nix
+index 002709ce2df2..5ac971d02f76 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/bootstrap_cmds/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/bootstrap_cmds/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, appleDerivation, yacc, flex }:
++{ lib, stdenv, appleDerivation, yacc, flex }:
+ 
+ appleDerivation {
+   nativeBuildInputs = [ yacc flex ];
+@@ -26,7 +26,7 @@ appleDerivation {
+     cp migcom.1 $out/share/man/man1
+ 
+     substituteInPlace $out/bin/mig \
+-      --replace 'arch=`/usr/bin/arch`' 'arch=i386' \
++      --replace 'arch=`/usr/bin/arch`' 'arch=${stdenv.targetPlatform.darwinArch}' \
+       --replace '/usr/bin/' "" \
+       --replace '/bin/rmdir' "rmdir" \
+       --replace 'C=''${MIGCC}' "C=cc"
