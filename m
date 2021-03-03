@@ -1,61 +1,31 @@
-From: "Ana Hobden" <operator@hoverbear.org>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustPlatform.buildRustPackage: support debug builds
-Date: Wed, 03 Mar 2021 18:15:38 +0000
-Message-ID: <115008.patch.a84cb88c4799@nixpkgs.nixlore.dev>
-In-Reply-To: <115008@nixpkgs.nixlore.dev>
-References: <115008@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.setuptools-rust: cleanup, add pythonImportsCheck
+Date: Wed, 03 Mar 2021 18:19:03 +0000
+Message-ID: <115009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115008/commits/a84cb88c47995042995d334f497514b20da19312
-X-GitHub-Login: Hoverbear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115009
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ana Hobden <operator@hoverbear.org>
----
- pkgs/build-support/rust/hooks/cargo-build-hook.sh | 6 +++++-
- pkgs/build-support/rust/hooks/cargo-check-hook.sh | 6 +++++-
- 2 files changed, 10 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/build-support/rust/hooks/cargo-build-hook.sh b/pkgs/build-support/rust/hooks/cargo-build-hook.sh
-index 54f4512d67ca..6760277c2941 100644
---- a/pkgs/build-support/rust/hooks/cargo-build-hook.sh
-+++ b/pkgs/build-support/rust/hooks/cargo-build-hook.sh
-@@ -9,6 +9,10 @@ cargoBuildHook() {
-         pushd "${buildAndTestSubdir}"
-     fi
- 
-+    if [ "${cargoBuildType}" != "debug" ]; then
-+        cargoBuildProfileFlag="--${cargoBuildType}"
-+    fi
-+
-     (
-     set -x
-     env \
-@@ -19,7 +23,7 @@ cargoBuildHook() {
-       cargo build -j $NIX_BUILD_CORES \
-         --target @rustTargetPlatformSpec@ \
-         --frozen \
--        --${cargoBuildType} \
-+        ${cargoBuildProfileFlag} \
-         ${cargoBuildFlags}
-     )
- 
-diff --git a/pkgs/build-support/rust/hooks/cargo-check-hook.sh b/pkgs/build-support/rust/hooks/cargo-check-hook.sh
-index bc913c6ab074..e4c906f873c4 100644
---- a/pkgs/build-support/rust/hooks/cargo-check-hook.sh
-+++ b/pkgs/build-support/rust/hooks/cargo-check-hook.sh
-@@ -16,7 +16,11 @@ cargoCheckHook() {
-         threads=1
-     fi
- 
--    argstr="--${cargoCheckType} --target @rustTargetPlatformSpec@ --frozen ${cargoTestFlags}";
-+    if [ "${cargoBuildType}" != "debug" ]; then
-+        cargoBuildProfileFlag="--${cargoBuildType}"
-+    fi
-+
-+    argstr="${cargoBuildProfileFlag} --target @rustTargetPlatformSpec@ --frozen ${cargoTestFlags}";
- 
-     (
-         set -x
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115009
+base-commit: e1bcb3cc01cfd58485a57510076e96a1e69a539d
