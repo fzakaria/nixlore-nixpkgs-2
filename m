@@ -1,15 +1,27 @@
-From: "GrafBlutwurst" <GrafBlutwurst@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbt: Fix check
-Date: Wed, 03 Mar 2021 12:40:54 +0000
-Message-ID: <114474.c789686969@nixpkgs.nixlore.dev>
-In-Reply-To: <114474@nixpkgs.nixlore.dev>
-References: <114474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.diskcache: 5.1.0 -> 5.2.1, python3Packages.pandas: 1.2.2 -> 1.2.3
+Date: Wed, 03 Mar 2021 13:03:10 +0000
+Message-ID: <114473.rc586398238@nixpkgs.nixlore.dev>
+In-Reply-To: <114473.patch.7274dc66d1a3@nixpkgs.nixlore.dev>
+References: <114473@nixpkgs.nixlore.dev> <114473.patch.7274dc66d1a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114474#issuecomment-789686969
-X-GitHub-Login: GrafBlutwurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114473#discussion_r586398238
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works just fine now locally! It builds successfully with overriding the JRE or without.
+> diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
+> @@ -8,37 +9,43 @@
+> [...]
+> -, libcxx ? null
+> +, libcxx
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "pandas";
+> -  version = "1.1.5";
+> +  version = "1.2.2";
+
+1.2.3 was released yesterday
