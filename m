@@ -1,21 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zigbee2mqtt: 1.16.2 -> 1.18.1
-Date: Wed, 03 Mar 2021 00:19:41 +0000
-Message-ID: <114896.c789320248@nixpkgs.nixlore.dev>
-In-Reply-To: <114896@nixpkgs.nixlore.dev>
-References: <114896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/lxd: fixup of 4adcb006
+Date: Wed, 03 Mar 2021 00:20:55 +0000
+Message-ID: <114925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114896#issuecomment-789320248
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114925
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But yeah, I can see the stack overflow when trying to do a nixpkgs-review on this.
+###### Motivation for this change
+Fix broken evaluation due to stupid typo.
 
-Same for me:
+###### Things done
 
-> error: stack overflow (possible infinite recursion)
+- [x] Tested `virtualisation.lxd.enable = true;`
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-This would break the channel from advancing and got reverted in the past.
+cc @Lillecarl
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114925
+base-commit: ea22dee42bf32fe69ba92a2ba79c33c9e456983a
