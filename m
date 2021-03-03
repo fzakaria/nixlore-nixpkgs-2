@@ -1,23 +1,38 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pipewire: 0.3.21 -> 0.3.23
-Date: Wed, 03 Mar 2021 16:35:02 +0000
-Message-ID: <114482.rc586570719@nixpkgs.nixlore.dev>
-In-Reply-To: <114482.patch.b012ecaae7a2@nixpkgs.nixlore.dev>
-References: <114482@nixpkgs.nixlore.dev> <114482.patch.b012ecaae7a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide: add missing lib inputs
+Date: Wed, 03 Mar 2021 16:56:54 +0000
+Message-ID: <114290.c789876244@nixpkgs.nixlore.dev>
+In-Reply-To: <114290@nixpkgs.nixlore.dev>
+References: <114290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114482#discussion_r586570719
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114290#issuecomment-789876244
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-> @@ -72,6 +73,26 @@ let
->        ./pipewire-pulse-path.patch
->        # Add flag to specify configuration directory (different from the installation directory).
->        ./pipewire-config-dir.patch
-> +
-> +      # Various quality of life improvements that didn't make it into 0.3.22
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-With this many patches should we just go to a revision on master? Releases are so frequent that we probably get 0.3.23 soon.
+Result of `nixpkgs-review pr 114290` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build and already failed to build on hydra master:
+
+- magnetophonDSP.MBdistortion: log was empty
+
+13 packages built:
+
+- chickenPackages.chicken (chickenPackages_5.chicken)
+- chickenPackages.egg2nix (chickenPackages_5.egg2nix)
+- chickenPackages_4.chicken
+- chickenPackages_4.egg2nix
+- magnetophonDSP.CharacterCompressor
+- magnetophonDSP.CompBus
+- magnetophonDSP.ConstantDetuneChorus
+- magnetophonDSP.LazyLimiter
+- magnetophonDSP.RhythmDelay
+- magnetophonDSP.VoiceOfFaust
+- magnetophonDSP.faustCompressors
+- magnetophonDSP.pluginUtils
+- magnetophonDSP.shelfMultiBand
