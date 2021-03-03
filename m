@@ -1,74 +1,133 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] rep-gtk: cleanup
-Date: Wed, 03 Mar 2021 01:07:14 +0000
-Message-ID: <114932.patch.d8acd4dabe6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] sawfish: cleanup
+Date: Wed, 03 Mar 2021 01:07:15 +0000
+Message-ID: <114932.patch.1a5a29b01653@nixpkgs.nixlore.dev>
 In-Reply-To: <114932@nixpkgs.nixlore.dev>
 References: <114932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114932/commits/d8acd4dabe6e82c8d782dd3f58994e746baeb800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114932/commits/1a5a29b0165303f0f57a5d0b251743a426bab1d0
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+A cleanup and reformatting.
 ---
- .../development/libraries/rep-gtk/default.nix | 32 ++++++++++++-------
- 1 file changed, 21 insertions(+), 11 deletions(-)
+ .../window-managers/sawfish/default.nix       | 76 +++++++++++++------
+ 1 file changed, 51 insertions(+), 25 deletions(-)
 
-diff --git a/pkgs/development/libraries/rep-gtk/default.nix b/pkgs/development/libraries/rep-gtk/default.nix
-index 618c91421b6a..433da05d088f 100644
---- a/pkgs/development/libraries/rep-gtk/default.nix
-+++ b/pkgs/development/libraries/rep-gtk/default.nix
-@@ -1,30 +1,40 @@
--{ lib, stdenv, fetchurl, pkg-config, autoreconfHook, librep, gtk2 }:
+diff --git a/pkgs/applications/window-managers/sawfish/default.nix b/pkgs/applications/window-managers/sawfish/default.nix
+index 7615c6c4bd80..cb76f0c465cc 100644
+--- a/pkgs/applications/window-managers/sawfish/default.nix
++++ b/pkgs/applications/window-managers/sawfish/default.nix
+@@ -1,20 +1,23 @@
+-{ lib, stdenv
 +{ lib
 +, stdenv
-+, fetchurl
-+, autoreconfHook
+ , fetchurl
+-, pkg-config
+-, which
+ , autoreconfHook
+-, rep-gtk
+-, pango
+ , gdk-pixbuf-xlib
+-, imlib
+ , gettext
+-, texinfo
 +, gtk2
++, imlib
++, libICE
++, libSM
+ , libXinerama
+ , libXrandr
+ , libXtst
+-, libICE
+-, libSM
 +, librep
+ , makeWrapper
++, pango
 +, pkg-config
-+}:
++, rep-gtk
++, texinfo
++, which
+ }:
  
--with lib;
  stdenv.mkDerivation rec {
--
-   pname = "rep-gtk";
-   version = "0.90.8.3";
--  sourceName = "rep-gtk_${version}";
- 
-   src = fetchurl {
--    url = "https://download.tuxfamily.org/librep/rep-gtk/${sourceName}.tar.xz";
-+    url = "https://download.tuxfamily.org/librep/${pname}/${pname}_${version}.tar.xz";
-     sha256 = "0hgkkywm8zczir3lqr727bn7ybgg71x9cwj1av8fykkr8pdpard9";
+@@ -26,20 +29,42 @@ stdenv.mkDerivation rec {
+     sha256 = "18p8srqqj9vjffg13qhspfz2gr1h4vfs10qzlv89g76r289iam31";
    };
  
 -  nativeBuildInputs = [ autoreconfHook pkg-config ];
--  buildInputs = [ ];
--  propagatedBuildInputs = [ librep gtk2 ];
+-  buildInputs = [ which
+-    rep-gtk pango gdk-pixbuf-xlib imlib gettext texinfo
+-    libXinerama libXrandr libXtst libICE libSM
+-    makeWrapper ];
 +  nativeBuildInputs = [
 +    autoreconfHook
++    gettext
++    librep
++    makeWrapper
 +    pkg-config
++    texinfo
++    which
 +  ];
 +  buildInputs = [
++    gdk-pixbuf-xlib
 +    gtk2
++    imlib
++    libICE
++    libSM
++    libXinerama
++    libXrandr
++    libXtst
 +    librep
++    pango
++    rep-gtk
 +  ];
  
-   patchPhase = ''
-     sed -e 's|installdir=$(repexecdir)|installdir=$(libdir)/rep|g' -i Makefile.in
+-  patchPhase = ''
++  postPatch = ''
+     sed -e 's|REP_DL_LOAD_PATH=|REP_DL_LOAD_PATH=$(REP_DL_LOAD_PATH):|g' -i Makedefs.in
+     sed -e 's|$(repexecdir)|$(libdir)/rep|g' -i src/Makefile.in
    '';
  
--  meta = {
-+  meta = with lib; {
-+    homepage = "http://sawfish.tuxfamily.org";
-     description = "GTK bindings for librep";
--    homepage = "http://sawfish.wikia.com";
++  strictDeps = true;
++
+   postInstall = ''
+-    for i in $out/lib/sawfish/sawfish-menu $out/bin/sawfish-about \
+-             $out/bin/sawfish-client $out/bin/sawfish-config $out/bin/sawfish; do
++    for i in $out/lib/sawfish/sawfish-menu \
++             $out/bin/sawfish-about \
++             $out/bin/sawfish-client \
++             $out/bin/sawfish-config \
++             $out/bin/sawfish; do
+       wrapProgram $i \
+         --prefix REP_DL_LOAD_PATH : "$out/lib/rep" \
+         --set REP_LOAD_PATH "$out/share/sawfish/lisp"
+@@ -47,16 +72,17 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
++    homepage = "http://sawfish.tuxfamily.org/";
+     description = "An extensible, Lisp-based window manager";
+     longDescription = ''
+-      Sawfish is an extensible window manager using a Lisp-based scripting language.
+-      Its policy is very minimal compared to most window managers. Its aim is simply
+-      to manage windows in the most flexible and attractive manner possible.
+-      All high-level WM functions are implemented in Lisp for future extensibility
+-      or redefinition.
++      Sawfish is an extensible window manager using a Lisp-based scripting
++      language. Its policy is very minimal compared to most window managers. Its
++      aim is simply to manage windows in the most flexible and attractive manner
++      possible. All high-level WM functions are implemented in Lisp for future
++      extensibility or redefinition.
+     '';
+-    homepage = "https://sawfish.fandom.com/wiki/Main_Page";
 -    license = licenses.gpl2;
+-    maintainers = [ maintainers.AndersonTorres ];
 +    license = licenses.gpl2Plus;
-     maintainers = [ maintainers.AndersonTorres ];
++    maintainers = with maintainers; [ AndersonTorres ];
 +    platforms = platforms.unix;
    };
  }
- # TODO: investigate fetchFromGithub
