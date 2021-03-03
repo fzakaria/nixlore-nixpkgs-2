@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_11.libcxx: backport block.h fix from llvm12
-Date: Wed, 03 Mar 2021 20:22:28 +0000
-Message-ID: <114686.merged.1614802948@nixpkgs.nixlore.dev>
-In-Reply-To: <114686@nixpkgs.nixlore.dev>
-References: <114686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdnf: 0.58.0 -> 0.60.0
+Date: Wed, 03 Mar 2021 20:23:38 +0000
+Message-ID: <115013.c790030538@nixpkgs.nixlore.dev>
+In-Reply-To: <115013@nixpkgs.nixlore.dev>
+References: <115013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114686
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115013#issuecomment-790030538
+X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41a92df85e36f0768dcc393f6a5c639abe61c3e1.
+Result of `nixpkgs-review pr 115013` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- libdnf
+- microdnf
