@@ -1,32 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdnf: 0.58.0 -> 0.60.0
-Date: Wed, 03 Mar 2021 21:17:26 +0000
-Message-ID: <115013.c790061009@nixpkgs.nixlore.dev>
-In-Reply-To: <115013@nixpkgs.nixlore.dev>
-References: <115013@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] home-assistant: 2021.2.3 -> 2021.3.0
+Date: Wed, 03 Mar 2021 21:21:31 +0000
+Message-ID: <115016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115013#issuecomment-790061009
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115016
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115013` at 03461272 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages built:
+https://www.home-assistant.io/blog/2021/03/03/release-20213/
 
-- libdnf <https://gist.github.com/f844beaff301b34c4ee945cfdfba9590>
-- microdnf <https://gist.github.com/1aa0dd8b39d978d0e91e559e49ce3a27>
+###### Things done
 
-  1 suggestion:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/tools/package-management/libdnf/default.nix:15:45:
-```
-   |
-15 |   patches = lib.optionals stdenv.isDarwin [ ./darwin.patch ];
-   |                                             ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115016
+base-commit: 6aa26c8623b5f91c5a7e9fd9c82ed08c3066b905
