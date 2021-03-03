@@ -1,25 +1,19 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-output-monitor: Add nom-build script
-Date: Wed, 03 Mar 2021 13:37:55 +0000
-Message-ID: <114903.rc586422255@nixpkgs.nixlore.dev>
-In-Reply-To: <114903.rc586406985@nixpkgs.nixlore.dev>
-References: <114903@nixpkgs.nixlore.dev> <114903.rc586406985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: Remove google_default_client_{id,secret}
+Date: Wed, 03 Mar 2021 13:44:43 +0000
+Message-ID: <114977.c789723902@nixpkgs.nixlore.dev>
+In-Reply-To: <114977@nixpkgs.nixlore.dev>
+References: <114977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114903#discussion_r586422255
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114977#issuecomment-789723902
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/nix/nix-output-monitor/default.nix b/pkgs/tools/nix/nix-output-monitor/default.nix
-> @@ -25,6 +26,13 @@ mkDerivation {
->      ansi-terminal async attoparsec base containers directory HUnit mtl
->      nix-derivation process relude stm text time unix
->    ];
-> +  postInstall = ''
-> +    cat > $out/bin/nom-build << EOF
-> +    #!${runtimeShell}
-> +    ${expect}/bin/unbuffer nix-build "\$@" 2>&1 | exec $out/bin/nom
+From https://archlinux.org/news/chromium-losing-sync-support-in-early-march/:
+> We know for sure that data syncing will stop working (passwords, bookmarks, etc.). Other features such as geolocation or enhanced spell check might continue to function for a bit longer. Extensions integrating with Google Drive might misbehave and LibreOffice will lose access to documents stored there.
 
-That's apparently not supported when calling bash as sh.
+It also mentions this:
+> Other distros such as openSUSE and Fedora have already removed the soon-to-be-limited API keys from their Chromium 88 packages.
