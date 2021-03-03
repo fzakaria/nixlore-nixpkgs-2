@@ -1,28 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvmet-cli: init at 0.7
-Date: Wed, 03 Mar 2021 00:47:35 +0000
-Message-ID: <114928.rc586020276@nixpkgs.nixlore.dev>
-In-Reply-To: <114928.patch.9c60e2be3d9d@nixpkgs.nixlore.dev>
-References: <114928@nixpkgs.nixlore.dev> <114928.patch.9c60e2be3d9d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newt: python2 -> python3
+Date: Wed, 03 Mar 2021 00:48:08 +0000
+Message-ID: <114927.rc586020500@nixpkgs.nixlore.dev>
+In-Reply-To: <114927.patch.4f69d569bbe3@nixpkgs.nixlore.dev>
+References: <114927@nixpkgs.nixlore.dev> <114927.patch.4f69d569bbe3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114928#discussion_r586020276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114927#discussion_r586020500
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nvmet-cli/default.nix b/pkgs/os-specific/linux/nvmet-cli/default.nix
-> @@ -0,0 +1,25 @@
-> +{ lib, python3Packages, fetchurl }:
-> +
-> +python3Packages.buildPythonApplication rec {
-> +  pname = "nvmet-cli";
-> +  version = "0.7";
-> +
-> +  src = fetchurl {
-> +    url = "ftp://ftp.infradead.org/pub/nvmetcli/nvmetcli-0.7.tar.gz";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -16090,7 +16090,7 @@ in
+>  
+>    newman = callPackage ../development/web/newman {};
+>  
+> -  newt = callPackage ../development/libraries/newt { };
+> +  newt = callPackage ../development/libraries/newt { python = python3; };
 
-```suggestion
-    url = "ftp://ftp.infradead.org/pub/nvmetcli/nvmetcli-${version}.tar.gz";
-```
+Can we replace python in inputs with python3?
