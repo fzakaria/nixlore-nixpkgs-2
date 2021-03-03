@@ -1,45 +1,15 @@
-From: "mario23174" <mario23174@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: D-Bus setup failed: Connection ":1.144" is not allowed to own the service "org.bluez" due to security policies in the configuration file
-Date: Wed, 03 Mar 2021 09:03:09 +0000
-Message-ID: <114964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] sage dependency updates
+Date: Wed, 03 Mar 2021 09:09:00 +0000
+Message-ID: <114881.c789558876@nixpkgs.nixlore.dev>
+In-Reply-To: <114881@nixpkgs.nixlore.dev>
+References: <114881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114964
-X-GitHub-Login: mario23174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114881#issuecomment-789558876
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A clear and concise description of what the bug is.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. ...
-2. ...
-3. ...
-
-**Expected behavior**
-A clear and concise description of what you expected to happen.
-
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Additional context**
-Add any other context about the problem here.
-
-**Notify maintainers**
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/114964
+Many thanks for all the reviews everyone :) I value your comments but I also value your time, so (while I will quickly apply any suggested changes) I should clarify that nothing in this draft PR passes tests yet, and it might take a long time to debug the failures and get this to a mergeable state. Thanks for your patience!
