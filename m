@@ -1,32 +1,31 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] newt: python2 -> python3
-Date: Wed, 03 Mar 2021 00:23:23 +0000
-Message-ID: <114927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] newt: python2 -> python3
+Date: Wed, 03 Mar 2021 00:23:24 +0000
+Message-ID: <114927.patch.4f69d569bbe3@nixpkgs.nixlore.dev>
+In-Reply-To: <114927@nixpkgs.nixlore.dev>
+References: <114927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114927/commits/4f69d569bbe396c2048a651260a7bd1afdb2079f
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://www.python.org/doc/sunset-python-2/
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114927
-base-commit: 9acbfe993e3d670ed2b0e24790b5139288253f6a
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f745c2e7adbe..6e970b94ac20 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16090,7 +16090,7 @@ in
+ 
+   newman = callPackage ../development/web/newman {};
+ 
+-  newt = callPackage ../development/libraries/newt { };
++  newt = callPackage ../development/libraries/newt { python = python3; };
+ 
+   nghttp2 = callPackage ../development/libraries/nghttp2 { };
+   libnghttp2 = nghttp2.lib;
