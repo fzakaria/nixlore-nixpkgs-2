@@ -1,58 +1,30 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/20] cloud-init: remove unused input, cleanup
-Date: Wed, 03 Mar 2021 15:27:53 +0000
-Message-ID: <114989.patch.e1da8ae536f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/20] cloud-utils: remove unused inputs
+Date: Wed, 03 Mar 2021 15:27:54 +0000
+Message-ID: <114989.patch.25aa76bb6bdc@nixpkgs.nixlore.dev>
 In-Reply-To: <114989@nixpkgs.nixlore.dev>
 References: <114989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114989/commits/e1da8ae536f606aac84cec772a13ec6a52eef22a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114989/commits/25aa76bb6bdc5f9fc2500618d2e924cb2ff12a0f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/virtualization/cloud-init/default.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ pkgs/tools/misc/cloud-utils/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/virtualization/cloud-init/default.nix b/pkgs/tools/virtualization/cloud-init/default.nix
-index 24ecb7f99c37..dfd3321b6b62 100644
---- a/pkgs/tools/virtualization/cloud-init/default.nix
-+++ b/pkgs/tools/virtualization/cloud-init/default.nix
-@@ -8,7 +8,6 @@
- , requests
- , jsonschema
- , jsonpatch
--, pytest
- , httpretty
- , dmidecode
- , pytestCheckHook
-@@ -17,11 +16,9 @@
- , openssh
- }:
+diff --git a/pkgs/tools/misc/cloud-utils/default.nix b/pkgs/tools/misc/cloud-utils/default.nix
+index b10259f24fc2..32ef248ca854 100644
+--- a/pkgs/tools/misc/cloud-utils/default.nix
++++ b/pkgs/tools/misc/cloud-utils/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchurl, makeWrapper
+ , gawk, gnused, util-linux, file
+-, wget, python3, qemu-utils, euca2ools
++, wget, python3, qemu-utils
+ , e2fsprogs, cdrkit
+ , gptfdisk }:
  
--let version = "20.3";
--
--in buildPythonApplication {
-+buildPythonApplication rec {
-   pname = "cloud-init";
--  inherit version;
-+  version = "20.3";
-   namePrefix = "";
- 
-   src = fetchFromGitHub {
-@@ -81,10 +78,10 @@ in buildPythonApplication {
-     export TMPDIR=/tmp
-   '';
- 
--  meta = {
-+  meta = with lib; {
-     homepage = "https://cloudinit.readthedocs.org";
-     description = "Provides configuration and customization of cloud instance";
--    maintainers = [ lib.maintainers.madjar lib.maintainers.phile314 ];
--    platforms = lib.platforms.all;
-+    maintainers = with maintainers; [ madjar phile314 ];
-+    platforms = platforms.all;
-   };
- }
