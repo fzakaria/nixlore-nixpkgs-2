@@ -1,15 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.rfcat: init at 1.9.5
-Date: Wed, 03 Mar 2021 13:17:08 +0000
-Message-ID: <114914.r602879116@nixpkgs.nixlore.dev>
-In-Reply-To: <114914@nixpkgs.nixlore.dev>
-References: <114914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-output-monitor: Add nom-build script
+Date: Wed, 03 Mar 2021 13:17:19 +0000
+Message-ID: <114903.rc586407743@nixpkgs.nixlore.dev>
+In-Reply-To: <114903.rc586406985@nixpkgs.nixlore.dev>
+References: <114903@nixpkgs.nixlore.dev> <114903.rc586406985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114914#pullrequestreview-602879116
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114903#discussion_r586407743
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wouldn't it help if the [udev rules](https://github.com/atlas0fd00m/rfcat/tree/master/etc/udev/rules.d) are shipped as well?
+> diff --git a/pkgs/tools/nix/nix-output-monitor/default.nix b/pkgs/tools/nix/nix-output-monitor/default.nix
+> @@ -25,6 +26,13 @@ mkDerivation {
+>      ansi-terminal async attoparsec base containers directory HUnit mtl
+>      nix-derivation process relude stm text time unix
+>    ];
+> +  postInstall = ''
+> +    cat > $out/bin/nom-build << EOF
+> +    #!${runtimeShell}
+> +    ${expect}/bin/unbuffer nix-build "\$@" 2>&1 | exec $out/bin/nom
+
+Can you explain, why you want this changed?
