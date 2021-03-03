@@ -1,24 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "acarrico" <acarrico@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Second attempt at adding PeerTube package
-Date: Sat, 27 Feb 2021 20:24:33 +0000
-Message-ID: <106492.rc584186526@nixpkgs.nixlore.dev>
-In-Reply-To: <106492.rc582338477@nixpkgs.nixlore.dev>
-References: <106492@nixpkgs.nixlore.dev> <106492.rc582338477@nixpkgs.nixlore.dev>
+Subject: Re: xfce4-notifyd is not started by dbus
+Date: Wed, 03 Mar 2021 15:43:50 +0000
+Message-ID: <106494.c789809583@nixpkgs.nixlore.dev>
+In-Reply-To: <106494@nixpkgs.nixlore.dev>
+References: <106494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106492#discussion_r584186526
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106494#issuecomment-789809583
+X-GitHub-Login: acarrico
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-> @@ -649,6 +650,7 @@ in
->        #mailman = 316;  # removed 2019-08-30
->        zigbee2mqtt = 317;
->        shadow = 318;
-> +      peertube = 319;
-
-That's why systemd provides
-
-> RuntimeDirectory=, StateDirectory=, CacheDirectory=, LogsDirectory= or ConfigurationDirectory=
+Caution: when xfce4-notifyd is down, you may hit a severe [issue with xfce4-power-manager](https://gitlab.xfce.org/xfce/xfce4-power-manager/-/issues/120) which I've reported upstream in that link.
