@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] gnuradio.pkgs: init + 3.8 -> 3.9
-Date: Sun, 28 Feb 2021 00:10:06 +0000
-Message-ID: <106599.c787207760@nixpkgs.nixlore.dev>
-In-Reply-To: <106599@nixpkgs.nixlore.dev>
-References: <106599@nixpkgs.nixlore.dev>
+Subject: Re: isl: make musl/bootstrap package bit-by-bit reproducible
+Date: Wed, 03 Mar 2021 08:02:17 +0000
+Message-ID: <106587.c789520490@nixpkgs.nixlore.dev>
+In-Reply-To: <106587@nixpkgs.nixlore.dev>
+References: <106587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106599#issuecomment-787207760
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106587#issuecomment-789520490
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I took a slightly different approach towards the `dontWrapQtApps` issue - by not adding by default `qt5.qtbase` to `buildInputs` of GR derivations unconditionally. I also figured out why some packages failed in `master` and not in my branch - https://github.com/NixOS/nixpkgs/pull/113515#issuecomment-787125558 . I rebased everything and ran a `nixpkgs-review` locally before pushing. It should all be ready now for a final approval.
+I see differences in the assembly like `add    $0x1,%eax` vs `inc    %eax` - seems like some optimization that does not deterministically trigger? CFLAGS is using -O3
+
+Debian has seen some differences in 0.23 on i386 recently (https://tests.reproducible-builds.org/debian/rb-pkg/unstable/i386/diffoscope-results/isl.html) which look somewhat similar
+
+The build log (`nix-build /nix/store/lj2z3sfxqcr3q3lp0q97lixlags3g1wn-isl-0.20.drv --check` vs `nix log /nix/store/lj2z3sfxqcr3q3lp0q97lixlags3g1wn-isl-0.20.drv`) seem pretty much the same - I did see a change in ordering of the CCLD calls, but I think cmake should make sure that doesn't matter, right?
