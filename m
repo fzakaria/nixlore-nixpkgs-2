@@ -1,20 +1,57 @@
-From: "pborzenkov" <pborzenkov@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] calibre-web: init at 0.6.11
-Date: Wed, 03 Mar 2021 18:59:08 +0000
-Message-ID: <113994.c789977807@nixpkgs.nixlore.dev>
-In-Reply-To: <113994@nixpkgs.nixlore.dev>
-References: <113994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {partition-manager,libsForQt5.kpmcore}: 3.3.1 -> 4.2.0 and fix build
+Date: Wed, 03 Mar 2021 19:07:46 +0000
+Message-ID: <114016.c789983580@nixpkgs.nixlore.dev>
+In-Reply-To: <114016@nixpkgs.nixlore.dev>
+References: <114016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113994#issuecomment-789977807
-X-GitHub-Login: pborzenkov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114016#issuecomment-789983580
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> calibre-web:
-> warning: no-python-tests
-> Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-> See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Will disable the tests are upstream repo doesn't have any.
+Result of `nixpkgs-review pr 114016` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package marked as broken and skipped:
+
+- libsForQt512.kpmcore
+
+1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+4 packages built:
+
+- calamares
+- libsForQt5.kpmcore (libsForQt515.kpmcore ,plasma5Packages.kpmcore)
+- libsForQt514.kpmcore
+- partition-manager
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+calamares:
+
+warning: build-tools-in-build-inputs
+util-linux is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/tools/misc/calamares/default.nix:18:3:
+```
+   |
+18 |   buildInputs = [
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md
+warning: unused-argument
+Unused argument: `glibc`.
+Near pkgs/tools/misc/calamares/default.nix:3:61:
+```
+  |
+3 | , qtquickcontrols, qtsvg, qttools, qtwebengine, util-linux, glibc, tzdata
+  |                                                             ^
+```
