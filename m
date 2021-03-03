@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tgunnoe" <tgunnoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Package.mocket: 3.9.39 -> 3.9.40
-Date: Wed, 03 Mar 2021 19:41:18 +0000
-Message-ID: <113406.c790004691@nixpkgs.nixlore.dev>
-In-Reply-To: <113406@nixpkgs.nixlore.dev>
-References: <113406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos/sourcehut: init
+Date: Wed, 03 Mar 2021 19:50:58 +0000
+Message-ID: <113244.c790010441@nixpkgs.nixlore.dev>
+In-Reply-To: <113244@nixpkgs.nixlore.dev>
+References: <113244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113406#issuecomment-790004691
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#issuecomment-790010441
+X-GitHub-Login: tgunnoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All packages fail to build because python3Packages.furl fails to build https://termbin.com/lkli
+@tomberek do you know how to setup the oauth for the git service so that it can answer this type of query? 
+https://man.sr.ht/git.sr.ht/#setting-a-custom-readme
+I only get the response `Authentication error: Invalid or expired OAuth token` from the graphql api.
+
+Why did you remove the gitsrht-api package? In any case, I was able to re-include it and include a basic service for it, but I'm still confused as to this error because I get no logging outputs.
