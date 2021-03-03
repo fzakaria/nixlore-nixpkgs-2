@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixUnstable: 2.4pre20201205_a5d85d0 -> 2.4pre20210308_1c0e3e4
-Date: Wed, 03 Mar 2021 16:01:20 +0000
-Message-ID: <114786.c789822560@nixpkgs.nixlore.dev>
-In-Reply-To: <114786@nixpkgs.nixlore.dev>
-References: <114786@nixpkgs.nixlore.dev>
+Subject: Re: using Xorg + XFCE + xmodmap + .Xmodmap incurs constant Xserver load
+Date: Wed, 03 Mar 2021 16:02:29 +0000
+Message-ID: <114775.c789823467@nixpkgs.nixlore.dev>
+In-Reply-To: <114775@nixpkgs.nixlore.dev>
+References: <114775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114786#issuecomment-789822560
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114775#issuecomment-789823467
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra Are there near term plans to make hydra build against nix master?
+I don't think I ran into this problem, but I also wasn't able to get xfce4-power-manager to work (but I also hadn't tried that hard).
