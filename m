@@ -1,17 +1,15 @@
-From: "rpgwaiter" <rpgwaiter@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cyberpunk-neon: init at unstable-2021-02-02
-Date: Wed, 03 Mar 2021 22:31:59 +0000
-Message-ID: <114522.c790119993@nixpkgs.nixlore.dev>
-In-Reply-To: <114522@nixpkgs.nixlore.dev>
-References: <114522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] boost: fix cross-compile support
+Date: Wed, 03 Mar 2021 23:14:24 +0000
+Message-ID: <114411.merged.1614813264@nixpkgs.nixlore.dev>
+In-Reply-To: <114411@nixpkgs.nixlore.dev>
+References: <114411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114522#issuecomment-790119993
-X-GitHub-Login: rpgwaiter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114411
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please intend with two spaces.
-
-I went through and fixed the indents, thanks.
+Merged into master as 74e20c9b27b948ff548955f0e82ba2332cba85b8.
