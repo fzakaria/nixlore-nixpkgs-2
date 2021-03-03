@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "NANASHI0X74" <NANASHI0X74@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kora-icon-theme: fix gtk-update-icon-cache
-Date: Wed, 03 Mar 2021 16:26:41 +0000
-Message-ID: <112049.closed.1614788801@nixpkgs.nixlore.dev>
-In-Reply-To: <112049@nixpkgs.nixlore.dev>
-References: <112049@nixpkgs.nixlore.dev>
+Subject: Re: flutter: 1.22.4 -> 1.22.5/1.22.6
+Date: Wed, 03 Mar 2021 22:19:20 +0000
+Message-ID: <111620.c790113589@nixpkgs.nixlore.dev>
+In-Reply-To: <111620@nixpkgs.nixlore.dev>
+References: <111620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112049
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111620#issuecomment-790113589
+X-GitHub-Login: NANASHI0X74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+2.0.0 was released today🎉
