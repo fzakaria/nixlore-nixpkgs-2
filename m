@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-direnv: fix NIX_BIN_PREFIX substitution in built direnvrc
-Date: Wed, 03 Mar 2021 07:02:27 +0000
-Message-ID: <114622.rc586163686@nixpkgs.nixlore.dev>
-In-Reply-To: <114622.rc584597612@nixpkgs.nixlore.dev>
-References: <114622@nixpkgs.nixlore.dev> <114622.rc584597612@nixpkgs.nixlore.dev>
+Date: Wed, 03 Mar 2021 07:02:47 +0000
+Message-ID: <114622.rc586163795@nixpkgs.nixlore.dev>
+In-Reply-To: <114622.patch.d81d591d13df@nixpkgs.nixlore.dev>
+References: <114622@nixpkgs.nixlore.dev> <114622.patch.d81d591d13df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114622#discussion_r586163686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114622#discussion_r586163795
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,6 @@ Content-Transfer-Encoding: 8bit
 > -      --replace "grep" "${gnugrep}/bin/grep"
 > +    sed -i "1a NIX_BIN_PREFIX=${nix}/bin/" direnvrc
 
-Yes. `nixFlakes` should be used.
+```suggestion
+    sed -i "1a NIX_BIN_PREFIX=${nixFlakes}/bin/" direnvrc
+```
