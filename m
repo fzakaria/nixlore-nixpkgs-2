@@ -1,53 +1,82 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/20] pythonPackages.w3lib: disable broken test, switch to pytestCheckHook, cleanup
-Date: Wed, 03 Mar 2021 15:28:10 +0000
-Message-ID: <114989.patch.5d14b8fa5315@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/20] squashfs: cleanup, update homepage
+Date: Wed, 03 Mar 2021 15:28:11 +0000
+Message-ID: <114989.patch.8796a2e176a8@nixpkgs.nixlore.dev>
 In-Reply-To: <114989@nixpkgs.nixlore.dev>
 References: <114989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114989/commits/5d14b8fa53155430e75deae19cf94c4532c1d052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114989/commits/8796a2e176a871ecf993283e15ce888d1131104d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/w3lib/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/tools/filesystems/squashfs/default.nix | 34 +++++++++++++--------
+ 1 file changed, 22 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/w3lib/default.nix b/pkgs/development/python-modules/w3lib/default.nix
-index 0c80423e36a2..a626bdd6ec02 100644
---- a/pkgs/development/python-modules/w3lib/default.nix
-+++ b/pkgs/development/python-modules/w3lib/default.nix
-@@ -2,7 +2,7 @@
- , buildPythonPackage
- , fetchPypi
- , six
--, pytest
-+, pytestCheckHook
+diff --git a/pkgs/tools/filesystems/squashfs/default.nix b/pkgs/tools/filesystems/squashfs/default.nix
+index 3c38341554a5..cddb1722584b 100644
+--- a/pkgs/tools/filesystems/squashfs/default.nix
++++ b/pkgs/tools/filesystems/squashfs/default.nix
+@@ -1,19 +1,22 @@
+-{ lib, stdenv, fetchFromGitHub, zlib, xz
++{ lib
++, stdenv
++, fetchFromGitHub
++, zlib
++, xz
+ , lz4
+ , lzo
+ , zstd
  }:
  
- buildPythonPackage rec {
-@@ -14,7 +14,14 @@ buildPythonPackage rec {
-     sha256 = "1pv02lvvmgz2qb61vz1jkjc04fgm4hpfvaj5zm4i3mjp64hd1mha";
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "squashfs";
+   version = "4.4";
+ 
+   src = fetchFromGitHub {
+     owner = "plougher";
+     repo = "squashfs-tools";
++    rev = version;
+     sha256 = "0697fv8n6739mcyn57jclzwwbbqwpvjdfkv1qh9s56lvyqnplwaw";
+-    # Tag "4.4" points to this commit.
+-    rev = "52eb4c279cd283ed9802dd1ceb686560b22ffb67";
    };
  
--  buildInputs = [ six pytest ];
-+  propagatedBuildInputs = [ six ];
-+
-+  checkInputs = [ pytestCheckHook ];
-+  pythonImportsCheck = [ "w3lib" ];
-+
-+  disabledTests = [
-+    "test_add_or_replace_parameter"
+   patches = [
+@@ -28,17 +31,24 @@ stdenv.mkDerivation {
+ 
+   buildInputs = [ zlib xz zstd lz4 lzo ];
+ 
+-  preBuild = "cd squashfs-tools";
++  preBuild = ''
++    cd squashfs-tools
++  '' ;
+ 
+-  installFlags = [ "INSTALL_DIR=\${out}/bin" ];
++  installFlags = [ "INSTALL_DIR=${placeholder "out"}/bin" ];
+ 
+-  makeFlags = [ "XZ_SUPPORT=1" "ZSTD_SUPPORT=1" "LZ4_SUPPORT=1" "LZO_SUPPORT=1"];
++  makeFlags = [
++    "XZ_SUPPORT=1"
++    "ZSTD_SUPPORT=1"
++    "LZ4_SUPPORT=1"
++    "LZO_SUPPORT=1"
 +  ];
  
-   meta = with lib; {
-     description = "A library of web-related functions";
-@@ -22,5 +29,4 @@ buildPythonPackage rec {
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ drewkett ];
+-  meta = {
+-    homepage = "http://squashfs.sourceforge.net/";
++  meta = with lib; {
++    homepage = "https://github.com/plougher/squashfs-tools";
+     description = "Tool for creating and unpacking squashfs filesystems";
+-    platforms = lib.platforms.unix;
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ ruuda ];
++    platforms = platforms.unix;
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ ruuda ];
    };
--
  }
