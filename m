@@ -1,38 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: add missing lib inputs
-Date: Wed, 03 Mar 2021 16:56:54 +0000
-Message-ID: <114290.c789876244@nixpkgs.nixlore.dev>
-In-Reply-To: <114290@nixpkgs.nixlore.dev>
-References: <114290@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocaml-ng.ocamlPackages=5F4=5F11.ocaml:_4.11.1_?= =?utf-8?q?=E2=86=92_4.11.2?=
+Date: Wed, 03 Mar 2021 17:05:13 +0000
+Message-ID: <114272.merged.1614791113@nixpkgs.nixlore.dev>
+In-Reply-To: <114272@nixpkgs.nixlore.dev>
+References: <114272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114290#issuecomment-789876244
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114272
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 114290` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build and already failed to build on hydra master:
-
-- magnetophonDSP.MBdistortion: log was empty
-
-13 packages built:
-
-- chickenPackages.chicken (chickenPackages_5.chicken)
-- chickenPackages.egg2nix (chickenPackages_5.egg2nix)
-- chickenPackages_4.chicken
-- chickenPackages_4.egg2nix
-- magnetophonDSP.CharacterCompressor
-- magnetophonDSP.CompBus
-- magnetophonDSP.ConstantDetuneChorus
-- magnetophonDSP.LazyLimiter
-- magnetophonDSP.RhythmDelay
-- magnetophonDSP.VoiceOfFaust
-- magnetophonDSP.faustCompressors
-- magnetophonDSP.pluginUtils
-- magnetophonDSP.shelfMultiBand
+Merged into master as 1ec43e04cc00af534325f1ed342d8ab7a90b5d13.
