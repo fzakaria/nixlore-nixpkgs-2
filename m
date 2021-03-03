@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.diskcache: 5.1.0 -> 5.2.1, python3Packages.pandas: 1.2.2 -> 1.2.3
-Date: Wed, 03 Mar 2021 23:33:41 +0000
-Message-ID: <114473.rc586882169@nixpkgs.nixlore.dev>
-In-Reply-To: <114473.rc586398238@nixpkgs.nixlore.dev>
-References: <114473@nixpkgs.nixlore.dev> <114473.rc586398238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exa: 0.9.0 -> unstable-2021-01-14
+Date: Wed, 03 Mar 2021 23:43:22 +0000
+Message-ID: <114550.merged.1614815002@nixpkgs.nixlore.dev>
+In-Reply-To: <114550@nixpkgs.nixlore.dev>
+References: <114550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114473#discussion_r586882169
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114550
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
-> @@ -8,37 +9,43 @@
-> [...]
-> -, libcxx ? null
-> +, libcxx
->  }:
->  
->  buildPythonPackage rec {
->    pname = "pandas";
-> -  version = "1.1.5";
-> +  version = "1.2.2";
-
-@fabaff As this is blocking staging-next, can you prioritize updating this?
+Merged into master as fd440fcaa271ed37964909f0218a23e4ec912ca1.
