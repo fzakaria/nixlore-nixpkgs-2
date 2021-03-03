@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libimagequant: 2.14.0 -> 2.14.1
-Date: Wed, 03 Mar 2021 20:44:55 +0000
-Message-ID: <115014.patch.115a91b2db80@nixpkgs.nixlore.dev>
-In-Reply-To: <115014@nixpkgs.nixlore.dev>
-References: <115014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Cleanups
+Date: Wed, 03 Mar 2021 20:57:10 +0000
+Message-ID: <114932.rc586773121@nixpkgs.nixlore.dev>
+In-Reply-To: <114932.rc586101737@nixpkgs.nixlore.dev>
+References: <114932@nixpkgs.nixlore.dev> <114932.rc586101737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115014/commits/115a91b2db802404ab3822597f9533cf19281199
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114932#discussion_r586773121
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libimagequant/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/window-managers/sawfish/default.nix b/pkgs/applications/window-managers/sawfish/default.nix
+> @@ -26,13 +27,27 @@ stdenv.mkDerivation rec {
+> [...]
+> +    libICE
+> +    libSM
+> +    libXinerama
+> +    libXrandr
+> +    libXtst
+> +    pango
+> +    rep-gtk
+> +  ];
 
-diff --git a/pkgs/development/libraries/libimagequant/default.nix b/pkgs/development/libraries/libimagequant/default.nix
-index 1c8502da492f..b52e3854e211 100644
---- a/pkgs/development/libraries/libimagequant/default.nix
-+++ b/pkgs/development/libraries/libimagequant/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libimagequant";
--  version = "2.14.0";
-+  version = "2.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "ImageOptim";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-XP/GeZC8TCgBPqtScY9eneZHFter1kdWf/yko0p2VYQ=";
-+    sha256 = "sha256-yWtwBTAs6dlrZz3Bd/4DUb488IJsahPKwjluukTlv/o=";
-   };
- 
-   preConfigure = ''
+But `rep` is a program installed in `librep`.
