@@ -1,38 +1,29 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] QuadProgpp: fix darwin build
-Date: Wed, 03 Mar 2021 12:13:00 +0000
-Message-ID: <114976.patch.816a45172678@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] 0x0: add meta.platforms
+Date: Wed, 03 Mar 2021 12:13:01 +0000
+Message-ID: <114976.patch.5a8065a15e7a@nixpkgs.nixlore.dev>
 In-Reply-To: <114976@nixpkgs.nixlore.dev>
 References: <114976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114976/commits/816a4517267861984ca514fde344ceb47c34d318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114976/commits/5a8065a15e7abcdaf6abc0268b8de5e15847a10a
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/science/math/QuadProgpp/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/tools/misc/0x0/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/science/math/QuadProgpp/default.nix b/pkgs/development/libraries/science/math/QuadProgpp/default.nix
-index 254ce08dc60f..703a7f2e3441 100644
---- a/pkgs/development/libraries/science/math/QuadProgpp/default.nix
-+++ b/pkgs/development/libraries/science/math/QuadProgpp/default.nix
-@@ -12,7 +12,6 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ cmake ];
--  buildInputs = [ ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/liuq/QuadProgpp";
-@@ -22,6 +21,6 @@ stdenv.mkDerivation rec {
-       Goldfarb-Idnani active-set dual method.
-     '';
-     maintainers = with maintainers; [ ];
--    platforms = with platforms; linux;
-+    platforms = platforms.all;
+diff --git a/pkgs/tools/misc/0x0/default.nix b/pkgs/tools/misc/0x0/default.nix
+index 39cfcefaee8a..0b9c6f7c3bbb 100644
+--- a/pkgs/tools/misc/0x0/default.nix
++++ b/pkgs/tools/misc/0x0/default.nix
+@@ -26,5 +26,6 @@ stdenv.mkDerivation {
+     homepage = "https://gitlab.com/somasis/scripts/";
+     maintainers = [ maintainers.ar1a ];
+     license = licenses.unlicense;
++    platforms = platforms.unix;
    };
  }
