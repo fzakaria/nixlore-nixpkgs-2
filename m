@@ -1,33 +1,33 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libqrtr-glib: init at 1.0.0
-Date: Wed, 03 Mar 2021 23:06:40 +0000
-Message-ID: <115023.patch.2f3c12811c58@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libqmi: 1.26.10 -> 1.28.2
+Date: Wed, 03 Mar 2021 23:06:41 +0000
+Message-ID: <115023.patch.5605e9195058@nixpkgs.nixlore.dev>
 In-Reply-To: <115023@nixpkgs.nixlore.dev>
 References: <115023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115023/commits/2f3c12811c5861b884880b96506ea1a33600093b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115023/commits/5605e9195058d524865ffc77e7d72d3b364fdaea
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libqrtr-glib is a GLib-based library to manage and access the QRTR (Qualcomm IPC Router) bus, required by libqmi.
+New dependency on QRTR.
 
-- https://lists.freedesktop.org/archives/libqmi-devel/2021-February/003542.html
-- https://lists.freedesktop.org/archives/libqmi-devel/2021-February/003550.html
+Also cleaned up the expression a bit.
+
+- https://lists.freedesktop.org/archives/libqmi-devel/2021-February/003552.html
+- https://lists.freedesktop.org/archives/libqmi-devel/2021-March/003554.html
 ---
- .../libraries/libqrtr-glib/default.nix        | 46 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/libraries/libqrtr-glib/default.nix
+ pkgs/development/libraries/libqmi/default.nix | 46 ++++++++++++++-----
+ 1 file changed, 35 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/libraries/libqrtr-glib/default.nix b/pkgs/development/libraries/libqrtr-glib/default.nix
-new file mode 100644
-index 000000000000..29097710a697
---- /dev/null
-+++ b/pkgs/development/libraries/libqrtr-glib/default.nix
-@@ -0,0 +1,46 @@
+diff --git a/pkgs/development/libraries/libqmi/default.nix b/pkgs/development/libraries/libqmi/default.nix
+index 42d8cbf28596..783469157d87 100644
+--- a/pkgs/development/libraries/libqmi/default.nix
++++ b/pkgs/development/libraries/libqmi/default.nix
+@@ -1,31 +1,49 @@
+-{ lib, stdenv, fetchurl, pkg-config, gobject-introspection, glib, python3, libgudev, libmbim }:
 +{ lib
 +, stdenv
 +, fetchurl
@@ -37,53 +37,67 @@ index 000000000000..29097710a697
 +, docbook-xsl-nons
 +, docbook_xml_dtd_43
 +, glib
++, python3
++, libgudev
++, libmbim
++, libqrtr-glib
 +}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "libqrtr-glib";
-+  version = "1.0.0";
+ 
+ stdenv.mkDerivation rec {
+   pname = "libqmi";
+-  version = "1.26.10";
++  version = "1.28.2";
 +
 +  outputs = [ "out" "dev" "devdoc" ];
-+
-+  src = fetchurl {
-+    url = "https://www.freedesktop.org/software/libqmi/${pname}-${version}.tar.xz";
-+    sha256 = "MNh5sq3m+PRh3vOmd3VdtcAji6v2iNXIPAOz5qvjXO4=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    gobject-introspection
+ 
+   src = fetchurl {
+     url = "https://www.freedesktop.org/software/libqmi/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-fABD8GyHXlzx3jwMlMzH9bBYYry82eT7DV0UJ30dq1k=";
++    sha256 = "jIw+5xmHTSUpvOmzWwKP5DWzbwA5eaNg060JOESdt4M=";
+   };
+ 
+-  outputs = [ "out" "dev" "devdoc" ];
+-
+-  configureFlags = [
+-    "--with-udev-base-dir=${placeholder "out"}/lib/udev"
+-    "--enable-introspection"
+-  ];
+-
+   nativeBuildInputs = [
+     pkg-config
+     gobject-introspection
+     python3
 +    gtk-doc
 +    docbook-xsl-nons
 +    docbook_xml_dtd_43
-+  ];
-+
-+  buildInputs = [
-+    glib
+   ];
+ 
+   buildInputs = [
+     glib
+     libgudev
+     libmbim
++    libqrtr-glib
 +  ];
 +
 +  configureFlags = [
++    "--with-udev-base-dir=${placeholder "out"}/lib/udev"
 +    "--enable-gtk-doc"
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://gitlab.freedesktop.org/mobile-broadband/libqrtr-glib";
-+    description = "Qualcomm IPC Router protocol helper library";
++    "--enable-introspection"
+   ];
+ 
+   enableParallelBuilding = true;
+@@ -35,7 +53,13 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     homepage = "https://www.freedesktop.org/wiki/Software/libqmi/";
+     description = "Modem protocol helper library";
 +    maintainers = teams.freedesktop.members;
-+    platforms = platforms.linux;
-+    license = licenses.lgpl2Plus;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 36e77b1bc5f7..736cd2ff5dae 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6016,6 +6016,8 @@ in
- 
-   libqmi = callPackage ../development/libraries/libqmi { };
- 
-+  libqrtr-glib = callPackage ../development/libraries/libqrtr-glib { };
-+
-   libmbim = callPackage ../development/libraries/libmbim { };
- 
-   libmongo-client = callPackage ../development/libraries/libmongo-client { };
+     platforms = platforms.linux;
+-    license = licenses.gpl2;
++    license = with licenses; [
++      # Library
++      lgpl2Plus
++      # Tools
++      gpl2Plus
++    ];
+   };
+ }
