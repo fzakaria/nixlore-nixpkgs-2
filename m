@@ -1,57 +1,82 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] python3Pacakges.pyvera: 0.3.11 -> 0.3.13
-Date: Wed, 03 Mar 2021 21:21:37 +0000
-Message-ID: <115016.patch.7a7b2c47cb82@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] python3Packages.bellows: 0.21.0 -> 0.22.0
+Date: Wed, 03 Mar 2021 21:21:38 +0000
+Message-ID: <115016.patch.71d0d4ddce1e@nixpkgs.nixlore.dev>
 In-Reply-To: <115016@nixpkgs.nixlore.dev>
 References: <115016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115016/commits/7a7b2c47cb821480b48b396be234829d149a0dfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115016/commits/71d0d4ddce1e3c7a8090d70a1dbb7ed31898b15e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyvera/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ .../python-modules/bellows/default.nix        | 38 +++++++++++++------
+ 1 file changed, 26 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyvera/default.nix b/pkgs/development/python-modules/pyvera/default.nix
-index 4415ca7c376d..2439bd468568 100644
---- a/pkgs/development/python-modules/pyvera/default.nix
-+++ b/pkgs/development/python-modules/pyvera/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, fetchpatch
- , poetry-core
- , pytest-cov
- , pytest-asyncio
-@@ -13,24 +12,16 @@
+diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
+index d47c5d716a73..4371c8c8eaba 100644
+--- a/pkgs/development/python-modules/bellows/default.nix
++++ b/pkgs/development/python-modules/bellows/default.nix
+@@ -1,21 +1,40 @@
+-{ lib, buildPythonPackage, fetchFromGitHub
+-, click, click-log, pure-pcapy3
+-, pyserial-asyncio, voluptuous, zigpy
+-, asynctest, pytestCheckHook, pytest-asyncio }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, click
++, click-log
++, pure-pcapy3
++, pyserial-asyncio
++, voluptuous
++, zigpy
++, asynctest
++, pytestCheckHook
++, pytest-asyncio
++}:
  
  buildPythonPackage rec {
-   pname = "pyvera";
--  version = "0.3.11";
-+  version = "0.3.13";
-   format = "pyproject";
+   pname = "bellows";
+-  version = "0.21.0";
++  version = "0.22.0";
  
    src = fetchFromGitHub {
-     owner = "pavoni";
-     repo = pname;
+     owner = "zigpy";
+     repo = "bellows";
      rev = version;
--    sha256 = "0yi2cjd3jag95xa0k24f7d7agi26ywb3219a0j0k8l2nsx2sdi87";
-+    sha256 = "0vh82bwgbq93jrwi9q4da534paknpak8hxi4wwlxh3qcvnpy1njv";
+-    sha256 = "1gja7cb1cyzbi19k8awa2gyc3bjam0adapalpk5slxny0vxlc73a";
++    sha256 = "0il2cwnrcvgxx9jkj1xr2caqyza3kqjys3fpmcx7avy04xbf5dbv";
    };
  
--  patches = [
--    (fetchpatch {
--      # build-system section is missing https://github.com/pavoni/pyvera/pull/142
--      url = "https://github.com/pavoni/pyvera/pull/142/commits/e90995a8d55107118d324e8cf189ddf1d9e3aa6c.patch";
--      sha256 = "1psq3fiwg20kcwyybzh5g17dzn5fh29lhm238npyg846innbzgs7";
--    })
--  ];
--
-   nativeBuildInputs = [ poetry-core ];
++  prePatch = ''
++    substituteInPlace setup.py \
++      --replace "click-log==0.2.1" "click-log>=0.2.1"
++  '';
++
+   propagatedBuildInputs = [
+-    click click-log pure-pcapy3 pyserial-asyncio voluptuous zigpy
++    click
++    click-log
++    pure-pcapy3
++    pyserial-asyncio
++    voluptuous
++    zigpy
+   ];
  
-   propagatedBuildInputs = [ requests ];
+   checkInputs = [
+@@ -24,11 +43,6 @@ buildPythonPackage rec {
+     pytest-asyncio
+   ];
+ 
+-  prePatch = ''
+-    substituteInPlace setup.py \
+-      --replace "click-log==0.2.0" "click-log>=0.2.0"
+-  '';
+-
+   meta = with lib; {
+     description = "A Python 3 project to implement EZSP for EmberZNet devices";
+     homepage = "https://github.com/zigpy/bellows";
