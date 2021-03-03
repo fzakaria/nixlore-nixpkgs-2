@@ -1,18 +1,29 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] erlang: 23.1.4 -> 23.2.6, 22.3 -> 22.3.4.16, 21.3.8.3 -> 21.3.8.21
-Date: Wed, 03 Mar 2021 18:57:47 +0000
-Message-ID: <114589.c789976965@nixpkgs.nixlore.dev>
-In-Reply-To: <114589@nixpkgs.nixlore.dev>
-References: <114589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] edit: 20160425 -> 20180228 and fix darwin build
+Date: Wed, 03 Mar 2021 18:59:19 +0000
+Message-ID: <114857.rc586698480@nixpkgs.nixlore.dev>
+In-Reply-To: <114857.patch.dda5a4ebfd2d@nixpkgs.nixlore.dev>
+References: <114857@nixpkgs.nixlore.dev> <114857.patch.dda5a4ebfd2d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114589#issuecomment-789976965
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114857#discussion_r586698480
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Smoke testing on NixOS locally:
-- [x] R21
-- [x] R22
-- [x] R23
+> diff --git a/pkgs/applications/editors/edit/default.nix b/pkgs/applications/editors/edit/default.nix
+> @@ -2,39 +2,31 @@
+> [...]
+> -    mkdir -p $out/bin/
+> -    cp obj/edit $out/bin/edit
+> +    install -Dm755 obj/edit -t $out/bin
+>    '';
+>  
+>    meta = with lib; {
+>      description = "A relaxing mix of Vi and ACME";
+>      homepage = "http://c9x.me/edit";
+
+```suggestion
+    homepage = "https://c9x.me/edit";
+```
