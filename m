@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python37Packages.bitarray: 1.6.3 -> 1.7.0
-Date: Wed, 03 Mar 2021 00:13:29 +0000
-Message-ID: <114860.merged.1614730409@nixpkgs.nixlore.dev>
-In-Reply-To: <114860@nixpkgs.nixlore.dev>
-References: <114860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grc: 1.11.3 -> 1.12
+Date: Wed, 03 Mar 2021 00:16:59 +0000
+Message-ID: <114908.c789318991@nixpkgs.nixlore.dev>
+In-Reply-To: <114908@nixpkgs.nixlore.dev>
+References: <114908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114860
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114908#issuecomment-789318991
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea22dee42bf32fe69ba92a2ba79c33c9e456983a.
+The human was faster than the bot! I will close this.
