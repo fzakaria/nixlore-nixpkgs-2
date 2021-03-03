@@ -1,22 +1,45 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "mario23174" <mario23174@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kubernetes: 1.19.5 -> 1.20.4 (dockerd -> containerd)
-Date: Wed, 03 Mar 2021 08:59:46 +0000
-Message-ID: <114737.rc586232169@nixpkgs.nixlore.dev>
-In-Reply-To: <114737.patch.7b5c38e97384@nixpkgs.nixlore.dev>
-References: <114737@nixpkgs.nixlore.dev> <114737.patch.7b5c38e97384@nixpkgs.nixlore.dev>
+Subject: D-Bus setup failed: Connection ":1.144" is not allowed to own the service "org.bluez" due to security policies in the configuration file
+Date: Wed, 03 Mar 2021 09:03:09 +0000
+Message-ID: <114964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114737#discussion_r586232169
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114964
+X-GitHub-Login: mario23174
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/kubernetes/default.nix b/nixos/modules/services/cluster/kubernetes/default.nix
-> @@ -279,6 +296,8 @@ in {
->        # dns addon is enabled by default
->        services.kubernetes.addons.dns.enable = mkDefault true;
->  
-> +      environment.systemPackages = [pkgs.containerd];
+**Describe the bug**
+A clear and concise description of what the bug is.
 
-This probably need to be moved to the `containerd` module.
+**To Reproduce**
+Steps to reproduce the behavior:
+1. ...
+2. ...
+3. ...
+
+**Expected behavior**
+A clear and concise description of what you expected to happen.
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/114964
