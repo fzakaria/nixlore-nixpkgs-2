@@ -1,19 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: add missing lib inputs
-Date: Wed, 03 Mar 2021 14:22:02 +0000
-Message-ID: <114290.c789748774@nixpkgs.nixlore.dev>
-In-Reply-To: <114290@nixpkgs.nixlore.dev>
-References: <114290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.diskcache: 5.1.0 -> 5.2.1, python3Packages.pandas: 1.2.2 -> 1.2.3
+Date: Wed, 03 Mar 2021 14:42:02 +0000
+Message-ID: <114473.rc586473170@nixpkgs.nixlore.dev>
+In-Reply-To: <114473.rc586401413@nixpkgs.nixlore.dev>
+References: <114473@nixpkgs.nixlore.dev> <114473.rc586401413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114290#issuecomment-789748774
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114473#discussion_r586473170
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sure, not blocking here.
+> diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
+> @@ -55,51 +62,47 @@ buildPythonPackage rec {
+> [...]
+> +                "['pandas/src/klib', 'pandas/src', '$cpp_sdk']"
+> +  '';
+>  
+>    doCheck = !stdenv.isAarch64; # upstream doesn't test this architecture
+>  
+>    pytestFlagsArray = [
+>      "--skip-slow"
+>      "--skip-network"
 
-Turns out was pretty simple and doesn't really change anything for users.
-
-Ping @lovesegfault @doronbehar @aszlig @pjones on the beets changes.
+Should not that rather be `"-n" "auto"`?
