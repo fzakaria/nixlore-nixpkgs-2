@@ -1,15 +1,27 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 0.9.14-4 -> 0.9.26
-Date: Wed, 03 Mar 2021 05:55:54 +0000
-Message-ID: <114951.merged.1614750954@nixpkgs.nixlore.dev>
-In-Reply-To: <114951@nixpkgs.nixlore.dev>
-References: <114951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Cleanups
+Date: Wed, 03 Mar 2021 06:11:19 +0000
+Message-ID: <114932.rc586141822@nixpkgs.nixlore.dev>
+In-Reply-To: <114932.rc586101737@nixpkgs.nixlore.dev>
+References: <114932@nixpkgs.nixlore.dev> <114932.rc586101737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114951
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114932#discussion_r586141822
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34644926a422b9f7c105bf1fa7c7bc1f04a17806.
+> diff --git a/pkgs/applications/window-managers/sawfish/default.nix b/pkgs/applications/window-managers/sawfish/default.nix
+> @@ -26,13 +27,27 @@ stdenv.mkDerivation rec {
+> [...]
+> +    libICE
+> +    libSM
+> +    libXinerama
+> +    libXrandr
+> +    libXtst
+> +    pango
+> +    rep-gtk
+> +  ];
+
+Why?
