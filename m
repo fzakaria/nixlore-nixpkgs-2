@@ -1,56 +1,72 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] python3Packaegs.adext: 0.3 -> 0.4.1
-Date: Wed, 03 Mar 2021 21:21:40 +0000
-Message-ID: <115016.patch.842e35e2814c@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] python3Packages.accuweather: 0.0.11 -> 0.1.0
+Date: Wed, 03 Mar 2021 21:21:41 +0000
+Message-ID: <115016.patch.c7b6d1a466a9@nixpkgs.nixlore.dev>
 In-Reply-To: <115016@nixpkgs.nixlore.dev>
 References: <115016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115016/commits/842e35e2814c5950db102679aa5ce3cae1a5a250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115016/commits/c7b6d1a466a93f4d63b5bc73866af58d9d878524
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/adext/default.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ .../python-modules/accuweather/default.nix    | 33 +++++++++++++++----
+ 1 file changed, 27 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/adext/default.nix b/pkgs/development/python-modules/adext/default.nix
-index f3818c93188b..12c86bfc8f5f 100644
---- a/pkgs/development/python-modules/adext/default.nix
-+++ b/pkgs/development/python-modules/adext/default.nix
-@@ -1,24 +1,26 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, setuptools-scm
- , alarmdecoder
- }:
+diff --git a/pkgs/development/python-modules/accuweather/default.nix b/pkgs/development/python-modules/accuweather/default.nix
+index ed6dcb54377e..da2feef18c83 100644
+--- a/pkgs/development/python-modules/accuweather/default.nix
++++ b/pkgs/development/python-modules/accuweather/default.nix
+@@ -1,22 +1,43 @@
+-{ aiohttp, buildPythonPackage, fetchFromGitHub, lib, pytest, pytestCheckHook
+-, pytestcov, pytestrunner, pytest-asyncio, python, pythonOlder }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, pytestrunner
++, aiohttp
++, aioresponses
++, pytestCheckHook
++, pytestcov
++, pytest-asyncio
++}:
  
  buildPythonPackage rec {
-   pname = "adext";
--  version = "0.3";
-+  version = "0.4.1";
+   pname = "accuweather";
+-  version = "0.0.11";
++  version = "0.1.0";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "184qxw6i5ixnhgkjnby4zwn4jg90mxb8xy9vbg80x5w331p4z50f";
-+    sha256 = "1yz1rpfvhbf7kfjck5vadbj9rd3bkx5248whaa3impdrjh7vs03x";
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "bieniu";
+     repo = pname;
+     rev = version;
+-    sha256 = "1sgbw9yldf81phwx6pbvqg9sp767whxymyj0ca9pwx1r6ipr080h";
++    sha256 = "0jp2x7fgg1shgr1fx296rni00lmjjmjgg141giljzizgd04dwgy3";
    };
  
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "alarmdecoder==1.13.2" "alarmdecoder>=1.13.2"
--  '';
-+  nativeBuildInputs = [
-+    setuptools-scm
++  postPatch = ''
++    # we don't have pytest-error-for-skips packaged
++    substituteInPlace pytest.ini --replace "--error-for-skips" ""
++  '';
++
+   nativeBuildInputs = [ pytestrunner ];
++
+   propagatedBuildInputs = [ aiohttp ];
+-  checkInputs = [ pytestCheckHook pytestcov pytest-asyncio ];
++
++  checkInputs = [
++    aioresponses
++    pytestCheckHook
++    pytestcov
++    pytest-asyncio
 +  ];
  
--  propagatedBuildInputs = [ alarmdecoder ];
-+  propagatedBuildInputs = [
-+    alarmdecoder
-+  ];
- 
-   # Tests are not published yet
-   doCheck = false;
+   meta = with lib; {
+     description =
