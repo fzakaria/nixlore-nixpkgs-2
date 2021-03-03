@@ -1,37 +1,22 @@
-From: "yvt" <i@yvt.jp>
+From: "cideM" <cideM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cfdyndns: fix build
-Date: Wed, 03 Mar 2021 16:09:03 +0000
-Message-ID: <114991.patch.0177ea48e2a5@nixpkgs.nixlore.dev>
-In-Reply-To: <114991@nixpkgs.nixlore.dev>
-References: <114991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-mockery: init at 2.5.1
+Date: Wed, 03 Mar 2021 16:11:01 +0000
+Message-ID: <114985.rc586550012@nixpkgs.nixlore.dev>
+In-Reply-To: <114985.rc586508848@nixpkgs.nixlore.dev>
+References: <114985@nixpkgs.nixlore.dev> <114985.rc586508848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114991/commits/0177ea48e2a572360291df6bcc004a4e4eaaf00d
-X-GitHub-Login: yvt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114985#discussion_r586550012
+X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The custom installPhase got broken as the rust build scripts only
-provide $releaseDir in postInstall hooks. The default rust installPhase
-installs the same files, so the custom one is unnecessary.
----
- pkgs/applications/networking/dyndns/cfdyndns/default.nix | 5 -----
- 1 file changed, 5 deletions(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -3071,6 +3071,12 @@
+>      githubId = 1276854;
+>      name = "Florian Peter";
+>    };
+> +  fbrs = {
 
-diff --git a/pkgs/applications/networking/dyndns/cfdyndns/default.nix b/pkgs/applications/networking/dyndns/cfdyndns/default.nix
-index dae9ad3bc33c..51f62529e9c9 100644
---- a/pkgs/applications/networking/dyndns/cfdyndns/default.nix
-+++ b/pkgs/applications/networking/dyndns/cfdyndns/default.nix
-@@ -17,11 +17,6 @@ buildRustPackage rec {
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl ];
- 
--  installPhase = ''
--    mkdir -p $out/bin
--    cp -p $releaseDir/cfdyndns $out/bin/
--  '';
--
-   meta = with lib; {
-     description = "CloudFlare Dynamic DNS Client";
-     homepage = "https://github.com/colemickens/cfdyndns";
+Done
