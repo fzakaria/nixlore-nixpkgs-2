@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinentry_mac: make it compile on arm64
-Date: Wed, 03 Mar 2021 19:24:08 +0000
-Message-ID: <114893.reopened.1614799448@nixpkgs.nixlore.dev>
-In-Reply-To: <114893@nixpkgs.nixlore.dev>
-References: <114893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.google-cloud-bigquery: 2.9.0 -> 2.10.0
+Date: Wed, 03 Mar 2021 19:25:37 +0000
+Message-ID: <114810.merged.1614799537@nixpkgs.nixlore.dev>
+In-Reply-To: <114810@nixpkgs.nixlore.dev>
+References: <114810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114810
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as f456b461ea8ea2cd5e9be382ea769a1c19086177.
