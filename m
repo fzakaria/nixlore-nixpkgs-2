@@ -1,50 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] drone-runner-exec: init at unstable-2020-04-19
-Date: Wed, 03 Mar 2021 17:40:54 +0000
-Message-ID: <115003.c789924647@nixpkgs.nixlore.dev>
-In-Reply-To: <115003@nixpkgs.nixlore.dev>
-References: <115003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-mockery: init at 2.5.1
+Date: Wed, 03 Mar 2021 17:41:05 +0000
+Message-ID: <114985.merged.1614793265@nixpkgs.nixlore.dev>
+In-Reply-To: <114985@nixpkgs.nixlore.dev>
+References: <114985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115003#issuecomment-789924647
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114985
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115003` at bd691a87 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- drone-runner-exec <https://gist.github.com/3ec2a759e0b0d410933d2b732e54f615>
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `stdenv`.
-Near pkgs/development/tools/continuous-integration/drone-runner-exec/default.nix:2:3:
-```
-  |
-2 | , stdenv
-  |   ^
-```
---------
-
-Result of `nixpkgs-review pr 115003` at bd691a87 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- drone-runner-exec <https://gist.github.com/b508915dbebc4f05c78bfcd5a0f08b01>
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `stdenv`.
-Near pkgs/development/tools/continuous-integration/drone-runner-exec/default.nix:2:3:
-```
-  |
-2 | , stdenv
-  |   ^
-```
+Merged into master as f0ca9c829d54cad969fd109d6ade49174e09a528.
