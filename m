@@ -1,33 +1,37 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] keycloak: 12.0.3 -> 12.0.4
-Date: Wed, 03 Mar 2021 09:53:22 +0000
-Message-ID: <114967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keycloak: 12.0.3 -> 12.0.4
+Date: Wed, 03 Mar 2021 09:53:23 +0000
+Message-ID: <114967.patch.106ecc62952f@nixpkgs.nixlore.dev>
+In-Reply-To: <114967@nixpkgs.nixlore.dev>
+References: <114967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114967/commits/106ecc62952f0892827d39edae934a849fc99d14
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Backport of #114924.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit e1bd676313083ffe14a54ed3d3e6942c2ae55d20)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114967
-base-commit: 4d0ee90c6e253d40920f8dae5edb717a7d6f151d
+ pkgs/servers/keycloak/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/keycloak/default.nix b/pkgs/servers/keycloak/default.nix
+index 7df0b4e6549f..5f8c66484b05 100644
+--- a/pkgs/servers/keycloak/default.nix
++++ b/pkgs/servers/keycloak/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname   = "keycloak";
+-  version = "12.0.3";
++  version = "12.0.4";
+ 
+   src = fetchzip {
+     url    = "https://github.com/keycloak/keycloak/releases/download/${version}/keycloak-${version}.zip";
+-    sha256 = "sha256-YUeSX02iLhrGzItnbUbK8ib7IfWG3+2k154cTPAt8Wc=";
++    sha256 = "sha256-7DKKpuKPoSKIpfvhCvLzuyepbmixgq0+o+83FKi6Dwc=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
