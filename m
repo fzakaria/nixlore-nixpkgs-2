@@ -1,136 +1,64 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "xunam" <xunam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: beets-check plugin's tests are broken
-Date: Wed, 03 Mar 2021 16:26:25 +0000
-Message-ID: <114994@nixpkgs.nixlore.dev>
+Subject: gimp plugin wavelet-sharpen replaces gimp on upgrade
+Date: Wed, 03 Mar 2021 16:29:09 +0000
+Message-ID: <114995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114994
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114995
+X-GitHub-Login: xunam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Describe the bug**
+Using the current unstable channel, if install `gimp` in my user environment and then do an upgrade, Nix replaces `gimp` with the `wavelet-sharpen` plugin and effectively uninstalls `gimp` itself from the user environment. This does not happen in the stable branch `20.09`.
+
+**To Reproduce**
+Here is a transcript of what happens:
+```
+$ which gimp
+which: no gimp in (/run/wrappers/bin:/home/manu/.nix-profile/bin:/etc/profiles/per-user/manu/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin)
+$ nix-env -iA nixpkgs.gimp
+installing 'gimp-2.10.22'
+$ which gimp
+/home/manu/.nix-profile/bin/gimp
+$ nix-env -q | grep gimp
+gimp-2.10.22
+$ nix-env --upgrade
+upgrading 'gimp-2.10.22' to 'gimp-2.10.22-plugin-wavelet-sharpen-0.1.2'
+$ which gimp
+which: no gimp in (/run/wrappers/bin:/home/manu/.nix-profile/bin:/etc/profiles/per-user/manu/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin)
+$ nix-env -q | grep gimp
+gimp-2.10.22-plugin-wavelet-sharpen-0.1.2
+$ nix-env --uninstall gimp
+uninstalling 'gimp-2.10.22-plugin-wavelet-sharpen-0.1.2'
 ```
 
-running install tests
-/nix/store/4kpxs30zfpq2650jnlgcyb5i98nmmh33-beets-unstable-2021-01-29/lib/python3.8/site-packages/beets/mediafile.py:21: UserWarning: beets.mediafile is deprecated; use mediafile instead
-  warnings.warn("beets.mediafile is deprecated; use mediafile instead")
-............................EE............
-======================================================================
-ERROR: test_convert_command (test.integration_test.ConvertTest)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/build/source/test/integration_test.py", line 185, in test_convert_command
-    beets.ui._raw_main(['convert', 'ok.ogg'])
-  File "/nix/store/4kpxs30zfpq2650jnlgcyb5i98nmmh33-beets-unstable-2021-01-29/lib/python3.8/site-packages/beets/ui/__init__.py", line 1264, in _raw_main
-    subcommand, suboptions, subargs = parser.parse_subcommand(subargs)
-  File "/nix/store/4kpxs30zfpq2650jnlgcyb5i98nmmh33-beets-unstable-2021-01-29/lib/python3.8/site-packages/beets/ui/__init__.py", line 1094, in parse_subcommand
-    raise UserError(u"unknown command '{0}'".format(cmdname))
-beets.ui.UserError: unknown command 'convert'
--------------------- >> begin captured logging << --------------------
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: no user configuration found at /build/tmpvcmt5spe/config.yaml
-beets: DEBUG: data directory: /build/tmpvcmt5spe
-beets: DEBUG: plugin paths:
-beets: DEBUG: Sending event: pluginload
-beets: DEBUG: library database: /build/tmpvcmt5spe/library.db
-library directory: /build/tmpvcmt5spe/libdir
-beets: DEBUG: Sending event: library_opened
---------------------- >> end captured logging << ---------------------
+**Expected behavior**
+I expect `gimp` to be upgraded.
 
-======================================================================
-ERROR: test_update_after_keep_new_convert (test.integration_test.ConvertTest)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/build/source/test/integration_test.py", line 192, in test_update_after_keep_new_convert
-    beets.ui._raw_main(['convert', '--keep-new', 'ok.ogg'])
-  File "/nix/store/4kpxs30zfpq2650jnlgcyb5i98nmmh33-beets-unstable-2021-01-29/lib/python3.8/site-packages/beets/ui/__init__.py", line 1264, in _raw_main
-    subcommand, suboptions, subargs = parser.parse_subcommand(subargs)
-  File "/nix/store/4kpxs30zfpq2650jnlgcyb5i98nmmh33-beets-unstable-2021-01-29/lib/python3.8/site-packages/beets/ui/__init__.py", line 1094, in parse_subcommand
-    raise UserError(u"unknown command '{0}'".format(cmdname))
-beets.ui.UserError: unknown command 'convert'
--------------------- >> begin captured logging << --------------------
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: no user configuration found at /build/tmp8xd7b829/config.yaml
-beets: DEBUG: data directory: /build/tmp8xd7b829
-beets: DEBUG: plugin paths:
-beets: DEBUG: Sending event: pluginload
-beets: DEBUG: library database: /build/tmp8xd7b829/library.db
-library directory: /build/tmp8xd7b829/libdir
-beets: DEBUG: Sending event: library_opened
---------------------- >> end captured logging << ---------------------
+Apparently, the fact that that `gimp-2.10.22-plugin-wavelet-sharpen-0.1.2` contains numbers in the middle is the source of the problem, as if `2.10.22-plugin-wavelet-sharpen-0.1.2` was a version number, and higher than `2.10.22`.
 
-Name                 Stmts   Miss  Cover
-----------------------------------------
-beetsplug/check.py     316     19    94%
-----------------------------------------------------------------------
-Ran 42 tests in 8.415s
-
-FAILED (errors=2)
-builder for '/nix/store/1wjywzypgl7y0fg7b1aq0z93j028rym6-beets-check.drv' failed with exit code 1
-error: build of '/nix/store/1wjywzypgl7y0fg7b1aq0z93j028rym6-beets-check.drv' failed
-```
 **Notify maintainers**
-
-@lovesegfault
+The `gimp` package is maintained by @jtojnar, I don't know about the `wavelet-sharpen` plugin.
 
 **Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.99, NixOS, 20.09.3246.d4189f68fdb (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(manu): `"nixpkgs-21.05pre273332.5df05c902cd"`
+ - channels(root): `"nixos-20.09.3343.8d82c865b41"`
+ - nixpkgs: `/home/manu/.nix-defexpr/channels/nixpkgs`
 
 Maintainer information:
 ```yaml
 # a list of nixpkgs attributes affected by the problem
-attribute: beets
+attribute: gimp
 # a list of nixos modules affected by the problem
 module:
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/114994
+GitHub: https://github.com/NixOS/nixpkgs/issues/114995
