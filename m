@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.ge25519: init at 0.2.0
-Date: Wed, 03 Mar 2021 13:46:58 +0000
-Message-ID: <114980.rc586428875@nixpkgs.nixlore.dev>
-In-Reply-To: <114980.patch.e83c692f972c@nixpkgs.nixlore.dev>
-References: <114980@nixpkgs.nixlore.dev> <114980.patch.e83c692f972c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strace: assert isLinux to avoid eval error on darwin
+Date: Wed, 03 Mar 2021 13:47:05 +0000
+Message-ID: <114974.c789725343@nixpkgs.nixlore.dev>
+In-Reply-To: <114974@nixpkgs.nixlore.dev>
+References: <114974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114980#discussion_r586428875
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114974#issuecomment-789725343
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fountains/default.nix b/pkgs/development/python-modules/fountains/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  propagatedBuildInputs = [
-> +    bitlist
-> +  ];
-> +
-> +  # There are no tests at the moment only the requirement in tests_require
-> +  postPatch = ''
-> +    sed -i "/tests_require=["nose"],/d" setup.py
-> +  '';
-
-Why patch this if we set `doCheck = false` anyway?
+@Ma27 I understand, but `strace` is the only package where evaluation fails when querying for `buildInputs` because of the conditional attribute of `libunwind`. In that example, I would query for `buildInputs` anyway because darwin was not found in the supported platforms (see #114976).
