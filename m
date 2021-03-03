@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nextcloud21: init at 21.0.0, set as default version
-Date: Tue, 02 Mar 2021 23:05:06 +0000
-Message-ID: <113958.c789287320@nixpkgs.nixlore.dev>
-In-Reply-To: <113958@nixpkgs.nixlore.dev>
-References: <113958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.directories: init at 0.2
+Date: Wed, 03 Mar 2021 07:41:56 +0000
+Message-ID: <114038.merged.1614757316@nixpkgs.nixlore.dev>
+In-Reply-To: <114038@nixpkgs.nixlore.dev>
+References: <114038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113958#issuecomment-789287320
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114038
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be an open issue. However, my instance is running perfectly fine for a while and older versions are still available. Is there anything else to add, otherwise I'd merge soon :)
+Merged into master as 2517018ac2586c74cba2ef4e7bf1fd7fbc2e4ef1.
