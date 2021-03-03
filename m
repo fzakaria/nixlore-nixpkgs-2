@@ -1,17 +1,21 @@
-From: "JonathanReeve" <JonathanReeve@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protege: init at 5.5.0
-Date: Mon, 01 Mar 2021 17:41:03 +0000
-Message-ID: <97365.c788137409@nixpkgs.nixlore.dev>
-In-Reply-To: <97365@nixpkgs.nixlore.dev>
-References: <97365@nixpkgs.nixlore.dev>
+Subject: Re: Blender segfaults on OpenCL render
+Date: Wed, 03 Mar 2021 07:54:49 +0000
+Message-ID: <97401.c789516544@nixpkgs.nixlore.dev>
+In-Reply-To: <97401@nixpkgs.nixlore.dev>
+References: <97401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97365#issuecomment-788137409
-X-GitHub-Login: JonathanReeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97401#issuecomment-789516544
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd love to see this package included. What can be done to fix it up? One thing is, I notice it doesn't build unless I also include `appimagekit`, which provides the `desktop-file-validate' binary it needs. 
+It seems that upstream now explicitly states that ROCm is only for headless deployments:
 
-But then it seems to give lots of errors while running it, so I'm not sure what's going on here.
+https://github.com/RadeonOpenCompute/ROCm/commit/6fb55e6f459ca2bcddba6c9b7ac39345fa7a51b7
+
+Given the risks of compiling Mesa against a vendor fork (we get to fix any bugs), I think that we should just document this in the AMD -> OpenCL section of the manual and leave it at that. Do you agree @acowley ?
+
+Given this and the lack of RDNA support, I guess the future of OpenCL for GUI apps is with Mesa's Clover.
