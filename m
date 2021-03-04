@@ -1,37 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] messer-slim: 3.2.1 -> 3.6
-Date: Thu, 04 Mar 2021 18:41:57 +0000
-Message-ID: <115122.patch.12cde5ea853c@nixpkgs.nixlore.dev>
-In-Reply-To: <115122@nixpkgs.nixlore.dev>
-References: <115122@nixpkgs.nixlore.dev>
+Subject: Re: Haskell aarch64 packages are now failing on unstable
+Date: Thu, 04 Mar 2021 18:43:49 +0000
+Message-ID: <115117.c790842077@nixpkgs.nixlore.dev>
+In-Reply-To: <115117@nixpkgs.nixlore.dev>
+References: <115117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115122/commits/12cde5ea853cf4b3ca03848cdde7d0af73d6ed12
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115117#issuecomment-790842077
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/messer-slim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ghc8104 has [always](https://github.com/NixOS/nixpkgs/blame/2a1bda47f7a3365daa6c73dd86d1d28c02f526db/pkgs/development/compilers/ghc/8.10.4.nix#L256) had a 24 hour timeout.
 
-diff --git a/pkgs/applications/science/biology/messer-slim/default.nix b/pkgs/applications/science/biology/messer-slim/default.nix
-index 687a2a985f28..9d9e46bc7800 100644
---- a/pkgs/applications/science/biology/messer-slim/default.nix
-+++ b/pkgs/applications/science/biology/messer-slim/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchurl, cmake, gcc, gcc-unwrapped }:
- 
- stdenv.mkDerivation rec {
--  version = "3.2.1";
-+  version = "3.6";
-   pname = "messer-slim";
- 
-   src = fetchurl {
-     url = "https://github.com/MesserLab/SLiM/archive/v${version}.tar.gz";
--    sha256 = "1j3ssjvxpsc21mmzj59kwimglz8pdazi5w6wplmx11x744k77wa1";
-+    sha256 = "sha256-djWUKB+NW2a/6oaAMcH0Ul/R/XPHvGDbwlfeFmkbMOY=";
-   };
- 
-   nativeBuildInputs = [ cmake gcc gcc-unwrapped ];
+This seems to be a hydra bug. Some ideas:
+ - Maybe it's because hydra tried to build ghc from https://hydra.nixos.org/build/138142449, where it is not an attribute (with meta) but a mere dependency of a derivation (therefore without meta?)
+ - It's in cross-trunk, which means it probably didn't encounter the meta.timeout attribute, as it's not directly in an attribute of the release file there.
+
+I've restarted it from [here in trunk](https://hydra.nixos.org/build/138150118), hoping that it picks up the extended timeout that way.
