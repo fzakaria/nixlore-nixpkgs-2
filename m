@@ -1,39 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] python3Packages.pytile: 5.1.1 -> 5.2.1
-Date: Thu, 04 Mar 2021 21:35:53 +0000
-Message-ID: <115143.patch.3c96af5e445f@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] python3Packages.regenmaschine: 3.1.1 -> 3.1.2
+Date: Thu, 04 Mar 2021 21:35:54 +0000
+Message-ID: <115143.patch.7155db92bc67@nixpkgs.nixlore.dev>
 In-Reply-To: <115143@nixpkgs.nixlore.dev>
 References: <115143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115143/commits/3c96af5e445f4f9736dac1642a2f847625c6dc5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115143/commits/7155db92bc67d3ed7a65734aa6b4850fd9f7e984
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytile/default.nix | 4 ++--
+ pkgs/development/python-modules/regenmaschine/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytile/default.nix b/pkgs/development/python-modules/pytile/default.nix
-index 226fdbc715e6..0d4be1442c1a 100644
---- a/pkgs/development/python-modules/pytile/default.nix
-+++ b/pkgs/development/python-modules/pytile/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/regenmaschine/default.nix b/pkgs/development/python-modules/regenmaschine/default.nix
+index 3380ef99f180..02ac2da96726 100644
+--- a/pkgs/development/python-modules/regenmaschine/default.nix
++++ b/pkgs/development/python-modules/regenmaschine/default.nix
+@@ -14,14 +14,14 @@
  
  buildPythonPackage rec {
-   pname = "pytile";
--  version = "5.1.1";
-+  version = "5.2.1";
-   disabled = pythonAtLeast "3.9";
+   pname = "regenmaschine";
+-  version = "3.1.1";
++  version = "3.1.2";
+   format = "pyproject";
  
    src = fetchFromGitHub {
      owner = "bachya";
      repo = pname;
      rev = version;
--    sha256 = "sha256-bVoFTaK/Alemtc5I+Z/M9y/FWczvJ+P86R0DMD89/BM=";
-+    sha256 = "sha256-/QaIMNImeZuAocxU9dfDoudcgJEkjv1doo7KR9TrwzQ=";
+-    sha256 = "0m6i7vspp8ssdk2k32kznql1j8gkp300kzb7pk67hzvpijdy3mca";
++    sha256 = "sha256-lARti3Sb/jh7h8x+lFLqkM/BlL6XmELm46owsL041Cw=";
    };
  
-   format = "pyproject";
+   nativeBuildInputs = [ poetry-core ];
