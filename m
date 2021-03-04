@@ -1,38 +1,38 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] fly: 6.7.3 -> 6.7.4
-Date: Thu, 04 Mar 2021 10:03:14 +0000
-Message-ID: <115058.patch.87c6fa8cc46b@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] folly: 2021.01.18.01 -> 2021.01.25.00
+Date: Thu, 04 Mar 2021 10:03:15 +0000
+Message-ID: <115058.patch.d7c59a4a4d0f@nixpkgs.nixlore.dev>
 In-Reply-To: <115058@nixpkgs.nixlore.dev>
 References: <115058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/87c6fa8cc46b89012cb55c880e088c236bb4159a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/d7c59a4a4d0f587b3b8d3b968cf95b5b28c52338
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/continuous-integration/fly/default.nix | 4 ++--
+ pkgs/development/libraries/folly/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/continuous-integration/fly/default.nix b/pkgs/development/tools/continuous-integration/fly/default.nix
-index 855fd879a8e2..3fa1b7b95f30 100644
---- a/pkgs/development/tools/continuous-integration/fly/default.nix
-+++ b/pkgs/development/tools/continuous-integration/fly/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/libraries/folly/default.nix b/pkgs/development/libraries/folly/default.nix
+index 51666cb8828e..063678cbccc1 100644
+--- a/pkgs/development/libraries/folly/default.nix
++++ b/pkgs/development/libraries/folly/default.nix
+@@ -19,13 +19,13 @@
  
- buildGoModule rec {
-   pname = "fly";
--  version = "6.7.3";
-+  version = "6.7.4";
+ stdenv.mkDerivation (rec {
+   pname = "folly";
+-  version = "2021.01.18.01";
++  version = "2021.01.25.00";
  
    src = fetchFromGitHub {
-     owner = "concourse";
-     repo = "concourse";
+     owner = "facebook";
+     repo = "folly";
      rev = "v${version}";
--    sha256 = "sha256-XaoM/1YuHBl8ndPz3EByW1X0CzTuvJ5ju11mStbJnEU=";
-+    sha256 = "sha256-EFcgS+ZrmdrIwHAzwSuQFe7UgeWsTRjm2sDv5COdi/k=";
+-    sha256 = "sha256-Q70zD+8maRQp+f1fqPyhJEpjVYt3eORD85fIk7Za9lw=";
++    sha256 = "sha256-n2cpXdjPZYNjvSHBZFFn3JFwqYCFWc8qSKwet80LtJE=";
    };
  
-   vendorSha256 = "sha256-xeptlcJLj+R1BdC8Rdi3hsJVxdrmvfeTMsrhMNGrXi8=";
+   nativeBuildInputs = [
