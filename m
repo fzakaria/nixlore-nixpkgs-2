@@ -1,40 +1,15 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python2Packages.requests: Unbreak
-Date: Thu, 04 Mar 2021 07:45:41 +0000
-Message-ID: <115048.patch.7fdf9d8bcab4@nixpkgs.nixlore.dev>
-In-Reply-To: <115048@nixpkgs.nixlore.dev>
-References: <115048@nixpkgs.nixlore.dev>
+Subject: Re: gimp plugin wavelet-sharpen replaces gimp on upgrade
+Date: Thu, 04 Mar 2021 07:50:13 +0000
+Message-ID: <114995.c790403201@nixpkgs.nixlore.dev>
+In-Reply-To: <114995@nixpkgs.nixlore.dev>
+References: <114995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115048/commits/7fdf9d8bcab4b8ea5dcc7f7fa3d5f8ab47a72923
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114995#issuecomment-790403201
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/requests/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/requests/default.nix b/pkgs/development/python-modules/requests/default.nix
-index 20ba44ee2a86..060866b04e87 100644
---- a/pkgs/development/python-modules/requests/default.nix
-+++ b/pkgs/development/python-modules/requests/default.nix
-@@ -33,6 +33,9 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  # AttributeError: 'KeywordMapping' object has no attribute 'get'
-+  doCheck = ! isPy27;
-+
-   disabledTests = [
-     # Disable tests that require network access and use httpbin
-     "requests.api.request"
-@@ -56,7 +59,5 @@ buildPythonPackage rec {
-     homepage = "http://docs.python-requests.org/en/latest/";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ fab ];
--    # AttributeError: 'KeywordMapping' object has no attribute 'get'
--    broken = isPy27;
-   };
- }
+On NixOS you probably shouldn't use nix-env at all (use configuration.nix or home-manager instead) and documentation should not encourage to use it imo: https://github.com/NixOS/nixos-homepage/issues/672
