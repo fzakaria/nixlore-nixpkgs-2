@@ -1,56 +1,43 @@
 From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/71] Native support for Apple Silicon
-Date: Wed, 03 Mar 2021 21:47:31 +0000
-Message-ID: <105026.c790083837@nixpkgs.nixlore.dev>
+Date: Thu, 04 Mar 2021 06:03:01 +0000
+Message-ID: <105026.rc587169144@nixpkgs.nixlore.dev>
 In-Reply-To: <105026@nixpkgs.nixlore.dev>
 References: <105026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026#issuecomment-790083837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026#discussion_r587169144
 X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something isn't right with `as`:
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -481,6 +481,11 @@ stdenv.mkDerivation {
+>        substituteAll ${../wrapper-common/utils.bash} $out/nix-support/utils.bash
+>      ''
+>  
+> +    + optionalString stdenv.targetPlatform.isDarwin ''
+> +      echo "-arch ${targetPlatform.darwinArch}" >> $out/nix-support/cc-cflags
+> +      echo "-m${targetPlatform.darwinPlatform}-version-min=${targetPlatform.darwinMinVersion}" >> $out/nix-support/cc-cflags-before
+
+Clang allows both `macos` and `macosx`:
+
+* https://github.com/llvm/llvm-project/blob/llvmorg-11.1.0/clang/include/clang/Driver/Options.td#L2225-L2228
+
+The former was introduced here:
+
+* https://github.com/llvm/llvm-project/commit/921ab758548f2b9b611a4769c1d34ab46650ac5d
+
+But GCC (working on a PR) only takes `macosx`:
+
+* https://github.com/gcc-mirror/gcc/blob/releases/gcc-10.2.0/gcc/config/darwin.opt#L65-L69
+
+This results in errors when compiling anything with GCC:
 
 ```
-$ /nix/store/msy6hv0z8kwnbvi1d0qrmm0zb593ifwb-clang-wrapper-11.1.0/bin/as --version
-/nix/store/msy6hv0z8kwnbvi1d0qrmm0zb593ifwb-clang-wrapper-11.1.0/bin/as: assembler (/nix/store/86h4hjm3a0i2d3rzdbg9y31d96244y05-cctools-port-949.0.1/libexec/as/arm64/as or /nix/store/86h4hjm3a0i2d3rzdbg9y31d96244y05-cctools-port-949.0.1/libexec/as/arm64/as) for architecture arm64 not installed
-Installed assemblers are:
-/nix/store/86h4hjm3a0i2d3rzdbg9y31d96244y05-cctools-port-949.0.1/libexec/as/ppc64/as for architecture ppc64
-/nix/store/86h4hjm3a0i2d3rzdbg9y31d96244y05-cctools-port-949.0.1/libexec/as/x86_64/as for architecture x86_64
-/nix/store/86h4hjm3a0i2d3rzdbg9y31d96244y05-cctools-port-949.0.1/libexec/as/ppc/as for architecture ppc
-/nix/store/86h4hjm3a0i2d3rzdbg9y31d96244y05-cctools-port-949.0.1/libexec/as/i386/as for architecture i386
-/nix/store/86h4hjm3a0i2d3rzdbg9y31d96244y05-cctools-port-949.0.1/libexec/as/arm/as for architecture arm
+g++ -O2 -g rig.cc -o rig -Wall -DDATADIR="\"/nix/store/dlz0hkf17qdh84cnpjamawi0p41y8qcj-rig-1.11/share/rig\""
+g++: error: unrecognized command-line option '-mmacos-version-min=11.0'; did you mean '-mmacosx-version-min='?
 ```
 
-Compare this to Apple's:
-
-```
-$ /usr/bin/as -v
-Apple clang version 12.0.0 (clang-1200.0.32.29)
-Target: arm64-apple-darwin20.3.0
-Thread model: posix
-InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
- "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang" -cc1as -triple arm64-apple-macosx11.0.0 -filetype obj -main-file-name - -target-cpu vortex -target-feature +v8.3a -target-feature +fp-armv8 -target-feature +neon -target-feature +crc -target-feature +crypto -target-feature +fullfp16 -target-feature +ras -target-feature +lse -target-feature +rdm -target-feature +rcpc -target-feature +zcm -target-feature +zcz -target-feature +sha2 -target-feature +aes -fdebug-compilation-dir /Users/ivan/projects/nixpkgs -dwarf-debug-producer "Apple clang version 12.0.0 (clang-1200.0.32.29)" -dwarf-version=4 -mrelocation-model pic -o a.out -
-```
-
-It seems that `cctools` from Xcode are newer (not available [here](https://opensource.apple.com/source/cctools/)):
-
-```
-$ /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/as/x86_64/as -v
-Apple Inc version cctools-977.1, GNU assembler version 1.38
-```
-
-But they don't include arm64 either:
-
-```
-$ ls -l /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/as
-total 0
-drwxr-xr-x  3 root  wheel  96 Jan  8 15:54 arm
-drwxr-xr-x  3 root  wheel  96 Jan  8 15:54 i386
-drwxr-xr-x  3 root  wheel  96 Jan  8 15:54 x86_64
-```
-
-For ocaml I was able to work around it in #114525, but it seems like it should be fixed somehow.
+Should we switch back to `macosx` or do something else?
