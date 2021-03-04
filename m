@@ -1,106 +1,38 @@
-From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
+From: "CrystalGamma" <user@talos-nixos.local>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] ryujinx: 1.0.6416 -> 1.0.6448
-Date: Thu, 04 Mar 2021 10:03:00 +0000
-Message-ID: <115058.patch.474185df9d57@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] mtxclient: 0.4.0 -> 0.4.1
+Date: Thu, 04 Mar 2021 10:03:01 +0000
+Message-ID: <115058.patch.8b9155e636fd@nixpkgs.nixlore.dev>
 In-Reply-To: <115058@nixpkgs.nixlore.dev>
 References: <115058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/474185df9d575df413b5d58f414b9ac96dd3359a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/8b9155e636fdf64a4462b3677874e5748deef1d9
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/ryujinx/default.nix       | 15 ++++++---
- .../emulators/ryujinx/disable-updater.patch   | 33 +++++++++++++++++++
- 2 files changed, 43 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/misc/emulators/ryujinx/disable-updater.patch
+ pkgs/development/libraries/mtxclient/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/emulators/ryujinx/default.nix b/pkgs/misc/emulators/ryujinx/default.nix
-index c30ab195180f..db6e75b9d4e8 100644
---- a/pkgs/misc/emulators/ryujinx/default.nix
-+++ b/pkgs/misc/emulators/ryujinx/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchFromGitHub, fetchurl, makeWrapper, makeDesktopItem, linkFarmFromDrvs
- , dotnet-sdk_5, dotnetPackages, dotnetCorePackages
--, SDL2, libX11, openal
-+, SDL2, libX11, ffmpeg, openal, libsoundio
- , gtk3, gobject-introspection, gdk-pixbuf, wrapGAppsHook
- }:
+diff --git a/pkgs/development/libraries/mtxclient/default.nix b/pkgs/development/libraries/mtxclient/default.nix
+index d1834de55588..761026440f78 100644
+--- a/pkgs/development/libraries/mtxclient/default.nix
++++ b/pkgs/development/libraries/mtxclient/default.nix
+@@ -12,13 +12,13 @@
  
-@@ -9,17 +9,19 @@ let
-     SDL2
-     gtk3
-     libX11
-+    ffmpeg
-     openal
-+    libsoundio
-   ];
- in stdenv.mkDerivation rec {
-   pname = "ryujinx";
--  version = "1.0.6416"; # Versioning is based off of the official appveyor builds: https://ci.appveyor.com/project/gdkchan/ryujinx
-+  version = "1.0.6448"; # Versioning is based off of the official appveyor builds: https://ci.appveyor.com/project/gdkchan/ryujinx
+ stdenv.mkDerivation rec {
+   pname = "mtxclient";
+-  version = "0.4.0";
++  version = "0.4.1";
  
    src = fetchFromGitHub {
-     owner = "Ryujinx";
-     repo = "Ryujinx";
--    rev = "ad491b5570ec428d0d87d56426b03125e2ca5220";
--    sha256 = "0gjrvdh6n26r9kkljiw9xvmvb47vmpwsjxi4iv41ir3nsdigdvsn";
-+    rev = "9eb0ab05c6e820e113b3c61cbacd9b085b2819c4";
-+    sha256 = "168nm7p6lqswmsya6gf3296ligyjabqmbrdzginkcviii643yslz";
+     owner = "Nheko-Reborn";
+     repo = "mtxclient";
+     rev = "v${version}";
+-    sha256 = "1x820rcfz5r203dc8a0rzavcjjx10fsv1dicqg65m6kxx1w95j5r";
++    sha256 = "1044zil3izhb3whhfjah7w0kg5mr3hys32cjffky681d3mb3wi5n";
    };
  
-   nativeBuildInputs = [ dotnet-sdk_5 dotnetPackages.Nuget makeWrapper wrapGAppsHook gobject-introspection gdk-pixbuf ];
-@@ -32,7 +34,10 @@ in stdenv.mkDerivation rec {
-     };
-   });
- 
--  patches = [ ./log.patch ]; # Without this, Ryujinx tries to write logs to the nix store. This patch makes it write to "~/.config/Ryujinx/Logs" on Linux.
-+  patches = [
-+    ./log.patch # Without this, Ryujinx attempts to write logs to the nix store. This patch makes it write to "~/.config/Ryujinx/Logs" on Linux.
-+    ./disable-updater.patch # This disables the auto-updater, which does not work as it attempts to modify the nix store.
-+  ];
- 
-   configurePhase = ''
-     runHook preConfigure
-diff --git a/pkgs/misc/emulators/ryujinx/disable-updater.patch b/pkgs/misc/emulators/ryujinx/disable-updater.patch
-new file mode 100644
-index 000000000000..e233aec7ca13
---- /dev/null
-+++ b/pkgs/misc/emulators/ryujinx/disable-updater.patch
-@@ -0,0 +1,33 @@
-+diff --git a/Ryujinx/Program.cs b/Ryujinx/Program.cs
-+index 29043bb8..d3973c7c 100644
-+--- a/Ryujinx/Program.cs
-++++ b/Ryujinx/Program.cs
-+@@ -54,9 +54,6 @@ namespace Ryujinx
-+                 }
-+             }
-+
-+-            // Delete backup files after updating.
-+-            Task.Run(Updater.CleanupUpdate);
-+-
-+             Toolkit.Init(new ToolkitOptions
-+             {
-+                 Backend = PlatformBackend.PreferNative
-+@@ -146,11 +143,6 @@ namespace Ryujinx
-+                 mainWindow.LoadApplication(launchPathArg);
-+             }
-+
-+-            if (ConfigurationState.Instance.CheckUpdatesOnStart.Value && Updater.CanUpdate(false))
-+-            {
-+-                _ = Updater.BeginParse(mainWindow, false);
-+-            }
-+-
-+             Application.Run();
-+         }
-+
-+@@ -200,4 +192,4 @@ namespace Ryujinx
-+             Logger.Shutdown();
-+         }
-+     }
-+-}
-+\ No newline at end of file
-++}
+   cmakeFlags = [
