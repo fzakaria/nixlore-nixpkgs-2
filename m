@@ -1,66 +1,55 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/nextcloud: add `defaultPhoneRegion` option for v21
-Date: Thu, 04 Mar 2021 21:23:00 +0000
-Message-ID: <115142.patch.003a265ad617@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/nextcloud: update nginx config
+Date: Thu, 04 Mar 2021 21:23:01 +0000
+Message-ID: <115142.patch.43fca40ea34b@nixpkgs.nixlore.dev>
 In-Reply-To: <115142@nixpkgs.nixlore.dev>
 References: <115142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115142/commits/003a265ad6177d4b092e23c80ccf4755c62ef1ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115142/commits/43fca40ea34b564efcfb04fe1bef4c302efb6909
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b1f65920c357b5cdde7123fabdc7a2af4d07f93e)
+Please note that I didn't use the current nginx config from the
+administration manual as this would've broken ACME challenges[1].
+
+Also added a fix for Microsoft clients.
+
+[1] https://github.com/nextcloud/documentation/pull/5825#issuecomment-783977761
+
+(cherry picked from commit 797721423ca052dda400c0e1b1889c15f1972f29)
 ---
- nixos/modules/services/web-apps/nextcloud.nix | 22 +++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ nixos/modules/services/web-apps/nextcloud.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index c9fd283ad8df..c4adf82f0646 100644
+index c4adf82f0646..87be14e7c12e 100644
 --- a/nixos/modules/services/web-apps/nextcloud.nix
 +++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -264,6 +264,24 @@ in {
-           may be served via HTTPS.
-         '';
-       };
-+
-+      defaultPhoneRegion = mkOption {
-+        default = null;
-+        type = types.nullOr types.str;
-+        example = "DE";
-+        description = ''
-+          <warning>
-+           <para>This option exists since Nextcloud 21! If older versions are used,
-+            this will throw an eval-error!</para>
-+          </warning>
-+
-+          <link xlink:href="https://www.iso.org/iso-3166-country-codes.html">ISO 3611-1</link>
-+          country codes for automatic phone-number detection without a country code.
-+
-+          With e.g. <literal>DE</literal> set, the <literal>+49</literal> can be omitted for
-+          phone-numbers.
-+        '';
-+      };
-     };
- 
-     caching = {
-@@ -329,6 +347,9 @@ in {
-             && !(acfg.adminpass != null && acfg.adminpassFile != null));
-           message = "Please specify exactly one of adminpass or adminpassFile";
-         }
-+        { assertion = versionOlder cfg.package.version "21" -> cfg.config.defaultPhoneRegion == null;
-+          message = "The `defaultPhoneRegion'-setting is only supported for Nextcloud >=21!";
-+        }
-       ];
- 
-       warnings = []
-@@ -434,6 +455,7 @@ in {
-               'dbtype' => '${c.dbtype}',
-               'trusted_domains' => ${writePhpArrary ([ cfg.hostName ] ++ c.extraTrustedDomains)},
-               'trusted_proxies' => ${writePhpArrary (c.trustedProxies)},
-+              ${optionalString (c.defaultPhoneRegion != null) "'default_phone_region' => '${c.defaultPhoneRegion}',"}
-             ];
-           '';
-           occInstallCmd = let
+@@ -605,6 +605,14 @@ in {
+               access_log off;
+             '';
+           };
++          "= /" = {
++            priority = 100;
++            extraConfig = ''
++              if ( $http_user_agent ~ ^DavClnt ) {
++                return 302 /remote.php/webdav/$is_args$args;
++              }
++            '';
++          };
+           "/" = {
+             priority = 900;
+             extraConfig = "rewrite ^ /index.php;";
+@@ -623,6 +631,9 @@ in {
+               location = /.well-known/caldav {
+                 return 301 /remote.php/dav;
+               }
++              location ~ ^/\.well-known/(?!acme-challenge|pki-validation) {
++                return 301 /index.php$request_uri;
++              }
+               try_files $uri $uri/ =404;
+             '';
+           };
