@@ -1,15 +1,21 @@
-From: "i077" <i077@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ldc: 1.24.0 -> 1.25.1 update (fixes broken) ldc and enable dub to build with alternative D compilers #115028
-Date: Thu, 04 Mar 2021 22:30:43 +0000
-Message-ID: <115133.c790990930@nixpkgs.nixlore.dev>
-In-Reply-To: <115133@nixpkgs.nixlore.dev>
-References: <115133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pykmtronic: init at 0.0.2
+Date: Thu, 04 Mar 2021 22:31:25 +0000
+Message-ID: <115129.c790991217@nixpkgs.nixlore.dev>
+In-Reply-To: <115129@nixpkgs.nixlore.dev>
+References: <115129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115133#issuecomment-790990930
-X-GitHub-Login: i077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115129#issuecomment-790991217
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You seem to be force-pushing your branch incorrectly, because other people's commits should not be in this PR. Either drop those commits or rebase your two commits on top of master.
+Result of `nixpkgs-review pr 115129` at c98c89bd run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- python37Packages.pykmtronic <https://gist.github.com/d8ebe9730bdbef5cfa7cc8f3d4a2abe3>
+- python38Packages.pykmtronic <https://gist.github.com/decc4539b0b937245c35f7e7a3e05aa1>
+- python39Packages.pykmtronic <https://gist.github.com/2fd479d24e44cd19204f9ac93c804b96>
