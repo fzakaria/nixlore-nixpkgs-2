@@ -1,45 +1,32 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-vault: install completions
-Date: Thu, 04 Mar 2021 10:02:55 +0000
-Message-ID: <115059.patch.fd8b0afd4bdb@nixpkgs.nixlore.dev>
-In-Reply-To: <115059@nixpkgs.nixlore.dev>
-References: <115059@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python3Packages.papis: run tests on all versions of Python
+Date: Thu, 04 Mar 2021 10:02:56 +0000
+Message-ID: <115058.patch.b168a0528431@nixpkgs.nixlore.dev>
+In-Reply-To: <115058@nixpkgs.nixlore.dev>
+References: <115058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115059/commits/fd8b0afd4bdb3c3584f96683fabfed96bec57c1e
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/b168a05284312e706684890d66340d98415045c6
+X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/aws-vault/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/papis/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/admin/aws-vault/default.nix b/pkgs/tools/admin/aws-vault/default.nix
-index d55b90f3b84d..13860b4bf7ce 100644
---- a/pkgs/tools/admin/aws-vault/default.nix
-+++ b/pkgs/tools/admin/aws-vault/default.nix
-@@ -1,4 +1,4 @@
--{ buildGoModule, lib, fetchFromGitHub }:
-+{ buildGoModule, lib, fetchFromGitHub, installShellFiles }:
- buildGoModule rec {
-   pname = "aws-vault";
-   version = "6.2.0";
-@@ -12,6 +12,16 @@ buildGoModule rec {
+diff --git a/pkgs/development/python-modules/papis/default.nix b/pkgs/development/python-modules/papis/default.nix
+index 93eafff6c93b..d5b1df57d047 100644
+--- a/pkgs/development/python-modules/papis/default.nix
++++ b/pkgs/development/python-modules/papis/default.nix
+@@ -40,8 +40,7 @@ buildPythonPackage rec {
+       --replace "python-slugify>=1.2.6,<4" "python-slugify"
+   '';
  
-   vendorSha256 = "18lmxx784377x1v0gr6fkdx5flhcajsqlzyjx508z0kih6ammc0z";
+-  # pytest seems to hang with python3.8
+-  doCheck = !stdenv.isDarwin && pythonOlder "3.8";
++  doCheck = !stdenv.isDarwin;
  
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    installShellCompletion --cmd aws-vault \
-+      --bash $src/contrib/completions/bash/aws-vault.bash \
-+      --fish $src/contrib/completions/fish/aws-vault.fish \
-+      --zsh $src/contrib/completions/zsh/aws-vault.zsh
-+  '';
-+
-+
-   doCheck = false;
- 
-   subPackages = [ "." ];
+   checkInputs = ([
+     pytest pytestcov
