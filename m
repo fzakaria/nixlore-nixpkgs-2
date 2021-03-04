@@ -1,23 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pipewire: 0.3.21 -> 0.3.23
-Date: Thu, 04 Mar 2021 17:02:59 +0000
-Message-ID: <114482.rc587649578@nixpkgs.nixlore.dev>
-In-Reply-To: <114482.rc586570719@nixpkgs.nixlore.dev>
-References: <114482@nixpkgs.nixlore.dev> <114482.rc586570719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zs-apc-spdu-ctl: init at 0.0.2
+Date: Thu, 04 Mar 2021 17:28:38 +0000
+Message-ID: <114283.c790791433@nixpkgs.nixlore.dev>
+In-Reply-To: <114283@nixpkgs.nixlore.dev>
+References: <114283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114482#discussion_r587649578
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114283#issuecomment-790791433
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-> @@ -72,6 +73,26 @@ let
->        ./pipewire-pulse-path.patch
->        # Add flag to specify configuration directory (different from the installation directory).
->        ./pipewire-config-dir.patch
-> +
-> +      # Various quality of life improvements that didn't make it into 0.3.22
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-New version available: https://github.com/PipeWire/pipewire/commit/68f6c75caed047af32320ab4de0c06457457be54
+Result of `nixpkgs-review pr 114283` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- libowlevelzs
