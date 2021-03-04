@@ -1,90 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.libcst: run some tests
-Date: Thu, 04 Mar 2021 18:13:17 +0000
-Message-ID: <115114.patch.ad874457e083@nixpkgs.nixlore.dev>
-In-Reply-To: <115114@nixpkgs.nixlore.dev>
-References: <115114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] renoise: 3.2.2 -> 3.3.1
+Date: Thu, 04 Mar 2021 18:15:00 +0000
+Message-ID: <115115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115114/commits/ad874457e08379e1a241280ba32fdeeb67f68cb7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115115
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/libcst/default.nix         | 36 ++++++++++---------
- 1 file changed, 20 insertions(+), 16 deletions(-)
+routine update
 
-diff --git a/pkgs/development/python-modules/libcst/default.nix b/pkgs/development/python-modules/libcst/default.nix
-index ed6e7755bf15..643d3f2502cf 100644
---- a/pkgs/development/python-modules/libcst/default.nix
-+++ b/pkgs/development/python-modules/libcst/default.nix
-@@ -1,21 +1,19 @@
- { lib
- , buildPythonPackage
-+, dataclasses
- , fetchFromGitHub
--, pythonOlder
- , hypothesis
--, dataclasses
--, hypothesmith
- , pytestCheckHook
-+, pythonOlder
- , pyyaml
- , typing-extensions
- , typing-inspect
--, black
--, isort
- }:
- 
- buildPythonPackage rec {
-   pname = "libcst";
-   version = "0.3.18";
-+  disabled = pythonOlder "3.6";
- 
-   # Some files for tests missing from PyPi
-   # https://github.com/Instagram/LibCST/issues/331
-@@ -26,25 +24,31 @@ buildPythonPackage rec {
-     sha256 = "sha256-19yGaKBLpGASSPv/aSX0kx9lh2JxKExHJDKKtuBbuqI=";
-   };
- 
--  disabled = pythonOlder "3.6";
--
--  propagatedBuildInputs = [ hypothesis typing-extensions typing-inspect pyyaml ]
--    ++ lib.optional (pythonOlder "3.7") dataclasses;
-+  propagatedBuildInputs = [
-+    hypothesis
-+    typing-extensions
-+    typing-inspect
-+    pyyaml
-+  ] ++ lib.optional (pythonOlder "3.7") dataclasses;
- 
--  checkInputs = [ black hypothesmith isort pytestCheckHook ];
--
--  # can't run tests due to circular dependency on hypothesmith -> licst
--  doCheck = false;
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
-   preCheck = ''
--    python -m libcst.codegen.generate visitors
--    python -m libcst.codegen.generate return_types
-+    # Can't run tests due to circular dependency on hypothesmith -> libcst
-+    rm -r {libcst/tests,libcst/codegen/tests,libcst/m*/tests}
-   '';
- 
-+  disabledTests = [
-+    # No files are generated
-+    "test_codemod_formatter_error_input"
-+  ];
-+
-   pythonImportsCheck = [ "libcst" ];
- 
-   meta = with lib; {
--    description = "A Concrete Syntax Tree (CST) parser and serializer library for Python.";
-+    description = "Concrete Syntax Tree (CST) parser and serializer library for Python";
-     homepage = "https://github.com/Instagram/libcst";
-     license = with licenses; [ mit asl20 psfl ];
-     maintainers = with maintainers; [ ruuda SuperSandro2000 ];
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115115
+base-commit: 9a02192dc50c024cfd5e835a320577b9f26a37ed
