@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Hoverbear" <Hoverbear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hydra: append `application_name` to HYDRA_DBI
-Date: Thu, 04 Mar 2021 15:06:43 +0000
-Message-ID: <115024.merged.1614870403@nixpkgs.nixlore.dev>
-In-Reply-To: <115024@nixpkgs.nixlore.dev>
-References: <115024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: support debug builds
+Date: Thu, 04 Mar 2021 15:20:43 +0000
+Message-ID: <115008.c790695152@nixpkgs.nixlore.dev>
+In-Reply-To: <115008@nixpkgs.nixlore.dev>
+References: <115008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115024
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115008#issuecomment-790695152
+X-GitHub-Login: Hoverbear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b1bdeac67f6b63a1a5527c4be3081ae7097f693.
+Happy to do it. :)
