@@ -1,26 +1,33 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrangler: build against system OpenSSL
-Date: Thu, 04 Mar 2021 19:32:56 +0000
-Message-ID: <115057.rc587760625@nixpkgs.nixlore.dev>
-In-Reply-To: <115057.patch.3e2943ab8eda@nixpkgs.nixlore.dev>
-References: <115057@nixpkgs.nixlore.dev> <115057.patch.3e2943ab8eda@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqb: 2.0.2 -> 2.0.3
+Date: Thu, 04 Mar 2021 19:33:11 +0000
+Message-ID: <115116.c790873783@nixpkgs.nixlore.dev>
+In-Reply-To: <115116@nixpkgs.nixlore.dev>
+References: <115116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115057#discussion_r587760625
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115116#issuecomment-790873783
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/wrangler/default.nix b/pkgs/development/tools/wrangler/default.nix
-> @@ -13,16 +13,18 @@ rustPlatform.buildRustPackage rec {
->  
->    cargoSha256 = "0w845virvw7mvibc76ar2hbffhfzj2v8v1xkrsssrgzyaryb48jk";
->  
-> -  nativeBuildInputs = [ perl ] ++ lib.optionals stdenv.isLinux [ pkg-config ];
-> +  nativeBuildInputs = [ pkg-config ];
->  
-> -  buildInputs = lib.optionals stdenv.isLinux [ openssl ]
-> +  buildInputs = [ openssl ]
+Result of `nixpkgs-review pr 115116` at b36fde0e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This change with `OPENSSL_NO_VENDOR` causes the build to link against both `openssl` and `Security` on darwin, was it using the vendored `openssl` previously?
+  2 packages built:
+
+- corosync <https://gist.github.com/9ea588f3ee8fb029ae433d3282e98c8d>
+- libqb <https://gist.github.com/c8c5fc26b534844e0fd683fe6af32184>
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/libraries/libqb/default.nix:18:3:
+```
+   |
+18 |   meta = with lib; {
+   |   ^
+```
