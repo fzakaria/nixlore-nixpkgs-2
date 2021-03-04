@@ -1,27 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] juno-theme: init at 0.0.1
-Date: Thu, 04 Mar 2021 02:30:46 +0000
-Message-ID: <114437.rc586996930@nixpkgs.nixlore.dev>
-In-Reply-To: <114437.rc583782056@nixpkgs.nixlore.dev>
-References: <114437@nixpkgs.nixlore.dev> <114437.rc583782056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beauty-line-icon-theme: init at 0.0.1
+Date: Thu, 04 Mar 2021 02:32:25 +0000
+Message-ID: <114436.rc586998247@nixpkgs.nixlore.dev>
+In-Reply-To: <114436.rc583780910@nixpkgs.nixlore.dev>
+References: <114436@nixpkgs.nixlore.dev> <114436.rc583780910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114437#discussion_r586996930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114436#discussion_r586998247
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/juno/default.nix b/pkgs/data/themes/juno/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    rm $out/share/themes/*/{LICENSE,README.md}
-> +    runHook postInstall
-> +  '';
+> diff --git a/pkgs/data/icons/beauty-line-icon-theme/default.nix b/pkgs/data/icons/beauty-line-icon-theme/default.nix
+> @@ -0,0 +1,31 @@
+> +{ lib, stdenv, gtk3, gnome-icon-theme, hicolor-icon-theme }:
 > +
-> +  meta = with lib; {
-> +    description = "GTK themes inspired by epic vscode themes";
-> +    homepage = "https://github.com/EliverLara/Juno";
-> +    license = licenses.gpl3;
+> +stdenv.mkDerivation rec {
+> +  pname   = "BeautyLine";
+> +  version = "0.0.1";
+> +
+> +  src = builtins.fetchTarball {
 
-I would say only because later is not mentioned anywhere.
+It automatically extracts the content and it should correct permissions. Alternative fetchurl can be used but fetchTarball in an icon theme is very unusual.
