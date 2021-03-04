@@ -1,17 +1,23 @@
-From: "Pacman99" <Pacman99@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] calls: 0.2.0 -> 0.3.1, callaudiod: 0.0.4 -> 0.1.0
-Date: Thu, 04 Mar 2021 18:58:59 +0000
-Message-ID: <114879.c790850820@nixpkgs.nixlore.dev>
-In-Reply-To: <114879@nixpkgs.nixlore.dev>
-References: <114879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] solc: 0.7.4 -> 0.8.2
+Date: Thu, 04 Mar 2021 19:05:32 +0000
+Message-ID: <115034.rc587741883@nixpkgs.nixlore.dev>
+In-Reply-To: <115034.rc587101423@nixpkgs.nixlore.dev>
+References: <115034@nixpkgs.nixlore.dev> <115034.rc587101423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114879#issuecomment-790850820
-X-GitHub-Login: Pacman99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115034#discussion_r587741883
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Made a separate PR for evolution phone support to target staging: #115123
+> diff --git a/pkgs/development/compilers/solc/default.nix b/pkgs/development/compilers/solc/default.nix
+> @@ -10,69 +20,98 @@ assert z3Support -> z3 != null && lib.versionAtLeast z3.version "4.6.0";
+>  assert cvc4Support -> cvc4 != null && cln != null && gmp != null;
+>  
+>  let
+> -  jsoncppVersion = "1.9.4";
+> +  jsoncppVersion = "1.9.3";
 
-These two tasks can happen separately since calls still builds ok without the change.
+oh... I wasn't reusing the same jsoncppurl though..
