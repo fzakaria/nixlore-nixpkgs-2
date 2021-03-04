@@ -1,10 +1,12 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: =?utf-8?q?F=C3=A9lix_Baylac-Jacqu=C3=A9?= <felix@alternativebit.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pleroma-otp: 2.2.2 -> 2.3.0
-Date: Thu, 04 Mar 2021 08:29:24 +0000
-Message-ID: <115053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pleroma-otp: 2.2.2 -> 2.3.0
+Date: Thu, 04 Mar 2021 08:29:25 +0000
+Message-ID: <115053.patch.07fb02da3289@nixpkgs.nixlore.dev>
+In-Reply-To: <115053@nixpkgs.nixlore.dev>
+References: <115053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115053/commits/07fb02da32892e55818d1ad5b2dd98d97007440b
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -63,22 +65,36 @@ Fixed
 - Removed duplicate jobs to purge expired activities
 - File extensions of some attachments were incorrectly changed. This feature has been disabled for now.
 - Mix task pleroma.instance creates missing parent directories if the configuration or SQL output paths are changed.
-
-###### Things done
-
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115053
-base-commit: aae6ddcb708f1872e780359791f6285815964777
+ pkgs/servers/pleroma-otp/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/pleroma-otp/default.nix b/pkgs/servers/pleroma-otp/default.nix
+index 4905acd07577..10fd2627743f 100644
+--- a/pkgs/servers/pleroma-otp/default.nix
++++ b/pkgs/servers/pleroma-otp/default.nix
+@@ -12,19 +12,19 @@
+ }:
+ stdenv.mkDerivation {
+   pname = "pleroma-otp";
+-  version = "2.2.2";
++  version = "2.3.0";
+ 
+   # To find the latest binary release stable link, have a look at
+   # the CI pipeline for the latest commit of the stable branch
+   # https://git.pleroma.social/pleroma/pleroma/-/tree/stable
+   src = {
+     aarch64-linux = fetchurl {
+-      url = "https://git.pleroma.social/pleroma/pleroma/-/jobs/175288/artifacts/download";
+-      sha256 = "107kp5zqwq1lixk1cwkx4v7zpm0h248xzlm152aj36ghb43j2snw";
++      url = "https://git.pleroma.social/pleroma/pleroma/-/jobs/182392/artifacts/download";
++      sha256 = "1drpd6xh7m2damxi5impb8jwvjl6m3qv5yxynl12i8g66vi3rbwf";
+     };
+     x86_64-linux = fetchurl {
+-      url = "https://git.pleroma.social/pleroma/pleroma/-/jobs/175284/artifacts/download";
+-      sha256 = "1c6l04gga9iigm249ywwcrjg6wzy8iiid652mws3j9dnl71w2sim";
++      url = "https://git.pleroma.social/pleroma/pleroma/-/jobs/182388/artifacts/download";
++      sha256 = "0glr0iiqmylwwsn5r946yqr9kx97j2zznrc0imyxm3j0vhz8xzl4";
+     };
+   }."${stdenv.hostPlatform.system}";
+ 
