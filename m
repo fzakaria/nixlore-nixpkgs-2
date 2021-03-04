@@ -1,33 +1,50 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Revert "php: Add php package versions to extensions/packages pnames"
-Date: Thu, 04 Mar 2021 14:50:11 +0000
-Message-ID: <115089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Revert "php: Add php package versions to extensions/packages pnames"
+Date: Thu, 04 Mar 2021 14:50:12 +0000
+Message-ID: <115089.patch.8c26eaa14489@nixpkgs.nixlore.dev>
+In-Reply-To: <115089@nixpkgs.nixlore.dev>
+References: <115089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115089/commits/8c26eaa144897e9031093e9f56cc15c86f259772
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-See https://logs.nix.samueldr.com/nixos/2021-03-04#4695060; for further context.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This reverts commit a081dcf86de4f100efe604a52b32df4b14892f44.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115089
-base-commit: f0f69eda7bca5b24f5fa8900df261dfa28a92e90
+ pkgs/build-support/build-pecl.nix | 4 ++--
+ pkgs/top-level/php-packages.nix   | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/build-pecl.nix b/pkgs/build-support/build-pecl.nix
+index bc905ee84a06..d75d3cf943a0 100644
+--- a/pkgs/build-support/build-pecl.nix
++++ b/pkgs/build-support/build-pecl.nix
+@@ -16,10 +16,10 @@
+ }@args:
+ 
+ stdenv.mkDerivation (args // {
+-  pname = "php-${php.version}-${pname}";
++  name = "php-${pname}-${version}";
+   extensionName = pname;
+ 
+-  inherit version src;
++  inherit src;
+ 
+   nativeBuildInputs = [ autoreconfHook re2c ] ++ nativeBuildInputs;
+   buildInputs = [ php ] ++ peclDeps ++ buildInputs;
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 3c8738565f60..c9c4414f2fbf 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -16,7 +16,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+   # Wrap mkDerivation to prepend pname with "php-" to make names consistent
+   # with how buildPecl does it and make the file easier to overview.
+   mkDerivation = { pname, ... }@args: pkgs.stdenv.mkDerivation (args // {
+-    pname = "php-${php.version}-${pname}";
++    pname = "php-${pname}";
+   });
+ 
+   pcre' = if (lib.versionAtLeast php.version "7.3") then pcre2 else pcre;
