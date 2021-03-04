@@ -1,33 +1,38 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Racket 8.0 CS: Can't build executables
-Date: Thu, 04 Mar 2021 18:26:22 +0000
-Message-ID: <114993.c790830010@nixpkgs.nixlore.dev>
-In-Reply-To: <114993@nixpkgs.nixlore.dev>
-References: <114993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urserver: 3.6.0.745 -> 3.9.0.2465
+Date: Thu, 04 Mar 2021 18:38:11 +0000
+Message-ID: <114727.c790838797@nixpkgs.nixlore.dev>
+In-Reply-To: <114727@nixpkgs.nixlore.dev>
+References: <114727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114993#issuecomment-790830010
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114727#issuecomment-790838797
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce this issue on NixOS unstable 21.05pre273435.0aeba64fb26.
-```
-cd $(mktemp -d)
-touch main.rkt
-nix run nixpkgs.racket -c raco exe --cs main.rkt
-```
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
+Result of `nixpkgs-review pr 114727` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- urserver
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+urserver:
+
+warning: build-tools-in-build-inputs
+makeWrapper is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/servers/urserver/default.nix:23:3:
 ```
-[davidak@gaming:/tmp/tmp.1E5cLDzj49]$ nix run nixpkgs.racket -c raco exe --cs main.rkt
-[1 copied (644.4 MiB), 160.0 MiB DL]
-find-exe: can't find Racket executable for variant cs
-  context...:
-   /nix/store/yy5igx6zjwbc6gyj66mvq760xyhxzh9y-racket-8.0/share/racket/collects/compiler/embed.rkt:1445:0: create-embedding-executable
-   /nix/store/yy5igx6zjwbc6gyj66mvq760xyhxzh9y-racket-8.0/share/racket/pkgs/compiler-lib/compiler/commands/exe.rkt:100:0
-   body of "/nix/store/yy5igx6zjwbc6gyj66mvq760xyhxzh9y-racket-8.0/share/racket/pkgs/compiler-lib/compiler/commands/exe.rkt"
-   /nix/store/yy5igx6zjwbc6gyj66mvq760xyhxzh9y-racket-8.0/share/racket/collects/raco/raco.rkt:41:0
-   body of "/nix/store/yy5igx6zjwbc6gyj66mvq760xyhxzh9y-racket-8.0/share/racket/collects/raco/raco.rkt"
-   body of "/nix/store/yy5igx6zjwbc6gyj66mvq760xyhxzh9y-racket-8.0/share/racket/collects/raco/main.rkt"
+   |
+23 |   buildInputs = [
+   |   ^
 ```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md
