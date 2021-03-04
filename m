@@ -1,17 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nix: add static nix via `pkgs.nixStatic`
-Date: Thu, 25 Feb 2021 00:49:18 +0000
-Message-ID: <104031.r598064581@nixpkgs.nixlore.dev>
-In-Reply-To: <104031@nixpkgs.nixlore.dev>
-References: <104031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plik: init at 1.3.1
+Date: Thu, 04 Mar 2021 02:00:35 +0000
+Message-ID: <103705.c790225039@nixpkgs.nixlore.dev>
+In-Reply-To: <103705@nixpkgs.nixlore.dev>
+References: <103705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104031#pullrequestreview-598064581
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103705#issuecomment-790225039
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tomberek <tomberek@users.noreply.github.com>
+@davidak are you familiar enough to merge this?
