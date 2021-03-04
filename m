@@ -1,36 +1,115 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_zoom-us:_5.5.7011.0206_=E2=86=92_5.5.7938.0228?=
-Date: Thu, 04 Mar 2021 11:42:34 +0000
-Message-ID: <115065.patch.132d954d355f@nixpkgs.nixlore.dev>
-In-Reply-To: <115065@nixpkgs.nixlore.dev>
-References: <115065@nixpkgs.nixlore.dev>
+Subject: The option `services.httpd.adminAddr' is used but not defined.
+Date: Thu, 04 Mar 2021 11:43:59 +0000
+Message-ID: <115066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115065/commits/132d954d355f2224d294a8a12b15065bce7c060f
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115066
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/zoom-us/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+When I build the following nixos container
+```
+{lib,pkgs,...}:{
+  services.httpd={
+    enable=true;
+    virtualHosts.localhost={
+      documentRoot= ./static ;
+    };
+  };
+}
+```
+I get
+```
+sudo nixos-container create work --config-file configuration.nix
+[sudo] password di paki: 
+host IP is 10.233.3.1, container IP is 10.233.3.2
+error: --- ThrownError ------------------------- nix-env
+The option `services.httpd.adminAddr' is used but not defined.
+(use '--show-trace' to show detailed location information)
+/run/current-system/sw/bin/nixos-container: failed to build initial container configuration
+```
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Create the above configuration.nix
+2. `sudo nixos-container create work --config-file configuration.nix`
 
-diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-index 06c298a90003..efb913fca730 100644
---- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-@@ -30,11 +30,11 @@
- assert pulseaudioSupport -> libpulseaudio != null;
- 
- let
--  version = "5.5.7011.0206";
-+  version = "5.5.7938.0228";
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://zoom.us/client/${version}/zoom_x86_64.pkg.tar.xz";
--      sha256 = "00ahly3kjjznn73vcxgm5wj2pxgw6wdk6vzgd8svfmnl5kqq6c02";
-+      sha256 = "KM8o2tgIn0lecOM4gKdTOdk/zsohlFqtNX+ca/S6FGY=";
-     };
-   };
- 
+**Expected behavior**
+The container `work` is sucesfully created
+
+**Notify maintainers**
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.99, NixOS, 21.05.20210224.f6b5bfd (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20201205_a5d85d0`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/zfmxqr26bm36kmk22x2zsk0qbcd559qs-source`
+
+/eyc/nixos/flake.lock:
+```
+{
+  "nodes": {
+    "home": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1614541364,
+        "narHash": "sha256-mt6BrhjoWXCQPoUinq3htjksSzsFP9eqhahDjpyf+kY=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "f45c7000d544f17e5499e2ae6b505b5f705c5d61",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1614191423,
+        "narHash": "sha256-As8TFDUW6CMCN5zlw5dVnZiwakO1cRKYPk64rsr32uU=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "f6b5bfdb470d60a876992749d0d708ed7b6b56ca",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "home": "home",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
+
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/115066
