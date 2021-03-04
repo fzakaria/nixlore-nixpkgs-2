@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yabridge, yabridgectl: 3.0.0 -> 3.0.1
-Date: Thu, 04 Mar 2021 02:34:47 +0000
-Message-ID: <114476.merged.1614825287@nixpkgs.nixlore.dev>
-In-Reply-To: <114476@nixpkgs.nixlore.dev>
-References: <114476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] re2c: fix CVE-2018-21232
+Date: Thu, 04 Mar 2021 02:42:52 +0000
+Message-ID: <114391.c790243483@nixpkgs.nixlore.dev>
+In-Reply-To: <114391@nixpkgs.nixlore.dev>
+References: <114391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114391#issuecomment-790243483
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15e5958c219c07b903f8696c41285576d451ad40.
+> @SuperSandro2000 Updated. Did I reflect your suggestion correctly?
+
+Yes.
