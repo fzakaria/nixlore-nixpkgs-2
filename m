@@ -1,37 +1,44 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python37Packages.azure-mgmt-synapse: 0.6.0 -> 0.7.0
-Date: Thu, 04 Mar 2021 10:02:30 +0000
-Message-ID: <115058.patch.66b9e9e1d451@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] procs: add shell completions
+Date: Thu, 04 Mar 2021 10:02:31 +0000
+Message-ID: <115058.patch.826c889fd9f0@nixpkgs.nixlore.dev>
 In-Reply-To: <115058@nixpkgs.nixlore.dev>
 References: <115058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/66b9e9e1d451543a83e7badf1bb7e39ff8b25eac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/826c889fd9f01c842f1a43409af57f3d26f0e307
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/azure-mgmt-synapse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/procs/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-synapse/default.nix b/pkgs/development/python-modules/azure-mgmt-synapse/default.nix
-index 22b6281fa769..fcde20b9bf79 100644
---- a/pkgs/development/python-modules/azure-mgmt-synapse/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-synapse/default.nix
-@@ -6,12 +6,12 @@
+diff --git a/pkgs/tools/admin/procs/default.nix b/pkgs/tools/admin/procs/default.nix
+index 9ce66e3c2d71..c41393459087 100644
+--- a/pkgs/tools/admin/procs/default.nix
++++ b/pkgs/tools/admin/procs/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, rustPlatform, Security }:
++{ lib, stdenv, fetchFromGitHub, rustPlatform, installShellFiles, Security }:
  
- buildPythonPackage rec {
-   pname = "azure-mgmt-synapse";
--  version = "0.6.0";
-+  version = "0.7.0";
-   disabled = pythonOlder "3";
+ rustPlatform.buildRustPackage rec {
+   pname = "procs";
+@@ -13,6 +13,15 @@ rustPlatform.buildRustPackage rec {
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "f81cb52b220774aab93ffcf25bdc17e03fd84b6916836640789f86fbf636b984";
-+    sha256 = "3cf37df471f75441b0afe98a0f3a548434e9bc6a6426dca8c089950b5423f63f";
-     extension = "zip";
-   };
+   cargoSha256 = "sha256-ilSDLbPQnmhQcNbtKCpUNmyZY0JUY/Ksg0sj/t7veT0=";
  
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = ''
++    for shell in bash fish zsh; do
++      $out/bin/procs --completion $shell > procs.$shell
++      installShellCompletion procs.$shell
++    done
++  '';
++
+   buildInputs = lib.optional stdenv.isDarwin Security;
+ 
+   meta = with lib; {
