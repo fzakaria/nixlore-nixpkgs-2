@@ -1,27 +1,27 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbonsai: init at 1.0.0
-Date: Thu, 04 Mar 2021 11:51:09 +0000
-Message-ID: <115062.rc587405785@nixpkgs.nixlore.dev>
-In-Reply-To: <115062.rc587373917@nixpkgs.nixlore.dev>
-References: <115062@nixpkgs.nixlore.dev> <115062.rc587373917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailhog: fix --version output
+Date: Thu, 04 Mar 2021 11:55:34 +0000
+Message-ID: <115061.rc587408453@nixpkgs.nixlore.dev>
+In-Reply-To: <115061.patch.10bebca08814@nixpkgs.nixlore.dev>
+References: <115061@nixpkgs.nixlore.dev> <115061.patch.10bebca08814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115062#discussion_r587405785
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115061#discussion_r587408453
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/cbonsai/default.nix b/pkgs/games/cbonsai/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  meta = with lib; {
-> +    description = "grow bonsai trees in your terminal";
-> +    homepage    = "https://gitlab.com/jallbrit/cbonsai";
-> +    license     = with licenses; [ gpl3 ];
-> +    # Most of abuse is free (public domain, GPL2+, WTFPL), however the creator
-> +    # of its sfx and music only gave Debian permission to redistribute the
-> +    # files. Our friends from Debian thought about it some more:
-> +    # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=648272
+> diff --git a/pkgs/servers/mail/mailhog/default.nix b/pkgs/servers/mail/mailhog/default.nix
+> @@ -13,6 +13,12 @@ buildGoPackage rec {
+>      sha256 = "124216850572r1h0ii7ad6jd1cd5czcvkz7k2jzvjb4pv2kl8p3y";
+>    };
+>  
+> +  # set the version. see: MailHog's Makefile
+> +  buildFlagsArray = ''
+> +    -ldflags=
+> +    -X main.version=${version}
 
-you're right
+```suggestion
+    -ldflags=-s -w -X main.version=${version}
+```
