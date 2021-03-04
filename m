@@ -1,32 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] Updates Home Assistant dependencies (aiohttp-3.7.4)
-Date: Thu, 04 Mar 2021 21:35:52 +0000
-Message-ID: <115143@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] python3Packages.pytile: 5.1.1 -> 5.2.1
+Date: Thu, 04 Mar 2021 21:35:53 +0000
+Message-ID: <115143.patch.3c96af5e445f@nixpkgs.nixlore.dev>
+In-Reply-To: <115143@nixpkgs.nixlore.dev>
+References: <115143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115143/commits/3c96af5e445f4f9736dac1642a2f847625c6dc5f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Those package updates are only needed because their requirements says `aiohttp>=3.7.4`. Currently `aiohttp-3.7.4` is only available in `staging`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115143
-base-commit: 6d1958ad2dda67aa4f667d2283781949c8d18303
+ pkgs/development/python-modules/pytile/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytile/default.nix b/pkgs/development/python-modules/pytile/default.nix
+index 226fdbc715e6..0d4be1442c1a 100644
+--- a/pkgs/development/python-modules/pytile/default.nix
++++ b/pkgs/development/python-modules/pytile/default.nix
+@@ -13,14 +13,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytile";
+-  version = "5.1.1";
++  version = "5.2.1";
+   disabled = pythonAtLeast "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "bachya";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-bVoFTaK/Alemtc5I+Z/M9y/FWczvJ+P86R0DMD89/BM=";
++    sha256 = "sha256-/QaIMNImeZuAocxU9dfDoudcgJEkjv1doo7KR9TrwzQ=";
+   };
+ 
+   format = "pyproject";
