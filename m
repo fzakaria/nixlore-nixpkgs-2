@@ -1,42 +1,44 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] glab: 1.13.1 -> 1.14.0
-Date: Thu, 04 Mar 2021 10:03:34 +0000
-Message-ID: <115058.patch.21c0d5825cc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] gosec: 2.5.0 -> 2.6.1
+Date: Thu, 04 Mar 2021 10:03:35 +0000
+Message-ID: <115058.patch.a94f3f64ea10@nixpkgs.nixlore.dev>
 In-Reply-To: <115058@nixpkgs.nixlore.dev>
 References: <115058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/21c0d5825cc991734a5082f753812fcbf97f5466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/a94f3f64ea10e4ccadb67f5281f6c105f8b050ce
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/git-and-tools/glab/default.nix       | 6 +++---
+ pkgs/development/tools/gosec/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/glab/default.nix b/pkgs/applications/version-management/git-and-tools/glab/default.nix
-index ac2cd5d3b417..eae572530c39 100644
---- a/pkgs/applications/version-management/git-and-tools/glab/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/glab/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/tools/gosec/default.nix b/pkgs/development/tools/gosec/default.nix
+index 1ebb6e71713c..bbc19894661b 100644
+--- a/pkgs/development/tools/gosec/default.nix
++++ b/pkgs/development/tools/gosec/default.nix
+@@ -2,7 +2,7 @@
  
  buildGoModule rec {
-   pname = "glab";
--  version = "1.13.1";
-+  version = "1.14.0";
+   pname = "gosec";
+-  version = "2.5.0";
++  version = "2.6.1";
  
-   src = fetchFromGitHub {
-     owner = "profclems";
+   subPackages = [ "cmd/gosec" ];
+ 
+@@ -10,10 +10,10 @@ buildGoModule rec {
+     owner = "securego";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-NSc/h6cENuXIBwC4ixvZDlERV7b/X0GB4OGzxGEk4YY=";
-+    sha256 = "sha256-JvHuOMpt62tw7ewDev7unAgZGV+ZSo6wDuiPhWap2v0=";
+-    sha256 = "0hwa4sxw9sqzivg80nqsi9g1hz8apnnck73x5dvnn1zbwvycx3g9";
++    sha256 = "sha256-KMXRYudnJab/X6FBG0lnG9hHVmbKwnrN1oqkSn6q3DU=";
    };
  
--  vendorSha256 = "sha256-N9swoVltKzdYez1WSoXMLZCvfYSFhVXgPjUfR0+5aAo=";
-+  vendorSha256 = "sha256-0nnrH3GJhd4wlRETo9iSlFkXq358m30k7Fsb5haHlpQ=";
-   runVend = true;
+-  vendorSha256 = "1lldi56kah689xf8n1hfpk9qy0gbci62xnjs5jrh54kbgka23gvw";
++  vendorSha256 = "sha256-0yxGEUOame9yfeIErLESWY8kZtt7Q4vD3TU6Wl9Xa54=";
  
-   # Tests are trying to access /homeless-shelter
+   doCheck = false;
+ 
