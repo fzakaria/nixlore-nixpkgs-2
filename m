@@ -1,71 +1,68 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python3Packages.csrmesh: init at 0.10.0
-Date: Thu, 04 Mar 2021 10:02:24 +0000
-Message-ID: <115058.patch.bc5097281e7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] python3Packages.bluepy-devices: init at 0.2.1
+Date: Thu, 04 Mar 2021 10:02:25 +0000
+Message-ID: <115058.patch.8df92bbc3356@nixpkgs.nixlore.dev>
 In-Reply-To: <115058@nixpkgs.nixlore.dev>
 References: <115058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/bc5097281e7a36e1a0a69c4bf228d516d2ca3f23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/8df92bbc33568c2ef4aae5aacb5df1389417e624
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/csrmesh/default.nix        | 32 +++++++++++++++++++
+ .../python-modules/bluepy-devices/default.nix | 29 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/csrmesh/default.nix
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bluepy-devices/default.nix
 
-diff --git a/pkgs/development/python-modules/csrmesh/default.nix b/pkgs/development/python-modules/csrmesh/default.nix
+diff --git a/pkgs/development/python-modules/bluepy-devices/default.nix b/pkgs/development/python-modules/bluepy-devices/default.nix
 new file mode 100644
-index 000000000000..142756341567
+index 000000000000..c1baeedcb5e4
 --- /dev/null
-+++ b/pkgs/development/python-modules/csrmesh/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/bluepy-devices/default.nix
+@@ -0,0 +1,29 @@
 +{ lib
 +, bluepy
 +, buildPythonPackage
 +, fetchPypi
-+, pycryptodomex
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "csrmesh";
-+  version = "0.10.0";
++  pname = "bluepy-devices";
++  version = "0.2.1";
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "03lzam54ypcfvqvikh3gsrivvlidmz1ifdq15xv8c5i3n5b178ag";
++    pname = "bluepy_devices";
++    inherit  version;
++    sha256 = "02zzzivxq2vifgs65m2rm8pqlsbzsbc419c032irzvfxjx539mr8";
 +  };
 +
-+  propagatedBuildInputs = [
-+    bluepy
-+    pycryptodomex
-+  ];
++  propagatedBuildInputs = [ bluepy ];
 +
 +  # Project has no test
 +  doCheck = false;
-+  pythonImportsCheck = [ "csrmesh" ];
++  pythonImportsCheck = [ "bluepy_devices" ];
 +
 +  meta = with lib; {
-+    description = "Python implementation of the CSRMesh bridge protocol";
-+    homepage = "https://github.com/nkaminski/csrmesh";
-+    license = with licenses; [ lgpl3Only ];
++    description = "Python BTLE Device Interface for bluepy";
++    homepage = "https://github.com/bimbar/bluepy_devices";
++    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 31451222e22e..883673278639 100644
+index 883673278639..51f03671180e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1507,6 +1507,8 @@ in {
+@@ -997,6 +997,8 @@ in {
  
-   crytic-compile = callPackage ../development/python-modules/crytic-compile { };
+   bluepy = callPackage ../development/python-modules/bluepy { };
  
-+  csrmesh  = callPackage ../development/python-modules/csrmesh { };
++  bluepy-devices = callPackage ../development/python-modules/bluepy-devices { };
 +
-   csscompressor = callPackage ../development/python-modules/csscompressor { };
+   bme680 = callPackage ../development/python-modules/bme680 { };
  
-   cssmin = callPackage ../development/python-modules/cssmin { };
+   bokeh = callPackage ../development/python-modules/bokeh { };
