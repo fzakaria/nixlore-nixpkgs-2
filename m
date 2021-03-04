@@ -1,79 +1,29 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] treewide (darwin): fix or enable darwin build for many packages (2)
-Date: Thu, 04 Mar 2021 08:35:57 +0000
-Message-ID: <115051.c790430295@nixpkgs.nixlore.dev>
-In-Reply-To: <115051@nixpkgs.nixlore.dev>
-References: <115051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] solc: 0.7.4 -> 0.8.2
+Date: Thu, 04 Mar 2021 08:38:24 +0000
+Message-ID: <115034.rc587262582@nixpkgs.nixlore.dev>
+In-Reply-To: <115034.rc587099835@nixpkgs.nixlore.dev>
+References: <115034@nixpkgs.nixlore.dev> <115034.rc587099835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115051#issuecomment-790430295
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115034#discussion_r587262582
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115051` at 87a0168f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/compilers/solc/default.nix b/pkgs/development/compilers/solc/default.nix
+> @@ -10,69 +20,98 @@ assert z3Support -> z3 != null && lib.versionAtLeast z3.version "4.6.0";
+> [...]
+> +    nativeBuildInputs = [ cmake ];
+> +    buildInputs = [ boost ]
+> +      ++ lib.optionals z3Support [ z3 ]
+> +      ++ lib.optionals cvc4Support [ cvc4 cln gmp ];
+> +    checkInputs = [ ncurses python3 ];
+> +
+> +    # tests take 60+ minutes to complete, only run as part of passthru tests
+> +    doCheck = false;
 
-  5 packages built:
+I think that 30+ mins is unacceptable for building a package. It puts way more strain on resources to be able to validates for long periods of time. Especially in cases of an overlay causing rebuilds, no one wants to sit through 2-4 hours of tests to be conducted. I would be okay with running a subset of tests, but I'm not sure of what is available, only documentation I could find is https://docs.soliditylang.org/en/latest/contributing.html#running-the-tests and I'm not super familiar with the project. I just have an interest in being able to compile solidity 0.8 dependent code.
 
-- cconv <https://gist.github.com/6d79a3651c98995f5196f0a51a1bd8c9>
-- clips <https://gist.github.com/225eb37408ab09481e4db1a18a3473ca>
-- dadadodo <https://gist.github.com/c5f8e6ee34fd56379b2f946d997ca0cc>
-- dos2unix <https://gist.github.com/56e42b0129cf12916a333c81162d6e2c>
-- vimv <https://gist.github.com/ee160189a662c343637f5473b01e44bb>
-
-  2 suggestions:
-
-- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
-
-Package is missing a license
-
-Near pkgs/tools/text/dadadodo/default.nix:21:3:
-```
-   |
-21 |   meta = with lib; {
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/tools/text/dadadodo/default.nix:14:3:
-```
-   |
-14 |   installPhase = ''
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 115051` at 87a0168f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- cconv <https://gist.github.com/cc2faf4649afa64f2bd209c51a4a57e4>
-- clips <https://gist.github.com/8c082cdafc9911be2bd3c49f6128c336>
-- dadadodo <https://gist.github.com/90a191aa5f6928fd9a6aa30a2d8f81a6>
-- vimv <https://gist.github.com/e62d636191e6b2e37674f979837c8d26>
-
-  2 suggestions:
-
-- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
-
-Package is missing a license
-
-Near pkgs/tools/text/dadadodo/default.nix:21:3:
-```
-   |
-21 |   meta = with lib; {
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/tools/text/dadadodo/default.nix:14:3:
-```
-   |
-14 |   installPhase = ''
-   |   ^
-```
+Also, the ownership of security more on upstream than downstream. Really, I'm just trying to verify it's working as intended.
