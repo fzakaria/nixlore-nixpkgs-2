@@ -1,19 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] treewide (darwin): fix or enable darwin build for many packages (2)
-Date: Thu, 04 Mar 2021 23:10:32 +0000
-Message-ID: <115051.r604651656@nixpkgs.nixlore.dev>
-In-Reply-To: <115051@nixpkgs.nixlore.dev>
-References: <115051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] solc: 0.7.4 -> 0.8.2
+Date: Thu, 04 Mar 2021 23:11:51 +0000
+Message-ID: <115034.rc587899772@nixpkgs.nixlore.dev>
+In-Reply-To: <115034.rc587101423@nixpkgs.nixlore.dev>
+References: <115034@nixpkgs.nixlore.dev> <115034.rc587101423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115051#pullrequestreview-604651656
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115034#discussion_r587899772
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/solc/default.nix b/pkgs/development/compilers/solc/default.nix
+> @@ -10,69 +20,98 @@ assert z3Support -> z3 != null && lib.versionAtLeast z3.version "4.6.0";
+>  assert cvc4Support -> cvc4 != null && cln != null && gmp != null;
+>  
+>  let
+> -  jsoncppVersion = "1.9.4";
+> +  jsoncppVersion = "1.9.3";
 
-LGTM after the last commit is squashed and the other note is anwsered/resolved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+I forgot to switch it. should be fixed now
