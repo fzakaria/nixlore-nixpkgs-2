@@ -1,48 +1,77 @@
-From: "tu-maurice" <valentin.gehrke@zom.bi>
+From: "Scriptkiddi" <fritz@otlinghaus.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] pythonPackages.xapp: 2.0.1 -> 2.0.2
-Date: Thu, 04 Mar 2021 10:02:39 +0000
-Message-ID: <115058.patch.290a3ab61f92@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] nixos/gvpe: add types
+Date: Thu, 04 Mar 2021 10:02:40 +0000
+Message-ID: <115058.patch.c0e9999c094b@nixpkgs.nixlore.dev>
 In-Reply-To: <115058@nixpkgs.nixlore.dev>
 References: <115058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/290a3ab61f927020111dc93d86978a012de3fa4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/c0e9999c094bf2042e7458904ab85d0f99dbf7e5
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/xapp/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ nixos/modules/services/networking/gvpe.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/xapp/default.nix b/pkgs/development/python-modules/xapp/default.nix
-index 44435dd6bd8b..72f386b36272 100644
---- a/pkgs/development/python-modules/xapp/default.nix
-+++ b/pkgs/development/python-modules/xapp/default.nix
-@@ -11,13 +11,13 @@
+diff --git a/nixos/modules/services/networking/gvpe.nix b/nixos/modules/services/networking/gvpe.nix
+index 92e87cd4640d..b851facf1e32 100644
+--- a/nixos/modules/services/networking/gvpe.nix
++++ b/nixos/modules/services/networking/gvpe.nix
+@@ -3,7 +3,7 @@
+ {config, pkgs, lib, ...}:
  
- buildPythonPackage rec {
-   pname = "xapp";
--  version = "2.0.1";
-+  version = "2.0.2";
+ let
+-  inherit (lib) mkOption mkIf;
++  inherit (lib) mkOption mkIf types;
  
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = "python-xapp";
-     rev = version;
--    sha256 = "1pp3z4q6ryxcc26kaq222j53ji110n2v7rx29c7vy1fbb8mq64im";
-+    sha256 = "1zgh4k96i939w4scikajmlriayk1zg3md16f8fckjvqbphpxrysl";
-   };
+   cfg = config.services.gvpe;
  
-   propagatedBuildInputs = [
-@@ -33,6 +33,9 @@ buildPythonPackage rec {
-     substituteInPlace "xapp/os.py" --replace "/usr/bin/pkexec" "${polkit}/bin/pkexec"
-   '';
+@@ -46,12 +46,14 @@ in
  
-+  doCheck = false;
-+  pythonImportsCheck = [ "xapp" ];
-+
-   meta = with lib; {
-     homepage = "https://github.com/linuxmint/python-xapp";
-     description = "Cross-desktop libraries and common resources for python";
+       nodename = mkOption {
+         default = null;
++        type = types.nullOr types.str;
+         description =''
+           GVPE node name
+         '';
+       };
+       configText = mkOption {
+         default = null;
++        type = types.nullOr types.lines;
+         example = ''
+           tcp-port = 655
+           udp-port = 655
+@@ -72,6 +74,7 @@ in
+       };
+       configFile = mkOption {
+         default = null;
++        type = types.nullOr types.path;
+         example = "/root/my-gvpe-conf";
+         description = ''
+           GVPE config file, if already present
+@@ -79,12 +82,14 @@ in
+       };
+       ipAddress = mkOption {
+         default = null;
++        type = types.nullOr types.str;
+         description = ''
+           IP address to assign to GVPE interface
+         '';
+       };
+       subnet = mkOption {
+         default = null;
++        type = types.nullOr types.str;
+         example = "10.0.0.0/8";
+         description = ''
+           IP subnet assigned to GVPE network
+@@ -92,6 +97,7 @@ in
+       };
+       customIFSetup = mkOption {
+         default = "";
++        type = types.lines;
+         description = ''
+           Additional commands to apply in ifup script
+         '';
