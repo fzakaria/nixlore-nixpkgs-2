@@ -1,42 +1,42 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] chisel: 1.7.3 -> 1.7.4
-Date: Thu, 04 Mar 2021 10:03:20 +0000
-Message-ID: <115058.patch.e3a8a3c3bb52@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] cargo-udeps: 0.1.16 -> 0.1.17
+Date: Thu, 04 Mar 2021 10:03:21 +0000
+Message-ID: <115058.patch.809029394d63@nixpkgs.nixlore.dev>
 In-Reply-To: <115058@nixpkgs.nixlore.dev>
 References: <115058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/e3a8a3c3bb52c8518a443aa72eba865b2142c884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/809029394d63dfbdb4d6d1f99ebb7e11c22f5921
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/chisel/default.nix | 6 +++---
+ pkgs/development/tools/rust/cargo-udeps/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/chisel/default.nix b/pkgs/tools/networking/chisel/default.nix
-index d9f232132b91..b8675ad09717 100644
---- a/pkgs/tools/networking/chisel/default.nix
-+++ b/pkgs/tools/networking/chisel/default.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/development/tools/rust/cargo-udeps/default.nix b/pkgs/development/tools/rust/cargo-udeps/default.nix
+index dcbf539c1c14..e38afac76f27 100644
+--- a/pkgs/development/tools/rust/cargo-udeps/default.nix
++++ b/pkgs/development/tools/rust/cargo-udeps/default.nix
+@@ -2,16 +2,16 @@
  
- buildGoModule rec {
-   pname = "chisel";
--  version = "1.7.3";
-+  version = "1.7.4";
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-udeps";
+-  version = "0.1.16";
++  version = "0.1.17";
  
    src = fetchFromGitHub {
-     owner = "jpillora";
+     owner = "est31";
      repo = pname;
      rev = "v${version}";
--    sha256 = "0dayc0mbvybsydx2r170m5cfmf0p4896vk9xawpk7gncxclrwpv6";
-+    sha256 = "sha256-1vg9tJLYbW8pfPpw3gQ15c9Kwj2lFfblMRhOK4yWKb8=";
+-    sha256 = "1h89xq91gbnbagfmvig5lkxyl08qwgdaf9vr55p599pmv190xq8s";
++    sha256 = "sha256-qVmp2DTnQjvN5QWchiGa6huM30+o41zLmby45APfxgk=";
    };
  
--  vendorSha256 = "01wh8fn76jn8hnf7gj759k8dwqrr0p36xmsxfc8dayzinpl10fqv";
-+  vendorSha256 = "sha256-GzsQ6LXxe9UQc13XbsYFOWPe0EzlyHechchKc6xDkAc=";
+-  cargoSha256 = "17931z5nbigfzvvhr6k64s2j9p1sp9nvmy5fyf92j3ci02dplm5c";
++  cargoSha256 = "sha256-zuJbs25lyDRTQPJdI0QBzO3xrdH48+cVhLqIkP7nLbE=";
  
-   # tests require access to the network
-   doCheck = false;
+   nativeBuildInputs = [ pkg-config ];
+ 
