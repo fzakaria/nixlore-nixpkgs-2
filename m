@@ -1,12 +1,12 @@
 From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] buildMix: fix: initial try
-Date: Thu, 04 Mar 2021 05:58:24 +0000
-Message-ID: <112477.rc587165549@nixpkgs.nixlore.dev>
-In-Reply-To: <112477.patch.481832b32db4@nixpkgs.nixlore.dev>
-References: <112477@nixpkgs.nixlore.dev> <112477.patch.481832b32db4@nixpkgs.nixlore.dev>
+Date: Thu, 04 Mar 2021 05:59:02 +0000
+Message-ID: <112477.rc587166068@nixpkgs.nixlore.dev>
+In-Reply-To: <112477.rc587165549@nixpkgs.nixlore.dev>
+References: <112477@nixpkgs.nixlore.dev> <112477.rc587165549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477#discussion_r587165549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477#discussion_r587166068
 X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +- you can now `nix-build .`
 > +- When you need to run the release, you will need to at least supply the environment variable RELEASE_TMP that you have write access to.
 
-```suggestion
-- When you need to run the release, you will need to at least supply the environment variable `RELEASE_TMP` that you have write access to.
-```
+The wording here feels awkward, but I don't have a suggestion at the moment.
