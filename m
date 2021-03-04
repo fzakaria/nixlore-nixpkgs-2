@@ -1,37 +1,42 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] docker-compose: 1.28.0 -> 1.28.2
-Date: Thu, 04 Mar 2021 10:03:32 +0000
-Message-ID: <115058.patch.74df273c014a@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] golangci-lint: 1.35.2 -> 1.36.0
+Date: Thu, 04 Mar 2021 10:03:33 +0000
+Message-ID: <115058.patch.37bbdfb67ea4@nixpkgs.nixlore.dev>
 In-Reply-To: <115058@nixpkgs.nixlore.dev>
 References: <115058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/74df273c014a99cea454acda13f4e37b31c2d15c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/37bbdfb67ea4837777fb9122558ab2023e379b74
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/docker-compose/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/golangci-lint/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/docker-compose/default.nix b/pkgs/applications/virtualization/docker-compose/default.nix
-index e4e7a2049348..93f5f56ac55a 100644
---- a/pkgs/applications/virtualization/docker-compose/default.nix
-+++ b/pkgs/applications/virtualization/docker-compose/default.nix
-@@ -8,12 +8,12 @@
- }:
+diff --git a/pkgs/development/tools/golangci-lint/default.nix b/pkgs/development/tools/golangci-lint/default.nix
+index 2679d56ec64d..2e973e9a0b06 100644
+--- a/pkgs/development/tools/golangci-lint/default.nix
++++ b/pkgs/development/tools/golangci-lint/default.nix
+@@ -2,16 +2,16 @@
  
- buildPythonApplication rec {
--  version = "1.28.0";
-+  version = "1.28.2";
-   pname = "docker-compose";
+ buildGoModule rec {
+   pname = "golangci-lint";
+-  version = "1.35.2";
++  version = "1.36.0";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "947888fe9377b48c260d59b6511ba205655c6beb45a4b70fbce28f753aacf75a";
-+    sha256 = "2f148b590414915d029dad7551f4cdf0b03a774dc9baa674480217236d260cc1";
+   src = fetchFromGitHub {
+     owner = "golangci";
+     repo = "golangci-lint";
+     rev = "v${version}";
+-    sha256 = "sha256-UntDMiznrHZsaBFTcnNhnh59j+yY1zdpWrFNlalxTDA=";
++    sha256 = "sha256-AObZI104q+kOvV3/6aAusl5PMro1nbNUasvmJ4mRGz8=";
    };
  
-   # lots of networking and other fails
+-  vendorSha256 = "sha256-6YacyQqTq9WQk8PgvoIxflh6HRmv5xgxtWq6HrprJis=";
++  vendorSha256 = "sha256-jr8sYfonggAHqtq3A8YVuTqJu3/iIu0OgBEUWj6bq+A=";
+ 
+   doCheck = false;
+ 
