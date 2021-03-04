@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_11.compiler-rt: fix build on darwin
-Date: Thu, 04 Mar 2021 02:50:29 +0000
-Message-ID: <111701.merged.1614826229@nixpkgs.nixlore.dev>
-In-Reply-To: <111701@nixpkgs.nixlore.dev>
-References: <111701@nixpkgs.nixlore.dev>
+Subject: Re: Launching either Brave, Chromium, or Kitty freezes the system with loud CPU fan on latest unstable
+Date: Thu, 04 Mar 2021 02:52:08 +0000
+Message-ID: <111657.c790246888@nixpkgs.nixlore.dev>
+In-Reply-To: <111657@nixpkgs.nixlore.dev>
+References: <111657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111701
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111657#issuecomment-790246888
+X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc00d91809b54aa5b9d36afd59f835f900d02f29.
+So it could be a kernel problem. I tried upgrading to Linux 5.10 instead of 5.11, and still encountered the problem. My system is a generic Thinkpad x280, which I'm sure a lot of people use. I wonder why I am the only one with this problem.
