@@ -1,47 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "storvik" <storvik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gleam: 0.14.1 -> 0.14.2
-Date: Thu, 04 Mar 2021 16:06:45 +0000
-Message-ID: <115096.patch.9f0ad936d832@nixpkgs.nixlore.dev>
-In-Reply-To: <115096@nixpkgs.nixlore.dev>
-References: <115096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pcl: add wrapQt, remove broken and run nixpkgs-fmt
+Date: Thu, 04 Mar 2021 16:12:34 +0000
+Message-ID: <115097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115096/commits/9f0ad936d8324d4a8eb25c252c120149659c47b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115097
+X-GitHub-Login: storvik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/gleam/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/gleam/default.nix b/pkgs/development/compilers/gleam/default.nix
-index 5e6621dbe717..b371cadb1dbf 100644
---- a/pkgs/development/compilers/gleam/default.nix
-+++ b/pkgs/development/compilers/gleam/default.nix
-@@ -2,13 +2,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gleam";
--  version = "0.14.1";
-+  version = "0.14.2";
- 
-   src = fetchFromGitHub {
-     owner = "gleam-lang";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-KAcb+YNfdNc5LJIApuzjXKnPTFOK0C5Jui32nij4O4U=";
-+    sha256 = "sha256-C56aM3FFnjtTQawQOnITVGXK5XSA/Pk7surt8MJHZK0=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [ openssl ] ++
-     lib.optionals stdenv.isDarwin [ Security ];
- 
--  cargoSha256 = "sha256-Hxat6UZziIxHGLPydnnmgzdwtvjaeeqOgD+ZC823uJU=";
-+  cargoSha256 = "sha256-AkkXV1cOM5YFvG5dUt7VarSzWyBZmvFMW08n1KqSAxY=";
- 
-   meta = with lib; {
-     description = "A statically typed language for the Erlang VM";
+###### Motivation for this change
+
+Remove broken tag.
+
+Add wrapQt, this is new to me so not sure that I used it correctly. Another options was to disable wrapQt.
+
+Everything I've tested seems to work correctly.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115097
+base-commit: f3d006c1d4c5ef36ff4c5abce055e85e112cbe74
