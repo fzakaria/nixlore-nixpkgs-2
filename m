@@ -1,27 +1,20 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrangler: build against system OpenSSL
-Date: Thu, 04 Mar 2021 12:13:57 +0000
-Message-ID: <115057.rc587420011@nixpkgs.nixlore.dev>
-In-Reply-To: <115057.rc587382767@nixpkgs.nixlore.dev>
-References: <115057@nixpkgs.nixlore.dev> <115057.rc587382767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbonsai: init at 1.0.0
+Date: Thu, 04 Mar 2021 12:16:32 +0000
+Message-ID: <115062.rc587421654@nixpkgs.nixlore.dev>
+In-Reply-To: <115062.rc587408946@nixpkgs.nixlore.dev>
+References: <115062@nixpkgs.nixlore.dev> <115062.rc587408946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115057#discussion_r587420011
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115062#discussion_r587421654
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/wrangler/default.nix b/pkgs/development/tools/wrangler/default.nix
-> @@ -13,16 +13,21 @@ rustPlatform.buildRustPackage rec {
-> [...]
->      ++ lib.optionals stdenv.isDarwin [
->        curl
->        darwin.apple_sdk.frameworks.Security
->        darwin.apple_sdk.frameworks.CoreServices
->        darwin.apple_sdk.frameworks.CoreFoundation
->      ];
->  
-> +  cargoBuildFlags = [
+> diff --git a/nixos/tests/bat.nix b/nixos/tests/bat.nix
+> @@ -1,4 +1,5 @@
+> -import ./make-test-python.nix ({ pkgs, ... }: {
+> +import ./make-test-python.nix ({ pkgs, ... }:
 
-Ah, yes, great idea. Fixed.
+Not sure how I missed that, thanks.
