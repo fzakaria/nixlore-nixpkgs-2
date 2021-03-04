@@ -1,27 +1,17 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rl-2105: add hookification of buildRustPackage
-Date: Thu, 04 Mar 2021 10:19:38 +0000
-Message-ID: <114731.rc587340138@nixpkgs.nixlore.dev>
-In-Reply-To: <114731.rc584526491@nixpkgs.nixlore.dev>
-References: <114731@nixpkgs.nixlore.dev> <114731.rc584526491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-output-monitor: 1.0.1.1 -> 1.0.2.0
+Date: Thu, 04 Mar 2021 10:22:11 +0000
+Message-ID: <115042.c790505384@nixpkgs.nixlore.dev>
+In-Reply-To: <115042@nixpkgs.nixlore.dev>
+References: <115042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114731#discussion_r587340138
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115042#issuecomment-790505384
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
-> @@ -745,6 +745,40 @@ self: super:
-> [...]
->      </para>
->     </listitem>
-> +   <listitem>
-> +    <para>
-> +     The <literal>rustPlatform.buildRustPackage</literal> function is split into several hooks:
-> +     <package>cargoSetupHook</package> to set up vendoring for Cargo-based projects,
-> +     <package>cargoBuildHook</package> to build a project using Cargo,
-> +     <package>cargoInstallHook</package> to install project using Cargo, and
+> @r-rmcgibbo those build errors look completely unrelated to this change.
 
-Thanks! I have added both your corrections.
+Looks like @r-rmcgibbo passed the turing test in this instance.
