@@ -1,85 +1,92 @@
 From: "mitchmindtree" <mail@mitchellnordine.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] harvid: init at 0.8.3
-Date: Thu, 04 Mar 2021 18:40:09 +0000
-Message-ID: <115121.patch.450a1571e495@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] xjadeo: init at 0.8.10
+Date: Thu, 04 Mar 2021 18:40:10 +0000
+Message-ID: <115121.patch.a346a9faa487@nixpkgs.nixlore.dev>
 In-Reply-To: <115121@nixpkgs.nixlore.dev>
 References: <115121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115121/commits/450a1571e4956ec5eab52010508be7259296823c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115121/commits/a346a9faa4877ef5de8d040a2b18a27ea113cec4
 X-GitHub-Login: mitchmindtree
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-harvid decodes still images from movie files and serves them via HTTP.
-Please refer to the meta attribute for more information.
+xjadeo is the X Jack Video Monitor.
+
+Please refer to the meta attribute for more information on xjadeo.
 
 This commit is part of a PR aimed at enabling video support in ardour.
 ---
- pkgs/tools/video/harvid/default.nix | 42 +++++++++++++++++++++++++++++
+ pkgs/tools/video/xjadeo/default.nix | 48 +++++++++++++++++++++++++++++
  pkgs/top-level/all-packages.nix     |  2 ++
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/tools/video/harvid/default.nix
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/tools/video/xjadeo/default.nix
 
-diff --git a/pkgs/tools/video/harvid/default.nix b/pkgs/tools/video/harvid/default.nix
+diff --git a/pkgs/tools/video/xjadeo/default.nix b/pkgs/tools/video/xjadeo/default.nix
 new file mode 100644
-index 000000000000..812457f35cbd
+index 000000000000..bcd6d5601c0f
 --- /dev/null
-+++ b/pkgs/tools/video/harvid/default.nix
-@@ -0,0 +1,42 @@
-+{ lib, stdenv, fetchFromGitHub, ffmpeg, libjpeg, libpng, pkg-config }:
++++ b/pkgs/tools/video/xjadeo/default.nix
+@@ -0,0 +1,48 @@
++{ lib, stdenv, autoreconfHook, fetchFromGitHub, ffmpeg, freetype, libGLU
++, libjack2, liblo, libX11, libXv, pkg-config, portmidi, xorg }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "harvid";
-+  version = "0.8.3";
++  pname = "xjadeo";
++  version = "0.8.10";
 +
 +  src = fetchFromGitHub {
 +    owner = "x42";
-+    repo = "harvid";
++    repo = "xjadeo";
 +    rev = "v${version}";
-+    sha256 = "0l1plfsfh2ixhlzg3hqqvjj42z7g422718a9kgbh7b4p882n71x7";
++    sha256 = "0dma4cjgbrpy16x63zvfr0xss4lryl0zw7nvixvhq2f6z8day1ds";
 +  };
 +
-+  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [ autoreconfHook pkg-config ];
 +
-+  buildInputs = [ ffmpeg libjpeg libpng ];
-+
-+  makeFlags = [ "DESTDIR=$(out)" "libdir=\"/lib\"" ];
-+
-+  postInstall = ''
-+    mkdir -p $out/bin
-+    mv $out/usr/local/bin/* $out/bin
-+    mv $out/usr/local/share $out/
-+    rm -r $out/usr
-+  '';
++  buildInputs = [
++    ffmpeg
++    libjack2
++    libX11
++    xorg.libXext
++    xorg.libXpm
++    # The following are recommended in the README, but are seemingly
++    # unnecessary for a successful build. That said, the result of including
++    # these in the build process is possibly required at runtime in some cases,
++    # but I've not the time to test thoroughly for these cases. Should
++    # consider investigating and splitting these into options in the future.
++    freetype
++    libGLU
++    liblo
++    libXv
++    portmidi
++  ];
 +
 +  meta = with lib; {
-+    description =
-+      "Decodes still images from movie files and serves them via HTTP";
++    description = "The X Jack Video Monitor";
 +    longDescription = ''
-+      harvid's intended use-case is to efficiently provide frame-accurate data
-+      and act as second level cache for rendering the video-timeline in Ardour,
-+      but it is not limited to that: it has applications for any task that
-+      requires a high-performance frame-accurate online image extraction
-+      processor.
++      Xjadeo is a software video player that displays a video-clip in sync with
++      an external time source (MTC, LTC, JACK-transport). Xjadeo is useful in
++      soundtrack composition, video monitoring or any task that requires to
++      synchronizing movie frames with external events.
 +    '';
-+    homepage = "http://x42.github.io/harvid";
++    homepage = "http://xjadeo.sourceforge.net";
 +    license = licenses.gpl2Plus;
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [ mitchmindtree ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bf3b59d3f9e6..bc858e260f0d 100644
+index bc858e260f0d..f275980961fb 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1366,6 +1366,8 @@ in
+@@ -1412,6 +1412,8 @@ in
  
-   hakrawler = callPackage ../tools/security/hakrawler { };
+   passExtensions = recurseIntoAttrs pass.extensions;
  
-+  harvid = callPackage ../tools/video/harvid { };
++  xjadeo = callPackage ../tools/video/xjadeo { };
 +
-   hime = callPackage ../tools/inputmethods/hime {};
+   asc-key-to-qr-code-gif = callPackage ../tools/security/asc-key-to-qr-code-gif { };
  
-   hinit = haskell.lib.justStaticExecutables haskellPackages.hinit;
+   go-audit = callPackage ../tools/system/go-audit { };
