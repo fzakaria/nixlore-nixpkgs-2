@@ -1,42 +1,46 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/nextcloud: enable apc cache for cli if apcu is enabled
-Date: Thu, 04 Mar 2021 21:23:02 +0000
-Message-ID: <115142.patch.d92e4a80d36d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/nextcloud: review fixes
+Date: Thu, 04 Mar 2021 21:23:03 +0000
+Message-ID: <115142.patch.da0234e2c602@nixpkgs.nixlore.dev>
 In-Reply-To: <115142@nixpkgs.nixlore.dev>
 References: <115142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115142/commits/d92e4a80d36d40460fc8d3595c50f24c93d7beda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115142/commits/da0234e2c602aeec0b308d5beaa38362eb2e68d5
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As described in the admin manual[1] of Nextcloud.
-
-[1] https://docs.nextcloud.com/server/21/admin_manual/configuration_server/caching_configuration.html#id1
-
-(cherry picked from commit 690449f3ae63a28c7aef107c433a6fb06b1e18bc)
-
- Conflicts:
-        nixos/modules/services/web-apps/nextcloud.nix
 ---
- nixos/modules/services/web-apps/nextcloud.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ nixos/modules/services/web-apps/nextcloud.nix | 2 +-
+ nixos/modules/services/web-apps/nextcloud.xml | 3 ++-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index 87be14e7c12e..29fa373044ce 100644
+index 29fa373044ce..cd825ee70287 100644
 --- a/nixos/modules/services/web-apps/nextcloud.nix
 +++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -26,7 +26,10 @@ let
-     upload_max_filesize = cfg.maxUploadSize;
-     post_max_size = cfg.maxUploadSize;
-     memory_limit = cfg.maxUploadSize;
--  } // cfg.phpOptions;
-+  } // cfg.phpOptions
-+    // optionalAttrs cfg.caching.apcu {
-+      "apc.enable_cli" = "1";
-+    };
-   phpOptionsStr = toKeyValue phpOptions;
- 
-   occ = pkgs.writeScriptBin "nextcloud-occ" ''
+@@ -387,7 +387,7 @@ in {
+           possible, but an upgrade from 18 to 19).
+         '')
+         ++ (optional (versionOlder cfg.package.version "21") ''
+-          The latest Nextcloud release is v20 which can be installed by setting
++          The latest Nextcloud release is v21 which can be installed by setting
+           `services.nextcloud.package` to `pkgs.nextcloud21`. Please note that if you're
+           on `pkgs.nextcloud19`, you'll have to install `pkgs.nextcloud20` first.
+         '');
+diff --git a/nixos/modules/services/web-apps/nextcloud.xml b/nixos/modules/services/web-apps/nextcloud.xml
+index e1a53f629196..45f34073fc0a 100644
+--- a/nixos/modules/services/web-apps/nextcloud.xml
++++ b/nixos/modules/services/web-apps/nextcloud.xml
+@@ -12,7 +12,8 @@
+  </para>
+  <para>
+   The current default by NixOS is <package>nextcloud19</package> though it's recommended
+-  to upgrade to the latest version, <package>nextcloud21</package>.
++  to upgrade to the latest version, <package>nextcloud21</package>. Please note that it's necessary
++  to install <package>nextcloud20</package> first!
+  </para>
+  <section xml:id="module-services-nextcloud-basic-usage">
+   <title>Basic usage</title>
