@@ -1,31 +1,41 @@
-From: "Alexander Foremny" <aforemny@posteo.de>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: update my email address
-Date: Thu, 04 Mar 2021 10:05:16 +0000
-Message-ID: <115060.patch.b882c84467e0@nixpkgs.nixlore.dev>
-In-Reply-To: <115060@nixpkgs.nixlore.dev>
-References: <115060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mailhog: fix --version output
+Date: Thu, 04 Mar 2021 10:10:59 +0000
+Message-ID: <115061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115060/commits/b882c84467e0a86c381b4d14c2062d7d47a365dd
-X-GitHub-Login: aforemny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115061
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+```
+# before
+[nix-shell:~/github/nixpkgs]$ MailHog --version
+MailHog version:
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d94f8c45a605..464e15e0b088 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -261,7 +261,7 @@
-     name = "James Alexander Feldman-Crough";
-   };
-   aforemny = {
--    email = "alexanderforemny@googlemail.com";
-+    email = "aforemny@posteo.de";
-     github = "aforemny";
-     githubId = 610962;
-     name = "Alexander Foremny";
+# after
+[nix-shell:~/github/nixpkgs]$ MailHog --version
+MailHog version: 1.0.1
+```
+MailHog Makefile https://github.com/mailhog/MailHog/blob/0441dd494b03c9255a9b8e90e3458ebb115eacff/Makefile#L9
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115061
+base-commit: 8512e9e45f6ccca80e997845fb936411e9c982bc
