@@ -1,21 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] steam: fix proton versions with pressure-vessel
-Date: Thu, 04 Mar 2021 02:28:35 +0000
-Message-ID: <114024.c790235917@nixpkgs.nixlore.dev>
-In-Reply-To: <114024@nixpkgs.nixlore.dev>
-References: <114024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] borgmatic: init at 1.5.12
+Date: Thu, 04 Mar 2021 03:02:33 +0000
+Message-ID: <113620.rc587021092@nixpkgs.nixlore.dev>
+In-Reply-To: <113620.patch.c026da405631@nixpkgs.nixlore.dev>
+References: <113620@nixpkgs.nixlore.dev> <113620.patch.c026da405631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114024#issuecomment-790235917
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113620#discussion_r587021092
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jasonodoom should already be available https://status.nixos.org/
+> diff --git a/pkgs/tools/backup/borgmatic/default.nix b/pkgs/tools/backup/borgmatic/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  # - test_borgmatic_version_matches_news_version
+> +  # The file NEWS not available on the pypi source, and this test is useless
+> +  # - test_collect_configuration_run_summary_logs_outputs_merged_json_results
+> +  # Upstream fixed in the next version, see
+> +  # https://github.com/witten/borgmatic/commit/ea6cd53067435365a96786b006aec391714501c4
+> +  checkPhase = ''
+> +    pytest -k 'not test_borgmatic_version_matches_news_version and not test_collect_configuration_run_summary_logs_outputs_merged_json_results'
+> +  '';
 
-```
-nix-channel --update
-sudo !!
-nixos-rebuild switch
+```suggestion
+  ignoredTests = [
+    "test_borgmatic_version_matches_news_version"
+    "test_collect_configuration_run_summary_logs_outputs_merged_json_results"
+  ];
 ```
