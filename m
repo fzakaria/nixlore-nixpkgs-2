@@ -1,45 +1,42 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] cargo-make: 0.32.10 -> 0.32.11
-Date: Thu, 04 Mar 2021 10:03:23 +0000
-Message-ID: <115058.patch.9b0066130ac2@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] act: 0.2.18 -> 0.2.19
+Date: Thu, 04 Mar 2021 10:03:24 +0000
+Message-ID: <115058.patch.54286d7d32cc@nixpkgs.nixlore.dev>
 In-Reply-To: <115058@nixpkgs.nixlore.dev>
 References: <115058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/9b0066130ac22beddd4e3fff64c004d8455bd7e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/54286d7d32ccbed82acd6a6f065e6eaef5c667f1
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rust/cargo-make/default.nix | 6 +++---
+ pkgs/development/tools/misc/act/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-make/default.nix b/pkgs/development/tools/rust/cargo-make/default.nix
-index e393184aebda..8c2780fae111 100644
---- a/pkgs/development/tools/rust/cargo-make/default.nix
-+++ b/pkgs/development/tools/rust/cargo-make/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/tools/misc/act/default.nix b/pkgs/development/tools/misc/act/default.nix
+index 6bf13ce7ec65..7bd25a6868e8 100644
+--- a/pkgs/development/tools/misc/act/default.nix
++++ b/pkgs/development/tools/misc/act/default.nix
+@@ -2,16 +2,16 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-make";
--  version = "0.32.10";
-+  version = "0.32.11";
+ buildGoModule rec {
+   pname = "act";
+-  version = "0.2.18";
++  version = "0.2.19";
  
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-cDpEFw9uICB/4aZheTWwDqYGjLz+C6gLie/S3ehhifg=";
-+    sha256 = "sha256-A61CZwJiXrsrBqTU15fAR1PTEbDsrgN3gwaIPPjQi2M=";
+   src = fetchFromGitHub {
+     owner = "nektos";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "16c5qxxi37pdcqrf8aliad6lkqx9jk57yc2q6gpw9ffar49km4qi";
++    sha256 = "sha256-vlE0tN6m/PZtDZiIs/glTWYP+E4qzD0MAeQjX+OAcHY=";
    };
  
-   nativeBuildInputs = [ pkg-config ];
-@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [ openssl ]
-     ++ lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
+-  vendorSha256 = "1xw80vb49bd0n620yaxwcvyf9glkscc42i847blan4hw6k957hii";
++  vendorSha256 = "sha256-9LEyxIBe4c938RQbLOQOsAb9MGNtjngm48P3P83BTNw=";
  
--  cargoSha256 = "sha256-Qh14lks72bsetwyv0ALF7nZo3m3FDEmVxzFkHJoEuzE=";
-+  cargoSha256 = "sha256-GvizO979sVuEogIJHzjsHD8SWNCf2XgCSRTIESRUe7A=";
+   doCheck = false;
  
-   # Some tests fail because they need network access.
-   # However, Travis ensures a proper build.
