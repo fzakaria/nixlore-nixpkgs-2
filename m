@@ -1,25 +1,30 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.transmission-rpc: 0.11 -> 3.2.2
-Date: Wed, 03 Mar 2021 22:49:20 +0000
-Message-ID: <112237.c790128342@nixpkgs.nixlore.dev>
-In-Reply-To: <112237@nixpkgs.nixlore.dev>
-References: <112237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.autobahn: 20.12.3 -> 21.3.1
+Date: Thu, 04 Mar 2021 12:02:07 +0000
+Message-ID: <112318.rc587412752@nixpkgs.nixlore.dev>
+In-Reply-To: <112318.patch.5c42f1081bde@nixpkgs.nixlore.dev>
+References: <112318@nixpkgs.nixlore.dev> <112318.patch.5c42f1081bde@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112237#issuecomment-790128342
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112318#discussion_r587412752
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They are indeed different packages on pypi, but the difference is that the other was unmaintained. The new pypi is the maintained fork of the old (and very outdated) package. It should work (TM) just as before :)
+> diff --git a/pkgs/development/python-modules/autobahn/default.nix b/pkgs/development/python-modules/autobahn/default.nix
+> @@ -1,34 +1,67 @@
+> [...]
+> +    twisted
+> +    zope_interface
+> +    cffi
+> +    cryptography
+> +    pynacl
+> +  ] ++ (lib.optionals (!isPy3k) [
+> +    trollius
+> +    futures
 
-Else home-assistent really needs to update, and it should be done upstream
+```suggestion
+```
 
-On 3 March 2021 23.37.23 CET, Martin Weinelt <notifications@github.com> wrote:
->Home-assistant was still using that one. And they're different packages on PyPi.
->
->--
->You are receiving this because you authored the thread.
->Reply to this email directly or view it on GitHub:
->https://github.com/NixOS/nixpkgs/pull/112237#issuecomment-790122433
+upstream does no longer list python2 as supported.
