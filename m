@@ -1,19 +1,23 @@
-From: "gvolpe" <gvolpe@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beauty-line-icon-theme: init at 0.0.1
-Date: Thu, 04 Mar 2021 16:42:47 +0000
-Message-ID: <114436.c790755974@nixpkgs.nixlore.dev>
-In-Reply-To: <114436@nixpkgs.nixlore.dev>
-References: <114436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipewire: 0.3.21 -> 0.3.23
+Date: Thu, 04 Mar 2021 17:02:59 +0000
+Message-ID: <114482.rc587649578@nixpkgs.nixlore.dev>
+In-Reply-To: <114482.rc586570719@nixpkgs.nixlore.dev>
+References: <114482@nixpkgs.nixlore.dev> <114482.rc586570719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114436#issuecomment-790755974
-X-GitHub-Login: gvolpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114482#discussion_r587649578
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@romildo I will, indeed, maintain a copy on my repo, that's why I added myself as a maintainer.
+> diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+> @@ -72,6 +73,26 @@ let
+>        ./pipewire-pulse-path.patch
+>        # Add flag to specify configuration directory (different from the installation directory).
+>        ./pipewire-config-dir.patch
+> +
+> +      # Various quality of life improvements that didn't make it into 0.3.22
 
-I tried to make contact with the author but he seems hard to reach. Other people (Gentoo maintainers) have asked for him to add a license as well but hasn't been done yet. If I get any updates on this I'll make sure to reflect it on Nixpkgs as well.
-
-Other distros like [Garuda Linux](https://garudalinux.org/) went ahead and used it anyway since it's made available at the Gnome Look site, that's how I came across this theme.
+New version available: https://github.com/PipeWire/pipewire/commit/68f6c75caed047af32320ab4de0c06457457be54
