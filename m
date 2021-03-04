@@ -1,16 +1,24 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {partition-manager,libsForQt5.kpmcore}: 3.3.1 -> 4.2.0 and fix build
-Date: Thu, 04 Mar 2021 16:32:02 +0000
-Message-ID: <114016.c790748310@nixpkgs.nixlore.dev>
-In-Reply-To: <114016@nixpkgs.nixlore.dev>
-References: <114016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/plymouth: use bgrt theme
+Date: Thu, 04 Mar 2021 17:18:33 +0000
+Message-ID: <114000.c790784005@nixpkgs.nixlore.dev>
+In-Reply-To: <114000@nixpkgs.nixlore.dev>
+References: <114000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114016#issuecomment-790748310
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114000#issuecomment-790784005
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 
-Fixed and squashed.
+Do I only need this to test with nvidia?
+
+```nix
+{
+  boot.plymouth.enable = true;
+  initrd.availableKernelModules = [ "nvidia" ];
+}
+```
+
+I don't see plymouth while booting. I'm using systemd-boot.
