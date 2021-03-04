@@ -1,27 +1,31 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrangler: build against system OpenSSL
-Date: Thu, 04 Mar 2021 11:19:21 +0000
-Message-ID: <115057.rc587382767@nixpkgs.nixlore.dev>
-In-Reply-To: <115057.patch.3e2943ab8eda@nixpkgs.nixlore.dev>
-References: <115057@nixpkgs.nixlore.dev> <115057.patch.3e2943ab8eda@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dig: alias to bind.dnsutils
+Date: Thu, 04 Mar 2021 11:29:56 +0000
+Message-ID: <115063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115057#discussion_r587382767
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115063
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/wrangler/default.nix b/pkgs/development/tools/wrangler/default.nix
-> @@ -13,16 +13,21 @@ rustPlatform.buildRustPackage rec {
-> [...]
->      ++ lib.optionals stdenv.isDarwin [
->        curl
->        darwin.apple_sdk.frameworks.Security
->        darwin.apple_sdk.frameworks.CoreServices
->        darwin.apple_sdk.frameworks.CoreFoundation
->      ];
->  
-> +  cargoBuildFlags = [
+Something that keeps bugging me is which package is dig (nix-locate helps).
 
-Might be easier to use `OPENSSL_NO_VENDOR` for this? (also the intent would be unambiguous)
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115063
+base-commit: 61e6aeb6b259c6acda774f958b9acb213cf137a0
