@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Partially_revert_"pythonPackages.setuptools-rus?= =?utf-8?q?t:_cleanup,_add_python=E2=80=A6?=
-Date: Thu, 04 Mar 2021 00:42:25 +0000
-Message-ID: <115026.closed.1614818545@nixpkgs.nixlore.dev>
-In-Reply-To: <115026@nixpkgs.nixlore.dev>
-References: <115026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bleach: 3.2.1 -> 3.3.0
+Date: Thu, 04 Mar 2021 00:45:17 +0000
+Message-ID: <115021.c790193763@nixpkgs.nixlore.dev>
+In-Reply-To: <115021@nixpkgs.nixlore.dev>
+References: <115021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115026
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115021#issuecomment-790193763
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixes https://github.com/advisories/GHSA-m6xf-fq7q-8743
