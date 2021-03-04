@@ -1,24 +1,22 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resholve: 0.5.0 -> 0.5.1
-Date: Thu, 04 Mar 2021 19:30:14 +0000
-Message-ID: <115109.c790871990@nixpkgs.nixlore.dev>
-In-Reply-To: <115109@nixpkgs.nixlore.dev>
-References: <115109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libreoffice-fresh: 7.1.0.3 -> 7.1.1.2
+Date: Thu, 04 Mar 2021 19:30:24 +0000
+Message-ID: <115127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115109#issuecomment-790871990
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115127
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115109` at 9f801dc8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  2 packages failed to build:
-
-- bashup-events32 <https://gist.github.com/1ecce81da023941f1bbcb6437e7b8d8e>
-- bashup-events44 <https://gist.github.com/79c7e3b38b3dc362aaa4d934c5cfe165>
-
-  1 package built:
-
-- resholve <https://gist.github.com/7ce7106eea69c537d07788aca4005a8f>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115127
+base-commit: 00b47419c6e1b7cc5b1905c454a5b62f370e8d6c
