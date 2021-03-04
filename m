@@ -1,21 +1,36 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.faadelays: init at 0.0.6
-Date: Thu, 04 Mar 2021 20:01:00 +0000
-Message-ID: <115134.c790893206@nixpkgs.nixlore.dev>
-In-Reply-To: <115134@nixpkgs.nixlore.dev>
-References: <115134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pymazda: init at 0.0.9
+Date: Thu, 04 Mar 2021 20:02:41 +0000
+Message-ID: <115136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115134#issuecomment-790893206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115136
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115134` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Python client for interacting with the MyMazda API
 
-  3 packages built:
+https://github.com/bdr99/pymazda
 
-- python37Packages.faadelays
-- python38Packages.faadelays
-- python39Packages.faadelays
+This is a Home Assistant dpendency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115136
+base-commit: 6b746880b9528d03ae7cb037051f9d03ed3ee829
