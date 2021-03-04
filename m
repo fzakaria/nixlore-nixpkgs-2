@@ -1,23 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bnjmnt4n" <bnjmnt4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] R: 4.0.3 -> 4.0.4
-Date: Thu, 04 Mar 2021 02:48:00 +0000
-Message-ID: <114515.rc587010558@nixpkgs.nixlore.dev>
-In-Reply-To: <114515.rc584094991@nixpkgs.nixlore.dev>
-References: <114515@nixpkgs.nixlore.dev> <114515.rc584094991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Spotifyd rust packages
+Date: Thu, 04 Mar 2021 03:54:44 +0000
+Message-ID: <114309.c790269916@nixpkgs.nixlore.dev>
+In-Reply-To: <114309@nixpkgs.nixlore.dev>
+References: <114309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114515#discussion_r587010558
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114309#issuecomment-790269916
+X-GitHub-Login: bnjmnt4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
-> @@ -12,11 +12,11 @@
->  assert (!blas.isILP64) && (!lapack.isILP64);
->  
->  stdenv.mkDerivation rec {
-> -  name = "R-4.0.3";
-> +  name = "R-4.0.4";
-
-Thats alright. Fixed it in https://github.com/NixOS/nixpkgs/pull/115041
+Just to update: it seems like a version which fixes the original issue has been merged and released as v0.3.1 (see https://github.com/Spotifyd/spotifyd/pull/900), although we might want to wait for https://github.com/Spotifyd/spotifyd/pull/912 before updating.
