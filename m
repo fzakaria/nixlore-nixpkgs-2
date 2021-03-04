@@ -1,38 +1,34 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exa: remove perl dependency
-Date: Thu, 04 Mar 2021 09:30:18 +0000
-Message-ID: <115056.patch.4f841cba8409@nixpkgs.nixlore.dev>
-In-Reply-To: <115056@nixpkgs.nixlore.dev>
-References: <115056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wrangler: build against system OpenSSL
+Date: Thu, 04 Mar 2021 09:42:35 +0000
+Message-ID: <115057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115056/commits/4f841cba8409fa642294069c355ee12abf8c3398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115057
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The perl dependency does not seem to be necessary (anymore?).
----
- pkgs/tools/misc/exa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/exa/default.nix b/pkgs/tools/misc/exa/default.nix
-index a9d2a7b122fe..326a978f0606 100644
---- a/pkgs/tools/misc/exa/default.nix
-+++ b/pkgs/tools/misc/exa/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, rustPlatform, cmake, pandoc, perl, pkg-config, zlib
-+{ lib, stdenv, fetchFromGitHub, rustPlatform, cmake, pandoc, pkg-config, zlib
- , Security, libiconv, installShellFiles
- }:
- 
-@@ -15,7 +15,7 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "18y4v1s102lh3gvgjwdd66qlsr75wpwpcj8zsk5y5r95a405dkfm";
-   };
- 
--  nativeBuildInputs = [ cmake pkg-config perl installShellFiles pandoc ];
-+  nativeBuildInputs = [ cmake pkg-config installShellFiles pandoc ];
-   buildInputs = [ zlib ]
-     ++ lib.optionals stdenv.isDarwin [ libiconv Security ];
- 
+Wrangler was built against a vendored, static OpenSSL. Use the system
+OpenSSL instead to benefit from security updates, etc.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115057
+base-commit: 374f9a7c3b913de2e8a056698fda5f860a6e8259
