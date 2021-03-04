@@ -1,51 +1,61 @@
-From: "Cole Helbling" <cole.e.helbling@outlook.com>
+From: "Trolli Schmittlauch" <t.schmittlauch+nixos@orlives.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] doas: 6.8 -> 6.8.1
-Date: Thu, 04 Mar 2021 10:02:58 +0000
-Message-ID: <115058.patch.3ec4f5187453@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] cawbird: 1.2.1 -> 1.3.2
+Date: Thu, 04 Mar 2021 10:02:59 +0000
+Message-ID: <115058.patch.57163971451b@nixpkgs.nixlore.dev>
 In-Reply-To: <115058@nixpkgs.nixlore.dev>
 References: <115058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/3ec4f51874531bab6f54c3a4a826d8a122e43a07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/57163971451b24e9d9a622247f2a24a10b02d067
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most notably, addresses CVE-2019-25016.
-
-https://github.com/Duncaen/OpenDoas/releases/tag/v6.8.1
-
-https://github.com/Duncaen/OpenDoas/compare/v6.8...v6.8.1
+- minor feature and bugfix release
+- adds dependency on liboauth
+- changelogs:
+    - https://github.com/IBBoard/cawbird/releases/tag/v1.3
+    - https://github.com/IBBoard/cawbird/releases/tag/v1.3.1
+    - https://github.com/IBBoard/cawbird/releases/tag/v1.3.2
 ---
- pkgs/tools/security/doas/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/networking/cawbird/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/doas/default.nix b/pkgs/tools/security/doas/default.nix
-index 6867256ea90c..7da3b8e9f068 100644
---- a/pkgs/tools/security/doas/default.nix
-+++ b/pkgs/tools/security/doas/default.nix
-@@ -1,5 +1,5 @@
--{ stdenv
--, lib
-+{ lib
-+, stdenv
- , fetchFromGitHub
- , bison
- , pam
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/applications/networking/cawbird/default.nix b/pkgs/applications/networking/cawbird/default.nix
+index 445ee89d5cd6..9cf0e715e0e6 100644
+--- a/pkgs/applications/networking/cawbird/default.nix
++++ b/pkgs/applications/networking/cawbird/default.nix
+@@ -5,6 +5,7 @@
+ , json-glib
+ , sqlite
+ , libsoup
++, liboauth
+ , gettext
+ , gspell
+ , vala
+@@ -21,14 +22,14 @@
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "doas";
--  version = "6.8";
-+  version = "6.8.1";
+-  version = "1.2.1";
++  version = "1.3.2";
+   pname = "cawbird";
  
    src = fetchFromGitHub {
-     owner = "Duncaen";
-     repo = "OpenDoas";
+     owner = "IBBoard";
+     repo = "cawbird";
      rev = "v${version}";
--    sha256 = "1dlwnvy8r6slxcy260gfkximp1ms510wdslpfq9y6xvd2qi5izcb";
-+    sha256 = "sha256-F0FVVspGDZmzxy4nsb/wsEoCw4eHscymea7tIKrWzD0=";
+-    sha256 = "11s8x48syy5wjj23ab4bn5jxhi7l5sx7aw6q2ggk99v042hxh3h2";
++    sha256 = "1baw3h5wq2ib4bnphazq7n9c9wc94g0n6v4y5kg71n1dir0c3jkh";
    };
  
-   # otherwise confuses ./configure
+   nativeBuildInputs = [
+@@ -47,6 +48,7 @@ stdenv.mkDerivation rec {
+     json-glib
+     sqlite
+     libsoup
++    liboauth
+     gettext
+     dconf
+     gspell
