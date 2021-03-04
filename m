@@ -1,126 +1,56 @@
-From: "Benjamin Staffin" <bstaffin@singlestore.com>
+From: "ishiy" <y.ishihara.1993@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] insync-v3: init at 3.2.4.40856
-Date: Thu, 04 Mar 2021 10:03:04 +0000
-Message-ID: <115058.patch.0ff32f135307@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] python3Packages.chainer: 6.5.0 -> 7.7.0
+Date: Thu, 04 Mar 2021 10:03:05 +0000
+Message-ID: <115058.patch.7dcd9eb93367@nixpkgs.nixlore.dev>
 In-Reply-To: <115058@nixpkgs.nixlore.dev>
 References: <115058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/0ff32f13530715fe1fae879a0b57f62fbffa5f3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/7dcd9eb93367a685e59d74a1249aa70b27edbea2
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Insync 3.0 is a full rewrite with a different feature set than the
-existing v1 derivation in nixpkgs.  Some users need to stick with the
-old version, particularly those on headless/non-GUI systems.  There is
-a headless version of v3, but that will need to be packaged separately.
 ---
- pkgs/applications/networking/insync/v3.nix | 83 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 +
- 2 files changed, 85 insertions(+)
- create mode 100644 pkgs/applications/networking/insync/v3.nix
+ pkgs/development/python-modules/chainer/default.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/networking/insync/v3.nix b/pkgs/applications/networking/insync/v3.nix
-new file mode 100644
-index 000000000000..0c18ec60ab65
---- /dev/null
-+++ b/pkgs/applications/networking/insync/v3.nix
-@@ -0,0 +1,83 @@
-+{ stdenv
-+, lib
-+, fetchurl
-+, makeWrapper
-+, dpkg
-+, glibc
-+, glib
-+, libxcb
-+, libGL
-+, nss
-+, libthai
-+, wayland
-+, alsaLib
-+, qtvirtualkeyboard
-+, qtwebchannel
-+, qtwebsockets
-+, qtlocation
-+, qtwebengine
-+, autoPatchelfHook
-+, wrapQtAppsHook
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "insync";
-+  version = "3.2.4.40856";
-+
-+  src = fetchurl {
-+    url = "http://s.insynchq.com/builds/${pname}_${version}-focal_amd64.deb";
-+    sha256 = "1bvqbbrfn5784nmb2qaflm1rzczqhvghhb6y5zaxrapyhygxbcis";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace usr/bin/insync --replace /usr/lib/insync $out/usr/lib/insync
-+  '';
-+
-+  buildInputs = [
-+    alsaLib
-+    libGL
-+    libthai
-+    libxcb
-+    nss
-+    qtlocation
-+    qtvirtualkeyboard
-+    qtwebchannel
-+    qtwebengine
-+    qtwebsockets
-+    wayland
-+  ];
-+
-+  nativeBuildInputs = [ autoPatchelfHook dpkg makeWrapper wrapQtAppsHook ];
-+
-+  unpackPhase = ''
-+    dpkg-deb --fsys-tarfile $src | tar -x --no-same-permissions --no-same-owner
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin $out/lib $out/share
-+    cp -R usr/* $out/
-+    rm $out/lib/insync/libGLX.so.0
-+    rm $out/lib/insync/libQt5*
-+    sed -i 's|/usr/lib/insync|/lib/insync|' "$out/bin/insync"
-+    wrapQtApp "$out/lib/insync/insync"
-+  '';
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  meta = with lib; {
-+    platforms = ["x86_64-linux"];
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [ benley ];
-+    homepage = "https://www.insynchq.com";
-+    description = "Google Drive sync and backup with multiple account support";
-+    longDescription = ''
-+     Insync is a commercial application that syncs your Drive files to your
-+     computer.  It has more advanced features than Google's official client
-+     such as multiple account support, Google Doc conversion, symlink support,
-+     and built in sharing.
-+
-+     There is a 15-day free trial, and it is a paid application after that.
-+    '';
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bdab878260ad..105e16da1763 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24720,6 +24720,8 @@ in
+diff --git a/pkgs/development/python-modules/chainer/default.nix b/pkgs/development/python-modules/chainer/default.nix
+index 0c3b7a946fcd..ef218b615b9e 100644
+--- a/pkgs/development/python-modules/chainer/default.nix
++++ b/pkgs/development/python-modules/chainer/default.nix
+@@ -5,7 +5,7 @@
  
-   insync = callPackage ../applications/networking/insync { };
+ buildPythonPackage rec {
+   pname = "chainer";
+-  version = "6.5.0";
++  version = "7.7.0";
+   disabled = !isPy3k; # python2.7 abandoned upstream
  
-+  insync-v3 = libsForQt515.callPackage ../applications/networking/insync/v3.nix { };
-+
-   libstrangle = callPackage ../tools/X11/libstrangle {
-     stdenv = stdenv_32bit;
+   # no tests in Pypi tarball
+@@ -13,14 +13,9 @@ buildPythonPackage rec {
+     owner = "chainer";
+     repo = "chainer";
+     rev = "v${version}";
+-    sha256 = "0ha9fbl6sa3fbnsz3y1pg335iiskdbxw838m5j06zgzy156zna1x";
++    sha256 = "0m97k5bv4pcp5rvbczvrr2vxddwzw2h42cm021f5y779jx5ghclh";
    };
+ 
+-  # remove on 7.0 or 6.6 release
+-  postPatch = ''
+-    sed -i '/typing/d' setup.py
+-  '';
+-
+   checkInputs = [
+     pytest
+     mock
+@@ -35,7 +30,7 @@ buildPythonPackage rec {
+ 
+   # avoid gpu tests
+   checkPhase = ''
+-    pytest tests/chainer_tests/utils_tests -k 'not gpu and not cupy'
++    pytest tests/chainer_tests/utils_tests -k 'not gpu and not cupy and not ideep'
+   '';
+ 
+   meta = with lib; {
