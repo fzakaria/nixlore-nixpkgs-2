@@ -1,42 +1,38 @@
-From: "Scriptkiddi" <fritz@otlinghaus.it>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] nixos/fprot: add type
-Date: Thu, 04 Mar 2021 10:02:45 +0000
-Message-ID: <115058.patch.71a63d0cca18@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_047/100]_lagrange:_1.0.3_=E2=86=92_1.1.0?=
+Date: Thu, 04 Mar 2021 10:02:46 +0000
+Message-ID: <115058.patch.a0f36a2aec23@nixpkgs.nixlore.dev>
 In-Reply-To: <115058@nixpkgs.nixlore.dev>
 References: <115058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/71a63d0cca18e39098e15eb9c9b72b9a2cde3260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/a0f36a2aec231ed8fc80ef40ebc7277c4c186e5b
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/security/fprot.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/applications/networking/browsers/lagrange/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/security/fprot.nix b/nixos/modules/services/security/fprot.nix
-index 3a0b08b3c6d8..df60d553e85b 100644
---- a/nixos/modules/services/security/fprot.nix
-+++ b/nixos/modules/services/security/fprot.nix
-@@ -16,16 +16,19 @@ in {
-           description = ''
-             product.data file. Defaults to the one supplied with installation package.
-           '';
-+          type = types.path;
-         };
+diff --git a/pkgs/applications/networking/browsers/lagrange/default.nix b/pkgs/applications/networking/browsers/lagrange/default.nix
+index 4ade911e1c7b..10831c57f8d8 100644
+--- a/pkgs/applications/networking/browsers/lagrange/default.nix
++++ b/pkgs/applications/networking/browsers/lagrange/default.nix
+@@ -12,13 +12,13 @@
  
-         frequency = mkOption {
-           default = 30;
-+          type = types.int;
-           description = ''
-             Update virus definitions every X minutes.
-           '';
-         };
+ stdenv.mkDerivation rec {
+   pname = "lagrange";
+-  version = "1.0.3";
++  version = "1.1.0";
  
-         licenseKeyfile = mkOption {
-+          type = types.path;
-           description = ''
-             License keyfile. Defaults to the one supplied with installation package.
-           '';
+   src = fetchFromGitHub {
+     owner = "skyjake";
+     repo = "lagrange";
+     rev = "v${version}";
+-    sha256 = "1l9qcymjwg3wzbbi4hcyzfrxyqgz2xdy4ab3lr0zq38v025d794n";
++    sha256 = "04bp5k1byjbzwnmcx4b7sw68pr2jrj4c21z76jq311hyrmanj6fi";
+     fetchSubmodules = true;
+   };
+ 
