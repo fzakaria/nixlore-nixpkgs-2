@@ -1,45 +1,38 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ozanvos" <ozanvos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pysideShiboken: enable it for Python2 as well
-Date: Thu, 04 Mar 2021 14:28:49 +0000
-Message-ID: <115081.c790657357@nixpkgs.nixlore.dev>
-In-Reply-To: <115081@nixpkgs.nixlore.dev>
-References: <115081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools: fix build on Darwin
+Date: Thu, 04 Mar 2021 14:31:10 +0000
+Message-ID: <115083.c790659061@nixpkgs.nixlore.dev>
+In-Reply-To: <115083@nixpkgs.nixlore.dev>
+References: <115083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115081#issuecomment-790657357
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115083#issuecomment-790659061
+X-GitHub-Login: ozanvos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115081` at d32be9f2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+After this fix however, the resulting Docker image does not seem to run:
+```
+$ docker run -t hello-docker:pr20f6xnq5s7vra7gg0xzjhm2x849haq
+standard_init_linux.go:219: exec user process caused: exec format error
+```
 
-  1 package marked as broken and skipped:
+Although [the tutorial](https://nixos.org/guides/building-and-running-docker-images.html) hints at macOS support with "However, you can also use the native Docker installation of your OS, if you are on another Linux distribution or MacOS", it seems like the `hello` executable in the Docker image ends up being built for Darwin.
+```
+$ docker image inspect hello-docker:pr20f6xnq5s7vra7gg0xzjhm2x849haq
+    ...
+            "Cmd": [
+                "/nix/store/70pxcwpdiq7ddrk4w8axfl51s9xh9ahn-hello-2.10/bin/hello"
+    ...
+```
 
-- natron
+```
+$ file /nix/store/70pxcwpdiq7ddrk4w8axfl51s9xh9ahn-hello-2.10/bin/hello
+/nix/store/70pxcwpdiq7ddrk4w8axfl51s9xh9ahn-hello-2.10/bin/hello: Mach-O 64-bit executable x86_64
 
-  1 package failed to build:
+$ /nix/store/70pxcwpdiq7ddrk4w8axfl51s9xh9ahn-hello-2.10/bin/hello
+Hello, world!
+```
 
-- fmbt <https://gist.github.com/32f387294c831f253cd6e42da9db9485>
-
-  2 packages built:
-
-- qweechat <https://gist.github.com/056d776f02e4d434c7d6a4a460f0ff57>
-- yubikey-neo-manager <https://gist.github.com/07fbc2d2663f8a2afc0bd79002e1ae64>
-
---------
-
-Result of `nixpkgs-review pr 115081` at d32be9f2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- natron
-
-  1 package failed to build:
-
-- fmbt <https://gist.github.com/826a5f1ad5571ed432376efeebe498d7>
-
-  2 packages built:
-
-- qweechat <https://gist.github.com/1333addb7137c8e9146a0183a0586407>
-- yubikey-neo-manager <https://gist.github.com/b46f62840f27ba79ec115e5859b3e5d1>
+This leaves me wondering whether `pkgs.dockerTools.buildImage` is supposed to run on Darwin in the first place.
