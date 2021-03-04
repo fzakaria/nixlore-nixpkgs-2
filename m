@@ -1,33 +1,27 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beauty-line-icon-theme: init at 0.0.1
-Date: Thu, 04 Mar 2021 13:08:44 +0000
-Message-ID: <114436.rc587455490@nixpkgs.nixlore.dev>
-In-Reply-To: <114436.rc583781079@nixpkgs.nixlore.dev>
-References: <114436@nixpkgs.nixlore.dev> <114436.rc583781079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] juno-theme: init at 0.0.1
+Date: Thu, 04 Mar 2021 13:09:42 +0000
+Message-ID: <114437.rc587456106@nixpkgs.nixlore.dev>
+In-Reply-To: <114437.rc583781450@nixpkgs.nixlore.dev>
+References: <114437@nixpkgs.nixlore.dev> <114437.rc583781450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114436#discussion_r587455490
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114437#discussion_r587456106
+X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/beauty-line-icon-theme/default.nix b/pkgs/data/icons/beauty-line-icon-theme/default.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/data/themes/juno/default.nix b/pkgs/data/themes/juno/default.nix
+> @@ -0,0 +1,49 @@
 > [...]
-> +  propagatedBuildInputs = [ gnome-icon-theme hicolor-icon-theme ];
+> +stdenv.mkDerivation rec {
+> +  pname = "juno";
+> +  version = "0.0.1";
 > +
-> +  dontDropIconThemeCache = true;
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/share/icons/${pname}
-> +    cp -r * $out/share/icons/${pname}/
-> +    gtk-update-icon-cache $out/share/icons/${pname} || true
+> +  srcs = [
+> +    (fetchurl {
+> +      url =
+> +        "https://github.com/gvolpe/Juno/releases/download/${version}/Juno.tar.xz";
 
-The following file is the culprit:
-```
-BeautyLine/apps/scalable/goa-account-msn.svg'$'\n''.svg'
-```
-Rename it to remove the trailing garbage `'$'\n''.svg'` and `gtk-update-icon-cache` should work.
-
-I would also suggest to open an issue upstream to fix it.
+Then I don't understand why you would suggest changes to use `nixpkgs-fmt` after it's been formatted using `nixfmt`, seems pedantic :man_shrugging:
