@@ -1,23 +1,23 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] solc: 0.7.4 -> 0.8.2
-Date: Thu, 04 Mar 2021 09:28:15 +0000
-Message-ID: <115034.rc587301331@nixpkgs.nixlore.dev>
-In-Reply-To: <115034.rc587101423@nixpkgs.nixlore.dev>
-References: <115034@nixpkgs.nixlore.dev> <115034.rc587101423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python2Packages.requests: Unbreak
+Date: Thu, 04 Mar 2021 09:28:32 +0000
+Message-ID: <115048.rc587301731@nixpkgs.nixlore.dev>
+In-Reply-To: <115048.rc587237809@nixpkgs.nixlore.dev>
+References: <115048@nixpkgs.nixlore.dev> <115048.rc587237809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115034#discussion_r587301331
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115048#discussion_r587301731
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/solc/default.nix b/pkgs/development/compilers/solc/default.nix
-> @@ -10,69 +20,98 @@ assert z3Support -> z3 != null && lib.versionAtLeast z3.version "4.6.0";
->  assert cvc4Support -> cvc4 != null && cln != null && gmp != null;
+> diff --git a/pkgs/development/python-modules/requests/default.nix b/pkgs/development/python-modules/requests/default.nix
+> @@ -33,6 +33,9 @@ buildPythonPackage rec {
+>      pytestCheckHook
+>    ];
 >  
->  let
-> -  jsoncppVersion = "1.9.4";
-> +  jsoncppVersion = "1.9.3";
+> +  # AttributeError: 'KeywordMapping' object has no attribute 'get'
+> +  doCheck = ! isPy27;
 
-Then should replace the url in line 26 with `jsoncppUrl`?
+I know, but means that one of the dependencies (maybe pytest) is not compatible with Python 2.
