@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsCross.aarch64-multiplatform.expect: configure: error: Expect can't be cross compiled
-Date: Thu, 04 Mar 2021 18:42:41 +0000
-Message-ID: <114983.c790841401@nixpkgs.nixlore.dev>
-In-Reply-To: <114983@nixpkgs.nixlore.dev>
-References: <114983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] calls: 0.2.0 -> 0.3.1, callaudiod: 0.0.4 -> 0.1.0
+Date: Thu, 04 Mar 2021 18:58:59 +0000
+Message-ID: <114879.c790850820@nixpkgs.nixlore.dev>
+In-Reply-To: <114879@nixpkgs.nixlore.dev>
+References: <114879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114983#issuecomment-790841401
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114879#issuecomment-790850820
+X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Has this ever worked?
+Made a separate PR for evolution phone support to target staging: #115123
 
-Probably not. Looking for a patch.
+These two tasks can happen separately since calls still builds ok without the change.
