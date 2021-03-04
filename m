@@ -1,50 +1,39 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/19] cconv: expand platforms to all
-Date: Thu, 04 Mar 2021 08:16:16 +0000
-Message-ID: <115051.patch.a3bea2debd0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/19] dadadodo: fix darwin build
+Date: Thu, 04 Mar 2021 08:16:17 +0000
+Message-ID: <115051.patch.23b9febef291@nixpkgs.nixlore.dev>
 In-Reply-To: <115051@nixpkgs.nixlore.dev>
 References: <115051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115051/commits/a3bea2debd0dd5c111e087115023ce6034151cde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115051/commits/23b9febef2919f481cae03bf4e631d0177e791d7
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/cconv/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/tools/text/dadadodo/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/text/cconv/default.nix b/pkgs/tools/text/cconv/default.nix
-index 9c5796c0b1d8..e918d620c678 100644
---- a/pkgs/tools/text/cconv/default.nix
-+++ b/pkgs/tools/text/cconv/default.nix
-@@ -1,8 +1,8 @@
--{ lib, stdenv, fetchurl, autoreconfHook }:
--let version = "0.6.3"; in
--  stdenv.mkDerivation {
-+{ lib, stdenv, fetchurl, autoreconfHook, libiconv }:
-+
-+stdenv.mkDerivation rec {
-   pname = "cconv";
--  inherit version;
-+  version = "0.6.3";
- 
-   src = fetchurl {
-     url = "https://github.com/xiaoyjy/cconv/archive/v${version}.tar.gz";
-@@ -10,12 +10,13 @@ let version = "0.6.3"; in
+diff --git a/pkgs/tools/text/dadadodo/default.nix b/pkgs/tools/text/dadadodo/default.nix
+index 85e57546d933..a70a7efda72e 100644
+--- a/pkgs/tools/text/dadadodo/default.nix
++++ b/pkgs/tools/text/dadadodo/default.nix
+@@ -9,6 +9,8 @@ stdenv.mkDerivation rec {
+     sha256 = "1pzwp3mim58afjrc92yx65mmgr1c834s1v6z4f4gyihwjn8bn3if";
    };
  
-   nativeBuildInputs = [ autoreconfHook ];
-+  buildInputs = [ libiconv ];
- 
-   meta = with lib; {
-     description = "A iconv based simplified-traditional chinese conversion tool";
-     homepage = "https://github.com/xiaoyjy/cconv";
-     license = licenses.mit;
--    platforms = platforms.linux;
++  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
++
+   installPhase = ''
+     mkdir -p $out/bin
+     cp dadadodo $out/bin
+@@ -20,6 +22,6 @@ stdenv.mkDerivation rec {
+     description = "Markov chain-based text generator";
+     homepage = "http://www.jwz.org/dadadodo";
+     maintainers = with maintainers; [ pSub ];
+-    platforms = with platforms; linux;
 +    platforms = platforms.all;
-     maintainers = [ maintainers.redfish64 ];
    };
  }
