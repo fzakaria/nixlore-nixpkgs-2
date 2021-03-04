@@ -1,37 +1,36 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <milan@petabyte.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_Partially_revert_"pythonPackages.setuptools-rust:_c?= =?utf-8?q?leanup,_add_python=E2=80=A6?=
-Date: Thu, 04 Mar 2021 00:03:16 +0000
-Message-ID: <115026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Partially revert "pythonPackages.setuptools-rust: cleanup, add pythonImportsCheck"
+Date: Thu, 04 Mar 2021 00:03:17 +0000
+Message-ID: <115026.patch.76e222e62fed@nixpkgs.nixlore.dev>
+In-Reply-To: <115026@nixpkgs.nixlore.dev>
+References: <115026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115026/commits/76e222e62fed1f4edf4703edd777965959b3830e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…ImportsCheck"
-
 This partially reverts commit 81331f20a59b040899b8f7b9c048209b625c5b3c.
 Disabling checkPhase in setuptools-rust broke the build of some pandoc
 dependencies.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115026
-base-commit: d496205cf22c3079461d868ea3198d42ded59287
+ pkgs/development/python-modules/setuptools-rust/default.nix | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/setuptools-rust/default.nix b/pkgs/development/python-modules/setuptools-rust/default.nix
+index e24c771457fc..5abf6955526c 100644
+--- a/pkgs/development/python-modules/setuptools-rust/default.nix
++++ b/pkgs/development/python-modules/setuptools-rust/default.nix
+@@ -22,10 +22,6 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [ semantic-version setuptools toml ];
+ 
+-  # no tests
+-  doCheck = false;
+-  pythonImportsCheck = [ "setuptools_rust" ];
+-
+   meta = with lib; {
+     description = "Setuptools plugin for Rust support";
+     homepage = "https://github.com/PyO3/setuptools-rust";
