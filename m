@@ -1,68 +1,76 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python3Packages.bluepy-devices: init at 0.2.1
-Date: Thu, 04 Mar 2021 10:02:25 +0000
-Message-ID: <115058.patch.8df92bbc3356@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python3Packages.avion: init at 0.10
+Date: Thu, 04 Mar 2021 10:02:26 +0000
+Message-ID: <115058.patch.e56092eb344e@nixpkgs.nixlore.dev>
 In-Reply-To: <115058@nixpkgs.nixlore.dev>
 References: <115058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/8df92bbc33568c2ef4aae5aacb5df1389417e624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/e56092eb344e639b0bcffb9ee7c4c01a030d7a58
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bluepy-devices/default.nix | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/bluepy-devices/default.nix
+ .../python-modules/avion/default.nix          | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/avion/default.nix
 
-diff --git a/pkgs/development/python-modules/bluepy-devices/default.nix b/pkgs/development/python-modules/bluepy-devices/default.nix
+diff --git a/pkgs/development/python-modules/avion/default.nix b/pkgs/development/python-modules/avion/default.nix
 new file mode 100644
-index 000000000000..c1baeedcb5e4
+index 000000000000..a456c110ff42
 --- /dev/null
-+++ b/pkgs/development/python-modules/bluepy-devices/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/avion/default.nix
+@@ -0,0 +1,37 @@
 +{ lib
 +, bluepy
 +, buildPythonPackage
++, csrmesh
 +, fetchPypi
++, pycryptodome
++, requests
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "bluepy-devices";
-+  version = "0.2.1";
++  pname = "avion";
++  version = "0.10";
 +
 +  src = fetchPypi {
-+    pname = "bluepy_devices";
-+    inherit  version;
-+    sha256 = "02zzzivxq2vifgs65m2rm8pqlsbzsbc419c032irzvfxjx539mr8";
++    inherit pname version;
++    sha256 = "0zgv45086b97ngyqxdp41wxb7hpn9g7alygc21j9y3dib700vzdz";
 +  };
 +
-+  propagatedBuildInputs = [ bluepy ];
++  propagatedBuildInputs = [
++    bluepy
++    csrmesh
++    pycryptodome
++    requests
++  ];
 +
 +  # Project has no test
 +  doCheck = false;
-+  pythonImportsCheck = [ "bluepy_devices" ];
++  # bluepy/uuids.json is not found
++  # pythonImportsCheck = [ "avion" ];
 +
 +  meta = with lib; {
-+    description = "Python BTLE Device Interface for bluepy";
-+    homepage = "https://github.com/bimbar/bluepy_devices";
-+    license = with licenses; [ mit ];
++    description = "Python API for controlling Avi-on Bluetooth dimmers";
++    homepage = "https://github.com/mjg59/python-avion";
++    license = with licenses; [ gpl3Plus ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 883673278639..51f03671180e 100644
+index 51f03671180e..1dbe9c81cbfb 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -997,6 +997,8 @@ in {
+@@ -557,6 +557,8 @@ in {
  
-   bluepy = callPackage ../development/python-modules/bluepy { };
+   avea = callPackage ../development/python-modules/avea { };
  
-+  bluepy-devices = callPackage ../development/python-modules/bluepy-devices { };
++  avion = callPackage ../development/python-modules/avion { };
 +
-   bme680 = callPackage ../development/python-modules/bme680 { };
+   avro3k = callPackage ../development/python-modules/avro3k { };
  
-   bokeh = callPackage ../development/python-modules/bokeh { };
+   avro = callPackage ../development/python-modules/avro { };
