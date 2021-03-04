@@ -1,27 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kubernetes: 1.19.5 -> 1.20.4 (dockerd -> containerd)
-Date: Thu, 04 Mar 2021 11:19:14 +0000
-Message-ID: <114737.rc587382696@nixpkgs.nixlore.dev>
-In-Reply-To: <114737.patch.7b5c38e97384@nixpkgs.nixlore.dev>
-References: <114737@nixpkgs.nixlore.dev> <114737.patch.7b5c38e97384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prs: init at 0.2.2
+Date: Thu, 04 Mar 2021 11:20:32 +0000
+Message-ID: <114561.rc587383521@nixpkgs.nixlore.dev>
+In-Reply-To: <114561.rc584121040@nixpkgs.nixlore.dev>
+References: <114561@nixpkgs.nixlore.dev> <114561.rc584121040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114737#discussion_r587382696
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114561#discussion_r587383521
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/kubernetes/default.nix b/nixos/modules/services/cluster/kubernetes/default.nix
-> @@ -222,14 +245,9 @@ in {
+> diff --git a/pkgs/tools/security/prs/default.nix b/pkgs/tools/security/prs/default.nix
+> @@ -0,0 +1,42 @@
 > [...]
-> -
-> -        # kubernetes needs access to logs
-> -        logDriver = mkDefault "json-file";
-> -
-> -        # iptables must be disabled for kubernetes
-> -        extraOptions = "--iptables=false --ip-masq=false";
-> +      virtualisation.containerd = {
-> +        enable = true;
+> +    repo = "prs";
+> +    rev = "v${version}";
+> +    sha256 = "0nicvcc94ks7mvbjjf0iyym952v5c1wifwjfh7bq5rf7kswj3j0p";
+> +  };
+> +
+> +  cargoSha256 = "1rrlzy55yvfidica0v36rhn5yigc7aj3fc18dmmsv203v91n6c25";
+> +
+> +  #cargoBuildFlags = [ "--features" "backend-gpgme" ];
 
-Do we want to keep a `mkDefault` for this so it can be disabled?
+cc @andir @danieldk @zowoq
