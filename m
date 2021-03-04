@@ -1,40 +1,32 @@
-From: "Ashlynn Anderson" <github@pea.sh>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] obs-studio: 26.0.2 -> 26.1.2 (#111029)
+Subject: [PATCH 0/1] aws-vault: install completions
 Date: Thu, 04 Mar 2021 10:02:54 +0000
-Message-ID: <115058.patch.dd8536acfb56@nixpkgs.nixlore.dev>
-In-Reply-To: <115058@nixpkgs.nixlore.dev>
-References: <115058@nixpkgs.nixlore.dev>
+Message-ID: <115059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/dd8536acfb56ab3705c025477c27080157fc19ef
-X-GitHub-Login: aforemny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115059
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/applications/video/obs-studio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Install provided completions for aws-vault
 
-diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
-index f0722b525329..9fdb78c70382 100644
---- a/pkgs/applications/video/obs-studio/default.nix
-+++ b/pkgs/applications/video/obs-studio/default.nix
-@@ -40,13 +40,13 @@ let
- 
- in mkDerivation rec {
-   pname = "obs-studio";
--  version = "26.0.2";
-+  version = "26.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "obsproject";
-     repo = "obs-studio";
--    rev = "refs/tags/${version}";
--    sha256 = "1bf56z2yb7gq1knqwcqj369c3wl9jr3wll5vlngmfy2gwqrczjmw";
-+    rev = version;
-+    sha256 = "1plr5a7k5scxlibhbknhhk19ipk8las14dzs7v64zx7rhpj00009";
-     fetchSubmodules = true;
-   };
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115059
+base-commit: 1b15953c0397b4d2bc608c969104e10f9c357f80
