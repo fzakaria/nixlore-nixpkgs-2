@@ -1,15 +1,29 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools: fix build on Darwin
-Date: Thu, 04 Mar 2021 15:50:26 +0000
-Message-ID: <115083.merged.1614873026@nixpkgs.nixlore.dev>
-In-Reply-To: <115083@nixpkgs.nixlore.dev>
-References: <115083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbonsai: init at 1.0.0
+Date: Thu, 04 Mar 2021 15:55:20 +0000
+Message-ID: <115062.rc587590260@nixpkgs.nixlore.dev>
+In-Reply-To: <115062.patch.75078f712d5c@nixpkgs.nixlore.dev>
+References: <115062@nixpkgs.nixlore.dev> <115062.patch.75078f712d5c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115083
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115062#discussion_r587590260
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3d006c1d4c5ef36ff4c5abce055e85e112cbe74.
+> diff --git a/pkgs/games/cbonsai/default.nix b/pkgs/games/cbonsai/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  nativeBuildInputs = [ pkg-config ];
+> +  buildInputs = [ ncurses ];
+> +  installFlags = [ "PREFIX=$(out)" ];
+> +
+> +  passthru.updateScript = nix-update-script { attrPath = pname; };
+> +
+> +  meta = with lib; {
+> +    description = "grow bonsai trees in your terminal";
+
+```suggestion
+    description = "Grow bonsai trees in your terminal";
+```
