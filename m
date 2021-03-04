@@ -1,15 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "vojta001" <vojta001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tree-sitter: buildPhase incorrectly searches for scanner resulting in undefined symbols?
-Date: Wed, 03 Mar 2021 21:07:20 +0000
-Message-ID: <111526.closed.1614805640@nixpkgs.nixlore.dev>
-In-Reply-To: <111526@nixpkgs.nixlore.dev>
-References: <111526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-container: fix show-ip command to support IPv6 addresses
+Date: Thu, 04 Mar 2021 10:00:28 +0000
+Message-ID: <111530.c790491246@nixpkgs.nixlore.dev>
+In-Reply-To: <111530@nixpkgs.nixlore.dev>
+References: <111530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111526
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111530#issuecomment-790491246
+X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@Ma27 can we merge?
