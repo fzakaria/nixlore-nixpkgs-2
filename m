@@ -1,19 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "alexanderwatanabe" <alexanderwatanabe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/croc: init
-Date: Thu, 04 Mar 2021 02:04:03 +0000
-Message-ID: <93629.c790226365@nixpkgs.nixlore.dev>
-In-Reply-To: <93629@nixpkgs.nixlore.dev>
-References: <93629@nixpkgs.nixlore.dev>
+Subject: Re: Package DaVinci Resolve
+Date: Thu, 04 Mar 2021 03:03:46 +0000
+Message-ID: <94032.c790251140@nixpkgs.nixlore.dev>
+In-Reply-To: <94032@nixpkgs.nixlore.dev>
+References: <94032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93629#issuecomment-790226365
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94032#issuecomment-790251140
+X-GitHub-Login: alexanderwatanabe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I find it more secure to not rely on upstream's knowledge and choices of security
+Looking at the bash script they use to turn the blackmagic download into a .deb, it looks like since ver15 the file has been a self-extracting archive? Only version 15 uses "xorriso" to extract the package?
 
-Alright, well as long as you know more about this software than developers of it do I completely support you :+1: 
-
-I do find it unfortunate that other distributions won't be able to benefit from our (the NixOS community, a group of people generally keen on pushing the bar for security, as you mentioned) knowledge and efforts, though.
+edit: sorry I think I confused the installer for the file you download from blackmagic. leaving this up in case that's not the case >_<
