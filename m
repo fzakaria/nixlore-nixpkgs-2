@@ -1,55 +1,36 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/php: add apcu to php to actually test whether extensions are properly loaded
-Date: Thu, 04 Mar 2021 14:50:14 +0000
-Message-ID: <115089.patch.5e5f482f32ea@nixpkgs.nixlore.dev>
-In-Reply-To: <115089@nixpkgs.nixlore.dev>
-References: <115089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jekyll: update various plugins
+Date: Thu, 04 Mar 2021 14:50:57 +0000
+Message-ID: <115090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115089/commits/5e5f482f32ea399128893a359fec1a451f62b443
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115090
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/php/default.nix | 14 ++++++++++----
- nixos/tests/php/fpm.nix     |  2 +-
- 2 files changed, 11 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/tests/php/default.nix b/nixos/tests/php/default.nix
-index 6ecaed246046..cf78c9db53b7 100644
---- a/nixos/tests/php/default.nix
-+++ b/nixos/tests/php/default.nix
-@@ -2,8 +2,14 @@
- , config ? {}
- , pkgs ? import ../../.. { inherit system config; }
- , php ? pkgs.php
--}: {
--  fpm = import ./fpm.nix { inherit system pkgs php; };
--  httpd = import ./httpd.nix { inherit system pkgs php; };
--  pcre = import ./pcre.nix { inherit system pkgs php; };
-+}:
-+
-+let
-+  php' = php.buildEnv {
-+    extensions = { enabled, all }: with all; enabled ++ [ apcu ];
-+  };
-+in {
-+  fpm = import ./fpm.nix { inherit system pkgs; php = php'; };
-+  httpd = import ./httpd.nix { inherit system pkgs; php = php'; };
-+  pcre = import ./pcre.nix { inherit system pkgs; php = php'; };
- }
-diff --git a/nixos/tests/php/fpm.nix b/nixos/tests/php/fpm.nix
-index 3550116a2010..b11f85d39cb6 100644
---- a/nixos/tests/php/fpm.nix
-+++ b/nixos/tests/php/fpm.nix
-@@ -50,7 +50,7 @@ import ../make-test-python.nix ({pkgs, lib, php, ...}: {
-     assert "PHP Version ${php.version}" in response, "PHP version not detected"
- 
-     # Check so we have database and some other extensions loaded
--    for ext in ["json", "opcache", "pdo_mysql", "pdo_pgsql", "pdo_sqlite"]:
-+    for ext in ["json", "opcache", "pdo_mysql", "pdo_pgsql", "pdo_sqlite", "apcu"]:
-         assert ext in response, f"Missing {ext} extension"
-         machine.succeed(f'test -n "$(php -m | grep -i {ext})"')
-   '';
+I hoped this would fix https://salsa.debian.org/reproducible-builds/reproducible-website/-/issues/29
+
+It didn't, but I also verified that it still works (as well as before)
+so no reason not to do these updates :)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115090
+base-commit: d6eb2044a70a5694ce15d9e619d7862ce9dbecc0
