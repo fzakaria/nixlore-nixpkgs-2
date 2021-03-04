@@ -1,42 +1,38 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] emplace: 0.4.2 -> 0.4.3
-Date: Thu, 04 Mar 2021 10:03:37 +0000
-Message-ID: <115058.patch.79ee427c548d@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] python37Packages.django-anymail: 8.1 -> 8.2
+Date: Thu, 04 Mar 2021 10:03:38 +0000
+Message-ID: <115058.patch.01d282d13f7a@nixpkgs.nixlore.dev>
 In-Reply-To: <115058@nixpkgs.nixlore.dev>
 References: <115058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/79ee427c548d22e068b96a5c4bec4412a032fde9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/01d282d13f7a146f7064ed25a282e7a384fc8331
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/package-management/emplace/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/django-anymail/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/package-management/emplace/default.nix b/pkgs/tools/package-management/emplace/default.nix
-index eb6b2b88354d..1497d09734f0 100644
---- a/pkgs/tools/package-management/emplace/default.nix
-+++ b/pkgs/tools/package-management/emplace/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/python-modules/django-anymail/default.nix b/pkgs/development/python-modules/django-anymail/default.nix
+index 96d5aa7fd9d9..6f1d81c9287a 100644
+--- a/pkgs/development/python-modules/django-anymail/default.nix
++++ b/pkgs/development/python-modules/django-anymail/default.nix
+@@ -12,13 +12,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "emplace";
--  version = "0.4.2";
-+  version = "0.4.3";
+ buildPythonPackage rec {
+   pname = "django-anymail";
+-  version = "8.1";
++  version = "8.2";
  
    src = fetchFromGitHub {
-     owner = "tversteeg";
+     owner = "anymail";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-74jv5GvBSErU5qjd4QmAK4JZhqFoqBf3cNxOGLIqt9U=";
-+    sha256 = "sha256-Qx989u2893Jv4/ZUdSqZk+q/FUjo0GDoVzeS63AO2HA=";
+-    sha256 = "1v8ayd3nh7pna9lg0pzwgwmvmzzh2g1kxsy7i6mka0hi52g1xvz5";
++    sha256 = "0zd4w707az36pp8wimlz6sfxwy9w190qp93brl78pva3rhnx5p97";
    };
  
--  cargoSha256 = "sha256-SPHXkvtUL6hdYOE1fUIQLEqWzn68RVBiu6zJQJ/3BxQ=";
-+  cargoSha256 = "sha256-s0RIEZw8FOdKqMXgDPNXmqp7V6flzE8eF1J/rSK+qKs=";
- 
-   meta = with lib; {
-     description = "Mirror installed software on multiple machines";
+   propagatedBuildInputs = [
