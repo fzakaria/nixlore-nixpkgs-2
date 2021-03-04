@@ -1,56 +1,44 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] enlightenment.terminology: 1.8.1 -> 1.9.0
-Date: Thu, 04 Mar 2021 10:02:33 +0000
-Message-ID: <115058.patch.c77c0faed8b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] chromiumBeta: 88.0.4324.96 -> 89.0.4389.23
+Date: Thu, 04 Mar 2021 10:02:34 +0000
+Message-ID: <115058.patch.bc3e9d59c8ce@nixpkgs.nixlore.dev>
 In-Reply-To: <115058@nixpkgs.nixlore.dev>
 References: <115058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/c77c0faed8b4d9395a25c803a6245a1a09004df9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/bc3e9d59c8cecc32e86d1bb060f5dfd978e57355
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/enlightenment/terminology/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/desktops/enlightenment/terminology/default.nix b/pkgs/desktops/enlightenment/terminology/default.nix
-index e66415c3e129..36c449ee9de7 100644
---- a/pkgs/desktops/enlightenment/terminology/default.nix
-+++ b/pkgs/desktops/enlightenment/terminology/default.nix
-@@ -1,18 +1,19 @@
--{ lib, stdenv, fetchurl, meson, ninja, pkg-config, efl, pcre, mesa }:
-+{ lib, stdenv, fetchurl, meson, ninja, pkg-config, python3, efl, pcre, mesa }:
- 
- stdenv.mkDerivation rec {
-   pname = "terminology";
--  version = "1.8.1";
-+  version = "1.9.0";
- 
-   src = fetchurl {
-     url = "http://download.enlightenment.org/rel/apps/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "1fxqjf7g30ix4qxi6366rrax27s3maxq43z2vakwnhz4mp49m9h4";
-+    sha256 = "0v74858yvrrfy0l2pq7yn6izvqhpkb9gw2jpd3a3khjwv8kw6frz";
-   };
- 
-   nativeBuildInputs = [
-     meson
-     ninja
-     pkg-config
-+    python3
-   ];
- 
-   buildInputs = [
-@@ -25,6 +26,10 @@ stdenv.mkDerivation rec {
-     "-D edje-cc=${efl}/bin/edje_cc"
-   ];
- 
-+  postPatch = ''
-+    patchShebangs data/colorschemes/*.py
-+  '';
-+
-   meta = {
-     description = "Powerful terminal emulator based on EFL";
-     homepage = "https://www.enlightenment.org/about-terminology";
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 88736efe6ef2..c9d7fee94021 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -18,15 +18,15 @@
+     }
+   },
+   "beta": {
+-    "version": "88.0.4324.96",
+-    "sha256": "17y7x50cx2d3bbz0hna25j8pyqsk0914266mpvrpk5am52xwb5c9",
+-    "sha256bin64": "1v7bpidqs8y3k7kzfp52q8xsdc515mnf9arfw9pp5bsp79fl3rik",
++    "version": "89.0.4389.23",
++    "sha256": "1d5pv4bhskh4l8x5ygccxwiryf05mwr1qzq1dzn6q82damr6dpq5",
++    "sha256bin64": "0swyx2a1gh9mi2jayymcvzwm9cb265ks43wg823abss4q3rskg84",
+     "deps": {
+       "gn": {
+-        "version": "2020-11-05",
++        "version": "2021-01-07",
+         "url": "https://gn.googlesource.com/gn",
+-        "rev": "53d92014bf94c3893886470a1c7c1289f8818db0",
+-        "sha256": "1xcm07qjk6m2czi150fiqqxql067i832adck6zxrishm70c9jbr9"
++        "rev": "595e3be7c8381d4eeefce62a63ec12bae9ce5140",
++        "sha256": "08y7cjlgjdbzja5ij31wxc9i191845m01v1hc7y176svk9y0hj1d"
+       }
+     }
+   },
