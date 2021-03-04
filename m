@@ -1,33 +1,31 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shattered-pixel-dungeon: specify gpl3Plus
-Date: Thu, 04 Mar 2021 12:03:36 +0000
-Message-ID: <115067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shattered-pixel-dungeon: specify gpl3Plus
+Date: Thu, 04 Mar 2021 12:03:37 +0000
+Message-ID: <115067.patch.035438a26b45@nixpkgs.nixlore.dev>
+In-Reply-To: <115067@nixpkgs.nixlore.dev>
+References: <115067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115067/commits/035438a26b45f5152ca1533dd8790203a4d51360
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-gpl3 is deprecated
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115067
-base-commit: 062601478a75414f6f8636d6bff22c0253660c45
+ pkgs/games/shattered-pixel-dungeon/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/games/shattered-pixel-dungeon/default.nix b/pkgs/games/shattered-pixel-dungeon/default.nix
+index eea8d5650be1..bb897bc8b585 100644
+--- a/pkgs/games/shattered-pixel-dungeon/default.nix
++++ b/pkgs/games/shattered-pixel-dungeon/default.nix
+@@ -79,7 +79,7 @@ in stdenv.mkDerivation rec {
+     homepage = "https://shatteredpixel.com/";
+     downloadPage = "https://github.com/00-Evan/shattered-pixel-dungeon/releases";
+     description = "Traditional roguelike game with pixel-art graphics and simple interface";
+-    license = licenses.gpl3;
++    license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ fgaz ];
+     platforms = platforms.all;
+     # https://github.com/NixOS/nixpkgs/pull/99885#issuecomment-740065005
