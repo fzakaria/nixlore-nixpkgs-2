@@ -1,41 +1,35 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] home-assistant: 2021.2.3 -> 2021.3.0
-Date: Thu, 04 Mar 2021 19:26:19 +0000
-Message-ID: <115016.rc587756373@nixpkgs.nixlore.dev>
-In-Reply-To: <115016.rc586826352@nixpkgs.nixlore.dev>
-References: <115016@nixpkgs.nixlore.dev> <115016.rc586826352@nixpkgs.nixlore.dev>
+Date: Thu, 04 Mar 2021 19:32:03 +0000
+Message-ID: <115016.c790873056@nixpkgs.nixlore.dev>
+In-Reply-To: <115016@nixpkgs.nixlore.dev>
+References: <115016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115016#discussion_r587756373
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115016#issuecomment-790873056
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-> @@ -860,7 +868,7 @@
->      "tradfri" = ps: with ps; [ ]; # missing inputs: pytradfri[async]
->      "trafikverket_train" = ps: with ps; [ pytrafikverket ];
->      "trafikverket_weatherstation" = ps: with ps; [ pytrafikverket ];
-> -    "transmission" = ps: with ps; [ transmissionrpc ];
-> +    "transmission" = ps: with ps; [ ]; # missing inputs: transmissionrpc
+Just as reference. No action needed and not need to be part of this PR. I simply want to avoid duplicate work like it happen yesterday.
 
-I tried exactly that yesterday,
+New dependencies according to `component-packages.nix`:
 
-```diff
-diff --git a/pkgs/servers/home-assistant/parse-requirements.py b/pkgs/servers/home-assistant/parse-requirements.py
-index eeb117a984e..18577e68f36 100755
---- a/pkgs/servers/home-assistant/parse-requirements.py
-+++ b/pkgs/servers/home-assistant/parse-requirements.py
-@@ -42,6 +42,7 @@ PKG_PREFERENCES = {
-     "tensorflow-bin_2": "tensorflow",
-     "tensorflowWithoutCuda": "tensorflow",
-     "tensorflow-build_2": "tensorflow",
-+    "transmissionrpc": "transmission-rpc",
-     "whois": "python-whois",
- }
-```
+- aiolyric: #115125
+- pyplaato: #115124
+- pyrituals: #115119
+- mullvad-api: #115113
+- pylitterbot: #114388
+- pykmtronic: #115129
+- faadelays: #115134
+- pymazda: #115136
+- python-smarttub: #115138
+- openwrt-ubus-rpc: #115140
+- freebox-api: #113708
 
-but that went nowhere.
 
-What Mic asks is for us to reintroduce the 0.11 version, a partial revert of #112237.
+Package updates (https://github.com/NixOS/nixpkgs/pull/115016#issuecomment-790086395):
+
+- HAP-python: #115087
+- Updates Home Assistant dependencies (aiohttp-3.7.4) #115143 (`pytile` is included here)
