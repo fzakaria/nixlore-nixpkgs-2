@@ -1,17 +1,26 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bee: make it able to start n instances
-Date: Thu, 04 Mar 2021 11:49:49 +0000
-Message-ID: <113940.c790557498@nixpkgs.nixlore.dev>
-In-Reply-To: <113940@nixpkgs.nixlore.dev>
-References: <113940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] matrix-appservice-irc: init at 0.25.0
+Date: Thu, 04 Mar 2021 13:52:35 +0000
+Message-ID: <113988.c790632869@nixpkgs.nixlore.dev>
+In-Reply-To: <113988@nixpkgs.nixlore.dev>
+References: <113988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113940#issuecomment-790557498
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113988#issuecomment-790632869
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> if you're concerned about the maintenance, then you can just remove it any time if, for whatever reason, it starts to bitrot.
+> jsonschema.exceptions.SchemaError: [{'type': 'string', 'enum': ['admin']}] is not valid under any of the given schemas
 
-That isn't how you run a successful OS. Users start depending on software, then developers remove it... bad situation. Every time we accept something into nixpkgs it comes with certain technical debt. This is one reason NUR exists.
+This looks like an error in their schema validation, not sure. https://github.com/matrix-org/matrix-appservice-irc/blob/9f119e27cf9070ff1a5d9b22da3c0f9d4ca35a36/config.schema.yml#L137-L141
+
+```patch
+            permissions:
+                type: "object"
+                additionalProperties:
+-                   - type: "string"
++                     type: "string"
+                      enum: ["admin"]
+```
