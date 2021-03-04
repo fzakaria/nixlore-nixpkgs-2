@@ -1,44 +1,41 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] gosec: 2.5.0 -> 2.6.1
-Date: Thu, 04 Mar 2021 10:03:35 +0000
-Message-ID: <115058.patch.a94f3f64ea10@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] dijo: 0.2.3 -> 0.2.5
+Date: Thu, 04 Mar 2021 10:03:36 +0000
+Message-ID: <115058.patch.b82cc0b1d1ff@nixpkgs.nixlore.dev>
 In-Reply-To: <115058@nixpkgs.nixlore.dev>
 References: <115058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/a94f3f64ea10e4ccadb67f5281f6c105f8b050ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/b82cc0b1d1ff1827574912a6f897ad3bf2d3444a
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/gosec/default.nix | 6 +++---
+ pkgs/tools/misc/dijo/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/gosec/default.nix b/pkgs/development/tools/gosec/default.nix
-index 1ebb6e71713c..bbc19894661b 100644
---- a/pkgs/development/tools/gosec/default.nix
-+++ b/pkgs/development/tools/gosec/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "gosec";
--  version = "2.5.0";
-+  version = "2.6.1";
- 
-   subPackages = [ "cmd/gosec" ];
- 
-@@ -10,10 +10,10 @@ buildGoModule rec {
-     owner = "securego";
-     repo = pname;
+diff --git a/pkgs/tools/misc/dijo/default.nix b/pkgs/tools/misc/dijo/default.nix
+index 2a3fa2426993..b8dc950773ba 100644
+--- a/pkgs/tools/misc/dijo/default.nix
++++ b/pkgs/tools/misc/dijo/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, rustPlatform, fetchFromGitHub, ncurses, CoreServices }:
+-let version = "0.2.3"; in
++let version = "0.2.5"; in
+ rustPlatform.buildRustPackage {
+   pname = "dijo";
+   inherit version;
+@@ -8,9 +8,9 @@ rustPlatform.buildRustPackage {
+     owner = "NerdyPepper";
+     repo = "dijo";
      rev = "v${version}";
--    sha256 = "0hwa4sxw9sqzivg80nqsi9g1hz8apnnck73x5dvnn1zbwvycx3g9";
-+    sha256 = "sha256-KMXRYudnJab/X6FBG0lnG9hHVmbKwnrN1oqkSn6q3DU=";
+-    sha256 = "1lcvj0pri5v64zygkf2p24vr72y39agrq1r3kb8dfgz8yy3vcz0a";
++    sha256 = "sha256-DdK9qdF+rFtAhemPwMpiZrtUdgD0iFqjgiZ3Yp/vLAI=";
    };
+-  cargoSha256 = "0pm048xf8hkva8q8fjmhrdnk7h2im28ix7xy784xwkkdnilm4j7f";
++  cargoSha256 = "sha256-bdSXyxiHwGtdyce2YyPKq+3RfZIL425RvwRfKi59RVI=";
  
--  vendorSha256 = "1lldi56kah689xf8n1hfpk9qy0gbci62xnjs5jrh54kbgka23gvw";
-+  vendorSha256 = "sha256-0yxGEUOame9yfeIErLESWY8kZtt7Q4vD3TU6Wl9Xa54=";
- 
-   doCheck = false;
- 
+   meta = with lib; {
+     description = "Scriptable, curses-based, digital habit tracker";
