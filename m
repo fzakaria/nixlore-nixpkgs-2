@@ -1,74 +1,66 @@
 From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] open-isns: 0.99 -> 0.100
-Date: Thu, 04 Mar 2021 10:02:48 +0000
-Message-ID: <115058.patch.f2f262e59d3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] openisns: change attribute to open-isns
+Date: Thu, 04 Mar 2021 10:02:49 +0000
+Message-ID: <115058.patch.646f00c52a39@nixpkgs.nixlore.dev>
 In-Reply-To: <115058@nixpkgs.nixlore.dev>
 References: <115058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/f2f262e59d3ea1dcd0863f1a62e013779f0ad1e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/646f00c52a3920bcc75191176d6374dcd97ea9ce
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* update homepage + git repo source
-* add maintainer
+Make attribute consitent with pname to match the official name.
 ---
- pkgs/os-specific/linux/open-isns/default.nix | 30 ++++++++++++++------
- 1 file changed, 22 insertions(+), 8 deletions(-)
+ pkgs/os-specific/linux/open-iscsi/default.nix | 4 ++--
+ pkgs/top-level/aliases.nix                    | 1 +
+ pkgs/top-level/all-packages.nix               | 2 +-
+ 3 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/open-isns/default.nix b/pkgs/os-specific/linux/open-isns/default.nix
-index 71cee65602c6..db35804611bd 100644
---- a/pkgs/os-specific/linux/open-isns/default.nix
-+++ b/pkgs/os-specific/linux/open-isns/default.nix
-@@ -1,16 +1,29 @@
--{ lib, stdenv, openssl, fetchFromGitHub }:
-+{ lib, stdenv, openssl, fetchFromGitHub, fetchpatch }:
+diff --git a/pkgs/os-specific/linux/open-iscsi/default.nix b/pkgs/os-specific/linux/open-iscsi/default.nix
+index 5894d4f506ed..f510c03d9990 100644
+--- a/pkgs/os-specific/linux/open-iscsi/default.nix
++++ b/pkgs/os-specific/linux/open-iscsi/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, automake, autoconf, libtool, gettext
+-, util-linux, openisns, openssl, kmod, perl, systemd, pkgconf
++, util-linux, open-isns, openssl, kmod, perl, systemd, pkgconf
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "open-isns";
--  version = "0.99";
-+  version = "0.100";
+@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
+   version = "2.1.3";
+ 
+   nativeBuildInputs = [ autoconf automake gettext libtool perl pkgconf ];
+-  buildInputs = [ kmod openisns.lib openssl systemd util-linux ];
++  buildInputs = [ kmod open-isns.lib openssl systemd util-linux ];
  
    src = fetchFromGitHub {
--    owner = "gonzoleeman";
-+    owner = "open-iscsi";
-     repo = "open-isns";
-     rev = "v${version}";
--    sha256 = "0m294aiv80rkihacw5094093pc0kd5bkbxqgs6i32jsglxy33hvf";
-+    sha256 = "0d0dz965azsisvfl5wpp1b7m0q0fmaz5r7x5dfybkry551sbcydr";
-   };
+     owner = "open-iscsi";
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 95a063331b27..22ceedfe4e10 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -412,6 +412,7 @@ mapAliases ({
+   oblogout = throw "oblogout has been removed from nixpkgs, as it's archived upstream."; # added 2019-12-10
+   opencl-icd = ocl-icd; # added 2017-01-20
+   openexr_ctl = ctl; # added 2018-04-25
++  openisns = open-isns; # added 2020-01-28
+   openjpeg_1 = throw "openjpeg_1 has been removed, use openjpeg_2 instead"; # added 2021-01-24
+   openjpeg_2 = openjpeg; # added 2021-01-25
+   opensans-ttf = open-sans; # added 2018-12-04
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5d3ec256adc0..6b78f012909d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18858,7 +18858,7 @@ in
  
-+  patches = [
-+    (fetchpatch {
-+      name = "deprecated-sighold-sigrelease";
-+      url = "https://github.com/open-iscsi/open-isns/commit/e7dac76ce61039fefa58985c955afccb60dabe87.patch";
-+      sha256 = "15v106xn3ns7z4nlpby7kkm55rm9qncsmy2iqc4ifli0h67g34id";
-+    })
-+    (fetchpatch {
-+      name = "warn_unused_result";
-+      url = "https://github.com/open-iscsi/open-isns/commit/4c39cb09735a494099fba0474d25ff26800de952.patch";
-+      sha256 = "1jlydrh9rgkky698jv0mp2wbbizn90q5wjbay086l0h6iqp8ibc3";
-+    })
-+  ];
-+
-   propagatedBuildInputs = [ openssl ];
-   outputs = [ "out" "lib" ];
-   outputInclude = "lib";
-@@ -20,10 +33,11 @@ stdenv.mkDerivation rec {
-   installFlags = [ "etcdir=$(out)/etc" "vardir=$(out)/var/lib/isns" ];
-   installTargets = [ "install" "install_hdrs" "install_lib" ];
+   openiscsi = callPackage ../os-specific/linux/open-iscsi { };
  
--  meta = {
-+  meta = with lib; {
-     description = "iSNS server and client for Linux";
--    license = lib.licenses.lgpl21;
--    homepage = "https://github.com/gonzoleeman/open-isns";
--    platforms = lib.platforms.linux;
-+    license = licenses.lgpl21Only;
-+    homepage = "https://github.com/open-iscsi/open-isns";
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.markuskowa ];
-   };
- }
+-  openisns = callPackage ../os-specific/linux/open-isns { };
++  open-isns = callPackage ../os-specific/linux/open-isns { };
+ 
+   osx-cpu-temp = callPackage ../os-specific/darwin/osx-cpu-temp {
+     inherit (pkgs.darwin.apple_sdk.frameworks) IOKit;
