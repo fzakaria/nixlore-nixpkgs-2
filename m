@@ -1,60 +1,37 @@
-From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/xfce: enable notification daemon by default
-Date: Thu, 04 Mar 2021 19:47:27 +0000
-Message-ID: <115130.patch.d180ac447b84@nixpkgs.nixlore.dev>
-In-Reply-To: <115130@nixpkgs.nixlore.dev>
-References: <115130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs.pkgs.pdf-tools: Fix darwin build
+Date: Thu, 04 Mar 2021 19:50:06 +0000
+Message-ID: <115131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115130/commits/d180ac447b843b9153a8820cb4888d756c685def
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115131
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The notification daemon is just one part of XFCE that is, to the best of
-my understanding, not particularly related to it being desktop or not —
-for instance, not more related than the session manager or the like.
----
- nixos/modules/services/x11/desktop-managers/xfce.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/x11/desktop-managers/xfce.nix b/nixos/modules/services/x11/desktop-managers/xfce.nix
-index d39b4d64904f..fc7f7bea4e44 100644
---- a/nixos/modules/services/x11/desktop-managers/xfce.nix
-+++ b/nixos/modules/services/x11/desktop-managers/xfce.nix
-@@ -58,7 +58,7 @@ in
-       noDesktop = mkOption {
-         type = types.bool;
-         default = false;
--        description = "Don't install XFCE desktop components (xfdesktop, panel and notification daemon).";
-+        description = "Don't install XFCE desktop components (xfdesktop and panel).";
-       };
- 
-       enableXfwm = mkOption {
-@@ -98,6 +98,7 @@ in
-       parole
-       ristretto
-       xfce4-appfinder
-+      xfce4-notifyd
-       xfce4-screenshooter
-       xfce4-session
-       xfce4-settings
-@@ -119,7 +120,6 @@ in
-         xfwm4
-         xfwm4-themes
-       ] ++ optionals (!cfg.noDesktop) [
--        xfce4-notifyd
-         xfce4-panel
-         xfdesktop
-       ];
-@@ -166,7 +166,8 @@ in
-     # Systemd services
-     systemd.packages = with pkgs.xfce; [
-       (thunar.override { thunarPlugins = cfg.thunarPlugins; })
--    ] ++ optional (!cfg.noDesktop) xfce4-notifyd;
-+      xfce4-notifyd
-+    ];
- 
-   };
- }
+As reported in https://github.com/NixOS/nixpkgs/pull/114484#discussion_r587722662
+
+I haven't been able to test this on Darwin, but at least it now instantiates when setting `system = "x86_64-darwin"`.
+
+cc @afontaine
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115131
+base-commit: 6b746880b9528d03ae7cb037051f9d03ed3ee829
