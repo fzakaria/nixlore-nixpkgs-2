@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "bb2020" <bb2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nextcloud21: init at 21.0.0, set as default version
-Date: Thu, 04 Mar 2021 14:29:25 +0000
-Message-ID: <113958.c790657763@nixpkgs.nixlore.dev>
-In-Reply-To: <113958@nixpkgs.nixlore.dev>
-References: <113958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wpa_supplicant: allow both imperative and declarative networks
+Date: Thu, 04 Mar 2021 15:50:03 +0000
+Message-ID: <113716.c790716333@nixpkgs.nixlore.dev>
+In-Reply-To: <113716@nixpkgs.nixlore.dev>
+References: <113716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113958#issuecomment-790657763
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113716#issuecomment-790716333
+X-GitHub-Login: bb2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, PHP extension on master are currently broken (see #nixos for details) and hence that's unrelated to this change.
+I think this is even better. If wifi password is changed temporarily, it can be overridden in the `conf` file without rebuilding the system. Especially at different places with the same SSID. Don't you think?
