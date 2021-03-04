@@ -1,70 +1,39 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nheko: 0.8.1 -> 0.8.2
-Date: Thu, 04 Mar 2021 08:23:38 +0000
-Message-ID: <115052.patch.5b61276833e1@nixpkgs.nixlore.dev>
-In-Reply-To: <115052@nixpkgs.nixlore.dev>
-References: <115052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.etebase: 0.31.1 -> 0.31.2, switch away from buildRustPackage
+Date: Thu, 04 Mar 2021 08:26:29 +0000
+Message-ID: <115049.c790424416@nixpkgs.nixlore.dev>
+In-Reply-To: <115049@nixpkgs.nixlore.dev>
+References: <115049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115052/commits/5b61276833e1b6940ca70ca8ee111f94420a149d
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115049#issuecomment-790424416
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/nheko/default.nix   | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 115049` at 65671395 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-index 927f89c94939..722155e19a57 100644
---- a/pkgs/applications/networking/instant-messengers/nheko/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-@@ -7,7 +7,6 @@
- , lmdb
- , lmdbxx
- , libsecret
--, tweeny
- , mkDerivation
- , qtbase
- , qtkeychain
-@@ -26,17 +25,19 @@
- , voipSupport ? true
- , gst_all_1
- , libnice
-+, screensharingSupport ? true
-+, xorg
- }:
- 
- mkDerivation rec {
-   pname = "nheko";
--  version = "0.8.1";
-+  version = "0.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "Nheko-Reborn";
-     repo = "nheko";
-     rev = "v${version}";
--    sha256 = "1v7k3ifzi05fdr06hmws1wkfl1bmhrnam3dbwahp086vkj0r8524";
-+    sha256 = "0362hkbprc6jqlgmvzwxyvify4b1ldjakyqdz55m25xsypbpv2f3";
-   };
- 
-   nativeBuildInputs = [
-@@ -47,7 +48,6 @@ mkDerivation rec {
- 
-   buildInputs = [
-     nlohmann_json
--    tweeny
-     mtxclient
-     olm
-     boost17x
-@@ -69,7 +69,8 @@ mkDerivation rec {
-       (gst-plugins-good.override { qt5Support = true; })
-       gst-plugins-bad
-       libnice
--    ]);
-+    ])
-+    ++ lib.optional screensharingSupport xorg.libxcb;
- 
-   cmakeFlags = [
-     "-DCOMPILE_QML=ON" # see https://github.com/Nheko-Reborn/nheko/issues/389
+  1 package failed to build:
+
+- etesync-dav <https://gist.github.com/6f6523ec79661c3b72f295c712e1da7d>
+
+  3 packages built:
+
+- python37Packages.etebase <https://gist.github.com/332383342439e97de2744b36bc3aeb0c>
+- python38Packages.etebase <https://gist.github.com/69c343cfcfc80b3d27a905a7819e8305>
+- python39Packages.etebase <https://gist.github.com/3554fa6c6bbb780b979f5a7b116f57b6>
+
+--------
+
+Result of `nixpkgs-review pr 115049` at 65671395 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- etesync-dav <https://gist.github.com/7748a1e816f685e691db66bb42f38660>
+
+  3 packages built:
+
+- python37Packages.etebase <https://gist.github.com/17bff9e25c57df6b5ea64a3475647f5f>
+- python38Packages.etebase <https://gist.github.com/fa71506f86be04042cf1cca217efaa1c>
+- python39Packages.etebase <https://gist.github.com/d890e2708ec0172ff542929eb0c67b8e>
