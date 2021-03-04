@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] R: switch to pname + version
-Date: Thu, 04 Mar 2021 12:38:16 +0000
-Message-ID: <115041.merged.1614861496@nixpkgs.nixlore.dev>
-In-Reply-To: <115041@nixpkgs.nixlore.dev>
-References: <115041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.setuptools-rust: cleanup, add pythonImportsCheck
+Date: Thu, 04 Mar 2021 12:40:06 +0000
+Message-ID: <115009.c790589046@nixpkgs.nixlore.dev>
+In-Reply-To: <115009@nixpkgs.nixlore.dev>
+References: <115009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115041
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115009#issuecomment-790589046
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13a3551cec076c7779b3c6cbc6e8d90707c35d67.
+> Can we somehow make ghc not depend on swtuptools-rust?
+
+It seems that `ghc` depends on `sphinx` for documentation generation, `sphinx` depends on `requests`, which in turn has `cryptography` as a transitive dependency. `cryptography` is now built with `setuptools-rust`.
