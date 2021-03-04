@@ -1,84 +1,85 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "Nicolas Berbiche" <nicolas@normie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] x16-rom: init at 38
-Date: Thu, 04 Mar 2021 10:02:52 +0000
-Message-ID: <115058.patch.bd1fbb92971f@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] xfce.xfce4-i3-workspaces-plugin: init at 1.4.0
+Date: Thu, 04 Mar 2021 10:02:53 +0000
+Message-ID: <115058.patch.6c4dd4536575@nixpkgs.nixlore.dev>
 In-Reply-To: <115058@nixpkgs.nixlore.dev>
 References: <115058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/bd1fbb92971f6bdc9dd17feb995f28ba4e8bc9b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/6c4dd45365756041561c52af7ebc2cc48e2b62e2
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/commander-x16/rom.nix | 46 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  1 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/misc/emulators/commander-x16/rom.nix
+ pkgs/desktops/xfce/default.nix                |  2 +
+ .../xfce4-i3-workspaces-plugin.nix            | 46 +++++++++++++++++++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin.nix
 
-diff --git a/pkgs/misc/emulators/commander-x16/rom.nix b/pkgs/misc/emulators/commander-x16/rom.nix
+diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
+index 09df8d79dca0..3d88cbd92229 100644
+--- a/pkgs/desktops/xfce/default.nix
++++ b/pkgs/desktops/xfce/default.nix
+@@ -126,6 +126,8 @@ lib.makeScope pkgs.newScope (self: with self; {
+ 
+   xfce4-hardware-monitor-plugin = callPackage ./panel-plugins/xfce4-hardware-monitor-plugin.nix { };
+ 
++  xfce4-i3-workspaces-plugin = callPackage ./panel-plugins/xfce4-i3-workspaces-plugin.nix { };
++
+   xfce4-namebar-plugin = callPackage ./panel-plugins/xfce4-namebar-plugin.nix { };
+ 
+   xfce4-netload-plugin = callPackage ./panel-plugins/xfce4-netload-plugin { };
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin.nix
 new file mode 100644
-index 000000000000..5da77ebceefe
+index 000000000000..136b91a8a2f8
 --- /dev/null
-+++ b/pkgs/misc/emulators/commander-x16/rom.nix
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin.nix
 @@ -0,0 +1,46 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, cc65
++{ lib, stdenv, fetchFromGitHub, pkg-config, intltool, gtk3
++, libxfce4ui, libxfce4util, xfconf, xfce4-dev-tools, xfce4-panel
++, i3ipc-glib
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "x16-rom";
-+  version = "38";
++  pname = "xfce4-i3-workspaces-plugin";
++  version = "1.4.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "commanderx16";
-+    repo = pname;
-+    rev = "r${version}";
-+    sha256 = "xaqF0ppB7I7ST8Uh3jPbC14uRAb/WH21tHlNeTvYpoI=";
++    owner = "denesb";
++    repo = "xfce4-i3-workspaces-plugin";
++    rev = version;
++    sha256 = "sha256-+tjxMr0UbE3BLdxBwNr2mZqKSQOOtw69FmN4rk4loyA=";
 +  };
 +
-+  nativeBuildInputs = [ cc65 ];
++  nativeBuildInputs = [
++    pkg-config
++    intltool
++  ];
 +
-+  postPatch = ''
-+    patchShebangs scripts/
++  buildInputs = [
++    gtk3
++    xfconf
++    libxfce4ui
++    libxfce4util
++    xfce4-dev-tools
++    xfce4-panel
++    i3ipc-glib
++   ];
++
++  preConfigure = ''
++    ./autogen.sh
++    patchShebangs .
 +  '';
 +
-+  dontConfigure = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -D --mode 444 --target-directory $out/share/${pname} build/x16/rom.bin
-+    install -D --mode 444 --target-directory $out/share/doc/${pname} README.md
-+    runHook postInstall
-+  '';
++  enableParallelBuilding = true;
 +
 +  meta = with lib; {
-+    homepage = "https://www.commanderx16.com/forum/index.php?/home/";
-+    description = "ROM file for CommanderX16 8-bit computer";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ AndersonTorres ];
-+    platforms = cc65.meta.platforms;
-+  };
-+
-+  passthru = {
-+    # upstream project recommends emulator and rom synchronized;
-+    # passing through the version is useful to ensure this
-+    inherit version;
++    homepage = "https://github.com/denesb/xfce4-i3-workspaces-plugin";
++    description = "Workspace switcher plugin for xfce4-panel which can be used for the i3 window manager";
++    license = licenses.gpl3Plus;
++    platforms = platforms.unix;
++    maintainers = [ maintainers.berbiche ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e1c186cd97c5..bdab878260ad 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29491,6 +29491,7 @@ in
-   };
- 
-   x16-emulator = callPackage ../misc/emulators/commander-x16/emulator.nix { };
-+  x16-rom = callPackage ../misc/emulators/commander-x16/rom.nix { };
- 
-   bullet = callPackage ../development/libraries/bullet {
-     inherit (darwin.apple_sdk.frameworks) Cocoa OpenGL;
