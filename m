@@ -1,60 +1,36 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fetchgit fails on a repository that can be cloned with git
-Date: Thu, 04 Mar 2021 21:57:31 +0000
-Message-ID: <115145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ssb: init at 0.1.1
+Date: Thu, 04 Mar 2021 21:57:40 +0000
+Message-ID: <115146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115145
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115146
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Run `nix-prefetch-git --fetch-submodules https://git.nuegia.net/webbrowser.git --rev v29.1.1`
+###### Motivation for this change
+Tool to bruteforce SSH server
 
-Instead of fetching the specified rev, it produces:
-```
-Initialized empty Git repository in /tmp/git-checkout-tmp-021Cutl5/webbrowser/.git/
-fatal: dumb http transport does not support shallow capabilities
-Fetching objects: 1705, done.
-From https://git.nuegia.net/webbrowser
- * [new branch]      faviconleak -> origin/faviconleak
- * [new branch]      master      -> origin/master
- * [new tag]         28.8.4      -> 28.8.4
- * [new tag]         28.8.5      -> 28.8.5
- * [new tag]         29.0.0rc1   -> 29.0.0rc1
- * [new tag]         29.0.0rc2   -> 29.0.0rc2
- * [new tag]         29.0.0rc3   -> 29.0.0rc3
- * [new tag]         v29.0.0     -> v29.0.0
- * [new tag]         v29.1.0     -> v29.1.0
- * [new tag]         v29.1.1     -> v29.1.1
-Unrecognized git object type: tag
-Unable to checkout refs/tags/v29.1.1 from https://git.nuegia.net/webbrowser.git.
-```
-However, the revision can be fetched with git:
-```
-git clone https://git.nuegia.net/webbrowser.git
-cd webbrowser
-git checkout v29.1.1
-```
-**Notify maintainers**
+https://github.com/kitabisa/ssb
 
-@primeos  @thomasjm
+Related to #81418
 
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.18, NixOS, 21.05pre273435.0aeba64fb26 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(eduardosm): `""`
- - channels(root): `"nixos-21.05pre273435.0aeba64fb26"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/115145
+GitHub: https://github.com/NixOS/nixpkgs/pull/115146
+base-commit: 96e9a7c30b79ff633eb2c48ab42428e63997429f
