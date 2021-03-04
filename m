@@ -1,61 +1,106 @@
-From: "Trolli Schmittlauch" <t.schmittlauch+nixos@orlives.de>
+From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] cawbird: 1.2.1 -> 1.3.2
-Date: Thu, 04 Mar 2021 10:02:59 +0000
-Message-ID: <115058.patch.57163971451b@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] ryujinx: 1.0.6416 -> 1.0.6448
+Date: Thu, 04 Mar 2021 10:03:00 +0000
+Message-ID: <115058.patch.474185df9d57@nixpkgs.nixlore.dev>
 In-Reply-To: <115058@nixpkgs.nixlore.dev>
 References: <115058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/57163971451b24e9d9a622247f2a24a10b02d067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/474185df9d575df413b5d58f414b9ac96dd3359a
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- minor feature and bugfix release
-- adds dependency on liboauth
-- changelogs:
-    - https://github.com/IBBoard/cawbird/releases/tag/v1.3
-    - https://github.com/IBBoard/cawbird/releases/tag/v1.3.1
-    - https://github.com/IBBoard/cawbird/releases/tag/v1.3.2
 ---
- pkgs/applications/networking/cawbird/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/misc/emulators/ryujinx/default.nix       | 15 ++++++---
+ .../emulators/ryujinx/disable-updater.patch   | 33 +++++++++++++++++++
+ 2 files changed, 43 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/misc/emulators/ryujinx/disable-updater.patch
 
-diff --git a/pkgs/applications/networking/cawbird/default.nix b/pkgs/applications/networking/cawbird/default.nix
-index 445ee89d5cd6..9cf0e715e0e6 100644
---- a/pkgs/applications/networking/cawbird/default.nix
-+++ b/pkgs/applications/networking/cawbird/default.nix
-@@ -5,6 +5,7 @@
- , json-glib
- , sqlite
- , libsoup
-+, liboauth
- , gettext
- , gspell
- , vala
-@@ -21,14 +22,14 @@
+diff --git a/pkgs/misc/emulators/ryujinx/default.nix b/pkgs/misc/emulators/ryujinx/default.nix
+index c30ab195180f..db6e75b9d4e8 100644
+--- a/pkgs/misc/emulators/ryujinx/default.nix
++++ b/pkgs/misc/emulators/ryujinx/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchFromGitHub, fetchurl, makeWrapper, makeDesktopItem, linkFarmFromDrvs
+ , dotnet-sdk_5, dotnetPackages, dotnetCorePackages
+-, SDL2, libX11, openal
++, SDL2, libX11, ffmpeg, openal, libsoundio
+ , gtk3, gobject-introspection, gdk-pixbuf, wrapGAppsHook
  }:
  
- stdenv.mkDerivation rec {
--  version = "1.2.1";
-+  version = "1.3.2";
-   pname = "cawbird";
+@@ -9,17 +9,19 @@ let
+     SDL2
+     gtk3
+     libX11
++    ffmpeg
+     openal
++    libsoundio
+   ];
+ in stdenv.mkDerivation rec {
+   pname = "ryujinx";
+-  version = "1.0.6416"; # Versioning is based off of the official appveyor builds: https://ci.appveyor.com/project/gdkchan/ryujinx
++  version = "1.0.6448"; # Versioning is based off of the official appveyor builds: https://ci.appveyor.com/project/gdkchan/ryujinx
  
    src = fetchFromGitHub {
-     owner = "IBBoard";
-     repo = "cawbird";
-     rev = "v${version}";
--    sha256 = "11s8x48syy5wjj23ab4bn5jxhi7l5sx7aw6q2ggk99v042hxh3h2";
-+    sha256 = "1baw3h5wq2ib4bnphazq7n9c9wc94g0n6v4y5kg71n1dir0c3jkh";
+     owner = "Ryujinx";
+     repo = "Ryujinx";
+-    rev = "ad491b5570ec428d0d87d56426b03125e2ca5220";
+-    sha256 = "0gjrvdh6n26r9kkljiw9xvmvb47vmpwsjxi4iv41ir3nsdigdvsn";
++    rev = "9eb0ab05c6e820e113b3c61cbacd9b085b2819c4";
++    sha256 = "168nm7p6lqswmsya6gf3296ligyjabqmbrdzginkcviii643yslz";
    };
  
-   nativeBuildInputs = [
-@@ -47,6 +48,7 @@ stdenv.mkDerivation rec {
-     json-glib
-     sqlite
-     libsoup
-+    liboauth
-     gettext
-     dconf
-     gspell
+   nativeBuildInputs = [ dotnet-sdk_5 dotnetPackages.Nuget makeWrapper wrapGAppsHook gobject-introspection gdk-pixbuf ];
+@@ -32,7 +34,10 @@ in stdenv.mkDerivation rec {
+     };
+   });
+ 
+-  patches = [ ./log.patch ]; # Without this, Ryujinx tries to write logs to the nix store. This patch makes it write to "~/.config/Ryujinx/Logs" on Linux.
++  patches = [
++    ./log.patch # Without this, Ryujinx attempts to write logs to the nix store. This patch makes it write to "~/.config/Ryujinx/Logs" on Linux.
++    ./disable-updater.patch # This disables the auto-updater, which does not work as it attempts to modify the nix store.
++  ];
+ 
+   configurePhase = ''
+     runHook preConfigure
+diff --git a/pkgs/misc/emulators/ryujinx/disable-updater.patch b/pkgs/misc/emulators/ryujinx/disable-updater.patch
+new file mode 100644
+index 000000000000..e233aec7ca13
+--- /dev/null
++++ b/pkgs/misc/emulators/ryujinx/disable-updater.patch
+@@ -0,0 +1,33 @@
++diff --git a/Ryujinx/Program.cs b/Ryujinx/Program.cs
++index 29043bb8..d3973c7c 100644
++--- a/Ryujinx/Program.cs
+++++ b/Ryujinx/Program.cs
++@@ -54,9 +54,6 @@ namespace Ryujinx
++                 }
++             }
++
++-            // Delete backup files after updating.
++-            Task.Run(Updater.CleanupUpdate);
++-
++             Toolkit.Init(new ToolkitOptions
++             {
++                 Backend = PlatformBackend.PreferNative
++@@ -146,11 +143,6 @@ namespace Ryujinx
++                 mainWindow.LoadApplication(launchPathArg);
++             }
++
++-            if (ConfigurationState.Instance.CheckUpdatesOnStart.Value && Updater.CanUpdate(false))
++-            {
++-                _ = Updater.BeginParse(mainWindow, false);
++-            }
++-
++             Application.Run();
++         }
++
++@@ -200,4 +192,4 @@ namespace Ryujinx
++             Logger.Shutdown();
++         }
++     }
++-}
++\ No newline at end of file
+++}
