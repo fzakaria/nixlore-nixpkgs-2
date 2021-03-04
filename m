@@ -1,36 +1,32 @@
-From: =?utf-8?q?Vojt=C4=9Bch_K=C3=A1n=C4=9B?= <vojtech.kane@gmail.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mainstainers: add vojta001
-Date: Thu, 04 Mar 2021 12:48:35 +0000
-Message-ID: <115074.patch.90ac175fadcc@nixpkgs.nixlore.dev>
-In-Reply-To: <115074@nixpkgs.nixlore.dev>
-References: <115074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: remove stdenv where not needed
+Date: Thu, 04 Mar 2021 12:55:58 +0000
+Message-ID: <115075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115074/commits/90ac175fadccc25ee9868d3c2e99d385f3145c25
-X-GitHub-Login: vojta001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115075
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+###### Motivation for this change
+Analogous to #110687, but performed manually since there wasn't that many.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 57fd22646f05..0152ee04db8b 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10002,6 +10002,13 @@
-     name = "Julius Schmitt";
-   };
- 
-+  vojta001 = {
-+    email = "vojtech.kane@gmail.com";
-+    github = "vojta001";
-+    githubId = 7038383;
-+    name = "Vojta Káně";
-+  };
-+
-   volhovm = {
-     email = "volhovm.cs@gmail.com";
-     github = "volhovm";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115075
+base-commit: 13a3551cec076c7779b3c6cbc6e8d90707c35d67
