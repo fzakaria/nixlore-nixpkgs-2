@@ -1,42 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] home-assistant: 2021.2.3 -> 2021.3.0
-Date: Thu, 04 Mar 2021 13:04:13 +0000
-Message-ID: <115016.c790603014@nixpkgs.nixlore.dev>
-In-Reply-To: <115016@nixpkgs.nixlore.dev>
-References: <115016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: 0.18.2 -> 0.19.3
+Date: Thu, 04 Mar 2021 13:07:23 +0000
+Message-ID: <115025.rc587454603@nixpkgs.nixlore.dev>
+In-Reply-To: <115025.patch.c4bca174ff71@nixpkgs.nixlore.dev>
+References: <115025@nixpkgs.nixlore.dev> <115025.patch.c4bca174ff71@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115016#issuecomment-790603014
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115025#discussion_r587454603
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115016` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
+> @@ -32,35 +44,48 @@ let
+> [...]
+> +        { tree-sitter-typescript = grammars'.tree-sitter-typescript // { location = "typescript"; }; } //
+> +        { tree-sitter-tsx = grammars'.tree-sitter-typescript // { location = "tsx"; }; };
+> +    in
+> +    lib.mapAttrs change grammars;
+> +
+> +  allGrammars =
+> +    let
+> +      ext = if stdenv.targetPlatform.isMacOS then ".dylib" else ".so";
 
-  24 packages built:
-
-- home-assistant
-- python37Packages.accuweather
-- python37Packages.adext
-- python37Packages.alarmdecoder
-- python37Packages.bellows
-- python37Packages.plexapi
-- python37Packages.pyvera
-- python37Packages.zha-quirks
-- python37Packages.zigpy-znp
-- python38Packages.accuweather
-- python38Packages.adext
-- python38Packages.alarmdecoder
-- python38Packages.bellows
-- python38Packages.plexapi
-- python38Packages.pyvera
-- python38Packages.zha-quirks
-- python38Packages.zigpy-znp
-- python39Packages.accuweather
-- python39Packages.adext
-- python39Packages.alarmdecoder
-- python39Packages.bellows
-- python39Packages.pyvera
-- python39Packages.zha-quirks
-- python39Packages.zigpy-znp
+you can use `stdenv.hostPlatform.extensions.sharedLibrary` isnteaad
