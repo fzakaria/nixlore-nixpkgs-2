@@ -1,31 +1,33 @@
-From: =?utf-8?q?Lio=E6=9D=8E=E6=AD=90?= <lionello@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quantum-espresso: enable on darwin
-Date: Thu, 04 Mar 2021 03:41:58 +0000
-Message-ID: <115045.patch.51512d843aed@nixpkgs.nixlore.dev>
-In-Reply-To: <115045@nixpkgs.nixlore.dev>
-References: <115045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] broadlink-cli: 0.15 -> 0.16
+Date: Thu, 04 Mar 2021 04:00:06 +0000
+Message-ID: <115046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115045/commits/51512d843aed2fff8a0d85582a71973c27f38e52
-X-GitHub-Login: lionello
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115046
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/science/chemistry/quantum-espresso/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/chemistry/quantum-espresso/default.nix b/pkgs/applications/science/chemistry/quantum-espresso/default.nix
-index 6d70e9f984f6..a348c51c2815 100644
---- a/pkgs/applications/science/chemistry/quantum-espresso/default.nix
-+++ b/pkgs/applications/science/chemistry/quantum-espresso/default.nix
-@@ -38,7 +38,7 @@ configureFlags = if useMpi then [ "LD=${mpi}/bin/mpif90" ] else [ "LD=${gfortran
-       '';
-     homepage = "https://www.quantum-espresso.org/";
-     license = licenses.gpl2;
--    platforms = [ "x86_64-linux" ];
-+    platforms = [ "x86_64-linux" "x86_64-darwin" ];
-     maintainers = [ maintainers.costrouc ];
-   };
- }
+For some reason we were pinning the old release.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115046
+base-commit: 78aa2c4e9369df3c20f5e373d28b4915e327a103
