@@ -1,44 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gosec: 2.6.1 -> 2.7.0
-Date: Thu, 04 Mar 2021 16:35:13 +0000
-Message-ID: <115100.patch.296e2bc1c465@nixpkgs.nixlore.dev>
-In-Reply-To: <115100@nixpkgs.nixlore.dev>
-References: <115100@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/16] Kernel updates 2021-03-04
+Date: Thu, 04 Mar 2021 16:38:44 +0000
+Message-ID: <115101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115100/commits/296e2bc1c465a6129a98aab41ff1e5d806bd3c03
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115101
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gosec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Updates
 
-diff --git a/pkgs/development/tools/gosec/default.nix b/pkgs/development/tools/gosec/default.nix
-index bbc19894661b..5f0f2da2daaa 100644
---- a/pkgs/development/tools/gosec/default.nix
-+++ b/pkgs/development/tools/gosec/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "gosec";
--  version = "2.6.1";
-+  version = "2.7.0";
- 
-   subPackages = [ "cmd/gosec" ];
- 
-@@ -10,10 +10,10 @@ buildGoModule rec {
-     owner = "securego";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-KMXRYudnJab/X6FBG0lnG9hHVmbKwnrN1oqkSn6q3DU=";
-+    sha256 = "sha256-U7+0wXnuIDlATpVRVknwaPxib36+iYvvYUVM6d7Xf6I=";
-   };
- 
--  vendorSha256 = "sha256-0yxGEUOame9yfeIErLESWY8kZtt7Q4vD3TU6Wl9Xa54=";
-+  vendorSha256 = "sha256-nr1rx6GM+ETcfLreYT081xNzUz2exloogJ+gcwF2u2o=";
- 
-   doCheck = false;
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115101
+base-commit: ecce29eba2206e4fc8db91c61d5e6272583ece9e
