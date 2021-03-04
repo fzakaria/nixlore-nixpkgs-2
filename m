@@ -1,29 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] home-assistant: 2021.2.3 -> 2021.3.0
-Date: Thu, 04 Mar 2021 01:20:13 +0000
-Message-ID: <115016.rc586938860@nixpkgs.nixlore.dev>
-In-Reply-To: <115016.rc586926834@nixpkgs.nixlore.dev>
-References: <115016@nixpkgs.nixlore.dev> <115016.rc586926834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] erlang: 23.1.4 -> 23.2.6, 22.3 -> 22.3.4.16, 21.3.8.3 -> 21.3.8.21
+Date: Thu, 04 Mar 2021 01:22:03 +0000
+Message-ID: <114589.rc586940129@nixpkgs.nixlore.dev>
+In-Reply-To: <114589.rc586928783@nixpkgs.nixlore.dev>
+References: <114589@nixpkgs.nixlore.dev> <114589.rc586928783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115016#discussion_r586938860
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114589#discussion_r586940129
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-> @@ -120,13 +121,13 @@
+> diff --git a/pkgs/development/interpreters/erlang/generic-builder.nix b/pkgs/development/interpreters/erlang/generic-builder.nix
+> @@ -57,17 +57,14 @@ in stdenv.mkDerivation ({
 > [...]
-> +    "climacell" = ps: with ps; [ ]; # missing inputs: pyclimacell
->      "climate" = ps: with ps; [ ];
->      "cloud" = ps: with ps; [ aiohttp-cors hass-nabucasa ];
->      "cloudflare" = ps: with ps; [ pycfdns ];
->      "cmus" = ps: with ps; [ ]; # missing inputs: pycmus
->      "co2signal" = ps: with ps; [ ]; # missing inputs: co2signal
->      "coinbase" = ps: with ps; [ ]; # missing inputs: coinbase
-> -    "coinmarketcap" = ps: with ps; [ coinmarketcap ];
+>    # On some machines, parallel build reliably crashes on `GEN    asn1ct_eval_ext.erl` step
+>    enableParallelBuilding = parallelBuild;
+>  
+> -  # Clang 4 (rightfully) thinks signed comparisons of pointers with NULL are nonsense
+>    prePatch = ''
+> -    substituteInPlace lib/wx/c_src/wxe_impl.cpp --replace 'temp > NULL' 'temp != NULL'
+> -
+>      ${prePatch}
 
-https://github.com/home-assistant/core/pull/46615
-
-I'm not going to take care of it in this pull request though.
+Sure, done.
