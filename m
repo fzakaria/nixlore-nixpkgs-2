@@ -1,29 +1,37 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "Travis A. Everett" <travis.a.everett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] resholve: 0.5.0 -> 0.5.1
-Date: Thu, 04 Mar 2021 17:46:28 +0000
-Message-ID: <115109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] resholve: 0.5.0 -> 0.5.1
+Date: Thu, 04 Mar 2021 17:46:29 +0000
+Message-ID: <115109.patch.9f801dc8a5f0@nixpkgs.nixlore.dev>
+In-Reply-To: <115109@nixpkgs.nixlore.dev>
+References: <115109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115109/commits/9f801dc8a5f0cacb3904dc02cd7a3bb9cfe9741d
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-_I don't know if it'll recur here, but when I ran `nixpkgs-review` I saw the bashup-events* packages built with resholvePackage fail (log: https://gist.github.com/abathur/1a0e44f852fec78190e5022132bc60df) due to an unrelated break down in shellcheck's dependency tree._
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115109
-base-commit: 7a43daafd559d81737ad79692840bbd270cf10fa
+ pkgs/development/misc/resholve/resholve.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/misc/resholve/resholve.nix b/pkgs/development/misc/resholve/resholve.nix
+index 9b1cc921cd02..4d039770ce0e 100644
+--- a/pkgs/development/misc/resholve/resholve.nix
++++ b/pkgs/development/misc/resholve/resholve.nix
+@@ -11,12 +11,12 @@
+ , doCheck ? true
+ }:
+ let
+-  version = "0.5.0";
++  version = "0.5.1";
+   rSrc = fetchFromGitHub {
+     owner = "abathur";
+     repo = "resholve";
+     rev = "v${version}";
+-    hash = "sha256-dscmT0ss1buP56QzQtfs2HANr9oWWMxCS+fwBIKBxv4=";
++    hash = "sha256-+9MjvO1H+A3Ol2to5tWqdpNR7osQsYcbkX9avAqyrKw=";
+   };
+   deps = callPackage ./deps.nix {
+     /*
