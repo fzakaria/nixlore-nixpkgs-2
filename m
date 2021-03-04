@@ -1,42 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] cloud-nuke: 0.1.24 -> 0.1.25
-Date: Thu, 04 Mar 2021 10:03:10 +0000
-Message-ID: <115058.patch.73fe45fce385@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] autorevision: 1.21 -> 1.22
+Date: Thu, 04 Mar 2021 10:03:11 +0000
+Message-ID: <115058.patch.9782b5b95652@nixpkgs.nixlore.dev>
 In-Reply-To: <115058@nixpkgs.nixlore.dev>
 References: <115058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/73fe45fce3858ae99c4bb8caac3fccdb77621391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/9782b5b956523a3147c95242722a73205121a0da
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/cloud-nuke/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/autorevision/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/cloud-nuke/default.nix b/pkgs/development/tools/cloud-nuke/default.nix
-index 5fcaa35378d7..e729b8c448a9 100644
---- a/pkgs/development/tools/cloud-nuke/default.nix
-+++ b/pkgs/development/tools/cloud-nuke/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/tools/misc/autorevision/default.nix b/pkgs/tools/misc/autorevision/default.nix
+index 61bd5b5fc652..ab7add1261a9 100644
+--- a/pkgs/tools/misc/autorevision/default.nix
++++ b/pkgs/tools/misc/autorevision/default.nix
+@@ -4,11 +4,11 @@
  
- buildGoModule rec {
-   pname = "cloud-nuke";
--  version = "0.1.24";
-+  version = "0.1.25";
+ stdenv.mkDerivation rec {
+   pname = "autorevision";
+-  version = "1.21";
++  version = "1.22";
  
-   src = fetchFromGitHub {
-     owner = "gruntwork-io";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "11d335lx6pa8pvsiv9m00ig8b8y203rzad4krr0p9c04ppw0c966";
-+    sha256 = "sha256-tbwmHsiR/RJl3CJrzJtI6GA3v9mNAirbEHXX+wDMd2k=";
+   src = fetchurl {
+     url = "https://github.com/Autorevision/autorevision/releases/download/v%2F${version}/autorevision-${version}.tgz";
+-    sha256 = "07ssirjy2mgbqxr792n3rqa408hm7qnhwfjzd73rqfwvjcahy1q8";
++    sha256 = "sha256-3ktLVC73m2xddq5BhxVKw/FJd6pZ5RVb7fv29dxUoRE=";
    };
  
--  vendorSha256 = "1dr1sql0ph3k6hylgikhiaaskxwnsynspp770p9i7y7fasmb53jw";
-+  vendorSha256 = "sha256-vOaklBsMuKTQ3cJgXDClM1RWh+ovemO1uDWXeK1ygU4=";
- 
-   buildFlagsArray = [ "-ldflags=-s -w -X main.VERSION=${version}" ];
- 
+   buildInputs = [
