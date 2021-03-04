@@ -1,96 +1,66 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] nextcloud21: init at 21.0.0
-Date: Thu, 04 Mar 2021 21:22:59 +0000
-Message-ID: <115142.patch.6dbe2b62dfb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nixos/nextcloud: add `defaultPhoneRegion` option for v21
+Date: Thu, 04 Mar 2021 21:23:00 +0000
+Message-ID: <115142.patch.003a265ad617@nixpkgs.nixlore.dev>
 In-Reply-To: <115142@nixpkgs.nixlore.dev>
 References: <115142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115142/commits/6dbe2b62dfb8f08c523cd6184aebd81d84af4b05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115142/commits/003a265ad6177d4b092e23c80ccf4755c62ef1ea
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://nextcloud.com/changelog/#latest21
-
-* Packaged 21.0.0, test-deployed it to my personal instance and tested
-  the most basic functionality (`davfs2`-mount, {card,cal}dav sync, file
-  management).
-
-* Added an eval warning about Nextcloud 21.
-
-Derived from f7011c70f30acf0fe5a229b77e4ad22041b8872e.
+(cherry picked from commit b1f65920c357b5cdde7123fabdc7a2af4d07f93e)
 ---
- nixos/modules/services/web-apps/nextcloud.nix | 7 ++++---
- nixos/modules/services/web-apps/nextcloud.xml | 2 +-
- pkgs/servers/nextcloud/default.nix            | 5 +++++
- pkgs/top-level/all-packages.nix               | 2 +-
- 4 files changed, 11 insertions(+), 5 deletions(-)
+ nixos/modules/services/web-apps/nextcloud.nix | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
 diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index 95066fc11f34..c9fd283ad8df 100644
+index c9fd283ad8df..c4adf82f0646 100644
 --- a/nixos/modules/services/web-apps/nextcloud.nix
 +++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -85,7 +85,7 @@ in {
-     package = mkOption {
-       type = types.package;
-       description = "Which package to use for the Nextcloud instance.";
--      relatedPackages = [ "nextcloud18" "nextcloud19" "nextcloud20" ];
-+      relatedPackages = [ "nextcloud18" "nextcloud19" "nextcloud20" "nextcloud21" ];
+@@ -264,6 +264,24 @@ in {
+           may be served via HTTPS.
+         '';
+       };
++
++      defaultPhoneRegion = mkOption {
++        default = null;
++        type = types.nullOr types.str;
++        example = "DE";
++        description = ''
++          <warning>
++           <para>This option exists since Nextcloud 21! If older versions are used,
++            this will throw an eval-error!</para>
++          </warning>
++
++          <link xlink:href="https://www.iso.org/iso-3166-country-codes.html">ISO 3611-1</link>
++          country codes for automatic phone-number detection without a country code.
++
++          With e.g. <literal>DE</literal> set, the <literal>+49</literal> can be omitted for
++          phone-numbers.
++        '';
++      };
      };
  
-     maxUploadSize = mkOption {
-@@ -362,9 +362,10 @@ in {
-           support upgrades that skip multiple versions (i.e. an upgrade from 17 to 19 isn't
-           possible, but an upgrade from 18 to 19).
-         '')
--        ++ (optional (versionOlder cfg.package.version "20") ''
-+        ++ (optional (versionOlder cfg.package.version "21") ''
-           The latest Nextcloud release is v20 which can be installed by setting
--          `services.nextcloud.package` to `pkgs.nextcloud20`.
-+          `services.nextcloud.package` to `pkgs.nextcloud21`. Please note that if you're
-+          on `pkgs.nextcloud19`, you'll have to install `pkgs.nextcloud20` first.
-         '');
+     caching = {
+@@ -329,6 +347,9 @@ in {
+             && !(acfg.adminpass != null && acfg.adminpassFile != null));
+           message = "Please specify exactly one of adminpass or adminpassFile";
+         }
++        { assertion = versionOlder cfg.package.version "21" -> cfg.config.defaultPhoneRegion == null;
++          message = "The `defaultPhoneRegion'-setting is only supported for Nextcloud >=21!";
++        }
+       ];
  
-       services.nextcloud.package = with pkgs;
-diff --git a/nixos/modules/services/web-apps/nextcloud.xml b/nixos/modules/services/web-apps/nextcloud.xml
-index a0a55e4a8475..e1a53f629196 100644
---- a/nixos/modules/services/web-apps/nextcloud.xml
-+++ b/nixos/modules/services/web-apps/nextcloud.xml
-@@ -12,7 +12,7 @@
-  </para>
-  <para>
-   The current default by NixOS is <package>nextcloud19</package> though it's recommended
--  to upgrade to the latest version, <package>nextcloud20</package>.
-+  to upgrade to the latest version, <package>nextcloud21</package>.
-  </para>
-  <section xml:id="module-services-nextcloud-basic-usage">
-   <title>Basic usage</title>
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index 9c9765c3f446..a386ded6f5c6 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -61,4 +61,9 @@ in {
-     version = "20.0.7";
-     sha256 = "sha256-jO2Ct3K/CvZ9W+EyPkD5d0KbwKK8yGQJXvx4dnUAtys=";
-   };
-+
-+  nextcloud21 = generic {
-+    version = "21.0.0";
-+    sha256 = "sha256-zq2u72doWhGvxbI7Coa6PHvQp7E41dHswFJiODZV8fA=";
-+  };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 36f8f27e7a99..40187cf451fb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5713,7 +5713,7 @@ in
-   grocy = callPackage ../servers/grocy { };
- 
-   inherit (callPackage ../servers/nextcloud {})
--    nextcloud17 nextcloud18 nextcloud19 nextcloud20;
-+    nextcloud17 nextcloud18 nextcloud19 nextcloud20 nextcloud21;
- 
-   nextcloud-client = libsForQt5.callPackage ../applications/networking/nextcloud-client { };
- 
+       warnings = []
+@@ -434,6 +455,7 @@ in {
+               'dbtype' => '${c.dbtype}',
+               'trusted_domains' => ${writePhpArrary ([ cfg.hostName ] ++ c.extraTrustedDomains)},
+               'trusted_proxies' => ${writePhpArrary (c.trustedProxies)},
++              ${optionalString (c.defaultPhoneRegion != null) "'default_phone_region' => '${c.defaultPhoneRegion}',"}
+             ];
+           '';
+           occInstallCmd = let
