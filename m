@@ -1,27 +1,23 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmopolitan: init at 0.3
-Date: Thu, 04 Mar 2021 17:38:38 +0000
-Message-ID: <114628.rc587679624@nixpkgs.nixlore.dev>
-In-Reply-To: <114628.rc587521660@nixpkgs.nixlore.dev>
-References: <114628@nixpkgs.nixlore.dev> <114628.rc587521660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] solc: 0.7.4 -> 0.8.2
+Date: Thu, 04 Mar 2021 18:13:19 +0000
+Message-ID: <115034.rc587703766@nixpkgs.nixlore.dev>
+In-Reply-To: <115034.rc587101423@nixpkgs.nixlore.dev>
+References: <115034@nixpkgs.nixlore.dev> <115034.rc587101423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114628#discussion_r587679624
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115034#discussion_r587703766
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/cosmopolitan/default.nix b/pkgs/development/libraries/cosmopolitan/default.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +  '';
-> +
-> +  dontConfigure = true;
-> +  dontFixup = true;
-> +  enableParallelBuilding = true;
-> +
-> +  preBuild = ''
-> +    makeFlagsArray=(SHELL=/bin/sh AS=${gcc9Stdenv.cc.targetPrefix}as CC=${gcc9Stdenv.cc.targetPrefix}gcc GCC=${gcc9Stdenv.cc.targetPrefix}gcc CXX=${gcc9Stdenv.cc.targetPrefix}g++ LD=${gcc9Stdenv.cc.targetPrefix}ld OBJCOPY=${gcc9Stdenv.cc.targetPrefix}objcopy "MKDIR=mkdir -p")
+> diff --git a/pkgs/development/compilers/solc/default.nix b/pkgs/development/compilers/solc/default.nix
+> @@ -10,69 +20,98 @@ assert z3Support -> z3 != null && lib.versionAtLeast z3.version "4.6.0";
+>  assert cvc4Support -> cvc4 != null && cln != null && gmp != null;
+>  
+>  let
+> -  jsoncppVersion = "1.9.4";
+> +  jsoncppVersion = "1.9.3";
 
-much cleaner, thanks!
+it is, during the postPatch phase
