@@ -1,47 +1,35 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] chromium: Fix the version comparison in print_updates()
-Date: Thu, 04 Mar 2021 10:02:08 +0000
-Message-ID: <115058.patch.3fd81e7df7b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] chromiumDev: 89.0.4389.9 -> 89.0.4389.23
+Date: Thu, 04 Mar 2021 10:02:09 +0000
+Message-ID: <115058.patch.72da8617d064@nixpkgs.nixlore.dev>
 In-Reply-To: <115058@nixpkgs.nixlore.dev>
 References: <115058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/3fd81e7df7b44df61128369f0a3637d383bead16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/72da8617d0646e06543a47a9e3da0fd36181dc35
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I forgot that string comparison isn't enough because e.g.:
->>> "89.0.4389.9" < "89.0.4389.23"
-False
-
-distutils.version.LooseVersion is undocumented but it works and is
-already available so why not use it:
->>> LooseVersion("89.0.4389.9") < LooseVersion("89.0.4389.23")
-True
 ---
- pkgs/applications/networking/browsers/chromium/update.py | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../networking/browsers/chromium/upstream-info.json         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/update.py b/pkgs/applications/networking/browsers/chromium/update.py
-index 314d000e08a2..ec656ef8527f 100755
---- a/pkgs/applications/networking/browsers/chromium/update.py
-+++ b/pkgs/applications/networking/browsers/chromium/update.py
-@@ -13,6 +13,7 @@ import sys
- from codecs import iterdecode
- from collections import OrderedDict
- from datetime import datetime
-+from distutils.version import LooseVersion
- from os.path import abspath, dirname
- from urllib.request import urlopen
- 
-@@ -122,7 +123,7 @@ def print_updates(channels_old, channels_new):
-     for channel_name in channels_old:
-         version_old = channels_old[channel_name]["version"]
-         version_new = channels_new[channel_name]["version"]
--        if version_old < version_new:
-+        if LooseVersion(version_old) < LooseVersion(version_new):
-             attr_name = channel_name_to_attr_name(channel_name)
-             print(f'- {attr_name}: {version_old} -> {version_new}')
- 
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index b095353c6322..88736efe6ef2 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -31,9 +31,9 @@
+     }
+   },
+   "dev": {
+-    "version": "89.0.4389.9",
+-    "sha256": "12jiy5p1cbrs0gc3kd86walcnh038lzs5gnb9vif45f7kxn3c9pm",
+-    "sha256bin64": "1wmidvf5gfm1xkpaj07gsvyk1r8b6jbcv46w5vclydlc1r6wh81s",
++    "version": "89.0.4389.23",
++    "sha256": "1d5pv4bhskh4l8x5ygccxwiryf05mwr1qzq1dzn6q82damr6dpq5",
++    "sha256bin64": "0d8ikwck7zmwgqni1f1xb44p773dqq096qnj0yg941457b0yg5hs",
+     "deps": {
+       "gn": {
+         "version": "2021-01-07",
