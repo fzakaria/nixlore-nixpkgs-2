@@ -1,42 +1,40 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] act: 0.2.18 -> 0.2.19
-Date: Thu, 04 Mar 2021 10:03:24 +0000
-Message-ID: <115058.patch.54286d7d32cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] codeql: 2.4.1 -> 2.4.2
+Date: Thu, 04 Mar 2021 10:03:25 +0000
+Message-ID: <115058.patch.5e33b40532bd@nixpkgs.nixlore.dev>
 In-Reply-To: <115058@nixpkgs.nixlore.dev>
 References: <115058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/54286d7d32ccbed82acd6a6f065e6eaef5c667f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/5e33b40532bdc5706d666bf8d03f018031866838
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/act/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/analysis/codeql/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/act/default.nix b/pkgs/development/tools/misc/act/default.nix
-index 6bf13ce7ec65..7bd25a6868e8 100644
---- a/pkgs/development/tools/misc/act/default.nix
-+++ b/pkgs/development/tools/misc/act/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/tools/analysis/codeql/default.nix b/pkgs/development/tools/analysis/codeql/default.nix
+index f3ad1d81e57d..4d7bc7c277b2 100644
+--- a/pkgs/development/tools/analysis/codeql/default.nix
++++ b/pkgs/development/tools/analysis/codeql/default.nix
+@@ -12,7 +12,7 @@
  
- buildGoModule rec {
-   pname = "act";
--  version = "0.2.18";
-+  version = "0.2.19";
+ stdenv.mkDerivation rec {
+   pname = "codeql";
+-  version = "2.4.1";
++  version = "2.4.2";
  
-   src = fetchFromGitHub {
-     owner = "nektos";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "16c5qxxi37pdcqrf8aliad6lkqx9jk57yc2q6gpw9ffar49km4qi";
-+    sha256 = "sha256-vlE0tN6m/PZtDZiIs/glTWYP+E4qzD0MAeQjX+OAcHY=";
+   dontConfigure = true;
+   dontBuild = true;
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchzip {
+     url = "https://github.com/github/codeql-cli-binaries/releases/download/v${version}/codeql.zip";
+-    sha256 = "sha256-UHH+nV62jHvEY6T5UKz5cm9zse9pWHPAjjsGHfpPoPY=";
++    sha256 = "sha256-hOTxlrS47gS7stfNXuGKkAbCINhPXBVncOdPr1EDU5M=";
    };
  
--  vendorSha256 = "1xw80vb49bd0n620yaxwcvyf9glkscc42i847blan4hw6k957hii";
-+  vendorSha256 = "sha256-9LEyxIBe4c938RQbLOQOsAb9MGNtjngm48P3P83BTNw=";
- 
-   doCheck = false;
- 
+   nativeBuildInputs = [
