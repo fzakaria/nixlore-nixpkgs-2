@@ -1,33 +1,30 @@
-From: "vojta001" <vojta001@users.noreply.github.com>
+From: =?utf-8?q?Vojt=C4=9Bch_K=C3=A1n=C4=9B?= <vojtech.kane@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pysideShiboken: enable it for Python2 as well
-Date: Thu, 04 Mar 2021 13:50:56 +0000
-Message-ID: <115081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pysideShiboken: enable it for Python2 as well
+Date: Thu, 04 Mar 2021 13:50:57 +0000
+Message-ID: <115081.patch.d32be9f201ea@nixpkgs.nixlore.dev>
+In-Reply-To: <115081@nixpkgs.nixlore.dev>
+References: <115081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115081/commits/d32be9f201ea1e94fd5933b31a979d1e2cd4bb55
 X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-pysideShiboken works fine with Python 2 and it is required as a dependency for Natron (see #113314)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115081
-base-commit: d6eb2044a70a5694ce15d9e619d7862ce9dbecc0
+ pkgs/development/python-modules/pyside/shiboken.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/pyside/shiboken.nix b/pkgs/development/python-modules/pyside/shiboken.nix
+index 2690422932f2..fb6d2f6d2298 100644
+--- a/pkgs/development/python-modules/pyside/shiboken.nix
++++ b/pkgs/development/python-modules/pyside/shiboken.nix
+@@ -18,7 +18,6 @@ buildPythonPackage rec {
+   pname = "pyside-shiboken";
+   version = "1.2.4";
+   format = "other";
+-  disabled = !isPy3k;
+ 
+   src = fetchFromGitHub {
+     owner = "PySide";
