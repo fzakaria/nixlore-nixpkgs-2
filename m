@@ -1,21 +1,32 @@
-From: "ozanvos" <ozanvos@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools: fix build on Darwin
-Date: Thu, 04 Mar 2021 15:14:51 +0000
-Message-ID: <115083.c790690868@nixpkgs.nixlore.dev>
-In-Reply-To: <115083@nixpkgs.nixlore.dev>
-References: <115083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eiskaltdcpp: 2.4.1 -> 2.4.2
+Date: Thu, 04 Mar 2021 15:15:02 +0000
+Message-ID: <115091.c790690985@nixpkgs.nixlore.dev>
+In-Reply-To: <115091@nixpkgs.nixlore.dev>
+References: <115091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115083#issuecomment-790690868
-X-GitHub-Login: ozanvos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115091#issuecomment-790690985
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth Thanks for the the feedback and the snippet. It works like a charm!
+Result of `nixpkgs-review pr 115091` at 81229274 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I amended my commit to reference `moby-src` from `moby` build.
+  1 package built:
 
-I tried something like `(import <nixpkgs> { }).forceSystem "x86_64-linux" "x86_64"` which didn't work. Can you explain the difference? I never saw (I guess more the granular?) `localPkgs` and `imagePkgs` before.
+- eiskaltdcpp <https://gist.github.com/f3cc7244ed3573a2509c2d1e634a2c95>
 
-I am guessing my next step is to try https://github.com/LnL7/nix-docker#running-as-a-remote-builder to build some custom packages. Didn't have luck with [linuxkit-nix](https://github.com/nix-community/linuxkit-nix) on Big Sur.
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/networking/p2p/eiskaltdcpp/default.nix:44:3:
+```
+   |
+44 |   meta = with lib; {
+   |   ^
+```
