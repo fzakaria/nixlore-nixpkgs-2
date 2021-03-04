@@ -1,36 +1,64 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ssb: init at 0.1.1
-Date: Thu, 04 Mar 2021 21:57:40 +0000
-Message-ID: <115146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ssb: init at 0.1.1
+Date: Thu, 04 Mar 2021 21:57:41 +0000
+Message-ID: <115146.patch.46b8c6bbeea4@nixpkgs.nixlore.dev>
+In-Reply-To: <115146@nixpkgs.nixlore.dev>
+References: <115146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115146/commits/46b8c6bbeea426a4bfed1247a132bb99b11dc6d2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Tool to bruteforce SSH server
-
-https://github.com/kitabisa/ssb
-
-Related to #81418
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115146
-base-commit: 96e9a7c30b79ff633eb2c48ab42428e63997429f
+ pkgs/tools/security/ssb/default.nix | 25 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/tools/security/ssb/default.nix
+
+diff --git a/pkgs/tools/security/ssb/default.nix b/pkgs/tools/security/ssb/default.nix
+new file mode 100644
+index 000000000000..d6305e4cf4a4
+--- /dev/null
++++ b/pkgs/tools/security/ssb/default.nix
+@@ -0,0 +1,25 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "ssb";
++  version = "0.1.1";
++
++  src = fetchFromGitHub {
++    owner = "kitabisa";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0dkd02l30461cwn5hsssnjyb9s8ww179wll3l7z5hy1hv3x6h9g1";
++  };
++
++  vendorSha256 = "1q3dxizyz9bcdfs5j2bzhl2aadhd00cvzhj202wlls0zrlb9pp4f";
++
++  meta = with lib; {
++    description = "Tool to bruteforce SSH server";
++    homepage = "https://github.com/kitabisa/ssb";
++    license = with licenses; [ asl20 ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 604f01c15ccf..0832602b68ec 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8192,6 +8192,8 @@ in
+ 
+   svgcleaner = callPackage ../tools/graphics/svgcleaner { };
+ 
++  ssb = callPackage ../tools/security/ssb { };
++
+   ssb-patchwork = callPackage ../applications/networking/ssb-patchwork { };
+ 
+   ssdeep = callPackage ../tools/security/ssdeep { };
