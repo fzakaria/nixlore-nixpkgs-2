@@ -1,23 +1,35 @@
 From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] remove many unused inputs; amule, python27Packages.requests: mark broken; Revert "qemu: guard desktop file removal"
-Date: Thu, 04 Mar 2021 07:35:50 +0000
-Message-ID: <114768.c790391421@nixpkgs.nixlore.dev>
-In-Reply-To: <114768@nixpkgs.nixlore.dev>
-References: <114768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python2Packages.requests: Unbreak
+Date: Thu, 04 Mar 2021 07:45:40 +0000
+Message-ID: <115048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114768#issuecomment-790391421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115048
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/pull/114768#issuecomment-790391421
 
-This is quite frankly unacceptable. Just blindly marking a package like `python2Packages.requests` as broken needs a _very_ thorough explanation and discussion.
-Bundling it up with a bunch of other seemingly unrelated stuff makes it even worse. This PR should never have been merged.
-You need to deal with the fallout from this.
+@SuperSandro2000
+In exactly the same number of lines of code you code have fixed the problem...
 
-I have a few questions:
-- Did you consider the implications of what packages you are breaking (you broke `nixops` for one)
-- Did you even look into actually _fixing_ the problem instead of just sweeping it under the proverbial rug?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115048
+base-commit: e336d3d636db9efa000ef61d7a24978387a72fc1
