@@ -1,45 +1,45 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "Markus Hauck" <markus1189@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] pythonPackages.isbnlib: 3.10.5 -> 3.10.6
+Subject: [PATCH 1/1] aws-vault: install completions
 Date: Thu, 04 Mar 2021 10:02:55 +0000
-Message-ID: <115058.patch.1cbc6a5c3aae@nixpkgs.nixlore.dev>
-In-Reply-To: <115058@nixpkgs.nixlore.dev>
-References: <115058@nixpkgs.nixlore.dev>
+Message-ID: <115059.patch.fd8b0afd4bdb@nixpkgs.nixlore.dev>
+In-Reply-To: <115059@nixpkgs.nixlore.dev>
+References: <115059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/1cbc6a5c3aae310b28cf5a3a332df47166f8f845
-X-GitHub-Login: aforemny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115059/commits/fd8b0afd4bdb3c3584f96683fabfed96bec57c1e
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/isbnlib/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/aws-vault/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/isbnlib/default.nix b/pkgs/development/python-modules/isbnlib/default.nix
-index 3b03a15b9a4d..4957b5d31315 100644
---- a/pkgs/development/python-modules/isbnlib/default.nix
-+++ b/pkgs/development/python-modules/isbnlib/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/tools/admin/aws-vault/default.nix b/pkgs/tools/admin/aws-vault/default.nix
+index d55b90f3b84d..13860b4bf7ce 100644
+--- a/pkgs/tools/admin/aws-vault/default.nix
++++ b/pkgs/tools/admin/aws-vault/default.nix
+@@ -1,4 +1,4 @@
+-{ buildGoModule, lib, fetchFromGitHub }:
++{ buildGoModule, lib, fetchFromGitHub, installShellFiles }:
+ buildGoModule rec {
+   pname = "aws-vault";
+   version = "6.2.0";
+@@ -12,6 +12,16 @@ buildGoModule rec {
  
- buildPythonPackage rec {
-   pname = "isbnlib";
--  version = "3.10.5";
-+  version = "3.10.6";
+   vendorSha256 = "18lmxx784377x1v0gr6fkdx5flhcajsqlzyjx508z0kih6ammc0z";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "cb3b400b37a73cf4a0bc698be2ea414e78ff117867baed9313aa8c97596e1b98";
-+    sha256 = "b324c7c8689741bba6d71d1369d49780a24fe946b11a3c005d56e09bf705cd19";
-   };
- 
-   checkInputs = [
-@@ -22,6 +22,8 @@ buildPythonPackage rec {
-   # requires network connection
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = ''
++    installShellCompletion --cmd aws-vault \
++      --bash $src/contrib/completions/bash/aws-vault.bash \
++      --fish $src/contrib/completions/fish/aws-vault.fish \
++      --zsh $src/contrib/completions/zsh/aws-vault.zsh
++  '';
++
++
    doCheck = false;
  
-+  pythonImportsCheck = [ "isbnlib" ];
-+
-   meta = with lib; {
-     description = "Extract, clean, transform, hyphenate and metadata for ISBNs";
-     homepage = "https://github.com/xlcnd/isbnlib";
+   subPackages = [ "." ];
