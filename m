@@ -1,79 +1,44 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-cross: init at 0.2.1
-Date: Thu, 04 Mar 2021 00:31:29 +0000
-Message-ID: <115030.patch.dd5d726be3e5@nixpkgs.nixlore.dev>
-In-Reply-To: <115030@nixpkgs.nixlore.dev>
-References: <115030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dulwich: 0.20.18 -> 0.20.20
+Date: Thu, 04 Mar 2021 00:39:41 +0000
+Message-ID: <115017.c790191285@nixpkgs.nixlore.dev>
+In-Reply-To: <115017@nixpkgs.nixlore.dev>
+References: <115017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115030/commits/dd5d726be3e5cd748ee4068bfacb7bf41d9ad295
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115017#issuecomment-790191285
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
----
- .../tools/rust/cargo-cross/default.nix        | 40 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/tools/rust/cargo-cross/default.nix
+Result of `nixpkgs-review pr 115017` at 28cb2646 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/rust/cargo-cross/default.nix b/pkgs/development/tools/rust/cargo-cross/default.nix
-new file mode 100644
-index 000000000000..f7ce0283f6ff
---- /dev/null
-+++ b/pkgs/development/tools/rust/cargo-cross/default.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+, fetchpatch
-+, nix-update-script
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "cargo-cross";
-+  version = "0.2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "rust-embedded";
-+    repo = "cross";
-+    rev = "v${version}";
-+    sha256 = "sha256:1py5w4kf612x4qxi190ilsrx0zzwdzk9i47ppvqblska1s47qa2w";
-+  };
-+
-+  cargoSha256 = "sha256-3xSuTBcWRGn5HH7LnvwioeRWjehaPW1HCPjN5SUUVfo=";
-+
-+  cargoPatches = [
-+    (fetchpatch {
-+      url = "https://github.com/rust-embedded/cross/commit/e86ad2e5a55218395df7eaaf91900e22b809083c.patch";
-+      sha256 = "sha256:1zrcj5fm3irmlrfkgb65kp2pjkry0rg5nn9pwsk9p0i6dpapjc7k";
-+    })
-+  ];
-+
-+  passthru = {
-+    updateScript = nix-update-script {
-+      attrPath = pname;
-+    };
-+  };
-+
-+  meta = with lib; {
-+    description = "Zero setup cross compilation and cross testing";
-+    homepage = "https://github.com/rust-embedded/cross";
-+    license = with licenses; [ asl20 /* or */ mit ];
-+    maintainers = with maintainers; [ otavio ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index afba3f5a371c..1ca197278835 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10920,6 +10920,7 @@ in
-   cargo-crev = callPackage ../development/tools/rust/cargo-crev {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
-+  cargo-cross = callPackage ../development/tools/rust/cargo-cross { };
-   cargo-deny = callPackage ../development/tools/rust/cargo-deny {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+  1 package failed to build:
+
+- cabal2nix <https://gist.github.com/05b1e320ba4f19499cbbaeccdf25b990>
+
+  22 packages built:
+
+- breezy <https://gist.github.com/1430ee0e0211e7ecefb42d27ea591649> (python38Packages.breezy)
+- dep2nix <https://gist.github.com/1f92893f82f6d5bb6682cf965cadab01>
+- devpi-client <https://gist.github.com/ccc2acc3e6390c536123524299fd94f0>
+- errbot <https://gist.github.com/e948f43b0034430ae3fd960b32835157>
+- flatpak-builder <https://gist.github.com/edc98d191a1ac71c7d46516efe34b7c1>
+- hydra-unstable <https://gist.github.com/87fe897ac6dcedcd62957f583791329e>
+- klaus <https://gist.github.com/edd5093af7a73ea8faec6e6680d04db0> (python38Packages.klaus)
+- nix-prefetch-bzr <https://gist.github.com/12407bb1e86c09397028d1068b6d6b49>
+- nix-prefetch-scripts <https://gist.github.com/b585c2535eabc0f48e89442be9868266>
+- nix-update-source <https://gist.github.com/ffb47ec1771ece1d2e0720ed91ff0ea1>
+- python37Packages.breezy <https://gist.github.com/21e5fb79c0481e172744614620444d62>
+- python37Packages.check-manifest <https://gist.github.com/0d883542bfedf351f2918600b24bcea3>
+- python37Packages.dulwich <https://gist.github.com/a580f1f64069c3e2b0a17c031e01bf5b>
+- python37Packages.klaus <https://gist.github.com/2ad860312d933c73cca266d9d2d520ac>
+- python38Packages.check-manifest <https://gist.github.com/a7ddb266221b1cadd62f59bcdb55a4f7>
+- python38Packages.dulwich <https://gist.github.com/a206f69480339ef0510a0baca929cafe>
+- python39Packages.dulwich <https://gist.github.com/cad377f9fe77d4d8c4f2d7d18fa13f99>
+- python39Packages.klaus <https://gist.github.com/83fcac935b1d4b7b9507ecb77cace391>
+- rabbitvcs <https://gist.github.com/00848a0b650dd06bbd835b1fa9d69b50>
+- reno <https://gist.github.com/a4b5476068e44130dd9e3a42afdb6297>
+- vcstool <https://gist.github.com/65e88a2e6e49639507fe45e89c48fb87>
+- xandikos <https://gist.github.com/34a98ee3ffa9dba89244294d8f41c7b6>
