@@ -1,17 +1,15 @@
-From: "babariviere" <babariviere@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flutter: 1.22.4 -> 1.22.5/1.22.6
-Date: Thu, 04 Mar 2021 08:52:57 +0000
-Message-ID: <111620.c790445179@nixpkgs.nixlore.dev>
-In-Reply-To: <111620@nixpkgs.nixlore.dev>
-References: <111620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blflash: init at 0.3.2
+Date: Thu, 04 Mar 2021 19:02:59 +0000
+Message-ID: <111602.merged.1614884579@nixpkgs.nixlore.dev>
+In-Reply-To: <111602@nixpkgs.nixlore.dev>
+References: <111602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111620#issuecomment-790445179
-X-GitHub-Login: babariviere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111602
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the late reply, I have tried with `buildFHSUserEnv` and it has some issues with the client certificates. Also, it will prompt you to download new versions and if I remember correctly, it will try to modify itself by downloading external dependencies.
-
-Otherwise, I think it's a great idea but it will take some time to make it work.
+Merged into master as 025b8019144c4a5059cf39e7f7479081f5aa8c07.
