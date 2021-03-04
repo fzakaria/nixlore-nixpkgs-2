@@ -1,31 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lmdbxx: switch to active fork, 0.9.14.0 -> 1.0.0; nheko: 0.8.1 -> 0.8.2
-Date: Thu, 04 Mar 2021 08:39:15 +0000
-Message-ID: <115052.c790432392@nixpkgs.nixlore.dev>
-In-Reply-To: <115052@nixpkgs.nixlore.dev>
-References: <115052@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] deluge: shut up ngettext error on webui start
+Date: Thu, 04 Mar 2021 08:44:41 +0000
+Message-ID: <115055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115052#issuecomment-790432392
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115055
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115052` at 473bdb59 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package failed to build:
+deluge would complain loudly on start. Also patch the logger on py38.
 
-- nheko <https://gist.github.com/591cd35147ab02133513581643ee3785>
+Noise from `nixpkgs-fmt`.
 
---------
+###### Things done
 
-Result of `nixpkgs-review pr 115052` at 473bdb59 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  1 package failed to build:
-
-- nheko <https://gist.github.com/e6aa5f8e7e165d8360c141ab07c23025>
-
-  1 package built:
-
-- lmdbxx <https://gist.github.com/4987a1bc5c75cb2fe19c7b4317b053bf>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115055
+base-commit: 77cf1c3445481e1563b9da5498356dcf7d8bf1cf
