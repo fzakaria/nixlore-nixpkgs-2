@@ -1,74 +1,44 @@
-From: =?utf-8?q?Sol=C3=A8ne_Rapenne?= <solene@perso.pw>
+From: "Ingo Blechschmidt" <iblech@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] aws-mfa: init at 0.0.12
-Date: Thu, 04 Mar 2021 10:02:04 +0000
-Message-ID: <115058.patch.be5bdacf1821@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] SDL_mixer: enable mikmod support
+Date: Thu, 04 Mar 2021 10:02:05 +0000
+Message-ID: <115058.patch.904a47f5129b@nixpkgs.nixlore.dev>
 In-Reply-To: <115058@nixpkgs.nixlore.dev>
 References: <115058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/be5bdacf182180aa38aa390df6997c6888d53638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/904a47f5129bf3812b69d860fa9da52f66fb3172
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/aws-mfa/default.nix | 35 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/tools/admin/aws-mfa/default.nix
+ pkgs/development/libraries/SDL_mixer/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/admin/aws-mfa/default.nix b/pkgs/tools/admin/aws-mfa/default.nix
-new file mode 100644
-index 000000000000..12f63e627e6d
---- /dev/null
-+++ b/pkgs/tools/admin/aws-mfa/default.nix
-@@ -0,0 +1,35 @@
-+{ lib
-+, buildPythonApplication
-+, fetchFromGitHub
-+, pkgs
-+, boto3
+diff --git a/pkgs/development/libraries/SDL_mixer/default.nix b/pkgs/development/libraries/SDL_mixer/default.nix
+index 7f5e38f39b8d..291e9790e442 100644
+--- a/pkgs/development/libraries/SDL_mixer/default.nix
++++ b/pkgs/development/libraries/SDL_mixer/default.nix
+@@ -1,4 +1,8 @@
+-{ stdenv, lib, fetchurl, SDL, libogg, libvorbis, smpeg, enableNativeMidi ? false, fluidsynth ? null }:
++{ stdenv, lib, fetchurl
++, SDL, libogg, libvorbis, smpeg, libmikmod
++, fluidsynth
++, enableNativeMidi ? false
 +}:
-+
-+buildPythonApplication rec {
-+  pname = "aws-mfa";
-+  version = "0.0.12";
-+
-+  src = fetchFromGitHub {
-+    owner = "broamski";
-+    repo = "aws-mfa";
-+    rev = version;
-+    sha256 = "1blcpa13zgyac3v8inc7fh9szxq2avdllx6w5ancfmyh5spc66ay";
-+  };
-+
-+  propagatedBuildInputs = [
-+    boto3
-+  ];
-+
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "awsmfa"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Manage AWS MFA Security Credentials";
-+    homepage = "https://github.com/broamski/aws-mfa";
-+    license = [ licenses.mit ];
-+    maintainers = [ maintainers.srapenne ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 12a2aa9b2edf..72269704ed17 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -999,6 +999,8 @@ in
  
-   aws-google-auth = python3Packages.callPackage ../tools/admin/aws-google-auth { };
+ stdenv.mkDerivation rec {
+   pname   = "SDL_mixer";
+@@ -9,9 +13,9 @@ stdenv.mkDerivation rec {
+     sha256 = "0alrhqgm40p4c92s26mimg9cm1y7rzr6m0p49687jxd9g6130i0n";
+   };
  
-+  aws-mfa = python3Packages.callPackage ../tools/admin/aws-mfa { };
-+
-   aws-nuke = callPackage ../tools/admin/aws-nuke { };
+-  buildInputs = [ SDL libogg libvorbis fluidsynth smpeg ];
++  buildInputs = [ SDL libogg libvorbis fluidsynth smpeg libmikmod ];
  
-   aws-okta = callPackage ../tools/security/aws-okta { };
+-  configureFlags = [ "--disable-music-ogg-shared" ]
++  configureFlags = [ "--disable-music-ogg-shared" "--disable-music-mod-shared" ]
+     ++ lib.optional enableNativeMidi " --enable-music-native-midi-gpl"
+     ++ lib.optionals stdenv.isDarwin [ "--disable-sdltest" "--disable-smpegtest" ];
+ 
