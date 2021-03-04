@@ -1,85 +1,40 @@
-From: "Nicolas Berbiche" <nicolas@normie.dev>
+From: "Ashlynn Anderson" <github@pea.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] xfce.xfce4-i3-workspaces-plugin: init at 1.4.0
-Date: Thu, 04 Mar 2021 10:02:53 +0000
-Message-ID: <115058.patch.6c4dd4536575@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] obs-studio: 26.0.2 -> 26.1.2 (#111029)
+Date: Thu, 04 Mar 2021 10:02:54 +0000
+Message-ID: <115058.patch.dd8536acfb56@nixpkgs.nixlore.dev>
 In-Reply-To: <115058@nixpkgs.nixlore.dev>
 References: <115058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/6c4dd45365756041561c52af7ebc2cc48e2b62e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/dd8536acfb56ab3705c025477c27080157fc19ef
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/desktops/xfce/default.nix                |  2 +
- .../xfce4-i3-workspaces-plugin.nix            | 46 +++++++++++++++++++
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin.nix
+ pkgs/applications/video/obs-studio/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
-index 09df8d79dca0..3d88cbd92229 100644
---- a/pkgs/desktops/xfce/default.nix
-+++ b/pkgs/desktops/xfce/default.nix
-@@ -126,6 +126,8 @@ lib.makeScope pkgs.newScope (self: with self; {
+diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
+index f0722b525329..9fdb78c70382 100644
+--- a/pkgs/applications/video/obs-studio/default.nix
++++ b/pkgs/applications/video/obs-studio/default.nix
+@@ -40,13 +40,13 @@ let
  
-   xfce4-hardware-monitor-plugin = callPackage ./panel-plugins/xfce4-hardware-monitor-plugin.nix { };
+ in mkDerivation rec {
+   pname = "obs-studio";
+-  version = "26.0.2";
++  version = "26.1.2";
  
-+  xfce4-i3-workspaces-plugin = callPackage ./panel-plugins/xfce4-i3-workspaces-plugin.nix { };
-+
-   xfce4-namebar-plugin = callPackage ./panel-plugins/xfce4-namebar-plugin.nix { };
- 
-   xfce4-netload-plugin = callPackage ./panel-plugins/xfce4-netload-plugin { };
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin.nix
-new file mode 100644
-index 000000000000..136b91a8a2f8
---- /dev/null
-+++ b/pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin.nix
-@@ -0,0 +1,46 @@
-+{ lib, stdenv, fetchFromGitHub, pkg-config, intltool, gtk3
-+, libxfce4ui, libxfce4util, xfconf, xfce4-dev-tools, xfce4-panel
-+, i3ipc-glib
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "xfce4-i3-workspaces-plugin";
-+  version = "1.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "denesb";
-+    repo = "xfce4-i3-workspaces-plugin";
+   src = fetchFromGitHub {
+     owner = "obsproject";
+     repo = "obs-studio";
+-    rev = "refs/tags/${version}";
+-    sha256 = "1bf56z2yb7gq1knqwcqj369c3wl9jr3wll5vlngmfy2gwqrczjmw";
 +    rev = version;
-+    sha256 = "sha256-+tjxMr0UbE3BLdxBwNr2mZqKSQOOtw69FmN4rk4loyA=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    intltool
-+  ];
-+
-+  buildInputs = [
-+    gtk3
-+    xfconf
-+    libxfce4ui
-+    libxfce4util
-+    xfce4-dev-tools
-+    xfce4-panel
-+    i3ipc-glib
-+   ];
-+
-+  preConfigure = ''
-+    ./autogen.sh
-+    patchShebangs .
-+  '';
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/denesb/xfce4-i3-workspaces-plugin";
-+    description = "Workspace switcher plugin for xfce4-panel which can be used for the i3 window manager";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.unix;
-+    maintainers = [ maintainers.berbiche ];
-+  };
-+}
++    sha256 = "1plr5a7k5scxlibhbknhhk19ipk8las14dzs7v64zx7rhpj00009";
+     fetchSubmodules = true;
+   };
+ 
