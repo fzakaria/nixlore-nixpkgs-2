@@ -1,27 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] merkaartor: adopt package
-Date: Thu, 04 Mar 2021 18:33:22 +0000
-Message-ID: <114401.rc587717123@nixpkgs.nixlore.dev>
-In-Reply-To: <114401.patch.9362479cde18@nixpkgs.nixlore.dev>
-References: <114401@nixpkgs.nixlore.dev> <114401.patch.9362479cde18@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.psutil: disable impure cpu_freq test
+Date: Thu, 04 Mar 2021 18:36:01 +0000
+Message-ID: <114249.c790836029@nixpkgs.nixlore.dev>
+In-Reply-To: <114249@nixpkgs.nixlore.dev>
+References: <114249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114401#discussion_r587717123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114249#issuecomment-790836029
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/merkaartor/default.nix b/pkgs/applications/misc/merkaartor/default.nix
-> @@ -13,24 +28,49 @@ mkDerivation rec {
-> [...]
->  
->    patches = [
-> +    # Fix build with Qt 5.15 (missing QPainterPath include)
->      (fetchpatch {
->        url = "https://github.com/openstreetmap/merkaartor/commit/e72553a7ea2c7ba0634cc3afcd27a9f7cfef089c.patch";
->        sha256 = "NAisplnS3xHSlRpX+fH15NpbaD+uM57OCsTYGKlIR7U=";
->      })
-> +  ] ++ lib.optionals withGpsdlib [
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Can we apply this unconditionally to prevent bit rotting?
+Result of `nixpkgs-review pr 114249` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- python38Packages.psutil
