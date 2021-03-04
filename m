@@ -1,32 +1,21 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] disfetch: 1.18 -> 1.20
-Date: Thu, 04 Mar 2021 15:03:54 +0000
-Message-ID: <115086.c790682676@nixpkgs.nixlore.dev>
-In-Reply-To: <115086@nixpkgs.nixlore.dev>
-References: <115086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.HAP-python: 3.1.0 -> 3.3.2
+Date: Thu, 04 Mar 2021 15:04:27 +0000
+Message-ID: <115087.c790683110@nixpkgs.nixlore.dev>
+In-Reply-To: <115087@nixpkgs.nixlore.dev>
+References: <115087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115086#issuecomment-790682676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115087#issuecomment-790683110
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115086` at 2d518dd7 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 115087` at b08b53dd run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  3 packages built:
 
-- disfetch <https://gist.github.com/573c9b0db1294d0c61199d812009b095>
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/tools/misc/disfetch/default.nix:18:3:
-```
-   |
-18 |   installPhase = ''
-   |   ^
-```
+- python37Packages.HAP-python <https://gist.github.com/9e33c7c039d5ab37ee7458c0bca6fe98>
+- python38Packages.HAP-python <https://gist.github.com/c1119496019e5ebb411a0a2be25a0508>
+- python39Packages.HAP-python <https://gist.github.com/76c9571a678b88e2f054dca3c1642e23>
