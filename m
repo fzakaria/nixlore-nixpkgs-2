@@ -1,47 +1,40 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] flyctl: 0.0.161 -> 0.0.163
-Date: Thu, 04 Mar 2021 10:03:16 +0000
-Message-ID: <115058.patch.48399536e450@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] dapper: 0.5.4 -> 0.5.5
+Date: Thu, 04 Mar 2021 10:03:17 +0000
+Message-ID: <115058.patch.51a8916a43b6@nixpkgs.nixlore.dev>
 In-Reply-To: <115058@nixpkgs.nixlore.dev>
 References: <115058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/48399536e4504a037bc12a4bf16e9edbd3cfc387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/51a8916a43b67a76c65c66abd4f675bff7599fe9
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/web/flyctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/dapper/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-index 96893870fa9c..d6c56b0193c8 100644
---- a/pkgs/development/web/flyctl/default.nix
-+++ b/pkgs/development/web/flyctl/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/tools/dapper/default.nix b/pkgs/development/tools/dapper/default.nix
+index c49870346cbf..a95cac4514b7 100644
+--- a/pkgs/development/tools/dapper/default.nix
++++ b/pkgs/development/tools/dapper/default.nix
+@@ -5,7 +5,7 @@
  
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.0.161";
-+  version = "0.0.163";
+ buildGoPackage rec {
+   pname = "dapper";
+-  version = "0.5.4";
++  version = "0.5.5";
  
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
+   goPackagePath = "github.com/rancher/dapper";
+ 
+@@ -13,7 +13,7 @@ buildGoPackage rec {
+     owner = "rancher";
+     repo = "dapper";
      rev = "v${version}";
--    sha256 = "sha256-mM+jo1zKfA8u0IxtruQp4va0f7PldJQJV1/ypF1K0fI=";
-+    sha256 = "sha256-cotv0EQKnrUgpBF7ibOHm8gKg6zXS2i19PTi29PajWc=";
+-    sha256 = "sha256-2KyDFiCxqoQt/m12vyHH8/L88+dOQGGsnI3l1G82NxQ=";
++    sha256 = "sha256-QzPW1uC/WuYM/lLqyKodIozGTz5Qn1haoDvgNgjhrRA=";
    };
- 
-   preBuild = ''
-@@ -17,7 +17,7 @@ buildGoModule rec {
- 
-   subPackages = [ "." ];
- 
--  vendorSha256 = "sha256-8rzXltsAXF9qIX1BrBwwi+145nQcXjrEBdIXgSgVYRw=";
-+  vendorSha256 = "sha256-KLqfP5XxR/ObnWZK4qACr0XRpCpa6CW7GLhV34i3CNY=";
- 
-   doCheck = false;
- 
+    patchPhase = ''
+      substituteInPlace main.go --replace 0.0.0 ${version}
