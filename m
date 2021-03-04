@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cyberpunk-neon: init at unstable-2021-02-02
-Date: Thu, 04 Mar 2021 01:41:37 +0000
-Message-ID: <114522.rc586958026@nixpkgs.nixlore.dev>
-In-Reply-To: <114522.patch.9b5127408a01@nixpkgs.nixlore.dev>
-References: <114522@nixpkgs.nixlore.dev> <114522.patch.9b5127408a01@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.psutil: disable impure cpu_freq test
+Date: Thu, 04 Mar 2021 02:26:31 +0000
+Message-ID: <114249.rc586992958@nixpkgs.nixlore.dev>
+In-Reply-To: <114249.rc582621157@nixpkgs.nixlore.dev>
+References: <114249@nixpkgs.nixlore.dev> <114249.rc582621157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114522#discussion_r586958026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114249#discussion_r586992958
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/cyberpunk-neon/default.nix b/pkgs/data/themes/cyberpunk-neon/default.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/pkgs/development/python-modules/psutil/default.nix b/pkgs/development/python-modules/psutil/default.nix
+> @@ -18,15 +18,20 @@ buildPythonPackage rec {
 > [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "cyberpunk-neon";
-> +  version = "2021-02-02";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Roboron3042";
-> +    repo = "Cyberpunk-Neon";
-> +    rev = version;
+>    # tests segfaults on darwin https://github.com/giampaolo/psutil/issues/1715
+>    doCheck = !stdenv.isDarwin && stdenv.isx86_64;
+> -  checkInputs = [ pytest ]
+> +  checkInputs = [ pytestCheckHook ]
+>      ++ lib.optionals isPy27 [ mock ipaddress unittest2 ];
+> -  # out must be referenced as test import paths are relative
+> +  pytestFlagsArray = [
+> +    "$out/${python.sitePackages}/psutil/tests/test_system.py"
 
-Releases got removed upstream. Can you fetch a commit instead and change the version number to unstable-XXXX-XX-XX?
+This was done before. I thought this was new.
