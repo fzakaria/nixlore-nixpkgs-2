@@ -1,40 +1,42 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] codeql: 2.4.1 -> 2.4.2
-Date: Thu, 04 Mar 2021 10:03:25 +0000
-Message-ID: <115058.patch.5e33b40532bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] amass: 3.11.1 -> 3.11.2
+Date: Thu, 04 Mar 2021 10:03:26 +0000
+Message-ID: <115058.patch.198fb833d5bc@nixpkgs.nixlore.dev>
 In-Reply-To: <115058@nixpkgs.nixlore.dev>
 References: <115058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/5e33b40532bdc5706d666bf8d03f018031866838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/198fb833d5bc0049c7e53e916b3af87b6259a34c
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/analysis/codeql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/amass/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/codeql/default.nix b/pkgs/development/tools/analysis/codeql/default.nix
-index f3ad1d81e57d..4d7bc7c277b2 100644
---- a/pkgs/development/tools/analysis/codeql/default.nix
-+++ b/pkgs/development/tools/analysis/codeql/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/tools/networking/amass/default.nix b/pkgs/tools/networking/amass/default.nix
+index 39ab6b191146..67dce4c2e8b7 100644
+--- a/pkgs/tools/networking/amass/default.nix
++++ b/pkgs/tools/networking/amass/default.nix
+@@ -5,16 +5,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "codeql";
--  version = "2.4.1";
-+  version = "2.4.2";
+ buildGoModule rec {
+   pname = "amass";
+-  version = "3.11.1";
++  version = "3.11.2";
  
-   dontConfigure = true;
-   dontBuild = true;
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchzip {
-     url = "https://github.com/github/codeql-cli-binaries/releases/download/v${version}/codeql.zip";
--    sha256 = "sha256-UHH+nV62jHvEY6T5UKz5cm9zse9pWHPAjjsGHfpPoPY=";
-+    sha256 = "sha256-hOTxlrS47gS7stfNXuGKkAbCINhPXBVncOdPr1EDU5M=";
+   src = fetchFromGitHub {
+     owner = "OWASP";
+     repo = "Amass";
+     rev = "v${version}";
+-    sha256 = "06nxjlbkzzdf4ag6c1fyszrrfj5hk5870cbqg4k7xz0faa25l6pw";
++    sha256 = "sha256-3J4yT7GTuVzkxMb+fCD3S9u0XBHa4Y0W+BnkDJ4PhWI=";
    };
  
-   nativeBuildInputs = [
+-  vendorSha256 = "0i77m9h5pmshd5v390cisna1zr3x4lndqdcxfmynvbmzha29gyrq";
++  vendorSha256 = "sha256-8GzzihKhrf71lLKgb2i3NnmSctvKb95V5pOGoWAgclk=";
+ 
+   outputs = [ "out" "wordlists" ];
+ 
