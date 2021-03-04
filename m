@@ -1,42 +1,38 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] amass: 3.11.1 -> 3.11.2
-Date: Thu, 04 Mar 2021 10:03:26 +0000
-Message-ID: <115058.patch.198fb833d5bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] argo: 2.12.5 -> 2.12.6
+Date: Thu, 04 Mar 2021 10:03:27 +0000
+Message-ID: <115058.patch.507e992263e0@nixpkgs.nixlore.dev>
 In-Reply-To: <115058@nixpkgs.nixlore.dev>
 References: <115058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/198fb833d5bc0049c7e53e916b3af87b6259a34c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/507e992263e0575598cafec68299e38de14b6cff
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/amass/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/cluster/argo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/amass/default.nix b/pkgs/tools/networking/amass/default.nix
-index 39ab6b191146..67dce4c2e8b7 100644
---- a/pkgs/tools/networking/amass/default.nix
-+++ b/pkgs/tools/networking/amass/default.nix
-@@ -5,16 +5,16 @@
- 
+diff --git a/pkgs/applications/networking/cluster/argo/default.nix b/pkgs/applications/networking/cluster/argo/default.nix
+index 69c08fed2df3..eaa3821f6633 100644
+--- a/pkgs/applications/networking/cluster/argo/default.nix
++++ b/pkgs/applications/networking/cluster/argo/default.nix
+@@ -19,13 +19,13 @@ let
+ in
  buildGoModule rec {
-   pname = "amass";
--  version = "3.11.1";
-+  version = "3.11.2";
+   pname = "argo";
+-  version = "2.12.5";
++  version = "2.12.6";
  
    src = fetchFromGitHub {
-     owner = "OWASP";
-     repo = "Amass";
+     owner = "argoproj";
+     repo = "argo";
      rev = "v${version}";
--    sha256 = "06nxjlbkzzdf4ag6c1fyszrrfj5hk5870cbqg4k7xz0faa25l6pw";
-+    sha256 = "sha256-3J4yT7GTuVzkxMb+fCD3S9u0XBHa4Y0W+BnkDJ4PhWI=";
+-    sha256 = "sha256-uHec8/eGu2W3ZqXfnC/u+AOGY0nZL/GD/pZmz8aKgg0=";
++    sha256 = "sha256-28vePb/2CsDLNFYMqtsoptAaOgh4YdPSHzGTO+HLGLs=";
    };
  
--  vendorSha256 = "0i77m9h5pmshd5v390cisna1zr3x4lndqdcxfmynvbmzha29gyrq";
-+  vendorSha256 = "sha256-8GzzihKhrf71lLKgb2i3NnmSctvKb95V5pOGoWAgclk=";
- 
-   outputs = [ "out" "wordlists" ];
- 
+   vendorSha256 = "sha256-CcSR2TZldeAbBE0yTR+4oa8mDCIx33pu9h8NE1LkRFQ=";
