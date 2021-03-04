@@ -1,15 +1,27 @@
-From: "bnjmnt4n" <bnjmnt4n@users.noreply.github.com>
+From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Spotifyd rust packages
-Date: Thu, 04 Mar 2021 03:54:44 +0000
-Message-ID: <114309.c790269916@nixpkgs.nixlore.dev>
-In-Reply-To: <114309@nixpkgs.nixlore.dev>
-References: <114309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] juno-theme: init at 0.0.1
+Date: Thu, 04 Mar 2021 08:21:45 +0000
+Message-ID: <114437.rc587250884@nixpkgs.nixlore.dev>
+In-Reply-To: <114437.rc583781450@nixpkgs.nixlore.dev>
+References: <114437@nixpkgs.nixlore.dev> <114437.rc583781450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114309#issuecomment-790269916
-X-GitHub-Login: bnjmnt4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114437#discussion_r587250884
+X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to update: it seems like a version which fixes the original issue has been merged and released as v0.3.1 (see https://github.com/Spotifyd/spotifyd/pull/900), although we might want to wait for https://github.com/Spotifyd/spotifyd/pull/912 before updating.
+> diff --git a/pkgs/data/themes/juno/default.nix b/pkgs/data/themes/juno/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "juno";
+> +  version = "0.0.1";
+> +
+> +  srcs = [
+> +    (fetchurl {
+> +      url =
+> +        "https://github.com/gvolpe/Juno/releases/download/${version}/Juno.tar.xz";
+
+Is there any guideline published about the use of formatters? Last time I contributed this was not a thing and I find it very confusing.
