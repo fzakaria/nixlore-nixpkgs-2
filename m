@@ -1,17 +1,20 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-manual-mmdoc, nixos-manual-mmdoc: init
-Date: Thu, 04 Mar 2021 05:29:52 +0000
-Message-ID: <108063.c790304117@nixpkgs.nixlore.dev>
-In-Reply-To: <108063@nixpkgs.nixlore.dev>
-References: <108063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeplane: init at 1.8.11
+Date: Thu, 04 Mar 2021 18:08:19 +0000
+Message-ID: <108092.c790818100@nixpkgs.nixlore.dev>
+In-Reply-To: <108092@nixpkgs.nixlore.dev>
+References: <108092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108063#issuecomment-790304117
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108092#issuecomment-790818100
+X-GitHub-Login: charles-dyfis-net
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been working on the styling a lot. You can see a live demo of the latest work by looking at the mmdoc documentation, which is rendered by mmdoc:
+Per @maxhbr above:
+> Hey, I have a related PR #113935 that tries to package 1.8.11. We should merge our efforts
 
-https://ryantm.github.io/mmdoc/
+Agreed. Insofar as this package is building from source and the other is packaging binaries, I would tend to lean towards closing the other in favor of this one (as following the better-practice approach -- and more flexible, should we need to patch anything in the future).
+
+Do you concur?
