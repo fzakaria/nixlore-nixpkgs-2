@@ -1,71 +1,74 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] go-cve-search: init at 0.1.3
-Date: Thu, 04 Mar 2021 10:02:19 +0000
-Message-ID: <115058.patch.e2c43b23e7b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] xortool: init at 1.0.0
+Date: Thu, 04 Mar 2021 10:02:20 +0000
+Message-ID: <115058.patch.e8be63f60ae5@nixpkgs.nixlore.dev>
 In-Reply-To: <115058@nixpkgs.nixlore.dev>
 References: <115058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/e2c43b23e7b7a2a90916c48859874bd2b9aa7bad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115058/commits/e8be63f60ae56c6306f795a5bdbef0b0052071f0
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/go-cve-search/default.nix | 32 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/tools/security/go-cve-search/default.nix
+ pkgs/tools/security/xortool/default.nix | 35 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/tools/security/xortool/default.nix
 
-diff --git a/pkgs/tools/security/go-cve-search/default.nix b/pkgs/tools/security/go-cve-search/default.nix
+diff --git a/pkgs/tools/security/xortool/default.nix b/pkgs/tools/security/xortool/default.nix
 new file mode 100644
-index 000000000000..e68970b0b267
+index 000000000000..1e8b6aee5d37
 --- /dev/null
-+++ b/pkgs/tools/security/go-cve-search/default.nix
-@@ -0,0 +1,32 @@
-+{ buildGoModule
++++ b/pkgs/tools/security/xortool/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildPythonApplication
++, docopt
 +, fetchFromGitHub
-+, lib
++, importlib-metadata
++, poetry-core
 +}:
 +
-+buildGoModule rec {
-+  pname = "go-cve-search";
-+  version = "0.1.3";
++buildPythonApplication rec {
++  pname = "xortool";
++  version = "1.0.0";
++  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "s-index";
++    owner = "hellman";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "0hbv829daviskwsyp9xjcvl52m22986b2cylf2rldnxw5x8zqdvd";
++    sha256 = "19lfadi28r89bl5q8fhrxgjgs3nx3kgjd4rdg7wbvzi1cn29c5n7";
 +  };
 +
-+  vendorSha256 = "0bhxk39ivbkhwjvq6415lax1pzn208b7px1id0d1nry93bk2zynd";
++  nativeBuildInputs = [ poetry-core ];
 +
-+  # Tests requires network access
++  propagatedBuildInputs = [ docopt importlib-metadata ];
++
++  # Project has no tests
 +  doCheck = false;
++  pythonImportsCheck = [ "xortool" ];
 +
 +  meta = with lib; {
-+    description = "A lightweight CVE search tool";
-+    longDescription = ''
-+      go-cve-search is a lightweight tool to search CVE (Common Vulnerabilities
-+      and Exposures).
-+    '';
-+    homepage = "https://github.com/s-index/go-cve-search";
++    description = "Tool to analyze multi-byte XOR cipher";
++    homepage = "https://github.com/hellman/xortool";
 +    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0a863bac1a73..e7fc86b6bbe9 100644
+index e7fc86b6bbe9..1a650da300e9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1150,6 +1150,8 @@ in
+@@ -29377,6 +29377,8 @@ in
  
-   go-check = callPackage ../development/tools/check { };
+   xboxdrv = callPackage ../misc/drivers/xboxdrv { };
  
-+  go-cve-search = callPackage ../tools/security/go-cve-search { };
++  xortool = python3Packages.callPackage ../tools/security/xortool { };
 +
-   chkcrontab = callPackage ../tools/admin/chkcrontab { };
+   xow = callPackage ../misc/drivers/xow { };
  
-   claws = callPackage ../tools/misc/claws { };
+   xbps = callPackage ../tools/package-management/xbps { };
