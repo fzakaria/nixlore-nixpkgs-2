@@ -1,15 +1,17 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [20.09] _1password-gui: 0.9.9-3 -> 0.9.13
-Date: Thu, 04 Mar 2021 10:16:05 +0000
-Message-ID: <114009.merged.1614852965@nixpkgs.nixlore.dev>
-In-Reply-To: <114009@nixpkgs.nixlore.dev>
-References: <114009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bee: make it able to start n instances
+Date: Thu, 04 Mar 2021 11:49:49 +0000
+Message-ID: <113940.c790557498@nixpkgs.nixlore.dev>
+In-Reply-To: <113940@nixpkgs.nixlore.dev>
+References: <113940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114009
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113940#issuecomment-790557498
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 16fc9eb7364942f81d466cf29ab4e1623fc6d74f.
+> if you're concerned about the maintenance, then you can just remove it any time if, for whatever reason, it starts to bitrot.
+
+That isn't how you run a successful OS. Users start depending on software, then developers remove it... bad situation. Every time we accept something into nixpkgs it comes with certain technical debt. This is one reason NUR exists.
