@@ -1,40 +1,48 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtk-layer-shell: 0.5.2 -> 0.6.0
-Date: Thu, 04 Mar 2021 16:48:15 +0000
-Message-ID: <115102.patch.6619d1cb980e@nixpkgs.nixlore.dev>
-In-Reply-To: <115102@nixpkgs.nixlore.dev>
-References: <115102@nixpkgs.nixlore.dev>
+Subject: PyCharm is missing gcc
+Date: Thu, 04 Mar 2021 16:51:18 +0000
+Message-ID: <115103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115102/commits/6619d1cb980eb3707d29b02b7a98fdb43653695a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115103
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gtk-layer-shell/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+When running PyCharm and you run something in debug mode a popup happens that asks if you want to install [Cython](https://www.jetbrains.com/help/pycharm/2020.3/cython-speedups.html?utm_source=product&utm_medium=link&utm_campaign=PY&utm_content=2020.3). The issue is that when installing the extension the PyCharm package has no gcc which causes it to fail. 
 
-diff --git a/pkgs/development/libraries/gtk-layer-shell/default.nix b/pkgs/development/libraries/gtk-layer-shell/default.nix
-index 56693d24c7a8..d8010cdc63b4 100644
---- a/pkgs/development/libraries/gtk-layer-shell/default.nix
-+++ b/pkgs/development/libraries/gtk-layer-shell/default.nix
-@@ -13,7 +13,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gtk-layer-shell";
--  version = "0.5.2";
-+  version = "0.6.0";
- 
-   outputs = [ "out" "dev" "devdoc" ];
- 
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-     owner = "wmww";
-     repo = "gtk-layer-shell";
-     rev = "v${version}";
--    sha256 = "sha256-516N45q5EZTq5eLCqH/T/VV/AxgBsQhJ+yZdLOEeDUk=";
-+    sha256 = "sha256-jLWXBoYcVoUSzw4OIYVM5iPvsmpy+Wg5TbDpo8cll80=";
-   };
- 
-   nativeBuildInputs = [
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Open PyCharm
+2. Install Cython extension
+
+**Expected behavior**
+The plugin should install with no issues.
+
+**Screenshots**
+![image](https://user-images.githubusercontent.com/6047658/109996677-bdf71480-7d0f-11eb-9bb9-4824ee8dca7b.png)
+
+**Notify maintainers**
+@edwtjo 
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.100, NixOS, 21.05pre273435.0aeba64fb26 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(root): `"nixos-21.05pre273435.0aeba64fb26, home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+attribute:
+- jetbrains.pycharm-professional
+- jetbrains.pycharm-community # Not sure the extension is available on the community version
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/115103
