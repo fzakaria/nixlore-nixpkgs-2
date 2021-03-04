@@ -1,27 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmopolitan: init at 0.3
-Date: Thu, 04 Mar 2021 01:27:02 +0000
-Message-ID: <114628.rc586944738@nixpkgs.nixlore.dev>
-In-Reply-To: <114628.patch.5203f119314b@nixpkgs.nixlore.dev>
-References: <114628@nixpkgs.nixlore.dev> <114628.patch.5203f119314b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-cross: init at 0.2.1
+Date: Thu, 04 Mar 2021 01:27:47 +0000
+Message-ID: <115030.c790210482@nixpkgs.nixlore.dev>
+In-Reply-To: <115030@nixpkgs.nixlore.dev>
+References: <115030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114628#discussion_r586944738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115030#issuecomment-790210482
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/cosmopolitan/default.nix b/pkgs/development/libraries/cosmopolitan/default.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +  '';
-> +
-> +  dontConfigure = true;
-> +  dontFixup = true;
-> +  enableParallelBuilding = true;
-> +
-> +  preBuild = ''
-> +    makeFlagsArray=(SHELL=/bin/sh AS=${gcc9Stdenv.cc.targetPrefix}as CC=${gcc9Stdenv.cc.targetPrefix}gcc GCC=${gcc9Stdenv.cc.targetPrefix}gcc CXX=${gcc9Stdenv.cc.targetPrefix}g++ LD=${gcc9Stdenv.cc.targetPrefix}ld OBJCOPY=${gcc9Stdenv.cc.targetPrefix}objcopy "MKDIR=mkdir -p")
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-This line is very long. Can we add some line breaks to try to keep a line length of ~100 chars?
+Result of `nixpkgs-review pr 115030` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- cargo-cross
