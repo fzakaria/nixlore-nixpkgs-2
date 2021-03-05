@@ -1,31 +1,19 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/plymouth: use bgrt theme
-Date: Thu, 04 Mar 2021 23:55:22 +0000
-Message-ID: <114000.c791038122@nixpkgs.nixlore.dev>
+Date: Fri, 05 Mar 2021 00:58:41 +0000
+Message-ID: <114000.c791064387@nixpkgs.nixlore.dev>
 In-Reply-To: <114000@nixpkgs.nixlore.dev>
 References: <114000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114000#issuecomment-791038122
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114000#issuecomment-791064387
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I was able to test with nvidia proprietary with:
+> Do you want me to open a new issue for that? and maybe wait for the PR to be in unstable.
 
-```nix
-{
-    initrd.availableKernelModules = [ "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" ];
+"If you have an AMD or Nvidia GPU driving your screen, then this is normal. The graphics drivers for AMD and Nvidia GPUs reset the hardware when loading, this will cause the display to temporarily go black. There is nothing which can be done about this."
 
-    kernelParams = [
-      "nvidia-drm.modeset=1"
-      "quiet"
-      "splash"
-    ];
-}
-```
-
-I had some console text, then plymouth was visible, a black screen and then gdm.
-
-Do you want me to open a new issue for that? and maybe wait for the PR to be in unstable.
+> https://hansdegoede.livejournal.com/20632.html
