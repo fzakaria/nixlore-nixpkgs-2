@@ -1,15 +1,15 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libressl_3_2: init at 3.2.5, libressl_3_1: 3.1.4 -> 3.1.5
-Date: Fri, 05 Mar 2021 01:40:27 +0000
-Message-ID: <101510.c791079668@nixpkgs.nixlore.dev>
-In-Reply-To: <101510@nixpkgs.nixlore.dev>
-References: <101510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] apparmor: try again to fix and improve
+Date: Fri, 05 Mar 2021 15:06:15 +0000
+Message-ID: <101071.c791476936@nixpkgs.nixlore.dev>
+In-Reply-To: <101071@nixpkgs.nixlore.dev>
+References: <101071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101510#issuecomment-791079668
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101071#issuecomment-791476936
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased onto master.
+Rebased after merge conflict in `nixos/modules/virtualisation/lxd.nix` due to changes in 4adcb0064200facdee1109a0296905717d046b3e
