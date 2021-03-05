@@ -1,24 +1,24 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/71] Native support for Apple Silicon
-Date: Fri, 05 Mar 2021 08:29:07 +0000
-Message-ID: <105026.rc588115167@nixpkgs.nixlore.dev>
-In-Reply-To: <105026.rc587169144@nixpkgs.nixlore.dev>
-References: <105026@nixpkgs.nixlore.dev> <105026.rc587169144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] freac: init 1.1.3
+Date: Fri, 05 Mar 2021 10:57:51 +0000
+Message-ID: <104690.rc588208366@nixpkgs.nixlore.dev>
+In-Reply-To: <104690.rc528889956@nixpkgs.nixlore.dev>
+References: <104690@nixpkgs.nixlore.dev> <104690.rc528889956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026#discussion_r588115167
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104690#discussion_r588208366
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -481,6 +481,11 @@ stdenv.mkDerivation {
->        substituteAll ${../wrapper-common/utils.bash} $out/nix-support/utils.bash
->      ''
->  
-> +    + optionalString stdenv.targetPlatform.isDarwin ''
-> +      echo "-arch ${targetPlatform.darwinArch}" >> $out/nix-support/cc-cflags
-> +      echo "-m${targetPlatform.darwinPlatform}-version-min=${targetPlatform.darwinMinVersion}" >> $out/nix-support/cc-cflags-before
+> diff --git a/pkgs/development/libraries/smooth/default.nix b/pkgs/development/libraries/smooth/default.nix
+> @@ -0,0 +1,43 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, pkg-config
+> +
+> +, gtk
 
-Looking at the commit message during the introduction in llvm, and the code of `cctools`, it looks like `macos` is intended to be the canonical name for the platform, and `macosx` is a supported alias. So I'd like to keep `darwinPlatform` to the modern `macos` version, and add an exception for gcc in the cc-wrapper.
+@SCOTT-HAMILTON can you answer this and fix the merge conflict?
