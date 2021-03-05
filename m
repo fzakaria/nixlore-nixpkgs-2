@@ -1,15 +1,19 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: open temporary file in binary mode to avoid ecoding issues
-Date: Fri, 05 Mar 2021 07:45:46 +0000
-Message-ID: <114582.closed.1614930346@nixpkgs.nixlore.dev>
-In-Reply-To: <114582@nixpkgs.nixlore.dev>
-References: <114582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kubernetes: 1.19.5 -> 1.20.4 (dockerd -> containerd)
+Date: Fri, 05 Mar 2021 10:32:08 +0000
+Message-ID: <114737.r605005281@nixpkgs.nixlore.dev>
+In-Reply-To: <114737@nixpkgs.nixlore.dev>
+References: <114737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114582
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114737#pullrequestreview-605005281
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+LGTM
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
