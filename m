@@ -1,15 +1,23 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webkitgtk: 2.30.3 -> 2.30.5
-Date: Fri, 05 Mar 2021 14:56:12 +0000
-Message-ID: <114878.merged.1614956172@nixpkgs.nixlore.dev>
-In-Reply-To: <114878@nixpkgs.nixlore.dev>
-References: <114878@nixpkgs.nixlore.dev>
+Subject: Re: gimp plugin wavelet-sharpen replaces gimp on upgrade
+Date: Fri, 05 Mar 2021 15:05:35 +0000
+Message-ID: <114995.c791476509@nixpkgs.nixlore.dev>
+In-Reply-To: <114995@nixpkgs.nixlore.dev>
+References: <114995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114878
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114995#issuecomment-791476509
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eed309713591c79e8660dd0ccb2250c766c82af9.
+> Ugh, I can’t wait for `nix-env` to be abandoned.
+> 
+
+To be fair, we would need to also get rid of this behaviour:
+
+```
+nix-repl> builtins.parseDrvName "gimp-2.10.22-plugin-wavelet-sharpen-0.1.2"
+{ name = "gimp"; version = "2.10.22-plugin-wavelet-sharpen-0.1.2"; }
+```
