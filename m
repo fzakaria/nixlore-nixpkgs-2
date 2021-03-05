@@ -1,15 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pandas:_1.1.5_=E2=86=92_1.2.3?=
-Date: Fri, 05 Mar 2021 16:21:19 +0000
-Message-ID: <115199.c791525392@nixpkgs.nixlore.dev>
-In-Reply-To: <115199@nixpkgs.nixlore.dev>
-References: <115199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] collection: format, fix cross-compile, cleanups, etc.
+Date: Fri, 05 Mar 2021 16:23:56 +0000
+Message-ID: <115197.rc588439167@nixpkgs.nixlore.dev>
+In-Reply-To: <115197.patch.8cac1707f216@nixpkgs.nixlore.dev>
+References: <115197@nixpkgs.nixlore.dev> <115197.patch.8cac1707f216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115199#issuecomment-791525392
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115197#discussion_r588439167
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like we should be able to reenable some tests. See https://github.com/NixOS/nixpkgs/pull/114473/files#diff-1c371e3d96a1746c1b6741a7bc266e711cc5b74fbfa5c9aae2bd8e211c90d772R96.
+> diff --git a/pkgs/development/libraries/bootil/default.nix b/pkgs/development/libraries/bootil/default.nix
+> @@ -1,18 +1,8 @@
+> [...]
+> -    # License unsure - see https://github.com/garrynewman/bootil/issues/21
+> -    license = lib.licenses.free;
+> -    maintainers = [ lib.maintainers.abigailbuccaneer ];
+> -    platforms = lib.platforms.all;
+> -    # Build uses `-msse` and `-mfpmath=sse`
+> -    badPlatforms = [ "aarch64-linux" ];
+> -  };
+> +  name = "bootil";
+
+```suggestion
+  pname = "bootil";
+```
