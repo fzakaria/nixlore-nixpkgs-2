@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xidlehook: 0.9.1 -> 0.10.0
-Date: Fri, 05 Mar 2021 01:09:30 +0000
-Message-ID: <115076.merged.1614906570@nixpkgs.nixlore.dev>
-In-Reply-To: <115076@nixpkgs.nixlore.dev>
-References: <115076@nixpkgs.nixlore.dev>
+Subject: package request: psst - "Native Spotify client for the Gnome desktop"
+Date: Fri, 05 Mar 2021 01:22:02 +0000
+Message-ID: <115155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115076
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115155
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f86598bb735439cb5a5ac50ab6f91a88b8771ee.
+**Project description**
+
+>Fast and multi-platform Spotify client with native GUI
+
+>Fast Spotify client with native GUI, without Electron, built in Rust. Very early in development, lacking in features, stability, and general user experience. It is being tested only on Mac so far, but aims for full Windows and Linux support. Contributions welcome!
+
+**Metadata**
+
+* homepage URL: https://github.com/jpochyla/psst
+* source URL: https://github.com/jpochyla/psst
+* license: **mit**
+* platforms: **darwin, linux**
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/115155
