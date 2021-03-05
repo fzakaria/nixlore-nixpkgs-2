@@ -1,15 +1,15 @@
-From: "malte-v" <malte-v@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No internet via IPv6 in containers
-Date: Fri, 05 Mar 2021 17:12:19 +0000
-Message-ID: <96566.c791557398@nixpkgs.nixlore.dev>
-In-Reply-To: <96566@nixpkgs.nixlore.dev>
-References: <96566@nixpkgs.nixlore.dev>
+Subject: Re: Firefox "restart required"; "Sorry. We just need to do one small thing to keep going."
+Date: Fri, 05 Mar 2021 17:29:18 +0000
+Message-ID: <96708.c791567237@nixpkgs.nixlore.dev>
+In-Reply-To: <96708@nixpkgs.nixlore.dev>
+References: <96708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96566#issuecomment-791557398
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96708#issuecomment-791567237
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Totally forgot that I opened this issue. I've configured the needed iptables rules myself in the meantime. Should I close this or leave it open as an issue for IPv6 NAT?
+This may happen due to #31189.
