@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pandas:_1.1.5_=E2=86=92_1.2.3?=
-Date: Fri, 05 Mar 2021 16:16:10 +0000
-Message-ID: <115199.closed.1614960970@nixpkgs.nixlore.dev>
+Date: Fri, 05 Mar 2021 16:16:22 +0000
+Message-ID: <115199.reopened.1614960982@nixpkgs.nixlore.dev>
 In-Reply-To: <115199@nixpkgs.nixlore.dev>
 References: <115199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
 X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115199
-X-GitHub-Login: github-actions
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
