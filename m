@@ -1,30 +1,19 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/33] pythonPackages.pyopenuv: remove unused input
-Date: Fri, 05 Mar 2021 15:24:45 +0000
-Message-ID: <115197.patch.e3098f3c0a6a@nixpkgs.nixlore.dev>
-In-Reply-To: <115197@nixpkgs.nixlore.dev>
-References: <115197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catgirl: init at 1.6
+Date: Fri, 05 Mar 2021 15:24:46 +0000
+Message-ID: <115159.c791488757@nixpkgs.nixlore.dev>
+In-Reply-To: <115159@nixpkgs.nixlore.dev>
+References: <115159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115197/commits/e3098f3c0a6a8177cfb922f8d37507c2366969bb
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115159#issuecomment-791488757
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyopenuv/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+Result of `nixpkgs-review pr 115159` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pyopenuv/default.nix b/pkgs/development/python-modules/pyopenuv/default.nix
-index a5414021b259..17976137f561 100644
---- a/pkgs/development/python-modules/pyopenuv/default.nix
-+++ b/pkgs/development/python-modules/pyopenuv/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , aiohttp
- , aresponses
--, async-timeout
- , asynctest
- , buildPythonPackage
- , fetchFromGitHub
+  1 package built:
+
+- catgirl
