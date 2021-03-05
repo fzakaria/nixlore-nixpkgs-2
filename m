@@ -1,57 +1,27 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtorch-bin: 1.7.1 -> 1.8.0
-Date: Fri, 05 Mar 2021 06:54:23 +0000
-Message-ID: <115165.patch.11d259696354@nixpkgs.nixlore.dev>
-In-Reply-To: <115165@nixpkgs.nixlore.dev>
-References: <115165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catgirl: init at 1.6
+Date: Fri, 05 Mar 2021 07:01:14 +0000
+Message-ID: <115159.rc588073230@nixpkgs.nixlore.dev>
+In-Reply-To: <115159.patch.96b9e5353e6f@nixpkgs.nixlore.dev>
+References: <115159@nixpkgs.nixlore.dev> <115159.patch.96b9e5353e6f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115165/commits/11d259696354941c117674bc7ddb4c66ff616f44
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115159#discussion_r588073230
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
+> diff --git a/pkgs/applications/networking/irc/catgirl/default.nix b/pkgs/applications/networking/irc/catgirl/default.nix
+> @@ -0,0 +1,21 @@
+> +{lib, stdenv, fetchurl, ncurses, libressl, man, pkg-config, ctags}:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "catgirl-1.6";
 
-https://github.com/pytorch/pytorch/releases/tag/v1.8.0
----
- pkgs/development/libraries/science/math/libtorch/bin.nix    | 2 +-
- .../libraries/science/math/libtorch/binary-hashes.nix       | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+```suggestion
+  pname = "catgirl";
+  version = "1.6";
+```
 
-diff --git a/pkgs/development/libraries/science/math/libtorch/bin.nix b/pkgs/development/libraries/science/math/libtorch/bin.nix
-index 72c4e5ac1eb1..241eb5a37211 100644
---- a/pkgs/development/libraries/science/math/libtorch/bin.nix
-+++ b/pkgs/development/libraries/science/math/libtorch/bin.nix
-@@ -18,7 +18,7 @@ let
-   # this derivation. However, we should ensure on version bumps
-   # that the CUDA toolkit for `passthru.tests` is still
-   # up-to-date.
--  version = "1.7.1";
-+  version = "1.8.0";
-   device = if cudaSupport then "cuda" else "cpu";
-   srcs = import ./binary-hashes.nix version;
-   unavailable = throw "libtorch is not available for this platform";
-diff --git a/pkgs/development/libraries/science/math/libtorch/binary-hashes.nix b/pkgs/development/libraries/science/math/libtorch/binary-hashes.nix
-index 7f815a31a51e..bfb708531df6 100644
---- a/pkgs/development/libraries/science/math/libtorch/binary-hashes.nix
-+++ b/pkgs/development/libraries/science/math/libtorch/binary-hashes.nix
-@@ -1,14 +1,14 @@
- version: {
-   x86_64-darwin-cpu = {
-     url = "https://download.pytorch.org/libtorch/cpu/libtorch-macos-${version}.zip";
--    sha256 = "0n93r7bq6wjjxkczp8r5pjm1nvl75wns5higsvh7gsir0j6k7b5b";
-+    hash = "sha256-V1lbztMB09wyWjdiJrwVwJ00DT8Kihy/TC2cKmdBLIE=";
-   };
-   x86_64-linux-cpu = {
-     url = "https://download.pytorch.org/libtorch/cpu/libtorch-cxx11-abi-shared-with-deps-${version}%2Bcpu.zip";
--    sha256 = "0gpcj90nxyc69p53jiqwamd4gi7wzssk29csxfsyxsrzg3h36s7z";
-+    hash = "sha256-xBaNyI7eiQnSArHMITonrQQLZnZCZK/SWKOTWnxzdpc=";
-   };
-   x86_64-linux-cuda = {
-     url = "https://download.pytorch.org/libtorch/cu102/libtorch-cxx11-abi-shared-with-deps-${version}.zip";
--    sha256 = "01z61ryrflq306x7ay97k2fqc2q2z9c4c1zcnjfzr6412vg4fjb8";
-+    hash = "sha256-rNEyE4+jfeX7cU0aNYd5b0pZGYT0PNPnDnS1PIsrMeM=";
-   };
- }
+see https://nixos.org/manual/nixpkgs/unstable/#sec-using-stdenv ([RFC 0035](https://github.com/NixOS/rfcs/pull/35))
