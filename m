@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.transmissionrpc: re-init at 0.11
-Date: Fri, 05 Mar 2021 13:11:40 +0000
-Message-ID: <115186.c791410545@nixpkgs.nixlore.dev>
-In-Reply-To: <115186@nixpkgs.nixlore.dev>
-References: <115186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wire-desktop: linux 3.21.2936 -> 3.22.2937
+Date: Fri, 05 Mar 2021 13:16:27 +0000
+Message-ID: <115180.c791413050@nixpkgs.nixlore.dev>
+In-Reply-To: <115180@nixpkgs.nixlore.dev>
+References: <115180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115186#issuecomment-791410545
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115180#issuecomment-791413050
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115186` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- python37Packages.transmissionrpc
-- python38Packages.transmissionrpc
-- python39Packages.transmissionrpc
+I'm hesitant to add the runHook suggestions because those phases don't seem to be necessary in this case and more moving parts means more places to mess things up. This expression really just installs a .deb or .pkg, however, I will make the changes if reviewers say they're desirable.
