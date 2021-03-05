@@ -1,33 +1,23 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/33] pythonPackages.pyte: disable test which requires not available tools
-Date: Fri, 05 Mar 2021 15:24:55 +0000
-Message-ID: <115197.patch.773aa447e996@nixpkgs.nixlore.dev>
-In-Reply-To: <115197@nixpkgs.nixlore.dev>
-References: <115197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] prometheus-knot-exporter: init at 2021-01-30; minor module improvements
+Date: Fri, 05 Mar 2021 15:35:01 +0000
+Message-ID: <115185.rc588392262@nixpkgs.nixlore.dev>
+In-Reply-To: <115185.rc588379800@nixpkgs.nixlore.dev>
+References: <115185@nixpkgs.nixlore.dev> <115185.rc588379800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115197/commits/773aa447e996b24ad436d03496900cbeaeb96964
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115185#discussion_r588392262
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyte/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/servers/monitoring/prometheus/knot-exporter.nix b/pkgs/servers/monitoring/prometheus/knot-exporter.nix
+> @@ -0,0 +1,37 @@
+> +{ stdenv, fetchFromGitHub, lib, python3 }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "knot-exporter-unstable";
+> +  version = "2020-01-30";
 
-diff --git a/pkgs/development/python-modules/pyte/default.nix b/pkgs/development/python-modules/pyte/default.nix
-index 525aaaa2b7a4..b907db22386c 100644
---- a/pkgs/development/python-modules/pyte/default.nix
-+++ b/pkgs/development/python-modules/pyte/default.nix
-@@ -15,6 +15,10 @@ buildPythonPackage rec {
- 
-   checkInputs = [ pytestCheckHook ];
- 
-+  disabledTests = [
-+    "test_input_output"
-+  ];
-+
-   meta = with lib; {
-     description = "Simple VTXXX-compatible linux terminal emulator";
-     homepage = "https://github.com/selectel/pyte";
+Even though that's pretty inconsistent, I think that `-unstable` on `pname` is preferred: #68518
