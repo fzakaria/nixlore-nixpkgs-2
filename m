@@ -1,67 +1,33 @@
-From: "i077" <i077@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ldc: 1.24.0 -> 1.25.1 update (fixes broken) ldc and enable dub to build with alternative D compilers #115028
-Date: Fri, 05 Mar 2021 01:03:28 +0000
-Message-ID: <115133.c791066167@nixpkgs.nixlore.dev>
-In-Reply-To: <115133@nixpkgs.nixlore.dev>
-References: <115133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] expect: fix cross-compilation
+Date: Fri, 05 Mar 2021 01:07:35 +0000
+Message-ID: <115154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115133#issuecomment-791066167
-X-GitHub-Login: i077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115154
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing packages are because dmd is failling to build (which we already know). I guess you can either remove/replace the dmd dependency, or just leave them as is (not really sure what the proper thing is to do here, heh).
+Closes #114983
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-
-Removing dmd from the list of buildInputs for sambamba seems to fix sambamba and lumpy:
-
-```diff
-diff --git a/pkgs/applications/science/biology/sambamba/default.nix b/pkgs/applications/science/biology/sambamba/default.nix
-index 8802736e..96993da7 100644
---- a/pkgs/applications/science/biology/sambamba/default.nix
-+++ b/pkgs/applications/science/biology/sambamba/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, python3, which, dmd, ldc, zlib }:
-+{ lib, stdenv, fetchFromGitHub, python3, which, ldc, zlib }:
- 
- stdenv.mkDerivation rec {
-   pname = "sambamba";
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-     fetchSubmodules = true;
-   };
- 
--  nativeBuildInputs = [ which python3 dmd ldc ];
-+  nativeBuildInputs = [ which python3 ldc ];
-   buildInputs = [ zlib ];
- 
-   # Upstream's install target is broken; copy manually
-
-```
-
----
-
-Similarly with Literate,
-
-```diff
-diff --git a/pkgs/development/tools/literate-programming/Literate/default.nix b/pkgs/development/tools/literate-programming/Literate/default.nix
-index 87213b91..6174fc0c 100644
---- a/pkgs/development/tools/literate-programming/Literate/default.nix
-+++ b/pkgs/development/tools/literate-programming/Literate/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchgit, dmd, dub }:
-+{ lib, stdenv, fetchgit, ldc, dub }:
- 
- stdenv.mkDerivation {
-   pname = "Literate";
-@@ -10,7 +10,7 @@ stdenv.mkDerivation {
-     sha256 = "09h1as01z0fw0bj0kf1g9nlhvinya7sqq2x8qb6zmhvqqm6v4n49";
-   };
- 
--  buildInputs = [ dmd dub ];
-+  buildInputs = [ ldc dub ];
- 
-   installPhase = "install -D bin/lit $out/bin/lit";
-```
+GitHub: https://github.com/NixOS/nixpkgs/pull/115154
+base-commit: 8edfe0a2e8bfc750f7ac2818b2a4f364124806b6
