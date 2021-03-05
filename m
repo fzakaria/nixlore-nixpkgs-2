@@ -1,75 +1,19 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: perlPackages.PkgConfig fails to cross-compile
-Date: Fri, 05 Mar 2021 07:29:04 +0000
-Message-ID: <115170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uroboros: init at 20210304-9bed95b
+Date: Fri, 05 Mar 2021 07:35:58 +0000
+Message-ID: <115169.c791221634@nixpkgs.nixlore.dev>
+In-Reply-To: <115169@nixpkgs.nixlore.dev>
+References: <115169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115170
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115169#issuecomment-791221634
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+Result of `nixpkgs-review pr 115169` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**To Reproduce**
-build e.g. `pkgsCross.powernv.perlPackages.PkgConfig` or `pkgsCross.aarch64-multiplatform.perlPackages.PkgConfig`
+  1 package built:
 
-```
-building '/nix/store/x3lgjsl8j71ayjnalchhv0c50w2n7hy7-perl5.32.1-PkgConfig-0.25026-powerpc64le-unknown-linux-gnu.drv'...
-unpacking sources
-unpacking source archive /nix/store/7ynm9y16x7wi4237vni5arjnn6l6np7c-PkgConfig-0.25026.tar.gz
-source root is PkgConfig-0.25026
-setting SOURCE_DATE_EPOCH to timestamp 1605090835 of file PkgConfig-0.25026/META.yml
-patching sources
-updateAutotoolsGnuConfigScriptsPhase
-configuring
-patching ./script/pkg-config.pl...
-patching ./script/ppkg-config...
-patching ./script/pkg-config...
-patching ./maint/cip-before-install...
-patching ./maint/releaseprep...
-patching ./lib/PkgConfig.pm...
-patching ./t/02-iterfiles-FLISTah.t...
-patching ./t/02-iterfiles-FLISTaa.t...
-patching ./t/01-script_detailed.t...
-patching ./t/02-iterfiles-FLISTab.t...
-patching ./t/02-iterfiles-FLISTal.t...
-patching ./t/02-iterfiles-FLISTad.t...
-patching ./t/02-iterfiles-FLISTaf.t...
-patching ./t/00-load.t...
-patching ./t/data/iterfiles_template...
-patching ./t/02-iterfiles-FLISTag.t...
-patching ./t/02-iterfiles-FLISTaj.t...
-patching ./t/02-iterfiles-FLISTae.t...
-patching ./t/02-iterfiles-FLISTak.t...
-patching ./t/PkgConfigTest.pm...
-patching ./t/02-iterfiles-FLISTac.t...
-patching ./t/02-iterfiles-FLISTai.t...
-Can't load module File::Glob, dynamic loading not available in this perl.
-  (You may need to build a new perl executable which either supports
-  dynamic loading or has the File::Glob module statically linked into it.)
- at ./lib/PkgConfig.pm line 33.
-Compilation failed in require at ./lib/PkgConfig.pm line 33.
-BEGIN failed--compilation aborted at ./lib/PkgConfig.pm line 33.
-Compilation failed in require at Makefile.PL line 96.
-builder for '/nix/store/x3lgjsl8j71ayjnalchhv0c50w2n7hy7-perl5.32.1-PkgConfig-0.25026-powerpc64le-unknown-linux-gnu.drv' failed with exit code 255
-```
-
-**Notify maintainers**
-@stigtsp 
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/115170
+- uroboros
