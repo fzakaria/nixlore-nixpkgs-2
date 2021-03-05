@@ -1,35 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Screensharing support in Wayland with Chromium/Chrome (tracking issue)
-Date: Thu, 04 Mar 2021 17:11:44 +0000
-Message-ID: <91218.c790779044@nixpkgs.nixlore.dev>
-In-Reply-To: <91218@nixpkgs.nixlore.dev>
-References: <91218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ilspy: init at 7.0-rc2
+Date: Fri, 05 Mar 2021 01:23:15 +0000
+Message-ID: <91255.rc587956231@nixpkgs.nixlore.dev>
+In-Reply-To: <91255.rc525732499@nixpkgs.nixlore.dev>
+References: <91255@nixpkgs.nixlore.dev> <91255.rc525732499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91218#issuecomment-790779044
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91255#discussion_r587956231
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I briefly tested #114979 and it worked for me after the following hack (hope the other stuff that I've tried before isn't relevant...):
-```console
-$ xdg-desktop-portal --replace --verbose
-$ # In my case:
-$ # /nix/store/bmhnz3q8j61gbxpvm67vb41f2n6639j8-xdg-desktop-portal-1.8.1/libexec/xdg-desktop-portal -v -r
-```
+> diff --git a/pkgs/development/tools/ilspy/default.nix b/pkgs/development/tools/ilspy/default.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +  installPhase = ''
+> +    chmod a+x ILSpy
+> +    mkdir -p \
+> +      $out/bin \
+> +      $out/share/applications \
+> +      $out/share/pixmaps
+> +    ln -s ${icon} $out/share/pixmaps/ILSpy.ico
+> +    mv * $out/bin
 
-Anyway, that's a dirty hack and no proper solution but maybe it helps someone in the meantime.
-
-The real problem should be in `nixos/modules/config/xdg/portal.nix` or `pkgs/development/libraries/xdg-desktop-portal/default.nix` as apparently at least the following DBus interface doesn't get installed/registered correctly:
-```
-/nix/store/bmhnz3q8j61gbxpvm67vb41f2n6639j8-xdg-desktop-portal-1.8.1/share/dbus-1/interfaces/org.freedesktop.impl.portal.ScreenCast.xml
-```
-
-Errors (journalctl, nixos-version: 0aeba64fb26e4defa0842a942757144659c6e29f):
-```
-Mar 04 17:23:58 quorra .xdg-desktop-po[4401]: A backend call failed: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No such interface “org.freedesktop.impl.portal.ScreenCast” on object at path /org/freedesktop/portal/desktop
-Mar 04 17:23:58 quorra .xdg-desktop-po[4401]: Failed to close session implementation: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No such interface “org.freedesktop.impl.portal.Session” on object at path /org/freedesktop/portal/desktop/session/1_2/webrtc_session448426574
-```
-
-(cc @worldofpeace (module) @jtojnar (package): FYI, in case you have time and motivation.)
+Wouldn't it be a good idea to move them into some lib/libexec etc directory and build a wrapper around the main executable? Polluting $PATH with many files even if not executable is not that great.
