@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sacad: init at 2.3.4
-Date: Fri, 05 Mar 2021 16:42:58 +0000
-Message-ID: <114618.merged.1614962578@nixpkgs.nixlore.dev>
-In-Reply-To: <114618@nixpkgs.nixlore.dev>
-References: <114618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmopolitan: init at 0.3
+Date: Fri, 05 Mar 2021 16:50:26 +0000
+Message-ID: <114628.c791544302@nixpkgs.nixlore.dev>
+In-Reply-To: <114628@nixpkgs.nixlore.dev>
+References: <114628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114618
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114628#issuecomment-791544302
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 054e9b37fd62433b32439f1f22ac647a43bd8ca2.
+Result of `nixpkgs-review pr 114628` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- cosmopolitan
