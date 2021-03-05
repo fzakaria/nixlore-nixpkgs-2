@@ -1,17 +1,15 @@
-From: "jasonodoom" <jasonodoom@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pantheon: Settings - About: NixOS logo missing
-Date: Wed, 03 Mar 2021 14:15:15 +0000
-Message-ID: <101221.c789744144@nixpkgs.nixlore.dev>
-In-Reply-To: <101221@nixpkgs.nixlore.dev>
-References: <101221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libressl_3_2: init at 3.2.5, libressl_3_1: 3.1.4 -> 3.1.5
+Date: Fri, 05 Mar 2021 01:40:27 +0000
+Message-ID: <101510.c791079668@nixpkgs.nixlore.dev>
+In-Reply-To: <101510@nixpkgs.nixlore.dev>
+References: <101510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101221#issuecomment-789744144
-X-GitHub-Login: jasonodoom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101510#issuecomment-791079668
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This works for me in NixOS 21.05. Though I upgraded to unstable from Nightingale a week ago.
-
-![Screenshot from 2021-03-03 09 09 47](https://user-images.githubusercontent.com/6789916/109818406-f22fdf80-7c00-11eb-8957-cea0d78be006.png)
+Rebased onto master.
