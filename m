@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ld doesn't find libevent
+Subject: Re: k2pdfopt is missing tesseract data
 Date: Fri, 05 Mar 2021 17:02:48 +0000
-Message-ID: <96356.c791551815@nixpkgs.nixlore.dev>
-In-Reply-To: <96356@nixpkgs.nixlore.dev>
-References: <96356@nixpkgs.nixlore.dev>
+Message-ID: <96492.c791551814@nixpkgs.nixlore.dev>
+In-Reply-To: <96492@nixpkgs.nixlore.dev>
+References: <96492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96356#issuecomment-791551815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96492#issuecomment-791551814
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
