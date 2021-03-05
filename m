@@ -1,10 +1,12 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dhallPackages: add recurseIntoAttrs
-Date: Fri, 05 Mar 2021 12:23:44 +0000
-Message-ID: <115184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dhallPackages: add recurseIntoAttrs
+Date: Fri, 05 Mar 2021 12:23:45 +0000
+Message-ID: <115184.patch.3e01036a3dee@nixpkgs.nixlore.dev>
+In-Reply-To: <115184@nixpkgs.nixlore.dev>
+References: <115184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115184/commits/3e01036a3dee40eb639d5e54e63160516cdf751a
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,25 +15,20 @@ Content-Transfer-Encoding: 8bit
 dhallPackages were not built by the hydra, because the
 `recurseIntoAttrs` calls was missing (all other package sets use it to
 make hydra build the packages).
-
-cc @Gabriel439
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115184
-base-commit: 90b45eda99d2eec9df7dcc7132eec8ee8a48c75a
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6f884862e389..3bd80c2804d8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11256,7 +11256,7 @@ in
+ 
+   dhall-text = haskell.lib.justStaticExecutables haskellPackages.dhall-text;
+ 
+-  dhallPackages = callPackage ./dhall-packages.nix { };
++  dhallPackages = recurseIntoAttrs (callPackage ./dhall-packages.nix { });
+ 
+   duktape = callPackage ../development/interpreters/duktape { };
+ 
