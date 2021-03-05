@@ -1,37 +1,28 @@
-From: "dansbandit" <johnnyponny93@gmail.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polar-bookshelf: 1.13.10 -> 1.100.14
-Date: Fri, 05 Mar 2021 05:42:59 +0000
-Message-ID: <115162.patch.cd34edee6492@nixpkgs.nixlore.dev>
-In-Reply-To: <115162@nixpkgs.nixlore.dev>
-References: <115162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrangler: build against system OpenSSL
+Date: Fri, 05 Mar 2021 05:55:00 +0000
+Message-ID: <115057.rc588050361@nixpkgs.nixlore.dev>
+In-Reply-To: <115057.rc587760625@nixpkgs.nixlore.dev>
+References: <115057@nixpkgs.nixlore.dev> <115057.rc587760625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115162/commits/cd34edee6492c03f6d08ad9afdb516f772b4601b
-X-GitHub-Login: dansbandit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115057#discussion_r588050361
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/polar-bookshelf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/wrangler/default.nix b/pkgs/development/tools/wrangler/default.nix
+> @@ -13,16 +13,18 @@ rustPlatform.buildRustPackage rec {
+>  
+>    cargoSha256 = "0w845virvw7mvibc76ar2hbffhfzj2v8v1xkrsssrgzyaryb48jk";
+>  
+> -  nativeBuildInputs = [ perl ] ++ lib.optionals stdenv.isLinux [ pkg-config ];
+> +  nativeBuildInputs = [ pkg-config ];
+>  
+> -  buildInputs = lib.optionals stdenv.isLinux [ openssl ]
+> +  buildInputs = [ openssl ]
 
-diff --git a/pkgs/applications/misc/polar-bookshelf/default.nix b/pkgs/applications/misc/polar-bookshelf/default.nix
-index fc86b2e885de..f309b2924008 100644
---- a/pkgs/applications/misc/polar-bookshelf/default.nix
-+++ b/pkgs/applications/misc/polar-bookshelf/default.nix
-@@ -10,12 +10,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "polar-bookshelf";
--  version = "1.13.10";
-+  version = "1.100.14";
- 
-   # fetching a .deb because there's no easy way to package this Electron app
-   src = fetchurl {
-     url = "https://github.com/burtonator/polar-bookshelf/releases/download/v${version}/polar-bookshelf-${version}-amd64.deb";
--    sha256 = "1bxcyf6n2m5x1z8ic6kzskinyyc6lh6nj0bycbwc524n6ms5j99p";
-+    sha256 = "e716be370bb4a75c790cb9f518d2341c3b7b1ad046a0543ff6a1937aaf6e0605";
-   };
- 
-   buildInputs = [
+> This change with `OPENSSL_NO_VENDOR` causes the build to link against both `openssl` and `Security` on darwin, was it using the vendored `openssl` previously?
+
+Do you mean on the Mac? I don't know for sure, I don't have a Mac.
