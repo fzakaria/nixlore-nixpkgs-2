@@ -1,34 +1,37 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] prometheus-knot-exporter: fix `-unstable-` infix
-Date: Fri, 05 Mar 2021 12:42:14 +0000
-Message-ID: <115185.patch.43c560fc4b93@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] prometheus-knot-exporter: reference vm test
+Date: Fri, 05 Mar 2021 12:42:15 +0000
+Message-ID: <115185.patch.c62eef5675e6@nixpkgs.nixlore.dev>
 In-Reply-To: <115185@nixpkgs.nixlore.dev>
 References: <115185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115185/commits/43c560fc4b933b98708de9fec2e050abd8eb98eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115185/commits/c62eef5675e6f8ebeeb04fbb13c529899846cf16
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/servers/monitoring/prometheus/knot-exporter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/monitoring/prometheus/knot-exporter.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/monitoring/prometheus/knot-exporter.nix b/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-index 32722ff55931..f1c4c60531d5 100644
+index f1c4c60531d5..9d99685b5691 100644
 --- a/pkgs/servers/monitoring/prometheus/knot-exporter.nix
 +++ b/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-@@ -1,8 +1,8 @@
- { stdenv, fetchFromGitHub, lib, python3 }:
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, lib, python3 }:
++{ stdenv, fetchFromGitHub, lib, python3, nixosTests }:
  
  stdenv.mkDerivation rec {
--  pname = "knot-exporter-unstable";
--  version = "2020-01-30";
-+  pname = "knot-exporter";
-+  version = "unstable-2020-01-30";
+   pname = "knot-exporter";
+@@ -27,6 +27,8 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
  
-   src = fetchFromGitHub {
-     owner = "ghedo";
++  passthru.tests = { inherit (nixosTests.prometheus-exporters) knot; };
++
+   meta = with lib; {
+     homepage = "https://github.com/ghedo/knot_exporter";
+     description = " Prometheus exporter for Knot DNS";
