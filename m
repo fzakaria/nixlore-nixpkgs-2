@@ -1,94 +1,64 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curaengine_stable: fixup build on i686
-Date: Fri, 05 Mar 2021 12:13:45 +0000
-Message-ID: <115181.c791381714@nixpkgs.nixlore.dev>
-In-Reply-To: <115181@nixpkgs.nixlore.dev>
-References: <115181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lorri: 1.2.0 -> 1.3.0
+Date: Fri, 05 Mar 2021 12:22:24 +0000
+Message-ID: <115183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115181#issuecomment-791381714
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115183
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115181` at 5fc38831 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+We forked lorri to nix-community, so this release also moves us over
+to the new official repository.
 
-  2 packages built:
+Release notes:
 
-- cura_stable <https://gist.github.com/76255c70500f341b273c8991fdef42fa>
-- curaengine_stable <https://gist.github.com/1e44eb94c67208a6413764cc6c371cdd>
+Fix the build loop.
 
-  3 suggestions:
+Previously, any change (for example a direnv ping or a change in the
+nix files) would add a new build invocation to the queue, and the
+builds would all be done one after the other.
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+However, a new build will always use the newest state of the files
+anyway, so the CPU time spent on all the other builds will be
+wasted (and hog your processor).
 
-Package does not have a maintainer. Consider adding yourself?
+Now lorri will only
 
-Near pkgs/applications/misc/curaengine/stable.nix:24:3:
-```
-   |
-24 |   meta = with lib; {
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+    finish the current build (if running)
+    schedule at maximum one additional build if requested
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+This should improve the resource use drastically in some situations.
 
-Near pkgs/applications/misc/curaengine/stable.nix:19:3:
-```
-   |
-19 |   installPhase = ''
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+---
 
-`agpl3` is a deprecated license, check if project uses `agpl3Plus` or `agpl3Only` and change `meta.license` accordingly.
+Make lorri daemon exit with exit code 0 instead of 130/143 on
+SIGINT or SIGTERM.
 
-Near pkgs/applications/misc/curaengine/stable.nix:27:5:
-```
-   |
-27 |     license = licenses.agpl3;
-   |     ^
-```
---------
+---
 
-Result of `nixpkgs-review pr 115181` at 5fc38831 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Add lorri self-upgrade branch sub-subcommand.
+This enables us to point users to a branch name, in order to test out
+fixes from repository branches.
 
-  2 packages built:
+###### Motivation for this change
 
-- cura_stable <https://gist.github.com/d922b1e6f4beb35a6ce72c7fc8095496>
-- curaengine_stable <https://gist.github.com/92fef2a2fa3db5bf0e25183ea6145b8a>
+###### Things done
 
-  3 suggestions:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/applications/misc/curaengine/stable.nix:24:3:
-```
-   |
-24 |   meta = with lib; {
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/misc/curaengine/stable.nix:19:3:
-```
-   |
-19 |   installPhase = ''
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`agpl3` is a deprecated license, check if project uses `agpl3Plus` or `agpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/misc/curaengine/stable.nix:27:5:
-```
-   |
-27 |     license = licenses.agpl3;
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115183
+base-commit: 90b45eda99d2eec9df7dcc7132eec8ee8a48c75a
