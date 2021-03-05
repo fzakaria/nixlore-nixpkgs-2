@@ -1,27 +1,26 @@
-From: "xfnw" <xfnw@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catgirl: init at 1.6
-Date: Fri, 05 Mar 2021 16:24:48 +0000
-Message-ID: <115159.rc588439959@nixpkgs.nixlore.dev>
-In-Reply-To: <115159.rc588409565@nixpkgs.nixlore.dev>
-References: <115159@nixpkgs.nixlore.dev> <115159.rc588409565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] collection: format, fix cross-compile, cleanups, etc.
+Date: Fri, 05 Mar 2021 16:26:22 +0000
+Message-ID: <115197.rc588441484@nixpkgs.nixlore.dev>
+In-Reply-To: <115197.patch.57312f14e9dd@nixpkgs.nixlore.dev>
+References: <115197@nixpkgs.nixlore.dev> <115197.patch.57312f14e9dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115159#discussion_r588439959
-X-GitHub-Login: xfnw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115197#discussion_r588441484
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/irc/catgirl/default.nix b/pkgs/applications/networking/irc/catgirl/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  version = "1.6";
-> +
-> +  src = fetchurl {
-> +    url = "https://git.causal.agency/catgirl/snapshot/${pname}-${version}.tar.gz";
-> +    sha256 = "0shg02zidqqmvywqqsaazlgg9rd5lhhrvjx6n0lzmdfaawxywciv";
-> +  };
-> +
-> +  nativeBuildInputs = [ pkg-config ncurses libressl man ctags ];
+> diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
+> @@ -94,6 +94,6 @@ in stdenv.mkDerivation rec {
+>      maintainers = with maintainers; [ knedlsepp tfmoraes lheckemann ];
+>      platforms = with platforms; unix;
+>      # /nix/store/xxxxxxx-apple-framework-Security/Library/Frameworks/Security.framework/Headers/Authorization.h:192:7: error: variably modified 'bytes' at file scope
+> -    broken = if stdenv.isDarwin && (majorVersion == 7 || majorVersion == 8) then true else false;
+> +    broken = if stdenv.isDarwin && (lib.versions.major majorVersion == "7" || lib.versions.major majorVersion == "8") then true else false;
 
-seems `ctags` still needs to be in the `nativeBuildInputs`
+```suggestion
+    broken = stdenv.isDarwin && (lib.versions.major majorVersion == "7" || lib.versions.major majorVersion == "8");
+```
+Redundant `if`.
