@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.jpylyzer: 1.18.0 -> 2.0.0
-Date: Fri, 05 Mar 2021 16:01:51 +0000
-Message-ID: <94098.c791512740@nixpkgs.nixlore.dev>
-In-Reply-To: <94098@nixpkgs.nixlore.dev>
-References: <94098@nixpkgs.nixlore.dev>
+Subject: Re: plasma5 + i3 ignore qt theme settings
+Date: Fri, 05 Mar 2021 17:02:55 +0000
+Message-ID: <94482.c791551898@nixpkgs.nixlore.dev>
+In-Reply-To: <94482@nixpkgs.nixlore.dev>
+References: <94482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94098#issuecomment-791512740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94482#issuecomment-791551898
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
