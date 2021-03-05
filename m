@@ -1,17 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cvxpy: 1.1.10 -> 1.1.11
-Date: Fri, 05 Mar 2021 23:07:00 +0000
-Message-ID: <115210.c791777512@nixpkgs.nixlore.dev>
-In-Reply-To: <115210@nixpkgs.nixlore.dev>
-References: <115210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.qiskit: 0.23.5 -> 0.24.0
+Date: Fri, 05 Mar 2021 23:07:21 +0000
+Message-ID: <115211.rc588775430@nixpkgs.nixlore.dev>
+In-Reply-To: <115211.patch.302cafc29d3b@nixpkgs.nixlore.dev>
+References: <115211@nixpkgs.nixlore.dev> <115211.patch.302cafc29d3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115210#issuecomment-791777512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115211#discussion_r588775430
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> **EDIT: downstream `python3Packages.qiskit-ibmq-provider` is broken with this PR, should be fixed in #115211 (tested locally w/ both PRs, works)**.
+> diff --git a/pkgs/development/python-modules/qiskit-aer/default.nix b/pkgs/development/python-modules/qiskit-aer/default.nix
+> @@ -64,9 +65,8 @@ buildPythonPackage rec {
+>      substituteInPlace setup.py --replace "'cmake!=3.17,!=3.17.0'," ""
+>    '';
+>  
+> -  preBuild = ''
+> -    export DISABLE_CONAN=1
+> -  '';
+> +  # Disable using conan for build
+> +  DISABLE_CONAN = 1;
 
-next time just combine the PRs.
+exporting is actually prefered.
