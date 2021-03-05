@@ -1,30 +1,35 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrangler: build against system OpenSSL
-Date: Fri, 05 Mar 2021 06:54:13 +0000
-Message-ID: <115057.rc588070652@nixpkgs.nixlore.dev>
-In-Reply-To: <115057.rc587760625@nixpkgs.nixlore.dev>
-References: <115057@nixpkgs.nixlore.dev> <115057.rc587760625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libtorch-bin: 1.7.1 -> 1.8.0
+Date: Fri, 05 Mar 2021 06:54:22 +0000
+Message-ID: <115165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115057#discussion_r588070652
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115165
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/wrangler/default.nix b/pkgs/development/tools/wrangler/default.nix
-> @@ -13,16 +13,18 @@ rustPlatform.buildRustPackage rec {
->  
->    cargoSha256 = "0w845virvw7mvibc76ar2hbffhfzj2v8v1xkrsssrgzyaryb48jk";
->  
-> -  nativeBuildInputs = [ perl ] ++ lib.optionals stdenv.isLinux [ pkg-config ];
-> +  nativeBuildInputs = [ pkg-config ];
->  
-> -  buildInputs = lib.optionals stdenv.isLinux [ openssl ]
-> +  buildInputs = [ openssl ]
+###### Motivation for this change
 
-> Do you mean on the Mac? I don't know for sure, I don't have a Mac.
+Changelog:
 
-Oops, for some reason I thought you did. My bad.
+https://github.com/pytorch/pytorch/releases/tag/v1.8.0
 
-Just checked and it was using the vendored `openssl` on darwin.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115165
+base-commit: 2c0e6a0e69af6c9a132f93d8500d50606e074f1f
