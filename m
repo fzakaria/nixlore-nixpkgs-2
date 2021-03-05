@@ -1,17 +1,15 @@
-From: "xfnw" <xfnw@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: rkhunter
-Date: Fri, 05 Mar 2021 21:21:18 +0000
-Message-ID: <115110.c791717668@nixpkgs.nixlore.dev>
-In-Reply-To: <115110@nixpkgs.nixlore.dev>
-References: <115110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfaketime: use date from nix store
+Date: Fri, 05 Mar 2021 21:23:09 +0000
+Message-ID: <115212.merged.1614979389@nixpkgs.nixlore.dev>
+In-Reply-To: <115212@nixpkgs.nixlore.dev>
+References: <115212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115110#issuecomment-791717668
-X-GitHub-Login: xfnw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115212
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As far as I remember were there no new `rkhunter` releases for quite some time now.
-
-oddly, the latest commit was fairly recent on 2021-02-07, but the last release was in 2018
+Merged into master as b2e2f0422f23e5943fcccd5f067f756655327706.
