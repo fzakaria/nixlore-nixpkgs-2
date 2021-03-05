@@ -1,36 +1,33 @@
-From: "Mauricio Collares" <mauricio@collares.org>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cython: 0.29.21 -> 0.29.22
-Date: Fri, 05 Mar 2021 15:48:10 +0000
-Message-ID: <115200.patch.7d1d7848e9f5@nixpkgs.nixlore.dev>
-In-Reply-To: <115200@nixpkgs.nixlore.dev>
-References: <115200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeek: use caf from nixpkgs
+Date: Fri, 05 Mar 2021 15:48:21 +0000
+Message-ID: <115192.c791503737@nixpkgs.nixlore.dev>
+In-Reply-To: <115192@nixpkgs.nixlore.dev>
+References: <115192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115200/commits/7d1d7848e9f5e47081c71692687ec18e6d9501fc
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115192#issuecomment-791503737
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/Cython/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 115192` at f836e661 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/Cython/default.nix b/pkgs/development/python-modules/Cython/default.nix
-index 8204984b1511..c09f1586fd6f 100644
---- a/pkgs/development/python-modules/Cython/default.nix
-+++ b/pkgs/development/python-modules/Cython/default.nix
-@@ -26,11 +26,11 @@ let
- 
- in buildPythonPackage rec {
-   pname = "Cython";
--  version = "0.29.21";
-+  version = "0.29.22";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1bcwpra7c6k30yvic3sw2v3rq2dr40ypc4zqif6kr52mpn4wnyp5";
-+    sha256 = "sha256-32uDx6bR2WfqiaKQPkqTE3djSil0WWUuRVFzTEgZVAY=";
-   };
- 
-   nativeBuildInputs = [
+  4 packages built:
+
+- python37Packages.zeek <https://gist.github.com/52d2d4cfc867ce1638df7aaa76ffcc2a>
+- python38Packages.zeek <https://gist.github.com/4d4a13e6b70fd33e510dfbda8db92daf>
+- python39Packages.zeek <https://gist.github.com/e1242c906b9ec87bc467914da8116390>
+- zeek <https://gist.github.com/004acb3e39158e5e40cbcadbe0472fc9>
+
+--------
+
+Result of `nixpkgs-review pr 115192` at f836e661 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python37Packages.zeek <https://gist.github.com/43d84bc0b1890eb04f1665a8f8f1f23a>
+- python38Packages.zeek <https://gist.github.com/e90383add073ccd12767aadd6bb5b96d>
+- python39Packages.zeek <https://gist.github.com/9643f8e5700c0a36d1733143af73dbb6>
+- zeek <https://gist.github.com/caf2dbcc60b3a8277339ac0230b3be18>
