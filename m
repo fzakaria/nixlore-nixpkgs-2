@@ -1,26 +1,26 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.PerlIOLayers: add perlPreHook for $LD override
-Date: Fri, 05 Mar 2021 04:18:37 +0000
-Message-ID: <115160.c791141064@nixpkgs.nixlore.dev>
-In-Reply-To: <115160@nixpkgs.nixlore.dev>
-References: <115160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [20.09] nextcloud: init at 21.0.0
+Date: Fri, 05 Mar 2021 04:19:40 +0000
+Message-ID: <115142.rc588022951@nixpkgs.nixlore.dev>
+In-Reply-To: <115142.patch.da0234e2c602@nixpkgs.nixlore.dev>
+References: <115142@nixpkgs.nixlore.dev> <115142.patch.da0234e2c602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115160#issuecomment-791141064
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115142#discussion_r588022951
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115160` at 496963f4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -362,9 +386,10 @@ in {
+>            support upgrades that skip multiple versions (i.e. an upgrade from 17 to 19 isn't
+>            possible, but an upgrade from 18 to 19).
+>          '')
+> -        ++ (optional (versionOlder cfg.package.version "20") ''
+> +        ++ (optional (versionOlder cfg.package.version "21") ''
+>            The latest Nextcloud release is v20 which can be installed by setting
 
-  8 packages built:
-
-- perl530Packages.FileMap <https://gist.github.com/765d77f3e528e41f73064c60326fc291>
-- perl530Packages.MojoliciousPluginStatus <https://gist.github.com/0f83cff6cbeee8070b25062a92e48fc2>
-- perl530Packages.PDL <https://gist.github.com/dc75a7b910bca9bfac1ed063d7df8bba>
-- perl530Packages.PerlIOLayers <https://gist.github.com/241fbc52be4984087739cf58ee881952>
-- perl532Packages.FileMap <https://gist.github.com/6df18758b90c17400d75e6a3dad0ad02>
-- perl532Packages.MojoliciousPluginStatus <https://gist.github.com/0936a6afaee4eb11f90b908db89328bf>
-- perl532Packages.PDL <https://gist.github.com/5534985525bc65547e7a3ed2af3d6241>
-- perl532Packages.PerlIOLayers <https://gist.github.com/42273cb1a01203ec9fc839fa222004f5>
+```suggestion
+          The latest Nextcloud release is v21 which can be installed by setting
+```
