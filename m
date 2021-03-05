@@ -1,31 +1,15 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/top-level/all-packages.nix
-Date: Fri, 05 Mar 2021 22:39:53 +0000
-Message-ID: <115214.patch.d68716252545@nixpkgs.nixlore.dev>
-In-Reply-To: <115214@nixpkgs.nixlore.dev>
-References: <115214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.transmissionrpc: re-init at 0.11
+Date: Fri, 05 Mar 2021 22:43:02 +0000
+Message-ID: <115186.c791767222@nixpkgs.nixlore.dev>
+In-Reply-To: <115186@nixpkgs.nixlore.dev>
+References: <115186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115214/commits/d687162525459d351e520e2f9e5303c541889769
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115186#issuecomment-791767222
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3012143c1c8a..5eea7494a964 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2337,7 +2337,7 @@ in
- 
-   fsmon = callPackage ../tools/misc/fsmon { };
- 
--  fst = callPackage ../tools/text/fst {};
-+  fst = callPackage ../tools/text/fst { };
- 
-   fsql = callPackage ../tools/misc/fsql { };
- 
+@fabaff has it actually been tested and confirmed not to work with Home Assistant ?
