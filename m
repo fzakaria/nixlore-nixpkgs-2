@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-crev: 0.19.0 -> 0.19.1
-Date: Fri, 05 Mar 2021 15:11:55 +0000
-Message-ID: <114629.merged.1614957115@nixpkgs.nixlore.dev>
-In-Reply-To: <114629@nixpkgs.nixlore.dev>
-References: <114629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sacad: init at 2.3.4
+Date: Fri, 05 Mar 2021 16:42:58 +0000
+Message-ID: <114618.merged.1614962578@nixpkgs.nixlore.dev>
+In-Reply-To: <114618@nixpkgs.nixlore.dev>
+References: <114618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114629
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114618
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7d002dd38bc50917078926449f066cf3029db1e.
+Merged into master as 054e9b37fd62433b32439f1f22ac647a43bd8ca2.
