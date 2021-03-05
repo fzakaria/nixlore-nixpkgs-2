@@ -1,23 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] prometheus-knot-exporter: init at 2021-01-30; minor module improvements
-Date: Fri, 05 Mar 2021 15:35:01 +0000
-Message-ID: <115185.rc588392262@nixpkgs.nixlore.dev>
-In-Reply-To: <115185.rc588379800@nixpkgs.nixlore.dev>
-References: <115185@nixpkgs.nixlore.dev> <115185.rc588379800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.ca-certs: 0.1.3. -> 0.2.0
+Date: Fri, 05 Mar 2021 15:37:23 +0000
+Message-ID: <115198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115185#discussion_r588392262
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115198
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/prometheus/knot-exporter.nix b/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-> @@ -0,0 +1,37 @@
-> +{ stdenv, fetchFromGitHub, lib, python3 }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "knot-exporter-unstable";
-> +  version = "2020-01-30";
+###### Motivation for this change
 
-Even though that's pretty inconsistent, I think that `-unstable` on `pname` is preferred: #68518
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115198
+base-commit: 38cf548315b487f38bdb0a4537bc0681cfb70e78
