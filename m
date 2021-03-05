@@ -1,21 +1,27 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "pborzenkov" <pborzenkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fish: 3.1.2 -> 3.2.0
-Date: Fri, 05 Mar 2021 09:41:14 +0000
-Message-ID: <113932.c791300448@nixpkgs.nixlore.dev>
-In-Reply-To: <113932@nixpkgs.nixlore.dev>
-References: <113932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calibre-web: init at 0.6.11
+Date: Fri, 05 Mar 2021 13:58:06 +0000
+Message-ID: <113994.rc588314245@nixpkgs.nixlore.dev>
+In-Reply-To: <113994.rc587830110@nixpkgs.nixlore.dev>
+References: <113994@nixpkgs.nixlore.dev> <113994.rc587830110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113932#issuecomment-791300448
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113994#discussion_r588314245
+X-GitHub-Login: pborzenkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to update anybody following this PR on what the status is:
+> diff --git a/nixos/modules/services/web-apps/calibre-web.nix b/nixos/modules/services/web-apps/calibre-web.nix
+> @@ -0,0 +1,162 @@
+> [...]
+> +        type = types.bool;
+> +        default = false;
+> +        description = ''
+> +          Open ports in the firewall for the server.
+> +        '';
+> +      };
+> +
+> +      settings = {
 
-It's basically "ready to merge" except for the mass rebuild. I'm planning to wait for staging-next to merge into master and then asking @veehaitch to rebase this (which should hopefully take care of the mass rebuild), but this might be a little longer than usual (https://github.com/NixOS/nixpkgs/pull/114809#issuecomment-788725059).
-
-Once https://github.com/NixOS/nixpkgs/pull/114452 merges, this should be good to go.
-
-(I don't want to rebase this to `staging` because that would take even longer than `staging-next`, and merging a mass rebuild to `master` is not ideal.)
+I'll have a look at the RFC. But just FYI calibre-web doesn't have a configuration file. The settings listed in the module are written into sqlite DB by systemd pre-exec script (it's the only way to configure calibre-web).
