@@ -1,22 +1,15 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libqalculate: build with readline80
-Date: Fri, 05 Mar 2021 16:20:33 +0000
-Message-ID: <115201.rc588435872@nixpkgs.nixlore.dev>
-In-Reply-To: <115201.rc588429901@nixpkgs.nixlore.dev>
-References: <115201@nixpkgs.nixlore.dev> <115201.rc588429901@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pandas:_1.1.5_=E2=86=92_1.2.3?=
+Date: Fri, 05 Mar 2021 16:21:19 +0000
+Message-ID: <115199.c791525392@nixpkgs.nixlore.dev>
+In-Reply-To: <115199@nixpkgs.nixlore.dev>
+References: <115199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115201#discussion_r588435872
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115199#issuecomment-791525392
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libqalculate/default.nix b/pkgs/development/libraries/libqalculate/default.nix
-> @@ -16,7 +16,6 @@ stdenv.mkDerivation rec {
->  
->    nativeBuildInputs = [ intltool pkg-config autoreconfHook doxygen ];
->    buildInputs = [ curl gettext libiconv readline ];
-> -  configureFlags = ["--with-readline=${readline.dev}"];
-
-99% sure. I took it away and looked at the `configure` output during the build: it found readline. Further, when I took away that line, it revealed a compilation error due to the readline version being too old (libqalculate needs the function `rl_clear_visible_line` which is in `readline70` and later in nixpkgs). I think previously we were not actually exercising the readline support at all.
+It seems like we should be able to reenable some tests. See https://github.com/NixOS/nixpkgs/pull/114473/files#diff-1c371e3d96a1746c1b6741a7bc266e711cc5b74fbfa5c9aae2bd8e211c90d772R96.
