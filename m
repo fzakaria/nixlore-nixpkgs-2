@@ -1,75 +1,118 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] prometheus-knot-exporter: init at 2020-01-30
-Date: Fri, 05 Mar 2021 12:42:11 +0000
-Message-ID: <115185.patch.bae2759a3772@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] nixos/prometheus/exporters/knot: init
+Date: Fri, 05 Mar 2021 12:42:12 +0000
+Message-ID: <115185.patch.b4bd584b640d@nixpkgs.nixlore.dev>
 In-Reply-To: <115185@nixpkgs.nixlore.dev>
 References: <115185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115185/commits/bae2759a377283f44aa95facf4732101819f16c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115185/commits/b4bd584b640d0bee0ab5a2d8dbbaf4f5e4ee53db
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../monitoring/prometheus/knot-exporter.nix   | 37 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/servers/monitoring/prometheus/knot-exporter.nix
+ .../monitoring/prometheus/exporters.nix       |  1 +
+ .../monitoring/prometheus/exporters/knot.nix  | 50 +++++++++++++++++++
+ nixos/tests/prometheus-exporters.nix          | 18 +++++++
+ 3 files changed, 69 insertions(+)
+ create mode 100644 nixos/modules/services/monitoring/prometheus/exporters/knot.nix
 
-diff --git a/pkgs/servers/monitoring/prometheus/knot-exporter.nix b/pkgs/servers/monitoring/prometheus/knot-exporter.nix
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
+index e48090d92bf8..b453b2418f65 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
+@@ -31,6 +31,7 @@ let
+     "fritzbox"
+     "json"
+     "keylight"
++    "knot"
+     "lnd"
+     "mail"
+     "mikrotik"
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/knot.nix b/nixos/modules/services/monitoring/prometheus/exporters/knot.nix
 new file mode 100644
-index 000000000000..32722ff55931
+index 000000000000..46c28fe0a578
 --- /dev/null
-+++ b/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-@@ -0,0 +1,37 @@
-+{ stdenv, fetchFromGitHub, lib, python3 }:
++++ b/nixos/modules/services/monitoring/prometheus/exporters/knot.nix
+@@ -0,0 +1,50 @@
++{ config, lib, pkgs, options }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "knot-exporter-unstable";
-+  version = "2020-01-30";
++with lib;
 +
-+  src = fetchFromGitHub {
-+    owner = "ghedo";
-+    repo = "knot_exporter";
-+    rev = "21dd46b401e0c1aea0b173e19462cdf89e1f444e";
-+    sha256 = "sha256-4au4lpaq3jcqC2JXdCcf8h+YN8Nmm4eE0kZwA+1rWlc=";
++let
++  cfg = config.services.prometheus.exporters.knot;
++in {
++  port = 9433;
++  extraOpts = {
++    knotLibraryPath = mkOption {
++      type = types.str;
++      default = "${pkgs.knot-dns.out}/lib/libknot.so";
++      defaultText = "\${pkgs.knot-dns}/lib/libknot.so";
++      description = ''
++        Path to the library of <package>knot-dns</package>.
++      '';
++    };
++
++    knotSocketPath = mkOption {
++      type = types.str;
++      default = "/run/knot/knot.sock";
++      description = ''
++        Socket path of <citerefentry><refentrytitle>knotd</refentrytitle>
++        <manvolnum>8</manvolnum></citerefentry>.
++      '';
++    };
++
++    knotSocketTimeout = mkOption {
++      type = types.int;
++      default = 2000;
++      description = ''
++        Timeout in seconds.
++      '';
++    };
 +  };
-+
-+  dontBuild = true;
-+
-+  nativeBuildInputs = [ python3.pkgs.wrapPython ];
-+  buildInputs = [ python3 ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm0755 knot_exporter $out/bin/knot_exporter
-+    patchShebangs $out/bin
-+    buildPythonPath ${python3.pkgs.prometheus_client}
-+    patchPythonScript $out/bin/knot_exporter
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/ghedo/knot_exporter";
-+    description = " Prometheus exporter for Knot DNS";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ ma27 ];
-+    platforms = platforms.linux;
++  serviceOpts = {
++    serviceConfig = {
++      ExecStart = ''
++        ${pkgs.prometheus-knot-exporter}/bin/knot_exporter \
++          --web-listen-addr ${cfg.listenAddress} \
++          --web-listen-port ${toString cfg.port} \
++          --knot-library-path ${cfg.knotLibraryPath} \
++          --knot-socket-path ${cfg.knotSocketPath} \
++          --knot-socket-timeout ${toString cfg.knotSocketTimeout} \
++          ${concatStringsSep " \\\n  " cfg.extraFlags}
++      '';
++      SupplementaryGroups = [ "knot" ];
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c38af6eced2d..c14dd037df07 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18533,6 +18533,7 @@ in
-   prometheus-haproxy-exporter = callPackage ../servers/monitoring/prometheus/haproxy-exporter.nix { };
-   prometheus-json-exporter = callPackage ../servers/monitoring/prometheus/json-exporter.nix { };
-   prometheus-keylight-exporter = callPackage ../servers/monitoring/prometheus/keylight-exporter.nix { };
-+  prometheus-knot-exporter = callPackage ../servers/monitoring/prometheus/knot-exporter.nix { };
-   prometheus-lnd-exporter = callPackage ../servers/monitoring/prometheus/lnd-exporter.nix { };
-   prometheus-mail-exporter = callPackage ../servers/monitoring/prometheus/mail-exporter.nix { };
-   prometheus-mesos-exporter = callPackage ../servers/monitoring/prometheus/mesos-exporter.nix { };
+diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
+index 89d17c9de8c0..bf0d0fa01ec5 100644
+--- a/nixos/tests/prometheus-exporters.nix
++++ b/nixos/tests/prometheus-exporters.nix
+@@ -248,6 +248,24 @@ let
+       '';
+     };
+ 
++    knot = {
++      exporterConfig = {
++        enable = true;
++      };
++      metricProvider = {
++        services.knot = {
++          enable = true;
++          extraArgs = [ "-v" ];
++        };
++      };
++      exporterTest = ''
++        wait_for_unit("knot.service")
++        wait_for_unit("prometheus-knot-exporter.service")
++        wait_for_open_port(9433)
++        succeed("curl -sSf 'localhost:9433' | grep -q 'knot_server_zone_count 0.0'")
++      '';
++    };
++
+     keylight = {
+       # A hardware device is required to properly test this exporter, so just
+       # perform a couple of basic sanity checks that the exporter is running
