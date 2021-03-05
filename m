@@ -1,20 +1,29 @@
-From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeplane: init at 1.8.11
-Date: Thu, 04 Mar 2021 18:08:19 +0000
-Message-ID: <108092.c790818100@nixpkgs.nixlore.dev>
-In-Reply-To: <108092@nixpkgs.nixlore.dev>
-References: <108092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bedops: init 2.4.39
+Date: Fri, 05 Mar 2021 01:46:48 +0000
+Message-ID: <108433.rc587964343@nixpkgs.nixlore.dev>
+In-Reply-To: <108433.patch.ed92157b900b@nixpkgs.nixlore.dev>
+References: <108433@nixpkgs.nixlore.dev> <108433.patch.ed92157b900b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108092#issuecomment-790818100
-X-GitHub-Login: charles-dyfis-net
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108433#discussion_r587964343
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per @maxhbr above:
-> Hey, I have a related PR #113935 that tries to package 1.8.11. We should merge our efforts
+> diff --git a/pkgs/applications/science/biology/bedops/default.nix b/pkgs/applications/science/biology/bedops/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  };
+> +
+> +  buildInputs = [ zlib bzip2 jansson ];
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  preConfigure = ''
+> +    # We use nixpkgs versions of these libraries
+> +    rm -rf third-party
 
-Agreed. Insofar as this package is building from source and the other is packaging binaries, I would tend to lean towards closing the other in favor of this one (as following the better-practice approach -- and more flexible, should we need to patch anything in the future).
-
-Do you concur?
+```suggestion
+    rm -r third-party
+```
