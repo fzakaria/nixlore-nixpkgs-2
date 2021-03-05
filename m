@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: p11-kit fails to build locally on non-NixOS systems (single-user install) due to failing tests on master
-Date: Fri, 05 Mar 2021 17:02:36 +0000
-Message-ID: <96715.c791551688@nixpkgs.nixlore.dev>
-In-Reply-To: <96715@nixpkgs.nixlore.dev>
-References: <96715@nixpkgs.nixlore.dev>
+Subject: Re: Xtreme download manager (xdm)
+Date: Fri, 05 Mar 2021 17:02:37 +0000
+Message-ID: <96557.c791551705@nixpkgs.nixlore.dev>
+In-Reply-To: <96557@nixpkgs.nixlore.dev>
+References: <96557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96715#issuecomment-791551688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96557#issuecomment-791551705
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
