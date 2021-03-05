@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Amazon has killed KindleGen
-Date: Fri, 05 Mar 2021 17:02:36 +0000
-Message-ID: <96439.c791551697@nixpkgs.nixlore.dev>
-In-Reply-To: <96439@nixpkgs.nixlore.dev>
-References: <96439@nixpkgs.nixlore.dev>
+Subject: Re: ld doesn't find libevent
+Date: Fri, 05 Mar 2021 17:02:48 +0000
+Message-ID: <96356.c791551815@nixpkgs.nixlore.dev>
+In-Reply-To: <96356@nixpkgs.nixlore.dev>
+References: <96356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96439#issuecomment-791551697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96356#issuecomment-791551815
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
