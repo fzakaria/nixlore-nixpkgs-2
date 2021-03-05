@@ -1,67 +1,84 @@
 From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.tokenize-rt: init at 4.1.0
-Date: Fri, 05 Mar 2021 01:24:06 +0000
-Message-ID: <115156.patch.dc517ce7fdf2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pyupgrade: init at 2.10.0
+Date: Fri, 05 Mar 2021 01:24:07 +0000
+Message-ID: <115156.patch.19423fca6e4e@nixpkgs.nixlore.dev>
 In-Reply-To: <115156@nixpkgs.nixlore.dev>
 References: <115156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115156/commits/dc517ce7fdf2e8cc86d312069d5e01043d514079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115156/commits/19423fca6e4e6e14b59f223e54c4052bda962e70
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tokenize-rt/default.nix    | 28 +++++++++++++++++++
+ .../python-modules/pyupgrade/default.nix      | 31 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/tokenize-rt/default.nix
+ 3 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyupgrade/default.nix
 
-diff --git a/pkgs/development/python-modules/tokenize-rt/default.nix b/pkgs/development/python-modules/tokenize-rt/default.nix
+diff --git a/pkgs/development/python-modules/pyupgrade/default.nix b/pkgs/development/python-modules/pyupgrade/default.nix
 new file mode 100644
-index 000000000000..7aee895c6cb6
+index 000000000000..95aa57491ca8
 --- /dev/null
-+++ b/pkgs/development/python-modules/tokenize-rt/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/pyupgrade/default.nix
+@@ -0,0 +1,31 @@
 +{ buildPythonPackage
-+, lib
 +, fetchFromGitHub
 +, isPy27
++, lib
 +, pytestCheckHook
++, tokenize-rt
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "tokenize-rt";
-+  version = "4.1.0";
++  pname = "pyupgrade";
++  version = "2.10.0";
 +  disabled = isPy27;
 +
 +  src = fetchFromGitHub {
 +    owner = "asottile";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "sha256-9qamHk2IZRmgGNFlYkSRks6mRVNlYfetpK/7rsfK9tc=";
++    sha256 = "sha256-XYeqyyfwtS7dHLxeVvmcifW6UCOlnSMxqF1vxezBjT8=";
 +  };
 +
-+  checkInputs = [ pytestCheckHook ];
++  checkInputs =  [ pytestCheckHook ];
++
++  propagatedBuildInputs = [ tokenize-rt ];
 +
 +  meta = with lib; {
-+    description = "A wrapper around the stdlib `tokenize` which roundtrips";
-+    homepage = "https://github.com/asottile/tokenize-rt";
-+    license = licenses.mit;
++    description = "A tool to automatically upgrade syntax for newer versions of the language";
++    homepage    = "https://github.com/asottile/pyupgrade";
++    license     = licenses.mit;
 +    maintainers = with maintainers; [ lovesegfault ];
 +  };
 +}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f9e9f1faa663..12587815ee67 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29430,6 +29430,8 @@ in
+ 
+   pyload = callPackage ../applications/networking/pyload {};
+ 
++  pyupgrade = with python3Packages; toPythonApplication pyupgrade;
++
+   pwntools = with python3Packages; toPythonApplication pwntools;
+ 
+   uae = callPackage ../misc/emulators/uae { };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8f933e5301e3..867169c38644 100644
+index 867169c38644..8bf948210daf 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7974,6 +7974,8 @@ in {
+@@ -6638,6 +6638,8 @@ in {
  
-   tokenizers = disabledIf (!isPy3k) (toPythonModule (callPackage ../development/python-modules/tokenizers { }));
+   pyupdate = callPackage ../development/python-modules/pyupdate { };
  
-+  tokenize-rt = disabledIf (!isPy3k) (toPythonModule (callPackage ../development/python-modules/tokenize-rt { }));
++  pyupgrade = callPackage ../development/python-modules/pyupgrade { };
 +
-   tokenlib = callPackage ../development/python-modules/tokenlib { };
+   pyusb = callPackage ../development/python-modules/pyusb { libusb1 = pkgs.libusb1; };
  
-   tokenserver = callPackage ../development/python-modules/tokenserver { };
+   pyutil = callPackage ../development/python-modules/pyutil { };
