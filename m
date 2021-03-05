@@ -1,28 +1,19 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "jelmer" <jelmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.cctools: use clang for as on aarch64-darwin
-Date: Fri, 05 Mar 2021 23:54:17 +0000
-Message-ID: <115167.rc588788808@nixpkgs.nixlore.dev>
-In-Reply-To: <115167.r605690755@nixpkgs.nixlore.dev>
-References: <115167@nixpkgs.nixlore.dev> <115167.r605690755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix the homepage for Dulwich 0
+Date: Fri, 05 Mar 2021 23:54:52 +0000
+Message-ID: <115217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115167#discussion_r588788808
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115217
+X-GitHub-Login: jelmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/cctools/port.nix b/pkgs/os-specific/darwin/cctools/port.nix
-> @@ -48,7 +48,14 @@ stdenv.mkDerivation {
->    # TODO(@Ericson2314): Always pass "--target" and always targetPrefix.
->    configurePlatforms = [ "build" "host" ]
->      ++ lib.optional (stdenv.targetPlatform != stdenv.hostPlatform) "target";
-> -  configureFlags = [ "--disable-clang-as" ]
-> +  configureFlags = [ ]
-> +    # On aarch64-darwin we must use clang, because "as" from cctools just doesn't
-> +    # handle the arch. Proxying calls to clang produces quite a bit of warnings,
-> +    # and eventually it wolyld be nice to switch to the following alias for "as":
+Fix the homepage for Dulwich 0.19.
 
-```suggestion
-    # and eventually it would be nice to switch to the following alias for "as":
-```
+The old homepage will be going away soon.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115217
+base-commit: 8fe81697a6a010de7f0acdf01856831245443af9
