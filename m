@@ -1,25 +1,27 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "xfnw" <xfnw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/33] collection: format, fix cross-compile, cleanups, etc.
-Date: Fri, 05 Mar 2021 16:24:29 +0000
-Message-ID: <115197.rc588439722@nixpkgs.nixlore.dev>
-In-Reply-To: <115197.patch.79ea3ccbc8e3@nixpkgs.nixlore.dev>
-References: <115197@nixpkgs.nixlore.dev> <115197.patch.79ea3ccbc8e3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catgirl: init at 1.6
+Date: Fri, 05 Mar 2021 16:24:48 +0000
+Message-ID: <115159.rc588439959@nixpkgs.nixlore.dev>
+In-Reply-To: <115159.rc588409565@nixpkgs.nixlore.dev>
+References: <115159@nixpkgs.nixlore.dev> <115159.rc588409565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115197#discussion_r588439722
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115159#discussion_r588439959
+X-GitHub-Login: xfnw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/prusa-slicer/super-slicer.nix b/pkgs/applications/misc/prusa-slicer/super-slicer.nix
-> @@ -1,6 +1,4 @@
-> -{
-> -  lib, fetchFromGitHub, makeDesktopItem, prusa-slicer
-> -}:
-> +{ stdenv, lib, fetchFromGitHub, makeDesktopItem, prusa-slicer }:
+> diff --git a/pkgs/applications/networking/irc/catgirl/default.nix b/pkgs/applications/networking/irc/catgirl/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  version = "1.6";
+> +
+> +  src = fetchurl {
+> +    url = "https://git.causal.agency/catgirl/snapshot/${pname}-${version}.tar.gz";
+> +    sha256 = "0shg02zidqqmvywqqsaazlgg9rd5lhhrvjx6n0lzmdfaawxywciv";
+> +  };
+> +
+> +  nativeBuildInputs = [ pkg-config ncurses libressl man ctags ];
 
-```suggestion
-{ lib, fetchFromGitHub, makeDesktopItem, prusa-slicer }:
-```
-Redundant `stdenv`
+seems `ctags` still needs to be in the `nativeBuildInputs`
