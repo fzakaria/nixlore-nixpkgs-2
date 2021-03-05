@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No internet via IPv6 in containers
-Date: Fri, 05 Mar 2021 17:02:40 +0000
-Message-ID: <96566.c791551731@nixpkgs.nixlore.dev>
-In-Reply-To: <96566@nixpkgs.nixlore.dev>
-References: <96566@nixpkgs.nixlore.dev>
+Subject: Re: Strange undefined symbol error under unknown circumstances
+Date: Fri, 05 Mar 2021 17:02:42 +0000
+Message-ID: <96654.c791551746@nixpkgs.nixlore.dev>
+In-Reply-To: <96654@nixpkgs.nixlore.dev>
+References: <96654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96566#issuecomment-791551731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96654#issuecomment-791551746
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
