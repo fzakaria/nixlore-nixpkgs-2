@@ -1,19 +1,32 @@
-From: "q3k" <q3k@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/kubernetes: extract module from nixpkgs into out-of-tree flake
-Date: Fri, 05 Mar 2021 13:41:03 +0000
-Message-ID: <115179.c791425758@nixpkgs.nixlore.dev>
-In-Reply-To: <115179@nixpkgs.nixlore.dev>
-References: <115179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.asn1-combinators: 0.2.4 -> 0.2.5
+Date: Fri, 05 Mar 2021 13:50:59 +0000
+Message-ID: <115187.c791431398@nixpkgs.nixlore.dev>
+In-Reply-To: <115187@nixpkgs.nixlore.dev>
+References: <115187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115179#issuecomment-791425758
-X-GitHub-Login: q3k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115187#issuecomment-791431398
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a [user](https://cs.hackerspace.pl/hscloud/-/tree/cluster/nix) of (significantly forked and hacked) k8s nixos machinery, my (unrequested) kneejerk reaction/opinion is:
+Result of `nixpkgs-review pr 115187` at 4f725d40 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'm not a fan of fragmenting nixpkgs, but that's a general issue I have with flakes. But this is not a discussion fit for this issue, if flakes are now mainstream then there's no sense in me pushing back.
- 
-**However**, if this means we finally get to implement a clean split between *'barebones, low-level, thin wrapper modules'* and *'high-level nixos machinery for opinionated clusters'*, then let's do this. If time permits, I would love to contribute to this new barebones set of modules, as this would let me unfork some of hscloud's kubernetes code.
+  2 packages built:
+
+- dune-release <https://gist.github.com/0a7f744e3bc7c042c42b451c59b6f91b>
+- jackline <https://gist.github.com/9cc79646646ac4e249586f2145890a91>
+
+--------
+
+Result of `nixpkgs-review pr 115187` at 4f725d40 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- jackline <https://gist.github.com/67eecce71635bf072d0aff047b2714fb>
+
+  1 package built:
+
+- dune-release <https://gist.github.com/605c8cf6af17e812b7d97fd7626914fd>
