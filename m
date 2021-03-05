@@ -1,32 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.asn1-combinators: 0.2.4 -> 0.2.5
-Date: Fri, 05 Mar 2021 13:50:59 +0000
-Message-ID: <115187.c791431398@nixpkgs.nixlore.dev>
-In-Reply-To: <115187@nixpkgs.nixlore.dev>
-References: <115187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rbw: 0.5.2 -> 1.0.0
+Date: Fri, 05 Mar 2021 13:56:23 +0000
+Message-ID: <115188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115187#issuecomment-791431398
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115188
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115187` at 4f725d40 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages built:
+###### Things done
 
-- dune-release <https://gist.github.com/0a7f744e3bc7c042c42b451c59b6f91b>
-- jackline <https://gist.github.com/9cc79646646ac4e249586f2145890a91>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
---------
-
-Result of `nixpkgs-review pr 115187` at 4f725d40 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- jackline <https://gist.github.com/67eecce71635bf072d0aff047b2714fb>
-
-  1 package built:
-
-- dune-release <https://gist.github.com/605c8cf6af17e812b7d97fd7626914fd>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115188
+base-commit: 5a461c3b8d2ad1cab802a8a45547f9f64f3f51a4
