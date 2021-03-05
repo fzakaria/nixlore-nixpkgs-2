@@ -1,29 +1,15 @@
-From: "i077" <i077@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ldc: 1.24.0 -> 1.25.1 update (fixes broken) ldc and enable dub to build with alternative D compilers #115028
-Date: Fri, 05 Mar 2021 00:40:03 +0000
-Message-ID: <115133.c791057299@nixpkgs.nixlore.dev>
-In-Reply-To: <115133@nixpkgs.nixlore.dev>
-References: <115133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openwrt-ubus-rpc: init at 0.0.3
+Date: Fri, 05 Mar 2021 00:41:36 +0000
+Message-ID: <115140.merged.1614904896@nixpkgs.nixlore.dev>
+In-Reply-To: <115140@nixpkgs.nixlore.dev>
+References: <115140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115133#issuecomment-791057299
-X-GitHub-Login: i077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115140
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115133` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages failed to build:
-
-- Literate
-- lumpy
-- sambamba
-
-  5 packages built:
-
-- cheesecutter
-- dub
-- ldc
-- onedrive
-- rund
+Merged into master as 3bfe7f78ae6fd9fc4b6dfb73541049368acbb36c.
