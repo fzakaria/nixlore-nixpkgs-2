@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yanganto" <yanganto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ardour: add a videoSupport option, harvid: init at 0.8.3, xjadeo: init at 0.8.10
-Date: Fri, 05 Mar 2021 12:07:21 +0000
-Message-ID: <115121.rc588246746@nixpkgs.nixlore.dev>
-In-Reply-To: <115121.rc587945656@nixpkgs.nixlore.dev>
-References: <115121@nixpkgs.nixlore.dev> <115121.rc587945656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitui: 0.11.0 -> 0.12.0
+Date: Fri, 05 Mar 2021 12:09:43 +0000
+Message-ID: <115152.c791379751@nixpkgs.nixlore.dev>
+In-Reply-To: <115152@nixpkgs.nixlore.dev>
+References: <115152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115121#discussion_r588246746
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115152#issuecomment-791379751
+X-GitHub-Login: yanganto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/video/xjadeo/default.nix b/pkgs/tools/video/xjadeo/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "x42";
-> +    repo = "xjadeo";
-> +    rev = "c56548cad7b9bd358eb2c776de5ec5323f41006e";
-> +    sha256 = "0cwh3zimrysyank3x1bcysdz59f8srqdca7jwv97ri3y63dlhifj";
-> +  };
-> +
-> +  nativeBuildInputs = [
-
-Everything that is executed the host goes into nativeBuildInputs.
+Thanks for review.
