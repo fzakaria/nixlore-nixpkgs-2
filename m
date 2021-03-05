@@ -1,15 +1,19 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nosqli: init at 0.5.2
-Date: Fri, 05 Mar 2021 12:49:43 +0000
-Message-ID: <110176.merged.1614948583@nixpkgs.nixlore.dev>
-In-Reply-To: <110176@nixpkgs.nixlore.dev>
-References: <110176@nixpkgs.nixlore.dev>
+Subject: Re: Can't compile aarch64 images on x86_64 with qemu aarch64 binfmt and flake master
+Date: Fri, 05 Mar 2021 17:39:10 +0000
+Message-ID: <110540.c791574001@nixpkgs.nixlore.dev>
+In-Reply-To: <110540@nixpkgs.nixlore.dev>
+References: <110540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110176
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110540#issuecomment-791574001
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a461c3b8d2ad1cab802a8a45547f9f64f3f51a4.
+I just encountered a very similar thing again:
+```
+builder for '/nix/store/gmbmn3pk03jndj0bifzk49xyq0xsl2bi-linux-5.4.100-modules.drv' failed with exit code 127; last 1 log lines:
+  /run/binfmt/aarch64-linux: line 2: /nix/store/jvw1blbra9hyy3pakjw5qzsib9dx114p-qemu-5.2.0/bin/qemu-aarch64: No such file or directory
+```
