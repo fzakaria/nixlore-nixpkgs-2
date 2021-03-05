@@ -1,22 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimiv-qt: init at 0.8.0
-Date: Fri, 05 Mar 2021 16:51:20 +0000
-Message-ID: <114507.rc588465375@nixpkgs.nixlore.dev>
-In-Reply-To: <114507.patch.e9b96bfaca29@nixpkgs.nixlore.dev>
-References: <114507@nixpkgs.nixlore.dev> <114507.patch.e9b96bfaca29@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.diskcache: 5.1.0 -> 5.2.1, python3Packages.pandas: 1.2.2 -> 1.2.3
+Date: Fri, 05 Mar 2021 17:28:44 +0000
+Message-ID: <114473.rc588501182@nixpkgs.nixlore.dev>
+In-Reply-To: <114473.rc586398471@nixpkgs.nixlore.dev>
+References: <114473@nixpkgs.nixlore.dev> <114473.rc586398471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114507#discussion_r588465375
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114473#discussion_r588501182
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -10774,4 +10774,14 @@
->      github = "benneti";
->      githubId = 11725645;
+> diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
+> @@ -8,37 +9,43 @@
+> [...]
+>  
+>    src = fetchPypi {
+>      inherit pname version;
+> -    sha256 = "06vhk75hmzgv1sfbjzgnsw9x10h7y6bd6s6z7d6lfnn7wcgc83zi";
+> +    sha256 = "sha256-FO2EtGPpuEyP+TCKebBL9ZGuMSKjdu4PYsaKG9kXp3M=";
 >    };
-> +  dschrempf = {
+>    # See https://github.com/scipy/scipy/issues/13585 and https://github.com/pandas-dev/pandas/pull/40020
+>    patches = [ ./fix-tests.patch ];
 
-Please sort your entry alphabetically.
+Patch removed
