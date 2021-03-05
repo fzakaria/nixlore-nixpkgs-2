@@ -1,22 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curaengine_stable: fixup build on i686
-Date: Fri, 05 Mar 2021 16:03:52 +0000
-Message-ID: <115181.rc588420826@nixpkgs.nixlore.dev>
-In-Reply-To: <115181.patch.4eb45c35daaf@nixpkgs.nixlore.dev>
-References: <115181@nixpkgs.nixlore.dev> <115181.patch.4eb45c35daaf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] evolution-data-server: enable phone number support
+Date: Fri, 05 Mar 2021 16:04:35 +0000
+Message-ID: <115123.c791514589@nixpkgs.nixlore.dev>
+In-Reply-To: <115123@nixpkgs.nixlore.dev>
+References: <115123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115181#discussion_r588420826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115123#issuecomment-791514589
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/curaengine/stable.nix b/pkgs/applications/misc/curaengine/stable.nix
-> @@ -13,6 +13,7 @@ stdenv.mkDerivation {
->  
->    postPatch = ''
->      sed -i 's,--static,,g' Makefile
-> +    ${lib.optionalString stdenv.isi686 "sed -i 's,-flto,,g' -i Makefile"}
+> Targeting staging due to gnome rebuilds - not sure if this is the right thing to do though.
 
-Can we use substituteInPlace instead? It notified us if the pattern no longer matches.
+It causes under a 100 rebuilds so it can go straight to master.
