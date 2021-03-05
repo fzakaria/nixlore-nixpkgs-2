@@ -1,15 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl530: backport aarch64-darwin patch
-Date: Fri, 05 Mar 2021 15:13:37 +0000
-Message-ID: <114527.merged.1614957217@nixpkgs.nixlore.dev>
-In-Reply-To: <114527@nixpkgs.nixlore.dev>
-References: <114527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimiv-qt: init at 0.8.0
+Date: Fri, 05 Mar 2021 16:51:20 +0000
+Message-ID: <114507.rc588465375@nixpkgs.nixlore.dev>
+In-Reply-To: <114507.patch.e9b96bfaca29@nixpkgs.nixlore.dev>
+References: <114507@nixpkgs.nixlore.dev> <114507.patch.e9b96bfaca29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114507#discussion_r588465375
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 69b16f1251281c1bcbd2f56ad3c895f8b80dcfd4.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -10774,4 +10774,14 @@
+>      github = "benneti";
+>      githubId = 11725645;
+>    };
+> +  dschrempf = {
+
+Please sort your entry alphabetically.
