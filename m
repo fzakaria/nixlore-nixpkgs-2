@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-exts/ms-dotnettools-csharp: Init at 1.23.2
-Date: Wed, 03 Mar 2021 19:10:05 +0000
-Message-ID: <100181.merged.1614798605@nixpkgs.nixlore.dev>
-In-Reply-To: <100181@nixpkgs.nixlore.dev>
-References: <100181@nixpkgs.nixlore.dev>
+Subject: Re: NixOS Calamares installer
+Date: Fri, 05 Mar 2021 11:39:59 +0000
+Message-ID: <100475.c791365777@nixpkgs.nixlore.dev>
+In-Reply-To: <100475@nixpkgs.nixlore.dev>
+References: <100475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100181
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100475#issuecomment-791365777
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 535f4892fa9b48839566a9afc4cf1c67a3bab36b.
+People started to work on this at NixCon 2019. @manveru made the last commit about a year ago in https://github.com/Lucus16/calamares/tree/os-modules. So there would be the place to continue.
+
+https://discourse.nixos.org/t/what-are-your-goals-for-20-03/4773/7?u=davidak
+
+@manveru @Lucus16 do you want to continue the work? Can you get it in a clean state with comments etc. so someone else can continue the work?
+
+It would be great to have a basic version ASAP. Just like the manual with ext4 and standard configuration.nix. Then we can build on that. Don't announce in release notes until you can select a DE.
