@@ -1,19 +1,22 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/plymouth: use bgrt theme
-Date: Fri, 05 Mar 2021 00:58:41 +0000
-Message-ID: <114000.c791064387@nixpkgs.nixlore.dev>
-In-Reply-To: <114000@nixpkgs.nixlore.dev>
-References: <114000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishnet: 2.2.4 -> 2.2.5
+Date: Fri, 05 Mar 2021 01:39:58 +0000
+Message-ID: <113930.rc587961937@nixpkgs.nixlore.dev>
+In-Reply-To: <113930.patch.66328b6949f9@nixpkgs.nixlore.dev>
+References: <113930@nixpkgs.nixlore.dev> <113930.patch.66328b6949f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114000#issuecomment-791064387
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113930#discussion_r587961937
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you want me to open a new issue for that? and maybe wait for the PR to be in unstable.
+> diff --git a/pkgs/servers/fishnet/default.nix b/pkgs/servers/fishnet/default.nix
+> @@ -33,5 +33,6 @@ rustPlatform.buildRustPackage rec {
+>      homepage = "https://github.com/niklasf/fishnet";
+>      license = licenses.gpl3Plus;
+>      maintainers = with maintainers; [ tu-maurice ];
+> +    broken = !stdenv.isLinux || !(stdenv.isx86_64 || stdenv.isAarch64);
 
-"If you have an AMD or Nvidia GPU driving your screen, then this is normal. The graphics drivers for AMD and Nvidia GPUs reset the hardware when loading, this will cause the display to temporarily go black. There is nothing which can be done about this."
-
-> https://hansdegoede.livejournal.com/20632.html
+Can we set platforms to x86_64-linux instead?
