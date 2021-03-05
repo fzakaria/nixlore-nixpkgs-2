@@ -1,15 +1,15 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhallPackages: add recurseIntoAttrs
-Date: Fri, 05 Mar 2021 22:48:58 +0000
-Message-ID: <115184.merged.1614984538@nixpkgs.nixlore.dev>
-In-Reply-To: <115184@nixpkgs.nixlore.dev>
-References: <115184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lorri: 1.2.0 -> 1.3.0
+Date: Fri, 05 Mar 2021 22:49:36 +0000
+Message-ID: <115183.merged.1614984576@nixpkgs.nixlore.dev>
+In-Reply-To: <115183@nixpkgs.nixlore.dev>
+References: <115183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115183
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e75b4c796e5a032237b21a7de3077f9ac659ccdc.
+Merged into master as c7c81dced8adc0278dbbaad7ecfc81895c18568b.
