@@ -1,65 +1,33 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] python3.pkgs.matrix-nio: enable tests
-Date: Fri, 05 Mar 2021 13:59:14 +0000
-Message-ID: <115189.patch.c48af0327157@nixpkgs.nixlore.dev>
-In-Reply-To: <115189@nixpkgs.nixlore.dev>
-References: <115189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] polkadot: 0.8.28-1 -> 0.8.29
+Date: Fri, 05 Mar 2021 14:00:32 +0000
+Message-ID: <115190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115189/commits/c48af032715751ed4fb3019a299e7f61d2d75ca4
-X-GitHub-Login: vojta001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115190
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/matrix-nio/default.nix     | 22 ++++++++++++++++++-
- 1 file changed, 21 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/matrix-nio/default.nix b/pkgs/development/python-modules/matrix-nio/default.nix
-index c177a5541b42..0b09f3a59a94 100644
---- a/pkgs/development/python-modules/matrix-nio/default.nix
-+++ b/pkgs/development/python-modules/matrix-nio/default.nix
-@@ -18,6 +18,12 @@
- , cachetools
- , atomicwrites
- , poetry-core
-+, pytestCheckHook
-+, faker
-+, aioresponses
-+, hypothesis
-+, pytest-aiohttp
-+, pytest-benchmark
- }:
- 
- buildPythonPackage rec {
-@@ -36,6 +42,7 @@ buildPythonPackage rec {
-   nativeBuildInputs = [
-     git
-     poetry-core
-+    pytestCheckHook
-   ];
- 
-   patches = [ ./update-dependencies.patch ];
-@@ -58,7 +65,20 @@ buildPythonPackage rec {
-     atomicwrites
-   ];
- 
--  doCheck = false;
-+  checkInputs = [
-+    faker
-+    aioresponses
-+    hypothesis
-+    pytest-aiohttp
-+    pytest-benchmark
-+  ];
-+
-+  disabledTests = [
-+    # touches network
-+    "test_connect_wrapper"
-+    # time dependent and flaky
-+    "test_transfer_monitor_callbacks"
-+  ];
- 
-   meta = with lib; {
-     description = "A Python Matrix client library, designed according to sans I/O principles";
+Version bump
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115190
+base-commit: dac46720723da91ca805b79ff79524121fc4f137
