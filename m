@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/33] collection: format, fix cross-compile, cleanups, etc.
-Date: Fri, 05 Mar 2021 15:46:08 +0000
-Message-ID: <115197.rc588403918@nixpkgs.nixlore.dev>
+Date: Fri, 05 Mar 2021 15:47:54 +0000
+Message-ID: <115197.rc588405781@nixpkgs.nixlore.dev>
 In-Reply-To: <115197.rc588396900@nixpkgs.nixlore.dev>
 References: <115197@nixpkgs.nixlore.dev> <115197.rc588396900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115197#discussion_r588403918
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115197#discussion_r588405781
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    ];
 > +    ++ lib.optionals stdenv.isDarwin [ curl CoreFoundation CoreServices Security ];
 
-I have no idea. @Br1ght0ne
+I can run a build to check on darwin.
