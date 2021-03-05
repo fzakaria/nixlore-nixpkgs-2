@@ -1,23 +1,27 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest: 6.1.2 -> 6.2.2
-Date: Fri, 05 Mar 2021 20:20:41 +0000
-Message-ID: <113382.c791662183@nixpkgs.nixlore.dev>
-In-Reply-To: <113382@nixpkgs.nixlore.dev>
-References: <113382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Package.mocket: 3.9.39 -> 3.9.40
+Date: Fri, 05 Mar 2021 21:26:57 +0000
+Message-ID: <113406.rc588715115@nixpkgs.nixlore.dev>
+In-Reply-To: <113406.rc586880845@nixpkgs.nixlore.dev>
+References: <113406@nixpkgs.nixlore.dev> <113406.rc586880845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113382#issuecomment-791662183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113406#discussion_r588715115
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Check for the packages mentioned in https://github.com/NixOS/nixpkgs/pull/113382#issuecomment-782806002
+> diff --git a/pkgs/development/python-modules/furl/default.nix b/pkgs/development/python-modules/furl/default.nix
+> @@ -9,17 +16,27 @@ buildPythonPackage rec {
+> [...]
+> +    flake8
+> +    pytestCheckHook
+> +  ];
+> +
+> +  disabledTests = [
+> +     # see https://github.com/gruns/furl/issues/121
+> +    "join"
+> +    # The following tests are failing on some installations
 
-Result of `nixpkgs-review pr 113382` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- python3Packages.hypothesis
-- python3Packages.pytest
-- python3Packages.pytest-subtests
+Comment updated
