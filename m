@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] linux: make sure all config options have the same value
-Date: Thu, 25 Feb 2021 17:37:45 +0000
-Message-ID: <90065.c786077729@nixpkgs.nixlore.dev>
+Date: Fri, 05 Mar 2021 20:24:21 +0000
+Message-ID: <90065.c791666456@nixpkgs.nixlore.dev>
 In-Reply-To: <90065@nixpkgs.nixlore.dev>
 References: <90065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90065#issuecomment-786077729
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90065#issuecomment-791666456
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good, ping me when you want another review :)
+@lheckemann Please, feel free to pick up. I don't think I will be able to finish this anytime soon.
