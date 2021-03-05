@@ -1,39 +1,56 @@
-From: "jojosch" <jojosch@users.noreply.github.com>
+From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mycli: 1.23.2 -> 1.24.1
-Date: Fri, 05 Mar 2021 08:30:46 +0000
-Message-ID: <115172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mycli: 1.23.2 -> 1.24.1
+Date: Fri, 05 Mar 2021 08:30:47 +0000
+Message-ID: <115172.patch.b39c189d4baf@nixpkgs.nixlore.dev>
+In-Reply-To: <115172@nixpkgs.nixlore.dev>
+References: <115172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115172/commits/b39c189d4bafcdf9a4b36f59134746c6086f4217
 X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream release https://github.com/dbcli/mycli/releases/tag/v1.24.1
-
-###### Things done
-
-Connected to local and remote MySQL servers.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-```
-/nix/store/62yz8hpvgnwwmkai738r7yswji38pp5p-mycli-1.23.2	  174599344
-/nix/store/05wzfzj7sg0s73gysk65m2b2qz9iza2h-mycli-1.24.1	  175370848
-```
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115172
-base-commit: f5f6dc053b1a0eca03c853dad710f3de070df24e
+ pkgs/tools/admin/mycli/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/admin/mycli/default.nix b/pkgs/tools/admin/mycli/default.nix
+index 47c9aa7f5f8a..ca845cce1456 100644
+--- a/pkgs/tools/admin/mycli/default.nix
++++ b/pkgs/tools/admin/mycli/default.nix
+@@ -7,19 +7,21 @@ with python3.pkgs;
+ 
+ buildPythonApplication rec {
+   pname = "mycli";
+-  version = "1.23.2";
++  version = "1.24.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-auGbFAvwLR7aDChhgeNZPZPNGJo+b9Q4TFDaOrmU2zI=";
++    sha256 = "sha256-dI2Yvj2llI9TlMFbs35ijYeFuGqoTovZyRh+ILhNMmY=";
+   };
+ 
+   propagatedBuildInputs = [
+     cli-helpers
+     click
+     configobj
++    importlib-resources
+     paramiko
+     prompt_toolkit
++    pyaes
+     pycrypto
+     pygments
+     pymysql
+@@ -39,7 +41,8 @@ buildPythonApplication rec {
+ 
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace "sqlparse>=0.3.0,<0.4.0" "sqlparse"
++      --replace "sqlparse>=0.3.0,<0.4.0" "sqlparse" \
++      --replace "importlib_resources >= 5.0.0" "importlib_resources"
+   '';
+ 
+   meta = with lib; {
