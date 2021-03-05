@@ -1,29 +1,34 @@
-From: "mitchmindtree" <mitchmindtree@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ardour: add a videoSupport option, harvid: init at 0.8.3, xjadeo: init at 0.8.10
-Date: Fri, 05 Mar 2021 09:38:36 +0000
-Message-ID: <115121.rc588158985@nixpkgs.nixlore.dev>
-In-Reply-To: <115121.rc587945656@nixpkgs.nixlore.dev>
-References: <115121@nixpkgs.nixlore.dev> <115121.rc587945656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/qemu-flags: add ppc64
+Date: Fri, 05 Mar 2021 09:57:34 +0000
+Message-ID: <115175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115121#discussion_r588158985
-X-GitHub-Login: mitchmindtree
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115175
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/video/xjadeo/default.nix b/pkgs/tools/video/xjadeo/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "x42";
-> +    repo = "xjadeo";
-> +    rev = "c56548cad7b9bd358eb2c776de5ec5323f41006e";
-> +    sha256 = "0cwh3zimrysyank3x1bcysdz59f8srqdca7jwv97ri3y63dlhifj";
-> +  };
-> +
-> +  nativeBuildInputs = [
+* PPC uses ttyAMA0 as its serial device, similar to ARM.
+* PowerNV is a typical platform for testing and distro development
 
-They are listed under "build dependencies" in the README, but as mentioned in the comment the last few are recommended optional deps. Seeing as they're recommended I've included them for now.
+###### Motivation for this change
 
-On this topic, I'm not sure if these would be better split between `nativeBuildInputs` and `buildInputs`? The distinction between the two is still a bit fuzzy in my mind - I'll check the manual again.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115175
+base-commit: 1d73b07d8746ed62cce744d8ed6a99a7398ec276
