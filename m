@@ -1,23 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] solc: 0.7.4 -> 0.8.2
-Date: Thu, 04 Mar 2021 23:11:51 +0000
-Message-ID: <115034.rc587899772@nixpkgs.nixlore.dev>
-In-Reply-To: <115034.rc587101423@nixpkgs.nixlore.dev>
-References: <115034@nixpkgs.nixlore.dev> <115034.rc587101423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.etebase: 0.31.1 -> 0.31.2, switch away from buildRustPackage
+Date: Fri, 05 Mar 2021 01:10:26 +0000
+Message-ID: <115049.rc587951296@nixpkgs.nixlore.dev>
+In-Reply-To: <115049.patch.65671395da07@nixpkgs.nixlore.dev>
+References: <115049@nixpkgs.nixlore.dev> <115049.patch.65671395da07@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115034#discussion_r587899772
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115049#discussion_r587951296
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/solc/default.nix b/pkgs/development/compilers/solc/default.nix
-> @@ -10,69 +20,98 @@ assert z3Support -> z3 != null && lib.versionAtLeast z3.version "4.6.0";
->  assert cvc4Support -> cvc4 != null && cln != null && gmp != null;
+> diff --git a/pkgs/development/python-modules/etebase/default.nix b/pkgs/development/python-modules/etebase/default.nix
+> @@ -1,56 +1,59 @@
+> [...]
+> +  ] ++ (with rustPlatform; [
+> +    cargoSetupHook
+> +    rust.cargo
+> +    rust.rustc
+> +  ]);
 >  
->  let
-> -  jsoncppVersion = "1.9.4";
-> +  jsoncppVersion = "1.9.3";
+> -  buildInputs = lib.optionals stdenv.isDarwin [ Security ];
+> +  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security ];
 
-I forgot to switch it. should be fixed now
+Does this link to openssl and Security in darwin?
