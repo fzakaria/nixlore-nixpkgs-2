@@ -1,15 +1,16 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "PanAeon" <PanAeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.signify: init at 0.3.0
-Date: Fri, 05 Mar 2021 19:08:42 +0000
-Message-ID: <114054.c791622178@nixpkgs.nixlore.dev>
-In-Reply-To: <114054@nixpkgs.nixlore.dev>
-References: <114054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/noisetorch: init
+Date: Fri, 05 Mar 2021 19:31:37 +0000
+Message-ID: <114015.c791633600@nixpkgs.nixlore.dev>
+In-Reply-To: <114015@nixpkgs.nixlore.dev>
+References: <114015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114054#issuecomment-791622178
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114015#issuecomment-791633600
+X-GitHub-Login: PanAeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased the commit to adjust for the review @SuperSandro2000
+Well, there're some steps on the NoiseTorch wiki that create user service: https://github.com/lawl/NoiseTorch/wiki/Start-automatically-with-Systemd
+Didn't try them though. And since you're creating a wrapper with cap_sys_resource then no root privileges are needed for the service.
