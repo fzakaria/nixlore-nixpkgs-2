@@ -1,27 +1,35 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catgirl: init at 1.6
-Date: Fri, 05 Mar 2021 07:01:14 +0000
-Message-ID: <115159.rc588073230@nixpkgs.nixlore.dev>
-In-Reply-To: <115159.patch.96b9e5353e6f@nixpkgs.nixlore.dev>
-References: <115159@nixpkgs.nixlore.dev> <115159.patch.96b9e5353e6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytorch-bin: 1.7.1 -> 1.8.0
+Date: Fri, 05 Mar 2021 07:01:19 +0000
+Message-ID: <115166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115159#discussion_r588073230
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115166
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/irc/catgirl/default.nix b/pkgs/applications/networking/irc/catgirl/default.nix
-> @@ -0,0 +1,21 @@
-> +{lib, stdenv, fetchurl, ncurses, libressl, man, pkg-config, ctags}:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "catgirl-1.6";
+###### Motivation for this change
 
-```suggestion
-  pname = "catgirl";
-  version = "1.6";
-```
+Changelog:
 
-see https://nixos.org/manual/nixpkgs/unstable/#sec-using-stdenv ([RFC 0035](https://github.com/NixOS/rfcs/pull/35))
+https://github.com/pytorch/pytorch/releases/tag/v1.8.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115166
+base-commit: 6aa26c8623b5f91c5a7e9fd9c82ed08c3066b905
