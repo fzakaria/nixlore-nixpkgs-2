@@ -1,72 +1,33 @@
-From: "mrkkrp" <mrkkrp@users.noreply.github.com>
+From: "Trundle" <Trundle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nginx is not serving files
-Date: Fri, 05 Mar 2021 20:11:01 +0000
-Message-ID: <115208@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xdg-desktop-portal-wlr: 0.1.0 -> 0.2.0
+Date: Fri, 05 Mar 2021 20:13:25 +0000
+Message-ID: <115209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115208
-X-GitHub-Login: mrkkrp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115209
+X-GitHub-Login: Trundle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug / To Reproduce**
+###### Motivation for this change
 
-At 891f607d5301d6730cb1f9dcf3618bcb1ab7f10e.
+New upstream release
 
-With this configuration:
+###### Things done
 
-```nix
-{ config, pkgs, ... }:
-{
-  services.nginx.virtualHosts = {
-    localhost = {
-       listen = [
-         {
-           addr = "localhost";
-           port = 5000;
-         }
-       ];
-       locations."/" = {
-         root = "/some/path";
-         index = "posts.html index.htm";
-         extraConfig = "error_page 404 = /404.html;";
-       };
-    };
-  };
-  services.nginx.user = "mark"; # Replace accordingly, I just use my normal user
-  services.nginx.enable = true;
-  services.nginx.logError = "/var/log/nginx/error.log debug";
-}
-```
-
-With `/some/path` permissions set to 755, with `posts.html` existing and also set to 755, with every file and the folder owned by the user specified in `services.nginx.user`. Nginx fails to serve the file:
-
-```
-2021/03/04 22:26:21 [error] 29456#29456: *3 "/some/path/posts.html" is forbidden (13: Permission denied), client: 127.0.0.1, server: localhost, request: "GET / HTTP/1.1", host: "127.0.0.1:5000"
-2021/03/04 22:26:21 [error] 29456#29456: *3 open() "/some/path/favicon.ico" failed (13: Permission denied), client: 127.0.0.1, server: localhost, request: "GET /favicon.ico HTTP/1.1", host: "127.0.0.1:5000", referrer: "http://127.0.0.1:5000/"
-```
-
-In a browser one can see `403 Forbidden`.
-
-Now, you might be thinking, "So, what? the solution is probably simple and has nothing to do with Nixpkgs." The thing is, this exact configuration totally used to work before. I think the switch to 891f607d5301d6730cb1f9dcf3618bcb1ab7f10e broke it, but it's been a while since I checked this local server. Online, one can find answers related to SELinux, but SELinux, as far as I can tell, is not a thing (yet?) on NixOS, so those explanations do not apply.
-
-**Expected behavior**
-
-It would be nice if Nginx worked.
-
-**Screenshots**
-
-![403 Forbidden](https://user-images.githubusercontent.com/8165792/110168088-f887ac80-7df6-11eb-9e8a-26d5505da1bf.png)
-
-**Metadata**
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.92, NixOS, 21.03.git.891f607d530 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20201205_a5d85d0`
- - nixpkgs: `/home/mark/nixpkgs`
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/115208
+GitHub: https://github.com/NixOS/nixpkgs/pull/115209
+base-commit: 443aa555298b00d85cebee8007970398c2d92616
