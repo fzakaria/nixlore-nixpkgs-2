@@ -1,43 +1,52 @@
-From: "dadada" <dadada@users.noreply.github.com>
+From: "dadada" <dadada@dadada.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sieveshell: 0.6 -> 0.7
-Date: Fri, 05 Mar 2021 19:30:14 +0000
-Message-ID: <115207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sieveshell: 0.6 -> 0.7
+Date: Fri, 05 Mar 2021 19:30:15 +0000
+Message-ID: <115207.patch.1d87b01a99ce@nixpkgs.nixlore.dev>
+In-Reply-To: <115207@nixpkgs.nixlore.dev>
+References: <115207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115207/commits/1d87b01a99cec99e6dce2892cd30e8b7bdcf74ce
 X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-0.7 (2021-03-05)
-----------------
-
-:sieveshell:
-
-   - For ``get`` and ``put`` expand ``~`` and ``~user`` constructions in
-     `filename` . For ``put``, if script-name is not given, the file's
-     basename is used.
-
-:managesieve:
-   - Fix error when constructing debug error message.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115207
-base-commit: 375c931d561cc80d4abcdf4503b83d00f42525a4
+ .../python-modules/managesieve/default.nix         | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/managesieve/default.nix b/pkgs/development/python-modules/managesieve/default.nix
+index e23c3621c2e9..136bd3f935b1 100644
+--- a/pkgs/development/python-modules/managesieve/default.nix
++++ b/pkgs/development/python-modules/managesieve/default.nix
+@@ -7,20 +7,24 @@
+ 
+ buildPythonPackage rec {
+   pname = "managesieve";
+-  version = "0.6";
++  version = "0.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "ee70e298e9b68eb81f93d52a1320a034fdc182f3927fdd551836fc93b0ed2c5f";
++    sha256 = "1dx0j8hhjwip1ackaj2m4hqrrx2iiv846ic4wa6ymrawwb8iq8m6";
+   };
+ 
+   checkInputs = [ pytestrunner pytest ];
+ 
++  checkPhase = ''
++    pytest
++  '';
++
+   meta = with lib; {
+     description = "ManageSieve client library for remotely managing Sieve scripts";
+-    homepage    = "https://managesieve.readthedocs.io/";
+-    # PSFL for the python module, GPLv3 for sieveshell
+-    license     = with licenses; [ gpl3 psfl ];
++    homepage = "https://managesieve.readthedocs.io/";
++    # PSFL for the python module, GPLv3 only for sieveshell
++    license = with licenses; [ gpl3Only psfl ];
+     maintainers = with maintainers; [ dadada ];
+   };
+ }
