@@ -1,34 +1,67 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.transmissionrpc: re-init at 0.11
-Date: Fri, 05 Mar 2021 13:04:18 +0000
-Message-ID: <115186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.transmissionrpc: re-init at 0.11
+Date: Fri, 05 Mar 2021 13:04:19 +0000
+Message-ID: <115186.patch.87981483eda1@nixpkgs.nixlore.dev>
+In-Reply-To: <115186@nixpkgs.nixlore.dev>
+References: <115186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115186/commits/87981483eda1a87eee227b00947f5b2ed71d5c82
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This partially reverts #112237. It re-introduces `transmissionrpc-0.11`.
-
-`transmission-rpc` is not a drop-in replacement for `transmissionrpc`. Home Assistant still depends on `transmissionrpc`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115186
-base-commit: 5a461c3b8d2ad1cab802a8a45547f9f64f3f51a4
+ .../transmissionrpc/default.nix               | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 2 files changed, 29 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/transmissionrpc/default.nix
+
+diff --git a/pkgs/development/python-modules/transmissionrpc/default.nix b/pkgs/development/python-modules/transmissionrpc/default.nix
+new file mode 100644
+index 000000000000..3a484692d1a2
+--- /dev/null
++++ b/pkgs/development/python-modules/transmissionrpc/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, six
++}:
++
++buildPythonPackage rec {
++  pname = "transmissionrpc";
++  version = "0.11";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "ec43b460f9fde2faedbfa6d663ef495b3fd69df855a135eebe8f8a741c0dde60";
++  };
++
++  propagatedBuildInputs = [ six ];
++
++  # no tests
++  doCheck = false;
++  pythonImportsCheck = [ "transmissionrpc" ];
++
++  meta = with lib; {
++    description = "Python implementation of the Transmission bittorent client RPC protocol";
++    homepage = "https://pypi.python.org/pypi/transmissionrpc/";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fc77de9a88d1..566a2f1c9a57 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8061,7 +8061,7 @@ in {
+ 
+   transmission-rpc = callPackage ../development/python-modules/transmission-rpc { };
+ 
+-  transmissionrpc = self.transmission-rpc; # alias for compatibility 2020-02-07
++  transmissionrpc = callPackage ../development/python-modules/transmissionrpc { };
+ 
+   treq = callPackage ../development/python-modules/treq { };
+ 
