@@ -1,15 +1,30 @@
-From: "arachnist" <arachnist@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FreeCAD segfaults on nixos-unstable when spaceNav support is enabled
-Date: Fri, 05 Mar 2021 06:50:51 +0000
-Message-ID: <115150.c791198664@nixpkgs.nixlore.dev>
-In-Reply-To: <115150@nixpkgs.nixlore.dev>
-References: <115150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrangler: build against system OpenSSL
+Date: Fri, 05 Mar 2021 06:54:13 +0000
+Message-ID: <115057.rc588070652@nixpkgs.nixlore.dev>
+In-Reply-To: <115057.rc587760625@nixpkgs.nixlore.dev>
+References: <115057@nixpkgs.nixlore.dev> <115057.rc587760625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115150#issuecomment-791198664
-X-GitHub-Login: arachnist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115057#discussion_r588070652
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And, just to make sure, I rebuilt FreeCAD with `spaceNavSupport = false;` on both latest nixos-unstable and latest (96e9a7c30b79ff633eb2c48ab42428e63997429f) git master, and it doesn't segfault on start.
+> diff --git a/pkgs/development/tools/wrangler/default.nix b/pkgs/development/tools/wrangler/default.nix
+> @@ -13,16 +13,18 @@ rustPlatform.buildRustPackage rec {
+>  
+>    cargoSha256 = "0w845virvw7mvibc76ar2hbffhfzj2v8v1xkrsssrgzyaryb48jk";
+>  
+> -  nativeBuildInputs = [ perl ] ++ lib.optionals stdenv.isLinux [ pkg-config ];
+> +  nativeBuildInputs = [ pkg-config ];
+>  
+> -  buildInputs = lib.optionals stdenv.isLinux [ openssl ]
+> +  buildInputs = [ openssl ]
+
+> Do you mean on the Mac? I don't know for sure, I don't have a Mac.
+
+Oops, for some reason I thought you did. My bad.
+
+Just checked and it was using the vendored `openssl` on darwin.
