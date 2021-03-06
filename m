@@ -1,31 +1,38 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/42] feed: disable test suite to fix the build
-Date: Sat, 06 Mar 2021 14:37:08 +0000
-Message-ID: <115256.patch.519c8a640426@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/42] hackage2nix: disable broken builds to avoid evaluation errors on Hydra
+Date: Sat, 06 Mar 2021 14:37:09 +0000
+Message-ID: <115256.patch.58f426fd6dcd@nixpkgs.nixlore.dev>
 In-Reply-To: <115256@nixpkgs.nixlore.dev>
 References: <115256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115256/commits/519c8a640426cd6c61ffcb6aa0054818a2105ee2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115256/commits/58f426fd6dcd81e9de1538299a946188383519a4
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test suite does not compile.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index cba2e5c452c2..ad242777ec1c 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1658,4 +1658,7 @@ self: super: {
-     })
-   ];
- 
-+  # Test suite does not compile.
-+  feed = dontCheck super.feed;
-+
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index e6ff51780d9c..96c8df9ac473 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -9192,6 +9192,7 @@ broken-packages:
+   - provenience
+   - proxy-kindness
+   - proxy-mapping
++  - prune-juice
+   - psc-ide
+   - pseudo-boolean
+   - pseudo-trie
+@@ -10005,6 +10006,7 @@ broken-packages:
+   - sha1
+   - shade
+   - shadower
++  - shake-bench
+   - shake-bindist
+   - shake-cabal-build
+   - shake-dhall
