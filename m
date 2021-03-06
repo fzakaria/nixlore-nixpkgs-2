@@ -1,15 +1,28 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxPackages: CONFIG_UNICODE required to support case folding
-Date: Mon, 01 Mar 2021 17:05:51 +0000
-Message-ID: <109432.closed.1614618351@nixpkgs.nixlore.dev>
-In-Reply-To: <109432@nixpkgs.nixlore.dev>
-References: <109432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/droidcam: init
+Date: Sat, 06 Mar 2021 13:15:51 +0000
+Message-ID: <109267.rc588881210@nixpkgs.nixlore.dev>
+In-Reply-To: <109267.patch.a367ebf4e7a5@nixpkgs.nixlore.dev>
+References: <109267@nixpkgs.nixlore.dev> <109267.patch.a367ebf4e7a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109432
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109267#discussion_r588881210
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/programs/droidcam.nix b/nixos/modules/programs/droidcam.nix
+> @@ -0,0 +1,16 @@
+> +{ lib, pkgs, config, ... }:
+> +
+> +with lib;
+> +
+> +{
+> +  options.services.droidcam = {
+
+```suggestion
+  options.programs.droidcam = {
+```
+
+I think this fits better under `programs`
