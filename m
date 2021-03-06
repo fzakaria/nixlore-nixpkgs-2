@@ -1,44 +1,56 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "ptrcnull" <ptrcnull@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing: 1.13.1 -> 1.14.0
-Date: Sat, 06 Mar 2021 17:15:16 +0000
-Message-ID: <115274.patch.e773a76ddf5c@nixpkgs.nixlore.dev>
-In-Reply-To: <115274@nixpkgs.nixlore.dev>
-References: <115274@nixpkgs.nixlore.dev>
+Subject: Chromium uses Widevine despite having BSD-3 license
+Date: Sat, 06 Mar 2021 17:15:25 +0000
+Message-ID: <115275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115274/commits/e773a76ddf5cadb742ebbbdbc9bcb15e2bd38689
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115275
+X-GitHub-Login: ptrcnull
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://forum.syncthing.net/t/syncthing-v1-14-0/16430
----
- pkgs/applications/networking/syncthing/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+Nix installs a version of Chromium with Widevine on NixOS, despite not being enabled and goes through unfree license checks.
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index 9d9be8966ca6..97ce75dfc9ce 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -3,17 +3,17 @@
- let
-   common = { stname, target, postInstall ? "" }:
-     buildGoModule rec {
--      version = "1.13.1";
-+      version = "1.14.0";
-       name = "${stname}-${version}";
- 
-       src = fetchFromGitHub {
-         owner  = "syncthing";
-         repo   = "syncthing";
-         rev    = "v${version}";
--        sha256 = "1jvmcpyj4k43s4hv753pr9a1qg930nac90d5c8haqv30v1rw5pws";
-+        sha256 = "1nkjbikin341v74fcwdaa2v5f3zhd8xr6pjhpka1fdw6vvnn4lnd";
-       };
- 
--      vendorSha256 = "140b0wqp5ayyyan7ml12jqd72s00cawhmdf8g699j5sav8j6hppi";
-+      vendorSha256 = "1kr6yyigi7bbi4xwpk009q801wvmf3aaw4m40ki0s6gjn0wjl4j3";
- 
-       doCheck = false;
- 
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Add `pkgs.chromium` to `environment.systemPackages`
+2. Rebuild system configuration
+3. Check `chrome://components` in Chromium
+
+**Expected behavior**
+- Widevine is not installed if not explicitly enabled.
+or
+- Chromium trips nonfree license checks and forces user to allow unfree packages.
+
+**Screenshots**
+![image](https://user-images.githubusercontent.com/26630168/110214961-75725f00-7ea7-11eb-9e25-f19b7f85b73a.png)
+![image](https://user-images.githubusercontent.com/26630168/110214966-7d320380-7ea7-11eb-851b-411e0c5341d1.png)
+
+**Notify maintainers**
+@primeos
+@thefloweringash
+@bendlas
+
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.18, NixOS, 20.09.3368.16fc9eb7364 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(patrycja): `""`
+ - channels(root): `"nixos-20.09.3368.16fc9eb7364, unstable-21.05pre272691.04ac9dcd311"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/115275
