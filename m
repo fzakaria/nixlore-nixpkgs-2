@@ -1,111 +1,138 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] google-music-scripts: drop
-Date: Sat, 06 Mar 2021 08:22:16 +0000
-Message-ID: <115239.patch.9fc36e1b7f84@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] google-musicmanager: drop
+Date: Sat, 06 Mar 2021 08:22:17 +0000
+Message-ID: <115239.patch.1080bd321cf5@nixpkgs.nixlore.dev>
 In-Reply-To: <115239@nixpkgs.nixlore.dev>
 References: <115239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115239/commits/9fc36e1b7f846915fd152b70ea4ca5f9d4e099ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115239/commits/1080bd321cf5d402c7efbab380f5c8b6718b5aa5
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../audio/google-music-scripts/default.nix    | 59 -------------------
+ .../audio/google-musicmanager/default.nix     | 77 -------------------
  pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 1 insertion(+), 61 deletions(-)
- delete mode 100644 pkgs/tools/audio/google-music-scripts/default.nix
+ pkgs/top-level/all-packages.nix               | 11 ---
+ 3 files changed, 1 insertion(+), 88 deletions(-)
+ delete mode 100644 pkgs/applications/audio/google-musicmanager/default.nix
 
-diff --git a/pkgs/tools/audio/google-music-scripts/default.nix b/pkgs/tools/audio/google-music-scripts/default.nix
+diff --git a/pkgs/applications/audio/google-musicmanager/default.nix b/pkgs/applications/audio/google-musicmanager/default.nix
 deleted file mode 100644
-index 481a7ecb75b3..000000000000
---- a/pkgs/tools/audio/google-music-scripts/default.nix
+index e10a961a9e64..000000000000
+--- a/pkgs/applications/audio/google-musicmanager/default.nix
 +++ /dev/null
-@@ -1,59 +0,0 @@
--{ lib, python3 }:
+@@ -1,77 +0,0 @@
+-{ lib, stdenv, fetchurl
+-, flac, expat, libidn, qtbase, qtwebkit, libvorbis }:
+-assert stdenv.hostPlatform.system == "x86_64-linux";
 -
--let
--  py = python3.override {
--    packageOverrides = self: super: {
--      loguru = super.loguru.overridePythonAttrs (oldAttrs: rec {
--        version = "0.4.0";
--        src = oldAttrs.src.override {
--          inherit version;
--          sha256 = "0j47cg3gi8in4z6z4w3by6x02mpkkfl78gr85xjn5rg0nxiz7pfm";
--        };
--      });
--    };
+-stdenv.mkDerivation rec {
+-  version = "beta_1.0.467.4929-r0"; # friendly to nix-env version sorting algo
+-  product = "google-musicmanager";
+-  name    = "${product}-${version}";
+-
+-  # When looking for newer versions, since google doesn't let you list their repo dirs,
+-  # curl http://dl.google.com/linux/musicmanager/deb/dists/stable/Release
+-  # fetch an appropriate packages file such as main/binary-amd64/Packages:
+-  # curl http://dl.google.com/linux/musicmanager/deb/dists/stable/main/binary-amd64/Packages
+-  # which will contain the links to all available *.debs for the arch.
+-
+-  src = fetchurl {
+-    url    = "http://dl.google.com/linux/musicmanager/deb/pool/main/g/google-musicmanager-beta/${name}_amd64.deb";
+-    sha256 = "0yaprpbp44var88kdj1h11fqkhgcklixr69jyia49v9m22529gg2";
 -  };
 -
--in
--
--with py.pkgs;
--
--buildPythonApplication rec {
--  pname = "google-music-scripts";
--  version = "4.5.0";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "0apwgj86whrc077dfymvyb4qwj19bawyrx49g4kg364895v0rbbq";
--  };
--
--  # there are already later releases present
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "tomlkit>=0.5,<0.6" "tomlkit" \
--      --replace "attrs>=18.2,<19.4" "attrs"
+-  unpackPhase = ''
+-    ar vx ${src}
+-    tar xvf data.tar.xz
+-    tar xvf control.tar.gz
 -  '';
 -
--  propagatedBuildInputs = [
--    appdirs
--    audio-metadata
--    google-music
--    google-music-proto
--    google-music-utils
--    loguru
--    pendulum
--    natsort
--    tomlkit
--  ];
+-  prePatch = ''
+-    sed -i "s@\(Exec=\).*@\1$out/bin/google-musicmanager@" opt/google/musicmanager/google-musicmanager.desktop
+-  '';
 -
--  # No tests
--  checkPhase = ''
--    $out/bin/gms --help >/dev/null
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    mkdir -p $out/lib
+-    mkdir -p $out/share/applications
+-
+-    cp -r opt $out
+-    find -name "*.so*" -exec cp "{}" $out/lib \;
+-    ln -s $out/opt/google/musicmanager/google-musicmanager $out/bin
+-    ln -s $out/opt/google/musicmanager/google-musicmanager.desktop $out/share/applications
+-
+-    for i in 16 32 48 128
+-    do
+-      iconDirectory=$out/usr/share/icons/hicolor/"$i"x"$i"/apps
+-
+-      mkdir -p $iconDirectory
+-      ln -s $out/opt/google/musicmanager/product_logo_"$i".png $iconDirectory/google-musicmanager.png
+-    done
+-  '';
+-
+-  postFixup = ''
+-    patchelf \
+-      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-      --set-rpath "$(patchelf --print-rpath $out/opt/google/musicmanager/minidump_upload):${lib.makeLibraryPath [ stdenv.cc.cc.lib ]}" \
+-      $out/opt/google/musicmanager/minidump_upload
+-
+-    patchelf \
+-      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-      --set-rpath "$(patchelf --print-rpath $out/opt/google/musicmanager/MusicManager):$out/lib:${lib.makeLibraryPath [
+-        flac
+-        expat
+-        libidn
+-        qtbase
+-        qtwebkit
+-        libvorbis
+-        stdenv.cc.cc.lib
+-      ]}" \
+-      $out/opt/google/musicmanager/MusicManager
 -  '';
 -
 -  meta = with lib; {
--    homepage = "https://github.com/thebigmunch/google-music-scripts";
--    description = "A CLI utility for interacting with Google Music";
--    license = licenses.mit;
--    maintainers = with maintainers; [ jakewaksbaum ];
+-    description = "Uploads music from your computer to Google Play";
+-    homepage    = "https://support.google.com/googleplay/answer/1229970";
+-    license     = licenses.unfree;
+-    maintainers = with maintainers; [ lovek323 ];
+-    platforms   = platforms.linux;
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index cd6418e1e817..dc5b8015defb 100644
+index dc5b8015defb..4ac6a8e5946c 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -259,6 +259,7 @@ mapAliases ({
-   goimports = gotools; # added 2018-09-16
+@@ -260,6 +260,7 @@ mapAliases ({
    gometalinter = throw "gometalinter was abandoned by upstream. Consider switching to golangci-lint instead"; # added 2020-04-23
    google-gflags = gflags; # added 2019-07-25
-+  google-music-scripts = throw "google-music-scripts has been removed because Google Play Music was discontinued"; # added 2021-03-07
+   google-music-scripts = throw "google-music-scripts has been removed because Google Play Music was discontinued"; # added 2021-03-07
++  google-musicmanager = throw "google-musicmanager has been removed because Google Play Music was discontinued"; # added 2021-03-07
    googleAuthenticator = google-authenticator; # added 2016-10-16
    grantlee5 = libsForQt5.grantlee;  # added 2015-12-19
    gsettings_desktop_schemas = gsettings-desktop-schemas; # added 2018-02-25
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5aee51d878ac..e6095875da4e 100644
+index e6095875da4e..bb11fb3f4531 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4875,8 +4875,6 @@ in
+@@ -22370,17 +22370,6 @@ in
  
-   google-compute-engine-oslogin = callPackage ../tools/virtualization/google-compute-engine-oslogin { };
+   inherit (ocamlPackages) google-drive-ocamlfuse;
  
--  google-music-scripts = callPackage ../tools/audio/google-music-scripts { };
+-  google-musicmanager = callPackage ../applications/audio/google-musicmanager {
+-    inherit (qt514) qtbase qtwebkit;
+-    # Downgrade to 1.34 to get libidn.so.11
+-    libidn = (libidn.overrideAttrs (oldAttrs: {
+-      src = fetchurl {
+-        url = "mirror://gnu/libidn/libidn-1.34.tar.gz";
+-        sha256 = "0g3fzypp0xjcgr90c5cyj57apx1cmy0c6y9lvw2qdcigbyby469p";
+-      };
+-    })).out;
+-  };
 -
-   google-cloud-cpp = callPackage ../development/libraries/google-cloud-cpp { };
- 
-   gdown = with python3Packages; toPythonApplication gdown;
+   googler = callPackage ../applications/misc/googler {
+     python = python3;
+   };
