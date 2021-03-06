@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "adamlwgriffiths" <adamlwgriffiths@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] raylib: init at 3.5.0
-Date: Thu, 04 Mar 2021 15:06:01 +0000
-Message-ID: <98030.rc587546749@nixpkgs.nixlore.dev>
+Date: Sat, 06 Mar 2021 03:25:32 +0000
+Message-ID: <98030.rc588824461@nixpkgs.nixlore.dev>
 In-Reply-To: <98030.rc587158384@nixpkgs.nixlore.dev>
 References: <98030@nixpkgs.nixlore.dev> <98030.rc587158384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98030#discussion_r587546749
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98030#discussion_r588824461
+X-GitHub-Login: adamlwgriffiths
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,20 @@ Content-Transfer-Encoding: 8bit
 > +    "-DSHARED=ON"
 > +    "-DBUILD_EXAMPLES=OFF"
 
-@adamlwgriffiths
+Thanks for the suggestion. I appreciate you taking the time to hand-hold me through this.
 
-Well, let me know if I understood it correctly.
+Looking at the docs, the best phase I could find was the `postInstall` phase.
+I copy all the example source to $out/share/doc/${pname}/examples
+Then cleanup the root directory which has some CMakeLists.txt, Makefile, *.bat, and other files which shouldn't be relevant.
 
-The examples generate executable programs and they work, but these generated executable files are not pushed in the final dir?
+I looked through the nixpkgs repo and couldn't find any other libraries that build nor copy the examples (SDL/2, cegui, mygui, etc).
+(As an aside, I also was unable to get github search to work. I have a feeling the repo is too big)
 
-If this is the case, there is no problem. After all, these examples are merely for testing purposes, and there is no serious reason to save the results of a test. (Except maybe if some fun and useful thing comes with them, like the famous `glxgears`.) 
+I think it's good to copy the examples, as you say.
+I'm thinking it might be good to build and copy the example binaries too.
+Thoughts?
+Would this be in `$out/share/bin`?
 
-On the other hand, it is useful to save the source code of these examples. Put these codes in a directory like `$out/share/doc/${pname}/examples/`
+The only issue is, you would double up on all the assets, as they are in the example files next to the relevant source.
+Then CMake moves them to the collective location with the output binaries.
+Perhaps this is just more trouble than it's worth and what we've got now is sufficient?
