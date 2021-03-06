@@ -1,27 +1,33 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitlbee-facebook: 1.2.1 -> 1.2.2
-Date: Sat, 06 Mar 2021 20:16:59 +0000
-Message-ID: <115285.rc588926016@nixpkgs.nixlore.dev>
-In-Reply-To: <115285.rc588925724@nixpkgs.nixlore.dev>
-References: <115285@nixpkgs.nixlore.dev> <115285.rc588925724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages.ctypes: 0.17.1 -> 0.18.0
+Date: Sat, 06 Mar 2021 20:20:41 +0000
+Message-ID: <115290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115285#discussion_r588926016
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115290
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/bitlbee-facebook/default.nix b/pkgs/applications/networking/instant-messengers/bitlbee-facebook/default.nix
-> @@ -2,26 +2,15 @@
-> [...]
-> -    sha256 = "1yjhjhk3jzjip13lq009vlg84lm2lzwhac5jy0aq3vkcz6rp94rc";
-> +    sha256 = "1qiiiq17ybylbhwgbwsvmshb517589r8yy5rsh1rfaylmlcxyy7z";
->    };
->  
-> -  # TODO: This patch should be included with the next release after v1.2.1
-> -  #       these lines should be removed when this happens.
-> -  patches = [
-> -    (fetchpatch {
+<https://github.com/ocamllabs/ocaml-ctypes/blob/0.18.0/CHANGES.md#ctypes-0180>
 
-Done.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115290
+base-commit: 86ee8dd8ff48f2da3577077720adf587b72908b8
