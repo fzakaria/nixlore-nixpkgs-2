@@ -1,36 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rowanG077" <rowanG077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 10.0.12 -> 10.0.13
-Date: Sat, 06 Mar 2021 17:43:09 +0000
-Message-ID: <115271.c791997951@nixpkgs.nixlore.dev>
-In-Reply-To: <115271@nixpkgs.nixlore.dev>
-References: <115271@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Open3D
+Date: Sat, 06 Mar 2021 17:43:49 +0000
+Message-ID: <115218.c791998049@nixpkgs.nixlore.dev>
+In-Reply-To: <115218@nixpkgs.nixlore.dev>
+References: <115218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115271#issuecomment-791997951
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115218#issuecomment-791998049
+X-GitHub-Login: rowanG077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+I have isolated the `libcxxabi` include issue to the following expression:
 
-Result of `nixpkgs-review pr 115271` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- torbrowser (tor-browser-bundle-bin)
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-torbrowser:
-
-warning: unused-argument
-Unused argument: `python27`.
-Near pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix:37:3:
 ```
-   |
-37 | , python27
-   |   ^
+clangStdenv.mkDerivation {
+    name = "filament";
+    src = fetchFromGitHub {
+      owner = "intel-isl";
+      repo = "filament";
+      rev = "13ad8e25289cb173a4f8e71e85cb4e0d026eacdc";
+      sha256 = "1pq7cfws4k8havcb589mw8smwgl3hnkw7ignrmw8n0s2wp2zjgnv";
+      fetchSubmodules = true;
+    };
+
+    buildInputs = [ python ninja xorg.libXi libGLU cmake libcxx libcxxabi ];
+  };
 ```
