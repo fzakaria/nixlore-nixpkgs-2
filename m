@@ -1,65 +1,23 @@
-From: "Jelle Besseling" <jelle@pingiun.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.python-telegram-bot: 13.0 -> 13.3
-Date: Sat, 06 Mar 2021 20:03:51 +0000
-Message-ID: <115287.patch.60d774c3dbba@nixpkgs.nixlore.dev>
-In-Reply-To: <115287@nixpkgs.nixlore.dev>
-References: <115287@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: Jumpdrive
+Date: Sat, 06 Mar 2021 20:03:52 +0000
+Message-ID: <115254.c792043499@nixpkgs.nixlore.dev>
+In-Reply-To: <115254@nixpkgs.nixlore.dev>
+References: <115254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115287/commits/60d774c3dbba55d018fa10455d7d6db3b788eeb0
-X-GitHub-Login: pingiun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115254#issuecomment-792043499
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Dmitry Kalinkin <dmitry.kalinkin@gmail.com>
----
- .../python-modules/python-telegram-bot/default.nix   | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+It wouldn't exactly be possible to *package* it. Unless we just copy the prebuilt images. And then there's not much value. We might be able to re-do most of the packaging it does in Nix to make an equivalent build...
 
-diff --git a/pkgs/development/python-modules/python-telegram-bot/default.nix b/pkgs/development/python-modules/python-telegram-bot/default.nix
-index b681fcf85a93..e22591db85d5 100644
---- a/pkgs/development/python-modules/python-telegram-bot/default.nix
-+++ b/pkgs/development/python-modules/python-telegram-bot/default.nix
-@@ -7,25 +7,29 @@
- , urllib3
- , tornado
- , pytest
-+, APScheduler
- , isPy3k
- }:
- 
- buildPythonPackage rec {
-   pname = "python-telegram-bot";
--  version = "13.0";
-+  version = "13.3";
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "ca78a41626d728a8f51affa792270e210fa503ed298d395bed2bd1281842dca3";
-+    hash = "sha256-dw1sGfdeUw3n9qh4TsBpRdqEvNI0SnKTK4wqBaeM1CE=";
-   };
- 
-   checkInputs = [ pytest ];
--  propagatedBuildInputs = [ certifi future urllib3 tornado decorator ];
-+  propagatedBuildInputs = [ certifi future urllib3 tornado decorator APScheduler ];
- 
-   # --with-upstream-urllib3 is not working properly
-   postPatch = ''
-     rm -rf telegram/vendor
-+
-+    substituteInPlace requirements.txt \
-+      --replace 'APScheduler==3.6.3' 'APScheduler'
-   '';
-   setupPyGlobalFlags = "--with-upstream-urllib3";
- 
-@@ -36,7 +40,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "This library provides a pure Python interface for the Telegram Bot API.";
-     homepage = "https://python-telegram-bot.org";
--    license = licenses.lgpl3;
-+    license = licenses.lgpl3Only;
-     maintainers = with maintainers; [ veprbl pingiun ];
-   };
- }
+But Mobile NixOS has its own [target disk mode](https://github.com/NixOS/mobile-nixos/tree/master/examples/target-disk-mode) system, which for now does pretty much the same thing.
+
+In the future it will have a bit more features. But really none that will be useful for the Pinephone. Still, one step further, the target disk mode features will eventually be rolled-back into the standard recovery.
+
+With that said, I believe it does not work with the Pinephone *yet*. I need to pair with someone to investigate the issue as my Pinephone unit *does not have working USB at all*. (Note: I know about all the expected issues with the Pinephone... My unit has a real abnormal issue.)
+
+Once we have verified working TDM images with Mobile NixOS, we could even get them prebuilt in the NixOS.org Hydra.
