@@ -1,25 +1,25 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "jelmer" <jelmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acme-client: 1.1.0 -> 1.2.0
-Date: Sat, 06 Mar 2021 00:02:47 +0000
-Message-ID: <115147.r605693209@nixpkgs.nixlore.dev>
-In-Reply-To: <115147@nixpkgs.nixlore.dev>
-References: <115147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix the homepage for Dulwich 0
+Date: Sat, 06 Mar 2021 00:07:47 +0000
+Message-ID: <115217.c791802749@nixpkgs.nixlore.dev>
+In-Reply-To: <115217@nixpkgs.nixlore.dev>
+References: <115217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115147#pullrequestreview-605693209
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115217#issuecomment-791802749
+X-GitHub-Login: jelmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+On Fri, Mar 05, 2021 at 04:00:08PM -0800, Martin Weinelt wrote:
+> Thank you for the fix. Can you amend the commit message to say:
+>
+> ```
+> python2Packages.dulwich: Fix the homepage
+> ```
+Done.
 
-* [x] Diff LGTM
-* [x] Commits LGTM
-* [x] Builds via ``nix-review``
-```
-1 package built:
-acme-client
-```
-
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+--
+Jelmer Vernooĳ <jelmer@jelmer.uk>
+PGP Key: https://www.jelmer.uk/D729A457.asc
