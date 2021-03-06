@@ -1,33 +1,33 @@
-From: "ozanvos" <ozanvos@users.noreply.github.com>
+From: "Ozan Sener" <ozan@tella.tv>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ocamlPackages: Init ppx_cstubs at 0.6.1.1, add ppxlib 0.22.0, add ppx_deriving 5.2.1
-Date: Sat, 06 Mar 2021 21:17:51 +0000
-Message-ID: <115291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ocamlPackages.ppxlib : Add 0.22.0
+Date: Sat, 06 Mar 2021 21:17:52 +0000
+Message-ID: <115291.patch.5757d5e54a78@nixpkgs.nixlore.dev>
+In-Reply-To: <115291@nixpkgs.nixlore.dev>
+References: <115291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115291/commits/5757d5e54a789487b6951d1928894ad9db22a291
 X-GitHub-Login: ozanvos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add new package [ppx_cstubs](https://github.com/fdopen/ppx_cstubs/), update its dependency ppxlib, and update ppx_deriving
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115291
-base-commit: a6aaf54b39a336e426417e66afa90e64118e5fd0
+ pkgs/development/ocaml-modules/ppxlib/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/ocaml-modules/ppxlib/default.nix b/pkgs/development/ocaml-modules/ppxlib/default.nix
+index 03085a13cdf0..11b608e6ef5c 100644
+--- a/pkgs/development/ocaml-modules/ppxlib/default.nix
++++ b/pkgs/development/ocaml-modules/ppxlib/default.nix
+@@ -25,6 +25,10 @@ let param = {
+     sha256 = "1ciy6va2gjrpjs02kha83pzh0x1gkmfsfsdgabbs1v14a8qgfibm";
+     min_version = "4.07";
+   };
++  "0.22.0" = {
++    sha256 = "0kf7lgcwygf6zlx7rwddqpqvasa6v7xiq0bqal8vxlib6lpg074q";
++    min_version = "4.07";
++  };
+ }."${version}"; in
+ 
+ if param ? max_version && lib.versionAtLeast ocaml.version param.max_version
