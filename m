@@ -1,67 +1,31 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-container start fails if tha container was built with flakes
-Date: Sat, 06 Mar 2021 14:38:44 +0000
-Message-ID: <115257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.tremor-vim: init at 2020-11-19
+Date: Sat, 06 Mar 2021 14:45:33 +0000
+Message-ID: <115258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115257
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115258
+X-GitHub-Login: akshatagarwl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Given
-```
-#configuration.nix
-{lib,pkgs,...}:{
-  services.httpd={
-    enable=true;
-    adminAddr="root@localhost";
-    virtualHosts.localhost={
-      documentRoot= ./static ;
-    };
-  };
-}
+###### Motivation for this change
 
-#flake.nix
-{
-  description = "A very basic flake";
+###### Things done
 
-  outputs = { self, nixpkgs }: {
-
-    nixosConfigurations.container=
-      nixpkgs.lib.nixosSystem{
-        modules=[
-          ./configuration.nix
-          {boot.isContainer=true;}
-        ];
-        system = "x86_64-linux";
-      };
-
-  };
-}
-```
-`nixos-container start work` will fail if built with `nixos-container create work --flake .` while it will succeed if built with `nixos-container create work --config-file configuration.nix`.
-
-**Notify maintainers**
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.99, NixOS, 21.05.20210224.f6b5bfd (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20201205_a5d85d0`
- - channels(root): `""`
- - nixpkgs: `/nix/store/zfmxqr26bm36kmk22x2zsk0qbcd559qs-source`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/115257
+GitHub: https://github.com/NixOS/nixpkgs/pull/115258
+base-commit: 9247b11bbebea254fbfc4cd477271e8d3af3baa4
