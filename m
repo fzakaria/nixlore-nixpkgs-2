@@ -1,35 +1,66 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "Dmitry Bogatov" <git#v1@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] passphrase2pgp: init at 1.1.0
-Date: Sat, 06 Mar 2021 15:58:43 +0000
-Message-ID: <115263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] passphrase2pgp: init at 1.1.0
+Date: Sat, 06 Mar 2021 15:58:44 +0000
+Message-ID: <115263.patch.d7cf422f7ece@nixpkgs.nixlore.dev>
+In-Reply-To: <115263@nixpkgs.nixlore.dev>
+References: <115263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115263/commits/d7cf422f7ecef8ce3848ad5a690981552c5b7da3
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-passphrase2pgp generates, in OpenPGP format, an EdDSA signing key and
-Curve25519 encryption subkey entirely from a passphrase, essentially
-allowing you to [store a backup of your PGP keys in your brain][blog].
-At any time you can re-run the tool and re-enter the passphrase to
-reproduce the original keys.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115263
-base-commit: 375c931d561cc80d4abcdf4503b83d00f42525a4
+ .../tools/security/passphrase2pgp/default.nix | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/tools/security/passphrase2pgp/default.nix
+
+diff --git a/pkgs/tools/security/passphrase2pgp/default.nix b/pkgs/tools/security/passphrase2pgp/default.nix
+new file mode 100644
+index 000000000000..a53e03c3c1e3
+--- /dev/null
++++ b/pkgs/tools/security/passphrase2pgp/default.nix
+@@ -0,0 +1,27 @@
++{ lib, pandoc, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "passphrase2pgp";
++  version = "1.1.0";
++
++  src = fetchFromGitHub {
++    owner = "skeeto";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-Nje77tn55CKRU6igEA/6IquDhXVVQAdiez6nmN49di4";
++  };
++
++  vendorSha256 = "sha256-7q5nwkj4TP7VgHmV9YBbCB11yTPL7tK4gD+uN4Vw3Cs";
++
++  postInstall = ''
++    mkdir -p $out/share/doc/$name
++    cp README.md $out/share/doc/$name
++  '';
++
++  meta = with lib; {
++    description = "Predictable, passphrase-based PGP key generator";
++    homepage = "https://github.com/skeeto/passphrase2pgp";
++    license = licenses.unlicense;
++    maintainers = with maintainers; [ kaction ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 144a3a7a0e59..88c2f87bec53 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1398,6 +1398,8 @@ in
+ 
+   pass = callPackage ../tools/security/pass { };
+ 
++  passphrase2pgp = callPackage ../tools/security/passphrase2pgp { };
++
+   pass-git-helper = python3Packages.callPackage ../applications/version-management/git-and-tools/pass-git-helper { };
+ 
+   pass-nodmenu = callPackage ../tools/security/pass {
