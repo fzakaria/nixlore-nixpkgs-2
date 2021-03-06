@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-magic: 0.4.18 -> 0.4.20
-Date: Sat, 06 Mar 2021 16:33:51 +0000
-Message-ID: <112786.closed.1615048431@nixpkgs.nixlore.dev>
-In-Reply-To: <112786@nixpkgs.nixlore.dev>
-References: <112786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscx/ms-vsliveshare-vsliveshare: 1.0.2902 -> 1.0.3629
+Date: Sat, 06 Mar 2021 18:27:02 +0000
+Message-ID: <112909.closed.1615055222@nixpkgs.nixlore.dev>
+In-Reply-To: <112909@nixpkgs.nixlore.dev>
+References: <112909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112786
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112909
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
