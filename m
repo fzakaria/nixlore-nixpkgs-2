@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Dlang update
-Date: Sat, 06 Mar 2021 17:50:29 +0000
-Message-ID: <115265.rc588910202@nixpkgs.nixlore.dev>
-In-Reply-To: <115265.patch.2810e2630ce6@nixpkgs.nixlore.dev>
-References: <115265@nixpkgs.nixlore.dev> <115265.patch.2810e2630ce6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xfce: enable notification daemon by default
+Date: Sat, 06 Mar 2021 17:50:53 +0000
+Message-ID: <115130.c791999425@nixpkgs.nixlore.dev>
+In-Reply-To: <115130@nixpkgs.nixlore.dev>
+References: <115130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115265#discussion_r588910202
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115130#issuecomment-791999425
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/tilix/default.nix b/pkgs/applications/terminal-emulators/tilix/default.nix
-> @@ -16,17 +16,18 @@
-> [...]
-> +  version = "1.9.4";
->  
->    src = fetchFromGitHub {
->      owner = "gnunn1";
->      repo = "tilix";
-> -    rev = "ffcd31e3c0e1a560ce89468152d8726065e8fb1f";
-> -    sha256 = "1bzv7xiqhyblz1rw8ln4zpspmml49vnshn1zsv9di5q7kfgpqrgq";
-> +    rev = "${version}";
-
-```suggestion
-    rev = version;
-```
+(looks like CONTRIBUTING.md changed on Jul 22, 2017 to switch to the `nixos/<module>` format… welp, guess now's a good time to update)
