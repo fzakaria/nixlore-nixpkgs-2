@@ -1,88 +1,33 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruby: Use hostPlatform
-Date: Sat, 06 Mar 2021 22:52:30 +0000
-Message-ID: <115296.patch.663869026189@nixpkgs.nixlore.dev>
-In-Reply-To: <115296@nixpkgs.nixlore.dev>
-References: <115296@nixpkgs.nixlore.dev>
+Subject: Could not find the Qt platform plugin "xcb" in "" while in wireshark nix-shell (installed version works fine)
+Date: Sat, 06 Mar 2021 22:52:57 +0000
+Message-ID: <115297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115296/commits/6638690261892408a8ef66dc3bd99e8f607a5dd8
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115297
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using `stdenv.targetPlatform` gives the wrong platform in buildPackages.
+**Describe the bug**
 
-E.g.:
-
+I am trying to patch wireshark and while in `nix-shell -A wireshark`, after a `cmakeConfigurePhase && buildPhase`, trying to run the built binary fails with:
 ```
- $ nix-diff --color never $(env -i nix-instantiate -A pkgs.ruby -A pkgs.pkgsCross.aarch64-multiplatform.buildPackages.ruby)
-- /nix/store/w8wk99p4gadns35n2l0fr7wx56jlwnnx-ruby-2.6.6.drv:{out}
-+ /nix/store/5ywj7nicjai6ji4g33yh6nvz1b5fq7xw-ruby-2.6.6.drv:{out}
-• The input named `ruby-2.6.6` differs
-  - /nix/store/4a6nag89dcxwdf32820z6dfwwpfgab8s-ruby-2.6.6.drv:{out}
-  + /nix/store/40pakkdfv578zffx3y11qd5ckcp2xpzm-ruby-2.6.6.drv:{out}
-  • The environments do not match:
-      postInstall=''
-          # Remove unnecessary groff reference from runtime closure, since it's big
-          sed -i '/NROFF/d' $out/lib/ruby/*/*/rbconfig.rb
-
-          # Bundler tries to create this directory
-          mkdir -p $out/nix-support
-          cat > $out/nix-support/setup-hook <<EOF
-          addGemPath() {
-            addToSearchPath GEM_PATH \$1/lib/ruby/gems/2.6.0
-          }
-          addRubyLibPath() {
-            addToSearchPath RUBYLIB \$1/lib/ruby/site_ruby
-            addToSearchPath RUBYLIB \$1/lib/ruby/site_ruby/2.6.0
-            addToSearchPath RUBYLIB \$1/lib/ruby/site_ruby/2.6.0/←x86_←→aarch→64-linux
-          }
-
-          addEnvHooks "$hostOffset" addGemPath
-          addEnvHooks "$hostOffset" addRubyLibPath
-          EOF
-
-          rbConfig=$(find $out/lib/ruby -name rbconfig.rb)
-      ''
-• Skipping environment comparison
+(ins)❯ ./run/wireshark 
+23:28:42.652     Main Warn Could not find the Qt platform plugin "xcb" in ""
+Aborted (core dumped)
 ```
 
-`pkgs.pkgsCros.*.buildPackage.ruby` should be equivalent to `pkgs.ruby`.
-It wasn't.
+If I take a look at my system wireshark `head /etc/profiles/per-user/teto/bin/wireshark`, it exports stuff like
+```
+export QT_PLUGIN_PATH='/nix/store/k7sjqfm8hc63s78c7xl9mqrkxmd2vfaz-qtbase-5.15.2-bin/lib/qt-5.15.2/plugins'${QT_PLUGIN_PATH:+':'}$QT_PLUGIN_PATH
+export QT_PLUGIN_PATH='/nix/store/bp2yjlck5gni5bc3grnz93w443xxi4q6-qtsvg-5.15.2-bin/lib/qt-5.15.2/plugins'${QT_PLUGIN_PATH:+':'}$QT_PLUGIN_PATH
+export QT_PLUGIN_PATH='/nix/store/wd7aaz5zlvqi6r197gx0733c240whnr9-qtdeclarative-5.15.2-bin/lib/qt-5.15.2/plugins'${QT_PLUGIN_PATH:+':'}$QT_PLUGIN_PATH
+```
+If I export these in my nix-shell then the error disappears.
+
+I wonder if the qt hooks could automatically prefill the shellHook too ?
+
 ---
- pkgs/development/interpreters/ruby/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 65189fda0793..3bf8ffab0eb6 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -50,7 +50,7 @@ let
-       # - If you run:
-       #     ruby -e "puts RbConfig::CONFIG['configure_args']"
-       # - In:
--      #     $out/${passthru.libPath}/${stdenv.targetPlatform.system}/rbconfig.rb
-+      #     $out/${passthru.libPath}/${stdenv.hostPlatform.system}/rbconfig.rb
-       #   Or (usually):
-       #     $(nix-build -A ruby)/lib/ruby/2.6.0/x86_64-linux/rbconfig.rb
-       # - In $out/lib/libruby.so and/or $out/lib/libruby.dylib
-@@ -175,7 +175,7 @@ let
-                 $out/lib/libruby*
-               ${removeReferencesTo}/bin/remove-references-to \
-                 -t ${stdenv.cc} \
--                $out/${passthru.libPath}/${stdenv.targetPlatform.system}/rbconfig.rb
-+                $out/${passthru.libPath}/${stdenv.hostPlatform.system}/rbconfig.rb
-             ''
-           }
-           # Bundler tries to create this directory
-@@ -187,7 +187,7 @@ let
-           addRubyLibPath() {
-             addToSearchPath RUBYLIB \$1/lib/ruby/site_ruby
-             addToSearchPath RUBYLIB \$1/lib/ruby/site_ruby/${ver.libDir}
--            addToSearchPath RUBYLIB \$1/lib/ruby/site_ruby/${ver.libDir}/${stdenv.targetPlatform.system}
-+            addToSearchPath RUBYLIB \$1/lib/ruby/site_ruby/${ver.libDir}/${stdenv.hostPlatform.system}
-           }
- 
-           addEnvHooks "$hostOffset" addGemPath
+GitHub: https://github.com/NixOS/nixpkgs/issues/115297
