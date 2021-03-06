@@ -1,27 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-telegram-bot: 13.0 -> 13.3
-Date: Sat, 06 Mar 2021 23:08:53 +0000
-Message-ID: <115287.rc588943217@nixpkgs.nixlore.dev>
-In-Reply-To: <115287.rc588931698@nixpkgs.nixlore.dev>
-References: <115287@nixpkgs.nixlore.dev> <115287.rc588931698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby: Use appropriate targetPlatform
+Date: Sat, 06 Mar 2021 23:25:19 +0000
+Message-ID: <115296.c792115194@nixpkgs.nixlore.dev>
+In-Reply-To: <115296@nixpkgs.nixlore.dev>
+References: <115296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115287#discussion_r588943217
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115296#issuecomment-792115194
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-telegram-bot/default.nix b/pkgs/development/python-modules/python-telegram-bot/default.nix
-> @@ -7,21 +7,22 @@
-> [...]
->  , isPy3k
->  }:
->  
->  buildPythonPackage rec {
->    pname = "python-telegram-bot";
-> -  version = "13.0";
-> +  version = "13.3";
->    disabled = !isPy3k;
-
-We don't ship python 3 older than 3.6
+(Note: this is a no-op outside of cross-compilation... and if I understand things right, *reduces* cross-compilation steps.)
