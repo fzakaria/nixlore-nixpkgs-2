@@ -1,30 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eddy: init at 1.2.1
-Date: Sat, 06 Mar 2021 20:47:04 +0000
-Message-ID: <115261.rc588929189@nixpkgs.nixlore.dev>
-In-Reply-To: <115261.rc588910544@nixpkgs.nixlore.dev>
-References: <115261@nixpkgs.nixlore.dev> <115261.rc588910544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnvim: fix install phase with Rust with custom target
+Date: Sat, 06 Mar 2021 21:01:23 +0000
+Message-ID: <115267.c792053850@nixpkgs.nixlore.dev>
+In-Reply-To: <115267@nixpkgs.nixlore.dev>
+References: <115267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115261#discussion_r588929189
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115267#issuecomment-792053850
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/eddy/default.nix b/pkgs/applications/graphics/eddy/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    python37Packages.rfc3987
-> +    python37Packages.JPype1
-> +    python37Packages.pyqt5
-> +  ];
-> +
-> +  doCheck = false;
-> +
-> +  HOME = "/tmp";
+```
+$ git worktree add /home/teto/.cache/nixpkgs-review/pr-115267/nixpkgs 7d15e227cf3b30cddd083370814b8d1a2f05ed49
+Preparing worktree (detached HEAD 7d15e227cf3)
+Updating files: 100% (24774/24774), done.
+HEAD is now at 7d15e227cf3 Merge pull request #115232 from xantoz/nyxt-more-platforms
+$ git merge --no-commit ec5fb3cce8c8827575a1f2315e3a43b5be55d23c
+Automatic merge went well; stopped before committing as requested
+$ nix --experimental-features nix-command build --no-link --keep-going --option build-use-sandbox relaxed -f /home/teto/.cache/nixpkgs-review/pr-115267/build.nix
 
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/115267
+
+2 packages built:
+gnvim gnvim-unwrapped
 ```
-preBuild = ''
-  export HOME=/tmp
-```
+it took a while but build passes locally. Binary works.
