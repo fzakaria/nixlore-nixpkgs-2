@@ -1,15 +1,22 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cython: 0.29.21 -> 0.29.22, backport Cython 3.0 trashcan support
-Date: Sat, 06 Mar 2021 14:30:57 +0000
-Message-ID: <115200.c791962286@nixpkgs.nixlore.dev>
-In-Reply-To: <115200@nixpkgs.nixlore.dev>
-References: <115200@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/42] Update Haskell package set to Stackage Nightly 2021-03-06 (plus other fixes)
+Date: Sat, 06 Mar 2021 14:36:33 +0000
+Message-ID: <115256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115200#issuecomment-791962286
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115256
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh I just noticed #114452 while rebasing patches that depended on this. I am afraid the cypari2 upgrade there could cause Sage test failures, so can this land on staging-next directly? If not, I would be grateful if you could drop the cypari2 update from #114452 (https://github.com/NixOS/nixpkgs/pull/114452/commits/7a3db26212b957cf1b210a4fbb85ed3c83c139e9) so I could land it on staging along with Sage test fixes. Thanks!
+This PR is test-built by Hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. I'll fix up the remaining errors and merge it on **Friday, 2021-03-12 20:00 UTC+1**. Everyone can participate in that process live on Twitch at https://www.twitch.tv/peti343. In addition to the chat features offered by Twitch, there is also a voice conference at https://discord.gg/YTEa3XR viewers can use to chat with me and with each other.
+
+## TODO
+
+- [x] Drop pre-8.8.4 compiler versions.
+- [x] Fix `cabal-install` builds with older compilers.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115256
+base-commit: 9247b11bbebea254fbfc4cd477271e8d3af3baa4
