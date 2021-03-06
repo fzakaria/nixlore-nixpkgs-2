@@ -1,50 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitlbee-facebook: 1.2.1 -> 1.2.2
-Date: Sat, 06 Mar 2021 20:05:10 +0000
-Message-ID: <115285.c792043658@nixpkgs.nixlore.dev>
-In-Reply-To: <115285@nixpkgs.nixlore.dev>
-References: <115285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ardour: add a videoSupport option, harvid: init at 0.8.3, xjadeo: init at 0.8.10
+Date: Sat, 06 Mar 2021 20:06:38 +0000
+Message-ID: <115121.rc588924982@nixpkgs.nixlore.dev>
+In-Reply-To: <115121.rc587945754@nixpkgs.nixlore.dev>
+References: <115121@nixpkgs.nixlore.dev> <115121.rc587945754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115285#issuecomment-792043658
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115121#discussion_r588924982
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115285` at f9d44f6f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/video/xjadeo/default.nix b/pkgs/tools/video/xjadeo/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    longDescription = ''
+> +      Xjadeo is a software video player that displays a video-clip in sync with
+> +      an external time source (MTC, LTC, JACK-transport). Xjadeo is useful in
+> +      soundtrack composition, video monitoring or any task that requires to
+> +      synchronizing movie frames with external events.
+> +    '';
+> +    homepage = "http://xjadeo.sf.net";
+> +    license = licenses.gpl2;
 
-  1 package built:
-
-- bitlbee-facebook <https://gist.github.com/79f4b438648eedf471e67aed02237fe4>
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `fetchpatch`.
-Near pkgs/applications/networking/instant-messengers/bitlbee-facebook/default.nix:1:25:
-```
-  |
-1 | { lib, fetchFromGitHub, fetchpatch, stdenv, bitlbee, autoconf, automake, libtool, pkg-config, json-glib }:
-  |                         ^
-```
---------
-
-Result of `nixpkgs-review pr 115285` at f9d44f6f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- bitlbee-facebook <https://gist.github.com/ef54babd16f8a1b93bb82fb8baab54e0>
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `fetchpatch`.
-Near pkgs/applications/networking/instant-messengers/bitlbee-facebook/default.nix:1:25:
-```
-  |
-1 | { lib, fetchFromGitHub, fetchpatch, stdenv, bitlbee, autoconf, automake, libtool, pkg-config, json-glib }:
-  |                         ^
-```
+It is plus for both https://github.com/x42/xjadeo/blob/master/src/xjadeo/main.c#L8 https://github.com/x42/harvid/blob/master/src/harvid.c#L8
