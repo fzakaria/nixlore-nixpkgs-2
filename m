@@ -1,39 +1,104 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Make versionned llvm packages discoverable
-Date: Sat, 06 Mar 2021 20:05:01 +0000
-Message-ID: <115288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llvmPackages_*: add recurseIntoAttrs
+Date: Sat, 06 Mar 2021 20:05:02 +0000
+Message-ID: <115288.patch.835a8f1cbc50@nixpkgs.nixlore.dev>
+In-Reply-To: <115288@nixpkgs.nixlore.dev>
+References: <115288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115288/commits/835a8f1cbc50f8fd6955deea9f0373f1a5ca440a
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Someone I know spent hour trying to hack pkgs.clangStdenv to use pkgs.clang_11 because they didn't know llvmPackages_11.stdenv existed. I would like to make the versioned attributes to llvm more discoverable by
-* adding recurseIntoAttrs to versionned llvmPackages attrbutes
-* creating `clang${n}Stenv` aliases mimicking `gcc${n}Stdenv`
-
-Potentential drawbacks I can think of
-- not much more is built by hydra because hydra already builds the versioned attributes for clang, and clang more or less depends on everything in llvmPackages
-- this clutters the package search results
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+so that they appear in the search
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115288
-base-commit: 109d6b3bdbac150c23ac134682c591c679e20a5b
+ pkgs/top-level/all-packages.nix | 34 ++++++++++++++++-----------------
+ 1 file changed, 17 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index afba3f5a371c..ac8df3a987f3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10587,7 +10587,7 @@ in
+   llvm_6  = llvmPackages_6.llvm;
+   llvm_5  = llvmPackages_5.llvm;
+ 
+-  llvmPackages = recurseIntoAttrs (with targetPlatform;
++  llvmPackages = with targetPlatform;
+     if isDarwin then
+       llvmPackages_7
+     else if isFreeBSD then
+@@ -10597,55 +10597,55 @@ in
+     else if isWasm then
+       llvmPackages_8
+     else
+-      llvmPackages_latest);
++      llvmPackages_latest;
+ 
+-  llvmPackages_5 = callPackage ../development/compilers/llvm/5 {
++  llvmPackages_5 = recurseIntoAttrs (callPackage ../development/compilers/llvm/5 {
+     inherit (stdenvAdapters) overrideCC;
+     buildLlvmTools = buildPackages.llvmPackages_5.tools;
+     targetLlvmLibraries = targetPackages.llvmPackages_5.libraries;
+-  };
++  });
+ 
+-  llvmPackages_6 = callPackage ../development/compilers/llvm/6 {
++  llvmPackages_6 = recurseIntoAttrs (callPackage ../development/compilers/llvm/6 {
+     inherit (stdenvAdapters) overrideCC;
+     buildLlvmTools = buildPackages.llvmPackages_6.tools;
+     targetLlvmLibraries = targetPackages.llvmPackages_6.libraries;
+-  };
++  });
+ 
+-  llvmPackages_7 = callPackage ../development/compilers/llvm/7 {
++  llvmPackages_7 = recurseIntoAttrs (callPackage ../development/compilers/llvm/7 {
+     inherit (stdenvAdapters) overrideCC;
+     buildLlvmTools = buildPackages.llvmPackages_7.tools;
+     targetLlvmLibraries = targetPackages.llvmPackages_7.libraries;
+-  };
++  });
+ 
+-  llvmPackages_8 = callPackage ../development/compilers/llvm/8 {
++  llvmPackages_8 = recurseIntoAttrs (callPackage ../development/compilers/llvm/8 {
+     inherit (stdenvAdapters) overrideCC;
+     buildLlvmTools = buildPackages.llvmPackages_8.tools;
+     targetLlvmLibraries = targetPackages.llvmPackages_8.libraries;
+-  };
++  });
+ 
+-  llvmPackages_9 = callPackage ../development/compilers/llvm/9 {
++  llvmPackages_9 = recurseIntoAttrs (callPackage ../development/compilers/llvm/9 {
+     inherit (stdenvAdapters) overrideCC;
+     buildLlvmTools = buildPackages.llvmPackages_9.tools;
+     targetLlvmLibraries = targetPackages.llvmPackages_9.libraries;
+-  };
++  });
+ 
+-  llvmPackages_10 = callPackage ../development/compilers/llvm/10 {
++  llvmPackages_10 = recurseIntoAttrs (callPackage ../development/compilers/llvm/10 {
+     inherit (stdenvAdapters) overrideCC;
+     buildLlvmTools = buildPackages.llvmPackages_10.tools;
+     targetLlvmLibraries = targetPackages.llvmPackages_10.libraries;
+-  };
++  });
+ 
+-  llvmPackages_11 = callPackage ../development/compilers/llvm/11 ({
++  llvmPackages_11 = recurseIntoAttrs (callPackage ../development/compilers/llvm/11 ({
+     inherit (stdenvAdapters) overrideCC;
+     buildLlvmTools = buildPackages.llvmPackages_11.tools;
+     targetLlvmLibraries = targetPackages.llvmPackages_11.libraries;
+   } // lib.optionalAttrs (stdenv.hostPlatform.isi686 && buildPackages.stdenv.cc.isGNU) {
+     stdenv = gcc7Stdenv;
+-  });
++  }));
+ 
+   llvmPackages_latest = llvmPackages_11;
+ 
+-  llvmPackages_rocm = callPackage ../development/compilers/llvm/rocm { };
++  llvmPackages_rocm = recurseIntoAttrs (callPackage ../development/compilers/llvm/rocm { });
+ 
+   lorri = callPackage ../tools/misc/lorri {
+     inherit (darwin.apple_sdk.frameworks) CoreServices Security;
