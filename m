@@ -1,23 +1,82 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py-cpuinfo: add sysctl to runtime dependencies
-Date: Sat, 06 Mar 2021 04:42:04 +0000
-Message-ID: <115220.rc588831788@nixpkgs.nixlore.dev>
-In-Reply-To: <115220.patch.d4b7278fbdf6@nixpkgs.nixlore.dev>
-References: <115220@nixpkgs.nixlore.dev> <115220.patch.d4b7278fbdf6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] aws-c-common: 0.4.64 -> 0.5.2, unmark musl broken, enable tests
+Date: Sat, 06 Mar 2021 04:43:26 +0000
+Message-ID: <115157.c791872575@nixpkgs.nixlore.dev>
+In-Reply-To: <115157@nixpkgs.nixlore.dev>
+References: <115157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115220#discussion_r588831788
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115157#issuecomment-791872575
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/py-cpuinfo/default.nix b/pkgs/development/python-modules/py-cpuinfo/default.nix
-> @@ -15,9 +17,12 @@ buildPythonPackage rec {
->       sha256 = "10qfaibyb2syiwiyv74l7d97vnmlk079qirgnw3ncklqjs0s3gbi";
->    };
->  
-> +  # On Darwin sysctl is used to read CPU information.
-> +  propagatedBuildInputs = lib.optionals stdenv.isDarwin [ sysctl ];
+Ok, this is ready. Looks like hercules-ci-agent has been failing on master since Jan 6? (cc @roberth just as a heads up)
 
-When propagating checkInputs shouldn't require sysctl but I tested it and the test fails. Maybe we need to hardcode the path or wrap python to set the path right?
+Result of `nixpkgs-review pr 115157` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages marked as broken and skipped:
+
+- fusionInventory
+- nix-exec
+- nixui
+
+  8 packages failed to build:
+
+- crystal2nix
+- haskellPackages.hercules-ci-agent
+- haskellPackages.update-nix-fetchgit
+- hercules-ci-agent
+- libnixxml
+- nix-du
+- python39Packages.nix-kernel
+- update-nix-fetchgit
+
+  45 packages built:
+
+- aws-c-cal
+- aws-c-common
+- aws-c-event-stream
+- aws-c-io
+- aws-checksums
+- aws-sdk-cpp
+- bundix
+- cabal2nix
+- cachix
+- crate2nix
+- dep2nix
+- go2nix
+- haskellPackages.cachix
+- haskellPackages.nix-paths
+- nix (nixStable)
+- nix-bundle
+- nix-direnv
+- nix-doc
+- nix-index
+- nix-pin
+- nix-plugins
+- nix-prefetch-bzr
+- nix-prefetch-cvs
+- nix-prefetch-docker
+- nix-prefetch-git
+- nix-prefetch-hg
+- nix-prefetch-scripts
+- nix-prefetch-svn
+- nix-serve
+- nix-update
+- nix-update-source
+- nixFlakes (nixUnstable)
+- nixos-generators
+- nixos-shell
+- nixpkgs-review
+- python37Packages.nix-kernel
+- python37Packages.nixpkgs
+- python37Packages.pythonix
+- python38Packages.nix-kernel
+- python38Packages.nixpkgs
+- python38Packages.pythonix
+- python39Packages.nixpkgs
+- python39Packages.pythonix
+- vgo2nix
+- vulnix
