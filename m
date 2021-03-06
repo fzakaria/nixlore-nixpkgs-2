@@ -1,33 +1,70 @@
 From: "Ozan Sener" <ozan@tella.tv>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ocamlPackages.ppxlib : Add 0.22.0
-Date: Sat, 06 Mar 2021 21:17:52 +0000
-Message-ID: <115291.patch.5757d5e54a78@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ocamlPackages.ppx_deriving : Add 5.2.1
+Date: Sat, 06 Mar 2021 21:17:53 +0000
+Message-ID: <115291.patch.61cb25ba9723@nixpkgs.nixlore.dev>
 In-Reply-To: <115291@nixpkgs.nixlore.dev>
 References: <115291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115291/commits/5757d5e54a789487b6951d1928894ad9db22a291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115291/commits/61cb25ba97234a39b602b56a302417b4d0b94b77
 X-GitHub-Login: ozanvos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/ppxlib/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../ocaml-modules/ppx_deriving/default.nix    | 29 +++++++++++++++----
+ 1 file changed, 24 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ppxlib/default.nix b/pkgs/development/ocaml-modules/ppxlib/default.nix
-index 03085a13cdf0..11b608e6ef5c 100644
---- a/pkgs/development/ocaml-modules/ppxlib/default.nix
-+++ b/pkgs/development/ocaml-modules/ppxlib/default.nix
-@@ -25,6 +25,10 @@ let param = {
-     sha256 = "1ciy6va2gjrpjs02kha83pzh0x1gkmfsfsdgabbs1v14a8qgfibm";
-     min_version = "4.07";
-   };
-+  "0.22.0" = {
-+    sha256 = "0kf7lgcwygf6zlx7rwddqpqvasa6v7xiq0bqal8vxlib6lpg074q";
-+    min_version = "4.07";
-+  };
- }."${version}"; in
+diff --git a/pkgs/development/ocaml-modules/ppx_deriving/default.nix b/pkgs/development/ocaml-modules/ppx_deriving/default.nix
+index 910e53900966..7d415bd894e0 100644
+--- a/pkgs/development/ocaml-modules/ppx_deriving/default.nix
++++ b/pkgs/development/ocaml-modules/ppx_deriving/default.nix
+@@ -1,15 +1,28 @@
+-{ lib, fetchurl, buildDunePackage
+-, cppo, ppxlib, ppx_derivers, result, ounit, ocaml-migrate-parsetree
++{ lib
++, fetchurl
++, buildDunePackage
++, cppo
++, ppxlib
++, ppx_derivers
++, result
++, ounit
++, ocaml-migrate-parsetree
++, ocaml-migrate-parsetree-2-1
+ }:
  
- if param ? max_version && lib.versionAtLeast ocaml.version param.max_version
+ let params =
+-  if lib.versionAtLeast ppxlib.version "0.15"
+-  then {
++  if lib.versionAtLeast ppxlib.version "0.20" then {
++    version = "5.2.1";
++    sha256 = "11h75dsbv3rs03pl67hdd3lbim7wjzh257ij9c75fcknbfr5ysz9";
++    useOMP2 = true;
++  } else if lib.versionAtLeast ppxlib.version "0.15" then {
+     version = "5.1";
+     sha256 = "1i64fd7qrfzbam5hfbl01r0sx4iihsahcwqj13smmrjlnwi3nkxh";
++    useOMP2 = false;
+   } else {
+     version = "5.0";
+     sha256 = "0fkzrn4pdyvf1kl0nwvhqidq01pnq3ql8zk1jd56hb0cxaw851w3";
++    useOMP2 = false;
+   }
+ ; in
+ 
+@@ -25,7 +38,13 @@ buildDunePackage rec {
+   };
+ 
+   buildInputs = [ ppxlib cppo ];
+-  propagatedBuildInputs = [ ocaml-migrate-parsetree ppx_derivers result ];
++  propagatedBuildInputs = [
++    (if params.useOMP2
++    then ocaml-migrate-parsetree-2-1
++    else ocaml-migrate-parsetree)
++    ppx_derivers
++    result
++  ];
+ 
+   doCheck = true;
+   checkInputs = [ ounit ];
