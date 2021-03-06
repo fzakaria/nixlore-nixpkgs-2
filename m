@@ -1,12 +1,12 @@
 From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jdt-ls: init at 0.67.0
-Date: Wed, 03 Mar 2021 09:29:03 +0000
-Message-ID: <107424.c789572402@nixpkgs.nixlore.dev>
+Date: Sat, 06 Mar 2021 12:16:08 +0000
+Message-ID: <107424.c791926910@nixpkgs.nixlore.dev>
 In-Reply-To: <107424@nixpkgs.nixlore.dev>
 References: <107424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107424#issuecomment-789572402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107424#issuecomment-791926910
 X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
