@@ -1,15 +1,26 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpdPackages.mod_auth_mellon: 0.13.1 -> 0.17.0
-Date: Sat, 06 Mar 2021 00:51:51 +0000
-Message-ID: <115135.c791819196@nixpkgs.nixlore.dev>
-In-Reply-To: <115135@nixpkgs.nixlore.dev>
-References: <115135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dovecot: 2.3.13 -> 2.3.14, dovecot_pigeonhole: 0.5.13 -> 0.5.14
+Date: Sat, 06 Mar 2021 00:52:55 +0000
+Message-ID: <115153.r605701953@nixpkgs.nixlore.dev>
+In-Reply-To: <115153@nixpkgs.nixlore.dev>
+References: <115153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115135#issuecomment-791819196
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115153#pullrequestreview-605701953
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build apacheHttpdPackages.mod_auth_mellon
+Approved.
+
+* [x] Diff LGTM
+* [x] Commits LGTM
+* [x] Builds via ``nix-review`` on ``x86-64-linux``:
+
+```
+3 packages built:
+dovecot dovecot_fts_xapian dovecot_pigeonhole
+```
+
+Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
