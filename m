@@ -1,25 +1,33 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [21.05] Python release Items
-Date: Sat, 06 Mar 2021 17:02:37 +0000
-Message-ID: <115272.c791990185@nixpkgs.nixlore.dev>
-In-Reply-To: <115272@nixpkgs.nixlore.dev>
-References: <115272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lxd: 4.11 -> 4.12
+Date: Sat, 06 Mar 2021 17:02:41 +0000
+Message-ID: <115273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115272#issuecomment-791990185
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115273
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should we bump the python package sets to python3.8 and 3.9?
 
-Yes, major updates are still needed. Its just a lot of work again. Core packages such as sphinx and security issue prone packages such as requests need to be updated.
+###### Motivation for this change
+https://discuss.linuxcontainers.org/t/lxd-4-12-has-been-released/10424
 
-> Is there any additional work needed for the 21.05 release in regards to python?
+###### Things done
 
-Then, in order of importance:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-1. The default interpreter needs to be changed to 3.9. Now that astroid has been updated to 2.5.0 on staging, I think that will work out. 
-2. Get rid of `python setup.py test` wherever that is used, because support for it was removed from `setuptools`.
-3. Make `pyproject` the default `format`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115273
+base-commit: 7173ab6f8e67e83ff03572b709c7ef19af38bb43
