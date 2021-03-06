@@ -1,21 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kitsas: init at 2.3
-Date: Sat, 06 Mar 2021 17:37:44 +0000
-Message-ID: <115270.rc588908794@nixpkgs.nixlore.dev>
-In-Reply-To: <115270.patch.8d75eaf225de@nixpkgs.nixlore.dev>
-References: <115270@nixpkgs.nixlore.dev> <115270.patch.8d75eaf225de@nixpkgs.nixlore.dev>
+Date: Sat, 06 Mar 2021 17:37:45 +0000
+Message-ID: <115270.r605773627@nixpkgs.nixlore.dev>
+In-Reply-To: <115270@nixpkgs.nixlore.dev>
+References: <115270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115270#discussion_r588908794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115270#pullrequestreview-605773627
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/kitsas/default.nix b/pkgs/applications/office/kitsas/default.nix
-> @@ -0,0 +1,47 @@
-> +{ lib, mkDerivation, fetchFromGitHub, qmake, qtsvg, qtcreator, libsForQt5, libzip, pkg-config  }:
-
-```suggestion
-{ lib, mkDerivation, fetchFromGitHub, qmake, qtsvg, qtcreator, poppler, libzip, pkg-config  }:
-```
+Changes requested.
