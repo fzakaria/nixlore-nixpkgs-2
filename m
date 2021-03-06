@@ -1,36 +1,37 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.msldap: 0.3.26 -> 0.3.27
-Date: Sat, 06 Mar 2021 12:46:46 +0000
-Message-ID: <115250.patch.cefbc882dc26@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.msldap: 0.3.26 -> 0.3.27
+Date: Sat, 06 Mar 2021 13:05:51 +0000
+Message-ID: <115250.c791935108@nixpkgs.nixlore.dev>
 In-Reply-To: <115250@nixpkgs.nixlore.dev>
 References: <115250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115250/commits/cefbc882dc261772fdc524248c12e53af48efe25
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115250#issuecomment-791935108
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/msldap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 115250` at cefbc882 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/msldap/default.nix b/pkgs/development/python-modules/msldap/default.nix
-index 2a57f2babeee..826a4fddae08 100644
---- a/pkgs/development/python-modules/msldap/default.nix
-+++ b/pkgs/development/python-modules/msldap/default.nix
-@@ -12,11 +12,11 @@
- 
- buildPythonPackage rec {
-   pname = "msldap";
--  version = "0.3.26";
-+  version = "0.3.27";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-cW1757NImdi5tz98qrspzEdI5Q/26ap2jVxyah44qR8=";
-+    sha256 = "sha256-tAMl1Xkb04Vfh18uS30eKX/IfeXhwER3J1lHXHxHlXY=";
-   };
- 
-   propagatedBuildInputs = [
+  6 packages built:
+
+- python37Packages.lsassy <https://gist.github.com/7acaaf1727bb20b898283bf32222cec5>
+- python37Packages.msldap <https://gist.github.com/26898fca686d13ab5fbf5f60a02b40ba>
+- python37Packages.pypykatz <https://gist.github.com/354a4ff4e4abcf61b92c6b04f484578a>
+- python38Packages.lsassy <https://gist.github.com/80f5a90cec99eff3d998267b1538ab96>
+- python38Packages.msldap <https://gist.github.com/583c6661402dc5b850137326caf8349e>
+- python38Packages.pypykatz <https://gist.github.com/b32eee7772076553ac75e9237b3c1984>
+
+--------
+
+Result of `nixpkgs-review pr 115250` at cefbc882 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- python37Packages.lsassy <https://gist.github.com/5065f9de7f465659fe0f68545e19232a>
+- python37Packages.msldap <https://gist.github.com/61d8ca8d4985d4da42a0a995839699a8>
+- python37Packages.pypykatz <https://gist.github.com/e556756c1d5f166d5ab023f357bc82f1>
+- python38Packages.lsassy <https://gist.github.com/8f3d588bf1cb9ae7fd689b3532448fd4>
+- python38Packages.msldap <https://gist.github.com/29701dee3584b7c5014b5b42784189b0>
+- python38Packages.pypykatz <https://gist.github.com/36f80435baae53b476f6f9afb1449114>
