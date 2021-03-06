@@ -1,75 +1,114 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ocamlPackages: recurse into all ocamlPackages sets
-Date: Sat, 06 Mar 2021 11:35:34 +0000
-Message-ID: <115246.patch.d39cde02dfc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ocaml-ng.ocamlPackages*: only build whitelisted packages on hydra
+Date: Sat, 06 Mar 2021 11:35:35 +0000
+Message-ID: <115246.patch.b1db382a2606@nixpkgs.nixlore.dev>
 In-Reply-To: <115246@nixpkgs.nixlore.dev>
 References: <115246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115246/commits/d39cde02dfc8249270b1beb5a208b28896a64a0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115246/commits/b1db382a2606196f0157747fff7e99084dd79ae0
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When testing changes to ocamlPackages it can often be hard to notice
-avoidable regressions in older ocamlPackages sets like the
-increased minimumOCamlVersion bound of a checkInput causing a dependent
-package to fail to evaluate in an older set altogether. By adding
-lib.recurseIntoAttrs to all ocamlPackages sets, test tools and ofborg
-will also evaluate older sets, making such problems noticeable more
-easily.
+recurseIntoAttrs creates _a lot_ of new build jobs for hydra for often
+little gain, i. e. the older package sets have a lot of broken packages
+that aren't really used by anyone, effectively wasting CPU time.
+Nevertheless it is nice to have them evaluated to find serious
+evaluation errors and to have the compilers and essential build tools
+as well as common dependencies built by hydra.
 
-Additionally Hydra will build these sets and offer prebuilt packages via
-the binary caches. An open question is if the stress this will cause is
-_really_ worth it for older ocaml versions where also a lot of hard to
-fix build failures exist at the moment (as a side note, we could use the
-comprehensive build report hydra would give us to go around and try to
-fix these packages or mark them as broken). I think we should at least
-set recurseIntoAttrs for the 4.08 package set and above. The current
-situation where you have to compile the 4.12 and 4.11 compiler yourself
-is just not acceptable in my opinion.
+This is achieved in this commit by conditionally adding an override
+setting hydraPlatforms = [] for all except a few whitelisted packages
+for the non-standard ocamlPackages sets. Currently the list is very
+short, but it can be expanded easily (suggestions are welcome).
+
+A glaring issue of this approach is that we need to constantly keep
+whitelist updated if we use non-standard ocamlPackages elsewhere or even
+expose it at the top level since the hydraPlatforms = [] would be
+propagated.
 ---
- pkgs/top-level/all-packages.nix   | 4 ++--
- pkgs/top-level/ocaml-packages.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/ocaml-packages.nix | 54 +++++++++++++++++++++++++++----
+ 1 file changed, 47 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 03fcbd4d1012..b9bef69b5408 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10843,10 +10843,10 @@ in
-     ocamlPackages = ocaml-ng.ocamlPackages_4_05;
-   };
- 
--  ocaml-ng = callPackage ./ocaml-packages.nix { };
-+  ocaml-ng = recurseIntoAttrs (callPackage ./ocaml-packages.nix { });
-   ocaml = ocamlPackages.ocaml;
- 
--  ocamlPackages = recurseIntoAttrs ocaml-ng.ocamlPackages;
-+  ocamlPackages = ocaml-ng.ocamlPackages;
- 
-   ocaml-crunch = ocamlPackages.crunch.bin;
- 
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index a0556ccecb16..3a2dd887bb0e 100644
+index 3a2dd887bb0e..faec90199c2e 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -4,7 +4,7 @@ let
+@@ -1,8 +1,49 @@
+ { lib, newScope, pkgs, config }:
+ 
+ let
++  defaultVersion = [ "4" "10" ];
++
    liftJaneStreet = self: super: super.janeStreet // super;
  
++  whitelist = ocamlVersion: [
++    "ocaml"
++    "dune_2"
++    "stog"
++    "google-drive-ocamlfuse"
++    "hol_light"
++    "dune-release"
++    "reason"
++    "bap"
++    "findlib"
++    "ctypes"
++  ] ++ lib.optionals (lib.versionOlder ocamlVersion "4.12") [
++    "dune_1"
++  ];
++
++  # override setting hydraPlatforms = [] for all packages in
++  # ocamlPackages except a few whitelisted ones
++  normalPkgsNoHydra = self: super:
++    let
++      isDefaultVersion = v:
++        lib.take 2 (lib.splitVersion v) == defaultVersion;
++      transformAttr = name: value:
++        let
++          allowedAttrs = whitelist super.ocaml.version;
++        in
++          if lib.elem name allowedAttrs || !lib.isDerivation value
++          then value
++          else value // {
++            meta = (value.meta or {}) // {
++              hydraPlatforms = [];
++            };
++          };
++    in
++      if isDefaultVersion super.ocaml.version
++      then super # default set gets no special treatment
++      else lib.mapAttrs transformAttr super;
++
++  overrides = lib.composeExtensions liftJaneStreet normalPkgsNoHydra;
++
    mkOcamlPackages = ocaml:
--    (lib.makeScope newScope (self: with self;
-+    (lib.makeScope newScope (self: with self; (lib.recurseIntoAttrs
+     (lib.makeScope newScope (self: with self; (lib.recurseIntoAttrs
    {
-     inherit ocaml;
- 
-@@ -1396,7 +1396,7 @@ let
+@@ -1396,11 +1437,10 @@ let
  
      hol_light = callPackage ../applications/science/logic/hol_light { };
  
--  })).overrideScope' liftJaneStreet;
-+  }))).overrideScope' liftJaneStreet;
+-  }))).overrideScope' liftJaneStreet;
+-
+-in let inherit (pkgs) callPackage; in rec
+-{
++  }))).overrideScope' overrides;
  
- in let inherit (pkgs) callPackage; in rec
- {
++in let inherit (pkgs) callPackage; in lib.fix
++(self: {
+   ocamlPackages_4_00_1 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.00.1.nix { });
+ 
+   ocamlPackages_4_01_0 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.01.0.nix { });
+@@ -1427,7 +1467,7 @@ in let inherit (pkgs) callPackage; in rec
+ 
+   ocamlPackages_4_12 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.12.nix { });
+ 
+-  ocamlPackages_latest = ocamlPackages_4_12;
++  ocamlPackages_latest = self.ocamlPackages_4_12;
+ 
+-  ocamlPackages = ocamlPackages_4_10;
+-}
++  ocamlPackages = self."ocamlPackages_${lib.concatStringsSep "_" defaultVersion}";
++})
