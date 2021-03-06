@@ -1,15 +1,20 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xfce: enable notification daemon by default
-Date: Sat, 06 Mar 2021 17:45:23 +0000
-Message-ID: <115130.c791998496@nixpkgs.nixlore.dev>
-In-Reply-To: <115130@nixpkgs.nixlore.dev>
-References: <115130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnvim: fix install phase with Rust with custom target
+Date: Sat, 06 Mar 2021 17:46:15 +0000
+Message-ID: <115267.c791998607@nixpkgs.nixlore.dev>
+In-Reply-To: <115267@nixpkgs.nixlore.dev>
+References: <115267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115130#issuecomment-791998496
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115267#issuecomment-791998607
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got it, thank you! Going to land this for now then :)
+Result of `nixpkgs-review pr 115267` at ec5fb3cc run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- gnvim <https://gist.github.com/17ac2dfe4ea1de9f590c55c6385a545b>
+- gnvim-unwrapped <https://gist.github.com/f85d3a670cc6d5bfd3776ddb060507d6>
