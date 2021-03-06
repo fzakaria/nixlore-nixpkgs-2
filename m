@@ -1,24 +1,27 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "koslambrou" <koslambrou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trustme: skip disallowed w+x test on aarch64-darwin
-Date: Sat, 06 Mar 2021 18:10:09 +0000
-Message-ID: <115226.rc588912398@nixpkgs.nixlore.dev>
-In-Reply-To: <115226.rc588887749@nixpkgs.nixlore.dev>
-References: <115226@nixpkgs.nixlore.dev> <115226.rc588887749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eddy: init at 1.2.1
+Date: Sat, 06 Mar 2021 18:15:03 +0000
+Message-ID: <115261.rc588912833@nixpkgs.nixlore.dev>
+In-Reply-To: <115261.rc588910544@nixpkgs.nixlore.dev>
+References: <115261@nixpkgs.nixlore.dev> <115261.rc588910544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115226#discussion_r588912398
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115261#discussion_r588912833
+X-GitHub-Login: koslambrou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/trustme/default.nix b/pkgs/development/python-modules/trustme/default.nix
-> @@ -32,8 +33,12 @@ buildPythonPackage rec {
->      futures
->    ];
->  
-> +  # aarch64-darwin forbids W+X memory, but this tests depends on it:
-> +  # * https://github.com/pyca/pyopenssl/issues/873
-> +  pytestFlags = lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) "-k 'not test_pyopenssl_end_to_end'";
+> diff --git a/pkgs/applications/graphics/eddy/default.nix b/pkgs/applications/graphics/eddy/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    python37Packages.rfc3987
+> +    python37Packages.JPype1
+> +    python37Packages.pyqt5
+> +  ];
+> +
+> +  doCheck = false;
+> +
+> +  HOME = "/tmp";
 
-Sure, amended
+What do you mean? If I don't set that env, the package can't be build.
