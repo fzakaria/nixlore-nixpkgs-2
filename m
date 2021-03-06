@@ -1,17 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Dlang update
-Date: Sat, 06 Mar 2021 17:51:17 +0000
-Message-ID: <115265.r605774518@nixpkgs.nixlore.dev>
-In-Reply-To: <115265@nixpkgs.nixlore.dev>
-References: <115265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passphrase2pgp: init at 1.1.0
+Date: Sat, 06 Mar 2021 17:52:33 +0000
+Message-ID: <115263.rc588910390@nixpkgs.nixlore.dev>
+In-Reply-To: <115263.patch.d7cf422f7ece@nixpkgs.nixlore.dev>
+References: <115263@nixpkgs.nixlore.dev> <115263.patch.d7cf422f7ece@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115265#pullrequestreview-605774518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115263#discussion_r588910390
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/security/passphrase2pgp/default.nix b/pkgs/tools/security/passphrase2pgp/default.nix
+> @@ -0,0 +1,25 @@
+> +{ lib, pandoc, buildGoModule, fetchFromGitHub }:
+> +buildGoModule rec {
 
-Replaces this pr #115133?
+```suggestion
+{ lib, pandoc, buildGoModule, fetchFromGitHub }:
+
+buildGoModule rec {
+```
