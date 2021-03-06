@@ -1,15 +1,15 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zs-apc-spdu-ctl: init at 0.0.2
-Date: Sat, 06 Mar 2021 21:03:23 +0000
-Message-ID: <114283.c792054182@nixpkgs.nixlore.dev>
-In-Reply-To: <114283@nixpkgs.nixlore.dev>
-References: <114283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warsow: clean up
+Date: Sat, 06 Mar 2021 21:12:30 +0000
+Message-ID: <114330.merged.1615065150@nixpkgs.nixlore.dev>
+In-Reply-To: <114330@nixpkgs.nixlore.dev>
+References: <114330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114283#issuecomment-792054182
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114330
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok.
+Merged into master as 49571f6a42a2da492e180772273f75b4264c10e7.
