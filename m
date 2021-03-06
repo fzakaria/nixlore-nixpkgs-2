@@ -1,72 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minitube: 3.6 -> 3.8.1
-Date: Sat, 06 Mar 2021 10:59:18 +0000
-Message-ID: <115241.c791912244@nixpkgs.nixlore.dev>
-In-Reply-To: <115241@nixpkgs.nixlore.dev>
-References: <115241@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: 89.0.4389.72 -> 89.0.4389.82
+Date: Sat, 06 Mar 2021 11:00:52 +0000
+Message-ID: <115243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115241#issuecomment-791912244
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115243
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115241` at b857d984 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built:
+###### Things done
 
-- minitube <https://gist.github.com/9988cb16be4972d82191d95cf4428e48>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  2 suggestions:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/applications/video/minitube/default.nix:36:5:
-```
-   |
-36 |     maintainers = with maintainers; [ ];
-   |     ^
-```
-- warning: unnecessary-parallel-building <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unnecessary-parallel-building.md>
-
-Meson, CMake and qmake already set `enableParallelBuilding = true` by default so it is not necessary.
-
-Near pkgs/applications/video/minitube/default.nix:24:3:
-```
-   |
-24 |   enableParallelBuilding = true;
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 115241` at b857d984 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- minitube <https://gist.github.com/71ab0b9ef92bd77bdfa280d540ab544d>
-
-  2 suggestions:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/applications/video/minitube/default.nix:36:5:
-```
-   |
-36 |     maintainers = with maintainers; [ ];
-   |     ^
-```
-- warning: unnecessary-parallel-building <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unnecessary-parallel-building.md>
-
-Meson, CMake and qmake already set `enableParallelBuilding = true` by default so it is not necessary.
-
-Near pkgs/applications/video/minitube/default.nix:24:3:
-```
-   |
-24 |   enableParallelBuilding = true;
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115243
+base-commit: 158578de40d9ca117f7e69d80eeb28e8dac583fe
