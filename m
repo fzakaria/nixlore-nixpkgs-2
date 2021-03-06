@@ -1,30 +1,33 @@
-From: "mrkkrp" <mrkkrp@users.noreply.github.com>
+From: "koslambrou" <koslambrou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nginx is not serving files
-Date: Sat, 06 Mar 2021 15:32:01 +0000
-Message-ID: <115208.c791973062@nixpkgs.nixlore.dev>
-In-Reply-To: <115208@nixpkgs.nixlore.dev>
-References: <115208@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] eddy: init at 1.2.1
+Date: Sat, 06 Mar 2021 15:32:24 +0000
+Message-ID: <115261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115208#issuecomment-791973062
-X-GitHub-Login: mrkkrp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115261
+X-GitHub-Login: koslambrou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created a diff between those commits.
+#### Motivation for this change
 
-Maybe this causes it?
-```
-+     <para>
-+       Nginx is also started with the systemd option <literal>ProtectHome = mkDefault true;</literal>
-+       which forbids it to read anything from <literal>/home</literal>, <literal>/root</literal>
-+       and <literal>/run/user</literal> (see
-+       <link xlink:href="https://www.freedesktop.org/software/systemd/man/systemd.exec.html#ProtectHome=">ProtectHome docs</link>
-+       for details).
-+       If you require serving files from home directories, you may choose to set e.g.
-+<programlisting>
-+systemd.services.nginx.serviceConfig.ProtectHome = "read-only";
-+</programlisting>
-+     </para>
-```
+Add new package in nixpkgs
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115261
+base-commit: 3175628b30394709a9a18c1e92a9fa4d74ed2764
