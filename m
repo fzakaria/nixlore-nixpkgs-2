@@ -1,39 +1,50 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] add clang${n}Stdenv aliases, just like gcc${n}Stdenv
-Date: Sat, 06 Mar 2021 20:05:03 +0000
-Message-ID: <115288.patch.1906aacec33e@nixpkgs.nixlore.dev>
-In-Reply-To: <115288@nixpkgs.nixlore.dev>
-References: <115288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitlbee-facebook: 1.2.1 -> 1.2.2
+Date: Sat, 06 Mar 2021 20:05:10 +0000
+Message-ID: <115285.c792043658@nixpkgs.nixlore.dev>
+In-Reply-To: <115285@nixpkgs.nixlore.dev>
+References: <115285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115288/commits/1906aacec33eec5780136fed3058a4a91998d762
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115285#issuecomment-792043658
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/aliases.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Result of `nixpkgs-review pr 115285` at f9d44f6f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 84adc261adc7..202684c2f896 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -99,6 +99,16 @@ mapAliases ({
-   cinepaint = throw "cinepaint has been removed from nixpkgs, as it was unmaintained"; # added 2019-12-10
-   cifs_utils = cifs-utils; # added 2016-08
-   ckb = ckb-next; # added 2018-10-21
-+
-+  # these are for convenience, not for backward compat and shouldn't expire
-+  clang5Stdenv = lowPrio llvmPackages_5.stdenv;
-+  clang6Stdenv = lowPrio llvmPackages_6.stdenv;
-+  clang7Stdenv = lowPrio llvmPackages_7.stdenv;
-+  clang8Stdenv = lowPrio llvmPackages_8.stdenv;
-+  clang9Stdenv = lowPrio llvmPackages_9.stdenv;
-+  clang10Stdenv = lowPrio llvmPackages_10.stdenv;
-+  clang11Stdenv = lowPrio llvmPackages_11.stdenv;
-+
-   clangAnalyzer = clang-analyzer;  # added 2015-02-20
-   clawsMail = claws-mail; # added 2016-04-29
-   clutter_gtk = clutter-gtk; # added 2018-02-25
+  1 package built:
+
+- bitlbee-facebook <https://gist.github.com/79f4b438648eedf471e67aed02237fe4>
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/applications/networking/instant-messengers/bitlbee-facebook/default.nix:1:25:
+```
+  |
+1 | { lib, fetchFromGitHub, fetchpatch, stdenv, bitlbee, autoconf, automake, libtool, pkg-config, json-glib }:
+  |                         ^
+```
+--------
+
+Result of `nixpkgs-review pr 115285` at f9d44f6f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- bitlbee-facebook <https://gist.github.com/ef54babd16f8a1b93bb82fb8baab54e0>
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/applications/networking/instant-messengers/bitlbee-facebook/default.nix:1:25:
+```
+  |
+1 | { lib, fetchFromGitHub, fetchpatch, stdenv, bitlbee, autoconf, automake, libtool, pkg-config, json-glib }:
+  |                         ^
+```
