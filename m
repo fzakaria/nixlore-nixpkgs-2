@@ -1,17 +1,15 @@
-From: "davegallant" <davegallant@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.1.17 -> 2.1.29
-Date: Sat, 06 Mar 2021 19:10:24 +0000
-Message-ID: <115280.c792028757@nixpkgs.nixlore.dev>
-In-Reply-To: <115280@nixpkgs.nixlore.dev>
-References: <115280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nyxt: change meta.platforms to platforms.all
+Date: Sat, 06 Mar 2021 19:10:50 +0000
+Message-ID: <115232.merged.1615057850@nixpkgs.nixlore.dev>
+In-Reply-To: <115232@nixpkgs.nixlore.dev>
+References: <115232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115280#issuecomment-792028757
-X-GitHub-Login: davegallant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115232
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please use nixpkgs-fmt which does not enforce short lines.
-
-Fixed. My apologies. My editor had `nixfmt` on save.
+Merged into master as 7d15e227cf3b30cddd083370814b8d1a2f05ed49.
