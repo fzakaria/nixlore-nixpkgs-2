@@ -1,38 +1,38 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.configshell: 1.1.28 -> 1.1.29
-Date: Sat, 06 Mar 2021 19:01:24 +0000
-Message-ID: <115281.patch.7adf9e90559a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] targetcli: 2.1.53 -> 2.1.54
+Date: Sat, 06 Mar 2021 19:01:25 +0000
+Message-ID: <115281.patch.d178471fadd0@nixpkgs.nixlore.dev>
 In-Reply-To: <115281@nixpkgs.nixlore.dev>
 References: <115281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115281/commits/7adf9e90559a70473ee5fbcba9ef53d6a5850949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115281/commits/d178471fadd0cb85aa79e19be15144da4efc63a8
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/configshell/default.nix | 4 ++--
+ pkgs/os-specific/linux/targetcli/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/configshell/default.nix b/pkgs/development/python-modules/configshell/default.nix
-index a41d077f22df..9f67aacf2d4e 100644
---- a/pkgs/development/python-modules/configshell/default.nix
-+++ b/pkgs/development/python-modules/configshell/default.nix
+diff --git a/pkgs/os-specific/linux/targetcli/default.nix b/pkgs/os-specific/linux/targetcli/default.nix
+index 4d3446d5a5d6..f08ac284f23c 100644
+--- a/pkgs/os-specific/linux/targetcli/default.nix
++++ b/pkgs/os-specific/linux/targetcli/default.nix
 @@ -2,13 +2,13 @@
  
- buildPythonPackage rec {
-   pname = "configshell";
--  version = "1.1.28";
-+  version = "1.1.29";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "targetcli";
+-  version = "2.1.53";
++  version = "2.1.54";
  
    src = fetchFromGitHub {
      owner = "open-iscsi";
      repo = "${pname}-fb";
      rev = "v${version}";
--    sha256 = "1ym2hkvmmacgy21wnjwzyrcxyl3sx4bcx4hc51vf4lzcnj589l68";
-+    sha256 = "0mjj3c9335sph8rhwww7j4zvhyk896fbmx887vibm89w3jpvjjr9";
+-    sha256 = "1qrq7y5hnghzbxgrxgl153n8jlhw31kqjbr93jsvlvhz5b3ci750";
++    sha256 = "1kbbvx0lba96ynr5iwws9jpi319m4rzph4bmcj7yfb37k8mi161v";
    };
  
-   propagatedBuildInputs = [ pyparsing six urwid ];
+   propagatedBuildInputs = with python3.pkgs; [ configshell rtslib ];
