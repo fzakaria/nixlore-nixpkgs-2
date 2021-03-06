@@ -1,25 +1,21 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libsForQt5.mauikit: init at 1.2.1
-Date: Sat, 06 Mar 2021 15:17:45 +0000
-Message-ID: <115242.c791970305@nixpkgs.nixlore.dev>
-In-Reply-To: <115242@nixpkgs.nixlore.dev>
-References: <115242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cython: 0.29.21 -> 0.29.22, backport Cython 3.0 trashcan support
+Date: Sat, 06 Mar 2021 15:18:13 +0000
+Message-ID: <115200.c791970373@nixpkgs.nixlore.dev>
+In-Reply-To: <115200@nixpkgs.nixlore.dev>
+References: <115200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115242#issuecomment-791970305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115200#issuecomment-791970373
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should I fetch the source from https://download.kde.org/stable/maui/ instead?
+> @FRidh I just noticed #114452 while rebasing patches that depended on this. I am afraid the cypari2 upgrade there could cause Sage test failures, so can this land on staging-next directly? 
 
-I think either is fine.
+No, its too big a rebuild and staging-next has been stuck already too long.
 
-> Should I include all dependencies listed at https://invent.kde.org/maui/index-fm#dependencies even though it builds and runs fine without?
+> If not, I would be grateful if you could drop the cypari2 update from #114452 (7a3db26) so I could land it on staging along with Sage test fixes. Thanks!
 
-Maybe some of these are propagated already?
-
-> Should I put stuff like kirigami2 in mauikit's propagatedBuildInputs?
-
-Why? Mauikit apparently does not need it itself, so it should not be an input for itself.
+Feel free to open a PR with a revert if it is needed. I see now it isn't the first time.
