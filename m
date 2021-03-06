@@ -1,15 +1,26 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py-cpuinfo: add sysctl to runtime dependencies
-Date: Sat, 06 Mar 2021 02:11:37 +0000
-Message-ID: <115220.c791841156@nixpkgs.nixlore.dev>
-In-Reply-To: <115220@nixpkgs.nixlore.dev>
-References: <115220@nixpkgs.nixlore.dev>
+Subject: Package request: pantheon-tweaks
+Date: Sat, 06 Mar 2021 02:15:39 +0000
+Message-ID: <115222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115220#issuecomment-791841156
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115222
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased.
+**Project description**
+Pantheon Tweaks is a Switchboard plug allowing users to somewhat tweak Pantheon (elementary OS's DE) settings of the more hidden kind, not normally available from Switchboard. As NixOS has Pantheon packaged, it might be of use in Nixpkgs.
+
+**Metadata**
+
+* homepage URL: https://github.com/pantheon-tweaks/pantheon-tweaks/
+* source URL: https://github.com/pantheon-tweaks/pantheon-tweaks/
+* license: `stdenv.lib.meta.licenses.gpl3Only`
+* platforms: same as Pantheon
+
+Depending on Pantheon version currently in Nixpkgs, the predecessor elementary-tweaks, also GPLv3, might be of more use: https://github.com/elementary-tweaks/elementary-tweaks
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/115222
