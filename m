@@ -1,15 +1,23 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kubernetes-helm: support plugins
-Date: Wed, 03 Mar 2021 20:33:53 +0000
-Message-ID: <106901.c790036656@nixpkgs.nixlore.dev>
-In-Reply-To: <106901@nixpkgs.nixlore.dev>
-References: <106901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/acme: Fixes for account creation and remove tmpfiles usage
+Date: Sat, 06 Mar 2021 18:30:24 +0000
+Message-ID: <106857.rc588914618@nixpkgs.nixlore.dev>
+In-Reply-To: <106857.patch.514a0b6d8adf@nixpkgs.nixlore.dev>
+References: <106857@nixpkgs.nixlore.dev> <106857.patch.514a0b6d8adf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106901#issuecomment-790036656
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106857#discussion_r588914618
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~I'm getting some funny errors when I try to use `wrapHelm` in a `mkShell`~ PEBKAC :smile:
+> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+> @@ -248,13 +272,18 @@ let
+>  
+>        # Working directory will be /tmp
+>        script = ''
+> -        set -euo pipefail
+> +        set -euxo pipefail
+
+Oh man, is this annoying.
