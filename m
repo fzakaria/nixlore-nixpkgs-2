@@ -1,23 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.1.17 -> 2.1.29
-Date: Sat, 06 Mar 2021 20:11:45 +0000
-Message-ID: <115280.rc588925503@nixpkgs.nixlore.dev>
-In-Reply-To: <115280.patch.6f4b61d2ce39@nixpkgs.nixlore.dev>
-References: <115280@nixpkgs.nixlore.dev> <115280.patch.6f4b61d2ce39@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: Jumpdrive
+Date: Sat, 06 Mar 2021 20:13:13 +0000
+Message-ID: <115254.c792044793@nixpkgs.nixlore.dev>
+In-Reply-To: <115254@nixpkgs.nixlore.dev>
+References: <115254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115280#discussion_r588925503
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115254#issuecomment-792044793
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
-> @@ -29,13 +24,13 @@ let
->  in
->  with py.pkgs; buildPythonApplication rec {
->    pname = "awscli2";
-> -  version = "2.1.17"; # N.B: if you change this, change botocore to a matching version too
-> +  version = "2.1.29"; # N.B: if you change this, change botocore to a matching version too
+Oh, and if we're talking Librem 5 or Pinetab...
 
-Does botocore require an update?
+Making it work for the Librem 5 should be trivial enough, once there is a Mobile NixOS port for the Librem 5. Which, I don't have it planned personally, I can help someone with the device to do it. Since it's a mainline-ish u-boot based target, it should be trivial to go about 90% of the way.
+
+The Pinetab is basically a big Pinephone without the modem, so porting Mobile NixOS to the Pinetab should be trivial enough, and the required changes to make it work for the Pinetab would be the same for the Pinephone
+
+If we're talking other targets, well, Jumpdrive does not support them! But Target Disk Mode already supports (as in verified to work well) RK3399 chromeos-based devices, the pinebook pro (out of tree), and could be made to work with Android devices with planned upcoming features (it's dangerous to use as-is on Android devices).
