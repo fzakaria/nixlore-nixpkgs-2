@@ -1,15 +1,17 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xfce: enable notification daemon by default
-Date: Sat, 06 Mar 2021 17:50:53 +0000
-Message-ID: <115130.c791999425@nixpkgs.nixlore.dev>
-In-Reply-To: <115130@nixpkgs.nixlore.dev>
-References: <115130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Dlang update
+Date: Sat, 06 Mar 2021 17:51:17 +0000
+Message-ID: <115265.r605774518@nixpkgs.nixlore.dev>
+In-Reply-To: <115265@nixpkgs.nixlore.dev>
+References: <115265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115130#issuecomment-791999425
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115265#pullrequestreview-605774518
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(looks like CONTRIBUTING.md changed on Jul 22, 2017 to switch to the `nixos/<module>` format… welp, guess now's a good time to update)
+Changes requested.
+
+Replaces this pr #115133?
