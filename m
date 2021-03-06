@@ -1,25 +1,34 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py-cpuinfo: add sysctl to runtime dependencies
-Date: Sat, 06 Mar 2021 02:39:33 +0000
-Message-ID: <115220.rc588819753@nixpkgs.nixlore.dev>
-In-Reply-To: <115220.rc588818526@nixpkgs.nixlore.dev>
-References: <115220@nixpkgs.nixlore.dev> <115220.rc588818526@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] apacheHttpdPackages.mod_auth_mellon: 0.13.1 -> 0.17.0
+Date: Sat, 06 Mar 2021 02:41:03 +0000
+Message-ID: <115223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115220#discussion_r588819753
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115223
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/py-cpuinfo/default.nix b/pkgs/development/python-modules/py-cpuinfo/default.nix
-> @@ -15,6 +17,10 @@ buildPythonPackage rec {
->       sha256 = "10qfaibyb2syiwiyv74l7d97vnmlk079qirgnw3ncklqjs0s3gbi";
->    };
->  
-> +  # On Darwin sysctl is used to read CPU information.
-> +  nativeBuildInputs = lib.optionals stdenv.isDarwin [ sysctl ];
+(cherry picked from commit 90649bacfbc4fd5a8d77f23135d34bc69ca10229)
 
-Don't you need `sysctl` in `propagatedBuildInputs` if you want to use `py-cpuinfo` somewhere?
+###### Motivation for this change
+Backport of https://github.com/NixOS/nixpkgs/pull/115135, closes https://github.com/NixOS/nixpkgs/issues/93102.
 
-I've tried removing `sysctl` from `nativeBuildInputs` and the tests fail. It works with `checkInputs` so I amended to use that.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115223
+base-commit: 1ac507ba981970c8e864624542e31eb1f4049751
