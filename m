@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] re2c: fix CVE-2018-21232
-Date: Fri, 05 Mar 2021 23:26:35 +0000
-Message-ID: <114391.merged.1614986795@nixpkgs.nixlore.dev>
-In-Reply-To: <114391@nixpkgs.nixlore.dev>
-References: <114391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Sat, 06 Mar 2021 01:50:47 +0000
+Message-ID: <114452.c791835866@nixpkgs.nixlore.dev>
+In-Reply-To: <114452@nixpkgs.nixlore.dev>
+References: <114452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114391
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452#issuecomment-791835866
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 94a59ecc7b9eb3a1a267d4ca0ddfc9fbee68b62d.
+#115220 fixes py-cpunfo on Darwin.
