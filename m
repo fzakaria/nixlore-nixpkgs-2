@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: k2pdfopt is missing tesseract data
-Date: Fri, 05 Mar 2021 17:08:39 +0000
-Message-ID: <96492.closed.1614964119@nixpkgs.nixlore.dev>
-In-Reply-To: <96492@nixpkgs.nixlore.dev>
-References: <96492@nixpkgs.nixlore.dev>
+Subject: Re: picard records chromaprint's store path in its INI file but doesn't update that path when chromaprint changes
+Date: Sat, 06 Mar 2021 09:03:03 +0000
+Message-ID: <96199.c791899257@nixpkgs.nixlore.dev>
+In-Reply-To: <96199@nixpkgs.nixlore.dev>
+References: <96199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96492
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96199#issuecomment-791899257
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Still an issue.
