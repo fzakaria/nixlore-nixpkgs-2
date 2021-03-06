@@ -1,15 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xfce: enable notification daemon by default
-Date: Sat, 06 Mar 2021 18:04:15 +0000
-Message-ID: <115130.merged.1615053855@nixpkgs.nixlore.dev>
-In-Reply-To: <115130@nixpkgs.nixlore.dev>
-References: <115130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.transformers: 4.3.2 -> 4.3.3
+Date: Sat, 06 Mar 2021 18:06:18 +0000
+Message-ID: <115236.merged.1615053978@nixpkgs.nixlore.dev>
+In-Reply-To: <115236@nixpkgs.nixlore.dev>
+References: <115236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115130
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115236
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 393d3000557f04763b35a27f2ac96d486922cab9.
+Merged into master as 1b05fbd1132aaa3ef042a972682744c19b554c92.
