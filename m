@@ -1,23 +1,29 @@
 From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lrzip: 0.640 -> 0.641
-Date: Sat, 06 Mar 2021 04:28:21 +0000
-Message-ID: <115224.c791870541@nixpkgs.nixlore.dev>
-In-Reply-To: <115224@nixpkgs.nixlore.dev>
-References: <115224@nixpkgs.nixlore.dev>
+Date: Sat, 06 Mar 2021 04:32:51 +0000
+Message-ID: <115224.rc588830848@nixpkgs.nixlore.dev>
+In-Reply-To: <115224.patch.e0ba4d7673a6@nixpkgs.nixlore.dev>
+References: <115224@nixpkgs.nixlore.dev> <115224.patch.e0ba4d7673a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115224#issuecomment-791870541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115224#discussion_r588830848
 X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might be a good idea to add yourself to the list of `meta.maintainers` for this package, e.g.
-```nix
-  meta = {
-   # ...
-   maintainers = with lib.maintainers; [ ajs124 ];
-   # ...
-  };
+> diff --git a/pkgs/tools/compression/lrzip/default.nix b/pkgs/tools/compression/lrzip/default.nix
+> @@ -1,12 +1,12 @@
+> [...]
+>  
+>    src = fetchurl {
+>      url = "http://ck.kolivas.org/apps/lrzip/${pname}-${version}.tar.xz";
+> -    sha256 = "175466drfpz8rsfr0pzfn5rqrj3wmcmcs3i2sfmw366w2kbjm4j9";
+> +    sha256 = "0ziyanspd96dc3lp2qdcylc7aq8dhb511jhqrhxvlp502fjqjqrc";
+>    };
+>  
+>    buildInputs = [ zlib lzo bzip2 lz4 nasm perl ];
+
+```suggestion
+  buildInputs = [ bzip2 lz4 lzo nasm perl zlib ];
 ```
-as this seems to be the second time you version-bumped this package.
