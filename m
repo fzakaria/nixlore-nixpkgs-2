@@ -1,35 +1,63 @@
-From: "jpas" <jpas@users.noreply.github.com>
+From: "Jarrod Pas" <jarrod@jarrodpas.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.lol, haskellPackages.lol-apps, haskellPackages.lol-cpp: unbreak build
-Date: Sat, 06 Mar 2021 06:57:14 +0000
-Message-ID: <115233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.lol, haskellPackages.lol-apps, haskellPackages.lol-cpp: unbreak build
+Date: Sat, 06 Mar 2021 06:57:15 +0000
+Message-ID: <115233.patch.2a37f5fbc941@nixpkgs.nixlore.dev>
+In-Reply-To: <115233@nixpkgs.nixlore.dev>
+References: <115233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115233/commits/2a37f5fbc9419fc2626435227470a851441c9d3c
 X-GitHub-Login: jpas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The build is currently broken.
-
-###### Things done
-
-I've opened cpeikert/Lol#42 to get the relevant fixes upstream, but I'm waiting on their end to update and/or push it to hackage.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115233
-base-commit: df8f2736d54dfc8eac8f648b05f87b5eac2c1241
+ pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix | 4 ++++
+ pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix | 5 +++++
+ .../haskell-modules/configuration-hackage2nix.yaml           | 3 ---
+ 3 files changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
+index bcce0bb897c5..1a4364b126f1 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
+@@ -106,4 +106,8 @@ self: super: {
+   # https://github.com/haskellari/time-compat/issues/23
+   time-compat = dontCheck super.time-compat;
+ 
++  # Builds only with ghc-8.10.x due to dependency on singleton-2.7
++  lol = markBroken super.lol;
++  lol-apps = markBroken super.lol-apps;
++  lol-cpp = markBroken super.lol-cpp;
+ }
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
+index e6e0f690fe79..7f78525eded6 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
+@@ -129,4 +129,9 @@ self: super: {
+ 
+   # vector 0.12.2 indroduced doctest checks that don‘t work on older compilers
+   vector = dontCheck super.vector;
++
++  # Builds only with ghc-8.10.x due to dependency on singleton-2.7
++  lol = markBroken super.lol;
++  lol-apps = markBroken super.lol-apps;
++  lol-cpp = markBroken super.lol-cpp;
+ }
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index ca8b927cc174..c4cc54686f57 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -7773,11 +7773,8 @@ broken-packages:
+   - lojbanParser
+   - lojbanXiragan
+   - lojysamban
+-  - lol
+-  - lol-apps
+   - lol-benches
+   - lol-calculus
+-  - lol-cpp
+   - lol-repa
+   - lol-tests
+   - lol-typing
