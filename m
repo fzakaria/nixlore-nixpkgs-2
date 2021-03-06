@@ -1,21 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages: recurse into all ocamlPackages sets
-Date: Sat, 06 Mar 2021 17:08:41 +0000
-Message-ID: <115246.c791991215@nixpkgs.nixlore.dev>
-In-Reply-To: <115246@nixpkgs.nixlore.dev>
-References: <115246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncthing: 1.13.1 -> 1.14.0
+Date: Sat, 06 Mar 2021 17:15:15 +0000
+Message-ID: <115274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115246#issuecomment-791991215
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115274
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This PR causes 5000+ (re)builds. If these are 5000+ new builds, then I am against this change.
 
-6618 new packages per platform.
+###### Motivation for this change
+https://forum.syncthing.net/t/syncthing-v1-14-0/16430
 
-> How long does it take to build the whole ocaml set on say a quad core machine?
+###### Things done
 
-With a max of 40 concurrent jobs half of the packages (~3500 of ~6618) took 35 minutes.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115274
+base-commit: 7173ab6f8e67e83ff03572b709c7ef19af38bb43
