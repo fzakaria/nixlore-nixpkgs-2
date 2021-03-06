@@ -1,31 +1,54 @@
-From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
+From: "Akshat Agarwal" <humancalico@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.tremor-vim: init at 2020-11-19
-Date: Sat, 06 Mar 2021 14:45:33 +0000
-Message-ID: <115258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.tremor-vim: init at 2020-11-19
+Date: Sat, 06 Mar 2021 14:45:34 +0000
+Message-ID: <115258.patch.7264b0bf17ed@nixpkgs.nixlore.dev>
+In-Reply-To: <115258@nixpkgs.nixlore.dev>
+References: <115258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115258/commits/7264b0bf17edc2cdaeb37ebf103204b91df90f2b
 X-GitHub-Login: akshatagarwl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115258
-base-commit: 9247b11bbebea254fbfc4cd477271e8d3af3baa4
+ pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index 4c61d1047d8c..760354a3c11e 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -4334,6 +4334,18 @@ let
+     meta.homepage = "https://github.com/tjdevries/train.nvim/";
+   };
+ 
++  tremor-vim = buildVimPluginFrom2Nix {
++    pname = "tremor-nvim";
++    version = "2020-11-19";
++    src = fetchFromGitHub {
++      owner = "tremor-rs";
++      repo = "tremor-vim";
++      rev = "17e53c33f3b0e825330580034ca60172b8ddaadc";
++      sha256 = "1gy67qjv0iwqza0yx9y8p5yzn5fszrp7szg1527h0ki3q69cfqki";
++    };
++    meta.homepage = "https://github.com/tremor-rs/tremor-vim";
++  };
++
+   tslime-vim = buildVimPluginFrom2Nix {
+     pname = "tslime-vim";
+     version = "2020-09-09";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index eebeeb4dad50..c1cd27b8b968 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -626,6 +626,7 @@ tpope/vim-tbone
+ tpope/vim-unimpaired
+ tpope/vim-vinegar
+ travitch/hasksyn
++tremor-rs/tremor-vim
+ triglav/vim-visual-increment
+ troydm/zoomwintab.vim
+ twerth/ir_black
