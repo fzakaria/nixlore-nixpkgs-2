@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nfpm: 2.2.5 -> 2.3.1
-Date: Sat, 06 Mar 2021 16:34:39 +0000
-Message-ID: <115126.merged.1615048479@nixpkgs.nixlore.dev>
-In-Reply-To: <115126@nixpkgs.nixlore.dev>
-References: <115126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnvim: fix install phase with Rust with custom target
+Date: Sat, 06 Mar 2021 16:35:32 +0000
+Message-ID: <115267.rc588901930@nixpkgs.nixlore.dev>
+In-Reply-To: <115267.rc588901619@nixpkgs.nixlore.dev>
+References: <115267@nixpkgs.nixlore.dev> <115267.rc588901619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115126
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115267#discussion_r588901930
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89a5d5a5c6090e3fc2dee5ab80ba4ab59a4a0f84.
+> diff --git a/pkgs/applications/editors/neovim/gnvim/default.nix b/pkgs/applications/editors/neovim/gnvim/default.nix
+> @@ -31,13 +31,13 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>      EOF
+> -  '';
+>  
+> -  buildPhase = ''
+> -    make build
+> +    # Install the binary ourselves, since the Makefile doesn't have the path
+> +    # containing the target architecture
+> +    sed -e "/target\/release/d" -i Makefile
+
+Thanks!
