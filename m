@@ -1,31 +1,44 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/42] git-annex: update SHA256 hash for new version 8.20210310
-Date: Sat, 06 Mar 2021 14:37:01 +0000
-Message-ID: <115256.patch.a2e674988cbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/42] doctest-driver-gen: disable test suite to fix the build
+Date: Sat, 06 Mar 2021 14:37:02 +0000
+Message-ID: <115256.patch.83d011cc8950@nixpkgs.nixlore.dev>
 In-Reply-To: <115256@nixpkgs.nixlore.dev>
 References: <115256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115256/commits/a2e674988cbfe8bcdcaa67d690124e7603fe83fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115256/commits/83d011cc8950bb1d27588e3fdf534094973948e1
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../haskell-modules/configuration-hackage2nix.yaml            | 1 -
+ pkgs/development/haskell-modules/configuration-nix.nix        | 4 ++++
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 7a3efeaa9e93..18a31b74d42e 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -64,7 +64,7 @@ self: super: {
-       name = "git-annex-${super.git-annex.version}-src";
-       url = "git://git-annex.branchable.com/";
-       rev = "refs/tags/" + super.git-annex.version;
--      sha256 = "1lvl6i3ym7dyg215fkmslf3rnk29hz7f21jn91y1mghrhch7hvhl";
-+      sha256 = "1y9js3n8ml2g492nivy7gk371rdmibwydb4fwzzwbviya280akaq";
-     };
-   }).override {
-     dbus = if pkgs.stdenv.isLinux then self.dbus else null;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 79f0b9214f12..a35fdc61aaf4 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -4825,7 +4825,6 @@ broken-packages:
+   - docrecords
+   - DocTest
+   - doctest-discover-configurator
+-  - doctest-driver-gen
+   - doctest-prop
+   - docusign-base
+   - docusign-base-minimal
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 21aa86ee5a4f..c7330fb802b1 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -812,4 +812,8 @@ self: super: builtins.intersectAttrs super {
+   # hadolint enables static linking by default in the cabal file, so we have to explicitly disable it.
+   # https://github.com/hadolint/hadolint/commit/e1305042c62d52c2af4d77cdce5d62f6a0a3ce7b
+   hadolint = disableCabalFlag super.hadolint "static";
++
++  # Test suite tries to execute the build product "doctest-driver-gen", but it's not in $PATH.
++  doctest-driver-gen = dontCheck super.doctest-driver-gen;
++
+ }
