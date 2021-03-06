@@ -1,17 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyxeoma: 1.4.1 -> 1.4.2
-Date: Sat, 06 Mar 2021 01:20:28 +0000
-Message-ID: <115196.c791826663@nixpkgs.nixlore.dev>
-In-Reply-To: <115196@nixpkgs.nixlore.dev>
-References: <115196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.py-cpuinfo: add sysctl to runtime dependencies
+Date: Sat, 06 Mar 2021 01:50:29 +0000
+Message-ID: <115220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115196#issuecomment-791826663
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115220
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we programmatically check this in nixpkgs-reviews or with a GitHub Action?
+###### Motivation for this change
 
-Other than that I am not checking staging and staging-next because it takes to much time and most of the time the update don't be there. Also I am not enforcing hash formats because the daemons give back different formats and I don't know a setting to change that.
+There is a test a new version that caught the issue.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115220
+base-commit: 73a617ffa932227066d0a599864e73db46a86c02
