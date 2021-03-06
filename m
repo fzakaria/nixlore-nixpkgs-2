@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.ge25519: init at 0.2.0
-Date: Sat, 06 Mar 2021 20:49:37 +0000
-Message-ID: <114980.rc588929507@nixpkgs.nixlore.dev>
-In-Reply-To: <114980.rc586445320@nixpkgs.nixlore.dev>
-References: <114980@nixpkgs.nixlore.dev> <114980.rc586445320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 3.19.4 -> 3.19.6
+Date: Sat, 06 Mar 2021 21:16:11 +0000
+Message-ID: <114954.merged.1615065371@nixpkgs.nixlore.dev>
+In-Reply-To: <114954@nixpkgs.nixlore.dev>
+References: <114954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114980#discussion_r588929507
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114954
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/parts/default.nix b/pkgs/development/python-modules/parts/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "1ym238hxwsw15ivvf6gzmkmla08b9hwhdyc3v6rs55wga9j3a4db";
-> +  };
-> +
-> +  # There are no tests at the moment only the requirement in tests_require
-> +  postPatch = ''
-> +    sed -i "/tests_require=["nose"],/d" setup.py
-
-I will leave `nose` alone.
+Merged into staging as 57047b485c3b0afdc3da3f71a8fa03bd562911d8.
