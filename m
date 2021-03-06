@@ -1,15 +1,33 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cython: 0.29.21 -> 0.29.22, backport Cython 3.0 trashcan support
-Date: Sat, 06 Mar 2021 11:03:38 +0000
-Message-ID: <115200.c791913322@nixpkgs.nixlore.dev>
-In-Reply-To: <115200@nixpkgs.nixlore.dev>
-References: <115200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [20.09] chromium: 89.0.4389.72 -> 89.0.4389.82
+Date: Sat, 06 Mar 2021 11:04:30 +0000
+Message-ID: <115244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115200#issuecomment-791913322
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115244
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Deal! This patch is two years old, was made for Cython 0.29.5 and hasn't bitrotted yet, so I think it's unlikely to ever block Cython (well, until Cython 3.0 gets released, at which point the patch should be removed). But if it happens I'll update the patch.
+###### Motivation for this change
+
+Backport of #115243.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115244
+base-commit: 37b47da04ca50d17934881192e65ad2df83704b5
