@@ -1,35 +1,47 @@
-From: "pingiun" <pingiun@users.noreply.github.com>
+From: "Jelle Besseling" <jelle@pingiun.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.APScheduler: add setuptools
-Date: Sat, 06 Mar 2021 20:02:01 +0000
-Message-ID: <115286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.APScheduler: add setuptools
+Date: Sat, 06 Mar 2021 20:02:02 +0000
+Message-ID: <115286.patch.33d7a98f9a46@nixpkgs.nixlore.dev>
+In-Reply-To: <115286@nixpkgs.nixlore.dev>
+References: <115286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115286/commits/33d7a98f9a46123fac6956b2e34e5b74649bea8e
 X-GitHub-Login: pingiun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 APScheduler requires setuptools as a propagatedBuildInput
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Tested manually via a telegram bot that uses APScheduler as an indirect dependency
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115286
-base-commit: c00f738dbb3aa30be3898f7aa3b7ac6d8889f6f0
+ pkgs/development/python-modules/APScheduler/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/python-modules/APScheduler/default.nix b/pkgs/development/python-modules/APScheduler/default.nix
+index d1ac191489ad..32a9dda6c876 100644
+--- a/pkgs/development/python-modules/APScheduler/default.nix
++++ b/pkgs/development/python-modules/APScheduler/default.nix
+@@ -15,6 +15,7 @@
+ , tzlocal
+ , funcsigs
+ , futures
++, setuptools
+ , isPy3k
+ }:
+ 
+@@ -47,12 +48,15 @@ buildPythonPackage rec {
+     pytz
+     tzlocal
+     funcsigs
++    setuptools
+   ] ++ lib.optional (!isPy3k) futures;
+ 
+   checkPhase = ''
+     py.test
+   '';
+ 
++  pythonImportsCheck = [ "apscheduler" ];
++
+   # Somehow it cannot find pytestcov
+   doCheck = false;
+ 
