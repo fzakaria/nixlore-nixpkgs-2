@@ -1,49 +1,37 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ocamlPackages: recurse into all ocamlPackages sets
-Date: Sat, 06 Mar 2021 11:35:32 +0000
-Message-ID: <115246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ocamlPackages.caqti-type-calendar: fix evaluaton error for OCaml < 4.04
+Date: Sat, 06 Mar 2021 11:35:33 +0000
+Message-ID: <115246.patch.d850cf5fc347@nixpkgs.nixlore.dev>
+In-Reply-To: <115246@nixpkgs.nixlore.dev>
+References: <115246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115246/commits/d850cf5fc347fd5df6a82e14a6bc6fc9bcf0e683
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When testing changes to ocamlPackages it can often be hard to notice
-avoidable regressions in older ocamlPackages sets like the
-increased minimumOCamlVersion bound of a checkInput causing a dependent
-package to fail to evaluate in an older set altogether. By adding
-lib.recurseIntoAttrs to all ocamlPackages sets, test tools and ofborg
-will also evaluate older sets, making such problems noticeable more
-easily.
+caqti doesn't evaluate for OCaml < 4.04, so we need to make sure caqti
+figures out on its own that it isn't available before it tries to
+inherit attributes from caqti, as ofborg apparently doesn't like that.
 
-Additionally Hydra will build these sets and offer prebuilt packages via
-the binary caches. An open question is if the stress this will cause is
-_really_ worth it for older ocaml versions where also a lot of hard to
-fix build failures exist at the moment (as a side note, we could use the
-comprehensive build report hydra would give us to go around and try to
-fix these packages or mark them as broken). I think we should at least
-set recurseIntoAttrs for the 4.08 package set and above. The current
-situation where you have to compile the 4.12 and 4.11 compiler yourself
-is just not acceptable in my opinion.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Thanks to laziness we _can_ inherit minimumOCamlVersion which makes this
+quite simple.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115246
-base-commit: b50a4339fb299937e250382a196a14f21651c52b
+ pkgs/development/ocaml-modules/caqti/type-calendar.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/ocaml-modules/caqti/type-calendar.nix b/pkgs/development/ocaml-modules/caqti/type-calendar.nix
+index d2050e2cf474..336af15e1841 100644
+--- a/pkgs/development/ocaml-modules/caqti/type-calendar.nix
++++ b/pkgs/development/ocaml-modules/caqti/type-calendar.nix
+@@ -4,7 +4,7 @@ buildDunePackage {
+   pname = "caqti-type-calendar";
+   version = "1.2.0";
+   useDune2 = true;
+-  inherit (caqti) src;
++  inherit (caqti) minimumOCamlVersion src;
+ 
+   propagatedBuildInputs = [ calendar caqti ];
+ 
