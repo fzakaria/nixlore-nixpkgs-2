@@ -1,21 +1,32 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cython: 0.29.21 -> 0.29.22, backport Cython 3.0 trashcan support
-Date: Sat, 06 Mar 2021 15:18:13 +0000
-Message-ID: <115200.c791970373@nixpkgs.nixlore.dev>
-In-Reply-To: <115200@nixpkgs.nixlore.dev>
-References: <115200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.python_magic: fix build and run tests
+Date: Sat, 06 Mar 2021 15:31:50 +0000
+Message-ID: <115260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115200#issuecomment-791970373
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115260
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @FRidh I just noticed #114452 while rebasing patches that depended on this. I am afraid the cypari2 upgrade there could cause Sage test failures, so can this land on staging-next directly? 
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/pull/112786 is not moving forward
 
-No, its too big a rebuild and staging-next has been stuck already too long.
+###### Things done
 
-> If not, I would be grateful if you could drop the cypari2 update from #114452 (7a3db26) so I could land it on staging along with Sage test fixes. Thanks!
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Feel free to open a PR with a revert if it is needed. I see now it isn't the first time.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115260
+base-commit: d80850806d60e62c2a8189bc62e373a3facae442
