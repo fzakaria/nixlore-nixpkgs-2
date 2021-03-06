@@ -1,27 +1,37 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "gspia" <gspia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnvim: fix install phase with Rust with custom target
-Date: Sat, 06 Mar 2021 16:35:32 +0000
-Message-ID: <115267.rc588901930@nixpkgs.nixlore.dev>
-In-Reply-To: <115267.rc588901619@nixpkgs.nixlore.dev>
-References: <115267@nixpkgs.nixlore.dev> <115267.rc588901619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kitsas: init at 2.3
+Date: Sat, 06 Mar 2021 16:36:44 +0000
+Message-ID: <115270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115267#discussion_r588901930
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115270
+X-GitHub-Login: gspia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/gnvim/default.nix b/pkgs/applications/editors/neovim/gnvim/default.nix
-> @@ -31,13 +31,13 @@ rustPlatform.buildRustPackage rec {
-> [...]
->      EOF
-> -  '';
->  
-> -  buildPhase = ''
-> -    make build
-> +    # Install the binary ourselves, since the Makefile doesn't have the path
-> +    # containing the target architecture
-> +    sed -e "/target\/release/d" -i Makefile
+kitsas: init at 2.3
 
-Thanks!
+###### Motivation for this change
+
+This adds an accounting application called kitsas to the set of available applications. Kitsas is suitable for Finnish associations and small business.
+
+This is my first packaged application and related pull request. (I have no exp on reviewing nixpkgs issues yet.) 
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115270
+base-commit: 7c6aa8400be24aa027fc0f04774f1445a9a370bf
