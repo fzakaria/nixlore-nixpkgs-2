@@ -1,23 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py-cpuinfo: add sysctl to runtime dependencies
-Date: Sat, 06 Mar 2021 02:49:07 +0000
-Message-ID: <115220.rc588820814@nixpkgs.nixlore.dev>
-In-Reply-To: <115220.rc588818526@nixpkgs.nixlore.dev>
-References: <115220@nixpkgs.nixlore.dev> <115220.rc588818526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dovecot: 2.3.13 -> 2.3.14, dovecot_pigeonhole: 0.5.13 -> 0.5.14
+Date: Sat, 06 Mar 2021 03:11:55 +0000
+Message-ID: <115153.rc588823198@nixpkgs.nixlore.dev>
+In-Reply-To: <115153.rc588799647@nixpkgs.nixlore.dev>
+References: <115153@nixpkgs.nixlore.dev> <115153.rc588799647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115220#discussion_r588820814
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115153#discussion_r588823198
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/py-cpuinfo/default.nix b/pkgs/development/python-modules/py-cpuinfo/default.nix
-> @@ -15,6 +17,10 @@ buildPythonPackage rec {
->       sha256 = "10qfaibyb2syiwiyv74l7d97vnmlk079qirgnw3ncklqjs0s3gbi";
->    };
+> diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
+> @@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
 >  
-> +  # On Darwin sysctl is used to read CPU information.
-> +  nativeBuildInputs = lib.optionals stdenv.isDarwin [ sysctl ];
+>    src = fetchurl {
+>      url = "https://dovecot.org/releases/2.3/${pname}-${version}.tar.gz";
 
-Uh yeah, I was mixing this up with something else. Having it in propagatedBuildInputs should be sufficient. It should be available during the checkPhase then.
+I don't except them to release 2.4 anytime soon, but why not. Also soft-coded it in pigeonhole.
