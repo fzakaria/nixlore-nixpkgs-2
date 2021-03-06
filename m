@@ -1,33 +1,53 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [20.09] chromium: 89.0.4389.72 -> 89.0.4389.82
-Date: Sat, 06 Mar 2021 11:04:30 +0000
-Message-ID: <115244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] chromium: Remove google_default_client_{id,secret}
+Date: Sat, 06 Mar 2021 11:04:31 +0000
+Message-ID: <115244.patch.789528442148@nixpkgs.nixlore.dev>
+In-Reply-To: <115244@nixpkgs.nixlore.dev>
+References: <115244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115244/commits/7895284421481493e911e90401f79d10defab126
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Reason: Google is limiting access to their private Chrome APIs starting
+on March 15, 2021 [0]. Closes #110245.
 
-Backport of #115243.
+From the mailing list thread [1]:
+"The changes we announced affect the OAuth 2.0 client id and secret
+which are used for signing into Chrome, not the API key."
+"To avoid using that API, it's sufficient to either not set the OAuth
+2.0 credentials, or disabling the Google signin integration" (e.g. by
+passing the flag --allow-browser-signin=false)
 
-###### Things done
+[0]: https://blog.chromium.org/2021/01/limiting-private-api-availability-in.html
+[1]: https://groups.google.com/a/chromium.org/g/chromium-packagers/c/SG6jnsP4pWM/
 
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit dc9f2c5e70222889658d5cb126f9d89689c4e28b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115244
-base-commit: 37b47da04ca50d17934881192e65ad2df83704b5
+ .../applications/networking/browsers/chromium/common.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 2c3510a2fc1a..06595a432c3d 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -250,13 +250,10 @@ let
+       symbol_level = 0;
+       fieldtrial_testing_like_official_build = true;
+ 
+-      # Google API keys, see:
+-      #   http://www.chromium.org/developers/how-tos/api-keys
+-      # Note: These are for NixOS/nixpkgs use ONLY. For your own distribution,
+-      # please get your own set of keys.
++      # Google API key, see: https://www.chromium.org/developers/how-tos/api-keys
++      # Note: The API key is for NixOS/nixpkgs use ONLY.
++      # For your own distribution, please get your own set of keys.
+       google_api_key = "AIzaSyDGi15Zwl11UNe6Y-5XW_upsfyw31qwZPI";
+-      google_default_client_id = "404761575300.apps.googleusercontent.com";
+-      google_default_client_secret = "9rIFQjfnkykEmqb6FfjJQD1D";
+     } // optionalAttrs proprietaryCodecs {
+       # enable support for the H.264 codec
+       proprietary_codecs = true;
