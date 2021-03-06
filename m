@@ -1,31 +1,33 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "Ingo Blechschmidt" <iblech@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dsniff: unbreak the build (simple bump to newest Debian patches)
-Date: Sat, 06 Mar 2021 23:33:04 +0000
-Message-ID: <115300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dsniff: 2.4b1+debian-29 -> 2.4b1+debian-30
+Date: Sat, 06 Mar 2021 23:33:05 +0000
+Message-ID: <115300.patch.ceb1e7d18a61@nixpkgs.nixlore.dev>
+In-Reply-To: <115300@nixpkgs.nixlore.dev>
+References: <115300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115300/commits/ceb1e7d18a618b9f726b4cc2061c39ad03aed0a5
 X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115300
-base-commit: f754c844d92fe07c1a328de940f55676d2ef3fe1
+ pkgs/tools/networking/dsniff/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/dsniff/default.nix b/pkgs/tools/networking/dsniff/default.nix
+index 3a8eab862cb1..8e641ec83e73 100644
+--- a/pkgs/tools/networking/dsniff/default.nix
++++ b/pkgs/tools/networking/dsniff/default.nix
+@@ -53,8 +53,8 @@ in gcc9Stdenv.mkDerivation rec {
+     domain = "salsa.debian.org";
+     owner = "pkg-security-team";
+     repo = "dsniff";
+-    rev = "debian/${version}+debian-29";
+-    sha256 = "10zz9krf65jsqvlcr72ycp5cd27xwr18jkc38zqp2i4j6x0caj2g";
++    rev = "debian/${version}+debian-30";
++    sha256 = "1fk2k0sfdp5g27i11g0sbzm7al52raz5yr1aibzssnysv7l9xgzh";
+     name = "dsniff.tar.gz";
+   };
+ 
