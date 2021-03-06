@@ -1,37 +1,17 @@
-From: "ajs124" <git@ajs124.de>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lrzip: 0.640 -> 0.641
-Date: Sat, 06 Mar 2021 03:15:28 +0000
-Message-ID: <115224.patch.e0ba4d7673a6@nixpkgs.nixlore.dev>
-In-Reply-To: <115224@nixpkgs.nixlore.dev>
-References: <115224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kodi: cleanup
+Date: Sat, 06 Mar 2021 03:22:59 +0000
+Message-ID: <115158.c791852400@nixpkgs.nixlore.dev>
+In-Reply-To: <115158@nixpkgs.nixlore.dev>
+References: <115158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115224/commits/e0ba4d7673a67b962987928890d61379a9086c1e
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115158#issuecomment-791852400
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/compression/lrzip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I don't know how much we gain from building those libraries separately in all fairness. They might be pretty quick, in which case this is perfectly fine.
 
-diff --git a/pkgs/tools/compression/lrzip/default.nix b/pkgs/tools/compression/lrzip/default.nix
-index 78ce2d39f092..9f4f66521f66 100644
---- a/pkgs/tools/compression/lrzip/default.nix
-+++ b/pkgs/tools/compression/lrzip/default.nix
-@@ -1,12 +1,12 @@
- {lib, stdenv, fetchurl, zlib, lzo, bzip2, lz4, nasm, perl}:
- 
- stdenv.mkDerivation rec {
--  version = "0.640";
-+  version = "0.641";
-   pname = "lrzip";
- 
-   src = fetchurl {
-     url = "http://ck.kolivas.org/apps/lrzip/${pname}-${version}.tar.xz";
--    sha256 = "175466drfpz8rsfr0pzfn5rqrj3wmcmcs3i2sfmw366w2kbjm4j9";
-+    sha256 = "0ziyanspd96dc3lp2qdcylc7aq8dhb511jhqrhxvlp502fjqjqrc";
-   };
- 
-   buildInputs = [ zlib lzo bzip2 lz4 nasm perl ];
+I just built 2 out of the 3 libraries and it was a ~5 seconds for each. If the reason was speed I think we're fine to simplify things and have the `kodi` build system take care of it for us :+1:
