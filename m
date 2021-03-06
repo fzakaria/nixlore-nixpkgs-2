@@ -1,15 +1,24 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "rowanG077" <rowanG077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpdPackages.mod_auth_mellon: 0.13.1 -> 0.17.0
-Date: Sat, 06 Mar 2021 00:53:32 +0000
-Message-ID: <115135.merged.1614992012@nixpkgs.nixlore.dev>
-In-Reply-To: <115135@nixpkgs.nixlore.dev>
-References: <115135@nixpkgs.nixlore.dev>
+Subject: Package request: Open3D
+Date: Sat, 06 Mar 2021 00:53:57 +0000
+Message-ID: <115218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115135
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115218
+X-GitHub-Login: rowanG077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf8e471eb90b59fe92881988183ae886c1f420f6.
+**Project description**
+Open3D is a modern fully featured 3D processing(Pointclouds, meshes etc) environment. I tried to package it myself but quickly ran into my limited nix knowledge. :(
+
+**Metadata**
+
+* homepage URL: http://www.open3d.org/
+* source URL: https://github.com/intel-isl/Open3D
+* license: mit
+* platforms: linux, OSX
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/115218
