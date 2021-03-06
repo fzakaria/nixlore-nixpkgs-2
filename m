@@ -1,23 +1,36 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py-cpuinfo: add sysctl to runtime dependencies
-Date: Sat, 06 Mar 2021 04:14:43 +0000
-Message-ID: <115220.rc588829063@nixpkgs.nixlore.dev>
-In-Reply-To: <115220.rc588818526@nixpkgs.nixlore.dev>
-References: <115220@nixpkgs.nixlore.dev> <115220.rc588818526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kodi: cleanup
+Date: Sat, 06 Mar 2021 04:21:05 +0000
+Message-ID: <115158.c791866717@nixpkgs.nixlore.dev>
+In-Reply-To: <115158@nixpkgs.nixlore.dev>
+References: <115158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115220#discussion_r588829063
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115158#issuecomment-791866717
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/py-cpuinfo/default.nix b/pkgs/development/python-modules/py-cpuinfo/default.nix
-> @@ -15,6 +17,10 @@ buildPythonPackage rec {
->       sha256 = "10qfaibyb2syiwiyv74l7d97vnmlk079qirgnw3ncklqjs0s3gbi";
->    };
->  
-> +  # On Darwin sysctl is used to read CPU information.
-> +  nativeBuildInputs = lib.optionals stdenv.isDarwin [ sysctl ];
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Maybe we need to patch the path to sysctl in the python code.
+Result of `nixpkgs-review pr 115158` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+15 packages built:
+
+- kodi
+- kodi-gbm
+- kodi-wayland
+- kodiGBM
+- kodiPlain (kodiPlugins.kodi)
+- kodiPlainWayland
+- kodiPlugins.inputstream-adaptive
+- kodiPlugins.joystick
+- kodiPlugins.kodi-platform
+- kodiPlugins.pvr-hdhomerun
+- kodiPlugins.pvr-hts
+- kodiPlugins.pvr-iptvsimple
+- kodiPlugins.steam-controller
+- kodiPlugins.vfs-libarchive
+- kodiPlugins.vfs-sftp
