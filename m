@@ -1,111 +1,27 @@
-From: "gspia" <iahogsp@gmail.com>
+From: "lionello" <lionello@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kitsas: init at 2.3
-Date: Sat, 06 Mar 2021 16:36:46 +0000
-Message-ID: <115270.patch.8d75eaf225de@nixpkgs.nixlore.dev>
-In-Reply-To: <115270@nixpkgs.nixlore.dev>
-References: <115270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Dlang update
+Date: Sat, 06 Mar 2021 16:38:35 +0000
+Message-ID: <115265.rc588902348@nixpkgs.nixlore.dev>
+In-Reply-To: <115265.patch.cb319c279423@nixpkgs.nixlore.dev>
+References: <115265@nixpkgs.nixlore.dev> <115265.patch.cb319c279423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115270/commits/8d75eaf225deb277a70bfb091b51dde52c0cfac9
-X-GitHub-Login: gspia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115265#discussion_r588902348
+X-GitHub-Login: lionello
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add kitsas, an accounting application
+> diff --git a/pkgs/applications/audio/cheesecutter/default.nix b/pkgs/applications/audio/cheesecutter/default.nix
+> @@ -8,13 +8,13 @@
+> [...]
+> +  version = "unstable-2021-02-27";
+>  
+>    src = fetchFromGitHub {
+>      owner = "theyamo";
+>      repo = "CheeseCutter";
+> -    rev = "68d6518f0e6249a2a5d122fc80201578337c1277";
+> -    sha256 = "0xspzjhc6cp3m0yd0mwxncg8n1wklizamxvidrnn21jgj3mnaq2q";
+> +    rev = "84450d3614b8fb2cabda87033baab7bedd5a5c98";
 
-This commit adds an accounting application called kitsas to the
-set of packages. Kitsas is suitable for Finnish associations and
-small business.
-
-Change meta maintainers
-
-Change the meta license line
-
-Add newlines
-
-Change the top level caller
-
-Start using qmakeFlags
-
-Second review round changes
-
-Change license to non-deprecated one
-
-Typo in the license constant
----
- pkgs/applications/office/kitsas/default.nix | 51 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/applications/office/kitsas/default.nix
-
-diff --git a/pkgs/applications/office/kitsas/default.nix b/pkgs/applications/office/kitsas/default.nix
-new file mode 100644
-index 000000000000..0adfa748c018
---- /dev/null
-+++ b/pkgs/applications/office/kitsas/default.nix
-@@ -0,0 +1,51 @@
-+{ lib, mkDerivation, fetchFromGitHub, qmake, qtsvg, qtcreator, poppler, libzip, pkg-config }:
-+
-+mkDerivation rec {
-+  pname = "kitsas";
-+  version = "2.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "artoh";
-+    repo = "kitupiikki";
-+    rev = "v${version}";
-+    sha256 = "1qac6cxkb45rs5pschsf2rvpa789g27shmrwpshwahqzhw42xvgl";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ qmake qtsvg poppler libzip ];
-+
-+  # We use a separate build-dir as otherwise ld seems to get confused between
-+  # directory and executable name on buildPhase.
-+  preConfigure = ''
-+    mkdir build-linux
-+    cd build-linux
-+  '';
-+
-+  qmakeFlags = [
-+    "../kitsas/kitsas.pro"
-+    "-spec"
-+    "linux-g++"
-+    "CONFIG+=release"
-+  ];
-+
-+  preFixup = ''
-+    make clean
-+    rm Makefile
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin $out/share/applications
-+    cp kitsas $out/bin
-+    cp $src/kitsas.png $out/share/applications
-+    cp $src/kitsas.desktop $out/share/applications
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/artoh/kitupiikki";
-+    description = "An accounting tool suitable for Finnish associations and small business";
-+    maintainers = with maintainers; [ gspia ];
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 74ec2651b48f..e9a746db2413 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23796,6 +23796,8 @@ in
-     ffmpeg = ffmpeg_2;
-   };
- 
-+  kitsas = libsForQt5.callPackage ../applications/office/kitsas { };
-+
-   kiwix = libsForQt5.callPackage ../applications/misc/kiwix { };
- 
-   klayout = libsForQt5.callPackage ../applications/misc/klayout { };
+lgtm, but does it have to be in this PR or could it be separate?
