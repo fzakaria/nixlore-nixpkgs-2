@@ -1,17 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Drop Google Play Music-related packages
-Date: Sat, 06 Mar 2021 18:08:57 +0000
-Message-ID: <115239.c792002130@nixpkgs.nixlore.dev>
-In-Reply-To: <115239@nixpkgs.nixlore.dev>
-References: <115239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.trustme: skip disallowed w+x test on aarch64-darwin
+Date: Sat, 06 Mar 2021 18:10:09 +0000
+Message-ID: <115226.rc588912398@nixpkgs.nixlore.dev>
+In-Reply-To: <115226.rc588887749@nixpkgs.nixlore.dev>
+References: <115226@nixpkgs.nixlore.dev> <115226.rc588887749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115239#issuecomment-792002130
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115226#discussion_r588912398
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For some reason, this breaks `beetsExternalPlugins.check`.
+> diff --git a/pkgs/development/python-modules/trustme/default.nix b/pkgs/development/python-modules/trustme/default.nix
+> @@ -32,8 +33,12 @@ buildPythonPackage rec {
+>      futures
+>    ];
+>  
+> +  # aarch64-darwin forbids W+X memory, but this tests depends on it:
+> +  # * https://github.com/pyca/pyopenssl/issues/873
+> +  pytestFlags = lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) "-k 'not test_pyopenssl_end_to_end'";
 
-It is already failing on master.
+Sure, amended
