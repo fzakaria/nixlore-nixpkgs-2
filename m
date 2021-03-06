@@ -1,21 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eliasp" <eliasp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] passphrase2pgp: init at 1.1.0
-Date: Sat, 06 Mar 2021 18:42:33 +0000
-Message-ID: <115263.rc588915975@nixpkgs.nixlore.dev>
-In-Reply-To: <115263.patch.d7cf422f7ece@nixpkgs.nixlore.dev>
-References: <115263@nixpkgs.nixlore.dev> <115263.patch.d7cf422f7ece@nixpkgs.nixlore.dev>
+Subject: Re: Firefox don't open certain URLs when reopening
+Date: Sat, 06 Mar 2021 18:43:39 +0000
+Message-ID: <115266.c792016405@nixpkgs.nixlore.dev>
+In-Reply-To: <115266@nixpkgs.nixlore.dev>
+References: <115266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115263#discussion_r588915975
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115266#issuecomment-792016405
+X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/passphrase2pgp/default.nix b/pkgs/tools/security/passphrase2pgp/default.nix
-> @@ -0,0 +1,27 @@
-> +{ lib, pandoc, buildGoModule, fetchFromGitHub }:
-
-```suggestion
-{ lib, buildGoModule, fetchFromGitHub }:
-```
+Had this happen several times as well.
+Which Add-Ons do you have installed/active? I have:
+- [I don't care about cookies](https://addons.mozilla.org/en-US/firefox/addon/i-dont-care-about-cookies/)
+- [Privacy Badger](https://addons.mozilla.org/en-US/firefox/addon/privacy-badger17/)
+- [uBlock Origin](https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/)
