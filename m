@@ -1,48 +1,110 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lxd: 4.11 -> 4.12
-Date: Sat, 06 Mar 2021 17:02:42 +0000
-Message-ID: <115273.patch.e4162f90b8fc@nixpkgs.nixlore.dev>
-In-Reply-To: <115273@nixpkgs.nixlore.dev>
-References: <115273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kitsas: init at 2.3
+Date: Sat, 06 Mar 2021 17:04:11 +0000
+Message-ID: <115270.c791990529@nixpkgs.nixlore.dev>
+In-Reply-To: <115270@nixpkgs.nixlore.dev>
+References: <115270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115273/commits/e4162f90b8fcdf2b46934e743a6ef66f090a175c
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115270#issuecomment-791990529
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://discuss.linuxcontainers.org/t/lxd-4-12-has-been-released/10424
----
- pkgs/tools/admin/lxd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 115270` at 5cb46d27 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/admin/lxd/default.nix b/pkgs/tools/admin/lxd/default.nix
-index ba6f9d074b24..eb748cc42ca5 100644
---- a/pkgs/tools/admin/lxd/default.nix
-+++ b/pkgs/tools/admin/lxd/default.nix
-@@ -18,13 +18,13 @@ let
- in
- buildGoPackage rec {
-   pname = "lxd";
--  version = "4.11";
-+  version = "4.12";
- 
-   goPackagePath = "github.com/lxc/lxd";
- 
-   src = fetchurl {
-     url = "https://github.com/lxc/lxd/releases/download/${pname}-${version}/${pname}-${version}.tar.gz";
--    sha256 = "1pcgxpmiiskq770sn25861dj0z8l24nzc1jbzyql7cxn0w5bnw1x";
-+    sha256 = "1qgi9ciljq8h3ja9kalfvnxnjymddd5j4agv984137z443mqfnrw";
-   };
- 
-   postPatch = ''
-@@ -55,7 +55,7 @@ buildGoPackage rec {
-       )
-     }
- 
--    installShellCompletion --bash go/src/github.com/lxc/lxd/scripts/bash/lxd-client
-+    installShellCompletion --bash --name lxd go/src/github.com/lxc/lxd/scripts/bash/lxd-client
-   '';
- 
-   nativeBuildInputs = [ installShellFiles pkg-config makeWrapper ];
+  1 package built:
+
+- kitsas <https://gist.github.com/3bcec4aa4a509daeb67a83d56d80d317>
+
+  4 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
+
+Near pkgs/applications/office/kitsas/default.nix:20:3:
+```
+   |
+20 |   configurePhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/office/kitsas/default.nix:29:3:
+```
+   |
+29 |   installPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/office/kitsas/default.nix:43:5:
+```
+   |
+43 |     license = lib.licenses.gpl3;
+   |     ^
+```
+- warning: unused-argument
+
+Unused argument: `qtcreator`.
+Near pkgs/applications/office/kitsas/default.nix:1:53:
+```
+  |
+1 | { lib, mkDerivation, fetchFromGitHub, qmake, qtsvg, qtcreator, libsForQt5, libzip, pkg-config  }:
+  |                                                     ^
+```
+--------
+
+Result of `nixpkgs-review pr 115270` at 5cb46d27 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- kitsas <https://gist.github.com/afb49240c687adcb949f6e5de88faf35>
+
+  4 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
+
+Near pkgs/applications/office/kitsas/default.nix:20:3:
+```
+   |
+20 |   configurePhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/office/kitsas/default.nix:29:3:
+```
+   |
+29 |   installPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/office/kitsas/default.nix:43:5:
+```
+   |
+43 |     license = lib.licenses.gpl3;
+   |     ^
+```
+- warning: unused-argument
+
+Unused argument: `qtcreator`.
+Near pkgs/applications/office/kitsas/default.nix:1:53:
+```
+  |
+1 | { lib, mkDerivation, fetchFromGitHub, qmake, qtsvg, qtcreator, libsForQt5, libzip, pkg-config  }:
+  |                                                     ^
+```
