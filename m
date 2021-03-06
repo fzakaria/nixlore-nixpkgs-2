@@ -1,12 +1,12 @@
 From: "Thomas Mader" <thomas.mader@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] tilix: unstable-2019-10-02 -> 1.9.4
-Date: Sat, 06 Mar 2021 16:10:10 +0000
-Message-ID: <115265.patch.2810e2630ce6@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] Literate: unstable-2020-09-02 -> unstable-2021-01-22
+Date: Sat, 06 Mar 2021 16:10:11 +0000
+Message-ID: <115265.patch.6cfbedcac298@nixpkgs.nixlore.dev>
 In-Reply-To: <115265@nixpkgs.nixlore.dev>
 References: <115265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115265/commits/2810e2630ce6a946b9f8e12ccf219d9b2119c7b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115265/commits/6cfbedcac298ace46bf4f61fa84758d5bc7bd8a7
 X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,57 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 Compile with ldc instead of dmd
 ---
- .../terminal-emulators/tilix/default.nix           | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ .../tools/literate-programming/Literate/default.nix    | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/terminal-emulators/tilix/default.nix b/pkgs/applications/terminal-emulators/tilix/default.nix
-index 80956a512442..c0f4ea32576e 100644
---- a/pkgs/applications/terminal-emulators/tilix/default.nix
-+++ b/pkgs/applications/terminal-emulators/tilix/default.nix
-@@ -5,7 +5,7 @@
- , ninja
- , python3
- , pkg-config
--, dmd
-+, ldc
- , dconf
- , dbus
- , gsettings-desktop-schemas
-@@ -16,17 +16,18 @@
- , glib
- , wrapGAppsHook
- , libunwind
-+, appstream
- }:
+diff --git a/pkgs/development/tools/literate-programming/Literate/default.nix b/pkgs/development/tools/literate-programming/Literate/default.nix
+index 87213b911a96..88b2f63fd5a5 100644
+--- a/pkgs/development/tools/literate-programming/Literate/default.nix
++++ b/pkgs/development/tools/literate-programming/Literate/default.nix
+@@ -1,16 +1,16 @@
+-{ lib, stdenv, fetchgit, dmd, dub }:
++{ lib, stdenv, fetchgit, ldc, dub }:
  
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "tilix";
--  version = "unstable-2019-10-02";
-+  version = "1.9.4";
+ stdenv.mkDerivation {
+   pname = "Literate";
+-  version = "unstable-2020-09-02";
++  version = "unstable-2021-01-22";
  
-   src = fetchFromGitHub {
-     owner = "gnunn1";
-     repo = "tilix";
--    rev = "ffcd31e3c0e1a560ce89468152d8726065e8fb1f";
--    sha256 = "1bzv7xiqhyblz1rw8ln4zpspmml49vnshn1zsv9di5q7kfgpqrgq";
-+    rev = "${version}";
-+    sha256 = "sha256:020gr4q7kmqq8vnsh8rw97gf1p2n1yq4d7ncyjjh9l13zkaxqqv9";
+   src = fetchgit {
+     url = "https://github.com/zyedidia/Literate.git";
+-    rev = "533991cca6ec7a608a778396d32d51b35182d944";
+-    sha256 = "09h1as01z0fw0bj0kf1g9nlhvinya7sqq2x8qb6zmhvqqm6v4n49";
++    rev = "7004dffec0cff3068828514eca72172274fd3f7d";
++    sha256 = "0x4xgrdskybaa7ssv81grmwyc1k167v3nwj320jvp5l59xxlbcvs";
    };
  
-   # Default upstream else LDC fails to link
-@@ -36,12 +37,13 @@ stdenv.mkDerivation {
+-  buildInputs = [ dmd dub ];
++  buildInputs = [ ldc dub ];
  
-   nativeBuildInputs = [
-     desktop-file-utils
--    dmd
-+    ldc
-     meson
-     ninja
-     pkg-config
-     python3
-     wrapGAppsHook
-+    appstream
-   ];
+   installPhase = "install -D bin/lit $out/bin/lit";
  
-   buildInputs = [
