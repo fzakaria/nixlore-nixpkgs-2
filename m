@@ -1,53 +1,63 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] chromium: Remove google_default_client_{id,secret}
-Date: Sat, 06 Mar 2021 11:04:31 +0000
-Message-ID: <115244.patch.789528442148@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] chromium: Add my script to generate the commit messages
+Date: Sat, 06 Mar 2021 11:04:32 +0000
+Message-ID: <115244.patch.0004b52e28b4@nixpkgs.nixlore.dev>
 In-Reply-To: <115244@nixpkgs.nixlore.dev>
 References: <115244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115244/commits/7895284421481493e911e90401f79d10defab126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115244/commits/0004b52e28b4e8537de7b531f984e0607a2bc9b8
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reason: Google is limiting access to their private Chrome APIs starting
-on March 15, 2021 [0]. Closes #110245.
+Might not be that readable and reliable but it should get the job done.
 
-From the mailing list thread [1]:
-"The changes we announced affect the OAuth 2.0 client id and secret
-which are used for signing into Chrome, not the API key."
-"To avoid using that API, it's sufficient to either not set the OAuth
-2.0 credentials, or disabling the Google signin integration" (e.g. by
-passing the flag --allow-browser-signin=false)
-
-[0]: https://blog.chromium.org/2021/01/limiting-private-api-availability-in.html
-[1]: https://groups.google.com/a/chromium.org/g/chromium-packagers/c/SG6jnsP4pWM/
-
-(cherry picked from commit dc9f2c5e70222889658d5cb126f9d89689c4e28b)
+(cherry picked from commit 9004162c264173beddb8308a2533fa08c8ca24ca)
 ---
- .../applications/networking/browsers/chromium/common.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ .../browsers/chromium/get-commit-message.py   | 35 +++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100755 pkgs/applications/networking/browsers/chromium/get-commit-message.py
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 2c3510a2fc1a..06595a432c3d 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -250,13 +250,10 @@ let
-       symbol_level = 0;
-       fieldtrial_testing_like_official_build = true;
- 
--      # Google API keys, see:
--      #   http://www.chromium.org/developers/how-tos/api-keys
--      # Note: These are for NixOS/nixpkgs use ONLY. For your own distribution,
--      # please get your own set of keys.
-+      # Google API key, see: https://www.chromium.org/developers/how-tos/api-keys
-+      # Note: The API key is for NixOS/nixpkgs use ONLY.
-+      # For your own distribution, please get your own set of keys.
-       google_api_key = "AIzaSyDGi15Zwl11UNe6Y-5XW_upsfyw31qwZPI";
--      google_default_client_id = "404761575300.apps.googleusercontent.com";
--      google_default_client_secret = "9rIFQjfnkykEmqb6FfjJQD1D";
-     } // optionalAttrs proprietaryCodecs {
-       # enable support for the H.264 codec
-       proprietary_codecs = true;
+diff --git a/pkgs/applications/networking/browsers/chromium/get-commit-message.py b/pkgs/applications/networking/browsers/chromium/get-commit-message.py
+new file mode 100755
+index 000000000000..bbadb3153ee9
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/chromium/get-commit-message.py
+@@ -0,0 +1,35 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i python3 -p python3Packages.feedparser python3Packages.requests
++
++# This script prints the Git commit message for stable channel updates.
++
++import re
++import textwrap
++
++import feedparser
++import requests
++
++feed = feedparser.parse('https://chromereleases.googleblog.com/feeds/posts/default')
++html_tags = re.compile(r'<[^>]+>')
++
++for entry in feed.entries:
++    if entry.title != 'Stable Channel Update for Desktop':
++        continue
++    url = requests.get(entry.link).url.split('?')[0]
++    content = entry.content[0].value
++    if re.search(r'Linux', content) is None:
++        continue
++    #print(url)  # For debugging purposes
++    version = re.search(r'\d+(\.\d+){3}', content).group(0)
++    fixes = re.search(r'This update includes .+ security fixes\.', content).group(0)
++    fixes = html_tags.sub('', fixes)
++    zero_days = re.search(r'Google is aware of reports that .+ in the wild\.', content)
++    if zero_days:
++        fixes += " " + zero_days.group(0)
++    cve_list = re.findall(r'CVE-[^: ]+', content)
++    cve_string = ' '.join(cve_list)
++    print('chromium: TODO -> ' + version + '\n')
++    print(url + '\n')
++    print('\n'.join(textwrap.wrap(fixes, width=72)) + '\n')
++    print("CVEs:\n" + '\n'.join(textwrap.wrap(cve_string, width=72)))
++    break  # We only care about the most recent stable channel update
