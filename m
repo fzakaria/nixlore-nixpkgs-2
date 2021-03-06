@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Make versionned llvm packages discoverable
-Date: Sat, 06 Mar 2021 21:19:21 +0000
-Message-ID: <115288.c792056593@nixpkgs.nixlore.dev>
-In-Reply-To: <115288@nixpkgs.nixlore.dev>
-References: <115288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk-layer-shell: 0.5.2 -> 0.6.0
+Date: Sat, 06 Mar 2021 21:22:52 +0000
+Message-ID: <115102.merged.1615065772@nixpkgs.nixlore.dev>
+In-Reply-To: <115102@nixpkgs.nixlore.dev>
+References: <115102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115288#issuecomment-792056593
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115102
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @lovek323 @raskin @dtzwill
+Merged into master as 3c9f6c7398beb5d07a1991656482d05fddca3e5e.
