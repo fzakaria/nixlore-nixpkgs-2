@@ -1,110 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "rowanG077" <rowanG077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kitsas: init at 2.3
-Date: Sat, 06 Mar 2021 17:04:11 +0000
-Message-ID: <115270.c791990529@nixpkgs.nixlore.dev>
-In-Reply-To: <115270@nixpkgs.nixlore.dev>
-References: <115270@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Open3D
+Date: Sat, 06 Mar 2021 17:05:45 +0000
+Message-ID: <115218.c791990787@nixpkgs.nixlore.dev>
+In-Reply-To: <115218@nixpkgs.nixlore.dev>
+References: <115218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115270#issuecomment-791990529
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115218#issuecomment-791990787
+X-GitHub-Login: rowanG077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115270` at 5cb46d27 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+The entire day I have attempted to package it. I'm stuck on trying to resolve an include for ``. Open3D depends on filament which depends on google test which depends on libcxxabi which apparently depends on libcxx. But that last dependency link goes wrong and I don't know how to fix it.
 
-  1 package built:
+I have cloned the open3D repo added the nix files and patched some things. It's located here: https://github.com/rowanG077/Open3D/tree/v0.12.0-nix
 
-- kitsas <https://gist.github.com/3bcec4aa4a509daeb67a83d56d80d317>
-
-  4 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
-
-Near pkgs/applications/office/kitsas/default.nix:20:3:
-```
-   |
-20 |   configurePhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/office/kitsas/default.nix:29:3:
-```
-   |
-29 |   installPhase = ''
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/office/kitsas/default.nix:43:5:
-```
-   |
-43 |     license = lib.licenses.gpl3;
-   |     ^
-```
-- warning: unused-argument
-
-Unused argument: `qtcreator`.
-Near pkgs/applications/office/kitsas/default.nix:1:53:
-```
-  |
-1 | { lib, mkDerivation, fetchFromGitHub, qmake, qtsvg, qtcreator, libsForQt5, libzip, pkg-config  }:
-  |                                                     ^
-```
---------
-
-Result of `nixpkgs-review pr 115270` at 5cb46d27 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- kitsas <https://gist.github.com/afb49240c687adcb949f6e5de88faf35>
-
-  4 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
-
-Near pkgs/applications/office/kitsas/default.nix:20:3:
-```
-   |
-20 |   configurePhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/office/kitsas/default.nix:29:3:
-```
-   |
-29 |   installPhase = ''
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/office/kitsas/default.nix:43:5:
-```
-   |
-43 |     license = lib.licenses.gpl3;
-   |     ^
-```
-- warning: unused-argument
-
-Unused argument: `qtcreator`.
-Near pkgs/applications/office/kitsas/default.nix:1:53:
-```
-  |
-1 | { lib, mkDerivation, fetchFromGitHub, qmake, qtsvg, qtcreator, libsForQt5, libzip, pkg-config  }:
-  |                                                     ^
-```
+Any help would be greatly appreciated!
