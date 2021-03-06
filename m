@@ -1,15 +1,23 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catgirl: init at 1.6
-Date: Sat, 06 Mar 2021 05:15:21 +0000
-Message-ID: <115159.c791875692@nixpkgs.nixlore.dev>
-In-Reply-To: <115159@nixpkgs.nixlore.dev>
-References: <115159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.py-cpuinfo: add sysctl to runtime dependencies
+Date: Sat, 06 Mar 2021 05:17:59 +0000
+Message-ID: <115220.rc588835177@nixpkgs.nixlore.dev>
+In-Reply-To: <115220.rc588818526@nixpkgs.nixlore.dev>
+References: <115220@nixpkgs.nixlore.dev> <115220.rc588818526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115159#issuecomment-791875692
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115220#discussion_r588835177
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might be a good idea to sort the package lists (e.g. argument list in the header, `nativeBuildInputs`, `buildInputs`) alphabetically.
+> diff --git a/pkgs/development/python-modules/py-cpuinfo/default.nix b/pkgs/development/python-modules/py-cpuinfo/default.nix
+> @@ -15,6 +17,10 @@ buildPythonPackage rec {
+>       sha256 = "10qfaibyb2syiwiyv74l7d97vnmlk079qirgnw3ncklqjs0s3gbi";
+>    };
+>  
+> +  # On Darwin sysctl is used to read CPU information.
+> +  nativeBuildInputs = lib.optionals stdenv.isDarwin [ sysctl ];
+
+Updated with a somewhat ugly `substituteInPlace`, let me know if you have something better in mind.
