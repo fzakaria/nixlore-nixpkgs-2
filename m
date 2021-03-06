@@ -1,13 +1,13 @@
-From: "adamlwgriffiths" <adamlwgriffiths@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] raylib: init at 3.5.0
-Date: Sat, 06 Mar 2021 03:25:32 +0000
-Message-ID: <98030.rc588824461@nixpkgs.nixlore.dev>
+Date: Sat, 06 Mar 2021 06:28:55 +0000
+Message-ID: <98030.rc588842132@nixpkgs.nixlore.dev>
 In-Reply-To: <98030.rc587158384@nixpkgs.nixlore.dev>
 References: <98030@nixpkgs.nixlore.dev> <98030.rc587158384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98030#discussion_r588824461
-X-GitHub-Login: adamlwgriffiths
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98030#discussion_r588842132
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,20 +24,17 @@ Content-Transfer-Encoding: 8bit
 > +    "-DSHARED=ON"
 > +    "-DBUILD_EXAMPLES=OFF"
 
-Thanks for the suggestion. I appreciate you taking the time to hand-hold me through this.
+Yes, the Nixpkgs is a huge monster nowadays. It has almost 2G (and `pkgs/` has 134M) according to `du -sh`.
+But you can search the local copy with an utility like ripgrep.
 
-Looking at the docs, the best phase I could find was the `postInstall` phase.
-I copy all the example source to $out/share/doc/${pname}/examples
-Then cleanup the root directory which has some CMakeLists.txt, Makefile, *.bat, and other files which shouldn't be relevant.
+About the installation: Well, I am thinking a bit about it.
+The example binaries are not so useful. The end users can copy the source codes of these examples and compile them by themselves.
+If the CMake scripts of Raylib does not install these example binaries, then leave them out - forget them.
 
-I looked through the nixpkgs repo and couldn't find any other libraries that build nor copy the examples (SDL/2, cegui, mygui, etc).
-(As an aside, I also was unable to get github search to work. I have a feeling the repo is too big)
+My suggestion is: 
 
-I think it's good to copy the examples, as you say.
-I'm thinking it might be good to build and copy the example binaries too.
-Thoughts?
-Would this be in `$out/share/bin`?
+- Don't install the source code of the examples - yes, forget them;
+- If the CMake scripts don't install the examples binaries, forget them too.
+- Nonetheless, enable the tests
 
-The only issue is, you would double up on all the assets, as they are in the example files next to the relevant source.
-Then CMake moves them to the collective location with the output binaries.
-Perhaps this is just more trouble than it's worth and what we've got now is sufficient?
+Yes, it is much squeeze for little juice.
