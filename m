@@ -1,45 +1,46 @@
 From: "Thomas Mader" <thomas.mader@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] Literate: unstable-2020-09-02 -> unstable-2021-01-22
-Date: Sat, 06 Mar 2021 16:10:11 +0000
-Message-ID: <115265.patch.6cfbedcac298@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] sambamba: 0.7.1 -> 0.8.0
+Date: Sat, 06 Mar 2021 16:10:12 +0000
+Message-ID: <115265.patch.09acdfde9420@nixpkgs.nixlore.dev>
 In-Reply-To: <115265@nixpkgs.nixlore.dev>
 References: <115265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115265/commits/6cfbedcac298ace46bf4f61fa84758d5bc7bd8a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115265/commits/09acdfde9420036ca0f56de3292dbb342eebf282
 X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compile with ldc instead of dmd
+Getting rid of dmd dependency and compile with ldc
 ---
- .../tools/literate-programming/Literate/default.nix    | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/applications/science/biology/sambamba/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/literate-programming/Literate/default.nix b/pkgs/development/tools/literate-programming/Literate/default.nix
-index 87213b911a96..88b2f63fd5a5 100644
---- a/pkgs/development/tools/literate-programming/Literate/default.nix
-+++ b/pkgs/development/tools/literate-programming/Literate/default.nix
-@@ -1,16 +1,16 @@
--{ lib, stdenv, fetchgit, dmd, dub }:
-+{ lib, stdenv, fetchgit, ldc, dub }:
+diff --git a/pkgs/applications/science/biology/sambamba/default.nix b/pkgs/applications/science/biology/sambamba/default.nix
+index 8802736efac8..7b5141302f7b 100644
+--- a/pkgs/applications/science/biology/sambamba/default.nix
++++ b/pkgs/applications/science/biology/sambamba/default.nix
+@@ -1,18 +1,18 @@
+-{ lib, stdenv, fetchFromGitHub, python3, which, dmd, ldc, zlib }:
++{ lib, stdenv, fetchFromGitHub, python3, which, ldc, zlib }:
  
- stdenv.mkDerivation {
-   pname = "Literate";
--  version = "unstable-2020-09-02";
-+  version = "unstable-2021-01-22";
+ stdenv.mkDerivation rec {
+   pname = "sambamba";
+-  version = "0.7.1";
++  version = "0.8.0";
  
-   src = fetchgit {
-     url = "https://github.com/zyedidia/Literate.git";
--    rev = "533991cca6ec7a608a778396d32d51b35182d944";
--    sha256 = "09h1as01z0fw0bj0kf1g9nlhvinya7sqq2x8qb6zmhvqqm6v4n49";
-+    rev = "7004dffec0cff3068828514eca72172274fd3f7d";
-+    sha256 = "0x4xgrdskybaa7ssv81grmwyc1k167v3nwj320jvp5l59xxlbcvs";
+   src = fetchFromGitHub {
+     owner = "biod";
+     repo = "sambamba";
+     rev = "v${version}";
+-    sha256 = "0k5wy06zrbsc40x6answgz7rz2phadyqwlhi9nqxbfqanbg9kq20";
++    sha256 = "sha256:0kx5a0fmvv9ldz2hnh7qavgf7711kqc73zxf51k4cca4hr58zxr9";
+     fetchSubmodules = true;
    };
  
--  buildInputs = [ dmd dub ];
-+  buildInputs = [ ldc dub ];
+-  nativeBuildInputs = [ which python3 dmd ldc ];
++  nativeBuildInputs = [ which python3 ldc ];
+   buildInputs = [ zlib ];
  
-   installPhase = "install -D bin/lit $out/bin/lit";
- 
+   # Upstream's install target is broken; copy manually
