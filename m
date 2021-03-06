@@ -1,35 +1,15 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/42] haskellPackages: Add packages maintained by roberth
-Date: Sat, 06 Mar 2021 14:36:51 +0000
-Message-ID: <115256.patch.abfbcb13bc88@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/42] Merge pull request #115330 from hercules-ci/hercules-ci-updates
+Date: Sat, 06 Mar 2021 14:36:52 +0000
+Message-ID: <115256.patch.d061acd4fac9@nixpkgs.nixlore.dev>
 In-Reply-To: <115256@nixpkgs.nixlore.dev>
 References: <115256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115256/commits/abfbcb13bc88b22bbc3801fec3a04b06ca035015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115256/commits/d061acd4fac9586db12d3e657bc16d305bdbb447
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix.yaml            | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 73794191f9d6..d698264f6bb6 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -2785,8 +2785,12 @@ package-maintainers:
-   roberth:
-     - arion-compose
-     - hercules-ci-agent
-+    - hercules-ci-api
-     - hercules-ci-api-agent
-     - hercules-ci-api-core
-+    - hercules-ci-cli
-+    - hercules-ci-cnix-expr
-+    - hercules-ci-cnix-store
-   cdepillabout:
-     - pretty-simple
-     - spago
+[nixlore: commit d061acd4fac9586db12d3e657bc16d305bdbb447 is a merge and has no patch of its own.]
