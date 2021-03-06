@@ -1,17 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] polkadot: 0.8.28-1 -> 0.8.29
-Date: Sat, 06 Mar 2021 02:24:54 +0000
-Message-ID: <115190.c791843459@nixpkgs.nixlore.dev>
-In-Reply-To: <115190@nixpkgs.nixlore.dev>
-References: <115190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.py-cpuinfo: add sysctl to runtime dependencies
+Date: Sat, 06 Mar 2021 02:29:41 +0000
+Message-ID: <115220.rc588818526@nixpkgs.nixlore.dev>
+In-Reply-To: <115220.patch.d4b7278fbdf6@nixpkgs.nixlore.dev>
+References: <115220@nixpkgs.nixlore.dev> <115220.patch.d4b7278fbdf6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115190#issuecomment-791843459
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115220#discussion_r588818526
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @r-rmcgibbo's suggestion has been fixed.
+> diff --git a/pkgs/development/python-modules/py-cpuinfo/default.nix b/pkgs/development/python-modules/py-cpuinfo/default.nix
+> @@ -15,6 +17,10 @@ buildPythonPackage rec {
+>       sha256 = "10qfaibyb2syiwiyv74l7d97vnmlk079qirgnw3ncklqjs0s3gbi";
+>    };
+>  
+> +  # On Darwin sysctl is used to read CPU information.
+> +  nativeBuildInputs = lib.optionals stdenv.isDarwin [ sysctl ];
 
-That is a bot and will probably not answer you.
+Curious, why do they need sysctl as a buildtime dependency?
