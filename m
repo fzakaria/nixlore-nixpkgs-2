@@ -1,21 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build and cache cross-compile toolchains in cache.nixos.org
-Date: Tue, 16 Feb 2021 08:02:55 +0000
-Message-ID: <101814.c779659089@nixpkgs.nixlore.dev>
-In-Reply-To: <101814@nixpkgs.nixlore.dev>
-References: <101814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] WIP: python3.pkgs.maturin: PEP 517 build backend
+Date: Sat, 06 Mar 2021 15:50:16 +0000
+Message-ID: <101771.c791975468@nixpkgs.nixlore.dev>
+In-Reply-To: <101771@nixpkgs.nixlore.dev>
+References: <101771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101814#issuecomment-779659089
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101771#issuecomment-791975468
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are some other toolchains built by hydra, see https://hydra.nixos.org/jobset/nixpkgs/cross-trunk. The right place to add more packages to this jobset is by adding them to `pkgs/top-level/release-cross.nix`. As an example,
-
-```ShellSession
-$  nix build .#pkgsCross.sheevaplug.ed
-```
-
-fetches the cross-compiled `ed` immediately for me on `x86_64-darwin`.
+maturin support has been added to Nixpkgs
