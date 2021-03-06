@@ -1,15 +1,21 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.defusedxml: 0.6.0 -> 0.7.0
-Date: Sat, 06 Mar 2021 18:40:09 +0000
-Message-ID: <115251.c792014599@nixpkgs.nixlore.dev>
-In-Reply-To: <115251@nixpkgs.nixlore.dev>
-References: <115251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passphrase2pgp: init at 1.1.0
+Date: Sat, 06 Mar 2021 18:42:33 +0000
+Message-ID: <115263.rc588915975@nixpkgs.nixlore.dev>
+In-Reply-To: <115263.patch.d7cf422f7ece@nixpkgs.nixlore.dev>
+References: <115263@nixpkgs.nixlore.dev> <115263.patch.d7cf422f7ece@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115251#issuecomment-792014599
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115263#discussion_r588915975
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased, please reopen the pull request to restart CI
+> diff --git a/pkgs/tools/security/passphrase2pgp/default.nix b/pkgs/tools/security/passphrase2pgp/default.nix
+> @@ -0,0 +1,27 @@
+> +{ lib, pandoc, buildGoModule, fetchFromGitHub }:
+
+```suggestion
+{ lib, buildGoModule, fetchFromGitHub }:
+```
