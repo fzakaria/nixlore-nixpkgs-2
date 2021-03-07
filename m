@@ -1,39 +1,45 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 62/79] pythonPackages.slackclient: switch to disabledTestPaths
-Date: Sun, 07 Mar 2021 21:01:52 +0000
-Message-ID: <115365.patch.0ccacd0afab7@nixpkgs.nixlore.dev>
+Subject: [PATCH 63/79] pythonPackages.smbus-cffi: switch to disabledTestPaths, cleanup
+Date: Sun, 07 Mar 2021 21:01:53 +0000
+Message-ID: <115365.patch.ac6f1388a14e@nixpkgs.nixlore.dev>
 In-Reply-To: <115365@nixpkgs.nixlore.dev>
 References: <115365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115365/commits/0ccacd0afab7784670ce5b9f84df63ce8caf5668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115365/commits/ac6f1388a14e885993d4783afd2f4d051f82a8f5
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/slackclient/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/python-modules/smbus-cffi/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/slackclient/default.nix b/pkgs/development/python-modules/slackclient/default.nix
-index 4a3c29272186..a005c7cdad90 100644
---- a/pkgs/development/python-modules/slackclient/default.nix
-+++ b/pkgs/development/python-modules/slackclient/default.nix
-@@ -20,7 +20,6 @@
- buildPythonPackage rec {
-   pname = "python-slackclient";
-   version = "2.9.3";
+diff --git a/pkgs/development/python-modules/smbus-cffi/default.nix b/pkgs/development/python-modules/smbus-cffi/default.nix
+index 6715cfd60d95..a854f825c1a4 100644
+--- a/pkgs/development/python-modules/smbus-cffi/default.nix
++++ b/pkgs/development/python-modules/smbus-cffi/default.nix
+@@ -26,16 +26,18 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [ cffi ];
+ 
++  checkInputs = [ pytestCheckHook pyserial ];
++
+   installCheckPhase = ''
+     # we want to import the installed module that also contains the compiled library
+-    rm -rf smbus
++    rm -r smbu
+     runHook pytestCheckPhase
+   '';
+ 
+   # requires hardware access
+-  pytestFlagsArray = [ "--ignore=test/test_smbus_integration.py" ];
 -
-   disabled = !isPy3k;
+-  checkInputs = [ pytestCheckHook pyserial ];
++  disabledTestPaths = [
++    "test/test_smbus_integration.py"
++  ];
  
-   src = fetchFromGitHub {
-@@ -50,7 +49,7 @@ buildPythonPackage rec {
-   ];
- 
-   # Exclude tests that requires network features
--  pytestFlagsArray = [ "--ignore=integration_tests" ];
-+  disabledTestPaths = [ "integration_tests" ];
-   disabledTests = [ "test_start_raises_an_error_if_rtm_ws_url_is_not_returned" ];
- 
-   pythonImportsCheck = [ "slack" ];
+   meta = with lib; {
+     description = "Python module for SMBus access through Linux I2C /dev interface";
