@@ -1,17 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [21.05] Python release Items
-Date: Sun, 07 Mar 2021 19:11:08 +0000
-Message-ID: <115272.c792335262@nixpkgs.nixlore.dev>
-In-Reply-To: <115272@nixpkgs.nixlore.dev>
-References: <115272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fritzconnection: 1.4.1 -> 1.4.2
+Date: Sun, 07 Mar 2021 19:17:00 +0000
+Message-ID: <115350.c792336066@nixpkgs.nixlore.dev>
+In-Reply-To: <115350@nixpkgs.nixlore.dev>
+References: <115350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115272#issuecomment-792335262
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115350#issuecomment-792336066
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would it be a good idea to make sure the python packages are somewhat up to date?
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-`python-unstable` is a branch that we usually force update all python packages, and try to then stabilize.
+Result of `nixpkgs-review pr 115350` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- home-assistant
+- python38Packages.fritzconnection
+- python39Packages.fritzconnection
