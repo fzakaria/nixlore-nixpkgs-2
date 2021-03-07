@@ -1,35 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] sage dependency updates
-Date: Sun, 07 Mar 2021 14:50:48 +0000
-Message-ID: <114881.c792291145@nixpkgs.nixlore.dev>
-In-Reply-To: <114881@nixpkgs.nixlore.dev>
-References: <114881@nixpkgs.nixlore.dev>
+Date: Sun, 07 Mar 2021 14:51:02 +0000
+Message-ID: <114881.rc589041276@nixpkgs.nixlore.dev>
+In-Reply-To: <114881.rc589040883@nixpkgs.nixlore.dev>
+References: <114881@nixpkgs.nixlore.dev> <114881.rc589040883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114881#issuecomment-792291145
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114881#discussion_r589041276
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/applications/science/math/giac/default.nix b/pkgs/applications/science/math/giac/default.nix
+> @@ -1,34 +1,47 @@
+> [...]
+> -    for i in doc/*/Makefile*; do
+> +    for i in doc/*/Makefile* micropython*/xcas/Makefile*; do
+>        substituteInPlace "$i" --replace "/bin/cp" "cp";
+>      done;
+> +  '' +
+> +  # workaround for 1.6.0-47, should not be necessary in future versions
+> +  lib.optionalString (!enableMicroPy) ''
+> +    sed -i -e 's/micropython-[0-9.]* //' Makefile*
 
-Result of `nixpkgs-review pr 114881` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-14 packages built:
-
-- arb
-- giac
-- giac-with-xcas
-- jmol
-- palp
-- python38Packages.cypari2
-- python38Packages.cysignals
-- python38Packages.fpylll
-- python38Packages.pplpy
-- python39Packages.cypari2
-- python39Packages.cysignals
-- python39Packages.fpylll
-- python39Packages.pplpy
-- sympow
+substituteInPlace does no support regexps
