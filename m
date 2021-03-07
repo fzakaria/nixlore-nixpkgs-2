@@ -1,22 +1,19 @@
-From: "hjones2199" <hjones2199@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] targetcli: 2.1.53 -> 2.1.54
-Date: Sun, 07 Mar 2021 00:57:12 +0000
-Message-ID: <115281.c792136699@nixpkgs.nixlore.dev>
-In-Reply-To: <115281@nixpkgs.nixlore.dev>
-References: <115281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomachine-client: 7.0.211 -> 7.2.3
+Date: Sun, 07 Mar 2021 00:58:14 +0000
+Message-ID: <115302.c792136980@nixpkgs.nixlore.dev>
+In-Reply-To: <115302@nixpkgs.nixlore.dev>
+References: <115302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115281#issuecomment-792136699
-X-GitHub-Login: hjones2199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115302#issuecomment-792136980
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115281` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 115302` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built:
+  1 package built:
 
-- nvmet-cli
-- python38Packages.configshell
-- python39Packages.configshell
-- targetcli
+- nomachine-client
