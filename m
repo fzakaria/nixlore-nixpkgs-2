@@ -1,27 +1,29 @@
-From: "koslambrou" <koslambrou@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eddy: init at 1.2.1
-Date: Sun, 07 Mar 2021 13:35:58 +0000
-Message-ID: <115261.rc589031527@nixpkgs.nixlore.dev>
-In-Reply-To: <115261.rc588910560@nixpkgs.nixlore.dev>
-References: <115261@nixpkgs.nixlore.dev> <115261.rc588910560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nethoscope: init at 0.1.1
+Date: Sun, 07 Mar 2021 13:38:41 +0000
+Message-ID: <115325.rc589031955@nixpkgs.nixlore.dev>
+In-Reply-To: <115325.patch.ce56f53d3272@nixpkgs.nixlore.dev>
+References: <115325@nixpkgs.nixlore.dev> <115325.patch.ce56f53d3272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115261#discussion_r589031527
-X-GitHub-Login: koslambrou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115325#discussion_r589031955
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/eddy/default.nix b/pkgs/applications/graphics/eddy/default.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/tools/networking/nethoscope/default.nix b/pkgs/tools/networking/nethoscope/default.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> +    qt5.full
-> +    python37Packages.setuptools
-> +    python37Packages.rfc3987
-> +    python37Packages.JPype1
-> +    python37Packages.pyqt5
-> +  ];
-> +
-> +  doCheck = false;
+> +    longDescription = ''
+> +      Employ your built-in wetware pattern recognition and
+> +      signal processing facilities to understand your network traffic.
+> +    '';
+> +    homepage = "https://github.com/vvilhonen/nethoscope";
+> +    license = licenses.isc;
+> +    maintainers = with maintainers; [ _0x4A6F ];
+> +    platforms = platforms.linux;
 
-That package on pypi is not the same one as the one I want to add to nix. The one I want to add only has a github project repository.
+```suggestion
+    platforms = platforms.unix;
+```
