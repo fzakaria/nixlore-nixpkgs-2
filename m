@@ -1,32 +1,41 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.defusedxml: execute tests
-Date: Sun, 07 Mar 2021 16:30:56 +0000
-Message-ID: <115341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.defusedxml: execute tests
+Date: Sun, 07 Mar 2021 16:30:57 +0000
+Message-ID: <115341.patch.2192b2abda68@nixpkgs.nixlore.dev>
+In-Reply-To: <115341@nixpkgs.nixlore.dev>
+References: <115341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115341/commits/2192b2abda68059018b7a4db2750861e2ab217fd
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-@mweinelt
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115341
-base-commit: 870137af3c529722a449f7731890453583985edc
+ pkgs/development/python-modules/defusedxml/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/python-modules/defusedxml/default.nix b/pkgs/development/python-modules/defusedxml/default.nix
+index 3abdd0fb792e..797fee025be4 100644
+--- a/pkgs/development/python-modules/defusedxml/default.nix
++++ b/pkgs/development/python-modules/defusedxml/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , pythonOlder
++, python
+ }:
+ 
+ buildPythonPackage rec {
+@@ -14,6 +15,10 @@ buildPythonPackage rec {
+     sha256 = "183fz8xwclhkirwpvpldyypn47r8lgzfz2mk9jgyg7b37jg5vcc6";
+   };
+ 
++  checkPhase = ''
++    ${python.interpreter} tests.py
++  '';
++
+   pythonImportsCheck = [ "defusedxml" ];
+ 
+   meta = with lib; {
