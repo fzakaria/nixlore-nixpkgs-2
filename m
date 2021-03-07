@@ -1,51 +1,37 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/81] pythonPackages.flask-restful: switch to pytestCheckHook
-Date: Sun, 07 Mar 2021 01:13:15 +0000
-Message-ID: <115303.patch.180d83550db8@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/81] pythonPackages.fs: switch to disabledTestPaths
+Date: Sun, 07 Mar 2021 01:13:16 +0000
+Message-ID: <115303.patch.f6003999fd18@nixpkgs.nixlore.dev>
 In-Reply-To: <115303@nixpkgs.nixlore.dev>
 References: <115303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115303/commits/180d83550db881ddc81f3a7d803b724337046dc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115303/commits/f6003999fd18754323cfbdd81e0cfded19d0b993
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flask-restful/default.nix       | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/fs/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flask-restful/default.nix b/pkgs/development/python-modules/flask-restful/default.nix
-index d5b48fd0428a..da24d8d13df3 100644
---- a/pkgs/development/python-modules/flask-restful/default.nix
-+++ b/pkgs/development/python-modules/flask-restful/default.nix
-@@ -1,5 +1,5 @@
- { lib, buildPythonPackage, fetchPypi, fetchpatch, isPy3k
--, nose, mock, blinker, pytest
-+, nose, mock, blinker, pytestCheckHook
- , flask, six, pytz, aniso8601, pycrypto
- }:
+diff --git a/pkgs/development/python-modules/fs/default.nix b/pkgs/development/python-modules/fs/default.nix
+index aa6831441d89..44c67fad1da3 100644
+--- a/pkgs/development/python-modules/fs/default.nix
++++ b/pkgs/development/python-modules/fs/default.nix
+@@ -41,7 +41,7 @@ buildPythonPackage rec {
+     HOME=$(mktemp -d)
+   '';
  
-@@ -14,13 +14,17 @@ buildPythonPackage rec {
+-  pytestFlagsArray = [ "--ignore=tests/test_opener.py" ];
++  disabledTestPaths = [ "tests/test_opener.py" ];
  
-   propagatedBuildInputs = [ flask six pytz aniso8601 pycrypto ];
- 
--  checkInputs = [ pytest nose mock blinker ];
-+  checkInputs = [ pytestCheckHook nose mock blinker ];
- 
-   # test_reqparse.py: werkzeug move Multidict location (only imported in tests)
-   # handle_non_api_error isn't updated for addition encoding argument
--  checkPhase = ''
--    pytest --ignore=tests/test_reqparse.py -k 'not handle_non_api_error'
--  '';
-+  disabledTestPaths = [
-+    "tests/test_reqparse.py"
-+  ];
-+
-+  disabledTests = [
-+    "handle_non_api_error"
-+  ];
- 
-   meta = with lib; {
-     homepage = "https://flask-restful.readthedocs.io/";
+   disabledTests = [
+     "user_data_repr"
+@@ -62,5 +62,4 @@ buildPythonPackage rec {
+     maintainers = with maintainers; [ lovek323 ];
+     platforms   = platforms.unix;
+   };
+-
+ }
