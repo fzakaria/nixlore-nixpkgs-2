@@ -1,35 +1,63 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 70/79] pythonPackages.uvloop: switch to disabledTestPaths
-Date: Sun, 07 Mar 2021 21:02:00 +0000
-Message-ID: <115365.patch.b5c728335e10@nixpkgs.nixlore.dev>
+Subject: [PATCH 71/79] pythonPackages.vcrpy: switch to pytestCheckHook
+Date: Sun, 07 Mar 2021 21:02:01 +0000
+Message-ID: <115365.patch.ce4318d196d8@nixpkgs.nixlore.dev>
 In-Reply-To: <115365@nixpkgs.nixlore.dev>
 References: <115365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115365/commits/b5c728335e104aed45552b3b0f061f7e5a6d58ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115365/commits/ce4318d196d8ecd3f6d3d9a00e7dc86a8104f75c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/uvloop/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/vcrpy/default.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uvloop/default.nix b/pkgs/development/python-modules/uvloop/default.nix
-index 3ba9dcb5f144..8afbabb57987 100644
---- a/pkgs/development/python-modules/uvloop/default.nix
-+++ b/pkgs/development/python-modules/uvloop/default.nix
-@@ -44,8 +44,11 @@ buildPythonPackage rec {
-     "--assert=plain"
-     "--strict"
-     "--tb=native"
-+  ];
-+
-+  disabledTestPaths = [
-     # ignore code linting tests
--    "--ignore=tests/test_sourcecode.py"
-+    "tests/test_sourcecode.py"
+diff --git a/pkgs/development/python-modules/vcrpy/default.nix b/pkgs/development/python-modules/vcrpy/default.nix
+index e67bbc59e932..53698bdf0dc6 100644
+--- a/pkgs/development/python-modules/vcrpy/default.nix
++++ b/pkgs/development/python-modules/vcrpy/default.nix
+@@ -6,7 +6,7 @@
+ , mock
+ , contextlib2
+ , wrapt
+-, pytest
++, pytestCheckHook
+ , pytest-httpbin
+ , yarl
+ , pythonOlder
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+   };
+ 
+   checkInputs = [
+-    pytest
++    pytestCheckHook
+     pytest-httpbin
    ];
  
-   # force using installed/compiled uvloop vs source by moving tests to temp dir
+@@ -35,14 +35,19 @@ buildPythonPackage rec {
+   ++ lib.optionals (pythonOlder "3.3") [ contextlib2 mock ]
+   ++ lib.optionals (pythonAtLeast "3.4") [ yarl ];
+ 
+-  checkPhase = ''
+-    py.test --ignore=tests/integration -k "not TestVCRConnection"
+-  '';
++  disabledTestPaths = [
++    "tests/integration"
++  ];
++
++  disabledTests = [
++    "TestVCRConnection"
++  ];
+ 
+   meta = with lib; {
+     description = "Automatically mock your HTTP interactions to simplify and speed up testing";
+     homepage = "https://github.com/kevin1024/vcrpy";
+     license = licenses.mit;
++    maintainers = [ ];
+   };
+ }
+ 
