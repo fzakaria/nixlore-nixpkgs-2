@@ -1,29 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gxkb: init at 0.9.0
-Date: Sun, 07 Mar 2021 17:37:38 +0000
-Message-ID: <115323.rc589062970@nixpkgs.nixlore.dev>
-In-Reply-To: <115323.patch.c52c5cde0fab@nixpkgs.nixlore.dev>
-References: <115323@nixpkgs.nixlore.dev> <115323.patch.c52c5cde0fab@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scientifica: 2.1 -> 2.2
+Date: Sun, 07 Mar 2021 17:38:24 +0000
+Message-ID: <115345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115323#discussion_r589062970
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115345
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/gxkb/default.nix b/pkgs/applications/misc/gxkb/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "1fmppvpfz8rip71agsc464fdz423qw0xy8i3pcic14cy5gcwh069";
-> +  };
-> +
-> +  nativeBuildInputs = [ pkg-config autoreconfHook ];
-> +  buildInputs = [ gtk3 libwnck3 libxklavier ] ++ (lib.optional appindicatorSupport libayatana-appindicator-gtk3);
-> +
-> +  configureFlags = [ (lib.optionalString appindicatorSupport  "--enable-appindicator=yes") ];
+###### Motivation for this change
 
-```suggestion
-  configureFlags = lib.optional appindicatorSupport "--enable-appindicator=yes";
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115345
+base-commit: ba6d848c403cc709375c4603f597d8ac44582cdd
