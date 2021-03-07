@@ -1,15 +1,21 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coolreader: 3.2.51 -> 3.2.53
-Date: Sun, 07 Mar 2021 09:33:00 +0000
-Message-ID: <114130.merged.1615109580@nixpkgs.nixlore.dev>
-In-Reply-To: <114130@nixpkgs.nixlore.dev>
-References: <114130@nixpkgs.nixlore.dev>
+Subject: Re: resolved don't use default dns server
+Date: Sun, 07 Mar 2021 20:03:55 +0000
+Message-ID: <114118.c792343110@nixpkgs.nixlore.dev>
+In-Reply-To: <114118@nixpkgs.nixlore.dev>
+References: <114118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114130
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114118#issuecomment-792343110
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40c0d29cf50a07a1f48ef95a4d79ec2977b50915.
+This (https://github.com/NixOS/nixpkgs/issues/63754#issuecomment-570799499) does not fix it:
+
+```
+{ # ...
+  networking.resolvconf.dnsExtensionMechanism = false;
+}
+```
