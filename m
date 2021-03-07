@@ -1,23 +1,32 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sccache: add dist-server build
-Date: Sun, 07 Mar 2021 10:44:16 +0000
-Message-ID: <115320.rc589010094@nixpkgs.nixlore.dev>
-In-Reply-To: <115320.rc589007870@nixpkgs.nixlore.dev>
-References: <115320@nixpkgs.nixlore.dev> <115320.rc589007870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: replace &lt; with < in Markdown
+Date: Sun, 07 Mar 2021 10:44:37 +0000
+Message-ID: <115322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115320#discussion_r589010094
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115322
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/sccache/default.nix b/pkgs/development/tools/misc/sccache/default.nix
-> @@ -13,7 +13,7 @@ rustPlatform.buildRustPackage rec {
->  
->    cargoSha256 = "1cfdwf00jgwsv0f72427asid1xr57s56jk5xj489dgppvgy7wdbj";
->  
-> -  cargoBuildFlags = [ "--features=all" ];
-> +  cargoBuildFlagsArray = [ "--features=dist-client dist-server" ];
+###### Motivation for this change
+There's an `&lt;` in e.g. https://nixos.org/manual/nixpkgs/unstable/#adding-a-library-to-nixpkgs.
 
-Probably not, the [cargo build docs](https://doc.rust-lang.org/cargo/commands/cargo-build.html#feature-selection) says both are valid.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115322
+base-commit: 095ad1b5b9f5a7e7e10f0e9fabcb9a0ec142c64a
