@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cross: regression with armv7 pkgsStatic (error: C compiler cannot create executables)
-Date: Sun, 07 Mar 2021 00:26:11 +0000
-Message-ID: <114953.c792129465@nixpkgs.nixlore.dev>
-In-Reply-To: <114953@nixpkgs.nixlore.dev>
-References: <114953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsproxy: 0.35.1 -> 0.35.2
+Date: Sun, 07 Mar 2021 00:34:03 +0000
+Message-ID: <114890.merged.1615077243@nixpkgs.nixlore.dev>
+In-Reply-To: <114890@nixpkgs.nixlore.dev>
+References: <114890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114953#issuecomment-792129465
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114890
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samueldr I agree with your assessment. We would need to apply it to all needed compilers individually.
+Merged into master as 2b5522a772ca311b5190dd7a0add5856713730fd.
