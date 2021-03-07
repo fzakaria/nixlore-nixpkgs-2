@@ -1,15 +1,22 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "pingiun" <pingiun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.09] dependencies of fetchurl are not in the binary cache, causing a lengthy rebuild of coreutils, curl etc
-Date: Sun, 07 Mar 2021 15:20:20 +0000
-Message-ID: <115299.c792295543@nixpkgs.nixlore.dev>
-In-Reply-To: <115299@nixpkgs.nixlore.dev>
-References: <115299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.APScheduler: add setuptools
+Date: Sun, 07 Mar 2021 15:33:52 +0000
+Message-ID: <115286.rc589046990@nixpkgs.nixlore.dev>
+In-Reply-To: <115286.rc588925752@nixpkgs.nixlore.dev>
+References: <115286@nixpkgs.nixlore.dev> <115286.rc588925752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115299#issuecomment-792295543
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115286#discussion_r589046990
+X-GitHub-Login: pingiun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth It's on nixos-20.09. You apparently tested unstable.
+> diff --git a/pkgs/development/python-modules/APScheduler/default.nix b/pkgs/development/python-modules/APScheduler/default.nix
+> @@ -47,6 +48,7 @@ buildPythonPackage rec {
+>      pytz
+>      tzlocal
+>      funcsigs
+> +    setuptools
+
+Added the imports check
