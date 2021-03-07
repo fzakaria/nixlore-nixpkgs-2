@@ -1,68 +1,50 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] programs/nethoscope: add security.wrapper
-Date: Sun, 07 Mar 2021 12:01:42 +0000
-Message-ID: <115325.patch.c57232d31ccc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/release-notes: add programs.nethoscope
+Date: Sun, 07 Mar 2021 12:01:43 +0000
+Message-ID: <115325.patch.a876b46fef86@nixpkgs.nixlore.dev>
 In-Reply-To: <115325@nixpkgs.nixlore.dev>
 References: <115325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115325/commits/c57232d31cccfee6444bdd9dcddad95f816f85f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115325/commits/a876b46fef86ddc616ed36e59d80895ec83d3661
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix         |  1 +
- nixos/modules/programs/nethoscope.nix | 30 +++++++++++++++++++++++++++
- 2 files changed, 31 insertions(+)
- create mode 100644 nixos/modules/programs/nethoscope.nix
+ nixos/doc/manual/from_md/release-notes/rl-2205.section.xml | 7 +++++++
+ nixos/doc/manual/release-notes/rl-2205.section.md          | 2 ++
+ 2 files changed, 9 insertions(+)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index c11497e46f10..329c8685c36d 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -185,6 +185,7 @@
-   ./programs/nbd.nix
-   ./programs/nix-ld.nix
-   ./programs/neovim.nix
-+  ./programs/nethoscope.nix
-   ./programs/nm-applet.nix
-   ./programs/nncp.nix
-   ./programs/npm.nix
-diff --git a/nixos/modules/programs/nethoscope.nix b/nixos/modules/programs/nethoscope.nix
-new file mode 100644
-index 000000000000..495548e9c656
---- /dev/null
-+++ b/nixos/modules/programs/nethoscope.nix
-@@ -0,0 +1,30 @@
-+{ config, lib, pkgs, ... }:
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index 10985e6e3f4f..7bcfcebe21b2 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -130,6 +130,13 @@
+           <link xlink:href="option.html#opt-services.matrix-conduit.enable">services.matrix-conduit</link>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <link xlink:href="https://github.com/vvilhonen/nethoscope">nethoscope</link>,
++          listen to your network traffic. Available as
++          <link linkend="opt-programs.nethoscope.enable">programs.nethoscope</link>.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           <link xlink:href="https://www.elastic.co/guide/en/beats/filebeat/current/filebeat-overview.html">filebeat</link>,
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index 127d44443be0..a086751a2f37 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -41,6 +41,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - [matrix-conduit](https://conduit.rs/), a simple, fast and reliable chat server powered by matrix. Available as [services.matrix-conduit](option.html#opt-services.matrix-conduit.enable).
+ 
++- [nethoscope](https://github.com/vvilhonen/nethoscope), listen to your network traffic. Available as [programs.nethoscope](#opt-programs.nethoscope.enable).
 +
-+with lib;
-+
-+let cfg = config.programs.nethoscope;
-+in
-+{
-+  meta.maintainers = with maintainers; [ _0x4A6F ];
-+
-+  options = {
-+    programs.nethoscope = {
-+      enable = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Whether to add nethoscope to the global environment and configure a
-+          setcap wrapper for it.
-+        '';
-+      };
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    environment.systemPackages = with pkgs; [ nethoscope ];
-+    security.wrappers.nethoscope = {
-+      source = "${pkgs.nethoscope}/bin/nethoscope";
-+      capabilities = "cap_net_raw,cap_net_admin=eip";
-+    };
-+  };
-+}
+ - [filebeat](https://www.elastic.co/guide/en/beats/filebeat/current/filebeat-overview.html), a lightweight shipper for forwarding and centralizing log data. Available as [services.filebeat](#opt-services.filebeat.enable).
+ 
+ - [apfs](https://github.com/linux-apfs/linux-apfs-rw), a kernel module for mounting the Apple File System (APFS).
