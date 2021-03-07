@@ -1,20 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytfzf: init at 1.0.0
-Date: Sun, 07 Mar 2021 18:51:46 +0000
-Message-ID: <115340.c792332495@nixpkgs.nixlore.dev>
-In-Reply-To: <115340@nixpkgs.nixlore.dev>
-References: <115340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gxkb: init at 0.9.0
+Date: Sun, 07 Mar 2021 18:55:00 +0000
+Message-ID: <115323.rc589071898@nixpkgs.nixlore.dev>
+In-Reply-To: <115323.patch.c52c5cde0fab@nixpkgs.nixlore.dev>
+References: <115323@nixpkgs.nixlore.dev> <115323.patch.c52c5cde0fab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115340#issuecomment-792332495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115323#discussion_r589071898
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-results/ytfzf/bin/ytfzf --version
-youtube-dl not found. Please install it.
-```
+> diff --git a/pkgs/applications/misc/gxkb/default.nix b/pkgs/applications/misc/gxkb/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "1fmppvpfz8rip71agsc464fdz423qw0xy8i3pcic14cy5gcwh069";
+> +  };
+> +
+> +  nativeBuildInputs = [ pkg-config autoreconfHook ];
+> +  buildInputs = [ gtk3 libwnck3 libxklavier ] ++ lib.optional appindicatorSupport libayatana-appindicator-gtk3;
+> +
+> +  configureFlags = lib.optional appindicatorSupport  "--enable-appindicator=yes";
 
-Please wrap youtube-dl.
+```suggestion
+  configureFlags = lib.optional appindicatorSupport "--enable-appindicator=yes";
+```
