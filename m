@@ -1,33 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome3.eog: fix loading libeog
-Date: Sun, 07 Mar 2021 19:39:25 +0000
-Message-ID: <115353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eog: fix loading libeog
+Date: Sun, 07 Mar 2021 19:39:26 +0000
+Message-ID: <115353.patch.ce4de941c1f2@nixpkgs.nixlore.dev>
+In-Reply-To: <115353@nixpkgs.nixlore.dev>
+References: <115353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115353/commits/ce4de941c1f2b72c0a2858143b952ceb7d4b37b1
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Visible as an error message in the log.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115353
-base-commit: f43497da9da8e3cce2eb290778918b21a44c7a60
+ pkgs/desktops/gnome-3/core/eog/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/desktops/gnome-3/core/eog/default.nix b/pkgs/desktops/gnome-3/core/eog/default.nix
+index 5187f51cbf2e..5d491942fc02 100644
+--- a/pkgs/desktops/gnome-3/core/eog/default.nix
++++ b/pkgs/desktops/gnome-3/core/eog/default.nix
+@@ -78,6 +78,10 @@ stdenv.mkDerivation rec {
+     )
+   '';
+ 
++  postFixup = ''
++    ln -s $out/lib/eog/libeog${stdenv.targetPlatform.extensions.sharedLibrary} $out/lib/
++  '';
++
+   passthru = {
+     updateScript = gnome3.updateScript {
+       packageName = pname;
