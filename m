@@ -1,34 +1,31 @@
-From: "viric" <viric@users.noreply.github.com>
+From: =?utf-8?q?Llu=C3=ADs_Batlle_i_Rossell?= <viric@viric.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sccache: add dist-server build
-Date: Sun, 07 Mar 2021 10:18:51 +0000
-Message-ID: <115320@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sccache: add sccache-dist target in build
+Date: Sun, 07 Mar 2021 10:18:52 +0000
+Message-ID: <115320.patch.2a0d3cc90764@nixpkgs.nixlore.dev>
+In-Reply-To: <115320@nixpkgs.nixlore.dev>
+References: <115320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115320/commits/2a0d3cc90764141a076995534a04be9f17e0c40d
 X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Have sccache dist-server available, as its "--features=all" didn't bring it.
-Following: https://github.com/mozilla/sccache/blob/master/docs/DistributedQuickstart.md
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115320
-base-commit: 49777a74308e79f8cdaab3b44613023dc2c52739
+ pkgs/development/tools/misc/sccache/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/misc/sccache/default.nix b/pkgs/development/tools/misc/sccache/default.nix
+index c41ab92fb97d..214db2ff0121 100644
+--- a/pkgs/development/tools/misc/sccache/default.nix
++++ b/pkgs/development/tools/misc/sccache/default.nix
+@@ -13,7 +13,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoSha256 = "1cfdwf00jgwsv0f72427asid1xr57s56jk5xj489dgppvgy7wdbj";
+ 
+-  cargoBuildFlags = [ "--features=all" ];
++  cargoBuildFlags = [ "--features=dist-client,dist-server" ];
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl ] ++ lib.optional stdenv.isDarwin Security;
