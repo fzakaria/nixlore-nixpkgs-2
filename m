@@ -1,39 +1,25 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] pythonPackages: add ruamel-* aliases
-Date: Sun, 07 Mar 2021 18:20:28 +0000
-Message-ID: <115349.patch.423f7ceb9781@nixpkgs.nixlore.dev>
-In-Reply-To: <115349@nixpkgs.nixlore.dev>
-References: <115349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Hercules CI updates
+Date: Sun, 07 Mar 2021 18:21:38 +0000
+Message-ID: <115330.rc589068194@nixpkgs.nixlore.dev>
+In-Reply-To: <115330.rc589064838@nixpkgs.nixlore.dev>
+References: <115330@nixpkgs.nixlore.dev> <115330.rc589064838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115349/commits/423f7ceb9781e839176eeca2269dee1f8361d06b
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115330#discussion_r589068194
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/development/misc/haskell/hercules-ci-optparse-applicative.nix b/pkgs/development/misc/haskell/hercules-ci-optparse-applicative.nix
+> @@ -0,0 +1,21 @@
+> +{ mkDerivation, ansi-wl-pprint, base, fetchgit, lib, process, QuickCheck
+> +, transformers, transformers-compat
+> +}:
+> +mkDerivation {
+> +  pname = "hercules-ci-optparse-applicative";
+> +  version = "0.16.1.0";
+> +  src = fetchgit {
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ae710857ca38..1ccdc34a5745 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7128,12 +7128,16 @@ in {
- 
-   rtslib = callPackage ../development/python-modules/rtslib { };
- 
-+  ruamel-base = self.ruamel_base;
-   ruamel_base = callPackage ../development/python-modules/ruamel_base { };
- 
-+  ruamel-ordereddict = self.ruamel_ordereddict;
-   ruamel_ordereddict = callPackage ../development/python-modules/ruamel_ordereddict { };
- 
-+  ruamel-yaml = self.ruamel_yaml;
-   ruamel_yaml = callPackage ../development/python-modules/ruamel_yaml { };
- 
-+  ruamel-yaml-clib = self.ruamel_yaml_clib;
-   ruamel_yaml_clib = callPackage ../development/python-modules/ruamel_yaml_clib { };
- 
-   rubymarshal = callPackage ../development/python-modules/rubymarshal { };
+That does look nicer, but it's generated code. I'd rather avoid the unnecessary diff lines next time I generate it. (Though hopefully I can remove it by then)
