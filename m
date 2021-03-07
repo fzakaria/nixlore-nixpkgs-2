@@ -1,15 +1,15 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] perlPackages.Mojolicious: 8.71 -> 9.10
-Date: Sun, 07 Mar 2021 06:30:56 +0000
-Message-ID: <114065.c792226321@nixpkgs.nixlore.dev>
-In-Reply-To: <114065@nixpkgs.nixlore.dev>
-References: <114065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coolreader: 3.2.51 -> 3.2.53
+Date: Sun, 07 Mar 2021 09:33:00 +0000
+Message-ID: <114130.merged.1615109580@nixpkgs.nixlore.dev>
+In-Reply-To: <114130@nixpkgs.nixlore.dev>
+References: <114130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114065#issuecomment-792226321
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114130
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now updated to include Mojolicious-9.02.
+Merged into master as 40c0d29cf50a07a1f48ef95a4d79ec2977b50915.
