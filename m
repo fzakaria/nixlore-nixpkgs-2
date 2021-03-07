@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3.8-soco-0.20 fails to build
-Date: Sun, 07 Mar 2021 22:21:43 +0000
-Message-ID: <114886.c792364279@nixpkgs.nixlore.dev>
-In-Reply-To: <114886@nixpkgs.nixlore.dev>
-References: <114886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.bx-python: 0.8.9 -> 0.8.10
+Date: Sun, 07 Mar 2021 22:56:28 +0000
+Message-ID: <114575.merged.1615157788@nixpkgs.nixlore.dev>
+In-Reply-To: <114575@nixpkgs.nixlore.dev>
+References: <114575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114886#issuecomment-792364279
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114575
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maralorn Addressed in https://github.com/NixOS/nixpkgs/pull/115367
+Merged into master as b080ac6ee6e874dea8869f8caad5bad6e0fcac21.
