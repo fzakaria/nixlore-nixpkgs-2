@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.defusedxml: execute tests
-Date: Sun, 07 Mar 2021 19:43:09 +0000
-Message-ID: <115341.merged.1615146189@nixpkgs.nixlore.dev>
-In-Reply-To: <115341@nixpkgs.nixlore.dev>
-References: <115341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bindfs: enable darwin
+Date: Sun, 07 Mar 2021 19:45:27 +0000
+Message-ID: <115319.rc589077904@nixpkgs.nixlore.dev>
+In-Reply-To: <115319.rc589070210@nixpkgs.nixlore.dev>
+References: <115319@nixpkgs.nixlore.dev> <115319.rc589070210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115341
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115319#discussion_r589077904
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f39798eb72999d7533032bf1b478ed3db845b1d7.
+> diff --git a/pkgs/tools/filesystems/bindfs/default.nix b/pkgs/tools/filesystems/bindfs/default.nix
+> @@ -20,6 +20,6 @@ stdenv.mkDerivation rec {
+>      homepage    = "https://bindfs.org";
+>      license     = lib.licenses.gpl2Only;
+>      maintainers = with lib.maintainers; [ lovek323 lovesegfault ];
+> -    platforms   = lib.platforms.unix;
+> +    platforms   = lib.platforms.unix ++ lib.platforms.darwin;
+
+Fixed, was confused by error that it's not supported on darwin when tried to install, but it was probably about fuse dependency.
