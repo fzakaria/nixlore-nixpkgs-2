@@ -1,18 +1,32 @@
-From: "soloturn" <soloturn@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: where did you get this zile versio from?
-Date: Sun, 07 Mar 2021 11:58:55 +0000
-Message-ID: <115324@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nethoscope: init at 0.1.1
+Date: Sun, 07 Mar 2021 12:01:40 +0000
+Message-ID: <115325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115324
-X-GitHub-Login: soloturn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115325
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the file or version you are referencing,   name = "zile-2.6.0.90";  is not known on the gnu source server. where is this from?
+###### Motivation for this change
+Add [nethoscope](https://github.com/vvilhonen/nethoscope).
 
-https://github.com/NixOS/nixpkgs/blob/247c6f4ce39c14c5845467d93c0cd869a8987572/pkgs/applications/editors/zile/default.nix#L4
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/115324
+GitHub: https://github.com/NixOS/nixpkgs/pull/115325
+base-commit: 7bbf0f0ec9acb2c2f55f2c223a4cffbd16913997
