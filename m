@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Hercules CI updates
-Date: Sun, 07 Mar 2021 17:55:07 +0000
-Message-ID: <115330.r605869559@nixpkgs.nixlore.dev>
-In-Reply-To: <115330@nixpkgs.nixlore.dev>
-References: <115330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pure-cdb: init at 3.1.1
+Date: Sun, 07 Mar 2021 17:56:08 +0000
+Message-ID: <115333.rc589065071@nixpkgs.nixlore.dev>
+In-Reply-To: <115333.rc589050290@nixpkgs.nixlore.dev>
+References: <115333@nixpkgs.nixlore.dev> <115333.rc589050290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115330#pullrequestreview-605869559
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115333#discussion_r589065071
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-small nit
+> diff --git a/pkgs/development/python-modules/pure-cdb/default.nix b/pkgs/development/python-modules/pure-cdb/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  version = "3.1.1";
+> +
+> +  # Archive on pypi has no tests.
+> +  src = builtins.fetchGit {
+> +    url = "https://github.com/bbayles/python-pure-cdb";
+> +    rev = "a1f496a95b892c1304e637fb352f663c65eb2655";
+> +  };
+> +
+
+How it is better?
