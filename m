@@ -1,56 +1,54 @@
-From: "Ruud van Asseldonk" <dev@veniogames.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mopidy-local: 3.2.0 -> 3.2.1
-Date: Sun, 07 Mar 2021 20:58:07 +0000
-Message-ID: <115362.patch.8c33902388c3@nixpkgs.nixlore.dev>
-In-Reply-To: <115362@nixpkgs.nixlore.dev>
-References: <115362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv: Fix regression on ARM+static when enabling hardening
+Date: Sun, 07 Mar 2021 20:59:37 +0000
+Message-ID: <115363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115362/commits/8c33902388c30954bb7b4dc345892072056fa92a
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115363
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mopidy/local.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/mopidy/local.nix b/pkgs/applications/audio/mopidy/local.nix
-index de748ea7b325..ebe9885e4954 100644
---- a/pkgs/applications/audio/mopidy/local.nix
-+++ b/pkgs/applications/audio/mopidy/local.nix
-@@ -1,16 +1,15 @@
- { lib
- , mopidy
- , python3Packages
--, fetchpatch
- }:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "Mopidy-Local";
--  version = "3.2.0";
-+  version = "3.2.1";
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "14f78sb3wkg83dg3xcqlq77dh059zzcwry5l9ilyhnmvmyrkhqx0";
-+    sha256 = "18w39mxpv8p17whd6zfw5653d21q138f8xd6ili6ks2g2dbm25i9";
-   };
- 
-   propagatedBuildInputs = [
-@@ -22,14 +21,6 @@ python3Packages.buildPythonApplication rec {
-     python3Packages.pytestCheckHook
-   ];
- 
--  patches = [
--    # Fix tests for Mopidy≥3.1.0. Remove with the next release.
--    (fetchpatch {
--      url = "https://github.com/mopidy/mopidy-local/commit/f1d7598d3a9587f0823acb97ecb615f4f4817fd2.patch";
--      sha256 = "193kd5zwsr0qpp2y8icdy13vqpglmjdm7x1rw5hliwyq18a34vjp";
--    })
--  ];
--
-   meta = with lib; {
-     homepage = "https://github.com/mopidy/mopidy-local";
-     description = "Mopidy extension for playing music from your local music archive";
+4e9dc46dea0ef8cf15c567fa863796bb23099d0b re-enabled hardening for Musl,
+which is good.
+
+Though static builds for ARM fail in various ways
+
+ - cross armv7l static does not build
+ - cross aarch64 static produces segfaulting dynamically linked binaries
+ - native aarch64 static also produces segfaulting dynamically linked binaries
+
+It seems that for native x86_64-linux, static builds are fine though.
+
+This works around the issue by removing PIE from the hardening flags,
+keeping all other hardening flags. This is an improvement (I think) from
+before 4e9dc46d.
+
+Fixes #114953
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+In addition to manual testing, a WIP testing harness within Mobile NixOS was used to verify things work.
+
+ - https://github.com/NixOS/mobile-nixos/pull/317
+
+I eventually plan to fold this concept into Nixpkgs proper, but to expedite testing being actually ran it's happening on that side-project.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115363
+base-commit: 9be5456c668aba325ea8ed4646b8f72921a3f0b5
