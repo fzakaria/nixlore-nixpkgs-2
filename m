@@ -1,45 +1,60 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 63/79] pythonPackages.smbus-cffi: switch to disabledTestPaths, cleanup
-Date: Sun, 07 Mar 2021 21:01:53 +0000
-Message-ID: <115365.patch.ac6f1388a14e@nixpkgs.nixlore.dev>
+Subject: [PATCH 64/79] pythonPackages.streamz: switch to pytestCheckHook
+Date: Sun, 07 Mar 2021 21:01:54 +0000
+Message-ID: <115365.patch.0d89b0b60606@nixpkgs.nixlore.dev>
 In-Reply-To: <115365@nixpkgs.nixlore.dev>
 References: <115365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115365/commits/ac6f1388a14e885993d4783afd2f4d051f82a8f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115365/commits/0d89b0b60606a1433f7e96e8c5dcb5e4b203559d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/smbus-cffi/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../python-modules/streamz/default.nix          | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/smbus-cffi/default.nix b/pkgs/development/python-modules/smbus-cffi/default.nix
-index 6715cfd60d95..a854f825c1a4 100644
---- a/pkgs/development/python-modules/smbus-cffi/default.nix
-+++ b/pkgs/development/python-modules/smbus-cffi/default.nix
-@@ -26,16 +26,18 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/streamz/default.nix b/pkgs/development/python-modules/streamz/default.nix
+index 62e71bd2fd1c..9c35f7ce46f4 100644
+--- a/pkgs/development/python-modules/streamz/default.nix
++++ b/pkgs/development/python-modules/streamz/default.nix
+@@ -4,7 +4,7 @@
+ , flaky
+ , graphviz
+ , networkx
+-, pytest
++, pytestCheckHook
+ , requests
+ , six
+ , toolz
+@@ -35,19 +35,22 @@ buildPythonPackage rec {
+     distributed
+     flaky
+     graphviz
+-    pytest
++    pytestCheckHook
+     requests
+   ];
  
-   propagatedBuildInputs = [ cffi ];
+   disabled = pythonOlder "3.6";
  
-+  checkInputs = [ pytestCheckHook pyserial ];
++  pytestFlagsArray = [
++    "--deselect=streamz/tests/test_sources.py::test_tcp_async"
++    "--deselect=streamz/tests/test_sources.py::test_tcp"
++  ];
 +
-   installCheckPhase = ''
-     # we want to import the installed module that also contains the compiled library
--    rm -rf smbus
-+    rm -r smbu
-     runHook pytestCheckPhase
-   '';
- 
-   # requires hardware access
--  pytestFlagsArray = [ "--ignore=test/test_smbus_integration.py" ];
--
--  checkInputs = [ pytestCheckHook pyserial ];
+   # Disable test_tcp_async because fails on sandbox build
+   # disable kafka tests
+-  checkPhase = ''
+-    pytest --deselect=streamz/tests/test_sources.py::test_tcp_async \
+-      --deselect=streamz/tests/test_sources.py::test_tcp \
+-      --ignore=streamz/tests/test_kafka.py
+-  '';
 +  disabledTestPaths = [
-+    "test/test_smbus_integration.py"
++    "streamz/tests/test_kafka.py"
 +  ];
  
    meta = with lib; {
-     description = "Python module for SMBus access through Linux I2C /dev interface";
+     description = "Pipelines to manage continuous streams of data";
