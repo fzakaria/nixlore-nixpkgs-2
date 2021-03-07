@@ -1,45 +1,45 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/81] pythonPackages.isort: switch to disabledTestPaths
-Date: Sun, 07 Mar 2021 01:13:28 +0000
-Message-ID: <115303.patch.29ff6774ec0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/81] pythonPackages.javaproperties: switch to disabledTestPaths
+Date: Sun, 07 Mar 2021 01:13:29 +0000
+Message-ID: <115303.patch.665c22a0d9f9@nixpkgs.nixlore.dev>
 In-Reply-To: <115303@nixpkgs.nixlore.dev>
 References: <115303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115303/commits/29ff6774ec0f2b743f00e17e5874042e29b05594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115303/commits/665c22a0d9f9e3bf49177f2516ce81bac6cee232
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/isort/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ .../python-modules/javaproperties/default.nix       | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/isort/default.nix b/pkgs/development/python-modules/isort/default.nix
-index bc11697339e8..e773cea31eb5 100644
---- a/pkgs/development/python-modules/isort/default.nix
-+++ b/pkgs/development/python-modules/isort/default.nix
-@@ -6,8 +6,7 @@
- , pytestCheckHook
- }:
+diff --git a/pkgs/development/python-modules/javaproperties/default.nix b/pkgs/development/python-modules/javaproperties/default.nix
+index a9acf380da10..4cddbb4ee0d6 100644
+--- a/pkgs/development/python-modules/javaproperties/default.nix
++++ b/pkgs/development/python-modules/javaproperties/default.nix
+@@ -18,11 +18,20 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [ six ];
  
--let
--in buildPythonPackage rec {
-+buildPythonPackage rec {
-   pname = "isort";
-   version = "5.6.4";
-   format = "pyproject";
-@@ -45,9 +44,9 @@ in buildPythonPackage rec {
-     export PATH=$PATH:$out/bin
+   checkInputs = [ dateutil pytest ];
+-  checkPhase = ''
++
++  preCheck = ''
+     rm tox.ini
+-    pytest -k 'not dumps and not time' --ignore=test/test_propclass.py
    '';
  
--  pytestFlagsArray = [
--    "--ignore=tests/integration/" # pulls in 10 other packages
--    "--ignore=tests/unit/profiles/test_black.py" # causes infinite recursion to include black
 +  disabledTestPaths = [
-+    "tests/integration/" # pulls in 10 other packages
-+    "tests/unit/profiles/test_black.py" # causes infinite recursion to include black
-   ];
- 
-   disabledTests = [
++    "test/test_propclass.py"
++  ];
++
++  disabledTests = [
++    "dumps"
++    "time"
++  ];
++
+   meta = with lib; {
+     description = "Microsoft Azure API Management Client Library for Python";
+     homepage = "https://github.com/Azure/azure-sdk-for-python";
