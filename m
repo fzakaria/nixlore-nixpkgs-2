@@ -1,57 +1,49 @@
-From: "oxalica" <oxalicc@pm.me>
+From: "Gaelan Steele" <gbs@canishe.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/partition-manager: init
-Date: Sun, 07 Mar 2021 17:29:21 +0000
-Message-ID: <115344.patch.bb0bc3c1f8bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] calamares: fix python and enable parallel builds
+Date: Sun, 07 Mar 2021 17:29:22 +0000
+Message-ID: <115344.patch.c7ae85248f12@nixpkgs.nixlore.dev>
 In-Reply-To: <115344@nixpkgs.nixlore.dev>
 References: <115344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115344/commits/bb0bc3c1f8bdd0d222662b6ad87a2681f38115b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115344/commits/c7ae85248f124ebbc3556c426fe87f59f411c6b3
 X-GitHub-Login: Gaelan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+At some point boost started requiring enablePython to build with python
+support, which calamares wants. While we're at, turn on parallel builds;
+they were disabled at some point with no justification, and it seems to
+build and run fine without.
 ---
- nixos/modules/module-list.nix                |  1 +
- nixos/modules/programs/partition-manager.nix | 19 +++++++++++++++++++
- 2 files changed, 20 insertions(+)
- create mode 100644 nixos/modules/programs/partition-manager.nix
+ pkgs/tools/misc/calamares/default.nix | 2 --
+ pkgs/top-level/all-packages.nix       | 2 +-
+ 2 files changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 644229627b2f..9ddf5b92e637 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -155,6 +155,7 @@
-   ./programs/nm-applet.nix
-   ./programs/npm.nix
-   ./programs/oblogout.nix
-+  ./programs/partition-manager.nix
-   ./programs/plotinus.nix
-   ./programs/proxychains.nix
-   ./programs/qt5ct.nix
-diff --git a/nixos/modules/programs/partition-manager.nix b/nixos/modules/programs/partition-manager.nix
-new file mode 100644
-index 000000000000..1be2f0a69a11
---- /dev/null
-+++ b/nixos/modules/programs/partition-manager.nix
-@@ -0,0 +1,19 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
-+{
-+  meta.maintainers = [ maintainers.oxalica ];
-+
-+  ###### interface
-+  options = {
-+    programs.partition-manager.enable = mkEnableOption "KDE Partition Manager";
-+  };
-+
-+  ###### implementation
-+  config = mkIf config.programs.partition-manager.enable {
-+    services.dbus.packages = [ pkgs.libsForQt5.kpmcore ];
-+    # `kpmcore` need to be installed to pull in polkit actions.
-+    environment.systemPackages = [ pkgs.libsForQt5.kpmcore pkgs.partition-manager ];
-+  };
-+}
+diff --git a/pkgs/tools/misc/calamares/default.nix b/pkgs/tools/misc/calamares/default.nix
+index e79774da9177..fd3f9d9ebaa4 100644
+--- a/pkgs/tools/misc/calamares/default.nix
++++ b/pkgs/tools/misc/calamares/default.nix
+@@ -21,8 +21,6 @@ mkDerivation rec {
+     qtquickcontrols qtsvg qttools qtwebengine.dev util-linux
+   ];
+ 
+-  enableParallelBuilding = false;
+-
+   cmakeFlags = [
+     "-DPYTHON_LIBRARY=${python}/lib/lib${python.libPrefix}.so"
+     "-DPYTHON_INCLUDE_DIR=${python}/include/${python.libPrefix}"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8403e1a925b2..3ac39fa030aa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1838,7 +1838,7 @@ in
+ 
+   calamares = libsForQt514.callPackage ../tools/misc/calamares {
+     python = python3;
+-    boost = pkgs.boost.override { python = python3; };
++    boost = pkgs.boost.override { enablePython = true; python = python3; };
+   };
+ 
+   candle = libsForQt5.callPackage ../applications/misc/candle { };
