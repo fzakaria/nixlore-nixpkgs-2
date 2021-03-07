@@ -1,34 +1,53 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] grafana*: package updates
-Date: Sun, 07 Mar 2021 21:59:39 +0000
-Message-ID: <115366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] grafana: 7.4.1 -> 7.4.3
+Date: Sun, 07 Mar 2021 21:59:40 +0000
+Message-ID: <115366.patch.1dd08138b324@nixpkgs.nixlore.dev>
+In-Reply-To: <115366@nixpkgs.nixlore.dev>
+References: <115366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115366/commits/1dd08138b3240bd3c6dcfe65f3467d5677e64d7c
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-* `grafana: 7.4.1 -> 7.4.3` ([changelog](https://github.com/grafana/grafana/releases/tag/v7.4.3))
-* `grafana-image-renderer: 2020-12-01 -> 2.0.1` ([changelog](https://github.com/grafana/grafana-image-renderer/releases/tag/v2.0.1))
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+ChangeLogs:
+   * https://github.com/grafana/grafana/releases/tag/v7.4.2
+   * https://github.com/grafana/grafana/releases/tag/v7.4.3
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115366
-base-commit: afdbd08e777888b63a15bd2620f28559afc2f817
+ pkgs/servers/monitoring/grafana/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+index dc0a66524d1a..dc7ca728f2ce 100644
+--- a/pkgs/servers/monitoring/grafana/default.nix
++++ b/pkgs/servers/monitoring/grafana/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoModule rec {
+   pname = "grafana";
+-  version = "7.4.1";
++  version = "7.4.3";
+ 
+   excludedPackages = [ "release_publisher" ];
+ 
+@@ -10,15 +10,15 @@ buildGoModule rec {
+     rev = "v${version}";
+     owner = "grafana";
+     repo = "grafana";
+-    sha256 = "11gvw8kdz7238jcaiyqk6i0ciy6plixljpzdajlabywgr9jam32g";
++    sha256 = "sha256-FPQa6q1ks9Lpod5sI29YBnGZvVRU12hTiw6GR85/mEs=";
+   };
+ 
+   srcStatic = fetchurl {
+     url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
+-    sha256 = "1266vj8saf4nh5h6cz8axkk58g1mwgvc9c6caphj71dhvr3snw6i";
++    sha256 = "sha256-idbG+K9NVnNhEB0f7DfP7iaEnHMf59ieQtYnmT6CvVM=";
+   };
+ 
+-  vendorSha256 = "0ig0f9pa3l0nj2fs8yz8h42y1j07xi9imk7kzmla6vav6s889grc";
++  vendorSha256 = "sha256-LL+EkDZbbaNo/fPMGlPsB8jgBYHoe6SdkBbQoW5y4EU=";
+ 
+   postPatch = ''
+     substituteInPlace pkg/cmd/grafana-server/main.go \
