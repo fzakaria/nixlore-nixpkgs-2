@@ -1,29 +1,31 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/79] pythonPackages.pyproj: add empty maintainer
-Date: Sun, 07 Mar 2021 21:01:43 +0000
-Message-ID: <115365.patch.9f7af5e331e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/79] pythonPackages.pyro4: switch to disabledTestPaths
+Date: Sun, 07 Mar 2021 21:01:44 +0000
+Message-ID: <115365.patch.055721335dc7@nixpkgs.nixlore.dev>
 In-Reply-To: <115365@nixpkgs.nixlore.dev>
 References: <115365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115365/commits/9f7af5e331e3d90ebcc2d7a819c3154395623604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115365/commits/055721335dc73a1d34568c0e9143e198c745bf3f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyproj/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/pyro4/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyproj/default.nix b/pkgs/development/python-modules/pyproj/default.nix
-index 1a45d664ab15..ec3eaedeabe4 100644
---- a/pkgs/development/python-modules/pyproj/default.nix
-+++ b/pkgs/development/python-modules/pyproj/default.nix
-@@ -59,5 +59,6 @@ buildPythonPackage rec {
-     description = "Python interface to PROJ.4 library";
-     homepage = "https://github.com/jswhit/pyproj";
-     license = with lib.licenses; [ isc ];
-+    maintainers = [ ];
-   };
- }
+diff --git a/pkgs/development/python-modules/pyro4/default.nix b/pkgs/development/python-modules/pyro4/default.nix
+index 626560d89b6d..fe6cfceeac58 100644
+--- a/pkgs/development/python-modules/pyro4/default.nix
++++ b/pkgs/development/python-modules/pyro4/default.nix
+@@ -36,7 +36,7 @@ buildPythonPackage rec {
+   preCheck = "PYTHONPATH=tests/PyroTests:$PYTHONPATH";
+ 
+   # ignore network related tests, which fail in sandbox
+-  pytestFlagsArray = [ "--ignore=tests/PyroTests/test_naming.py" ];
++  disabledTestPaths = [ "tests/PyroTests/test_naming.py" ];
+ 
+   disabledTests = [
+     "StartNSfunc"
