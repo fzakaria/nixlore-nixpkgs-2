@@ -1,36 +1,66 @@
-From: "Demyan Rogozhin" <Demyan.Rogozhin@gmail.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] particl-core: 0.19.2.3 -> 0.19.2.5
-Date: Sun, 07 Mar 2021 01:13:37 +0000
-Message-ID: <115304.patch.725f331cc8b1@nixpkgs.nixlore.dev>
-In-Reply-To: <115304@nixpkgs.nixlore.dev>
-References: <115304@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/81] pythonPackages.natsort: cleanup
+Date: Sun, 07 Mar 2021 01:13:38 +0000
+Message-ID: <115303.patch.98091d6f3ad2@nixpkgs.nixlore.dev>
+In-Reply-To: <115303@nixpkgs.nixlore.dev>
+References: <115303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115304/commits/725f331cc8b1d3b762b1adeadf2ee2044f5b69c6
-X-GitHub-Login: demyanrogozhin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115303/commits/98091d6f3ad2de3ad4bf786bb1e755568e472e83
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/blockchains/particl/particl-core.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/natsort/default.nix         | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/blockchains/particl/particl-core.nix b/pkgs/applications/blockchains/particl/particl-core.nix
-index feced9eecb01..99bc49e8db33 100644
---- a/pkgs/applications/blockchains/particl/particl-core.nix
-+++ b/pkgs/applications/blockchains/particl/particl-core.nix
-@@ -17,11 +17,11 @@ with lib;
+diff --git a/pkgs/development/python-modules/natsort/default.nix b/pkgs/development/python-modules/natsort/default.nix
+index d475f21fcb51..a7ec94d6cd15 100644
+--- a/pkgs/development/python-modules/natsort/default.nix
++++ b/pkgs/development/python-modules/natsort/default.nix
+@@ -7,13 +7,20 @@
+ , pytest-mock
+ , hypothesis
+ , glibcLocales
+-, pathlib ? null
++, pathlib
+ , isPy3k
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "particl-core";
--  version = "0.19.2.3";
-+  version = "0.19.2.5";
+ buildPythonPackage rec {
+   pname = "natsort";
+   version = "7.1.1";
++  # Does not support Python 2
++  disabled = !isPy3k;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "00c603a42365830c4722a2eb7663a25919551217ec09a243d3399fa8dd4ac403";
++  };
  
-   src = fetchurl {
-     url = "https://github.com/particl/particl-core/archive/v${version}.tar.gz";
--    sha256 = "sha256-nAsQvYWUejSu/4MMIwZhlV5Gjza/Da4jcp6/01lppvg=";
-+    sha256 = "sha256-uI4T8h6RvCikk8h/sZmGlj3Uj3Xhu0vDn/fPb6rLcSg=";
+   checkInputs = [
+     pytest
+@@ -25,14 +32,6 @@ buildPythonPackage rec {
+   # pathlib was made part of standard library in 3.5:
+   ++ (lib.optionals (pythonOlder "3.4") [ pathlib ]);
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "00c603a42365830c4722a2eb7663a25919551217ec09a243d3399fa8dd4ac403";
+-  };
+-
+-  # Does not support Python 2
+-  disabled = !isPy3k;
+-
+   # testing based on project's tox.ini
+   # natsort_keygen has pytest mock issues
+   checkPhase = ''
+@@ -44,5 +43,6 @@ buildPythonPackage rec {
+     description = "Natural sorting for python";
+     homepage = "https://github.com/SethMMorton/natsort";
+     license = lib.licenses.mit;
++    maintainers = [ ];
    };
- 
-   nativeBuildInputs = [ pkg-config autoreconfHook ];
+ }
