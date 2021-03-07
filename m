@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kini" <kini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.google-cloud-monitoring: 2.0.0 -> 2.0.1
-Date: Sun, 07 Mar 2021 00:02:55 +0000
-Message-ID: <113758.merged.1615075375@nixpkgs.nixlore.dev>
-In-Reply-To: <113758@nixpkgs.nixlore.dev>
-References: <113758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] linuxPackages.nvidia_x11: fix sporadic kmalloc crash
+Date: Sun, 07 Mar 2021 00:03:52 +0000
+Message-ID: <113975.c792125527@nixpkgs.nixlore.dev>
+In-Reply-To: <113975@nixpkgs.nixlore.dev>
+References: <113975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113758
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113975#issuecomment-792125527
+X-GitHub-Login: kini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccc4dd573182040f48f1f7d62d1e2d9b4a8c8094.
+@danieldk Thanks for taking a look! I didn't realize it was "OK" to bump the driver version in a stable branch, but if you think that's better, I'm fine with that of course.
+
+However, upgrading to a new driver version seems more likely to cause subtle issues with other software than simply applying a patch, so I'll leave it to the experts to actually carry that out... For myself, I'm happy to just run this patch on my machine until the next NixOS stable version comes out, hopefully in a couple months. (BTW, I haven't seen a crash in over two weeks after applying this patch.)
+
+Closing the PR for now.
