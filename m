@@ -1,44 +1,36 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] pythonPackages.alot: cleanup inputs, fix inputs
-Date: Sun, 07 Mar 2021 01:15:08 +0000
-Message-ID: <115306.patch.451ffcb2ac97@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] hashdeep: simplify platforms
+Date: Sun, 07 Mar 2021 01:15:09 +0000
+Message-ID: <115306.patch.473906dc8b89@nixpkgs.nixlore.dev>
 In-Reply-To: <115306@nixpkgs.nixlore.dev>
 References: <115306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115306/commits/451ffcb2ac97c3d110cc88f0a301f4ba0d5b4b1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115306/commits/473906dc8b895ef6576b054971bf78b923ff2009
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/alot/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/tools/security/hashdeep/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/alot/default.nix b/pkgs/development/python-modules/alot/default.nix
-index 1f4617ce9c0d..1117557a8a0a 100644
---- a/pkgs/development/python-modules/alot/default.nix
-+++ b/pkgs/development/python-modules/alot/default.nix
-@@ -1,9 +1,7 @@
--{ lib, buildPythonPackage, python, fetchFromGitHub, fetchpatch, isPy3k
-+{ lib, buildPythonPackage, python, fetchFromGitHub, isPy3k
- , notmuch, urwid, urwidtrees, twisted, python_magic, configobj, mock, file, gpgme
--, service-identity
--, gnupg ? null, sphinx, awk ? null, procps ? null, future ? null
--, withManpage ? false }:
--
-+, service-identity, gnupg, sphinx, gawk, procps, future , withManpage ? false
-+}:
- 
- buildPythonPackage rec {
-   pname = "alot";
-@@ -41,7 +39,7 @@ buildPythonPackage rec {
-   doCheck = false;
-   postBuild = lib.optionalString withManpage "make -C docs man";
- 
--  checkInputs =  [ awk future mock gnupg procps ];
-+  checkInputs =  [ gawk future mock gnupg procps ];
- 
-   postInstall = let
-     completionPython = python.withPackages (ps: [ ps.configobj ]);
+diff --git a/pkgs/tools/security/hashdeep/default.nix b/pkgs/tools/security/hashdeep/default.nix
+index 702a40ab8b8d..0e24e0ec3a39 100644
+--- a/pkgs/tools/security/hashdeep/default.nix
++++ b/pkgs/tools/security/hashdeep/default.nix
+@@ -17,10 +17,11 @@ stdenv.mkDerivation rec {
+     description = "A set of cross-platform tools to compute hashes";
+     homepage = "https://github.com/jessek/hashdeep";
+     license = licenses.gpl2;
++    maintainers = [ maintainers.karantan ];
++    platforms = platforms.all;
+     # Build fails on Darwin:
+     # > ./xml.h:103:82: error: invalid suffix on literal; C++11 requires a space between literal and identifier [-Wreserved-user-defined-literal]
+     # >     void xmlout(const std::string &tag,const int64_t value){ xmlprintf(tag,"","%"PRId64,value); }
+-    platforms = with platforms; linux ++ freebsd ++ openbsd;
+-    maintainers = [ maintainers.karantan ];
++    broken = stdenv.isDarwin;
+   };
+ }
