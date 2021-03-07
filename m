@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "leonardp" <leonardp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-qt-unwrapped: init at 2.16.1
-Date: Sun, 07 Mar 2021 20:09:43 +0000
-Message-ID: <115356.rc589081193@nixpkgs.nixlore.dev>
-In-Reply-To: <115356.patch.da4647f5aba0@nixpkgs.nixlore.dev>
-References: <115356@nixpkgs.nixlore.dev> <115356.patch.da4647f5aba0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] phppgadmin: init at 7.13.0; nixos/phppgadmin: added phppgadmin module using php-fpm and nginx
+Date: Sun, 07 Mar 2021 20:10:11 +0000
+Message-ID: <115328.rc589081275@nixpkgs.nixlore.dev>
+In-Reply-To: <115328.rc589063231@nixpkgs.nixlore.dev>
+References: <115328@nixpkgs.nixlore.dev> <115328.rc589063231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115356#discussion_r589081193
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115328#discussion_r589081275
+X-GitHub-Login: leonardp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/neovim-qt.nix b/pkgs/applications/editors/neovim/neovim-qt.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/pkgs/servers/web-apps/phppgadmin/default.nix b/pkgs/servers/web-apps/phppgadmin/default.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> +  ]);
+> +    rev    = "REL_7-13-0";
+> +    sha256 = "13bnnidzp0q7c6jz7vcfamfi884h8q654n3x3f2b2clfpng0cc0v";
+> +  };
 > +
-> +  nativeBuildInputs = [ cmake doxygen ];
-> +
-> +  preCheck = ''
-> +    # The GUI tests require a running X server, disable them
-> +    sed -i ../test/CMakeLists.txt \
-> +      -e '/^add_xtest_gui/d'
+> +  phases = [
+> +    "unpackPhase"
+> +    "installPhase"
+> +  ];
 
-```suggestion
-    sed -i ../test/CMakeLists.txt -e '/^add_xtest_gui/d'
-```
+i have deleted the unpackPhase
