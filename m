@@ -1,66 +1,49 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/81] pythonPackages.celery: switch to pytestCheckHook
-Date: Sun, 07 Mar 2021 01:13:04 +0000
-Message-ID: <115303.patch.d29bd878b568@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/81] pythonPackages.cherrypy: switch to pytestCheckHook
+Date: Sun, 07 Mar 2021 01:13:05 +0000
+Message-ID: <115303.patch.bf9e34fc1bb9@nixpkgs.nixlore.dev>
 In-Reply-To: <115303@nixpkgs.nixlore.dev>
 References: <115303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115303/commits/d29bd878b568606abe8fa167ac07d52b53ca9ed0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115303/commits/bf9e34fc1bb99f43b70328904368ff25168a718c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/celery/default.nix         | 26 ++++++++++++-------
- 1 file changed, 16 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/cherrypy/17.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/celery/default.nix b/pkgs/development/python-modules/celery/default.nix
-index f0fe81f85e28..0be84b8c6a47 100644
---- a/pkgs/development/python-modules/celery/default.nix
-+++ b/pkgs/development/python-modules/celery/default.nix
-@@ -1,6 +1,6 @@
- { lib, buildPythonPackage, fetchPypi
- , billiard, click, click-didyoumean, click-plugins, click-repl, kombu, pytz, vine
--, boto3, case, moto, pytest, pytest-celery, pytest-subtests, pytest-timeout
-+, boto3, case, moto, pytestCheckHook, pytest-celery, pytest-subtests, pytest-timeout
+diff --git a/pkgs/development/python-modules/cherrypy/17.nix b/pkgs/development/python-modules/cherrypy/17.nix
+index 2ee8eb3bd0ca..384f21890a97 100644
+--- a/pkgs/development/python-modules/cherrypy/17.nix
++++ b/pkgs/development/python-modules/cherrypy/17.nix
+@@ -1,7 +1,6 @@
+ { lib, stdenv, buildPythonPackage, fetchPypi
+-, setuptools_scm
+-, cheroot, contextlib2, portend, routes, six, zc_lockfile
+-, backports_unittest-mock, objgraph, pathpy, pytest, pytestcov, backports_functools_lru_cache, requests_toolbelt
++, setuptools_scm, cheroot, contextlib2, portend, routes, six, zc_lockfile
++, backports_unittest-mock, objgraph, pathpy, pytestCheckHook, pytestcov, backports_functools_lru_cache, requests_toolbelt
  }:
  
  buildPythonPackage rec {
-@@ -19,20 +19,26 @@ buildPythonPackage rec {
+@@ -21,12 +20,12 @@ buildPythonPackage rec {
+   nativeBuildInputs = [ setuptools_scm ];
  
-   propagatedBuildInputs = [ billiard click click-didyoumean click-plugins click-repl kombu pytz vine ];
+   checkInputs = [
+-    backports_unittest-mock objgraph pathpy pytest pytestcov backports_functools_lru_cache requests_toolbelt
++    backports_unittest-mock objgraph pathpy pytestCheckHook pytestcov backports_functools_lru_cache requests_toolbelt
+   ];
  
--  checkInputs = [ boto3 case moto pytest pytest-celery pytest-subtests pytest-timeout ];
-+  checkInputs = [ boto3 case moto pytestCheckHook pytest-celery pytest-subtests pytest-timeout ];
- 
-   # ignore test that's incompatible with pytest5
-   # test_eventlet touches network
-   # test_mongodb requires pymongo
-   # test_multi tries to create directories under /var
 -  checkPhase = ''
--    pytest -k 'not restore_current_app_fallback and not msgpack and not on_apply and not pytest' \
--      --ignore=t/unit/contrib/test_pytest.py \
--      --ignore=t/unit/concurrency/test_eventlet.py \
--      --ignore=t/unit/bin/test_multi.py \
--      --ignore=t/unit/apps/test_multi.py \
--      --ignore=t/unit/backends/test_mongodb.py
+-    pytest ${lib.optionalString stdenv.isDarwin "--ignore=cherrypy/test/test_wsgi_unix_socket.py"}
 -  '';
-+  disabledTestPaths = [
-+    "t/unit/contrib/test_pytest.py"
-+    "t/unit/concurrency/test_eventlet.py"
-+    "t/unit/bin/test_multi.py"
-+    "t/unit/apps/test_multi.py"
-+    "t/unit/backends/test_mongodb.py"
-+  ];
-+
-+  disabledTests = [
-+    "restore_current_app_fallback"
-+    "msgpack"
-+    "on_apply"
-+    "pytest"
++  disabledTestPaths = lib.optionals stdenv.isDarwin [
++    "cherrypy/test/test_wsgi_unix_socket.py"
 +  ];
  
    meta = with lib; {
-     homepage = "https://github.com/celery/celery/";
+     homepage = "https://www.cherrypy.org";
