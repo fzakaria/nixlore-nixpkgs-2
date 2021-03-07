@@ -1,15 +1,23 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolt: 0.22.13 -> 0.23.9
-Date: Sun, 07 Mar 2021 06:44:33 +0000
-Message-ID: <115088.merged.1615099473@nixpkgs.nixlore.dev>
-In-Reply-To: <115088@nixpkgs.nixlore.dev>
-References: <115088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.datasets: 1.1.2 -> 1.4.1
+Date: Sun, 07 Mar 2021 07:04:41 +0000
+Message-ID: <115237.rc588984215@nixpkgs.nixlore.dev>
+In-Reply-To: <115237.rc588911933@nixpkgs.nixlore.dev>
+References: <115237@nixpkgs.nixlore.dev> <115237.rc588911933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115088
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115237#discussion_r588984215
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 374f9a7c3b913de2e8a056698fda5f860a6e8259.
+> diff --git a/pkgs/development/python-modules/datasets/default.nix b/pkgs/development/python-modules/datasets/default.nix
+> @@ -3,6 +3,8 @@
+>  , fetchFromGitHub
+>  , dill
+>  , filelock
+> +, fsspec
+> +, huggingface_hub
+
+Ack, all fixed.
