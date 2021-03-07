@@ -1,48 +1,28 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub: 2.0.4 -> 2.0.6-rc1
-Date: Sun, 07 Mar 2021 04:51:19 +0000
-Message-ID: <115310.c792209232@nixpkgs.nixlore.dev>
-In-Reply-To: <115310@nixpkgs.nixlore.dev>
-References: <115310@nixpkgs.nixlore.dev>
+Subject: gnu-config broke powerpc64-unknown-linux-elfvN config parsing
+Date: Sun, 07 Mar 2021 05:22:55 +0000
+Message-ID: <115312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115310#issuecomment-792209232
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115312
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115310` at ad51fef9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Describe the bug**
+f22e410621063fffa9c8d151d84204d56cfe80e7 broke parsing of powerpc64 abi-specific configs `powerpc64-unknown-linux-elfv1` and `powerpc64-unknown-linux-elfv2`.  Previously these ad hoc ELF ABI specifiers passed through fine. Since https://git.savannah.gnu.org/cgit/config.git/commit/?id=5e531d391852a54e7fab2d8ff55625fca514b305 (cc @Ericson2314) they error with:
 
-  2 packages failed to build:
-
-- grub2_pvgrub_image <https://gist.github.com/26fcaa61ae3599c1ea9360f6b7b66122>
-- grub2_xen <https://gist.github.com/600ecccff5301ee48c297168b367644b>
-
-  3 packages built:
-
-- grub2 <https://gist.github.com/4c9a4138ba15c3aba76bf2959057ac08> (grub2_full ,grub2_light)
-- grub2_efi <https://gist.github.com/1048182d27f5a424fb1ac86b858f6f1b>
-- woeusb <https://gist.github.com/3031cc9bffff7c1fe2448000c69025e3>
-
-  2 suggestions:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/tools/misc/grub/2.0x.nix:137:3:
 ```
-    |
-137 |   meta = with lib; {
-    |   ^
+checking host system type... Invalid configuration `powerpc64-unknown-linux-elfv2': Kernel `linux' not known to work with OS `elfv2'.
+configure: error: /nix/store/f7jzmxq9bpbxsg69cszx56mw14n115n5-bash-4.4-p23/bin/bash /build/build/../glibc-2.32/scripts/config.sub powerpc64-unknown-linux-elfv2 failed
 ```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+(https://hydra.nixos.org/build/137824567)
 
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/tools/misc/grub/2.0x.nix:57:5:
-```
-   |
-57 |     ./fix-bash-completion.patch
-   |     ^
-```
+It's possible this only worked due to gnu-config being permissive with its parsing. The `-elfv2` abi suffix is just a convention I came up with for powerpc64 weirdness, so I'm open to changing the way this is specified, if there is a more established convention for this.
+
+**To Reproduce**
+`nix-build . --arg crossSystem '{ config = "powerpc64-unknown-linux-elfv2"; }' -A stdenv.cc.libc`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/115312
