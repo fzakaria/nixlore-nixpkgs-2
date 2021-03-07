@@ -1,27 +1,15 @@
-From: "fare" <fare@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Update Gambit, Gerbil, Glow
-Date: Sun, 07 Mar 2021 16:58:50 +0000
-Message-ID: <114449.rc589058188@nixpkgs.nixlore.dev>
-In-Reply-To: <114449.rc583785805@nixpkgs.nixlore.dev>
-References: <114449@nixpkgs.nixlore.dev> <114449.rc583785805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msitools: 0.99 -> 0.100
+Date: Sun, 07 Mar 2021 16:59:44 +0000
+Message-ID: <114506.merged.1615136384@nixpkgs.nixlore.dev>
+In-Reply-To: <114506@nixpkgs.nixlore.dev>
+References: <114506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114449#discussion_r589058188
-X-GitHub-Login: fare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114506
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gerbil/gerbil-support.nix b/pkgs/development/compilers/gerbil/gerbil-support.nix
-> @@ -59,18 +118,34 @@ rec {
-> [...]
-> +        if [ -d $out/gerbil/bin ] ; then
-> +        (cd $out/gerbil
-> +         bins=`find ../gerbil/bin -type f`
-> +         if [ -n "$bins" ] ; then
-> +          (mkdir -p ../bin
-> +           cd ..
-> +           ln -s $bins bin)
-> +           fi)
-
-Done.
+Merged into master as 388dfa5cbd037777b82446ae321f61fa7aa37585.
