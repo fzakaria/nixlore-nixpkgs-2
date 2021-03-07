@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] drone-runner-exec: init at unstable-2020-04-19
-Date: Sun, 07 Mar 2021 03:35:31 +0000
-Message-ID: <115003.merged.1615088131@nixpkgs.nixlore.dev>
-In-Reply-To: <115003@nixpkgs.nixlore.dev>
-References: <115003@nixpkgs.nixlore.dev>
+Subject: Re: cross: regression with armv7 pkgsStatic (error: C compiler cannot create executables)
+Date: Sun, 07 Mar 2021 04:19:16 +0000
+Message-ID: <114953.c792200741@nixpkgs.nixlore.dev>
+In-Reply-To: <114953@nixpkgs.nixlore.dev>
+References: <114953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115003
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114953#issuecomment-792200741
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f003d2c9cecdb55e720967bc3d13931ef9145fc8.
+@samueldr Speaking of musl, shouldn't pkgsStatic set `isMusl = true`? Could that be the actual issue at hand?
