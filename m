@@ -1,60 +1,62 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/81] pythonPackages.streamz: switch to pytestCheckHook
-Date: Sun, 07 Mar 2021 01:14:00 +0000
-Message-ID: <115303.patch.750d52bbef56@nixpkgs.nixlore.dev>
+Subject: [PATCH 67/81] pythonPackages.subunit: switch to pytestCheckHook
+Date: Sun, 07 Mar 2021 01:14:01 +0000
+Message-ID: <115303.patch.cf23ddab2721@nixpkgs.nixlore.dev>
 In-Reply-To: <115303@nixpkgs.nixlore.dev>
 References: <115303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115303/commits/750d52bbef56f7c9755cb0495404118972648f45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115303/commits/cf23ddab2721b0ddbba1fd0f0c6f26b502691cd9
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/streamz/default.nix          | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ .../python-modules/subunit/default.nix        | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/streamz/default.nix b/pkgs/development/python-modules/streamz/default.nix
-index 62e71bd2fd1c..9c35f7ce46f4 100644
---- a/pkgs/development/python-modules/streamz/default.nix
-+++ b/pkgs/development/python-modules/streamz/default.nix
-@@ -4,7 +4,7 @@
- , flaky
- , graphviz
- , networkx
+diff --git a/pkgs/development/python-modules/subunit/default.nix b/pkgs/development/python-modules/subunit/default.nix
+index f46226891877..e393b82e704b 100644
+--- a/pkgs/development/python-modules/subunit/default.nix
++++ b/pkgs/development/python-modules/subunit/default.nix
+@@ -4,11 +4,10 @@
+ , cppunit
+ , pkg-config
+ , subunit
+-
+ # python dependencies
+ , fixtures
+ , hypothesis
 -, pytest
 +, pytestCheckHook
- , requests
- , six
- , toolz
-@@ -35,19 +35,22 @@ buildPythonPackage rec {
-     distributed
-     flaky
-     graphviz
--    pytest
-+    pytestCheckHook
-     requests
-   ];
+ , testscenarios
+ , testtools
+ }:
+@@ -17,15 +16,21 @@ buildPythonPackage {
+   inherit (subunit) name src meta;
  
-   disabled = pythonOlder "3.6";
+   nativeBuildInputs = [ pkg-config ];
++
+   buildInputs = [ check cppunit ];
++
+   propagatedBuildInputs = [ testtools ];
  
+-  checkInputs = [ testscenarios hypothesis fixtures pytest ];
++  checkInputs = [ testscenarios hypothesis fixtures pytestCheckHook ];
++
 +  pytestFlagsArray = [
-+    "--deselect=streamz/tests/test_sources.py::test_tcp_async"
-+    "--deselect=streamz/tests/test_sources.py::test_tcp"
++    "python/subunit"
 +  ];
 +
-   # Disable test_tcp_async because fails on sandbox build
-   # disable kafka tests
+   # ignore tests which call shell code, or call methods which haven't been implemented
 -  checkPhase = ''
--    pytest --deselect=streamz/tests/test_sources.py::test_tcp_async \
--      --deselect=streamz/tests/test_sources.py::test_tcp \
--      --ignore=streamz/tests/test_kafka.py
+-    pytest python/subunit \
+-      --ignore=python/subunit/tests/test_{output_filter,test_protocol{,2}}.py
 -  '';
 +  disabledTestPaths = [
-+    "streamz/tests/test_kafka.py"
++      "python/subunit/tests/test_{output_filter,test_protocol{,2}}.py"
 +  ];
  
-   meta = with lib; {
-     description = "Pipelines to manage continuous streams of data";
+   patchPhase = ''
+     sed -i 's/version=VERSION/version="${subunit.version}"/' setup.py
