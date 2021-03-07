@@ -1,39 +1,32 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "demyanrogozhin" <demyanrogozhin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/81] pythonPackages.mocket: switch to disabledTestPaths
+Subject: [PATCH 0/1] particl-core: 0.19.2.3 -> 0.19.2.5
 Date: Sun, 07 Mar 2021 01:13:36 +0000
-Message-ID: <115303.patch.337dfab4c335@nixpkgs.nixlore.dev>
-In-Reply-To: <115303@nixpkgs.nixlore.dev>
-References: <115303@nixpkgs.nixlore.dev>
+Message-ID: <115304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115303/commits/337dfab4c33588fe04ebd8a41d9d1b36731d8e30
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115304
+X-GitHub-Login: demyanrogozhin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mocket/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+The Particl team has found a critical issue in the RingCT and CT code which requires a hardfork.
+See [disclosure](https://particl.news/particl-vulnerability-disclosure/)
+###### Things done
 
-diff --git a/pkgs/development/python-modules/mocket/default.nix b/pkgs/development/python-modules/mocket/default.nix
-index 6a9301d61e37..0f0bec4a02d9 100644
---- a/pkgs/development/python-modules/mocket/default.nix
-+++ b/pkgs/development/python-modules/mocket/default.nix
-@@ -42,12 +42,12 @@ buildPythonPackage rec {
-     sure
-   ];
- 
--  pytestFlagsArray = [
--    "--ignore=tests/main/test_pook.py" # pook is not packaged
--    "--ignore=tests/main/test_redis.py" # requires a live redis instance
-+  disabledTestPaths = [
-+    "tests/main/test_pook.py" # pook is not packaged
-+    "tests/main/test_redis.py" # requires a live redis instance
-   ] ++ lib.optionals (pythonOlder "3.8") [
-     # uses IsolatedAsyncioTestCase which is only available >= 3.8
--    "--ignore=tests/tests38/test_http_aiohttp.py"
-+    "tests38/test_http_aiohttp.py"
-   ];
- 
-   disabledTests = [
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115304
+base-commit: c2bede9f74a9e8cf53ac06e202870754e17c54ab
