@@ -1,78 +1,176 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] kodiPlugins.skin-artic-zephyr-mod: init at 1.1.22 kodiPlugins.plugin-video-netflix: init at 1.14.1
-Date: Sun, 07 Mar 2021 19:51:31 +0000
-Message-ID: <115355.patch.118b402433e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] kodi2nix.py: add script to convert a kodi repository to a nix package set
+Date: Sun, 07 Mar 2021 19:51:32 +0000
+Message-ID: <115355.patch.82b6d280d2ef@nixpkgs.nixlore.dev>
 In-Reply-To: <115355@nixpkgs.nixlore.dev>
 References: <115355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115355/commits/118b402433e5ceeaf316d3756e68d36161203c0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115355/commits/82b6d280d2ef71ad2d2ce5175dae8eab1e4b57c2
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/kodi/plugins.nix | 49 ++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
+ pkgs/applications/video/kodi/kodi2nix.py | 151 +++++++++++++++++++++++
+ 1 file changed, 151 insertions(+)
+ create mode 100755 pkgs/applications/video/kodi/kodi2nix.py
 
-diff --git a/pkgs/applications/video/kodi/plugins.nix b/pkgs/applications/video/kodi/plugins.nix
-index d2eeb1247afc..b962b1242e0f 100644
---- a/pkgs/applications/video/kodi/plugins.nix
-+++ b/pkgs/applications/video/kodi/plugins.nix
-@@ -557,6 +557,55 @@ self: super: with self; {
-     extraBuildInputs = [ libarchive lzma bzip2 zlib lz4 lzo openssl ];
-   };
- 
-+  # an example of a plugin that won't work when packaged with nix
-+  # because other packages will modify this package at runtime...
-+  skin-arctic-zephyr-mod = mkKodiPlugin rec {
-+    plugin = "skin-artic-zephyr-mod";
-+    namespace = "skin.arctic.zephyr.mod";
-+    version = "1.1.22";
+diff --git a/pkgs/applications/video/kodi/kodi2nix.py b/pkgs/applications/video/kodi/kodi2nix.py
+new file mode 100755
+index 000000000000..975ef9fe8758
+--- /dev/null
++++ b/pkgs/applications/video/kodi/kodi2nix.py
+@@ -0,0 +1,151 @@
++#! /usr/bin/env nix-shell
++#! nix-shell -i python3 -p python3Packages.requests nix unzip
 +
-+    src = fetchFromGitHub {
-+      owner = "beatmasterRS";
-+      repo = namespace;
-+      rev = version;
-+      sha256 = "1b34s36gfkvqzn840xcj3md52b3wnxhd2r5f8dc1qrny5ylpymjn";
-+    };
++# NOTE: heavy work in progress
 +
-+    propagatedBuildInputs = [
-+      script-skinshortcuts
-+      script-globalsearch
-+      script-image-resource-select
-+      resource-images-weathericons-white
-+      script-skin-helper-colorpicker
-+      script-embuary-info
-+      script-embuary-helper
-+      plugin-video-themoviedb-helper
-+    ];
-+  };
++import gzip
++import requests
++import subprocess
++import sys
++from xml.etree import ElementTree
 +
-+  # an example of a package that works great
-+  plugin-video-netflix = mkKodiPlugin rec {
-+    plugin = "plugin-video-netflix";
-+    namespace = "plugin.video.netflix";
-+    version = "1.14.1";
++# TODO: many repositories offer the same plugin with multiple versions... pick latest and don't include duplicates
 +
-+    src = fetchFromGitHub {
-+      owner = "CastagnaIT";
-+      repo = namespace;
-+      rev = "v${version}";
-+      sha256 = "0vv3234gg4brp0gvrsl4vdskmpfbyk4z7cjmmj31zn4m8j33japn";
-+    };
++def format_long_description(value):
++  result = ''
 +
-+    propagatedBuildInputs = [
-+      inputstream-adaptive
-+      script-module-addon-signals
-+      script-module-inputstreamhelper
-+      script-module-pycryptodome
-+      script-module-requests
-+      script-module-myconnpy
-+    ];
-+  };
++  lines = value.strip().splitlines()
 +
-   # addons which are included in kodi
-   audioencoder-kodi-builtin-aac = null;
-   audioencoder-kodi-builtin-wma = null;
++  for i, line in enumerate(lines):
++    if i == 0:
++      result += "        {}".format(line)
++    else:
++      result += "\n        {}".format(line)
++
++  return result
++
++
++def parse_addon(root, datadir=None):
++  id = root.get('id')
++  name = root.get('name')
++  version = root.get('version')
++
++  # prepare some nix specific values
++  namespace = id
++  plugin = id.replace('.', '-').replace('@', '_at_')
++
++  isPython = False
++
++  for child in root.iter('extension'):
++    point = child.get('point')
++
++    if point == 'xbmc.python.module':
++      isPython = True
++      continue
++
++    # we don't want to create a nix expression for kodi repositories...
++    # instead we want to create a nix expression for every addon within a repository
++    if point == 'xbmc.addon.repository':
++      # TODO: figure out all the permutations of the attributes in these values
++      info = child.findtext('info')
++      checksum = child.findtext('checksum')
++      datadir = child.findtext('datadir')
++
++      # TODO: cache the result of this `requests.get`
++      request = requests.get(info)
++      #with gzip.open('addons.xml.gz','r') as f:
++      #  data = f.read()
++
++      if info.endswith('.xml.gz'):
++        data = gzip.decompress(request.content)
++      else:
++        data = request.content
++
++      data = data.decode('utf-8')
++
++      tree = ElementTree.fromstring(data)
++
++      for t in tree.iter('addon'):
++        parse_addon(t, datadir=datadir)
++
++      return
++
++    if point == 'xbmc.addon.metadata' or point == 'kodi.addon.metadata':
++
++      platform = child.findtext('platform', 'all')
++
++      if platform != 'all':
++        # skip binary addons, we'll have to manually create nix expressions for those
++        continue
++
++      path = child.findtext('path')
++      source = child.findtext('source') # TODO: do something with this... sometimes 'path' doesn't exist (in other repos)
++      license = child.findtext('license') # TODO: map to nixos licenses
++      website = child.findtext('website')
++      description = child.findtext('./description[@lang="en_GB"]') or child.findtext('./description[@lang="en_US"]') or child.findtext('./description[@lang="en"]') # oh boy... i should learn some xpath
++
++      if isPython:
++        print('  %s = python3Packages.toPythonModule (mkKodiPlugin {' % (plugin))
++      else:
++        print('  %s = mkKodiPlugin {' % (plugin))
++      print('    plugin = "%s";' % (plugin))
++      print('    namespace = "%s";' % (namespace))
++      print('    version = "%s";' % (version))
++      # TODO: path vs source logic
++      print('    src = fetchzip {')
++      print('      url = "%s/%s";' % (datadir, path))
++      # TODO: handle failure
++      print('      sha256 = "%s";' % (subprocess.run(['nix-prefetch-url', '--unpack', (datadir + '/' + path)], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL).stdout.decode('utf-8').strip()))
++      print('    };')
++
++      # print('found addon: %s version %s' % (id, version))
++      # print('  platform = %s, path = %s, source = %s, license: %s, website: %s, description: %s' % (platform, path, source, license, website, description))
++
++      print('    propagatedBuildInputs = [')
++
++      for req in root.findall('./requires/import'):
++        addon = req.get('addon').replace('.', '-').replace('@', '_at_')
++        version = req.get('version')
++        optional = req.get('optional', 'n/a')
++
++        if optional == "true":
++          # there aren't many optional dependencies and sometimes they try to pull in binary builds
++          continue;
++
++        # TODO: would be nice to handle req.get('version') here...
++        print('      %s # version %s' % (addon, version))
++
++      print('    ];')
++      print('    meta = with lib; {')
++      # TODO: make a generic description based on the <addon name=?> -> "Kodi plugin: %s"
++      print('      description = "Kodi addon: %s";' % (name))
++      if description is not None:
++        print("      longDescription = ''")
++        print(format_long_description(description))
++        print("      '';")
++      if website is not None: print('      homepage = "%s";' % (website))
++      # TODO: license mapping
++      print('      platform = platforms.all;')
++      print('    };')
++      if isPython:
++        print('  });', flush=True);
++      else:
++        print('  };', flush=True);
++
++      return
++
++addonXml = sys.argv[1]
++
++if not addonXml.endswith('addon.xml'):
++  print('Usage: %s addon.xml' % (sys.argv[0]))
++  exit(1)
++
++# tree = ElementTree.parse('/nix/store/7y2x9nczh8vz440v8wciii8nwiqj0l1c-kodi-with-plugins-19.0/share/kodi/addons/repository.xbmc.org/addon.xml')
++tree = ElementTree.parse(addonXml)
++
++print('{ lib, newScope, fetchzip, python3Packages }:')
++print('lib.makeScope newScope (self: with self; {')
++
++parse_addon(tree.getroot())
++
++print('})')
