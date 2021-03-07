@@ -1,75 +1,45 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] pythonPackages.cairosvg: 2.5.1 -> 2.5.2
-Date: Sun, 07 Mar 2021 20:45:15 +0000
-Message-ID: <115361.patch.2d3effa0d046@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] pythonPackages.celery: add missing requirement
+Date: Sun, 07 Mar 2021 20:45:16 +0000
+Message-ID: <115361.patch.743c6a4187b9@nixpkgs.nixlore.dev>
 In-Reply-To: <115361@nixpkgs.nixlore.dev>
 References: <115361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115361/commits/2d3effa0d046d6ca12b551159c6b314358142680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115361/commits/743c6a4187b9117d500576bc20b0e36650c34cb2
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cairosvg/default.nix       | 35 ++++++++++++++-----
- 1 file changed, 27 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/celery/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cairosvg/default.nix b/pkgs/development/python-modules/cairosvg/default.nix
-index 0244f772be11..58b8c2673065 100644
---- a/pkgs/development/python-modules/cairosvg/default.nix
-+++ b/pkgs/development/python-modules/cairosvg/default.nix
-@@ -1,25 +1,44 @@
--{ lib, buildPythonPackage, fetchPypi, isPy3k, fetchpatch
--, cairocffi, cssselect2, defusedxml, pillow, tinycss2
--, pytest, pytestrunner, pytestcov, pytest-flake8, pytest-isort }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, isPy3k
-+, cairocffi
-+, cssselect2
-+, defusedxml
-+, pillow
-+, tinycss2
-+, pytestCheckHook
-+, pytest-runner
-+, pytest-flake8
-+, pytest-isort
-+}:
+diff --git a/pkgs/development/python-modules/celery/default.nix b/pkgs/development/python-modules/celery/default.nix
+index e1fb0b98ea0c..f0fe81f85e28 100644
+--- a/pkgs/development/python-modules/celery/default.nix
++++ b/pkgs/development/python-modules/celery/default.nix
+@@ -1,5 +1,5 @@
+ { lib, buildPythonPackage, fetchPypi
+-, billiard, click, click-didyoumean, click-repl, kombu, pytz, vine
++, billiard, click, click-didyoumean, click-plugins, click-repl, kombu, pytz, vine
+ , boto3, case, moto, pytest, pytest-celery, pytest-subtests, pytest-timeout
+ }:
  
- buildPythonPackage rec {
-   pname = "CairoSVG";
--  version = "2.5.1";
--
-+  version = "2.5.2";
-   disabled = !isPy3k;
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+       --replace "moto==1.3.7" moto
+   '';
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "bfa0deea7fa0b9b2f29e41b747a915c249dbca731a4667c2917e47ff96e773e0";
-+    sha256 = "sha256-sLmSnPXboAUXjXRqgDb88AJVUPSYylTbYYczIjhHg7w=";
-   };
+-  propagatedBuildInputs = [ billiard click click-didyoumean click-repl kombu pytz vine ];
++  propagatedBuildInputs = [ billiard click click-didyoumean click-plugins click-repl kombu pytz vine ];
  
-+  buildInputs = [ pytest-runner ];
-+
-   propagatedBuildInputs = [ cairocffi cssselect2 defusedxml pillow tinycss2 ];
+   checkInputs = [ boto3 case moto pytest pytest-celery pytest-subtests pytest-timeout ];
  
--  checkInputs = [ pytest pytestrunner pytestcov pytest-flake8 pytest-isort ];
-+  checkInputs = [ pytestCheckHook pytest-flake8 pytest-isort ];
-+
-+  pytestFlagsArray = [
-+    "cairosvg/test_api.py"
-+  ];
-+
-+  pythonImportsCheck = [ "cairosvg" ];
- 
-   meta = with lib; {
-     homepage = "https://cairosvg.org";
--    license = licenses.lgpl3;
-+    license = licenses.lgpl3Plus;
-     description = "SVG converter based on Cairo";
-+    maintainers = with maintainers; [ SuperSandro2000 ];
+@@ -38,5 +38,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/celery/celery/";
+     description = "Distributed task queue";
+     license = licenses.bsd3;
++    maintainers = [ ];
    };
  }
