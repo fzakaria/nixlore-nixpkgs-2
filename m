@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.coinmarketcap: remove
-Date: Sun, 07 Mar 2021 16:05:04 +0000
-Message-ID: <115050.merged.1615133104@nixpkgs.nixlore.dev>
-In-Reply-To: <115050@nixpkgs.nixlore.dev>
-References: <115050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.20.110 -> 1.21.73
+Date: Sun, 07 Mar 2021 16:49:09 +0000
+Message-ID: <115029.r605864275@nixpkgs.nixlore.dev>
+In-Reply-To: <115029@nixpkgs.nixlore.dev>
+References: <115029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115050
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115029#pullrequestreview-605864275
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1209713c06c75087bbee672090523528027aac21.
+Approved.
+
+tested, rpath addition is correct. LGTM
+
+Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
