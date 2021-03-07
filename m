@@ -1,15 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubocop: 1.10.0 -> 1.11.0
-Date: Sun, 07 Mar 2021 03:03:59 +0000
-Message-ID: <115269.merged.1615086239@nixpkgs.nixlore.dev>
-In-Reply-To: <115269@nixpkgs.nixlore.dev>
-References: <115269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-telegram-bot: 13.0 -> 13.3
+Date: Sun, 07 Mar 2021 03:05:24 +0000
+Message-ID: <115287.c792184560@nixpkgs.nixlore.dev>
+In-Reply-To: <115287@nixpkgs.nixlore.dev>
+References: <115287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115287#issuecomment-792184560
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e61df8ad51be2d2e7de66ffaa1c0d6a1410f6dc4.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 115287` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- python38Packages.python-telegram-bot
+- python39Packages.python-telegram-bot
