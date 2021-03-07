@@ -1,67 +1,31 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/81] pythonPackages.APScheduler: run tests again
-Date: Sun, 07 Mar 2021 01:12:55 +0000
-Message-ID: <115303.patch.3daddab0a5a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/81] pythonPackages.google-cloud-monitoring: update homepage
+Date: Sun, 07 Mar 2021 01:12:56 +0000
+Message-ID: <115303.patch.b1dd434bff7e@nixpkgs.nixlore.dev>
 In-Reply-To: <115303@nixpkgs.nixlore.dev>
 References: <115303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115303/commits/3daddab0a5a755fd588529cadddf7ee672d021b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115303/commits/b1dd434bff7e1e5372bef3efb91bfbfa4184ebd5
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/APScheduler/default.nix      | 17 +++++------------
- 1 file changed, 5 insertions(+), 12 deletions(-)
+ .../python-modules/google-cloud-monitoring/default.nix          | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/APScheduler/default.nix b/pkgs/development/python-modules/APScheduler/default.nix
-index 32a9dda6c876..507147dc8d6f 100644
---- a/pkgs/development/python-modules/APScheduler/default.nix
-+++ b/pkgs/development/python-modules/APScheduler/default.nix
-@@ -1,8 +1,8 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, setuptools_scm
--, pytest
-+, setuptools-scm
-+, pytestCheckHook
- , pytestcov
- , sqlalchemy
- , tornado
-@@ -29,11 +29,11 @@ buildPythonPackage rec {
-   };
+diff --git a/pkgs/development/python-modules/google-cloud-monitoring/default.nix b/pkgs/development/python-modules/google-cloud-monitoring/default.nix
+index fb38954629b3..60783d3ded7d 100644
+--- a/pkgs/development/python-modules/google-cloud-monitoring/default.nix
++++ b/pkgs/development/python-modules/google-cloud-monitoring/default.nix
+@@ -35,7 +35,7 @@ buildPythonPackage rec {
  
-   buildInputs = [
--    setuptools_scm
-+    setuptools-scm
-   ];
- 
-   checkInputs = [
--    pytest
-+    pytestCheckHook
-     pytestcov
-     sqlalchemy
-     tornado
-@@ -51,18 +51,11 @@ buildPythonPackage rec {
-     setuptools
-   ] ++ lib.optional (!isPy3k) futures;
- 
--  checkPhase = ''
--    py.test
--  '';
--
-   pythonImportsCheck = [ "apscheduler" ];
- 
--  # Somehow it cannot find pytestcov
--  doCheck = false;
--
    meta = with lib; {
-     description = "A Python library that lets you schedule your Python code to be executed";
--    homepage = "https://pypi.python.org/pypi/APScheduler/";
-+    homepage = "https://github.com/agronholm/apscheduler";
-     license = licenses.mit;
+     description = "Stackdriver Monitoring API client library";
+-    homepage = "https://github.com/GoogleCloudPlatform/google-cloud-python";
++    homepage = "https://github.com/googleapis/python-monitoring";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ SuperSandro2000 ];
    };
- }
