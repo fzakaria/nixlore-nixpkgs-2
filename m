@@ -1,22 +1,19 @@
-From: "pingiun" <pingiun@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.APScheduler: add setuptools
-Date: Sun, 07 Mar 2021 15:33:52 +0000
-Message-ID: <115286.rc589046990@nixpkgs.nixlore.dev>
-In-Reply-To: <115286.rc588925752@nixpkgs.nixlore.dev>
-References: <115286@nixpkgs.nixlore.dev> <115286.rc588925752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nethoscope: init at 0.1.1
+Date: Sun, 07 Mar 2021 15:33:58 +0000
+Message-ID: <115325.c792297527@nixpkgs.nixlore.dev>
+In-Reply-To: <115325@nixpkgs.nixlore.dev>
+References: <115325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115286#discussion_r589046990
-X-GitHub-Login: pingiun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115325#issuecomment-792297527
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/APScheduler/default.nix b/pkgs/development/python-modules/APScheduler/default.nix
-> @@ -47,6 +48,7 @@ buildPythonPackage rec {
->      pytz
->      tzlocal
->      funcsigs
-> +    setuptools
+Result of `nixpkgs-review pr 115325` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Added the imports check
+  1 package marked as broken and skipped:
+
+- nethoscope
