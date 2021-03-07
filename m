@@ -1,17 +1,17 @@
-From: "ashkitten" <ashkitten@users.noreply.github.com>
+From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PipeWire status tracking issue
-Date: Sun, 07 Mar 2021 04:22:36 +0000
-Message-ID: <102547.c792201420@nixpkgs.nixlore.dev>
-In-Reply-To: <102547@nixpkgs.nixlore.dev>
-References: <102547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/anbox: use mainline drivers when available
+Date: Sun, 07 Mar 2021 09:34:19 +0000
+Message-ID: <102341.c792246275@nixpkgs.nixlore.dev>
+In-Reply-To: <102341@nixpkgs.nixlore.dev>
+References: <102341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-792201420
-X-GitHub-Login: ashkitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102341#issuecomment-792246275
+X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if `context.modules` becomes an array then that won't work anyway. we would need a way to exclude the default modules from the array, either by filtering them out or just providing a way to override instead of merge the array (i prefer the second, it's much cleaner).
-
-until that becomes the case, something like your `_enable` proposal might work.
+NixOS test driver with linuxPackages_5_11 seems to hang at
+`machine # [    6.357398] systemd[970]: Started D-Bus User Message Bus.`
+but testing manually, it works.
