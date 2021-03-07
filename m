@@ -1,50 +1,70 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/79] pythonPackages.ntlm-auth: switch to pytestCheckHook
-Date: Sun, 07 Mar 2021 21:01:36 +0000
-Message-ID: <115365.patch.58d194b1abbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/79] pythonPackages.paramiko: switch to pytestCheckHook
+Date: Sun, 07 Mar 2021 21:01:37 +0000
+Message-ID: <115365.patch.4c87330913e4@nixpkgs.nixlore.dev>
 In-Reply-To: <115365@nixpkgs.nixlore.dev>
 References: <115365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115365/commits/58d194b1abbcf6217e84a4df3accc335bb7ee316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115365/commits/4c87330913e4cfefa7d2c04ca6d1b4f2605149b4
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ntlm-auth/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ .../python-modules/paramiko/default.nix        | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ntlm-auth/default.nix b/pkgs/development/python-modules/ntlm-auth/default.nix
-index 080734bd25e8..c364596dc172 100644
---- a/pkgs/development/python-modules/ntlm-auth/default.nix
-+++ b/pkgs/development/python-modules/ntlm-auth/default.nix
-@@ -2,7 +2,7 @@
- , buildPythonPackage
- , fetchFromGitHub
- , mock
+diff --git a/pkgs/development/python-modules/paramiko/default.nix b/pkgs/development/python-modules/paramiko/default.nix
+index c2237f68524f..3f10d5b3e9b2 100644
+--- a/pkgs/development/python-modules/paramiko/default.nix
++++ b/pkgs/development/python-modules/paramiko/default.nix
+@@ -6,7 +6,7 @@
+ , invoke
+ , pynacl
+ , pyasn1
 -, pytest
 +, pytestCheckHook
- , requests
- , unittest2
- , six
-@@ -19,13 +19,14 @@ buildPythonPackage rec {
-     sha256 = "00dpf5bfsy07frsjihv1k10zmwcyq4bvkilbxha7h6nlwpcm2409";
+ , pytest-relaxed
+ , mock
+ }:
+@@ -20,30 +20,30 @@ buildPythonPackage rec {
+     sha256 = "7f36f4ba2c0d81d219f4595e35f70d56cc94f9ac40a6acdf51d6ca210ce65035";
    };
  
--  checkInputs = [ mock pytest requests unittest2 ];
-   propagatedBuildInputs = [ six ];
+-  checkInputs = [ invoke pytest mock pytest-relaxed ];
+   propagatedBuildInputs = [ bcrypt cryptography pynacl pyasn1 ];
  
-+  checkInputs = [ mock pytestCheckHook requests unittest2 ];
++  checkInputs = [ invoke pytestCheckHook mock pytest-relaxed ];
 +
-   # Functional tests require networking
+   __darwinAllowLocalNetworking = true;
+ 
+   # 2 sftp tests fail (skip for now)
+   # test_config relies on artifacts to be to downloaded
+   # RSA tests don't have valid keys
 -  checkPhase = ''
--    py.test --ignore=tests/functional/test_iis.py
+-    pytest tests \
+-      --ignore=tests/test_sftp.py \
+-      --ignore=tests/test_config.py
 -  '';
 +  disabledTestPaths = [
-+    "tests/functional/test_iis.py"
++    "tests/test_sftp.py"
++    "tests/test_config.py"
 +  ];
  
-   meta = with lib; {
-     description = "Calculates NTLM Authentication codes";
+   meta = with pkgs.lib; {
+     homepage = "https://github.com/paramiko/paramiko/";
+     description = "Native Python SSHv2 protocol library";
+-    license = licenses.lgpl21Plus;
+-
+     longDescription = ''
+       This is a library for making SSH2 connections (client or server).
+       Emphasis is on using SSH2 as an alternative to SSL for making secure
+       connections between python scripts. All major ciphers and hash methods
+       are supported. SFTP client and server mode are both supported too.
+     '';
++    license = licenses.lgpl21Plus;
++    maintainers = [];
+   };
+ }
