@@ -1,15 +1,27 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] belle-sip: 4.4.21 -> 4.4.26
-Date: Sun, 07 Mar 2021 17:46:41 +0000
-Message-ID: <112251.merged.1615139201@nixpkgs.nixlore.dev>
-In-Reply-To: <112251@nixpkgs.nixlore.dev>
-References: <112251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.pyxbe: init at 0.0.2, python3Packages.angr: init at 9.0.5739
+Date: Sun, 07 Mar 2021 17:47:48 +0000
+Message-ID: <112434.rc589064182@nixpkgs.nixlore.dev>
+In-Reply-To: <112434.rc586449253@nixpkgs.nixlore.dev>
+References: <112434@nixpkgs.nixlore.dev> <112434.rc586449253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112251
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112434#discussion_r589064182
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 375c931d561cc80d4abcdf4503b83d00f42525a4.
+> diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +    owner = "angr";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-TpjDcCl+hhLwK2h7U5pVekXfFbft5Bjz/57JGxOHvrQ=";
+> +  };
+> +
+> +  # Binary files from https://github.com/angr/binaries (only used for testing and only here)
+> +  binaries = fetchFromGitHub {
+
+Done, thanks.
