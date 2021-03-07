@@ -1,75 +1,53 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 74/81] pythonPackages.xmlschema: switch to pytestCheckHook
-Date: Sun, 07 Mar 2021 01:14:08 +0000
-Message-ID: <115303.patch.e7de206bf1e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 75/81] devpi-server: switch to disabledTestPaths
+Date: Sun, 07 Mar 2021 01:14:09 +0000
+Message-ID: <115303.patch.86e395a9963e@nixpkgs.nixlore.dev>
 In-Reply-To: <115303@nixpkgs.nixlore.dev>
 References: <115303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115303/commits/e7de206bf1e032a2be2b80590816a15c0021a9f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115303/commits/86e395a9963ed2fca54df48e9878f1a0e9d66f7e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/xmlschema/default.nix      | 27 +++++++++++--------
- 1 file changed, 16 insertions(+), 11 deletions(-)
+ pkgs/development/tools/devpi-server/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xmlschema/default.nix b/pkgs/development/python-modules/xmlschema/default.nix
-index e31054e74c13..ffbd3acbc4c7 100644
---- a/pkgs/development/python-modules/xmlschema/default.nix
-+++ b/pkgs/development/python-modules/xmlschema/default.nix
-@@ -1,12 +1,12 @@
- { lib, buildPythonPackage, fetchFromGitHub
- , elementpath
- , lxml
--, pytest
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
--  version = "1.4.1";
-   pname = "xmlschema";
-+  version = "1.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "sissaschool";
-@@ -17,23 +17,28 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [ elementpath ];
- 
--  checkInputs = [ lxml pytest ];
-+  checkInputs = [ lxml pytestCheckHook ];
- 
-   postPatch = ''
-     substituteInPlace setup.py \
-       --replace "elementpath~=2.0.0" "elementpath~=2.0"
+diff --git a/pkgs/development/tools/devpi-server/default.nix b/pkgs/development/tools/devpi-server/default.nix
+index 8a484a23349c..5f5c268e1d85 100644
+--- a/pkgs/development/tools/devpi-server/default.nix
++++ b/pkgs/development/tools/devpi-server/default.nix
+@@ -42,21 +42,26 @@ python3Packages.buildPythonApplication rec {
+     export PATH=$PATH:$out/bin
+     export HOME=$TMPDIR
    '';
- 
-+  pytestFlagsArray = [ "tests" ];
 +
-   # Ignore broken fixtures, and tests for files which don't exist.
-   # For darwin, we need to explicity say we can't reach network
--  checkPhase = ''
--    pytest tests \
--      --ignore=tests/test_factory.py \
--      --ignore=tests/test_schemas.py \
--      --ignore=tests/test_memory.py \
--      --ignore=tests/test_validation.py \
--      -k 'not element_tree_import_script and not export_remote'
--  '';
+   pytestFlagsArray = [
+     "./test_devpi_server"
+     "--slow"
+     "-rfsxX"
+-    "--ignore=test_devpi_server/test_nginx_replica.py"
+-    "--ignore=test_devpi_server/test_streaming_nginx.py"
+-    "--ignore=test_devpi_server/test_streaming_replica_nginx.py"
+   ];
++
 +  disabledTestPaths = [
-+    "tests/test_factory.py"
-+    "tests/test_schemas.py"
-+    "tests/test_memory.py"
-+    "tests/test_validation.py"
++    "test_devpi_server/test_nginx_replica.py"
++    "test_devpi_server/test_streaming_nginx.py"
++    "test_devpi_server/test_streaming_replica_nginx.py"
 +  ];
 +
-+  disabledTests = [
-+    "element_tree_import_script"
-+    "export_remote"
-+  ];
+   disabledTests = [
+     "root_passwd_hash_option"
+     "TestMirrorIndexThings"
+   ];
  
-   meta = with lib; {
-     description = "XML Schema validator and data conversion library for Python";
+   meta = with lib;{
+-    homepage = "http://doc.devpi.net";
++    homepage = "https://doc.devpi.net";
+     description = "Github-style pypi index server and packaging meta tool";
+     license = licenses.mit;
+     maintainers = with maintainers; [ makefu ];
