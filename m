@@ -1,31 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "leonardp" <leonardp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-qt-unwrapped: init at 2.16.1
-Date: Sun, 07 Mar 2021 20:09:13 +0000
-Message-ID: <115356.rc589081133@nixpkgs.nixlore.dev>
-In-Reply-To: <115356.patch.da4647f5aba0@nixpkgs.nixlore.dev>
-References: <115356@nixpkgs.nixlore.dev> <115356.patch.da4647f5aba0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] phppgadmin: init at 7.13.0; nixos/phppgadmin: added phppgadmin module using php-fpm and nginx
+Date: Sun, 07 Mar 2021 20:09:15 +0000
+Message-ID: <115328.rc589081137@nixpkgs.nixlore.dev>
+In-Reply-To: <115328.rc589063192@nixpkgs.nixlore.dev>
+References: <115328@nixpkgs.nixlore.dev> <115328.rc589063192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115356#discussion_r589081133
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115328#discussion_r589081137
+X-GitHub-Login: leonardp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/qt.nix b/pkgs/applications/editors/neovim/qt.nix
-> @@ -1,79 +1,38 @@
+> diff --git a/pkgs/servers/web-apps/phppgadmin/default.nix b/pkgs/servers/web-apps/phppgadmin/default.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> +  version = unwrapped.version;
-> +  buildCommand = if stdenv.isDarwin then ''
-> +    mkdir -p $out/Applications
-> +    cp -r ${unwrapped}/bin/nvim-qt.app $out/Applications
-> +
-> +    chmod -R a+w "$out/Applications/nvim-qt.app/Contents/MacOS"
-> +    wrapProgram "$out/Applications/nvim-qt.app/Contents/MacOS/nvim-qt" \
-> +      --prefix PATH : "${neovim}/bin"
+> +  meta = with lib; {
+> +    description = "Administration utility for PostgreSQL";
+> +    longDescription = ''
+> +      phpPgAdmin is a fully functional web-based administration utility for a PostgreSQL database server.
+> +      It handles all the basic functionality as well as some advanced features such as triggers, views, and functions (stored procs).
+> +    '';
+> +    homepage = https://github.com/phppgadmin/phppgadmin;
+> +    license = licenses.gpl2;
 
-```suggestion
-    chmod -R a+w $out/Applications/nvim-qt.app/Contents/MacOS
-    wrapProgram $out/Applications/nvim-qt.app/Contents/MacOS/nvim-qt \
-      --prefix PATH : ${neovim}/bin
-```
+it's gpl2Plus. thanks for spotting that.
