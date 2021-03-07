@@ -1,98 +1,68 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nethoscope: init at 0.1.1
-Date: Sun, 07 Mar 2021 12:01:41 +0000
-Message-ID: <115325.patch.ce56f53d3272@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] programs/nethoscope: add security.wrapper
+Date: Sun, 07 Mar 2021 12:01:42 +0000
+Message-ID: <115325.patch.c57232d31ccc@nixpkgs.nixlore.dev>
 In-Reply-To: <115325@nixpkgs.nixlore.dev>
 References: <115325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115325/commits/ce56f53d3272901bb96972239bc254df5b56c703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115325/commits/c57232d31cccfee6444bdd9dcddad95f816f85f2
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/nethoscope/default.nix | 59 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/tools/networking/nethoscope/default.nix
+ nixos/modules/module-list.nix         |  1 +
+ nixos/modules/programs/nethoscope.nix | 30 +++++++++++++++++++++++++++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 nixos/modules/programs/nethoscope.nix
 
-diff --git a/pkgs/tools/networking/nethoscope/default.nix b/pkgs/tools/networking/nethoscope/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index c11497e46f10..329c8685c36d 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -185,6 +185,7 @@
+   ./programs/nbd.nix
+   ./programs/nix-ld.nix
+   ./programs/neovim.nix
++  ./programs/nethoscope.nix
+   ./programs/nm-applet.nix
+   ./programs/nncp.nix
+   ./programs/npm.nix
+diff --git a/nixos/modules/programs/nethoscope.nix b/nixos/modules/programs/nethoscope.nix
 new file mode 100644
-index 000000000000..276579f361fc
+index 000000000000..495548e9c656
 --- /dev/null
-+++ b/pkgs/tools/networking/nethoscope/default.nix
-@@ -0,0 +1,59 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, rustPlatform
-+, pkg-config
-+, alsa-lib
-+, libpcap
-+, expect
-+}:
++++ b/nixos/modules/programs/nethoscope.nix
+@@ -0,0 +1,30 @@
++{ config, lib, pkgs, ... }:
 +
-+rustPlatform.buildRustPackage rec {
-+  pname = "nethoscope";
-+  version = "0.1.1";
++with lib;
 +
-+  src = fetchFromGitHub {
-+    owner = "vvilhonen";
-+    repo = "nethoscope";
-+    rev = "v${version}";
-+    sha256 = "0dsv1f0ncwji8x7q1ix62955qji4jijgjx6xg3hxvl0vvvwqxcdz";
++let cfg = config.programs.nethoscope;
++in
++{
++  meta.maintainers = with maintainers; [ _0x4A6F ];
++
++  options = {
++    programs.nethoscope = {
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to add nethoscope to the global environment and configure a
++          setcap wrapper for it.
++        '';
++      };
++    };
 +  };
 +
-+  cargoSha256 = "0cl0i4m8fxyxfib95x90x6qr284y41wwgwqhflyfa7d3r6qwq8nk";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+  buildInputs = [
-+    alsa-lib
-+    libpcap
-+  ];
-+
-+  LD_LIBRARY_PATH = lib.makeLibraryPath [
-+    libpcap
-+    alsa-lib
-+  ];
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    if [[ "$(${expect}/bin/unbuffer "$out/bin/${pname}" --help 2> /dev/null | strings | grep ${version} | tr -d '\n')" == " ${version}" ]]; then
-+      echo '${pname} smoke check passed'
-+    else
-+      echo '${pname} smoke check failed'
-+      return 1
-+    fi
-+  '';
-+
-+  meta = with lib; {
-+    description = "Listen to your network traffic";
-+    longDescription = ''
-+      Employ your built-in wetware pattern recognition and
-+      signal processing facilities to understand your network traffic.
-+    '';
-+    homepage = "https://github.com/vvilhonen/nethoscope";
-+    license = licenses.isc;
-+    maintainers = with maintainers; [ _0x4A6F ];
-+    platforms = platforms.linux;
++  config = mkIf cfg.enable {
++    environment.systemPackages = with pkgs; [ nethoscope ];
++    security.wrappers.nethoscope = {
++      source = "${pkgs.nethoscope}/bin/nethoscope";
++      capabilities = "cap_net_raw,cap_net_admin=eip";
++    };
 +  };
-+
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index caba6f8e7e8b..4b9cf8441e13 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8214,6 +8214,8 @@ with pkgs;
- 
-   nethogs = callPackage ../tools/networking/nethogs { };
- 
-+  nethoscope = callPackage ../tools/networking/nethoscope { };
-+
-   netkittftp = callPackage ../tools/networking/netkit/tftp { };
- 
-   netlify-cli = callPackage ../development/web/netlify-cli { };
