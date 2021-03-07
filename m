@@ -1,35 +1,44 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/79] pythonPackages.google-cloud-storage: switch to disabledTestPaths
-Date: Sun, 07 Mar 2021 21:01:13 +0000
-Message-ID: <115365.patch.a9c43e5f47c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/79] pythonPackages.graspologic: switch to disabledTestPaths
+Date: Sun, 07 Mar 2021 21:01:14 +0000
+Message-ID: <115365.patch.59622c2b72ec@nixpkgs.nixlore.dev>
 In-Reply-To: <115365@nixpkgs.nixlore.dev>
 References: <115365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115365/commits/a9c43e5f47c11bd9baa19a09226c7dad617a921c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115365/commits/59622c2b72ec96bb78d17bf62ced39b049428757
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-storage/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/graspologic/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-storage/default.nix b/pkgs/development/python-modules/google-cloud-storage/default.nix
-index 84706a8b5a91..80a5fb735837 100644
---- a/pkgs/development/python-modules/google-cloud-storage/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-storage/default.nix
-@@ -43,9 +43,9 @@ buildPythonPackage rec {
-     "test_build_api_url"
+diff --git a/pkgs/development/python-modules/graspologic/default.nix b/pkgs/development/python-modules/graspologic/default.nix
+index b4e8803784b5..64d0c60660de 100644
+--- a/pkgs/development/python-modules/graspologic/default.nix
++++ b/pkgs/development/python-modules/graspologic/default.nix
+@@ -16,7 +16,6 @@
+ buildPythonPackage rec {
+   pname = "graspologic";
+   version = "0.3";
+-
+   disabled = isPy27;
+ 
+   src = fetchFromGitHub {
+@@ -37,7 +36,12 @@ buildPythonPackage rec {
    ];
  
--  pytestFlagsArray = [
--    "--ignore=tests/unit/test_bucket.py"
--    "--ignore=tests/system/test_system.py"
+   checkInputs = [ pytestCheckHook pytestcov ];
+-  pytestFlagsArray = [ "tests" "--ignore=docs" "--ignore=tests/test_sklearn.py" ];
++
 +  disabledTestPaths = [
-+    "tests/unit/test_bucket.py"
-+    "tests/system/test_system.py"
-   ];
++    "docs"
++    "tests/test_sklearn.py"
++  ];
++
+   disabledTests = [ "gridplot_outputs" ];
  
-   # prevent google directory from shadowing google imports
+   meta = with lib; {
