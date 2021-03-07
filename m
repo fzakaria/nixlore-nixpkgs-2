@@ -1,21 +1,36 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cross: regression with armv7 pkgsStatic (error: C compiler cannot create executables)
-Date: Sun, 07 Mar 2021 01:02:11 +0000
-Message-ID: <114953.c792138139@nixpkgs.nixlore.dev>
-In-Reply-To: <114953@nixpkgs.nixlore.dev>
-References: <114953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] drone-runner-exec: init at unstable-2020-04-19
+Date: Sun, 07 Mar 2021 01:19:40 +0000
+Message-ID: <115003.c792143747@nixpkgs.nixlore.dev>
+In-Reply-To: <115003@nixpkgs.nixlore.dev>
+References: <115003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114953#issuecomment-792138139
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115003#issuecomment-792143747
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't feel this is the right solution. (I could be wrong.)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Couldn't we work this into the conditional here instead?
+Result of `nixpkgs-review pr 115003` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/NixOS/nixpkgs/pull/101606/files#diff-282a02cc3871874f16401347d8fadc90d59d7ab11f6a99eaa5173c3867e1a160R279
+1 package built:
 
-After all, this is where it is being set globally.
+- drone-runner-exec
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+drone-runner-exec:
+
+warning: unused-argument
+Unused argument: `stdenv`.
+Near pkgs/development/tools/continuous-integration/drone-runner-exec/default.nix:2:3:
+```
+  |
+2 | , stdenv
+  |   ^
+```
