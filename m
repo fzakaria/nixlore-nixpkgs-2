@@ -1,15 +1,23 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: Fix regression on ARM+static when enabling hardening
-Date: Sun, 07 Mar 2021 21:07:04 +0000
-Message-ID: <115363.c792353293@nixpkgs.nixlore.dev>
-In-Reply-To: <115363@nixpkgs.nixlore.dev>
-References: <115363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] prometheus-knot-exporter: init at 2021-01-30; minor module improvements
+Date: Sun, 07 Mar 2021 21:12:53 +0000
+Message-ID: <115185.rc589089032@nixpkgs.nixlore.dev>
+In-Reply-To: <115185.rc588379800@nixpkgs.nixlore.dev>
+References: <115185@nixpkgs.nixlore.dev> <115185.rc588379800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115363#issuecomment-792353293
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115185#discussion_r589089032
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Converted to draft **only** to prevent an accidental merge. Once ofborg confirms this is a no-op outside of cross it will be safe to go in either master directly, or staging.
+> diff --git a/pkgs/servers/monitoring/prometheus/knot-exporter.nix b/pkgs/servers/monitoring/prometheus/knot-exporter.nix
+> @@ -0,0 +1,37 @@
+> +{ stdenv, fetchFromGitHub, lib, python3 }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "knot-exporter-unstable";
+> +  version = "2020-01-30";
+
+@SuperSandro2000 I see :) applied suggestion.
