@@ -1,15 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] re2c: fix CVE-2018-21232
-Date: Sun, 07 Mar 2021 11:29:01 +0000
-Message-ID: <115227.merged.1615116541@nixpkgs.nixlore.dev>
-In-Reply-To: <115227@nixpkgs.nixlore.dev>
-References: <115227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gxkb: init at 0.9.0
+Date: Sun, 07 Mar 2021 11:30:23 +0000
+Message-ID: <115323.rc589015643@nixpkgs.nixlore.dev>
+In-Reply-To: <115323.patch.c52c5cde0fab@nixpkgs.nixlore.dev>
+References: <115323@nixpkgs.nixlore.dev> <115323.patch.c52c5cde0fab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115227
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115323#discussion_r589015643
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-20.09 as 39c4c971cd0bee90e4de8e0c2fe15e23fb870f8e.
+> diff --git a/pkgs/applications/misc/gxkb/default.nix b/pkgs/applications/misc/gxkb/default.nix
+> @@ -0,0 +1,29 @@
+> +{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, gtk3, libwnck3, libxklavier
+
+```suggestion
+{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, gtk3, libwnck3, libxklavier
+```
