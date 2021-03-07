@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.20.110 -> 1.21.73
-Date: Sun, 07 Mar 2021 16:54:10 +0000
-Message-ID: <115029.c792310257@nixpkgs.nixlore.dev>
-In-Reply-To: <115029@nixpkgs.nixlore.dev>
-References: <115029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] calls: 0.2.0 -> 0.3.1, callaudiod: 0.0.4 -> 0.1.0
+Date: Sun, 07 Mar 2021 16:57:42 +0000
+Message-ID: <114879.rc589058048@nixpkgs.nixlore.dev>
+In-Reply-To: <114879.rc585850337@nixpkgs.nixlore.dev>
+References: <114879@nixpkgs.nixlore.dev> <114879.rc585850337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115029#issuecomment-792310257
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114879#discussion_r589058048
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/networking/calls/default.nix b/pkgs/applications/networking/calls/default.nix
+> @@ -68,14 +74,15 @@ stdenv.mkDerivation rec {
+>      "-Dgtk_doc=false"
+>    ];
+>  
+> -  doCheck = true;
+> +  doCheck = false;
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/355
+@Pacman99 as far as I understand gsettings schemas are searched for in `XDG_DATA_DIRS`, maybe setting that will help.
