@@ -1,31 +1,26 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "meithecatte" <meithecatte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytfzf: init at 1.0.0
-Date: Sun, 07 Mar 2021 16:41:22 +0000
-Message-ID: <115340.c792307944@nixpkgs.nixlore.dev>
-In-Reply-To: <115340@nixpkgs.nixlore.dev>
-References: <115340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] isabelle: 2020 -> 2021
+Date: Sun, 07 Mar 2021 16:45:15 +0000
+Message-ID: <115339.rc589056450@nixpkgs.nixlore.dev>
+In-Reply-To: <115339.rc589053292@nixpkgs.nixlore.dev>
+References: <115339@nixpkgs.nixlore.dev> <115339.rc589053292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115340#issuecomment-792307944
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115339#discussion_r589056450
+X-GitHub-Login: meithecatte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115340` at 49538473 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/science/logic/naproche/default.nix b/pkgs/applications/science/logic/naproche/default.nix
+> @@ -0,0 +1,26 @@
+> +{ lib, fetchFromGitHub, haskellPackages }:
+> +with haskellPackages; mkDerivation {
+> +  pname = "Naproche-SAD";
+> +  version = "0.1.0.0";
+> +  src = fetchFromGitHub {
+> +    owner = "naproche-community";
+> +    repo = "naproche";
+> +    # This revision is used by Isabelle
 
-  1 package built:
-
-- ytfzf <https://gist.github.com/a8398b4527f510ddfacb54a787d27159>
-
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/tools/misc/ytfzf/default.nix:21:5:
-```
-   |
-21 |     (substituteAll {
-   |     ^
-```
+No released version is new enough, by a large margin. It seems that development was taken over by the Isabelle team, and now the closest thing to a release is the commit used by a release of Isabelle.
