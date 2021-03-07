@@ -1,13 +1,13 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] sage dependency updates
-Date: Sun, 07 Mar 2021 14:54:06 +0000
-Message-ID: <114881.rc589041625@nixpkgs.nixlore.dev>
+Date: Sun, 07 Mar 2021 15:04:49 +0000
+Message-ID: <114881.rc589042994@nixpkgs.nixlore.dev>
 In-Reply-To: <114881.rc589040987@nixpkgs.nixlore.dev>
 References: <114881@nixpkgs.nixlore.dev> <114881.rc589040987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114881#discussion_r589041625
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114881#discussion_r589042994
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  assert enableGUI -> libGLU != null && libGL != null && xorg != null && fltk != null;
 > +assert enableMicroPy -> python3 != null;
 
-Your dislike of null is not universal, and I think that this is a bit too opinionated of a nitpick on a quite difficult PR. Can you let the author concentrate on the actual issues at stake please?
+I was just following the existing package convention of not depending on packages that are only conditionally needed. I can definitely see the argument that Python 3 is ubiquitous while "xorg" might not be available on certain platforms, though. I don't mind changing it, but I will let @symphorien decide on the Python 3 dependency since he's this package's maintainer.
