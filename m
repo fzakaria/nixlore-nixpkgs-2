@@ -1,27 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] phppgadmin: init at 7.13.0; nixos/phppgadmin: added phppgadmin module using php-fpm and nginx
-Date: Sun, 07 Mar 2021 17:39:23 +0000
-Message-ID: <115328.rc589063192@nixpkgs.nixlore.dev>
-In-Reply-To: <115328.patch.adc939237f49@nixpkgs.nixlore.dev>
-References: <115328@nixpkgs.nixlore.dev> <115328.patch.adc939237f49@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] brave: 1.20.110 -> 1.21.73
+Date: Sun, 07 Mar 2021 17:39:36 +0000
+Message-ID: <115346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115328#discussion_r589063192
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115346
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/phppgadmin/default.nix b/pkgs/servers/web-apps/phppgadmin/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  meta = with lib; {
-> +    description = "Administration utility for PostgreSQL";
-> +    longDescription = ''
-> +      phpPgAdmin is a fully functional web-based administration utility for a PostgreSQL database server.
-> +      It handles all the basic functionality as well as some advanced features such as triggers, views, and functions (stored procs).
-> +    '';
-> +    homepage = https://github.com/phppgadmin/phppgadmin;
-> +    license = licenses.gpl2;
+(cherry picked from commit fcd759da4e063af8f03bb67173bfa2ea3ff35460)
 
-gpl2Only or gpl2Plus?
+###### Motivation for this change
+#115029
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115346
+base-commit: ecf075f457cbea2fdaa2b353a4686687f3f06899
