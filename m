@@ -1,44 +1,49 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/81] pythonPackages.graspologic: switch to disabledTestPaths
-Date: Sun, 07 Mar 2021 01:13:20 +0000
-Message-ID: <115303.patch.41f6bc70f7a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/81] pythonPackages.gremlinpython: switch to disabledTestPaths
+Date: Sun, 07 Mar 2021 01:13:21 +0000
+Message-ID: <115303.patch.5d68e05fa4b3@nixpkgs.nixlore.dev>
 In-Reply-To: <115303@nixpkgs.nixlore.dev>
 References: <115303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115303/commits/41f6bc70f7a0d69e554b3618a9849e861ab15117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115303/commits/5d68e05fa4b3237eedeedb42712fcf9b05931280
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/graspologic/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../python-modules/gremlinpython/default.nix      | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/graspologic/default.nix b/pkgs/development/python-modules/graspologic/default.nix
-index b4e8803784b5..64d0c60660de 100644
---- a/pkgs/development/python-modules/graspologic/default.nix
-+++ b/pkgs/development/python-modules/graspologic/default.nix
-@@ -16,7 +16,6 @@
- buildPythonPackage rec {
-   pname = "graspologic";
-   version = "0.3";
--
-   disabled = isPy27;
+diff --git a/pkgs/development/python-modules/gremlinpython/default.nix b/pkgs/development/python-modules/gremlinpython/default.nix
+index 97d169283b23..5678efc699c5 100644
+--- a/pkgs/development/python-modules/gremlinpython/default.nix
++++ b/pkgs/development/python-modules/gremlinpython/default.nix
+@@ -34,17 +34,20 @@ buildPythonPackage rec {
+     substituteInPlace setup.cfg --replace 'addopts' '#addopts'
+   '';
  
-   src = fetchFromGitHub {
-@@ -37,7 +36,12 @@ buildPythonPackage rec {
+-  # many tests expect a running tinkerpop server
+   pytestFlagsArray = [
+-    "--ignore=tests/driver/test_client.py"
+-    "--ignore=tests/driver/test_driver_remote_connection.py"
+-    "--ignore=tests/driver/test_driver_remote_connection_threaded.py"
+-    "--ignore=tests/process/test_dsl.py"
+-    "--ignore=tests/structure/io/test_functionalityio.py"
+     # disabledTests doesn't quite allow us to be precise enough for this
+     "-k 'not (TestFunctionalGraphSONIO and (test_timestamp or test_datetime or test_uuid))'"
    ];
  
-   checkInputs = [ pytestCheckHook pytestcov ];
--  pytestFlagsArray = [ "tests" "--ignore=docs" "--ignore=tests/test_sklearn.py" ];
-+
++  # many tests expect a running tinkerpop server
 +  disabledTestPaths = [
-+    "docs"
-+    "tests/test_sklearn.py"
++    "tests/driver/test_client.py"
++    "tests/driver/test_driver_remote_connection.py"
++    "tests/driver/test_driver_remote_connection_threaded.py"
++    "tests/process/test_dsl.py"
++    "tests/structure/io/test_functionalityio.py"
 +  ];
 +
-   disabledTests = [ "gridplot_outputs" ];
- 
    meta = with lib; {
+     description = "Gremlin-Python implements Gremlin, the graph traversal language of Apache TinkerPop, within the Python language";
+     homepage = "https://tinkerpop.apache.org/";
