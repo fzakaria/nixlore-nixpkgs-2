@@ -1,31 +1,44 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-20.09] pythonPackages.pyyaml: patch CVE-2020-14343
-Date: Sun, 07 Mar 2021 17:04:27 +0000
-Message-ID: <115343@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pyyaml: patch CVE-2020-14343
+Date: Sun, 07 Mar 2021 17:04:28 +0000
+Message-ID: <115343.patch.1f04d4be9154@nixpkgs.nixlore.dev>
+In-Reply-To: <115343@nixpkgs.nixlore.dev>
+References: <115343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115343/commits/1f04d4be9154eebfc8b23bf3ff1cb3b69de99d10
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Apply patch from https://github.com/yaml/pyyaml/pull/472.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115343
-base-commit: 39c4c971cd0bee90e4de8e0c2fe15e23fb870f8e
+ pkgs/development/python-modules/pyyaml/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/pyyaml/default.nix b/pkgs/development/python-modules/pyyaml/default.nix
+index 95ceeab3a04b..bc5c389ce585 100644
+--- a/pkgs/development/python-modules/pyyaml/default.nix
++++ b/pkgs/development/python-modules/pyyaml/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, fetchPypi, cython, libyaml, buildPackages }:
++{ lib, buildPythonPackage, fetchPypi, fetchpatch, cython, libyaml, buildPackages }:
+ 
+ buildPythonPackage rec {
+   pname = "PyYAML";
+@@ -9,6 +9,14 @@ buildPythonPackage rec {
+     sha256 = "0pb4zvkfxfijkpgd1b86xjsqql97ssf1knbd1v53wkg1qm9cgsmq";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2020-14343.patch";
++      url = "https://github.com/yaml/pyyaml/pull/472/commits/7adc0db3f613a82669f2b168edd98379b83adb3c.patch";
++      sha256 = "0802zjbp84c7bvja60cv9r9d36x143c62rl01mv35s32r5fids2n";
++    })
++  ];
++
+   # force regeneration using Cython
+   postPatch = ''
+     rm ext/_yaml.c
