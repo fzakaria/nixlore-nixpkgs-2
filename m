@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgcrypt: 1.9.1 -> 1.9.2
-Date: Sat, 06 Mar 2021 23:32:38 +0000
-Message-ID: <113962.merged.1615073558@nixpkgs.nixlore.dev>
-In-Reply-To: <113962@nixpkgs.nixlore.dev>
-References: <113962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.google-cloud-monitoring: 2.0.0 -> 2.0.1
+Date: Sun, 07 Mar 2021 00:02:55 +0000
+Message-ID: <113758.merged.1615075375@nixpkgs.nixlore.dev>
+In-Reply-To: <113758@nixpkgs.nixlore.dev>
+References: <113758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113962
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113758
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6329ac8111247d6bbe64d050c1bfaa27b1d85080.
+Merged into master as ccc4dd573182040f48f1f7d62d1e2d9b4a8c8094.
