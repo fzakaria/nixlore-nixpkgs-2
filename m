@@ -1,58 +1,54 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/81] pythonPackages.dask-image: switch to pytestCheckHook
-Date: Sun, 07 Mar 2021 01:13:08 +0000
-Message-ID: <115303.patch.ca79e47be202@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/81] pythonPackages.databases: switch to pytestCheckHook
+Date: Sun, 07 Mar 2021 01:13:09 +0000
+Message-ID: <115303.patch.2a1aac5a54ab@nixpkgs.nixlore.dev>
 In-Reply-To: <115303@nixpkgs.nixlore.dev>
 References: <115303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115303/commits/ca79e47be202cb81f988b1d4e526cc2c771753df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115303/commits/2a1aac5a54ab9014456c8e31c52d2afcab07496b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dask-image/default.nix           | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/databases/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dask-image/default.nix b/pkgs/development/python-modules/dask-image/default.nix
-index a68c86538ee1..2a12fb07e445 100644
---- a/pkgs/development/python-modules/dask-image/default.nix
-+++ b/pkgs/development/python-modules/dask-image/default.nix
-@@ -5,7 +5,7 @@
- , numpy, toolz # dask[array]
- , scipy
- , pims
+diff --git a/pkgs/development/python-modules/databases/default.nix b/pkgs/development/python-modules/databases/default.nix
+index f5a7c52ef8e5..8f5f919f0508 100644
+--- a/pkgs/development/python-modules/databases/default.nix
++++ b/pkgs/development/python-modules/databases/default.nix
+@@ -4,7 +4,7 @@
+ , sqlalchemy
+ , aiocontextvars
+ , isPy27
 -, pytest
 +, pytestCheckHook
- , pytest-flake8
- , scikitimage
- }:
-@@ -20,9 +20,11 @@ buildPythonPackage rec {
-   };
+ , asyncpg
+ , aiomysql
+ , aiosqlite
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+   ];
  
-   nativeBuildInputs = [ pytest-flake8 ];
-+
-   propagatedBuildInputs = [ dask numpy toolz scipy pims ];
-+
    checkInputs = [
 -    pytest
 +    pytestCheckHook
-     scikitimage
-   ];
+     asyncpg
+     aiomysql
+     aiosqlite
+@@ -36,9 +36,10 @@ buildPythonPackage rec {
  
-@@ -34,9 +36,10 @@ buildPythonPackage rec {
-   '';
- 
-   # scikit.external is not exported
+   # big chunk to tests depend on existing posgresql and mysql databases
+   # some tests are better than no tests
 -  checkPhase = ''
--    pytest --ignore=tests/test_dask_image/
+-    pytest --ignore=tests/test_integration.py --ignore=tests/test_databases.py
 -  '';
 +  disabledTestPaths = [
-+    "tests/test_dask_image"
++    "tests/test_integration.py"
++    "tests/test_databases.py"
 +  ];
-+
-   pythonImportsCheck = [ "dask_image" ];
  
    meta = with lib; {
+     description = "Async database support for Python";
