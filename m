@@ -1,32 +1,69 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hacpack: init at 1.36
-Date: Sun, 07 Mar 2021 20:29:24 +0000
-Message-ID: <115357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hacpack: init at 1.36
+Date: Sun, 07 Mar 2021 20:29:25 +0000
+Message-ID: <115357.patch.8849ff05f59b@nixpkgs.nixlore.dev>
+In-Reply-To: <115357@nixpkgs.nixlore.dev>
+References: <115357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115357/commits/8849ff05f59b30013a8e998f6141221a93475272
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adds [hacpack](https://github.com/The-4n/hacPack), a program allowing you to repack NCA's.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115357
-base-commit: 3061c1a1836dacfb1e2eab8b286c251c65d0d28a
+ pkgs/tools/compression/hacpack/default.nix | 30 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/tools/compression/hacpack/default.nix
+
+diff --git a/pkgs/tools/compression/hacpack/default.nix b/pkgs/tools/compression/hacpack/default.nix
+new file mode 100644
+index 000000000000..e60d483574bd
+--- /dev/null
++++ b/pkgs/tools/compression/hacpack/default.nix
+@@ -0,0 +1,30 @@
++{ lib, stdenv, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  pname = "hacpack";
++  version = "1.36";
++
++  src = fetchFromGitHub {
++    owner = "The-4n";
++    repo = "hacpack";
++    rev = "v${version}";
++    sha256 = "0d846l36w1n9rxv79fbyhl2zdbqhlgrvk21b9vzr9x77yki89ygs";
++  };
++
++  preConfigure = ''
++    mv config.mk.template config.mk
++  '';
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp ./hacpack $out/bin
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/The-4n/hacPack";
++    description = "Make and repack Nintendo Switch NCAs/NSPs";
++    license = licenses.gpl2Only;
++    maintainers = [ maintainers.ivar ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 42325c2aa7cc..caa33d43aa1a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22899,6 +22899,8 @@ in
+ 
+   hamster = callPackage ../applications/misc/hamster { };
+ 
++  hacpack = callPackage ../tools/compression/hacpack { };
++
+   hashit = callPackage ../tools/misc/hashit { };
+ 
+   hactool = callPackage ../tools/compression/hactool { };
