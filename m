@@ -1,19 +1,17 @@
-From: "ashkitten" <ashkitten@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: PipeWire status tracking issue
-Date: Sat, 06 Mar 2021 21:05:53 +0000
-Message-ID: <102547.c792054482@nixpkgs.nixlore.dev>
+Date: Sun, 07 Mar 2021 02:05:10 +0000
+Message-ID: <102547.c792162017@nixpkgs.nixlore.dev>
 In-Reply-To: <102547@nixpkgs.nixlore.dev>
 References: <102547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-792054482
-X-GitHub-Login: ashkitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-792162017
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i talked to @wtay about this in irc the other day and they expressed interest in making `context.objects`, `modules`, etc an array instead of using duplicate keys.
+Changing `context.objects` to an array is excellent news! And makes a lot of sense conceptually anyway. If that is the case then I'll hold off of the `_SPA_DUP` hack for now.
 
-another issue with the nixos module is that there's no way to remove default modules, for instance. in the current config format, setting `context.modules.<name>` to `null` enables that module, the only way to disable is to remove it from the config entirely.
-
-if it was turned into an array, we would be able to generate that config, but we still have the issue of removing defaults. i think in that case if we could optionally override `context.modules` instead of merging it, that would be fine (something like mkOverride)
+Removing default modules... yes, that is currently not possible and is something that we'll probably have figure out sooner than later. I'm not sure how to go about it though. One way would be to change null values to something else when loading the JSON into the module, such as `{ _enable = true; }` and if an object has an _enable field, only write that object if the field is set to true. Not very pretty but it would probably work.
