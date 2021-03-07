@@ -1,30 +1,31 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nethoscope: init at 0.1.1
-Date: Sun, 07 Mar 2021 15:34:57 +0000
-Message-ID: <115325.rc589047112@nixpkgs.nixlore.dev>
-In-Reply-To: <115325.patch.ce56f53d3272@nixpkgs.nixlore.dev>
-References: <115325@nixpkgs.nixlore.dev> <115325.patch.ce56f53d3272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] swaykbdd: init at 1.0
+Date: Sun, 07 Mar 2021 15:35:06 +0000
+Message-ID: <115338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115325#discussion_r589047112
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115338
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/nethoscope/default.nix b/pkgs/tools/networking/nethoscope/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    longDescription = ''
-> +      Employ your built-in wetware pattern recognition and
-> +      signal processing facilities to understand your network traffic.
-> +    '';
-> +    homepage = "https://github.com/vvilhonen/nethoscope";
-> +    license = licenses.isc;
-> +    maintainers = with maintainers; [ _0x4A6F ];
-> +    platforms = platforms.unix;
+###### Motivation for this change
 
-```suggestion
-    platforms = platforms.linux;
-```
-Failed to build on darwin because of `alsaLib` dependency.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115338
+base-commit: d865e4d6c62e03f759ac89f0ac2b5044336f77b8
