@@ -1,22 +1,19 @@
-From: "leonardp" <leonardp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] phppgadmin: init at 7.13.0; nixos/phppgadmin: added phppgadmin module using php-fpm and nginx
-Date: Sun, 07 Mar 2021 20:12:45 +0000
-Message-ID: <115328.rc589081527@nixpkgs.nixlore.dev>
-In-Reply-To: <115328.rc589063166@nixpkgs.nixlore.dev>
-References: <115328@nixpkgs.nixlore.dev> <115328.rc589063166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apache-airflow: fix dependencies
+Date: Sun, 07 Mar 2021 20:14:55 +0000
+Message-ID: <115354.c792344567@nixpkgs.nixlore.dev>
+In-Reply-To: <115354@nixpkgs.nixlore.dev>
+References: <115354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115328#discussion_r589081527
-X-GitHub-Login: leonardp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115354#issuecomment-792344567
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -5322,6 +5322,12 @@
->      githubId = 1572058;
->      name = "Leonardo Cecchi";
->    };
-> +  leonardp = {
+I have locally run ``git rebase --onto=upstream/staging --onto=upstream/master HEAD~2`` to prevent a ping to many people but somehow it still happened.
 
-done
+> chardet update likely breaks things
+
+Which packages would be most likely affected? I could split out the version if required.
