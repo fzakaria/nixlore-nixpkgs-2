@@ -1,28 +1,22 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] sage dependency updates
-Date: Sun, 07 Mar 2021 09:01:14 +0000
-Message-ID: <114881.r605815086@nixpkgs.nixlore.dev>
-In-Reply-To: <114881@nixpkgs.nixlore.dev>
-References: <114881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: Switch from PipeWire 0.2 to the current 0.3.x releases
+Date: Sun, 07 Mar 2021 12:07:37 +0000
+Message-ID: <114979.rc589020214@nixpkgs.nixlore.dev>
+In-Reply-To: <114979.patch.36e5fe006a5f@nixpkgs.nixlore.dev>
+References: <114979@nixpkgs.nixlore.dev> <114979.patch.36e5fe006a5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114881#pullrequestreview-605815086
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114979#discussion_r589020214
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could anyone test the following tests on top of this PR?
-```shell
-nix-build -E 'with (import ./. {}); sage.tests.override { files = [
-  "src/sage/finance/time_series.pyx"
-  "src/sage/geometry/polyhedron/library.py"
-  "src/sage/geometry/polyhedron/base.py"
-  "src/sage/matrix/matrix_double_dense.pyx"
-  "src/sage/numerical/sdp.pyx"
-  "src/sage/tests/books/computational-mathematics-with-sagemath/float_doctest.py"
-]; }'
-```
-On my test setup some tests fail though they pass on Hydra. I will reinstall the setup next week but I want to get confidence that they are not reproducible failures before doing that.
+> diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+> @@ -161,7 +161,7 @@ in stdenv.mkDerivation {
+>  
+>    buildCommand = let
+>      browserBinary = "${chromiumWV}/libexec/chromium/chromium";
+> -    libPath = lib.makeLibraryPath [ libva pipewire_0_2 ];
 
-Some minor nitpicking below.
+If we do not have any other use for pipewire_0_2 it should go.
