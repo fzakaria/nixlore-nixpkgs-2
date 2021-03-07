@@ -1,40 +1,20 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lollypop: 1.4.16 -> 1.4.17
-Date: Sun, 07 Mar 2021 08:14:01 +0000
-Message-ID: <115315.patch.6dcd1e4c6a89@nixpkgs.nixlore.dev>
-In-Reply-To: <115315@nixpkgs.nixlore.dev>
-References: <115315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.somajo: 2.1.2 -> 2.1.3
+Date: Sun, 07 Mar 2021 08:15:49 +0000
+Message-ID: <115234.c792236715@nixpkgs.nixlore.dev>
+In-Reply-To: <115234@nixpkgs.nixlore.dev>
+References: <115234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115315/commits/6dcd1e4c6a89921b6610bf6888c2371eedf5f604
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115234#issuecomment-792236715
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/lollypop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> warning: python-include-tests
+> Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
+> 
+> See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 
-diff --git a/pkgs/applications/audio/lollypop/default.nix b/pkgs/applications/audio/lollypop/default.nix
-index 6c218738f0e2..9ae05fb571b0 100644
---- a/pkgs/applications/audio/lollypop/default.nix
-+++ b/pkgs/applications/audio/lollypop/default.nix
-@@ -25,7 +25,7 @@
- 
- python3.pkgs.buildPythonApplication rec  {
-   pname = "lollypop";
--  version = "1.4.16";
-+  version = "1.4.17";
- 
-   format = "other";
-   doCheck = false;
-@@ -34,7 +34,7 @@ python3.pkgs.buildPythonApplication rec  {
-     url = "https://gitlab.gnome.org/World/lollypop";
-     rev = "refs/tags/${version}";
-     fetchSubmodules = true;
--    sha256 = "sha256-4txJ+lYx2BROjZznFwWMc+tTVpYQpPtPySfCl+Hfy+0=";
-+    sha256 = "sha256-GrznUXIYUTYOKQ1znsCqmBdm5YImCABMK2NGRtx5fSk=";
-   };
- 
-   nativeBuildInputs = [
+@rmcgibbo  seems like this lint is misfiring. I created a PR here: https://github.com/jtojnar/nixpkgs-hammering/pull/90 perhaps you could have a look at it?
