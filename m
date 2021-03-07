@@ -1,59 +1,59 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] arb: format
-Date: Sun, 07 Mar 2021 20:45:18 +0000
-Message-ID: <115361.patch.9718302d11cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] palp: format
+Date: Sun, 07 Mar 2021 20:45:19 +0000
+Message-ID: <115361.patch.b7befb3522f2@nixpkgs.nixlore.dev>
 In-Reply-To: <115361@nixpkgs.nixlore.dev>
 References: <115361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115361/commits/9718302d11cf50b3ff7a9b8114a3fb4157dc660b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115361/commits/b7befb3522f2338c71bf0a51eb9e7c0d24d947f4
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/arb/default.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ pkgs/applications/science/math/palp/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/arb/default.nix b/pkgs/development/libraries/arb/default.nix
-index 1c356b59d8a7..527545e683f4 100644
---- a/pkgs/development/libraries/arb/default.nix
-+++ b/pkgs/development/libraries/arb/default.nix
-@@ -1,26 +1,32 @@
--{lib, stdenv, fetchFromGitHub, mpir, gmp, mpfr, flint}:
-+{ lib, stdenv, fetchFromGitHub, mpir, gmp, mpfr, flint }:
-+
- stdenv.mkDerivation rec {
-   pname = "arb";
-   version = "2.17.0";
-+
-   src = fetchFromGitHub {
-     owner = "fredrik-johansson";
-     repo = pname;
-     rev = version;
-     sha256 = "05lpy3hkl5f8ik19aw40cqydrb932xaf2n8hbq9ib5dnk7f010p1";
-   };
--  buildInputs = [mpir gmp mpfr flint];
-+
-+  buildInputs = [ mpir gmp mpfr flint ];
-+
-   configureFlags = [
-     "--with-gmp=${gmp}"
-     "--with-mpir=${mpir}"
-     "--with-mpfr=${mpfr}"
-     "--with-flint=${flint}"
-   ];
-+
-   doCheck = true;
-+
-   meta = with lib; {
-     description = "A library for arbitrary-precision interval arithmetic";
-     homepage = "https://arblib.org/";
--    license = lib.licenses.lgpl21Plus;
-+    license = licenses.lgpl21Plus;
-     maintainers = teams.sage.members;
--    platforms = lib.platforms.unix;
-+    platforms = platforms.unix;
-   };
- }
+diff --git a/pkgs/applications/science/math/palp/default.nix b/pkgs/applications/science/math/palp/default.nix
+index 97b5f88e55b4..2866b4b9469f 100644
+--- a/pkgs/applications/science/math/palp/default.nix
++++ b/pkgs/applications/science/math/palp/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , fetchurl
+ , dimensions ? 6 # works for <= dimensions dimensions, but is only optimized for that exact value
+ , doSymlink ? true # symlink the executables to the default location (without dimension postfix)
+@@ -25,8 +26,8 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   preBuild = ''
+-      echo Building PALP optimized for ${dim} dimensions
+-      sed -i "s/^#define[^a-zA-Z]*POLY_Dmax.*/#define POLY_Dmax ${dim}/" Global.h
++    echo Building PALP optimized for ${dim} dimensions
++    sed -i "s/^#define[^a-zA-Z]*POLY_Dmax.*/#define POLY_Dmax ${dim}/" Global.h
+   '';
+ 
+   # palp has no tests of its own. This test is an adapted sage test that failed
+@@ -42,14 +43,14 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   installPhase = ''
+-    mkdir -p "$out/bin"
++    mkdir -p $out/bin
+     for file in poly class cws nef mori; do
+-        cp -p $file.x "$out/bin/$file-${dim}d.x"
++      cp -p $file.x "$out/bin/$file-${dim}d.x"
+     done
+   '' + lib.optionalString doSymlink ''
+-    cd "$out/bin"
++    cd $out/bin
+     for file in poly class cws nef mori; do
+-        ln -sf $file-6d.x $file.x
++      ln -sf $file-6d.x $file.x
+     done
+   '';
+ 
