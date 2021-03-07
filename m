@@ -1,23 +1,24 @@
-From: "viric" <viric@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sccache: add dist-server build
-Date: Sun, 07 Mar 2021 10:27:01 +0000
-Message-ID: <115320.rc589008133@nixpkgs.nixlore.dev>
-In-Reply-To: <115320.rc589007870@nixpkgs.nixlore.dev>
-References: <115320@nixpkgs.nixlore.dev> <115320.rc589007870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.json-schema-for-humans: 0.27.1 -> 0.31.0
+Date: Sun, 07 Mar 2021 10:33:18 +0000
+Message-ID: <115114.c792253968@nixpkgs.nixlore.dev>
+In-Reply-To: <115114@nixpkgs.nixlore.dev>
+References: <115114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115320#discussion_r589008133
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115114#issuecomment-792253968
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/sccache/default.nix b/pkgs/development/tools/misc/sccache/default.nix
-> @@ -13,7 +13,7 @@ rustPlatform.buildRustPackage rec {
->  
->    cargoSha256 = "1cfdwf00jgwsv0f72427asid1xr57s56jk5xj489dgppvgy7wdbj";
->  
-> -  cargoBuildFlags = [ "--features=all" ];
-> +  cargoBuildFlagsArray = [ "--features=dist-client dist-server" ];
+> Which pattern?
 
-aaaaaah. So no need for spaces ever?
+```bash
+  preCheck = ''
+    # directory shadows imports
+    rm -r google
+[...]
+```
+
+and the builds failed because the `google` directory was no longer present. Doesn't seems to be an issue on `staging-next`.
