@@ -1,25 +1,39 @@
-From: "rolfschr" <rolfschr@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix shebangs in auto-generated android toolchain scripts.
-Date: Sun, 07 Mar 2021 13:55:55 +0000
-Message-ID: <115229.rc589034023@nixpkgs.nixlore.dev>
-In-Reply-To: <115229.rc588911420@nixpkgs.nixlore.dev>
-References: <115229@nixpkgs.nixlore.dev> <115229.rc588911420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/users: require one of users.users.name.{isSystemUser,isNormalUser}
+Date: Sun, 07 Mar 2021 14:05:06 +0000
+Message-ID: <115332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115229#discussion_r589034023
-X-GitHub-Login: rolfschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115332
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/androidenv/ndk-bundle/default.nix b/pkgs/development/mobile/androidenv/ndk-bundle/default.nix
-> @@ -14,6 +14,9 @@ deployAndroidPackage {
->    patchInstructions = lib.optionalString (os == "linux") (''
->      patchShebangs .
->  
-> +    # Fix the shebangs of the auto-generated scripts.
-> +    sed -i 's|#!/bin/bash|#!${pkgs.bash}/bin/bash|' $(pwd)/build/tools/make_standalone_toolchain.py
+As the only consequence of isSystemUser is that if the uid is null then
+it's allocated below 500, if a user has uid = something below 500 then
+we don't require isSystemUser to be set.
 
-Yes, good point. Forgot about that function. I used ``$(pwd)`` because it was specifically used right below, too. I'll leave it there for consistency and replace ``sed`` by substituteInPlace.
+Motivation: https://github.com/NixOS/nixpkgs/issues/112647
 
-Thanks for the hint!
+###### Things done
+
+I visually checked that all users.users instances in nixpkgs have either isNormalUser or isSystemUser or uid set. There are more than 500 so I may have missed some.
+
+I tested by evaluating all nixos tests and grepping for the new assertion message.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115332
+base-commit: 51c9228cc5ee64c1f1fed19a47e9865b476f2476
