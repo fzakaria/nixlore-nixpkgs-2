@@ -1,112 +1,43 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.chardet: 3.0.4 -> 4.0.0, keep 3.0.4 for python2Packages
-Date: Sun, 07 Mar 2021 19:48:03 +0000
-Message-ID: <115354.patch.439a3c6844ad@nixpkgs.nixlore.dev>
-In-Reply-To: <115354@nixpkgs.nixlore.dev>
-References: <115354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] kodiPlugins: import addons from kodi repositories
+Date: Sun, 07 Mar 2021 19:51:29 +0000
+Message-ID: <115355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115354/commits/439a3c6844ad3ede950d7831b2547199a188d238
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115355
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/chardet/3.nix | 29 +++++++++++++++++++
- .../python-modules/chardet/default.nix        | 20 ++++---------
- pkgs/top-level/python-packages.nix            |  5 +++-
- 3 files changed, 39 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/chardet/3.nix
+###### Motivation for this change
+It is difficult to package `kodi` plugins because of the dependencies that most come with. This PR aims to improve the situation by automatically importing every plugin from the `kodi` repository that we reasonably can automatically import.
 
-diff --git a/pkgs/development/python-modules/chardet/3.nix b/pkgs/development/python-modules/chardet/3.nix
-new file mode 100644
-index 000000000000..886035b5d552
---- /dev/null
-+++ b/pkgs/development/python-modules/chardet/3.nix
-@@ -0,0 +1,29 @@
-+{ lib, buildPythonPackage, fetchPypi, fetchpatch
-+, pytest, pytestrunner, hypothesis }:
-+
-+buildPythonPackage rec {
-+  pname = "chardet";
-+  version = "3.0.4";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1bpalpia6r5x1kknbk11p1fzph56fmmnp405ds8icksd3knr5aw4";
-+  };
-+
-+  patches = [
-+    # Add pytest 4 support. See: https://github.com/chardet/chardet/pull/174
-+    (fetchpatch {
-+      url = "https://github.com/chardet/chardet/commit/0561ddcedcd12ea1f98b7ddedb93686ed8a5ffa4.patch";
-+      sha256 = "1y1xhjf32rdhq9sfz58pghwv794f3w2f2qcn8p6hp4pc8jsdrn2q";
-+    })
-+  ];
-+
-+  checkInputs = [ pytest pytestrunner hypothesis ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/chardet/chardet";
-+    description = "Universal encoding detector";
-+    license = licenses.lgpl2Plus;
-+    maintainers = with maintainers; [ domenkozar ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/chardet/default.nix b/pkgs/development/python-modules/chardet/default.nix
-index 65381d40268f..6c198a9fe490 100644
---- a/pkgs/development/python-modules/chardet/default.nix
-+++ b/pkgs/development/python-modules/chardet/default.nix
-@@ -1,29 +1,21 @@
--{ lib, buildPythonPackage, fetchPypi, fetchpatch
--, pytest, pytestrunner, hypothesis }:
-+{ lib, buildPythonPackage, fetchPypi, pytestCheckHook, pythonOlder }:
- 
- buildPythonPackage rec {
-   pname = "chardet";
--  version = "3.0.4";
-+  version = "4.0.0";
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1bpalpia6r5x1kknbk11p1fzph56fmmnp405ds8icksd3knr5aw4";
-+    sha256 = "sha256-DW9ToV20Eg8rCMlPEefZPSyRHuEYtrMKBOw+6DEBefo=";
-   };
- 
--  patches = [
--    # Add pytest 4 support. See: https://github.com/chardet/chardet/pull/174
--    (fetchpatch {
--      url = "https://github.com/chardet/chardet/commit/0561ddcedcd12ea1f98b7ddedb93686ed8a5ffa4.patch";
--      sha256 = "1y1xhjf32rdhq9sfz58pghwv794f3w2f2qcn8p6hp4pc8jsdrn2q";
--    })
--  ];
--
--  checkInputs = [ pytest pytestrunner hypothesis ];
-+  checkInputs = [ pytestCheckHook ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/chardet/chardet";
-     description = "Universal encoding detector";
--    license = licenses.lgpl2;
-+    license = licenses.lgpl2Plus;
-     maintainers = with maintainers; [ domenkozar ];
-   };
- }
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7a5dfccd8a2a..5eb546ff9139 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1274,7 +1274,10 @@ in {
- 
-   characteristic = callPackage ../development/python-modules/characteristic { };
- 
--  chardet = callPackage ../development/python-modules/chardet { };
-+  chardet = if isPy3k then
-+    callPackage ../development/python-modules/chardet { }
-+  else
-+    callPackage ../development/python-modules/chardet/3.nix { };
- 
-   chart-studio = callPackage ../development/python-modules/chart-studio { };
- 
+I'm not sure if this PR is a good idea or not:
+- this adds over 1,000 packages to `nixpkgs`
+- not all `kodi` plugins can be packaged for `nixpkgs` because some plugins require read/write access to other plugins source code at runtime... see `kodiPlugins.skin-arctic-zephyr-mod` which I have packages as an example as such (hint: the plugin crashes on startup)
+- plenty of other reasons :man_shrugging:
+
+On the plus side this allows you to create an instance of `kodi` with plugins that won't get mangled by other `kodi` plugins, and can avoid the headache of having to manually create custom `kodi` builds, which I'm in the habit of doing every 6 months or so. In other words this PR has high value to me... but maybe only me :man_shrugging:
+
+**This PR is heavily work in progress and I'm looking for feedback on whether this even belongs in `nixpkgs` or not**
+
+ping @spiderbit @tyrion
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115355
+base-commit: f39798eb72999d7533032bf1b478ed3db845b1d7
