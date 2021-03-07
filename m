@@ -1,24 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.09] dependencies of fetchurl are not in the binary cache, causing a lengthy rebuild of coreutils, curl etc
-Date: Sun, 07 Mar 2021 15:08:10 +0000
-Message-ID: <115299.c792293787@nixpkgs.nixlore.dev>
-In-Reply-To: <115299@nixpkgs.nixlore.dev>
-References: <115299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.defusedxml: 0.6.0 -> 0.7.0
+Date: Sun, 07 Mar 2021 15:09:28 +0000
+Message-ID: <115251.rc589043716@nixpkgs.nixlore.dev>
+In-Reply-To: <115251.rc588965991@nixpkgs.nixlore.dev>
+References: <115251@nixpkgs.nixlore.dev> <115251.rc588965991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115299#issuecomment-792293787
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115251#discussion_r589043716
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- :facepalm:
-On `x86_64-linux` I'm getting a different hash for coreutils.
-```
-nix-instantiate channel:nixos-unstable -A coreutils
-unpacking 'https://nixos.org/channels/nixos-unstable/nixexprs.tar.xz'...
-/nix/store/151ql4p9mankmwc618sgrv45s8gyyw7y-coreutils-8.32.drv
-```
-This derivation is in the cache.
+> diff --git a/pkgs/development/python-modules/defusedxml/default.nix b/pkgs/development/python-modules/defusedxml/default.nix
+> @@ -1,11 +1,25 @@
+> [...]
+>  
+>    src = fetchPypi {
+>      inherit pname version;
+> -    sha256 = "f684034d135af4c6cbb949b8a4d2ed61634515257a67299e5f940fbaa34377f5";
+> +    sha256 = "183fz8xwclhkirwpvpldyypn47r8lgzfz2mk9jgyg7b37jg5vcc6";
+> +  };
+> +
+> +  pythonImportsCheck = [ "defusedxml" ];
 
-Which system type do you use and did you configure any overlays or package overrides?
+and the tests fail with lots of type errors.
