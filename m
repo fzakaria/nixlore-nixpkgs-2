@@ -1,41 +1,42 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/81] pythonPackages.nbconvert: switch to disabledTestPaths
-Date: Sun, 07 Mar 2021 01:13:40 +0000
-Message-ID: <115303.patch.e18cbcdb5bdb@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/81] pythonPackages.nestedtext: switch to disabledTestPaths
+Date: Sun, 07 Mar 2021 01:13:41 +0000
+Message-ID: <115303.patch.e4ec7ab30c7c@nixpkgs.nixlore.dev>
 In-Reply-To: <115303@nixpkgs.nixlore.dev>
 References: <115303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115303/commits/e18cbcdb5bdb746de08d2372eea0828d6591dc43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115303/commits/e4ec7ab30c7cb113fd72fe1835eba1d2c2503206
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nbconvert/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/nestedtext/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nbconvert/default.nix b/pkgs/development/python-modules/nbconvert/default.nix
-index 42a393f4b03c..bb633e602d4e 100644
---- a/pkgs/development/python-modules/nbconvert/default.nix
-+++ b/pkgs/development/python-modules/nbconvert/default.nix
-@@ -47,14 +47,13 @@ buildPythonPackage rec {
-     HOME=$(mktemp -d)
-   '';
+diff --git a/pkgs/development/python-modules/nestedtext/default.nix b/pkgs/development/python-modules/nestedtext/default.nix
+index 1fbfde7b26a6..e1abe9b2e89b 100644
+--- a/pkgs/development/python-modules/nestedtext/default.nix
++++ b/pkgs/development/python-modules/nestedtext/default.nix
+@@ -1,4 +1,6 @@
+-{ lib, buildPythonPackage, fetchFromGitHub
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
+ , inform
+ , pytestCheckHook
+ , docopt
+@@ -21,7 +23,10 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [ inform ];
  
--  pytestFlagsArray = [
--    "--ignore=nbconvert/preprocessors/tests/test_execute.py"
+   checkInputs = [ pytestCheckHook docopt natsort voluptuous ];
+-  pytestFlagsArray = [ "--ignore=build" ]; # Avoids an ImportMismatchError.
 +  disabledTestPaths = [
-+    "nbconvert/preprocessors/tests/test_execute.py"
-     # can't resolve template paths within sandbox
--    "--ignore=nbconvert/tests/base.py"
--    "--ignore=nbconvert/tests/test_nbconvertapp.py"
-+    "nbconvert/tests/base.py"
-+    "nbconvert/tests/test_nbconvertapp.py"
-   ];
++    # Avoids an ImportMismatchError.
++    "build"
++  ];
  
--
-   disabledTests = [
-     "test_export"
-     "test_webpdf_without_chromium"
+   meta = with lib; {
+     description = "A human friendly data format";
