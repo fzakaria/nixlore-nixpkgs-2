@@ -1,15 +1,18 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-play-music-desktop-player: copy icons
-Date: Sat, 06 Mar 2021 08:25:21 +0000
-Message-ID: <100186.closed.1615019121@nixpkgs.nixlore.dev>
-In-Reply-To: <100186@nixpkgs.nixlore.dev>
-References: <100186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.ansible: split into ansible and ansible-base, update to 2.10.x
+Date: Sun, 07 Mar 2021 16:13:26 +0000
+Message-ID: <100147.c792303280@nixpkgs.nixlore.dev>
+In-Reply-To: <100147@nixpkgs.nixlore.dev>
+References: <100147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100186
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100147#issuecomment-792303280
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> The ansible package requires ansible-base.
+> The ansible-base package holds the executables.
+
+Create a boolean flag to include executables in ansible and include the ansible without them in ansible-base.
