@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bup: Fix par2 path patching
-Date: Sun, 07 Mar 2021 10:54:27 +0000
-Message-ID: <113898.merged.1615114467@nixpkgs.nixlore.dev>
-In-Reply-To: <113898@nixpkgs.nixlore.dev>
-References: <113898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgcrypt: 1.9.1 -> 1.9.2
+Date: Sun, 07 Mar 2021 12:16:33 +0000
+Message-ID: <113962.c792269386@nixpkgs.nixlore.dev>
+In-Reply-To: <113962@nixpkgs.nixlore.dev>
+References: <113962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113898
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113962#issuecomment-792269386
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9279d307f305f7c19ad79509654594a508b415e5.
+This broke the libgcrypt build. There is a musl patch that no longer applies. see https://github.com/NixOS/nixpkgs/pull/115327
