@@ -1,39 +1,63 @@
 From: "Ivan Kovnatsky" <ikovnatsky@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: Add ivankovnatsky
-Date: Sun, 07 Mar 2021 15:35:07 +0000
-Message-ID: <115338.patch.2331c9c89b42@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] swaykbdd: Init at 1.0
+Date: Sun, 07 Mar 2021 15:35:08 +0000
+Message-ID: <115338.patch.99aa67688082@nixpkgs.nixlore.dev>
 In-Reply-To: <115338@nixpkgs.nixlore.dev>
 References: <115338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115338/commits/2331c9c89b42220a99dc92d487c2e6ba1f215111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115338/commits/99aa67688082e9280faa509116be00e8cfb64471
 X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/tools/wayland/swaykbdd/default.nix | 24 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/tools/wayland/swaykbdd/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 56d1cfb0ee62..4d5b60bfc5fc 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4085,6 +4085,16 @@
-       fingerprint = "7311 2700 AB4F 4CDF C68C  F6A5 79C3 C47D C652 EA54";
-     }];
-   };
-+  ivankovnatsky = {
-+    email = "ikovnatsky@protonmail.ch";
-+    github = "ivankovnatsky";
-+    githubId = 75213;
-+    name = "Ivan Kovnatsky";
-+    keys = [{
-+      longkeyid = "rsa4096/0x3A33FA4C82ED674F";
-+      fingerprint = "6BD3 7248 30BD 941E 9180  C1A3 3A33 FA4C 82ED 674F";
-+    }];
+diff --git a/pkgs/tools/wayland/swaykbdd/default.nix b/pkgs/tools/wayland/swaykbdd/default.nix
+new file mode 100644
+index 000000000000..4584018596df
+--- /dev/null
++++ b/pkgs/tools/wayland/swaykbdd/default.nix
+@@ -0,0 +1,24 @@
++{ lib, stdenv, fetchFromGitHub, meson, ninja, json_c, pkg-config }:
++
++stdenv.mkDerivation rec {
++  pname = "swaykbdd";
++  version = "1.0";
++
++  src = fetchFromGitHub {
++    owner = "artemsen";
++    repo = "swaykbdd";
++    rev = "v${version}";
++    sha256 = "101mbf7pvm4ykmkh29g5xswrzdhdwq0rslzxqqfd5ksf1fphzgxd";
 +  };
-   ivar = {
-     email = "ivar.scholten@protonmail.com";
-     github = "IvarWithoutBones";
++
++  nativeBuildInputs = [ meson ninja pkg-config ];
++  buildInputs = [ json_c ];
++
++  meta = with lib; {
++    description = "Per-window keyboard layout for Sway";
++    homepage = "https://github.com/artemsen/swaykbdd";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ivankovnatsky ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5aee51d878ac..a752aec24bb3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1998,6 +1998,8 @@ in
+ 
+   slurp = callPackage ../tools/wayland/slurp { };
+ 
++  swaykbdd = callPackage ../tools/wayland/swaykbdd { };
++
+   wayland-utils = callPackage ../tools/wayland/wayland-utils { };
+ 
+   wev = callPackage ../tools/wayland/wev { };
