@@ -1,15 +1,31 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lollypop: 1.4.16 -> 1.4.17
-Date: Sun, 07 Mar 2021 12:53:39 +0000
-Message-ID: <115315.merged.1615121619@nixpkgs.nixlore.dev>
-In-Reply-To: <115315@nixpkgs.nixlore.dev>
-References: <115315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Drop Google Play Music-related packages
+Date: Sun, 07 Mar 2021 12:59:45 +0000
+Message-ID: <115239.c792275269@nixpkgs.nixlore.dev>
+In-Reply-To: <115239@nixpkgs.nixlore.dev>
+References: <115239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115315
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115239#issuecomment-792275269
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4670e2c2be1efd6cb41b07387318a9f7a974e47.
+> > we need aliases for all programs removed.
+> 
+> Are you sure? I think anyone using them will know by now that the service was discontinued.
+
+Still, these packages might get evaluated somewhere but not used.
+
+> > > For some reason, this breaks `beetsExternalPlugins.check`.
+> >
+> > It is already failing on master.
+> 
+> Oops, I meant `beetsExternalPlugins.alternatives`.
+
+Just checked, and `alternatives` doesn't fail on master but `check` does. An update to alternatives might help:
+
+https://github.com/geigerzaehler/beets-alternatives/releases
+
+And although it's not directly related to this PR, marking `beetsExternalPlugins.check` as broken would be nice.
