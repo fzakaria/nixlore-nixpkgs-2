@@ -1,22 +1,32 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cairocffi: 1.1.0 -> 1.2.0
-Date: Sun, 07 Mar 2021 16:29:59 +0000
-Message-ID: <115305.c792306244@nixpkgs.nixlore.dev>
-In-Reply-To: <115305@nixpkgs.nixlore.dev>
-References: <115305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.defusedxml: execute tests
+Date: Sun, 07 Mar 2021 16:30:56 +0000
+Message-ID: <115341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115305#issuecomment-792306244
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115341
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-18 packages updated:
-metasrht mirage python38Packages.cairocffi (1.1.0 → 1.2.0) python3.8-CairoSVG python3.8-graphite-api python3.8-graphite-web python3.8-influxgraph python3.8-pygal python3.8-weasyprint python3.8-xml2rfc python39Packages.cairocffi (1.1.0 → 1.2.0) python3.9-CairoSVG python3.9-graphite-api python3.9-graphite-web python3.9-influxgraph python3.9-pygal qtile xml2rfc
+###### Motivation for this change
 
-$ nix --experimental-features nix-command build --no-link --keep-going --option build-use-sandbox relaxed -f /home/teto/.cache/nixpkgs-review/rev-d1dc02322ae15ec34be233d1f84d600c9c939101/build.nix
-17 packages built:
-mirage-im python38Packages.cairocffi python38Packages.cairosvg python38Packages.graphite-web python38Packages.graphite_api python38Packages.influxgraph python38Packages.pygal python38Packages.weasyprint xml2rfc python39Packages.cairocffi python39Packages.cairosvg python39Packages.graphite-web python39Packages.graphite_api python39Packages.influxgraph python39Packages.pygal qtile sourcehut.metasrht
-```
+@mweinelt
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115341
+base-commit: 870137af3c529722a449f7731890453583985edc
