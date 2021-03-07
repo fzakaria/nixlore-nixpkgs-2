@@ -1,23 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grub: 2.0.4 -> 2.0.6-rc1
-Date: Sun, 07 Mar 2021 04:29:37 +0000
-Message-ID: <115310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grub: 2.0.4 -> 2.0.6-rc1
+Date: Sun, 07 Mar 2021 04:29:38 +0000
+Message-ID: <115310.patch.97c52d5782af@nixpkgs.nixlore.dev>
+In-Reply-To: <115310@nixpkgs.nixlore.dev>
+References: <115310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115310/commits/97c52d5782aff9145b486307168aa03715d49690
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Release
-https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00219.html
-
-Security Issues
+Quoting from
 https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00007.html:
-```
+
 *******************************************************************************
 
 CVE-2020-14372 grub2: The acpi command allows privileged user to load crafted
@@ -136,21 +133,29 @@ a quoted single quote will require 3 characters, while it actually requires
 quote in the input.
 
 Reported-by: Daniel Axtens (IBM)
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115310
-base-commit: 6b815bbb99d51230cf1b792a839f92acb74515e1
+ pkgs/tools/misc/grub/2.0x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/grub/2.0x.nix b/pkgs/tools/misc/grub/2.0x.nix
+index 19d2e862ec4b..ad7a74e8137f 100644
+--- a/pkgs/tools/misc/grub/2.0x.nix
++++ b/pkgs/tools/misc/grub/2.0x.nix
+@@ -35,7 +35,7 @@ let
+   canEfi = any (system: stdenv.hostPlatform.system == system) (mapAttrsToList (name: _: name) efiSystemsBuild);
+   inPCSystems = any (system: stdenv.hostPlatform.system == system) (mapAttrsToList (name: _: name) pcSystems);
+ 
+-  version = "2.04";
++  version = "2.06-rc1";
+ 
+ in (
+ 
+@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
+   src = fetchgit {
+     url = "git://git.savannah.gnu.org/grub.git";
+     rev = "${pname}-${version}";
+-    sha256 = "02gly3xw88pj4zzqjniv1fxa1ilknbq1mdk30bj6qy8n44g90i8w";
++    sha256 = "1ngc960g4w91rg13l724v6nlj6fq1adxp6is2mrq4bnp7sm9mysa";
+   };
+ 
+   patches = [
