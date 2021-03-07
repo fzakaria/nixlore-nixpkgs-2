@@ -1,55 +1,58 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/81] pythonPackages.cirq: switch to disabledTestPaths
-Date: Sun, 07 Mar 2021 01:13:06 +0000
-Message-ID: <115303.patch.d75293317581@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/81] pythonPackages.connexion: format
+Date: Sun, 07 Mar 2021 01:13:07 +0000
+Message-ID: <115303.patch.fa565f7f9d6c@nixpkgs.nixlore.dev>
 In-Reply-To: <115303@nixpkgs.nixlore.dev>
 References: <115303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115303/commits/d75293317581f1b6b897d5422226f3fff09e1ff1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115303/commits/fa565f7f9d6ccc9922c6d74c7e09bb8596a29bf2
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cirq/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .../python-modules/connexion/default.nix          | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cirq/default.nix b/pkgs/development/python-modules/cirq/default.nix
-index 16c61f2e895f..b646f061f098 100644
---- a/pkgs/development/python-modules/cirq/default.nix
-+++ b/pkgs/development/python-modules/cirq/default.nix
-@@ -28,7 +28,6 @@
- buildPythonPackage rec {
-   pname = "cirq";
-   version = "0.9.1";
+diff --git a/pkgs/development/python-modules/connexion/default.nix b/pkgs/development/python-modules/connexion/default.nix
+index 6b212be3bb7b..85d3b4bb32ff 100644
+--- a/pkgs/development/python-modules/connexion/default.nix
++++ b/pkgs/development/python-modules/connexion/default.nix
+@@ -4,7 +4,6 @@
+ , glibcLocales
+ , lib
+ , pythonOlder
 -
-   disabled = pythonOlder "3.6";
+ , aiohttp
+ , aiohttp-swagger
+ , aiohttp-jinja2
+@@ -51,9 +50,9 @@ buildPythonPackage rec {
+     flask
+     swagger-ui-bundle
+   ]
+-  ++ lib.optionals isPy3k [ aiohttp aiohttp-jinja2 aiohttp-swagger ujson pytest-aiohttp ]
+-  ++ lib.optional (pythonOlder "3.7") glibcLocales
+-  ;
++    ++ lib.optionals isPy3k [ aiohttp aiohttp-jinja2 aiohttp-swagger ujson pytest-aiohttp ]
++    ++ lib.optional (pythonOlder "3.7") glibcLocales;
++
+   propagatedBuildInputs = [
+     clickclick
+     jsonschema
+@@ -64,11 +63,9 @@ buildPythonPackage rec {
+     openapi-spec-validator
+     swagger-ui-bundle
+     flask
+-  ]
+-  ++ lib.optional (pythonOlder "3.4") pathlib
+-  ++ lib.optional (pythonOlder "3.6") typing
+-  ++ lib.optionals isPy3k [ aiohttp aiohttp-jinja2 aiohttp-swagger ujson ]
+-  ;
++  ] ++ lib.optional (pythonOlder "3.4") pathlib
++    ++ lib.optional (pythonOlder "3.6") typing
++    ++ lib.optionals isPy3k [ aiohttp aiohttp-jinja2 aiohttp-swagger ujson ];
  
-   src = fetchFromGitHub {
-@@ -69,6 +68,7 @@ buildPythonPackage rec {
-   doCheck = true;
-   # pythonImportsCheck = [ "cirq" "cirq.Circuit" ];  # cirq's importlib hook doesn't work here
-   dontUseSetuptoolsCheck = true;
-+
-   checkInputs = [
-     pytestCheckHook
-     pytest-asyncio
-@@ -80,10 +80,14 @@ buildPythonPackage rec {
-   ];
- 
-   pytestFlagsArray = [
--    "--ignore=dev_tools"  # Only needed when developing new code, which is out-of-scope
--    "--ignore=cirq/contrib/"  # requires external (unpackaged) python packages, so untested.
-     "--benchmark-disable" # Don't need to run benchmarks when packaging.
-   ];
-+
-+  disabledTestPaths = [
-+    "dev_tools"  # Only needed when developing new code, which is out-of-scope
-+    "cirq/contrib/"  # requires external (unpackaged) python packages, so untested.
-+  ];
-+
-   disabledTests = [
-     "test_convert_to_ion_gates" # fails on some systems due to rounding error, 0.75 != 0.750...2
-   ] ++ lib.optionals stdenv.isAarch64 [
+   preConfigure = lib.optional (pythonOlder "3.7") ''
+     export LANG=en_US.UTF-8
