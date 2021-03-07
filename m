@@ -1,56 +1,43 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/79] pythonPackages.ibis-framework: switch to pytestCheckHook
-Date: Sun, 07 Mar 2021 21:01:20 +0000
-Message-ID: <115365.patch.6440475a79be@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/79] pythonPackages.ignite: switch to disabledTestPaths
+Date: Sun, 07 Mar 2021 21:01:21 +0000
+Message-ID: <115365.patch.e6debdb3e2f8@nixpkgs.nixlore.dev>
 In-Reply-To: <115365@nixpkgs.nixlore.dev>
 References: <115365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115365/commits/6440475a79be77ebd7c4c2e4cdf351c6dcc62050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115365/commits/e6debdb3e2f8f9839afb11838920addc4facdf02
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ibis-framework/default.nix   | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/ignite/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ibis-framework/default.nix b/pkgs/development/python-modules/ibis-framework/default.nix
-index 1627159e6fbd..723a0032b6cc 100644
---- a/pkgs/development/python-modules/ibis-framework/default.nix
-+++ b/pkgs/development/python-modules/ibis-framework/default.nix
-@@ -4,7 +4,7 @@
- , numpy
- , pandas
- , pyarrow
--, pytest
-+, pytestCheckHook
- , pytz
- , regex
- , requests
-@@ -46,15 +46,18 @@ buildPythonPackage rec {
-   ];
+diff --git a/pkgs/development/python-modules/ignite/default.nix b/pkgs/development/python-modules/ignite/default.nix
+index 307c25e724ee..2d2e1d5820cf 100644
+--- a/pkgs/development/python-modules/ignite/default.nix
++++ b/pkgs/development/python-modules/ignite/default.nix
+@@ -29,14 +29,15 @@ buildPythonPackage rec {
+   # runs succesfully in 3.9, however, async isn't correctly closed so it will fail after test suite.
+   doCheck = pythonOlder "3.9";
  
-   checkInputs = [
--    pytest
-+    pytestCheckHook
-+  ];
++  pytestFlagsArray = [ "tests/" ];
 +
-+  pytestFlagsArray = [
-+    "ibis"
+   # Some packages are not in NixPkgs; other tests try to build distributed
+   # models, which doesn't work in the sandbox.
+   # avoid tests which need special packages
+-  pytestFlagsArray = [
+-    "--ignore=tests/ignite/contrib/handlers/test_trains_logger.py"
+-    "--ignore=tests/ignite/metrics/test_dill.py"
+-    "--ignore=tests/ignite/metrics/test_ssim.py"
+-    "tests/"
++  disabledTestPaths = [
++    "tests/ignite/contrib/handlers/test_trains_logger.py"
++    "tests/ignite/metrics/test_dill.py"
++    "tests/ignite/metrics/test_ssim.py"
    ];
  
-   # ignore tests which require test dataset, or frameworks not available
--  checkPhase = ''
--    pytest ibis \
--      --ignore=ibis/tests/all \
--      --ignore=ibis/{sql,spark}
--  '';
-+  disabledTestPaths = [
-+    "ibis/tests/all"
-+    "ibis/{sql,spark}"
-+  ];
- 
-   meta = with lib; {
-     description = "Productivity-centric Python Big Data Framework";
+   # disable tests which need specific packages
