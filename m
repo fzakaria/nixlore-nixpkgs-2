@@ -1,54 +1,31 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] pythonPackages.distributed: 2.30.1 -> 2021.3.0
-Date: Sun, 07 Mar 2021 20:43:53 +0000
-Message-ID: <115360.patch.a2a44a90deea@nixpkgs.nixlore.dev>
-In-Reply-To: <115360@nixpkgs.nixlore.dev>
-References: <115360@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] pythonPackages.cairosvg: 2.5.1 -> 2.5.2; pythonPackages.celery: add missing requirement; cleanups, format,
+Date: Sun, 07 Mar 2021 20:45:13 +0000
+Message-ID: <115361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115360/commits/a2a44a90deea98243ae4d2cb151ce859395a97e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115361
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/distributed/default.nix           | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
-index 372b931bca27..8ce554e6f6be 100644
---- a/pkgs/development/python-modules/distributed/default.nix
-+++ b/pkgs/development/python-modules/distributed/default.nix
-@@ -20,13 +20,13 @@
- 
- buildPythonPackage rec {
-   pname = "distributed";
--  version = "2.30.1";
-+  version = "2021.3.0";
-   disabled = pythonOlder "3.6";
- 
-   # get full repository need conftest.py to run tests
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1421d3b84a0885aeb2c4bdc9e8896729c0f053a9375596c9de8864e055e2ac8e";
-+    sha256 = "sha256-Qn/n4Ee7rXQTxl1X5W+k1rHPkh/SBqPSyquUv5FTw9s=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -38,11 +38,11 @@ buildPythonPackage rec {
-   doCheck = false;
-   pythonImportsCheck = [ "distributed" ];
- 
--  meta = {
-+  meta = with lib; {
-     description = "Distributed computation in Python.";
-     homepage = "https://distributed.readthedocs.io/en/latest/";
--    license = lib.licenses.bsd3;
--    platforms = lib.platforms.x86; # fails on aarch64
--    maintainers = with lib.maintainers; [ teh costrouc ];
-+    license = licenses.bsd3;
-+    platforms = platforms.x86; # fails on aarch64
-+    maintainers = with maintainers; [ teh costrouc ];
-   };
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115361
+base-commit: 39acd7f220b81b7e644a97b78da6dc13664cff1c
