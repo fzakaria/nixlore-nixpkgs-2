@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add an option to disable imagick in NextCloud
-Date: Sun, 07 Mar 2021 12:04:52 +0000
-Message-ID: <115279.c792266694@nixpkgs.nixlore.dev>
-In-Reply-To: <115279@nixpkgs.nixlore.dev>
-References: <115279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint: 1.37.1 -> 1.38.0
+Date: Sun, 07 Mar 2021 12:06:46 +0000
+Message-ID: <115099.merged.1615118806@nixpkgs.nixlore.dev>
+In-Reply-To: <115099@nixpkgs.nixlore.dev>
+References: <115099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115279#issuecomment-792266694
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115099
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ouch, decisions based purely on a file ext is a behavior that sounds pretty broken to me :/ 
-
-Optiobally disabling imagemagick and adjusting the config accordingly sounds reasonable to me, so feel free to file a PR. You can ping me for a review or if you need assistance with modifying the module :)
+Merged into master as 560ee846ac5713725bdc8ae15bfa50e275498d0e.
