@@ -1,66 +1,47 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/81] pythonPackages.natsort: cleanup
-Date: Sun, 07 Mar 2021 01:13:38 +0000
-Message-ID: <115303.patch.98091d6f3ad2@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/81] pythonPackages.nbconvert: move override to right place
+Date: Sun, 07 Mar 2021 01:13:39 +0000
+Message-ID: <115303.patch.4d43cfbb928a@nixpkgs.nixlore.dev>
 In-Reply-To: <115303@nixpkgs.nixlore.dev>
 References: <115303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115303/commits/98091d6f3ad2de3ad4bf786bb1e755568e472e83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115303/commits/4d43cfbb928aec7dfa7fcd56eace58fd0e70369b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/natsort/default.nix         | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/nbconvert/default.nix | 2 +-
+ pkgs/top-level/python-packages.nix                    | 4 +++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/natsort/default.nix b/pkgs/development/python-modules/natsort/default.nix
-index d475f21fcb51..a7ec94d6cd15 100644
---- a/pkgs/development/python-modules/natsort/default.nix
-+++ b/pkgs/development/python-modules/natsort/default.nix
-@@ -7,13 +7,20 @@
- , pytest-mock
- , hypothesis
- , glibcLocales
--, pathlib ? null
-+, pathlib
- , isPy3k
- }:
+diff --git a/pkgs/development/python-modules/nbconvert/default.nix b/pkgs/development/python-modules/nbconvert/default.nix
+index 582a6132c259..42a393f4b03c 100644
+--- a/pkgs/development/python-modules/nbconvert/default.nix
++++ b/pkgs/development/python-modules/nbconvert/default.nix
+@@ -36,7 +36,7 @@ buildPythonPackage rec {
+     entrypoints bleach mistune jinja2 pygments traitlets testpath
+     jupyter_core nbformat ipykernel pandocfilters tornado jupyter_client
+     defusedxml
+-    (nbclient.override { doCheck = false; }) # avoid infinite recursion
++    nbclient
+     jupyterlab-pygments
+   ];
  
- buildPythonPackage rec {
-   pname = "natsort";
-   version = "7.1.1";
-+  # Does not support Python 2
-+  disabled = !isPy3k;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "00c603a42365830c4722a2eb7663a25919551217ec09a243d3399fa8dd4ac403";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 476f9e89b703..f3ffca0e2988 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4364,7 +4364,9 @@ in {
+ 
+   nbconflux = callPackage ../development/python-modules/nbconflux { };
+ 
+-  nbconvert = callPackage ../development/python-modules/nbconvert { };
++  nbconvert = callPackage ../development/python-modules/nbconvert {
++    nbclient = self.nbclient.override { doCheck = false; };
 +  };
  
-   checkInputs = [
-     pytest
-@@ -25,14 +32,6 @@ buildPythonPackage rec {
-   # pathlib was made part of standard library in 3.5:
-   ++ (lib.optionals (pythonOlder "3.4") [ pathlib ]);
+   nbdime = callPackage ../development/python-modules/nbdime { };
  
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "00c603a42365830c4722a2eb7663a25919551217ec09a243d3399fa8dd4ac403";
--  };
--
--  # Does not support Python 2
--  disabled = !isPy3k;
--
-   # testing based on project's tox.ini
-   # natsort_keygen has pytest mock issues
-   checkPhase = ''
-@@ -44,5 +43,6 @@ buildPythonPackage rec {
-     description = "Natural sorting for python";
-     homepage = "https://github.com/SethMMorton/natsort";
-     license = lib.licenses.mit;
-+    maintainers = [ ];
-   };
- }
