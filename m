@@ -1,85 +1,107 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pythonPackages.dask: add optional extra "complete"
-Date: Sun, 07 Mar 2021 20:43:50 +0000
-Message-ID: <115360.patch.83f2ece67831@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pythonPackages.datashader: format, dask with extra "complete", switch to pytestCheckHook
+Date: Sun, 07 Mar 2021 20:43:51 +0000
+Message-ID: <115360.patch.e769eec5f142@nixpkgs.nixlore.dev>
 In-Reply-To: <115360@nixpkgs.nixlore.dev>
 References: <115360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115360/commits/83f2ece67831732f223dcce221e720707dc78555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115360/commits/e769eec5f142b53be442f80bd43ad75208fdf2f1
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dask/default.nix           | 31 +++++++++++--------
- 1 file changed, 18 insertions(+), 13 deletions(-)
+ .../python-modules/datashader/default.nix     | 34 ++++++++++++-------
+ pkgs/top-level/python-packages.nix            |  4 ++-
+ 2 files changed, 24 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
-index adebed355e95..8f3e4d08583b 100644
---- a/pkgs/development/python-modules/dask/default.nix
-+++ b/pkgs/development/python-modules/dask/default.nix
-@@ -12,6 +12,9 @@
- , dill
- , pandas
- , partd
+diff --git a/pkgs/development/python-modules/datashader/default.nix b/pkgs/development/python-modules/datashader/default.nix
+index 2b11b1ea2737..ecd244b43a62 100644
+--- a/pkgs/development/python-modules/datashader/default.nix
++++ b/pkgs/development/python-modules/datashader/default.nix
+@@ -19,14 +19,14 @@
+ , requests
+ , scikitimage
+ , scipy
+-, pytest
++, pytestCheckHook
+ , pytest-benchmark
+ , flake8
+ , nbsmoke
+ , fastparquet
+ , testpath
+ , nbconvert
+-, pytest_xdist
 +, pytest-xdist
-+, withExtraComplete ? false
-+, distributed
  }:
  
  buildPythonPackage rec {
-@@ -26,13 +29,6 @@ buildPythonPackage rec {
-     sha256 = "LACv7lWpQULQknNGX/9vH9ckLsypbqKDGnsNBgKT1eI=";
+@@ -37,12 +37,15 @@ buildPythonPackage rec {
+     inherit pname version;
+     sha256 = "b1f80415f72f92ccb660aaea7b2881ddd35d07254f7c44101709d42e819d6be6";
    };
- 
--  checkInputs = [
--    pytestCheckHook
--    pytest-rerunfailures
--  ];
--
--  dontUseSetuptoolsCheck = true;
--
-   propagatedBuildInputs = [
-     bokeh
-     cloudpickle
-@@ -42,8 +38,20 @@ buildPythonPackage rec {
-     pandas
-     partd
-     toolz
-+  ] ++ lib.optionals withExtraComplete [
-+    distributed
-   ];
- 
-+  doCheck = false;
+-  patches = [ (fetchpatch {
+-    # Unpins pyct==0.46 (Sep. 11, 2020).
+-    # Will be incorporated into the next datashader release after 0.11.1
+-    url = "https://github.com/holoviz/datashader/pull/960/commits/d7a462fa399106c34fd0d44505a8a73789dbf874.patch";
+-    sha256 = "1wqsk9dpxnkxr49fa7y5q6ahin80cvys05lnirs2w2p1dja35y4x";
+-  })];
 +
-+  checkInputs = [
-+    pytestCheckHook
-+    pytest-rerunfailures
-+    pytest-xdist
++  patches = [
++    (fetchpatch {
++      # Unpins pyct==0.46 (Sep. 11, 2020).
++      # Will be incorporated into the next datashader release after 0.11.1
++      url = "https://github.com/holoviz/datashader/pull/960/commits/d7a462fa399106c34fd0d44505a8a73789dbf874.patch";
++      sha256 = "1wqsk9dpxnkxr49fa7y5q6ahin80cvys05lnirs2w2p1dja35y4x";
++    })
 +  ];
-+
-+  dontUseSetuptoolsCheck = true;
-+
-   postPatch = ''
-     # versioneer hack to set version of github package
-     echo "def get_versions(): return {'dirty': False, 'error': None, 'full-revisionid': None, 'version': '${version}'}" > dask/_version.py
-@@ -53,14 +61,11 @@ buildPythonPackage rec {
-       --replace "cmdclass=versioneer.get_cmdclass()," ""
-   '';
  
--  #pytestFlagsArray = [ "-n $NIX_BUILD_CORES" ];
-+  pytestFlagsArray = [ "-n $NIX_BUILD_CORES" ];
- 
-   disabledTests = [
--    "test_argwhere_str"
--    "test_count_nonzero_str"
--    "rolling_methods" # floating percision error ~0.1*10^8 small
--    "num_workers_config" # flaky
--    "test_2args_with_array[pandas1-darray1-ldexp]" # flaky
-+    "test_annotation_pack_unpack"
-+    "test_annotations_blockwise_unpack"
+   propagatedBuildInputs = [
+     dask
+@@ -66,9 +69,9 @@ buildPythonPackage rec {
    ];
+ 
+   checkInputs = [
+-    pytest
++    pytestCheckHook
+     pytest-benchmark
+-    pytest_xdist # not needed
++    pytest-xdist # not needed
+     flake8
+     nbsmoke
+     fastparquet
+@@ -77,9 +80,14 @@ buildPythonPackage rec {
+   ];
+ 
+   # dask doesn't do well with large core counts
+-  checkPhase = ''
+-    pytest -n $NIX_BUILD_CORES datashader -k 'not dask.array and not test_simple_nested'
+-  '';
++  # checkPhase = ''
++  #   pytest -n $NIX_BUILD_CORES datashader -k 'not dask.array and not test_simple_nested'
++  # '';
++
++  pytestFlagsArray = [
++    "-n $NIX_BUILD_CORES"
++    "datashader"
++  ];
  
    meta = with lib; {
+     description = "Data visualization toolchain based on aggregating into a grid";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cf34e762cc8b..d72c523d3f97 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1656,7 +1656,9 @@ in {
+ 
+   datasette = callPackage ../development/python-modules/datasette { };
+ 
+-  datashader = callPackage ../development/python-modules/datashader { };
++  datashader = callPackage ../development/python-modules/datashader {
++    dask = self.dask.override { withExtraComplete = true; };
++  };
+ 
+   datashape = callPackage ../development/python-modules/datashape { };
+ 
