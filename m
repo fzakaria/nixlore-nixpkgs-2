@@ -1,22 +1,20 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] palemoon: 29.0.1 -> 29.1.0
-Date: Sun, 07 Mar 2021 20:48:45 +0000
-Message-ID: <115352.c792350112@nixpkgs.nixlore.dev>
+Date: Sun, 07 Mar 2021 20:49:00 +0000
+Message-ID: <115352.c792350155@nixpkgs.nixlore.dev>
 In-Reply-To: <115352@nixpkgs.nixlore.dev>
 References: <115352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115352#issuecomment-792350112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115352#issuecomment-792350155
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+palemoon could use some split output:
 
-Result of `nixpkgs-review pr 115352` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- palemoon
+```
+palemoon: Ask if output path include (38.8M) could be split with outputs = [ ... "dev" ];
+palemoon: Ask if output path lib (166.9M) could be split with outputs = [ ... "lib" ];
+```
