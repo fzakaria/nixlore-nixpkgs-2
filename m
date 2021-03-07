@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.dune:_rename_as_dune=5F1_and_disa?= =?utf-8?q?ble_for_OCaml_=E2=89=A5_4.12?=
-Date: Sun, 07 Mar 2021 11:07:15 +0000
-Message-ID: <114478.merged.1615115235@nixpkgs.nixlore.dev>
-In-Reply-To: <114478@nixpkgs.nixlore.dev>
-References: <114478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] Update Gambit, Gerbil, Glow
+Date: Sun, 07 Mar 2021 15:41:48 +0000
+Message-ID: <114449.rc589048056@nixpkgs.nixlore.dev>
+In-Reply-To: <114449.rc583785805@nixpkgs.nixlore.dev>
+References: <114449@nixpkgs.nixlore.dev> <114449.rc583785805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114478
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114449#discussion_r589048056
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a104d2b18cf9021e014d06073c45a0c8d2f6bef6.
+> diff --git a/pkgs/development/compilers/gerbil/gerbil-support.nix b/pkgs/development/compilers/gerbil/gerbil-support.nix
+> @@ -59,18 +118,34 @@ rec {
+> [...]
+> +        if [ -d $out/gerbil/bin ] ; then
+> +        (cd $out/gerbil
+> +         bins=`find ../gerbil/bin -type f`
+> +         if [ -n "$bins" ] ; then
+> +          (mkdir -p ../bin
+> +           cd ..
+> +           ln -s $bins bin)
+> +           fi)
+
+That'll be a whole lot of files to update, and not just among those I maintain. But OK.
