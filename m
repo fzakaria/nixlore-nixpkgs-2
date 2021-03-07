@@ -1,76 +1,45 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/81] pythonPackages.qiskit-aqua: switch to disabledTestPaths, cleanup
-Date: Sun, 07 Mar 2021 01:13:52 +0000
-Message-ID: <115303.patch.bddeaeb32dc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 59/81] pythonPackages.qiskit-terra: switch to disabledTestPaths
+Date: Sun, 07 Mar 2021 01:13:53 +0000
+Message-ID: <115303.patch.1c60072da951@nixpkgs.nixlore.dev>
 In-Reply-To: <115303@nixpkgs.nixlore.dev>
 References: <115303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115303/commits/bddeaeb32dc66c68b80c9294f48147a481d82177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115303/commits/1c60072da951d3b8fa2f8cd59ddb808b5e9dbee5
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qiskit-aqua/default.nix    | 22 +++++++++++++------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/qiskit-terra/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiskit-aqua/default.nix b/pkgs/development/python-modules/qiskit-aqua/default.nix
-index 0e6e8e25b538..e26af51f0782 100644
---- a/pkgs/development/python-modules/qiskit-aqua/default.nix
-+++ b/pkgs/development/python-modules/qiskit-aqua/default.nix
-@@ -24,7 +24,7 @@
- , withScikitQuant ? false
- , scikit-quant ? null
- , withCplex ? false
--, cplex ? null
-+, cplex
-   # Check Inputs
- , ddt
- , pytestCheckHook
-@@ -91,7 +91,10 @@ buildPythonPackage rec {
-       >> qiskit/optimization/__init__.py
-   '';
+diff --git a/pkgs/development/python-modules/qiskit-terra/default.nix b/pkgs/development/python-modules/qiskit-terra/default.nix
+index ff51e82e351e..cb1077977f9f 100644
+--- a/pkgs/development/python-modules/qiskit-terra/default.nix
++++ b/pkgs/development/python-modules/qiskit-terra/default.nix
+@@ -100,18 +100,17 @@ buildPythonPackage rec {
+     "qiskit.transpiler.passes.routing.cython.stochastic_swap.swap_trial"
+   ];
  
--  postInstall = "rm -rf $out/${python.sitePackages}/docs";  # Remove docs dir b/c it can cause conflicts.
-+  # Remove docs dir b/c it can cause conflicts.
-+  postInstall = ''
-+    rm -r $out/${python.sitePackages}/docs
-+  '';
- 
-   checkInputs = [
-     pytestCheckHook
-@@ -99,6 +102,7 @@ buildPythonPackage rec {
-     pytest-timeout
-     qiskit-aer
+-  pytestFlagsArray = [
+-    "--ignore=test/randomized/test_transpiler_equivalence.py" # collection requires qiskit-aer, which would cause circular dependency
++  disabledTestPaths = [
++    "test/randomized/test_transpiler_equivalence.py" # collection requires qiskit-aer, which would cause circular dependency
+   ] ++ lib.optionals (!withClassicalFunctionCompiler ) [
+-    "--ignore=test/python/classical_function_compiler/"
++    "test/python/classical_function_compiler/"
    ];
-+
-   pythonImportsCheck = [
-     "qiskit.aqua"
-     "qiskit.aqua.algorithms"
-@@ -107,15 +111,19 @@ buildPythonPackage rec {
-     "qiskit.ml"
-     "qiskit.optimization"
-   ];
-+
-   pytestFlagsArray = [
-     "--timeout=30"
-     "--durations=10"
--  ] ++ lib.optionals (!withPyscf) [
--    "--ignore=test/chemistry/test_qeom_ee.py"
--    "--ignore=test/chemistry/test_qeom_vqe.py"
--    "--ignore=test/chemistry/test_vqe_uccsd_adapt.py"
--    "--ignore=test/chemistry/test_bopes_sampler.py"
-   ];
-+
-+  disabledTestPaths = lib.optionals (!withPyscf) [
-+    "test/chemistry/test_qeom_ee.py"
-+    "test/chemistry/test_qeom_vqe.py"
-+    "test/chemistry/test_vqe_uccsd_adapt.py"
-+    "test/chemistry/test_bopes_sampler.py"
-+  ];
-+
    disabledTests = [
-     # Disabled due to missing pyscf
-     "test_validate" # test/chemistry/test_inputparser.py
+     # Flaky tests
+     "test_cx_equivalence"
+     "test_pulse_limits"
+-  ]
+   # Disabling slow tests for build constraints
+-  ++ [
++  ] ++ [
+     "test_all_examples"
+     "test_controlled_random_unitary"
+     "test_controlled_standard_gates_1"
