@@ -1,76 +1,67 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 74/79] bash-completion: switch to pytestCheckHook
-Date: Sun, 07 Mar 2021 21:02:04 +0000
-Message-ID: <115365.patch.b832b5b24dc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 75/79] lexicon: switch to pytestCheckHook
+Date: Sun, 07 Mar 2021 21:02:05 +0000
+Message-ID: <115365.patch.20d04161de78@nixpkgs.nixlore.dev>
 In-Reply-To: <115365@nixpkgs.nixlore.dev>
 References: <115365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115365/commits/b832b5b24dc385f81d4fecba18b334498f68502b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115365/commits/20d04161de788cab0fe4230fe725d837e6c4224f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/bash/bash-completion/default.nix | 36 +++++++++++---------
- 1 file changed, 19 insertions(+), 17 deletions(-)
+ pkgs/tools/admin/lexicon/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/shells/bash/bash-completion/default.nix b/pkgs/shells/bash/bash-completion/default.nix
-index 0ebcaa9e8645..6023e7885819 100644
---- a/pkgs/shells/bash/bash-completion/default.nix
-+++ b/pkgs/shells/bash/bash-completion/default.nix
-@@ -1,4 +1,6 @@
--{ lib, stdenv, fetchurl
-+{ lib
-+, stdenv
-+, fetchurl
- , fetchpatch
- , autoreconfHook
- , perl
-@@ -32,7 +34,7 @@ stdenv.mkDerivation rec {
-     # pkill, pwdx, renice, and reptyr completions
-     ps
-     python3Packages.pexpect
--    python3Packages.pytest
-+    python3Packages.pytestCheckHook
-     bashInteractive
+diff --git a/pkgs/tools/admin/lexicon/default.nix b/pkgs/tools/admin/lexicon/default.nix
+index 6c105cf9b335..65724c11c360 100644
+--- a/pkgs/tools/admin/lexicon/default.nix
++++ b/pkgs/tools/admin/lexicon/default.nix
+@@ -7,7 +7,7 @@ let
+   py = python3.override {
+     packageOverrides = self: super: {
+       # until https://github.com/ags-slc/localzone/issues/1 gets resolved
+-      dnspython = super.dnspython.overridePythonAttrs(oldAttrs: rec {
++      dnspython = super.dnspython.overridePythonAttrs (oldAttrs: rec {
+         pname = "dnspython";
+         version = "1.16.0";
+         # since name is defined from the previous derivation, need to override
+@@ -21,13 +21,13 @@ let
+         };
+       });
+ 
+-      localzone = super.localzone.overridePythonAttrs(oldAttrs: rec {
++      localzone = super.localzone.overridePythonAttrs (oldAttrs: rec {
+         meta = oldAttrs.meta // { broken = false; };
+       });
+     };
+   };
+ in
+-  with py.pkgs;
++with py.pkgs;
+ 
+ buildPythonApplication rec {
+   pname = "lexicon";
+@@ -64,15 +64,15 @@ buildPythonApplication rec {
+ 
+   checkInputs = [
+     mock
+-    pytest
++    pytestCheckHook
+     pytestcov
+     pytest_xdist
+     vcrpy
    ];
  
-@@ -43,21 +45,21 @@ stdenv.mkDerivation rec {
-   #   because they try to touch network
-   # - ignore test_ls because impure logic
-   # - ignore test_screen because it assumes vt terminals exist
 -  checkPhase = ''
--    pytest . \
--      ${lib.optionalString (stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isAarch32) "--ignore=test/t/test_gcc.py"} \
--      --ignore=test/t/test_chsh.py \
--      --ignore=test/t/test_ether_wake.py \
--      --ignore=test/t/test_ifdown.py \
--      --ignore=test/t/test_ifstat.py \
--      --ignore=test/t/test_ifup.py \
--      --ignore=test/t/test_iperf.py \
--      --ignore=test/t/test_iperf3.py \
--      --ignore=test/t/test_nethogs.py \
--      --ignore=test/t/unit/test_unit_ip_addresses.py \
--      --ignore=test/t/test_ls.py \
--      --ignore=test/t/test_screen.py
+-    pytest --ignore=lexicon/tests/providers/test_auto.py
 -  '';
-+  disabledTestPaths =
-+    lib.optional (stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isAarch32) "test/t/test_gcc.py"
-+    ++ [
-+      "test/t/test_chsh.py"
-+      "test/t/test_ether_wake.py"
-+      "test/t/test_ifdown.py"
-+      "test/t/test_ifstat.py"
-+      "test/t/test_ifup.py"
-+      "test/t/test_iperf.py"
-+      "test/t/test_iperf3.py"
-+      "test/t/test_nethogs.py"
-+      "test/t/unit/test_unit_ip_addresses.py"
-+      "test/t/test_ls.py"
-+      "test/t/test_screen.py"
-+    ];
++  disabledTestPaths = [
++    "lexicon/tests/providers/test_auto.py"
++  ];
  
-   prePatch = lib.optionalString stdenv.isDarwin ''
-     sed -i -e 's/readlink -f/readlink/g' bash_completion completions/*
+   meta = with lib; {
+     description = "Manipulate DNS records on various DNS providers in a standardized way";
