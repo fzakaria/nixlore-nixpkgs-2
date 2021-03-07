@@ -1,33 +1,39 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "Konstantin Alekseev" <mail@kalekseev.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bindfs: enable darwin
-Date: Sun, 07 Mar 2021 10:04:55 +0000
-Message-ID: <115319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bindfs: enable darwin
+Date: Sun, 07 Mar 2021 10:04:56 +0000
+Message-ID: <115319.patch.7c3f2c0ed6f8@nixpkgs.nixlore.dev>
+In-Reply-To: <115319@nixpkgs.nixlore.dev>
+References: <115319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115319/commits/7c3f2c0ed6f81b0408e2558c62140c8c07b14fbe
 X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Provide bindfs on macOS
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115319
-base-commit: 6692b32105610b17efa5a00d8e5e87fd4be49734
+ pkgs/tools/filesystems/bindfs/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/bindfs/default.nix b/pkgs/tools/filesystems/bindfs/default.nix
+index 12052100db32..44c5e5d0fe3b 100644
+--- a/pkgs/tools/filesystems/bindfs/default.nix
++++ b/pkgs/tools/filesystems/bindfs/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, fuse, pkg-config }:
++{ lib, stdenv, fetchurl, fuse, pkg-config, osxfuse }:
+ 
+ stdenv.mkDerivation rec {
+   version = "1.15.1";
+@@ -10,7 +10,9 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ fuse ];
++  buildInputs = if stdenv.isDarwin
++                then [ osxfuse ]
++                else [ fuse ];
+   postFixup = ''
+     ln -s $out/bin/bindfs $out/bin/mount.fuse.bindfs
+   '';
