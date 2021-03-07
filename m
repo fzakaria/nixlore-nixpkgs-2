@@ -1,23 +1,15 @@
-From: "viric" <viric@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sccache: add dist-server build
-Date: Sun, 07 Mar 2021 11:25:17 +0000
-Message-ID: <115320.rc589014914@nixpkgs.nixlore.dev>
-In-Reply-To: <115320.rc589007870@nixpkgs.nixlore.dev>
-References: <115320@nixpkgs.nixlore.dev> <115320.rc589007870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] re2c: fix CVE-2018-21232
+Date: Sun, 07 Mar 2021 11:29:01 +0000
+Message-ID: <115227.merged.1615116541@nixpkgs.nixlore.dev>
+In-Reply-To: <115227@nixpkgs.nixlore.dev>
+References: <115227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115320#discussion_r589014914
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115227
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/sccache/default.nix b/pkgs/development/tools/misc/sccache/default.nix
-> @@ -13,7 +13,7 @@ rustPlatform.buildRustPackage rec {
->  
->    cargoSha256 = "1cfdwf00jgwsv0f72427asid1xr57s56jk5xj489dgppvgy7wdbj";
->  
-> -  cargoBuildFlags = [ "--features=all" ];
-> +  cargoBuildFlagsArray = [ "--features=dist-client dist-server" ];
-
-reworked. thank you!
+Merged into staging-20.09 as 39c4c971cd0bee90e4de8e0c2fe15e23fb870f8e.
