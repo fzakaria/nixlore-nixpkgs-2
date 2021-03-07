@@ -1,39 +1,17 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] palemoon: 29.0.1 -> 29.1.0
-Date: Sun, 07 Mar 2021 18:58:20 +0000
-Message-ID: <115352.patch.2ef5683cd999@nixpkgs.nixlore.dev>
-In-Reply-To: <115352@nixpkgs.nixlore.dev>
-References: <115352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud: make home group-readable
+Date: Sun, 07 Mar 2021 19:00:40 +0000
+Message-ID: <115317.c792333778@nixpkgs.nixlore.dev>
+In-Reply-To: <115317@nixpkgs.nixlore.dev>
+References: <115317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115352/commits/2ef5683cd999e1499fedc70c7aa58514c5ae18e8
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115317#issuecomment-792333778
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/palemoon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Isn't nginx's user part of the nextcloud group now? Or am I misunderstanding the issue you're having? :)
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
-index 8207040f1b8c..df672e5160bd 100644
---- a/pkgs/applications/networking/browsers/palemoon/default.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/default.nix
-@@ -16,14 +16,14 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "palemoon";
--  version = "29.0.1";
-+  version = "29.1.0";
- 
-   src = fetchFromGitHub {
-     githubBase = "repo.palemoon.org";
-     owner = "MoonchildProductions";
-     repo = "Pale-Moon";
-     rev = "${version}_Release";
--    sha256 = "18flr64041cvffj6jbzx0njnynvyk3k5yljb446a4lwmksvd3nmq";
-+    sha256 = "02blhk3v7gpnicd7s5l5fpqvdvj2279g3rq8xyhcd4sw6qnms8m6";
-     fetchSubmodules = true;
-   };
- 
+It is in the same group, but 700 is not readable my nextcloud group members but only nextcloud users.
