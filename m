@@ -1,37 +1,37 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mutt: 2.0.5 -> 2.0.6
-Date: Sun, 07 Mar 2021 07:41:06 +0000
-Message-ID: <115313.patch.48c2a14fe0df@nixpkgs.nixlore.dev>
-In-Reply-To: <115313@nixpkgs.nixlore.dev>
-References: <115313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Allow firefox building in 32-bit systems
+Date: Sun, 07 Mar 2021 07:52:02 +0000
+Message-ID: <115314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115313/commits/48c2a14fe0df35cb1137f975a191a96b7c3c8174
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115314
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/applications/networking/mailreaders/mutt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Allow firefox building in 32-bit systems
 
-diff --git a/pkgs/applications/networking/mailreaders/mutt/default.nix b/pkgs/applications/networking/mailreaders/mutt/default.nix
-index 874fa0d42e5d..eecf8f0f67e1 100644
---- a/pkgs/applications/networking/mailreaders/mutt/default.nix
-+++ b/pkgs/applications/networking/mailreaders/mutt/default.nix
-@@ -27,11 +27,11 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   pname = "mutt";
--  version = "2.0.5";
-+  version = "2.0.6";
- 
-   src = fetchurl {
-     url = "http://ftp.mutt.org/pub/mutt/${pname}-${version}.tar.gz";
--    sha256 = "0k80s27sf7djb7zxj81ihksr8jkr71mfaa8976fzh41i1pn5l7g2";
-+    sha256 = "165mpivdhvhavglykwlz0hss2akxd6i6l40rgxs29mjzi52irqw1";
-   };
- 
-   patches = optional smimeSupport (fetchpatch {
+Even if not as much optimized (LTO)
+
+###### Motivation for this change
+
+At least have a running firefox in 32-bit systems.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115314
+base-commit: b9c3c4eacbb7e9656228f02db9c4a09905484d8f
