@@ -1,40 +1,39 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] palemoon: 29.0.1 -> 29.1.0
-Date: Sun, 07 Mar 2021 18:58:19 +0000
-Message-ID: <115352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] palemoon: 29.0.1 -> 29.1.0
+Date: Sun, 07 Mar 2021 18:58:20 +0000
+Message-ID: <115352.patch.2ef5683cd999@nixpkgs.nixlore.dev>
+In-Reply-To: <115352@nixpkgs.nixlore.dev>
+References: <115352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115352/commits/2ef5683cd999e1499fedc70c7aa58514c5ae18e8
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-http://www.palemoon.org/releasenotes.shtml
-> This is a development, bugfix and security update.
-> […]
-> · Added required interaction with file/folder open dialog boxes on html file input elements on some operating systems to avoid malicious content tricking users into uploading sensitive files unintentionally (related to CVE-2021-23956).
-> · Added a font sanity check to avoid triggering a potential vulnerability on unpatched Windows operating systems (related to CVE-2021-24093).
-> · Security issues addressed: CVE-2021-23974, CVE-2021-23973 and several memory safety hazards that don't have CVE numbers.
-> · Unified XUL Platform Mozilla Security Patch Summary: 4 fixed, 2 DiD, 19 not applicable.
-
-Needs backport to stable.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115352
-base-commit: a7b73799e8b798f430c35f216595245760951bd8
+ pkgs/applications/networking/browsers/palemoon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
+index 8207040f1b8c..df672e5160bd 100644
+--- a/pkgs/applications/networking/browsers/palemoon/default.nix
++++ b/pkgs/applications/networking/browsers/palemoon/default.nix
+@@ -16,14 +16,14 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "palemoon";
+-  version = "29.0.1";
++  version = "29.1.0";
+ 
+   src = fetchFromGitHub {
+     githubBase = "repo.palemoon.org";
+     owner = "MoonchildProductions";
+     repo = "Pale-Moon";
+     rev = "${version}_Release";
+-    sha256 = "18flr64041cvffj6jbzx0njnynvyk3k5yljb446a4lwmksvd3nmq";
++    sha256 = "02blhk3v7gpnicd7s5l5fpqvdvj2279g3rq8xyhcd4sw6qnms8m6";
+     fetchSubmodules = true;
+   };
+ 
