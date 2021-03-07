@@ -1,19 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gxkb: init at 0.9.0
-Date: Sun, 07 Mar 2021 11:46:44 +0000
-Message-ID: <115323.r605837311@nixpkgs.nixlore.dev>
-In-Reply-To: <115323@nixpkgs.nixlore.dev>
-References: <115323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: replace &lt; with < in Markdown
+Date: Sun, 07 Mar 2021 11:47:39 +0000
+Message-ID: <115322.merged.1615117659@nixpkgs.nixlore.dev>
+In-Reply-To: <115322@nixpkgs.nixlore.dev>
+References: <115322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115323#pullrequestreview-605837311
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115322
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Cannot build right now since I am on macOS, otherwise LGTM.
-
-Reviewed-by: siraben <siraben@users.noreply.github.com>
+Merged into master as 247c6f4ce39c14c5845467d93c0cd869a8987572.
