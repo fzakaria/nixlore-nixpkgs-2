@@ -1,75 +1,43 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/81] pythonPackages.kubernetes: switch to pytestCheckHook
-Date: Sun, 07 Mar 2021 01:13:31 +0000
-Message-ID: <115303.patch.eccb2686b6c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/81] pythonPackages.loguru: switch to disabledTestPaths
+Date: Sun, 07 Mar 2021 01:13:32 +0000
+Message-ID: <115303.patch.29ce2b7ea0a3@nixpkgs.nixlore.dev>
 In-Reply-To: <115303@nixpkgs.nixlore.dev>
 References: <115303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115303/commits/eccb2686b6c5c36e7940cdad3cbfee41e867a893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115303/commits/29ce2b7ea0a39a188114404b7fef67a4e6dc429c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/kubernetes/default.nix     | 38 +++++++++----------
- 1 file changed, 18 insertions(+), 20 deletions(-)
+ pkgs/development/python-modules/loguru/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/kubernetes/default.nix b/pkgs/development/python-modules/kubernetes/default.nix
-index f2cb598a6c9b..927c58969c02 100644
---- a/pkgs/development/python-modules/kubernetes/default.nix
-+++ b/pkgs/development/python-modules/kubernetes/default.nix
-@@ -1,34 +1,32 @@
--{ lib, buildPythonPackage, fetchPypi, pythonAtLeast,
--  ipaddress, websocket_client, urllib3, pyyaml, requests_oauthlib, python-dateutil, google-auth, adal,
--  isort, pytest, coverage, mock, sphinx, autopep8, pep8, codecov, recommonmark, nose }:
-+{ lib, buildPythonPackage, fetchPypi, pythonAtLeast
-+, ipaddress, websocket_client, urllib3, pyyaml, requests_oauthlib, python-dateutil, google-auth, adal
-+, isort, pytestCheckHook, coverage, mock, sphinx, autopep8, pep8, codecov, recommonmark, nose }:
+diff --git a/pkgs/development/python-modules/loguru/default.nix b/pkgs/development/python-modules/loguru/default.nix
+index 458d2ca50329..62352c12746e 100644
+--- a/pkgs/development/python-modules/loguru/default.nix
++++ b/pkgs/development/python-modules/loguru/default.nix
+@@ -12,10 +12,17 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "kubernetes";
-   version = "12.0.1";
+   checkInputs = [ pytestCheckHook colorama ];
  
--  prePatch = ''
--    sed -e 's/sphinx>=1.2.1,!=1.3b1,<1.4 # BSD/sphinx/' -i test-requirements.txt
--
--    # This is used to randomize tests, which is not reproducible. Drop it.
--    sed -e '/randomize/d' -i test-requirements.txt
--  ''
--  # This is a python2 and python3.2 only requiremet since it is a backport of a python-3.3 api.
--  + (if (pythonAtLeast "3.3")  then ''
--    sed -e '/ipaddress/d' -i requirements.txt
--  '' else "");
--
--  doCheck = pythonAtLeast "3";
--  checkPhase = ''
--    py.test --ignore=kubernetes/dynamic/test_client.py
--  '';
--
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "ec52ea01d52e2ec3da255992f7e859f3a76f2bdb51cf65ba8cd71dfc309d8daa";
-   };
+-  pytestFlagsArray = lib.optionals stdenv.isDarwin [ "--ignore=tests/test_multiprocessing.py" ];
++  disabledTestPaths = lib.optionals stdenv.isDarwin [ "tests/test_multiprocessing.py" ];
  
--  checkInputs = [ isort coverage pytest mock sphinx autopep8 pep8 codecov recommonmark nose ];
-+  # prePatch = ''
-+  #   sed -e 's/sphinx>=1.2.1,!=1.3b1,<1.4 # BSD/sphinx/' -i test-requirements.txt
-+
-+  #   # This is used to randomize tests, which is not reproducible. Drop it.
-+  #   sed -e '/randomize/d' -i test-requirements.txt
-+  # ''
-+  # # This is a python2 and python3.2 only requiremet since it is a backport of a python-3.3 api.
-+  # + lib.optionalString (pythonAtLeast "3.3")
-+  # "sed -e '/ipaddress/d' -i requirements.txt";
-+
-   propagatedBuildInputs = [ ipaddress websocket_client urllib3 pyyaml requests_oauthlib python-dateutil google-auth adal ];
-+  checkInputs = [ isort coverage pytestCheckHook mock sphinx autopep8 pep8 codecov recommonmark nose ];
-+
-+  disabledTestPaths = [
-+    "kubernetes/dynamic/test_client.py"
+-  disabledTests = [ "test_time_rotation_reopening" "test_file_buffering" ]
+-    ++ lib.optionals stdenv.isDarwin [ "test_rotation_and_retention" "test_rotation_and_retention_timed_file" "test_renaming" "test_await_complete_inheritance" ];
++  disabledTests = [
++    "test_time_rotation_reopening"
++    "test_file_buffering"
++  ] ++ lib.optionals stdenv.isDarwin [
++    "test_rotation_and_retention"
++    "test_rotation_and_retention_timed_file"
++    "test_renaming"
++    "test_await_complete_inheritance"
 +  ];
  
    meta = with lib; {
-     description = "Kubernetes python client";
+     homepage = "https://github.com/Delgan/loguru";
