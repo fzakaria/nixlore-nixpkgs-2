@@ -1,36 +1,35 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] botan2: 2.17.2 -> 2.17.3
-Date: Sun, 07 Mar 2021 09:04:06 +0000
-Message-ID: <115316.patch.c1a510905de7@nixpkgs.nixlore.dev>
-In-Reply-To: <115316@nixpkgs.nixlore.dev>
-References: <115316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud: make home group-readable
+Date: Sun, 07 Mar 2021 09:42:04 +0000
+Message-ID: <115317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115316/commits/c1a510905de7e923dd51b5549f5fdfa3ae1a4f82
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115317
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2021-24115.
+users.users makes home only owner-readable.
+This breaks nginx reading static assets from nextcloud's home,
+after a nixos-rebuild that did not restart nextcloud-setup.
 
-(cherry picked from commit 9a18802edfb9db4d826ec967d7301c6c7460dad9)
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/botan/2.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/botan/2.0.nix b/pkgs/development/libraries/botan/2.0.nix
-index 2346153e2a15..cb40e535b0c3 100644
---- a/pkgs/development/libraries/botan/2.0.nix
-+++ b/pkgs/development/libraries/botan/2.0.nix
-@@ -2,8 +2,8 @@
- 
- callPackage ./generic.nix (args // {
-   baseVersion = "2.17";
--  revision = "2";
--  sha256 = "0v0yiq0qxcrsn5b34j6bz8i6pds8dih2ds90ylmy1msm5gz7vqpb";
-+  revision = "3";
-+  sha256 = "121vn1aryk36cpks70kk4c4cfic5g0qs82bf92xap9258ijkn4kr";
-   postPatch = ''
-     sed -e 's@lang_flags "@&--std=c++11 @' -i src/build-data/cc/{gcc,clang}.txt
-   '';
+GitHub: https://github.com/NixOS/nixpkgs/pull/115317
+base-commit: 413b44590f4b3e9d06a5f84f13b60e440be5327c
