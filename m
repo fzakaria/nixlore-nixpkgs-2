@@ -1,29 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bedops: init 2.4.39
-Date: Fri, 05 Mar 2021 01:46:48 +0000
-Message-ID: <108433.rc587964343@nixpkgs.nixlore.dev>
-In-Reply-To: <108433.patch.ed92157b900b@nixpkgs.nixlore.dev>
-References: <108433@nixpkgs.nixlore.dev> <108433.patch.ed92157b900b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Osmscout server
+Date: Sun, 07 Mar 2021 00:16:20 +0000
+Message-ID: <108354.c792127817@nixpkgs.nixlore.dev>
+In-Reply-To: <108354@nixpkgs.nixlore.dev>
+References: <108354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108433#discussion_r587964343
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108354#issuecomment-792127817
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/bedops/default.nix b/pkgs/applications/science/biology/bedops/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  };
-> +
-> +  buildInputs = [ zlib bzip2 jansson ];
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  preConfigure = ''
-> +    # We use nixpkgs versions of these libraries
-> +    rm -rf third-party
+**Reminder: Please review!**
 
-```suggestion
-    rm -r third-party
-```
+Reminder: This Pull Request is **awaiting merger**. If you are the assigned reviewer with commit permission, please have a look. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
