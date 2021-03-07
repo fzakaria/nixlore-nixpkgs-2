@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscx/ms-vsliveshare-vsliveshare: 1.0.2902 -> 1.0.3912
-Date: Sun, 07 Mar 2021 10:46:15 +0000
-Message-ID: <115277.merged.1615113975@nixpkgs.nixlore.dev>
-In-Reply-To: <115277@nixpkgs.nixlore.dev>
-References: <115277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pypykatz: 0.3.15 -> 0.4.2
+Date: Sun, 07 Mar 2021 10:47:24 +0000
+Message-ID: <115321.c792255903@nixpkgs.nixlore.dev>
+In-Reply-To: <115321@nixpkgs.nixlore.dev>
+References: <115321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115277
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115321#issuecomment-792255903
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f956dd3ff5bbabbd5515376220255b8da464cc2c.
+#112908 is needed for Python 3.9
