@@ -1,31 +1,75 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pythonPackages.cairosvg: 2.5.1 -> 2.5.2; pythonPackages.celery: add missing requirement
-Date: Sun, 07 Mar 2021 02:02:26 +0000
-Message-ID: <115307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pythonPackages.cairosvg: 2.5.1 -> 2.5.2
+Date: Sun, 07 Mar 2021 02:02:27 +0000
+Message-ID: <115307.patch.6303d139fc09@nixpkgs.nixlore.dev>
+In-Reply-To: <115307@nixpkgs.nixlore.dev>
+References: <115307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115307/commits/6303d139fc09122613108f8eb0996441429fe2ea
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115307
-base-commit: 61b42c2d0f2b3c92b97190b108074073e39b8e35
+ .../python-modules/cairosvg/default.nix       | 35 ++++++++++++++-----
+ 1 file changed, 27 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cairosvg/default.nix b/pkgs/development/python-modules/cairosvg/default.nix
+index 0244f772be11..58b8c2673065 100644
+--- a/pkgs/development/python-modules/cairosvg/default.nix
++++ b/pkgs/development/python-modules/cairosvg/default.nix
+@@ -1,25 +1,44 @@
+-{ lib, buildPythonPackage, fetchPypi, isPy3k, fetchpatch
+-, cairocffi, cssselect2, defusedxml, pillow, tinycss2
+-, pytest, pytestrunner, pytestcov, pytest-flake8, pytest-isort }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, isPy3k
++, cairocffi
++, cssselect2
++, defusedxml
++, pillow
++, tinycss2
++, pytestCheckHook
++, pytest-runner
++, pytest-flake8
++, pytest-isort
++}:
+ 
+ buildPythonPackage rec {
+   pname = "CairoSVG";
+-  version = "2.5.1";
+-
++  version = "2.5.2";
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "bfa0deea7fa0b9b2f29e41b747a915c249dbca731a4667c2917e47ff96e773e0";
++    sha256 = "sha256-sLmSnPXboAUXjXRqgDb88AJVUPSYylTbYYczIjhHg7w=";
+   };
+ 
++  buildInputs = [ pytest-runner ];
++
+   propagatedBuildInputs = [ cairocffi cssselect2 defusedxml pillow tinycss2 ];
+ 
+-  checkInputs = [ pytest pytestrunner pytestcov pytest-flake8 pytest-isort ];
++  checkInputs = [ pytestCheckHook pytest-flake8 pytest-isort ];
++
++  pytestFlagsArray = [
++    "cairosvg/test_api.py"
++  ];
++
++  pythonImportsCheck = [ "cairosvg" ];
+ 
+   meta = with lib; {
+     homepage = "https://cairosvg.org";
+-    license = licenses.lgpl3;
++    license = licenses.lgpl3Plus;
+     description = "SVG converter based on Cairo";
++    maintainers = with maintainers; [ SuperSandro2000 ];
+   };
+ }
