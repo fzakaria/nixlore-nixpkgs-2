@@ -1,80 +1,50 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] ark: format
-Date: Sun, 07 Mar 2021 01:15:01 +0000
-Message-ID: <115306.patch.2505c4ebc298@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] kde-frameworks.kguiaddons: format, mark broken below qt 5.14
+Date: Sun, 07 Mar 2021 01:15:02 +0000
+Message-ID: <115306.patch.5be41d6d7d12@nixpkgs.nixlore.dev>
 In-Reply-To: <115306@nixpkgs.nixlore.dev>
 References: <115306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115306/commits/2505c4ebc2984077ece9ca00c3d96cedb0f476cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115306/commits/5be41d6d7d12be583763b5c2716274e2d3e7fff7
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/ark/default.nix | 39 +++++++++++++--------------
- 1 file changed, 18 insertions(+), 21 deletions(-)
+ .../libraries/kde-frameworks/kguiaddons.nix    | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/kde/ark/default.nix b/pkgs/applications/kde/ark/default.nix
-index 69a56254d65b..ef27380a3308 100644
---- a/pkgs/applications/kde/ark/default.nix
-+++ b/pkgs/applications/kde/ark/default.nix
-@@ -1,18 +1,12 @@
+diff --git a/pkgs/development/libraries/kde-frameworks/kguiaddons.nix b/pkgs/development/libraries/kde-frameworks/kguiaddons.nix
+index a9b3c416624d..6c7365fd27e0 100644
+--- a/pkgs/development/libraries/kde-frameworks/kguiaddons.nix
++++ b/pkgs/development/libraries/kde-frameworks/kguiaddons.nix
+@@ -1,17 +1,19 @@
 -{
--  mkDerivation, lib, config,
--
--  extra-cmake-modules, kdoctools,
--
--  breeze-icons, karchive, kconfig, kcrash, kdbusaddons, ki18n,
--  kiconthemes, kitemmodels, khtml, kio, kparts, kpty, kservice, kwidgetsaddons,
--
--  libarchive, libzip,
--
--  # Archive tools
--  p7zip, lrzip,
--
--  # Unfree tools
--  unfreeEnableUnrar ? false, unrar,
-+{ mkDerivation, lib, config
-+, extra-cmake-modules, kdoctools
-+, breeze-icons, karchive, kconfig, kcrash, kdbusaddons, ki18n
-+, kiconthemes, kitemmodels, khtml, kio, kparts, kpty, kservice, kwidgetsaddons
-+, libarchive, libzip
-+# Archive tools
-+, p7zip, lrzip
-+# Unfree tools
-+, unfreeEnableUnrar ? false, unrar
+-  mkDerivation, lib,
+-  extra-cmake-modules,
+-  qtbase, qtx11extras, wayland,
++{ mkDerivation, lib
++, extra-cmake-modules
++, qtbase, qtx11extras, wayland
  }:
  
- let
-@@ -21,20 +15,23 @@ in
- 
  mkDerivation {
-   pname = "ark";
+   name = "kguiaddons";
 -  meta = {
--    description = "Graphical file compression/decompression utility";
--    license = with lib.licenses;
--      [ gpl2 lgpl3 ] ++ lib.optional unfreeEnableUnrar unfree;
 -    maintainers = [ lib.maintainers.ttuegel ];
+-    broken = builtins.compareVersions qtbase.version "5.7.0" < 0;
 -  };
- 
++
+   nativeBuildInputs = [ extra-cmake-modules ];
+   buildInputs = [ qtx11extras wayland ];
+   propagatedBuildInputs = [ qtbase ];
++
    outputs = [ "out" "dev" ];
 +
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-+
-   buildInputs = [ libarchive libzip ] ++ extraTools;
-+
-   propagatedBuildInputs = [
-     breeze-icons karchive kconfig kcrash kdbusaddons khtml ki18n kiconthemes kio
-     kitemmodels kparts kpty kservice kwidgetsaddons
-   ];
- 
-   qtWrapperArgs = [ "--prefix" "PATH" ":" (lib.makeBinPath extraTools) ];
-+
 +  meta = with lib; {
-+    description = "Graphical file compression/decompression utility";
-+    license = with licenses; [ gpl2 lgpl3 ] ++ optional unfreeEnableUnrar unfree;
 +    maintainers = [ maintainers.ttuegel ];
++    broken = versionOlder qtbase.version "5.14.0";
 +  };
  }
