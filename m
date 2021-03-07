@@ -1,21 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] drone-runner-exec: init at unstable-2020-04-19
-Date: Sun, 07 Mar 2021 01:20:05 +0000
-Message-ID: <115003.rc588954989@nixpkgs.nixlore.dev>
-In-Reply-To: <115003.patch.829b8efb0577@nixpkgs.nixlore.dev>
-References: <115003@nixpkgs.nixlore.dev> <115003.patch.829b8efb0577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ssm-agent: 2.3.1319.0 -> 3.0.755.0
+Date: Sun, 07 Mar 2021 01:22:42 +0000
+Message-ID: <114874.r605800609@nixpkgs.nixlore.dev>
+In-Reply-To: <114874@nixpkgs.nixlore.dev>
+References: <114874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115003#discussion_r588954989
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114874#pullrequestreview-605800609
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/continuous-integration/drone-runner-exec/default.nix b/pkgs/development/tools/continuous-integration/drone-runner-exec/default.nix
-> @@ -0,0 +1,27 @@
-> +{ lib
-> +, stdenv
+Approved.
 
-```suggestion
-```
+SSM seems to work as well as it did before!
+
+Reviewed-by: grahamc <grahamc@users.noreply.github.com>
