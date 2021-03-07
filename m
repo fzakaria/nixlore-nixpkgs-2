@@ -1,18 +1,33 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mutt: 2.0.5 -> 2.0.6
-Date: Sun, 07 Mar 2021 12:17:17 +0000
-Message-ID: <115313.c792269490@nixpkgs.nixlore.dev>
-In-Reply-To: <115313@nixpkgs.nixlore.dev>
-References: <115313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.hxd: 0.2.0 -> 0.3.1
+Date: Sun, 07 Mar 2021 12:18:23 +0000
+Message-ID: <115326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115313#issuecomment-792269490
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115326
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So this is where we at? We have automatic reviews for automatic PRs (okay, this one was a manual one...)?
-Now, where is my automatic merge and my automatic update for my installation?
+###### Motivation for this change
+* <https://github.com/dinosaure/hxd/releases/tag/v0.3.1>
+* <https://github.com/dinosaure/hxd/releases/tag/v0.3.0>
 
-Maybe we should just shut down nixpkgs and let bots do all the work, what'd you think?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115326
+base-commit: 560ee846ac5713725bdc8ae15bfa50e275498d0e
