@@ -1,26 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beauty-line-icon-theme: init at 0.0.1
-Date: Sun, 07 Mar 2021 02:43:45 +0000
-Message-ID: <114436.rc588962049@nixpkgs.nixlore.dev>
-In-Reply-To: <114436.patch.4f7156d54f9c@nixpkgs.nixlore.dev>
-References: <114436@nixpkgs.nixlore.dev> <114436.patch.4f7156d54f9c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pactorio: init at 0.5.1
+Date: Sun, 07 Mar 2021 08:18:34 +0000
+Message-ID: <114408.c792237018@nixpkgs.nixlore.dev>
+In-Reply-To: <114408@nixpkgs.nixlore.dev>
+References: <114408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114436#discussion_r588962049
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114408#issuecomment-792237018
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1603,6 +1603,8 @@ in
->  
->    bat-extras = recurseIntoAttrs (callPackages ../tools/misc/bat-extras { });
->  
-> +  beauty-line-icon-theme = callPackage ../data/icons/beauty-line-icon-theme { };
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-  beauty-line-icon-theme = callPackage ../data/icons/beauty-line-icon-theme {
-    inherit (plasma5Packages) breeze-icons;
-  };
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/476
