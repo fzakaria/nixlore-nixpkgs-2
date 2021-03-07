@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.defusedxml: 0.6.0 -> 0.7.0
-Date: Sun, 07 Mar 2021 17:21:18 +0000
-Message-ID: <115251.rc589060996@nixpkgs.nixlore.dev>
-In-Reply-To: <115251.rc588965991@nixpkgs.nixlore.dev>
-References: <115251@nixpkgs.nixlore.dev> <115251.rc588965991@nixpkgs.nixlore.dev>
+Subject: Re: nixos-container start fails if tha container was built with flakes
+Date: Sun, 07 Mar 2021 17:24:05 +0000
+Message-ID: <115257.c792315091@nixpkgs.nixlore.dev>
+In-Reply-To: <115257@nixpkgs.nixlore.dev>
+References: <115257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115251#discussion_r589060996
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115257#issuecomment-792315091
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/defusedxml/default.nix b/pkgs/development/python-modules/defusedxml/default.nix
-> @@ -1,11 +1,25 @@
-> [...]
->  
->    src = fetchPypi {
->      inherit pname version;
-> -    sha256 = "f684034d135af4c6cbb949b8a4d2ed61634515257a67299e5f940fbaa34377f5";
-> +    sha256 = "183fz8xwclhkirwpvpldyypn47r8lgzfz2mk9jgyg7b37jg5vcc6";
-> +  };
-> +
-> +  pythonImportsCheck = [ "defusedxml" ];
-
-@SuperSandro2000, made the requested changes in a new PR https://github.com/NixOS/nixpkgs/pull/115341
+It would help if you'd use `journalctl -u` to get the full log.
