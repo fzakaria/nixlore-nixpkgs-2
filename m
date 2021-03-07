@@ -1,15 +1,15 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webcamoid: 8.7.1 -> 8.8.0
-Date: Sun, 07 Mar 2021 01:07:38 +0000
-Message-ID: <113779.c792140023@nixpkgs.nixlore.dev>
-In-Reply-To: <113779@nixpkgs.nixlore.dev>
-References: <113779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishnet: 2.2.4 -> 2.2.5
+Date: Sun, 07 Mar 2021 01:11:31 +0000
+Message-ID: <113828.closed.1615079491@nixpkgs.nixlore.dev>
+In-Reply-To: <113828@nixpkgs.nixlore.dev>
+References: <113828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113779#issuecomment-792140023
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113828
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-duplicate of https://github.com/NixOS/nixpkgs/pull/110741. How can we move forward with one of these?
+Closed without merging.
