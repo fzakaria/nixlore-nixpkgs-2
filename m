@@ -1,18 +1,22 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "leonardp" <leonardp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.09] dependencies of fetchurl are not in the binary cache, causing a lengthy rebuild of coreutils, curl etc
-Date: Sun, 07 Mar 2021 20:11:47 +0000
-Message-ID: <115299.c792344156@nixpkgs.nixlore.dev>
-In-Reply-To: <115299@nixpkgs.nixlore.dev>
-References: <115299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] phppgadmin: init at 7.13.0; nixos/phppgadmin: added phppgadmin module using php-fpm and nginx
+Date: Sun, 07 Mar 2021 20:12:45 +0000
+Message-ID: <115328.rc589081527@nixpkgs.nixlore.dev>
+In-Reply-To: <115328.rc589063166@nixpkgs.nixlore.dev>
+References: <115328@nixpkgs.nixlore.dev> <115328.rc589063166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115299#issuecomment-792344156
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115328#discussion_r589081527
+X-GitHub-Login: leonardp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh that makes a lot of sense actually. Fixed-output derivations are only built when the output isn't already available, so when the fetcher changes, there's no need to build it, until a truly new hash needs to be downloaded.
-New downloads are fetched all the time, so normally it's not a problem, but release-20.09 doesn't get quite as much changes so it can remain unbuilt for a longer time.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -5322,6 +5322,12 @@
+>      githubId = 1572058;
+>      name = "Leonardo Cecchi";
+>    };
+> +  leonardp = {
 
-This problem can be solved by turning the fetchurl dependencies into proper top-level attributes. Probably a good idea to add a comment then, explaining their purpose, presumably to reduce the number of downloads in the closure of the fetcher to avoid infinite recursion.
+done
