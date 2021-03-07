@@ -1,12 +1,12 @@
 From: "koslambrou" <koslambrou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] eddy: init at 1.2.1
-Date: Sun, 07 Mar 2021 14:49:54 +0000
-Message-ID: <115261.rc589041130@nixpkgs.nixlore.dev>
-In-Reply-To: <115261.rc588910544@nixpkgs.nixlore.dev>
-References: <115261@nixpkgs.nixlore.dev> <115261.rc588910544@nixpkgs.nixlore.dev>
+Date: Sun, 07 Mar 2021 14:50:00 +0000
+Message-ID: <115261.rc589041145@nixpkgs.nixlore.dev>
+In-Reply-To: <115261.rc588910512@nixpkgs.nixlore.dev>
+References: <115261@nixpkgs.nixlore.dev> <115261.rc588910512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115261#discussion_r589041130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115261#discussion_r589041145
 X-GitHub-Login: koslambrou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/graphics/eddy/default.nix b/pkgs/applications/graphics/eddy/default.nix
 > @@ -0,0 +1,42 @@
 > [...]
-> +    python37Packages.rfc3987
-> +    python37Packages.JPype1
-> +    python37Packages.pyqt5
-> +  ];
+> +  preFixup = ''
+> +    makeWrapperArgs+=(--prefix JAVA_HOME ":" ${jre})
+> +  '';
 > +
-> +  doCheck = false;
-> +
-> +  HOME = "/tmp";
+> +  meta = with lib; {
+> +    homepage = "http://www.obdasystems.com/eddy";
+> +    description = "Graphical editor for the specification and visualization of Graphol ontologies";
+> +    license = licenses.gpl3;
 
 Resolved
