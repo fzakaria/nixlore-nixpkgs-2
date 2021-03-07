@@ -1,89 +1,70 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] corrosion: init at unstable-2021-02-23
-Date: Sun, 07 Mar 2021 22:56:55 +0000
-Message-ID: <115368.patch.27d9353047d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] angelfish: init at 1.8.0
+Date: Sun, 07 Mar 2021 22:56:56 +0000
+Message-ID: <115368.patch.a0ec0bbd63a5@nixpkgs.nixlore.dev>
 In-Reply-To: <115368@nixpkgs.nixlore.dev>
 References: <115368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115368/commits/27d9353047d1a63148e730e934b7aed81d5bfec4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115368/commits/a0ec0bbd63a5b09e31df1f5435f298f33173a5e9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../corrosion/cmake-install-full-dir.patch    | 18 +++++++
- .../build-managers/corrosion/default.nix      | 54 +++++++++++++++++++
+ .../networking/browsers/angelfish/default.nix | 71 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 74 insertions(+)
- create mode 100644 pkgs/development/tools/build-managers/corrosion/cmake-install-full-dir.patch
- create mode 100644 pkgs/development/tools/build-managers/corrosion/default.nix
+ 2 files changed, 73 insertions(+)
+ create mode 100644 pkgs/applications/networking/browsers/angelfish/default.nix
 
-diff --git a/pkgs/development/tools/build-managers/corrosion/cmake-install-full-dir.patch b/pkgs/development/tools/build-managers/corrosion/cmake-install-full-dir.patch
+diff --git a/pkgs/applications/networking/browsers/angelfish/default.nix b/pkgs/applications/networking/browsers/angelfish/default.nix
 new file mode 100644
-index 000000000000..da5e923e0fa5
+index 000000000000..831fabf2deb1
 --- /dev/null
-+++ b/pkgs/development/tools/build-managers/corrosion/cmake-install-full-dir.patch
-@@ -0,0 +1,18 @@
-+diff --git a/cmake/CorrosionConfig.cmake.in b/cmake/CorrosionConfig.cmake.in
-+index c042a00..491f53c 100644
-+--- a/cmake/CorrosionConfig.cmake.in
-++++ b/cmake/CorrosionConfig.cmake.in
-+@@ -4,11 +4,11 @@ if (Corrosion_FOUND)
-+     return()
-+ endif()
-+ 
-+-list(APPEND CMAKE_MODULE_PATH "${PACKAGE_PREFIX_DIR}/@CORROSION_INSTALL_PREFIX@@CMAKE_INSTALL_DATADIR@/cmake")
-++list(APPEND CMAKE_MODULE_PATH "@CMAKE_INSTALL_FULL_DATADIR@/cmake")
-+ 
-+ add_executable(Corrosion::Generator IMPORTED GLOBAL)
-+ set_property(
-+     TARGET Corrosion::Generator
-+-    PROPERTY IMPORTED_LOCATION "${PACKAGE_PREFIX_DIR}/@CORROSION_INSTALL_PREFIX@@CMAKE_INSTALL_LIBEXECDIR@/corrosion-generator")
-++    PROPERTY IMPORTED_LOCATION "@CMAKE_INSTALL_FULL_LIBEXECDIR@/corrosion-generator")
-+ 
-+ include(Corrosion)
-diff --git a/pkgs/development/tools/build-managers/corrosion/default.nix b/pkgs/development/tools/build-managers/corrosion/default.nix
-new file mode 100644
-index 000000000000..2285579b0bbd
---- /dev/null
-+++ b/pkgs/development/tools/build-managers/corrosion/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/applications/networking/browsers/angelfish/default.nix
+@@ -0,0 +1,71 @@
 +{ lib
-+, stdenv
-+, fetchFromGitHub
++, mkDerivation
++, fetchFromGitLab
 +, cmake
++, corrosion
++, extra-cmake-modules
++, kconfig
++, kcoreaddons
++, kdbusaddons
++, ki18n
++, kirigami2
++, knotifications
++, kpurpose
++, kwindowsystem
++, qtquickcontrols2
++, qtwebengine
 +, rustPlatform
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "corrosion";
-+  version = "unstable-2021-02-23";
++mkDerivation rec {
++  pname = "angelfish";
++  version = "1.8.0";
 +
-+  src = fetchFromGitHub {
-+    owner = "AndrewGaspar";
-+    repo = "corrosion";
-+    rev = "e6c35c7e55a59c8223577b5abc4d253b4a82898b";
-+    sha256 = "0vq6g3ggnqiln0q8gsr8rr5rrdgpfcgfly79jwcygxrviw37m44d";
++  src = fetchFromGitLab {
++    domain = "invent.kde.org";
++    owner = "plasma-mobile";
++    repo = "angelfish";
++    rev = "v${version}";
++    sha256 = "0pj2kw7lmxh7diwdcmk24qxqslavhvf23r2i6h549gbllbzk219f";
 +  };
-+
-+  patches = [
-+    # https://github.com/AndrewGaspar/corrosion/issues/84
-+    ./cmake-install-full-dir.patch
-+  ];
-+
-+  cargoRoot = "generator";
 +
 +  cargoDeps = rustPlatform.fetchCargoTarball {
 +    inherit src;
-+    sourceRoot = "${src.name}/${cargoRoot}";
 +    name = "${pname}-${version}";
-+    sha256 = "1fsq8zzzq28fj2fh92wmg8kmdj4y10mcpdmlgxsygy5lbh4xs13f";
++    sha256 = "0cyrmhlg0kjr14842ckbjdljc2zc28al0y9i8w5l0qzr18krgc0m";
 +  };
 +
 +  nativeBuildInputs = [
 +    cmake
++    corrosion
++    extra-cmake-modules
 +  ] ++ (with rustPlatform; [
 +    cargoSetupHook
 +    rust.cargo
@@ -92,28 +73,38 @@ index 000000000000..2285579b0bbd
 +
 +  cmakeFlags = [
 +    "-DRust_CARGO=${rustPlatform.rust.cargo}/bin/cargo"
++  ];
 +
-+    # tests cannot find cargo because Rust_CARGO is unset before tests
-+    "-DCORROSION_BUILD_TESTS=OFF"
++  buildInputs = [
++    kconfig
++    kcoreaddons
++    kdbusaddons
++    ki18n
++    kirigami2
++    knotifications
++    kpurpose
++    kwindowsystem
++    qtquickcontrols2
++    qtwebengine
 +  ];
 +
 +  meta = with lib; {
-+    description = "Tool for integrating Rust into an existing CMake project";
-+    homepage = "https://github.com/AndrewGaspar/corrosion";
-+    license = licenses.mit;
++    description = "Web browser for Plasma Mobile";
++    homepage = "https://apps.kde.org/en/mobile.angelfish";
++    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 565f68e9206e..94f5c9f76ecd 100644
+index 94f5c9f76ecd..11fe1154fbaf 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12312,6 +12312,8 @@ in
+@@ -21602,6 +21602,8 @@ in
+     });
+   android-studio = androidStudioPackages.stable;
  
-   cookiecutter = with python3Packages; toPythonApplication cookiecutter;
- 
-+  corrosion = callPackage ../development/tools/build-managers/corrosion { };
++  angelfish = libsForQt5.callPackage ../applications/networking/browsers/angelfish { };
 +
-   corundum = callPackage ../development/tools/corundum { };
+   animbar = callPackage ../applications/graphics/animbar { };
  
-   confluent-platform = callPackage ../servers/confluent-platform {};
+   antfs-cli = callPackage ../applications/misc/antfs-cli {};
