@@ -1,30 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "omgbebebe" <omgbebebe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] phppgadmin: init at 7.13.0; nixos/phppgadmin: added phppgadmin module using php-fpm and nginx
-Date: Sun, 07 Mar 2021 17:39:38 +0000
-Message-ID: <115328.rc589063231@nixpkgs.nixlore.dev>
-In-Reply-To: <115328.patch.adc939237f49@nixpkgs.nixlore.dev>
-References: <115328@nixpkgs.nixlore.dev> <115328.patch.adc939237f49@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gxkb: init at 0.9.0
+Date: Sun, 07 Mar 2021 17:43:41 +0000
+Message-ID: <115323.rc589063685@nixpkgs.nixlore.dev>
+In-Reply-To: <115323.rc589062889@nixpkgs.nixlore.dev>
+References: <115323@nixpkgs.nixlore.dev> <115323.rc589062889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115328#discussion_r589063231
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115323#discussion_r589063685
+X-GitHub-Login: omgbebebe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/phppgadmin/default.nix b/pkgs/servers/web-apps/phppgadmin/default.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/applications/misc/gxkb/default.nix b/pkgs/applications/misc/gxkb/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +    rev    = "REL_7-13-0";
-> +    sha256 = "13bnnidzp0q7c6jz7vcfamfi884h8q654n3x3f2b2clfpng0cc0v";
+> +    owner = "zen-tools";
+> +    repo = "gxkb";
+> +    rev = "v${version}";
+> +    sha256 = "1fmppvpfz8rip71agsc464fdz423qw0xy8i3pcic14cy5gcwh069";
 > +  };
 > +
-> +  phases = [
-> +    "unpackPhase"
-> +    "installPhase"
-> +  ];
+> +  nativeBuildInputs = [ pkg-config autoreconfHook ];
+> +  buildInputs = [ gtk3 libwnck3 libxklavier ] ++ (lib.optional appindicatorSupport libayatana-appindicator-gtk3);
 
-```suggestion
-```
-
-please disable phases you wish to not run instead.
+fixed
