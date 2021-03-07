@@ -1,53 +1,30 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.20.110 -> 1.21.73
-Date: Sun, 07 Mar 2021 17:39:37 +0000
-Message-ID: <115346.patch.609c508f520b@nixpkgs.nixlore.dev>
-In-Reply-To: <115346@nixpkgs.nixlore.dev>
-References: <115346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] phppgadmin: init at 7.13.0; nixos/phppgadmin: added phppgadmin module using php-fpm and nginx
+Date: Sun, 07 Mar 2021 17:39:38 +0000
+Message-ID: <115328.rc589063231@nixpkgs.nixlore.dev>
+In-Reply-To: <115328.patch.adc939237f49@nixpkgs.nixlore.dev>
+References: <115328@nixpkgs.nixlore.dev> <115328.patch.adc939237f49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115346/commits/609c508f520b29fc67ea33f93afcea495c6d895b
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115328#discussion_r589063231
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fcd759da4e063af8f03bb67173bfa2ea3ff35460)
----
- pkgs/applications/networking/browsers/brave/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/web-apps/phppgadmin/default.nix b/pkgs/servers/web-apps/phppgadmin/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    rev    = "REL_7-13-0";
+> +    sha256 = "13bnnidzp0q7c6jz7vcfamfi884h8q654n3x3f2b2clfpng0cc0v";
+> +  };
+> +
+> +  phases = [
+> +    "unpackPhase"
+> +    "installPhase"
+> +  ];
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index 2c7460fe350b..bd97c957bbfe 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -30,6 +30,7 @@
- , libXrandr
- , libXrender
- , libXScrnSaver
-+, libxshmfence
- , libXtst
- , mesa
- , nspr
-@@ -72,6 +73,7 @@ rpath = lib.makeLibraryPath [
-   libXi
-   libXrandr
-   libXrender
-+  libxshmfence
-   libXtst
-   libuuid
-   mesa
-@@ -88,11 +90,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.20.110";
-+  version = "1.21.73";
- 
-   src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    sha256 = "0xmf74qh85f2jvi90q4cw2n7cvx5p46xmdr2iznfy09hdsymxfry";
-+    sha256 = "12jkj9h1smipqlkidnd3r492yfnncl0b2dmjq22qp2vsrscc3jfg";
-   };
- 
-   dontConfigure = true;
+```suggestion
+```
+
+please disable phases you wish to not run instead.
