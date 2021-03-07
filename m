@@ -1,17 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pantheon-tweaks
-Date: Sun, 07 Mar 2021 12:50:19 +0000
-Message-ID: <115222.c792274051@nixpkgs.nixlore.dev>
-In-Reply-To: <115222@nixpkgs.nixlore.dev>
-References: <115222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sccache: add dist-server build
+Date: Sun, 07 Mar 2021 12:51:04 +0000
+Message-ID: <115320.r605842731@nixpkgs.nixlore.dev>
+In-Reply-To: <115320@nixpkgs.nixlore.dev>
+References: <115320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115222#issuecomment-792274051
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115320#pullrequestreview-605842731
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Then we should probably do it once Pantheon in NixOS advances to whatever version elementary OS 6 Odin will have - this'll probably happen once elementary OS 6 will get released.
+Approved.
 
-Ah yes, the repo says "Pantheon Tweaks is currently only supported on elementary OS Odin" :+1:
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
