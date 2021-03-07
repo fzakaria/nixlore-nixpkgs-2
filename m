@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groonga: 10.1.1 -> 11.0.0
-Date: Sun, 07 Mar 2021 16:49:02 +0000
-Message-ID: <112629.merged.1615135742@nixpkgs.nixlore.dev>
-In-Reply-To: <112629@nixpkgs.nixlore.dev>
-References: <112629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: provide a deterministically built gcc
+Date: Sun, 07 Mar 2021 19:07:43 +0000
+Message-ID: <112928.c792334805@nixpkgs.nixlore.dev>
+In-Reply-To: <112928@nixpkgs.nixlore.dev>
+References: <112928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112629
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112928#issuecomment-792334805
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8dedbf25b96c3082f6aee12297a98b239dc160f5.
+Tentatively milestoning this for 21.05 - I think all the concerns have been addressed here, and we are oh so close to a fully reproducible ISO :)
