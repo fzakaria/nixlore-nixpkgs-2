@@ -1,49 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Infinite recursion in targetPackages.stdenv for LLVM cross targets
-Date: Sun, 07 Mar 2021 18:19:39 +0000
-Message-ID: <115348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] pythonPackages.ansible-lint: 4.3.7 -> 5.0.2
+Date: Sun, 07 Mar 2021 18:20:22 +0000
+Message-ID: <115349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115348
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115349
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-Cannot peer into `targetPackages.stdenv` when cross-compiling from a GCC build platfrom to an LLVM platform. 
-Or I'm doing something wrong.
+###### Things done
 
-**To Reproduce**
-```
-let
-  system = builtins.currentSystem;
-  pkgs = import ./. {
-    localSystem = {
-      inherit system;
-      useLLVM = false;
-    };
-    crossSystem = {
-      inherit system;
-      useLLVM = true;
-    };
-  };
-in pkgs.targetPackages.stdenv.cc
-```
-
-**Additional context**
-Would be nice to inspect targetPackages.stdenv to build a compiler wrapper for Nim - #115195
-
-**Notify maintainers**
-@Ericson2314
-
-**Metadata**
- - system: `"aarch64-linux"`
- - host os: `Linux 5.7.19, NixOS, 21.03.20210126.79e5761 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20201201_5a6ddb3`
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/115348
+GitHub: https://github.com/NixOS/nixpkgs/pull/115349
+base-commit: a3b4d142880b40453e5a1b6416f92dc5bd7ef0e1
