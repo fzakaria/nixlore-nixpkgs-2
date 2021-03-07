@@ -1,92 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pylint-flask-sqlalchemy: init at 0.2.0
-Date: Sun, 07 Mar 2021 20:54:54 +0000
-Message-ID: <115358.c792351283@nixpkgs.nixlore.dev>
-In-Reply-To: <115358@nixpkgs.nixlore.dev>
-References: <115358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mopidy-local: 3.2.0 -> 3.2.1
+Date: Sun, 07 Mar 2021 20:58:06 +0000
+Message-ID: <115362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115358#issuecomment-792351283
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115362
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115358` at c5c50401 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built:
+https://github.com/mopidy/mopidy-local/releases/tag/v3.2.1
 
-- python38Packages.pylint-flask-sqlalchemy <https://gist.github.com/057a7497ce638e0088bd3a78683a84ad>
+###### Things done
 
-  2 suggestions:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: duplicate-check-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/duplicate-check-inputs.md>
+I also tested building a custom Mopidy derivation with the `mopidy-local` extension enabled.
 
-Dependencies listed in `propagatedBuildInputs` should not be repeated in `checkInputs`.
-
-Detected duplicates:
-
-- python3.8-Flask-SQLAlchemy-2.4.4
-
-Near pkgs/development/python-modules/pylint-flask-sqlalchemy/default.nix:28:3:
-```
-   |
-28 |   checkInputs = [ pytest flask_sqlalchemy ];
-   |   ^
-```
-Near pkgs/development/python-modules/pylint-flask-sqlalchemy/default.nix:24:3:
-```
-   |
-24 |   propagatedBuildInputs = [
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/development/python-modules/pylint-flask-sqlalchemy/default.nix:39:5:
-```
-   |
-39 |     license = licenses.gpl2;
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 115358` at c5c50401 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- python38Packages.pylint-flask-sqlalchemy <https://gist.github.com/f275e48fa0673a5e0a21e631f53a6f32>
-
-  2 suggestions:
-
-- warning: duplicate-check-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/duplicate-check-inputs.md>
-
-Dependencies listed in `propagatedBuildInputs` should not be repeated in `checkInputs`.
-
-Detected duplicates:
-
-- python3.8-Flask-SQLAlchemy-2.4.4
-
-Near pkgs/development/python-modules/pylint-flask-sqlalchemy/default.nix:28:3:
-```
-   |
-28 |   checkInputs = [ pytest flask_sqlalchemy ];
-   |   ^
-```
-Near pkgs/development/python-modules/pylint-flask-sqlalchemy/default.nix:24:3:
-```
-   |
-24 |   propagatedBuildInputs = [
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/development/python-modules/pylint-flask-sqlalchemy/default.nix:39:5:
-```
-   |
-39 |     license = licenses.gpl2;
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115362
+base-commit: 9be5456c668aba325ea8ed4646b8f72921a3f0b5
