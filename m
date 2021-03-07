@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/steam: Add port forwarding options
-Date: Sun, 07 Mar 2021 13:22:17 +0000
-Message-ID: <113714.merged.1615123337@nixpkgs.nixlore.dev>
-In-Reply-To: <113714@nixpkgs.nixlore.dev>
-References: <113714@nixpkgs.nixlore.dev>
+Subject: Re: mullvad 2021.1 cannot connect to server
+Date: Sun, 07 Mar 2021 15:03:15 +0000
+Message-ID: <113589.c792293034@nixpkgs.nixlore.dev>
+In-Reply-To: <113589@nixpkgs.nixlore.dev>
+References: <113589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113714
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113589#issuecomment-792293034
+X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f38b9b258f3f4db5ecf7dd27a7d5b48f23202843.
+@pinkisemils thanks for having a look! Which firewall rules would you need? Or shall we wait for you to try and fix it on your end first?
