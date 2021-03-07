@@ -1,42 +1,52 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/79] pythonPackages.fastecdsa: switch to disabledTestPaths
-Date: Sun, 07 Mar 2021 21:01:06 +0000
-Message-ID: <115365.patch.fafbbc1ab27f@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/79] pythonPackages.fints: switch to pytestCheckHook
+Date: Sun, 07 Mar 2021 21:01:07 +0000
+Message-ID: <115365.patch.3c6d64ae4a96@nixpkgs.nixlore.dev>
 In-Reply-To: <115365@nixpkgs.nixlore.dev>
 References: <115365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115365/commits/fafbbc1ab27fe4a5a770cc8402b226b047e10abb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115365/commits/3c6d64ae4a963aa90e964346b8a76c4e2634ee79
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fastecdsa/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/fints/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fastecdsa/default.nix b/pkgs/development/python-modules/fastecdsa/default.nix
-index 04d9da87c5c1..2f4a9e820f8f 100644
---- a/pkgs/development/python-modules/fastecdsa/default.nix
-+++ b/pkgs/development/python-modules/fastecdsa/default.nix
-@@ -19,15 +19,15 @@ buildPythonPackage rec {
-   checkInputs = [ pytestCheckHook ];
+diff --git a/pkgs/development/python-modules/fints/default.nix b/pkgs/development/python-modules/fints/default.nix
+index c4dfc04046b7..863e9cbf509c 100644
+--- a/pkgs/development/python-modules/fints/default.nix
++++ b/pkgs/development/python-modules/fints/default.nix
+@@ -1,7 +1,7 @@
+ { lib, buildPythonPackage, fetchFromGitHub, isPy27
+ , bleach
+ , mt-940
+-, pytest
++, pytestCheckHook
+ , requests
+ , sepaxml
+ }:
+@@ -20,12 +20,16 @@ buildPythonPackage rec {
  
-   # skip tests which require being online to download test vectors
--  pytestFlags = [
--     "--ignore=fastecdsa/tests/test_wycheproof_vectors.py"
--     "--ignore=fastecdsa/tests/test_rfc6979_ecdsa.py"
+   propagatedBuildInputs = [ requests mt-940 sepaxml bleach ];
+ 
+-  checkInputs = [ pytest ];
++  checkInputs = [ pytestCheckHook ];
+ 
+   # ignore network calls and broken fixture
+-  checkPhase = ''
+-    pytest . --ignore=tests/test_client.py -k 'not robust_mode'
+-  '';
 +  disabledTestPaths = [
-+     "fastecdsa/tests/test_wycheproof_vectors.py"
-+     "fastecdsa/tests/test_rfc6979_ecdsa.py"
-   ];
++    "tests/test_client.py"
++  ];
++
++  disabledTests = [
++    "robust_mode"
++];
  
-   # skip tests for now, they fail with
-   # ImportError: cannot import name '_ecdsa' from 'fastecdsa'
-   # but the installed package works just fine
--  doCheck = false;
-+  # doCheck = false;
- 
-   pythonImportsCheck = [ "fastecdsa" ];
- 
+   meta = with lib; {
+     homepage = "https://github.com/raphaelm/python-fints/";
