@@ -1,13 +1,13 @@
-From: "luc65r" <luc65r@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] deemix: init at 2.0.16
-Date: Sat, 06 Mar 2021 14:02:04 +0000
-Message-ID: <108942.rc588885819@nixpkgs.nixlore.dev>
+Date: Sun, 07 Mar 2021 02:45:01 +0000
+Message-ID: <108942.rc588962128@nixpkgs.nixlore.dev>
 In-Reply-To: <108942.rc587962346@nixpkgs.nixlore.dev>
 References: <108942@nixpkgs.nixlore.dev> <108942.rc587962346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108942#discussion_r588885819
-X-GitHub-Login: luc65r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108942#discussion_r588962128
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = false; # tcp: protocol not found
 
-It fails the same way tests do:
-```
-File "/nix/store/rdgah0m8hww9pidmjbay2hjf81hnyzmj-python3.8-dnspython-1.16.0/lib/python3.8/site-packages/dns/rdtypes/IN/WKS.py", line 25, in <module>
-    _proto_tcp = socket.getprotobyname('tcp')
-OSError: protocol not found
-```
+That shouldn't happen. If this is not working the package wont work.
