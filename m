@@ -1,29 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gxkb: init at 0.9.0
-Date: Sun, 07 Mar 2021 18:55:00 +0000
-Message-ID: <115323.rc589071898@nixpkgs.nixlore.dev>
-In-Reply-To: <115323.patch.c52c5cde0fab@nixpkgs.nixlore.dev>
-References: <115323@nixpkgs.nixlore.dev> <115323.patch.c52c5cde0fab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unionfs-fuse: enable darwin
+Date: Sun, 07 Mar 2021 18:56:10 +0000
+Message-ID: <115318.rc589072015@nixpkgs.nixlore.dev>
+In-Reply-To: <115318.patch.5a49c9599d8b@nixpkgs.nixlore.dev>
+References: <115318@nixpkgs.nixlore.dev> <115318.patch.5a49c9599d8b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115323#discussion_r589071898
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115318#discussion_r589072015
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/gxkb/default.nix b/pkgs/applications/misc/gxkb/default.nix
-> @@ -0,0 +1,29 @@
+> diff --git a/pkgs/tools/filesystems/unionfs-fuse/default.nix b/pkgs/tools/filesystems/unionfs-fuse/default.nix
+> @@ -12,23 +12,31 @@ stdenv.mkDerivation rec {
 > [...]
-> +    rev = "v${version}";
-> +    sha256 = "1fmppvpfz8rip71agsc464fdz423qw0xy8i3pcic14cy5gcwh069";
-> +  };
+> +      --replace '/usr/local/include/osxfuse/fuse' '${osxfuse}/include/osxfuse/fuse'
+> +    substituteInPlace src/CMakeLists.txt \
+> +      --replace 'target_link_libraries(unionfs fuse pthread)' 'target_link_libraries(unionfs osxfuse pthread)'
+> +  '';
 > +
-> +  nativeBuildInputs = [ pkg-config autoreconfHook ];
-> +  buildInputs = [ gtk3 libwnck3 libxklavier ] ++ lib.optional appindicatorSupport libayatana-appindicator-gtk3;
-> +
-> +  configureFlags = lib.optional appindicatorSupport  "--enable-appindicator=yes";
+>    nativeBuildInputs = [ cmake ];
+> -  buildInputs = [ fuse ];
+> +  buildInputs = lib.optional stdenv.isLinux fuse ++ lib.optional stdenv.isDarwin osxfuse;
+
+I think everyone else uses fuse:
 
 ```suggestion
-  configureFlags = lib.optional appindicatorSupport "--enable-appindicator=yes";
+  buildInputs = [ (if stdenv.isDarwin osxfuse else fuse) ];
 ```
