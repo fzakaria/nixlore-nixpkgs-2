@@ -1,31 +1,29 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libtorch-bin: do not install static libraries
-Date: Mon, 08 Mar 2021 08:42:24 +0000
-Message-ID: <115389.patch.e8e5d07cdd93@nixpkgs.nixlore.dev>
-In-Reply-To: <115389@nixpkgs.nixlore.dev>
-References: <115389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] fcitx5: 5.0.4 -> 5.0.5
+Date: Mon, 08 Mar 2021 08:43:22 +0000
+Message-ID: <115386.rc589252390@nixpkgs.nixlore.dev>
+In-Reply-To: <115386.patch.7323852cf206@nixpkgs.nixlore.dev>
+References: <115386@nixpkgs.nixlore.dev> <115386.patch.7323852cf206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115389/commits/e8e5d07cdd9350e7bbd7f1bf940e0e15d41382d6
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115386#discussion_r589252390
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/science/math/libtorch/bin.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix
+> @@ -19,23 +20,25 @@
+> [...]
+> -    sha256 = "sha256-+BzXbZyzC3fvLqysufblk0zK9fAg5jslVdm/v3jz4B4=";
+> +    sha256 = "sha256-rP0L7D7VdbNSmwQhnS5tvQT4FS3qpOnuBTQQp82O5fE=";
+>    };
+>  
+>    cmakeFlags = [
+>      "-DGOBJECT_INTROSPECTION_GIRDIR=share/gir-1.0"
+>      "-DGOBJECT_INTROSPECTION_TYPELIBDIR=lib/girepository-1.0"
+> +    "-DCMAKE_CXX_STANDARD_INCLUDE_DIRECTORIES=${glib.dev}/include/gio-unix-2.0"
 
-diff --git a/pkgs/development/libraries/science/math/libtorch/bin.nix b/pkgs/development/libraries/science/math/libtorch/bin.nix
-index 301b54f7dc40..481836a4e115 100644
---- a/pkgs/development/libraries/science/math/libtorch/bin.nix
-+++ b/pkgs/development/libraries/science/math/libtorch/bin.nix
-@@ -38,7 +38,7 @@ in stdenv.mkDerivation {
- 
-   installPhase = ''
-     # Copy headers and CMake files.
--    install -Dm755 -t $dev/lib lib/*.a
-+    mkdir -p $dev
-     cp -r include $dev
-     cp -r share $dev
- 
+```suggestion
+    "-DCMAKE_CXX_STANDARD_INCLUDE_DIRECTORIES=${lib.getDev glib}/include/gio-unix-2.0"
+```
