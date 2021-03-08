@@ -1,27 +1,15 @@
-From: "hugolgst" <hugolgst@users.noreply.github.com>
+From: "yoctocell" <yoctocell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shticker-book-unwritten: init at 1.0.3
-Date: Mon, 08 Mar 2021 16:03:19 +0000
-Message-ID: <115422.rc589539670@nixpkgs.nixlore.dev>
-In-Reply-To: <115422@nixpkgs.nixlore.dev>
-References: <115422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile: 2.2.7 -> 3.0.5
+Date: Mon, 08 Mar 2021 16:03:22 +0000
+Message-ID: <115419.c792858530@nixpkgs.nixlore.dev>
+In-Reply-To: <115419@nixpkgs.nixlore.dev>
+References: <115419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115422#discussion_r589539670
-X-GitHub-Login: hugolgst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115419#issuecomment-792858530
+X-GitHub-Login: yoctocell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/shticker_book_unwritten/default.nix b/pkgs/games/shticker_book_unwritten/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "shticker_book_unwritten";
-> +  version = "1.0.3";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "JonathanHelianthicusDoe";
-> +    repo = "shticker_book_unwritten";
-
-in order to simplify the code, you could avoid repeating the name by using `inherit`
+Sorry for the review requests, I had to do some rebasing to target staging.
