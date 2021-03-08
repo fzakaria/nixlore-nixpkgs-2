@@ -1,36 +1,28 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugin.nvim-treesitter: Add withPlugins
-Date: Mon, 08 Mar 2021 19:13:41 +0000
-Message-ID: <115445.rc589680075@nixpkgs.nixlore.dev>
-In-Reply-To: <115445.patch.f181454e9f2a@nixpkgs.nixlore.dev>
-References: <115445@nixpkgs.nixlore.dev> <115445.patch.f181454e9f2a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: apply patch for stream component tests
+Date: Mon, 08 Mar 2021 19:20:01 +0000
+Message-ID: <115311.rc589683899@nixpkgs.nixlore.dev>
+In-Reply-To: <115311.patch.4bd09f9889a5@nixpkgs.nixlore.dev>
+References: <115311@nixpkgs.nixlore.dev> <115311.patch.4bd09f9889a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115445#discussion_r589680075
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115311#discussion_r589683899
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-> @@ -334,6 +336,33 @@ self: super: {
-> [...]
-> +  # pkgs.vimPlugins.nvim-treesitter.withPlugins (builtins.attrValues pkgs.tree-sitter.builtGrammars)
-> +  nvim-treesitter = super.nvim-treesitter.overrideAttrs (old: {
-> +    passthru.withPlugins =
-> +      grammars:
-> +      self.nvim-treesitter.overrideAttrs (_: {
-> +        postPatch =
-> +          let
-> +            symLinks = map
+> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+> @@ -84,7 +89,13 @@ in with py.pkgs; buildPythonApplication rec {
+>    };
+>  
+>    # leave this in, so users don't have to constantly update their downstream patch handling
+> -  patches = [];
+> +  patches = [
+> +    (fetchpatch {
+> +      #  Add timeouts in stream tests to prevent possible hangs
+> +      url = "https://github.com/home-assistant/core/pull/47638.patch";
 
 ```suggestion
-      grammarFn:
-      self.nvim-treesitter.overrideAttrs (_: {
-        postPatch =
-          let
-            grammars = grammarFn super.tree-siter.builtGrammars;
-            symLinks = map
+      url = "https://github.com/home-assistant/core/commit/740edbb653a16f01c0cf9ed309492663266e9c6a.patch";
 ```
-
-I think having `withPlugins` take a function would make it more familiar and retain the current style of `withPlugins` from other packages (otherwise this lead to design dissonance I think)
