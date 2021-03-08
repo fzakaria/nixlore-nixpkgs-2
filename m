@@ -1,20 +1,15 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shticker-book-unwritten: init at 1.0.3
-Date: Mon, 08 Mar 2021 18:23:53 +0000
-Message-ID: <115422.rc589648143@nixpkgs.nixlore.dev>
-In-Reply-To: <115422.rc589641472@nixpkgs.nixlore.dev>
-References: <115422@nixpkgs.nixlore.dev> <115422.rc589641472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.Babel: 2.7.0 -> 2.9.0
+Date: Mon, 08 Mar 2021 18:23:59 +0000
+Message-ID: <115403.c792971064@nixpkgs.nixlore.dev>
+In-Reply-To: <115403@nixpkgs.nixlore.dev>
+References: <115403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115422#discussion_r589648143
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115403#issuecomment-792971064
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/shticker_book_unwritten/update-cargo-lock.sh b/pkgs/games/shticker_book_unwritten/update-cargo-lock.sh
-> @@ -0,0 +1,18 @@
-> +#! /usr/bin/env nix-shell
-> +#! nix-shell -i bash -p jq cargo git
-
-missing coreutils (`cut`, `mktemp`, `rm`)
+/rebase staging
