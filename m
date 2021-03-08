@@ -1,31 +1,30 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/17] ethash: expand platforms to unix
-Date: Mon, 08 Mar 2021 16:32:35 +0000
-Message-ID: <115424.patch.10e7da1041b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/17] gensio: expand platforms to unix
+Date: Mon, 08 Mar 2021 16:32:36 +0000
+Message-ID: <115424.patch.23d7ea3d2a44@nixpkgs.nixlore.dev>
 In-Reply-To: <115424@nixpkgs.nixlore.dev>
 References: <115424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115424/commits/10e7da1041b5eb09b1c14d37fd66741e26ab7c82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115424/commits/23d7ea3d2a44e4335fcdf483a2a390a97114e2cd
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ethash/default.nix | 2 +-
+ pkgs/development/libraries/gensio/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/ethash/default.nix b/pkgs/development/libraries/ethash/default.nix
-index 0a10fa3c48c1..2c9eb3ca4444 100644
---- a/pkgs/development/libraries/ethash/default.nix
-+++ b/pkgs/development/libraries/ethash/default.nix
-@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "PoW algorithm for Ethereum 1.0 based on Dagger-Hashimoto";
-     homepage = "https://github.com/ethereum/ethash";
--    platforms = [ "x86_64-linux" ];
+diff --git a/pkgs/development/libraries/gensio/default.nix b/pkgs/development/libraries/gensio/default.nix
+index 4efc713bb1d7..aef412468a95 100644
+--- a/pkgs/development/libraries/gensio/default.nix
++++ b/pkgs/development/libraries/gensio/default.nix
+@@ -34,6 +34,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://sourceforge.net/projects/ser2net/";
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ emantor ];
+-    platforms = with platforms; linux;
 +    platforms = platforms.unix;
-     maintainers = with maintainers; [ nand0p ];
-     license = licenses.asl20;
    };
+ }
