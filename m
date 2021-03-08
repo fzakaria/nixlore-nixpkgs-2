@@ -1,39 +1,19 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] akvcam: 1.1.1 -> 1.2.0
-Date: Sun, 07 Mar 2021 01:21:30 +0000
-Message-ID: <110741.c792144302@nixpkgs.nixlore.dev>
+Date: Mon, 08 Mar 2021 06:50:09 +0000
+Message-ID: <110741.r606002763@nixpkgs.nixlore.dev>
 In-Reply-To: <110741@nixpkgs.nixlore.dev>
 References: <110741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110741#issuecomment-792144302
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110741#pullrequestreview-606002763
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 110741` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages marked as broken and skipped:
+LGTM
 
-- linuxPackages-libre.akvcam
-- linuxPackages_latest-libre.akvcam
-
-  16 packages built:
-
-- linuxPackages.akvcam
-- linuxPackages_4_14.akvcam
-- linuxPackages_4_19.akvcam
-- linuxPackages_4_4.akvcam
-- linuxPackages_4_9.akvcam
-- linuxPackages_5_10.akvcam
-- linuxPackages_5_11.akvcam
-- linuxPackages_hardened.akvcam
-- linuxPackages_latest_hardened.akvcam
-- linuxPackages_latest_xen_dom0.akvcam
-- linuxPackages_latest_xen_dom0_hardened.akvcam
-- linuxPackages_lqx.akvcam
-- linuxPackages_testing_bcachefs.akvcam
-- linuxPackages_xen_dom0.akvcam
-- linuxPackages_xen_dom0_hardened.akvcam
-- linuxPackages_zen.akvcam
+Reviewed-by: freezeboy <freezeboy@users.noreply.github.com>
