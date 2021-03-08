@@ -1,15 +1,39 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] awscli: 1.19.20 -> 1.19.22
-Date: Mon, 08 Mar 2021 18:58:14 +0000
-Message-ID: <115431.merged.1615229894@nixpkgs.nixlore.dev>
-In-Reply-To: <115431@nixpkgs.nixlore.dev>
-References: <115431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugin.nvim-treesitter: Add withPlugins
+Date: Mon, 08 Mar 2021 18:59:03 +0000
+Message-ID: <115445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115431
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115445
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4de789d6e136c6b938dc72e8e2b906cf51f54d59.
+###### Motivation for this change
+
+Add `withPlugins` function to passthru attribute set. It allows to install nvim-treesitter with tree-sitter grammars.
+
+Usage example:
+```nix
+pkgs.vimPlugins.nvim-treesitter.withPlugins (p: [ p.tree-sitter-c p.tree-sitter-java ... ])
+# or for all grammars:
+pkgs.vimPlugins.nvim-treesitter.withPlugins (p: builtins.attrValues p)
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115445
+base-commit: fab58377abea3fb53c5781cff510d908ea23e92c
