@@ -1,27 +1,19 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ginkgo: 1.15.0 -> 1.15.1
-Date: Mon, 08 Mar 2021 14:49:52 +0000
-Message-ID: <115392.rc589477954@nixpkgs.nixlore.dev>
-In-Reply-To: <115392.rc589418735@nixpkgs.nixlore.dev>
-References: <115392@nixpkgs.nixlore.dev> <115392.rc589418735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dovecot: 2.3.13 -> 2.3.14, dovecot_pigeonhole: 0.5.13 -> 0.5.14
+Date: Mon, 08 Mar 2021 14:50:43 +0000
+Message-ID: <115153.c792806505@nixpkgs.nixlore.dev>
+In-Reply-To: <115153@nixpkgs.nixlore.dev>
+References: <115153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115392#discussion_r589477954
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115153#issuecomment-792806505
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ginkgo/default.nix b/pkgs/development/tools/ginkgo/default.nix
-> @@ -2,15 +2,15 @@
-> [...]
->      repo = "ginkgo";
->      rev = "v${version}";
-> -    sha256 = "sha256-NvScoKnLr0herVrjEnij45yN0MxC/MoRJJHcy59rOuA=";
-> +    sha256 = "sha256-w2eP8mDGHHZGYQUU7lOe7gp3tdr9VO/NP5fFBWOWt/A=";
->    };
-> -  vendorSha256 = "sha256-xBa2n2BV+aXPCZ3G+rFIqHtjcXfs1rDjKbmRzjaDSb8=";
-> +  vendorSha256 = "sha256-fB9/cf2VOMXWLHnnHJZDmOutIUvPleWBGCirJrypCts=";
->    doCheck = false;
+> > usually we prefer to have only one file touched per commit
+> 
+> we do?
 
-Unfortunately not, the tests rely on `$GOROOT` to be set.
+That's my best interpretation from previous commits that I've seen, and https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes. There's obvious exceptions for e.g. changing ``all-packages.nix`` and the ``/package_name/default.nix`` files, or treewide changes.
