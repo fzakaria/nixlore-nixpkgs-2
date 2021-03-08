@@ -1,19 +1,27 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traefik: 2.4.3 -> 2.4.6
-Date: Mon, 08 Mar 2021 15:53:09 +0000
-Message-ID: <115401.c792848459@nixpkgs.nixlore.dev>
-In-Reply-To: <115401@nixpkgs.nixlore.dev>
-References: <115401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shticker-book-unwritten: init at 1.0.3
+Date: Mon, 08 Mar 2021 16:03:19 +0000
+Message-ID: <115422.rc589539670@nixpkgs.nixlore.dev>
+In-Reply-To: <115422@nixpkgs.nixlore.dev>
+References: <115422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115401#issuecomment-792848459
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115422#discussion_r589539670
+X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115401` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/games/shticker_book_unwritten/default.nix b/pkgs/games/shticker_book_unwritten/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "shticker_book_unwritten";
+> +  version = "1.0.3";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "JonathanHelianthicusDoe";
+> +    repo = "shticker_book_unwritten";
 
-  1 package built:
-
-- traefik
+in order to simplify the code, you could avoid repeating the name by using `inherit`
