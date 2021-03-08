@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.0.31 -> 6.0.33
-Date: Mon, 08 Mar 2021 07:35:45 +0000
-Message-ID: <115384.c792541505@nixpkgs.nixlore.dev>
-In-Reply-To: <115384@nixpkgs.nixlore.dev>
-References: <115384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] python3Packages.aiohttp: 3.7.4 -> 3.7.4.post0
+Date: Mon, 08 Mar 2021 07:44:06 +0000
+Message-ID: <115351.c792546115@nixpkgs.nixlore.dev>
+In-Reply-To: <115351@nixpkgs.nixlore.dev>
+References: <115351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115384#issuecomment-792541505
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115351#issuecomment-792546115
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115384` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- msf (metasploit)
+@mweinelt I think you're mixing up something. werkzeug builds fine on master (which was the last staging-next cycle). Note on staging-next many jobs have been aborted by me since it was already merged into master.
