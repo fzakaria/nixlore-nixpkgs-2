@@ -1,53 +1,56 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] dav1d: 0.8.1 -> 0.8.2 (#114141)
-Date: Mon, 08 Mar 2021 18:18:42 +0000
-Message-ID: <115434.patch.5dcd93de335f@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] pythonPackages.psutils: use pytestCheckHook
+Date: Mon, 08 Mar 2021 18:18:43 +0000
+Message-ID: <115434.patch.ce9b57bc3949@nixpkgs.nixlore.dev>
 In-Reply-To: <115434@nixpkgs.nixlore.dev>
 References: <115434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115434/commits/5dcd93de335f51542d672a989a8375f0aca8f586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115434/commits/ce9b57bc3949333318bfa207074c9f3e9f4905cf
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/dav1d/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../python-modules/psutil/default.nix          | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/dav1d/default.nix b/pkgs/development/libraries/dav1d/default.nix
-index 2b9357e3ef0f..51df5a9254a5 100644
---- a/pkgs/development/libraries/dav1d/default.nix
-+++ b/pkgs/development/libraries/dav1d/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv, fetchFromGitLab
- , meson, ninja, nasm, pkg-config
-+, xxHash
- , withTools ? false # "dav1d" binary
- , withExamples ? false, SDL2 # "dav1dplay" binary
- , useVulkan ? false, libplacebo, vulkan-loader, vulkan-headers
-@@ -9,19 +10,20 @@ assert useVulkan -> withExamples;
+diff --git a/pkgs/development/python-modules/psutil/default.nix b/pkgs/development/python-modules/psutil/default.nix
+index 6760ff168e56..0871ca6a2087 100644
+--- a/pkgs/development/python-modules/psutil/default.nix
++++ b/pkgs/development/python-modules/psutil/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, buildPythonPackage, fetchPypi, isPy27, python
+ , darwin
+-, pytest
++, pytestCheckHook
+ , mock
+ , ipaddress
+ , unittest2
+@@ -18,15 +18,19 @@ buildPythonPackage rec {
+   # arch doesn't report frequency is the same way
+   # tests segfaults on darwin https://github.com/giampaolo/psutil/issues/1715
+   doCheck = !stdenv.isDarwin && stdenv.isx86_64;
+-  checkInputs = [ pytest ]
++  checkInputs = [ pytestCheckHook ]
+     ++ lib.optionals isPy27 [ mock ipaddress unittest2 ];
+-  # out must be referenced as test import paths are relative
++  pytestFlagsArray = [
++    "$out/${python.sitePackages}/psutil/tests/test_system.py"
++  ];
+   # disable tests which don't work in sandbox
+   # cpu_times is flakey on darwin
+-  checkPhase = ''
+-    pytest $out/${python.sitePackages}/psutil/tests/test_system.py \
+-      -k 'not user and not disk_io_counters and not sensors_battery and not cpu_times'
+-  '';
++  disabledTests = [
++    "user"
++    "disk_io_counters"
++    "sensors_battery"
++    "cpu_times"
++  ];
  
- stdenv.mkDerivation rec {
-   pname = "dav1d";
--  version = "0.8.1";
-+  version = "0.8.2";
+   buildInputs = lib.optionals stdenv.isDarwin [ darwin.IOKit ];
  
-   src = fetchFromGitLab {
-     domain = "code.videolan.org";
-     owner = "videolan";
-     repo = pname;
-     rev = version;
--    sha256 = "1820fpmmq1vxjzjmza6ydk4fgxipb8gmcc5skybki64qn7410v7x";
-+    sha256 = "0plmnxpz66yv3nqv1kgbyyfnwfqi9dqs0zbsdj488i6464a1m6si";
-   };
- 
-   nativeBuildInputs = [ meson ninja nasm pkg-config ];
-   # TODO: doxygen (currently only HTML and not build by default).
--  buildInputs = lib.optional withExamples SDL2
-+  buildInputs = [ xxHash ]
-+    ++ lib.optional withExamples SDL2
-     ++ lib.optionals useVulkan [ libplacebo vulkan-loader vulkan-headers ];
- 
-   mesonFlags= [
