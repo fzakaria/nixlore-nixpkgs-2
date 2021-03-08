@@ -1,48 +1,38 @@
 From: "Poscat" <poscat@mail.poscat.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] libime: 1.0.3 -> 1.0.4
-Date: Mon, 08 Mar 2021 07:44:28 +0000
-Message-ID: <115386.patch.291e9975ae37@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] fcitx5: 5.0.4 -> 5.0.5
+Date: Mon, 08 Mar 2021 07:44:29 +0000
+Message-ID: <115386.patch.7cdb1f193cd3@nixpkgs.nixlore.dev>
 In-Reply-To: <115386@nixpkgs.nixlore.dev>
 References: <115386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115386/commits/291e9975ae3705ab1d35cb2b5aa2365071e602bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115386/commits/7cdb1f193cd32dc74d9cecb684339e6af5535388
 X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libime/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/inputmethods/fcitx5/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libime/default.nix b/pkgs/development/libraries/libime/default.nix
-index f9fcdedf1803..f8dd672da914 100644
---- a/pkgs/development/libraries/libime/default.nix
-+++ b/pkgs/development/libraries/libime/default.nix
-@@ -18,21 +18,21 @@ let
-     url = "https://download.fcitx-im.org/data/lm_sc.3gm.arpa-${arpaVer}.tar.bz2";
-     sha256 = "0bqy3l7mif0yygjrcm65qallszgn17mvgyxhvz7a54zaamyan6vm";
-   };
--  dictVer = "20200715";
-+  dictVer = "20210203";
-   dict = fetchurl {
-     url = "https://download.fcitx-im.org/data/dict.utf8-${dictVer}.tar.xz";
--    sha256 = "1ln7r64j8mc7wz4j0q4v8wd68wy7qqz4bz1dpxk7zqbdvza6rhr3";
-+    sha256 = "1i3finrmzrfa2rqqb4jsm3nz70gbwgq3x53im0jqbkj0hg54ssrd";
-   };
+diff --git a/pkgs/tools/inputmethods/fcitx5/default.nix b/pkgs/tools/inputmethods/fcitx5/default.nix
+index e578fbf14432..1359f3dc42e5 100644
+--- a/pkgs/tools/inputmethods/fcitx5/default.nix
++++ b/pkgs/tools/inputmethods/fcitx5/default.nix
+@@ -41,13 +41,13 @@ let
  in
  stdenv.mkDerivation rec {
-   pname = "libime";
--  version = "1.0.3";
-+  version = "1.0.4";
+   pname = "fcitx5";
+-  version = "5.0.4";
++  version = "5.0.5";
  
    src = fetchFromGitHub {
      owner = "fcitx";
-     repo = "libime";
+     repo = "fcitx5";
      rev = version;
--    sha256 = "sha256-Ykj4/3yKUqK0BRqW1E2zFYNgeUOXQ1DsotmKU6c8vEg=";
-+    sha256 = "sha256-WWTe/TuwpICk+AXdpV7rxrKra0LBjkDxgEy6Xg29yzY=";
-     fetchSubmodules = true;
+-    sha256 = "sha256-2KGdR1m70Qatidzf/DZuFK3lc1t8z7sxjyhaxuc0Tqg=";
++    sha256 = "sha256-LHmIqetxJWvSxno9lDMZU4i7/n/d/Twsad/fjW2ttUw=";
    };
  
+   prePatch = ''
