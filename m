@@ -1,43 +1,41 @@
 From: "Yaroslav Bolyukin" <iam@lach.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] kwin: add pipewire dependency
-Date: Mon, 08 Mar 2021 18:22:16 +0000
-Message-ID: <115435.patch.dc3fa33f47fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] ksysguard: add netfilter, libnl dependencies
+Date: Mon, 08 Mar 2021 18:22:17 +0000
+Message-ID: <115435.patch.46804ad8ef60@nixpkgs.nixlore.dev>
 In-Reply-To: <115435@nixpkgs.nixlore.dev>
 References: <115435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115435/commits/dc3fa33f47fe4538c83c996e9dfb918a5a8ac474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115435/commits/46804ad8ef60d30f1c2f0b2e5ee6081f22744bea
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required for window thumbnails on wayland
-
 Signed-off-by: Yaroslav Bolyukin <iam@lach.pw>
 ---
- pkgs/desktops/plasma-5/kwin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/plasma-5/ksysguard.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/plasma-5/kwin/default.nix b/pkgs/desktops/plasma-5/kwin/default.nix
-index f0b07fba736e..f127cc37ee8c 100644
---- a/pkgs/desktops/plasma-5/kwin/default.nix
-+++ b/pkgs/desktops/plasma-5/kwin/default.nix
-@@ -12,7 +12,7 @@
-   kcoreaddons, kcrash, kdeclarative, kdecoration, kglobalaccel, ki18n,
-   kiconthemes, kidletime, kinit, kio, knewstuff, knotifications, kpackage,
-   kscreenlocker, kservice, kwayland, kwayland-server, kwidgetsaddons, kwindowsystem, kxmlgui,
--  plasma-framework, libcap, libdrm, mesa
-+  plasma-framework, libcap, libdrm, mesa, pipewire
+diff --git a/pkgs/desktops/plasma-5/ksysguard.nix b/pkgs/desktops/plasma-5/ksysguard.nix
+index 0581b8bde74a..27d0ab8a0fba 100644
+--- a/pkgs/desktops/plasma-5/ksysguard.nix
++++ b/pkgs/desktops/plasma-5/ksysguard.nix
+@@ -3,7 +3,8 @@
+   extra-cmake-modules, kdoctools,
+   libcap, libpcap, lm_sensors,
+   kconfig, kcoreaddons, kdelibs4support, ki18n, kiconthemes, kitemviews,
+-  knewstuff, libksysguard, qtbase
++  knewstuff, libksysguard, qtbase,
++  networkmanager-qt, libnl
  }:
  
- # TODO (ttuegel): investigate qmlplugindump failure
-@@ -31,7 +31,7 @@ mkDerivation {
-     kcoreaddons kcrash kdeclarative kdecoration kglobalaccel ki18n kiconthemes
-     kidletime kinit kio knewstuff knotifications kpackage kscreenlocker kservice
-     kwayland kwayland-server kwidgetsaddons kwindowsystem kxmlgui plasma-framework
--    libcap libdrm mesa
-+    libcap libdrm mesa pipewire
+ mkDerivation {
+@@ -12,6 +13,6 @@ mkDerivation {
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+   buildInputs = [
+     kconfig kcoreaddons kitemviews knewstuff kiconthemes libksysguard
+-    kdelibs4support ki18n libcap libpcap lm_sensors
++    kdelibs4support ki18n libcap libpcap lm_sensors networkmanager-qt libnl
    ];
-   outputs = [ "dev" "out" ];
-   patches = [
+ }
