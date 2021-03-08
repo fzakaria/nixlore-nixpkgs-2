@@ -1,15 +1,37 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.ctypes: 0.17.1 -> 0.18.0
-Date: Mon, 08 Mar 2021 20:28:42 +0000
-Message-ID: <115290.c793053595@nixpkgs.nixlore.dev>
-In-Reply-To: <115290@nixpkgs.nixlore.dev>
-References: <115290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/luksroot: sync the crypt-storage
+Date: Mon, 08 Mar 2021 20:29:35 +0000
+Message-ID: <115451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115290#issuecomment-793053595
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115451
+X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `torch` issue is unrelated to this pr. Hint: #115173.
+Add a sync command just after writing to the /crypt-storage file in order to reduce
+the possibilities of corruption errors.
+
+###### Motivation for this change
+cf. https://github.com/NixOS/nixpkgs/pull/107038#discussion_r589702901
+
+To be tested
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115451
+base-commit: 37a9affe1bae825ab230e8ed197d0f4af0f11fb1
