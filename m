@@ -1,24 +1,27 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bindfs: enable darwin
-Date: Mon, 08 Mar 2021 09:31:23 +0000
-Message-ID: <115319.rc589280686@nixpkgs.nixlore.dev>
-In-Reply-To: <115319.rc589096186@nixpkgs.nixlore.dev>
-References: <115319@nixpkgs.nixlore.dev> <115319.rc589096186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.agate-sql: 0.5.5 -> 0.5.6
+Date: Mon, 08 Mar 2021 09:32:06 +0000
+Message-ID: <115388.rc589281122@nixpkgs.nixlore.dev>
+In-Reply-To: <115388.rc589237897@nixpkgs.nixlore.dev>
+References: <115388@nixpkgs.nixlore.dev> <115388.rc589237897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115319#discussion_r589280686
-X-GitHub-Login: kalekseev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115388#discussion_r589281122
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/bindfs/default.nix b/pkgs/tools/filesystems/bindfs/default.nix
-> @@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/python-modules/agate-sql/default.nix b/pkgs/development/python-modules/agate-sql/default.nix
+> @@ -1,15 +1,30 @@
+> [...]
+> +    rev = version;
+> +    sha256 = "16rijcnvxrvw9mmyk4228dalrr2qb74y649g1l6qifiabx5ij78s";
 >    };
 >  
->    nativeBuildInputs = [ pkg-config ];
-> -  buildInputs = [ fuse ];
-> +  buildInputs = [ (if stdenv.isDarwin then osxfuse else fuse) ];
+> -  propagatedBuildInputs = [ agate sqlalchemy crate ];
+> +  propagatedBuildInputs = [ agate sqlalchemy ];
+> +
+> +  checkInputs = [ crate nose geojson ];
 
-Reformatted. I use https://github.com/nix-community/nixpkgs-fmt to format code on save and it produce quite decent results, at some point it may be accepted as a default formatter for that repo (that's stated as its goal in the readme).
-So probably it's better not to deviate much from the formatting produced by nixpkgs-fmt to decrease the size of the diff in future and don't have endless wars on format preferences.
+setuptools tests (`python setup.py tests`) are not executed anymore because setuptools no longer supports this. An external test runner is always needed nowadays.
