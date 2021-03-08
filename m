@@ -1,12 +1,12 @@
 From: "Yaroslav Bolyukin" <iam@lach.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] kdeFrameworks: 5.78 -> 5.79
-Date: Mon, 08 Mar 2021 18:22:22 +0000
-Message-ID: <115435.patch.4e25a98d4ec0@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] plasma5: 5.20.90 -> 5.21.0
+Date: Mon, 08 Mar 2021 18:22:23 +0000
+Message-ID: <115435.patch.cfaf8647df69@nixpkgs.nixlore.dev>
 In-Reply-To: <115435@nixpkgs.nixlore.dev>
 References: <115435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115435/commits/4e25a98d4ec09bdd1bf759dff9840b6a5a23069c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115435/commits/cfaf8647df69b30b1ffea94410ef9523c1b6c5ca
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,1061 +14,646 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Yaroslav Bolyukin <iam@lach.pw>
 ---
- .../libraries/kde-frameworks/fetch.sh         |   2 +-
- .../libraries/kde-frameworks/kcompletion.nix  |   9 +-
- .../libraries/kde-frameworks/kio/default.nix  |   7 +-
- .../libraries/kde-frameworks/srcs.nix         | 664 +++++++++---------
- 4 files changed, 335 insertions(+), 347 deletions(-)
+ pkgs/desktops/plasma-5/fetch.sh |   2 +-
+ pkgs/desktops/plasma-5/srcs.nix | 416 ++++++++++++++++----------------
+ 2 files changed, 209 insertions(+), 209 deletions(-)
 
-diff --git a/pkgs/development/libraries/kde-frameworks/fetch.sh b/pkgs/development/libraries/kde-frameworks/fetch.sh
-index 01d6a7ba2b1e..3ce0ca063ca1 100644
---- a/pkgs/development/libraries/kde-frameworks/fetch.sh
-+++ b/pkgs/development/libraries/kde-frameworks/fetch.sh
+diff --git a/pkgs/desktops/plasma-5/fetch.sh b/pkgs/desktops/plasma-5/fetch.sh
+index e6f0d185fc86..1a29cdadc34e 100644
+--- a/pkgs/desktops/plasma-5/fetch.sh
++++ b/pkgs/desktops/plasma-5/fetch.sh
 @@ -1 +1 @@
--WGET_ARGS=( https://download.kde.org/stable/frameworks/5.78/ -A '*.tar.xz' )
-+WGET_ARGS=( https://download.kde.org/stable/frameworks/5.79/ -A '*.tar.xz' )
-diff --git a/pkgs/development/libraries/kde-frameworks/kcompletion.nix b/pkgs/development/libraries/kde-frameworks/kcompletion.nix
-index 26e5a83dc21b..fdfe28db6c04 100644
---- a/pkgs/development/libraries/kde-frameworks/kcompletion.nix
-+++ b/pkgs/development/libraries/kde-frameworks/kcompletion.nix
-@@ -1,5 +1,5 @@
- {
--  mkDerivation, lib, fetchpatch,
-+  mkDerivation, lib,
-   extra-cmake-modules,
-   kconfig, kwidgetsaddons, qtbase, qttools
- }:
-@@ -7,13 +7,6 @@
- mkDerivation {
-   name = "kcompletion";
-   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
--  patches = [
--    # https://mail.kde.org/pipermail/distributions/2021-January/000928.html
--    (fetchpatch {
--      url = "https://invent.kde.org/frameworks/kcompletion/commit/7acda936f06193e9fc85ae5cf9ccc8d65971f657.patch";
--      sha256 = "150ff506rhr5pin5363ks222vhv8qd77y5s5nyylcbdjry3ljd3n";
--    })
--  ];
-   nativeBuildInputs = [ extra-cmake-modules ];
-   buildInputs = [ kconfig kwidgetsaddons qttools ];
-   propagatedBuildInputs = [ qtbase ];
-diff --git a/pkgs/development/libraries/kde-frameworks/kio/default.nix b/pkgs/development/libraries/kde-frameworks/kio/default.nix
-index 642151913db3..f4d771ab75f8 100644
---- a/pkgs/development/libraries/kde-frameworks/kio/default.nix
-+++ b/pkgs/development/libraries/kde-frameworks/kio/default.nix
-@@ -24,10 +24,5 @@ mkDerivation {
-   patches = [
-     ./samba-search-path.patch
-     ./kio-debug-module-loader.patch
--    # https://mail.kde.org/pipermail/distributions/2021-February/000938.html
--    (fetchpatch {
--      url = "https://invent.kde.org/frameworks/kio/commit/a183dd0d1ee0659e5341c7cb4117df27edd6f125.patch";
--      sha256 = "1msnzi93zggxgarx962gnlz1slx13nc3l54wib3rdlj0xnnlfdnd";
--    })
--  ];
-+ ];
- }
-diff --git a/pkgs/development/libraries/kde-frameworks/srcs.nix b/pkgs/development/libraries/kde-frameworks/srcs.nix
-index 8701a43b4d77..871c15d6c1a3 100644
---- a/pkgs/development/libraries/kde-frameworks/srcs.nix
-+++ b/pkgs/development/libraries/kde-frameworks/srcs.nix
-@@ -4,667 +4,667 @@
+-WGET_ARGS=( https://download.kde.org/unstable/plasma/5.20.90/ -A '*.tar.xz' )
++WGET_ARGS=( https://download.kde.org/stable/plasma/5.21.0/ -A '*.tar.xz' )
+diff --git a/pkgs/desktops/plasma-5/srcs.nix b/pkgs/desktops/plasma-5/srcs.nix
+index 6aa0b4a6dfe0..d8caf49def1f 100644
+--- a/pkgs/desktops/plasma-5/srcs.nix
++++ b/pkgs/desktops/plasma-5/srcs.nix
+@@ -4,419 +4,419 @@
  
  {
-   attica = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/attica-5.78.0.tar.xz";
--      sha256 = "0xlnsh9py1v7di305qic0kzpwbq0yw41rilkq1f8p9zsixl99w8m";
--      name = "attica-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/attica-5.79.0.tar.xz";
-+      sha256 = "1p6rcpfq3ifz8c8ws5k085mzg7fya2dpv7ryd6iqwi083ys49wla";
-+      name = "attica-5.79.0.tar.xz";
-     };
-   };
-   baloo = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/baloo-5.78.0.tar.xz";
--      sha256 = "1p8s0lgbqajpzbrc2pb1vzga0bsfwqjb4pzvvgqdlb419ijcjlpi";
--      name = "baloo-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/baloo-5.79.0.tar.xz";
-+      sha256 = "0l7z7260pjw6gmcnzp0v57dsypl2yxnm8dxfcdiln8gw2fisryc0";
-+      name = "baloo-5.79.0.tar.xz";
-     };
-   };
-   bluez-qt = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/bluez-qt-5.78.0.tar.xz";
--      sha256 = "1g83sfvl8zmyc9l5kr2bb9pdfis01m1ib9pz6qq1k5zv5aq3cyz9";
--      name = "bluez-qt-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/bluez-qt-5.79.0.tar.xz";
-+      sha256 = "0snips4ak77zpz6x9bzr5lmal712lz64xns1bwlz80svzcikznpj";
-+      name = "bluez-qt-5.79.0.tar.xz";
-     };
-   };
-   breeze-icons = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/breeze-icons-5.78.0.tar.xz";
--      sha256 = "1fa9lirik0ic03nb56xmiirpbcg57l1b3q7dkn9r5h6scc0nsps2";
--      name = "breeze-icons-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/breeze-icons-5.79.0.tar.xz";
-+      sha256 = "06sd7grh7r6wnx8p8mhp7vfhsg3bnyafy94fj6jz6gg9m0308cn6";
-+      name = "breeze-icons-5.79.0.tar.xz";
-     };
-   };
-   extra-cmake-modules = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/extra-cmake-modules-5.78.0.tar.xz";
--      sha256 = "1y8js21adfzl6g5q46gj7dl8q2jhfvx0ba3ipmbclkpj4461zppf";
--      name = "extra-cmake-modules-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/extra-cmake-modules-5.79.0.tar.xz";
-+      sha256 = "1n5yd3ggz5pq4qs7f86aqvzvfmxx2khsn1i1m67xhrn5k7dh55mj";
-+      name = "extra-cmake-modules-5.79.0.tar.xz";
-     };
-   };
-   frameworkintegration = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/frameworkintegration-5.78.0.tar.xz";
--      sha256 = "0rvi82fqck8jaxnrh5fd8m581civ174hpczanmw6n7birxvmk2wh";
--      name = "frameworkintegration-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/frameworkintegration-5.79.0.tar.xz";
-+      sha256 = "0c0i8hqqvi65bh1ghb6ql1a8vqihxck6xhpki4g0ryipilvqmj21";
-+      name = "frameworkintegration-5.79.0.tar.xz";
-     };
-   };
-   kactivities = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kactivities-5.78.0.tar.xz";
--      sha256 = "11v7rcw6lk4xd28i9al5p7bxklw5hdm97hvszhh1qd7kfrzblkhi";
--      name = "kactivities-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kactivities-5.79.0.tar.xz";
-+      sha256 = "0d3ds43iqqlbii9xwp7f20nz338xqmq70a4v84zb5ks1mnhkz47l";
-+      name = "kactivities-5.79.0.tar.xz";
-     };
-   };
-   kactivities-stats = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kactivities-stats-5.78.0.tar.xz";
--      sha256 = "0afnwswng85jfkpbmbmprkqfngjxv2qpds3s2xlb5nzrpl43hc7s";
--      name = "kactivities-stats-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kactivities-stats-5.79.0.tar.xz";
-+      sha256 = "0s5r8891flkmrwga15ihqrmj4i12khxwp97kaa84j4mqva6zdx93";
-+      name = "kactivities-stats-5.79.0.tar.xz";
-     };
-   };
-   kapidox = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kapidox-5.78.0.tar.xz";
--      sha256 = "1d8ia33nrsvg8gf9mna0r2f0sdi4c37p8mxl59hcfqdimy7inkvp";
--      name = "kapidox-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kapidox-5.79.0.tar.xz";
-+      sha256 = "0qk4ksxdaiphlpd51mgwdddxq5vq8n55dd80s2a5q93jkcywhli7";
-+      name = "kapidox-5.79.0.tar.xz";
-     };
-   };
-   karchive = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/karchive-5.78.0.tar.xz";
--      sha256 = "1lqjy040c5wb76fvnvdaxsgqm63bcx9bmjinvia1caqkh11a5rw2";
--      name = "karchive-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/karchive-5.79.0.tar.xz";
-+      sha256 = "01qf46k7gp11fh53afcpmbfx0w5bi0k8jflb2db8nss7ri3bzlhc";
-+      name = "karchive-5.79.0.tar.xz";
-     };
-   };
-   kauth = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kauth-5.78.0.tar.xz";
--      sha256 = "1c0xyv54g8gcxaaz602ai1v4jlk7xndc65qjad66qiig958b1czg";
--      name = "kauth-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kauth-5.79.0.tar.xz";
-+      sha256 = "18bqfn47iyhf1zfkw3mgdxz154f9gqbkn41c3ca94qjm91mb40da";
-+      name = "kauth-5.79.0.tar.xz";
-     };
-   };
-   kbookmarks = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kbookmarks-5.78.0.tar.xz";
--      sha256 = "0b7g0fkyyqdwpfw53kdw73jcyk8wz5k2ipmwzlpx2fr5gs2v00c3";
--      name = "kbookmarks-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kbookmarks-5.79.0.tar.xz";
-+      sha256 = "109rjikqxv7mbhv22p41rbfz43510y6k7p0ahggynv0x5y5xzkqd";
-+      name = "kbookmarks-5.79.0.tar.xz";
-     };
-   };
-   kcalendarcore = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kcalendarcore-5.78.0.tar.xz";
--      sha256 = "1v97swaqf9bmdvfagzif1ihsnd5d900nzv8aadic0a7ax5zqi41h";
--      name = "kcalendarcore-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kcalendarcore-5.79.0.tar.xz";
-+      sha256 = "19vc1ji0jlk899rmr6i53l51diadn67mh6z6j787bp29jlcmnciv";
-+      name = "kcalendarcore-5.79.0.tar.xz";
-     };
-   };
-   kcmutils = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kcmutils-5.78.0.tar.xz";
--      sha256 = "1ly21k3lrn6fx1j4vp0km8z9sb2l0adx0rhp9c1sasr8aflmy5k8";
--      name = "kcmutils-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kcmutils-5.79.0.tar.xz";
-+      sha256 = "1wry88rikj7mz460m3c7gr6fwcdpdlx9jrxna2ikybnk9aw8dlkk";
-+      name = "kcmutils-5.79.0.tar.xz";
-     };
-   };
-   kcodecs = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kcodecs-5.78.0.tar.xz";
--      sha256 = "0ypwx29v7gbcdpkvlpk0r5v7d8rd3xnqlnk1k11c75dvy3763d1n";
--      name = "kcodecs-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kcodecs-5.79.0.tar.xz";
-+      sha256 = "1ab4dz6nvmd6fzsl7wbrvjlz0c0fk0bjb0jcklrj205pkhiaf7y8";
-+      name = "kcodecs-5.79.0.tar.xz";
-     };
-   };
-   kcompletion = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kcompletion-5.78.0.tar.xz";
--      sha256 = "1a9z252m7v2fhd71dnibczb8yjq090ylcysx5pgwhc2j3djp4fd7";
--      name = "kcompletion-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kcompletion-5.79.0.tar.xz";
-+      sha256 = "1znp6h4pggkl1hcbbw47vjkgmpc1rj6mx01p05x0ad143mwqpzwv";
-+      name = "kcompletion-5.79.0.tar.xz";
-     };
-   };
-   kconfig = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kconfig-5.78.0.tar.xz";
--      sha256 = "1fzzrypi8pxb0vprh65bpqrpgpwlwwlspf2mz5w83s90snbiwymj";
--      name = "kconfig-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kconfig-5.79.0.tar.xz";
-+      sha256 = "02jirbphrg6dyxd444ghzhy053s85pq4lgpppca3nmvzr2572j7r";
-+      name = "kconfig-5.79.0.tar.xz";
-     };
-   };
-   kconfigwidgets = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kconfigwidgets-5.78.0.tar.xz";
--      sha256 = "0fgclbyxjyjid21x2059wh7dns73acjnh4qrgzhg0nsx2h8cvm47";
--      name = "kconfigwidgets-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kconfigwidgets-5.79.0.tar.xz";
-+      sha256 = "1lrh2dis3invj9vclpa1mca8hrks1b82c5hkf0g0lilg69lir83y";
-+      name = "kconfigwidgets-5.79.0.tar.xz";
-     };
-   };
-   kcontacts = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kcontacts-5.78.0.tar.xz";
--      sha256 = "1xjm0l8did9qmjgfvy9hsa7jbfv5mqimnwl7iiz6gxvm8sm14gcw";
--      name = "kcontacts-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kcontacts-5.79.0.tar.xz";
-+      sha256 = "0jflvfkyd7llv54dxyd1a4h1l4xgrqggxadiqv0c6ijn4dvlsmy9";
-+      name = "kcontacts-5.79.0.tar.xz";
-     };
-   };
-   kcoreaddons = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kcoreaddons-5.78.0.tar.xz";
--      sha256 = "01rvijlb3b3s5r3213am9zyk7xhfqbnfxnq175hggq0mbm6zjpv3";
--      name = "kcoreaddons-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kcoreaddons-5.79.0.tar.xz";
-+      sha256 = "0n9nh4vkk19crp30dac3x9mzgzl4kv38jw6dcg4fwfp77gcin8kg";
-+      name = "kcoreaddons-5.79.0.tar.xz";
-     };
-   };
-   kcrash = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kcrash-5.78.0.tar.xz";
--      sha256 = "0rrxzjxwi3kib0w86gc4gkkyzvnkg6l1x81ybclvk275zi724jkj";
--      name = "kcrash-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kcrash-5.79.0.tar.xz";
-+      sha256 = "0w74d0j1ckbcd8q8lc57g3y7g50v222mgsvli77ql29imzx79apc";
-+      name = "kcrash-5.79.0.tar.xz";
-     };
-   };
-   kdav = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kdav-5.78.0.tar.xz";
--      sha256 = "1iqh5z5rry644mcrlppbbf72nxli607varki61m1zgvcvwvaq00j";
--      name = "kdav-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kdav-5.79.0.tar.xz";
-+      sha256 = "1573qan4xz8k33zfghwdmlr7pgbd4sfj0pshwv6bkx78kprd3xfl";
-+      name = "kdav-5.79.0.tar.xz";
-     };
-   };
-   kdbusaddons = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kdbusaddons-5.78.0.tar.xz";
--      sha256 = "16fk4jpx93q4l0wf3vgxg7vxajjqmbxd91y08khfahr2fssx14ag";
--      name = "kdbusaddons-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kdbusaddons-5.79.0.tar.xz";
-+      sha256 = "17sklakn9nsrjajb3nwg8ibhx64c4m86pr6ln567rdr6cahcaw90";
-+      name = "kdbusaddons-5.79.0.tar.xz";
-     };
-   };
-   kdeclarative = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kdeclarative-5.78.0.tar.xz";
--      sha256 = "15s75xfy8lvwvkd789vg6y3zcxafav46g7r97psn97ans6gk2na7";
--      name = "kdeclarative-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kdeclarative-5.79.0.tar.xz";
-+      sha256 = "05b1apviqy3dn2isqxf0bxj86r9q40pjlcqq8y15s36d6ykijyzh";
-+      name = "kdeclarative-5.79.0.tar.xz";
-     };
-   };
-   kded = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kded-5.78.0.tar.xz";
--      sha256 = "0lmxqax0x2hxllzhbvwgywdg483zarhs7f2i0d1ffigr3nn6q59m";
--      name = "kded-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kded-5.79.0.tar.xz";
-+      sha256 = "1gyb864rqbdi64mjc165fhcvnsw06z2zi8dg728428nzmw0dysbm";
-+      name = "kded-5.79.0.tar.xz";
-     };
-   };
-   kdelibs4support = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/portingAids/kdelibs4support-5.78.0.tar.xz";
--      sha256 = "1iclzch3sh0j73prm2ccjvd3z89hp4638kxdblzqqxxdyali9ycq";
--      name = "kdelibs4support-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/portingAids/kdelibs4support-5.79.0.tar.xz";
-+      sha256 = "049l0mlf71xan8ls4hkp8s6lrnhn2i22jcnki1d5wci01dgffhm5";
-+      name = "kdelibs4support-5.79.0.tar.xz";
-     };
-   };
-   kdesignerplugin = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/portingAids/kdesignerplugin-5.78.0.tar.xz";
--      sha256 = "1chg3g8xc8nmlzg4niciphfrclmiqcfb6jxwajv1j8j3s3vk7wwz";
--      name = "kdesignerplugin-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/portingAids/kdesignerplugin-5.79.0.tar.xz";
-+      sha256 = "1jgqr76sx6d3jmqc350k49lqym5jkixnl3dq66430pvlrfv47w2n";
-+      name = "kdesignerplugin-5.79.0.tar.xz";
-     };
-   };
-   kdesu = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kdesu-5.78.0.tar.xz";
--      sha256 = "072bnj6hxph864gn81hr24aklh7mq974fibglihwyak0zbml5yfm";
--      name = "kdesu-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kdesu-5.79.0.tar.xz";
-+      sha256 = "1hlz5pr72qk64gwp30qx92jhlszri5qjsisvl4cxs01ylnrqy0c1";
-+      name = "kdesu-5.79.0.tar.xz";
-     };
-   };
-   kdewebkit = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/portingAids/kdewebkit-5.78.0.tar.xz";
--      sha256 = "0mcnlc4s372ghdjypksdjh6casradsxwa47aaac4d4yg2qk7mqb1";
--      name = "kdewebkit-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/portingAids/kdewebkit-5.79.0.tar.xz";
-+      sha256 = "0d81p49n2ryig9xp5id1dx4rpjjd2spl78m0xlq6rczyk7yf73pz";
-+      name = "kdewebkit-5.79.0.tar.xz";
-     };
-   };
-   kdnssd = {
--    version = "5.78.0";
-+    version = "5.79.1";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kdnssd-5.78.0.tar.xz";
--      sha256 = "1rsjbi5x05ii17xl8zvcrfjmjsq0g6vqh90qflnyys6lzhyvs0sf";
--      name = "kdnssd-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kdnssd-5.79.1.tar.xz";
-+      sha256 = "160qyll887wblrw0lhax749lzwhlp92sckj4g259955p8gnsw5lp";
-+      name = "kdnssd-5.79.1.tar.xz";
-     };
-   };
-   kdoctools = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kdoctools-5.78.0.tar.xz";
--      sha256 = "0qngw9li2am0phkys45cph3qj01fjhjhvp3dsk3ymr60szryw23s";
--      name = "kdoctools-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kdoctools-5.79.0.tar.xz";
-+      sha256 = "03bvj3grjw6a56shdy8c3mdp11pwmc72ccp3ia00bz310ahpphzb";
-+      name = "kdoctools-5.79.0.tar.xz";
-     };
-   };
-   kemoticons = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kemoticons-5.78.0.tar.xz";
--      sha256 = "14alh2n5igk3cpm1j7ms7y0xph61qy5k3n2bw8y4y5wkb8qmqg3m";
--      name = "kemoticons-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kemoticons-5.79.0.tar.xz";
-+      sha256 = "04x1yfdcyvx3x4aqha69rsaa78j4iw6qam3hp5a4di0yf653mphp";
-+      name = "kemoticons-5.79.0.tar.xz";
-     };
-   };
-   kfilemetadata = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kfilemetadata-5.78.0.tar.xz";
--      sha256 = "111w47f74kmn81hvjxjhp6n6kc4533a76fzvrv6wbprqiwc6bncx";
--      name = "kfilemetadata-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kfilemetadata-5.79.0.tar.xz";
-+      sha256 = "0yxjapq88pfcma82mc9gz03x1bb81xl6xzrinr6jgz09206ra395";
-+      name = "kfilemetadata-5.79.0.tar.xz";
-     };
-   };
-   kglobalaccel = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kglobalaccel-5.78.0.tar.xz";
--      sha256 = "08mqjdigb5lzx0kqhmw5m8gnvs01fzg3j0dan70v5203wbfnw69z";
--      name = "kglobalaccel-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kglobalaccel-5.79.0.tar.xz";
-+      sha256 = "0qqxvv3m7b44makgdcsxdhzamm4ahm1pn94rn6cpsrqsyci8axy8";
-+      name = "kglobalaccel-5.79.0.tar.xz";
-     };
-   };
-   kguiaddons = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kguiaddons-5.78.0.tar.xz";
--      sha256 = "1l3ppihibhcjajmd55dr6mcc1xd4ni2iw2rdpk2l11ran4nys2dd";
--      name = "kguiaddons-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kguiaddons-5.79.0.tar.xz";
-+      sha256 = "118wiy3pbmbazfivmh0w2g5l10qcp10b34r3d02pj7rs2a74h05w";
-+      name = "kguiaddons-5.79.0.tar.xz";
-     };
-   };
-   kholidays = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kholidays-5.78.0.tar.xz";
--      sha256 = "147ma06mrbydf2gyrh526bjh1f0xlnxiw89xp6n3wq0qmmdvhs17";
--      name = "kholidays-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kholidays-5.79.0.tar.xz";
-+      sha256 = "1lbbq6y1xkffh9qma7hr5hi712kl85kv51gij0mj69ssv1iq2a8n";
-+      name = "kholidays-5.79.0.tar.xz";
-     };
-   };
-   khtml = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/portingAids/khtml-5.78.0.tar.xz";
--      sha256 = "0pai60cbl8p01xb97191nyzmsf7q00vcqvy8cdr8gfvrlx8k7dhn";
--      name = "khtml-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/portingAids/khtml-5.79.0.tar.xz";
-+      sha256 = "1916kpb3kr0d7lbf0b65lrwkxnlgickm7vrmlc3qwlmf3fyqvkhy";
-+      name = "khtml-5.79.0.tar.xz";
-     };
-   };
-   ki18n = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/ki18n-5.78.0.tar.xz";
--      sha256 = "0mafvkrgmdcj869dzqmgphdwhl6a2bf2lw99w7frxh2qw4n2sd8k";
--      name = "ki18n-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/ki18n-5.79.0.tar.xz";
-+      sha256 = "12sa7ycxc7m7nrsm6x7f822c8p586hy0syny5ya8vpmhwk1j3gik";
-+      name = "ki18n-5.79.0.tar.xz";
-     };
-   };
-   kiconthemes = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kiconthemes-5.78.0.tar.xz";
--      sha256 = "0ssd1298pqm0g46m92b5d4yfrqxgmwf465lcbia41lndjd6px27v";
--      name = "kiconthemes-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kiconthemes-5.79.0.tar.xz";
-+      sha256 = "0bbs8q0dpz4qyxsd1qk5jxazn600m5j2axzccxyrr21r9plbs4nx";
-+      name = "kiconthemes-5.79.0.tar.xz";
-     };
-   };
-   kidletime = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kidletime-5.78.0.tar.xz";
--      sha256 = "0aw6g6p3bmp32zk22fwp2f1d20vbf7921ixnyf7a0w535r58d5ma";
--      name = "kidletime-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kidletime-5.79.0.tar.xz";
-+      sha256 = "0pp2ii4cvxygz40ai0b3rpqdjgpq4nya2hrms9c3yxb5hizrrrak";
-+      name = "kidletime-5.79.0.tar.xz";
-     };
-   };
-   kimageformats = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kimageformats-5.78.0.tar.xz";
--      sha256 = "0gv2w49cdzji8h9swaazpmbn0qqzn4ncnxj7f9rqp686q17czm7c";
--      name = "kimageformats-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kimageformats-5.79.0.tar.xz";
-+      sha256 = "09ffc44vzcin2ikyhm0awba7ag7pbnam4cilvfr3lwnj022y7j7c";
-+      name = "kimageformats-5.79.0.tar.xz";
-     };
-   };
-   kinit = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kinit-5.78.0.tar.xz";
--      sha256 = "16shlmm6q0vaf05gkrgqpmjrs5fgb8jrfgq331x7ic567hhzv4vv";
--      name = "kinit-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kinit-5.79.0.tar.xz";
-+      sha256 = "0ppri3gaiwawydjfw8ji6accrpwc8ms0sb1s5pn59wqiyv52f5rv";
-+      name = "kinit-5.79.0.tar.xz";
-     };
-   };
-   kio = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kio-5.78.0.tar.xz";
--      sha256 = "086nhyjk5sjvp97fs6kkmc99jh2303sbmpfki1qvcwzdq6idn4g2";
--      name = "kio-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kio-5.79.0.tar.xz";
-+      sha256 = "1ri5dv8lc4ywc7jknlszri812y91mgggjx5z5qfkv971njm6fz3n";
-+      name = "kio-5.79.0.tar.xz";
-     };
-   };
-   kirigami2 = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kirigami2-5.78.0.tar.xz";
--      sha256 = "0667wcxyhil332g6gk12bjg5y0c1zk15354wx6mg8krxl3i2nkjy";
--      name = "kirigami2-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kirigami2-5.79.0.tar.xz";
-+      sha256 = "01rb678qz1avzi7393wylwnc13ndzx2pgqnz3bd0zki0pjfrrlzp";
-+      name = "kirigami2-5.79.0.tar.xz";
-     };
-   };
-   kitemmodels = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kitemmodels-5.78.0.tar.xz";
--      sha256 = "1yn8gi7dml7mxyk93fzx5id2pckw6qbbkifwzmhq5i3vzpq1qdja";
--      name = "kitemmodels-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kitemmodels-5.79.0.tar.xz";
-+      sha256 = "1g9xa0h3kq0m5v1yvwgr8f6lrq8n2x1qzqqjbbbbyg8ayavv4abs";
-+      name = "kitemmodels-5.79.0.tar.xz";
-     };
-   };
-   kitemviews = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kitemviews-5.78.0.tar.xz";
--      sha256 = "10ysirhlgbzyiybb1ap111w89v3czing43ap10n5pldgh1c8ky05";
--      name = "kitemviews-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kitemviews-5.79.0.tar.xz";
-+      sha256 = "0p21hyxhain2mr19lzfml23ilpgqwr2i27p1qg39jnwyb74jw0nl";
-+      name = "kitemviews-5.79.0.tar.xz";
-     };
-   };
-   kjobwidgets = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kjobwidgets-5.78.0.tar.xz";
--      sha256 = "0cdy7w14wr08xf9na1jzbrwjvmiw5q2ciniafzf9cn55yxrvmhwv";
--      name = "kjobwidgets-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kjobwidgets-5.79.0.tar.xz";
-+      sha256 = "059a58hp0npip07w7idjrl5sjjgl4i3bdqzv1k22hlvzdsyibggr";
-+      name = "kjobwidgets-5.79.0.tar.xz";
-     };
-   };
-   kjs = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/portingAids/kjs-5.78.0.tar.xz";
--      sha256 = "0sjnwj6x7dgvqh333yii5vlh7pbl1kc7zrbdjkqi38cfnbcf2w4h";
--      name = "kjs-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/portingAids/kjs-5.79.0.tar.xz";
-+      sha256 = "1v51xjmwxi1x85b4hlj8m12zxl5w0d160kjjbrrxqfn64i4302ga";
-+      name = "kjs-5.79.0.tar.xz";
-     };
-   };
-   kjsembed = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/portingAids/kjsembed-5.78.0.tar.xz";
--      sha256 = "0r8hxbqn5k0wsk4swym7hi15mnhd9dyvcgz8lycqnvlrz0walvr9";
--      name = "kjsembed-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/portingAids/kjsembed-5.79.0.tar.xz";
-+      sha256 = "18kjq5mim7b1a5mlhkwpwvnszjqxilhi4laqladh97wkmvsr85py";
-+      name = "kjsembed-5.79.0.tar.xz";
-     };
-   };
-   kmediaplayer = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/portingAids/kmediaplayer-5.78.0.tar.xz";
--      sha256 = "0yy0k2cgchj1pnk2q7gq4iihscf6rgiwdpfn6i0i8zcczkm2gyls";
--      name = "kmediaplayer-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/portingAids/kmediaplayer-5.79.0.tar.xz";
-+      sha256 = "1lgrcib9acbzgs1kv44bqfisrayiir2r1iygrrncp117fj9cqx8b";
-+      name = "kmediaplayer-5.79.0.tar.xz";
-     };
-   };
-   knewstuff = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/knewstuff-5.78.0.tar.xz";
--      sha256 = "1fb1ka7ljfw4wyf8sy0r5vy9nmji286p26wjzgsf2rzzskaspc6m";
--      name = "knewstuff-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/knewstuff-5.79.0.tar.xz";
-+      sha256 = "0bsg0r0s12ck2cafkvnmjldr32ykivcpqjs1zfzqqbvy5w05a81y";
-+      name = "knewstuff-5.79.0.tar.xz";
-     };
-   };
-   knotifications = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/knotifications-5.78.0.tar.xz";
--      sha256 = "0f93xql467jbz964lpjrsip77wf0s8qygggkjb85y8xgpcdw4zrr";
--      name = "knotifications-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/knotifications-5.79.0.tar.xz";
-+      sha256 = "11g4xsa0z9680k4blxb1axn874p6s2vd5p9h376ln3blhjmy17hj";
-+      name = "knotifications-5.79.0.tar.xz";
-     };
-   };
-   knotifyconfig = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/knotifyconfig-5.78.0.tar.xz";
--      sha256 = "0nzs76ii447xv3dqcg14a045xc74bnvwghfdmlb0vmh22p3a60fz";
--      name = "knotifyconfig-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/knotifyconfig-5.79.0.tar.xz";
-+      sha256 = "0c6d95bf8876czjd39cla7pd3li8sm684h04f77czf6sh1mil49d";
-+      name = "knotifyconfig-5.79.0.tar.xz";
-     };
-   };
-   kpackage = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kpackage-5.78.0.tar.xz";
--      sha256 = "0d0vfh3ifaj2xifw370rfapw2yf24h7f8xwbhmx787dr6w86m47c";
--      name = "kpackage-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kpackage-5.79.0.tar.xz";
-+      sha256 = "1xkkw4lk9hx2irni5d2k7873bffgd2w41qvvp25d786dz612fy27";
-+      name = "kpackage-5.79.0.tar.xz";
-     };
-   };
-   kparts = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kparts-5.78.0.tar.xz";
--      sha256 = "1np1vshzihh2r51gzy54yvm6h898ffw5b20c3r6jaa0837g3mlvp";
--      name = "kparts-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kparts-5.79.0.tar.xz";
-+      sha256 = "0d9dsgf6q44gqril6h9w5jfsavk0m5gclbmjdxjkcvrz3xfbjhd9";
-+      name = "kparts-5.79.0.tar.xz";
-     };
-   };
-   kpeople = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kpeople-5.78.0.tar.xz";
--      sha256 = "0ccc10qfhw69s12sfgpql988pf7pssx9k8j9xcywil4y7xidk05i";
--      name = "kpeople-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kpeople-5.79.0.tar.xz";
-+      sha256 = "0dj8hcjl0r673j7m2k83mxy2787jfi9pz6cvmfqfczbzpw20ycf4";
-+      name = "kpeople-5.79.0.tar.xz";
-     };
-   };
-   kplotting = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kplotting-5.78.0.tar.xz";
--      sha256 = "00wd3rgp4c0sngfbdz613792sidsykbnazsq05lf4pk46py4xcvc";
--      name = "kplotting-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kplotting-5.79.0.tar.xz";
-+      sha256 = "0lawpg7i36wppm95jxhhc7ghc88kb1s34px6w8p7n6cm2gxkhwn6";
-+      name = "kplotting-5.79.0.tar.xz";
-     };
-   };
-   kpty = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kpty-5.78.0.tar.xz";
--      sha256 = "1nhijlp98bnnqj9c0i3g1xfpdhghw7241av4wzwhhxny67addlf3";
--      name = "kpty-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kpty-5.79.0.tar.xz";
-+      sha256 = "1qd09r17nmsnqxggmsdw0j6l0620f11ya6mx7bc9zs2y08mgvjka";
-+      name = "kpty-5.79.0.tar.xz";
-     };
-   };
-   kquickcharts = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kquickcharts-5.78.0.tar.xz";
--      sha256 = "1zq5bp3w42sqvlvkc7vx6l7h142ihzgzqpa2435j9apvx0kvjqhp";
--      name = "kquickcharts-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kquickcharts-5.79.0.tar.xz";
-+      sha256 = "1p9a3mq7xxyavzmgjmz47vrv0hm1h9g8fsligi3r3n5az7klra6f";
-+      name = "kquickcharts-5.79.0.tar.xz";
-     };
-   };
-   kross = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/portingAids/kross-5.78.0.tar.xz";
--      sha256 = "07ylcvkz5xf6b9n65373a8zpp5nsby5c99l912bdxf05hrjcw8b1";
--      name = "kross-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/portingAids/kross-5.79.0.tar.xz";
-+      sha256 = "00hpyxcn2fwaz32gggqjcmx4blbcdxj3yvhldnmmkmi3k0r68dfc";
-+      name = "kross-5.79.0.tar.xz";
-     };
-   };
-   krunner = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/krunner-5.78.0.tar.xz";
--      sha256 = "00hy62g9i9vdzgv9ljfqjv0m45lrsmxynmp3fyp5c3amj9r64pkm";
--      name = "krunner-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/krunner-5.79.0.tar.xz";
-+      sha256 = "0v7faai6ar06cw7gikhccsa92aii085dk81g4xpyskmxlpvrraci";
-+      name = "krunner-5.79.0.tar.xz";
-     };
-   };
-   kservice = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kservice-5.78.0.tar.xz";
--      sha256 = "181maly1xij1jp7f0x9ajbv5q6qszqd273sdz1snkg5j4398mric";
--      name = "kservice-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kservice-5.79.0.tar.xz";
-+      sha256 = "1drzj4s1zbh5pffnh3r1wjsk7g1vr0np2h28mlfm4hy3bywxzrnp";
-+      name = "kservice-5.79.0.tar.xz";
-     };
-   };
-   ktexteditor = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/ktexteditor-5.78.0.tar.xz";
--      sha256 = "1r148n3nx3jyw2vn4rfxdl2mkywr5fn78s5ya7vq44pw2bmwar2n";
--      name = "ktexteditor-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/ktexteditor-5.79.0.tar.xz";
-+      sha256 = "1csms6cl8pp9slzwzdgsxhah1b218maakkxmiqk0ngx2sf4lbfc3";
-+      name = "ktexteditor-5.79.0.tar.xz";
-     };
-   };
-   ktextwidgets = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/ktextwidgets-5.78.0.tar.xz";
--      sha256 = "1gpqxvlmqm5nj5kgx2dmvl8ynjqw995wnpl9ja5c82d8bczkn4z8";
--      name = "ktextwidgets-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/ktextwidgets-5.79.0.tar.xz";
-+      sha256 = "1bnhq4jpybckdlw5518n2hbfilbpadafvchnxigg9p7671pkp85l";
-+      name = "ktextwidgets-5.79.0.tar.xz";
-     };
-   };
-   kunitconversion = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kunitconversion-5.78.0.tar.xz";
--      sha256 = "17a3lpc60qn9qd53mlrjxwg5gyqvq0vnnz9wdrak481nf2c0qycc";
--      name = "kunitconversion-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kunitconversion-5.79.0.tar.xz";
-+      sha256 = "19snm2mvvbs2aqpq7k9b3g1fbg40kpmbjmqn38g6m065mpw3372l";
-+      name = "kunitconversion-5.79.0.tar.xz";
-     };
-   };
-   kwallet = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kwallet-5.78.0.tar.xz";
--      sha256 = "1a8n5d9y9qwcb4d9zbr1xhk3w390n7f6mmx52nq5akna51zrjc4p";
--      name = "kwallet-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kwallet-5.79.0.tar.xz";
-+      sha256 = "1qickn20ry8qccirdc7rvdf40dxgb13y4n0wi80qz87xzmps3f3p";
-+      name = "kwallet-5.79.0.tar.xz";
-     };
-   };
-   kwayland = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kwayland-5.78.0.tar.xz";
--      sha256 = "052avcafjnib55s2lp1fzhx7dk9mlyg4v143gfp9j8wvlqaa8sxb";
--      name = "kwayland-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kwayland-5.79.0.tar.xz";
-+      sha256 = "14grhcav772zfdjmwnjms819by2djm8dnv71cj4ps45iq0gba6ck";
-+      name = "kwayland-5.79.0.tar.xz";
-     };
-   };
-   kwidgetsaddons = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kwidgetsaddons-5.78.0.tar.xz";
--      sha256 = "0b2y9ilk2zz4zw2m1lcwrmn3hni5jh6kalclx5l9fi98686b1az4";
--      name = "kwidgetsaddons-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kwidgetsaddons-5.79.0.tar.xz";
-+      sha256 = "0jpfwxa397cvqr1q92b2nva7wy2ngv08kz5l94xrz0wzkagxfixc";
-+      name = "kwidgetsaddons-5.79.0.tar.xz";
-     };
-   };
-   kwindowsystem = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kwindowsystem-5.78.0.tar.xz";
--      sha256 = "003jypnib16qpm7l76zqbhhbqq2g23hm245l9dskbansxpncmfbc";
--      name = "kwindowsystem-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kwindowsystem-5.79.0.tar.xz";
-+      sha256 = "15pi2vnvdchj9f3yp1p7hqxmnwd606a6fwq4h7li4pvb4w3gibmq";
-+      name = "kwindowsystem-5.79.0.tar.xz";
-     };
-   };
-   kxmlgui = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/kxmlgui-5.78.0.tar.xz";
--      sha256 = "05yxgxbvv8anl4m40jwwfx183y69fdljj4g7daip0nk7hs4vc37q";
--      name = "kxmlgui-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/kxmlgui-5.79.0.tar.xz";
-+      sha256 = "1j8fb5i1v7pqs5as1h43nc0s2pm3i9cwks2h5388yld325ysx0v9";
-+      name = "kxmlgui-5.79.0.tar.xz";
-     };
-   };
-   kxmlrpcclient = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/portingAids/kxmlrpcclient-5.78.0.tar.xz";
--      sha256 = "0591c23sjwfhrf7d7z6bgikjal1h70vpjx7xmr1ypwck6pxj8z2x";
--      name = "kxmlrpcclient-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/portingAids/kxmlrpcclient-5.79.0.tar.xz";
-+      sha256 = "1cwvglsfv5m3mb5bjl7rfas1samyw703qjfiz1pf6vxgmpxdcr4a";
-+      name = "kxmlrpcclient-5.79.0.tar.xz";
-     };
-   };
-   modemmanager-qt = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/modemmanager-qt-5.78.0.tar.xz";
--      sha256 = "09y3pjav7dzfmplacwn0j281d59rdhlad16myaxh6hbf9zdkmnyr";
--      name = "modemmanager-qt-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/modemmanager-qt-5.79.0.tar.xz";
-+      sha256 = "0xfbchyaaqxjj66zb19k4vxi9azijf0llbql6fzxln687s3z65wd";
-+      name = "modemmanager-qt-5.79.0.tar.xz";
-     };
-   };
-   networkmanager-qt = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/networkmanager-qt-5.78.0.tar.xz";
--      sha256 = "0wfyczlki8sb2wydyslpi111y4hfc6xvnar8cxj75bsn83pd9wya";
--      name = "networkmanager-qt-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/networkmanager-qt-5.79.0.tar.xz";
-+      sha256 = "04iaqa2q73zvscx300bah6mnl79dai9yrmq11d1vyil99af36m6s";
-+      name = "networkmanager-qt-5.79.0.tar.xz";
-     };
-   };
-   oxygen-icons5 = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/oxygen-icons5-5.78.0.tar.xz";
--      sha256 = "1xp3zg59srxfc0z5cf45x7am98rsjq3p3ms2975il03389w55kr9";
--      name = "oxygen-icons5-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/oxygen-icons5-5.79.0.tar.xz";
-+      sha256 = "1j6l9r4l82gp5qcpn3xw4dzfbhsawbpk8mypnfckk73x1bjcaqss";
-+      name = "oxygen-icons5-5.79.0.tar.xz";
-     };
-   };
-   plasma-framework = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/plasma-framework-5.78.0.tar.xz";
--      sha256 = "10c4d7mvnjdpjcjzxy8r5k1h3pxw9d4h9ii8bkngb2kjfblf3bj6";
--      name = "plasma-framework-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/plasma-framework-5.79.0.tar.xz";
-+      sha256 = "15hbfqdyas27kj6rd24n6d80r1dcsiiv0zgjkp12x8dnjyd3vz4x";
-+      name = "plasma-framework-5.79.0.tar.xz";
-     };
-   };
-   prison = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/prison-5.78.0.tar.xz";
--      sha256 = "0ygsdjcxr7l7jgllf6c38rbpc4byikg7zx71dzmas7ikg4axylfk";
--      name = "prison-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/prison-5.79.0.tar.xz";
-+      sha256 = "1rn66n67g914w1klgsirqff62qv4p2l64ahzsxnbixfwy1dwlpa2";
-+      name = "prison-5.79.0.tar.xz";
-     };
-   };
-   purpose = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/purpose-5.78.0.tar.xz";
--      sha256 = "13v2w4kx7ir9wqyahn6rlq7li7kxigxppffjccwpfihzpnyig029";
--      name = "purpose-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/purpose-5.79.0.tar.xz";
-+      sha256 = "1mlph5mzwfqwlkvm3df3in3r3airnx4hxhy0p56ri3k3m9k2rqpz";
-+      name = "purpose-5.79.0.tar.xz";
-     };
-   };
-   qqc2-desktop-style = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/qqc2-desktop-style-5.78.0.tar.xz";
--      sha256 = "0a9kxfrvx0qv079vd9vx4924vs5g8qbicdp1wfv3c80ilbmn1sik";
--      name = "qqc2-desktop-style-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/qqc2-desktop-style-5.79.0.tar.xz";
-+      sha256 = "1cykbdbzxkblwp0dmgc4r3csml9l81zhfsqcjamfai6srl10vbij";
-+      name = "qqc2-desktop-style-5.79.0.tar.xz";
-     };
-   };
-   solid = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/solid-5.78.0.tar.xz";
--      sha256 = "1qgx9fsaxsypjfzyp3dq79skp7vhhv59ssqb1aq4168gdsai15qj";
--      name = "solid-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/solid-5.79.0.tar.xz";
-+      sha256 = "033ss326q450phf918a5py3z6ajnjj6f1nws8ngp05zi028nkhrl";
-+      name = "solid-5.79.0.tar.xz";
-     };
-   };
-   sonnet = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/sonnet-5.78.0.tar.xz";
--      sha256 = "1jw00bkhjf029yr6qh7mkdpizcc96103fsf68ydkbykfqsb0xry2";
--      name = "sonnet-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/sonnet-5.79.0.tar.xz";
-+      sha256 = "09b1rb88ck50g67nmki06ixxsfnz3x3jd0f334qaz147h2jklvyq";
-+      name = "sonnet-5.79.0.tar.xz";
-     };
-   };
-   syndication = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/syndication-5.78.0.tar.xz";
--      sha256 = "0sy2419xrkb5yqj70x2gakb53hqz7j5631pjkvai92gvk01bcbd1";
--      name = "syndication-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/syndication-5.79.0.tar.xz";
-+      sha256 = "1jyz0c67zscgspvisn43wrdgk4pxs4i3r9pyknm8nvxwiff2p1ji";
-+      name = "syndication-5.79.0.tar.xz";
-     };
-   };
-   syntax-highlighting = {
--    version = "5.78.0";
-+    version = "5.79.1";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/syntax-highlighting-5.78.0.tar.xz";
--      sha256 = "1m6ngf6nij3p09p7dhngjr9jhmc6dl12vd2x4dkj5fs8wlfbfplb";
--      name = "syntax-highlighting-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/syntax-highlighting-5.79.1.tar.xz";
-+      sha256 = "143ra8j0x1biijclnjhp6b69v04m65avp2nic9jzj9y5wjz5x0mj";
-+      name = "syntax-highlighting-5.79.1.tar.xz";
-     };
-   };
-   threadweaver = {
--    version = "5.78.0";
-+    version = "5.79.0";
-     src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.78/threadweaver-5.78.0.tar.xz";
--      sha256 = "1llqfmpbq0mysa1h7vx16v020zw776sqkrh85kah9478bj7ffwnr";
--      name = "threadweaver-5.78.0.tar.xz";
-+      url = "${mirror}/stable/frameworks/5.79/threadweaver-5.79.0.tar.xz";
-+      sha256 = "062r9nhggw3dlvgpb2l6fqyyzqv35a9lgvikh2pjdicx9r2s8z19";
-+      name = "threadweaver-5.79.0.tar.xz";
+   bluedevil = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/bluedevil-5.20.90.tar.xz";
+-      sha256 = "0fqnwkg666kqai9wb8rprjbpf4fd2rirl9p14249z635y37nxigx";
+-      name = "bluedevil-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/bluedevil-5.21.0.tar.xz";
++      sha256 = "1ywrkfgkfmqjhmvi0q6lsw1svk36aizr3x25v48r46mbcppcxrwg";
++      name = "bluedevil-5.21.0.tar.xz";
+     };
+   };
+   breeze = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/breeze-5.20.90.tar.xz";
+-      sha256 = "1f14kl70yzpcirgcc9absp15hkkcs1md49hj8zd8cyqfy2va9ppp";
+-      name = "breeze-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/breeze-5.21.0.tar.xz";
++      sha256 = "1qqqd9y6y707dj3kasl4wr6i73vy55vjvbzi3xs00cp382si0wdw";
++      name = "breeze-5.21.0.tar.xz";
+     };
+   };
+   breeze-grub = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/breeze-grub-5.20.90.tar.xz";
+-      sha256 = "1sy4245bhsr0gvdj75d1v7gahsmiz6p5jviai77m4c2vshh8s1g8";
+-      name = "breeze-grub-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/breeze-grub-5.21.0.tar.xz";
++      sha256 = "0mvasvvyf6bxr3g1sfc7fii9qdgnrild61h87hw86gy48mvs838s";
++      name = "breeze-grub-5.21.0.tar.xz";
+     };
+   };
+   breeze-gtk = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/breeze-gtk-5.20.90.tar.xz";
+-      sha256 = "14khgqgp7j14y1l1pxpmp6n39jzzyn5ma76m8xn901hqv9638c63";
+-      name = "breeze-gtk-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/breeze-gtk-5.21.0.tar.xz";
++      sha256 = "15d3yw7zjkrfahmw7rysjvw4vwy7qmicah4pan57hiyj20zryakl";
++      name = "breeze-gtk-5.21.0.tar.xz";
+     };
+   };
+   breeze-plymouth = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/breeze-plymouth-5.20.90.tar.xz";
+-      sha256 = "0r5yvlmwm3dxz140npk93b45rmy4vhhip1sy7xcm89q03v4y1j8r";
+-      name = "breeze-plymouth-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/breeze-plymouth-5.21.0.tar.xz";
++      sha256 = "116z28rv5qgjadczaw8qsjxl12v2yd4y7cm8zhw9nxbvww9g2k6k";
++      name = "breeze-plymouth-5.21.0.tar.xz";
+     };
+   };
+   discover = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/discover-5.20.90.tar.xz";
+-      sha256 = "01apxnlkk6hzwx23k334jj6qnpdywp7bymrmh55pf61hn7rj7n25";
+-      name = "discover-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/discover-5.21.0.tar.xz";
++      sha256 = "0316sm9mamk0kz3wqikdfc97hk3qd7g4zhjdgghx5plj52jafghc";
++      name = "discover-5.21.0.tar.xz";
+     };
+   };
+   drkonqi = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/drkonqi-5.20.90.tar.xz";
+-      sha256 = "0ksz1z6p3axq70z252gkwa70kvg200hyw6sn18mha2h6g9hw46gw";
+-      name = "drkonqi-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/drkonqi-5.21.0.tar.xz";
++      sha256 = "1ryqrc679f3w75f5df5n72aq2hbgw9jf7rbnss1468iwkaj3gmys";
++      name = "drkonqi-5.21.0.tar.xz";
+     };
+   };
+   kactivitymanagerd = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/kactivitymanagerd-5.20.90.tar.xz";
+-      sha256 = "00d7m71z5jgbbmsgyhawsqp8fzsqa062z1dmhvx0jjkdvrgvc04s";
+-      name = "kactivitymanagerd-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/kactivitymanagerd-5.21.0.tar.xz";
++      sha256 = "0rhdg9kxlpbyzs1lj41f6yixvwh7h87xnwaswyf7z7yfcw9vy2jz";
++      name = "kactivitymanagerd-5.21.0.tar.xz";
+     };
+   };
+   kde-cli-tools = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/kde-cli-tools-5.20.90.tar.xz";
+-      sha256 = "1syq034ikyhc3bhqx946jw71j7bngkppg3i9swlr7w19pb68g4nv";
+-      name = "kde-cli-tools-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/kde-cli-tools-5.21.0.tar.xz";
++      sha256 = "136pyvm24gh51bvrjrs139vaic037ylzz6w4ddjxary0zi4kl1gn";
++      name = "kde-cli-tools-5.21.0.tar.xz";
+     };
+   };
+   kdecoration = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/kdecoration-5.20.90.tar.xz";
+-      sha256 = "144wby86zbz3npbk7m3zf18aap05spxv79wn2vddb6n1d7722ryb";
+-      name = "kdecoration-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/kdecoration-5.21.0.tar.xz";
++      sha256 = "03aglly2d4mrizzana8w11vbd3lpmy50z97kwlk8lpqml7yqnap3";
++      name = "kdecoration-5.21.0.tar.xz";
+     };
+   };
+   kde-gtk-config = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/kde-gtk-config-5.20.90.tar.xz";
+-      sha256 = "1qan8d9ird6svp8c8l7x01ssx76ckmyq5wdwvlsp94kbm8590gsj";
+-      name = "kde-gtk-config-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/kde-gtk-config-5.21.0.tar.xz";
++      sha256 = "0midb0x8aq4pc62w3vkdhg2k7hkdm1hmx2zwyxx14443yh9kq7km";
++      name = "kde-gtk-config-5.21.0.tar.xz";
+     };
+   };
+   kdeplasma-addons = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/kdeplasma-addons-5.20.90.tar.xz";
+-      sha256 = "0vjw0750fkigvzrdbzl4zdjbyvrb0q5lxzywkhz38qwrs60k3hyi";
+-      name = "kdeplasma-addons-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/kdeplasma-addons-5.21.0.tar.xz";
++      sha256 = "01zvx00m0yda0xw26swb7v99kvb4dcq1cgbrm02rkzvmh52yaqrk";
++      name = "kdeplasma-addons-5.21.0.tar.xz";
+     };
+   };
+   kgamma5 = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/kgamma5-5.20.90.tar.xz";
+-      sha256 = "0060g40lxzycww1kh18qncygbxgf66vva10yqr1ibhkip806jcm8";
+-      name = "kgamma5-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/kgamma5-5.21.0.tar.xz";
++      sha256 = "0lg23wixrpq57645k3c1h78pj6ykdfmihacmwali9lsysnb0a3h4";
++      name = "kgamma5-5.21.0.tar.xz";
+     };
+   };
+   khotkeys = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/khotkeys-5.20.90.tar.xz";
+-      sha256 = "1clbbzrj0ixz8xzjnd2agmjmxvs6r61kgykfk9ihagnv6varbffq";
+-      name = "khotkeys-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/khotkeys-5.21.0.tar.xz";
++      sha256 = "06prv641mqmmbjjlpylvnawkcfnz5c96cxsc1k0h8fiazlf04dp9";
++      name = "khotkeys-5.21.0.tar.xz";
+     };
+   };
+   kinfocenter = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/kinfocenter-5.20.90.tar.xz";
+-      sha256 = "1k4r8aia60g5mki2490c9xrlnqgvibdnyk1lpcmin8r474yg2b15";
+-      name = "kinfocenter-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/kinfocenter-5.21.0.tar.xz";
++      sha256 = "027x8mjwa7p4nj6ksvqrn27vrvj2aymbkpnz7nd8v7fdn7hi6whp";
++      name = "kinfocenter-5.21.0.tar.xz";
+     };
+   };
+   kmenuedit = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/kmenuedit-5.20.90.tar.xz";
+-      sha256 = "0jq9hjjmpg47ca675rnss3sagvxgxwpr525nngp8ivc7aa154wmf";
+-      name = "kmenuedit-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/kmenuedit-5.21.0.tar.xz";
++      sha256 = "1lfvh7i19yfj6i2i3ccpdcxawzya7rp1rx7dp9lb42y4spx1ddaa";
++      name = "kmenuedit-5.21.0.tar.xz";
+     };
+   };
+   kscreen = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/kscreen-5.20.90.tar.xz";
+-      sha256 = "1rlvgxyly3s2g1iplqqz5irj9987y4gd6jbngrap1mc47kdbvr3a";
+-      name = "kscreen-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/kscreen-5.21.0.tar.xz";
++      sha256 = "043h5mf85qgxha43399ri74y0zknaq04rja8jzn17xqx9l6s9sna";
++      name = "kscreen-5.21.0.tar.xz";
+     };
+   };
+   kscreenlocker = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/kscreenlocker-5.20.90.tar.xz";
+-      sha256 = "1hxllh1fg87gq6wa8lwawvakwxvbhlj2lmk9mlqg41hwh48g24ah";
+-      name = "kscreenlocker-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/kscreenlocker-5.21.0.tar.xz";
++      sha256 = "115hds7sa1ssc42pjc22jv8d0vdxxwd9cyhgd5czpy5s51famffk";
++      name = "kscreenlocker-5.21.0.tar.xz";
+     };
+   };
+   ksshaskpass = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/ksshaskpass-5.20.90.tar.xz";
+-      sha256 = "1zia38ji2mcrv79l4wda38d3cvhipnsnj12j2s1c1l3bmz93n2q1";
+-      name = "ksshaskpass-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/ksshaskpass-5.21.0.tar.xz";
++      sha256 = "0zsbhfhk00rm6g9bi1hs98r67wnb612kxfqi315a1mnm30nascbi";
++      name = "ksshaskpass-5.21.0.tar.xz";
+     };
+   };
+   ksysguard = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/ksysguard-5.20.90.tar.xz";
+-      sha256 = "07xsiqfqa5fbkf6x4bwrj2rmd3n7qfp1zf6gq1is05gi43zdki8q";
+-      name = "ksysguard-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/ksysguard-5.21.0.tar.xz";
++      sha256 = "1z16b892laj8yf9bqmma8099i5w7a2lnhkjiw5cqlczxcd44m9iw";
++      name = "ksysguard-5.21.0.tar.xz";
+     };
+   };
+   kwallet-pam = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/kwallet-pam-5.20.90.tar.xz";
+-      sha256 = "1zccrj4c8ay78r251v454zd10a7zg0lbxrpl47g4fcvclby29d2k";
+-      name = "kwallet-pam-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/kwallet-pam-5.21.0.tar.xz";
++      sha256 = "07v9qslv2l92f5rzdv555slwdppdndvhjj6zpc672m572hljqm67";
++      name = "kwallet-pam-5.21.0.tar.xz";
+     };
+   };
+   kwayland-integration = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/kwayland-integration-5.20.90.tar.xz";
+-      sha256 = "0nl50i5wvz1rigfmzhladzjdskvs1snmx1hzhxb83ab8yn35jhsf";
+-      name = "kwayland-integration-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/kwayland-integration-5.21.0.tar.xz";
++      sha256 = "0g8lkilf5mr72fw10fwcck3nnbh1izazqj2r121zx52aqilr1mxx";
++      name = "kwayland-integration-5.21.0.tar.xz";
+     };
+   };
+   kwayland-server = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/kwayland-server-5.20.90.tar.xz";
+-      sha256 = "0fmrcm35cnqk2hxs03smmp4gk3a7xa1ldizj34897lxdp10rbvrq";
+-      name = "kwayland-server-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/kwayland-server-5.21.0.tar.xz";
++      sha256 = "0c8q25pqh7zx8kmzsxbs4dsm90nk81pspzchxwh1h4gc3c8h2zz6";
++      name = "kwayland-server-5.21.0.tar.xz";
+     };
+   };
+   kwin = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/kwin-5.20.90.tar.xz";
+-      sha256 = "0py0xz1j8npq8iwcf3lks8xj16lj8kib7r1cij3q7ayx7l58inka";
+-      name = "kwin-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/kwin-5.21.0.tar.xz";
++      sha256 = "18g5k6c7g94szd5g84i8abvy7xnddap7jlhnw8s92zvhab0y9w6w";
++      name = "kwin-5.21.0.tar.xz";
+     };
+   };
+   kwrited = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/kwrited-5.20.90.tar.xz";
+-      sha256 = "0s952ib7j8pq5rhvwsxqz5yvizvfvihb45xn0rrd2x7nv7zi70qp";
+-      name = "kwrited-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/kwrited-5.21.0.tar.xz";
++      sha256 = "0i784dvfgfn5vr8pmiffpln3nhk0x97vpxgfp6dyxg0ljwswpq3a";
++      name = "kwrited-5.21.0.tar.xz";
+     };
+   };
+   libkscreen = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/libkscreen-5.20.90.tar.xz";
+-      sha256 = "06pfcaa5lylbsrdr7k14z0cf4idn90xwvqwglyq2m5gvhiqjv346";
+-      name = "libkscreen-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/libkscreen-5.21.0.tar.xz";
++      sha256 = "0r83b4lanq8w748jczgpn5zi7aijmsw5x50lk1kvxbzyrjq0xis2";
++      name = "libkscreen-5.21.0.tar.xz";
+     };
+   };
+   libksysguard = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/libksysguard-5.20.90.tar.xz";
+-      sha256 = "0dmbr138jjpliasrglcs6kjalaix5q60m9jm23q046cgqb928d6l";
+-      name = "libksysguard-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/libksysguard-5.21.0.tar.xz";
++      sha256 = "11kf54vxs8pf3llifrlnpmr18cchzs16dl0a60z86qnx672fhvqf";
++      name = "libksysguard-5.21.0.tar.xz";
+     };
+   };
+   milou = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/milou-5.20.90.tar.xz";
+-      sha256 = "1msjy4315503q0vsbfbj2x9raqxsg0sq2iy7zshsnbg6i8bnqvjh";
+-      name = "milou-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/milou-5.21.0.tar.xz";
++      sha256 = "1msfn1189plhjv70cjsl38rlhk5cz6zfwm08vig8h1b18z6qg6c7";
++      name = "milou-5.21.0.tar.xz";
+     };
+   };
+   oxygen = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/oxygen-5.20.90.tar.xz";
+-      sha256 = "12vnjdv14065p737plzly0921sww53lj5haa2bvd53nnxwf06ikc";
+-      name = "oxygen-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/oxygen-5.21.0.tar.xz";
++      sha256 = "0qsmi7wix9hd6i99cgw8sz7pd3v1ki56b7i2jmzi1ffwx5919hyw";
++      name = "oxygen-5.21.0.tar.xz";
+     };
+   };
+   plasma-browser-integration = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/plasma-browser-integration-5.20.90.tar.xz";
+-      sha256 = "0l8dh06b83b98hprs0lw6n71649v0lnmgid4kdxmng415g4jizd1";
+-      name = "plasma-browser-integration-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/plasma-browser-integration-5.21.0.tar.xz";
++      sha256 = "038x40vhbm150n8vwyl3zx5a93bm5xazcijicjlvxbva7dzvha7k";
++      name = "plasma-browser-integration-5.21.0.tar.xz";
+     };
+   };
+   plasma-desktop = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/plasma-desktop-5.20.90.tar.xz";
+-      sha256 = "1a53z21k544zrn68n2m8rfdh32zpnbk1sb51a92i90z6mplmcg31";
+-      name = "plasma-desktop-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/plasma-desktop-5.21.0.tar.xz";
++      sha256 = "0pnlh693gl9z7s61bx7z6wy7nsnv1grkhqp3rrdinx1n281d9igb";
++      name = "plasma-desktop-5.21.0.tar.xz";
+     };
+   };
+   plasma-disks = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/plasma-disks-5.20.90.tar.xz";
+-      sha256 = "0lklfwqg1iiya3zdn6i5ffqww1gpydygnvvlq3r6nlyfgk7zkv5a";
+-      name = "plasma-disks-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/plasma-disks-5.21.0.tar.xz";
++      sha256 = "0b6p1j1jbz44wwmvf0w5vqjimsya3n24n296scgiq3nrdjzshjd9";
++      name = "plasma-disks-5.21.0.tar.xz";
+     };
+   };
+   plasma-firewall = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/plasma-firewall-5.20.90.tar.xz";
+-      sha256 = "09z5fapd6azikh3zw361rgy77dlbvzhiq48b8rfx7bg05krgmjmk";
+-      name = "plasma-firewall-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/plasma-firewall-5.21.0.tar.xz";
++      sha256 = "1j76gs8xrchqjwcr3lhzsg5caf2mbm0afcxypfyix5gxjz0galss";
++      name = "plasma-firewall-5.21.0.tar.xz";
+     };
+   };
+   plasma-integration = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/plasma-integration-5.20.90.tar.xz";
+-      sha256 = "1x58z1kify5m7j6y2xx409qdla7gi5bhj3dw6nphijc0cqi61msx";
+-      name = "plasma-integration-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/plasma-integration-5.21.0.tar.xz";
++      sha256 = "10vpywq8jbfp62mkfn0bsziipbq0kzkyp4arpq0x5n9ssfxl507v";
++      name = "plasma-integration-5.21.0.tar.xz";
+     };
+   };
+   plasma-nano = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/plasma-nano-5.20.90.tar.xz";
+-      sha256 = "148jrhrf2zw4328i8rdbhpvjiivfcqwgkw6217h7sfpp6jz30y81";
+-      name = "plasma-nano-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/plasma-nano-5.21.0.tar.xz";
++      sha256 = "0cnj0k4yqxjamrj1fsp2s4d8j067n5bkzr1h51kin1m396mq1msi";
++      name = "plasma-nano-5.21.0.tar.xz";
+     };
+   };
+   plasma-nm = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/plasma-nm-5.20.90.tar.xz";
+-      sha256 = "0mgjahczf7g6xxba2c3h0h6p4121pa0mvb8xyq4d85y39gp8ljz7";
+-      name = "plasma-nm-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/plasma-nm-5.21.0.tar.xz";
++      sha256 = "0pp3hflfd1v9wmv5h71i1aaw0gwi6xbwcnvsr13hvb4d71vwm6vx";
++      name = "plasma-nm-5.21.0.tar.xz";
+     };
+   };
+   plasma-pa = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/plasma-pa-5.20.90.tar.xz";
+-      sha256 = "04pcssh569yb2j3af9jgnaipwr1bggy407v5x2xc4ax8n61cpzal";
+-      name = "plasma-pa-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/plasma-pa-5.21.0.tar.xz";
++      sha256 = "19vgk3j7bw8fcvvkgpd90dxyqhxb6wi2rbw89knd2hk3rb7akpj8";
++      name = "plasma-pa-5.21.0.tar.xz";
+     };
+   };
+   plasma-phone-components = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/plasma-phone-components-5.20.90.tar.xz";
+-      sha256 = "0nnbyvsrmnmgsbryap38c3vz5xb93pc9mdbyxjv08h07x433k2as";
+-      name = "plasma-phone-components-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/plasma-phone-components-5.21.0.tar.xz";
++      sha256 = "1hg3nk4dvbsn4vf3n07xxcm74p5q1gp2cv8rkcxy5g92p13xxva4";
++      name = "plasma-phone-components-5.21.0.tar.xz";
+     };
+   };
+   plasma-sdk = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/plasma-sdk-5.20.90.tar.xz";
+-      sha256 = "1j2i1krk4w392skx29hsm2jccqnfrvjx5mnax42066bbjs4gnz10";
+-      name = "plasma-sdk-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/plasma-sdk-5.21.0.tar.xz";
++      sha256 = "0qn59yv3sd8yp87sbnnfn2m0wn95clica1fq4zw3bh0zlgw0l2wk";
++      name = "plasma-sdk-5.21.0.tar.xz";
+     };
+   };
+   plasma-systemmonitor = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/plasma-systemmonitor-5.20.90.tar.xz";
+-      sha256 = "10vlmakpbwx1vcgdnb0dfhjladizr047dr9jbryj7nwc21j5ljn3";
+-      name = "plasma-systemmonitor-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/plasma-systemmonitor-5.21.0.tar.xz";
++      sha256 = "0h6m6i11szj7c2rf67js84x6xycs4lbf5vx8lrgw1rqn3i02yxcp";
++      name = "plasma-systemmonitor-5.21.0.tar.xz";
+     };
+   };
+   plasma-tests = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/plasma-tests-5.20.90.tar.xz";
+-      sha256 = "1p07h5qbb4hrk770kg4n9zpx2yxml5xbk3a0r2zw13awjwrnphzz";
+-      name = "plasma-tests-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/plasma-tests-5.21.0.tar.xz";
++      sha256 = "1z49dl8bmni9k19d5j9sa3nd02p02m5x4w9cb75w5w1ciaq3sqb5";
++      name = "plasma-tests-5.21.0.tar.xz";
+     };
+   };
+   plasma-thunderbolt = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/plasma-thunderbolt-5.20.90.tar.xz";
+-      sha256 = "0jybgq2k45azni0csg2qijxz4zagv5j66vvwslncy2rwwapcdzs1";
+-      name = "plasma-thunderbolt-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/plasma-thunderbolt-5.21.0.tar.xz";
++      sha256 = "1kywxh06yfsqih517hly3ra18a3rq278imyvkrj5b4fjsczc404g";
++      name = "plasma-thunderbolt-5.21.0.tar.xz";
+     };
+   };
+   plasma-vault = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/plasma-vault-5.20.90.tar.xz";
+-      sha256 = "0y7czrfpwja5px4lmvrjh1p5xngwbavhpk4g6h2vb4gzshz338kq";
+-      name = "plasma-vault-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/plasma-vault-5.21.0.tar.xz";
++      sha256 = "13la88yi85hi85r4cs3jxwhhm1m1z7l8pgjfcfm6n75jm0ij7fya";
++      name = "plasma-vault-5.21.0.tar.xz";
+     };
+   };
+   plasma-workspace = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/plasma-workspace-5.20.90.tar.xz";
+-      sha256 = "064qlf1jvrw9svh7sjab06vlip9x6vzv8a4rh40b09d235ci2ihb";
+-      name = "plasma-workspace-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/plasma-workspace-5.21.0.tar.xz";
++      sha256 = "1m6bl1n2qd88kvx9vccpbw16kg4rg0zs2vbl81gli2wamnxhnzzs";
++      name = "plasma-workspace-5.21.0.tar.xz";
+     };
+   };
+   plasma-workspace-wallpapers = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/plasma-workspace-wallpapers-5.20.90.tar.xz";
+-      sha256 = "171jcdlr1zpnagqghix1m08r9jwq738mcxlzh9c4fxh122x34hk4";
+-      name = "plasma-workspace-wallpapers-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/plasma-workspace-wallpapers-5.21.0.tar.xz";
++      sha256 = "11w3129xrgyj91jp3pm1iy7fi088g1jybh4a5fagmac4x0hlwsz7";
++      name = "plasma-workspace-wallpapers-5.21.0.tar.xz";
+     };
+   };
+   plymouth-kcm = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/plymouth-kcm-5.20.90.tar.xz";
+-      sha256 = "1aj7w2k1m5901c7m6jsbsr041ydwgl6k630gxhva1s3p7g94mp9n";
+-      name = "plymouth-kcm-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/plymouth-kcm-5.21.0.tar.xz";
++      sha256 = "07zjb75qcmhz3cinyvmlx44pibi4p540kmghr79n8z5z314dzzir";
++      name = "plymouth-kcm-5.21.0.tar.xz";
+     };
+   };
+   polkit-kde-agent = {
+-    version = "1-5.20.90";
++    version = "1-5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/polkit-kde-agent-1-5.20.90.tar.xz";
+-      sha256 = "0q4gy13gan68kv9fw81pv4k3x9cwx1zl8d0szrdcsjf99fc00y9d";
+-      name = "polkit-kde-agent-1-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/polkit-kde-agent-1-5.21.0.tar.xz";
++      sha256 = "12z8m08w8gwkfv32hggwacvrai7slijs3vbf1rwc0q9bma564ra5";
++      name = "polkit-kde-agent-1-5.21.0.tar.xz";
+     };
+   };
+   powerdevil = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/powerdevil-5.20.90.tar.xz";
+-      sha256 = "0dihcn6qyzclywnm38wj57mbwsr8cp861nj676lzwi7ijdw34y4q";
+-      name = "powerdevil-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/powerdevil-5.21.0.tar.xz";
++      sha256 = "1fr9d7721i7l3cmyi1q9yyl4xmmbyc0vhxrrn2v7sjs27hgf1sd3";
++      name = "powerdevil-5.21.0.tar.xz";
+     };
+   };
+   qqc2-breeze-style = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/qqc2-breeze-style-5.20.90.tar.xz";
+-      sha256 = "0zm9cmw5hh47f3l0kv77zqcph610irh80ayqpj4was0jmng2v47n";
+-      name = "qqc2-breeze-style-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/qqc2-breeze-style-5.21.0.tar.xz";
++      sha256 = "0by7js52w14vb7ma29shhb1wzl8wprq9xdy966003yxz1jx1nqkf";
++      name = "qqc2-breeze-style-5.21.0.tar.xz";
+     };
+   };
+   sddm-kcm = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/sddm-kcm-5.20.90.tar.xz";
+-      sha256 = "04cm6kaww8nmbvbj6xgfhbv076kjf8hy0acwhn4dbr20d3j8sixr";
+-      name = "sddm-kcm-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/sddm-kcm-5.21.0.tar.xz";
++      sha256 = "12hyyh92zvi1bx6r60fynz1zadi8jv25id4zx7qhsb36fk49h9l9";
++      name = "sddm-kcm-5.21.0.tar.xz";
+     };
+   };
+   systemsettings = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/systemsettings-5.20.90.tar.xz";
+-      sha256 = "1hjs4adrh6kpc4d537268fln27ah47gp9ksbaivppnx9qy884hr7";
+-      name = "systemsettings-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/systemsettings-5.21.0.tar.xz";
++      sha256 = "02p3qbw28q6rjrpqkv2d5znx0rkscqcbx3f4d8yjb7g4ba88c043";
++      name = "systemsettings-5.21.0.tar.xz";
+     };
+   };
+   xdg-desktop-portal-kde = {
+-    version = "5.20.90";
++    version = "5.21.0";
+     src = fetchurl {
+-      url = "${mirror}/unstable/plasma/5.20.90/xdg-desktop-portal-kde-5.20.90.tar.xz";
+-      sha256 = "1l1vphw5crysr912fp4nf6g1jmzbyvdkv04b4735lr0i4chk1ja0";
+-      name = "xdg-desktop-portal-kde-5.20.90.tar.xz";
++      url = "${mirror}/stable/plasma/5.21.0/xdg-desktop-portal-kde-5.21.0.tar.xz";
++      sha256 = "0fakwl100ry210vvslxz94p83y52lvy44acsbb42aln07z7j9kvp";
++      name = "xdg-desktop-portal-kde-5.21.0.tar.xz";
      };
    };
  }
