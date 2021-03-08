@@ -1,67 +1,63 @@
 From: "Benjamin Koch" <bbbsnowball@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/nextcloud: Add test for services.nextcloud.disableImagemagick
-Date: Mon, 08 Mar 2021 00:16:43 +0000
-Message-ID: <115372.patch.d83a43a396c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/nextcloud: Use exportReferencesGraph for imagick test
+Date: Mon, 08 Mar 2021 00:16:44 +0000
+Message-ID: <115372.patch.1bd7941a6b19@nixpkgs.nixlore.dev>
 In-Reply-To: <115372@nixpkgs.nixlore.dev>
 References: <115372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115372/commits/d83a43a396c7ec5ac2cd633262648306e25c6789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115372/commits/1bd7941a6b19a410ed4b38eaff8bf88592f21457
 X-GitHub-Login: BBBSnowball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/nextcloud/basic.nix | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ nixos/tests/nextcloud/basic.nix | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
 diff --git a/nixos/tests/nextcloud/basic.nix b/nixos/tests/nextcloud/basic.nix
-index 0b8e1937128c..5d31165208cb 100644
+index 5d31165208cb..5074b6cdafef 100644
 --- a/nixos/tests/nextcloud/basic.nix
 +++ b/nixos/tests/nextcloud/basic.nix
-@@ -7,7 +7,7 @@ in {
-     maintainers = [ globin eqyiel ];
+@@ -54,7 +54,7 @@ in {
+         { services.nextcloud.disableImagemagick = true; } ];
    };
  
--  nodes = {
-+  nodes = rec {
-     # The only thing the client needs to do is download a file.
-     client = { ... }: {
-       services.davfs2.enable = true;
-@@ -47,6 +47,11 @@ in {
- 
-       environment.systemPackages = [ cfg.services.nextcloud.occ ];
-     };
-+
-+    nextcloudWithoutMagick = args@{ config, pkgs, lib, ... }:
-+      lib.mkMerge
-+      [ (nextcloud args)
-+        { services.nextcloud.disableImagemagick = true; } ];
-   };
- 
-   testScript = let
-@@ -69,7 +74,8 @@ in {
+-  testScript = let
++  testScript = { nodes, ... }: let
+     withRcloneEnv = pkgs.writeScript "with-rclone-env" ''
+       #!${pkgs.runtimeShell}
+       export RCLONE_CONFIG_NEXTCLOUD_TYPE=webdav
+@@ -73,7 +73,17 @@ in {
+       #!${pkgs.runtimeShell}
        diff <(echo 'hi') <(${pkgs.rclone}/bin/rclone cat nextcloud:test-shared-file)
      '';
++
++    findInClosure = what: drv: pkgs.runCommand "find-in-closure" { exportReferencesGraph = [ "graph" drv ]; inherit what; } ''
++      test -e graph
++      grep "$what" graph >$out || true
++    '';
++    nextcloudUsesImagick = findInClosure "imagick" nodes.nextcloud.config.system.build.vm;
++    nextcloudWithoutDoesntUseIt = findInClosure "imagick" nodes.nextcloudWithoutMagick.config.system.build.vm;
    in ''
--    start_all()
-+    nextcloud.start()
-+    client.start()
++    assert open("${nextcloudUsesImagick}").read() != ""
++    assert open("${nextcloudWithoutDoesntUseIt}").read() == ""
++
+     nextcloud.start()
+     client.start()
      nextcloud.wait_for_unit("multi-user.target")
-     # This is just to ensure the nextcloud-occ program is working
-     nextcloud.succeed("nextcloud-occ status")
-@@ -82,5 +88,13 @@ in {
+@@ -88,13 +98,5 @@ in {
          "${withRcloneEnv} ${diffSharedFile}"
      )
      assert "hi" in client.succeed("cat /mnt/dav/test-shared-file")
-+
-+    #client.succeed("nix path-info -r " + nextcloud.script + " | grep imagick")
-+    #client.fail("nix path-info -r " + nextcloudWithoutMagick.script + " | grep imagick")
-+    assert os.system("nix path-info -r " + nextcloud.script + " | grep imagick") == 0
-+    assert (
-+        os.system("nix path-info -r " + nextcloudWithoutMagick.script + " | grep imagick")
-+        != 0
-+    )
+-
+-    #client.succeed("nix path-info -r " + nextcloud.script + " | grep imagick")
+-    #client.fail("nix path-info -r " + nextcloudWithoutMagick.script + " | grep imagick")
+-    assert os.system("nix path-info -r " + nextcloud.script + " | grep imagick") == 0
+-    assert (
+-        os.system("nix path-info -r " + nextcloudWithoutMagick.script + " | grep imagick")
+-        != 0
+-    )
    '';
  })
