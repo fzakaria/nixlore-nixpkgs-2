@@ -1,23 +1,27 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/acme: Fixes for account creation and remove tmpfiles usage
-Date: Sat, 06 Mar 2021 19:21:59 +0000
-Message-ID: <106857.rc588920257@nixpkgs.nixlore.dev>
-In-Reply-To: <106857.rc588914618@nixpkgs.nixlore.dev>
-References: <106857@nixpkgs.nixlore.dev> <106857.rc588914618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/luksroot: add renewKey option
+Date: Mon, 08 Mar 2021 19:50:33 +0000
+Message-ID: <107038.rc589702901@nixpkgs.nixlore.dev>
+In-Reply-To: <107038.patch.01beccd54d0e@nixpkgs.nixlore.dev>
+References: <107038@nixpkgs.nixlore.dev> <107038.patch.01beccd54d0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106857#discussion_r588920257
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107038#discussion_r589702901
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-> @@ -248,13 +272,18 @@ let
->  
->        # Working directory will be /tmp
->        script = ''
-> -        set -euo pipefail
-> +        set -euxo pipefail
+> diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+> @@ -277,38 +277,40 @@ let
+> [...]
+> +              new_k_luks="$(echo | pbkdf2-sha512 ${toString yubikey.keyLength} $new_iterations $new_response | rbtohex)"
+> +          fi
+> +
+> +          echo -n "$new_k_luks" | hextorb > /crypt-ramfs/new_key
+> +          echo -n "$k_luks" | hextorb | ${cschange} --key-file=- /crypt-ramfs/new_key
+> +
+> +          if [ $? == 0 ]; then
+> +              echo -ne "$new_salt\n$new_iterations" > /crypt-storage${yubikey.storage.path}
 
-Well with acme, you know you want to debug only after the fact. besides, the amount of logs this generates is not that big...
+a `sync /crypt-storage${yubikey.storage.path}` should probably be added after this line.
