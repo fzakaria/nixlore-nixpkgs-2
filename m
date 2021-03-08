@@ -1,35 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <Mic92@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] Apply suggestions from code review
-Date: Mon, 08 Mar 2021 18:18:04 +0000
-Message-ID: <115434.patch.acde9a01a3f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] Merge pull request #113819 from anmonteiro/anmonteiro/fix-tzdata-cross
+Date: Mon, 08 Mar 2021 18:18:05 +0000
+Message-ID: <115434.patch.17cbd6f8aba4@nixpkgs.nixlore.dev>
 In-Reply-To: <115434@nixpkgs.nixlore.dev>
 References: <115434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115434/commits/acde9a01a3f5cd12b769385880bab90281ab8361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115434/commits/17cbd6f8aba4ca885f9af96e5ad60fe70151d9d0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/data/misc/tzdata/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
-index 795c5cb681cc..a2db4d0d9684 100644
---- a/pkgs/data/misc/tzdata/default.nix
-+++ b/pkgs/data/misc/tzdata/default.nix
-@@ -42,10 +42,10 @@ stdenv.mkDerivation rec {
- 
-   installFlags = [ "ZIC=./zic-native" ];
- 
--  # NOTE: in cross-compilation scenarios, this is built for the build platform.
-   preInstall = ''
-      mv zic.o zic.o.orig
-      mv zic zic.orig
-+     # NOTE: in cross-compilation scenarios, this is built for the build platform.
-      make $makeFlags cc=cc AR=ar zic
-      mv zic zic-native
-      mv zic.o.orig zic.o
+[nixlore: commit 17cbd6f8aba4ca885f9af96e5ad60fe70151d9d0 is a merge and has no patch of its own.]
