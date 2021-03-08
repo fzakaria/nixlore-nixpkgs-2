@@ -1,15 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] pythonPackages.cairosvg: 2.5.1 -> 2.5.2; pythonPackages.celery: add missing requirement; cleanups, format,
-Date: Mon, 08 Mar 2021 01:23:49 +0000
-Message-ID: <115361.merged.1615166629@nixpkgs.nixlore.dev>
-In-Reply-To: <115361@nixpkgs.nixlore.dev>
-References: <115361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cairocffi: 1.1.0 -> 1.2.0
+Date: Mon, 08 Mar 2021 01:28:15 +0000
+Message-ID: <115305.c792401563@nixpkgs.nixlore.dev>
+In-Reply-To: <115305@nixpkgs.nixlore.dev>
+References: <115305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115305#issuecomment-792401563
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8bad34a0f1956955f77e43ffb5c531d19678ad1f.
+```
+nix-build -A python27Packages.cairocffi
+error: undefined variable 'numpy' at .cache/nixpkgs-review/pr-115305-1/nixpkgs/pkgs/development/python-modules/cairocffi/generic.nix:26:19
+(use '--show-trace' to show detailed location information)
+```
