@@ -1,31 +1,31 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/17] hashcat-utils: expand platforms to unix
-Date: Mon, 08 Mar 2021 16:32:39 +0000
-Message-ID: <115424.patch.9836213f73ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/17] lyra: expand platforms to unix
+Date: Mon, 08 Mar 2021 16:32:40 +0000
+Message-ID: <115424.patch.6d567e072e8f@nixpkgs.nixlore.dev>
 In-Reply-To: <115424@nixpkgs.nixlore.dev>
 References: <115424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115424/commits/9836213f73eeab3851a9c762ccbffeb7bc134df5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115424/commits/6d567e072e8f1816caeaac6bb6610989e8353a9a
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/hashcat-utils/default.nix | 2 +-
+ pkgs/development/libraries/lyra/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/security/hashcat-utils/default.nix b/pkgs/tools/security/hashcat-utils/default.nix
-index 8b91a53db013..ccd6230b06f2 100644
---- a/pkgs/tools/security/hashcat-utils/default.nix
-+++ b/pkgs/tools/security/hashcat-utils/default.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-     description = "Small utilities that are useful in advanced password cracking";
-     homepage = "https://github.com/hashcat/hashcat-utils";
-     license = licenses.mit;
+diff --git a/pkgs/development/libraries/lyra/default.nix b/pkgs/development/libraries/lyra/default.nix
+index 9f5fd1d3a342..ed02af56f784 100644
+--- a/pkgs/development/libraries/lyra/default.nix
++++ b/pkgs/development/libraries/lyra/default.nix
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     homepage = "https://github.com/bfgroup/Lyra";
+     description = "A simple to use, composable, command line parser for C++ 11 and beyond";
 -    platforms = platforms.linux;
 +    platforms = platforms.unix;
-     maintainers = with maintainers; [ fadenb ];
+     license = licenses.boost;
+     maintainers = with maintainers; [ davidtwco ];
    };
- }
