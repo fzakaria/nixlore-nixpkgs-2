@@ -1,49 +1,38 @@
-From: "Ivan Babrou" <github@ivan.computer>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] pinentry_mac: make it compile on arm64
-Date: Mon, 08 Mar 2021 18:23:40 +0000
-Message-ID: <115435.patch.4aff0e523a40@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] libimagequant: 2.14.0 -> 2.14.1
+Date: Mon, 08 Mar 2021 18:23:41 +0000
+Message-ID: <115435.patch.115a91b2db80@nixpkgs.nixlore.dev>
 In-Reply-To: <115435@nixpkgs.nixlore.dev>
 References: <115435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115435/commits/4aff0e523a409f51f61de96627b04ff294a5aeb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115435/commits/115a91b2db802404ab3822597f9533cf19281199
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/pinentry/mac.nix | 6 ++++++
- pkgs/top-level/all-packages.nix      | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libimagequant/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/pinentry/mac.nix b/pkgs/tools/security/pinentry/mac.nix
-index 9c328d472c4b..27917ffbbf17 100644
---- a/pkgs/tools/security/pinentry/mac.nix
-+++ b/pkgs/tools/security/pinentry/mac.nix
-@@ -14,6 +14,12 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [ xcbuildHook ];
-   buildInputs = [ libiconv ncurses Cocoa ];
+diff --git a/pkgs/development/libraries/libimagequant/default.nix b/pkgs/development/libraries/libimagequant/default.nix
+index 1c8502da492f..b52e3854e211 100644
+--- a/pkgs/development/libraries/libimagequant/default.nix
++++ b/pkgs/development/libraries/libimagequant/default.nix
+@@ -2,13 +2,13 @@
  
-+  preBuild = ''
-+    # Only build for what we care about (also allows arm64)
-+    substituteInPlace pinentry-mac.xcodeproj/project.pbxproj \
-+      --replace "i386 x86_64 ppc" "${stdenv.targetPlatform.darwinArch}"
-+  '';
-+
-   installPhase = ''
-     mkdir -p $out/Applications
-     mv Products/Release/pinentry-mac.app $out/Applications
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 36e77b1bc5f7..719649455e87 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7142,7 +7142,7 @@ in
+ stdenv.mkDerivation rec {
+   pname = "libimagequant";
+-  version = "2.14.0";
++  version = "2.14.1";
  
-   pinentry_mac = callPackage ../tools/security/pinentry/mac.nix {
-     inherit (darwin.apple_sdk.frameworks) Cocoa;
--    xcbuildHook = xcbuild6Hook;
-+    xcbuildHook = if stdenv.targetPlatform.isAarch64 then xcbuildHook else xcbuild6Hook;
+   src = fetchFromGitHub {
+     owner = "ImageOptim";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-XP/GeZC8TCgBPqtScY9eneZHFter1kdWf/yko0p2VYQ=";
++    sha256 = "sha256-yWtwBTAs6dlrZz3Bd/4DUb488IJsahPKwjluukTlv/o=";
    };
  
-   pingtcp = callPackage ../tools/networking/pingtcp { };
+   preConfigure = ''
