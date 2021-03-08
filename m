@@ -1,19 +1,17 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traefik: 2.4.3 -> 2.4.6
-Date: Mon, 08 Mar 2021 11:30:16 +0000
-Message-ID: <115401.c792692578@nixpkgs.nixlore.dev>
-In-Reply-To: <115401@nixpkgs.nixlore.dev>
-References: <115401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.ctypes: 0.17.1 -> 0.18.0
+Date: Mon, 08 Mar 2021 11:34:55 +0000
+Message-ID: <115290.c792695071@nixpkgs.nixlore.dev>
+In-Reply-To: <115290@nixpkgs.nixlore.dev>
+References: <115290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115401#issuecomment-792692578
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115290#issuecomment-792695071
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115401` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> This seems to break a few things (e.g., ocaml-ng.ocamlPackages_4_07.sodium).
 
-  1 package built:
-
-- traefik
+Good, catch, I'll investigate. Previously I only had `torch` on my list, but for OCaml 4.10 and 4.11 it compiles successfully for me.
