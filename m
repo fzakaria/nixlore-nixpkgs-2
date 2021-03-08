@@ -1,27 +1,36 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.pytest-sanic: 1.6.2 -> 1.7.0
-Date: Mon, 08 Mar 2021 20:27:36 +0000
-Message-ID: <114604.rc589725316@nixpkgs.nixlore.dev>
-In-Reply-To: <114604.rc584205514@nixpkgs.nixlore.dev>
-References: <114604@nixpkgs.nixlore.dev> <114604.rc584205514@nixpkgs.nixlore.dev>
+Date: Mon, 08 Mar 2021 20:47:42 +0000
+Message-ID: <114604.c793065447@nixpkgs.nixlore.dev>
+In-Reply-To: <114604@nixpkgs.nixlore.dev>
+References: <114604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114604#discussion_r589725316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114604#issuecomment-793065447
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-sanic/default.nix b/pkgs/development/python-modules/pytest-sanic/default.nix
-> @@ -1,28 +1,33 @@
-> [...]
->      aiohttp
->      async_generator
-> +    httpx
-> +    pytest
-> +    websockets
->    ];
->  
->    # circular dependency on sanic
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-I just catched a strange bug with a similar case. This only works if sanic is a test dependency in both packages and not a hard dependency. If it is not the package is not correctly installed and we end up with a mostly empty package in nix.
+Result of `nixpkgs-review pr 114604` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+5 packages built:
+
+- python38Packages.entrance
+- python38Packages.entrance-with-router-features
+- python38Packages.pytest-sanic
+- python38Packages.sanic
+- python38Packages.sanic-auth
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+python38Packages.entrance:
+
+warning: python-include-tests
+Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
+
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
