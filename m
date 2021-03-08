@@ -1,24 +1,38 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] isabelle: 2020 -> 2021
-Date: Mon, 08 Mar 2021 20:13:31 +0000
-Message-ID: <115339.rc589717119@nixpkgs.nixlore.dev>
-In-Reply-To: <115339.rc589053338@nixpkgs.nixlore.dev>
-References: <115339@nixpkgs.nixlore.dev> <115339.rc589053338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] treewide (darwin): fix or enable darwin build for many packages (3)
+Date: Mon, 08 Mar 2021 20:14:26 +0000
+Message-ID: <115424.c793044223@nixpkgs.nixlore.dev>
+In-Reply-To: <115424@nixpkgs.nixlore.dev>
+References: <115424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115339#discussion_r589717119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115424#issuecomment-793044223
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/polyml/default.nix b/pkgs/development/compilers/polyml/default.nix
-> @@ -18,6 +18,11 @@ stdenv.mkDerivation rec {
->      "--with-gmp"
->    ];
->  
-> +  buildPhase = ''
-> +    make compiler
-> +    make compiler
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Yes please. I don't usually check extended commit messages.
+Result of `nixpkgs-review pr 115424` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+17 packages built:
+
+- backward-cpp
+- brigand
+- ceptre
+- cminpack
+- croaring
+- csa
+- duktape
+- ethash
+- gensio
+- hashcat-utils
+- jikespg
+- lyra
+- openpa
+- ripmime
+- rman
+- uptimed
+- wipe
