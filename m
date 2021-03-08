@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] nettools: 1.60_p20180626073013 -> 2.10
-Date: Mon, 08 Mar 2021 18:22:51 +0000
-Message-ID: <115435.patch.103d77e02fcd@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] iana-etc: 20200729 -> 20210225
+Date: Mon, 08 Mar 2021 18:22:52 +0000
+Message-ID: <115435.patch.63963400dcde@nixpkgs.nixlore.dev>
 In-Reply-To: <115435@nixpkgs.nixlore.dev>
 References: <115435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115435/commits/103d77e02fcdc262923fe30e46dd4b8799d945ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115435/commits/63963400dcdea9f58f835b14acbe6f1a8bd3cdbf
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/net-tools/default.nix | 4 ++--
+ pkgs/data/misc/iana-etc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/net-tools/default.nix b/pkgs/os-specific/linux/net-tools/default.nix
-index 461a65c007b2..c9410c27df96 100644
---- a/pkgs/os-specific/linux/net-tools/default.nix
-+++ b/pkgs/os-specific/linux/net-tools/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/data/misc/iana-etc/default.nix b/pkgs/data/misc/iana-etc/default.nix
+index 421054fa17f0..60735eb4782c 100644
+--- a/pkgs/data/misc/iana-etc/default.nix
++++ b/pkgs/data/misc/iana-etc/default.nix
+@@ -1,11 +1,11 @@
+ { lib, fetchzip }:
  
- stdenv.mkDerivation rec {
-   pname = "net-tools";
--  version = "1.60_p20180626073013";
-+  version = "2.10";
+ let
+-  version = "20200729";
++  version = "20210225";
+ in fetchzip {
+   name = "iana-etc-${version}";
+   url = "https://github.com/Mic92/iana-etc/releases/download/${version}/iana-etc-${version}.tar.gz";
+-  sha256 = "05cymmisfvpyd7fwzc6axvm5fsi1v6hzs0pjr4xp1i95wvpz7qpm";
++  sha256 = "sha256-NVvZG3EJEYOXFDTBXD5m9sg/8msyMiBMkiZr+ZxWZ/g=";
  
-   src = fetchurl {
-     url = "mirror://gentoo/distfiles/${pname}-${version}.tar.xz";
--    sha256 = "0mzsjjmz5kn676w2glmxwwd8bj0xy9dhhn21aplb435b767045q4";
-+    sha256 = "sha256-smJDWlJB6Jv6UcPKvVEzdTlS96e3uT8y4Iy52W9YDWk=";
-   };
- 
-   preBuild =
+   postFetch = ''
+     tar -xzvf $downloadedFile --strip-components=1
