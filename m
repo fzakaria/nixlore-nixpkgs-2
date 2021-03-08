@@ -1,39 +1,48 @@
 From: "Poscat" <poscat@mail.poscat.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] fcitx5: update the update script
-Date: Mon, 08 Mar 2021 07:44:27 +0000
-Message-ID: <115386.patch.8546d9083dfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] libime: 1.0.3 -> 1.0.4
+Date: Mon, 08 Mar 2021 07:44:28 +0000
+Message-ID: <115386.patch.291e9975ae37@nixpkgs.nixlore.dev>
 In-Reply-To: <115386@nixpkgs.nixlore.dev>
 References: <115386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115386/commits/8546d9083dfda1891608af26f84c9ee5c4f924f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115386/commits/291e9975ae3705ab1d35cb2b5aa2365071e602bf
 X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/inputmethods/fcitx5/update.py | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libime/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/update.py b/pkgs/tools/inputmethods/fcitx5/update.py
-index e3513c747fcd..cb63dea3bd09 100755
---- a/pkgs/tools/inputmethods/fcitx5/update.py
-+++ b/pkgs/tools/inputmethods/fcitx5/update.py
-@@ -1,5 +1,5 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i python3 -p nix-prefetch-github python3Packages.requests
-+#!nix-shell -i python3 -p nix-prefetch-github python3Packages.requests nix-update
+diff --git a/pkgs/development/libraries/libime/default.nix b/pkgs/development/libraries/libime/default.nix
+index f9fcdedf1803..f8dd672da914 100644
+--- a/pkgs/development/libraries/libime/default.nix
++++ b/pkgs/development/libraries/libime/default.nix
+@@ -18,21 +18,21 @@ let
+     url = "https://download.fcitx-im.org/data/lm_sc.3gm.arpa-${arpaVer}.tar.bz2";
+     sha256 = "0bqy3l7mif0yygjrcm65qallszgn17mvgyxhvz7a54zaamyan6vm";
+   };
+-  dictVer = "20200715";
++  dictVer = "20210203";
+   dict = fetchurl {
+     url = "https://download.fcitx-im.org/data/dict.utf8-${dictVer}.tar.xz";
+-    sha256 = "1ln7r64j8mc7wz4j0q4v8wd68wy7qqz4bz1dpxk7zqbdvza6rhr3";
++    sha256 = "1i3finrmzrfa2rqqb4jsm3nz70gbwgq3x53im0jqbkj0hg54ssrd";
+   };
+ in
+ stdenv.mkDerivation rec {
+   pname = "libime";
+-  version = "1.0.3";
++  version = "1.0.4";
  
- from nix_prefetch_github import *
- import json
-@@ -12,8 +12,7 @@ REPOS = [ "libime", "xcb-imdkit", "fcitx5", "fcitx5-gtk", "fcitx5-qt", "fcitx5-c
- OWNER = "fcitx"
+   src = fetchFromGitHub {
+     owner = "fcitx";
+     repo = "libime";
+     rev = version;
+-    sha256 = "sha256-Ykj4/3yKUqK0BRqW1E2zFYNgeUOXQ1DsotmKU6c8vEg=";
++    sha256 = "sha256-WWTe/TuwpICk+AXdpV7rxrKra0LBjkDxgEy6Xg29yzY=";
+     fetchSubmodules = true;
+   };
  
- def get_latest_tag(repo, owner=OWNER):
--    r = requests.get( 'https://api.github.com/repos/{}/{}/tags'.format(owner,repo)
--                    , auth=('poscat', 'db5e6fd16d0eb8c36385d3d944e058a1178b4265'))
-+    r = requests.get('https://api.github.com/repos/{}/{}/tags'.format(owner,repo))
-     return r.json()[0].get("name")
- 
- def main():
