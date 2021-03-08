@@ -1,36 +1,36 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] glib: 2.64.5 -> 2.64.6
-Date: Mon, 08 Mar 2021 18:43:29 +0000
-Message-ID: <115439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glib: 2.64.5 -> 2.64.6
+Date: Mon, 08 Mar 2021 18:43:30 +0000
+Message-ID: <115439.patch.175e921afa32@nixpkgs.nixlore.dev>
+In-Reply-To: <115439@nixpkgs.nixlore.dev>
+References: <115439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115439/commits/175e921afa32e1d7d02c30acb0c9a6c249096bd7
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Final maintenance release for 2.64.
-
-https://ftp.fau.de/gnome/sources/glib/2.64/glib-2.64.6.news
-
-If no one else gets there first, I will run `nixpkgs-review` on this after my run on #115436 finishes.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115439
-base-commit: ee398afdc83456dba91ebb4d5245e5d814529d25
+ pkgs/development/libraries/glib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index 88848deec412..2e16d29007f4 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -45,11 +45,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "glib";
+-  version = "2.64.5";
++  version = "2.64.6";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/glib/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "04fczq693wivkqd2qxvvi3sncqgznsvzfiiwsll1rbayf795pgcw";
++    sha256 = "1wakp3zl9hs7p86br415qhrq6dnnmjmfcvq18vq72k0nf1xf0vn3";
+   };
+ 
+   patches = optionals stdenv.isDarwin [
