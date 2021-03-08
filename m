@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traefik: 2.4.3 -> 2.4.5
-Date: Mon, 08 Mar 2021 12:51:07 +0000
-Message-ID: <113878.closed.1615207867@nixpkgs.nixlore.dev>
-In-Reply-To: <113878@nixpkgs.nixlore.dev>
-References: <113878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib: etc
+Date: Mon, 08 Mar 2021 14:24:25 +0000
+Message-ID: <113661.rc589457635@nixpkgs.nixlore.dev>
+In-Reply-To: <113661.rc579324691@nixpkgs.nixlore.dev>
+References: <113661@nixpkgs.nixlore.dev> <113661.rc579324691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113878
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113661#discussion_r589457635
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/lib/versions.nix b/lib/versions.nix
+> @@ -35,15 +40,69 @@ rec {
+> [...]
+>  
+> +  /* Get string of the first n parts of a version string.
+> +
+> +    Example:
+> +    - truncate 2 "1.2.3-stuff"
+> +      => "1.2"
+> +    - truncate 4 "1.2.3-stuff"
+> +      => "1.2.3.stuff"
+
+done
