@@ -1,34 +1,36 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] networkmanagerapplet: 1.18.0 -> 1.20.0
-Date: Mon, 08 Mar 2021 13:22:23 +0000
-Message-ID: <115415@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] networkmanagerapplet: 1.18.0 -> 1.20.0
+Date: Mon, 08 Mar 2021 13:22:24 +0000
+Message-ID: <115415.patch.4c117adb7602@nixpkgs.nixlore.dev>
+In-Reply-To: <115415@nixpkgs.nixlore.dev>
+References: <115415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115415/commits/4c117adb7602ec5a06a4260f0c7b1694dfe82664
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump.
-
-Notably allows disabling/enabling wireguard connections, instead of just editing them (though until NM gets updated this is meaningless). Only tested in as far as running it in `--indicator` mode.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115415
-base-commit: 3329093c6aca716761a3d91089d49e5cbb873d77
+ pkgs/tools/networking/network-manager/applet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/network-manager/applet/default.nix b/pkgs/tools/networking/network-manager/applet/default.nix
+index 45839eabb0b5..8f21ea4fd7ce 100644
+--- a/pkgs/tools/networking/network-manager/applet/default.nix
++++ b/pkgs/tools/networking/network-manager/applet/default.nix
+@@ -26,11 +26,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "network-manager-applet";
+-  version = "1.18.0";
++  version = "1.20.0";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "12xiy8g8qk18jvxvn78mvq03zvzp06bww49na765jjw0rq541fyx";
++    sha256 = "0lsjkbv66hn7acl2pg9h6hz4b700zzv4cjwrwjvy7043blw0bcla";
+   };
+ 
+   mesonFlags = [
