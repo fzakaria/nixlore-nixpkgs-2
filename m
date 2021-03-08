@@ -1,27 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.Babel: 2.7.0 -> 2.9.0
-Date: Mon, 08 Mar 2021 13:21:20 +0000
-Message-ID: <115403.rc589415320@nixpkgs.nixlore.dev>
-In-Reply-To: <115403.patch.4a931be54327@nixpkgs.nixlore.dev>
-References: <115403@nixpkgs.nixlore.dev> <115403.patch.4a931be54327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] network-manager: 1.26.0 -> 1.26.6
+Date: Mon, 08 Mar 2021 13:22:10 +0000
+Message-ID: <115414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115403#discussion_r589415320
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115414
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/Babel/default.nix b/pkgs/development/python-modules/Babel/default.nix
-> @@ -2,34 +2,13 @@
-> [...]
-> -    # Python < 3 because those nix versions do not run in a pseudoterminal,
-> -    # which makes Python 2 not set the default encoding to UTF-8, and the
-> -    # Babel code crashes when printing a warning in that case.
-> -    # See #75676 and https://github.com/python-babel/babel/pull/691.
-> -    # It is important to fix this because otherwise Babel is not buildable
-> -    # with older nix versions (e.g. on machines used as --builders).
-> -    # TODO: Remove at release > 2.8.0.
-> -    (fetchpatch {
+###### Motivation for this change
+Version bump. Maintenance/bugfix release.
 
-Please remove fetchpatch from inputs.
+Notable changes: https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/blob/d7693b8264410e99732bdacfd7d21df44c114979/NEWS
+
+Haven't tested besides compiling and running supporting tools yet, as I don't really run 20.09 and wanted to first test 1.30.0 properly (which I'll open a separate PR for).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115414
+base-commit: da851597b61e6e040309b806548f12e41bdee32c
