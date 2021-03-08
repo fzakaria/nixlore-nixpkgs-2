@@ -1,56 +1,22 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] git: 2.29.2 -> 2.29.3 (CVE-2021-21300)
-Date: Mon, 08 Mar 2021 09:25:16 +0000
-Message-ID: <115394.patch.6da3bd81412b@nixpkgs.nixlore.dev>
-In-Reply-To: <115394@nixpkgs.nixlore.dev>
-References: <115394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apache-airflow: fix dependencies
+Date: Mon, 08 Mar 2021 09:26:29 +0000
+Message-ID: <115354.r606100001@nixpkgs.nixlore.dev>
+In-Reply-To: <115354@nixpkgs.nixlore.dev>
+References: <115354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115394/commits/6da3bd81412b612af7d9d6736c7bc3b57282b4bb
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115354#pullrequestreview-606100001
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Links for the security issue:
-- https://lore.kernel.org/git/xmqqim6019yd.fsf@gitster.c.googlers.com/
-- https://github.com/git/git/security/advisories/GHSA-8prw-h3cq-mghm
-- https://github.blog/2021-03-09-git-clone-vulnerability-announced/
+Changes requested.
 
-This also fixes meta.changelog (was using ${version} instead of
-v${version} for the tag name).
----
- .../version-management/git-and-tools/git/default.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-index b59da3b8c1b0..1e24789fb87d 100644
---- a/pkgs/applications/version-management/git-and-tools/git/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
-@@ -22,7 +22,7 @@ assert sendEmailSupport -> perlSupport;
- assert svnSupport -> perlSupport;
- 
- let
--  version = "2.29.2";
-+  version = "2.29.3";
-   svn = subversionClient.override { perlBindings = perlSupport; };
- 
-   gitwebPerlLibs = with perlPackages; [ CGI HTMLParser CGIFast FCGI FCGIProcManager HTMLTagCloud ];
-@@ -34,7 +34,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
--    sha256 = "1h87yv117ypnc0yi86941089c14n91gixk8b6shj2y35prp47z7j";
-+    sha256 = "05nxagilbfi0inkzs2486nzmhrin2wycwbym7df7w7ghi337ibsl";
-   };
- 
-   outputs = [ "out" ] ++ stdenv.lib.optional withManual "doc";
-@@ -339,7 +339,7 @@ stdenv.mkDerivation {
-     homepage = "https://git-scm.com/";
-     description = "Distributed version control system";
-     license = stdenv.lib.licenses.gpl2;
--    changelog = "https://raw.githubusercontent.com/git/git/${version}/Documentation/RelNotes/${version}.txt";
-+    changelog = "https://raw.githubusercontent.com/git/git/v${version}/Documentation/RelNotes/${version}.txt";
- 
-     longDescription = ''
-       Git, a popular distributed version control system designed to
+Chardet has license `lgpl21Plus` and needs to be disabled for Python < 3.6.
+We would need to add a version for Python 2.7:
+```
+36 packages removed:
+buttersink (†0.6.9) carddav (†0.1-2014-02-26) cloudmonkey (†5.3.3) datadog-agent (†6.11.2) dd-agent (†5.11.2) euca2ools (†2.1.4) fMBT (†0.42) gmvault (†1.9.1) gnss-sdr (†0.0.13) gnuradio (†3.7.14.0) gnuradio-wrapped (†3.7.14.0) gnuradio-wrapped (†3.7.14.0) gr-ais (†2015-12-20) gr-ais (†2015-12-20) gr-gsm (†2016-08-25) gr-gsm (†2016-08-25) gr-limesdr (†2.0.0) gr-limesdr (†2.0.0) gr-nacl (†2017-04-10) gr-nacl (†2017-04-10) gr-osmosdr (†0.1.5) gr-osmosdr (†0.1.5) gr-rds (†1.1.0) gr-rds (†1.1.0) natron (†2.3.15) ocropus (†1.3.3) opae (†1.0.0) python2.7-bitbucket-cli (†0.5.1) python2.7-deluge (†1.3.15) python2.7-rainbowstream (†1.5.2) python2.7-yubikey-neo-manager (†1.4.0) python2nix (†20140927) qradiolink (†0.5.0) qweechat-unstable (†2016-07-29) tsung (†1.7.0) zabbix-cli (†2.2.1)
+```
