@@ -2,14 +2,14 @@ From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.aiohttp: disable failing tests; pythonPackages.urllib3: disable flaky test
 Date: Mon, 08 Mar 2021 19:12:10 +0000
-Message-ID: <115375.c793002784@nixpkgs.nixlore.dev>
+Message-ID: <115375.closed.1615230730@nixpkgs.nixlore.dev>
 In-Reply-To: <115375@nixpkgs.nixlore.dev>
 References: <115375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115375#issuecomment-793002784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115375
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now building fine :)
+Closed without merging.
