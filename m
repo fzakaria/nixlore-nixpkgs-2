@@ -1,24 +1,27 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "leonardp" <leonardp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sidequest: 0.10.11 -> 0.10.19
-Date: Mon, 08 Mar 2021 19:06:30 +0000
-Message-ID: <115412.rc589675648@nixpkgs.nixlore.dev>
-In-Reply-To: <115412.rc589647807@nixpkgs.nixlore.dev>
-References: <115412@nixpkgs.nixlore.dev> <115412.rc589647807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] phppgadmin: init at 7.13.0; nixos/phppgadmin: added phppgadmin module using php-fpm and nginx
+Date: Mon, 08 Mar 2021 19:07:44 +0000
+Message-ID: <115328.rc589676501@nixpkgs.nixlore.dev>
+In-Reply-To: <115328.rc589370683@nixpkgs.nixlore.dev>
+References: <115328@nixpkgs.nixlore.dev> <115328.rc589370683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115412#discussion_r589675648
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115328#discussion_r589676501
+X-GitHub-Login: leonardp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/sidequest/default.nix b/pkgs/applications/misc/sidequest/default.nix
-> @@ -15,8 +15,8 @@
->        inherit pname version;
->  
->        src = fetchurl {
-> -        url = "https://github.com/the-expanse/SideQuest/releases/download/v${version}/SideQuest-${version}.tar.xz";
-> -        sha256 = "0fw952kdh1gn00y6sx2ag0rnb2paxq9ikg4bzgmbj7rrd1c6l2k9";
-> +        url = "https://github.com/SideQuestVR/SideQuest/releases/download/v${version}/SideQuest-${version}.tar.xz";
+> diff --git a/pkgs/servers/web-apps/phppgadmin/default.nix b/pkgs/servers/web-apps/phppgadmin/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner  = "phppgadmin";
+> +    repo   = "phppgadmin";
+> +    rev    = "REL_${builtins.replaceStrings [ "." ] [ "-" ] version}";
+> +    sha256 = "13bnnidzp0q7c6jz7vcfamfi884h8q654n3x3f2b2clfpng0cc0v";
+> +  };
+> +
+> +  phases = [ "installPhase" ];
 
-amended and force-pushed
+now i get what you meant. thanks for the explanation.
