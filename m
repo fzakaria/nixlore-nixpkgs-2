@@ -1,56 +1,52 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "Max Hausch" <cheriimoya@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] darwin/xcode: remove -arch flags
-Date: Mon, 08 Mar 2021 18:23:19 +0000
-Message-ID: <115435.patch.8feb949ab540@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] doc: rust: Fix code blocks in markdown
+Date: Mon, 08 Mar 2021 18:23:20 +0000
+Message-ID: <115435.patch.fa62f3716077@nixpkgs.nixlore.dev>
 In-Reply-To: <115435@nixpkgs.nixlore.dev>
 References: <115435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115435/commits/8feb949ab540130063d1c57db7244024887c4ed9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115435/commits/fa62f3716077be3239765b041702ed401bc257e3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are now provided by the standard bintools and cc wrappers.
+And add a word
 ---
- pkgs/os-specific/darwin/xcode/sdk-pkgs.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ doc/languages-frameworks/rust.section.md | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/xcode/sdk-pkgs.nix b/pkgs/os-specific/darwin/xcode/sdk-pkgs.nix
-index 16ed52ea81e7..cabac19ba867 100644
---- a/pkgs/os-specific/darwin/xcode/sdk-pkgs.nix
-+++ b/pkgs/os-specific/darwin/xcode/sdk-pkgs.nix
-@@ -14,12 +14,6 @@ let
+diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+index 1a749d2c8476..48510b37add3 100644
+--- a/doc/languages-frameworks/rust.section.md
++++ b/doc/languages-frameworks/rust.section.md
+@@ -72,8 +72,8 @@ For `cargoHash` you can use:
+ Per the instructions in the [Cargo Book](https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html)
+ best practices guide, Rust applications should always commit the `Cargo.lock`
+ file in git to ensure a reproducible build. However, a few packages do not, and
+-Nix depends on this file, so if it missing you can use `cargoPatches` to apply
+-it in the `patchPhase`. Consider sending a PR upstream with a note to the
++Nix depends on this file, so if it is missing you can use `cargoPatches` to
++apply it in the `patchPhase`. Consider sending a PR upstream with a note to the
+ maintainer describing why it's important to include in the application.
  
- minSdkVersion = targetPlatform.minSdkVersion or "9.0";
+ The fetcher will verify that the `Cargo.lock` file is in sync with the `src`
+@@ -146,6 +146,8 @@ where they are known to differ. But there are ways to customize the argument:
+        rustc.platform = { foo = ""; bar = ""; };
+      };
+    }
++   ```
++
+    will result in:
+    ```shell
+    --target /nix/store/asdfasdfsadf-thumb-crazy.json # contains {"foo":"","bar":""}
+@@ -156,7 +158,7 @@ path) can be passed directly to `buildRustPackage`:
  
--iosPlatformArch = { parsed, ... }: {
--  armv7a  = "armv7";
--  aarch64 = "arm64";
--  x86_64  = "x86_64";
--}.${parsed.cpu.name};
--
- in
- 
- rec {
-@@ -35,9 +29,7 @@ rec {
-   binutils = wrapBintoolsWith {
-     libc = targetIosSdkPkgs.libraries;
-     bintools = binutils-unwrapped;
--    extraBuildCommands = ''
--      echo "-arch ${iosPlatformArch targetPlatform}" >> $out/nix-support/libc-ldflags
--    '' + lib.optionalString (sdk.platform == "iPhoneSimulator") ''
-+    extraBuildCommands = lib.optionalString (sdk.platform == "iPhoneSimulator") ''
-       echo "-platform_version ios-sim ${minSdkVersion} ${sdk.version}" >> $out/nix-support/libc-ldflags
-     '' + lib.optionalString (sdk.platform == "iPhoneOS") ''
-       echo "-platform_version ios ${minSdkVersion} ${sdk.version}" >> $out/nix-support/libc-ldflags
-@@ -52,7 +44,7 @@ rec {
-     extraBuildCommands = ''
-       tr '\n' ' ' < $out/nix-support/cc-cflags > cc-cflags.tmp
-       mv cc-cflags.tmp $out/nix-support/cc-cflags
--      echo "-target ${targetPlatform.config} -arch ${iosPlatformArch targetPlatform}" >> $out/nix-support/cc-cflags
-+      echo "-target ${targetPlatform.config}" >> $out/nix-support/cc-cflags
-       echo "-isystem ${sdk}/usr/include${lib.optionalString (lib.versionAtLeast "10" sdk.version) " -isystem ${sdk}/usr/include/c++/4.2.1/ -stdlib=libstdc++"}" >> $out/nix-support/cc-cflags
-     '' + lib.optionalString (sdk.platform == "iPhoneSimulator") ''
-       echo "-mios-simulator-version-min=${minSdkVersion}" >> $out/nix-support/cc-cflags
+ ```nix
+ pkgs.rustPlatform.buildRustPackage {
+-  (...)
++  /* ... */
+   target = "x86_64-fortanix-unknown-sgx";
+ }
+ ```
