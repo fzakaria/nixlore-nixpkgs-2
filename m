@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-cid: init at 1.1.1
-Date: Mon, 08 Mar 2021 13:25:20 +0000
-Message-ID: <115405.reopened.1615209920@nixpkgs.nixlore.dev>
-In-Reply-To: <115405@nixpkgs.nixlore.dev>
-References: <115405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qweechat: drop
+Date: Mon, 08 Mar 2021 13:26:35 +0000
+Message-ID: <115400.r606282714@nixpkgs.nixlore.dev>
+In-Reply-To: <115400@nixpkgs.nixlore.dev>
+References: <115400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115400#pullrequestreview-606282714
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
