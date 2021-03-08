@@ -1,58 +1,24 @@
-From: "Max Hausch" <cheriimoya@googlemail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] buildRustPackage: Add cargoTestFlags
-Date: Mon, 08 Mar 2021 18:23:21 +0000
-Message-ID: <115435.patch.ebe3ae4d4d46@nixpkgs.nixlore.dev>
-In-Reply-To: <115435@nixpkgs.nixlore.dev>
-References: <115435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sidequest: 0.10.11 -> 0.10.19
+Date: Mon, 08 Mar 2021 18:23:22 +0000
+Message-ID: <115412.rc589647807@nixpkgs.nixlore.dev>
+In-Reply-To: <115412.patch.d51ffb67e7f6@nixpkgs.nixlore.dev>
+References: <115412@nixpkgs.nixlore.dev> <115412.patch.d51ffb67e7f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115435/commits/ebe3ae4d4d4668f3f47a30f10592714df1c9b803
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115412#discussion_r589647807
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes it possible to pass flags to `cargo test`, which is needed if
-a crate is compiled with custom feature flags.
----
- doc/languages-frameworks/rust.section.md          | 7 +++++++
- pkgs/build-support/rust/hooks/cargo-check-hook.sh | 3 ++-
- 2 files changed, 9 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/misc/sidequest/default.nix b/pkgs/applications/misc/sidequest/default.nix
+> @@ -15,8 +15,8 @@
+>        inherit pname version;
+>  
+>        src = fetchurl {
+> -        url = "https://github.com/the-expanse/SideQuest/releases/download/v${version}/SideQuest-${version}.tar.xz";
+> -        sha256 = "0fw952kdh1gn00y6sx2ag0rnb2paxq9ikg4bzgmbj7rrd1c6l2k9";
+> +        url = "https://github.com/SideQuestVR/SideQuest/releases/download/v${version}/SideQuest-${version}.tar.xz";
 
-diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
-index 48510b37add3..a3f0238bf3a1 100644
---- a/doc/languages-frameworks/rust.section.md
-+++ b/doc/languages-frameworks/rust.section.md
-@@ -193,6 +193,13 @@ rustPlatform.buildRustPackage {
- Please note that the code will be compiled twice here: once in `release` mode
- for the `buildPhase`, and again in `debug` mode for the `checkPhase`.
- 
-+Test flags, e.g., `--features xxx/yyy`, can be passed to `cargo test` via the
-+`cargoTestFlags` attribute.
-+
-+Another attribute, called `checkFlags`, is used to pass arguments to the test
-+binary itself, as stated
-+(here)[https://doc.rust-lang.org/cargo/commands/cargo-test.html].
-+
- #### Tests relying on the structure of the `target/` directory
- 
- Some tests may rely on the structure of the `target/` directory. Those tests
-diff --git a/pkgs/build-support/rust/hooks/cargo-check-hook.sh b/pkgs/build-support/rust/hooks/cargo-check-hook.sh
-index 82e669af3a08..bc913c6ab074 100644
---- a/pkgs/build-support/rust/hooks/cargo-check-hook.sh
-+++ b/pkgs/build-support/rust/hooks/cargo-check-hook.sh
-@@ -1,4 +1,5 @@
- declare -a checkFlags
-+declare -a cargoTestFlags
- 
- cargoCheckHook() {
-     echo "Executing cargoCheckHook"
-@@ -15,7 +16,7 @@ cargoCheckHook() {
-         threads=1
-     fi
- 
--    argstr="--${cargoCheckType} --target @rustTargetPlatformSpec@ --frozen";
-+    argstr="--${cargoCheckType} --target @rustTargetPlatformSpec@ --frozen ${cargoTestFlags}";
- 
-     (
-         set -x
+Can you update the links in meta, too?
