@@ -1,22 +1,32 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elogind: 243.7 -> 246.9.2
-Date: Mon, 08 Mar 2021 19:31:47 +0000
-Message-ID: <109789.c793015347@nixpkgs.nixlore.dev>
-In-Reply-To: <109789@nixpkgs.nixlore.dev>
-References: <109789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] powerdns-admin: init at 0.2.3
+Date: Mon, 08 Mar 2021 20:45:31 +0000
+Message-ID: <109841.c793064122@nixpkgs.nixlore.dev>
+In-Reply-To: <109841@nixpkgs.nixlore.dev>
+References: <109841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109789#issuecomment-793015347
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109841#issuecomment-793064122
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 109789` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-  2 packages built:
+Result of `nixpkgs-review pr 109841` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- elogind
-- xdg-desktop-portal-wlr
+11 packages built:
 
-Haven't tried execution otherwise.
+- powerdns-admin
+- python38Packages.flask-seasurf
+- python38Packages.flask-sslify
+- python38Packages.lima
+- python38Packages.python3-saml
+- python38Packages.xmlsec
+- python39Packages.flask-seasurf
+- python39Packages.flask-sslify
+- python39Packages.lima
+- python39Packages.python3-saml
+- python39Packages.xmlsec
