@@ -1,17 +1,32 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python's ctypes broken on macOS Big Sur
-Date: Mon, 08 Mar 2021 15:06:37 +0000
-Message-ID: <105038.c792816931@nixpkgs.nixlore.dev>
-In-Reply-To: <105038@nixpkgs.nixlore.dev>
-References: <105038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] wordlists: init at unstable-2020-11-23
+Date: Mon, 08 Mar 2021 18:37:32 +0000
+Message-ID: <104712.rc589656985@nixpkgs.nixlore.dev>
+In-Reply-To: <104712.patch.0c0b84b48a64@nixpkgs.nixlore.dev>
+References: <104712@nixpkgs.nixlore.dev> <104712.patch.0c0b84b48a64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105038#issuecomment-792816931
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104712#discussion_r589656985
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@groodt, #105026 tracks Apple Silicon support. I will be working towards tracking the status of macOS support.
+> diff --git a/pkgs/tools/security/wordlists/default.nix b/pkgs/tools/security/wordlists/default.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +      { name = "wfuzz"; expressionPath = ./wfuzz.nix; needsPackage = true; }
+> +    ];
+> +
+> +  scopedWordlists = lib.makeScope pkgs.newScope (self: with self;
+> +    let _packageWithLinkCommandFrom = acc: datum:
+> +      # Some wordlists are based on an already existing `nixpkgs` package; Pass it as parameter of the expression.
+> +      let parameters = {}
+> +        // lib.optionalAttrs ((builtins.elem "needsPackage" (builtins.attrNames datum)) && datum.needsPackage) { ${datum.name} = pkgs.${datum.name}; };
 
-There is a great deal of friction between supporting the broadest possible userbase, which requires a stdenv based on the oldest practical Apple SDK and supporting new software which requires newer versions of the SDK.
+```suggestion
+    let _packageWithLinkCommandFrom = acc: datum@{ needsPackage ? false, ... }:
+      # Some wordlists are based on an already existing `nixpkgs` package; Pass it as parameter of the expression.
+      # I'm not sure if the `inherit` usage below works as expected, but should be tried.
+      let parameters = lib.optionalAttrs needsPackage { inherit (pkgs) "${datum.name}"; };
+```
