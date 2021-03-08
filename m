@@ -1,39 +1,41 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] sage dependency updates
-Date: Mon, 08 Mar 2021 11:17:35 +0000
-Message-ID: <114881.rc589348040@nixpkgs.nixlore.dev>
-In-Reply-To: <114881.rc589040987@nixpkgs.nixlore.dev>
-References: <114881@nixpkgs.nixlore.dev> <114881.rc589040987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jmol: 14.31.24 -> 14.31.32
+Date: Mon, 08 Mar 2021 11:33:48 +0000
+Message-ID: <115006.c792694491@nixpkgs.nixlore.dev>
+In-Reply-To: <115006@nixpkgs.nixlore.dev>
+References: <115006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114881#discussion_r589348040
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115006#issuecomment-792694491
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/giac/default.nix b/pkgs/applications/science/math/giac/default.nix
-> @@ -1,34 +1,47 @@
-> [...]
->  , readline, gettext, libpng, libao, gfortran, perl
-> -, enableGUI ? false, libGL ? null, libGLU ? null, xorg ? null, fltk ? null
-> +, enableGUI ? false, enableMicroPy ? false, python3 ? null
-> +, libGL ? null, libGLU ? null, xorg ? null, fltk ? null
->  }:
->  
->  assert enableGUI -> libGLU != null && libGL != null && xorg != null && fltk != null;
-> +assert enableMicroPy -> python3 != null;
+Result of `nixpkgs-review pr 115006` [1](https://github.com/Mic92/nixpkgs-review)
 
-> Your dislike of null is not universal
+  2 packages failed to build:
 
-``? null`` for optional features it is not required and even discouraged because hides errors when renaming and removing packages and breaks overrides in certain cases. There are certain use cases where it is required but I am pretty sure in this case it will not cause any regressions and make sage easier to maintain.
+- sage
+- sageWithDoc
+```
+builder for '/nix/store/vrxszdhr2ppd671xljg6ir2bclayrfvm-sage-tests-9.2.drv' failed with exit code 1; last 10 log lines:
+  sage -t --long --random-seed=0 /nix/store/5psdp31izdr3bl472m4cyrh0ny7vwskb-sage-src-9.2/src/sage/sandpiles/sandpile.py  # 3 doctests failed
+  sage -t --long --random-seed=0 /nix/store/5psdp31izdr3bl472m4cyrh0ny7vwskb-sage-src-9.2/src/sage/stats/hmm/hmm.pyx  # 2 doctests failed
+  sage -t --long --random-seed=0 /nix/store/5psdp31izdr3bl472m4cyrh0ny7vwskb-sage-src-9.2/src/sage/stats/distributions/discrete_gaussian_lattice.py  # 1 doctest failed
+  sage -t --long --random-seed=0 /nix/store/5psdp31izdr3bl472m4cyrh0ny7vwskb-sage-src-9.2/src/sage/structure/coerce.pyx  # 6 doctests failed
+  sage -t --long --random-seed=0 /nix/store/5psdp31izdr3bl472m4cyrh0ny7vwskb-sage-src-9.2/src/sage/symbolic/function.pyx  # 1 doctest failed
+  sage -t --long --random-seed=0 /nix/store/5psdp31izdr3bl472m4cyrh0ny7vwskb-sage-src-9.2/src/sage/symbolic/ring.pyx  # 1 doctest failed
+  ----------------------------------------------------------------------
+  Total time for all tests: 3170.5 seconds
+      cpu time: 15978.9 seconds
+      cumulative wall time: 21157.5 seconds
+cannot build derivation '/nix/store/fhi29cp353n9l43xd357hnqflj1j5mxg-sage-9.2.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/7f4qqkqipk0q48rmvpcs2a0wgk94dj0i-sage-9.2.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/9bm3qnvnsqwnv2wc3rir6b5cy31afypj-env.drv': 2 dependencies couldn't be built
+```
+  1 package built:
 
-> I was just following the existing package convention of not depending on packages that are only conditionally needed.
+- jmol
 
-nixpkgs goes the other way most of the time and just includes most optional features by default.
-
-> "xorg" might not be available on certain platforms
-
-even if it is, it will never be null and marked broken or platforms will not allow it.
-
-If an input package is null this is a bug and should be investigated.
+`jmol` itself is working fine.
