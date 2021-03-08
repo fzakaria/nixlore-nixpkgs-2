@@ -1,36 +1,65 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.fakeredis: init at 1.4.5
-Date: Mon, 08 Mar 2021 23:24:25 +0000
-Message-ID: <115461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.lupa: init at 1.9
+Date: Mon, 08 Mar 2021 23:24:26 +0000
+Message-ID: <115461.patch.28c9c88fe189@nixpkgs.nixlore.dev>
+In-Reply-To: <115461@nixpkgs.nixlore.dev>
+References: <115461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115461/commits/28c9c88fe189e754a84c9fb1499ae31156a2701e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fake implementation of Redis API
-
-https://github.com/jamesls/fakeredis
-
-This is a test requirement for `sentry-sdk`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115461
-base-commit: fab58377abea3fb53c5781cff510d908ea23e92c
+ .../python-modules/lupa/default.nix           | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lupa/default.nix
+
+diff --git a/pkgs/development/python-modules/lupa/default.nix b/pkgs/development/python-modules/lupa/default.nix
+new file mode 100644
+index 000000000000..e50404e50472
+--- /dev/null
++++ b/pkgs/development/python-modules/lupa/default.nix
+@@ -0,0 +1,26 @@
++{ lib
++, buildPythonPackage
++, cython
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  pname = "lupa";
++  version = "1.9";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "13ifv0nxbf70xg69sp49j484m8cnid7rgh8f94pgfb50dj01vqd3";
++  };
++
++  nativeBuildInputs = [ cython ];
++
++  pythonImportsCheck = [ "lupa" ];
++
++  meta = with lib; {
++    description = "Lua in Python";
++    homepage = "https://github.com/scoder/lupa";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c77160ca5e01..13ac7af41aed 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3927,6 +3927,8 @@ in {
+ 
+   luftdaten = callPackage ../development/python-modules/luftdaten { };
+ 
++  lupa = callPackage ../development/python-modules/lupa { };
++
+   lxc = callPackage ../development/python-modules/lxc { };
+ 
+   lxml = callPackage ../development/python-modules/lxml { inherit (pkgs) libxml2 libxslt zlib; };
