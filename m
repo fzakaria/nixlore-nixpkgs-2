@@ -1,120 +1,98 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] treewide: Fix various tools wrappers "with packages"
-Date: Mon, 08 Mar 2021 18:23:29 +0000
-Message-ID: <115435.patch.07ecf87693fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] libproxy: 0.4.15 -> 0.4.17
+Date: Mon, 08 Mar 2021 18:23:30 +0000
+Message-ID: <115435.patch.0843d235b991@nixpkgs.nixlore.dev>
 In-Reply-To: <115435@nixpkgs.nixlore.dev>
 References: <115435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115435/commits/07ecf87693fec1032c19ba1f5b41dc9cf260abb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115435/commits/0843d235b9916d868317181440bb420f9963dd1e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that `buildEnv` is ready, always put `makeWrapper` in
-`nativeBuildInputs`, rather than `buildInputs` or (worse) mucking around
-with setup hooks by hand.
-
-(C.f. #112276, which didn't catch these because the manual setup hook
-sourcing is such a hack to being with!)
-
-Fixes #114687
 ---
- .../haskell-modules/with-packages-wrapper.nix       |  3 +--
- pkgs/development/interpreters/octave/build-env.nix  |  7 ++-----
- pkgs/development/interpreters/perl/wrapper.nix      |  5 ++---
- pkgs/development/interpreters/python/wrapper.nix    | 13 +++++++++----
- 4 files changed, 14 insertions(+), 14 deletions(-)
+ .../libraries/libproxy/default.nix            | 41 ++-----------------
+ 1 file changed, 4 insertions(+), 37 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
-index 32fa46fd04ac..0e566aa2e6e4 100644
---- a/pkgs/development/haskell-modules/with-packages-wrapper.nix
-+++ b/pkgs/development/haskell-modules/with-packages-wrapper.nix
-@@ -57,9 +57,8 @@ symlinkJoin {
-   # as a dedicated drv attribute, like `compiler-name`
-   name = ghc.name + "-with-packages";
-   paths = paths ++ [ghc];
-+  nativeBuildInputs = [ makeWrapper ];
-   postBuild = ''
--    . ${makeWrapper}/nix-support/setup-hook
+diff --git a/pkgs/development/libraries/libproxy/default.nix b/pkgs/development/libraries/libproxy/default.nix
+index afd1a6365b45..afe5b8dde132 100644
+--- a/pkgs/development/libraries/libproxy/default.nix
++++ b/pkgs/development/libraries/libproxy/default.nix
+@@ -3,10 +3,9 @@
+ , pkg-config
+ , cmake
+ , zlib
+-, fetchpatch
+ , dbus
+ , networkmanager
+-, spidermonkey_60
++, spidermonkey_68
+ , pcre
+ , gsettings-desktop-schemas
+ , glib
+@@ -19,13 +18,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libproxy";
+-  version = "0.4.15";
++  version = "0.4.17";
+ 
+   src = fetchFromGitHub {
+     owner = "libproxy";
+     repo = "libproxy";
+     rev = version;
+-    sha256 = "10swd3x576pinx33iwsbd4h15fbh2snmfxzcmab4c56nb08qlbrs";
++    sha256 = "0v8q4ln0pd5231kidpi8wpwh0chcjwcmawcki53czlpdrc09z96r";
+   };
+ 
+   outputs = [ "out" "dev" "py3" ];
+@@ -46,7 +45,7 @@ stdenv.mkDerivation rec {
+     JavaScriptCore
+   ] else [
+     glib
+-    spidermonkey_60
++    spidermonkey_68
+     dbus
+     networkmanager
+   ]);
+@@ -57,38 +56,6 @@ stdenv.mkDerivation rec {
+     "-DPYTHON3_SITEPKG_DIR=${placeholder "py3"}/${python3.sitePackages}"
+   ];
+ 
+-  patches = [
+-    # Make build with spidermonkey_60
+-    (fetchpatch {
+-      url = "https://github.com/libproxy/libproxy/pull/86.patch";
+-      sha256 = "17c06ilinrnzr7xnnmw9pc6zrncyaxcdd6r6k1ah5p156skbykfs";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/libproxy/libproxy/pull/87.patch";
+-      sha256 = "0sagzfwm16f33inbkwsp88w9wmrd034rjmw0y8d122f7k1qfx6zc";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/libproxy/libproxy/pull/95.patch";
+-      sha256 = "18vyr6wlis9zfwml86606jpgb9mss01l9aj31iiciml8p857aixi";
+-    })
+-    (fetchpatch {
+-      name = "CVE-2020-25219.patch";
+-      url = "https://github.com/libproxy/libproxy/commit/a83dae404feac517695c23ff43ce1e116e2bfbe0.patch";
+-      sha256 = "0wdh9qjq99aw0jnf2840237i3hagqzy42s09hz9chfgrw8pyr72k";
+-    })
+-    (fetchpatch {
+-      name = "CVE-2020-26154.patch";
+-      url = "https://github.com/libproxy/libproxy/commit/4411b523545b22022b4be7d0cac25aa170ae1d3e.patch";
+-      sha256 = "0pdy9sw49lxpaiwq073cisk0npir5bkch70nimdmpszxwp3fv1d8";
+-    })
 -
-     # wrap compiler executables with correct env variables
- 
-     for prg in ${ghcCommand} ${ghcCommand}i ${ghcCommand}-${ghc.version} ${ghcCommand}i-${ghc.version}; do
-diff --git a/pkgs/development/interpreters/octave/build-env.nix b/pkgs/development/interpreters/octave/build-env.nix
-index fee53b716dae..433026f0a7e9 100644
---- a/pkgs/development/interpreters/octave/build-env.nix
-+++ b/pkgs/development/interpreters/octave/build-env.nix
-@@ -20,17 +20,14 @@ in buildEnv {
-   inherit ignoreCollisions;
-   extraOutputsToInstall = [ "out" ] ++ extraOutputsToInstall;
- 
--  buildInputs = [ makeWrapper texinfo wrapOctave ];
-+  nativeBuildInputs = [ makeWrapper ];
-+  buildInputs = [ texinfo wrapOctave ];
- 
-   # During "build" we must first unlink the /share symlink to octave's /share
-   # Then, we can re-symlink the all of octave/share, except for /share/octave
-   # in env/share/octave, re-symlink everything from octave/share/octave and then
-   # perform the pkg install.
-   postBuild = ''
--      . "${makeWrapper}/nix-support/setup-hook"
--      # The `makeWrapper` used here is the one defined in
--      # ${makeWrapper}/nix-support/setup-hook
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    (fetchpatch {
+-      url = "https://github.com/libproxy/libproxy/commit/44158f03f8522116758d335688ed840dfcb50ac8.patch";
+-      sha256 = "0axfvb6j7gcys6fkwi9dkn006imhvm3kqr83gpwban8419n0q5v1";
+-    })
+-  ];
 -
-       if [ -L "$out/bin" ]; then
-          unlink $out/bin
-          mkdir -p "$out/bin"
-diff --git a/pkgs/development/interpreters/perl/wrapper.nix b/pkgs/development/interpreters/perl/wrapper.nix
-index da95b5a89647..e1909a15e059 100644
---- a/pkgs/development/interpreters/perl/wrapper.nix
-+++ b/pkgs/development/interpreters/perl/wrapper.nix
-@@ -17,11 +17,10 @@ let
-     inherit ignoreCollisions;
-     extraOutputsToInstall = [ "out" ] ++ extraOutputsToInstall;
- 
-+    nativeBuildInputs = [ makeWrapper ];
-+
-     # we create wrapper for the binaries in the different packages
-     postBuild = ''
--
--      . "${makeWrapper}/nix-support/setup-hook"
--
-       if [ -L "$out/bin" ]; then
-           unlink "$out/bin"
-       fi
-diff --git a/pkgs/development/interpreters/python/wrapper.nix b/pkgs/development/interpreters/python/wrapper.nix
-index 61ad4a8a6ad9..514930db359b 100644
---- a/pkgs/development/interpreters/python/wrapper.nix
-+++ b/pkgs/development/interpreters/python/wrapper.nix
-@@ -1,10 +1,15 @@
--{ lib, stdenv, python, buildEnv, makeWrapper
-+{ lib, stdenv, buildEnv, makeWrapper
-+
-+# manually pased
-+, python
-+, requiredPythonModules
-+
-+# extra opts
- , extraLibs ? []
- , extraOutputsToInstall ? []
- , postBuild ? ""
- , ignoreCollisions ? false
- , permitUserSite ? false
--, requiredPythonModules
- # Wrap executables with the given argument.
- , makeWrapperArgs ? []
- , }:
-@@ -22,9 +27,9 @@ let
-     inherit ignoreCollisions;
-     extraOutputsToInstall = [ "out" ] ++ extraOutputsToInstall;
- 
--    postBuild = ''
--      . "${makeWrapper}/nix-support/setup-hook"
-+    nativeBuildInputs = [ makeWrapper ];
- 
-+    postBuild = ''
-       if [ -L "$out/bin" ]; then
-           unlink "$out/bin"
-       fi
+   postFixup = lib.optionalString stdenv.isLinux ''
+     # config_gnome3 uses the helper to find GNOME proxy settings
+     wrapProgram $out/libexec/pxgsettings --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}"
