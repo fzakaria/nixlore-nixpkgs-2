@@ -1,15 +1,31 @@
-From: "groodt" <groodt@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python's ctypes broken on macOS Big Sur
-Date: Mon, 08 Mar 2021 09:02:39 +0000
-Message-ID: <105038.c792597145@nixpkgs.nixlore.dev>
-In-Reply-To: <105038@nixpkgs.nixlore.dev>
-References: <105038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/71] Native support for Apple Silicon
+Date: Mon, 08 Mar 2021 11:01:44 +0000
+Message-ID: <105026.rc589339204@nixpkgs.nixlore.dev>
+In-Reply-To: <105026.rc588714500@nixpkgs.nixlore.dev>
+References: <105026@nixpkgs.nixlore.dev> <105026.rc588714500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105038#issuecomment-792597145
-X-GitHub-Login: groodt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026#discussion_r589339204
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7 @jonringer @domenkozar Do we have anywhere public where issues such as this are prioritised? It feels like this Python issue is only going to be the start of other major blockers for darwin as more and more packages expect newer versions of Apple SDKs. I fully understand that macOS support for Nix is always a struggle, just perhaps hoping that there is an issue being tracked around Big Sur support. Not to mention M1 Apple Silicon support at some stage.
+> diff --git a/pkgs/os-specific/darwin/signing-utils/utils.sh b/pkgs/os-specific/darwin/signing-utils/utils.sh
+> @@ -0,0 +1,43 @@
+> [...]
+> +    rmdir "$tmpdir"
+> +}
+> +
+> +checkRequiresSignature() {
+> +    local file=$1
+> +    local rc=0
+> +
+> +    @sigtool@/bin/sigtool --file "$file" check-requires-signature || rc=$?
+
+> we _could_ work around the problem by extracting the thin library from the universal library
+
+Now that I check your PR, I see that's exactly what you did. Sorry for the overexplain.
+
+I've added a branch supporting signatures on universal binaries and I'm building your gcc PR to test.
