@@ -1,31 +1,25 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] kidletime: broken with Qt < 5.14
-Date: Mon, 08 Mar 2021 18:17:42 +0000
-Message-ID: <115434.patch.0fe04dfa12ff@nixpkgs.nixlore.dev>
-In-Reply-To: <115434@nixpkgs.nixlore.dev>
-References: <115434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] treewide (darwin): fix or enable darwin build for many packages (3)
+Date: Mon, 08 Mar 2021 18:17:43 +0000
+Message-ID: <115424.rc589643969@nixpkgs.nixlore.dev>
+In-Reply-To: <115424.patch.8529cfe26831@nixpkgs.nixlore.dev>
+References: <115424@nixpkgs.nixlore.dev> <115424.patch.8529cfe26831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115434/commits/0fe04dfa12ffa5349386920e7b6cf2f2aa271c89
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115424#discussion_r589643969
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/kde-frameworks/kidletime.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/openpa/default.nix b/pkgs/development/libraries/openpa/default.nix
+> @@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+>      homepage = "https://trac.mpich.org/projects/openpa";
+>      license = lib.licenses.mit;
+>      maintainers = with lib.maintainers; [ leenaars ];
+> -    platforms = with lib.platforms; linux;
+> +    platforms = with lib.platforms; unix;
 
-diff --git a/pkgs/development/libraries/kde-frameworks/kidletime.nix b/pkgs/development/libraries/kde-frameworks/kidletime.nix
-index a1e53bb408bd..883ef2862e49 100644
---- a/pkgs/development/libraries/kde-frameworks/kidletime.nix
-+++ b/pkgs/development/libraries/kde-frameworks/kidletime.nix
-@@ -8,7 +8,7 @@ mkDerivation {
-   name = "kidletime";
-   meta = {
-     maintainers = [ lib.maintainers.ttuegel ];
--    broken = builtins.compareVersions qtbase.version "5.7.0" < 0;
-+    broken = builtins.compareVersions qtbase.version "5.14.0" < 0;
-   };
-   nativeBuildInputs = [ extra-cmake-modules ];
-   buildInputs = [ qtx11extras ];
+```suggestion
+    platforms = lib.platforms.unix;
+```
