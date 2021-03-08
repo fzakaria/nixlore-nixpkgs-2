@@ -1,37 +1,34 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "Ivan Babrou" <github@ivan.computer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] darwin.bootstrap_cmds: use correct arch in "mig"
-Date: Mon, 08 Mar 2021 18:23:33 +0000
-Message-ID: <115435.patch.e6be0f45ef5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python3Packages.curio: fix another flaky test
+Date: Mon, 08 Mar 2021 18:23:34 +0000
+Message-ID: <115435.patch.015ce9d3b6b6@nixpkgs.nixlore.dev>
 In-Reply-To: <115435@nixpkgs.nixlore.dev>
 References: <115435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115435/commits/e6be0f45ef5fc3295f134e6c48933d16f67e3acc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115435/commits/015ce9d3b6b60077080654d1e1c9ee92f22ae69d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../darwin/apple-source-releases/bootstrap_cmds/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/curio/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/bootstrap_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/bootstrap_cmds/default.nix
-index 002709ce2df2..5ac971d02f76 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/bootstrap_cmds/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/bootstrap_cmds/default.nix
-@@ -1,4 +1,4 @@
--{ lib, appleDerivation, yacc, flex }:
-+{ lib, stdenv, appleDerivation, yacc, flex }:
+diff --git a/pkgs/development/python-modules/curio/default.nix b/pkgs/development/python-modules/curio/default.nix
+index 31bab8d8fa2e..fb1eceda7f2b 100644
+--- a/pkgs/development/python-modules/curio/default.nix
++++ b/pkgs/development/python-modules/curio/default.nix
+@@ -24,6 +24,11 @@ buildPythonPackage rec {
+       url = "https://github.com/dabeaz/curio/commit/132376724bbfaa0a52d3d63d0791aa4ac1eb6f5f.patch";
+       sha256 = "sha256-AxO0xRcR9l9/NKEJFwyZIoYcyZxpqOhpdNaeaYokVb4=";
+     })
++    # Same as above
++    (fetchpatch {
++      url = "https://github.com/dabeaz/curio/commit/8ac2f12a2cdacbc750b01fc7459cee8879bc1ee3.patch";
++      sha256 = "sha256-2Si3fuDLrI09QuzJd1TrE0QY02G9e9m+1eHFTB/MrWU=";
++    })
+   ];
  
- appleDerivation {
-   nativeBuildInputs = [ yacc flex ];
-@@ -26,7 +26,7 @@ appleDerivation {
-     cp migcom.1 $out/share/man/man1
- 
-     substituteInPlace $out/bin/mig \
--      --replace 'arch=`/usr/bin/arch`' 'arch=i386' \
-+      --replace 'arch=`/usr/bin/arch`' 'arch=${stdenv.targetPlatform.darwinArch}' \
-       --replace '/usr/bin/' "" \
-       --replace '/bin/rmdir' "rmdir" \
-       --replace 'C=''${MIGCC}' "C=cc"
+   disabled = !isPy3k;
