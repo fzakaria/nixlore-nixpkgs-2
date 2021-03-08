@@ -1,52 +1,58 @@
 From: "Max Hausch" <cheriimoya@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] doc: rust: Fix code blocks in markdown
-Date: Mon, 08 Mar 2021 18:23:20 +0000
-Message-ID: <115435.patch.fa62f3716077@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] buildRustPackage: Add cargoTestFlags
+Date: Mon, 08 Mar 2021 18:23:21 +0000
+Message-ID: <115435.patch.ebe3ae4d4d46@nixpkgs.nixlore.dev>
 In-Reply-To: <115435@nixpkgs.nixlore.dev>
 References: <115435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115435/commits/fa62f3716077be3239765b041702ed401bc257e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115435/commits/ebe3ae4d4d4668f3f47a30f10592714df1c9b803
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And add a word
+This makes it possible to pass flags to `cargo test`, which is needed if
+a crate is compiled with custom feature flags.
 ---
- doc/languages-frameworks/rust.section.md | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ doc/languages-frameworks/rust.section.md          | 7 +++++++
+ pkgs/build-support/rust/hooks/cargo-check-hook.sh | 3 ++-
+ 2 files changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
-index 1a749d2c8476..48510b37add3 100644
+index 48510b37add3..a3f0238bf3a1 100644
 --- a/doc/languages-frameworks/rust.section.md
 +++ b/doc/languages-frameworks/rust.section.md
-@@ -72,8 +72,8 @@ For `cargoHash` you can use:
- Per the instructions in the [Cargo Book](https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html)
- best practices guide, Rust applications should always commit the `Cargo.lock`
- file in git to ensure a reproducible build. However, a few packages do not, and
--Nix depends on this file, so if it missing you can use `cargoPatches` to apply
--it in the `patchPhase`. Consider sending a PR upstream with a note to the
-+Nix depends on this file, so if it is missing you can use `cargoPatches` to
-+apply it in the `patchPhase`. Consider sending a PR upstream with a note to the
- maintainer describing why it's important to include in the application.
+@@ -193,6 +193,13 @@ rustPlatform.buildRustPackage {
+ Please note that the code will be compiled twice here: once in `release` mode
+ for the `buildPhase`, and again in `debug` mode for the `checkPhase`.
  
- The fetcher will verify that the `Cargo.lock` file is in sync with the `src`
-@@ -146,6 +146,8 @@ where they are known to differ. But there are ways to customize the argument:
-        rustc.platform = { foo = ""; bar = ""; };
-      };
-    }
-+   ```
++Test flags, e.g., `--features xxx/yyy`, can be passed to `cargo test` via the
++`cargoTestFlags` attribute.
 +
-    will result in:
-    ```shell
-    --target /nix/store/asdfasdfsadf-thumb-crazy.json # contains {"foo":"","bar":""}
-@@ -156,7 +158,7 @@ path) can be passed directly to `buildRustPackage`:
++Another attribute, called `checkFlags`, is used to pass arguments to the test
++binary itself, as stated
++(here)[https://doc.rust-lang.org/cargo/commands/cargo-test.html].
++
+ #### Tests relying on the structure of the `target/` directory
  
- ```nix
- pkgs.rustPlatform.buildRustPackage {
--  (...)
-+  /* ... */
-   target = "x86_64-fortanix-unknown-sgx";
- }
- ```
+ Some tests may rely on the structure of the `target/` directory. Those tests
+diff --git a/pkgs/build-support/rust/hooks/cargo-check-hook.sh b/pkgs/build-support/rust/hooks/cargo-check-hook.sh
+index 82e669af3a08..bc913c6ab074 100644
+--- a/pkgs/build-support/rust/hooks/cargo-check-hook.sh
++++ b/pkgs/build-support/rust/hooks/cargo-check-hook.sh
+@@ -1,4 +1,5 @@
+ declare -a checkFlags
++declare -a cargoTestFlags
+ 
+ cargoCheckHook() {
+     echo "Executing cargoCheckHook"
+@@ -15,7 +16,7 @@ cargoCheckHook() {
+         threads=1
+     fi
+ 
+-    argstr="--${cargoCheckType} --target @rustTargetPlatformSpec@ --frozen";
++    argstr="--${cargoCheckType} --target @rustTargetPlatformSpec@ --frozen ${cargoTestFlags}";
+ 
+     (
+         set -x
