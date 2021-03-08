@@ -1,20 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.adafruit-platformdetect: 3.2.0 -> 3.3.0
-Date: Mon, 08 Mar 2021 18:21:20 +0000
-Message-ID: <115433.c792969209@nixpkgs.nixlore.dev>
-In-Reply-To: <115433@nixpkgs.nixlore.dev>
-References: <115433@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Staging next
+Date: Mon, 08 Mar 2021 18:22:08 +0000
+Message-ID: <115435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115433#issuecomment-792969209
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115435
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115433` at 1e5eae6f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages built:
+https://hydra.nixos.org/job/nixpkgs/staging-next/unstable
 
-- python38Packages.adafruit-platformdetect <https://gist.github.com/7fa26c5dda5a880ad7e5ec0bdb866e9c>
-- python39Packages.adafruit-platformdetect <https://gist.github.com/aa5c96a9fafb8f5f21e89664aae0fb35>
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115435
+base-commit: fe7df3f3ff76fca22c4eefa0ce53eb9f6b1f64a2
