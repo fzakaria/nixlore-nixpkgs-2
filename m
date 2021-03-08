@@ -1,16 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.21.3 -> 2.23.0
-Date: Mon, 08 Mar 2021 13:07:37 +0000
-Message-ID: <115413.c792744075@nixpkgs.nixlore.dev>
-In-Reply-To: <115413@nixpkgs.nixlore.dev>
-References: <115413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _3270font: 2.2.1 -> 2.3.0
+Date: Mon, 08 Mar 2021 13:20:08 +0000
+Message-ID: <115411.merged.1615209608@nixpkgs.nixlore.dev>
+In-Reply-To: <115411@nixpkgs.nixlore.dev>
+References: <115411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115413#issuecomment-792744075
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115411
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Merged into master as 1006509a7396eeeb8d3283d9525ac15597f89887.
