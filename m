@@ -1,31 +1,31 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/17] backward-cpp: expand platforms to all
-Date: Mon, 08 Mar 2021 16:32:34 +0000
-Message-ID: <115424.patch.b8b075a9e6f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/17] ethash: expand platforms to unix
+Date: Mon, 08 Mar 2021 16:32:35 +0000
+Message-ID: <115424.patch.10e7da1041b5@nixpkgs.nixlore.dev>
 In-Reply-To: <115424@nixpkgs.nixlore.dev>
 References: <115424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115424/commits/b8b075a9e6f7e1a78797cb7f76d27712329d38e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115424/commits/10e7da1041b5eb09b1c14d37fd66741e26ab7c82
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/backward-cpp/default.nix | 2 +-
+ pkgs/development/libraries/ethash/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/backward-cpp/default.nix b/pkgs/development/libraries/backward-cpp/default.nix
-index af727e394d16..03f49c3ee504 100644
---- a/pkgs/development/libraries/backward-cpp/default.nix
-+++ b/pkgs/development/libraries/backward-cpp/default.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-     description = "Beautiful stack trace pretty printer for C++";
-     homepage = "https://github.com/bombela/backward-cpp";
-     license = licenses.mit;
--    platforms = platforms.linux;
-+    platforms = platforms.all;
-     maintainers = with maintainers; [ cstrahan ];
+diff --git a/pkgs/development/libraries/ethash/default.nix b/pkgs/development/libraries/ethash/default.nix
+index 0a10fa3c48c1..2c9eb3ca4444 100644
+--- a/pkgs/development/libraries/ethash/default.nix
++++ b/pkgs/development/libraries/ethash/default.nix
+@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "PoW algorithm for Ethereum 1.0 based on Dagger-Hashimoto";
+     homepage = "https://github.com/ethereum/ethash";
+-    platforms = [ "x86_64-linux" ];
++    platforms = platforms.unix;
+     maintainers = with maintainers; [ nand0p ];
+     license = licenses.asl20;
    };
- }
