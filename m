@@ -1,29 +1,19 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trealla: init at 1.7.65
-Date: Mon, 08 Mar 2021 07:01:53 +0000
-Message-ID: <115380.rc589206728@nixpkgs.nixlore.dev>
-In-Reply-To: <115380.patch.ca4e35218e31@nixpkgs.nixlore.dev>
-References: <115380@nixpkgs.nixlore.dev> <115380.patch.ca4e35218e31@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sccache: add dist-server build
+Date: Mon, 08 Mar 2021 07:02:20 +0000
+Message-ID: <115320.c792522491@nixpkgs.nixlore.dev>
+In-Reply-To: <115320@nixpkgs.nixlore.dev>
+References: <115320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115380#discussion_r589206728
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115320#issuecomment-792522491
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/trealla/default.nix b/pkgs/development/interpreters/trealla/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  '';
-> +
-> +  makeFlags = [ "GIT_VERSION=\"v${version}\"" ] ++ lib.optional stdenv.isDarwin "NOLDLIBS=1";
-> +
-> +  buildInputs = [ readline openssl ];
-> +
-> +  installPhase = ''
-> +    install -Dm755 -t $out/bin tpl
+> Result of `nixpkgs-review pr 115320` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    install -D -t $out/bin tpl
-```
+Seems like this is only supported on x86_64-linux anyway: https://github.com/mozilla/sccache/blob/b3f4727eda81c45b0632d036395af85429c4774b/src/bin/sccache-dist/main.rs#L70
+
+I have added a commit to update `platforms`.
