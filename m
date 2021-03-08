@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bitonic" <bitonic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wpa_supplicant: allow both imperative and declarative networks
-Date: Mon, 08 Mar 2021 10:23:05 +0000
-Message-ID: <113716.c792652752@nixpkgs.nixlore.dev>
-In-Reply-To: <113716@nixpkgs.nixlore.dev>
-References: <113716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-flashback: add option to remove gnome-panel, auto-generate wmName
+Date: Mon, 08 Mar 2021 10:38:01 +0000
+Message-ID: <113957.c792661858@nixpkgs.nixlore.dev>
+In-Reply-To: <113957@nixpkgs.nixlore.dev>
+References: <113957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113716#issuecomment-792652752
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113957#issuecomment-792661858
+X-GitHub-Login: bitonic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/478
+@worldofpeace friendly bump, this is very useful if you want to run gnome flashback and a tiling WM such as i3.
