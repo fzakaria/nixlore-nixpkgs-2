@@ -1,17 +1,27 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmopolitan: init at 0.3
-Date: Mon, 08 Mar 2021 20:52:50 +0000
-Message-ID: <114628.c793068705@nixpkgs.nixlore.dev>
-In-Reply-To: <114628@nixpkgs.nixlore.dev>
-References: <114628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pytest-sanic: 1.6.2 -> 1.7.0
+Date: Mon, 08 Mar 2021 22:23:34 +0000
+Message-ID: <114604.rc589791884@nixpkgs.nixlore.dev>
+In-Reply-To: <114604.rc584205514@nixpkgs.nixlore.dev>
+References: <114604@nixpkgs.nixlore.dev> <114604.rc584205514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114628#issuecomment-793068705
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114604#discussion_r589791884
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My current understanding is that Cosmopolitan needs a compiler that *targets* x86_64-linux to operate. (see [this article](https://justine.lol/cosmopolitan/windows-compiling.html) about Windows) So maybe we can use one of our cross compilers? Can someone on Darwin check out my branch at https://github.com/lourkeur/nixpkgs/tree/crossmopolitan? @tomberek if that fails probably remove it from `meta.platforms` for now.
+> diff --git a/pkgs/development/python-modules/pytest-sanic/default.nix b/pkgs/development/python-modules/pytest-sanic/default.nix
+> @@ -1,28 +1,33 @@
+> [...]
+>      aiohttp
+>      async_generator
+> +    httpx
+> +    pytest
+> +    websockets
+>    ];
+>  
+>    # circular dependency on sanic
 
-Maybe at some point Cosmopolitan will become self-hosting, but atm we have to work within these parameters.
+At first glance it looks like it works but I didn't check the content of the packages.
