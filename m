@@ -1,76 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python3Packages.simplejson: 3.17.0 -> 3.17.2
-Date: Mon, 08 Mar 2021 18:22:42 +0000
-Message-ID: <115435.patch.9f1fae053651@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] libndctl: 70.1 -> 71.1
+Date: Mon, 08 Mar 2021 18:22:43 +0000
+Message-ID: <115435.patch.c72363839afe@nixpkgs.nixlore.dev>
 In-Reply-To: <115435@nixpkgs.nixlore.dev>
 References: <115435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115435/commits/9f1fae0536514f90d5c110b420c4b0b194042c2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115435/commits/c72363839afeb73123648e48b098a9442c39cc38
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/simplejson/default.nix     | 32 ++++++++-----------
- 1 file changed, 14 insertions(+), 18 deletions(-)
+ pkgs/development/libraries/libndctl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/simplejson/default.nix b/pkgs/development/python-modules/simplejson/default.nix
-index fe08f5bbe2e5..dd27c02dc874 100644
---- a/pkgs/development/python-modules/simplejson/default.nix
-+++ b/pkgs/development/python-modules/simplejson/default.nix
-@@ -2,39 +2,35 @@
- , buildPythonPackage
- , fetchFromGitHub
- , stdenv
--, pytest
-+, pytestCheckHook
- }:
+diff --git a/pkgs/development/libraries/libndctl/default.nix b/pkgs/development/libraries/libndctl/default.nix
+index b7e082f2b9ba..91a2c378c03c 100644
+--- a/pkgs/development/libraries/libndctl/default.nix
++++ b/pkgs/development/libraries/libndctl/default.nix
+@@ -5,13 +5,13 @@
  
- buildPythonPackage rec {
-   pname = "simplejson";
--  version = "3.17.0";
-+  version = "3.17.2";
-   doCheck = !stdenv.isDarwin;
+ stdenv.mkDerivation rec {
+   pname = "libndctl";
+-  version = "70.1";
++  version = "71.1";
  
    src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1b1hhh1dia673vhq3jl2br1iqwb9yjii6iak56w96s9972vjbz3z";
-+    sha256 = "sha256-2ZC7aKyUUcth43Ce0j6JdjrJ4gb4QfJDlY2M5TLMQ+o=";
+     owner  = "pmem";
+     repo   = "ndctl";
+     rev    = "v${version}";
+-    sha256 = "09ymdibcr18vpmyf2n0xrnzgccfvr7iy3p2l5lbh7cgz7djyl5wq";
++    sha256 = "sha256-osux3DiKRh8ftHwyfFI+WSFx20+yJsg1nVx5nuoKJu4=";
    };
  
--  # Package does not need pytest, but its a bit easier debugging.
--  checkInputs = [ pytest ];
--  # Ignore warnings because test does not expect them in stderr
--  # See https://github.com/simplejson/simplejson/issues/241
--  checkPhase = ''
--    PYTHONWARNINGS="ignore" pytest simplejson/tests
--  '';
-+  checkInputs = [ pytestCheckHook ];
- 
--  meta = {
--    description = "A simple, fast, extensible JSON encoder/decoder for Python";
-+  pythonImportsCheck = [ "simplejson" ];
-+
-+  meta = with lib; {
-+    description = "Extensible JSON encoder/decoder for Python";
-     longDescription = ''
--      simplejson is compatible with Python 2.4 and later with no
--      external dependencies.  It covers the full JSON specification
--      for both encoding and decoding, with unicode support.  By
--      default, encoding is done in an encoding neutral fashion (plain
--      ASCII with \uXXXX escapes for unicode characters).
-+      simplejson covers the full JSON specification for both encoding
-+      and decoding, with unicode support. By default, encoding is done
-+      in an encoding neutral fashion (plain ASCII with \uXXXX escapes
-+      for unicode characters).
-     '';
-     homepage = "https://github.com/simplejson/simplejson";
--    license = with lib.licenses; [ mit afl21 ];
-+    license = with licenses; [ mit afl21 ];
-+    maintainers = with maintainers; [ fab ];
-   };
- }
+   outputs = [ "out" "lib" "man" "dev" ];
