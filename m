@@ -1,19 +1,15 @@
-From: "Gaelan" <Gaelan@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] calamares: fix python modules
-Date: Mon, 08 Mar 2021 08:05:46 +0000
-Message-ID: <115344.rc589232763@nixpkgs.nixlore.dev>
-In-Reply-To: <115344.rc589231546@nixpkgs.nixlore.dev>
-References: <115344@nixpkgs.nixlore.dev> <115344.rc589231546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.optint: use dune 2
+Date: Mon, 08 Mar 2021 08:08:23 +0000
+Message-ID: <115247.merged.1615190903@nixpkgs.nixlore.dev>
+In-Reply-To: <115247@nixpkgs.nixlore.dev>
+References: <115247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115344#discussion_r589232763
-X-GitHub-Login: Gaelan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115247
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/partition-manager.nix b/nixos/modules/programs/partition-manager.nix
-> @@ -0,0 +1,19 @@
-> +{ config, lib, pkgs, ... }:
-
-That's from the PR https://github.com/NixOS/nixpkgs/pull/114016, which is required to make calamares build and is therefore included in this PR. The issue is that part of kpmcore is now a daemon called through DBus, so it needs a module to register it on the bus. (grrr)
+Merged into master as 8b10d91d0c687ad0e3f781b8d3c2ab6a3ef8ba61.
