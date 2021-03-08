@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mindustry: 125.1 -> 126.1
-Date: Mon, 08 Mar 2021 21:08:46 +0000
-Message-ID: <115442.c793078856@nixpkgs.nixlore.dev>
-In-Reply-To: <115442@nixpkgs.nixlore.dev>
-References: <115442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] networkmanager: 1.26.0 -> 1.30.0
+Date: Mon, 08 Mar 2021 21:11:25 +0000
+Message-ID: <115421.c793080519@nixpkgs.nixlore.dev>
+In-Reply-To: <115421@nixpkgs.nixlore.dev>
+References: <115421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115442#issuecomment-793078856
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115421#issuecomment-793080519
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This binary starts on another system, so it's just the occasional Mindustry flakiness.
+@SuperSandro2000 I have the same problem with git on master, and it's also preventing me from fully rebuilding my system to test #115436 (and I assume my `nixpkgs-review` run for that will face the same problem at some point during the night). I've actually ran into it for a while now (at least a month or so), and I usually just waited until I could pull git from the nix cache...
