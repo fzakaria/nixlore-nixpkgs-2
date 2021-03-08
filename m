@@ -1,17 +1,39 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.28.0 -> 1.29.0
-Date: Mon, 08 Mar 2021 23:33:12 +0000
-Message-ID: <115458.r606804640@nixpkgs.nixlore.dev>
-In-Reply-To: <115458@nixpkgs.nixlore.dev>
-References: <115458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos.spotifyd: fixed file not found error
+Date: Mon, 08 Mar 2021 23:51:00 +0000
+Message-ID: <115462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115458#pullrequestreview-606804640
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115462
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+When using password_cmd, there's a 'file not found' error due to missing sh binary in path.
 
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+For some reason, adding `path = [ "/bin" ]` doesn't fix the issue, but setting `SHELL` does.
+
+Related documentation: https://spotifyd.github.io/spotifyd/config/File.html#shell-used-to-run-commands-indicated-by-password_cmd-or-on_song_changed_hook----omit-in-toc---
+
+###### Motivation for this change
+
+spotifyd doesn't work with password_cmd option.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115462
+base-commit: fab58377abea3fb53c5781cff510d908ea23e92c
