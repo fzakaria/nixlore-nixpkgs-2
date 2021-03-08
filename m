@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ioplker" <ioplker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsForQt5.alkimia: 8.0.4 -> 8.1.0
-Date: Mon, 08 Mar 2021 04:08:31 +0000
-Message-ID: <115377.patch.d790e59ed2e9@nixpkgs.nixlore.dev>
-In-Reply-To: <115377@nixpkgs.nixlore.dev>
-References: <115377@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Textadept 11.1
+Date: Mon, 08 Mar 2021 04:24:39 +0000
+Message-ID: <115378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115377/commits/d790e59ed2e9f5c20e5ef778e6b4994ed34d48fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115378
+X-GitHub-Login: ioplker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/alkimia/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Release of stable Textadept version.
 
-diff --git a/pkgs/development/libraries/alkimia/default.nix b/pkgs/development/libraries/alkimia/default.nix
-index 18c40c5b5fb3..34d6bf14e0b6 100644
---- a/pkgs/development/libraries/alkimia/default.nix
-+++ b/pkgs/development/libraries/alkimia/default.nix
-@@ -5,11 +5,11 @@
- 
- mkDerivation rec {
-   pname = "alkimia";
--  version = "8.0.4";
-+  version = "8.1.0";
- 
-   src = fetchurl {
-     url = "mirror://kde/stable/alkimia/${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-AASnBo3/CqLLb0f3DSHBKQc74R8u2yHxRRK8RHBIfR8=";
-+    sha256 = "sha256-kWgHNScHsEkM3ZymVoLv9zsAylIwKb2m/nonSaG8knw=";
-   };
- 
-   nativeBuildInputs = [ extra-cmake-modules doxygen graphviz ];
+###### Things done
+Updated deps and Textadept varsions.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115378
+base-commit: cd7edb91fde3b7d82374b3d865c8ef858a73e639
