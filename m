@@ -1,18 +1,19 @@
-From: "leonardp" <leonardp@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] phppgadmin: init at 7.13.0; nixos/phppgadmin: added phppgadmin module using php-fpm and nginx
-Date: Mon, 08 Mar 2021 20:59:14 +0000
-Message-ID: <115328.c793072804@nixpkgs.nixlore.dev>
-In-Reply-To: <115328@nixpkgs.nixlore.dev>
-References: <115328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages: recurse into all ocamlPackages sets
+Date: Mon, 08 Mar 2021 21:01:23 +0000
+Message-ID: <115246.c793074178@nixpkgs.nixlore.dev>
+In-Reply-To: <115246@nixpkgs.nixlore.dev>
+References: <115246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115328#issuecomment-793072804
-X-GitHub-Login: leonardp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115246#issuecomment-793074178
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure what you mean by "not sure" o_O
+> Recursing into these attribute sets is a very good thing. Building them all on hydra seems like a waste. What you can do is to set the `meta.hydraPlatforms` attribute to the empty list (except maybe for the default `ocamlPackages` set).
 
-do you think it needs some more work, as in implementing _all_ configuration options in the interface?
-Is an application like phpPgAdmin maybe not fit as a module in general?
+Seems fair enough. What do you say to building the newer compilers' sets? For 4.08 we already build quite a few packages, I think, having the latest set built also seems nice.
+
+I can look into overriding the `hydraPlatforms` for the whole set, that seems worth investigating.
