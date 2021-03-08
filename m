@@ -1,46 +1,31 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] protobuf3_15: init at 3.15.1
-Date: Mon, 08 Mar 2021 18:18:23 +0000
-Message-ID: <115434.patch.38a1dd323ed9@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] protobuf: 3.14.0 -> 3.15.1
+Date: Mon, 08 Mar 2021 18:18:24 +0000
+Message-ID: <115434.patch.1e0845f86100@nixpkgs.nixlore.dev>
 In-Reply-To: <115434@nixpkgs.nixlore.dev>
 References: <115434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115434/commits/38a1dd323ed9687766ccca49f5197f0765637609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115434/commits/1e0845f86100f1f64ae60f2ffff77047dc02b5ba
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/protocolbuffers/protobuf/releases/tag/v3.15.0
-https://github.com/protocolbuffers/protobuf/releases/tag/v3.15.1
 ---
- pkgs/development/libraries/protobuf/3.15.nix | 6 ++++++
- pkgs/top-level/all-packages.nix              | 1 +
- 2 files changed, 7 insertions(+)
- create mode 100644 pkgs/development/libraries/protobuf/3.15.nix
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/protobuf/3.15.nix b/pkgs/development/libraries/protobuf/3.15.nix
-new file mode 100644
-index 000000000000..6bb4edd2e461
---- /dev/null
-+++ b/pkgs/development/libraries/protobuf/3.15.nix
-@@ -0,0 +1,6 @@
-+{ callPackage, ... }:
-+
-+callPackage ./generic-v3.nix {
-+  version = "3.15.1";
-+  sha256 = "0rxl0vkv532x85q9cf11njw12vmp9kxqb1i8hdg4lfmi55waa9wr";
-+}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6dd2f6c42ac5..f0987727c9d5 100644
+index f0987727c9d5..3b1c53b2950c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16362,6 +16362,7 @@ in
+@@ -16360,7 +16360,7 @@ in
+     python = python37;
+   };
  
-   protobuf = protobuf3_14;
+-  protobuf = protobuf3_14;
++  protobuf = protobuf3_15;
  
-+  protobuf3_15 = callPackage ../development/libraries/protobuf/3.15.nix { };
+   protobuf3_15 = callPackage ../development/libraries/protobuf/3.15.nix { };
    protobuf3_14 = callPackage ../development/libraries/protobuf/3.14.nix { };
-   protobuf3_13 = callPackage ../development/libraries/protobuf/3.13.nix { };
-   protobuf3_12 = callPackage ../development/libraries/protobuf/3.12.nix { };
