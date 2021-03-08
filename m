@@ -1,15 +1,24 @@
 From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] wordlists: init at unstable-2020-11-23
-Date: Mon, 08 Mar 2021 20:58:38 +0000
-Message-ID: <104712.c793072410@nixpkgs.nixlore.dev>
-In-Reply-To: <104712@nixpkgs.nixlore.dev>
-References: <104712@nixpkgs.nixlore.dev>
+Date: Mon, 08 Mar 2021 21:30:02 +0000
+Message-ID: <104712.rc589761765@nixpkgs.nixlore.dev>
+In-Reply-To: <104712.patch.0c0b84b48a64@nixpkgs.nixlore.dev>
+References: <104712@nixpkgs.nixlore.dev> <104712.patch.0c0b84b48a64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104712#issuecomment-793072410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104712#discussion_r589761765
 X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok, thanks.
+> diff --git a/pkgs/tools/security/wordlists/wfuzz.nix b/pkgs/tools/security/wordlists/wfuzz.nix
+> @@ -0,0 +1,26 @@
+> +{ lib
+> +, stdenv
+> +, wfuzz
+> +}:
+
+```suggestion
+{ lib, stdenv, wfuzz }:
+```
