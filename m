@@ -1,33 +1,37 @@
-From: "kfollesdal" <kfollesdal@users.noreply.github.com>
+From: "kfollesdal" <kristoffer.follesdal@bkk.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/virtualisation/azure-common: add auto resize of os disk
-Date: Mon, 08 Mar 2021 08:54:58 +0000
-Message-ID: <115391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/virtualisation/azure-common: add auto resize of os disk
+Date: Mon, 08 Mar 2021 08:54:59 +0000
+Message-ID: <115391.patch.831dbf4e0a8c@nixpkgs.nixlore.dev>
+In-Reply-To: <115391@nixpkgs.nixlore.dev>
+References: <115391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115391/commits/831dbf4e0a8ce8d1b4d2830ead35461aba4a72ac
 X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-At the moment OS disk do not automatically expand in Azure. This PR
+At the moment os disk do not automatically expand in Azure. This commit
 fixes this so os disk expands to whole disk when created or changed.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115391
-base-commit: 36e2a540eeebc2dec16eb8d66ed5d607db67726e
+ nixos/modules/virtualisation/azure-common.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/azure-common.nix b/nixos/modules/virtualisation/azure-common.nix
+index 8efa177e30d1..dc7853b95032 100644
+--- a/nixos/modules/virtualisation/azure-common.nix
++++ b/nixos/modules/virtualisation/azure-common.nix
+@@ -21,7 +21,11 @@ with lib;
+   # way to select them anyway.
+   boot.loader.grub.configurationLimit = 0;
+ 
+-  fileSystems."/".device = "/dev/disk/by-label/nixos";
++  fileSystems."/" = {
++    device = "/dev/disk/by-label/nixos";
++    fsType = "ext4";
++    autoResize = true;
++  };
+ 
+   # Allow root logins only using the SSH key that the user specified
+   # at instance creation time, ping client connections to avoid timeouts
