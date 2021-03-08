@@ -1,12 +1,12 @@
 From: "Yaroslav Bolyukin" <iam@lach.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] kfilemetadata: upgrade patch
-Date: Mon, 08 Mar 2021 18:19:05 +0000
-Message-ID: <115434.patch.15fd83232c18@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] kinit: upgrade patches
+Date: Mon, 08 Mar 2021 18:19:06 +0000
+Message-ID: <115434.patch.47d5bebf6764@nixpkgs.nixlore.dev>
 In-Reply-To: <115434@nixpkgs.nixlore.dev>
 References: <115434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115434/commits/15fd83232c18905be84b477425cd5856ce5b6d35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115434/commits/47d5bebf6764dacd2dc277b80ba4667eaae91d74
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,47 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Yaroslav Bolyukin <iam@lach.pw>
 ---
- .../kde-frameworks/kfilemetadata/cmake-install-paths.patch      | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../libraries/kde-frameworks/kinit/0001-kinit-libpath.patch     | 2 +-
+ .../kde-frameworks/kinit/0002-start_kdeinit-path.patch          | 2 +-
+ .../kde-frameworks/kinit/0003-kdeinit-extra-libs.patch          | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/kde-frameworks/kfilemetadata/cmake-install-paths.patch b/pkgs/development/libraries/kde-frameworks/kfilemetadata/cmake-install-paths.patch
-index 732f7b69c828..daeaf222b630 100644
---- a/pkgs/development/libraries/kde-frameworks/kfilemetadata/cmake-install-paths.patch
-+++ b/pkgs/development/libraries/kde-frameworks/kfilemetadata/cmake-install-paths.patch
-@@ -6,7 +6,7 @@ Index: kfilemetadata-5.18.0/src/CMakeLists.txt
+diff --git a/pkgs/development/libraries/kde-frameworks/kinit/0001-kinit-libpath.patch b/pkgs/development/libraries/kde-frameworks/kinit/0001-kinit-libpath.patch
+index 21477394c915..a3e4014df509 100644
+--- a/pkgs/development/libraries/kde-frameworks/kinit/0001-kinit-libpath.patch
++++ b/pkgs/development/libraries/kde-frameworks/kinit/0001-kinit-libpath.patch
+@@ -20,7 +20,7 @@ index 8fff17a..0801b75 100644
+ -                //     https://sourceware.org/bugzilla/show_bug.cgi?id=13945
+ -                //     - so we try hacking it in ourselves
+ -                QString install_lib_dir = QFile::decodeName(
+--                        CMAKE_INSTALL_PREFIX "/" LIB_INSTALL_DIR "/");
++-                        CMAKE_INSTALL_PREFIX "/" KDE_INSTALL_LIBDIR "/");
+ -                QString orig_libpath = libpath;
+ -                libpath = install_lib_dir + libpath;
+ -                l.setFileName(libpath);
+diff --git a/pkgs/development/libraries/kde-frameworks/kinit/0002-start_kdeinit-path.patch b/pkgs/development/libraries/kde-frameworks/kinit/0002-start_kdeinit-path.patch
+index bf25b98d6c56..3728c3c58b83 100644
+--- a/pkgs/development/libraries/kde-frameworks/kinit/0002-start_kdeinit-path.patch
++++ b/pkgs/development/libraries/kde-frameworks/kinit/0002-start_kdeinit-path.patch
+@@ -15,7 +15,7 @@ index 891f50c..ef664ad 100644
+  #include <string.h>
+  #include <unistd.h>
   
-  install(EXPORT KF5FileMetaDataTargets
-          NAMESPACE KF5::
---        DESTINATION ${LIB_INSTALL_DIR}/cmake/KF5FileMetaData
-+-        DESTINATION ${KDE_INSTALL_LIBDIR}/cmake/KF5FileMetaData
- +        DESTINATION ${KDE_INSTALL_FULL_CMAKEPACKAGEDIR}/KF5FileMetaData
-          FILE KF5FileMetaDataTargets.cmake)
+--#define EXECUTE CMAKE_INSTALL_FULL_LIBEXECDIR_KF5 "/start_kdeinit"
++-#define EXECUTE KDE_INSTALL_FULL_LIBEXECDIR_KF5 "/start_kdeinit"
+ +#define EXECUTE "/run/wrappers/bin/start_kdeinit"
   
+  #if KDEINIT_OOM_PROTECT
+diff --git a/pkgs/development/libraries/kde-frameworks/kinit/0003-kdeinit-extra-libs.patch b/pkgs/development/libraries/kde-frameworks/kinit/0003-kdeinit-extra-libs.patch
+index 9df8505b2929..499c975a9e2d 100644
+--- a/pkgs/development/libraries/kde-frameworks/kinit/0003-kdeinit-extra-libs.patch
++++ b/pkgs/development/libraries/kde-frameworks/kinit/0003-kdeinit-extra-libs.patch
+@@ -33,7 +33,7 @@ index 0801b75..622dd5f 100644
+ -// Completely unrelated to plugins.
+ -static QString findSharedLib(const QString &lib)
+ -{
+--    QString path = QFile::decodeName(CMAKE_INSTALL_PREFIX "/" LIB_INSTALL_DIR "/") + lib;
++-    QString path = QFile::decodeName(CMAKE_INSTALL_PREFIX "/" KDE_INSTALL_LIBDIR "/") + lib;
+ -    if (QFile::exists(path)) {
+ -        return path;
+ -    }
