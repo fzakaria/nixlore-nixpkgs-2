@@ -1,29 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] coqPackages.mathcomp: etc
-Date: Mon, 08 Mar 2021 18:04:49 +0000
-Message-ID: <115417.rc589635468@nixpkgs.nixlore.dev>
-In-Reply-To: <115417.patch.8e255a6388da@nixpkgs.nixlore.dev>
-References: <115417@nixpkgs.nixlore.dev> <115417.patch.8e255a6388da@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.adafruit-platformdetect: 3.2.0 -> 3.3.0
+Date: Mon, 08 Mar 2021 18:05:11 +0000
+Message-ID: <115433.c792957647@nixpkgs.nixlore.dev>
+In-Reply-To: <115433@nixpkgs.nixlore.dev>
+References: <115433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115417#discussion_r589635468
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115433#issuecomment-792957647
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/mathcomp/default.nix b/pkgs/development/coq-modules/mathcomp/default.nix
-> @@ -55,27 +55,47 @@ let
-> [...]
-> +            htmldoc_template =
-> +              fetchzip {
-> +                url = "https://github.com/math-comp/math-comp.github.io/archive/doc-1.12.0.zip";
-> +                sha256 = "0y1352ha2yy6k2dl375sb1r68r1qi9dyyy7dyzj5lp9hxhhq69x8";
-> +              };
-> +            postBuild = ''
-> +              cp -rf _build_doc/* .
-> +              rm -rf _build_doc
+Result of `nixpkgs-review pr 115433` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-              rm -r _build_doc
-```
+  2 packages built:
+
+- python38Packages.adafruit-platformdetect
+- python39Packages.adafruit-platformdetect
