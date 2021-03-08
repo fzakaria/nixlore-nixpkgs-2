@@ -1,15 +1,26 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Osmscout server
-Date: Sun, 07 Mar 2021 21:15:01 +0000
-Message-ID: <108354.c792354487@nixpkgs.nixlore.dev>
+Date: Mon, 08 Mar 2021 12:48:11 +0000
+Message-ID: <108354.c792733180@nixpkgs.nixlore.dev>
 In-Reply-To: <108354@nixpkgs.nixlore.dev>
 References: <108354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108354#issuecomment-792354487
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108354#issuecomment-792733180
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased and fixed conflicts in pkgs/top-level/all-packages.nix
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 108354` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+5 packages built:
+
+- libosmscout
+- libpostal
+- osmscout-server
+- prime-server
+- valhalla
