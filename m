@@ -1,27 +1,25 @@
-From: "yoctocell" <yoctocell@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile: 2.2.7 -> 3.0.5
-Date: Mon, 08 Mar 2021 20:20:34 +0000
-Message-ID: <115419.rc589721273@nixpkgs.nixlore.dev>
-In-Reply-To: <115419.rc589639032@nixpkgs.nixlore.dev>
-References: <115419@nixpkgs.nixlore.dev> <115419.rc589639032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unionfs-fuse: enable darwin
+Date: Mon, 08 Mar 2021 20:22:32 +0000
+Message-ID: <115318.rc589722339@nixpkgs.nixlore.dev>
+In-Reply-To: <115318.rc589070089@nixpkgs.nixlore.dev>
+References: <115318@nixpkgs.nixlore.dev> <115318.rc589070089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115419#discussion_r589721273
-X-GitHub-Login: yoctocell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115318#discussion_r589722339
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/guile/default.nix b/pkgs/development/interpreters/guile/default.nix
-> @@ -1,68 +1,81 @@
-> [...]
-> +, pkg-config
-> +, libffi
-> +, libtool
-> +, readline
-> +, gmp
-> +, boehmgc
-> +, libunistring
->  , coverageAnalysis ? null
+> diff --git a/pkgs/tools/filesystems/unionfs-fuse/default.nix b/pkgs/tools/filesystems/unionfs-fuse/default.nix
+> @@ -39,7 +47,7 @@ stdenv.mkDerivation rec {
+>      description = "FUSE UnionFS implementation";
+>      homepage = "https://github.com/rpodgorny/unionfs-fuse";
+>      license = licenses.bsd3;
+> -    platforms = platforms.linux;
+> +    platforms = platforms.linux ++ platforms.darwin;
 
-It seems to be a function which takes the big attribute set as the argument, unless `coverageAnalysis` is provided, it will just use `stdenv.mkDerivation` to build the package.
+> Do we have some agreement that platform.unix is basically linux + darwin?
+
+Basically it is. platforms is mostly for hydra and we do not have any other OS on hydra and BSD, SunOS, Cygwin and Redox is mostly untested all over nixpkgs.
