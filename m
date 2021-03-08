@@ -1,13 +1,13 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bindfs: enable darwin
-Date: Mon, 08 Mar 2021 02:41:57 +0000
-Message-ID: <115319.rc589138868@nixpkgs.nixlore.dev>
+Date: Mon, 08 Mar 2021 03:49:30 +0000
+Message-ID: <115319.rc589154213@nixpkgs.nixlore.dev>
 In-Reply-To: <115319.rc589096186@nixpkgs.nixlore.dev>
 References: <115319@nixpkgs.nixlore.dev> <115319.rc589096186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115319#discussion_r589138868
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115319#discussion_r589154213
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  buildInputs = [ fuse ];
 > +  buildInputs = [ (if stdenv.isDarwin then osxfuse else fuse) ];
 
-I think it is fine as is.
+I'm the active maintainer currently, I'd like to keep it within my style preferences
