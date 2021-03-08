@@ -1,27 +1,15 @@
 From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] wordlists: init at unstable-2020-11-23
-Date: Mon, 08 Mar 2021 23:48:16 +0000
-Message-ID: <104712.rc589834265@nixpkgs.nixlore.dev>
-In-Reply-To: <104712.rc589656985@nixpkgs.nixlore.dev>
-References: <104712@nixpkgs.nixlore.dev> <104712.rc589656985@nixpkgs.nixlore.dev>
+Date: Mon, 08 Mar 2021 23:51:31 +0000
+Message-ID: <104712.c793180485@nixpkgs.nixlore.dev>
+In-Reply-To: <104712@nixpkgs.nixlore.dev>
+References: <104712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104712#discussion_r589834265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104712#issuecomment-793180485
 X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/wordlists/default.nix b/pkgs/tools/security/wordlists/default.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +      { name = "wfuzz"; expressionPath = ./wfuzz.nix; needsPackage = true; }
-> +    ];
-> +
-> +  scopedWordlists = lib.makeScope pkgs.newScope (self: with self;
-> +    let _packageWithLinkCommandFrom = acc: datum:
-> +      # Some wordlists are based on an already existing `nixpkgs` package; Pass it as parameter of the expression.
-> +      let parameters = {}
-> +        // lib.optionalAttrs ((builtins.elem "needsPackage" (builtins.attrNames datum)) && datum.needsPackage) { ${datum.name} = pkgs.${datum.name}; };
-
-remains to be fixed.
+I would want the code at https://github.com/NixOS/nixpkgs/pull/104712/files#r589680317 to be adjusted. That's basically my biggest concern. If there are evaluation errors, which render my suggestion unusable, please tell me.
