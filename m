@@ -1,28 +1,19 @@
 From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] wordlists: init at unstable-2020-11-23
-Date: Mon, 08 Mar 2021 18:52:08 +0000
-Message-ID: <104712.rc589666484@nixpkgs.nixlore.dev>
+Date: Mon, 08 Mar 2021 18:56:05 +0000
+Message-ID: <104712.rc589669106@nixpkgs.nixlore.dev>
 In-Reply-To: <104712.patch.0c0b84b48a64@nixpkgs.nixlore.dev>
 References: <104712@nixpkgs.nixlore.dev> <104712.patch.0c0b84b48a64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104712#discussion_r589666484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104712#discussion_r589669106
 X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/wordlists/rockyou.nix b/pkgs/tools/security/wordlists/rockyou.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +
-> +  unpackCmd = ''
-> +    mkdir src
-> +    gzip -dc ${src}/rockyou.txt.gz > src/rockyou.txt
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/share
+> diff --git a/pkgs/tools/security/wordlists/default.nix b/pkgs/tools/security/wordlists/default.nix
+> @@ -0,0 +1,78 @@
+> +{ lib
 
-```suggestion
-```
+I think this dependency list should be sorted (only `pkgs` needs to be moved).
