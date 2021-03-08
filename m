@@ -1,29 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "scolobb" <scolobb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sagemaker: 2.28.0 -> 2.29.0
-Date: Mon, 08 Mar 2021 17:22:56 +0000
-Message-ID: <115432.c792921071@nixpkgs.nixlore.dev>
-In-Reply-To: <115432@nixpkgs.nixlore.dev>
-References: <115432@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_oh-my-zsh:_2021-03-01_=E2=86=92_2021-03-08?=
+Date: Mon, 08 Mar 2021 17:29:07 +0000
+Message-ID: <115429.c792928312@nixpkgs.nixlore.dev>
+In-Reply-To: <115429@nixpkgs.nixlore.dev>
+References: <115429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115432#issuecomment-792921071
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115429#issuecomment-792928312
+X-GitHub-Login: scolobb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115432` at 56964bcb run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+In fact, I don't use oh-my-zsh almost at all any more, so it's probably rather useless to have ofborg request my review and therefore prevent you from my modifying this package directly.
 
-  2 packages built:
+Feel free to remove me from the list of maintainers if it is helpful.
 
-- python38Packages.sagemaker <https://gist.github.com/bf2f671fd6e35b4f80f54b84d3808aca>
-- python39Packages.sagemaker <https://gist.github.com/3553797530b08062ab96f0ca93403482>
-
---------
-
-Result of `nixpkgs-review pr 115432` at 56964bcb run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python38Packages.sagemaker <https://gist.github.com/2919cd27b74695a5f3f9b9b4f081abdb>
-- python39Packages.sagemaker <https://gist.github.com/044c91cbc1f3e9ffe44e5e2196de6000>
+To make things very clear: I am not trying to eschew my maintainer duties and I will continue reviewing contributions to this package as long as necessary.
