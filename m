@@ -1,15 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] Merge pull request #114617 from bobrik/ivan/py-cpuinfo-aarch64-darwin
-Date: Mon, 08 Mar 2021 18:23:10 +0000
-Message-ID: <115435.patch.60397e7f5368@nixpkgs.nixlore.dev>
-In-Reply-To: <115435@nixpkgs.nixlore.dev>
-References: <115435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] treewide (darwin): fix or enable darwin build for many packages (3)
+Date: Mon, 08 Mar 2021 18:23:11 +0000
+Message-ID: <115424.rc589647665@nixpkgs.nixlore.dev>
+In-Reply-To: <115424.rc589644291@nixpkgs.nixlore.dev>
+References: <115424@nixpkgs.nixlore.dev> <115424.rc589644291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115435/commits/60397e7f5368de74a94ca9d0f5d6c562f995cf55
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115424#discussion_r589647665
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 60397e7f5368de74a94ca9d0f5d6c562f995cf55 is a merge and has no patch of its own.]
+> diff --git a/pkgs/tools/networking/ripmime/default.nix b/pkgs/tools/networking/ripmime/default.nix
+> @@ -8,6 +8,7 @@ stdenv.mkDerivation rec {
+>      sha256 = "0sj06ibmlzy34n8v0mnlq2gwidy7n2aqcwgjh0xssz3vi941aqc9";
+>    };
+>  
+> +  buildInputs = [ libiconv ];
+
+It seems to be implicitly imported on linux.
