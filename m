@@ -1,16 +1,27 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: enable RANDOM_TRUST_CPU
-Date: Mon, 08 Mar 2021 16:50:29 +0000
-Message-ID: <114208.c792894535@nixpkgs.nixlore.dev>
-In-Reply-To: <114208@nixpkgs.nixlore.dev>
-References: <114208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] merkaartor: adopt package
+Date: Mon, 08 Mar 2021 18:50:41 +0000
+Message-ID: <114401.rc589665566@nixpkgs.nixlore.dev>
+In-Reply-To: <114401.rc587717123@nixpkgs.nixlore.dev>
+References: <114401@nixpkgs.nixlore.dev> <114401.rc587717123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114208#issuecomment-792894535
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114401#discussion_r589665566
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, I had to limit this to >= 4.19 kernels in ecce29eba2206e4fc8db91c61d5e6272583ece9e
-This option does not exist for older kernels
+> diff --git a/pkgs/applications/misc/merkaartor/default.nix b/pkgs/applications/misc/merkaartor/default.nix
+> @@ -13,24 +28,49 @@ mkDerivation rec {
+> [...]
+>  
+>    patches = [
+> +    # Fix build with Qt 5.15 (missing QPainterPath include)
+>      (fetchpatch {
+>        url = "https://github.com/openstreetmap/merkaartor/commit/e72553a7ea2c7ba0634cc3afcd27a9f7cfef089c.patch";
+>        sha256 = "NAisplnS3xHSlRpX+fH15NpbaD+uM57OCsTYGKlIR7U=";
+>      })
+> +  ] ++ lib.optionals withGpsdlib [
+
+Done
