@@ -1,17 +1,15 @@
-From: "whitequark" <whitequark@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yosys should not be built with debug flags
-Date: Mon, 08 Mar 2021 20:10:15 +0000
-Message-ID: <114719.c793041334@nixpkgs.nixlore.dev>
-In-Reply-To: <114719@nixpkgs.nixlore.dev>
-References: <114719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixUnstable: 2.4pre20201205_a5d85d0 -> 2.4pre20210308_1c0e3e4
+Date: Mon, 08 Mar 2021 20:22:39 +0000
+Message-ID: <114786.c793049493@nixpkgs.nixlore.dev>
+In-Reply-To: <114786@nixpkgs.nixlore.dev>
+References: <114786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114719#issuecomment-793041334
-X-GitHub-Login: whitequark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114786#issuecomment-793049493
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a Yosys maintainer I would advise against disabling assertions, since this makes miscompilations off the beaten path significantly more likely. This is somewhat similar to the situation in LLVM, except that LLVM is routinely tested on a much larger set of inputs and is proportionally safer to run with assertions off (provided that the frontend emits legal code). Symbiflow-related issues that trigger assertion failures should be fixed in Symbiflow.
-
-The fact that the optimization level is currently tied to presence of assertions is unfortunate but orthogonal.
+My PR #109309 has been updated. I think this is slightly newer, but I'm also not breaking hydra
