@@ -1,64 +1,34 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "servalcatty" <servalcatty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glib: 2.66.4 -> 2.66.8
-Date: Mon, 08 Mar 2021 18:24:37 +0000
-Message-ID: <115436.patch.7cc6abc79089@nixpkgs.nixlore.dev>
-In-Reply-To: <115436@nixpkgs.nixlore.dev>
-References: <115436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] v2ray: 4.34.0 -> 4.35.1
+Date: Mon, 08 Mar 2021 18:25:15 +0000
+Message-ID: <115437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115436/commits/7cc6abc79089736ba6b982708a20f2658de02be7
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115437
+X-GitHub-Login: servalcatty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased the schema override patch, adding the same upstream safety but
-not duplicating the ability to pass multiple directories as this does
-not appear to be necessary for nix overrides
----
- pkgs/development/libraries/glib/default.nix          |  4 ++--
- .../libraries/glib/schema-override-variable.patch    | 12 +++++++-----
- 2 files changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index b18ce099dced..ce64bef95adb 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -45,11 +45,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "glib";
--  version = "2.66.4";
-+  version = "2.66.8";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/glib/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "l9+GcOMvn9T3OSsJgOZh3WJQEgFdWDUNoeWOND9K+YQ=";
-+    sha256 = "sha256-l7yH3ZE2VYmvXLv+oldIM66nobcYQP02Xs0oUsdrnIs=";
-   };
- 
-   patches = optionals stdenv.isDarwin [
-diff --git a/pkgs/development/libraries/glib/schema-override-variable.patch b/pkgs/development/libraries/glib/schema-override-variable.patch
-index 1cb5a730351b..f98af04a7f24 100644
---- a/pkgs/development/libraries/glib/schema-override-variable.patch
-+++ b/pkgs/development/libraries/glib/schema-override-variable.patch
-@@ -1,12 +1,14 @@
-+diff --git a/gio/gsettingsschema.c b/gio/gsettingsschema.c
-+index 1282c10a1..feadfe3aa 100644
- --- a/gio/gsettingsschema.c
- +++ b/gio/gsettingsschema.c
--@@ -352,6 +352,9 @@
-+@@ -360,6 +360,9 @@ initialise_schema_sources (void)
-  
-        try_prepend_data_dir (g_get_user_data_dir ());
-  
--+      if ((path = g_getenv ("NIX_GSETTINGS_OVERRIDES_DIR")) != NULL)
-++      if (!is_setuid && (path = g_getenv ("NIX_GSETTINGS_OVERRIDES_DIR")) != NULL)
- +        try_prepend_dir (path);
- +
--       if ((path = g_getenv ("GSETTINGS_SCHEMA_DIR")) != NULL)
--         try_prepend_dir (path);
-- 
-+       /* Disallow loading extra schemas if running as setuid, as that could
-+        * allow reading privileged files. */
-+       if (!is_setuid && (path = g_getenv ("GSETTINGS_SCHEMA_DIR")) != NULL)
+###### Motivation for this change
+Bump version.
+Also handle SRI hash produced by nix unstable in update script.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115437
+base-commit: 29cb74cc7d02d229ed2dc7e4262374a61e7a9499
