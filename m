@@ -1,27 +1,46 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.pyxbe: init at 0.0.2, python3Packages.angr: init at 9.0.5739
-Date: Mon, 08 Mar 2021 20:21:13 +0000
-Message-ID: <112434.rc589721628@nixpkgs.nixlore.dev>
-In-Reply-To: <112434.rc573530225@nixpkgs.nixlore.dev>
-References: <112434@nixpkgs.nixlore.dev> <112434.rc573530225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librsb: init at 1.2.0.9
+Date: Mon, 08 Mar 2021 20:42:14 +0000
+Message-ID: <112264.c793062029@nixpkgs.nixlore.dev>
+In-Reply-To: <112264@nixpkgs.nixlore.dev>
+References: <112264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112434#discussion_r589721628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112264#issuecomment-793062029
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +  checkInputs = [
-> +    nose
-> +    pytestCheckHook
-> +  ];
-> +
-> +  # Place test binaries in the right location
-> +  preCheck = ''
-> +    cp -r ${binaries} /build/binaries
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-I think this directory is configurable so it shouldn't be hardcoded.
+Result of `nixpkgs-review pr 112264` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- librsb
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+librsb:
+
+warning: attribute-typo
+A likely typo in `FCFLAGS` argument was found, did you mean `CFLAGS`?
+
+Near pkgs/development/libraries/librsb/default.nix:43:3:
+```
+   |
+43 |   FCFLAGS = [ "-fPIC" "-Ofast" ];
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/attribute-typo.md
+warning: unused-argument
+Unused argument: `ntirpc`.
+Near pkgs/development/libraries/librsb/default.nix:11:12:
+```
+   |
+11 | , openmpi, ntirpc
+   |            ^
+```
