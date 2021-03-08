@@ -1,31 +1,38 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pykmtronic: 0.0.2 -> 0.0.3
-Date: Mon, 08 Mar 2021 22:33:43 +0000
-Message-ID: <115453.c793133036@nixpkgs.nixlore.dev>
-In-Reply-To: <115453@nixpkgs.nixlore.dev>
-References: <115453@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cjdns: reduce password length to 32
+Date: Mon, 08 Mar 2021 22:40:38 +0000
+Message-ID: <115456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115453#issuecomment-793133036
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115456
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115453` at 80496eca run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Maximum password length per cjdns code is somewhere below 64, see
+https://github.com/cjdelisle/cjdns/blob/ecd01e7681d9b7a06d2673e49fcf9a76a580cb52/client/AdminClient.c#L80
 
-  3 packages built:
+Currently we generate 96 char long passwords that don't work
 
-- home-assistant <https://gist.github.com/8fc94bf1a5d63fcbfa31bf154e37c91d>
-- python38Packages.pykmtronic <https://gist.github.com/f56b099bf2f10224e5825c98d5ba5f00>
-- python39Packages.pykmtronic <https://gist.github.com/98968e964daf1a08c58a27ebf91cadc2>
+This changes it so password length is just 32 chars long
 
---------
+###### Motivation for this change
 
-Result of `nixpkgs-review pr 115453` at 80496eca run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
 
-  3 packages built:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- home-assistant <https://gist.github.com/013c18171a0ea2a71e9d9637bacd6433>
-- python38Packages.pykmtronic <https://gist.github.com/0cbefb50143be8e6be92af228299e884>
-- python39Packages.pykmtronic <https://gist.github.com/2d3fb5f96e7c6dd067f840c10978d4c5>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115456
+base-commit: fab58377abea3fb53c5781cff510d908ea23e92c
