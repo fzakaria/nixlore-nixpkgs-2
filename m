@@ -1,31 +1,31 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/17] wipe: expand platforms to all
-Date: Mon, 08 Mar 2021 16:32:38 +0000
-Message-ID: <115424.patch.a95cfe1b82c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/17] hashcat-utils: expand platforms to unix
+Date: Mon, 08 Mar 2021 16:32:39 +0000
+Message-ID: <115424.patch.9836213f73ee@nixpkgs.nixlore.dev>
 In-Reply-To: <115424@nixpkgs.nixlore.dev>
 References: <115424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115424/commits/a95cfe1b82c136d36c7a8c6d63943421943b5449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115424/commits/9836213f73eeab3851a9c762ccbffeb7bc134df5
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/wipe/default.nix | 2 +-
+ pkgs/tools/security/hashcat-utils/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/security/wipe/default.nix b/pkgs/tools/security/wipe/default.nix
-index 2c3c9376f67b..5b0f079e5a60 100644
---- a/pkgs/tools/security/wipe/default.nix
-+++ b/pkgs/tools/security/wipe/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-     description = "Secure file wiping utility";
-     homepage    = "http://wipe.sourceforge.net/";
-     license     = licenses.gpl2;
--    platforms   = platforms.linux;
-+    platforms   = platforms.all;
-     maintainers = [ maintainers.abbradar ];
+diff --git a/pkgs/tools/security/hashcat-utils/default.nix b/pkgs/tools/security/hashcat-utils/default.nix
+index 8b91a53db013..ccd6230b06f2 100644
+--- a/pkgs/tools/security/hashcat-utils/default.nix
++++ b/pkgs/tools/security/hashcat-utils/default.nix
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+     description = "Small utilities that are useful in advanced password cracking";
+     homepage = "https://github.com/hashcat/hashcat-utils";
+     license = licenses.mit;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     maintainers = with maintainers; [ fadenb ];
    };
  }
