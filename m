@@ -1,27 +1,27 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "koslambrou" <koslambrou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] coqPackages.multinomials: 1.5.2 -> 1.5.4
-Date: Mon, 08 Mar 2021 20:44:42 +0000
-Message-ID: <115427.rc589735166@nixpkgs.nixlore.dev>
-In-Reply-To: <115427.rc589728045@nixpkgs.nixlore.dev>
-References: <115427@nixpkgs.nixlore.dev> <115427.rc589728045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eddy: init at 1.2.1
+Date: Mon, 08 Mar 2021 20:45:55 +0000
+Message-ID: <115261.rc589735952@nixpkgs.nixlore.dev>
+In-Reply-To: <115261.rc588910560@nixpkgs.nixlore.dev>
+References: <115261@nixpkgs.nixlore.dev> <115261.rc588910560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115427#discussion_r589735166
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115261#discussion_r589735952
+X-GitHub-Login: koslambrou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/coq/default.nix b/pkgs/build-support/coq/default.nix
-> @@ -73,20 +80,30 @@ stdenv.mkDerivation (removeAttrs ({
+> diff --git a/pkgs/applications/graphics/eddy/default.nix b/pkgs/applications/graphics/eddy/default.nix
+> @@ -0,0 +1,42 @@
 > [...]
-> +  installPhase = ''
-> +    dune install --prefix=$out
-> +  '';
-> +  fixupPhase = ''
-> +    mv $out/lib/coq $out/lib/TEMPORARY
-> +    mkdir $out/lib/coq/
-> +    mv $out/lib/TEMPORARY $out/lib/coq/${coq.coq-version}
-> +  '';
+> +    qt5.full
+> +    python37Packages.setuptools
+> +    python37Packages.rfc3987
+> +    python37Packages.JPype1
+> +    python37Packages.pyqt5
+> +  ];
+> +
+> +  doCheck = false;
 
-Maybe I should put this the `preFixupPhases` instead?
+There's already a comment explaining why. Should I include more details ?
