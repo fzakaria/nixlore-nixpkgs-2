@@ -1,551 +1,70 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "NasaGeek" <NasaGeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] glib: 2.64.5 -> 2.64.6
-Date: Mon, 08 Mar 2021 22:10:57 +0000
-Message-ID: <115439.c793118184@nixpkgs.nixlore.dev>
-In-Reply-To: <115439@nixpkgs.nixlore.dev>
-References: <115439@nixpkgs.nixlore.dev>
+Subject: dockerTools: Tag is unnecessarily lowercased in buildImage function
+Date: Mon, 08 Mar 2021 22:28:51 +0000
+Message-ID: <115455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115439#issuecomment-793118184
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115455
+X-GitHub-Login: NasaGeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's a partial build:
+**Describe the bug**
+If the user passes a tag into the dockerTools.buildImage function, it is lowercased before being applied to the built image. This is unnecessary and unexpected. [Docker permits uppercase characters in tags.](https://docs.docker.com/engine/reference/commandline/tag/#extended-description:~:text=A%20tag%20name%20must%20be%20valid%20ASCII)
 
--------------
+**To Reproduce**
+Steps to reproduce the behavior:
+`badtag.nix`
+```
+with (import <nixpkgs> {});
+dockerTools.buildImage {
+  name = "name";
+  tag = "TAG";
+}
+```
+```
+~ nix-build badtag.nix && docker load -i ./result
+these derivations will be built:
+  /nix/store/59mway5yrx6z87rlqgqmwdgf6bkc3b5n-docker-layer-name.drv
+  /nix/store/5bchi1danzw72mar9838v45y55ipwpim-runtime-deps.drv
+  /nix/store/k9i0wcqifsl21pmhifpp6dj4qxrx4llm-docker-image-name.tar.gz.drv
+building '/nix/store/59mway5yrx6z87rlqgqmwdgf6bkc3b5n-docker-layer-name.drv'...
+No contents to add to layer.
+Packing layer...
+Finished building layer 'name'
+building '/nix/store/5bchi1danzw72mar9838v45y55ipwpim-runtime-deps.drv'...
+building '/nix/store/k9i0wcqifsl21pmhifpp6dj4qxrx4llm-docker-image-name.tar.gz.drv'...
+Adding layer...
+Adding meta...
+Cooking the image...
+Finished.
+/nix/store/rbcvari4swpz2m6yyh4wnyb10jx424yi-docker-image-name.tar.gz
+be34169d0aa1: Loading layer [==================================================>]  10.24kB/10.24kB
+The image name:tag already exists, renaming the old one with ID sha256:f2037830f22da490f01a93510800120ffeac0f979b201763501394a453cb75d0 to empty string
+Loaded image: name:tag
+```
+**Expected behavior**
+Because I specified "TAG" as the image tag, I expect the final line of output to read `Loaded image: name:TAG`.
 
-Result of `nixpkgs-review pr 115439` at 175e921a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Notify maintainers**
+@nlewo
 
-  445 packages marked as broken and skipped:
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.0-42-generic, Ubuntu, 18.04.4 LTS (Bionic Beaver)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(jonathan.cone): `"nixpkgs-20.09.2238.b94726217f7"`
+ - channels(root): `"nixpkgs-21.03pre244772.502845c3e31"`
+ - channels(chris.roberts): `"nixpkgs-20.09.2947.2b9daa020d4"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+Maintainer information:
+Uncertain
 
-- Literate
-- adobe-reader
-- agdaPackages.iowa-stdlib
-- aldor
-- aliceml
-- alliance
-- amsn
-- appleseed
-- arora
-- autotrace
-- avian
-- avxsynth
-- backintime
-- backintime-qt4
-- bareos
-- beret
-- bitkeeper
-- bonfire
-- brackets
-- cargo-download
-- cassandra_2_1
-- cassandra_2_2
-- cedille
-- chaps
-- clickshare-csc1
-- cntk
-- couchdb
-- cpp_ethereum
-- cuter
-- devilutionx
-- dgsh
-- digitalbitbox
-- dotnetPackages.ExtCore
-- dotnetPackages.FSharpAutoComplete
-- dotnetPackages.FSharpCompilerService
-- dsview
-- dune-release
-- dupeguru
-- eagle7
-- easyrpg-player
-- electron_3
-- electron_4
-- electron_5
-- epsxe
-- erlangR18
-- erlangR19
-- erlang_basho_R16B02
-- ethminer
-- evilvte
-- fakenes
-- faustlive
-- fileshelter
-- flamerobin
-- fmbt
-- foo-yc20
-- foundationdb51
-- foundationdb52
-- foundationdb60
-- frab
-- freicoin
-- fusionInventory
-- gambatte
-- gdata-sharp
-- gencfsm
-- gimpPlugins.exposureBlend
-- gimpPlugins.focusblur
-- gimpPlugins.texturize
-- gimpPlugins.ufraw
-- gitAndTools.git-dit
-- gitAndTools.gitin
-- globalplatform
-- gnokii
-- gnome3.iagno
-- gnomeExtensions.no-title-bar
-- gnomeExtensions.topicons-plus
-- gogoclient
-- gogs
-- gppcscconnectionplugin
-- gpshell
-- graalvm8
-- green-pdfviewer
-- gtkmathview
-- gtmess
-- hadoop
-- hadoop_2_7
-- hadoop_2_8
-- hadoop_2_9
-- hash-slinger
-- hawkthorne
-- herqq
-- hhvm
-- hol
-- hyper-haskell
-- i-score
-- idrisPackages.pacman
-- idrisPackages.sdl
-- idrisPackages.sdl2
-- idutils
-- ihaskell
-- ilixi
-- intecture-cli
-- invoice2data
-- jamomacore
-- jboss
-- jfbpdf
-- jfbview
-- joplin
-- jucipp
-- junit
-- junixsocket
-- jvmci8
-- k2pdfopt
-- k9copy
-- keyfinder
-- kiwix
-- kst
-- kupfer
-- lfe_1_2
-- libav
-- libav_0_8
-- libav_11
-- libav_12
-- libsForQt5.openbr
-- libsForQt512.akonadi
-- libsForQt512.akonadi-calendar
-- libsForQt512.akonadi-contacts
-- libsForQt512.akonadi-notes
-- libsForQt512.akonadi-search
-- libsForQt512.akregator
-- libsForQt512.elisa
-- libsForQt512.kaddressbook
-- libsForQt512.kgpg
-- libsForQt512.kidentitymanagement
-- libsForQt512.kitinerary
-- libsForQt512.kldap
-- libsForQt512.kleopatra
-- libsForQt512.kmail
-- libsForQt512.kontact
-- libsForQt512.korganizer
-- libsForQt512.kpkpass
-- libsForQt512.kpmcore
-- libsForQt512.kwave
-- libsForQt512.minuet
-- libsForQt512.openbr
-- libsForQt514.openbr
-- libsForQt515.openbr
-- libvirt_5_9_0
-- lincity_ng
-- linuxPackages-libre.amdgpu-pro
-- linuxPackages.amdgpu-pro
-- linuxPackages_4_14.amdgpu-pro
-- linuxPackages_4_14.prl-tools
-- linuxPackages_4_19.amdgpu-pro
-- linuxPackages_4_4.amdgpu-pro
-- linuxPackages_4_4.prl-tools
-- linuxPackages_4_4.usbip
-- linuxPackages_4_9.amdgpu-pro
-- linuxPackages_4_9.prl-tools
-- linuxPackages_4_9.usbip
-- linuxPackages_5_10.amdgpu-pro
-- linuxPackages_5_4.amdgpu-pro
-- linuxPackages_hardened.amdgpu-pro
-- linuxPackages_hardkernel_4_14.amdgpu-pro
-- linuxPackages_hardkernel_4_14.openrazer
-- linuxPackages_hardkernel_4_14.prl-tools
-- linuxPackages_hardkernel_4_14.virtualbox
-- linuxPackages_hardkernel_4_14.virtualboxGuestAdditions
-- linuxPackages_hardkernel_4_14.xpadneo
-- linuxPackages_hardkernel_4_14.zfs
-- linuxPackages_hardkernel_4_14.zfsStable
-- linuxPackages_hardkernel_4_14.zfsUnstable
-- linuxPackages_hardkernel_latest.amdgpu-pro
-- linuxPackages_hardkernel_latest.openrazer
-- linuxPackages_hardkernel_latest.prl-tools
-- linuxPackages_hardkernel_latest.virtualbox
-- linuxPackages_hardkernel_latest.virtualboxGuestAdditions
-- linuxPackages_hardkernel_latest.xpadneo
-- linuxPackages_hardkernel_latest.zfs
-- linuxPackages_hardkernel_latest.zfsStable
-- linuxPackages_hardkernel_latest.zfsUnstable
-- linuxPackages_latest-libre.amdgpu-pro
-- linuxPackages_latest.amdgpu-pro
-- linuxPackages_latest_hardened.amdgpu-pro
-- linuxPackages_latest_xen_dom0.amdgpu-pro
-- linuxPackages_latest_xen_dom0_hardened.amdgpu-pro
-- linuxPackages_testing_bcachefs.amdgpu-pro
-- linuxPackages_xen_dom0.amdgpu-pro
-- linuxPackages_xen_dom0_hardened.amdgpu-pro
-- linuxPackages_zen.amdgpu-pro
-- liquidwar5
-- love_0_9
-- lprof
-- luxcorerender
-- mailpile
-- mapmap
-- maxscale
-- meo
-- metaocaml_3_09
-- mfcl8690cdwcupswrapper
-- mht2htm
-- mikutter
-- mlflow-server
-- monodevelop
-- mumble_overlay
-- mupdf_1_17
-- mx
-- nagstamon
-- natron
-- navit
-- neopg
-- nix-exec
-- nomad_0_11
-- nym
-- obinskit
-- octave-jit
-- onscripter-en
-- openfire
-- openmodelica
-- openspace
-- opentsdb
-- ori
-- ostinato
-- packetbeat
-- packetbeat6
-- patroni
-- pbpst
-- pcl
-- pdf2htmlEX
-- pdfdiff
-- pdftk-legacy
-- pepper
-- pgadmin
-- photivo
-- photoflow
-- php73Extensions.pcs
-- php73Extensions.v8
-- php73Extensions.v8js
-- php73Extensions.zmq
-- php73Packages.phpmd
-- php74Extensions.pcs
-- php74Extensions.pthreads
-- php74Extensions.v8
-- php74Extensions.v8js
-- php74Extensions.zmq
-- phpExtensions.pcs
-- phpExtensions.pthreads
-- phpExtensions.v8
-- phpExtensions.v8js
-- phpExtensions.zmq
-- pig
-- plm
-- polkadot
-- postgresql11Packages.tds_fdw
-- postgresqlPackages.tds_fdw
-- proglodyte-wasm
-- public-inbox
-- puddletag
-- purePackages.audio
-- purePackages.avahi
-- purePackages.faust
-- purePackages.gl
-- purePackages.gplot
-- purePackages.gtk
-- purePackages.lilv
-- purePackages.lv2
-- purePackages.tk
-- python27Packages.cntk
-- python27Packages.foundationdb51
-- python27Packages.foundationdb52
-- python27Packages.foundationdb60
-- python27Packages.foundationdb61
-- python27Packages.labelbox
-- python27Packages.libmodulemd
-- python27Packages.libvirt
-- python27Packages.pyexiv2
-- python27Packages.pyside
-- python27Packages.pysideShiboken
-- python27Packages.pysideTools
-- python27Packages.pyslurm
-- python27Packages.pythonmagick
-- python27Packages.pythonnet
-- python27Packages.remotecv
-- python27Packages.runsnakerun
-- python27Packages.sipsimple
-- python27Packages.squaremap
-- python27Packages.trackpy
-- python27Packages.zake
-- python37Packages.asyncssh
-- python37Packages.browser-cookie3
-- python37Packages.cntk
-- python37Packages.foundationdb51
-- python37Packages.foundationdb52
-- python37Packages.foundationdb60
-- python37Packages.foundationdb61
-- python37Packages.graph_nets
-- python37Packages.labelbox
-- python37Packages.mlflow
-- python37Packages.myfitnesspal
-- python37Packages.optuna
-- python37Packages.py3exiv2
-- python37Packages.pyblock
-- python37Packages.pyro-ppl
-- python37Packages.pyside
-- python37Packages.pysideShiboken
-- python37Packages.pysideTools
-- python37Packages.pyslurm
-- python37Packages.pythonmagick
-- python37Packages.pythonnet
-- python37Packages.qasm2image
-- python37Packages.rl-coach
-- python37Packages.rpy2
-- python37Packages.scikit-tda
-- python37Packages.skein
-- python37Packages.slither-analyzer
-- python37Packages.tensorboardx
-- python37Packages.tensorflow-bin
-- python37Packages.tensorflow-bin_1
-- python37Packages.tensorflow-bin_2
-- python37Packages.trackpy
-- python37Packages.zake
-- python38Packages.browser-cookie3
-- python38Packages.cntk
-- python38Packages.foundationdb51
-- python38Packages.foundationdb52
-- python38Packages.foundationdb60
-- python38Packages.foundationdb61
-- python38Packages.labelbox
-- python38Packages.mlflow
-- python38Packages.myfitnesspal
-- python38Packages.py3exiv2
-- python38Packages.pyblock
-- python38Packages.pyro-ppl
-- python38Packages.pyside
-- python38Packages.pysideShiboken
-- python38Packages.pysideTools
-- python38Packages.pyslurm
-- python38Packages.pythonmagick
-- python38Packages.pythonnet
-- python38Packages.qasm2image
-- python38Packages.rpy2
-- python38Packages.scikit-tda
-- python38Packages.skein
-- python38Packages.slither-analyzer
-- python38Packages.tensorboardx
-- python38Packages.trackpy
-- python38Packages.zake
-- qmc2
-- qmk_firmware
-- qtscriptgenerator
-- quodlibet
-- quodlibet-full
-- quodlibet-without-gst-plugins
-- quodlibet-xine
-- quodlibet-xine-full
-- qweechat
-- qxt
-- rabbitvcs
-- rambox-pro
-- rapcad
-- remarkjs
-- retroshare
-- retroshare06
-- riak
-- riak-cs
-- ring-daemon
-- rippled-validator-keys-tool
-- rnix-hashes
-- rpcs3
-- rt
-- rubyPackages.gtk2
-- rubyPackages.pango
-- rubyPackages_2_5.gtk2
-- rubyPackages_2_5.pango
-- rubyPackages_2_6.gtk2
-- rubyPackages_2_6.pango
-- rubyPackages_2_7.gtk2
-- rubyPackages_2_7.pango
-- rustracerd
-- sage
-- sageWithDoc
-- samsung-unified-linux-driver_4_00_39
-- scallion
-- scilab
-- screencloud
-- scry
-- seexpr
-- shellinabox
-- sit
-- slither-analyzer
-- snack
-- spark
-- springLobby
-- stanchion
-- staruml
-- swift
-- synfigstudio
-- syslogng_incubator
-- tebreak
-- ted
-- telepathy-salut
-- teleprompter
-- termplay
-- thunderbird-68
-- thunderbird-bin-68
-- tlspool
-- toggldesktop
-- transcribe
-- tremulous
-- trustedGrub
-- trustedGrub-for-HP
-- twinkle
-- ue4
-- ufraw
-- unicap
-- unixODBCDrivers.mysql
-- valentina
-- vdrPlugins.markad
-- vdrPlugins.xineliboutput
-- vimPlugins.coc-imselect
-- vimiv
-- virt-manager-qt
-- vogl
-- vp
-- wavesurfer
-- wt
-- wt3
-- wt4
-- xfce.xfce4-vala-panel-appmenu-plugin
-- xorg.xf86videoark
-- xorg.xf86videogeode
-- xorg.xf86videoglide
-- xorg.xf86videoi128
-- xorg.xf86videonewport
-- xorg.xf86videos3virge
-- xorg.xf86videosavage
-- xorg.xf86videotga
-- xorg.xf86videov4l
-- xorg.xf86videovoodoo
-- xorg.xf86videowsfb
-- xpdf
-- xsw
-- yaws
-- yubikey-neo-manager
-- zanshin
-- zgv
-
-  4 packages failed to build:
-
-- houdini
-- mathematica10
-- mathematica9
-- quartus-prime-lite
-
-  9347 packages skipped due to time constraints
-
-  72 packages built:
-
-- appimage-run
-- asciidoctor
-- atk (gnome2.atk ,gnome3.atk)
-- avahi
-- bitscope.chart
-- bitscope.console
-- bitscope.dso
-- bitscope.meter
-- bitscope.proto
-- bitscope.server
-- cairo (gnome2.cairo)
-- cnijfilter2
-- conda
-- cryptsetup
-- cups
-- dbus
-- dbus-glib
-- dejavu_fonts
-- desktop-file-utils
-- epoxy
-- fahclient
-- fontconfig
-- fontforge (fontforge-fonttools ,python38Packages.fontforge)
-- freeoffice
-- gd
-- gdk-pixbuf
-- glib (gnome2.glib ,gnome3.glib)
-- gnome2.libIDL
-- pango (gnome2.pango)
-- gobject-introspection (gnome3.gobject-introspection)
-- gsettings-desktop-schemas (gnome3.gsettings-desktop-schemas)
-- libgudev (gnome3.libgudev)
-- gnomeExtensions.dash-to-panel
-- gnomeExtensions.impatience
-- gnomeExtensions.tilingnome
-- gnomeExtensions.workspace-matrix
-- gts
-- harfbuzz
-- hidapi
-- iputils
-- json-glib
-- libGL
-- libass
-- libfido2
-- libinput
-- libnotify
-- libudev0-shim
-- libusb1
-- libva
-- libva-minimal
-- libvisual
-- libwacom
-- lvm2
-- media-player-info
-- mesa
-- molly-guard
-- pcsclite
-- procps
-- ps (unixtools.ps)
-- python38Packages.pycairo
-- python38Packages.pygobject3
-- python38Packages.pyudev
-- shared-mime-info
-- sidequest
-- softmaker-office
-- spideroak
-- udev (systemd)
-- wayland
-- wayland-protocols
-- weechatScripts.weechat-notify-send
-- xlibsWrapper (xorg.xlibsWrapper)
-- xorg.libXft
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/115455
