@@ -1,42 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab-pages: 1.34.0 -> 1.35.0
-Date: Mon, 08 Mar 2021 12:37:53 +0000
-Message-ID: <115410.patch.9a9de4195ae8@nixpkgs.nixlore.dev>
-In-Reply-To: <115410@nixpkgs.nixlore.dev>
-References: <115410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _3270font: 2.2.1 -> 2.3.0
+Date: Mon, 08 Mar 2021 12:38:12 +0000
+Message-ID: <115411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115410/commits/9a9de4195ae85314a3457ad1b7d2a95a54d9a662
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115411
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/gitlab-pages/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/http/gitlab-pages/default.nix b/pkgs/servers/http/gitlab-pages/default.nix
-index c5ca1bf20a74..920a32999296 100644
---- a/pkgs/servers/http/gitlab-pages/default.nix
-+++ b/pkgs/servers/http/gitlab-pages/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "gitlab-pages";
--  version = "1.34.0";
-+  version = "1.35.0";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitlab-pages";
-     rev = "v${version}";
--    sha256 = "sha256-bJ9BQbAe35z5cIw0HhFjM6arWf1Tdy4gRipAHywxZZk=";
-+    sha256 = "sha256-5AkzbOutBXy59XvMwfyH6A8ETwjP2QokG/Rz31/nCpk=";
-   };
- 
--  vendorSha256 = "sha256-amPL0gzvqsacj7+UNJeZOQbeiBESUttbtPHxLpDykRI=";
-+  vendorSha256 = "sha256-g8FDWpZmbZSkJAzoEiI8/JZLTTgG7uJ4sS35axaEXLY=";
-   subPackages = [ "." ];
-   doCheck = false; # Broken
- 
+###### Motivation for this change
+
+https://github.com/rbanffy/3270font/releases/tag/v2.3.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115411
+base-commit: 588e7caf63baad591b98fb04f8ffbbf17f1e9c6f
