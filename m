@@ -1,36 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytest-sanic: 1.6.2 -> 1.7.0
-Date: Mon, 08 Mar 2021 20:47:42 +0000
-Message-ID: <114604.c793065447@nixpkgs.nixlore.dev>
-In-Reply-To: <114604@nixpkgs.nixlore.dev>
-References: <114604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jmol: 14.31.24 -> 14.31.32
+Date: Mon, 08 Mar 2021 20:48:44 +0000
+Message-ID: <115006.c793066149@nixpkgs.nixlore.dev>
+In-Reply-To: <115006@nixpkgs.nixlore.dev>
+References: <115006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114604#issuecomment-793065447
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115006#issuecomment-793066149
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> Sage is already broken, which is why the `nixpkgs-review` runs are failing. The PR I mentioned above fixes it, and is awaiting review. Updating `jmol` does not make the situation worse.
 
-Result of `nixpkgs-review pr 114604` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-5 packages built:
-
-- python38Packages.entrance
-- python38Packages.entrance-with-router-features
-- python38Packages.pytest-sanic
-- python38Packages.sanic
-- python38Packages.sanic-auth
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-python38Packages.entrance:
-
-warning: python-include-tests
-Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
-
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
+Agreed. Jmol itself seems to operate as expected.
