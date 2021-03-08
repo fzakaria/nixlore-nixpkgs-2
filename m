@@ -1,74 +1,38 @@
-From: "logan12358" <logan12358@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: git.sr.hut archive hashes have changed
-Date: Mon, 08 Mar 2021 10:19:08 +0000
-Message-ID: <115397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Hercules CI updates
+Date: Mon, 08 Mar 2021 10:20:58 +0000
+Message-ID: <115330.rc589314259@nixpkgs.nixlore.dev>
+In-Reply-To: <115330.rc589112529@nixpkgs.nixlore.dev>
+References: <115330@nixpkgs.nixlore.dev> <115330.rc589112529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115397
-X-GitHub-Login: logan12358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115330#discussion_r589314259
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Sources from archives from https://git.sr.ht fail to download with hash mismatches.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1515,8 +1515,18 @@ self: super: {
+> [...]
+> +      (appendPatch
+> +        (addBuildDepend super.cachix super.hercules-ci-cnix-store)
+> +        ./patches/cachix-cnix.patch);
+> +  };
+> +
+> +  hercules-ci-cli = generateOptparseApplicativeCompletion "hci" (
+> +    # See hercules-ci-optparse-applicative in non-hackage-packages.nix.
+> +    addBuildDepend (unmarkBroken super.hercules-ci-cli) super.hercules-ci-optparse-applicative
 
-**To Reproduce**
-```
-$ git checkout nixpkgs-unstable # I'm at a2b0ea6865b
-$ nix build --option substitute false .#wev.src
-error: --- Error --- nix-daemon
-hash mismatch in fixed-output derivation '/nix/store/z2i6fs4n9gz37b20l3b146rrjwjcrxqm-1.0.0.tar.gz.drv':
-  specified: sha256-bwBN7fP1zhDS/jzSM9WZEnVtigrwISFBWNbsVNZsnW4=
-     got:    sha256-YTod8aSHnVDOcgI94UqvBb4ub1E0boSmn1D8bYUCu/Q=
-```
+> * Could you just mark `hercules-ci-cli` as unbroken in `configuration-hackage2nix.nix` rather than using `unmarkBroken` here?  Normally we avoid using `unmarkBroken` in this file.
 
-**Expected behavior**
-The hash should match and the source should download.
+It seems to be marked as broken by the solver, which makes sense because the "hercules-ci-optparse-applicative" dependency isn't on hackage. Hackage2nix doesn't seem to allow me to explicitly mark a package as unbroken, which seems appropriate.
 
-**Additional context**
-It sounds like [the production Sourcehut instance upgraded last month](https://todo.sr.ht/~sircmpwn/git.sr.ht/232#event-71523), causing changes to all generated archives (to come in-line with GNU gzip).
+That package is a fork of `optparse-applicative` with a different name to avoid a ton of unnecessary rebuilds. It's not on hackage because I don't want to pollute the package list with a package that should be temporary.
 
-I've determined some packages which this affects (listed in "Maintainer information") by `grep -r 'git.sr.ht'`.
+> * It looks like you've added a patch for `hercules-ci-agent`.  Would it be possible to use `fetchpatch` to pull this from upstream instead of adding it to nixpkgs?  Alternatively, aren't you guys the maintainers of cachix?  Could you make a new release of cachix rather than patch it up in nixpkgs?
 
-I'm happy to have a go making a PR for all of these packages with the following process:
-1. Retrieve archive from cache (by `nix build` with subsituters)
-2. Retrieve archive from git.sr.ht
-3. Decompress both and confirm tar files are identical
-4. Update hash according to newly retrieved archive
+Hercules CI and Cachix are in different companies nowadays so we can each focus on one project. Normally Domen responds quickly, but this time he's left two PRs sitting for a couple of days, so I assume he's taking a bit of a break. The PR fixes the profiling build along with some tech debt between the two projects.
+Meanwhile I do need these changes to build agent 0.8.0 properly and fix the build in Nixpkgs.
 
-But if there's a better process, please let me know :)
-
-**Notify maintainers**
-@tadeokondrak 
-@fgaz 
-@sikmir 
-@primeos 
-@berbiche 
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.10, NixOS, 21.03.20210125.891f607 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20201205_a5d85d0`
- - channels(root): `"nixos-20.03.2015.e7752db2fb6, nixos-unstable-20.09pre227577.135073a87b7"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-- aerc
-- castor
-- asuka
-- scdoc
-- wlsunset
-- wev
-- wshowkeys
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/115397
+Pulling from upstream doesn't seem like a good idea because there's a chance he requests changes that will then make the patch unavailable in Nixpkgs.
