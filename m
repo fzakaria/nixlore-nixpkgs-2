@@ -1,19 +1,17 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: 0.18.2 -> 0.19.3
-Date: Mon, 08 Mar 2021 19:16:10 +0000
-Message-ID: <115025.c793005297@nixpkgs.nixlore.dev>
-In-Reply-To: <115025@nixpkgs.nixlore.dev>
-References: <115025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tridactyl-native: 1.20.4 -> 1.21.0
+Date: Mon, 08 Mar 2021 19:18:35 +0000
+Message-ID: <114720.r606625509@nixpkgs.nixlore.dev>
+In-Reply-To: <114720@nixpkgs.nixlore.dev>
+References: <114720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115025#issuecomment-793005297
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114720#pullrequestreview-606625509
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> >  Let's see if I have to update it again to 0.19.3...
+Changes requested.
 
-> Sry but looking at the treesitter tracker, seems like there is a 0.19.3 upcoming to address 0.19.2 issues :/
-
-That was expected, at least every update takes me less time, I'm becoming an expert updating the tree-sitter grammars :laughing:
+See my comment [here](https://github.com/NixOS/nixpkgs/pull/114178#issuecomment-786692540). I'll keep this open for now to appease the bot.
