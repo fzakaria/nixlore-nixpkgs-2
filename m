@@ -1,27 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kodiPlugins: import addons from kodi repositories
-Date: Mon, 08 Mar 2021 20:24:55 +0000
-Message-ID: <115355.rc589723638@nixpkgs.nixlore.dev>
-In-Reply-To: <115355.rc589079998@nixpkgs.nixlore.dev>
-References: <115355@nixpkgs.nixlore.dev> <115355.rc589079998@nixpkgs.nixlore.dev>
+Date: Mon, 08 Mar 2021 20:25:54 +0000
+Message-ID: <115355.c793051723@nixpkgs.nixlore.dev>
+In-Reply-To: <115355@nixpkgs.nixlore.dev>
+References: <115355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115355#discussion_r589723638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115355#issuecomment-793051723
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi/plugins.nix b/pkgs/applications/video/kodi/plugins.nix
-> @@ -556,4 +556,107 @@ let self = rec {
-> [...]
->    };
-> -}; in self
-> +
-> +  # an example of a plugin that won't work when packaged with nix
-> +  # because other packages will modify this package at runtime...
-> +  skin-arctic-zephyr-mod = mkKodiPlugin rec {
-> +    plugin = "skin-artic-zephyr-mod";
-> +    namespace = "skin.arctic.zephyr.mod";
+> Yeah I was considering selectively adding plugins as needed... it might be challenging to teach the @r-ryantm bot to update them, though (I don't know `haskell` to add the functionality).
 
-Maybe default it to this and overwrite it where necessary?
+r-ryantm respects update scripts so if you can write a script in bash, python or maybe perl the bot can update it. There is an update script in the maintainers directory which I think the bot uses.
