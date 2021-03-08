@@ -1,19 +1,22 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-workspaces: init at 3.1.3.925
-Date: Sun, 07 Mar 2021 23:50:54 +0000
-Message-ID: <114162.c792377867@nixpkgs.nixlore.dev>
-In-Reply-To: <114162@nixpkgs.nixlore.dev>
-References: <114162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimiv-qt: init at 0.8.0
+Date: Mon, 08 Mar 2021 07:32:43 +0000
+Message-ID: <114507.rc589218382@nixpkgs.nixlore.dev>
+In-Reply-To: <114507.rc588465375@nixpkgs.nixlore.dev>
+References: <114507@nixpkgs.nixlore.dev> <114507.rc588465375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114162#issuecomment-792377867
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114507#discussion_r589218382
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > That version is now no longer available from AWS. Updated the version in [b1c93c3](https://github.com/NixOS/nixpkgs/commit/b1c93c3942799f0f9caec562b2aee548fa1a25b8) .
-> 
-> Can you upload the file to web.archive.org and add it as a second link just incase this happens again?
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -10774,4 +10774,14 @@
+>      github = "benneti";
+>      githubId = 11725645;
+>    };
+> +  dschrempf = {
 
-Done in 128a37174f8091d7a7f00ecb8daf91dd02f9c64c
+Done! I guess the confusion arose because the last 10 entries or so are not sorted, and I assumed I had to add myself at the end.
