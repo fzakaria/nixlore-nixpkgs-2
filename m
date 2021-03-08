@@ -1,32 +1,30 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] treewide (darwin): fix or enable darwin build for many packages (3)
-Date: Mon, 08 Mar 2021 16:32:29 +0000
-Message-ID: <115424@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/17] csa: expand platforms to unix
+Date: Mon, 08 Mar 2021 16:32:30 +0000
+Message-ID: <115424.patch.7a4f83fc9dfc@nixpkgs.nixlore.dev>
+In-Reply-To: <115424@nixpkgs.nixlore.dev>
+References: <115424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115424/commits/7a4f83fc9dfcb55e2e2570410260b0ed8f848a36
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-See #114976 for details.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115424
-base-commit: 4330c9014925ce5825461076832f33e93f6310df
+ pkgs/applications/audio/csa/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/audio/csa/default.nix b/pkgs/applications/audio/csa/default.nix
+index 5121f6d616b2..0f7ad460a8c6 100644
+--- a/pkgs/applications/audio/csa/default.nix
++++ b/pkgs/applications/audio/csa/default.nix
+@@ -23,6 +23,6 @@ stdenv.mkDerivation rec {
+     '';
+     license = licenses.gpl3;
+     maintainers = [ maintainers.magnetophon ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }
