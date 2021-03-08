@@ -1,50 +1,42 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "koslambrou" <koslambrou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dive: 0.9.2 -> 0.10.0
-Date: Mon, 08 Mar 2021 20:52:37 +0000
-Message-ID: <115452.patch.9d8ba5eceece@nixpkgs.nixlore.dev>
-In-Reply-To: <115452@nixpkgs.nixlore.dev>
-References: <115452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eddy: init at 1.2.1
+Date: Mon, 08 Mar 2021 20:57:28 +0000
+Message-ID: <115261.rc589742716@nixpkgs.nixlore.dev>
+In-Reply-To: <115261.rc588910567@nixpkgs.nixlore.dev>
+References: <115261@nixpkgs.nixlore.dev> <115261.rc588910567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115452/commits/9d8ba5eceecebc542a15a75ecafb83100762bd98
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115261#discussion_r589742716
+X-GitHub-Login: koslambrou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/dive/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/applications/graphics/eddy/default.nix b/pkgs/applications/graphics/eddy/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    owner = "obdasystems";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "12j77bbva5py9bd57c80cmjvf8vll40h19n81h16lvv2r2r7jynh";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    qt5.full
 
-diff --git a/pkgs/development/tools/dive/default.nix b/pkgs/development/tools/dive/default.nix
-index 07ca12cc9cc9..3b04c0fb8992 100644
---- a/pkgs/development/tools/dive/default.nix
-+++ b/pkgs/development/tools/dive/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "dive";
--  version = "0.9.2";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "wagoodman";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1v69xbkjmyzm5g4wi9amjk65fs4qgxkqc0dvq55vqjigzrranp22";
-+    sha256 = "sha256-1pmw8pUlek5FlI1oAuvLSqDow7hw5rw86DRDZ7pFAmA=";
-   };
- 
--  vendorSha256 = "0219q9zjc0i6fbdngqh0wjpmq8wj5bjiz5dls0c1aam0lh4vwkhc";
-+  vendorSha256 = "sha256-0gJ3dAPoilh3IWkuesy8geNsuI1T0DN64XvInc9LvlM=";
- 
-   doCheck = false;
- 
-@@ -25,6 +25,6 @@ buildGoModule rec {
-     description = "A tool for exploring each layer in a docker image";
-     homepage = "https://github.com/wagoodman/dive";
-     license = licenses.mit;
--    maintainers = with maintainers; [ marsam spacekookie ];
-+    maintainers = with maintainers; [ marsam spacekookie SuperSandro2000 ];
-   };
- }
+Everything works fine with qt5.full. With qt5.qtbase, there's the following error:
+
+```
+Error: wrapQtAppsHook is not used, and dontWrapQtApps is not set.
+```
+
+After setting, `dontWrapQtApps` to `false`, I then get the following error:
+
+```
+qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+
+Aborted (core dumped)
+```
+
+Do you know how to solve this. I'm not very familiar with Qt.
