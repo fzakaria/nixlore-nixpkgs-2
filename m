@@ -1,25 +1,24 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bolt: 0.9 -> 0.9.1
-Date: Mon, 08 Mar 2021 19:04:19 +0000
-Message-ID: <115440.c792997326@nixpkgs.nixlore.dev>
-In-Reply-To: <115440@nixpkgs.nixlore.dev>
-References: <115440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sidequest: 0.10.11 -> 0.10.19
+Date: Mon, 08 Mar 2021 19:06:30 +0000
+Message-ID: <115412.rc589675648@nixpkgs.nixlore.dev>
+In-Reply-To: <115412.rc589647807@nixpkgs.nixlore.dev>
+References: <115412@nixpkgs.nixlore.dev> <115412.rc589647807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115440#issuecomment-792997326
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115412#discussion_r589675648
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115440` at 6cb28a7a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/misc/sidequest/default.nix b/pkgs/applications/misc/sidequest/default.nix
+> @@ -15,8 +15,8 @@
+>        inherit pname version;
+>  
+>        src = fetchurl {
+> -        url = "https://github.com/the-expanse/SideQuest/releases/download/v${version}/SideQuest-${version}.tar.xz";
+> -        sha256 = "0fw952kdh1gn00y6sx2ag0rnb2paxq9ikg4bzgmbj7rrd1c6l2k9";
+> +        url = "https://github.com/SideQuestVR/SideQuest/releases/download/v${version}/SideQuest-${version}.tar.xz";
 
-  1 package marked as broken and skipped:
-
-- libsForQt512.plasma-thunderbolt
-
-  3 packages built:
-
-- bolt <https://gist.github.com/8006edb0613f7d453d57270297c27cd3>
-- libsForQt5.plasma-thunderbolt <https://gist.github.com/f823d2a35ae02cbead019c23ac2414af> (libsForQt515.plasma-thunderbolt ,plasma5Packages.plasma-thunderbolt)
-- libsForQt514.plasma-thunderbolt <https://gist.github.com/873c8b7a44d428ac51684e72393e9ec0>
+amended and force-pushed
