@@ -1,46 +1,56 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] pythonPackages.ddt: fix tests
-Date: Mon, 08 Mar 2021 09:25:15 +0000
-Message-ID: <115394.patch.ee398afdc834@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] git: 2.29.2 -> 2.29.3 (CVE-2021-21300)
+Date: Mon, 08 Mar 2021 09:25:16 +0000
+Message-ID: <115394.patch.6da3bd81412b@nixpkgs.nixlore.dev>
 In-Reply-To: <115394@nixpkgs.nixlore.dev>
 References: <115394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115394/commits/ee398afdc83456dba91ebb4d5245e5d814529d25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115394/commits/6da3bd81412b612af7d9d6736c7bc3b57282b4bb
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 94e608178e5a485b97a33275f3d2c1e12c5d04ef)
----
- pkgs/development/python-modules/ddt/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Links for the security issue:
+- https://lore.kernel.org/git/xmqqim6019yd.fsf@gitster.c.googlers.com/
+- https://github.com/git/git/security/advisories/GHSA-8prw-h3cq-mghm
+- https://github.blog/2021-03-09-git-clone-vulnerability-announced/
 
-diff --git a/pkgs/development/python-modules/ddt/default.nix b/pkgs/development/python-modules/ddt/default.nix
-index f993c3844b85..4766d04c1f38 100644
---- a/pkgs/development/python-modules/ddt/default.nix
-+++ b/pkgs/development/python-modules/ddt/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, fetchpatch
- , six, pyyaml, mock
- , pytestCheckHook
- , enum34
-@@ -16,6 +17,14 @@ buildPythonPackage rec {
-     sha256 = "0595e70d074e5777771a45709e99e9d215552fb1076443a25fad6b23d8bf38da";
+This also fixes meta.changelog (was using ${version} instead of
+v${version} for the tag name).
+---
+ .../version-management/git-and-tools/git/default.nix        | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+index b59da3b8c1b0..1e24789fb87d 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
+@@ -22,7 +22,7 @@ assert sendEmailSupport -> perlSupport;
+ assert svnSupport -> perlSupport;
+ 
+ let
+-  version = "2.29.2";
++  version = "2.29.3";
+   svn = subversionClient.override { perlBindings = perlSupport; };
+ 
+   gitwebPerlLibs = with perlPackages; [ CGI HTMLParser CGIFast FCGI FCGIProcManager HTMLTagCloud ];
+@@ -34,7 +34,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
+-    sha256 = "1h87yv117ypnc0yi86941089c14n91gixk8b6shj2y35prp47z7j";
++    sha256 = "05nxagilbfi0inkzs2486nzmhrin2wycwbym7df7w7ghi337ibsl";
    };
  
-+  patches = [
-+    # fix tests with recent PyYAML, https://github.com/datadriventests/ddt/pull/96
-+    (fetchpatch {
-+      url = "https://github.com/datadriventests/ddt/commit/97f0a2315736e50f1b34a015447cd751da66ecb6.patch";
-+      sha256 = "1g7l5h7m7s4yqfxlygrg7nnhb9xhz1drjld64ssi3fbsmn7klf0a";
-+    })
-+  ];
-+
-   checkInputs = [ six pyyaml mock pytestCheckHook ];
+   outputs = [ "out" ] ++ stdenv.lib.optional withManual "doc";
+@@ -339,7 +339,7 @@ stdenv.mkDerivation {
+     homepage = "https://git-scm.com/";
+     description = "Distributed version control system";
+     license = stdenv.lib.licenses.gpl2;
+-    changelog = "https://raw.githubusercontent.com/git/git/${version}/Documentation/RelNotes/${version}.txt";
++    changelog = "https://raw.githubusercontent.com/git/git/v${version}/Documentation/RelNotes/${version}.txt";
  
-   propagatedBuildInputs = lib.optionals (!isPy3k) [
+     longDescription = ''
+       Git, a popular distributed version control system designed to
