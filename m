@@ -1,39 +1,33 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "Cabia Rangris" <me@cab404.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos.spotifyd: fixed file not found error
-Date: Mon, 08 Mar 2021 23:51:00 +0000
-Message-ID: <115462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos.spotifyd: fixed file not found error
+Date: Mon, 08 Mar 2021 23:51:01 +0000
+Message-ID: <115462.patch.d9380149ad38@nixpkgs.nixlore.dev>
+In-Reply-To: <115462@nixpkgs.nixlore.dev>
+References: <115462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115462/commits/d9380149ad38b1092ed1b277b841ff2173db7d95
 X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 When using password_cmd, there's a 'file not found' error due to missing sh binary in path.
-
 For some reason, adding `path = [ "/bin" ]` doesn't fix the issue, but setting `SHELL` does.
-
 Related documentation: https://spotifyd.github.io/spotifyd/config/File.html#shell-used-to-run-commands-indicated-by-password_cmd-or-on_song_changed_hook----omit-in-toc---
-
-###### Motivation for this change
-
-spotifyd doesn't work with password_cmd option.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115462
-base-commit: fab58377abea3fb53c5781cff510d908ea23e92c
+ nixos/modules/services/audio/spotifyd.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/audio/spotifyd.nix b/nixos/modules/services/audio/spotifyd.nix
+index a589153248fe..9279a03aed4e 100644
+--- a/nixos/modules/services/audio/spotifyd.nix
++++ b/nixos/modules/services/audio/spotifyd.nix
+@@ -27,6 +27,7 @@ in
+       wantedBy = [ "multi-user.target" ];
+       after = [ "network-online.target" "sound.target" ];
+       description = "spotifyd, a Spotify playing daemon";
++      environment.SHELL = "/bin/sh";
+       serviceConfig = {
+         ExecStart = "${pkgs.spotifyd}/bin/spotifyd --no-daemon --cache-path /var/cache/spotifyd --config-path ${spotifydConf}";
+         Restart = "always";
