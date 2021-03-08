@@ -1,19 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "ccellado" <ccellado@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/anbox: use mainline drivers when available
-Date: Sun, 07 Mar 2021 12:36:51 +0000
-Message-ID: <102341.r605841582@nixpkgs.nixlore.dev>
-In-Reply-To: <102341@nixpkgs.nixlore.dev>
-References: <102341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add fetcher: fetchFromSourcehut
+Date: Mon, 08 Mar 2021 12:24:52 +0000
+Message-ID: <102225.r606236918@nixpkgs.nixlore.dev>
+In-Reply-To: <102225@nixpkgs.nixlore.dev>
+References: <102225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102341#pullrequestreview-605841582
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102225#pullrequestreview-606236918
+X-GitHub-Login: ccellado
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested on linux_lqx and linux_latest.
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Reviewed-by: ccellado <ccellado@users.noreply.github.com>
