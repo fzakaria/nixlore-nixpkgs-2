@@ -1,12 +1,12 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/iscsi/root-initiator: init
-Date: Tue, 09 Mar 2021 18:39:11 +0000
-Message-ID: <115590.patch.47598c476ad8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixosTests.iscsi-root: init
+Date: Tue, 09 Mar 2021 18:39:12 +0000
+Message-ID: <115590.patch.d48e871ec0ef@nixpkgs.nixlore.dev>
 In-Reply-To: <115590@nixpkgs.nixlore.dev>
 References: <115590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115590/commits/47598c476ad8d567f70ec37e7e628ccc599d3490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115590/commits/d48e871ec0ef73f19f88dec4f49978279f71de72
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,207 +14,187 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Graham Christensen <graham@floxdev.com>
 ---
- nixos/modules/module-list.nix                 |   1 +
- .../networking/iscsi/root-initiator.nix       | 181 ++++++++++++++++++
- 2 files changed, 182 insertions(+)
- create mode 100644 nixos/modules/services/networking/iscsi/root-initiator.nix
+ nixos/tests/all-tests.nix  |   1 +
+ nixos/tests/iscsi-root.nix | 161 +++++++++++++++++++++++++++++++++++++
+ 2 files changed, 162 insertions(+)
+ create mode 100644 nixos/tests/iscsi-root.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index dccd19b8d3fd..2a7681200483 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -692,6 +692,7 @@
-   ./services/networking/iperf3.nix
-   ./services/networking/ircd-hybrid/default.nix
-   ./services/networking/iscsi/initiator.nix
-+  ./services/networking/iscsi/root-initiator.nix
-   ./services/networking/iscsi/target.nix
-   ./services/networking/iwd.nix
-   ./services/networking/jicofo.nix
-diff --git a/nixos/modules/services/networking/iscsi/root-initiator.nix b/nixos/modules/services/networking/iscsi/root-initiator.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 62188ddf9e8d..6c8a21785b66 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -183,6 +183,7 @@ in
+   iodine = handleTest ./iodine.nix {};
+   ipfs = handleTest ./ipfs.nix {};
+   ipv6 = handleTest ./ipv6.nix {};
++  iscsi-root = handleTest ./iscsi-root.nix {};
+   jackett = handleTest ./jackett.nix {};
+   jellyfin = handleTest ./jellyfin.nix {};
+   jenkins = handleTest ./jenkins.nix {};
+diff --git a/nixos/tests/iscsi-root.nix b/nixos/tests/iscsi-root.nix
 new file mode 100644
-index 000000000000..3274878c4fae
+index 000000000000..bda51d2c2e42
 --- /dev/null
-+++ b/nixos/modules/services/networking/iscsi/root-initiator.nix
-@@ -0,0 +1,181 @@
-+{ config, lib, pkgs, ... }: with lib;
-+let
-+  cfg = config.boot.iscsi-initiator;
-+in
-+{
-+  # If you're booting entirely off another machine you may want to add
-+  # this snippet to always boot the latest "system" version. It is not
-+  # enabled by default in case you have an initrd on a local disk:
-+  #
-+  #     boot.initrd.postMountCommands = ''
-+  #       ln -sfn /nix/var/nix/profiles/system/init /mnt-root/init
-+  #       stage2Init=/init
-+  #     '';
-+  #
-+  # Note: Theoretically you might want to connect to multiple portals and
-+  # log in to multiple targets, however the authors of this module so far
-+  # don't have the need or expertise to reasonably implement it. Also,
-+  # consider carefully before making your boot chain depend on multiple
-+  # machines to be up.
-+  options.boot.iscsi-initiator = with types; {
-+    name = mkOption {
-+      description = ''
-+        Name of the iSCSI initiator to boot from. Note, booting from iscsi
-+        requires networkd based networking.
-+      '';
-+      default = null;
-+      example = "iqn.2020-08.org.linux-iscsi.initiatorhost:example";
-+      type = nullOr str;
-+    };
-+
-+    discoverPortal = mkOption {
-+      description = ''
-+        iSCSI portal to boot from.
-+      '';
-+      default = null;
-+      example = "192.168.1.1:3260";
-+      type = nullOr str;
-+    };
-+
-+    target = mkOption {
-+      description = ''
-+        Name of the iSCSI target to boot from.
-+      '';
-+      default = null;
-+      example = "iqn.2020-08.org.linux-iscsi.targethost:example";
-+      type = nullOr str;
-+    };
-+
-+    logLevel = mkOption {
-+      description = ''
-+        Higher numbers elicits more logs.
-+      '';
-+      default = 1;
-+      example = 8;
-+      type = int;
-+    };
-+
-+    loginAll = mkOption {
-+      description = ''
-+        Do not log into a specific target on the portal, but to all that we discover.
-+        This overrides setting target.
-+      '';
-+      type = bool;
-+      default = false;
-+    };
-+
-+    extraConfig = mkOption {
-+      description = "Extra lines to append to /etc/iscsid.conf";
-+      default = null;
-+      type = nullOr lines;
-+    };
-+
-+    extraConfigFile = mkOption {
-+      description = ''
-+        Append an additional file's contents to `/etc/iscsid.conf`. Use a non-store path
-+        and store passwords in this file. Note: the file specified here must be available
-+        in the initrd, see: `boot.initrd.secrets`.
-+      '';
-+      default = null;
-+      type = nullOr str;
-+    };
-+  };
-+
-+  config = mkIf (cfg.name != null) {
-+    # The "scripted" networking configuration (ie: non-networkd)
-+    # doesn't properly order the start and stop of the interfaces, and the
-+    # network interfaces are torn down before unmounting disks. Since this
-+    # module is specifically for very-early-boot network mounts, we need
-+    # the network to stay on.
-+    #
-+    # We could probably fix the scripted options to properly order, but I'm
-+    # not inclined to invest that time today. Hopefully this gets users far
-+    # enough along and they can just use networkd.
-+    networking.useNetworkd = true;
-+    networking.useDHCP = false; # Required to set useNetworkd = true
-+
-+    boot.initrd = {
-+      network.enable = true;
-+
-+      # By default, the stage-1 disables the network and resets the interfaces
-+      # on startup. Since our startup disks are on the network, we can't let
-+      # the network not work.
-+      network.flushBeforeStage2 = false;
-+
-+      kernelModules = [ "iscsi_tcp" ];
-+
-+      extraUtilsCommands = ''
-+        copy_bin_and_libs ${pkgs.openiscsi}/bin/iscsid
-+        copy_bin_and_libs ${pkgs.openiscsi}/bin/iscsiadm
-+        ${optionalString (!config.boot.initrd.network.ssh.enable) "cp -pv ${pkgs.glibc.out}/lib/libnss_files.so.* $out/lib"}
-+
-+        mkdir -p $out/etc/iscsi
-+        cp ${config.environment.etc.hosts.source} $out/etc/hosts
-+        cp ${pkgs.openiscsi}/etc/iscsi/iscsid.conf $out/etc/iscsi/iscsid.fragment.conf
-+        chmod +w $out/etc/iscsi/iscsid.fragment.conf
-+        cat << 'EOF' >> $out/etc/iscsi/iscsid.fragment.conf
-+        ${optionalString (cfg.extraConfig != null) cfg.extraConfig}
-+        EOF
-+      '';
-+
-+      extraUtilsCommandsTest = ''
-+        $out/bin/iscsiadm --version
-+      '';
-+
-+      preLVMCommands = let
-+        extraCfgDumper = optionalString (cfg.extraConfigFile != null) ''
-+          if [ -f "${cfg.extraConfigFile}" ]; then
-+            printf "\n# The following is from ${cfg.extraConfigFile}:\n"
-+            cat "${cfg.extraConfigFile}"
-+          else
-+            echo "Warning: boot.iscsi-initiator.extraConfigFile ${cfg.extraConfigFile} does not exist!" >&2
-+          fi
-+        '';
-+      in ''
-+        ${optionalString (!config.boot.initrd.network.ssh.enable) ''
-+        # stolen from initrd-ssh.nix
-+        echo 'root:x:0:0:root:/root:/bin/ash' > /etc/passwd
-+        echo 'passwd: files' > /etc/nsswitch.conf
-+      ''}
-+
-+        cp -f $extraUtils/etc/hosts /etc/hosts
-+
-+        mkdir -p /etc/iscsi /run/lock/iscsi
-+        echo "InitiatorName=${cfg.name}" > /etc/iscsi/initiatorname.iscsi
-+
-+        (
-+          cat "$extraUtils/etc/iscsi/iscsid.fragment.conf"
-+          printf "\n"
-+          ${optionalString cfg.loginAll ''echo "node.startup = automatic"''}
-+          ${extraCfgDumper}
-+        ) > /etc/iscsi/iscsid.conf
-+
-+        iscsid --foreground --no-pid-file --debug ${toString cfg.logLevel} &
-+        iscsiadm --mode discoverydb \
-+          --type sendtargets \
-+          --discover \
-+          --portal ${escapeShellArg cfg.discoverPortal} \
-+          --debug ${toString cfg.logLevel}
-+
-+        ${if cfg.loginAll then ''
-+        iscsiadm --mode node --loginall all
-+      '' else ''
-+        iscsiadm --mode node --targetname ${escapeShellArg cfg.target} --login
-+      ''}
-+        pkill -9 iscsid
-+      '';
-+    };
-+
-+    services.openiscsi = {
-+      enable = true;
-+      inherit (cfg) name;
-+    };
-+
-+    assertions = [
++++ b/nixos/tests/iscsi-root.nix
+@@ -0,0 +1,161 @@
++import ./make-test-python.nix (
++  { pkgs, lib, ... }:
++    let
++      initiatorName = "iqn.2020-08.org.linux-iscsi.initiatorhost:example";
++      targetName = "iqn.2003-01.org.linux-iscsi.target.x8664:sn.acf8fd9c23af";
++    in
 +      {
-+        assertion = cfg.loginAll -> cfg.target == null;
-+        message = "iSCSI target name is set while login on all portals is enabled.";
++        name = "iscsi";
++        meta = {
++          maintainers = pkgs.lib.teams.deshaw.members
++          ++ (with pkgs.lib.maintainers; [ ajs124 ]);
++        };
++
++        nodes = {
++          target = { config, pkgs, lib, ... }: {
++            services.target = {
++              enable = true;
++              config = {
++                fabric_modules = [];
++                storage_objects = [
++                  {
++                    dev = "/dev/vdb";
++                    name = "test";
++                    plugin = "block";
++                    write_back = true;
++                    wwn = "92b17c3f-6b40-4168-b082-ceeb7b495522";
++                  }
++                ];
++                targets = [
++                  {
++                    fabric = "iscsi";
++                    tpgs = [
++                      {
++                        enable = true;
++                        attributes = {
++                          authentication = 0;
++                          generate_node_acls = 1;
++                        };
++                        luns = [
++                          {
++                            alias = "94dfe06967";
++                            alua_tg_pt_gp_name = "default_tg_pt_gp";
++                            index = 0;
++                            storage_object = "/backstores/block/test";
++                          }
++                        ];
++                        node_acls = [
++                          {
++                            mapped_luns = [
++                              {
++                                alias = "d42f5bdf8a";
++                                index = 0;
++                                tpg_lun = 0;
++                                write_protect = false;
++                              }
++                            ];
++                            node_wwn = initiatorName;
++                          }
++                        ];
++                        portals = [
++                          {
++                            ip_address = "0.0.0.0";
++                            iser = false;
++                            offload = false;
++                            port = 3260;
++                          }
++                        ];
++                        tag = 1;
++                      }
++                    ];
++                    wwn = targetName;
++                  }
++                ];
++              };
++            };
++
++            networking.firewall.allowedTCPPorts = [ 3260 ];
++            networking.firewall.allowedUDPPorts = [ 3260 ];
++
++            virtualisation.memorySize = 2048;
++            virtualisation.emptyDiskImages = [ 2048 ];
++          };
++
++          initiatorAuto = { nodes, config, pkgs, ... }: {
++            services.openiscsi = {
++              enable = true;
++              enableAutoLoginOut = true;
++              discoverPortal = "target";
++              name = initiatorName;
++            };
++
++            environment.systemPackages = with pkgs; [
++              xfsprogs
++            ];
++
++            system.extraDependencies = [ nodes.initiatorRootDisk.config.system.build.toplevel ];
++
++            nix.binaryCaches = lib.mkForce [];
++            nix.extraOptions = ''
++              hashed-mirrors =
++              connect-timeout = 1
++            '';
++          };
++
++          initiatorRootDisk = { config, pkgs, modulesPath, lib, ... }: {
++            boot.loader.grub.enable = false;
++            boot.kernelParams = lib.mkOverride 5 (
++              [
++                "boot.shell_on_fail"
++                "console=tty1"
++                "ip=${config.networking.primaryIPAddress}:::255.255.255.0::ens9:none"
++              ]
++            );
++
++            # defaults to true, puts some code in the initrd that tries to mount an overlayfs on /nix/store
++            virtualisation.writableStore = false;
++
++            fileSystems = lib.mkOverride 5 {
++              "/" = {
++                fsType = "xfs";
++                device = "/dev/sda";
++                options = [ "_netdev" ];
++              };
++            };
++
++            boot.iscsi-initiator = {
++              discoverPortal = "target";
++              name = initiatorName;
++              target = targetName;
++            };
++          };
++        };
++
++        testScript = { nodes, ... }: ''
++          target.start()
++          target.wait_for_unit("iscsi-target.service")
++
++          initiatorAuto.start()
++
++          initiatorAuto.wait_for_unit("iscsid.service")
++          initiatorAuto.wait_for_unit("iscsi.service")
++          initiatorAuto.get_unit_info("iscsi")
++
++          initiatorAuto.succeed("set -x; while ! test -e /dev/sda; do sleep 1; done")
++
++          initiatorAuto.succeed("mkfs.xfs /dev/sda")
++          initiatorAuto.succeed("mkdir /mnt && mount /dev/sda /mnt")
++          initiatorAuto.succeed(
++              "nixos-install --no-bootloader --no-root-passwd --system ${nodes.initiatorRootDisk.config.system.build.toplevel}"
++          )
++          initiatorAuto.succeed("umount /mnt && rmdir /mnt")
++          initiatorAuto.shutdown()
++
++          initiatorRootDisk.start()
++          initiatorRootDisk.wait_for_unit("multi-user.target")
++          initiatorRootDisk.wait_for_unit("iscsid")
++          initiatorRootDisk.succeed("touch test")
++          initiatorRootDisk.shutdown()
++        '';
 +      }
-+    ];
-+  };
-+}
++)
