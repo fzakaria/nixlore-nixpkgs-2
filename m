@@ -1,36 +1,23 @@
-From: "Imran Hossain" <hi@imranh.xyz>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zotero: 5.0.95 -> 5.0.96
-Date: Tue, 09 Mar 2021 06:07:02 +0000
-Message-ID: <115480.patch.512552d85122@nixpkgs.nixlore.dev>
-In-Reply-To: <115480@nixpkgs.nixlore.dev>
-References: <115480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cjdns: reduce password length to 32
+Date: Tue, 09 Mar 2021 06:31:35 +0000
+Message-ID: <115456.rc589975895@nixpkgs.nixlore.dev>
+In-Reply-To: <115456.rc589855577@nixpkgs.nixlore.dev>
+References: <115456@nixpkgs.nixlore.dev> <115456.rc589855577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115480/commits/512552d85122bad5599fa8cb233ce3253a2d76bd
-X-GitHub-Login: i077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115456#discussion_r589975895
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/zotero/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/cjdns.nix b/nixos/modules/services/networking/cjdns.nix
+> @@ -245,7 +245,7 @@ in
+>          fi
+> 
+>          if [ -z "$CJDNS_ADMIN_PASSWORD" ]; then
+> -            echo "CJDNS_ADMIN_PASSWORD=$(tr -dc A-Za-z0-9 </dev/urandom | head -c 96)" \
+> +            echo "CJDNS_ADMIN_PASSWORD=$(tr -dc A-Za-z0-9 </dev/urandom | head -c 32)" \
 
-diff --git a/pkgs/applications/office/zotero/default.nix b/pkgs/applications/office/zotero/default.nix
-index 91673ed146aa..1584972cbebd 100644
---- a/pkgs/applications/office/zotero/default.nix
-+++ b/pkgs/applications/office/zotero/default.nix
-@@ -36,11 +36,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "zotero";
--  version = "5.0.95";
-+  version = "5.0.96";
- 
-   src = fetchurl {
-     url = "https://download.zotero.org/client/release/${version}/Zotero-${version}_linux-x86_64.tar.bz2";
--    sha256 = "16rahl14clgnl7gzpw7rxx23yxbw1nbrz219q051zkjkkw5ai8lv";
-+    sha256 = "sha256-W8Iu8UoTqC3aK7lB4bq1L7cNmjaEvjEK+ODcZ9kk3f8=";
-   };
- 
-   nativeBuildInputs = [ wrapGAppsHook ];
+Ah didn't change PR, changed commit only. After checking found out that it was not working with 64 and 63, so went down to 32.
