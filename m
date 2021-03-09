@@ -1,41 +1,52 @@
-From: "ursi" <ursi@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libinput module failing to load, wanted `GLIBC_2.32` but have `glibc 2.31`
-Date: Mon, 08 Mar 2021 18:45:31 +0000
-Message-ID: <101457.c792985341@nixpkgs.nixlore.dev>
-In-Reply-To: <101457@nixpkgs.nixlore.dev>
-References: <101457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libressl_3_2: init at 3.2.5, libressl_3_1: 3.1.4 -> 3.1.5
+Date: Tue, 09 Mar 2021 20:34:03 +0000
+Message-ID: <101510.c794419015@nixpkgs.nixlore.dev>
+In-Reply-To: <101510@nixpkgs.nixlore.dev>
+References: <101510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101457#issuecomment-792985341
-X-GitHub-Login: ursi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101510#issuecomment-794419015
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get the following error when trying to run alacritty on my system, built with commit `758b29b5a28b818e311ad540637a5c1e40867489`
+Result of `nixpkgs-review pr 101510` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-libGL error: MESA-LOADER: failed to open iris: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /run/opengl-driver/lib/dri/iris_dri.so) (search paths /run/opengl-driver/lib/dri)
-libGL error: failed to load driver: iris
-libGL error: MESA-LOADER: failed to open iris: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /run/opengl-driver/lib/dri/iris_dri.so) (search paths /run/opengl-driver/lib/dri)
-libGL error: failed to load driver: iris
-libGL error: MESA-LOADER: failed to open swrast: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /run/opengl-driver/lib/dri/swrast_dri.so) (search paths /run/opengl-driver/lib/dri)
-libGL error: failed to load driver: swrast
-libEGL warning: MESA-LOADER: failed to open iris: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /run/opengl-driver/lib/dri/iris_dri.so) (search paths /run/opengl-driver/lib/dri)
+  2 packages blacklisted:
 
-libEGL warning: MESA-LOADER: failed to open iris: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /run/opengl-driver/lib/dri/iris_dri.so) (search paths /run/opengl-driver/lib/dri)
+- tests.nixos-functions.nixos-test
+- tests.nixos-functions.nixosTest-test
 
-libEGL warning: MESA-LOADER: failed to open swrast: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /run/opengl-driver/lib/dri/swrast_dri.so) (search paths /run/opengl-driver/lib/dri)
+  29 packages built:
 
-libEGL warning: MESA-LOADER: failed to open iris: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /run/opengl-driver/lib/dri/iris_dri.so) (search paths /run/opengl-driver/lib/dri)
-
-libEGL warning: MESA-LOADER: failed to open iris: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /run/opengl-driver/lib/dri/iris_dri.so) (search paths /run/opengl-driver/lib/dri)
-
-libEGL warning: MESA-LOADER: failed to open swrast: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /run/opengl-driver/lib/dri/swrast_dri.so) (search paths /run/opengl-driver/lib/dri)
-
-Created log file at "/tmp/Alacritty-10538.log"
-[2021-03-08 13:44:42.286560621] [ERROR] Alacritty encountered an unrecoverable error:
-
-	Error creating GL context; Received multiple errors. Errors: `[OsError("eglInitialize failed"), OsError("GL context creation failed")]`
-```
-Wondering if it's related.
+- acme-client
+- foundationdb (foundationdb61)
+- foundationdb51
+- foundationdb52
+- foundationdb60
+- libressl (libressl_3_2)
+- libressl_3_1
+- lispPackages.nyxt
+- mydumper
+- netcat
+- nyxt
+- openntpd (openntpd_nixos)
+- opensmtpd
+- pounce
+- python37Packages.foundationdb51
+- python37Packages.foundationdb52
+- python37Packages.foundationdb60
+- python37Packages.foundationdb61
+- python38Packages.foundationdb51
+- python38Packages.foundationdb52
+- python38Packages.foundationdb60
+- python38Packages.foundationdb61
+- python39Packages.foundationdb51
+- python39Packages.foundationdb52
+- python39Packages.foundationdb60
+- python39Packages.foundationdb61
+- s6-networking (skawarePackages.s6-networking)
+- twa
+- wasm-pack
