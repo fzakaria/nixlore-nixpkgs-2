@@ -1,31 +1,31 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] systemd: correct path to modprobe@.service
-Date: Tue, 09 Mar 2021 17:39:38 +0000
-Message-ID: <115584.patch.e7d9750b5ce4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/systemd: bring in modprobe@.service
+Date: Tue, 09 Mar 2021 17:39:39 +0000
+Message-ID: <115584.patch.0b52c402406f@nixpkgs.nixlore.dev>
 In-Reply-To: <115584@nixpkgs.nixlore.dev>
 References: <115584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115584/commits/e7d9750b5ce483bfd0a7f300a5530af62e0e624d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115584/commits/0b52c402406fa0a2f3e9886ba723398bf2b74a72
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The unit hard-codes a path to modprobe which is obviously invalid.
+It is broken: it looks for /sbin/modprobe, but it works anyway??
 ---
- pkgs/os-specific/linux/systemd/default.nix | 1 +
+ nixos/modules/system/boot/systemd.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 7e3c6d1fe51f..4f757862897b 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -415,6 +415,7 @@ stdenv.mkDerivation {
-       src/shared/generator.c \
-       src/shutdown/shutdown.c \
-       units/emergency.service.in \
-+      units/modprobe@.service \
-       units/rescue.service.in \
-       units/systemd-logind.service.in \
-       units/systemd-nspawn@.service.in; \
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 6b672c7b2eb4..e3cd8f58c061 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -84,6 +84,7 @@ let
+       # Kernel module loading.
+       "systemd-modules-load.service"
+       "kmod-static-nodes.service"
++      "modprobe@.service"
+ 
+       # Filesystems.
+       "systemd-fsck@.service"
