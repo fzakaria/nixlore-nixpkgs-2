@@ -1,25 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lenzj" <lenzj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libqb: 2.0.2 -> 2.0.3
-Date: Tue, 09 Mar 2021 23:32:21 +0000
-Message-ID: <115116.r608204284@nixpkgs.nixlore.dev>
-In-Reply-To: <115116@nixpkgs.nixlore.dev>
-References: <115116@nixpkgs.nixlore.dev>
+Subject: Re: python38Packages.soco fails to build
+Date: Tue, 09 Mar 2021 23:35:02 +0000
+Message-ID: <115466.c794606788@nixpkgs.nixlore.dev>
+In-Reply-To: <115466@nixpkgs.nixlore.dev>
+References: <115466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115116#pullrequestreview-608204284
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115466#issuecomment-794606788
+X-GitHub-Login: lenzj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 115116 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- corosync
-- libqb
-- usbguard
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I confirmed it's working now from the official `release-20.09`.  Thank you to the maintainers involved!
