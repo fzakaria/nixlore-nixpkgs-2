@@ -1,19 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] screen-message: 0.25 -> 0.26
-Date: Tue, 09 Mar 2021 16:25:20 +0000
-Message-ID: <115547.c794118938@nixpkgs.nixlore.dev>
-In-Reply-To: <115547@nixpkgs.nixlore.dev>
-References: <115547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfk8s: init at 0.1.0
+Date: Tue, 09 Mar 2021 16:25:45 +0000
+Message-ID: <115544.rc590521536@nixpkgs.nixlore.dev>
+In-Reply-To: <115544.rc590482650@nixpkgs.nixlore.dev>
+References: <115544@nixpkgs.nixlore.dev> <115544.rc590482650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115547#issuecomment-794118938
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115544#discussion_r590521536
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115547` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/misc/tfk8s/default.nix b/pkgs/tools/misc/tfk8s/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  '';
+> +  installPhase = ''
+> +    install -D tfk8s -t $out/bin/
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description =
+> +      "An utility to convert Kubernetes YAML manifests to Terraform's HCL format.";
 
-  1 package built:
-
-- screen-message
+`nixfmt` is adding this break line. Should I stop using it?
