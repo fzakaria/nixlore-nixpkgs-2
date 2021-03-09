@@ -1,20 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openocd: 0.11.0-rc1 -> 0.11.0
-Date: Tue, 09 Mar 2021 12:15:13 +0000
-Message-ID: <115510.c793800422@nixpkgs.nixlore.dev>
-In-Reply-To: <115510@nixpkgs.nixlore.dev>
-References: <115510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] fishPlugins.fzf-fish: init at 5.6
+Date: Tue, 09 Mar 2021 12:15:14 +0000
+Message-ID: <115519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115510#issuecomment-793800422
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115519
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115510` at 71e1536f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages built:
+This adds a package for the fzf.fish fish plugin.
 
-- openocd <https://gist.github.com/e14dc82b411ab30fd7d18e96ed49cb0a>
-- tinygo <https://gist.github.com/11a2de5419f4d2b7d3f2e33351acdc24>
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115519
+base-commit: 06c49712b2f18ac4759fe84a32206657d1eb4ad8
