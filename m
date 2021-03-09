@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rshell: 0.0.28 -> 0.0.30
-Date: Tue, 09 Mar 2021 16:20:08 +0000
-Message-ID: <115559.c794112512@nixpkgs.nixlore.dev>
-In-Reply-To: <115559@nixpkgs.nixlore.dev>
-References: <115559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-coreutils: 0.0.3 -> 0.0.4
+Date: Tue, 09 Mar 2021 16:20:24 +0000
+Message-ID: <115556.merged.1615306824@nixpkgs.nixlore.dev>
+In-Reply-To: <115556@nixpkgs.nixlore.dev>
+References: <115556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115559#issuecomment-794112512
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115556
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115559` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- rshell
+Merged into master as a03115744a02a3529b4ab93c0e8066b40519dc4a.
