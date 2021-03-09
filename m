@@ -1,15 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cemu: fix build
-Date: Tue, 09 Mar 2021 13:55:47 +0000
-Message-ID: <114577.c793930348@nixpkgs.nixlore.dev>
-In-Reply-To: <114577@nixpkgs.nixlore.dev>
-References: <114577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] sage dependency updates
+Date: Tue, 09 Mar 2021 15:59:37 +0000
+Message-ID: <114881.r607576502@nixpkgs.nixlore.dev>
+In-Reply-To: <114881@nixpkgs.nixlore.dev>
+References: <114881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114577#issuecomment-793930348
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114881#pullrequestreview-607576502
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Full log: http://ix.io/2Sfl , looks like it wants to use `clang++` on darwin.
+> Heads up: with a single user installation, the store is actually readwrite, and python likes to corrupt the store by compiling pyc files inside it. This can cause strange side effects.
+
+Thank you @symphorien, I did not know this.
+
+Anyway, the failures I am facing occur with or without changes on this branch, so it does not introduce regression on my machine, at least. I have no objections and will approve after rebasing to resolve conflicts.
