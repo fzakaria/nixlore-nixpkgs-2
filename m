@@ -1,15 +1,15 @@
-From: "jboyens" <jboyens@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to build meson-built derivations (nix build permission denied errors)
-Date: Mon, 08 Mar 2021 23:29:38 +0000
-Message-ID: <115018.c793167718@nixpkgs.nixlore.dev>
-In-Reply-To: <115018@nixpkgs.nixlore.dev>
-References: <115018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grpc: 1.35.0 -> 1.36.1
+Date: Tue, 09 Mar 2021 00:31:04 +0000
+Message-ID: <114611.merged.1615249864@nixpkgs.nixlore.dev>
+In-Reply-To: <114611@nixpkgs.nixlore.dev>
+References: <114611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115018#issuecomment-793167718
-X-GitHub-Login: jboyens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114611
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finally figured this out. NixOS will fail in fun ways if your /tmp dir is set to mount with 'noexec' see https://github.com/NixOS/nix/issues/157, https://github.com/CaptainSpof/dotfiles/commit/ddbfce1ff75ca7ccffb9c7a2e2a3009fdcd916b9, and https://github.com/mesonbuild/meson/issues/5765 and which lead me to the path to get this fixed
+Merged into master as 122f2c72a8c77d3fbbdd2e1f2727023899b2efe3.
