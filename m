@@ -1,67 +1,57 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/21] pythonPackages.APScheduler: run tests again
-Date: Tue, 09 Mar 2021 22:26:36 +0000
-Message-ID: <115631.patch.50b18cd9b14b@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/21] pythonPackages.gssapi: remove darwin from inputs
+Date: Tue, 09 Mar 2021 22:26:37 +0000
+Message-ID: <115631.patch.6acd00fc0e1f@nixpkgs.nixlore.dev>
 In-Reply-To: <115631@nixpkgs.nixlore.dev>
 References: <115631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115631/commits/50b18cd9b14b039b4eb95625fe4b1bdd4ff1cac2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115631/commits/6acd00fc0e1f59b2ec354aa0068f02fc829129eb
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/APScheduler/default.nix      | 17 +++++------------
- 1 file changed, 5 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/gssapi/default.nix | 4 ++--
+ pkgs/top-level/python-packages.nix                 | 5 ++++-
+ 2 files changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/APScheduler/default.nix b/pkgs/development/python-modules/APScheduler/default.nix
-index 32a9dda6c876..507147dc8d6f 100644
---- a/pkgs/development/python-modules/APScheduler/default.nix
-+++ b/pkgs/development/python-modules/APScheduler/default.nix
-@@ -1,8 +1,8 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, setuptools_scm
--, pytest
-+, setuptools-scm
-+, pytestCheckHook
- , pytestcov
- , sqlalchemy
- , tornado
-@@ -29,11 +29,11 @@ buildPythonPackage rec {
-   };
+diff --git a/pkgs/development/python-modules/gssapi/default.nix b/pkgs/development/python-modules/gssapi/default.nix
+index e5149f6025ad..c8149a5fed8a 100644
+--- a/pkgs/development/python-modules/gssapi/default.nix
++++ b/pkgs/development/python-modules/gssapi/default.nix
+@@ -7,7 +7,7 @@
+ , decorator
+ , nose
+ , krb5Full
+-, darwin
++, GSS
+ , parameterized
+ , shouldbe
+ , cython
+@@ -44,7 +44,7 @@ buildPythonPackage rec {
+   ];
  
-   buildInputs = [
--    setuptools_scm
-+    setuptools-scm
+   buildInputs = lib.optionals stdenv.isDarwin [
+-    darwin.apple_sdk.frameworks.GSS
++    GSS
    ];
  
    checkInputs = [
--    pytest
-+    pytestCheckHook
-     pytestcov
-     sqlalchemy
-     tornado
-@@ -51,18 +51,11 @@ buildPythonPackage rec {
-     setuptools
-   ] ++ lib.optional (!isPy3k) futures;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7799b6356b39..34eb48e7a071 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2897,7 +2897,10 @@ in {
  
--  checkPhase = ''
--    py.test
--  '';
--
-   pythonImportsCheck = [ "apscheduler" ];
+   gspread = callPackage ../development/python-modules/gspread { };
  
--  # Somehow it cannot find pytestcov
--  doCheck = false;
--
-   meta = with lib; {
-     description = "A Python library that lets you schedule your Python code to be executed";
--    homepage = "https://pypi.python.org/pypi/APScheduler/";
-+    homepage = "https://github.com/agronholm/apscheduler";
-     license = licenses.mit;
-   };
- }
+-  gssapi = callPackage ../development/python-modules/gssapi { inherit (pkgs) darwin krb5Full; };
++  gssapi = callPackage ../development/python-modules/gssapi {
++    inherit (pkgs) krb5Full;
++    inherit (pkgs.darwin.apple_sdk.frameworks) GSS;
++  };
+ 
+   gst-python = callPackage ../development/python-modules/gst-python {
+     inherit (pkgs) meson;
