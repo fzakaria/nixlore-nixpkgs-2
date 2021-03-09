@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pika-backup: init at 0.2.1
-Date: Tue, 09 Mar 2021 18:39:57 +0000
-Message-ID: <115573.rc590624554@nixpkgs.nixlore.dev>
-In-Reply-To: <115573.rc590622619@nixpkgs.nixlore.dev>
-References: <115573@nixpkgs.nixlore.dev> <115573.rc590622619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] NixOS: services.{openiscsi, target}, boot.iscsi-initiator: init
+Date: Tue, 09 Mar 2021 18:40:18 +0000
+Message-ID: <115590.rc590624779@nixpkgs.nixlore.dev>
+In-Reply-To: <115590.patch.d48e871ec0ef@nixpkgs.nixlore.dev>
+References: <115590@nixpkgs.nixlore.dev> <115590.patch.d48e871ec0ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115573#discussion_r590624554
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115590#discussion_r590624779
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/backup/pika-backup/default.nix b/pkgs/applications/backup/pika-backup/default.nix
-> @@ -0,0 +1,77 @@
+> diff --git a/nixos/tests/iscsi-root.nix b/nixos/tests/iscsi-root.nix
+> @@ -0,0 +1,161 @@
 > [...]
-> +  };
-> +
-> +  patches = [
-> +    (substituteAll {
-> +      src = ./borg-path.patch;
-> +      borg = "${borgbackup}/bin/borg";
-> +    })
-> +  ];
+> +  { pkgs, lib, ... }:
+> +    let
+> +      initiatorName = "iqn.2020-08.org.linux-iscsi.initiatorhost:example";
+> +      targetName = "iqn.2003-01.org.linux-iscsi.target.x8664:sn.acf8fd9c23af";
+> +    in
+> +      {
+> +        name = "iscsi";
+> +        skipLint = true;
 
-It can. But that makes it less obvious when things break. That's why I prefer patches.
+todo: fixup, add maintainers
