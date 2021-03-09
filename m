@@ -1,35 +1,92 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] NixOS: services.{openiscsi, target}, boot.iscsi-initiator: init
-Date: Tue, 09 Mar 2021 18:39:08 +0000
-Message-ID: <115590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos: iscsi/target: init module
+Date: Tue, 09 Mar 2021 18:39:09 +0000
+Message-ID: <115590.patch.c2da1d7b53b1@nixpkgs.nixlore.dev>
+In-Reply-To: <115590@nixpkgs.nixlore.dev>
+References: <115590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115590/commits/c2da1d7b53b14f98712cecaf3b7e920655d06487
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I'm deploying some machines using iscsi to host / and /nix, found these modules in https://github.com/NixOS/nixpkgs/pull/101015 via @ajs124. I took their work plus some additional patches they hadn't pushed, and fixed up the tests.
-
-Includes #115584
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-authored-by: Graham Christensen <graham@floxdev.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115590
-base-commit: 1bd19698678b607479ef1bb68a0bbe1a593b61d9
+ nixos/modules/module-list.nix                 |  1 +
+ .../services/networking/iscsi/target.nix      | 53 +++++++++++++++++++
+ 2 files changed, 54 insertions(+)
+ create mode 100644 nixos/modules/services/networking/iscsi/target.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index eaf046b160f1..e4dc87bb17d9 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -691,6 +691,7 @@
+   ./services/networking/iodine.nix
+   ./services/networking/iperf3.nix
+   ./services/networking/ircd-hybrid/default.nix
++  ./services/networking/iscsi/target.nix
+   ./services/networking/iwd.nix
+   ./services/networking/jicofo.nix
+   ./services/networking/jitsi-videobridge.nix
+diff --git a/nixos/modules/services/networking/iscsi/target.nix b/nixos/modules/services/networking/iscsi/target.nix
+new file mode 100644
+index 000000000000..8a10e7d346ae
+--- /dev/null
++++ b/nixos/modules/services/networking/iscsi/target.nix
+@@ -0,0 +1,53 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++  cfg = config.services.target;
++in
++{
++  ###### interface
++  options = {
++    services.target = with types; {
++      enable = mkEnableOption "the kernel's LIO iscsi target";
++
++      config = mkOption {
++        type = attrs;
++        default = {};
++        description = ''
++          Content of /etc/target/saveconfig.json
++          This file is normally read and written by targetcli
++        '';
++      };
++    };
++  };
++
++  ###### implementation
++  config = mkIf cfg.enable {
++    environment.etc."target/saveconfig.json" = {
++      text = builtins.toJSON cfg.config;
++      mode = "0600";
++    };
++
++    environment.systemPackages = with pkgs; [ targetcli ];
++
++    boot.kernelModules = [ "configfs" "target_core_mod" "iscsi_target_mod" ];
++
++    systemd.services.iscsi-target = {
++      enable = true;
++      after = [ "network.target" "local-fs.target" ];
++      requires = [ "sys-kernel-config.mount" ];
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        Type = "oneshot";
++        ExecStart = "${pkgs.python3.pkgs.rtslib}/bin/targetctl restore";
++        ExecStop = "${pkgs.python3.pkgs.rtslib}/bin/targetctl clear";
++        RemainAfterExit = "yes";
++      };
++    };
++
++    systemd.tmpfiles.rules = [
++      "d /etc/target 0700 root root - -"
++    ];
++  };
++}
