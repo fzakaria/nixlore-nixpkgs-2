@@ -1,36 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skrooge: 2.23.0 -> 2.24.6
-Date: Tue, 09 Mar 2021 19:26:44 +0000
-Message-ID: <115599.patch.5f720057efc2@nixpkgs.nixlore.dev>
-In-Reply-To: <115599@nixpkgs.nixlore.dev>
-References: <115599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] git: 2.29.2 -> 2.29.3 (CVE-2021-21300)
+Date: Tue, 09 Mar 2021 19:27:03 +0000
+Message-ID: <115600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115599/commits/5f720057efc289186816d7ce32f9155aa6be6f2d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115600
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/skrooge/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Links for the security issue:
+- https://lore.kernel.org/git/xmqqim6019yd.fsf@gitster.c.googlers.com/
+- https://github.com/git/git/security/advisories/GHSA-8prw-h3cq-mghm
+- https://github.blog/2021-03-09-git-clone-vulnerability-announced/
 
-diff --git a/pkgs/applications/office/skrooge/default.nix b/pkgs/applications/office/skrooge/default.nix
-index 067b06747d77..8f5beee38451 100644
---- a/pkgs/applications/office/skrooge/default.nix
-+++ b/pkgs/applications/office/skrooge/default.nix
-@@ -7,11 +7,11 @@
- 
- mkDerivation rec {
-   pname = "skrooge";
--  version = "2.23.0";
-+  version = "2.24.6";
- 
-   src = fetchurl {
-     url = "http://download.kde.org/stable/skrooge/${pname}-${version}.tar.xz";
--    sha256 = "10k3j67x5xm5whsvb84k9p70bkn4jbbbvdfan7q49dh2mmpair5a";
-+    sha256 = "sha256-DReIm9lcq0j761wWTpJu7HnfEWz9QsRGgUtyVaXFs6A=";
-   };
- 
-   nativeBuildInputs = [
+This also fixes meta.changelog (was using ${version} instead of
+v${version} for the tag name).
+
+This is the equivalent of #115597 for 20.09.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115600
+base-commit: ee398afdc83456dba91ebb4d5245e5d814529d25
