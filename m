@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.idna: 2.10 -> 3.1
-Date: Mon, 08 Mar 2021 18:50:46 +0000
-Message-ID: <108664.c792988597@nixpkgs.nixlore.dev>
-In-Reply-To: <108664@nixpkgs.nixlore.dev>
-References: <108664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] readline80 -> readline81
+Date: Tue, 09 Mar 2021 00:23:24 +0000
+Message-ID: <108721.c793196601@nixpkgs.nixlore.dev>
+In-Reply-To: <108721@nixpkgs.nixlore.dev>
+References: <108721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108664#issuecomment-792988597
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108721#issuecomment-793196601
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change was apparently forgotten during the last python-unstable cycle.
+@FRidh Done!
+
+I have just rebuilt gdb after rebase, and everything looks ok.
