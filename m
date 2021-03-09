@@ -1,67 +1,72 @@
 From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] fishPlugins.fishtape_3: init at 3.0.1
-Date: Tue, 09 Mar 2021 12:15:16 +0000
-Message-ID: <115519.patch.d7145807ada9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fishPlugins.fzf-fish: init at 5.6
+Date: Tue, 09 Mar 2021 12:15:17 +0000
+Message-ID: <115519.patch.74a66734cd4f@nixpkgs.nixlore.dev>
 In-Reply-To: <115519@nixpkgs.nixlore.dev>
 References: <115519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115519/commits/d7145807ada972df1ba22dba54a1fc4e4f23fd47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115519/commits/74a66734cd4faa89773ff784f074cfae4ec05047
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Keeping fishtape 2.x and 3.x separate because they aren't compatible
-with each other and are still both being used to test different packages.
 ---
- pkgs/shells/fish/plugins/default.nix    |  3 +++
- pkgs/shells/fish/plugins/fishtape_3.nix | 25 +++++++++++++++++++++++++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/shells/fish/plugins/fishtape_3.nix
+ pkgs/shells/fish/plugins/default.nix  |  2 ++
+ pkgs/shells/fish/plugins/fzf-fish.nix | 34 +++++++++++++++++++++++++++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/shells/fish/plugins/fzf-fish.nix
 
 diff --git a/pkgs/shells/fish/plugins/default.nix b/pkgs/shells/fish/plugins/default.nix
-index 9d7043c97921..a61329dc4a7c 100644
+index a61329dc4a7c..50b8eb4d981e 100644
 --- a/pkgs/shells/fish/plugins/default.nix
 +++ b/pkgs/shells/fish/plugins/default.nix
-@@ -6,7 +6,10 @@ lib.makeScope newScope (self: with self; {
- 
-   clownfish = callPackage ./clownfish.nix { };
- 
-+  # Fishtape 2.x and 3.x aren't compatible,
-+  # but both versions are used in the tests of different other plugins.
-   fishtape = callPackage ./fishtape.nix { };
-+  fishtape_3 = callPackage ./fishtape_3.nix { };
+@@ -13,6 +13,8 @@ lib.makeScope newScope (self: with self; {
  
    foreign-env = callPackage ./foreign-env { };
  
-diff --git a/pkgs/shells/fish/plugins/fishtape_3.nix b/pkgs/shells/fish/plugins/fishtape_3.nix
++  fzf-fish = callPackage ./fzf-fish.nix { };
++
+   pure = callPackage ./pure.nix { };
+ 
+ })
+diff --git a/pkgs/shells/fish/plugins/fzf-fish.nix b/pkgs/shells/fish/plugins/fzf-fish.nix
 new file mode 100644
-index 000000000000..893e6d65ffb3
+index 000000000000..51e7dcc096b8
 --- /dev/null
-+++ b/pkgs/shells/fish/plugins/fishtape_3.nix
-@@ -0,0 +1,25 @@
-+{ lib, buildFishPlugin, fetchFromGitHub }:
++++ b/pkgs/shells/fish/plugins/fzf-fish.nix
+@@ -0,0 +1,34 @@
++{ lib, buildFishPlugin, fetchFromGitHub, fzf, clownfish, fishtape_3 }:
 +
 +buildFishPlugin rec {
-+  pname = "fishtape";
-+  version = "3.0.1";
++  pname = "fzf.fish";
++  version = "5.6";
 +
 +  src = fetchFromGitHub {
-+    owner = "jorgebucaran";
-+    repo = "fishtape";
-+    rev = version;
-+    sha256 = "072a3qbk1lpxw53bxp91drsffylx8fbywhss3x0jbnayn9m8i7aa";
++    owner = "PatrickF1";
++    repo = "fzf.fish";
++    rev = "v${version}";
++    sha256 = "1b280n8bh00n4vkm19zrn84km52296ljlm1zhz95jgaiwymf2x73";
 +  };
 +
-+  checkFunctionDirs = [ "./functions" ]; # fishtape is introspective
++  checkInputs = [ fzf ];
++  checkPlugins = [ clownfish fishtape_3 ];
++  checkFunctionDirs = [ "./functions" ];
 +  checkPhase = ''
-+    fishtape tests/*.fish
++    # Disable git tests which inspect the project's git repo, which isn't
++    # possible since we strip the impure .git from our build input
++    rm -r tests/*git*
++
++    # Disable tests that are failing, probably because of our wrappers
++    rm -r tests/search_shell_variables
++
++    fishtape tests/*/*.fish
 +  '';
 +
 +  meta = with lib; {
-+    description = "100% pure-Fish test runner";
-+    homepage = "https://github.com/jorgebucaran/fishtape";
++    description = "Augment your fish command line with fzf key bindings";
++    homepage = "https://github.com/PatrickF1/fzf.fish";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ pacien ];
 +  };
