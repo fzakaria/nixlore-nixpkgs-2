@@ -1,27 +1,23 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging] openssh: 8.4p1 -> 8.5p1 and refactor
-Date: Tue, 09 Mar 2021 22:39:47 +0000
-Message-ID: <115012.rc590786167@nixpkgs.nixlore.dev>
-In-Reply-To: <115012.rc586733345@nixpkgs.nixlore.dev>
-References: <115012@nixpkgs.nixlore.dev> <115012.rc586733345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-compass: 1.24.6 -> 1.25.0
+Date: Tue, 09 Mar 2021 23:29:11 +0000
+Message-ID: <115038.r608202685@nixpkgs.nixlore.dev>
+In-Reply-To: <115038@nixpkgs.nixlore.dev>
+References: <115038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115012#discussion_r590786167
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115038#pullrequestreview-608202685
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
-> @@ -0,0 +1,117 @@
-> [...]
-> +    # On Hydra this makes installation fail (sometimes?),
-> +    # and nix store doesn't allow such fancy permission bits anyway.
-> +    ''
-> +      substituteInPlace Makefile.in --replace '$(INSTALL) -m 4711' '$(INSTALL) -m 0711'
-> +    '';
-> +
-> +  nativeBuildInputs = [ pkg-config ]
-> +    ++ optional withKerberos pkgs.kerberos.dev
+Approved.
 
-Could you also check if the .dev is not needed? I think build inputs use the .dev output by default.
+LGTM
+
+Result of nixpkgs-review pr 115038 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- mongodb-compass
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
