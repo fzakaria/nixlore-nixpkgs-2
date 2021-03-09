@@ -1,17 +1,27 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages: Unbreak fakedata and fakedata-quickcheck and string-random
-Date: Tue, 09 Mar 2021 11:48:24 +0000
-Message-ID: <115509.c793771257@nixpkgs.nixlore.dev>
-In-Reply-To: <115509@nixpkgs.nixlore.dev>
-References: <115509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] coqPackages.multinomials: 1.5.2 -> 1.5.4
+Date: Tue, 09 Mar 2021 11:55:34 +0000
+Message-ID: <115427.rc590285685@nixpkgs.nixlore.dev>
+In-Reply-To: <115427.rc589728045@nixpkgs.nixlore.dev>
+References: <115427@nixpkgs.nixlore.dev> <115427.rc589728045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115509#issuecomment-793771257
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115427#discussion_r590285685
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cdepillabout The explanation normally is, that the package has a build-input which cannot be found on hackage.
+> diff --git a/pkgs/build-support/coq/default.nix b/pkgs/build-support/coq/default.nix
+> @@ -73,20 +80,30 @@ stdenv.mkDerivation (removeAttrs ({
+> [...]
+> +  installPhase = ''
+> +    dune install --prefix=$out
+> +  '';
+> +  fixupPhase = ''
+> +    mv $out/lib/coq $out/lib/TEMPORARY
+> +    mkdir $out/lib/coq/
+> +    mv $out/lib/TEMPORARY $out/lib/coq/${coq.coq-version}
+> +  '';
 
-In this case however I can find string-random when grepping through the broken list in the yaml file. @markus1189 can you check again?
+done
