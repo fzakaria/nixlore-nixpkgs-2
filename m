@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sofia_sip: 1.13.2 -> 1.13.3
-Date: Tue, 09 Mar 2021 17:15:31 +0000
-Message-ID: <115577.patch.b1203f2adff6@nixpkgs.nixlore.dev>
-In-Reply-To: <115577@nixpkgs.nixlore.dev>
-References: <115577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-task: 2.8.1 -> 3.2.2
+Date: Tue, 09 Mar 2021 17:20:53 +0000
+Message-ID: <115578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115577/commits/b1203f2adff61cb3f640374a4f249c66e53219a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115578
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/sofia-sip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/sofia-sip/default.nix b/pkgs/development/libraries/sofia-sip/default.nix
-index 1395f3e60cf8..593bd87a9829 100644
---- a/pkgs/development/libraries/sofia-sip/default.nix
-+++ b/pkgs/development/libraries/sofia-sip/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sofia-sip";
--  version = "1.13.2";
-+  version = "1.13.3";
- 
-   src = fetchFromGitHub {
-     owner = "freeswitch";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "01xj30hhm1ji76igkqkn63rw42vvzq3azkr9qz6fy83iwqaybgyn";
-+    sha256 = "sha256-qMgZpLo/BHGJbJ0DDN8COHAhU3ujWgVK9oZOnnMwKas=";
-   };
- 
-   buildInputs = [ glib openssl ];
+Update to latest release.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115578
+base-commit: 8d327040c03fe8afbc2a2a9973af17b0d1a77bf4
