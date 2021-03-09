@@ -1,36 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stress-ng: 0.11.19 -> 0.12.04
-Date: Tue, 09 Mar 2021 18:25:46 +0000
-Message-ID: <115588.patch.02cb44b5dc30@nixpkgs.nixlore.dev>
-In-Reply-To: <115588@nixpkgs.nixlore.dev>
-References: <115588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nerdctl: 0.6.1 -> 0.7.0
+Date: Tue, 09 Mar 2021 18:26:50 +0000
+Message-ID: <115589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115588/commits/02cb44b5dc30fb3f5611d3d0651cec8a9e2689b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115589
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/stress-ng/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/system/stress-ng/default.nix b/pkgs/tools/system/stress-ng/default.nix
-index 6eae792fa4d2..2e1c4e3a1fa4 100644
---- a/pkgs/tools/system/stress-ng/default.nix
-+++ b/pkgs/tools/system/stress-ng/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "stress-ng";
--  version = "0.11.19";
-+  version = "0.12.04";
- 
-   src = fetchurl {
-     url = "https://kernel.ubuntu.com/~cking/tarballs/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "0s08qahjc68h5qhnahmb9z19l51p5sw2pmzrlknq1j5900zpa2x5";
-+    sha256 = "sha256-tONL2o207TfjO3qGG8Bq13y70jTWMjbaLLWPAuPzIY4=";
-   };
- 
-   postPatch = ''
+Bump nerdctl to `0.7.0`
+
+Set buildFlagsArray using bash
+Completions have been added but the command will fail without access to
+a containerd socket so I've not added it to the package
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115589
+base-commit: 8d327040c03fe8afbc2a2a9973af17b0d1a77bf4
