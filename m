@@ -1,23 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eiskaltdcpp: 2.4.1 -> 2.4.2
-Date: Tue, 09 Mar 2021 23:39:16 +0000
-Message-ID: <115091.r608207619@nixpkgs.nixlore.dev>
-In-Reply-To: <115091@nixpkgs.nixlore.dev>
-References: <115091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bgpalerter: init at 1.28.1
+Date: Tue, 09 Mar 2021 23:49:06 +0000
+Message-ID: <115474.rc590836053@nixpkgs.nixlore.dev>
+In-Reply-To: <115474.rc590050056@nixpkgs.nixlore.dev>
+References: <115474@nixpkgs.nixlore.dev> <115474.rc590050056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115091#pullrequestreview-608207619
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115474#discussion_r590836053
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/monitoring/bgpalerter/default.nix b/pkgs/servers/monitoring/bgpalerter/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  inherit src version;
+> +
+> +  nativeBuildInputs = [ makeWrapper nodejs ];
+> +
+> +  buildPhase = ''
+> +    runHook preBuild
+> +
+> +    ln -s ${buildEnv}/lib/node_modules node_modules
 
-LGTM
-
-Result of nixpkgs-review pr 115091 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- eiskaltdcpp
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Ok, that's done. I've added the new packages in a separate commit as the regenerated file affects other packages as well.
