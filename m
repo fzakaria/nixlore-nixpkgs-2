@@ -1,27 +1,35 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] NixOS: services.{openiscsi, target}, boot.iscsi-initiator: init
-Date: Tue, 09 Mar 2021 21:08:22 +0000
-Message-ID: <115590.rc590720577@nixpkgs.nixlore.dev>
-In-Reply-To: <115590.patch.d48e871ec0ef@nixpkgs.nixlore.dev>
-References: <115590@nixpkgs.nixlore.dev> <115590.patch.d48e871ec0ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/oci-containers: enable login and fix journal logging
+Date: Tue, 09 Mar 2021 21:08:58 +0000
+Message-ID: <115615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115590#discussion_r590720577
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115615
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/iscsi-root.nix b/nixos/tests/iscsi-root.nix
-> @@ -0,0 +1,166 @@
-> [...]
-> +                device = "/dev/sda";
-> +                options = [ "_netdev" ];
-> +              };
-> +            };
-> +
-> +            services.openiscsi = {
-> +              enable = true;
-> +              name = initiatorName;
+###### Motivation for this change
 
-This doesn't need to be set, does it? Why can this even be set? Shouldn't this conflict with https://github.com/NixOS/nixpkgs/pull/115590/files#diff-ac6c7fcd6eac914a135de918524bd345db855c25ac7563fe066cf2a550182544R126? Maybe not, because it's being set to the same value?
+I needed to run `docker login` to fetch images from github registry. Did not test it for podman but the docs for `podman login` say it works exactly like docker.
+
+Furthermore it fixes https://github.com/NixOS/nixpkgs/issues/104750. Previously the docker container logs were not available in journal.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115615
+base-commit: 50434b9fbf098cd470b3ce2577607146a9177b29
