@@ -1,37 +1,62 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qmidinet: 0.6.3 -> 0.9.1
-Date: Tue, 09 Mar 2021 10:29:48 +0000
-Message-ID: <115506.patch.100f892534ab@nixpkgs.nixlore.dev>
-In-Reply-To: <115506@nixpkgs.nixlore.dev>
-References: <115506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.docker: 4.4.3 -> 4.4.4
+Date: Tue, 09 Mar 2021 10:33:08 +0000
+Message-ID: <115454.c793686888@nixpkgs.nixlore.dev>
+In-Reply-To: <115454@nixpkgs.nixlore.dev>
+References: <115454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115506/commits/100f892534abc8866ea483b977ef2ffe8e59c8aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115454#issuecomment-793686888
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/qmidinet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/applications/audio/qmidinet/default.nix b/pkgs/applications/audio/qmidinet/default.nix
-index d7b4b8343213..ea5430a82a2f 100644
---- a/pkgs/applications/audio/qmidinet/default.nix
-+++ b/pkgs/applications/audio/qmidinet/default.nix
-@@ -1,12 +1,12 @@
- { mkDerivation, lib, fetchurl, pkg-config, qtbase, qttools, alsaLib, libjack2 }:
- 
- mkDerivation rec {
--  version = "0.6.3";
-+  version = "0.9.1";
-   pname = "qmidinet";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/qmidinet/${pname}-${version}.tar.gz";
--    sha256 = "04jbvnf6yp9l0bhl1ym6zqkmaz8c2az3flq7qgflaxzj3isns1p1";
-+    sha256 = "sha256-cDgF5hbjy5DzGn4Rlmb76XzRa2wURVwPu2rQRKENxQU=";
-   };
- 
-   hardeningDisable = [ "format" ];
+Result of `nixpkgs-review pr 115454` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+5 packages marked as broken and skipped:
+
+- mlflow-server
+- python38Packages.flower
+- python38Packages.mlflow
+- python39Packages.flower
+- python39Packages.mlflow
+
+33 packages built:
+
+- arion
+- aws-sam-cli
+- buildbot (python38Packages.buildbot)
+- buildbot-full (python38Packages.buildbot-full)
+- buildbot-ui (python38Packages.buildbot-ui)
+- docker-compose (docker_compose)
+- fdroidserver
+- python38Packages.celery
+- python38Packages.django-raster
+- python38Packages.djmail
+- python38Packages.docker
+- python38Packages.dockerspawner
+- python38Packages.jupyter-repo2docker
+- python38Packages.moto
+- python38Packages.tensorboardx
+- python39Packages.celery
+- python39Packages.django-raster
+- python39Packages.djmail
+- python39Packages.docker
+- python39Packages.dockerspawner
+- python39Packages.jupyter-repo2docker
+- python39Packages.moto
+- python39Packages.tensorboardx
+- sourcehut.buildsrht
+- sourcehut.dispatchsrht
+- sourcehut.gitsrht
+- sourcehut.hgsrht
+- sourcehut.hubsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sourcehut.metasrht
+- sourcehut.pastesrht
+- sourcehut.todosrht
