@@ -1,24 +1,32 @@
-From: "zimzimone" <zimzimone@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hci0: Direct firmware load for rtl_bt/rtl8761a_config.bin failed with error -2 on NixOS
-Date: Tue, 09 Mar 2021 20:13:11 +0000
-Message-ID: <115609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] suricata: 5.0.3 -> 6.0.2
+Date: Tue, 09 Mar 2021 20:14:07 +0000
+Message-ID: <115608.c794396385@nixpkgs.nixlore.dev>
+In-Reply-To: <115608@nixpkgs.nixlore.dev>
+References: <115608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115609
-X-GitHub-Login: zimzimone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115608#issuecomment-794396385
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-_describe the project a little_
+Result of `nixpkgs-review pr 115608` at 8d1c4dfc run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Metadata**
+  1 package built:
 
-* homepage URL:
-* source URL:
-* license: mit, bsd, gpl2+ , ...
-* platforms: unix, linux, darwin, ...
+- suricata <https://gist.github.com/32988c87d83262a92b2cf2143ccfdb10>
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/115609
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/networking/ids/suricata/default.nix:154:5:
+```
+    |
+154 |     license = licenses.gpl2;
+    |     ^
+```
