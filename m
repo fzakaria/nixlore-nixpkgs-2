@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rspamd: 2.6 -> 2.7
-Date: Tue, 09 Mar 2021 14:09:04 +0000
-Message-ID: <115541.patch.858d02495ac2@nixpkgs.nixlore.dev>
-In-Reply-To: <115541@nixpkgs.nixlore.dev>
-References: <115541@nixpkgs.nixlore.dev>
+Subject: Re: pipewire crashes - Command "modules" does not exist
+Date: Tue, 09 Mar 2021 14:09:41 +0000
+Message-ID: <115492.c793947056@nixpkgs.nixlore.dev>
+In-Reply-To: <115492@nixpkgs.nixlore.dev>
+References: <115492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115541/commits/858d02495ac254d7dd0afd6b4595130ee0355f0c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115492#issuecomment-793947056
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/rspamd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/mail/rspamd/default.nix b/pkgs/servers/mail/rspamd/default.nix
-index 0740613bad7a..7a2eb9fd2cdf 100644
---- a/pkgs/servers/mail/rspamd/default.nix
-+++ b/pkgs/servers/mail/rspamd/default.nix
-@@ -11,13 +11,13 @@ assert withHyperscan -> stdenv.isx86_64;
- 
- stdenv.mkDerivation rec {
-   pname = "rspamd";
--  version = "2.6";
-+  version = "2.7";
- 
-   src = fetchFromGitHub {
-     owner = "rspamd";
-     repo = "rspamd";
-     rev = version;
--    sha256 = "0vwa7k2s2bkfb8w78z5izkd6ywjbzqysb0grls898y549hm8ii70";
-+    sha256 = "sha256-LMLRDnKfGpApVsIvPNY2nxl+H5+qeVvwvwr3wdyyhjs=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config perl ];
+The config seems fine. Is there any chance you're running pipewire 0.3.18 (due to an overlay, say) with a new NixOS module that expects 0.3.21 or greater?
