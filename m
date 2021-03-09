@@ -1,15 +1,19 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pmix: 3.2.2 -> 3.2.3
-Date: Tue, 09 Mar 2021 20:04:16 +0000
-Message-ID: <113087.merged.1615320256@nixpkgs.nixlore.dev>
-In-Reply-To: <113087@nixpkgs.nixlore.dev>
-References: <113087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gambit: refactor
+Date: Tue, 09 Mar 2021 22:55:06 +0000
+Message-ID: <113405.c794569258@nixpkgs.nixlore.dev>
+In-Reply-To: <113405@nixpkgs.nixlore.dev>
+References: <113405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113087
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113405#issuecomment-794569258
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f5dc3f9e06948d0f95b37cb8d0074160a72b42a1.
+FTR, this PR introduced a big regression by dropping the full path from the CC variables saved in Gambit, causing non-hermetic calls from Gambit to the wrong CC from $PATH, when it should have been using the same CC as it was compiled with. This works:
+```
+  export CC=${gccStdenv.cc.targetPrefix}/bin/gcc
+```
+Of course, it won't work in case of cross-compilation, since in that case, the `CC` on the target platform will *not* be the same as the `CC` to compile Gambit itself. I have no idea how nixpkgs deals with toolchain bootstrap, but special magic will be required here, too.
