@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [haskell-updates] haskell-language-server: 0.9.0 -> 1.0.0
-Date: Tue, 09 Mar 2021 11:30:42 +0000
-Message-ID: <115465.c793751975@nixpkgs.nixlore.dev>
-In-Reply-To: <115465@nixpkgs.nixlore.dev>
-References: <115465@nixpkgs.nixlore.dev>
+Subject: Re: pipewire crashes - Command "modules" does not exist
+Date: Tue, 09 Mar 2021 11:31:46 +0000
+Message-ID: <115492.c793753161@nixpkgs.nixlore.dev>
+In-Reply-To: <115492@nixpkgs.nixlore.dev>
+References: <115492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115465#issuecomment-793751975
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115492#issuecomment-793753161
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have addressed the comments.
+Looks a bit similar to the error described [here](https://github.com/NixOS/nixpkgs/pull/110615#issuecomment-781674629), which was solved by cleaning up a stale symlink in `~/.config/systemd/user`.
