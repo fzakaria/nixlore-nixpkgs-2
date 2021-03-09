@@ -1,17 +1,27 @@
 From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] Update Gambit, Gerbil, Glow
-Date: Tue, 09 Mar 2021 05:31:09 +0000
-Message-ID: <114449.c793424969@nixpkgs.nixlore.dev>
-In-Reply-To: <114449@nixpkgs.nixlore.dev>
-References: <114449@nixpkgs.nixlore.dev>
+Date: Tue, 09 Mar 2021 05:32:47 +0000
+Message-ID: <114449.rc589955338@nixpkgs.nixlore.dev>
+In-Reply-To: <114449.rc589933654@nixpkgs.nixlore.dev>
+References: <114449@nixpkgs.nixlore.dev> <114449.rc589933654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114449#issuecomment-793424969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114449#discussion_r589955338
 X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I could move the `lib` stuff to its own PR, but since it's actually of negative value unless used, that would be a catch-22.
+> diff --git a/lib/pop.md b/lib/pop.md
+> @@ -0,0 +1,433 @@
+> [...]
+> +
+> +   type Proto = A: B: A B -> A | A <: B;
+> +
+> +An `Extension A B` is a notional type for prototype extensions yielding
+> +overrides to a super object of type `B` sufficient to turn it into
+> +an object of type `A`:
+> +
+> +   type Extension = A: B: Exists C: A B -> C | B // C <: A <: B;
 
-Actually, I initially wanted to put pop inside gerbil... but then I found I couldn't extend gerbil with pop if pop was itself in gerbil (or at least it was trickier and uglier). So I moved it to lib, where it belongs eventually. I even started [an RFC (82)](https://github.com/NixOS/rfcs/pull/82) about having an "official" way to deal with such "experimental" libraries, but it doesn't look like this will ever happen.
+Better?
