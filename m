@@ -1,32 +1,51 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "d4g" <d4g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ser2net: 4.3.2 -> 4.3.3
-Date: Tue, 09 Mar 2021 14:12:40 +0000
-Message-ID: <115522.c793950731@nixpkgs.nixlore.dev>
-In-Reply-To: <115522@nixpkgs.nixlore.dev>
-References: <115522@nixpkgs.nixlore.dev>
+Subject: Re: pipewire crashes - Command "modules" does not exist
+Date: Tue, 09 Mar 2021 14:12:41 +0000
+Message-ID: <115492.c793950755@nixpkgs.nixlore.dev>
+In-Reply-To: <115492@nixpkgs.nixlore.dev>
+References: <115492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115522#issuecomment-793950731
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115492#issuecomment-793950755
+X-GitHub-Login: d4g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115522` at b5d4baa0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> The config seems fine. Is there any chance you're running pipewire 0.3.18 (due to an overlay, say) with a new NixOS module that expects 0.3.21 or greater?
 
-  1 package built:
-
-- ser2net <https://gist.github.com/97266794c1f493ad5f892463447a09fd>
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/servers/ser2net/default.nix:35:5:
+I try to verify. Running as user:
 ```
-   |
-35 |     license = licenses.gpl2;
-   |     ^
+ls -ld $(which pipewire)                                                                                                                                                                                                                                             /etc/nixos
+lrwxrwxrwx 1 root root 72 Jan  1  1970 /run/current-system/sw/bin/pipewire -> /nix/store/a1zhla51z69dxc3ydw6j0nll1gkwnsni-pipewire-0.3.21/bin/pipewire
+```
+
+```
+cat /etc/systemd/user/pipewire.service                                                                                                                                                                                                                 /etc/systemd/user
+[Unit]
+Description=Multimedia Service
+
+# We require pipewire.socket to be active before starting the daemon, because
+# while it is possible to use the service without the socket, it is not clear
+# why it would be desirable.
+#
+# A user installing pipewire and doing `systemctl --user start pipewire`
+# will not get the socket started, which might be confusing and problematic if
+# the server is to be restarted later on, as the client autospawn feature
+# might kick in. Also, a start of the socket unit will fail, adding to the
+# confusion.
+#
+# After=pipewire.socket is not needed, as it is already implicit in the
+# socket-service relationship, see systemd.socket(5).
+Requires=pipewire.socket
+
+[Service]
+Type=simple
+ExecStart=/nix/store/a1zhla51z69dxc3ydw6j0nll1gkwnsni-pipewire-0.3.21/bin/pipewire
+Restart=on-failure
+LimitMEMLOCK=131072
+
+[Install]
+Also=pipewire.socket
+WantedBy=default.target
 ```
