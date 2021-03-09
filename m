@@ -1,15 +1,15 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbc: 2.10.3 -> 2.10.5
-Date: Tue, 09 Mar 2021 02:52:23 +0000
-Message-ID: <95310.closed.1615258343@nixpkgs.nixlore.dev>
-In-Reply-To: <95310@nixpkgs.nixlore.dev>
-References: <95310@nixpkgs.nixlore.dev>
+Subject: Re: Parsec
+Date: Tue, 09 Mar 2021 11:04:48 +0000
+Message-ID: <95160.c793722854@nixpkgs.nixlore.dev>
+In-Reply-To: <95160@nixpkgs.nixlore.dev>
+References: <95160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95310
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95160#issuecomment-793722854
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Got anyone running it? The nur package seems broken. :disappointed:
