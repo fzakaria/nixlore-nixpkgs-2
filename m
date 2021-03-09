@@ -1,27 +1,19 @@
-From: "fare" <fare@users.noreply.github.com>
+From: "sbruder" <sbruder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Update Gambit, Gerbil, Glow
-Date: Tue, 09 Mar 2021 05:32:47 +0000
-Message-ID: <114449.rc589955338@nixpkgs.nixlore.dev>
-In-Reply-To: <114449.rc589933654@nixpkgs.nixlore.dev>
-References: <114449@nixpkgs.nixlore.dev> <114449.rc589933654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytcc: 2.0.1 -> 2.1.0
+Date: Tue, 09 Mar 2021 14:04:11 +0000
+Message-ID: <114185.r607440257@nixpkgs.nixlore.dev>
+In-Reply-To: <114185@nixpkgs.nixlore.dev>
+References: <114185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114449#discussion_r589955338
-X-GitHub-Login: fare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114185#pullrequestreview-607440257
+X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/pop.md b/lib/pop.md
-> @@ -0,0 +1,433 @@
-> [...]
-> +
-> +   type Proto = A: B: A B -> A | A <: B;
-> +
-> +An `Extension A B` is a notional type for prototype extensions yielding
-> +overrides to a super object of type `B` sufficient to turn it into
-> +an object of type `A`:
-> +
-> +   type Extension = A: B: Exists C: A B -> C | B // C <: A <: B;
+Approved.
 
-Better?
+It works. Thanks for updating it!
+
+Reviewed-by: sbruder <sbruder@users.noreply.github.com>
