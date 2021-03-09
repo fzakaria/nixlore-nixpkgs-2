@@ -1,27 +1,24 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bgpalerter: init at 1.28.1
-Date: Tue, 09 Mar 2021 23:49:06 +0000
-Message-ID: <115474.rc590836053@nixpkgs.nixlore.dev>
-In-Reply-To: <115474.rc590050056@nixpkgs.nixlore.dev>
-References: <115474@nixpkgs.nixlore.dev> <115474.rc590050056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] safety-cli: 1.9.0 -> 1.10.3
+Date: Tue, 09 Mar 2021 23:50:21 +0000
+Message-ID: <115540.r608212799@nixpkgs.nixlore.dev>
+In-Reply-To: <115540@nixpkgs.nixlore.dev>
+References: <115540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115474#discussion_r590836053
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115540#pullrequestreview-608212799
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/bgpalerter/default.nix b/pkgs/servers/monitoring/bgpalerter/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  inherit src version;
-> +
-> +  nativeBuildInputs = [ makeWrapper nodejs ];
-> +
-> +  buildPhase = ''
-> +    runHook preBuild
-> +
-> +    ln -s ${buildEnv}/lib/node_modules node_modules
+Approved.
 
-Ok, that's done. I've added the new packages in a separate commit as the regenerated file affects other packages as well.
+LGTM
+
+Result of nixpkgs-review pr 115540 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- safety-cli (python38Packages.safety)
+- python39Packages.safety
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
