@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] SPAdes: 3.14.1 -> 3.15.1
-Date: Tue, 09 Mar 2021 17:02:17 +0000
-Message-ID: <115574.patch.95d96bbfe50f@nixpkgs.nixlore.dev>
-In-Reply-To: <115574@nixpkgs.nixlore.dev>
-References: <115574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syslogng: 3.28.1 -> 3.31.1
+Date: Tue, 09 Mar 2021 17:05:13 +0000
+Message-ID: <115562.c794170456@nixpkgs.nixlore.dev>
+In-Reply-To: <115562@nixpkgs.nixlore.dev>
+References: <115562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115574/commits/95d96bbfe50fb35d3ff5cd7a196163d0932799e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115562#issuecomment-794170456
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/spades/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 115562` at a6af9a28 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/science/biology/spades/default.nix b/pkgs/applications/science/biology/spades/default.nix
-index ec381693aedf..9fd3510dc9a9 100644
---- a/pkgs/applications/science/biology/spades/default.nix
-+++ b/pkgs/applications/science/biology/spades/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "SPAdes";
--  version = "3.14.1";
-+  version = "3.15.1";
- 
-   src = fetchurl {
-     url = "http://cab.spbu.ru/files/release${version}/${pname}-${version}.tar.gz";
--    sha256 = "1ji3afn6yvx7ysg7p9j0d1g28zrnxg1b7x90mhs2bj3lgs7vfafn";
-+    sha256 = "sha256-2wZzdFRZ7zyhWwYL+c/5qhKDgj+LPtnge3UNHWJ9Ykk=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+  1 package marked as broken and skipped:
+
+- syslogng_incubator
+
+  1 package built:
+
+- syslogng <https://gist.github.com/c3887c8bbbdab190eb702df1fd1eb289>
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/system/syslog-ng/default.nix:60:5:
+```
+   |
+60 |     license = licenses.gpl2;
+   |     ^
+```
