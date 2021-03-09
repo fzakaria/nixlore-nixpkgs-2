@@ -1,15 +1,23 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rankwidth: 0.7 -> 0.9
-Date: Tue, 09 Mar 2021 23:17:45 +0000
-Message-ID: <115515.c794590733@nixpkgs.nixlore.dev>
-In-Reply-To: <115515@nixpkgs.nixlore.dev>
-References: <115515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bchoppr: 1.10.2 -> 1.10.4
+Date: Tue, 09 Mar 2021 23:29:11 +0000
+Message-ID: <115072.r608202687@nixpkgs.nixlore.dev>
+In-Reply-To: <115072@nixpkgs.nixlore.dev>
+References: <115072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115515#issuecomment-794590733
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115072#pullrequestreview-608202687
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@omasanori Thanks for letting me know! I'll include the rankwidth update in that PR so we can test it all in one go. <s>By the way, I am waiting for an upcoming cysignals release to rebase the PR because it could be released tomorrow. If it's not, I'll just rebase the PR and do the cysignals update later.</s>
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 115072 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- bchoppr
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
