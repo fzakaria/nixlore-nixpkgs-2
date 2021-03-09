@@ -1,35 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] treewide (darwin): fix or enable darwin build for many packages (3)
-Date: Tue, 09 Mar 2021 02:26:05 +0000
-Message-ID: <115424.c793280518@nixpkgs.nixlore.dev>
-In-Reply-To: <115424@nixpkgs.nixlore.dev>
-References: <115424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shards: 0.13 -> 0.14
+Date: Tue, 09 Mar 2021 02:30:40 +0000
+Message-ID: <115471.c793283537@nixpkgs.nixlore.dev>
+In-Reply-To: <115471@nixpkgs.nixlore.dev>
+References: <115471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115424#issuecomment-793280518
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115471#issuecomment-793283537
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115424` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  17 packages built:
-
-- backward-cpp
-- brigand
-- ceptre
-- cminpack
-- croaring
-- csa
-- duktape
-- ethash
-- gensio
-- hashcat-utils
-- jikespg
-- lyra
-- openpa
-- ripmime
-- rman
-- uptimed
-- wipe
+Missing an update in https://github.com/NixOS/nixpkgs/blob/4330c9014925ce5825461076832f33e93f6310df/pkgs/top-level/all-packages.nix#L12970
