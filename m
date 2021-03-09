@@ -1,31 +1,67 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/21] pythonPackages.google-cloud-monitoring: update homepage
-Date: Tue, 09 Mar 2021 22:26:35 +0000
-Message-ID: <115631.patch.e918d6711c42@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/21] pythonPackages.APScheduler: run tests again
+Date: Tue, 09 Mar 2021 22:26:36 +0000
+Message-ID: <115631.patch.50b18cd9b14b@nixpkgs.nixlore.dev>
 In-Reply-To: <115631@nixpkgs.nixlore.dev>
 References: <115631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115631/commits/e918d6711c4293e8acad20f34bb55b207022e61e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115631/commits/50b18cd9b14b039b4eb95625fe4b1bdd4ff1cac2
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-monitoring/default.nix          | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../python-modules/APScheduler/default.nix      | 17 +++++------------
+ 1 file changed, 5 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-monitoring/default.nix b/pkgs/development/python-modules/google-cloud-monitoring/default.nix
-index fb38954629b3..60783d3ded7d 100644
---- a/pkgs/development/python-modules/google-cloud-monitoring/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-monitoring/default.nix
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Stackdriver Monitoring API client library";
--    homepage = "https://github.com/GoogleCloudPlatform/google-cloud-python";
-+    homepage = "https://github.com/googleapis/python-monitoring";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ SuperSandro2000 ];
+diff --git a/pkgs/development/python-modules/APScheduler/default.nix b/pkgs/development/python-modules/APScheduler/default.nix
+index 32a9dda6c876..507147dc8d6f 100644
+--- a/pkgs/development/python-modules/APScheduler/default.nix
++++ b/pkgs/development/python-modules/APScheduler/default.nix
+@@ -1,8 +1,8 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, setuptools_scm
+-, pytest
++, setuptools-scm
++, pytestCheckHook
+ , pytestcov
+ , sqlalchemy
+ , tornado
+@@ -29,11 +29,11 @@ buildPythonPackage rec {
    };
+ 
+   buildInputs = [
+-    setuptools_scm
++    setuptools-scm
+   ];
+ 
+   checkInputs = [
+-    pytest
++    pytestCheckHook
+     pytestcov
+     sqlalchemy
+     tornado
+@@ -51,18 +51,11 @@ buildPythonPackage rec {
+     setuptools
+   ] ++ lib.optional (!isPy3k) futures;
+ 
+-  checkPhase = ''
+-    py.test
+-  '';
+-
+   pythonImportsCheck = [ "apscheduler" ];
+ 
+-  # Somehow it cannot find pytestcov
+-  doCheck = false;
+-
+   meta = with lib; {
+     description = "A Python library that lets you schedule your Python code to be executed";
+-    homepage = "https://pypi.python.org/pypi/APScheduler/";
++    homepage = "https://github.com/agronholm/apscheduler";
+     license = licenses.mit;
+   };
+ }
