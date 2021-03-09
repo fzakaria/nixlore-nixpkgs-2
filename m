@@ -1,70 +1,35 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jre_minimal: strip libraries
-Date: Tue, 09 Mar 2021 12:25:46 +0000
-Message-ID: <115523.patch.d3e904068665@nixpkgs.nixlore.dev>
-In-Reply-To: <115523@nixpkgs.nixlore.dev>
-References: <115523@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.nose-timer: 1.0.0 -> 1.0.1, python3Packages.parameterized: 0.7.5 -> 0.8.1
+Date: Tue, 09 Mar 2021 12:27:02 +0000
+Message-ID: <115524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115523/commits/d3e904068665e9358afbd0757e87c941092620cf
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115524
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-runCommand doesn't invoke the automatic stripping from stdenv,
-expanding the derivation like this does.
+###### Motivation for this change
+Update nose-timer to latest upstream release 1.0.1.
+Update parameterized to latest upstream release 0.8.1
 
-Fixes #115486
+Enable tests
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/compilers/openjdk/jre.nix | 33 ++++++++++++++++------
- 1 file changed, 24 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/development/compilers/openjdk/jre.nix b/pkgs/development/compilers/openjdk/jre.nix
-index 817cdf9c26a9..436bd0468c52 100644
---- a/pkgs/development/compilers/openjdk/jre.nix
-+++ b/pkgs/development/compilers/openjdk/jre.nix
-@@ -1,19 +1,34 @@
--{ jdk
--, runCommand
--, patchelf
-+{ stdenv
-+, jdk
- , lib
- , modules ? [ "java.base" ]
- }:
- 
- let
--  jre = runCommand "${jdk.name}-jre" {
--    nativeBuildInputs = [ patchelf ];
-+  jre = stdenv.mkDerivation {
-+    name = "${jdk.name}-minimal-jre";
-+    version = jdk.version;
-+
-     buildInputs = [ jdk ];
-+
-+    dontUnpack = true;
-+
-+    # Strip more heavily than the default '-S', since if you're
-+    # using this derivation you probably care about this.
-+    stripDebugFlags = [ "--strip-unneeded" ];
-+
-+    buildPhase = ''
-+      runHook preBuild
-+
-+      jlink --module-path ${jdk}/lib/openjdk/jmods --add-modules ${lib.concatStringsSep "," modules} --output $out
-+
-+      runHook postBuild
-+    '';
-+
-+    dontInstall = true;
-+
-     passthru = {
-       home = "${jre}";
-     };
--  }   ''
--      jlink --module-path ${jdk}/lib/openjdk/jmods --add-modules ${lib.concatStringsSep "," modules} --output $out
--      patchelf --shrink-rpath $out/bin/* $out/lib/jexec $out/lib/jspawnhelper $out/lib/*.so $out/lib/*/*.so
--  '';
-+  };
- in jre
+GitHub: https://github.com/NixOS/nixpkgs/pull/115524
+base-commit: 0708f10d37ba45bc1c7835fe3f6c065cdab994af
