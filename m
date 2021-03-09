@@ -1,15 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.docker: 4.4.3 -> 4.4.4
-Date: Tue, 09 Mar 2021 10:33:39 +0000
-Message-ID: <115454.merged.1615286019@nixpkgs.nixlore.dev>
-In-Reply-To: <115454@nixpkgs.nixlore.dev>
-References: <115454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.defcon: 0.7.2 -> 0.8.0
+Date: Tue, 09 Mar 2021 10:34:52 +0000
+Message-ID: <115503.rc590196879@nixpkgs.nixlore.dev>
+In-Reply-To: <115503.patch.02944a45d9a5@nixpkgs.nixlore.dev>
+References: <115503@nixpkgs.nixlore.dev> <115503.patch.02944a45d9a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115503#discussion_r590196879
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d83286570cedf010976cc6f36a3fd14862a9c51b.
+> diff --git a/pkgs/development/python-modules/defcon/default.nix b/pkgs/development/python-modules/defcon/default.nix
+> @@ -1,18 +1,22 @@
+>  { lib, buildPythonPackage, fetchPypi, pythonOlder
+> -, fonttools
+> +, fonttools, setuptools_scm
+
+```suggestion
+, fonttools, setuptools-scm
+```
