@@ -1,27 +1,17 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tfk8s: init at 0.1.0
-Date: Tue, 09 Mar 2021 17:35:18 +0000
-Message-ID: <115544.rc590578782@nixpkgs.nixlore.dev>
-In-Reply-To: <115544.rc590482548@nixpkgs.nixlore.dev>
-References: <115544@nixpkgs.nixlore.dev> <115544.rc590482548@nixpkgs.nixlore.dev>
+Date: Tue, 09 Mar 2021 17:36:35 +0000
+Message-ID: <115544.r607682527@nixpkgs.nixlore.dev>
+In-Reply-To: <115544@nixpkgs.nixlore.dev>
+References: <115544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115544#discussion_r590578782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115544#pullrequestreview-607682527
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/tfk8s/default.nix b/pkgs/tools/misc/tfk8s/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  doCheck = false;
-> +  runVend = true;
-> +  buildPhase = ''
-> +    make build
-> +  '';
-> +  installPhase = ''
-> +    install -D tfk8s -t $out/bin/
-> +  '';
+@SuperSandro2000 Thanks for all the improvements! Much better now!
 
-Done.
+Edit: Let me know of any further changes.
