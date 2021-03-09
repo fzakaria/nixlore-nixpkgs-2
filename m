@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: 0.18.2 -> 0.19.3
-Date: Tue, 09 Mar 2021 19:26:19 +0000
-Message-ID: <115025.c794341986@nixpkgs.nixlore.dev>
-In-Reply-To: <115025@nixpkgs.nixlore.dev>
-References: <115025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdma-core: python2 -> python3
+Date: Tue, 09 Mar 2021 19:42:24 +0000
+Message-ID: <114918.r607844119@nixpkgs.nixlore.dev>
+In-Reply-To: <114918@nixpkgs.nixlore.dev>
+References: <114918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115025#issuecomment-794341986
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114918#pullrequestreview-607844119
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-builds locally with my config (no nixpkgs-review)
+Approved.
+
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
