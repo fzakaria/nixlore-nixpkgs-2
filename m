@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdctl: 0.6.1 -> 0.7.0
-Date: Tue, 09 Mar 2021 20:03:33 +0000
-Message-ID: <115589.merged.1615320213@nixpkgs.nixlore.dev>
-In-Reply-To: <115589@nixpkgs.nixlore.dev>
-References: <115589@nixpkgs.nixlore.dev>
+Subject: Re: Issue with maturinBuildHook during cross-compilation
+Date: Tue, 09 Mar 2021 20:06:10 +0000
+Message-ID: <115601.c794387656@nixpkgs.nixlore.dev>
+In-Reply-To: <115601@nixpkgs.nixlore.dev>
+References: <115601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115589
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115601#issuecomment-794387656
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e903ffd931ecdb4d40085dbbb7af2f4c31ebe0c.
+Yeah, I've tried including it both in nativeBuildInputs and buildInputs, with no luck. (pythonX is getting passed in from https://github.com/rmcgibbo/pyfst/blob/3fa9ba1b9a772c7987864307ed32dc2d0053e1be/.github/workflows/test.yml#L49)
