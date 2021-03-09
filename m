@@ -1,20 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] perlPackages.Mojolicious: 8.71 -> 9.10
-Date: Tue, 09 Mar 2021 10:32:54 +0000
-Message-ID: <114065.c793686621@nixpkgs.nixlore.dev>
+Date: Tue, 09 Mar 2021 14:10:44 +0000
+Message-ID: <114065.c793948336@nixpkgs.nixlore.dev>
 In-Reply-To: <114065@nixpkgs.nixlore.dev>
 References: <114065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114065#issuecomment-793686621
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114065#issuecomment-793948336
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Built '/nix/store/yln548j0inw67kj2pdvwcpiis3k5p40j-perl5.32.1-PerlIO-Layers-0.012.drv' in 2.2 s.                                                                                            Built '/nix/store/1qc4inkvn7icnky8lz683ahqzkidhs1g-perl5.32.1-WebService-MusicBrainz-1.0.5.drv' in 1.4 s.                                                                                   error: --- Error ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- nixbuilder for '/nix/store/138zqxa7fl3lch9nx7kv4lfjmznvm5mp-perl5.32.1-File-Map-0.67.drv' failed with exit code 255; last 10 log lines:                                                          no configure script, doing nothing                                                                                                                                                          building                                                                                                                                                                                    ld: unknown option: -mmacosx-version-min=10.12                                                                                                                                              Warning: ExtUtils::CBuilder not installed or no compiler detected                                                                                                                           Proceeding with configuration, but compilation may fail during Build                                                                                                                                                                                                                                                                                                                    Created MYMETA.yml and MYMETA.json                                                                                                                                                          Creating new 'Build' script for 'File-Map' version '0.67'                                                                                                                                   Building File-Map                                                                                                                                                                           Error: no compiler detected to compile 'lib/File/Map.c'.  Aborting                                                                                                                        error: --- Error ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- nix1 dependencies of derivation '/nix/store/q1z2wpfqbcmqgjhvwjv9s1n9aqcwnqxl-perl5.32.1-Mojolicious-Plugin-Status-1.12.drv' failed to build                                                    Built '/nix/store/cifk74avjswh5k67w4h3kdgjkccswv5p-source.drv' in 2.3 s.                                                                                                                    Built '/nix/store/srpljvd46w6icidjfy246v2xrj2s9xjn-perl5.32.1-Mojolicious-Plugin-OpenAPI-4.00.drv' in 35.5 s.                                                                               Built '/nix/store/2wdz5ybybqdxzl6hx3l8clplljn4r9ig-perl5.32.1-OpenAPI-Client-1.00.drv' in 8.8 s.                                                                                            Built '/nix/store/3nmcd6frhnxldpn7wj0bxqbrbaas7kbh-perl5.32.1-convos-6.00.drv' in 55.3 s.                                                                                                   error: --- Error ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- nix2 dependencies of derivation '/nix/store/0b7vxli9j8c6cwwcld0jvxbnjnp44f3s-review-shell.drv' failed to build
-```
-
-
-![image](https://user-images.githubusercontent.com/7258858/110457643-273da580-80cb-11eb-83fc-c57c16dfdc82.png)
+@SuperSandro2000 thanks, sounds like `perlPackages.FileMap` needs the same `export LD=$CC` perlPreHook then.
