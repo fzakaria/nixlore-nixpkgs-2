@@ -1,13 +1,13 @@
-From: "fare" <fare@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] Update Gambit, Gerbil, Glow
-Date: Tue, 09 Mar 2021 04:54:25 +0000
-Message-ID: <114449.rc589941460@nixpkgs.nixlore.dev>
+Date: Tue, 09 Mar 2021 04:55:36 +0000
+Message-ID: <114449.rc589941813@nixpkgs.nixlore.dev>
 In-Reply-To: <114449.rc589930661@nixpkgs.nixlore.dev>
 References: <114449@nixpkgs.nixlore.dev> <114449.rc589930661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114449#discussion_r589941460
-X-GitHub-Login: fare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114449#discussion_r589941813
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +annoying—a distraction. Instead, I suggest it can be a inspiration, both ways:
 > +Nix can learn from past object system designs to improve its modularity.
 
-I agree a RFC would be warranted to mark pop as more than "experimental" and "for use only in gerbil and/or packages whose maintainers have explicitly endorsed that object system".
-
-But I depend on pop heavily and would rather not have to either wait for a pop-only PR or strip it from my code. Actually, pop would probably harder to justify adding if no code uses it yet. So that would make it a catch-22.
+At the very least, anything involving changes to `lib/` should be moved to a separate PR.
