@@ -1,17 +1,27 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Issue with maturinBuildHook during cross-compilation
-Date: Tue, 09 Mar 2021 20:22:34 +0000
-Message-ID: <115601.c794405959@nixpkgs.nixlore.dev>
-In-Reply-To: <115601@nixpkgs.nixlore.dev>
-References: <115601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] renoise: Add desktop item
+Date: Tue, 09 Mar 2021 20:36:42 +0000
+Message-ID: <115606.rc590700981@nixpkgs.nixlore.dev>
+In-Reply-To: <115606.rc590679445@nixpkgs.nixlore.dev>
+References: <115606@nixpkgs.nixlore.dev> <115606.rc590679445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115601#issuecomment-794405959
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115606#discussion_r590700981
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have an update: I copied the `maturinBuildHook` shell code into my `default.nix`, and then edited it so that it passes an extra `--interpreter ${python.interpreter}` argument to the maturin command, and this is sufficient to get it to work!
+> diff --git a/pkgs/applications/audio/renoise/default.nix b/pkgs/applications/audio/renoise/default.nix
+> @@ -47,6 +47,18 @@ stdenv.mkDerivation rec {
+> [...]
+> +    // Desktop item
+> +    mkdir -p $out/share/applications
+> +    cp -r Installer/renoise.desktop $out/share/applications/renoise.desktop
+> +
+> +    // Desktop item icons
+> +    mkdir -p $out/share/icons/hicolor/48x48/apps
+> +    mkdir -p $out/share/icons/hicolor/64x64/apps
+> +    mkdir -p $out/share/icons/hicolor/128x128/apps
 
-I do not know _why_ this works, but it seems like `maturin`'s ability to auto-detect the python version by looking at the `PATH` doesn't work in some cross-compilation circumstances...?
+ah good idea, thanks
