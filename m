@@ -1,18 +1,561 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pre-commit: 2.7.1 -> 2.11.0
-Date: Tue, 09 Mar 2021 00:50:26 +0000
-Message-ID: <115460.rc589857596@nixpkgs.nixlore.dev>
-In-Reply-To: <115460.patch.2682b98a527f@nixpkgs.nixlore.dev>
-References: <115460@nixpkgs.nixlore.dev> <115460.patch.2682b98a527f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] network-manager: 1.26.0 -> 1.26.6
+Date: Tue, 09 Mar 2021 00:53:17 +0000
+Message-ID: <115414.c793216784@nixpkgs.nixlore.dev>
+In-Reply-To: <115414@nixpkgs.nixlore.dev>
+References: <115414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115460#discussion_r589857596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115414#issuecomment-793216784
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pre-commit/default.nix b/pkgs/development/python-modules/pre-commit/default.nix
-> @@ -16,13 +16,13 @@
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Please remove future from inputs.
+Result of `nixpkgs-review pr 115414` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+16 packages marked as broken and skipped:
+
+- gimpPlugins.exposureBlend
+- gimpPlugins.focusblur
+- gimpPlugins.texturize
+- gimpPlugins.ufraw
+- libsForQt512.akonadi-calendar
+- libsForQt512.kmail
+- libsForQt512.korganizer
+- openmodelica
+- quodlibet
+- quodlibet-full
+- quodlibet-without-gst-plugins
+- quodlibet-xine
+- quodlibet-xine-full
+- ufraw
+- xfce.xfce4-vala-panel-appmenu-plugin
+- zanshin
+
+  8 packages failed to build and are new build failures:
+
+- calls: log was empty
+- citrix_workspace: log was empty
+- (citrix_workspace_21_01_0): log was empty
+- citrix_workspace_20_04_0: log was empty
+- citrix_workspace_20_06_0: log was empty
+- citrix_workspace_20_09_0: log was empty
+- citrix_workspace_20_10_0: log was empty
+- citrix_workspace_20_12_0: log was empty
+
+498 packages built:
+
+- adapta-gtk-theme
+- almanah
+- apostrophe
+- areca
+- astroid
+- azureus
+- balsa
+- birdfont
+- blueman
+- bolt
+- bomi
+- bookworm
+- calligra
+- cawbird
+- chrome-gnome-shell
+- cinnamon.cinnamon-common
+- cinnamon.cinnamon-control-center
+- cinnamon.cinnamon-gsettings-overrides
+- cinnamon.cinnamon-screensaver
+- cinnamon.iso-flags-png-320x420
+- cinnamon.iso-flags-svg
+- claws-mail
+- claws-mail-gtk3
+- clight
+- deja-dup
+- dino
+- dropbox-cli
+- eclipse-mat
+- eclipses.eclipse-committers
+- eclipses.eclipse-cpp
+- eclipses.eclipse-java
+- eclipses.eclipse-modeling
+- eclipses.eclipse-platform
+- eclipses.eclipse-scala-sdk
+- eclipses.eclipse-sdk
+- eid-mw
+- elementary-planner
+- empathy (gnome3.empathy)
+- eolie
+- ephemeral
+- epiphany (gnome3.epiphany)
+- evolution-data-server (gnome3.evolution-data-server ,gnome3.evolution_data_server)
+- evolution-ews
+- feedreader
+- flatpak
+- flatpak-builder
+- folks (gnome3.folks)
+- fondo
+- fprintd
+- fwupd
+- gajim
+- gammastep
+- geoclue2
+- gfbgraph (gnome3.gfbgraph)
+- gimp
+- gimp-with-plugins
+- gimpPlugins.fourier
+- gimpPlugins.gap
+- gimpPlugins.gimplensfun
+- gimpPlugins.gmic
+- gimpPlugins.lightning
+- gimpPlugins.lqrPlugin
+- gimpPlugins.resynthesizer (gimpPlugins.resynthesizer2)
+- gimpPlugins.waveletSharpen
+- glib-networking (gnome3.glib-networking ,gnome3.glib_networking)
+- gnome-builder
+- gnome-firmware-updater
+- gnome-online-accounts (gnome3.gnome-online-accounts ,gnome3.gnome_online_accounts)
+- gnome-photos (gnome3.gnome-photos)
+- gnome-recipes
+- gnome3.bijiben (gnome3.gnome-notes)
+- gnome3.cheese
+- gnome3.devhelp
+- gnome3.evolution
+- gnome3.file-roller
+- gnome3.geary
+- gnome3.gnome-applets
+- gnome3.gnome-books
+- gnome3.gnome-boxes
+- gnome3.gnome-calendar
+- gnome3.gnome-clocks
+- gnome3.gnome-contacts
+- gnome3.gnome-control-center (gnome3.gnome_control_center)
+- gnome3.gnome-disk-utility
+- gnome3.gnome-documents
+- gnome3.gnome-flashback
+- gnome3.gnome-initial-setup
+- gnome3.gnome-maps
+- gnome3.gnome-music
+- gnome3.gnome-online-miners
+- gnome3.gnome-panel
+- gnome3.gnome-session (gnome3.gnome_session)
+- gnome3.gnome-settings-daemon (gnome3.gnome_settings_daemon)
+- gnome3.gnome-shell (gnome3.gnome_shell)
+- gnome3.gnome-software
+- gnome3.gnome-terminal (gnome3.gnome_terminal)
+- gnome3.gnome-todo
+- gnome3.gnome-tweaks (gnome3.gnome-tweak-tool)
+- gnome3.gnome-user-share
+- gnome3.gnome-weather
+- gnome3.gpaste
+- grilo-plugins (gnome3.grilo-plugins)
+- gnome3.gvfs
+- libgdata (gnome3.libgdata)
+- libgepub (gnome3.libgepub)
+- libzapojit (gnome3.libzapojit)
+- gnome3.mutter
+- pantheon.mutter (gnome3.mutter334)
+- gnome3.nautilus
+- gnome3.nautilus-python
+- networkmanager-fortisslvpn (gnome3.networkmanager-fortisslvpn)
+- networkmanager-iodine (gnome3.networkmanager-iodine)
+- networkmanager-l2tp (gnome3.networkmanager-l2tp)
+- networkmanager-openconnect (gnome3.networkmanager-openconnect)
+- networkmanager-openvpn (gnome3.networkmanager-openvpn)
+- networkmanager-vpnc (gnome3.networkmanager-vpnc)
+- networkmanagerapplet (gnome3.networkmanagerapplet)
+- gnome3.polari
+- gnome3.pomodoro
+- gnome3.rygel
+- shotwell (gnome3.shotwell)
+- gnome3.sushi
+- gnome3.totem
+- tracker (gnome3.tracker)
+- tracker-miners (gnome3.tracker-miners)
+- webkitgtk (gnome3.webkitgtk)
+- yelp (gnome3.yelp)
+- gnomeExtensions.gsconnect
+- gnomeExtensions.night-theme-switcher
+- gnomeExtensions.system-monitor
+- gnucash
+- gnvim
+- gnvim-unwrapped
+- googleearth
+- gsignond
+- gsignondPlugins.lastfm
+- gsignondPlugins.mail
+- gsignondPlugins.oauth
+- gsignondPlugins.sasl
+- gthumb
+- guitarix
+- haskellPackages.reflex-dom
+- haskellPackages.webkit2gtk3-javascriptcore
+- hexchat
+- inkscape
+- ipscan
+- iso-flags
+- libsForQt5.akonadi-calendar (kdeApplications.akonadi-calendar ,libsForQt515.akonadi-calendar)
+- kdeApplications.akonadiconsole
+- kdeApplications.baloo-widgets
+- libsForQt5.bomber (kdeApplications.bomber ,libsForQt515.bomber)
+- libsForQt5.bovo (kdeApplications.bovo ,libsForQt515.bovo)
+- kdeApplications.calendarsupport
+- libsForQt5.dolphin (kdeApplications.dolphin ,libsForQt515.dolphin)
+- kdeApplications.dolphin-plugins
+- libsForQt5.dragon (kdeApplications.dragon ,libsForQt515.dragon)
+- kdeApplications.eventviews
+- libsForQt5.granatier (kdeApplications.granatier ,libsForQt515.granatier)
+- libsForQt5.gwenview (kdeApplications.gwenview ,libsForQt515.gwenview)
+- kdeApplications.incidenceeditor
+- kdeApplications.kalarm
+- kdeApplications.kalarmcal
+- libsForQt5.kapman (kdeApplications.kapman ,libsForQt515.kapman)
+- libsForQt5.kate (kdeApplications.kate ,libsForQt515.kate)
+- libsForQt5.katomic (kdeApplications.katomic ,libsForQt515.katomic)
+- libsForQt5.kblackbox (kdeApplications.kblackbox ,libsForQt515.kblackbox)
+- libsForQt5.kblocks (kdeApplications.kblocks ,libsForQt515.kblocks)
+- libsForQt5.kbounce (kdeApplications.kbounce ,libsForQt515.kbounce)
+- kdeApplications.kbreakout
+- kdeApplications.kcalutils
+- kdeApplications.kdepim-addons
+- kdeApplications.kdepim-runtime
+- libsForQt5.kdiamond (kdeApplications.kdiamond ,libsForQt515.kdiamond)
+- libsForQt5.kget (kdeApplications.kget ,libsForQt515.kget)
+- libsForQt5.khelpcenter (kdeApplications.khelpcenter ,libsForQt515.khelpcenter)
+- libsForQt5.kigo (kdeApplications.kigo ,libsForQt515.kigo)
+- libsForQt5.killbots (kdeApplications.killbots ,libsForQt515.killbots)
+- kdeApplications.kio-extras
+- libsForQt5.klines (kdeApplications.klines ,libsForQt515.klines)
+- kdeApplications.kmahjongg
+- libsForQt5.kmail (kdeApplications.kmail ,libsForQt515.kmail)
+- libsForQt5.kmines (kdeApplications.kmines ,libsForQt515.kmines)
+- libsForQt5.kmix (kdeApplications.kmix ,libsForQt515.kmix)
+- libsForQt5.knavalbattle (kdeApplications.knavalbattle ,libsForQt515.knavalbattle)
+- libsForQt5.knetwalk (kdeApplications.knetwalk ,libsForQt515.knetwalk)
+- libsForQt5.knights (kdeApplications.knights ,libsForQt515.knights)
+- kdeApplications.knotes
+- kdeApplications.kolf
+- libsForQt5.kollision (kdeApplications.kollision ,libsForQt515.kollision)
+- libsForQt5.kolourpaint (kdeApplications.kolourpaint ,libsForQt515.kolourpaint)
+- kdeApplications.konqueror
+- kdeApplications.konquest
+- libsForQt5.konsole (kdeApplications.konsole ,libsForQt515.konsole)
+- libsForQt5.korganizer (kdeApplications.korganizer ,libsForQt515.korganizer)
+- kdeApplications.kpat
+- libsForQt5.kreversi (kdeApplications.kreversi ,libsForQt515.kreversi)
+- libsForQt5.krfb (kdeApplications.krfb ,libsForQt515.krfb)
+- libsForQt5.kshisen (kdeApplications.kshisen ,libsForQt515.kshisen)
+- kdeApplications.kspaceduel
+- libsForQt5.ksquares (kdeApplications.ksquares ,libsForQt515.ksquares)
+- kdeApplications.ksudoku
+- kdeApplications.ktnef
+- libsForQt5.kwalletmanager (kdeApplications.kwalletmanager ,libsForQt515.kwalletmanager)
+- kdeApplications.libkdegames
+- libsForQt5.picmi (kdeApplications.picmi ,libsForQt515.picmi)
+- libsForQt5.yakuake (kdeApplications.yakuake ,libsForQt515.yakuake)
+- libsForQt5.kdelibs4support (kdeFrameworks.kdelibs4support ,libsForQt515.kdelibs4support)
+- libsForQt5.networkmanager-qt (kdeFrameworks.networkmanager-qt ,libsForQt515.networkmanager-qt)
+- kdev-php
+- kdev-python
+- kdevelop
+- kdevelop-unwrapped
+- kicad-small
+- kicad-unstable-small
+- kile
+- kmplayer
+- kmymoney
+- libnma
+- libproxy
+- libquvi
+- libsForQt5.alkimia (libsForQt515.alkimia)
+- plasma5.discover (libsForQt5.discover)
+- plasma5.kde-cli-tools (libsForQt5.kde-cli-tools)
+- plasma5.kdeplasma-addons (libsForQt5.kdeplasma-addons)
+- plasma5.khotkeys (libsForQt5.khotkeys)
+- plasma5.kinfocenter (libsForQt5.kinfocenter)
+- plasma5.kmenuedit (libsForQt5.kmenuedit)
+- libsForQt5.krohnkite (libsForQt515.krohnkite)
+- plasma5.kscreenlocker (libsForQt5.kscreenlocker)
+- plasma5.ksysguard (libsForQt5.ksysguard)
+- plasma5.kwin (libsForQt5.kwin)
+- libsForQt5.kwin-dynamic-workspaces (libsForQt515.kwin-dynamic-workspaces)
+- libsForQt5.kwin-tiling (libsForQt515.kwin-tiling)
+- plasma5.plasma-desktop (libsForQt5.plasma-desktop)
+- plasma5.plasma-nm (libsForQt5.plasma-nm)
+- plasma5.plasma-vault (libsForQt5.plasma-vault)
+- plasma5.plasma-workspace (libsForQt5.plasma-workspace)
+- plasma5.powerdevil (libsForQt5.powerdevil)
+- plasma5.systemsettings (libsForQt5.systemsettings)
+- libsForQt512.alkimia
+- libsForQt512.bomber
+- libsForQt512.bovo
+- libsForQt512.discover
+- libsForQt512.dolphin
+- libsForQt512.dragon
+- libsForQt512.granatier
+- libsForQt512.gwenview
+- libsForQt512.kapman
+- libsForQt512.kate
+- libsForQt512.katomic
+- libsForQt512.kblackbox
+- libsForQt512.kblocks
+- libsForQt512.kbounce
+- libsForQt512.kde-cli-tools
+- libsForQt512.kdelibs4support
+- libsForQt512.kdeplasma-addons
+- libsForQt512.kdiamond
+- libsForQt512.kget
+- libsForQt512.khelpcenter
+- libsForQt512.khotkeys
+- libsForQt512.kigo
+- libsForQt512.killbots
+- libsForQt512.kinfocenter
+- libsForQt512.klines
+- libsForQt512.kmenuedit
+- libsForQt512.kmines
+- libsForQt512.kmix
+- libsForQt512.knavalbattle
+- libsForQt512.knetwalk
+- libsForQt512.knights
+- libsForQt512.kollision
+- libsForQt512.kolourpaint
+- libsForQt512.konsole
+- libsForQt512.kreversi
+- libsForQt512.krfb
+- libsForQt512.krohnkite
+- libsForQt512.kscreenlocker
+- libsForQt512.kshisen
+- libsForQt512.ksquares
+- libsForQt512.ksysguard
+- libsForQt512.kwalletmanager
+- libsForQt512.kwin
+- libsForQt512.kwin-dynamic-workspaces
+- libsForQt512.kwin-tiling
+- libsForQt512.networkmanager-qt
+- libsForQt512.picmi
+- libsForQt512.plasma-desktop
+- libsForQt512.plasma-nm
+- libsForQt512.plasma-vault
+- libsForQt512.plasma-workspace
+- libsForQt512.powerdevil
+- libsForQt512.systemsettings
+- libsForQt512.yakuake
+- libsForQt514.akonadi-calendar
+- libsForQt514.alkimia
+- libsForQt514.bomber
+- libsForQt514.bovo
+- libsForQt514.discover
+- libsForQt514.dolphin
+- libsForQt514.dragon
+- libsForQt514.granatier
+- libsForQt514.gwenview
+- libsForQt514.kapman
+- libsForQt514.kate
+- libsForQt514.katomic
+- libsForQt514.kblackbox
+- libsForQt514.kblocks
+- libsForQt514.kbounce
+- libsForQt514.kde-cli-tools
+- libsForQt514.kdelibs4support
+- libsForQt514.kdeplasma-addons
+- libsForQt514.kdiamond
+- libsForQt514.kget
+- libsForQt514.khelpcenter
+- libsForQt514.khotkeys
+- libsForQt514.kigo
+- libsForQt514.killbots
+- libsForQt514.kinfocenter
+- libsForQt514.klines
+- libsForQt514.kmail
+- libsForQt514.kmenuedit
+- libsForQt514.kmines
+- libsForQt514.kmix
+- libsForQt514.knavalbattle
+- libsForQt514.knetwalk
+- libsForQt514.knights
+- libsForQt514.kollision
+- libsForQt514.kolourpaint
+- libsForQt514.konsole
+- libsForQt514.korganizer
+- libsForQt514.kreversi
+- libsForQt514.krfb
+- libsForQt514.krohnkite
+- libsForQt514.kscreenlocker
+- libsForQt514.kshisen
+- libsForQt514.ksquares
+- libsForQt514.ksysguard
+- libsForQt514.kwalletmanager
+- libsForQt514.kwin
+- libsForQt514.kwin-dynamic-workspaces
+- libsForQt514.kwin-tiling
+- libsForQt514.networkmanager-qt
+- libsForQt514.picmi
+- libsForQt514.plasma-desktop
+- libsForQt514.plasma-nm
+- libsForQt514.plasma-vault
+- libsForQt514.plasma-workspace
+- libsForQt514.powerdevil
+- libsForQt514.systemsettings
+- libsForQt514.yakuake
+- liferea
+- lollypop
+- luakit
+- lutris
+- lutris-free
+- lutris-unwrapped
+- mailnagWithPlugins
+- malcontent-ui
+- mate.atril
+- mate.mate-user-guide
+- mavproxy
+- megatools
+- meteo
+- midori-unwrapped
+- mmex
+- monitor
+- mopidy-iris
+- mopidy-local
+- mopidy-mopify
+- mopidy-mpd
+- mopidy-mpris
+- mopidy-musicbox-webclient
+- mopidy-somafm
+- mopidy-soundcloud
+- mopidy-spotify-tunigo
+- mopidy-tunein
+- mopidy-youtube
+- nasc
+- networkmanager
+- networkmanager_dmenu
+- networkmanager_strongswan
+- newsflash
+- next
+- nm-tray
+- notes-up
+- olifant
+- onboard
+- osmo
+- pantheon.appcenter
+- pantheon.contractor
+- pantheon.elementary-calendar
+- pantheon.elementary-capnet-assist
+- pantheon.elementary-code
+- pantheon.elementary-dpms-helper
+- pantheon.elementary-files
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-photos
+- pantheon.elementary-session-settings
+- pantheon.elementary-settings-daemon
+- pantheon.extra-elementary-contracts
+- pantheon.gala
+- pantheon.notes-up
+- pantheon.pantheon-agent-geoclue2
+- pantheon.sideload
+- pantheon.switchboard-plug-a11y
+- pantheon.switchboard-plug-mouse-touchpad
+- pantheon.switchboard-plug-network
+- pantheon.switchboard-plug-onlineaccounts
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-bluetooth
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-indicator-network
+- pantheon.wingpanel-indicator-nightlight
+- pantheon.wingpanel-indicator-notifications
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-indicator-session
+- pantheon.wingpanel-indicator-sound
+- pantheon.wingpanel-with-indicators
+- portfolio
+- python27Packages.python-dbusmock
+- python27Packages.wxPython_4_0
+- python37Packages.kicad
+- python37Packages.python-dbusmock
+- python37Packages.wxPython_4_0
+- python38Packages.kicad
+- python38Packages.python-dbusmock
+- python38Packages.wxPython_4_0
+- pytrainer
+- qtcurve
+- quilter
+- qutebrowser
+- quvi
+- rednotebook
+- redshift
+- redshift-plasma-applet
+- redshift-wlr
+- remmina
+- setzer
+- soundkonverter
+- sparkleshare
+- strongswanNM
+- sublime-music
+- surf
+- surf-display
+- swt
+- tellico
+- tootle
+- tunefish
+- tuxguitar
+- ulauncher
+- viking
+- vimb-unwrapped
+- vocal
+- vuze
+- wacomtablet
+- webkit2-sharp
+- wpa_supplicant_gui
+- xdg-desktop-portal
+- xdg-desktop-portal-gtk
+- xfce.orage
+- xfce.xfce4-battery-plugin (xfce.xfce4_battery_plugin)
+- xfce.xfce4-clipman-plugin (xfce.xfce4_clipman_plugin)
+- xfce.xfce4-cpufreq-plugin (xfce.xfce4_cpufreq_plugin)
+- xfce.xfce4-cpugraph-plugin (xfce.xfce4_cpugraph_plugin)
+- xfce.xfce4-datetime-plugin (xfce.xfce4_datetime_plugin)
+- xfce.xfce4-dict
+- xfce.xfce4-dockbarx-plugin (xfce.xfce4_dockbarx_plugin)
+- xfce.xfce4-embed-plugin (xfce.xfce4_embed_plugin)
+- xfce.xfce4-eyes-plugin (xfce.xfce4_eyes_plugin)
+- xfce.xfce4-fsguard-plugin (xfce.xfce4_fsguard_plugin)
+- xfce.xfce4-genmon-plugin (xfce.xfce4_genmon_plugin)
+- xfce.xfce4-hardware-monitor-plugin (xfce.xfce4_hardware_monitor_plugin)
+- xfce.xfce4-mailwatch-plugin (xfce.xfce4_mailwatch_plugin)
+- xfce.xfce4-mpc-plugin (xfce.xfce4_mpc_plugin)
+- xfce.xfce4-namebar-plugin (xfce.xfce4_namebar_plugin)
+- xfce.xfce4-netload-plugin (xfce.xfce4_netload_plugin)
+- xfce.xfce4-notes-plugin (xfce.xfce4_notes_plugin)
+- xfce.xfce4notifyd (xfce.xfce4-notifyd)
+- xfce.xfce4panel (xfce.xfce4-panel ,xfce.xfce4panel_gtk3)
+- xfce.xfce4-pulseaudio-plugin (xfce.xfce4_pulseaudio_plugin)
+- xfce.xfce4-screenshooter
+- xfce.xfce4-sensors-plugin (xfce.xfce4_sensors_plugin)
+- xfce.xfce4-systemload-plugin (xfce.xfce4_systemload_plugin)
+- xfce.xfce4-timer-plugin (xfce.xfce4_timer_plugin)
+- xfce.xfce4-verve-plugin (xfce.xfce4_verve_plugin)
+- xfce.xfce4-weather-plugin (xfce.xfce4_weather_plugin)
+- xfce.xfce4-whiskermenu-plugin (xfce.xfce4_whiskermenu_plugin)
+- xfce.xfce4-windowck-plugin (xfce.xfce4_windowck_plugin)
+- xfce.xfce4-xkb-plugin (xfce.xfce4_xkb_plugin)
+- xiphos
+- xmonad_log_applet
+- xmonad_log_applet_xfce
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+adapta-gtk-theme:
+
+warning: EvalError
+Cannot evaluate attribute ‘adapta-gtk-theme’ in ‘/nix/store/f9mdh1phbjilf50qw06ds60dmzjw9f6m-nixpkgs’.
+
+-----
+
+calls sucessfully build manually and citrix_workspace requires a manual file download.
