@@ -1,19 +1,31 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metamath: fix cross-compilation and update license
-Date: Tue, 09 Mar 2021 13:31:17 +0000
-Message-ID: <115533.c793901752@nixpkgs.nixlore.dev>
-In-Reply-To: <115533@nixpkgs.nixlore.dev>
-References: <115533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jre_minimal: strip libraries
+Date: Tue, 09 Mar 2021 13:32:50 +0000
+Message-ID: <115523.rc590371074@nixpkgs.nixlore.dev>
+In-Reply-To: <115523.patch.d3e904068665@nixpkgs.nixlore.dev>
+References: <115523@nixpkgs.nixlore.dev> <115523.patch.d3e904068665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115533#issuecomment-793901752
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115523#discussion_r590371074
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115533` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/compilers/openjdk/jre.nix b/pkgs/development/compilers/openjdk/jre.nix
+> @@ -1,19 +1,33 @@
+> [...]
+> -  '';
+> +  } (''
+> +      jlink ${toString(jlinkOptions)} --module-path ${jdk}/lib/openjdk/jmods --add-modules ${lib.concatStringsSep "," modules} --output $out
+> +      ''
+> +      + lib.optionalString strip ''
+> +          strip -p --strip-unneeded $out/lib/*.so $out/lib/server/*.so
+> +      ''
+> +      + ''
 
-  1 package built:
-
-- metamath
+```suggestion
+      '' + lib.optionalString strip ''
+          strip -p --strip-unneeded $out/lib/*.so $out/lib/server/*.so
+      '' + ''
+```
