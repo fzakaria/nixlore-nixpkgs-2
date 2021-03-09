@@ -1,40 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slurm: 20.11.3.1 -> 20.11.4.1
-Date: Tue, 09 Mar 2021 16:11:28 +0000
-Message-ID: <115563.patch.4c8e3d6f20e4@nixpkgs.nixlore.dev>
-In-Reply-To: <115563@nixpkgs.nixlore.dev>
-References: <115563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-coreutils: 0.0.3 -> 0.0.4
+Date: Tue, 09 Mar 2021 16:11:40 +0000
+Message-ID: <115556.c794101763@nixpkgs.nixlore.dev>
+In-Reply-To: <115556@nixpkgs.nixlore.dev>
+References: <115556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115563/commits/4c8e3d6f20e4e2e4580ba3a69d227058826d5e91
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115556#issuecomment-794101763
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/computing/slurm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 115556` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/computing/slurm/default.nix b/pkgs/servers/computing/slurm/default.nix
-index d9b237a60629..c28a6acf2b64 100644
---- a/pkgs/servers/computing/slurm/default.nix
-+++ b/pkgs/servers/computing/slurm/default.nix
-@@ -9,7 +9,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "slurm";
--  version = "20.11.3.1";
-+  version = "20.11.4.1";
- 
-   # N.B. We use github release tags instead of https://www.schedmd.com/downloads.php
-   # because the latter does not keep older releases.
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-     repo = "slurm";
-     # The release tags use - instead of .
-     rev = "${pname}-${builtins.replaceStrings ["."] ["-"] version}";
--    sha256 = "1601h7gid7fyvgmvrmz0h0xkxd7whp06rmj03822bv1szqr20xyy";
-+    sha256 = "sha256-rJCIV+dQaC6kCenp4fyPUYBztOlleZtNzCaaKkDHafg=";
-   };
- 
-   outputs = [ "out" "dev" ];
+  1 package built:
+
+- uutils-coreutils
