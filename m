@@ -1,27 +1,20 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zerobin: update to v1.0.5
-Date: Sat, 06 Mar 2021 09:17:09 +0000
-Message-ID: <98734.rc588857837@nixpkgs.nixlore.dev>
-In-Reply-To: <98734.patch.a9ce4c4a0ea0@nixpkgs.nixlore.dev>
-References: <98734@nixpkgs.nixlore.dev> <98734.patch.a9ce4c4a0ea0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-task: 2.8.1 -> 3.0.0
+Date: Tue, 09 Mar 2021 17:23:33 +0000
+Message-ID: <98959.c794193145@nixpkgs.nixlore.dev>
+In-Reply-To: <98959@nixpkgs.nixlore.dev>
+References: <98959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98734#discussion_r588857837
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98959#issuecomment-794193145
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/zerobin/default.nix b/pkgs/applications/networking/zerobin/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +
-> +    # relax version constraints of some dependencies
-> +    substituteInPlace setup.cfg \
-> +      --replace "bleach==3.1.5" "bleach>=3.1.5,<4" \
-> +      --replace "bottle==0.12.18" "bottle>=0.12.18,<1" \
-> +      --replace "Paste==3.4.3" "Paste>=3.4.3,<4"
-> +  '';
-> +  buildPhase = ''
+This PR didn't work because you didn't specify a valid hash in `vendorSha256`.
 
-`runHook preBuild` and `runHook postBuild`.
+I'm guessing this used to work before because go-task used to bundle its dependencies in the source tarball.
+But since recent go-task releases don't bundle the dependencies anymore, Nix has to download the dependencies separately and verify that the hash is correct.
+
+See #115578 for a PR updating to the latest release.
