@@ -1,31 +1,19 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "ldeck" <ldeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/privoxy: add https and settings options
-Date: Tue, 09 Mar 2021 20:29:26 +0000
-Message-ID: <115005.c794413786@nixpkgs.nixlore.dev>
-In-Reply-To: <115005@nixpkgs.nixlore.dev>
-References: <115005@nixpkgs.nixlore.dev>
+Subject: Re: Please add derivations for Amazon Corretto JDK (8, 11, 15)
+Date: Tue, 09 Mar 2021 22:21:34 +0000
+Message-ID: <114795.c794534222@nixpkgs.nixlore.dev>
+In-Reply-To: <114795@nixpkgs.nixlore.dev>
+References: <114795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115005#issuecomment-794413786
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114795#issuecomment-794534222
+X-GitHub-Login: ldeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, so that would translate into this:
+I'd misread the prerequisites for AWS CDK (https://cdkworkshop.com/15-prerequisites/800-java.html), actually. 
 
-```
-    settings = {
-      toggle = true;
-      forward = [ "/  ."
-                ];
-      forward-socks5t = ".onion/ 127.0.0.1:9050 .";
-      forward = [ "192.168.*.*/  ."
-                  "10.*.*.*/  ."
-                  "127.*.*.*/  ."
-                  "localhost/  ."
-                ];
-    };
-```
+Nevertheless, other packager managers (e.g., Homebrew's [correto cask](https://formulae.brew.sh/cask/corretto)) seem to provide this as a package, so I thought it would be useful for it to be available via nix.
 
-So there would still be two `forward` definitions, right?
+Perhaps rather than building from source, it could be a derivation linking to the official packages?
