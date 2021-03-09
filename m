@@ -1,49 +1,86 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "kennyballou" <kennyballou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] suitesparse: 5.8.1 -> 5.9.0
-Date: Tue, 09 Mar 2021 17:05:36 +0000
-Message-ID: <115575.patch.e09e7154172f@nixpkgs.nixlore.dev>
-In-Reply-To: <115575@nixpkgs.nixlore.dev>
-References: <115575@nixpkgs.nixlore.dev>
+Subject: pympress|python-gi missing GLIBC
+Date: Tue, 09 Mar 2021 17:10:56 +0000
+Message-ID: <115576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115575/commits/e09e7154172f2765d286d227d812471a1c8f8ba6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115576
+X-GitHub-Login: kennyballou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/science/math/suitesparse/default.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/development/libraries/science/math/suitesparse/default.nix b/pkgs/development/libraries/science/math/suitesparse/default.nix
-index f0c82e7190f9..e053d5bcf342 100644
---- a/pkgs/development/libraries/science/math/suitesparse/default.nix
-+++ b/pkgs/development/libraries/science/math/suitesparse/default.nix
-@@ -12,7 +12,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "suitesparse";
--  version = "5.8.1";
-+  version = "5.9.0";
- 
-   outputs = [ "out" "dev" "doc" ];
- 
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-     owner = "DrTimothyAldenDavis";
-     repo = "SuiteSparse";
-     rev = "v${version}";
--    sha256 = "0qjlyfxs8s48rs63c2fzspisgq1kk4bwkgnhmh125hgkdhrq2w1c";
-+    sha256 = "sha256-tvwpSVgZrfYZHXHN8OQF0Y/aJM03JHGPFok7hUqPE/4=";
-   };
- 
-   nativeBuildInputs = [
-@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
-     "CUBLAS_LIB=${cudatoolkit}/lib/libcublas.so"
-   ] ++ lib.optionals stdenv.isDarwin [
-     # Unless these are set, the build will attempt to use `Accelerate` on darwin, see:
--    # https://github.com/DrTimothyAldenDavis/SuiteSparse/blob/v5.8.1/SuiteSparse_config/SuiteSparse_config.mk#L368
-+    # https://github.com/DrTimothyAldenDavis/SuiteSparse/blob/v5.9.0/SuiteSparse_config/SuiteSparse_config.mk#L368
-     "BLAS=-lblas"
-     "LAPACK=-llapack"
-   ]
+After installing `pympress` though `nix-env` and attempting to execute `pympress slides.pdf`, the following stack trace is returned:
+```
+Traceback (most recent call last):
+  File "/nix/store/b9624h1jpr90k40cv3mw9b89i35jnaj2-pympress-1.5.1/bin/..pympress-wrapped-wrapped", line 6, in <module>
+    from pympress.__main__ import main
+  File "/nix/store/b9624h1jpr90k40cv3mw9b89i35jnaj2-pympress-1.5.1/lib/python3.8/site-packages/pympress/__main__.py", line 66, in <module>
+    import gi
+  File "/nix/store/463l6zzw36is0jdpasyb5m570c2iyg3z-python-environment/lib/python3.8/site-packages/gi/__init__.py", line 40, in <module>
+    from . import _gi
+ImportError: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /nix/store/5i172qh374nls3canh28ydniqkgliv11-glib-2.66.4/lib/libglib-2.0.so.0)
+```
+This likely indicates a missing dependency or package build issue?
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix-env -i pympress`
+2. `pympress`
+
+**Expected behavior**
+No stack trace, trying out the application for a presentation, not sure what to expect otherwise.
+
+**Additional context**
+
+Using latest nixpkgs unstable, NixOS/nixpkgs@a2b0ea6865b2346ceb015259c76e111dcca039c5.
+
+Uninstalling and then building and installing shows a different error that appears more of an upstream issue(?):
+```bash
+nix-env --uninstall pympress
+nix build nixpkgs.pympress
+nix-env -iA nixpkgs.pympress
+pympress
+```
+```
+<... lots of GTK warnings ... >
+ged' is invalid for instance '0xde85f0' of type 'GInotifyFileMonitor'
+  self.add_from_file(util.get_ui_resource_file(resource_name))
+Traceback (most recent call last):
+  File "/nix/store/4j5j6m9i8g1j02ijxmdn69lmw7r3gvwi-pympress-1.5.1/bin/..pympress-wrapped-wrapped", line 9, in <module>
+    sys.exit(main())
+  File "/nix/store/4j5j6m9i8g1j02ijxmdn69lmw7r3gvwi-pympress-1.5.1/lib/python3.8/site-packages/pympress/__main__.py", line 167, in main
+    gui = ui.UI()
+  File "/nix/store/4j5j6m9i8g1j02ijxmdn69lmw7r3gvwi-pympress-1.5.1/lib/python3.8/site-packages/pympress/ui.py", line 209, in __init__
+    self.make_cwin()
+  File "/nix/store/4j5j6m9i8g1j02ijxmdn69lmw7r3gvwi-pympress-1.5.1/lib/python3.8/site-packages/pympress/ui.py", line 252, in make_cwin
+    self.c_frame.set_property("yalign", self.config.getfloat('content', 'yalign'))
+TypeError: object of type `GtkAspectFrame' does not have property `yalign'
+```
+**Notify maintainers**
+
+CC: @tbenst
+
+**Metadata**
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.18, NixOS, 20.09.3341.df8e3bd1109 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(root): `"nixos-20.09.3398.f26c6ddc472"`
+ - channels(kb): `"nixpkgs-21.05pre273941.a2b0ea6865b"`
+ - nixpkgs: `/home/kb/.nix-defexpr/channels/nixpkgs`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/115576
