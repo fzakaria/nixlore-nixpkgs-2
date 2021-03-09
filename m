@@ -1,35 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <fabian.affolter@fedoraproject.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] uptimed: 0.4.2 -> 0.4.3
-Date: Tue, 09 Mar 2021 23:27:50 +0000
-Message-ID: <115648.patch.74bda8f39248@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] uptimed: specify license
+Date: Tue, 09 Mar 2021 23:27:51 +0000
+Message-ID: <115648.patch.88ed7547931b@nixpkgs.nixlore.dev>
 In-Reply-To: <115648@nixpkgs.nixlore.dev>
 References: <115648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115648/commits/74bda8f3924812be70d5ac38c692c18d80171553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115648/commits/88ed7547931b579b6d9d9b33af3a28c581d4621e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/uptimed/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/system/uptimed/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/system/uptimed/default.nix b/pkgs/tools/system/uptimed/default.nix
-index 0e427a66b261..03f77eecfc38 100644
+index 03f77eecfc38..170e0a0c28d6 100644
 --- a/pkgs/tools/system/uptimed/default.nix
 +++ b/pkgs/tools/system/uptimed/default.nix
-@@ -2,10 +2,10 @@
+@@ -23,7 +23,8 @@ stdenv.mkDerivation rec {
+       which can also easily be used to show your records on a web page.
+     '';
+     homepage = "https://github.com/rpodgorny/uptimed/";
+-    license = licenses.gpl2;
++    license = with licenses; [ gpl2Only lgpl21Plus ];
++    maintainers = with maintainers; [ ];
+     platforms = platforms.linux;
+   };
  
- stdenv.mkDerivation rec {
-   pname = "uptimed";
--  version = "0.4.2";
-+  version = "0.4.3";
- 
-   src = fetchFromGitHub {
--    sha256 = "0wnnpjfxnycigqj6hag0n6p5piss8cv40y9jda72d9s4df5n91z8";
-+    sha256 = "sha256-X/LnH+EWjXlw8RktfL4ckAUmP2DPV1qlb6Ii4N985cU=";
-     rev = "v${version}";
-     repo = "uptimed";
-     owner = "rpodgorny";
