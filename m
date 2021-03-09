@@ -1,36 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solr: 8.6.3 -> 8.8.1
-Date: Tue, 09 Mar 2021 20:47:54 +0000
-Message-ID: <115613.patch.143b3b4f3566@nixpkgs.nixlore.dev>
-In-Reply-To: <115613@nixpkgs.nixlore.dev>
-References: <115613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] NixOS: services.{openiscsi, target}, boot.iscsi-initiator: init
+Date: Tue, 09 Mar 2021 20:48:29 +0000
+Message-ID: <115590.rc590708333@nixpkgs.nixlore.dev>
+In-Reply-To: <115590.patch.47598c476ad8@nixpkgs.nixlore.dev>
+References: <115590@nixpkgs.nixlore.dev> <115590.patch.47598c476ad8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115613/commits/143b3b4f3566af09ae037190c6dbc91f6dd86849
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115590#discussion_r590708333
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/search/solr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/iscsi/root-initiator.nix b/nixos/modules/services/networking/iscsi/root-initiator.nix
+> @@ -0,0 +1,136 @@
+> [...]
+> +    networking.useDHCP = false; # Required to set useNetworkd = true
+> +
+> +    boot.initrd = {
+> +      network.enable = true;
+> +
+> +      # By default, the stage-1 disables the network and resets the interfaces
+> +      # on startup. Since our startup disks are on the network, we can't let
+> +      # the network notwork.
 
-diff --git a/pkgs/servers/search/solr/default.nix b/pkgs/servers/search/solr/default.nix
-index 479a7616ae15..b3ff4aa3fa0e 100644
---- a/pkgs/servers/search/solr/default.nix
-+++ b/pkgs/servers/search/solr/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "solr";
--  version = "8.6.3";
-+  version = "8.8.1";
- 
-   src = fetchurl {
-     url = "mirror://apache/lucene/${pname}/${version}/${pname}-${version}.tgz";
--    sha256 = "0mbbmamajamxzcvdlrzx9wmv26kg9nhg9bzazk176dhhx3rjajf2";
-+    sha256 = "sha256-ALVzr9OuCj3U/3lmjuPEGTofxoGusDHamnOF+8AcHx0=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+```suggestion
+      # the network not work.
+```
