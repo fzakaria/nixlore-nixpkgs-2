@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Hercules CI updates
-Date: Tue, 09 Mar 2021 21:45:48 +0000
-Message-ID: <115330.merged.1615326348@nixpkgs.nixlore.dev>
-In-Reply-To: <115330@nixpkgs.nixlore.dev>
-References: <115330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grafana*: package updates
+Date: Tue, 09 Mar 2021 21:46:44 +0000
+Message-ID: <115366.c794499605@nixpkgs.nixlore.dev>
+In-Reply-To: <115366@nixpkgs.nixlore.dev>
+References: <115366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115330
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115366#issuecomment-794499605
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as d061acd4fac9586db12d3e657bc16d305bdbb447.
+Backported grafana bump as 2821518e36047af33385a3bd302c9c30c0a442c4 to 20.09.
