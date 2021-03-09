@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "abbec" <abbec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PlaidML
-Date: Fri, 05 Mar 2021 16:02:19 +0000
-Message-ID: <97056.c791513034@nixpkgs.nixlore.dev>
-In-Reply-To: <97056@nixpkgs.nixlore.dev>
-References: <97056@nixpkgs.nixlore.dev>
+Subject: Re: cross-compiling for Windows on Darwin fails at mcfgthreads
+Date: Tue, 09 Mar 2021 13:56:32 +0000
+Message-ID: <97214.c793931197@nixpkgs.nixlore.dev>
+In-Reply-To: <97214@nixpkgs.nixlore.dev>
+References: <97214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97056#issuecomment-791513034
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97214#issuecomment-793931197
+X-GitHub-Login: abbec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+I also get this exact same bug. Any ideas on where to start looking?
