@@ -1,31 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pika-backup: init at 0.2.1
-Date: Tue, 09 Mar 2021 17:39:09 +0000
-Message-ID: <115573.c794213704@nixpkgs.nixlore.dev>
-In-Reply-To: <115573@nixpkgs.nixlore.dev>
-References: <115573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] systemd: add the modprobe service
+Date: Tue, 09 Mar 2021 17:39:37 +0000
+Message-ID: <115584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115573#issuecomment-794213704
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115584
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115573` at 33af2e02 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built:
+The iscsi package's unit depends on `modprobe@.service`, which unfortunately requires patching.
 
-- pika-backup <https://gist.github.com/30c7c18c28298cb019263dc76dcd2b87>
+###### Things done
 
-  1 suggestion:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/applications/backup/pika-backup/default.nix:39:5:
-```
-   |
-39 |     (substituteAll {
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115584
+base-commit: b2389fe24e554b3a1e13f023bd4c1821bd1b6ea6
