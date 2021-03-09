@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "t0yv0" <t0yv0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ticker: 3.1.8 -> 3.1.9
-Date: Tue, 09 Mar 2021 22:33:26 +0000
-Message-ID: <115633.patch.657a02843bdc@nixpkgs.nixlore.dev>
-In-Reply-To: <115633@nixpkgs.nixlore.dev>
-References: <115633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update pulumi to 2.22.0
+Date: Tue, 09 Mar 2021 22:36:36 +0000
+Message-ID: <115634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115633/commits/657a02843bdc798391ef8ebc0046616e211a8c9c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115634
+X-GitHub-Login: t0yv0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/ticker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/ticker/default.nix b/pkgs/applications/misc/ticker/default.nix
-index bc3e8dfd6dea..d024eb031e30 100644
---- a/pkgs/applications/misc/ticker/default.nix
-+++ b/pkgs/applications/misc/ticker/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "ticker";
--  version = "3.1.8";
-+  version = "3.1.9";
- 
-   src = fetchFromGitHub {
-     owner = "achannarasappa";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-U2TYUB4RHUBPoXe/te+QpXglbVcrT6SItiDrA7ODX6w=";
-+    sha256 = "sha256-/OpDcsRIwuj1bvtpPyk1Qc9QZGJMLiOLj8NBfbT7hdo=";
-   };
- 
-   vendorSha256 = "sha256-aUBj7ZGWBeWc71y1CWm/KCw+El5TwH29S+KxyZGH1Zo=";
+Running `pulumi version` indicates that a new version 2.22.0 was made available.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115634
+base-commit: 909a4ba5fe89fe865f8321ba6cfb5a4350e6ea59
