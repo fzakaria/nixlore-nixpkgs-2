@@ -1,29 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.amazonka: Unbreak by fetching patch
-Date: Tue, 09 Mar 2021 08:20:16 +0000
-Message-ID: <115484.rc590061071@nixpkgs.nixlore.dev>
-In-Reply-To: <115484.patch.b5628fc7ad69@nixpkgs.nixlore.dev>
-References: <115484@nixpkgs.nixlore.dev> <115484.patch.b5628fc7ad69@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytorch: 1.7.1 -> 1.8.0
+Date: Tue, 09 Mar 2021 08:21:50 +0000
+Message-ID: <115173.c793533947@nixpkgs.nixlore.dev>
+In-Reply-To: <115173@nixpkgs.nixlore.dev>
+References: <115173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115484#discussion_r590061071
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115173#issuecomment-793533947
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1617,4 +1617,14 @@ self: super: {
-> [...]
->    });
->  
-> +  # while waiting for a new release: https://github.com/brendanhay/amazonka/pull/572
-> +  amazonka = appendPatches (doJailbreak super.amazonka) [
-> +    (pkgs.fetchpatch {
-> +      stripLen = 1;
-> +      url =
-> +        "https://github.com/brendanhay/amazonka/commit/43ddd87b1ebd6af755b166e16336259ec025b337.patch";
+> Please test `ocamlPackages.torch` in the future as well which is the outlier under packages that require `pytorch` (not in `pythonPackages`).
 
-```suggestion
-      url = "https://github.com/brendanhay/amazonka/commit/43ddd87b1ebd6af755b166e16336259ec025b337.patch";
-```
+There is no need to test this, since the outcome is certain: it *will* break with every PyTorch/libtorch update. The libtorch C++ API is not fully stable yet and, as far as I am aware, there have always been API-breaking changes (except perhaps minor updates, but they are not very frequent). I also run into this, because I use the Rust libtorch binding (also by @LaurentMazare). Lesson learned: libtorch updates always need to be paired with binding updates.
+
+However, it is probably too much to ask the current maintainers of the PyTorch derivation to also maintain the OCaml derivation (e.g. personally, I am not very familiar with the OCaml ecosystem). So, I encourage the maintainer of `ocamlPackages.torch` or anyone who has a stake in the OCaml Torch binding, to add themselves as a maintainer of the PyTorch derivation, so that they are notified when there are PRs that might effect the OCaml binding.
