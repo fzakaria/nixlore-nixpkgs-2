@@ -1,36 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qmmp: 1.4.2 -> 1.4.4
-Date: Tue, 09 Mar 2021 09:21:51 +0000
-Message-ID: <115494.patch.39dad73557de@nixpkgs.nixlore.dev>
-In-Reply-To: <115494@nixpkgs.nixlore.dev>
-References: <115494@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix home-assistant building on staging
+Date: Tue, 09 Mar 2021 09:24:50 +0000
+Message-ID: <115495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115494/commits/39dad73557deaa9357b39daf6e6a7a2d21fa2eb8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115495
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/qmmp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/qmmp/default.nix b/pkgs/applications/audio/qmmp/default.nix
-index b75af645bb38..25263f2a2cbd 100644
---- a/pkgs/applications/audio/qmmp/default.nix
-+++ b/pkgs/applications/audio/qmmp/default.nix
-@@ -29,11 +29,11 @@
- # handle that.
- 
- mkDerivation rec {
--  name = "qmmp-1.4.2";
-+  name = "qmmp-1.4.4";
- 
-   src = fetchurl {
-     url = "http://qmmp.ylsoftware.com/files/${name}.tar.bz2";
--    sha256 = "1kvzw0n90crg3dgy8834qrjv0zb3ia5cny7virax9ax73y653jfa";
-+    sha256 = "sha256-sZRZVhCf2ceETuV4AULA0kVkuIMn3C+aYdKThqvPnVQ=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115495
+base-commit: 4ccfb8b0ad34cda2f2f88e33f5afc69fd4352a2d
