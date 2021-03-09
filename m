@@ -1,19 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdctl: 0.6.1 -> 0.7.0
-Date: Tue, 09 Mar 2021 18:30:01 +0000
-Message-ID: <115589.c794275044@nixpkgs.nixlore.dev>
-In-Reply-To: <115589@nixpkgs.nixlore.dev>
-References: <115589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pika-backup: init at 0.2.1
+Date: Tue, 09 Mar 2021 18:37:19 +0000
+Message-ID: <115573.rc590622619@nixpkgs.nixlore.dev>
+In-Reply-To: <115573.patch.33af2e02e172@nixpkgs.nixlore.dev>
+References: <115573@nixpkgs.nixlore.dev> <115573.patch.33af2e02e172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115589#issuecomment-794275044
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115573#discussion_r590622619
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115589` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/backup/pika-backup/default.nix b/pkgs/applications/backup/pika-backup/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +  };
+> +
+> +  patches = [
+> +    (substituteAll {
+> +      src = ./borg-path.patch;
+> +      borg = "${borgbackup}/bin/borg";
+> +    })
+> +  ];
 
-  1 package built:
-
-- nerdctl
+This can probably be replaced with ``substituteInPlace src/borg/utils.rs b/src/borg/utils.rs --replace 'Command::new("borg");' "Command::new(${borgbackup}/bin/borg);"``
