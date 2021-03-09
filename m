@@ -1,31 +1,36 @@
-From: "i077" <i077@users.noreply.github.com>
+From: "Imran Hossain" <hi@imranh.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zotero: 5.0.95 -> 5.0.96
-Date: Tue, 09 Mar 2021 06:07:01 +0000
-Message-ID: <115480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zotero: 5.0.95 -> 5.0.96
+Date: Tue, 09 Mar 2021 06:07:02 +0000
+Message-ID: <115480.patch.512552d85122@nixpkgs.nixlore.dev>
+In-Reply-To: <115480@nixpkgs.nixlore.dev>
+References: <115480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115480/commits/512552d85122bad5599fa8cb233ce3253a2d76bd
 X-GitHub-Login: i077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115480
-base-commit: 29b0d4d0b600f8f5dd0b86e3362a33d4181938f9
+ pkgs/applications/office/zotero/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/zotero/default.nix b/pkgs/applications/office/zotero/default.nix
+index 91673ed146aa..1584972cbebd 100644
+--- a/pkgs/applications/office/zotero/default.nix
++++ b/pkgs/applications/office/zotero/default.nix
+@@ -36,11 +36,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "zotero";
+-  version = "5.0.95";
++  version = "5.0.96";
+ 
+   src = fetchurl {
+     url = "https://download.zotero.org/client/release/${version}/Zotero-${version}_linux-x86_64.tar.bz2";
+-    sha256 = "16rahl14clgnl7gzpw7rxx23yxbw1nbrz219q051zkjkkw5ai8lv";
++    sha256 = "sha256-W8Iu8UoTqC3aK7lB4bq1L7cNmjaEvjEK+ODcZ9kk3f8=";
+   };
+ 
+   nativeBuildInputs = [ wrapGAppsHook ];
