@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grafana*: package updates
-Date: Tue, 09 Mar 2021 21:46:44 +0000
-Message-ID: <115366.c794499605@nixpkgs.nixlore.dev>
-In-Reply-To: <115366@nixpkgs.nixlore.dev>
-References: <115366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] evolution-data-server: enable phone number support
+Date: Tue, 09 Mar 2021 21:52:33 +0000
+Message-ID: <115123.c794505888@nixpkgs.nixlore.dev>
+In-Reply-To: <115123@nixpkgs.nixlore.dev>
+References: <115123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115366#issuecomment-794499605
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115123#issuecomment-794505888
+X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported grafana bump as 2821518e36047af33385a3bd302c9c30c0a442c4 to 20.09.
+@SuperSandro2000 thanks for running the review!
+I wasn't able to access the error log you posted for folks, so I tried to build folks and posted the log here: https://termbin.com/srph
+
+The problem is with the checkPhase and I *think* this is the relevant part of the error:
+```
+dbus-daemon[3312]: [session uid=1000 pid=3312] Unable to reload configuration: Failed to open "/build/g-test-dbus-WAOXZ0": No such file or directory
+dbus-daemon[3312]: Unable to reload configuration: Failed to open "/build/g-test-dbus-WAOXZ0": No such file or directory
+dbus-daemon[3312]: [session uid=1000 pid=3312] Unable to reload configuration: Failed to open "/build/g-test-dbus-WAOXZ0": No such file or directory
+dbus-daemon[3312]: Unable to reload configuration: Failed to open "/build/g-test-dbus-WAOXZ0": No such file or directory
+dbus-daemon[3312]: [session uid=1000 pid=3312] Unable to reload configuration: Failed to open "/build/g-test-dbus-WAOXZ0": No such file or directory
+dbus-daemon[3312]: Unable to reload configuration: Failed to open "/build/g-test-dbus-WAOXZ0": No such file or directory
+```
+I'm not entirely sure why this change resulted in a dbus error, but I'll try and work through it further when I can.
