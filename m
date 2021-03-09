@@ -1,37 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snooze: 0.4 -> 0.5
-Date: Tue, 09 Mar 2021 17:36:27 +0000
-Message-ID: <115583.patch.cfbb3bdf05ae@nixpkgs.nixlore.dev>
-In-Reply-To: <115583@nixpkgs.nixlore.dev>
-References: <115583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pika-backup: init at 0.2.1
+Date: Tue, 09 Mar 2021 17:39:09 +0000
+Message-ID: <115573.c794213704@nixpkgs.nixlore.dev>
+In-Reply-To: <115573@nixpkgs.nixlore.dev>
+References: <115573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115583/commits/cfbb3bdf05ae9e9f2a761c165903c072e985e6b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115573#issuecomment-794213704
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/snooze/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 115573` at 33af2e02 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/system/snooze/default.nix b/pkgs/tools/system/snooze/default.nix
-index 05c0b69c922b..bfe91c6e0e8d 100644
---- a/pkgs/tools/system/snooze/default.nix
-+++ b/pkgs/tools/system/snooze/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchFromGitHub }:
- stdenv.mkDerivation rec {
-   pname = "snooze";
--  version = "0.4";
-+  version = "0.5";
-   src = fetchFromGitHub {
-     owner = "leahneukirchen";
-     repo = "snooze";
-     rev = "v${version}";
--    sha256 = "0a114brvvjf6vl7grviv0gd6gmikr447m8kq1wilp4yj51sfyxa9";
-+    sha256 = "sha256-K77axli/mapUr3yxpmUfFq4iWwgRmEVUlP6+/0Iezwo=";
-   };
-   makeFlags = [ "DESTDIR=$(out)" "PREFIX=/" ];
- 
+  1 package built:
+
+- pika-backup <https://gist.github.com/30c7c18c28298cb019263dc76dcd2b87>
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/backup/pika-backup/default.nix:39:5:
+```
+   |
+39 |     (substituteAll {
+   |     ^
+```
