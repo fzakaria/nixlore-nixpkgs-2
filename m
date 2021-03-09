@@ -1,33 +1,37 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "toastal" <toastal@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_julia-mono:_0.034_=E2=86=92_0.035?=
-Date: Tue, 09 Mar 2021 07:51:11 +0000
-Message-ID: <115482@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_julia-mono:_0.034_=E2=86=92_0.035?=
+Date: Tue, 09 Mar 2021 07:51:12 +0000
+Message-ID: <115482.patch.2a8d12a4b9f5@nixpkgs.nixlore.dev>
+In-Reply-To: <115482@nixpkgs.nixlore.dev>
+References: <115482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115482/commits/2a8d12a4b9f5074b01eed80e243dad6a644438c8
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrade version https://github.com/cormullion/juliamono/releases/tag/v0.035
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115482
-base-commit: e6a5cc97e77e92d0419b82268a571f4533ef2bab
+ pkgs/data/fonts/julia-mono/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/fonts/julia-mono/default.nix b/pkgs/data/fonts/julia-mono/default.nix
+index a096b49cbefa..77083268b0c8 100644
+--- a/pkgs/data/fonts/julia-mono/default.nix
++++ b/pkgs/data/fonts/julia-mono/default.nix
+@@ -1,12 +1,12 @@
+ { lib, fetchzip }:
+ 
+ let
+-  version = "0.034";
++  version = "0.035";
+ 
+ in fetchzip {
+   name = "JuliaMono-${version}";
+   url = "https://github.com/cormullion/juliamono/releases/download/v${version}/JuliaMono.zip";
+-  sha256 = "sha256:0xx3mhzs17baaich67kvwyzqg8h9ga11jrja2i8sxx4861dp1z85";
++  sha256 = "sha256:17w8rn37wadxnmakhd6mpmqdx14dsrc3qym4k9b47albl1a34i1j";
+ 
+   postFetch = ''
+     mkdir -p $out/share/fonts/truetype
