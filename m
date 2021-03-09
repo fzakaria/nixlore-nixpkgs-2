@@ -1,33 +1,31 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] systemd: add the modprobe service
-Date: Tue, 09 Mar 2021 17:39:37 +0000
-Message-ID: <115584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] systemd: correct path to modprobe@.service
+Date: Tue, 09 Mar 2021 17:39:38 +0000
+Message-ID: <115584.patch.e7d9750b5ce4@nixpkgs.nixlore.dev>
+In-Reply-To: <115584@nixpkgs.nixlore.dev>
+References: <115584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115584/commits/e7d9750b5ce483bfd0a7f300a5530af62e0e624d
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The iscsi package's unit depends on `modprobe@.service`, which unfortunately requires patching.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The unit hard-codes a path to modprobe which is obviously invalid.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115584
-base-commit: b2389fe24e554b3a1e13f023bd4c1821bd1b6ea6
+ pkgs/os-specific/linux/systemd/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 7e3c6d1fe51f..4f757862897b 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -415,6 +415,7 @@ stdenv.mkDerivation {
+       src/shared/generator.c \
+       src/shutdown/shutdown.c \
+       units/emergency.service.in \
++      units/modprobe@.service \
+       units/rescue.service.in \
+       units/systemd-logind.service.in \
+       units/systemd-nspawn@.service.in; \
