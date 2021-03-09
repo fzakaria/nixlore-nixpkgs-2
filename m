@@ -1,29 +1,15 @@
 From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] wordlists: init at unstable-2020-11-23
-Date: Mon, 08 Mar 2021 23:57:56 +0000
-Message-ID: <104712.rc589838205@nixpkgs.nixlore.dev>
-In-Reply-To: <104712.patch.0c0b84b48a64@nixpkgs.nixlore.dev>
-References: <104712@nixpkgs.nixlore.dev> <104712.patch.0c0b84b48a64@nixpkgs.nixlore.dev>
+Date: Tue, 09 Mar 2021 00:02:48 +0000
+Message-ID: <104712.c793187141@nixpkgs.nixlore.dev>
+In-Reply-To: <104712@nixpkgs.nixlore.dev>
+References: <104712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104712#discussion_r589838205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104712#issuecomment-793187141
 X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/wordlists/default.nix b/pkgs/tools/security/wordlists/default.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +        let p = callPackage datum.expressionPath parameters;
-> +        in acc // { ${datum.name} = p; };
-> +    in builtins.foldl' _packageWithLinkCommandFrom {} _wordlistData
-> +  );
-> +
-> +in let
-> +  packageConstructor = { withLists ? null, wordlistPackages ? [] }:
-> +    stdenv.mkDerivation rec {
-
-```suggestion
-    symlinkJoin rec {
-```
+If it's easier for you, I could also open a PR on you PR which applies most of my suggestions; I'll try to split it in appropriate parts, with the important stuff at front, and stuff with more divided opinions (e.g. style stuff) at the end, so that I can be cut off at a point which is reasonable for you.
