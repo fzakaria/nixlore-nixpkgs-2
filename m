@@ -1,40 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sane-airscan: 0.99.16 -> 0.99.24
-Date: Tue, 09 Mar 2021 12:22:05 +0000
-Message-ID: <115520.patch.b3490960b9d3@nixpkgs.nixlore.dev>
-In-Reply-To: <115520@nixpkgs.nixlore.dev>
-References: <115520@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] pytest-xprocess: 0.17.0 -> 0.17.1
+Date: Tue, 09 Mar 2021 12:23:41 +0000
+Message-ID: <115521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115520/commits/b3490960b9d32ef34f873b2437cf2346171d2565
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115521
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/sane/backends/airscan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/sane/backends/airscan/default.nix b/pkgs/applications/graphics/sane/backends/airscan/default.nix
-index 3cce81ef8af0..31d9fae5a1f1 100644
---- a/pkgs/applications/graphics/sane/backends/airscan/default.nix
-+++ b/pkgs/applications/graphics/sane/backends/airscan/default.nix
-@@ -2,7 +2,7 @@
- , sane-backends, meson, ninja }:
- stdenv.mkDerivation rec {
-   pname = "sane-airscan";
--  version = "0.99.16";
-+  version = "0.99.24";
- 
-   nativeBuildInputs = [ meson ninja pkg-config ];
-   buildInputs = [ avahi libsoup libjpeg libpng gnutls sane-backends ];
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     owner = "alexpevzner";
-     repo = pname;
-     rev = version;
--    sha256 = "00lgcdbpns0shwlpkvrpfm4z05s7v5q3al4kcw6ii7xnkzmv1721";
-+    sha256 = "sha256-2zSLC9P7Q/GMefHvmrUz6nV2hgScb4BhPAkahNBouqk=";
-   };
- 
-   meta = with lib; {
+###### Motivation for this change
+Should fix the Werkzeug failure at https://hydra.nixos.org/build/138612948, see https://github.com/pytest-dev/pytest-xprocess/pull/61
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115521
+base-commit: c5eea46e603e1247bf67a4dd6b61d883e7e69b8c
