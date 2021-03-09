@@ -1,31 +1,22 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] graphene-hardened-malloc: Remove object size tests
-Date: Tue, 09 Mar 2021 14:47:08 +0000
-Message-ID: <115546.patch.94cd7837d40a@nixpkgs.nixlore.dev>
-In-Reply-To: <115546@nixpkgs.nixlore.dev>
-References: <115546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serd: 0.30.4 -> 0.30.10
+Date: Tue, 09 Mar 2021 14:52:31 +0000
+Message-ID: <115528.r607496228@nixpkgs.nixlore.dev>
+In-Reply-To: <115528@nixpkgs.nixlore.dev>
+References: <115528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115546/commits/94cd7837d40a759011e071f2fea13291c8e244f4
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115528#pullrequestreview-607496228
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/graphene-hardened-malloc/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/libraries/graphene-hardened-malloc/default.nix b/pkgs/development/libraries/graphene-hardened-malloc/default.nix
-index 2f434fc78d6d..f0651e9cadfd 100644
---- a/pkgs/development/libraries/graphene-hardened-malloc/default.nix
-+++ b/pkgs/development/libraries/graphene-hardened-malloc/default.nix
-@@ -30,6 +30,8 @@ stdenv.mkDerivation rec {
- 
-     # these tests don't actually appear to generate overflows currently
-     rm read_after_free_small string_overflow eight_byte_overflow_large
-+    # these tests do not seem to abort currently
-+    rm malloc_object_size malloc_object_size_offset
- 
-     for t in `find . -regex ".*/[a-z_]+"` ; do
-       echo "Running $t..."
+Changes look okay:
+- http://drobilla.net/2020/09/27/serd-0-30-6.html
+- http://drobilla.net/2021/01/07/serd-0-30-8.html
+- http://drobilla.net/2021/01/20/serd-0-30-10.html
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
