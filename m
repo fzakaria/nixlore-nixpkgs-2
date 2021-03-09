@@ -1,23 +1,15 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vscode-extensions: package CMake utils
-Date: Tue, 09 Mar 2021 23:40:14 +0000
-Message-ID: <115650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shotcut: 21.01.29 -> 21.02.27
+Date: Tue, 09 Mar 2021 23:46:05 +0000
+Message-ID: <115614.merged.1615333565@nixpkgs.nixlore.dev>
+In-Reply-To: <115614@nixpkgs.nixlore.dev>
+References: <115614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115650
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115614
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Personally, I use the vscode extensions `twxs.cmake` and `ms-vscode.cmake-tools` on a Gentoo box. They make editing CMake files in VSCode easier. Currently, these extensions aren't packaged in `nixpkgs`, but it would be more practical if they were.
-
-**Metadata**
-
-* [`twxs.cmake`](https://marketplace.visualstudio.com/items?itemName=twxs.cmake)
-* [`ms-vscode.cmake-tools`](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools)
-* License: both MIT
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/115650
+Merged into master as 491e670989da29d42a9a516d2abdfd39a66c089c.
