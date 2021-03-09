@@ -1,24 +1,15 @@
-From: "luc65r" <luc65r@users.noreply.github.com>
+From: "d4g" <d4g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add fetcher: fetchFromSourcehut
-Date: Mon, 08 Mar 2021 14:42:28 +0000
-Message-ID: <102225.rc589472069@nixpkgs.nixlore.dev>
-In-Reply-To: <102225.rc589413616@nixpkgs.nixlore.dev>
-References: <102225@nixpkgs.nixlore.dev> <102225.rc589413616@nixpkgs.nixlore.dev>
+Subject: Re: PipeWire status tracking issue
+Date: Tue, 09 Mar 2021 10:47:45 +0000
+Message-ID: <102547.c793703564@nixpkgs.nixlore.dev>
+In-Reply-To: <102547@nixpkgs.nixlore.dev>
+References: <102547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102225#discussion_r589472069
-X-GitHub-Login: luc65r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-793703564
+X-GitHub-Login: d4g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -475,6 +475,8 @@ in
->  
->    fetchFromSavannah = callPackage ../build-support/fetchsavannah {};
->  
-> +  fetchFromSourcehut = callPackage ../build-support/fetchsrht { };
-
-> Anything left to change/improve/review?
-
-No, I guess it's ready.
+Is this issue related?  #115492
