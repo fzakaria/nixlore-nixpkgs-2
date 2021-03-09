@@ -1,18 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python38Packages.soco fails to build
-Date: Tue, 09 Mar 2021 01:43:01 +0000
-Message-ID: <115466.c793251905@nixpkgs.nixlore.dev>
-In-Reply-To: <115466@nixpkgs.nixlore.dev>
-References: <115466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos.spotifyd: fixed file not found error
+Date: Tue, 09 Mar 2021 01:44:36 +0000
+Message-ID: <115462.rc589877685@nixpkgs.nixlore.dev>
+In-Reply-To: <115462.patch.d9380149ad38@nixpkgs.nixlore.dev>
+References: <115462@nixpkgs.nixlore.dev> <115462.patch.d9380149ad38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115466#issuecomment-793251905
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115462#discussion_r589877685
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra builds `release-20.09` twice a day, and if the tested set succeeds, will in turn advance the channel some time after.
+> diff --git a/nixos/modules/services/audio/spotifyd.nix b/nixos/modules/services/audio/spotifyd.nix
+> @@ -27,6 +27,7 @@ in
+>        wantedBy = [ "multi-user.target" ];
+>        after = [ "network-online.target" "sound.target" ];
+>        description = "spotifyd, a Spotify playing daemon";
+> +      environment.SHELL = "/bin/sh";
 
-https://hydra.nixos.org/jobset/nixos/release-20.09#tabs-evaluations
-https://status.nixos.org/
+I think `"${pkgs.runtimeShell}/bin/sh"` would be more appropriate. But I'm not sure.
