@@ -1,73 +1,74 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.parameterized: 0.7.5 -> 0.8.1
-Date: Tue, 09 Mar 2021 12:27:03 +0000
-Message-ID: <115524.patch.f92cbf356793@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.nose-timer: 1.0.0 -> 1.0.1
+Date: Tue, 09 Mar 2021 12:27:04 +0000
+Message-ID: <115524.patch.c07c5375fd40@nixpkgs.nixlore.dev>
 In-Reply-To: <115524@nixpkgs.nixlore.dev>
 References: <115524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115524/commits/f92cbf356793246b46524f3cb8c8f4a4f4c7da7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115524/commits/c07c5375fd4054e72ba1da49b1fac92e1d78f2f8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+python3Packages.nose-timer: enable tests
 ---
- .../python-modules/parameterized/default.nix  | 32 +++++++++++++------
- 1 file changed, 22 insertions(+), 10 deletions(-)
+ .../python-modules/nose-timer/default.nix     | 36 +++++++++++++++----
+ 1 file changed, 30 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/parameterized/default.nix b/pkgs/development/python-modules/parameterized/default.nix
-index dbf5475bab3a..1183c09e62eb 100644
---- a/pkgs/development/python-modules/parameterized/default.nix
-+++ b/pkgs/development/python-modules/parameterized/default.nix
-@@ -1,28 +1,40 @@
--{ lib, fetchPypi, buildPythonPackage, nose, mock, glibcLocales, isPy3k, isPy38 }:
+diff --git a/pkgs/development/python-modules/nose-timer/default.nix b/pkgs/development/python-modules/nose-timer/default.nix
+index c93f5bda9838..bbc164c85e2b 100644
+--- a/pkgs/development/python-modules/nose-timer/default.nix
++++ b/pkgs/development/python-modules/nose-timer/default.nix
+@@ -1,20 +1,44 @@
+-{ buildPythonPackage, fetchPypi, lib, nose, }:
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, glibcLocales
-+, isPy3k
-+, mock
++, fetchFromGitHub
 +, nose
++, mock
++, parameterized
++, termcolor
 +}:
  
  buildPythonPackage rec {
-   pname = "parameterized";
--  version = "0.7.5";
-+  version = "0.8.1";
-+  disable = !isPy3k;
+   pname = "nose-timer";
+-  version = "1.0.0";
++  version = "1.0.1";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "b5e6af67b9e49485e30125b1c8f031ffa81a265ca08bfa73f31551bf03cf68c4";
-+    sha256 = "sha256-Qbv/N9YYZDD3f5ANd35btqJJKKHEb7HeaS+LUriDO1w=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "09hwjwbczi06bfqgiylb2yxs5h88jdl26zi1fdqxdzvamrkksf2c";
++  src = fetchFromGitHub {
++    owner = "mahmoudimus";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0xsai2l5i1av62y9y0q63wy2zk27klmf2jizgghhxg2y8nfa8x3x";
    };
  
--  # Tests require some python3-isms but code works without.
--  # python38 is not fully supported yet
--  doCheck = isPy3k && (!isPy38);
--
--  checkInputs = [ nose mock glibcLocales ];
+   propagatedBuildInputs = [ nose ];
+ 
 +  checkInputs = [
-+    nose
 +    mock
-+    glibcLocales
++    nose
++    parameterized
++    termcolor
 +  ];
- 
-   checkPhase = ''
++
++  checkPhase = ''
 +    runHook preCheck
-     LC_ALL="en_US.UTF-8" nosetests -v
++    nosetests --verbosity 2 tests
 +    runHook postCheck
-   '';
- 
-+  pythonImportsCheck = [ "parameterized" ];
++  '';
++
++  pythonImportsCheck = [ "nosetimer" ];
 +
    meta = with lib; {
-     description = "Parameterized testing with any Python test framework";
--    homepage = "https://pypi.python.org/pypi/parameterized";
--    license = licenses.bsd3;
-+    homepage = "https://github.com/wolever/parameterized";
-+    license = licenses.bsd2;
-     maintainers = with maintainers; [ ma27 ];
++    description = "A timer plugin for nosetests";
+     homepage = "https://github.com/mahmoudimus/nose-timer";
+     license = licenses.mit;
+-    description = "A timer plugin for nosetests (how much time does every test take?)";
+     maintainers = with maintainers; [ doronbehar ];
    };
  }
