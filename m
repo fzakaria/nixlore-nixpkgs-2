@@ -1,22 +1,32 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.spotifyd: fixed file not found error
-Date: Tue, 09 Mar 2021 01:44:36 +0000
-Message-ID: <115462.rc589877685@nixpkgs.nixlore.dev>
-In-Reply-To: <115462.patch.d9380149ad38@nixpkgs.nixlore.dev>
-References: <115462@nixpkgs.nixlore.dev> <115462.patch.d9380149ad38@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcb: 4.2.2 -> 4.3.0
+Date: Tue, 09 Mar 2021 01:58:14 +0000
+Message-ID: <115469.c793262101@nixpkgs.nixlore.dev>
+In-Reply-To: <115469@nixpkgs.nixlore.dev>
+References: <115469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115462#discussion_r589877685
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115469#issuecomment-793262101
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/spotifyd.nix b/nixos/modules/services/audio/spotifyd.nix
-> @@ -27,6 +27,7 @@ in
->        wantedBy = [ "multi-user.target" ];
->        after = [ "network-online.target" "sound.target" ];
->        description = "spotifyd, a Spotify playing daemon";
-> +      environment.SHELL = "/bin/sh";
+Result of `nixpkgs-review pr 115469` at 02b64e91 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think `"${pkgs.runtimeShell}/bin/sh"` would be more appropriate. But I'm not sure.
+  1 package built:
+
+- pcb <https://gist.github.com/e671f936419d012a9156372bab5e99fc>
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/science/electronics/pcb/default.nix:63:5:
+```
+   |
+63 |     license = licenses.gpl2;
+   |     ^
+```
