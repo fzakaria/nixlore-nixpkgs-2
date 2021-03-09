@@ -1,59 +1,68 @@
 From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] fishPlugins.clownfish: init at unstable-2021-01-17
-Date: Tue, 09 Mar 2021 12:15:15 +0000
-Message-ID: <115519.patch.97b64bd65e08@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] fishPlugins.fishtape_3: init at 3.0.1
+Date: Tue, 09 Mar 2021 12:15:16 +0000
+Message-ID: <115519.patch.d7145807ada9@nixpkgs.nixlore.dev>
 In-Reply-To: <115519@nixpkgs.nixlore.dev>
 References: <115519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115519/commits/97b64bd65e08f8e6d937f9f360aa5365c356bb33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115519/commits/d7145807ada972df1ba22dba54a1fc4e4f23fd47
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Keeping fishtape 2.x and 3.x separate because they aren't compatible
+with each other and are still both being used to test different packages.
 ---
- pkgs/shells/fish/plugins/clownfish.nix | 20 ++++++++++++++++++++
- pkgs/shells/fish/plugins/default.nix   |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/shells/fish/plugins/clownfish.nix
+ pkgs/shells/fish/plugins/default.nix    |  3 +++
+ pkgs/shells/fish/plugins/fishtape_3.nix | 25 +++++++++++++++++++++++++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/shells/fish/plugins/fishtape_3.nix
 
-diff --git a/pkgs/shells/fish/plugins/clownfish.nix b/pkgs/shells/fish/plugins/clownfish.nix
+diff --git a/pkgs/shells/fish/plugins/default.nix b/pkgs/shells/fish/plugins/default.nix
+index 9d7043c97921..a61329dc4a7c 100644
+--- a/pkgs/shells/fish/plugins/default.nix
++++ b/pkgs/shells/fish/plugins/default.nix
+@@ -6,7 +6,10 @@ lib.makeScope newScope (self: with self; {
+ 
+   clownfish = callPackage ./clownfish.nix { };
+ 
++  # Fishtape 2.x and 3.x aren't compatible,
++  # but both versions are used in the tests of different other plugins.
+   fishtape = callPackage ./fishtape.nix { };
++  fishtape_3 = callPackage ./fishtape_3.nix { };
+ 
+   foreign-env = callPackage ./foreign-env { };
+ 
+diff --git a/pkgs/shells/fish/plugins/fishtape_3.nix b/pkgs/shells/fish/plugins/fishtape_3.nix
 new file mode 100644
-index 000000000000..cd5c997d3114
+index 000000000000..893e6d65ffb3
 --- /dev/null
-+++ b/pkgs/shells/fish/plugins/clownfish.nix
-@@ -0,0 +1,20 @@
++++ b/pkgs/shells/fish/plugins/fishtape_3.nix
+@@ -0,0 +1,25 @@
 +{ lib, buildFishPlugin, fetchFromGitHub }:
 +
-+buildFishPlugin {
-+  pname = "clownfish";
-+  version = "unstable-2021-01-17";
++buildFishPlugin rec {
++  pname = "fishtape";
++  version = "3.0.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "IlanCosman";
-+    repo = "clownfish";
-+    rev = "a0db28d8280d05561b8f48c0465480725feeca4c";
-+    sha256 = "04xvikyrdm6yxh588vbpwvm04fas76pa7sigsaqrip7yh021xxab";
++    owner = "jorgebucaran";
++    repo = "fishtape";
++    rev = version;
++    sha256 = "072a3qbk1lpxw53bxp91drsffylx8fbywhss3x0jbnayn9m8i7aa";
 +  };
 +
++  checkFunctionDirs = [ "./functions" ]; # fishtape is introspective
++  checkPhase = ''
++    fishtape tests/*.fish
++  '';
++
 +  meta = with lib; {
-+    description = "Fish function to mock the behaviour of commands";
-+    homepage = "https://github.com/IlanCosman/clownfish";
++    description = "100% pure-Fish test runner";
++    homepage = "https://github.com/jorgebucaran/fishtape";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ pacien ];
 +  };
 +}
-diff --git a/pkgs/shells/fish/plugins/default.nix b/pkgs/shells/fish/plugins/default.nix
-index e543d49516a8..9d7043c97921 100644
---- a/pkgs/shells/fish/plugins/default.nix
-+++ b/pkgs/shells/fish/plugins/default.nix
-@@ -4,6 +4,8 @@ lib.makeScope newScope (self: with self; {
- 
-   buildFishPlugin = callPackage ./build-fish-plugin.nix { };
- 
-+  clownfish = callPackage ./clownfish.nix { };
-+
-   fishtape = callPackage ./fishtape.nix { };
- 
-   foreign-env = callPackage ./foreign-env { };
