@@ -1,32 +1,30 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] socket_wrapper: 1.2.5 -> 1.3.2
-Date: Tue, 09 Mar 2021 16:58:11 +0000
-Message-ID: <115567.c794161645@nixpkgs.nixlore.dev>
-In-Reply-To: <115567@nixpkgs.nixlore.dev>
-References: <115567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/privoxy: document repeated settings
+Date: Tue, 09 Mar 2021 16:58:14 +0000
+Message-ID: <115572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115567#issuecomment-794161645
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115572
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115567` at 700293c5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+See https://github.com/NixOS/nixpkgs/pull/115005#issuecomment-793876019
 
-  1 package built:
+###### Things done
 
-- socket_wrapper <https://gist.github.com/a55c3ab40696106da3f82a9abd38e375>
+- [x] Built NixOS manual
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  1 suggestion:
+###### Rendered manual
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+![rendered](https://user-images.githubusercontent.com/2817565/110507773-a1d4e800-8100-11eb-91cb-dfcb351500ac.png)
 
-Package does not have a maintainer. Consider adding yourself?
+cc: @emmanuelrosa
 
-Near pkgs/development/libraries/socket_wrapper/default.nix:13:3:
-```
-   |
-13 |   meta = with lib; {
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115572
+base-commit: 8d327040c03fe8afbc2a2a9973af17b0d1a77bf4
