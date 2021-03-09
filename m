@@ -1,24 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] home-assistant: 2021.3.2 -> 2021.3.3
-Date: Tue, 09 Mar 2021 07:32:36 +0000
-Message-ID: <115470.c793484498@nixpkgs.nixlore.dev>
-In-Reply-To: <115470@nixpkgs.nixlore.dev>
-References: <115470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] coqPackages.multinomials: 1.5.2 -> 1.5.4
+Date: Tue, 09 Mar 2021 07:40:39 +0000
+Message-ID: <115427.rc590030416@nixpkgs.nixlore.dev>
+In-Reply-To: <115427.rc589728045@nixpkgs.nixlore.dev>
+References: <115427@nixpkgs.nixlore.dev> <115427.rc589728045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115470#issuecomment-793484498
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115427#discussion_r590030416
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115470` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/build-support/coq/default.nix b/pkgs/build-support/coq/default.nix
+> @@ -73,20 +80,30 @@ stdenv.mkDerivation (removeAttrs ({
+> [...]
+> +  installPhase = ''
+> +    dune install --prefix=$out
+> +  '';
+> +  fixupPhase = ''
+> +    mv $out/lib/coq $out/lib/TEMPORARY
+> +    mkdir $out/lib/coq/
+> +    mv $out/lib/TEMPORARY $out/lib/coq/${coq.coq-version}
+> +  '';
 
-  6 packages built:
-
-- home-assistant
-- python38Packages.HAP-python
-- python38Packages.pymysensors
-- python38Packages.pytile
-- python39Packages.HAP-python
-- python39Packages.pymysensors
+No opinion. What about putting it all in the installPhase?
