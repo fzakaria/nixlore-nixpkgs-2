@@ -1,72 +1,47 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/21] pythonPackages.libcst: fix recursion
-Date: Tue, 09 Mar 2021 22:26:46 +0000
-Message-ID: <115631.patch.92b80805df8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/21] pythonPackages.snowflake-connector-python: unpin pytz
+Date: Tue, 09 Mar 2021 22:26:47 +0000
+Message-ID: <115631.patch.675784ddda6b@nixpkgs.nixlore.dev>
 In-Reply-To: <115631@nixpkgs.nixlore.dev>
 References: <115631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115631/commits/92b80805df8f99c4e1e4fce9838cfcfa7bc8f44f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115631/commits/675784ddda6b5c6bfd861cb6c94a6f9c4887b2c4
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/libcst/default.nix | 9 ++++-----
- pkgs/top-level/python-packages.nix                 | 4 +---
- 2 files changed, 5 insertions(+), 8 deletions(-)
+ .../snowflake-connector-python/default.nix            | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libcst/default.nix b/pkgs/development/python-modules/libcst/default.nix
-index 00f8634e47df..fd8c4da6381d 100644
---- a/pkgs/development/python-modules/libcst/default.nix
-+++ b/pkgs/development/python-modules/libcst/default.nix
-@@ -3,7 +3,6 @@
- , fetchFromGitHub
- , pythonOlder
- , hypothesis
--, doCheck ? true
- , dataclasses
- , hypothesmith
- , pytestCheckHook
-@@ -29,12 +28,13 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/snowflake-connector-python/default.nix b/pkgs/development/python-modules/snowflake-connector-python/default.nix
+index 9cbbf8c2ddad..0679b25ad417 100644
+--- a/pkgs/development/python-modules/snowflake-connector-python/default.nix
++++ b/pkgs/development/python-modules/snowflake-connector-python/default.nix
+@@ -33,6 +33,12 @@ buildPythonPackage rec {
+     sha256 = "ad62bfd31e677d39984449d9c68e233da2776b80894a988a2421aad412e4c44f";
+   };
  
-   disabled = pythonOlder "3.6";
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "'pyOpenSSL>=16.2.0,<20.0.0'," "'pyOpenSSL'," \
++      --replace 'pytz<2021.0' 'pytz'
++  '';
++
+   propagatedBuildInputs = [
+     azure-storage-blob
+     asn1crypto
+@@ -55,11 +61,6 @@ buildPythonPackage rec {
+     urllib3
+   ];
  
--  propagatedBuildInputs = [ hypothesis typing-inspect pyyaml ]
-+  propagatedBuildInputs = [ hypothesis typing-extensions typing-inspect pyyaml ]
-     ++ lib.optional (pythonOlder "3.7") dataclasses;
- 
-   checkInputs = [ black hypothesmith isort pytestCheckHook ];
- 
--  inherit doCheck;
-+  # can't run tests due to circular dependency on hypothesmith -> licst
-+  doCheck = false;
- 
-   preCheck = ''
-     python -m libcst.codegen.generate visitors
-@@ -44,8 +44,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "libcst" ];
- 
-   meta = with lib; {
--    description =
--      "A Concrete Syntax Tree (CST) parser and serializer library for Python.";
-+    description = "A Concrete Syntax Tree (CST) parser and serializer library for Python.";
-     homepage = "https://github.com/Instagram/libcst";
-     license = with licenses; [ mit asl20 psfl ];
-     maintainers = with maintainers; [ ruuda SuperSandro2000 ];
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 34eb48e7a071..d9516a8f7f8b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3137,9 +3137,7 @@ in {
- 
-   hypothesis = if isPy3k then callPackage ../development/python-modules/hypothesis { } else self.hypothesis_4;
- 
--  hypothesmith = callPackage ../development/python-modules/hypothesmith {
--    libcst = self.libcst.override { doCheck = false; };
--  };
-+  hypothesmith = callPackage ../development/python-modules/hypothesmith { };
- 
-   hyppo = callPackage ../development/python-modules/hyppo { };
- 
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "'pyOpenSSL>=16.2.0,<20.0.0'," "'pyOpenSSL',"
+-  '';
+-
+   # tests require encrypted secrets, see
+   # https://github.com/snowflakedb/snowflake-connector-python/tree/master/.github/workflows/parameters
+   doCheck = false;
