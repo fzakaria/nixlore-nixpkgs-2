@@ -1,27 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pika-backup: init at 0.2.1
-Date: Tue, 09 Mar 2021 18:37:19 +0000
-Message-ID: <115573.rc590622619@nixpkgs.nixlore.dev>
-In-Reply-To: <115573.patch.33af2e02e172@nixpkgs.nixlore.dev>
-References: <115573@nixpkgs.nixlore.dev> <115573.patch.33af2e02e172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] NixOS: services.{openiscsi, target}, boot.iscsi-initiator: init
+Date: Tue, 09 Mar 2021 18:39:08 +0000
+Message-ID: <115590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115573#discussion_r590622619
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115590
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/backup/pika-backup/default.nix b/pkgs/applications/backup/pika-backup/default.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +  };
-> +
-> +  patches = [
-> +    (substituteAll {
-> +      src = ./borg-path.patch;
-> +      borg = "${borgbackup}/bin/borg";
-> +    })
-> +  ];
+###### Motivation for this change
 
-This can probably be replaced with ``substituteInPlace src/borg/utils.rs b/src/borg/utils.rs --replace 'Command::new("borg");' "Command::new(${borgbackup}/bin/borg);"``
+I'm deploying some machines using iscsi to host / and /nix, found these modules in https://github.com/NixOS/nixpkgs/pull/101015 via @ajs124. I took their work plus some additional patches they hadn't pushed, and fixed up the tests.
+
+Includes #115584
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115590
+base-commit: 1bd19698678b607479ef1bb68a0bbe1a593b61d9
