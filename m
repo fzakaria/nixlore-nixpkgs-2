@@ -1,42 +1,42 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reiser4progs: 2.0.1 -> 2.0.4
-Date: Tue, 09 Mar 2021 16:48:08 +0000
-Message-ID: <115534.c794148583@nixpkgs.nixlore.dev>
-In-Reply-To: <115534@nixpkgs.nixlore.dev>
-References: <115534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-bindgen: 0.55.1 -> 0.57.0
+Date: Tue, 09 Mar 2021 16:54:02 +0000
+Message-ID: <115535.c794156440@nixpkgs.nixlore.dev>
+In-Reply-To: <115535@nixpkgs.nixlore.dev>
+References: <115535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115534#issuecomment-794148583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115535#issuecomment-794156440
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115534` at 70f4a613 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 115535` at abf7ed76 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- reiser4progs <https://gist.github.com/f681a31b3620a0be3764eaa638decc62>
+- rust-bindgen <https://gist.github.com/197b23588b78241cb62ff40da8ce1a80>
 
-  2 suggestions:
+  1 suggestion:
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+- warning: duplicate-check-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/duplicate-check-inputs.md>
 
-Package does not have a maintainer. Consider adding yourself?
+Dependencies listed in `propagatedBuildInputs` should not be repeated in `checkInputs`.
 
-Near pkgs/tools/filesystems/reiser4progs/default.nix:25:3:
+Detected duplicates:
+
+- clang-wrapper-7.1.0
+
+Near pkgs/development/tools/rust/bindgen/default.nix:40:3:
 ```
    |
-25 |   meta = with lib; {
+40 |   checkInputs =
    |   ^
 ```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/tools/filesystems/reiser4progs/default.nix:29:5:
+Near pkgs/development/tools/rust/bindgen/default.nix:27:3:
 ```
    |
-29 |     license = licenses.gpl2;
-   |     ^
+27 |   propagatedBuildInputs = [ clang ]; # to populate NIX_CXXSTDLIB_COMPILE
+   |   ^
 ```
