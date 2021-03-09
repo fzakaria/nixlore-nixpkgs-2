@@ -1,33 +1,36 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "Zak B. Elep" <zakame@zakame.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.NetAsyncHTTP: 0.47 -> 0.48
-Date: Tue, 09 Mar 2021 07:08:19 +0000
-Message-ID: <115481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.NetAsyncHTTP: 0.47 -> 0.48
+Date: Tue, 09 Mar 2021 07:08:20 +0000
+Message-ID: <115481.patch.b1d8148363d2@nixpkgs.nixlore.dev>
+In-Reply-To: <115481@nixpkgs.nixlore.dev>
+References: <115481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115481/commits/b1d8148363d211f9f6ffb144bf44ecf560e2106b
 X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://metacpan.org/release/PEVANS/Net-Async-HTTP-0.48
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115481
-base-commit: 29b0d4d0b600f8f5dd0b86e3362a33d4181938f9
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 2e42ce58bb52..aebfd0a7ed32 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -15004,10 +15004,10 @@ let
+ 
+   NetAsyncHTTP = buildPerlModule {
+     pname = "Net-Async-HTTP";
+-    version = "0.47";
++    version = "0.48";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/P/PE/PEVANS/Net-Async-HTTP-0.47.tar.gz";
+-      sha256 = "1lwy1ijrhibi087p3q5zvadhkq0slfrzfhb76cmkx4mpyv5v4l8f";
++      url = "mirror://cpan/authors/id/P/PE/PEVANS/Net-Async-HTTP-0.48.tar.gz";
++      sha256 = "0gpp46lg7sr5xpsjhqkb022f9v88wy73carsrn5pvbmwjpwxcjwx";
+     };
+     buildInputs = [ HTTPCookies TestIdentity TestMetricsAny TestRefcount ];
+     propagatedBuildInputs = [ Future HTTPMessage IOAsync MetricsAny StructDumb URI ];
