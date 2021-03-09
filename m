@@ -1,36 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "d4g" <d4g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] safety-cli: 1.9.0 -> 1.10.3
-Date: Tue, 09 Mar 2021 14:04:09 +0000
-Message-ID: <115540.patch.856a4995c746@nixpkgs.nixlore.dev>
-In-Reply-To: <115540@nixpkgs.nixlore.dev>
-References: <115540@nixpkgs.nixlore.dev>
+Subject: Re: pipewire crashes - Command "modules" does not exist
+Date: Tue, 09 Mar 2021 14:07:14 +0000
+Message-ID: <115492.c793944081@nixpkgs.nixlore.dev>
+In-Reply-To: <115492@nixpkgs.nixlore.dev>
+References: <115492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115540/commits/856a4995c746a75ad0db03ac52f2c318bdeb9223
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115492#issuecomment-793944081
+X-GitHub-Login: d4g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/safety/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/safety/default.nix b/pkgs/development/python-modules/safety/default.nix
-index c268f2699595..dd840c3389ca 100644
---- a/pkgs/development/python-modules/safety/default.nix
-+++ b/pkgs/development/python-modules/safety/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "safety";
--  version = "1.9.0";
-+  version = "1.10.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "23bf20690d4400edc795836b0c983c2b4cbbb922233108ff925b7dd7750f00c9";
-+    sha256 = "sha256-MOOU0CogrEm39lKS0Z04+pJ6j5WCzf060a27xmxkGtU=";
-   };
- 
-   propagatedBuildInputs = [ requests dparse click setuptools ];
+Does not seem to be related.
+I deleted/moved all according symlinks.
+What's in the according config:
+```
+exec = {/nix/store/qp4blzwhg5a0m2inr7522bi3f60n7g3l-pipewire-0.3.21-mediaSession/bin/pipewire-media-session = {args = ""}}
+modules = {libpipewire-module-protocol-native = null libpipewire-module-access = {args = {access = {allowed = [/nix/store/qp4blzwhg5a0m2inr7522bi3f60n7g3l-pipewire-0.3.21-mediaSession/bin/pipewire-media-session] force = flatpak rejected = [] restricted = []}}} libpipewire-module-adapter = null libpipewire-module-client-device = null libpipewire-module-client-node = null libpipewire-module-link-factory = null libpipewire-module-metadata = null libpipewire-module-portal = null libpipewire-module-profiler = null libpipewire-module-rtkit = {args = {} flags = ifexists|nofail} libpipewire-module-session-manager = null libpipewire-module-spa-device-factory = null libpipewire-module-spa-node-factory = null}
+objects = {}
+properties = {link.max-buffers = 16}
+spa-libs = {api.alsa.* = alsa/libspa-alsa api.bluez5.* = bluez5/libspa-bluez5 api.jack.* = jack/libspa-jack api.libcamera.* = libcamera/libspa-libcamera api.v4l2.* = v4l2/libspa-v4l2 api.vulkan.* = vulkan/libspa-vulkan audio.convert* = audioconvert/libspa-audioconvert support.* = support/libspa-support}  
+```
