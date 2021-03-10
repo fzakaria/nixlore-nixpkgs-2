@@ -1,20 +1,16 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] nixos/sympa: fix PATH_INFO splitting for sympa-6.2.56
-Date: Wed, 10 Mar 2021 08:58:42 +0000
-Message-ID: <115727@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/sympa: fix PATH_INFO splitting for sympa-6.2.56
+Date: Wed, 10 Mar 2021 08:58:43 +0000
+Message-ID: <115727.patch.eb3a79d67baf@nixpkgs.nixlore.dev>
+In-Reply-To: <115727@nixpkgs.nixlore.dev>
+References: <115727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115727/commits/eb3a79d67baf2006d0e433c4c8f9975e6041d036
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Backport #90067
-
-20.09 sympa is now `6.2.60` so this is required.
-
----
 
 Our regex for splitting HTTP path into SCRIPT_NAME and PATH_INFO was
 incorrect when webLocation was set to "/". Since Sympa 6.2.56 this has
@@ -29,23 +25,22 @@ See also:
 - https://github.com/sympa-community/sympa-community.github.io/pull/53
 
 (cherry picked from commit bd4e4dddff966838127c859e77fa041aab270bba)
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115727
-base-commit: ec3b7fca65e9b2e82485604477599f8f7b7fb2b6
+ nixos/modules/services/mail/sympa.nix | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/nixos/modules/services/mail/sympa.nix b/nixos/modules/services/mail/sympa.nix
+index 0cad09927b2f..491b6dba9aa4 100644
+--- a/nixos/modules/services/mail/sympa.nix
++++ b/nixos/modules/services/mail/sympa.nix
+@@ -513,10 +513,6 @@ in
+           include ${config.services.nginx.package}/conf/fastcgi_params;
+ 
+           fastcgi_pass unix:/run/sympa/wwsympa.socket;
+-          fastcgi_split_path_info ^(${loc})(.*)$;
+-
+-          fastcgi_param PATH_INFO       $fastcgi_path_info;
+-          fastcgi_param SCRIPT_FILENAME ${pkg}/lib/sympa/cgi/wwsympa.fcgi;
+         '';
+       }) // {
+         "/static-sympa/".alias = "${dataDir}/static_content/";
