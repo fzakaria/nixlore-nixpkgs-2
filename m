@@ -1,32 +1,36 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.sagemaker: 2.29.0 -> 2.29.1
-Date: Wed, 10 Mar 2021 14:42:22 +0000
-Message-ID: <115777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.sagemaker: 2.29.0 -> 2.29.1
+Date: Wed, 10 Mar 2021 14:42:23 +0000
+Message-ID: <115777.patch.db208b786092@nixpkgs.nixlore.dev>
+In-Reply-To: <115777@nixpkgs.nixlore.dev>
+References: <115777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115777/commits/db208b7860929e43c82e0bcf9654608caf0db22f
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115777
-base-commit: e9bdaba31748dc5d9f78c280f2582017b6bf0dd9
+ pkgs/development/python-modules/sagemaker/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sagemaker/default.nix b/pkgs/development/python-modules/sagemaker/default.nix
+index d6ed0546242b..f8de633c613c 100644
+--- a/pkgs/development/python-modules/sagemaker/default.nix
++++ b/pkgs/development/python-modules/sagemaker/default.nix
+@@ -14,11 +14,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "sagemaker";
+-  version = "2.29.0";
++  version = "2.29.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-xhm9KJiJdg8LD8Q33A61V6zXz1K9S4cROxy9iCxjK7M=";
++    sha256 = "sha256-5hFX6tVLolPxC/40ssdr0XYp3Vn3fVvBWGi7Utp6/k8=";
+   };
+ 
+   pythonImportsCheck = [
