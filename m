@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "wedens" <wedens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plik: init at 1.3.1
-Date: Thu, 04 Mar 2021 19:28:35 +0000
-Message-ID: <103705.merged.1614886115@nixpkgs.nixlore.dev>
-In-Reply-To: <103705@nixpkgs.nixlore.dev>
-References: <103705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vendor-reset: init at unstable-2021-02-16
+Date: Wed, 10 Mar 2021 07:16:55 +0000
+Message-ID: <103816.c795006459@nixpkgs.nixlore.dev>
+In-Reply-To: <103816@nixpkgs.nixlore.dev>
+References: <103816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103705
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103816#issuecomment-795006459
+X-GitHub-Login: wedens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00b47419c6e1b7cc5b1905c454a5b62f370e8d6c.
+Rebased and updated to the latest version with a fix for linux 5.11
