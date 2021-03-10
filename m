@@ -1,33 +1,56 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] musl fixes
-Date: Wed, 10 Mar 2021 22:29:16 +0000
-Message-ID: <115841@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] libsmbios: fix cross-compilation with musl
+Date: Wed, 10 Mar 2021 22:29:17 +0000
+Message-ID: <115841.patch.3e4cd0b89973@nixpkgs.nixlore.dev>
+In-Reply-To: <115841@nixpkgs.nixlore.dev>
+References: <115841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115841/commits/3e4cd0b89973815cb2edbde0708b39f701ef9a8c
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-With these changes I can build [not-os](https://github.com/cleverca22/not-os) with musl.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115841
-base-commit: a10183d3ecdb391a867c8b8da21ca07ae3d6e5cf
+ pkgs/os-specific/linux/libsmbios/default.nix | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/libsmbios/default.nix b/pkgs/os-specific/linux/libsmbios/default.nix
+index 46d0e94bb14c..f5bf7321798f 100644
+--- a/pkgs/os-specific/linux/libsmbios/default.nix
++++ b/pkgs/os-specific/linux/libsmbios/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, pkg-config, autoreconfHook, help2man, gettext
+-, libxml2, perl, python3, doxygen }:
++, fetchpatch, libxml2, perl, python3, doxygen }:
+ 
+ 
+ stdenv.mkDerivation rec {
+@@ -13,11 +13,24 @@ stdenv.mkDerivation rec {
+     sha256 = "0krwwydyvb9224r884y1mlmzyxhlfrcqw73vi1j8787rl0gl5a2i";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://git.alpinelinux.org/aports/plain/testing/libsmbios_c/fixes.patch?id=d41429e184408e6a35f789ca19296ef37559ea47";
++      sha256 = "sha256-vMiqYyuFI5QVvgVyiz3oBYi0M6tO/D3Q3vJ+IWCCh4M=";
++    })
++  ];
++
++  strictDeps = true;
++
+   nativeBuildInputs = [ autoreconfHook doxygen gettext libxml2 help2man perl pkg-config ];
+ 
+-  buildInputs = [ python3 ];
++  buildInputs = [ python3 libxml2 ];
+ 
+-  configureFlags = [ "--disable-graphviz" ];
++  configureFlags = [
++    "--disable-graphviz"
++    "ac_cv_func_malloc_0_nonnull=yes"
++    "ac_cv_func_realloc_0_nonnull=yes"
++  ];
+ 
+   enableParallelBuilding = true;
+ 
