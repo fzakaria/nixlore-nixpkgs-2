@@ -1,27 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kolaente" <kolaente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python38Packages.percol: python3 support
-Date: Wed, 10 Mar 2021 10:29:57 +0000
-Message-ID: <115729.rc591329751@nixpkgs.nixlore.dev>
-In-Reply-To: <115729.patch.cd299365778d@nixpkgs.nixlore.dev>
-References: <115729@nixpkgs.nixlore.dev> <115729.patch.cd299365778d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cypress: 6.5.0 -> 6.6.0
+Date: Wed, 10 Mar 2021 10:29:58 +0000
+Message-ID: <115739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115729#discussion_r591329751
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115739
+X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cmigemo/default.nix b/pkgs/development/python-modules/cmigemo/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +buildPythonPackage rec {
-> +  pname = "cmigemo";
-> +  version = "0.1.6";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "7313aa3007f67600b066e04a4805e444563d151341deb330135b4dcdf6444626";
+###### Motivation for this change
 
-base encoded shas are preferable.
+Cypress update to 6.6.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115739
+base-commit: 5022178623620f5787cdf63b5cf58c71bc1507a5
