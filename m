@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openmpi: 4.0.5 -> 4.1.0
-Date: Wed, 10 Mar 2021 22:08:56 +0000
-Message-ID: <115649.merged.1615414136@nixpkgs.nixlore.dev>
-In-Reply-To: <115649@nixpkgs.nixlore.dev>
-References: <115649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/luksroot: remove useless $new_k_luks
+Date: Wed, 10 Mar 2021 22:12:42 +0000
+Message-ID: <115832.c796211028@nixpkgs.nixlore.dev>
+In-Reply-To: <115832@nixpkgs.nixlore.dev>
+References: <115832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115649
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115832#issuecomment-796211028
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd201ce4bbccd1ebab779229479f038779e2de85.
+Another thing that this does is removing the then unnecessary roundtrip through `rbtohex` and `hextorb`.
