@@ -1,27 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.keyring: 21.5.0 -> 23.0.0
-Date: Wed, 10 Mar 2021 20:58:41 +0000
-Message-ID: <115778.rc591866787@nixpkgs.nixlore.dev>
-In-Reply-To: <115778.rc591797735@nixpkgs.nixlore.dev>
-References: <115778@nixpkgs.nixlore.dev> <115778.rc591797735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] libmysofa: 1.1 -> 1.2
+Date: Wed, 10 Mar 2021 21:02:23 +0000
+Message-ID: <115833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115778#discussion_r591866787
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115833
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/keyring/default.nix b/pkgs/development/python-modules/keyring/default.nix
-> @@ -1,43 +1,47 @@
-> [...]
-> +    pytestCheckHook
-> +  ];
->  
-> -  propagatedBuildInputs = [ dbus-python entrypoints ]
-> -  ++ lib.optional stdenv.isLinux secretstorage
-> -  ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
-> +  propagatedBuildInputs = [
-> +    importlib-metadata
+###### Motivation for this change
 
-https://github.com/jaraco/keyring/blob/v23.0.0/setup.cfg#L28
+Relates to #113464 .
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115833
+base-commit: 89a06218ca0b931ab872a9c99aa479285183d3c7
