@@ -1,38 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tetgen: 1.5.1 -> 1.6.0
-Date: Wed, 10 Mar 2021 00:34:34 +0000
-Message-ID: <115657.patch.855e3cc5625d@nixpkgs.nixlore.dev>
-In-Reply-To: <115657@nixpkgs.nixlore.dev>
-References: <115657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/libvirtd: add package option
+Date: Wed, 10 Mar 2021 00:35:18 +0000
+Message-ID: <115658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115657/commits/855e3cc5625d2bde16533cb6936bb387c5639a07
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115658
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/geometry/tetgen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/geometry/tetgen/default.nix b/pkgs/applications/science/geometry/tetgen/default.nix
-index c921c05c58e4..75eaa089ecfb 100644
---- a/pkgs/applications/science/geometry/tetgen/default.nix
-+++ b/pkgs/applications/science/geometry/tetgen/default.nix
-@@ -1,13 +1,13 @@
- {lib, stdenv, fetchurl}:
- 
--let version = "1.5.1"; in
-+let version = "1.6.0"; in
- stdenv.mkDerivation {
-   pname = "tetgen";
-   inherit version;
- 
-   src = fetchurl {
-     url = "http://wias-berlin.de/software/tetgen/1.5/src/tetgen${version}.tar.gz";
--    sha256 = "0l5q066crs4cjj7qr0r2gnz8ajkgighngwglr1201h77lcs48sp4";
-+    sha256 = "sha256-h7XmHr06Rx/E8s3XEkwrEd1mOfT+sflBpdL1EQ0Fzjk=";
-   };
- 
-   installPhase = ''
+At the moment, it's not possible to override the libvirtd package used
+without supplying a nixpkgs overlay. Adding a package option makes
+libvirtd more consistent and allows enabling e.g. ceph and iSCSI support
+more easily.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115658
+base-commit: a5f6343808293cb77a2f6f735bce0442d13a0999
