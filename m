@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python27Packages.datadog: fix evaluation
-Date: Wed, 10 Mar 2021 12:29:26 +0000
-Message-ID: <115760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python27Packages.datadog: fix evaluation
+Date: Wed, 10 Mar 2021 12:29:27 +0000
+Message-ID: <115760.patch.0fcf2841e279@nixpkgs.nixlore.dev>
+In-Reply-To: <115760@nixpkgs.nixlore.dev>
+References: <115760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115760/commits/0fcf2841e279b37dd9113760f74f32544cf99fa7
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,23 +18,27 @@ support python 2.7, breaking the evaluation for python27Packages.datadog.
 Having this package evaluate is desireable since this breaks most
 notably nixops. This breakage was introduced in
 5c7461478b3b0fcfa315876fd3ec915242d68566 and not caught by CI.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115760
-base-commit: 352405c0f607090e83f264393784729f6341dfc0
+ pkgs/development/python-modules/datadog/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/datadog/default.nix b/pkgs/development/python-modules/datadog/default.nix
+index 4a1bddfe3692..167c778f2a88 100644
+--- a/pkgs/development/python-modules/datadog/default.nix
++++ b/pkgs/development/python-modules/datadog/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , pythonOlder
++, isPy27
+ , decorator
+ , requests
+ , typing
+@@ -32,6 +33,7 @@ buildPythonPackage rec {
+     ++ lib.optional (pythonOlder "3.5") typing
+     ++ lib.optional (pythonOlder "3.0") configparser;
+ 
++  doCheck = !isPy27;
+   checkInputs = [
+     click
+     freezegun
