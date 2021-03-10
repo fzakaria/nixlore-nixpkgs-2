@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.labelbox: 2.4.10 -> 2.4.11
-Date: Wed, 10 Mar 2021 16:31:24 +0000
-Message-ID: <115782.r608918300@nixpkgs.nixlore.dev>
-In-Reply-To: <115782@nixpkgs.nixlore.dev>
-References: <115782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.cornice: 5.0.3 -> 5.1.0
+Date: Wed, 10 Mar 2021 16:31:47 +0000
+Message-ID: <115773.r608918724@nixpkgs.nixlore.dev>
+In-Reply-To: <115773@nixpkgs.nixlore.dev>
+References: <115773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115782#pullrequestreview-608918300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115773#pullrequestreview-608918724
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,9 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 115782 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 115773 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
 
-- python38Packages.labelbox
+- python38Packages.cornice
+- python39Packages.cornice
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
