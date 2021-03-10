@@ -1,39 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.aiostream: 0.4.1 -> 0.4.2
-Date: Wed, 10 Mar 2021 10:06:00 +0000
-Message-ID: <115734.patch.f680e04ad66b@nixpkgs.nixlore.dev>
-In-Reply-To: <115734@nixpkgs.nixlore.dev>
-References: <115734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] klipper: fixup build on i686
+Date: Wed, 10 Mar 2021 10:06:22 +0000
+Message-ID: <115735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115734/commits/f680e04ad66b21c2c73ba81001c34a34f5b06079
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115735
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiostream/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+We have no LTO here since commit 22284b0. This fixes the build for klipper which was referencing it in its build script.
 
-diff --git a/pkgs/development/python-modules/aiostream/default.nix b/pkgs/development/python-modules/aiostream/default.nix
-index a48e2ae02401..b51a71056992 100644
---- a/pkgs/development/python-modules/aiostream/default.nix
-+++ b/pkgs/development/python-modules/aiostream/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "aiostream";
--  version = "0.4.1";
-+  version = "0.4.2";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "vxgmichel";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1wwnjrzkd61k3arxzk7yhg7cc1099bcwr5kz5n91ai6ma5ln139s";
-+    sha256 = "0ss41hzvlnyll5xc5ddxqyqqw4gnd67yyhci25xnb1vpcz0jqsq8";
-   };
- 
-   checkInputs = [ pytestCheckHook pytestcov pytest-asyncio ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115735
+base-commit: 86ee8dd8ff48f2da3577077720adf587b72908b8
