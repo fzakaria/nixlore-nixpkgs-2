@@ -1,34 +1,15 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] linux/hardened/patches/5.4: 5.4.103-hardened1 -> 5.4.104-hardened1
-Date: Wed, 10 Mar 2021 18:40:18 +0000
-Message-ID: <115807.patch.22cd129bbffe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Kernels 2021-03-10
+Date: Wed, 10 Mar 2021 18:40:39 +0000
+Message-ID: <115807.c795888988@nixpkgs.nixlore.dev>
 In-Reply-To: <115807@nixpkgs.nixlore.dev>
 References: <115807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115807/commits/22cd129bbffea12f54d5f784166f6440e9487c95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115807#issuecomment-795888988
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 62c8868cedf9..c7d9376f1b92 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -19,8 +19,8 @@
-     },
-     "5.4": {
-         "extra": "-hardened1",
--        "name": "linux-hardened-5.4.103-hardened1.patch",
--        "sha256": "1ci0zml2g1q1438c7wkq6xn9kk39jsms8pj81chcyxwz67h7xvbc",
--        "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.103-hardened1/linux-hardened-5.4.103-hardened1.patch"
-+        "name": "linux-hardened-5.4.104-hardened1.patch",
-+        "sha256": "0dk0s23vr9vdh8aa7g3f6ygvqry4rw057i18sfnfsr18r7xslhna",
-+        "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.104-hardened1/linux-hardened-5.4.104-hardened1.patch"
-     }
- }
+@ofborg test kernel-latest kernel-lts latestKernel.login kernel-latest-ath-user-regd latestKernel.hardened
