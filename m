@@ -1,36 +1,42 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typora: 0.9.95 -> 0.9.98
-Date: Wed, 10 Mar 2021 00:51:45 +0000
-Message-ID: <115662.patch.00d657b981d1@nixpkgs.nixlore.dev>
-In-Reply-To: <115662@nixpkgs.nixlore.dev>
-References: <115662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tetgen: 1.5.1 -> 1.6.0
+Date: Wed, 10 Mar 2021 00:54:59 +0000
+Message-ID: <115657.c794676832@nixpkgs.nixlore.dev>
+In-Reply-To: <115657@nixpkgs.nixlore.dev>
+References: <115657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115662/commits/00d657b981d1987c76a3aa9063f4d30a9453753f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115657#issuecomment-794676832
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/typora/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 115657` at 855e3cc5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/editors/typora/default.nix b/pkgs/applications/editors/typora/default.nix
-index 3c55cffdcf12..a9afc774bc05 100644
---- a/pkgs/applications/editors/typora/default.nix
-+++ b/pkgs/applications/editors/typora/default.nix
-@@ -17,11 +17,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "typora";
--  version = "0.9.95";
-+  version = "0.9.98";
- 
-   src = fetchurl {
-     url = "https://www.typora.io/linux/typora_${version}_amd64.deb";
--    sha256 = "0kgzk7z707vlbjrvykrnw2h6wscmc3h5hxycyz1z1j2cz26fns4p";
-+    sha256 = "sha256-JiqjxT8ZGttrcJrcQmBoGPnRuuYWZ9u2083RxZoLMus=";
-   };
- 
-   nativeBuildInputs = [
+  1 package built:
+
+- tetgen <https://gist.github.com/f06df4a90137760abeac7793ba9bbe9e>
+
+  2 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/science/geometry/tetgen/default.nix:18:3:
+```
+   |
+18 |   meta = {
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/science/geometry/tetgen/default.nix:13:3:
+```
+   |
+13 |   installPhase = ''
+   |   ^
+```
