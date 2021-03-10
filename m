@@ -1,19 +1,52 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: netcdf fails to build for aarch64
-Date: Wed, 10 Mar 2021 19:30:04 +0000
-Message-ID: <115788.c795959083@nixpkgs.nixlore.dev>
-In-Reply-To: <115788@nixpkgs.nixlore.dev>
-References: <115788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.plotly: 4.13.0 -> 4.14.3
+Date: Wed, 10 Mar 2021 19:31:35 +0000
+Message-ID: <115810.c795961124@nixpkgs.nixlore.dev>
+In-Reply-To: <115810@nixpkgs.nixlore.dev>
+References: <115810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115788#issuecomment-795959083
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115810#issuecomment-795961124
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> downgrading HDF5 to 1.10.6 also solves this issue
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-https://github.com/Unidata/netcdf-c/issues/1857#issuecomment-768520125
+Result of `nixpkgs-review pr 115810` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The first failure was https://hydra.nixos.org/build/137684866, when we bumped hdf5 1.10.6 -> 1.10.7.
+6 packages marked as broken and skipped:
+
+- python38Packages.dftfit
+- python38Packages.lammps-cython
+- python38Packages.optuna
+- python38Packages.pymatgen-lammps
+- python39Packages.lammps-cython
+- python39Packages.pymatgen-lammps
+
+22 packages built:
+
+- deeptools
+- python38Packages.catboost
+- python38Packages.chart-studio
+- python38Packages.cufflinks
+- python38Packages.dash
+- python38Packages.kmapper
+- python38Packages.plotly
+- python38Packages.pymatgen
+- python38Packages.qiskit
+- python38Packages.qiskit-ibmq-provider
+- python38Packages.sumo
+- python39Packages.catboost
+- python39Packages.chart-studio
+- python39Packages.cufflinks
+- python39Packages.dash
+- python39Packages.kmapper
+- python39Packages.plotly
+- python39Packages.pymatgen
+- python39Packages.qiskit
+- python39Packages.qiskit-ibmq-provider
+- python39Packages.sumo
+- theharvester
