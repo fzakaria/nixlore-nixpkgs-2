@@ -1,36 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libwpe-fdo: 1.7.1 -> 1.8.0
-Date: Wed, 10 Mar 2021 06:20:20 +0000
-Message-ID: <115703.patch.90d603c60c31@nixpkgs.nixlore.dev>
-In-Reply-To: <115703@nixpkgs.nixlore.dev>
-References: <115703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] testssl: 3.0.2 -> 3.0.4
+Date: Wed, 10 Mar 2021 06:27:51 +0000
+Message-ID: <115676.c794958465@nixpkgs.nixlore.dev>
+In-Reply-To: <115676@nixpkgs.nixlore.dev>
+References: <115676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115703/commits/90d603c60c3114ecd8f340674d44249b4eb6b3ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115676#issuecomment-794958465
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libwpe/fdo.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 115676` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/libwpe/fdo.nix b/pkgs/development/libraries/libwpe/fdo.nix
-index 6f9356a6ad88..c5b914bf404e 100644
---- a/pkgs/development/libraries/libwpe/fdo.nix
-+++ b/pkgs/development/libraries/libwpe/fdo.nix
-@@ -14,11 +14,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wpebackend-fdo";
--  version = "1.7.1";
-+  version = "1.8.0";
- 
-   src = fetchurl {
-     url = "https://wpewebkit.org/releases/${pname}-${version}.tar.xz";
--    sha256 = "1xf6akagvpyh0nyxkfijrx5avp6ravnivy28dhk64dsfx9rhm64v";
-+    sha256 = "sha256-llKpnHX+HG6rBYW2OV9OEEskJ+TR9Clp8fd98pkg0lM=";
-   };
- 
-   depsBuildBuild = [
+  1 package built:
+
+- testssl
