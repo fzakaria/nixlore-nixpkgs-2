@@ -1,31 +1,31 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "Andrey Kuznetsov" <fear@loathing.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vimPlugins.tremor-vim: fix branch
-Date: Wed, 10 Mar 2021 18:19:28 +0000
-Message-ID: <115804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vimPlugins.tremor-vim: set branch to main
+Date: Wed, 10 Mar 2021 18:19:29 +0000
+Message-ID: <115804.patch.777698b8450f@nixpkgs.nixlore.dev>
+In-Reply-To: <115804@nixpkgs.nixlore.dev>
+References: <115804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115804/commits/777698b8450f4dd8dd2d0921fb007e8eaaa4beb5
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115804
-base-commit: fea3cb98e1c86ae92c74d2f705642581b622215d
+ pkgs/misc/vim-plugins/vim-plugin-names | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index a1d970c26a1b..2076e24423d0 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -627,7 +627,7 @@ tpope/vim-tbone
+ tpope/vim-unimpaired
+ tpope/vim-vinegar
+ travitch/hasksyn
+-tremor-rs/tremor-vim
++tremor-rs/tremor-vim@main
+ triglav/vim-visual-increment
+ troydm/zoomwintab.vim
+ twerth/ir_black
