@@ -1,36 +1,42 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xlockmore: 5.65 -> 5.66
-Date: Wed, 10 Mar 2021 03:34:32 +0000
-Message-ID: <115684.patch.fdba234c4898@nixpkgs.nixlore.dev>
-In-Reply-To: <115684@nixpkgs.nixlore.dev>
-References: <115684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordpress: 5.5.3 -> 5.6.2
+Date: Wed, 10 Mar 2021 03:35:58 +0000
+Message-ID: <115682.c794815463@nixpkgs.nixlore.dev>
+In-Reply-To: <115682@nixpkgs.nixlore.dev>
+References: <115682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115684/commits/fdba234c4898ded89aa877f4a4a6c55a6f821bf8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115682#issuecomment-794815463
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/screensavers/xlockmore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 115682` at f272c366 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/misc/screensavers/xlockmore/default.nix b/pkgs/misc/screensavers/xlockmore/default.nix
-index b59ed85f6bc2..17b22ce07234 100644
---- a/pkgs/misc/screensavers/xlockmore/default.nix
-+++ b/pkgs/misc/screensavers/xlockmore/default.nix
-@@ -2,11 +2,11 @@
- , libXdmcp, libXt }:
- 
- stdenv.mkDerivation rec {
--  name = "xlockmore-5.65";
-+  name = "xlockmore-5.66";
- 
-   src = fetchurl {
-     url = "http://sillycycle.com/xlock/${name}.tar.xz";
--    sha256 = "0d4l8ibbvc62whlq8rrbvqr3011a7h21l9na93r579g0dfwdbh6d";
-+    sha256 = "sha256-WXalw2YoKNFFIskOBvKN3PyOV3iP3gjri3pw6e87q3E=";
-     curlOpts = "--user-agent 'Mozilla/5.0'";
-   };
- 
+  1 package built:
+
+- wordpress <https://gist.github.com/3beec2b9f1a105d138e12a1b689af0ea>
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/web-apps/wordpress/default.nix:12:3:
+```
+   |
+12 |   installPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/servers/web-apps/wordpress/default.nix:24:5:
+```
+   |
+24 |     license = [ licenses.gpl2 ];
+   |     ^
+```
