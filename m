@@ -1,15 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 13.8.4 -> 13.8.5
-Date: Wed, 10 Mar 2021 11:42:58 +0000
-Message-ID: <115393.merged.1615376578@nixpkgs.nixlore.dev>
-In-Reply-To: <115393@nixpkgs.nixlore.dev>
-References: <115393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] coqPackages.multinomials: 1.5.2 -> 1.5.4
+Date: Wed, 10 Mar 2021 12:25:50 +0000
+Message-ID: <115427.rc591442071@nixpkgs.nixlore.dev>
+In-Reply-To: <115427.patch.97be2fe4e5fe@nixpkgs.nixlore.dev>
+References: <115427@nixpkgs.nixlore.dev> <115427.patch.97be2fe4e5fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115393
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115427#discussion_r591442071
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86ee8dd8ff48f2da3577077720adf587b72908b8.
+> diff --git a/pkgs/development/coq-modules/multinomials/default.nix b/pkgs/development/coq-modules/multinomials/default.nix
+> @@ -1,18 +1,22 @@
+> [...]
+>  
+>    namePrefix = [ "coq" "mathcomp" ];
+>    pname = "multinomials";
+>    owner = "math-comp";
+>    inherit version;
+>    defaultVersion =  with versions; switch [ coq.version mathcomp.version ] [
+> +      { cases = [ (range "8.10" "8.13") "1.12.0" ];             out = "1.5.4"; }
+> +      { cases = [ (range "8.10" "8.12") "1.12.0" ];             out = "1.5.3"; }
+
+This line is dead code, isn’t it?
