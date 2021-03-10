@@ -1,36 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ckan: 1.29.2 -> 1.30.0
-Date: Wed, 10 Mar 2021 19:07:54 +0000
-Message-ID: <115815.patch.7d8017b782f4@nixpkgs.nixlore.dev>
-In-Reply-To: <115815@nixpkgs.nixlore.dev>
-References: <115815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.thumbnail: init at unstable-2020-01-16
+Date: Wed, 10 Mar 2021 19:08:08 +0000
+Message-ID: <115800.rc591795098@nixpkgs.nixlore.dev>
+In-Reply-To: <115800.patch.6fe976fde218@nixpkgs.nixlore.dev>
+References: <115800@nixpkgs.nixlore.dev> <115800.patch.6fe976fde218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115815/commits/7d8017b782f433454a1f2fe44828fad8cd134d73
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115800#discussion_r591795098
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/ckan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/video/mpv/scripts/thumbnail.nix b/pkgs/applications/video/mpv/scripts/thumbnail.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  };
+> +
+> +  patchPhase = ''
+> +    runHook prePatch
+> +    substituteInPlace concat_files.py \
+> +      --replace "#!/usr/bin/env python3" "#!${python3.interpreter}"
+> +    runHook postPatch
+> +  '';
 
-diff --git a/pkgs/games/ckan/default.nix b/pkgs/games/ckan/default.nix
-index 26a0ba748ba4..9f25a1d50afa 100644
---- a/pkgs/games/ckan/default.nix
-+++ b/pkgs/games/ckan/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ckan";
--  version = "1.29.2";
-+  version = "1.30.0";
- 
-   src = fetchurl {
-     url = "https://github.com/KSP-CKAN/CKAN/releases/download/v${version}/ckan.exe";
--    sha256 = "10vd61mw2y7vmbnp6nd7b2sq22ixqd7zmd278z210w4njmvqn97h";
-+    sha256 = "sha256-wih5NRzeOy4WMXQ3yV9W/m2x7B2C5T0F78TbpsngigQ=";
-   };
- 
-   dontUnpack = true;
+```suggestion
+  postPatch = ''
+    patchShebangs concat_files.py
+  '';
+```
