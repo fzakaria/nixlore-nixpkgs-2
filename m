@@ -1,29 +1,27 @@
 From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] wordlists: init at unstable-2020-11-23
-Date: Wed, 10 Mar 2021 00:30:15 +0000
-Message-ID: <104712.rc590863205@nixpkgs.nixlore.dev>
-In-Reply-To: <104712.patch.0c0b84b48a64@nixpkgs.nixlore.dev>
-References: <104712@nixpkgs.nixlore.dev> <104712.patch.0c0b84b48a64@nixpkgs.nixlore.dev>
+Date: Wed, 10 Mar 2021 23:01:52 +0000
+Message-ID: <104712.rc591935754@nixpkgs.nixlore.dev>
+In-Reply-To: <104712.rc589656985@nixpkgs.nixlore.dev>
+References: <104712@nixpkgs.nixlore.dev> <104712.rc589656985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104712#discussion_r590863205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104712#discussion_r591935754
 X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/security/wordlists/default.nix b/pkgs/tools/security/wordlists/default.nix
-> @@ -40,25 +36,25 @@ in let
+> @@ -0,0 +1,78 @@
 > [...]
-> -
-> -        ${allLinksCommandFor wordlistPackages}
-> +      symlinks = symlinkJoin {
-> +        name = "wordlists-content";
-> +        paths = wordlistPackages;
-> +      };
->  
-> +      installPhase = ''
+> +      { name = "wfuzz"; expressionPath = ./wfuzz.nix; needsPackage = true; }
+> +    ];
+> +
+> +  scopedWordlists = lib.makeScope pkgs.newScope (self: with self;
+> +    let _packageWithLinkCommandFrom = acc: datum:
+> +      # Some wordlists are based on an already existing `nixpkgs` package; Pass it as parameter of the expression.
+> +      let parameters = {}
+> +        // lib.optionalAttrs ((builtins.elem "needsPackage" (builtins.attrNames datum)) && datum.needsPackage) { ${datum.name} = pkgs.${datum.name}; };
 
-```suggestion
-      postBuild = ''
-```
+still not fixed.
