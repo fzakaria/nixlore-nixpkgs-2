@@ -1,22 +1,34 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "JakDar" <JakDar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pantheon: session crash when try to resume from suspend
-Date: Wed, 10 Mar 2021 18:58:46 +0000
-Message-ID: <115771.c795914336@nixpkgs.nixlore.dev>
-In-Reply-To: <115771@nixpkgs.nixlore.dev>
-References: <115771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] robo3t: 1.3.1 -> 1.4.3
+Date: Wed, 10 Mar 2021 18:59:58 +0000
+Message-ID: <115813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115771#issuecomment-795914336
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115813
+X-GitHub-Login: JakDar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems the wacom component fails. The difficulty is the pantheon uses a forked (and older) version of both mutter and g-s-d. In future versions the need for the g-s-d fork has been eliminated, but the necessity for a mutter fork is still there. They often lag behind and we should accept that. Only real difference that could be made for that situation is a dev for gala to follow newest mutter versions. Lately they've been making a more concerted effort to follow them, but realistically mutter dev is annoying for anyone but GNOME :grin: 
+###### Motivation for this change
+Bumping robo3t. Needed to add curl with gnutls as new  robo3t version needed `libcurl-gnutls.so.4` at startup. 
+Replaced old, not working urls (`src`, `icon`) with github ones. 
+[Robo3t release](https://github.com/Studio3T/robomongo/releases/tag/v1.4.3)
+###### Things done
 
-> Source: https://blog.elementary.io/platform-changes-in-elementary-os-6/
-> 
-> Might that fix it? How is your plan to upgrade to elementary 6?
 
-So, locally in my fork I'm using some things from master. Mostly the new screenlocker and *newer* mutter+g-s-d versions.
-The situation with elementary 6's Pantheon is there are **soo** many changes and they're all great. Continuing to surpass their prior releases is their specialty :grin: Long term issues that I've wanted fixed for a while have been resolved on master and much more... It will probably take a good amount of work to fully inspect how the new version functions on NixOS, and I haven't had the dedication to follow it lately.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115813
+base-commit: d19fe92b88749623c8cb779972ae8a5577454656
