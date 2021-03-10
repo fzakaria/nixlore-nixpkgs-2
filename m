@@ -1,60 +1,36 @@
-From: "illustris" <rharikrishnan95@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python38Packages.percol: 0.1.0 -> unstable-2019-07-24
-Date: Wed, 10 Mar 2021 09:06:43 +0000
-Message-ID: <115729.patch.e8e34953af86@nixpkgs.nixlore.dev>
-In-Reply-To: <115729@nixpkgs.nixlore.dev>
-References: <115729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.yamllint: enable tests
+Date: Wed, 10 Mar 2021 09:13:58 +0000
+Message-ID: <115730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115729/commits/e8e34953af86758008c91902cccf65f8a418734e
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115730
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/percol/default.nix         | 23 ++++++++++---------
- 1 file changed, 12 insertions(+), 11 deletions(-)
+###### Motivation for this change
+- Enable tests, one is still failing (instead of two).
+- Specify license, it's [GPLv3+](https://github.com/adrienverge/yamllint/blob/master/setup.py#L4-L7)
+- Min. support [Python release](https://github.com/adrienverge/yamllint/blob/master/setup.cfg#L49) set
 
-diff --git a/pkgs/development/python-modules/percol/default.nix b/pkgs/development/python-modules/percol/default.nix
-index eddf58e559dc..58e7aff5601d 100644
---- a/pkgs/development/python-modules/percol/default.nix
-+++ b/pkgs/development/python-modules/percol/default.nix
-@@ -1,25 +1,26 @@
--{ lib, buildPythonPackage, fetchPypi, isPy3k
--, six
--}:
-+{ lib, buildPythonPackage, fetchFromGitHub, cmigemo }:
- 
- buildPythonPackage rec {
-   pname = "percol";
--  version = "0.2.1";
--  disabled = isPy3k;
-+  version = "unstable-2019-07-24";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "7a649c6fae61635519d12a6bcacc742241aad1bff3230baef2cedd693ed9cfe8";
-+  src = fetchFromGitHub {
-+    owner = "mooz";
-+    repo = "percol";
-+    rev = "4b28037e328da3d0fe8165c11b800cbaddcb525e";
-+    sha256 = "07sq3517wzn04j2dzlmczmcvx3w6r7xnzz3634zgf1zi6dbr2a3g";
-   };
- 
--  propagatedBuildInputs = [ six ];
-+  propagatedBuildInputs = [ cmigemo ];
-+
-+  # package has no tests
-+  doCheck = false;
-+  pythonImportsCheck = [ "percol" ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/mooz/percol";
-     description = "Adds flavor of interactive filtering to the traditional pipe concept of shell";
-     license = licenses.mit;
-     maintainers = with maintainers; [ koral ];
--    broken = true; # missing cmigemo package which is missing libmigemo.so
--    # also doesn't support python3
-   };
- }
+Follow-up of #115721
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115730
+base-commit: bb0bb13f3254b3fa67264a49aa753cabe8308e35
