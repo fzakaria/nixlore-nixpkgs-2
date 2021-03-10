@@ -1,43 +1,27 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {fprintd,libfprint}-tod: init, plus libfprint-2-tod1-goodix: init at 0.0.6
-Date: Tue, 09 Mar 2021 19:56:26 +0000
-Message-ID: <104915.c794376565@nixpkgs.nixlore.dev>
-In-Reply-To: <104915@nixpkgs.nixlore.dev>
-References: <104915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] wordlists: init at unstable-2020-11-23
+Date: Wed, 10 Mar 2021 00:08:01 +0000
+Message-ID: <104712.rc590848931@nixpkgs.nixlore.dev>
+In-Reply-To: <104712.rc589837988@nixpkgs.nixlore.dev>
+References: <104712@nixpkgs.nixlore.dev> <104712.rc589837988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104915#issuecomment-794376565
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104712#discussion_r590848931
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~rebasing this on latest `master` fails the build and the only difference I see so far is ninja version~
+> diff --git a/pkgs/tools/security/wordlists/default.nix b/pkgs/tools/security/wordlists/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +      pname = "wordlists";
+> +      version = "unstable-2020-11-23";
+> +
+> +      dontUnpack = true;
+> +
+> +      propagatedBuildInputs = [ tree ];
+> +
+> +      symlinks = symlinkJoin {
 
-~PS: I'm not complaining just trying to test it 😉~
-
-This is how I use it. And it works perfectly! Thanks!
-```
-{
-  services.fprintd = {
-    enable = true;
-    package = pkgs.fprintd.override {
-      libfprint = pkgs.libfprint-tod;
-    };
-  };
-  systemd.services.fprintd.environment = {
-    FP_TOD_DRIVERS_DIR = "${pkgs.libfprint-2-tod1-goodix}/usr/lib/libfprint-2/tod-1";
-  };
-}
-```
-
-overlay
-```
-self: super:
-{
-  libfprint-tod = super.callPackage ./libfprint-tod { };
-  libfprint-2-tod1-goodix = super.callPackage ./libfprint-2-tod1-goodix { };
-}
-```
-
-PS: `XPS 13 9310`
+I tried to, but the `installPhase`, during which the `wordlists` and `wordlists_path` commands are defined, does not seem to be running...
