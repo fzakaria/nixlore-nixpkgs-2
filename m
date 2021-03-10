@@ -1,33 +1,30 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Free Potion" <42352817+freepotion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boohu: maintainer removed
-Date: Wed, 10 Mar 2021 00:46:54 +0000
-Message-ID: <115659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boohu: maintainer was removed
+Date: Wed, 10 Mar 2021 00:46:55 +0000
+Message-ID: <115659.patch.938ccb830fa2@nixpkgs.nixlore.dev>
+In-Reply-To: <115659@nixpkgs.nixlore.dev>
+References: <115659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115659/commits/938ccb830fa2d93ae27e033758ad3b18549ba58a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Unfortunately I am no longer interested in supporting this package :alien:
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115659
-base-commit: 6bd4e08c3453e544d3d61ca845d7ab0f1507c374
+ pkgs/games/boohu/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/games/boohu/default.nix b/pkgs/games/boohu/default.nix
+index 831893536453..6b3c0e04f982 100644
+--- a/pkgs/games/boohu/default.nix
++++ b/pkgs/games/boohu/default.nix
+@@ -27,6 +27,6 @@ buildGoPackage rec {
+     homepage = "https://download.tuxfamily.org/boohu/index.html";
+     license = licenses.isc;
+     platforms = platforms.unix;
+-    maintainers = with maintainers; [freepotion];
++    maintainers = with maintainers; [];
+   };
+ }
