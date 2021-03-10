@@ -1,85 +1,39 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ncspot: 0.4.0 -> 0.5.0
-Date: Wed, 10 Mar 2021 12:55:09 +0000
-Message-ID: <115766.patch.f180441ee177@nixpkgs.nixlore.dev>
-In-Reply-To: <115766@nixpkgs.nixlore.dev>
-References: <115766@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] jellyfin-mpv-shim: 1.7.1 -> 1.10.1, enable desktop mode
+Date: Wed, 10 Mar 2021 13:00:27 +0000
+Message-ID: <115767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115766/commits/f180441ee177d8ad5ddf3216003b701c665769f3
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115767
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hrkfdn/ncspot/releases/tag/v0.5.0
----
- .../bump-security-framework-crate.patch       | 19 +++++++++++++++++++
- pkgs/applications/audio/ncspot/default.nix    | 11 +++++++----
- 2 files changed, 26 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/applications/audio/ncspot/bump-security-framework-crate.patch
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/ncspot/bump-security-framework-crate.patch b/pkgs/applications/audio/ncspot/bump-security-framework-crate.patch
-new file mode 100644
-index 000000000000..5c8008abb18a
---- /dev/null
-+++ b/pkgs/applications/audio/ncspot/bump-security-framework-crate.patch
-@@ -0,0 +1,19 @@
-+Bump security-framework from 2.1.1 to 2.1.2
-+
-+security-framework=2.1.1 doesn't build on Darwin 10.12.
-+https://github.com/kornelski/rust-security-framework/issues/124
-+
-+--- c/Cargo.lock
-++++ i/Cargo.lock
-+@@ -3138,9 +3138,9 @@ checksum = "d29ab0c6d3fc0ee92fe66e2d99f700eab17a8d57d1c1d3b748380fb20baa78cd"
-+ 
-+ [[package]]
-+ name = "security-framework"
-+-version = "2.1.1"
-++version = "2.1.2"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "2dfd318104249865096c8da1dfabf09ddbb6d0330ea176812a62ec75e40c4166"
-++checksum = "d493c5f39e02dfb062cd8f33301f90f9b13b650e8c1b1d0fd75c19dd64bff69d"
-+ dependencies = [
-+  "bitflags 1.2.1",
-+  "core-foundation",
-diff --git a/pkgs/applications/audio/ncspot/default.nix b/pkgs/applications/audio/ncspot/default.nix
-index e78eaca54909..ad8d64b97205 100644
---- a/pkgs/applications/audio/ncspot/default.nix
-+++ b/pkgs/applications/audio/ncspot/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, rustPlatform, pkg-config, ncurses, openssl
-+{ stdenv, lib, fetchFromGitHub, rustPlatform, pkg-config, ncurses, openssl, libiconv
- , withALSA ? true, alsaLib ? null
- , withPulseAudio ? false, libpulseaudio ? null
- , withPortAudio ? false, portaudio ? null
-@@ -14,22 +14,25 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "ncspot";
--  version = "0.4.0";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "hrkfdn";
-     repo = "ncspot";
-     rev = "v${version}";
--    sha256 = "sha256-4V0LG9mDvezeLHHTAmfAXdssOAOlZs30b8IejKEKN4g=";
-+    sha256 = "1h1il2mzngxmcsl169431lwzl0skv420arg9i06856r5wil37jf7";
-   };
- 
--  cargoSha256 = "sha256-POvIkoxLAXVBTsB37aAEUKhk6DRF9IfvfTcrP5PLFEQ=";
-+  cargoSha256 = "13yn7l4hhl48lbpj0zsbraqzkkz6knc373j6rcf8d1p4z76yili4";
- 
-   cargoBuildFlags = [ "--no-default-features" "--features" "${lib.concatStringsSep "," features}" ];
- 
-   nativeBuildInputs = [ pkg-config ];
- 
-+  cargoPatches = [ ./bump-security-framework-crate.patch ];
-+
-   buildInputs = [ ncurses openssl ]
-+    ++ lib.optional stdenv.isDarwin libiconv
-     ++ lib.optional withALSA alsaLib
-     ++ lib.optional withPulseAudio libpulseaudio
-     ++ lib.optional withPortAudio portaudio
+Update to [latest upstream release](https://github.com/iwalton3/jellyfin-mpv-shim/releases/tag/v1.10.0). Also enabled the desktop version of the MPV shim.
+
+Supersedes #108989.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+```
+/nix/store/isfmqkbdw0fgwfac6sjbfx80cpd5gc1q-jellyfin-mpv-shim-1.7.1	  477168640
+/nix/store/hlskj8yjwys8dznqkaiw3wmqyx08p2zj-jellyfin-mpv-shim-1.10.1	  963861152
+```
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115767
+base-commit: 84b23a91bd3d3755e5052e5f1c4a70d82ac67d3f
