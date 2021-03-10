@@ -1,37 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.gspread: 3.6.0 -> 3.7.0
-Date: Wed, 10 Mar 2021 16:28:30 +0000
-Message-ID: <115789.patch.cd5d88c11df3@nixpkgs.nixlore.dev>
-In-Reply-To: <115789@nixpkgs.nixlore.dev>
-References: <115789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.google-cloud-dns: 0.32.1 -> 0.32.2
+Date: Wed, 10 Mar 2021 16:31:09 +0000
+Message-ID: <115787.r608918013@nixpkgs.nixlore.dev>
+In-Reply-To: <115787@nixpkgs.nixlore.dev>
+References: <115787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115789/commits/cd5d88c11df3bde2b3c34caf34f6bbfdb5d51b7c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115787#pullrequestreview-608918013
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gspread/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/gspread/default.nix b/pkgs/development/python-modules/gspread/default.nix
-index 0370f80b4a40..beaf1e4f9038 100644
---- a/pkgs/development/python-modules/gspread/default.nix
-+++ b/pkgs/development/python-modules/gspread/default.nix
-@@ -7,12 +7,12 @@
- }:
- 
- buildPythonPackage rec {
--  version = "3.6.0";
-+  version = "3.7.0";
-   pname = "gspread";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "e04f1a6267b3929fc1600424c5ec83906d439672cafdd61a9d5b916a139f841c";
-+    sha256 = "4bda4ab8c5edb9e41cf4ae40d4d5fb30447522b4e43608e05c01351ab1b96912";
-   };
- 
-   propagatedBuildInputs = [ requests google-auth google-auth-oauthlib ];
+LGTM
+
+Result of nixpkgs-review pr 115787 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python38Packages.google-cloud-dns
+- python39Packages.google-cloud-dns
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
