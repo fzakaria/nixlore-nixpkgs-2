@@ -1,27 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.b2sdk: 1.2.0 -> 1.4.0
-Date: Wed, 10 Mar 2021 16:53:23 +0000
-Message-ID: <115750.r608942283@nixpkgs.nixlore.dev>
-In-Reply-To: <115750@nixpkgs.nixlore.dev>
-References: <115750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/stage-1: make cpio quiet
+Date: Wed, 10 Mar 2021 16:53:53 +0000
+Message-ID: <115792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115750#pullrequestreview-608942283
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115792
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-regression in downstream package
+The use of `cpio` without the `--quiet` flag in `append-initrd-secrets` generates a lot of noise during bootloader installation:
 
 ```
-https://github.com/NixOS/nixpkgs/pull/115750
-
-1 package failed to build:
-backblaze-b2
-
-4 packages built:
-deja-dup duplicity duply python38Packages.b2sdk
+building the system configuration...
+updating GRUB 2 menu...
+2 blocks
+2 blocks
+2 blocks
+2 blocks
+2 blocks
+2 blocks
+2 blocks
 ```
+
+This PR adds the flag.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115792
+base-commit: bbf48b46454731b620d9784800cfbfae0e153885
