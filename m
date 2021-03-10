@@ -1,32 +1,46 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxmaxima: 20.06.6 -> 21.02.0
-Date: Wed, 10 Mar 2021 04:11:59 +0000
-Message-ID: <115685.c794843632@nixpkgs.nixlore.dev>
-In-Reply-To: <115685@nixpkgs.nixlore.dev>
-References: <115685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wcslib: 7.3.1 -> 7.4
+Date: Wed, 10 Mar 2021 04:13:42 +0000
+Message-ID: <115689.c794844915@nixpkgs.nixlore.dev>
+In-Reply-To: <115689@nixpkgs.nixlore.dev>
+References: <115689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115685#issuecomment-794843632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115689#issuecomment-794844915
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115685` at 6dc1177c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 115689` at 41899778 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- kstars
 
   1 package built:
 
-- wxmaxima <https://gist.github.com/5e29990d9f350fac298331a64c1954e5>
+- wcslib <https://gist.github.com/332d3bf56d8ef99ce482933dfc470628>
 
-  1 suggestion:
+  2 suggestions:
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
 
-`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+flex is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
 
-Near pkgs/applications/science/math/wxmaxima/default.nix:26:5:
+Near pkgs/development/libraries/wcslib/default.nix:7:3:
+```
+  |
+7 |   buildInputs = [ flex ];
+  |   ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/libraries/wcslib/default.nix:21:3:
 ```
    |
-26 |     license = licenses.gpl2;
-   |     ^
+21 |   meta = {
+   |   ^
 ```
