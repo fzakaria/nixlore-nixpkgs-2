@@ -1,27 +1,19 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] wordlists: init at unstable-2020-11-23
-Date: Wed, 10 Mar 2021 00:09:54 +0000
-Message-ID: <104712.rc590850227@nixpkgs.nixlore.dev>
-In-Reply-To: <104712.rc589837988@nixpkgs.nixlore.dev>
-References: <104712@nixpkgs.nixlore.dev> <104712.rc589837988@nixpkgs.nixlore.dev>
+Date: Wed, 10 Mar 2021 00:21:48 +0000
+Message-ID: <104712.c794647996@nixpkgs.nixlore.dev>
+In-Reply-To: <104712@nixpkgs.nixlore.dev>
+References: <104712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104712#discussion_r590850227
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104712#issuecomment-794647996
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/wordlists/default.nix b/pkgs/tools/security/wordlists/default.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +      pname = "wordlists";
-> +      version = "unstable-2020-11-23";
-> +
-> +      dontUnpack = true;
-> +
-> +      propagatedBuildInputs = [ tree ];
-> +
-> +      symlinks = symlinkJoin {
+Yeah, SecLists is a big blob of things.
 
-You would need to replace `installPhase` with `postBuild`, like I've done in https://github.com/Pamplemousse/nixpkgs/pull/1
+Although, I don't quite agree with you, there are plenty of other things that would fit what is expected from a "wordlist" in there: `Usernames`, `Discovery/` (similar to what `dirbuster` has), `Miscellaneous/` (security questions answers, top domains) to name a few.
+
+"wordlist" is not just for password cracking, it's quite useful to enumerate things in general, or to feed to a grammar based buzzer...
