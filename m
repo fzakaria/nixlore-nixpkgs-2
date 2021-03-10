@@ -1,33 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.elementpath: 2.1.4 -> 2.2.0
-Date: Wed, 10 Mar 2021 16:43:38 +0000
-Message-ID: <115784.r608931847@nixpkgs.nixlore.dev>
-In-Reply-To: <115784@nixpkgs.nixlore.dev>
-References: <115784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.gspread: 3.6.0 -> 3.7.0
+Date: Wed, 10 Mar 2021 16:47:49 +0000
+Message-ID: <115789.c795720633@nixpkgs.nixlore.dev>
+In-Reply-To: <115789@nixpkgs.nixlore.dev>
+References: <115789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115784#pullrequestreview-608931847
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115789#issuecomment-795720633
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 115789` at cd5d88c1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  2 packages built successfully:
 
-Result of nixpkgs-review pr 115784 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  11 packages built:
-
-- matrix-synapse
-- python38Packages.elementpath
-- python38Packages.fints
-- python38Packages.pysaml2
-- python38Packages.sepaxml
-- python38Packages.xmlschema
-- python39Packages.elementpath
-- python39Packages.fints
-- python39Packages.pysaml2
-- python39Packages.sepaxml
-- python39Packages.xmlschema
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- python38Packages.gspread <https://gist.github.com/4bad297a3b07e38bc9d92ee73a66359e>
+- python39Packages.gspread <https://gist.github.com/710a2559321b7e3961beac91d79e9df4>
