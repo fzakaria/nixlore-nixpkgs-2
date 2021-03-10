@@ -1,15 +1,23 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] sage dependency updates
-Date: Wed, 10 Mar 2021 00:11:45 +0000
-Message-ID: <114881.c794639099@nixpkgs.nixlore.dev>
-In-Reply-To: <114881@nixpkgs.nixlore.dev>
-References: <114881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nawk: 20180827 -> unstable-2021-02-15, fix noweb and nawk cross-complation
+Date: Wed, 10 Mar 2021 01:50:03 +0000
+Message-ID: <114657.rc590916548@nixpkgs.nixlore.dev>
+In-Reply-To: <114657.rc590827911@nixpkgs.nixlore.dev>
+References: <114657@nixpkgs.nixlore.dev> <114657.rc590827911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114881#issuecomment-794639099
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114657#discussion_r590916548
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@omasanori Rebased. I was going to wait for the cysignals update but I don't think it matters much since I had already imported the relevant patch. So I think this is ready if it passes tests.
+> diff --git a/pkgs/development/tools/literate-programming/noweb/default.nix b/pkgs/development/tools/literate-programming/noweb/default.nix
+> @@ -54,7 +57,7 @@ let noweb = stdenv.mkDerivation rec {
+>          # NOTE: substituteInPlace breaks Icon binaries, so make sure the script
+>          #       uses (n)awk before calling.
+>          if grep -q nawk "$f"; then
+> -            substituteInPlace "$f" --replace "nawk" "${gawk}/bin/awk"
+> +            substituteInPlace "$f" --replace "nawk" "${nawk}/bin/awk"
+
+Ok. Was it added between the two versions?
