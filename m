@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polar-bookshelf: add version 1.100.14
-Date: Wed, 10 Mar 2021 08:49:57 +0000
-Message-ID: <115674.c795102202@nixpkgs.nixlore.dev>
-In-Reply-To: <115674@nixpkgs.nixlore.dev>
-References: <115674@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_keeweb:_1.16.7_=E2=86=92_1.17.0?=
+Date: Wed, 10 Mar 2021 08:51:30 +0000
+Message-ID: <115706.merged.1615366290@nixpkgs.nixlore.dev>
+In-Reply-To: <115706@nixpkgs.nixlore.dev>
+References: <115706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115674#issuecomment-795102202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115706
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also please do not create PRs from your master. This creates various issues in certain scenarios.
+Merged into master as f087405a50dabc89d5dd904f9d4ddc3d05c8a600.
