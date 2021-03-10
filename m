@@ -1,42 +1,42 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clash: 1.4.1 -> 1.4.2
-Date: Wed, 10 Mar 2021 19:13:41 +0000
-Message-ID: <115817.patch.2989e5e846d2@nixpkgs.nixlore.dev>
-In-Reply-To: <115817@nixpkgs.nixlore.dev>
-References: <115817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.fzfWrapper: place the fzf binary in the plugin's bin dir
+Date: Wed, 10 Mar 2021 19:17:51 +0000
+Message-ID: <115818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115817/commits/2989e5e846d2c16b7df6a05d215401cf7a7b6f8e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115818
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/clash/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/clash/default.nix b/pkgs/tools/networking/clash/default.nix
-index 2091a4aa5498..ede7dce27248 100644
---- a/pkgs/tools/networking/clash/default.nix
-+++ b/pkgs/tools/networking/clash/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "clash";
--  version = "1.4.1";
-+  version = "1.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "Dreamacro";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-T6oBdhBX850GXb19MTOFVo9LRfOgCyMW3GIljMMeGmg=";
-+    sha256 = "sha256-ObnlcKTuO/yFNMXLwGvRTLnz18bNquq6dye2qpL7+VM=";
-   };
- 
--  vendorSha256 = "sha256-HqlHUVWwvO15nitpwIh/u0GfF8wqJqkviyxOp7QHYz8=";
-+  vendorSha256 = "sha256-6ZQMDXc2NFs6l/DWPPCFJ+c40764hXzFTdi1Pxk1fnU=";
- 
-   doCheck = false;
- 
+The fzfWrapper is providing the fzf Vim plugin, but it's not providing the fzf binary which is required by the plugin. So the plugin fails to load fzf as seen below:
+```
+$ nix-shell -I nixpkgs=. --pure -p 'with import <nixpkgs> {}; neovim.override { configure.packages.fzf.start = with vimPlugins; [fzf-vim]; }' --run 'nvim +Files'
+fzf executable not found. Download binary? (y/n)
+```
+The above issue no longer happens with this change.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @daplay
+
+This fix should be backported to 20.09 because it's currently broken.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115818
+base-commit: 33d6e71133dce3cbd48aa0dd95c945a9f83583bd
