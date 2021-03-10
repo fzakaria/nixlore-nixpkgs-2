@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python38Packages.asyncpg: 0.21.0 -> 0.22.0
-Date: Wed, 10 Mar 2021 16:59:49 +0000
-Message-ID: <115740.r608949416@nixpkgs.nixlore.dev>
+Date: Wed, 10 Mar 2021 16:59:50 +0000
+Message-ID: <115740.r608949435@nixpkgs.nixlore.dev>
 In-Reply-To: <115740@nixpkgs.nixlore.dev>
 References: <115740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115740#pullrequestreview-608949416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115740#pullrequestreview-608949435
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
