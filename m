@@ -1,36 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "spease" <spease@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wget: 1.20.3 -> 1.21.1
-Date: Wed, 10 Mar 2021 05:50:12 +0000
-Message-ID: <115698.patch.a4e8abb4690f@nixpkgs.nixlore.dev>
-In-Reply-To: <115698@nixpkgs.nixlore.dev>
-References: <115698@nixpkgs.nixlore.dev>
+Subject: Is nix.gc.dates still in use or nixos-only?
+Date: Wed, 10 Mar 2021 06:05:40 +0000
+Message-ID: <115699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115698/commits/a4e8abb4690f8e3f56518b90537aea61d5b013a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115699
+X-GitHub-Login: spease
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/wget/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+On this wiki page:
+https://nixos.wiki/wiki/Storage_optimization
 
-diff --git a/pkgs/tools/networking/wget/default.nix b/pkgs/tools/networking/wget/default.nix
-index 3ac71ca37e5b..3427cd186c30 100644
---- a/pkgs/tools/networking/wget/default.nix
-+++ b/pkgs/tools/networking/wget/default.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wget";
--  version = "1.20.3";
-+  version = "1.21.1";
- 
-   src = fetchurl {
-     url = "mirror://gnu/wget/${pname}-${version}.tar.lz";
--    sha256 = "1frajd86ds8vz2hprq30wq8ya89z9dcxnwm8nwk12bbc47l7qq39";
-+    sha256 = "sha256-25u+U0fm+qBvx4gF7rgIsmiXlFXq2QA6YIVpydT8kK0=";
-   };
- 
-   patches = [
+This example is given:
+
+```
+nix.gc = {
+  automatic = true;
+  dates = "weekly";
+  options = "--delete-older-than 30d";
+};
+```
+
+However when attempting to use it with nix-darwin, I get this:
+
+```
+building the system configuration...
+error: while evaluating 'evalModules' at /nix/store/r0s01vbhnmpc1s1w81sbq2gp22js7kbb-nixpkgs-21.03pre269455.3155a9e966a/nixpkgs/lib/modules.nix:62:17, called from /nix/store/mvaxd88862wfnlgzqj7qsck0cgikkrxk-darwin
+/darwin/eval-config.nix:25:10:
+The option `nix.gc.dates' does not exist. Definition values:
+- In `/Users/spease/.nixpkgs/darwin-configuration.nix': "weekly"
+```
+
+Is this option nixos-only?
+
+Thanks.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/115699
