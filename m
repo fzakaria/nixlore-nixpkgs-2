@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.datadog: fix evaluation
-Date: Wed, 10 Mar 2021 15:10:37 +0000
-Message-ID: <115760.c795576952@nixpkgs.nixlore.dev>
-In-Reply-To: <115760@nixpkgs.nixlore.dev>
-References: <115760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wget: 1.20.3 -> 1.21.1
+Date: Wed, 10 Mar 2021 15:24:07 +0000
+Message-ID: <115698.c795598903@nixpkgs.nixlore.dev>
+In-Reply-To: <115698@nixpkgs.nixlore.dev>
+References: <115698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115760#issuecomment-795576952
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115698#issuecomment-795598903
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought evaluation for master was broken based on this PR title which is not the case. This PR at most fixes the build of datadog, not the evaluation which is critically for anyone working on nixpkgs.
+This popped up as a failure on Darwin in an unrelated PR: https://github.com/NixOS/nixpkgs/pull/115487#issuecomment-795393098
+
+The Hydra build is still in the queue, but I expect it will fail too: https://hydra.nixos.org/build/138814998
