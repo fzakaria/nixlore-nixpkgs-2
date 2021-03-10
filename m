@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/luksroot: remove useless $new_k_luks
-Date: Wed, 10 Mar 2021 22:46:59 +0000
-Message-ID: <115832.rc591928130@nixpkgs.nixlore.dev>
-In-Reply-To: <115832.patch.1599c37a6b71@nixpkgs.nixlore.dev>
-References: <115832@nixpkgs.nixlore.dev> <115832.patch.1599c37a6b71@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] awscli: 1.19.22 -> 1.19.24
+Date: Wed, 10 Mar 2021 22:47:43 +0000
+Message-ID: <115776.merged.1615416463@nixpkgs.nixlore.dev>
+In-Reply-To: <115776@nixpkgs.nixlore.dev>
+References: <115776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115832#discussion_r591928130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115776
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
-> @@ -294,13 +294,11 @@ let
-> [...]
-> -        fi
-> -
-> -        echo -n "$new_k_luks" | hextorb > /crypt-ramfs/new_key
-> +        if [ -n "$k_user" ]; then
-> +	          echo -n "$k_user"
-> +	      else
-> +	          echo
-> +	      fi | pbkdf2-sha512 ${toString yubikey.keyLength} $new_iterations $new_response > /crypt-ramfs/new_key
-
-Please do not mix tabs and spaces.
+Merged into master as 5691cf42cc9b58ff48db03b5404c0077655fc677.
