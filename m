@@ -1,19 +1,32 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clight: 4.2 -> 4.4
-Date: Wed, 10 Mar 2021 23:07:24 +0000
-Message-ID: <115819.r609249159@nixpkgs.nixlore.dev>
-In-Reply-To: <115819@nixpkgs.nixlore.dev>
-References: <115819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] git: disable flaky test
+Date: Wed, 10 Mar 2021 23:09:15 +0000
+Message-ID: <115847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115819#pullrequestreview-609249159
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115847
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/pull/115421#issuecomment-792978240
 
-Needs clightd upgrade as well. Will do when have more time.
+###### Things done
 
-Reviewed-by: eadwu <eadwu@users.noreply.github.com>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115847
+base-commit: a3b4d142880b40453e5a1b6416f92dc5bd7ef0e1
