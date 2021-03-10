@@ -1,27 +1,16 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging] openssh: 8.4p1 -> 8.5p1 and refactor
-Date: Wed, 10 Mar 2021 22:24:10 +0000
-Message-ID: <115012.rc591916375@nixpkgs.nixlore.dev>
-In-Reply-To: <115012.rc586733345@nixpkgs.nixlore.dev>
-References: <115012@nixpkgs.nixlore.dev> <115012.rc586733345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/privoxy: add https and settings options
+Date: Wed, 10 Mar 2021 22:47:41 +0000
+Message-ID: <115005.c796258029@nixpkgs.nixlore.dev>
+In-Reply-To: <115005@nixpkgs.nixlore.dev>
+References: <115005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115012#discussion_r591916375
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115005#issuecomment-796258029
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
-> @@ -0,0 +1,117 @@
-> [...]
-> +    # On Hydra this makes installation fail (sometimes?),
-> +    # and nix store doesn't allow such fancy permission bits anyway.
-> +    ''
-> +      substituteInPlace Makefile.in --replace '$(INSTALL) -m 4711' '$(INSTALL) -m 0711'
-> +    '';
-> +
-> +  nativeBuildInputs = [ pkg-config ]
-> +    ++ optional withKerberos pkgs.kerberos.dev
-
-Oof my system has garbage-collected the build and its dependencies :/ I might get around to do that in the next days, though
+Sorry but I don't understand what you're trying to achieve: is the order important?
+Can't you just join the two `forward` definitions?
