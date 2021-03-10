@@ -1,21 +1,19 @@
-From: "rzetterberg" <rzetterberg@users.noreply.github.com>
+From: "codybuell" <codybuell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xfce4-notifyd is not started by dbus
-Date: Thu, 04 Mar 2021 10:08:22 +0000
-Message-ID: <106494.c790496544@nixpkgs.nixlore.dev>
-In-Reply-To: <106494@nixpkgs.nixlore.dev>
-References: <106494@nixpkgs.nixlore.dev>
+Subject: Re: weechat multiline.pl broken due to legacy Pod::Select being remove from perl
+Date: Wed, 10 Mar 2021 17:24:13 +0000
+Message-ID: <106506.c795775642@nixpkgs.nixlore.dev>
+In-Reply-To: <106506@nixpkgs.nixlore.dev>
+References: <106506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106494#issuecomment-790496544
-X-GitHub-Login: rzetterberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106506#issuecomment-795775642
+X-GitHub-Login: codybuell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@acarrico,
-
-> Thanks, I haven't tried this method to make a systemd service before. Is there a way to restrict this to just xfce4 sessions?
-
-I don't think there's a streamlined way to do this, as `graphical-session.target` is used for all different session types. 
-
-Maybe you could change `ExecStart` to only run `xfce4-notifyd` when the environment variable `DESKTOP_SESSION` contain `xfce`.
+On OSX installing Pod::Parser with cpan did the trick:
+```bash
+brew install perl
+cpan install Pod::Parser
+```
