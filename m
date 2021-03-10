@@ -1,19 +1,15 @@
-From: "timstott" <timstott@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmuxPlugins.extrakto: init at unstable-2021-02-17
-Date: Wed, 10 Mar 2021 07:26:28 +0000
-Message-ID: <113726.r608387588@nixpkgs.nixlore.dev>
-In-Reply-To: <113726@nixpkgs.nixlore.dev>
-References: <113726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ocamlPackages.janeStreet{,_0_9_0}: join the ocamlPackages fix point, allowing overriding to work as expected
+Date: Wed, 10 Mar 2021 11:48:27 +0000
+Message-ID: <113696.c795303009@nixpkgs.nixlore.dev>
+In-Reply-To: <113696@nixpkgs.nixlore.dev>
+References: <113696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113726#pullrequestreview-608387588
-X-GitHub-Login: timstott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113696#issuecomment-795303009
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thank you for your contribution @kidd. I have left some comments.
-
-:nail_care: You may want to update the PR title to the more conventional `tmuxPlugins.extrakto: init at unstable-2021-02-17`. This helps us to better filter.
+@vbgl any thoughts on this? I have an idea on the deprecation idea in the previous commit by now, but I want to do it in a separate PR.
