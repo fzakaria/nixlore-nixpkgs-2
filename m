@@ -1,22 +1,27 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Issue with maturinBuildHook during cross-compilation
-Date: Wed, 10 Mar 2021 10:24:02 +0000
-Message-ID: <115601.c795207961@nixpkgs.nixlore.dev>
-In-Reply-To: <115601@nixpkgs.nixlore.dev>
-References: <115601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python38Packages.percol: python3 support
+Date: Wed, 10 Mar 2021 10:29:57 +0000
+Message-ID: <115729.rc591329751@nixpkgs.nixlore.dev>
+In-Reply-To: <115729.patch.cd299365778d@nixpkgs.nixlore.dev>
+References: <115729@nixpkgs.nixlore.dev> <115729.patch.cd299365778d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115601#issuecomment-795207961
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115729#discussion_r591329751
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By the way, it also fails with x86_64 user emulation on x86_64:
+> diff --git a/pkgs/development/python-modules/cmigemo/default.nix b/pkgs/development/python-modules/cmigemo/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +buildPythonPackage rec {
+> +  pname = "cmigemo";
+> +  version = "0.1.6";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "7313aa3007f67600b066e04a4805e444563d151341deb330135b4dcdf6444626";
 
-```
-$ ./test-x86_64 
-Err(Os { code: 2, kind: NotFound, message: "No such file or directory" })
-$ qemu-x86_64 ./test-x86_64 
-Ok(Output { status: ExitStatus(ExitStatus(32512)), stdout: "", stderr: "" })
-```
+base encoded shas are preferable.
