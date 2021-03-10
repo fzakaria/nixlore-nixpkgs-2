@@ -1,34 +1,20 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfce.xfwm4: 4.14.6 -> 4.16.1
-Date: Wed, 10 Mar 2021 04:06:33 +0000
-Message-ID: <115691.patch.6e0517f74407@nixpkgs.nixlore.dev>
-In-Reply-To: <115691@nixpkgs.nixlore.dev>
-References: <115691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-tools: 2020.2.2 -> 2020.2.3
+Date: Wed, 10 Mar 2021 04:08:29 +0000
+Message-ID: <115686.c794841004@nixpkgs.nixlore.dev>
+In-Reply-To: <115686@nixpkgs.nixlore.dev>
+References: <115686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115691/commits/6e0517f74407885b103bef01405cb8cdeeb9f0d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115686#issuecomment-794841004
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/xfce/core/xfwm4/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 115686` at d165a462 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/desktops/xfce/core/xfwm4/default.nix b/pkgs/desktops/xfce/core/xfwm4/default.nix
-index df46a80c4b7b..6d2bad09b1c2 100644
---- a/pkgs/desktops/xfce/core/xfwm4/default.nix
-+++ b/pkgs/desktops/xfce/core/xfwm4/default.nix
-@@ -5,9 +5,9 @@
- mkXfceDerivation {
-   category = "xfce";
-   pname = "xfwm4";
--  version = "4.14.6";
-+  version = "4.16.1";
- 
--  sha256 = "1ml5b4nn8laqhjihfqqsbjn66525abhin5d32bplh1k9yfxw4xi4";
-+  sha256 = "CwRJk+fqu3iC4Vb6fKGOIZZk2hxTqYF3sNvm6WKqHdI=";
- 
-   nativeBuildInputs = [ exo librsvg ];
- 
+  2 packages built:
+
+- go-tools <https://gist.github.com/e6853aeb2163b2bea49d25859c1fd851>
+- vimPlugins.vim-go <https://gist.github.com/a43ca9852acc244573b4c3221667bb1c>
