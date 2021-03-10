@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_wxGTK30:_3.0.4_=E2=86=92_3.0.5?=
-Date: Wed, 10 Mar 2021 01:30:22 +0000
-Message-ID: <113092.merged.1615339822@nixpkgs.nixlore.dev>
-In-Reply-To: <113092@nixpkgs.nixlore.dev>
-References: <113092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux_5_10: 5.10.15 -> 5.10.16, linux_5_11: init at 5.11
+Date: Wed, 10 Mar 2021 11:20:29 +0000
+Message-ID: <113194.c795272190@nixpkgs.nixlore.dev>
+In-Reply-To: <113194@nixpkgs.nixlore.dev>
+References: <113194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113092
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113194#issuecomment-795272190
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3eb8efbe12aef5da7be546175cb895bc46eedb06.
+Does something need to be done before this can be ported to stable?
