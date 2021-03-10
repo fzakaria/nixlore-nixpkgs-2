@@ -1,20 +1,27 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Issue with maturinBuildHook during cross-compilation
-Date: Wed, 10 Mar 2021 15:24:51 +0000
-Message-ID: <115601.c795599953@nixpkgs.nixlore.dev>
-In-Reply-To: <115601@nixpkgs.nixlore.dev>
-References: <115601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] NixOS: services.{openiscsi, target}, boot.iscsi-initiator: init
+Date: Wed, 10 Mar 2021 15:25:25 +0000
+Message-ID: <115590.rc591617347@nixpkgs.nixlore.dev>
+In-Reply-To: <115590.rc590630828@nixpkgs.nixlore.dev>
+References: <115590@nixpkgs.nixlore.dev> <115590.rc590630828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115601#issuecomment-795599953
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115590#discussion_r591617347
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danieldk: Wow, very nice sleuthing.
+> diff --git a/nixos/tests/iscsi-root.nix b/nixos/tests/iscsi-root.nix
+> @@ -0,0 +1,166 @@
+> [...]
+> +    in
+> +      {
+> +        name = "iscsi";
+> +        meta = {
+> +          maintainers = pkgs.lib.teams.deshaw.members
+> +          ++ (with pkgs.lib.maintainers; [ ajs124 ]);
+> +        };
+> +
 
-What do you think our plan of action should be?
- (a) Fix this in nixpkgs by passing `--interpreter $(which python)` (or its moral equivalent)?
- (b) Pursue my PR from yesterday to pyo3/maturin to run the equivalent of "which" before invoking the binaries?
- (c) File a bug report with the rust standard library?
+I've done the work on behalf of the deshaw team, but I personally don't plan on using it, which is why they're in the maintainer list but I'm not.
