@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.wingpanel-indicator-keyboard: 2.2.1 -> 2.3.0
-Date: Wed, 10 Mar 2021 07:09:57 +0000
-Message-ID: <115709.patch.a124bdf1388e@nixpkgs.nixlore.dev>
-In-Reply-To: <115709@nixpkgs.nixlore.dev>
-References: <115709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] uptimed: 0.4.2 -> 0.4.3
+Date: Wed, 10 Mar 2021 07:11:40 +0000
+Message-ID: <115710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115709/commits/a124bdf1388ec990680d5be78d88a8b4848ef30c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115710
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../desktop/wingpanel-indicators/keyboard/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+This is https://github.com/NixOS/nixpkgs/pull/115648 plus the specification of the license.
 
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/keyboard/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/keyboard/default.nix
-index 4e2f9455073c..f3eb2448f8cf 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/keyboard/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/keyboard/default.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wingpanel-indicator-keyboard";
--  version = "2.2.1";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-/sTx0qT7gNj1waQg9OKqHY6MtL+p0NljiIAXKA3DYmA=";
-+    sha256 = "sha256-eHylxPkrHwYwHWb2Xls394o5g+wkPvWKxzpj34OK+GE=";
-   };
- 
-   passthru = {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115710
+base-commit: 189ff35d71f2ae3fdcc2cbd8a68c12a74db03ec1
