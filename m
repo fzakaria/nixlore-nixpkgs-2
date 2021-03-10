@@ -1,36 +1,21 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] NixOS: services.{openiscsi, target}, boot.iscsi-initiator: init
-Date: Wed, 10 Mar 2021 03:05:45 +0000
-Message-ID: <115590.rc590968277@nixpkgs.nixlore.dev>
-In-Reply-To: <115590.rc590712446@nixpkgs.nixlore.dev>
-References: <115590@nixpkgs.nixlore.dev> <115590.rc590712446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tepl: 5.0.0 -> 5.0.1
+Date: Wed, 10 Mar 2021 03:10:32 +0000
+Message-ID: <115670.c794794420@nixpkgs.nixlore.dev>
+In-Reply-To: <115670@nixpkgs.nixlore.dev>
+References: <115670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115590#discussion_r590968277
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115670#issuecomment-794794420
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/iscsi/initiator.nix b/nixos/modules/services/networking/iscsi/initiator.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +      type = package;
-> +      description = "openiscsi package to use";
-> +      default = pkgs.openiscsi;
-> +      defaultText = "pkgs.openiscsi";
-> +    };
-> +
-> +    extraConfig = mkOption {
-> +      type = str;
+Result of `nixpkgs-review pr 115670` at 2c086657 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I use `types.lines` for:
+  3 packages failed to build:
 
-```
-''
-  some contents
-  some more contents
-''
-```
-
-and `types.str` for `"some contents"` options.
+- gnome-latex <https://gist.github.com/dc3e28ca42694afbbede4cf33e384207>
+- gnome3.gedit <https://gist.github.com/31fccb17d3a168d7feda2fdbd0a44eaa>
+- tepl <https://gist.github.com/1512798daaf2526e68bf0c85e77e09ad>
