@@ -1,12 +1,12 @@
 From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/luksroot: add renewKey option
-Date: Wed, 10 Mar 2021 20:31:09 +0000
-Message-ID: <107038.rc591849890@nixpkgs.nixlore.dev>
+Date: Wed, 10 Mar 2021 20:54:53 +0000
+Message-ID: <107038.rc591864298@nixpkgs.nixlore.dev>
 In-Reply-To: <107038.rc591827708@nixpkgs.nixlore.dev>
 References: <107038@nixpkgs.nixlore.dev> <107038.rc591827708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107038#discussion_r591849890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107038#discussion_r591864298
 X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +          echo -n "$new_k_luks" | hextorb > /crypt-ramfs/new_key
 
-Thanks for that but since it is not related to the PR I will create another one.
+https://github.com/NixOS/nixpkgs/pull/115832
