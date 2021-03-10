@@ -1,17 +1,24 @@
-From: "oyren" <oyren@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portfolio: 0.50.4 -> 0.51.1
-Date: Wed, 10 Mar 2021 10:59:42 +0000
-Message-ID: <115476.r608582881@nixpkgs.nixlore.dev>
-In-Reply-To: <115476@nixpkgs.nixlore.dev>
-References: <115476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fishPlugins.fzf-fish: init at 5.6
+Date: Wed, 10 Mar 2021 11:11:19 +0000
+Message-ID: <115519.c795262175@nixpkgs.nixlore.dev>
+In-Reply-To: <115519@nixpkgs.nixlore.dev>
+References: <115519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115476#pullrequestreview-608582881
-X-GitHub-Login: oyren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115519#issuecomment-795262175
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Reviewed-by: oyren <oyren@users.noreply.github.com>
+Result of `nixpkgs-review pr 115519` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- fishPlugins.clownfish
+- fishPlugins.fishtape_3
+- fishPlugins.fzf-fish
