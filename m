@@ -1,19 +1,19 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.aiostream: 0.4.1 -> 0.4.2
-Date: Wed, 10 Mar 2021 14:45:19 +0000
-Message-ID: <115734.r608792512@nixpkgs.nixlore.dev>
-In-Reply-To: <115734@nixpkgs.nixlore.dev>
-References: <115734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: 2.0.3 -> 2.0.4
+Date: Wed, 10 Mar 2021 14:45:39 +0000
+Message-ID: <115752.r608792897@nixpkgs.nixlore.dev>
+In-Reply-To: <115752@nixpkgs.nixlore.dev>
+References: <115752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115734#pullrequestreview-608792512
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115752#pullrequestreview-608792897
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed upstream changelog and diff. LGTM.
+Tests pass, LGTM
 
-Reviewed-by: rmcgibbo <rmcgibbo@users.noreply.github.com>
+Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
