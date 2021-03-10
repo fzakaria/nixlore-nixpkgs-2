@@ -1,25 +1,28 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.azure-mgmt-media: 3.0.0 -> 3.1.0
-Date: Wed, 10 Mar 2021 23:25:29 +0000
-Message-ID: <114532.r609265095@nixpkgs.nixlore.dev>
-In-Reply-To: <114532@nixpkgs.nixlore.dev>
-References: <114532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimiv-qt: init at 0.8.0
+Date: Wed, 10 Mar 2021 23:38:21 +0000
+Message-ID: <114507.rc591957098@nixpkgs.nixlore.dev>
+In-Reply-To: <114507.patch.4b1a7d1498f0@nixpkgs.nixlore.dev>
+References: <114507@nixpkgs.nixlore.dev> <114507.patch.4b1a7d1498f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114532#pullrequestreview-609265095
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114507#discussion_r591957098
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/graphics/vimiv-qt/default.nix b/pkgs/applications/graphics/vimiv-qt/default.nix
+> @@ -0,0 +1,48 @@
+> +{ stdenv
+> +, lib
+> +, fetchFromGitHub
+> +, python39Packages
+> +, qt5
 
-LGTM
+```suggestion
+, qt5
+, installShellFiles
+```
 
-Result of nixpkgs-review pr 114532 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- azure-cli
-- python37Packages.azure-mgmt-media
-- python38Packages.azure-mgmt-media
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+required for installManPage
