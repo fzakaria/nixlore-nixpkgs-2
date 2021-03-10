@@ -1,42 +1,36 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.fzfWrapper: place the fzf binary in the plugin's bin dir
-Date: Wed, 10 Mar 2021 19:17:51 +0000
-Message-ID: <115818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.fzfWrapper: place the fzf binary in the plugin's bin dir
+Date: Wed, 10 Mar 2021 19:17:52 +0000
+Message-ID: <115818.patch.470394101dd0@nixpkgs.nixlore.dev>
+In-Reply-To: <115818@nixpkgs.nixlore.dev>
+References: <115818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115818/commits/470394101dd0e12038b31062318d593b0b0df571
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The fzfWrapper is providing the fzf Vim plugin, but it's not providing the fzf binary which is required by the plugin. So the plugin fails to load fzf as seen below:
-```
-$ nix-shell -I nixpkgs=. --pure -p 'with import <nixpkgs> {}; neovim.override { configure.packages.fzf.start = with vimPlugins; [fzf-vim]; }' --run 'nvim +Files'
-fzf executable not found. Download binary? (y/n)
-```
-The above issue no longer happens with this change.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @daplay
-
-This fix should be backported to 20.09 because it's currently broken.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115818
-base-commit: 33d6e71133dce3cbd48aa0dd95c945a9f83583bd
+ pkgs/misc/vim-plugins/overrides.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+index 90dce90b072d..b14cbccb82f2 100644
+--- a/pkgs/misc/vim-plugins/overrides.nix
++++ b/pkgs/misc/vim-plugins/overrides.nix
+@@ -91,9 +91,11 @@ self: super: {
+   # plugin, since part of the fzf vim plugin is included in the main fzf
+   # program.
+   fzfWrapper = buildVimPluginFrom2Nix {
++    inherit (fzf) src version;
+     pname = "fzf";
+-    version = fzf.version;
+-    src = fzf.src;
++    postInstall = ''
++      ln -s ${fzf}/bin/fzf $target/bin/fzf
++    '';
+   };
+ 
+   skim = buildVimPluginFrom2Nix {
