@@ -1,15 +1,17 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "emanueleperuffo" <emanueleperuffo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squid: 4.13 -> 4.14
-Date: Wed, 10 Mar 2021 20:16:38 +0000
-Message-ID: <115616.merged.1615407398@nixpkgs.nixlore.dev>
-In-Reply-To: <115616@nixpkgs.nixlore.dev>
-References: <115616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] robo3t: 1.3.1 -> 1.4.3
+Date: Wed, 10 Mar 2021 20:17:30 +0000
+Message-ID: <115813.r609128367@nixpkgs.nixlore.dev>
+In-Reply-To: <115813@nixpkgs.nixlore.dev>
+References: <115813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115616
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115813#pullrequestreview-609128367
+X-GitHub-Login: emanueleperuffo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58279ef1f0533b3b286b5ce88d463fa78b43ad89.
+Approved.
+
+Reviewed-by: emanueleperuffo <emanueleperuffo@users.noreply.github.com>
