@@ -1,22 +1,19 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] NixOS: services.{openiscsi, target}, boot.iscsi-initiator: init
-Date: Wed, 10 Mar 2021 15:30:17 +0000
-Message-ID: <115590.rc591621880@nixpkgs.nixlore.dev>
-In-Reply-To: <115590.rc590711818@nixpkgs.nixlore.dev>
-References: <115590@nixpkgs.nixlore.dev> <115590.rc590711818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prs: 0.2.2 -> 0.2.3
+Date: Wed, 10 Mar 2021 15:32:11 +0000
+Message-ID: <115758.c795610357@nixpkgs.nixlore.dev>
+In-Reply-To: <115758@nixpkgs.nixlore.dev>
+References: <115758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115590#discussion_r591621880
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115758#issuecomment-795610357
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-> @@ -84,6 +84,7 @@ let
->        # Kernel module loading.
->        "systemd-modules-load.service"
->        "kmod-static-nodes.service"
-> +      "modprobe@.service"
+Result of `nixpkgs-review pr 115758` [1](https://github.com/Mic92/nixpkgs-review) on aarch64-linux
 
-Yeah, but merged in a different PR.
+  1 package built:
+
+- prs
