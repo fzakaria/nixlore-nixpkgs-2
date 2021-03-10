@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nose-timer: 1.0.0 -> 1.0.1, python3Packages.parameterized: 0.7.5 -> 0.8.1
-Date: Wed, 10 Mar 2021 10:53:58 +0000
-Message-ID: <115524.r608577393@nixpkgs.nixlore.dev>
-In-Reply-To: <115524@nixpkgs.nixlore.dev>
-References: <115524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.28.0 -> 1.29.0
+Date: Wed, 10 Mar 2021 10:56:27 +0000
+Message-ID: <115458.merged.1615373787@nixpkgs.nixlore.dev>
+In-Reply-To: <115458@nixpkgs.nixlore.dev>
+References: <115458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115524#pullrequestreview-608577393
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115458
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nose-timer commits can be squashed IMO, other then that, all LGTM.
+Merged into master as daff1f88588236211c47d2fd1b8bf5393f3b7b2c.
