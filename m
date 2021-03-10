@@ -1,31 +1,75 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] lowdown: fix musl build
-Date: Wed, 10 Mar 2021 22:29:25 +0000
-Message-ID: <115841.patch.f23b05356415@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] nix: fix musl build
+Date: Wed, 10 Mar 2021 22:29:26 +0000
+Message-ID: <115841.patch.da4078e4b7c6@nixpkgs.nixlore.dev>
 In-Reply-To: <115841@nixpkgs.nixlore.dev>
 References: <115841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115841/commits/f23b05356415009448ed8b37edd0a10fbf4cb41a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115841/commits/da4078e4b7c66aeaf6eb13617f9acd3508d12429
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/typesetting/lowdown/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/package-management/nix/default.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/lowdown/default.nix b/pkgs/tools/typesetting/lowdown/default.nix
-index 13606521b882..28f46b09720f 100644
---- a/pkgs/tools/typesetting/lowdown/default.nix
-+++ b/pkgs/tools/typesetting/lowdown/default.nix
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
-     mv $lib/lib/liblowdown.{so,dylib}
-   '';
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index 30d2f3ff8a0d..008060e2bb45 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -37,7 +37,8 @@ common =
  
--  patches = lib.optional (!stdenv.hostPlatform.isStatic) ./shared.patch;
-+  patches = lib.optional (!stdenv.hostPlatform.isStatic && !stdenv.hostPlatform.isMusl) ./shared.patch;
+       VERSION_SUFFIX = suffix;
  
-   meta = with lib; {
-     homepage = "https://kristaps.bsd.lv/lowdown/";
+-      outputs = [ "out" "dev" "man" "doc" ];
++      outputs = [ "out" "dev" ]
++        ++ lib.optionals (!stdenv.targetPlatform.isMusl) [ "man" "doc" ];
+ 
+       nativeBuildInputs =
+         [ pkg-config ]
+@@ -46,9 +47,12 @@ common =
+           [ autoreconfHook
+             autoconf-archive
+             bison flex
+-            (lib.getBin lowdown) mdbook
++            (lib.getBin lowdown)
+             jq
+-           ];
++          ] ++ lib.optionals (is24 && !stdenv.targetPlatform.isMusl) [
++            # rust is currently broken for musl
++            mdbook
++          ];
+ 
+       buildInputs =
+         [ curl openssl sqlite xz bzip2 nlohmann_json
+@@ -126,6 +130,9 @@ common =
+         ++ lib.optionals stdenv.isLinux [
+           "--with-sandbox-shell=${sh}/bin/busybox"
+         ]
++        ++ lib.optional (stdenv.targetPlatform.isMusl) [
++          "--disable-doc-gen"
++        ]
+         ++ lib.optional (
+             stdenv.hostPlatform != stdenv.buildPlatform && stdenv.hostPlatform ? nix && stdenv.hostPlatform.nix ? system
+         ) "--with-system=${stdenv.hostPlatform.nix.system}"
+@@ -137,7 +144,7 @@ common =
+ 
+       installFlags = [ "sysconfdir=$(out)/etc" ];
+ 
+-      doInstallCheck = true; # not cross
++      doInstallCheck = !stdenv.targetPlatform.isMusl; # not cross
+ 
+       # socket path becomes too long otherwise
+       preInstallCheck = lib.optionalString stdenv.isDarwin ''
+@@ -161,7 +168,7 @@ common =
+         license = lib.licenses.lgpl2Plus;
+         maintainers = [ lib.maintainers.eelco ];
+         platforms = lib.platforms.unix;
+-        outputsToInstall = [ "out" "man" ];
++        outputsToInstall = lib.optionals (!stdenv.targetPlatform.isMusl) [ "out" "man" ];
+       };
+ 
+       passthru = {
