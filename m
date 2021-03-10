@@ -1,38 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wxmaxima: 20.06.6 -> 21.02.0
-Date: Wed, 10 Mar 2021 03:38:53 +0000
-Message-ID: <115685.patch.6dc1177c241e@nixpkgs.nixlore.dev>
-In-Reply-To: <115685@nixpkgs.nixlore.dev>
-References: <115685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-tools: 2020.2.2 -> 2020.2.3
+Date: Wed, 10 Mar 2021 03:43:50 +0000
+Message-ID: <115686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115685/commits/6dc1177c241e953f1689c792f40a5f50a7961cd8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115686
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/wxmaxima/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/math/wxmaxima/default.nix b/pkgs/applications/science/math/wxmaxima/default.nix
-index 89bdc4155481..25215d7abb56 100644
---- a/pkgs/applications/science/math/wxmaxima/default.nix
-+++ b/pkgs/applications/science/math/wxmaxima/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wxmaxima";
--  version = "20.06.6";
-+  version = "21.02.0";
- 
-   src = fetchFromGitHub {
-     owner = "wxMaxima-developers";
-     repo = "wxmaxima";
-     rev = "Version-${version}";
--    sha256 = "054f7n5kx75ng5j20rd5q27n9xxk03mrd7sbxyym1lsswzimqh4w";
-+    sha256 = "sha256-5nvaaKsvSEs7QxOszjDK1Xkana2er1BCMZ83b1JZSqc=";
-   };
- 
-   buildInputs = [ wxGTK maxima gnome3.adwaita-icon-theme ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115686
+base-commit: 2f0c3e013f933bd7be70908051cfb4c1eda3fa34
