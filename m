@@ -1,25 +1,24 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.aws-lambda-builders: 1.1.0 -> 1.3.0
-Date: Wed, 10 Mar 2021 16:56:48 +0000
-Message-ID: <115742.r608946061@nixpkgs.nixlore.dev>
-In-Reply-To: <115742@nixpkgs.nixlore.dev>
-References: <115742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.aiostream: 0.4.1 -> 0.4.2
+Date: Wed, 10 Mar 2021 16:57:04 +0000
+Message-ID: <115734.r608946351@nixpkgs.nixlore.dev>
+In-Reply-To: <115734@nixpkgs.nixlore.dev>
+References: <115734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115742#pullrequestreview-608946061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115734#pullrequestreview-608946351
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-regression in downstream package
+LGTM
 
-```
-1 package failed to build:
-aws-sam-cli
+Result of nixpkgs-review pr 115734 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
 
-2 packages built:
-python38Packages.aws-lambda-builders python39Packages.aws-lambda-builder
-```
+- python38Packages.aiostream
+- python39Packages.aiostream
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
