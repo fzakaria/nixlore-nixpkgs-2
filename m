@@ -1,38 +1,33 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.hashicorp.terraform: 2.7.0 -> 2.8.0
-Date: Wed, 10 Mar 2021 11:40:57 +0000
-Message-ID: <115751.patch.73122eb223c5@nixpkgs.nixlore.dev>
-In-Reply-To: <115751@nixpkgs.nixlore.dev>
-References: <115751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zfs: 2.0.3 -> 2.0.4
+Date: Wed, 10 Mar 2021 11:49:58 +0000
+Message-ID: <115752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115751/commits/73122eb223c5c7ce7232a1f98a08959cd7468f76
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115752
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/terraform/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vscode-extensions/terraform/default.nix b/pkgs/misc/vscode-extensions/terraform/default.nix
-index 39dd6f90b80a..edde0d945d03 100644
---- a/pkgs/misc/vscode-extensions/terraform/default.nix
-+++ b/pkgs/misc/vscode-extensions/terraform/default.nix
-@@ -3,13 +3,13 @@ vscode-utils.buildVscodeMarketplaceExtension rec {
-   mktplcRef = {
-     name = "terraform";
-     publisher = "hashicorp";
--    version = "2.7.0";
-+    version = "2.8.0";
-   };
- 
-   vsix = fetchurl {
-     name = "${mktplcRef.publisher}-${mktplcRef.name}.zip";
-     url = "https://github.com/hashicorp/vscode-terraform/releases/download/v${mktplcRef.version}/terraform-${mktplcRef.version}.vsix";
--    sha256 = "0lpsng7rd88ppjybmypzw42czr6swwin5cyl78v36z3wjwqx26xp";
-+    sha256 = "1ns40xaswqhngprlpf3ck59mj3kcxngr4jk0wkf16j3cvvskn0yy";
-   };
- 
-   patches = [ ./fix-terraform-ls.patch ];
+New upstream release: https://github.com/openzfs/zfs/releases/tag/zfs-2.0.4
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115752
+base-commit: 86ee8dd8ff48f2da3577077720adf587b72908b8
