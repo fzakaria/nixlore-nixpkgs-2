@@ -1,13 +1,13 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/luksroot: add renewKey option
-Date: Wed, 10 Mar 2021 19:55:04 +0000
-Message-ID: <107038.rc591827708@nixpkgs.nixlore.dev>
-In-Reply-To: <107038.patch.01beccd54d0e@nixpkgs.nixlore.dev>
-References: <107038@nixpkgs.nixlore.dev> <107038.patch.01beccd54d0e@nixpkgs.nixlore.dev>
+Date: Wed, 10 Mar 2021 20:31:09 +0000
+Message-ID: <107038.rc591849890@nixpkgs.nixlore.dev>
+In-Reply-To: <107038.rc591827708@nixpkgs.nixlore.dev>
+References: <107038@nixpkgs.nixlore.dev> <107038.rc591827708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107038#discussion_r591827708
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107038#discussion_r591849890
+X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +          echo -n "$new_k_luks" | hextorb > /crypt-ramfs/new_key
 
-afaik, the shell variable "$new_k_luks" isn't used after this.
-```suggestion
-          if [ -n "$k_user" ]; then
-              echo -n "$k_user"
-          else
-              echo
-          fi | pbkdf2-sha512 ${toString yubikey.keyLength} $new_iterations $new_response > /crypt-ramfs/new_key
-```
-(untested)
+Thanks for that but since it is not related to the PR I will create another one.
