@@ -1,36 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] t1utils: 1.41 -> 1.42
-Date: Wed, 10 Mar 2021 02:00:30 +0000
-Message-ID: <115671.patch.5b296b6af896@nixpkgs.nixlore.dev>
-In-Reply-To: <115671@nixpkgs.nixlore.dev>
-References: <115671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.FileMap: add perlPreHook for $LD override
+Date: Wed, 10 Mar 2021 02:02:00 +0000
+Message-ID: <115672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115671/commits/5b296b6af896cbbbb24c6870dc7e046f6dd306e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115672
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/t1utils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/t1utils/default.nix b/pkgs/tools/misc/t1utils/default.nix
-index 690fbe8abcb3..ffa2c3408b96 100644
---- a/pkgs/tools/misc/t1utils/default.nix
-+++ b/pkgs/tools/misc/t1utils/default.nix
-@@ -1,11 +1,11 @@
- { lib, stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  name = "t1utils-1.41";
-+  name = "t1utils-1.42";
- 
-   src = fetchurl {
-     url = "https://www.lcdf.org/type/${name}.tar.gz";
--    sha256 = "09rlc837dr69hyiiicha3il37mchsvz84qw8hnvb60lrh9zdsppw";
-+    sha256 = "sha256-YYd5NbGYcETd/0u5CgUgDKcWRnijVeFwv18aVVbMnyk=";
-   };
- 
-   meta = with lib; {
+Via #114065
+
+Fix a potential issue on where a compiler-only flag like `-mmacosx-version-min=10.12` is passed to plain ld instead.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115672
+base-commit: 12074e7e86250abf628ae6cb3def359465e3f0ba
