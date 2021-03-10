@@ -1,24 +1,18 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "Nicolas Berbiche" <nic.berbiche@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cagebreak: 1.5.0 -> 1.6.0
-Date: Wed, 10 Mar 2021 23:35:08 +0000
-Message-ID: <115852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cagebreak: 1.5.0 -> 1.6.0
+Date: Wed, 10 Mar 2021 23:35:09 +0000
+Message-ID: <115852.patch.539685aef20f@nixpkgs.nixlore.dev>
+In-Reply-To: <115852@nixpkgs.nixlore.dev>
+References: <115852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115852/commits/539685aef20f91c7131f5a4b0ebcd2740fc643c9
 X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update [cagebreak](https://github.com/project-repo/cagebreak) to 1.6.0.
-
-Manpage are now also enabled.
-
-Cagebreak is a Wayland TWM akin to ratpoison.
-
-Fixed issues in 1.6.0:
+Fixes issues:
 - 24:
   > Cagebreak up to and including release 1.5.1 had an error, where the code
   > incremented a variable and not a pointer. This resulted in a bug in a
@@ -35,24 +29,35 @@ Fixed issues in 1.6.0:
   > Starting from release 1.6.0, output configurations are copied before being
   > inserted into the list of active output configurations and therefore remain
   > valid even if the original is freed.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-/marvin opt-in
-/status needs_reviewer
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115852
-base-commit: eb613237edd0c5ed10146b1c62abaa9334dfda81
+ pkgs/applications/window-managers/cagebreak/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/cagebreak/default.nix b/pkgs/applications/window-managers/cagebreak/default.nix
+index a4e5d7f70282..93ac815346e4 100644
+--- a/pkgs/applications/window-managers/cagebreak/default.nix
++++ b/pkgs/applications/window-managers/cagebreak/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cagebreak";
+-  version = "1.5.0";
++  version = "1.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "project-repo";
+     repo = "cagebreak";
+     rev = version;
+-    hash = "sha256-P6zBVQEv+fKdverNIXhoEavu51uGKbSHx3Sh5FWsc2E=";
++    hash = "sha256-F7fqDVbJS6pVgmj6C1/l9PAaz5yzcYpaq6oc6a6v/Qk=";
+   };
+ 
+   nativeBuildInputs = [ meson ninja pkg-config wayland scdoc makeWrapper ];
+@@ -29,6 +29,7 @@ stdenv.mkDerivation rec {
+   mesonFlags = [
+     "-Dxwayland=${lib.boolToString withXwayland}"
+     "-Dversion_override=${version}"
++    "-Dman-pages=true"
+   ];
+ 
+   postInstall = ''
