@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] coqPackages.multinomials: 1.5.2 -> 1.5.4
-Date: Wed, 10 Mar 2021 14:00:03 +0000
-Message-ID: <115427.rc591537845@nixpkgs.nixlore.dev>
-In-Reply-To: <115427.rc591532764@nixpkgs.nixlore.dev>
-References: <115427@nixpkgs.nixlore.dev> <115427.rc591532764@nixpkgs.nixlore.dev>
+Date: Wed, 10 Mar 2021 14:02:08 +0000
+Message-ID: <115427.rc591539917@nixpkgs.nixlore.dev>
+In-Reply-To: <115427.patch.97be2fe4e5fe@nixpkgs.nixlore.dev>
+References: <115427@nixpkgs.nixlore.dev> <115427.patch.97be2fe4e5fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115427#discussion_r591537845
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115427#discussion_r591539917
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,8 +17,9 @@ Content-Transfer-Encoding: 8bit
 >      license = licenses.cecill-c;
 >    };
 >  }
-> +// optionalAttrs (args?useDune) { inherit usedDune; }
+> +// optionalAttrs (args?useDune2) { inherit usedDune2; }
 
-Is it? Shouldn’t this be the same as the parameter name at the beginning of the file?
-
-Also, there seems to be one extra `d`…
+```suggestion
+// optionalAttrs (args?useDune2) { inherit useDune2; }
+```
+typo
