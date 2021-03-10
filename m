@@ -1,73 +1,25 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Raspberry Pi 3B is missing wlan0 interface
-Date: Wed, 10 Mar 2021 00:09:39 +0000
-Message-ID: <115652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.fontparts: 0.9.9 -> 0.9.10
+Date: Wed, 10 Mar 2021 00:10:48 +0000
+Message-ID: <115640.c794638239@nixpkgs.nixlore.dev>
+In-Reply-To: <115640@nixpkgs.nixlore.dev>
+References: <115640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115652
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115640#issuecomment-794638239
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Raspberry Pi 3B does not detect `wlan0` interface on unstable channel. 3B+ is unaffected, and old deployment (from 2021-02-03) is unaffected (but I don't know which version of nixpkgs exactly that was built from).
+Result of `nixpkgs-review pr 115640` at c3bf729c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Pinning `firmwareLinuxNonfree` to the previous version `2020-12-18` works around the issue (is there a better way than below?):
-```
-  nixpkgs.overlays = [(self: super: {
-    firmwareLinuxNonfree = super.firmwareLinuxNonfree.overrideAttrs (old: {
-      version = "2020-12-18";
-      src = pkgs.fetchgit {
-        url = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git";
-        rev = "b79d2396bc630bfd9b4058459d3e82d7c3428599";
-        sha256 = "1rb5b3fzxk5bi6kfqp76q1qszivi0v1kdz1cwj2llp5sd9ns03b5";
-      };
-      outputHash = "1p7vn2hfwca6w69jhw5zq70w44ji8mdnibm1z959aalax6ndy146";
-    });
-  })];
+  7 packages built:
 
-```
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. deploy current version of nixpkgs (`102eb68ceecbbd32ab1906a53ef5a7269dc9794a`) and reboot
-2. `ip addr` only shows `lo` and `eth0`
-
-`dmesg` command also shows this line, which sounds suspicious and does not appear on the working version:
-```
-brcmfmac: brcmf_sdio_firmware_callback: brcmf_attach failed
-```
-
-**Expected behavior**
-Expect to see `wlan0` interface.
-
-**Additional context**
-I think [this upstream issue](https://github.com/raspberrypi/linux/issues/4145) is related, though I don't see the exact log line mentioned in that issue. This is [fixed upstream](https://lore.kernel.org/linux-firmware/20210216193523.32321-1-matthias.bgg@kernel.org/T/#u), so we just need to wait for that to land (or package a development branch of `linux-firmware`). I haven't tested the current development version of `linux-fimrware` though.
-
-I'm mainly creating this issue so that anybody searching for it finds the workaround.
-
-**Notify maintainers**
-@fpletz 
-
-**Metadata**
-This looks a bit strange, but I think that's because the machine is deployed from NixOps and doesn't have its own confi.
-
- - system: `0`
- - host os: `Linux 5.4.94, NixOS, 21.03pre-git (Okapi)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(root): `"nixos-21.03pre267696.fab6fcdceb2"`
- - channels(kai): `""`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: firmwareLinuxNonfree
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/115652
+- noto-fonts-emoji <https://gist.github.com/3724db9e50415bc2164f1506ba66e1b7>
+- python38Packages.afdko <https://gist.github.com/9fe38d068ed3d18504750af37dbf3869>
+- python38Packages.fontparts <https://gist.github.com/56d6dd954b207ccf8b1dae2d0a336e14>
+- python38Packages.nototools <https://gist.github.com/75e5616d31e8eda7d9589aa851ebda08>
+- python38Packages.ufoprocessor <https://gist.github.com/ece4aeeef733e57ee0d7feaa172dc6ee>
+- python39Packages.fontparts <https://gist.github.com/2774d732d9850a4d478fd001cdfcb4b5>
+- python39Packages.ufoprocessor <https://gist.github.com/7f64e6028f82b01877fcb90bbf7fab6c>
