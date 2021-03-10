@@ -1,33 +1,32 @@
-From: "jupblb" <jupblb@users.noreply.github.com>
+From: =?utf-8?q?Micha=C5=82_Kie=C5=82bowicz?= <mpkielbowicz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.lf-vim: switch dependency to vim-floaterm
-Date: Wed, 10 Mar 2021 10:08:37 +0000
-Message-ID: <115736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.lf-vim: switch dependency to vim-floaterm
+Date: Wed, 10 Mar 2021 10:08:38 +0000
+Message-ID: <115736.patch.c54bb3db41f9@nixpkgs.nixlore.dev>
+In-Reply-To: <115736@nixpkgs.nixlore.dev>
+References: <115736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115736/commits/c54bb3db41f9f181e9be6f4aa5d4d0adf74f1555
 X-GitHub-Login: jupblb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Switch `lf-vim` dependency from `vim-bbye` to `vim-floaterm` because of https://github.com/ptzz/lf.vim/commit/9cc8789af29471ffaab637303baa67737215a1c6
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115736
-base-commit: 5022178623620f5787cdf63b5cf58c71bc1507a5
+ pkgs/misc/vim-plugins/overrides.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+index 6ae6a42fac2a..90dce90b072d 100644
+--- a/pkgs/misc/vim-plugins/overrides.nix
++++ b/pkgs/misc/vim-plugins/overrides.nix
+@@ -656,7 +656,7 @@ self: super: {
+   });
+ 
+   lf-vim = super.lf-vim.overrideAttrs (old: {
+-    dependencies = with super; [ vim-bbye ];
++    dependencies = with super; [ vim-floaterm ];
+   });
+ 
+   vim-stylish-haskell = super.vim-stylish-haskell.overrideAttrs (old: {
