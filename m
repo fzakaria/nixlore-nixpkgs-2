@@ -1,34 +1,42 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lbpdt" <lbpdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.asyncpg: 0.21.0 -> 0.22.0
-Date: Wed, 10 Mar 2021 16:59:50 +0000
-Message-ID: <115740.r608949435@nixpkgs.nixlore.dev>
-In-Reply-To: <115740@nixpkgs.nixlore.dev>
-References: <115740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dockerTools.buildLayeredImage: image names with registry/ prefix
+Date: Wed, 10 Mar 2021 17:14:16 +0000
+Message-ID: <115793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115740#pullrequestreview-608949435
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115793
+X-GitHub-Login: lbpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+When using `buildLayeredImage`, it is not possible to specify an image
+name of the form `<registry>/my/image`, although it is a valid name.
 
-Result of nixpkgs-review pr 115740 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  12 packages built:
+This is due to derivations under `buildLayeredImage` using that image
+name as their derivation name, but slashes are not permitted in that
+context.
 
-- python38Packages.asyncpg
-- python38Packages.databases
-- python38Packages.fastapi
-- python38Packages.orm
-- python38Packages.slack-sdk
-- python38Packages.starlette
-- python39Packages.asyncpg
-- python39Packages.databases
-- python39Packages.orm
-- python39Packages.slack-sdk
-- python39Packages.starlette
-- sourcehut.listssrht
+A while ago, #13099 fixed that exact same problem in `buildImage` by
+using `baseNameOf name` in derivation names instead of `name`. This
+change does the same thing for `buildLayeredImage`.
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115793
+base-commit: ba8a41c6fc00767831ff7bc1823450b4d4994087
