@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rowanG077" <rowanG077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] git: 2.29.2 -> 2.29.3 (CVE-2021-21300)
-Date: Wed, 10 Mar 2021 18:32:00 +0000
-Message-ID: <115600.c795876493@nixpkgs.nixlore.dev>
-In-Reply-To: <115600@nixpkgs.nixlore.dev>
-References: <115600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] powercap: init at 0.3.1
+Date: Wed, 10 Mar 2021 18:37:10 +0000
+Message-ID: <115806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115600#issuecomment-795876493
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115806
+X-GitHub-Login: rowanG077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+###### Motivation for this change
+Powercap was not packaged. This is a simple utility that allows setting power limits of components.
 
-https://discourse.nixos.org/t/when-does-staging-hit-release-channels/11892/1
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115806
+base-commit: f4b203985a6e28aeecf181ef2d0cb1eb91ac6c15
