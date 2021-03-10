@@ -1,42 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "antoinerg" <antoinerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-udeps: 0.1.18 -> 0.1.19
-Date: Wed, 10 Mar 2021 18:46:20 +0000
-Message-ID: <115809.patch.a740f2a79af1@nixpkgs.nixlore.dev>
-In-Reply-To: <115809@nixpkgs.nixlore.dev>
-References: <115809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.plotly: 4.13.0 -> 4.14.3
+Date: Wed, 10 Mar 2021 18:47:40 +0000
+Message-ID: <115810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115809/commits/a740f2a79af12a879cacdf39c24905bb8e207723
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115810
+X-GitHub-Login: antoinerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-udeps/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/rust/cargo-udeps/default.nix b/pkgs/development/tools/rust/cargo-udeps/default.nix
-index 5e1cdc5e21bb..d89bad18e32a 100644
---- a/pkgs/development/tools/rust/cargo-udeps/default.nix
-+++ b/pkgs/development/tools/rust/cargo-udeps/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-udeps";
--  version = "0.1.18";
-+  version = "0.1.19";
- 
-   src = fetchFromGitHub {
-     owner = "est31";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-o02MQC0/sc/+qbIXJVN84a2SKxSJaUSXXtBs0h+lQes=";
-+    sha256 = "sha256-0XE1w/FZmy0iMm5LI885S7F6GxgeHwh57t8N4hreSKw=";
-   };
- 
--  cargoSha256 = "sha256-tlAA2Aw5OQ9/FCyTckS559s6Zp4Nx8m34yLT9q5F3nI=";
-+  cargoSha256 = "sha256-7pfGMCChOMSLlZ/bvaHfpksru5bCHfBQUN+sGyI1M8E=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115810
+base-commit: f8a2f67fc079d83a027cfee5cf0ade7cc076e949
