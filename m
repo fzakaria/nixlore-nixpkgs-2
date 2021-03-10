@@ -1,40 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dateparser: run tests
-Date: Wed, 10 Mar 2021 23:27:38 +0000
-Message-ID: <115843.c796282513@nixpkgs.nixlore.dev>
-In-Reply-To: <115843@nixpkgs.nixlore.dev>
-References: <115843@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] helm-secrets: 3.4.1 -> 3.5.0
+Date: Wed, 10 Mar 2021 23:30:48 +0000
+Message-ID: <115851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115843#issuecomment-796282513
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115851
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+###### Motivation for this change
 
-Result of `nixpkgs-review pr 115843` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Update to the latest version.
 
-  1 package failed to build and are new build failure:
+###### Things done
 
-- python39Packages.dateparser: https://termbin.com/gl4b
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-1 package built:
-
-- python38Packages.dateparser
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-python38Packages.dateparser:
-
-warning: unused-argument
-Unused argument: `flake8`.
-Near pkgs/development/python-modules/dateparser/default.nix:5:3:
-```
-  |
-5 | , flake8
-  |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115851
+base-commit: eb613237edd0c5ed10146b1c62abaa9334dfda81
