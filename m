@@ -1,38 +1,26 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hcxtools: 6.1.5 -> 6.1.6
-Date: Wed, 10 Mar 2021 23:43:12 +0000
-Message-ID: <115854.patch.2cc9cd4208b5@nixpkgs.nixlore.dev>
-In-Reply-To: <115854@nixpkgs.nixlore.dev>
-References: <115854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git: disable flaky test
+Date: Wed, 10 Mar 2021 23:44:01 +0000
+Message-ID: <115847.rc591959661@nixpkgs.nixlore.dev>
+In-Reply-To: <115847.patch.2fc41e7e9ec2@nixpkgs.nixlore.dev>
+References: <115847@nixpkgs.nixlore.dev> <115847.patch.2fc41e7e9ec2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115854/commits/2cc9cd4208b5a16a0f8e1d900b4e0f32083ebf6b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115847#discussion_r591959661
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/hcxtools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+> @@ -311,6 +311,9 @@ stdenv.mkDerivation {
+>      # Tested to fail: 2.18.0
+>      disable_test t9902-completion "sourcing the completion script clears cached --options"
+>  
+> +    # flaky test which does fails when manually building
 
-diff --git a/pkgs/tools/security/hcxtools/default.nix b/pkgs/tools/security/hcxtools/default.nix
-index 20e28fa12538..9478844055e1 100644
---- a/pkgs/tools/security/hcxtools/default.nix
-+++ b/pkgs/tools/security/hcxtools/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hcxtools";
--  version = "6.1.5";
-+  version = "6.1.6";
- 
-   src = fetchFromGitHub {
-     owner = "ZerBea";
-     repo = pname;
-     rev = version;
--    sha256 = "1xvr89r6287788bx5qbw9sr8jvmajps0rpc7fvh9bfzb6zw2rq6w";
-+    sha256 = "sha256-x6sVFjM2GMGqpoAW7CtCLUoEAYLgulaUKXequQ7DmGQ=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+```suggestion
+    # Flaky tests:
+```
+
+In case we add future tests and "manually building" doesn't make sense for me (there's kinda only one way to build stuff).
