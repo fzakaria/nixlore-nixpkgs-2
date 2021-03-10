@@ -1,17 +1,27 @@
-From: "dansbandit" <dansbandit@users.noreply.github.com>
+From: "gspia" <gspia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update polar-bookshelf to 1.100.14
-Date: Wed, 10 Mar 2021 03:48:52 +0000
-Message-ID: <115163.c794825629@nixpkgs.nixlore.dev>
-In-Reply-To: <115163@nixpkgs.nixlore.dev>
-References: <115163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kitsas: init at 2.3
+Date: Wed, 10 Mar 2021 04:50:40 +0000
+Message-ID: <115270.rc591035623@nixpkgs.nixlore.dev>
+In-Reply-To: <115270.rc590723292@nixpkgs.nixlore.dev>
+References: <115270@nixpkgs.nixlore.dev> <115270.rc590723292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115163#issuecomment-794825629
-X-GitHub-Login: dansbandit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115270#discussion_r591035623
+X-GitHub-Login: gspia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good!
+> diff --git a/pkgs/applications/office/kitsas/default.nix b/pkgs/applications/office/kitsas/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    homepage = "https://github.com/artoh/kitupiikki";
+> +    description = "An accounting tool suitable for Finnish assocications and small business";
+> +    maintainers = with maintainers; [ gspia ];
+> +    license = licenses.gpl3;
+> +    platforms = platforms.linux;
+> +  };
+> +}
+> +
 
-I am not aware of the proper procedure when a major version gets released for a new package. The go package had older versions as .nix files so I just did the same.
+ok, removed now
