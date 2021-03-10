@@ -1,12 +1,12 @@
 From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] perlPackages.FileMap: add perlPreHook for $LD override
-Date: Wed, 10 Mar 2021 09:24:34 +0000
-Message-ID: <115672.rc591261672@nixpkgs.nixlore.dev>
-In-Reply-To: <115672.patch.a05d0d637855@nixpkgs.nixlore.dev>
-References: <115672@nixpkgs.nixlore.dev> <115672.patch.a05d0d637855@nixpkgs.nixlore.dev>
+Date: Wed, 10 Mar 2021 09:25:59 +0000
+Message-ID: <115672.rc591263176@nixpkgs.nixlore.dev>
+In-Reply-To: <115672.rc591261672@nixpkgs.nixlore.dev>
+References: <115672@nixpkgs.nixlore.dev> <115672.rc591261672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115672#discussion_r591261672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115672#discussion_r591263176
 X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      };
 > +    perlPreHook = "export LD=$CC";
 
-```suggestion
-    perlPreHook = lib.optionalString stdenv.isDarwin "export LD=$CC";
-```
+probably to make it globally for `.isDarwin` and `.is686`, there are too many adhoc fixes
