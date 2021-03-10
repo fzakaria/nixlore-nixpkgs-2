@@ -1,24 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] fishPlugins.fzf-fish: init at 5.6
-Date: Wed, 10 Mar 2021 11:11:19 +0000
-Message-ID: <115519.c795262175@nixpkgs.nixlore.dev>
+Date: Wed, 10 Mar 2021 11:11:25 +0000
+Message-ID: <115519.merged.1615374685@nixpkgs.nixlore.dev>
 In-Reply-To: <115519@nixpkgs.nixlore.dev>
 References: <115519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115519#issuecomment-795262175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115519
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 115519` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-3 packages built:
-
-- fishPlugins.clownfish
-- fishPlugins.fishtape_3
-- fishPlugins.fzf-fish
+Merged into master as 53012ee4f0905997c6283b71bbd1590885eab504.
