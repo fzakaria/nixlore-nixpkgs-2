@@ -1,22 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] musl fixes
-Date: Wed, 10 Mar 2021 23:06:05 +0000
-Message-ID: <115841.rc591937808@nixpkgs.nixlore.dev>
-In-Reply-To: <115841.patch.5d1475c63afe@nixpkgs.nixlore.dev>
-References: <115841@nixpkgs.nixlore.dev> <115841.patch.5d1475c63afe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clight: 4.2 -> 4.4
+Date: Wed, 10 Mar 2021 23:07:24 +0000
+Message-ID: <115819.r609249159@nixpkgs.nixlore.dev>
+In-Reply-To: <115819@nixpkgs.nixlore.dev>
+References: <115819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115841#discussion_r591937808
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115819#pullrequestreview-609249159
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/argp-standalone/default.nix b/pkgs/development/libraries/argp-standalone/default.nix
-> @@ -1,44 +1,23 @@
-> -{ lib, stdenv, fetchurl, fetchpatch }:
-> +{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook }:
+Approved.
 
-```suggestion
-{ lib, stdenv, fetchFromGitHub, autoreconfHook }:
-```
+Needs clightd upgrade as well. Will do when have more time.
+
+Reviewed-by: eadwu <eadwu@users.noreply.github.com>
