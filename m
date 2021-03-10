@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wordpress: 5.5.3 -> 5.6.2
-Date: Wed, 10 Mar 2021 03:18:21 +0000
-Message-ID: <115682.patch.f272c366f4cb@nixpkgs.nixlore.dev>
-In-Reply-To: <115682@nixpkgs.nixlore.dev>
-References: <115682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tintin: 2.02.03 -> 2.02.05
+Date: Wed, 10 Mar 2021 03:20:08 +0000
+Message-ID: <115668.c794802296@nixpkgs.nixlore.dev>
+In-Reply-To: <115668@nixpkgs.nixlore.dev>
+References: <115668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115682/commits/f272c366f4cba625af06a531d418894e2f109f13
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115668#issuecomment-794802296
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/wordpress/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 115668` at 4c5b7187 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
-index 0fae5ac2287e..330470f0fd58 100644
---- a/pkgs/servers/web-apps/wordpress/default.nix
-+++ b/pkgs/servers/web-apps/wordpress/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wordpress";
--  version = "5.5.3";
-+  version = "5.6.2";
- 
-   src = fetchurl {
-     url = "https://wordpress.org/${pname}-${version}.tar.gz";
--    sha256 = "sTkmdr9Mulw7XwNEMJBU81rwNV/agNpBjCznGuObrtQ=";
-+    sha256 = "sha256-W9/U3i6jALXolDFraiI/a+PNPoNHim0rZHzaqSy4gkI=";
-   };
- 
-   installPhase = ''
+  1 package built:
+
+- tintin <https://gist.github.com/b98951db7693c702e694e806c14bdd01>
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/games/tintin/default.nix:26:5:
+```
+   |
+26 |     license     = licenses.gpl2;
+   |     ^
+```
