@@ -1,37 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trivial-builders: rework runCommand' into runCommandWith && expose
-Date: Wed, 10 Mar 2021 18:57:33 +0000
-Message-ID: <114694.c795912707@nixpkgs.nixlore.dev>
-In-Reply-To: <114694@nixpkgs.nixlore.dev>
-References: <114694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixUnstable: 2.4pre20201205_a5d85d0 -> 2.4pre20210308_1c0e3e4
+Date: Wed, 10 Mar 2021 19:14:07 +0000
+Message-ID: <114786.c795935735@nixpkgs.nixlore.dev>
+In-Reply-To: <114786@nixpkgs.nixlore.dev>
+References: <114786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114694#issuecomment-795912707
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114786#issuecomment-795935735
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New stuff that works:
-```nix
-with (import ./. {});
-
-runCommandWith {
-  # llvm stdenv rebuild on master rn
-  stdenv = (import <nixpkgs> {}).llvmPackages.stdenv;
-  name = "lol";
-} "echo $CC > $out"
-# $out will be "clang"
-```
-```nix
-with (import ./. {});
-
-runCommandWith {
-  name = "lol";
-  derivationArgs = {
-    passAsFile = [ "foo" ];
-    foo = "bar";
-  };
-} "mv $fooPath $out"
-# $out will be "bar"
-```
+OK, now we bump hydra as well.
