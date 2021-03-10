@@ -1,35 +1,27 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php80: fix on darwin
-Date: Wed, 10 Mar 2021 13:11:16 +0000
-Message-ID: <115487.c795391356@nixpkgs.nixlore.dev>
-In-Reply-To: <115487@nixpkgs.nixlore.dev>
-References: <115487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] coqPackages.multinomials: 1.5.2 -> 1.5.4
+Date: Wed, 10 Mar 2021 13:12:27 +0000
+Message-ID: <115427.rc591488959@nixpkgs.nixlore.dev>
+In-Reply-To: <115427.rc591442071@nixpkgs.nixlore.dev>
+References: <115427@nixpkgs.nixlore.dev> <115427.rc591442071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115487#issuecomment-795391356
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115427#discussion_r591488959
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115487` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/coq-modules/multinomials/default.nix b/pkgs/development/coq-modules/multinomials/default.nix
+> @@ -1,18 +1,22 @@
+> [...]
+>  
+>    namePrefix = [ "coq" "mathcomp" ];
+>    pname = "multinomials";
+>    owner = "math-comp";
+>    inherit version;
+>    defaultVersion =  with versions; switch [ coq.version mathcomp.version ] [
+> +      { cases = [ (range "8.10" "8.13") "1.12.0" ];             out = "1.5.4"; }
+> +      { cases = [ (range "8.10" "8.12") "1.12.0" ];             out = "1.5.3"; }
 
-  1 package failed to build:
-
-- yle-dl
-
-  13 packages built:
-
-- adminer
-- arcanist
-- drush
-- icingaweb2
-- matomo
-- matomo-beta
-- nextcloud-news-updater
-- phoronix-test-suite
-- php (php74)
-- php73
-- php80
-- qcachegrind
-- wp-cli
+It appears so! Well spotted!
