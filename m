@@ -1,19 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kindlegen: remove the package (closes #96439)
-Date: Wed, 10 Mar 2021 07:38:10 +0000
-Message-ID: <115483.r608405755@nixpkgs.nixlore.dev>
-In-Reply-To: <115483@nixpkgs.nixlore.dev>
-References: <115483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.nose-timer: 1.0.0 -> 1.0.1, python3Packages.parameterized: 0.7.5 -> 0.8.1
+Date: Wed, 10 Mar 2021 07:56:56 +0000
+Message-ID: <115524.rc591175742@nixpkgs.nixlore.dev>
+In-Reply-To: <115524.rc590793938@nixpkgs.nixlore.dev>
+References: <115524@nixpkgs.nixlore.dev> <115524.rc590793938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115483#pullrequestreview-608405755
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115524#discussion_r591175742
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/parameterized/default.nix b/pkgs/development/python-modules/parameterized/default.nix
+> @@ -1,27 +1,37 @@
+> [...]
+>  
+> +  pythonImportsCheck = [ "parameterized" ];
+> +
+>    meta = with lib; {
+>      description = "Parameterized testing with any Python test framework";
+> -    homepage = "https://pypi.python.org/pypi/parameterized";
+> +    homepage = "https://github.com/wolever/parameterized";
+>      license = licenses.bsd3;
 
-Can be merged after eval
-
-Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
+Yes, it does. Thanks for checking.
