@@ -1,32 +1,31 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] treewide (darwin): fix or enable darwin build for many packages (4)
-Date: Wed, 10 Mar 2021 12:06:19 +0000
-Message-ID: <115756@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/17] lambda-mod-zsh-theme: expand platforms to all
+Date: Wed, 10 Mar 2021 12:06:20 +0000
+Message-ID: <115756.patch.b370464c2697@nixpkgs.nixlore.dev>
+In-Reply-To: <115756@nixpkgs.nixlore.dev>
+References: <115756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115756/commits/b370464c269702a2d7a3a23ee671053af5c4018f
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-See #114976 for details.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115756
-base-commit: eb362f9af966f04f74ee839f85562008a487eaf9
+ pkgs/shells/zsh/lambda-mod-zsh-theme/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/shells/zsh/lambda-mod-zsh-theme/default.nix b/pkgs/shells/zsh/lambda-mod-zsh-theme/default.nix
+index d9a846c9e06f..e8d00d73d1aa 100644
+--- a/pkgs/shells/zsh/lambda-mod-zsh-theme/default.nix
++++ b/pkgs/shells/zsh/lambda-mod-zsh-theme/default.nix
+@@ -19,7 +19,7 @@ stdenv.mkDerivation {
+     description = "A ZSH theme optimized for people who use Git & Unicode-compatible fonts and terminals";
+     homepage = "https://github.com/halfo/lambda-mod-zsh-theme/";
+     license = licenses.mit;
+-    platforms = platforms.linux;
++    platforms = platforms.all;
+     maintainers = with maintainers; [ ma27 ];
+   };
+ }
