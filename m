@@ -1,19 +1,29 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git.sr.hut archive hashes have changed
-Date: Wed, 10 Mar 2021 20:16:20 +0000
-Message-ID: <115397.c796027275@nixpkgs.nixlore.dev>
-In-Reply-To: <115397@nixpkgs.nixlore.dev>
-References: <115397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coqPackages.mathcomp: etc
+Date: Wed, 10 Mar 2021 20:27:14 +0000
+Message-ID: <115417.rc591847361@nixpkgs.nixlore.dev>
+In-Reply-To: <115417.rc589635406@nixpkgs.nixlore.dev>
+References: <115417@nixpkgs.nixlore.dev> <115417.rc589635406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115397#issuecomment-796027275
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115417#discussion_r591847361
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> this is supposed to be a one-time change 
+> diff --git a/pkgs/development/coq-modules/mathcomp/default.nix b/pkgs/development/coq-modules/mathcomp/default.nix
+> @@ -55,27 +55,47 @@ let
+> [...]
+> +        extraBuildInputs = [ ncurses which ];
+>          propagatedBuildInputs = mathcomp-deps;
+>  
+>          buildFlags = optional withDoc "doc";
+>  
+>          preBuild = ''
+>            patchShebangs etc/utils/ssrcoqdep || true
+> +          patchShebangs etc/buildlibgraph || true
 
-the point is: with fetchzip, we don't have to trust this pinky promise (I mean, I'm sure that they intend to keep it, but it could break unwillingly). That's exactly why fetchzip exists in the first place.
+> the build would still go through
 
-So 👎 on fixes keeping fetchurl.
+That should be avoided. It could silently break the package and cost a lot more debugging afterwards.
