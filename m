@@ -1,17 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest: 6.1.2 -> 6.2.2
-Date: Wed, 10 Mar 2021 20:29:32 +0000
-Message-ID: <113382.c796050369@nixpkgs.nixlore.dev>
-In-Reply-To: <113382@nixpkgs.nixlore.dev>
-References: <113382@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 99: libmysofa-1.1: 5 advisories [8.8]
+Date: Wed, 10 Mar 2021 21:04:01 +0000
+Message-ID: <113464.c796103315@nixpkgs.nixlore.dev>
+In-Reply-To: <113464@nixpkgs.nixlore.dev>
+References: <113464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113382#issuecomment-796050369
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113464#issuecomment-796103315
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How is this testing done in practice? Do you really download 150 GB of packages and build 50000 packages?
+This is my first contribution "the Vulnerability roundup effort".
 
-I normally just build home-assistant to check if something major is broken.
+I couldn't find any documentation / tutorial on how to get started (I searched on the wiki, the `nixpkgs` contributor guide, and the Discourse...). Is there any?
+
+As I found a commit that updates `libmysofa`, I suspect that `nixos-unstable` is patched now.
+How can I verify it?
