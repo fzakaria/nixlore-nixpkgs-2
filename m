@@ -1,32 +1,32 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tintin: 2.02.03 -> 2.02.05
-Date: Wed, 10 Mar 2021 03:20:08 +0000
-Message-ID: <115668.c794802296@nixpkgs.nixlore.dev>
-In-Reply-To: <115668@nixpkgs.nixlore.dev>
-References: <115668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tclap: 1.2.2 -> 1.2.3
+Date: Wed, 10 Mar 2021 03:23:12 +0000
+Message-ID: <115673.c794804856@nixpkgs.nixlore.dev>
+In-Reply-To: <115673@nixpkgs.nixlore.dev>
+References: <115673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115668#issuecomment-794802296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115673#issuecomment-794804856
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115668` at 4c5b7187 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 115673` at a7dd3f0a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- tintin <https://gist.github.com/b98951db7693c702e694e806c14bdd01>
+- tclap <https://gist.github.com/2f4d6bb719de20e51774b0ff80141968>
 
   1 suggestion:
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
-`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+Package does not have a maintainer. Consider adding yourself?
 
-Near pkgs/games/tintin/default.nix:26:5:
+Near pkgs/development/libraries/tclap/default.nix:11:3:
 ```
    |
-26 |     license     = licenses.gpl2;
-   |     ^
+11 |   meta = with lib; {
+   |   ^
 ```
