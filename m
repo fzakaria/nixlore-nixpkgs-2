@@ -1,15 +1,51 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcowsay: specify license
-Date: Wed, 10 Mar 2021 08:58:41 +0000
-Message-ID: <115725.merged.1615366721@nixpkgs.nixlore.dev>
-In-Reply-To: <115725@nixpkgs.nixlore.dev>
-References: <115725@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] nixos/sympa: fix PATH_INFO splitting for sympa-6.2.56
+Date: Wed, 10 Mar 2021 08:58:42 +0000
+Message-ID: <115727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115725
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115727
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ae914d1d16d1424053c1296f452df86fa048d37.
+Backport #90067
+
+20.09 sympa is now `6.2.60` so this is required.
+
+---
+
+Our regex for splitting HTTP path into SCRIPT_NAME and PATH_INFO was
+incorrect when webLocation was set to "/". Since Sympa 6.2.56 this has
+caused the web interface to return "421 Misdirected Request".
+
+Since 6.2.56 Sympa can do the splitting on its own so we can simply
+remove it from nginx configuration.
+
+See also:
+- https://github.com/sympa-community/sympa/issues/879
+- https://github.com/sympa-community/sympa/pull/910
+- https://github.com/sympa-community/sympa-community.github.io/pull/53
+
+(cherry picked from commit bd4e4dddff966838127c859e77fa041aab270bba)
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115727
+base-commit: ec3b7fca65e9b2e82485604477599f8f7b7fb2b6
