@@ -1,49 +1,92 @@
 From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] pythonPackages.jellyfin-apiclient-python: 1.6.1 -> 1.6.2
-Date: Wed, 10 Mar 2021 13:00:28 +0000
-Message-ID: <115767.patch.5854e454183f@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] jellyfin-mpv-shim: use fetchPypi which includes the shader pack
+Date: Wed, 10 Mar 2021 13:00:29 +0000
+Message-ID: <115767.patch.474043fc5b36@nixpkgs.nixlore.dev>
 In-Reply-To: <115767@nixpkgs.nixlore.dev>
 References: <115767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115767/commits/5854e454183f1b5368127a8366fa8d9ed842c0c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115767/commits/474043fc5b36b72613f9b8412e66069ee78b4308
 X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../jellyfin-apiclient-python/default.nix           | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ .../video/jellyfin-mpv-shim/default.nix       | 19 +++-----------
+ .../video/jellyfin-mpv-shim/shader-pack.nix   | 25 -------------------
+ 2 files changed, 4 insertions(+), 40 deletions(-)
+ delete mode 100644 pkgs/applications/video/jellyfin-mpv-shim/shader-pack.nix
 
-diff --git a/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix b/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix
-index 33c14dbaeb2d..010029910b66 100644
---- a/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix
-+++ b/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix
-@@ -1,20 +1,19 @@
--{ lib, buildPythonPackage, fetchFromGitHub, requests
-+{ lib, buildPythonPackage, fetchPypi, requests
- , websocket_client, pythonOlder }:
+diff --git a/pkgs/applications/video/jellyfin-mpv-shim/default.nix b/pkgs/applications/video/jellyfin-mpv-shim/default.nix
+index 6dc42a47685b..6b0001ad74a2 100644
+--- a/pkgs/applications/video/jellyfin-mpv-shim/default.nix
++++ b/pkgs/applications/video/jellyfin-mpv-shim/default.nix
+@@ -1,20 +1,14 @@
+-{ lib, buildPythonApplication, fetchFromGitHub, callPackage
++{ lib, buildPythonApplication, fetchPypi
+ , mpv, python-mpv-jsonipc, jellyfin-apiclient-python
+ , pillow, tkinter, pystray, jinja2, pywebview }:
  
- buildPythonPackage rec {
-   pname = "jellyfin-apiclient-python";
--  version = "1.6.1";
-+  version = "1.6.2";
-   disabled = pythonOlder "3.6";
+-let
+-  shaderPack = callPackage ./shader-pack.nix {};
+-in
+ buildPythonApplication rec {
+   pname = "jellyfin-mpv-shim";
+   version = "1.7.1";
  
 -  src = fetchFromGitHub {
 -    owner = "iwalton3";
--    repo = "jellyfin-apiclient-python";
+-    repo = pname;
 -    rev = "v${version}";
--    sha256 = "0f7czq83ic22fz1vnf0cavb7l3grcxxd5yyw9wcjz3g1j2d76735";
+-    sha256 = "0alrh5h3f8pq9mrq09jmpqa0yslxsjqwij6kwn24ggbwc10zkq75";
+-    fetchSubmodules = true; # needed for display_mirror css file
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-tFYMQYbnFTJTkZtJ+ZASWL6qsf/CK7EzTYukZm/wBgI=";
++    sha256 = "sha256-Fo1auMiYUgJrJGJII+FfHspcke0r/VSSXzGwVNIHtEE=";
    };
  
-   propagatedBuildInputs = [ requests websocket_client ];
+   patches = [
+@@ -33,11 +27,6 @@ buildPythonApplication rec {
+     rm jellyfin_mpv_shim/win_utils.py
+   '';
  
-+  doCheck = false; # no tests
-   pythonImportsCheck = [ "jellyfin_apiclient_python" ];
- 
-   meta = with lib; {
+-  postPatch = ''
+-    # link the default shader pack
+-    ln -s ${shaderPack} jellyfin_mpv_shim/default_shader_pack
+-  '';
+-
+   propagatedBuildInputs = [
+     jellyfin-apiclient-python
+     mpv
+diff --git a/pkgs/applications/video/jellyfin-mpv-shim/shader-pack.nix b/pkgs/applications/video/jellyfin-mpv-shim/shader-pack.nix
+deleted file mode 100644
+index 89a601af4add..000000000000
+--- a/pkgs/applications/video/jellyfin-mpv-shim/shader-pack.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "jellyfin-mpv-shim-shader-pack";
+-  version = "1.0.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "iwalton3";
+-    repo = "default-shader-pack";
+-    rev = "v${version}";
+-    sha256 = "04y8gvjy4v3773b1kyan4dxqcf86b56x7v33m2k246jbn0rl2pgr";
+-  };
+-
+-  installPhase = ''
+-    mkdir -p $out
+-    cp -a . $out
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/iwalton3/default-shader-pack";
+-    description = "Preconfigured set of MPV shaders and configurations for MPV Shim media clients";
+-    license = with licenses; [ mit lgpl3Plus unlicense ];
+-    maintainers = with maintainers; [ jojosch ];
+-  };
+-}
