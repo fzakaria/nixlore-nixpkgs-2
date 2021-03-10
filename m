@@ -1,38 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tty-share: 2.0.0 -> 2.2.0
-Date: Wed, 10 Mar 2021 00:26:13 +0000
-Message-ID: <115654.patch.3269a5d684c3@nixpkgs.nixlore.dev>
-In-Reply-To: <115654@nixpkgs.nixlore.dev>
-References: <115654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nginxMainline: 1.19.7 -> 1.19.8
+Date: Wed, 10 Mar 2021 00:26:56 +0000
+Message-ID: <115655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115654/commits/3269a5d684c317f21bca8020ff4995725617b06c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115655
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/tty-share/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/applications/misc/tty-share/default.nix b/pkgs/applications/misc/tty-share/default.nix
-index a402a669fbea..08c88e376bb6 100644
---- a/pkgs/applications/misc/tty-share/default.nix
-+++ b/pkgs/applications/misc/tty-share/default.nix
-@@ -3,13 +3,13 @@
- # Upstream has a `./vendor` directory with all deps which we rely upon.
- buildGoPackage rec {
-   pname = "tty-share";
--  version = "2.0.0";
-+  version = "2.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "elisescu";
-     repo = "tty-share";
-     rev = "v${version}";
--    sha256 = "1d2vd3d1lb4n0jq4s0p5mii1vz4r3z36hykr5mnx53srsni1wsj5";
-+    sha256 = "sha256-+bdQ7KyGEdJJAopzGnDOcLvFNyiKqpagPR1EoU1VR5E=";
-   };
- 
-   goPackagePath = "github.com/elisescu/tty-share";
+
+contains a fix for tengine (tested by nginx-variants), which got broken in accidentally in #111011 (cc @waldheinz @aanderse)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115655
+base-commit: 6bd4e08c3453e544d3d61ca845d7ab0f1507c374
