@@ -1,12 +1,12 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] NixOS: services.{openiscsi, target}, boot.iscsi-initiator: init
-Date: Wed, 10 Mar 2021 15:39:30 +0000
-Message-ID: <115590.rc591630294@nixpkgs.nixlore.dev>
-In-Reply-To: <115590.rc590709031@nixpkgs.nixlore.dev>
-References: <115590@nixpkgs.nixlore.dev> <115590.rc590709031@nixpkgs.nixlore.dev>
+Date: Wed, 10 Mar 2021 15:40:43 +0000
+Message-ID: <115590.rc591631414@nixpkgs.nixlore.dev>
+In-Reply-To: <115590.rc590711030@nixpkgs.nixlore.dev>
+References: <115590@nixpkgs.nixlore.dev> <115590.rc590711030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115590#discussion_r591630294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115590#discussion_r591631414
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/networking/iscsi/root-initiator.nix b/nixos/modules/services/networking/iscsi/root-initiator.nix
 > @@ -0,0 +1,136 @@
 > [...]
-> +        # oc
-> +        cp -f $extraUtils/etc/hosts /etc/hosts
+> +        iscsiadm --mode node --targetname ${cfg.target} --login
+> +      ''}
+> +        pkill -9 iscsid
+> +      '';
 > +
-> +        mkdir -p /etc/iscsi /run/lock/iscsi
-> +        echo "InitiatorName=${cfg.name}" > /etc/iscsi/initiatorname.iscsi
-> +        cp -f $extraUtils/etc/iscsid.conf /etc/iscsi/iscsid.conf
-> +        ${optionalString cfg.loginAll ''echo "node.startup = automatic" >> /etc/iscsi/iscsid.conf''}
-> +        iscsid -f -n -d 9 &
+> +      postMountCommands = ''
+> +        ln -sfn /nix/var/nix/profiles/system/init /mnt-root/init
+> +        stage2Init=/init
 
-Good idea, I turned this in to a configurable option.
+Hrm. Good point, I don't want this. My use case is actually where only /nix is on iscsi and an initrd is on the disk itself. I'll look at this further.
