@@ -1,97 +1,71 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] pythonPackages.dateparser: add python2-compatible expression
-Date: Wed, 10 Mar 2021 14:50:06 +0000
-Message-ID: <115779.patch.dc7fd28f2a34@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] pythonPackages.construct: add python2-compatible expression
+Date: Wed, 10 Mar 2021 14:50:07 +0000
+Message-ID: <115779.patch.e53717ca1183@nixpkgs.nixlore.dev>
 In-Reply-To: <115779@nixpkgs.nixlore.dev>
 References: <115779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115779/commits/dc7fd28f2a34bf8ab2261bbf37d5dba156c85718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115779/commits/e53717ca1183556abe78493cc2fc3fae40ecee71
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dateparser/0.x.nix         | 55 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  5 +-
- 2 files changed, 59 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/dateparser/0.x.nix
+ .../python-modules/construct/2.10.54.nix      | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  5 +++-
+ 2 files changed, 33 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/construct/2.10.54.nix
 
-diff --git a/pkgs/development/python-modules/dateparser/0.x.nix b/pkgs/development/python-modules/dateparser/0.x.nix
+diff --git a/pkgs/development/python-modules/construct/2.10.54.nix b/pkgs/development/python-modules/construct/2.10.54.nix
 new file mode 100644
-index 000000000000..49e2d1f2796e
+index 000000000000..6bb279490ab2
 --- /dev/null
-+++ b/pkgs/development/python-modules/dateparser/0.x.nix
-@@ -0,0 +1,55 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, mock
-+, parameterized
-+, pytestCheckHook
-+, dateutil
-+, pytz
-+, regex
-+, tzlocal
-+, convertdate
-+, umalqurra
-+, jdatetime
-+, ruamel_yaml
++++ b/pkgs/development/python-modules/construct/2.10.54.nix
+@@ -0,0 +1,29 @@
++{ lib, stdenv, buildPythonPackage, fetchFromGitHub, pythonOlder
++, six, pytestCheckHook, pytest-benchmark, enum34, numpy, arrow, ruamel_yaml
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "dateparser";
-+  version = "0.7.6";
++  pname   = "construct";
++  version = "2.10.54";
 +
++  # no tests in PyPI tarball
 +  src = fetchFromGitHub {
-+    owner = "scrapinghub";
-+    repo = "dateparser";
-+    rev = "v${version}";
-+    sha256 = "0j3sm4hlx7z0ci5fnjq5n9i02vvlfz0wxa889ydryfknjhy5apqw";
++    owner  = pname;
++    repo   = pname;
++    rev    = "v${version}";
++    sha256 = "1mqspsn6bf3ibvih1zna2glkg8iw7vy5zg9gzg0d1m8zcndk2c48";
 +  };
 +
-+  checkInputs = [
-+    mock
-+    parameterized
-+    pytestCheckHook
-+  ];
++  checkInputs = [ pytestCheckHook pytest-benchmark enum34 numpy arrow ruamel_yaml ];
 +
-+  pytestFlagsArray = [ "tests" ];
++  disabledTests = lib.optionals stdenv.isDarwin [ "test_multiprocessing" ];
 +
-+  disabledTestPaths = [
-+    "tests/test_dateparser_data_integrity.py" # ImportError: No module named ruamel.yaml
-+  ];
-+
-+  propagatedBuildInputs = [
-+    # install_requires
-+    dateutil pytz regex tzlocal
-+    # extra_requires
-+    convertdate umalqurra jdatetime ruamel_yaml
-+  ];
-+
-+  pythonImportsCheck = [ "dateparser" ];
++  pytestFlagsArray = [ "--benchmark-disable" ];
 +
 +  meta = with lib; {
-+    description = "Date parsing library designed to parse dates from HTML pages";
-+    homepage = "https://github.com/scrapinghub/dateparser";
-+    license = licenses.bsd3;
++    description = "Powerful declarative parser (and builder) for binary data";
++    homepage = "https://construct.readthedocs.org/";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6237954eac36..c2473c7f8213 100644
+index c2473c7f8213..e8a712954482 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1669,7 +1669,10 @@ in {
-     inherit (pkgs.llvmPackages) libcxx;
-   };
+@@ -1462,7 +1462,10 @@ in {
  
--  dateparser = callPackage ../development/python-modules/dateparser { };
-+  dateparser = if isPy27 then
-+    callPackage ../development/python-modules/dateparser/0.x.nix { }
+   constantly = callPackage ../development/python-modules/constantly { };
+ 
+-  construct = callPackage ../development/python-modules/construct { };
++  construct = if isPy27 then
++    callPackage ../development/python-modules/construct/2.10.54.nix { }
 +  else
-+    callPackage ../development/python-modules/dateparser { };
++    callPackage ../development/python-modules/construct { };
  
-   datrie = callPackage ../development/python-modules/datrie { };
+   consul = callPackage ../development/python-modules/consul { };
  
