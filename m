@@ -1,78 +1,97 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] pythonPackages.convertdate: add python2-compatible expression
-Date: Wed, 10 Mar 2021 14:50:05 +0000
-Message-ID: <115779.patch.e1d60a05af55@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] pythonPackages.dateparser: add python2-compatible expression
+Date: Wed, 10 Mar 2021 14:50:06 +0000
+Message-ID: <115779.patch.dc7fd28f2a34@nixpkgs.nixlore.dev>
 In-Reply-To: <115779@nixpkgs.nixlore.dev>
 References: <115779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115779/commits/e1d60a05af55daadaeaf85d14869459b9b8c9635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115779/commits/dc7fd28f2a34bf8ab2261bbf37d5dba156c85718
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/convertdate/2.2.x.nix      | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  5 ++-
- 2 files changed, 40 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/convertdate/2.2.x.nix
+ .../python-modules/dateparser/0.x.nix         | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  5 +-
+ 2 files changed, 59 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/dateparser/0.x.nix
 
-diff --git a/pkgs/development/python-modules/convertdate/2.2.x.nix b/pkgs/development/python-modules/convertdate/2.2.x.nix
+diff --git a/pkgs/development/python-modules/dateparser/0.x.nix b/pkgs/development/python-modules/dateparser/0.x.nix
 new file mode 100644
-index 000000000000..d67f4c5a3449
+index 000000000000..49e2d1f2796e
 --- /dev/null
-+++ b/pkgs/development/python-modules/convertdate/2.2.x.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/dateparser/0.x.nix
+@@ -0,0 +1,55 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, pymeeus
-+, pytz
++, mock
++, parameterized
 +, pytestCheckHook
++, dateutil
++, pytz
++, regex
++, tzlocal
++, convertdate
++, umalqurra
++, jdatetime
++, ruamel_yaml
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "convertdate";
-+  version = "2.2.2";
++  pname = "dateparser";
++  version = "0.7.6";
 +
-+  # Tests are not available in the PyPI tarball so use GitHub instead.
 +  src = fetchFromGitHub {
-+    owner = "fitnr";
-+    repo = pname;
++    owner = "scrapinghub";
++    repo = "dateparser";
 +    rev = "v${version}";
-+    sha256 = "1xgi7x9b9kxm0q51bqnmwdm5lp8vwhx5yk4d1b23r37spz9dbhw5";
++    sha256 = "0j3sm4hlx7z0ci5fnjq5n9i02vvlfz0wxa889ydryfknjhy5apqw";
 +  };
 +
-+  propagatedBuildInputs = [
-+    pymeeus
-+    pytz
-+  ];
-+
 +  checkInputs = [
++    mock
++    parameterized
 +    pytestCheckHook
 +  ];
 +
++  pytestFlagsArray = [ "tests" ];
++
++  disabledTestPaths = [
++    "tests/test_dateparser_data_integrity.py" # ImportError: No module named ruamel.yaml
++  ];
++
++  propagatedBuildInputs = [
++    # install_requires
++    dateutil pytz regex tzlocal
++    # extra_requires
++    convertdate umalqurra jdatetime ruamel_yaml
++  ];
++
++  pythonImportsCheck = [ "dateparser" ];
++
 +  meta = with lib; {
-+    homepage = "https://github.com/fitnr/convertdate";
-+    description = "Utils for converting between date formats and calculating holidays";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ jluttine ];
++    description = "Date parsing library designed to parse dates from HTML pages";
++    homepage = "https://github.com/scrapinghub/dateparser";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7799b6356b39..6237954eac36 100644
+index 6237954eac36..c2473c7f8213 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1472,7 +1472,10 @@ in {
+@@ -1669,7 +1669,10 @@ in {
+     inherit (pkgs.llvmPackages) libcxx;
+   };
  
-   contextvars = callPackage ../development/python-modules/contextvars { };
- 
--  convertdate = callPackage ../development/python-modules/convertdate { };
-+  convertdate = if isPy27 then
-+    callPackage ../development/python-modules/convertdate/2.2.x.nix { }
+-  dateparser = callPackage ../development/python-modules/dateparser { };
++  dateparser = if isPy27 then
++    callPackage ../development/python-modules/dateparser/0.x.nix { }
 +  else
-+    callPackage ../development/python-modules/convertdate { };
++    callPackage ../development/python-modules/dateparser { };
  
-   cookiecutter = callPackage ../development/python-modules/cookiecutter { };
+   datrie = callPackage ../development/python-modules/datrie { };
  
