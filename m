@@ -1,42 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goreleaser: 0.158.0 -> 0.159.0
-Date: Wed, 10 Mar 2021 23:04:52 +0000
-Message-ID: <115846.patch.3ea4b29be747@nixpkgs.nixlore.dev>
-In-Reply-To: <115846@nixpkgs.nixlore.dev>
-References: <115846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] musl fixes
+Date: Wed, 10 Mar 2021 23:05:47 +0000
+Message-ID: <115841.c796269055@nixpkgs.nixlore.dev>
+In-Reply-To: <115841@nixpkgs.nixlore.dev>
+References: <115841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115846/commits/3ea4b29be7477e290a9bbec276594cee2a6d9f7a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115841#issuecomment-796269055
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/goreleaser/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+build on [`e06355f` (#115841)](https://github.com/NixOS/nixpkgs/pull/115841/commits/e06355f47bfbc7ee314189a3303ae9117eb69084):
 
-diff --git a/pkgs/tools/misc/goreleaser/default.nix b/pkgs/tools/misc/goreleaser/default.nix
-index f3dd909d22ba..b164c8c0ae0a 100644
---- a/pkgs/tools/misc/goreleaser/default.nix
-+++ b/pkgs/tools/misc/goreleaser/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "goreleaser";
--  version = "0.158.0";
-+  version = "0.159.0";
- 
-   src = fetchFromGitHub {
-     owner = "goreleaser";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ewwJHn55zzry2hhMNuRUlGwC995r0ooPJGqKYaCh4WE=";
-+    sha256 = "sha256-02uM37tulJ78IwOAqXm5Ym30kHVepnMBVg+eTMj34qQ=";
-   };
- 
--  vendorSha256 = "sha256-awgkYMidTDcUjQt7hA5cSiwSAsNo5iUqKcG4+2lCXIM=";
-+  vendorSha256 = "sha256-whcHI/qkNBPYcR5WLWQCPdHiwYdLEOgorbAKTTYIWDk=";
- 
-   buildFlagsArray = [
-     "-ldflags="
+```
+builder for '/nix/store/6m1bcxxzrx7xxhigazvn33bxyj09jakd-systemtap-4.1.drv' failed with exit code 1; last 25 log lines:                                                         checking to see if sdt probes should be the default... yes                                                                                                                    checking whether g++ supports C++11 features by default... yes                                                                                                                configure: Compiling with gcc -fstack-protector-all et al.                                                                                                                    checking pkg-config is at least version 0.9.0... yes                                                                                                                          checking for sqlite3... no                                                                                                                                                    checking for latex... no                                                                                                                                                      checking for dvips... no                                                                                                                                                      checking for ps2pdf... no                                                                                                                                                     configure: will only install prebuilt documentation                                                                                                                           checking for xmlto... no                                                                                                                                                      checking for fop... no                                                                                                                                                        checking for nss... no                                                                                                                                                        checking for openssl... no                                                                                                                                                    configure: using dracut module directory /usr/lib/dracut/modules.d/99stap                                                                                                     configure: using dracut binary /sbin                                                                                                                                          configure: WARNING: will not build systemtap compile server, cannot find nss headers                                                                                          configure: WARNING: compile-server client functionality will be disabled, cannot find nss development files                                                                   checking for avahi... no                                                                                                                                                      configure: WARNING: some compile-server functionality will be restricted, cannot find avahi development files                                                                 checking for rpmtsInitIterator in -lrpm... no
+  checking for rpmdbNextIterator in -lrpmdb... no
+  checking for rpmFreeCrypto in -lrpmio... no
+  checking how to link readline libs... none
+  configure: error: python version 2 is required
+```
