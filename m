@@ -1,73 +1,37 @@
 From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] jellyfin-mpv-shim: 1.8.1 -> 1.9.0
-Date: Wed, 10 Mar 2021 13:00:34 +0000
-Message-ID: <115767.patch.d123a3b7c261@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] pythonPackages.jellyfin-apiclient-python: 1.7.0 -> 1.7.2
+Date: Wed, 10 Mar 2021 13:00:35 +0000
+Message-ID: <115767.patch.ac591f31c2c9@nixpkgs.nixlore.dev>
 In-Reply-To: <115767@nixpkgs.nixlore.dev>
 References: <115767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115767/commits/d123a3b7c261dcd024f29a4d0a75073815c219d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115767/commits/ac591f31c2c990f8d35a8f23b5f6c14f4686bb55
 X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../video/jellyfin-mpv-shim/default.nix         | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ .../python-modules/jellyfin-apiclient-python/default.nix      | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/jellyfin-mpv-shim/default.nix b/pkgs/applications/video/jellyfin-mpv-shim/default.nix
-index f8edc479abe3..2db8fd32dfb2 100644
---- a/pkgs/applications/video/jellyfin-mpv-shim/default.nix
-+++ b/pkgs/applications/video/jellyfin-mpv-shim/default.nix
-@@ -20,11 +20,11 @@
+diff --git a/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix b/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix
+index f9455ac597ff..b06db621b730 100644
+--- a/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix
++++ b/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix
+@@ -3,12 +3,12 @@
  
- buildPythonApplication rec {
-   pname = "jellyfin-mpv-shim";
--  version = "1.8.1";
-+  version = "1.9.0";
+ buildPythonPackage rec {
+   pname = "jellyfin-apiclient-python";
+-  version = "1.7.0";
++  version = "1.7.2";
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-X7UL5uUegdtHc8PGucLc8OQpWnw0fxV88z4k5FgmIE0=";
-+    sha256 = "sha256-6izvS8jCZERf5wEhOrgfRbRpr38kZAZ2t1OjiRk5pNY=";
+-    sha256 = "sha256-OyJ29pbVTkEJwnt5LfHSCjo76eUex4TTkIhXMmiHTNI=";
++    sha256 = "sha256-nSLUa9/jAT6XrHo77kV5HYBxPO/lhcWKqPfpES7ul9A=";
    };
  
-   propagatedBuildInputs = [
-@@ -55,10 +55,10 @@ buildPythonApplication rec {
- 
-   desktopItems = [
-     (makeDesktopItem {
--      name = "Jellyfin MPV Shim Desktop";
--      exec = "jellyfin-mpv-desktop";
--      icon = "jellyfin-mpv-desktop";
--      desktopName = "jellyfin-mpv-desktop";
-+      name = "Jellyfin Desktop";
-+      exec = "jellyfin-desktop";
-+      icon = "jellyfin-desktop";
-+      desktopName = "jellyfin-desktop";
-       comment = "MPV-based desktop and cast client for Jellyfin";
-       genericName = "MPV-based desktop and cast client for Jellyfin";
-       categories = "Video;AudioVideo;TV;Player";
-@@ -84,10 +84,11 @@ buildPythonApplication rec {
- 
-   postInstall = ''
-     mkdir -p $out/share/pixmaps
--    cp jellyfin_mpv_shim/integration/jellyfin-256.png $out/share/pixmaps/jellyfin-mpv-desktop.png
-+    cp jellyfin_mpv_shim/integration/jellyfin-256.png $out/share/pixmaps/jellyfin-desktop.png
-   '';
- 
-   postFixup = ''
-+    wrapQtApp $out/bin/jellyfin-desktop
-     wrapQtApp $out/bin/jellyfin-mpv-desktop
-   '';
- 
-@@ -96,7 +97,7 @@ buildPythonApplication rec {
-   pythonImportsCheck = [ "jellyfin_mpv_shim" ];
- 
-   meta = with lib; {
--    homepage = "https://github.com/iwalton3/jellyfin-mpv-shim";
-+    homepage = "https://github.com/jellyfin/jellyfin-desktop";
-     description = "Allows casting of videos to MPV via the jellyfin mobile and web app";
-     license = licenses.gpl3;
-     maintainers = with maintainers; [ jojosch ];
+   propagatedBuildInputs = [ requests websocket_client ];
