@@ -1,22 +1,23 @@
 From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] coqPackages.multinomials: 1.5.2 -> 1.5.4
-Date: Wed, 10 Mar 2021 14:27:21 +0000
-Message-ID: <115427.rc591565643@nixpkgs.nixlore.dev>
-In-Reply-To: <115427.rc591532764@nixpkgs.nixlore.dev>
-References: <115427@nixpkgs.nixlore.dev> <115427.rc591532764@nixpkgs.nixlore.dev>
+Date: Wed, 10 Mar 2021 14:27:43 +0000
+Message-ID: <115427.rc591566006@nixpkgs.nixlore.dev>
+In-Reply-To: <115427.patch.97be2fe4e5fe@nixpkgs.nixlore.dev>
+References: <115427@nixpkgs.nixlore.dev> <115427.patch.97be2fe4e5fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115427#discussion_r591565643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115427#discussion_r591566006
 X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/coq-modules/multinomials/default.nix b/pkgs/development/coq-modules/multinomials/default.nix
-> @@ -32,3 +38,4 @@ with lib; mkCoqDerivation {
->      license = licenses.cecill-c;
->    };
->  }
-> +// optionalAttrs (args?useDune) { inherit usedDune; }
+> @@ -1,18 +1,22 @@
+>  { coq, mkCoqDerivation, mathcomp, mathcomp-finmap, mathcomp-bigenough,
+> -  lib, version ? null }:
+> +  lib, version ? null, useDune ? false }@args:
 
-S****, I should also rename the parameter at the begining of the file...Thanks for spotting that too
+```suggestion
+  lib, version ? null, useDune2 ? false }@args:
+```
