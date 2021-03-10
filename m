@@ -1,31 +1,31 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nginxMainline: 1.19.7 -> 1.19.8
-Date: Wed, 10 Mar 2021 00:26:57 +0000
-Message-ID: <115655.patch.5faf394dc16c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/nginx: fix eval for tengine
+Date: Wed, 10 Mar 2021 00:26:58 +0000
+Message-ID: <115655.patch.2d3200e010cc@nixpkgs.nixlore.dev>
 In-Reply-To: <115655@nixpkgs.nixlore.dev>
 References: <115655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115655/commits/5faf394dc16ccad25efe95a18cca262642fcffc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115655/commits/2d3200e010cc4c6fae62d9f6c31357cb97d606d4
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/nginx/mainline.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/web-servers/nginx/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
-index aad46be30b21..0c33ab431de0 100644
---- a/pkgs/servers/http/nginx/mainline.nix
-+++ b/pkgs/servers/http/nginx/mainline.nix
-@@ -1,6 +1,6 @@
- { callPackage, ... }@args:
- 
- callPackage ./generic.nix args {
--  version = "1.19.7";
--  sha256 = "03mmfnkhayn8vm2yhs3ngvif6275c368ymx8wvhsbls11h1dvr3s";
-+  version = "1.19.8";
-+  sha256 = "01cb6hsaik1sfjihbrldmwrcn54gk4plfy350sl1b4rml6qik29h";
- }
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index f3175793ebef..6c8341c1115f 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -804,7 +804,7 @@ in
+         ProtectControlGroups = true;
+         RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" ];
+         LockPersonality = true;
+-        MemoryDenyWriteExecute = !(builtins.any (mod: (mod.allowMemoryWriteExecute or false)) cfg.package.modules);
++        MemoryDenyWriteExecute = !(builtins.any (mod: (mod.allowMemoryWriteExecute or false)) (optionals (cfg.package ? modules) cfg.package.modules));
+         RestrictRealtime = true;
+         RestrictSUIDSGID = true;
+         PrivateMounts = true;
