@@ -1,36 +1,72 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.yamllint: enable tests
-Date: Wed, 10 Mar 2021 09:13:58 +0000
-Message-ID: <115730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.yamllint: enable tests
+Date: Wed, 10 Mar 2021 09:13:59 +0000
+Message-ID: <115730.patch.8a4f3d7b9ee7@nixpkgs.nixlore.dev>
+In-Reply-To: <115730@nixpkgs.nixlore.dev>
+References: <115730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115730/commits/8a4f3d7b9ee7e2fb27ef710617b190188042f3af
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- Enable tests, one is still failing (instead of two).
-- Specify license, it's [GPLv3+](https://github.com/adrienverge/yamllint/blob/master/setup.py#L4-L7)
-- Min. support [Python release](https://github.com/adrienverge/yamllint/blob/master/setup.cfg#L49) set
-
-Follow-up of #115721
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115730
-base-commit: bb0bb13f3254b3fa67264a49aa753cabe8308e35
+ .../python-modules/yamllint/default.nix       | 30 ++++++++++++++-----
+ 1 file changed, 23 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/yamllint/default.nix b/pkgs/development/python-modules/yamllint/default.nix
+index 13545c0430d1..84fbacca2699 100644
+--- a/pkgs/development/python-modules/yamllint/default.nix
++++ b/pkgs/development/python-modules/yamllint/default.nix
+@@ -1,26 +1,42 @@
+-{ lib, buildPythonPackage, fetchPypi
+-, nose, pyyaml, pathspec }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pathspec
++, pytestCheckHook
++, pythonOlder
++, pyyaml
++}:
+ 
+ buildPythonPackage rec {
+   pname = "yamllint";
+   version = "1.25.0";
++  disabled = pythonOlder "3.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "b1549cbe5b47b6ba67bdeea31720f5c51431a4d0c076c1557952d841f7223519";
+   };
+ 
+-  checkInputs = [ nose ];
++  propagatedBuildInputs = [
++    pyyaml
++    pathspec
++  ];
+ 
+-  propagatedBuildInputs = [  pyyaml pathspec ];
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+-  # Two test failures
+-  doCheck = false;
++  disabledTests = [
++    # Test failure could be related to https://github.com/adrienverge/yamllint/issues/334
++    "test_find_files_recursively"
++  ];
++
++  pythonImportsCheck = [ "yamllint" ];
+ 
+   meta = with lib; {
+     description = "A linter for YAML files";
+     homepage = "https://github.com/adrienverge/yamllint";
+-    license = licenses.gpl3;
++    license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ jonringer mikefaille ];
+   };
+ }
