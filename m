@@ -1,25 +1,20 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xwayland: 1.20.10 -> 21.1.1
-Date: Wed, 10 Mar 2021 06:44:46 +0000
-Message-ID: <115552.rc591116323@nixpkgs.nixlore.dev>
-In-Reply-To: <115552.rc590484202@nixpkgs.nixlore.dev>
-References: <115552@nixpkgs.nixlore.dev> <115552.rc590484202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php80: fix on darwin
+Date: Wed, 10 Mar 2021 07:18:29 +0000
+Message-ID: <115487.c795007965@nixpkgs.nixlore.dev>
+In-Reply-To: <115487@nixpkgs.nixlore.dev>
+References: <115487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115552#discussion_r591116323
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115487#issuecomment-795007965
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/x11/xorg/xwayland.nix b/pkgs/servers/x11/xorg/xwayland.nix
-> @@ -1,30 +1,27 @@
->  { lib, wayland, wayland-protocols, xorgserver, xkbcomp, xkeyboard_config
-> -, epoxy, libxslt, libunwind, makeWrapper, egl-wayland
-> -, defaultFontPath ? "" }:
-> +, epoxy, libtirpc, libxslt, libunwind, makeWrapper, egl-wayland, fetchurl, meson, ninja
-> +, pkg-config, fontutil, defaultFontPath ? "" }:
->  
->  with lib;
+> Result of `nixpkgs-review pr 115487` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> 
+> 1 package failed to build:
+> * php80
 
-I'd move this to `meta = with lib; {`.
+I don't have enough info to act on this. It builds and runs locally on my Mac.
