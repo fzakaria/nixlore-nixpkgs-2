@@ -1,23 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixinator" <nixinator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go_1_15: 1.15.8 -> 1.15.10, go_1_16: 1.16 -> 1.16.2
-Date: Thu, 11 Mar 2021 19:46:01 +0000
-Message-ID: <115962.c797002066@nixpkgs.nixlore.dev>
-In-Reply-To: <115962@nixpkgs.nixlore.dev>
-References: <115962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fioctl: init at v0.14.1
+Date: Thu, 11 Mar 2021 19:46:48 +0000
+Message-ID: <115885.c797002529@nixpkgs.nixlore.dev>
+In-Reply-To: <115885@nixpkgs.nixlore.dev>
+References: <115885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115962#issuecomment-797002066
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115885#issuecomment-797002529
+X-GitHub-Login: nixinator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 115962` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-2 packages built:
-
-- go_1_15
-- go_1_16
+I approve the addition of myself as a maintainer in 9a111a32d62871c8165df374778d9b0444043851
