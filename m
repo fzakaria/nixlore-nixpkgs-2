@@ -1,15 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sratom: 0.6.4 -> 0.6.8
-Date: Thu, 11 Mar 2021 14:58:16 +0000
-Message-ID: <115595.merged.1615474696@nixpkgs.nixlore.dev>
-In-Reply-To: <115595@nixpkgs.nixlore.dev>
-References: <115595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.tali: 3.38.0 -> 3.38.3
+Date: Thu, 11 Mar 2021 14:59:16 +0000
+Message-ID: <115667.merged.1615474756@nixpkgs.nixlore.dev>
+In-Reply-To: <115667@nixpkgs.nixlore.dev>
+References: <115667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115667
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 837b1beaca37de702300761f5e55af47fd8bf4c6.
+Merged into master as 4eccb6d80f0b6d67cc68b9acd0e58998ca43530c.
