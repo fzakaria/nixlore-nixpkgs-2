@@ -1,17 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jre_minimal: strip libraries
-Date: Thu, 11 Mar 2021 13:30:17 +0000
-Message-ID: <115523.c796736283@nixpkgs.nixlore.dev>
-In-Reply-To: <115523@nixpkgs.nixlore.dev>
-References: <115523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serd: 0.30.4 -> 0.30.10
+Date: Thu, 11 Mar 2021 14:57:04 +0000
+Message-ID: <115528.merged.1615474624@nixpkgs.nixlore.dev>
+In-Reply-To: <115528@nixpkgs.nixlore.dev>
+References: <115528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115523#issuecomment-796736283
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115528
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Wasn't there an automatic stripping phase in stdenv?
-
-Thanks for the nudge. I was going to reply binaries aren't fully stripped anyway with that (since #21667), but making this a regular derivation and using `stripDebugFlags` to make sure everything is stripped makes this derivation a lot neater anyway, so I rewrote it to be like that.
+Merged into staging as ab1ca5a6e7d0de8964326e42ef1e58ec8cc9a7f9.
