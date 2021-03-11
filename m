@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keepalived: 2.2.1 -> 2.2.2
-Date: Thu, 11 Mar 2021 18:02:02 +0000
-Message-ID: <115969.patch.1b3b781ea022@nixpkgs.nixlore.dev>
-In-Reply-To: <115969@nixpkgs.nixlore.dev>
-References: <115969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak: 1.10.1 -> 1.10.2
+Date: Thu, 11 Mar 2021 18:02:15 +0000
+Message-ID: <115837.r610060502@nixpkgs.nixlore.dev>
+In-Reply-To: <115837@nixpkgs.nixlore.dev>
+References: <115837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115969/commits/1b3b781ea02255c6c41c43944c27df3fe698e190
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115837#pullrequestreview-610060502
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/keepalived/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/networking/keepalived/default.nix b/pkgs/tools/networking/keepalived/default.nix
-index a805fe7e9e6c..48fe72d42967 100644
---- a/pkgs/tools/networking/keepalived/default.nix
-+++ b/pkgs/tools/networking/keepalived/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "keepalived";
--  version = "2.2.1";
-+  version = "2.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "acassen";
-     repo = "keepalived";
-     rev = "v${version}";
--    sha256 = "sha256-Cupi5arScECKmHCBcC0Cmm/64JhidMyNUB75YmGMJag=";
-+    sha256 = "sha256-qugEEbOQ4bemzelIOaNFvo3piMZpKUZGjR+4XF8aLHw=";
-   };
- 
-   buildInputs = [
+* [x] Diff LGTM
+* [x] Commits LGTM
+* [ ] All dependencies don't build via ``nix-review``, but the breakage was already on ``master``
+
+```
+2 packages marked as broken and skipped:
+libsForQt512.discover libsForQt514.discover
+
+1 package failed to build:
+pantheon.appcenter
+
+10 packages built:
+flatpak flatpak-builder gnome-builder gnome3.gnome-software libsForQt5.discover malcontent-ui pantheon.sideload vala-language-server xdg-desktop-portal xdg-desktop-portal-gtk
+```
+
+Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
