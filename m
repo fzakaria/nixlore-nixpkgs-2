@@ -1,23 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] isabelle: 2020 -> 2021
-Date: Thu, 11 Mar 2021 20:22:49 +0000
-Message-ID: <115339.rc592695412@nixpkgs.nixlore.dev>
-In-Reply-To: <115339.patch.34a506dc2aad@nixpkgs.nixlore.dev>
-References: <115339@nixpkgs.nixlore.dev> <115339.patch.34a506dc2aad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coqPackages.mathcomp: etc
+Date: Thu, 11 Mar 2021 21:09:56 +0000
+Message-ID: <115417.c797050807@nixpkgs.nixlore.dev>
+In-Reply-To: <115417@nixpkgs.nixlore.dev>
+References: <115417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115339#discussion_r592695412
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115417#issuecomment-797050807
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/polyml/default.nix b/pkgs/development/compilers/polyml/default.nix
-> @@ -18,6 +18,10 @@ stdenv.mkDerivation rec {
->      "--with-gmp"
->    ];
->  
-> +  buildPhase = ''
-> +    make compiler
-
-Please use makeFlags.
+@SuperSandro2000 is everything all right now?
