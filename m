@@ -1,15 +1,17 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] prometheus-knot-exporter: init at 2021-01-30; minor module improvements
-Date: Thu, 11 Mar 2021 17:58:59 +0000
-Message-ID: <115185.merged.1615485539@nixpkgs.nixlore.dev>
-In-Reply-To: <115185@nixpkgs.nixlore.dev>
-References: <115185@nixpkgs.nixlore.dev>
+Subject: Re: Firefox (and maybe other GTK applications) file dialog does not correctly conform to DPI scaling
+Date: Thu, 11 Mar 2021 19:24:13 +0000
+Message-ID: <115144.c796982639@nixpkgs.nixlore.dev>
+In-Reply-To: <115144@nixpkgs.nixlore.dev>
+References: <115144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115185
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115144#issuecomment-796982639
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ceef8186cc4e70149c23e21ffb85ecccbce10aa.
+I'm able to reproduce this with other GTK applications, so I'll ping the GTK maintainers (if this is a nonissue let me know, but I can't reproduce this on other distributions..)
+
+@7c6f434c @lethalman @worldofpeace
