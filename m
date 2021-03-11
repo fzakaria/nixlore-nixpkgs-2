@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gpaste: 3.38.5 -> 3.38.6
-Date: Thu, 11 Mar 2021 14:55:40 +0000
-Message-ID: <115942.r609851801@nixpkgs.nixlore.dev>
-In-Reply-To: <115942@nixpkgs.nixlore.dev>
-References: <115942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sratom: 0.6.4 -> 0.6.8
+Date: Thu, 11 Mar 2021 14:58:01 +0000
+Message-ID: <115595.r609854585@nixpkgs.nixlore.dev>
+In-Reply-To: <115595@nixpkgs.nixlore.dev>
+References: <115595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115942#pullrequestreview-609851801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115595#pullrequestreview-609854585
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,6 +14,9 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-[Changes](https://www.imagination-land.org/posts/2021-03-08-gpaste-3.38.6-released.html) sound okay.
+Changes look okay:
+
+- http://drobilla.net/2021/01/07/sratom-0-6-8.html
+- http://drobilla.net/2020/09/27/sratom-0-6-6.html
 
 Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
