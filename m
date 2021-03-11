@@ -1,42 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minio: 2021-03-01T04-20-55Z -> 2021-03-10T05-11-33Z
-Date: Thu, 11 Mar 2021 02:21:25 +0000
-Message-ID: <115874.patch.ab60353f66c5@nixpkgs.nixlore.dev>
-In-Reply-To: <115874@nixpkgs.nixlore.dev>
-References: <115874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] go-containerregistry: init at 0.4.1
+Date: Thu, 11 Mar 2021 02:23:02 +0000
+Message-ID: <115875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115874/commits/ab60353f66c5f33bd27e3e04992303fe75164545
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115875
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/minio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
-index 044e9fa050ab..0758a863fced 100644
---- a/pkgs/servers/minio/default.nix
-+++ b/pkgs/servers/minio/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "minio";
--  version = "2021-03-01T04-20-55Z";
-+  version = "2021-03-10T05-11-33Z";
- 
-   src = fetchFromGitHub {
-     owner = "minio";
-     repo = "minio";
-     rev = "RELEASE.${version}";
--    sha256 = "sha256-VTmnpZzidongzv6BzPY01qggai0w+ztGL3grDv6VGD4=";
-+    sha256 = "sha256-YwlVZE7TO9qr/8lwLXdZqjxy4NGxTkmLyKFDVlTZPqQ=";
-   };
- 
--  vendorSha256 = "sha256-m2Nv3OcPq/qc+4Cu/JUut59fZTDZwJn9gyG4jQ5n6Pg=";
-+  vendorSha256 = "sha256-E+j+ysBKKSyTITmJwHieBcpXdF3+rtt4YS7OVPMC6vI=";
- 
-   doCheck = false;
- 
+Add [go-containerregistry](https://github.com/google/go-containerregistry), which provides the `crane` and `gcrane` binaries.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+   - [x] `crane`
+   - [ ] `gcrane` (I don't use this or have easy access to a GCR registry)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115875
+base-commit: 1b6e2fb5f71dbb203c4797e109d88416e5675106
