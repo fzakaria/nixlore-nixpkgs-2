@@ -1,42 +1,41 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/33] htmlcxx: fix darwin build
-Date: Thu, 11 Mar 2021 18:52:14 +0000
-Message-ID: <115974.patch.d97968e29f1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/33] kissfft: fix darwin build
+Date: Thu, 11 Mar 2021 18:52:15 +0000
+Message-ID: <115974.patch.076c9dbef27c@nixpkgs.nixlore.dev>
 In-Reply-To: <115974@nixpkgs.nixlore.dev>
 References: <115974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115974/commits/d97968e29f1eb04620e1d80de17cb1a1a3e07ed3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115974/commits/076c9dbef27ce682c00fc5484a134843c88ca07c
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/htmlcxx/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/kissfft/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/htmlcxx/default.nix b/pkgs/development/libraries/htmlcxx/default.nix
-index 286834112f27..d9072e46e407 100644
---- a/pkgs/development/libraries/htmlcxx/default.nix
-+++ b/pkgs/development/libraries/htmlcxx/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl }:
-+{ lib, stdenv, fetchurl, libiconv }:
+diff --git a/pkgs/development/libraries/kissfft/default.nix b/pkgs/development/libraries/kissfft/default.nix
+index 5395ac4ab9c1..fe52adfa20d7 100644
+--- a/pkgs/development/libraries/kissfft/default.nix
++++ b/pkgs/development/libraries/kissfft/default.nix
+@@ -30,6 +30,11 @@ stdenv.mkDerivation rec {
+     })
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "htmlcxx";
-@@ -9,12 +9,13 @@ stdenv.mkDerivation rec {
-     sha256 = "1hgmyiad3qgbpf2dvv2jygzj6jpz4dl3n8ds4nql68a4l9g2nm07";
-   };
- 
-+  buildInputs = [ libiconv ];
-   patches = [ ./ptrdiff.patch ];
- 
-   meta = with lib; {
-     homepage = "http://htmlcxx.sourceforge.net/";
-     description = "A simple non-validating css1 and html parser for C++";
-     license = licenses.lgpl2;
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace "gcc" "${stdenv.cc.targetPrefix}cc" \
++      --replace "ar" "${stdenv.cc.targetPrefix}ar"
++  '';
+   makeFlags = [
+     "PREFIX=${placeholder "out"}"
+     "DATATYPE=double"
+@@ -40,6 +45,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/mborgerding/kissfft";
+     license = licenses.bsd3;
+     maintainers = [ maintainers.goibhniu ];
 -    platforms = platforms.linux;
 +    platforms = platforms.all;
    };
