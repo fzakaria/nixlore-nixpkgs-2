@@ -1,33 +1,43 @@
-From: "jflanglois" <jflanglois@users.noreply.github.com>
+From: "Julien Langlois" <yourstruly@julienlanglois.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] google-chrome: add optional libva and vulkan support
-Date: Thu, 11 Mar 2021 23:51:02 +0000
-Message-ID: <116007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] google-chrome: add libva support
+Date: Thu, 11 Mar 2021 23:51:03 +0000
+Message-ID: <116007.patch.ed0d586941ad@nixpkgs.nixlore.dev>
+In-Reply-To: <116007@nixpkgs.nixlore.dev>
+References: <116007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116007/commits/ed0d586941ad1ba8e595eeb60586be1e2fd1432b
 X-GitHub-Login: jflanglois
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Chrome cannot do hardware video acceleration without libva in its search path. This just adds libva. Tested against a VP9 video looking at `chrome://media-internals` and `intel_gpu_top`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Chrome cannot do hardware video acceleration without libva in its search
+path. This just adds libva. Tested against a VP9 video looking at
+chrome://media-internals and intel_gpu_top.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116007
-base-commit: 9fc486d67fa71929aa9440aa9a6b87114103c72d
+ .../networking/browsers/google-chrome/default.nix             | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
+index c5e5aff77e01..bc5922222aba 100644
+--- a/pkgs/applications/networking/browsers/google-chrome/default.nix
++++ b/pkgs/applications/networking/browsers/google-chrome/default.nix
+@@ -39,6 +39,9 @@
+ 
+ , gsettings-desktop-schemas
+ , gnome3
++
++# For video acceleration via VA-API (--enable-features=VaapiVideoDecoder)
++, libvaSupport ? true, libva
+ }:
+ 
+ with lib;
+@@ -63,6 +66,7 @@ let
+     kerberos libdrm mesa coreutils
+     libxkbcommon wayland
+   ] ++ optional pulseSupport libpulseaudio
++    ++ optional libvaSupport libva
+     ++ [ gtk3 ];
+ 
+   suffix = if channel != "stable" then "-" + channel else "";
