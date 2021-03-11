@@ -1,17 +1,15 @@
-From: "Chili-Man" <Chili-Man@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform_0_14: 0.14.7 -> 0.14.8
-Date: Thu, 11 Mar 2021 02:33:00 +0000
-Message-ID: <115873.r609347206@nixpkgs.nixlore.dev>
-In-Reply-To: <115873@nixpkgs.nixlore.dev>
-References: <115873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] kodi: plugins cleanup
+Date: Thu, 11 Mar 2021 02:34:39 +0000
+Message-ID: <115871.c796387586@nixpkgs.nixlore.dev>
+In-Reply-To: <115871@nixpkgs.nixlore.dev>
+References: <115871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115873#pullrequestreview-609347206
-X-GitHub-Login: Chili-Man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115871#issuecomment-796387586
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Chili-Man <Chili-Man@users.noreply.github.com>
+Thanks for the review @SuperSandro2000!
