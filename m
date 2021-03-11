@@ -1,34 +1,29 @@
 From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] buildMix: fix: initial try
-Date: Thu, 11 Mar 2021 14:06:23 +0000
-Message-ID: <112477.rc592387310@nixpkgs.nixlore.dev>
-In-Reply-To: <112477.rc590398333@nixpkgs.nixlore.dev>
-References: <112477@nixpkgs.nixlore.dev> <112477.rc590398333@nixpkgs.nixlore.dev>
+Date: Thu, 11 Mar 2021 16:33:17 +0000
+Message-ID: <112477.c796868619@nixpkgs.nixlore.dev>
+In-Reply-To: <112477@nixpkgs.nixlore.dev>
+References: <112477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477#discussion_r592387310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477#issuecomment-796868619
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/beam-modules/build-mix.nix b/pkgs/development/beam-modules/build-mix.nix
-> @@ -1,100 +1,90 @@
-> [...]
-> -    else setupHook;
-> +    # Rebar
-> +    export REBAR_GLOBAL_CONFIG_DIR="$TEMPDIR/rebar3"
-> +    export REBAR_CACHE_DIR="$TEMPDIR/rebar3.cache"
->  
-> -    inherit buildInputs;
-> -    propagatedBuildInputs = [ hex elixir ] ++ beamDeps;
-> +    cp --no-preserve=mode -R "${mixDeps}" "$MIX_DEPS_PATH"
+I can confirm that it works now :tada: 
 
-It is possible to have some Elixir apps that have no dependencies, to me it would feel weird to ask for a `fetchMixDeps` of no deps. I would personnaly go for something like this:
+So I've done quite a bit of experimenting recently, and I have now a sketch of a [complete package and NixOS module for Mobilizon](https://github.com/minijackson/nixpkgs/commit/9f34df8ff5997adc6301f897b070ab2ea357a64f) which works :tada:
 
-```nix
-''
-${optionalString (mixDeps != null)
-  "cp ... ${mixDeps} ..."}"
-''
-```
+This uses RFC42-style settings and generates the `runtime.exs` that I [talked about earlier](https://github.com/NixOS/nixpkgs/pull/112477#issuecomment-778201293).
+
+Some things I had to do to get things working which I think we could integrate in this PR:
+
+- Creating the file `config/runtime.exs` before building the project, else the application will not even look for it at runtime[[1]](https://github.com/minijackson/nixpkgs/blob/9f34df8ff5997adc6301f897b070ab2ea357a64f/pkgs/servers/mobilizon/default.nix#L34)
+- Removing the COOKIE file so that it doesn't appear in the nix store, and doesn't produce build randomness[[2]](https://github.com/minijackson/nixpkgs/blob/9f34df8ff5997adc6301f897b070ab2ea357a64f/nixos/modules/services/web-apps/mobilizon.nix#L31)
+- Removing the `$out/bin/mobilizon.bat` file, so that it doesn't pollute the PATH when installing the project[[3]](https://github.com/minijackson/nixpkgs/blob/9f34df8ff5997adc6301f897b070ab2ea357a64f/nixos/modules/services/web-apps/mobilizon.nix#L33)
+
+I'm not sure whether it should be in this PR or not, but I think in nixpkgs for project that are going to be used as modules, we will always want `defaultEnvVars = false;` because in order to install the generated `runtime.exs` we will need to copy the wrapper, which will then point to the wrong location.
+
+A bit off-topic, but I'm tempted to open a PR just for the [format](https://github.com/minijackson/nixpkgs/blob/9f34df8ff5997adc6301f897b070ab2ea357a64f/pkgs/pkgs-lib/formats.nix#L110-L222) generating the `runtime.exs`, what do you think?
