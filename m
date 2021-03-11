@@ -1,37 +1,26 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] insomnia: 2020.5.2 -> 2021.1.0
-Date: Thu, 11 Mar 2021 18:07:57 +0000
-Message-ID: <115970.patch.71af5cba1c52@nixpkgs.nixlore.dev>
-In-Reply-To: <115970@nixpkgs.nixlore.dev>
-References: <115970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helmsman: 3.6.4 -> 3.6.5
+Date: Thu, 11 Mar 2021 18:10:01 +0000
+Message-ID: <115856.r610074930@nixpkgs.nixlore.dev>
+In-Reply-To: <115856@nixpkgs.nixlore.dev>
+References: <115856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115970/commits/71af5cba1c5294e12f132e42ba86132aac1cdd83
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115856#pullrequestreview-610074930
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/insomnia/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/web/insomnia/default.nix b/pkgs/development/web/insomnia/default.nix
-index b3a9ac0ce715..b9dcfa4fc857 100644
---- a/pkgs/development/web/insomnia/default.nix
-+++ b/pkgs/development/web/insomnia/default.nix
-@@ -16,12 +16,12 @@ let
-   ];
- in stdenv.mkDerivation rec {
-   pname = "insomnia";
--  version = "2020.5.2";
-+  version = "2021.1.0";
- 
-   src = fetchurl {
-     url =
-       "https://github.com/Kong/insomnia/releases/download/core%40${version}/Insomnia.Core-${version}.deb";
--    sha256 = "03j76a0dj3ak5h6malwxqf7cdc2ycwgyr6993bhiq75yhxhblhc4";
-+    sha256 = "sha256-3T334t+Oje6LOzUBqQCK6wdJ/4Mi4WLmW5vcHig8zj4=";
-   };
- 
-   nativeBuildInputs =
+* [x] Diff LGTM
+* [x] Commits LGTM
+* [x] Builds via ``nix-review`` on x86-64-linux
+
+```
+1 package built:
+helmsman
+```
+
+Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
