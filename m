@@ -1,40 +1,15 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtk3: 3.24.24 -> 3.24.26
-Date: Thu, 11 Mar 2021 20:49:25 +0000
-Message-ID: <115987.patch.34e3f66ae8c4@nixpkgs.nixlore.dev>
-In-Reply-To: <115987@nixpkgs.nixlore.dev>
-References: <115987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ipfshttpclient: 0.4.2.post1 -> 0.7.0, rename from ipfsapi
+Date: Thu, 11 Mar 2021 20:52:48 +0000
+Message-ID: <115984.c797041327@nixpkgs.nixlore.dev>
+In-Reply-To: <115984@nixpkgs.nixlore.dev>
+References: <115984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115987/commits/34e3f66ae8c4c1ddf048aeb640c6246caf7775ec
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115984#issuecomment-797041327
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gtk/3.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
-index f9d739a43ea7..56aff1addd91 100644
---- a/pkgs/development/libraries/gtk/3.x.nix
-+++ b/pkgs/development/libraries/gtk/3.x.nix
-@@ -62,7 +62,7 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "gtk+3";
--  version = "3.24.24";
-+  version = "3.24.26";
- 
-   outputs = [ "out" "dev" ] ++ lib.optional withGtkDoc "devdoc";
-   outputBin = "dev";
-@@ -74,7 +74,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gtk+/${lib.versions.majorMinor version}/gtk+-${version}.tar.xz";
--    sha256 = "12ipk1d376bai9v820qzhxba93kkh5abi6mhyqr4hwjvqmkl77fc";
-+    sha256 = "1sgizys2bdvdrv9msx3p8s6iwcyqzxamq4dxd9dx45ddbkfb5h9c";
-   };
- 
-   patches = [
+I removed the unused argument.
