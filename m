@@ -1,45 +1,35 @@
-From: "Michal Sojka" <michal.sojka@cvut.cz>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] django-extensions: 3.1.0 -> 3.1.1
-Date: Thu, 11 Mar 2021 00:01:20 +0000
-Message-ID: <115858.patch.a3cbcbc9ae02@nixpkgs.nixlore.dev>
-In-Reply-To: <115858@nixpkgs.nixlore.dev>
-References: <115858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudnnPackages: Remove statically linked .a files.
+Date: Thu, 11 Mar 2021 00:03:03 +0000
+Message-ID: <115768.rc591968670@nixpkgs.nixlore.dev>
+In-Reply-To: <115768.rc591804743@nixpkgs.nixlore.dev>
+References: <115768@nixpkgs.nixlore.dev> <115768.rc591804743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115858/commits/a3cbcbc9ae02c397a13df645fcf718f57ba47918
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115768#discussion_r591968670
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Among other changes, this fixes the following test failure:
+> diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
+> @@ -8,6 +8,14 @@
+> [...]
+> +, # The distributed version of CUDNN includes both dynamically liked .so files,
+> +  # as well as statically linked .a files.  However, CUDNN is quite large
+> +  # (multiple gigabytes), so you can save some space in your nix store by
+> +  # removing the statically linked libraries if you are not using them.
+> +  #
+> +  # Setting this to true removes the statically linked .a files.
+> +  # Setting this to false keeps these statically linked .a files.
+> +  removeStatic ? false
 
-    FAILED tests/templatetags/test_syntax_color.py::SyntaxColorTagTests::test_should_colorize_noclasses_with_default_lexer
+Hmm, this seems incorrect?  Why would we want to remove static libraries if our `hostPlatform` is statically linked?
 
-which was caused by commit 444da66670e ("python3Packages.Pygments: 2.7.2 -> 2.7.4", 2021-02-20).
-Upstream fixes it in
-https://github.com/django-extensions/django-extensions/commit/2356958fb6e2fee7530eb642f39c326fa2e94f2a.
----
- pkgs/development/python-modules/django-extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Even if you meant:
 
-diff --git a/pkgs/development/python-modules/django-extensions/default.nix b/pkgs/development/python-modules/django-extensions/default.nix
-index 455eeebddde0..9bd72965cf8b 100644
---- a/pkgs/development/python-modules/django-extensions/default.nix
-+++ b/pkgs/development/python-modules/django-extensions/default.nix
-@@ -18,13 +18,13 @@
- 
- buildPythonPackage rec {
-   pname = "django-extensions";
--  version = "3.1.0";
-+  version = "3.1.1";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "hZ6GS2VkXH8KfKZuL1rR6JS/nDkx8SfKuUx5XrvTbec=";
-+    sha256 = "0ss5x3d21c3g8i1s79l4akazlf116yp4y50gx4vrk1dxh3jb29zj";
-   };
- 
-   LC_ALL = "en_US.UTF-8";
+```suggestion
+  removeStatic ? !stdenv.hostPlatform.isStatic
+```
+
+then this could potentially still cause breakage for downstream users.  I think it is out of scope for this PR (which should cause no changes for downstream users in its current state).
