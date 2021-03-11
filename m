@@ -1,50 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ipfshttpclient: 0.4.2.post1 -> 0.7.0, rename from ipfsapi
-Date: Thu, 11 Mar 2021 20:49:20 +0000
-Message-ID: <115984.c797039287@nixpkgs.nixlore.dev>
-In-Reply-To: <115984@nixpkgs.nixlore.dev>
-References: <115984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtk3: 3.24.24 -> 3.24.26
+Date: Thu, 11 Mar 2021 20:49:24 +0000
+Message-ID: <115987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115984#issuecomment-797039287
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115987
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115984` at 20b4d704 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Version bump.
 
-  1 package built successfully:
+https://ftp.fau.de/gnome/sources/gtk+/3.24/gtk+-3.24.25.news
+https://ftp.fau.de/gnome/sources/gtk+/3.24/gtk+-3.24.26.news
 
-- python38Packages.ipfshttpclient <https://gist.github.com/a5936679a1490aa591def1e2c869da86>
+###### Things done
 
-  1 suggestion:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: unused-argument
-
-Unused argument: `python3`.
-Near pkgs/development/python-modules/ipfshttpclient/default.nix:5:3:
-```
-  |
-5 | , python3
-  |   ^
-```
---------
-
-Result of `nixpkgs-review pr 115984` at 20b4d704 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- python38Packages.ipfshttpclient <https://gist.github.com/c1fbb128ccc4b6b5a86191c0b7c48b39>
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `python3`.
-Near pkgs/development/python-modules/ipfshttpclient/default.nix:5:3:
-```
-  |
-5 | , python3
-  |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115987
+base-commit: ae7ea85425433d7f836be595ef23e9df96335f48
