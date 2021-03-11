@@ -1,49 +1,32 @@
-From: "Andrei Pampu" <pampu.s.andrei@gmail.com>
+From: "andreisergiu98" <andreisergiu98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] sonarr: create update script
-Date: Thu, 11 Mar 2021 15:07:09 +0000
-Message-ID: <115944.patch.bdbb07ad6b31@nixpkgs.nixlore.dev>
-In-Reply-To: <115944@nixpkgs.nixlore.dev>
-References: <115944@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] jackett: 0.17.668 -> 0.17.677
+Date: Thu, 11 Mar 2021 15:09:28 +0000
+Message-ID: <115945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115944/commits/bdbb07ad6b31daaa804ee9df8a8346b1f4122de8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115945
 X-GitHub-Login: andreisergiu98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sonarr/default.nix | 5 +++--
- pkgs/servers/sonarr/update.sh   | 7 +++++++
- 2 files changed, 10 insertions(+), 2 deletions(-)
- create mode 100755 pkgs/servers/sonarr/update.sh
+I also replaced mono with dotnet core to fix a warning on the jackett webpage.
+###### Motivation for this change
 
-diff --git a/pkgs/servers/sonarr/default.nix b/pkgs/servers/sonarr/default.nix
-index b1a8bbaac7dc..cdaa96464e7b 100644
---- a/pkgs/servers/sonarr/default.nix
-+++ b/pkgs/servers/sonarr/default.nix
-@@ -20,8 +20,9 @@ stdenv.mkDerivation rec {
-           curl sqlite libmediainfo ]}
-   '';
- 
--  passthru.tests = {
--    smoke-test = nixosTests.sonarr;
-+  passthru = {
-+    updateScript = "./update.sh";
-+    tests.smoke-test = nixosTests.sonarr;
-   };
- 
-   meta = {
-diff --git a/pkgs/servers/sonarr/update.sh b/pkgs/servers/sonarr/update.sh
-new file mode 100755
-index 000000000000..faa4f65cfc8f
---- /dev/null
-+++ b/pkgs/servers/sonarr/update.sh
-@@ -0,0 +1,7 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p curl jq common-updater-scripts
-+
-+latestTag=$(curl https://api.github.com/repos/Sonarr/Sonarr/tags | jq -r '.[] | .name' | sort --version-sort | tail -1)
-+version="$(expr $latestTag : 'v\(.*\)')"
-+
-+update-source-version sonarr "$version"
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115945
+base-commit: 163ffe2fe41b9b0c757733388761c713e9457f39
