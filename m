@@ -1,17 +1,25 @@
 From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.09] nixos/acme regression: chown: Operation not permitted
-Date: Thu, 11 Mar 2021 21:08:32 +0000
-Message-ID: <115976.c797050030@nixpkgs.nixlore.dev>
-In-Reply-To: <115976@nixpkgs.nixlore.dev>
-References: <115976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lego: 4.2.0 -> 4.3.1
+Date: Thu, 11 Mar 2021 21:10:56 +0000
+Message-ID: <115869.c797051329@nixpkgs.nixlore.dev>
+In-Reply-To: <115869@nixpkgs.nixlore.dev>
+References: <115869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115976#issuecomment-797050030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115869#issuecomment-797051329
 X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In a way it's weird that the code tries to do `chown` as non-root user, because it'll always fail if the ownership is not already correct. But maybe the point is just to _verify_ the ownership?
+> https://github.com/go-acme/lego/releases/tag/v4.3.0
+> 
+> > Warning: a test defined in passthru.tests did not pass
+> 
+> Already broken on master since 2021/01/30.
+> https://hydra.nixos.org/build/136070382
+> 
+> Bisected to [fccda5a](https://github.com/NixOS/nixpkgs/commit/fccda5aae6659e8abce91503194d618c2bfc6e59)
+> #108819
 
-Verifying the owner is correct, but setting the group is the main intention since it can be changed between rebuilds (and will work in normal circumstances). I guess `chgrp` would be clearer here now that I think about it, and would still raise and appropriate error if the owner is not acme. I'll add it to the list 👍 Thanks!
+Yeah this is already tracked in #114751. I will look into it ASAP
