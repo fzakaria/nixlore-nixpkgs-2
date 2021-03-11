@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.09] nixos/acme regression: chown: Operation not permitted
-Date: Thu, 11 Mar 2021 20:21:05 +0000
-Message-ID: <115976.c797022915@nixpkgs.nixlore.dev>
-In-Reply-To: <115976@nixpkgs.nixlore.dev>
-References: <115976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 2.21.2 -> 2.22.0
+Date: Thu, 11 Mar 2021 20:23:19 +0000
+Message-ID: <115900.c797024207@nixpkgs.nixlore.dev>
+In-Reply-To: <115900@nixpkgs.nixlore.dev>
+References: <115900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115976#issuecomment-797022915
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115900#issuecomment-797024207
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In a way it's weird that the code tries to do `chown` as non-root user, because it'll always fail if the ownership is not already correct. But maybe the point is just to _verify_ the ownership?
-
-Thanks, adding back that message will help. Maybe even print the command the user should run ( `sudo chmod ...`)?
+Were there no plugin upgrades?
