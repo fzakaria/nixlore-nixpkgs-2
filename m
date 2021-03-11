@@ -1,91 +1,125 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] kodi: introduce kodi.withPackages to replace kodiPackages.kodiWithAddons
-Date: Thu, 11 Mar 2021 01:31:02 +0000
-Message-ID: <115871.patch.ce0621ec4f8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] kodi: rename useWayland and useGbm flags to waylandSupport and gbmSupport
+Date: Thu, 11 Mar 2021 01:31:03 +0000
+Message-ID: <115871.patch.4ef33dd12d50@nixpkgs.nixlore.dev>
 In-Reply-To: <115871@nixpkgs.nixlore.dev>
 References: <115871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115871/commits/ce0621ec4f8b2de17ed8e4c96f8a295336989c50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115871/commits/4ef33dd12d508a1f459283ca23bd03d1a36ac71a
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/kodi/default.nix | 14 ++++++++++++++
- pkgs/applications/video/kodi/wrapper.nix | 11 ++---------
- pkgs/top-level/all-packages.nix          |  8 ++++----
- 3 files changed, 20 insertions(+), 13 deletions(-)
- create mode 100644 pkgs/applications/video/kodi/default.nix
+ pkgs/applications/video/kodi/unwrapped.nix | 25 +++++++++++-----------
+ pkgs/top-level/all-packages.nix            |  4 ++--
+ 2 files changed, 15 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/applications/video/kodi/default.nix b/pkgs/applications/video/kodi/default.nix
-new file mode 100644
-index 000000000000..55ba84cc454c
---- /dev/null
-+++ b/pkgs/applications/video/kodi/default.nix
-@@ -0,0 +1,14 @@
-+{ callPackage, ... } @ args:
-+let
-+  unwrapped = callPackage ./unwrapped.nix (removeAttrs args [ "callPackage" ]);
-+  kodiPackages = callPackage ./packages.nix { kodi = unwrapped; };
-+in
-+  unwrapped.overrideAttrs (oldAttrs: {
-+    passthru = oldAttrs.passthru // {
-+      packages = kodiPackages;
-+      withPackages = func: callPackage ./wrapper.nix {
-+        kodi = unwrapped;
-+        addons = kodiPackages.requiredKodiAddons (func kodiPackages);
-+      };
-+    };
-+  })
-diff --git a/pkgs/applications/video/kodi/wrapper.nix b/pkgs/applications/video/kodi/wrapper.nix
-index d4844703b6b8..2b4abbb500af 100644
---- a/pkgs/applications/video/kodi/wrapper.nix
-+++ b/pkgs/applications/video/kodi/wrapper.nix
-@@ -1,9 +1,7 @@
- { lib, makeWrapper, buildEnv, kodi, addons }:
+diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
+index da338e17586d..d1a451f7b61e 100644
+--- a/pkgs/applications/video/kodi/unwrapped.nix
++++ b/pkgs/applications/video/kodi/unwrapped.nix
+@@ -28,9 +28,9 @@
+ , udevSupport ? true, udev ? null
+ , usbSupport  ? false, libusb-compat-0_1 ? null
+ , vdpauSupport ? true, libvdpau ? null
+-, useWayland ? false, wayland ? null, wayland-protocols ? null
++, waylandSupport ? false, wayland ? null, wayland-protocols ? null
+ , waylandpp ?  null, libxkbcommon ? null
+-, useGbm ? false, mesa ? null, libinput ? null
++, gbmSupport ? false, mesa ? null, libinput ? null
+ , buildPackages
+ }:
  
--let
--  drvName = builtins.parseDrvName kodi.name;
--in buildEnv {
--  name = "${drvName.name}-with-addons-${drvName.version}";
-+buildEnv {
-+  name = "${kodi.name}-env";
+@@ -42,8 +42,8 @@ assert sambaSupport -> samba != null;
+ assert udevSupport  -> udev != null;
+ assert usbSupport   -> libusb-compat-0_1 != null && ! udevSupport; # libusb-compat-0_1 won't be used if udev is avaliable
+ assert vdpauSupport -> libvdpau != null;
+-assert useWayland -> wayland != null && wayland-protocols != null && waylandpp != null && libxkbcommon != null;
+-assert useGbm || useWayland || x11Support;
++assert waylandSupport -> wayland != null && wayland-protocols != null && waylandpp != null && libxkbcommon != null;
++assert gbmSupport || waylandSupport || x11Support;
  
-   paths = [ kodi ] ++ addons;
-   pathsToLink = [ "/share" ];
-@@ -22,9 +20,4 @@ in buildEnv {
-             (plugin: plugin.extraRuntimeDependencies or []) addons)}"
-     done
-   '';
--
--  meta = kodi.meta // {
--    description = kodi.meta.description
--                + " (with addons: ${lib.concatMapStringsSep ", " (x: x.name) addons})";
--  };
- }
+ let
+   kodiReleaseDate = "20210219";
+@@ -106,13 +106,14 @@ let
+   };
+ 
+   kodi_platforms =
+-    lib.optional useGbm "gbm" ++
+-    lib.optional useWayland "wayland" ++
++    lib.optional gbmSupport "gbm" ++
++    lib.optional waylandSupport "wayland" ++
+     lib.optional x11Support "x11"
+   ;
+ 
+ in stdenv.mkDerivation {
+-    name = "kodi-${lib.optionalString useWayland "wayland-"}${kodiVersion}";
++    pname = "kodi";
++    version = kodiVersion;
+ 
+     src = kodi_src;
+ 
+@@ -150,14 +151,14 @@ in stdenv.mkDerivation {
+     ++ lib.optional  udevSupport     udev
+     ++ lib.optional  usbSupport      libusb-compat-0_1
+     ++ lib.optional  vdpauSupport    libvdpau
+-    ++ lib.optionals useWayland [
++    ++ lib.optionals waylandSupport [
+       wayland
+       waylandpp.dev
+       wayland-protocols
+       # Not sure why ".dev" is needed here, but CMake doesn't find libxkbcommon otherwise
+       libxkbcommon.dev
+     ]
+-    ++ lib.optional useGbm [
++    ++ lib.optional gbmSupport [
+       libxkbcommon.dev
+       mesa.dev
+       libinput.dev
+@@ -174,14 +175,14 @@ in stdenv.mkDerivation {
+ 
+       # for TexturePacker
+       giflib zlib libpng libjpeg lzo
+-    ] ++ lib.optionals useWayland [ wayland-protocols waylandpp.bin ];
++    ] ++ lib.optionals waylandSupport [ wayland-protocols waylandpp.bin ];
+ 
+     depsBuildBuild = [
+       buildPackages.stdenv.cc
+     ];
+ 
+     cmakeFlags = [
+-      "-DAPP_RENDER_SYSTEM=${if useGbm then "gles" else "gl"}"
++      "-DAPP_RENDER_SYSTEM=${if gbmSupport then "gles" else "gl"}"
+       "-Dlibdvdcss_URL=${libdvdcss}"
+       "-Dlibdvdnav_URL=${libdvdnav}"
+       "-Dlibdvdread_URL=${libdvdread}"
+@@ -193,7 +194,7 @@ in stdenv.mkDerivation {
+       "-DSWIG_EXECUTABLE=${buildPackages.swig}/bin/swig"
+       "-DFLATBUFFERS_FLATC_EXECUTABLE=${buildPackages.flatbuffers}/bin/flatc"
+       "-DPYTHON_EXECUTABLE=${buildPackages.python3Packages.python}/bin/python"
+-    ] ++ lib.optional useWayland [
++    ] ++ lib.optional waylandSupport [
+       "-DWAYLANDPP_SCANNER=${buildPackages.waylandpp}/bin/wayland-scanner++"
+     ];
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8561ef7e3f46..f26d220c0871 100644
+index f26d220c0871..49727f52fb21 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -26227,15 +26227,15 @@ in
-     gtk = gtk2;
+@@ -26232,11 +26232,11 @@ in
+   kodi = callPackage ../applications/video/kodi { };
+ 
+   kodi-wayland = callPackage ../applications/video/kodi {
+-    useWayland = true;
++    waylandSupport = true;
    };
  
--  kodiPackages = recurseIntoAttrs (callPackage ../applications/video/kodi/packages.nix {});
-+  kodiPackages = recurseIntoAttrs (kodi.packages);
- 
--  kodi = callPackage ../applications/video/kodi/unwrapped.nix { };
-+  kodi = callPackage ../applications/video/kodi { };
- 
--  kodi-wayland = callPackage ../applications/video/kodi/unwrapped.nix {
-+  kodi-wayland = callPackage ../applications/video/kodi {
-     useWayland = true;
+   kodi-gbm = callPackage ../applications/video/kodi {
+-    useGbm = true;
++    gbmSupport = true;
    };
  
--  kodi-gbm = callPackage ../applications/video/kodi/unwrapped.nix {
-+  kodi-gbm = callPackage ../applications/video/kodi {
-     useGbm = true;
-   };
- 
+   kodi-cli = callPackage ../tools/misc/kodi-cli { };
