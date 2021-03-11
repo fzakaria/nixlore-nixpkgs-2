@@ -1,17 +1,23 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox (and maybe other GTK applications) file dialog does not correctly conform to DPI scaling
-Date: Thu, 11 Mar 2021 19:24:13 +0000
-Message-ID: <115144.c796982639@nixpkgs.nixlore.dev>
-In-Reply-To: <115144@nixpkgs.nixlore.dev>
-References: <115144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] isabelle: 2020 -> 2021
+Date: Thu, 11 Mar 2021 20:22:49 +0000
+Message-ID: <115339.rc592695412@nixpkgs.nixlore.dev>
+In-Reply-To: <115339.patch.34a506dc2aad@nixpkgs.nixlore.dev>
+References: <115339@nixpkgs.nixlore.dev> <115339.patch.34a506dc2aad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115144#issuecomment-796982639
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115339#discussion_r592695412
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm able to reproduce this with other GTK applications, so I'll ping the GTK maintainers (if this is a nonissue let me know, but I can't reproduce this on other distributions..)
+> diff --git a/pkgs/development/compilers/polyml/default.nix b/pkgs/development/compilers/polyml/default.nix
+> @@ -18,6 +18,10 @@ stdenv.mkDerivation rec {
+>      "--with-gmp"
+>    ];
+>  
+> +  buildPhase = ''
+> +    make compiler
 
-@7c6f434c @lethalman @worldofpeace
+Please use makeFlags.
