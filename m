@@ -1,125 +1,142 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] kodi: rename useWayland and useGbm flags to waylandSupport and gbmSupport
-Date: Thu, 11 Mar 2021 01:31:03 +0000
-Message-ID: <115871.patch.4ef33dd12d50@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] kodi: miscellaneous cleanup
+Date: Thu, 11 Mar 2021 01:31:04 +0000
+Message-ID: <115871.patch.901b43d439db@nixpkgs.nixlore.dev>
 In-Reply-To: <115871@nixpkgs.nixlore.dev>
 References: <115871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115871/commits/4ef33dd12d508a1f459283ca23bd03d1a36ac71a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115871/commits/901b43d439db00e3e03f969ffb2df0530ef8bf17
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/applications/video/kodi/unwrapped.nix | 25 +++++++++++-----------
- pkgs/top-level/all-packages.nix            |  4 ++--
- 2 files changed, 15 insertions(+), 14 deletions(-)
+ pkgs/applications/video/kodi/packages.nix  |  4 +-
+ pkgs/applications/video/kodi/unwrapped.nix | 51 +++++++++-------------
+ 2 files changed, 23 insertions(+), 32 deletions(-)
 
+diff --git a/pkgs/applications/video/kodi/packages.nix b/pkgs/applications/video/kodi/packages.nix
+index 1bcbaaa4b166..8e0ecbf9b9b7 100644
+--- a/pkgs/applications/video/kodi/packages.nix
++++ b/pkgs/applications/video/kodi/packages.nix
+@@ -49,7 +49,7 @@ let self = rec {
+   buildKodiAddon =
+     { name ? "${attrs.pname}-${attrs.version}"
+     , namespace
+-    , sourceDir ? null
++    , sourceDir ? ""
+     , ... } @ attrs:
+   toKodiAddon (stdenv.mkDerivation ({
+     name = "kodi-" + name;
+@@ -59,7 +59,7 @@ let self = rec {
+     extraRuntimeDependencies = [ ];
+ 
+     installPhase = ''
+-      ${if sourceDir == null then "" else "cd $src/$sourceDir"}
++      cd $src/$sourceDir
+       d=$out${addonDir}/${namespace}
+       mkdir -p $d
+       sauce="."
 diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
-index da338e17586d..d1a451f7b61e 100644
+index d1a451f7b61e..2a713324c3fb 100644
 --- a/pkgs/applications/video/kodi/unwrapped.nix
 +++ b/pkgs/applications/video/kodi/unwrapped.nix
-@@ -28,9 +28,9 @@
- , udevSupport ? true, udev ? null
- , usbSupport  ? false, libusb-compat-0_1 ? null
- , vdpauSupport ? true, libvdpau ? null
--, useWayland ? false, wayland ? null, wayland-protocols ? null
-+, waylandSupport ? false, wayland ? null, wayland-protocols ? null
- , waylandpp ?  null, libxkbcommon ? null
--, useGbm ? false, mesa ? null, libinput ? null
-+, gbmSupport ? false, mesa ? null, libinput ? null
+@@ -19,30 +19,22 @@
+ , libplist, p11-kit, zlib, flatbuffers, fmt, fstrcmp, rapidjson
+ , lirc
+ , x11Support ? true, libX11, xorgproto, libXt, libXmu, libXext, libXinerama, libXrandr, libXtst, libXfixes, xdpyinfo, libXdmcp
+-, dbusSupport ? true, dbus ? null
+-, joystickSupport ? true, cwiid ? null
+-, nfsSupport ? true, libnfs ? null
+-, pulseSupport ? true, libpulseaudio ? null
+-, rtmpSupport ? true, rtmpdump ? null
+-, sambaSupport ? true, samba ? null
+-, udevSupport ? true, udev ? null
+-, usbSupport  ? false, libusb-compat-0_1 ? null
+-, vdpauSupport ? true, libvdpau ? null
+-, waylandSupport ? false, wayland ? null, wayland-protocols ? null
+-, waylandpp ?  null, libxkbcommon ? null
+-, gbmSupport ? false, mesa ? null, libinput ? null
++, dbusSupport ? true, dbus
++, joystickSupport ? true, cwiid
++, nfsSupport ? true, libnfs
++, pulseSupport ? true, libpulseaudio
++, rtmpSupport ? true, rtmpdump
++, sambaSupport ? true, samba
++, udevSupport ? true, udev
++, usbSupport  ? false, libusb-compat-0_1
++, vdpauSupport ? true, libvdpau
++, waylandSupport ? false, wayland, wayland-protocols
++, waylandpp ?  null, libxkbcommon
++, gbmSupport ? false, mesa, libinput
  , buildPackages
  }:
  
-@@ -42,8 +42,8 @@ assert sambaSupport -> samba != null;
- assert udevSupport  -> udev != null;
- assert usbSupport   -> libusb-compat-0_1 != null && ! udevSupport; # libusb-compat-0_1 won't be used if udev is avaliable
- assert vdpauSupport -> libvdpau != null;
--assert useWayland -> wayland != null && wayland-protocols != null && waylandpp != null && libxkbcommon != null;
--assert useGbm || useWayland || x11Support;
-+assert waylandSupport -> wayland != null && wayland-protocols != null && waylandpp != null && libxkbcommon != null;
-+assert gbmSupport || waylandSupport || x11Support;
+-assert dbusSupport  -> dbus != null;
+-assert nfsSupport   -> libnfs != null;
+-assert pulseSupport -> libpulseaudio != null;
+-assert rtmpSupport  -> rtmpdump != null;
+-assert sambaSupport -> samba != null;
+-assert udevSupport  -> udev != null;
+-assert usbSupport   -> libusb-compat-0_1 != null && ! udevSupport; # libusb-compat-0_1 won't be used if udev is avaliable
+-assert vdpauSupport -> libvdpau != null;
+-assert waylandSupport -> wayland != null && wayland-protocols != null && waylandpp != null && libxkbcommon != null;
++assert usbSupport -> !udevSupport; # libusb-compat-0_1 won't be used if udev is avaliable
+ assert gbmSupport || waylandSupport || x11Support;
  
  let
-   kodiReleaseDate = "20210219";
-@@ -106,13 +106,14 @@ let
+@@ -78,7 +70,7 @@ let
+       "-DPKG_CONFIG_EXECUTABLE=pkg-config"
+     ];
+     buildInputs = [ libidn libtasn1 p11-kit zlib libva ]
+-      ++ lib.optional  vdpauSupport    libvdpau;
++      ++ lib.optional vdpauSupport libvdpau;
+     nativeBuildInputs = [ cmake nasm pkg-config gnutls ];
    };
  
-   kodi_platforms =
--    lib.optional useGbm "gbm" ++
--    lib.optional useWayland "wayland" ++
-+    lib.optional gbmSupport "gbm" ++
-+    lib.optional waylandSupport "wayland" ++
-     lib.optional x11Support "x11"
-   ;
+@@ -105,11 +97,9 @@ let
+     sha256 = "1xxn01mhkdnp10cqdr357wx77vyzfb5glqpqyg8m0skyi75aii59";
+   };
+ 
+-  kodi_platforms =
+-    lib.optional gbmSupport "gbm" ++
+-    lib.optional waylandSupport "wayland" ++
+-    lib.optional x11Support "x11"
+-  ;
++  kodi_platforms = lib.optional gbmSupport "gbm"
++    ++ lib.optional waylandSupport "wayland"
++    ++ lib.optional x11Support "x11";
  
  in stdenv.mkDerivation {
--    name = "kodi-${lib.optionalString useWayland "wayland-"}${kodiVersion}";
-+    pname = "kodi";
-+    version = kodiVersion;
- 
-     src = kodi_src;
- 
-@@ -150,14 +151,14 @@ in stdenv.mkDerivation {
-     ++ lib.optional  udevSupport     udev
-     ++ lib.optional  usbSupport      libusb-compat-0_1
-     ++ lib.optional  vdpauSupport    libvdpau
--    ++ lib.optionals useWayland [
-+    ++ lib.optionals waylandSupport [
-       wayland
-       waylandpp.dev
-       wayland-protocols
-       # Not sure why ".dev" is needed here, but CMake doesn't find libxkbcommon otherwise
-       libxkbcommon.dev
+     pname = "kodi";
+@@ -143,7 +133,7 @@ in stdenv.mkDerivation {
+       libXinerama libXrandr.dev libXtst libXfixes
      ]
--    ++ lib.optional useGbm [
-+    ++ lib.optional gbmSupport [
-       libxkbcommon.dev
-       mesa.dev
-       libinput.dev
-@@ -174,14 +175,14 @@ in stdenv.mkDerivation {
- 
-       # for TexturePacker
-       giflib zlib libpng libjpeg lzo
--    ] ++ lib.optionals useWayland [ wayland-protocols waylandpp.bin ];
-+    ] ++ lib.optionals waylandSupport [ wayland-protocols waylandpp.bin ];
- 
-     depsBuildBuild = [
-       buildPackages.stdenv.cc
-     ];
- 
-     cmakeFlags = [
--      "-DAPP_RENDER_SYSTEM=${if useGbm then "gles" else "gl"}"
-+      "-DAPP_RENDER_SYSTEM=${if gbmSupport then "gles" else "gl"}"
-       "-Dlibdvdcss_URL=${libdvdcss}"
-       "-Dlibdvdnav_URL=${libdvdnav}"
-       "-Dlibdvdread_URL=${libdvdread}"
-@@ -193,7 +194,7 @@ in stdenv.mkDerivation {
-       "-DSWIG_EXECUTABLE=${buildPackages.swig}/bin/swig"
-       "-DFLATBUFFERS_FLATC_EXECUTABLE=${buildPackages.flatbuffers}/bin/flatc"
-       "-DPYTHON_EXECUTABLE=${buildPackages.python3Packages.python}/bin/python"
--    ] ++ lib.optional useWayland [
-+    ] ++ lib.optional waylandSupport [
-       "-DWAYLANDPP_SCANNER=${buildPackages.waylandpp}/bin/wayland-scanner++"
-     ];
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f26d220c0871..49727f52fb21 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -26232,11 +26232,11 @@ in
-   kodi = callPackage ../applications/video/kodi { };
- 
-   kodi-wayland = callPackage ../applications/video/kodi {
--    useWayland = true;
-+    waylandSupport = true;
-   };
- 
-   kodi-gbm = callPackage ../applications/video/kodi {
--    useGbm = true;
-+    gbmSupport = true;
-   };
- 
-   kodi-cli = callPackage ../tools/misc/kodi-cli { };
+     ++ lib.optional  dbusSupport     dbus
+-    ++ lib.optional joystickSupport cwiid
++    ++ lib.optional  joystickSupport cwiid
+     ++ lib.optional  nfsSupport      libnfs
+     ++ lib.optional  pulseSupport    libpulseaudio
+     ++ lib.optional  rtmpSupport     rtmpdump
+@@ -222,7 +212,8 @@ in stdenv.mkDerivation {
+     postInstall = ''
+       for p in $(ls $out/bin/) ; do
+         wrapProgram $out/bin/$p \
+-          --prefix PATH            ":" "${lib.makeBinPath ([ python3Packages.python glxinfo ] ++ lib.optional x11Support xdpyinfo ++ lib.optional sambaSupport samba)}" \
++          --prefix PATH ":" "${lib.makeBinPath ([ python3Packages.python glxinfo ]
++            ++ lib.optional x11Support xdpyinfo ++ lib.optional sambaSupport samba)}" \
+           --prefix LD_LIBRARY_PATH ":" "${lib.makeLibraryPath
+               ([ curl systemd libmad libvdpau libcec libcec_platform libass ]
+                  ++ lib.optional nfsSupport libnfs
+@@ -244,7 +235,7 @@ in stdenv.mkDerivation {
+     meta = with lib; {
+       description = "Media center";
+       homepage    = "https://kodi.tv/";
+-      license     = licenses.gpl2;
++      license     = licenses.gpl2Plus;
+       platforms   = platforms.linux;
+       maintainers = with maintainers; [ titanous edwtjo peterhoeg sephalon ];
+     };
