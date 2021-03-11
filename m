@@ -1,16 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib/modules: better error message if an attr-set of options is expected
-Date: Thu, 11 Mar 2021 11:07:11 +0000
-Message-ID: <115919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/modules: better error message if an attr-set of options is expected
+Date: Thu, 11 Mar 2021 11:07:12 +0000
+Message-ID: <115919.patch.e878fc4aac3a@nixpkgs.nixlore.dev>
+In-Reply-To: <115919@nixpkgs.nixlore.dev>
+References: <115919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115919/commits/e878fc4aac3a9cecf5f6509fd887824c52a20af3
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 I recently wrote some Nix code where I wrongly set a value to an option
 which wasn't an actual option, but an attr-set of options. The mistake I
 made can be demonstrated with an expression like this:
@@ -43,21 +44,43 @@ I figured that such an error can be fairly confusing for someone who's
 new to NixOS, so I decided to catch this case in th `byName` function in
 `lib/modules.nix` by checking if the value to map through is an actual
 attr-set. If not, a different error will be thrown.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115919
-base-commit: 354a880a3e546124c606e26f658a4452c6eeefd6
+ lib/modules.nix      | 11 +++++++++++
+ lib/tests/modules.sh |  2 +-
+ 2 files changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 33a0d84a6d7f..d3f10944e708 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -361,6 +361,17 @@ rec {
+       */
+       byName = attr: f: modules:
+         foldl' (acc: module:
++              if !(builtins.isAttrs module.${attr}) then
++                throw ''
++                  You're trying to declare a value of type `${builtins.typeOf module.${attr}}'
++                  rather than an attribute-set for the option
++                  `${builtins.concatStringsSep "." prefix}'!
++
++                  This usually happens if `${builtins.concatStringsSep "." prefix}' has option
++                  definitions inside that are not matched. Please check how to properly define
++                  this option by e.g. referring to `man 5 configuration.nix'!
++                ''
++              else
+                 acc // (mapAttrs (n: v:
+                                    (acc.${n} or []) ++ f module v
+                                  ) module.${attr}
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index f843d303e440..2eddeec07b1a 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -169,7 +169,7 @@ checkConfigOutput "foo" config.submodule.foo ./declare-submoduleWith-special.nix
+ ## shorthandOnlyDefines config behaves as expected
+ checkConfigOutput "true" config.submodule.config ./declare-submoduleWith-shorthand.nix ./define-submoduleWith-shorthand.nix
+ checkConfigError 'is not of type `boolean' config.submodule.config ./declare-submoduleWith-shorthand.nix ./define-submoduleWith-noshorthand.nix
+-checkConfigError 'value is a boolean while a set was expected' config.submodule.config ./declare-submoduleWith-noshorthand.nix ./define-submoduleWith-shorthand.nix
++checkConfigError "You're trying to declare a value of type \`bool'\nrather than an attribute-set for the option" config.submodule.config ./declare-submoduleWith-noshorthand.nix ./define-submoduleWith-shorthand.nix
+ checkConfigOutput "true" config.submodule.config ./declare-submoduleWith-noshorthand.nix ./define-submoduleWith-noshorthand.nix
+ 
+ ## submoduleWith should merge all modules in one swoop
