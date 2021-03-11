@@ -1,36 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _1password-gui: 0.9.26 -> 8.0.27
-Date: Thu, 11 Mar 2021 05:38:31 +0000
-Message-ID: <115893.patch.efd3c20d7bd0@nixpkgs.nixlore.dev>
-In-Reply-To: <115893@nixpkgs.nixlore.dev>
-References: <115893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] musl fixes
+Date: Thu, 11 Mar 2021 05:46:18 +0000
+Message-ID: <115841.rc592081742@nixpkgs.nixlore.dev>
+In-Reply-To: <115841.rc591941577@nixpkgs.nixlore.dev>
+References: <115841@nixpkgs.nixlore.dev> <115841.rc591941577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115893/commits/efd3c20d7bd0cc9fa40a9c081a20fc0aab9abfa6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115841#discussion_r592081742
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/1password-gui/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -19699,7 +19699,7 @@ in
+>      # udev is the same package as systemd which depends on cryptsetup
+>      # which depends on lvm2 again.  But we only need the libudev part
+>      # which does not depend on cryptsetup.
+> -    udev = systemdMinimal;
+> +    udev = if stdenv.hostPlatform.isMusl then null else systemdMinimal;
 
-diff --git a/pkgs/applications/misc/1password-gui/default.nix b/pkgs/applications/misc/1password-gui/default.nix
-index 924e006c4cc5..fc653953e54b 100644
---- a/pkgs/applications/misc/1password-gui/default.nix
-+++ b/pkgs/applications/misc/1password-gui/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "1password";
--  version = "0.9.26";
-+  version = "8.0.27";
- 
-   src = fetchurl {
-     url = "https://onepassword.s3.amazonaws.com/linux/appimage/${pname}-${version}.AppImage";
--    hash = "sha256-LvHvWUS2iEm9m+v+kk7wf+P9xZkOyuoLk4xM4+P2vF8=";
-+    hash = "sha256-qzZXs7ak4052Igq+YWuzgDqJ7143q5qw5P3b3eN3NkU=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Have a look at lvm2, it does different things depending if udev is null. Since when is it not acceptable to override it like this?
