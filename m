@@ -1,40 +1,39 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.torch:_0.11_=E2=86=92_0.12?=
-Date: Thu, 11 Mar 2021 09:58:12 +0000
-Message-ID: <115914.patch.1a65062761e0@nixpkgs.nixlore.dev>
-In-Reply-To: <115914@nixpkgs.nixlore.dev>
-References: <115914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pywebview: 3.3.1 -> 3.4
+Date: Thu, 11 Mar 2021 09:59:05 +0000
+Message-ID: <115915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115914/commits/1a65062761e0caa4b5e9c2db5d5eba0ac1f500e9
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115915
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/torch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/ocaml-modules/torch/default.nix b/pkgs/development/ocaml-modules/torch/default.nix
-index d90a80c5648c..5f59b4ae056e 100644
---- a/pkgs/development/ocaml-modules/torch/default.nix
-+++ b/pkgs/development/ocaml-modules/torch/default.nix
-@@ -17,7 +17,7 @@
- 
- buildDunePackage rec {
-   pname = "torch";
--  version = "0.11";
-+  version = "0.12";
- 
-   useDune2 = true;
- 
-@@ -27,7 +27,7 @@ buildDunePackage rec {
-     owner = "LaurentMazare";
-     repo   = "ocaml-${pname}";
-     rev    = version;
--    sha256 = "19zbl9zn6fslrcm6x9cis6nswhwz8mc57nrhkada658n7rcdmskr";
-+    sha256 = "0nl6hd2rivhgkc3sdkdmrk3j0ij3xjx1clhqm8m5iznir4g77g91";
-   };
- 
-   buildInputs = [ dune-configurator ];
+Update to latest release. Fixed the tests by adding `pyqtwebengine` (they fail but do not cause the build to fail ... now fixed by https://github.com/r0x0r/pywebview/commit/81d32b04e7bf5e63edb09cf7830473208d3bde12).
+
+Also tested my jellyfin-mpv-shim PR with the updated version (is currently the only application using pywebview).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+```
+/nix/store/fr39zy34lhxw1f2byzyf40cr9hhivcgi-python3.8-pywebview-3.3.1	  111240936
+/nix/store/ly1axib4vga9q1d4pla0vpk1d74vg8gn-python3.8-pywebview-3.4	  714124656
+```
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115915
+base-commit: 938453eacdb82331a2567bb584a7c7786161f20b
