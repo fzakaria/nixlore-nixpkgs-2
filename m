@@ -1,30 +1,35 @@
-From: "koslambrou" <koslambrou@users.noreply.github.com>
+From: "mitchmindtree" <mitchmindtree@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eddy: init at 1.2.1
-Date: Thu, 11 Mar 2021 10:18:24 +0000
-Message-ID: <115261.rc592234602@nixpkgs.nixlore.dev>
-In-Reply-To: <115261.rc588910560@nixpkgs.nixlore.dev>
-References: <115261@nixpkgs.nixlore.dev> <115261.rc588910560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ardour: add a videoSupport option, harvid: init at 0.8.3, xjadeo: init at 0.8.10
+Date: Thu, 11 Mar 2021 11:36:31 +0000
+Message-ID: <115121.rc592287619@nixpkgs.nixlore.dev>
+In-Reply-To: <115121.rc589734807@nixpkgs.nixlore.dev>
+References: <115121@nixpkgs.nixlore.dev> <115121.rc589734807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115261#discussion_r592234602
-X-GitHub-Login: koslambrou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115121#discussion_r592287619
+X-GitHub-Login: mitchmindtree
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/eddy/default.nix b/pkgs/applications/graphics/eddy/default.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/tools/video/harvid/default.nix b/pkgs/tools/video/harvid/default.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> +    qt5.full
-> +    python37Packages.setuptools
-> +    python37Packages.rfc3987
-> +    python37Packages.JPype1
-> +    python37Packages.pyqt5
-> +  ];
+> +    sha256 = "0l1plfsfh2ixhlzg3hqqvjj42z7g422718a9kgbh7b4p882n71x7";
+> +  };
 > +
-> +  doCheck = false;
+> +  nativeBuildInputs = [ pkg-config ];
+> +
+> +  buildInputs = [ ffmpeg libjpeg libpng ];
+> +
+> +  makeFlags = [ "DESTDIR=$(out)" ''libdir="/lib"'' ];
 
-My comment on why tests are disabled:
-`Tests fail with: ImportError: cannot import name 'QtXmlPatterns' from 'PyQt5'`
+> Yet another reason to use nixpkgs-fmt.
 
-Is that enough ?
+After a week, this is the first comment where you've mentioned `nixpkgs-fmt` in review of this PR at all. I did not realise the tool even existed until yesterday.
+
+I personally do not care which tool is used at all - just as long as there is some standard one so that I do not have to guess which maintainer I'm going to get and decipher their personal styling preferences by trawling through the recent PRs they've landed.
+
+> nixpkgs-fmt does not enforce such formatting changes but it will also not revert the current way.
+
+I highly recommend that if you have no direct reference in the standard documentation or standard automated tool that users have access to, that you be more lenient in PRs on these finer styling nits. Otherwise, if it means enough to you, I recommend updating the necessary tools, contributing docs and/or manual accordingly.
