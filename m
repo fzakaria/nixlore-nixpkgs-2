@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] merkaartor: adopt package
-Date: Thu, 11 Mar 2021 00:04:48 +0000
-Message-ID: <114401.merged.1615421088@nixpkgs.nixlore.dev>
-In-Reply-To: <114401@nixpkgs.nixlore.dev>
-References: <114401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filebot: fix hash
+Date: Thu, 11 Mar 2021 00:26:15 +0000
+Message-ID: <114200.c796318589@nixpkgs.nixlore.dev>
+In-Reply-To: <114200@nixpkgs.nixlore.dev>
+References: <114200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114401
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114200#issuecomment-796318589
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72826cbd2c8db138386584d2e181f3b03d5abf36.
+Annoying, we might need to use `web.archive.org` to cache it :/
