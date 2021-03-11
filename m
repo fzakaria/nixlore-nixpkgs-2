@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.17.617 -> 0.17.668
-Date: Thu, 11 Mar 2021 02:57:48 +0000
-Message-ID: <115861.merged.1615431468@nixpkgs.nixlore.dev>
-In-Reply-To: <115861@nixpkgs.nixlore.dev>
-References: <115861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] m-cli: remove maintainer
+Date: Thu, 11 Mar 2021 02:58:06 +0000
+Message-ID: <115881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115861
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115881
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a84b70550505f34630ea30f329007878e45b747a.
+###### Motivation for this change
+
+I haven't used Darwin much the last few years, and don't plan to any time soon. Someone might like to update this. There are several commits since v0.2.5, but now new tag.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115881
+base-commit: a84b70550505f34630ea30f329007878e45b747a
