@@ -1,114 +1,41 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] nixUnstable: 2.4pre20201205_a5d85d0 -> 2.4pre20210308_1c0e3e4
-Date: Thu, 11 Mar 2021 15:13:31 +0000
-Message-ID: <115947.patch.e6bc38e4c722@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] hydra: Put mdbook in nativeBuildInputs where it belongs
+Date: Thu, 11 Mar 2021 15:13:32 +0000
+Message-ID: <115947.patch.56e05f10a071@nixpkgs.nixlore.dev>
 In-Reply-To: <115947@nixpkgs.nixlore.dev>
 References: <115947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115947/commits/e6bc38e4c72289456d071da4327b0910fbbf3ff1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115947/commits/56e05f10a071746e35bbb0de9b657626d7a09ca7
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hydra-unstable: 2020-10-20 -> 2021-03-10
-(cherry picked from commit 9c5f8a20b45f10c25bf8d24ce14781ee5b22977a)
+(cherry picked from commit d47ac892331be148fd4d078c37651b4e1693414e)
 ---
- pkgs/development/tools/misc/hydra/common.nix  |  4 ++--
- pkgs/development/tools/misc/hydra/default.nix |  6 +++---
- pkgs/tools/package-management/nix/default.nix | 19 +++++--------------
- 3 files changed, 10 insertions(+), 19 deletions(-)
+ pkgs/development/tools/misc/hydra/common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/tools/misc/hydra/common.nix b/pkgs/development/tools/misc/hydra/common.nix
-index 4af9fe045874..5605d340fb22 100644
+index 5605d340fb22..879e544da885 100644
 --- a/pkgs/development/tools/misc/hydra/common.nix
 +++ b/pkgs/development/tools/misc/hydra/common.nix
-@@ -5,7 +5,7 @@
- , docbook_xsl, openssh, gnused, coreutils, findutils, gzip, lzma, gnutar
- , rpm, dpkg, cdrkit, pixz, lib, boost, autoreconfHook, src ? null, version ? null
- , migration ? false, patches ? []
--, tests ? {}
-+, tests ? {}, mdbook
- }:
- 
- with stdenv;
 @@ -84,7 +84,7 @@ in stdenv.mkDerivation rec {
        perlDeps perl nix
        postgresql # for running the tests
        nlohmann_json
--      boost
-+      boost mdbook
+-      boost mdbook
++      boost
      ];
  
    hydraPath = lib.makeBinPath (
-diff --git a/pkgs/development/tools/misc/hydra/default.nix b/pkgs/development/tools/misc/hydra/default.nix
-index 75f6ac56624b..94176ed95ce7 100644
---- a/pkgs/development/tools/misc/hydra/default.nix
-+++ b/pkgs/development/tools/misc/hydra/default.nix
-@@ -24,12 +24,12 @@
-   # so when having an older version, `pkgs.hydra-migration` should be deployed first.
+@@ -92,7 +92,7 @@ in stdenv.mkDerivation rec {
+       gzip bzip2 lzma gnutar unzip git gitAndTools.top-git mercurial /*darcs*/ gnused breezy
+     ] ++ lib.optionals stdenv.isLinux [ rpm dpkg cdrkit ] );
  
-   hydra-unstable = callPackage ./common.nix {
--    version = "2020-10-20";
-+    version = "2021-03-10";
-     src = fetchFromGitHub {
-       owner = "NixOS";
-       repo = "hydra";
--      rev = "79d34ed7c93af2daf32cf44ee0e3e0768f13f97c";
--      sha256 = "1lql899430137l6ghnhyz0ivkayy83fdr087ck2wq3gf1jv8pccj";
-+      rev = "930f05c38eeac63ad6c3e3250de2667e2df2e96e";
-+      sha256 = "06s2lg119p96i1j4rdbg3z097n25bgvq8ljdn4vcwcw3yz0lnswm";
-     };
-     nix = nixFlakes;
+-  nativeBuildInputs = [ autoreconfHook pkgconfig ];
++  nativeBuildInputs = [ autoreconfHook pkgconfig mdbook ];
  
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index eb7a912a27ea..28a236200c81 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -13,7 +13,7 @@ common =
-   , bash, coreutils, gzip, gnutar
-   , pkgconfig, boehmgc, perlPackages, libsodium, brotli, boost, editline, nlohmann_json
-   , autoreconfHook, autoconf-archive, bison, flex
--  , jq, libarchive
-+  , jq, libarchive, libcpuid
-   , lowdown, mdbook
-   # Used by tests
-   , gmock
-@@ -54,7 +54,7 @@ common =
-           brotli boost editline
-         ]
-         ++ lib.optional (stdenv.isLinux || stdenv.isDarwin) libsodium
--        ++ lib.optionals is24 [ libarchive gmock ]
-+        ++ lib.optionals is24 [ libarchive gmock lowdown libcpuid ]
-         ++ lib.optional withLibseccomp libseccomp
-         ++ lib.optional withAWS
-             ((aws-sdk-cpp.override {
-@@ -207,24 +207,15 @@ in rec {
- 
-   nixUnstable = lib.lowPrio (callPackage common rec {
-     name = "nix-2.4${suffix}";
--    suffix = "pre20201201_5a6ddb3";
-+    suffix = "pre20210308_1c0e3e4";
- 
-     src = fetchFromGitHub {
-       owner = "NixOS";
-       repo = "nix";
--      rev = "5a6ddb3de14a1684af6c793d663764d093fa7846";
--      sha256 = "0qhd3nxvqzszzsfvh89xhd239ycqb0kq2n0bzh9br78pcb60vj3g";
-+      rev = "1c0e3e453d41b869e4ac7e25dc1c00c349a7c411";
-+      sha256 = "17killwp42d25f17yq2jida64j7d0ipz6zish78iqi450yrd9wrd";
-     };
- 
--    patches = [
--      # Fix the ETag bug. PR merged. Remove when updating to >= 20210125
--      # https://github.com/NixOS/nixpkgs/pull/109309#issuecomment-768331750
--      (fetchpatch {
--        url = "https://github.com/NixOS/nix/commit/c5b42c5a42138329c6d02da0d8a53cb59c6077f4.patch";
--        sha256 = "sha256-d4RNOKMxa4NMbFgYcqWRv2ByHt8F/XUWV+6P9qHz7S4=";
--      })
--    ];
--
-     inherit storeDir stateDir confDir boehmgc;
-   });
+   configureFlags = [ "--with-docbook-xsl=${docbook_xsl}/xml/xsl/docbook" ];
  
