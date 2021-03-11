@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "mitchmindtree" <mitchmindtree@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git.sr.hut archive hashes have changed
-Date: Thu, 11 Mar 2021 11:56:56 +0000
-Message-ID: <115397.c796684459@nixpkgs.nixlore.dev>
-In-Reply-To: <115397@nixpkgs.nixlore.dev>
-References: <115397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ardour: add a videoSupport option, harvid: init at 0.8.3, xjadeo: init at 0.8.10
+Date: Thu, 11 Mar 2021 12:26:18 +0000
+Message-ID: <115121.c796700227@nixpkgs.nixlore.dev>
+In-Reply-To: <115121@nixpkgs.nixlore.dev>
+References: <115121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115397#issuecomment-796684459
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115121#issuecomment-796700227
+X-GitHub-Login: mitchmindtree
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@logan12358 #102225 is merged now so you could submit a PR to switch the affected attributes/packages to the new `fetchFromSourcehut` (s. https://github.com/NixOS/nixpkgs/commit/2b9f10dbe99cc9cd9af336dccf2afb63e19cddd0). I can also take care of it if you want.
+OK, I've addressed all mentioned formatting nits and added a new commit changing the ardour meta license attribute from gpl2 to gpl2Plus as requested by the automated check.
