@@ -1,555 +1,156 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] kodiPlain: rename default.nix to unwrapped.nix
-Date: Thu, 11 Mar 2021 01:31:00 +0000
-Message-ID: <115871.patch.f8f037b51d7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] kodi: drop wrapKodi function and disregard config.kodi.* options
+Date: Thu, 11 Mar 2021 01:31:01 +0000
+Message-ID: <115871.patch.587a8b28370e@nixpkgs.nixlore.dev>
 In-Reply-To: <115871@nixpkgs.nixlore.dev>
 References: <115871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115871/commits/f8f037b51d7d98c901e2e686a8af71389ea22f69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115871/commits/587a8b28370ea46b8fdc3bd74d8017e2681e9982
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/kodi/default.nix   | 250 ---------------------
- pkgs/applications/video/kodi/unwrapped.nix | 250 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |   6 +-
- 3 files changed, 253 insertions(+), 253 deletions(-)
- delete mode 100644 pkgs/applications/video/kodi/default.nix
- create mode 100644 pkgs/applications/video/kodi/unwrapped.nix
+ pkgs/applications/video/kodi/packages.nix | 13 ++----
+ pkgs/top-level/aliases.nix                |  3 ++
+ pkgs/top-level/all-packages.nix           | 49 +++--------------------
+ 3 files changed, 12 insertions(+), 53 deletions(-)
 
-diff --git a/pkgs/applications/video/kodi/default.nix b/pkgs/applications/video/kodi/default.nix
-deleted file mode 100644
-index da338e17586d..000000000000
---- a/pkgs/applications/video/kodi/default.nix
-+++ /dev/null
-@@ -1,250 +0,0 @@
--{ stdenv, lib, fetchFromGitHub, autoconf, automake, libtool, makeWrapper
--, pkg-config, cmake, gnumake, yasm, python3Packages
--, libgcrypt, libgpgerror, libunistring
--, boost, avahi, lame
--, gettext, pcre-cpp, yajl, fribidi, which
--, openssl, gperf, tinyxml2, taglib, libssh, swig, jre_headless
--, gtest, ncurses, spdlog
--, libxml2, systemd
--, alsaLib, libGLU, libGL, fontconfig, freetype, ftgl
--, libjpeg, libpng, libtiff
--, libmpeg2, libsamplerate, libmad
--, libogg, libvorbis, flac, libxslt
--, lzo, libcdio, libmodplug, libass, libbluray
--, sqlite, libmysqlclient, nasm, gnutls, libva, libdrm
--, curl, bzip2, zip, unzip, glxinfo
--, libcec, libcec_platform, dcadec, libuuid
--, libcrossguid, libmicrohttpd
--, bluez, doxygen, giflib, glib, harfbuzz, lcms2, libidn, libpthreadstubs, libtasn1
--, libplist, p11-kit, zlib, flatbuffers, fmt, fstrcmp, rapidjson
--, lirc
--, x11Support ? true, libX11, xorgproto, libXt, libXmu, libXext, libXinerama, libXrandr, libXtst, libXfixes, xdpyinfo, libXdmcp
--, dbusSupport ? true, dbus ? null
--, joystickSupport ? true, cwiid ? null
--, nfsSupport ? true, libnfs ? null
--, pulseSupport ? true, libpulseaudio ? null
--, rtmpSupport ? true, rtmpdump ? null
--, sambaSupport ? true, samba ? null
--, udevSupport ? true, udev ? null
--, usbSupport  ? false, libusb-compat-0_1 ? null
--, vdpauSupport ? true, libvdpau ? null
--, useWayland ? false, wayland ? null, wayland-protocols ? null
--, waylandpp ?  null, libxkbcommon ? null
--, useGbm ? false, mesa ? null, libinput ? null
--, buildPackages
--}:
--
--assert dbusSupport  -> dbus != null;
--assert nfsSupport   -> libnfs != null;
--assert pulseSupport -> libpulseaudio != null;
--assert rtmpSupport  -> rtmpdump != null;
--assert sambaSupport -> samba != null;
--assert udevSupport  -> udev != null;
--assert usbSupport   -> libusb-compat-0_1 != null && ! udevSupport; # libusb-compat-0_1 won't be used if udev is avaliable
--assert vdpauSupport -> libvdpau != null;
--assert useWayland -> wayland != null && wayland-protocols != null && waylandpp != null && libxkbcommon != null;
--assert useGbm || useWayland || x11Support;
--
--let
--  kodiReleaseDate = "20210219";
--  kodiVersion = "19.0";
--  rel = "Matrix";
--
--  kodi_src = fetchFromGitHub {
--    owner  = "xbmc";
--    repo   = "xbmc";
--    rev    = "${kodiVersion}-${rel}";
--    sha256 = "097dg6a7v4ia85jx1pmlpwzdpqcqxlrmniqd005q73zvgj67zc2p";
+diff --git a/pkgs/applications/video/kodi/packages.nix b/pkgs/applications/video/kodi/packages.nix
+index 17c3bde3f5bd..1bcbaaa4b166 100644
+--- a/pkgs/applications/video/kodi/packages.nix
++++ b/pkgs/applications/video/kodi/packages.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, callPackage, fetchFromGitHub
+-, cmake, kodiPlain, libcec_platform, tinyxml, pugixml
++, cmake, kodi, libcec_platform, tinyxml, pugixml
+ , steam, udev, libusb1, jsoncpp, libhdhomerun, zlib
+ , python3Packages, expat, glib, nspr, nss, openssl
+ , libssh, libarchive, lzma, bzip2, lz4, lzo }:
+@@ -11,7 +11,7 @@ let self = rec {
+   addonDir = "/share/kodi/addons";
+   rel = "Matrix";
+ 
+-  kodi = kodiPlain;
++  inherit kodi;
+ 
+   # Convert derivation to a kodi module. Stolen from ../../../top-level/python-packages.nix
+   toKodiAddon = drv: drv.overrideAttrs(oldAttrs: {
+@@ -30,11 +30,6 @@ let self = rec {
+       modules = filter hasKodiAddon drvs;
+     in unique (modules ++ concatLists (catAttrs "requiredKodiAddons" modules));
+ 
+-  kodiWithAddons = func: callPackage ./wrapper.nix {
+-    inherit kodi;
+-    addons = requiredKodiAddons (func self);
 -  };
 -
--  ffmpeg = stdenv.mkDerivation rec {
--    pname = "kodi-ffmpeg";
--    version = "4.3.1";
--    src = fetchFromGitHub {
--      owner   = "xbmc";
--      repo    = "FFmpeg";
--      rev     = "${version}-${rel}-Beta1";
--      sha256  = "1c5rwlxn6xj501iw7masdv2p6wb9rkmd299lmlkx97sw1kvxvg2w";
--    };
--    preConfigure = ''
--      cp ${kodi_src}/tools/depends/target/ffmpeg/{CMakeLists.txt,*.cmake} .
--      sed -i 's/ --cpu=''${CPU}//' CMakeLists.txt
--      sed -i 's/--strip=''${CMAKE_STRIP}/--strip=''${CMAKE_STRIP} --ranlib=''${CMAKE_RANLIB}/' CMakeLists.txt
--    '';
--    cmakeFlags = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
--      "-DCROSSCOMPILING=ON"
--      "-DCPU=${stdenv.hostPlatform.parsed.cpu.name}"
--      "-DOS=${stdenv.hostPlatform.parsed.kernel.name}"
--      "-DPKG_CONFIG_EXECUTABLE=pkg-config"
--    ];
--    buildInputs = [ libidn libtasn1 p11-kit zlib libva ]
--      ++ lib.optional  vdpauSupport    libvdpau;
--    nativeBuildInputs = [ cmake nasm pkg-config gnutls ];
--  };
--
--  # We can build these externally but FindLibDvd.cmake forces us to build it
--  # them, so we currently just use them for the src.
--  libdvdcss = fetchFromGitHub {
--    owner = "xbmc";
--    repo = "libdvdcss";
--    rev = "1.4.2-${rel}-Beta-5";
--    sha256 = "0j41ydzx0imaix069s3z07xqw9q95k7llh06fc27dcn6f7b8ydyl";
--  };
--
--  libdvdnav = fetchFromGitHub {
--    owner = "xbmc";
--    repo = "libdvdnav";
--    rev = "6.0.0-${rel}-Alpha-3";
--    sha256 = "0qwlf4lgahxqxk1r2pzl866mi03pbp7l1fc0rk522sc0ak2s9jhb";
--  };
--
--  libdvdread = fetchFromGitHub {
--    owner = "xbmc";
--    repo = "libdvdread";
--    rev = "6.0.0-${rel}-Alpha-3";
--    sha256 = "1xxn01mhkdnp10cqdr357wx77vyzfb5glqpqyg8m0skyi75aii59";
--  };
--
--  kodi_platforms =
--    lib.optional useGbm "gbm" ++
--    lib.optional useWayland "wayland" ++
--    lib.optional x11Support "x11"
--  ;
--
--in stdenv.mkDerivation {
--    name = "kodi-${lib.optionalString useWayland "wayland-"}${kodiVersion}";
--
--    src = kodi_src;
--
--    buildInputs = [
--      gnutls libidn libtasn1 nasm p11-kit
--      libxml2 python3Packages.python
--      boost libmicrohttpd
--      gettext pcre-cpp yajl fribidi libva libdrm
--      openssl gperf tinyxml2 taglib libssh
--      gtest ncurses spdlog
--      alsaLib libGL libGLU fontconfig freetype ftgl
--      libjpeg libpng libtiff
--      libmpeg2 libsamplerate libmad
--      libogg libvorbis flac libxslt systemd
--      lzo libcdio libmodplug libass libbluray
--      sqlite libmysqlclient avahi lame
--      curl bzip2 zip unzip glxinfo
--      libcec libcec_platform dcadec libuuid
--      libgcrypt libgpgerror libunistring
--      libcrossguid libplist
--      bluez giflib glib harfbuzz lcms2 libpthreadstubs
--      ffmpeg flatbuffers fmt fstrcmp rapidjson
--      lirc
--    ]
--    ++ lib.optional x11Support [
--      libX11 xorgproto libXt libXmu libXext.dev libXdmcp
--      libXinerama libXrandr.dev libXtst libXfixes
--    ]
--    ++ lib.optional  dbusSupport     dbus
--    ++ lib.optional joystickSupport cwiid
--    ++ lib.optional  nfsSupport      libnfs
--    ++ lib.optional  pulseSupport    libpulseaudio
--    ++ lib.optional  rtmpSupport     rtmpdump
--    ++ lib.optional  sambaSupport    samba
--    ++ lib.optional  udevSupport     udev
--    ++ lib.optional  usbSupport      libusb-compat-0_1
--    ++ lib.optional  vdpauSupport    libvdpau
--    ++ lib.optionals useWayland [
--      wayland
--      waylandpp.dev
--      wayland-protocols
--      # Not sure why ".dev" is needed here, but CMake doesn't find libxkbcommon otherwise
--      libxkbcommon.dev
--    ]
--    ++ lib.optional useGbm [
--      libxkbcommon.dev
--      mesa.dev
--      libinput.dev
--    ];
--
--    nativeBuildInputs = [
--      cmake
--      doxygen
--      makeWrapper
--      which
--      pkg-config gnumake
--      autoconf automake libtool # still needed for some components. Check if that is the case with 19.0
--      jre_headless yasm gettext python3Packages.python flatbuffers
--
--      # for TexturePacker
--      giflib zlib libpng libjpeg lzo
--    ] ++ lib.optionals useWayland [ wayland-protocols waylandpp.bin ];
--
--    depsBuildBuild = [
--      buildPackages.stdenv.cc
--    ];
--
--    cmakeFlags = [
--      "-DAPP_RENDER_SYSTEM=${if useGbm then "gles" else "gl"}"
--      "-Dlibdvdcss_URL=${libdvdcss}"
--      "-Dlibdvdnav_URL=${libdvdnav}"
--      "-Dlibdvdread_URL=${libdvdread}"
--      "-DGIT_VERSION=${kodiReleaseDate}"
--      "-DENABLE_EVENTCLIENTS=ON"
--      "-DENABLE_INTERNAL_CROSSGUID=OFF"
--      "-DENABLE_OPTICAL=ON"
--      "-DLIRC_DEVICE=/run/lirc/lircd"
--      "-DSWIG_EXECUTABLE=${buildPackages.swig}/bin/swig"
--      "-DFLATBUFFERS_FLATC_EXECUTABLE=${buildPackages.flatbuffers}/bin/flatc"
--      "-DPYTHON_EXECUTABLE=${buildPackages.python3Packages.python}/bin/python"
--    ] ++ lib.optional useWayland [
--      "-DWAYLANDPP_SCANNER=${buildPackages.waylandpp}/bin/wayland-scanner++"
--    ];
--
--    # 14 tests fail but the biggest issue is that every test takes 30 seconds -
--    # I'm guessing there is a thing waiting to time out
--    doCheck = false;
--
--    preConfigure = ''
--      cmakeFlagsArray+=("-DCORE_PLATFORM_NAME=${lib.concatStringsSep " " kodi_platforms}")
--    '' + lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
--      # Need these tools on the build system when cross compiling,
--      # hacky, but have found no other way.
--      CXX=${stdenv.cc.targetPrefix}c++ LD=ld make -C tools/depends/native/JsonSchemaBuilder
--      cmakeFlags+=" -DWITH_JSONSCHEMABUILDER=$PWD/tools/depends/native/JsonSchemaBuilder/bin"
--
--      CXX=${stdenv.cc.targetPrefix}c++ LD=ld make EXTRA_CONFIGURE= -C tools/depends/native/TexturePacker
--      cmakeFlags+=" -DWITH_TEXTUREPACKER=$PWD/tools/depends/native/TexturePacker/bin"
--    '';
--
--    postPatch = ''
--      substituteInPlace xbmc/platform/posix/PosixTimezone.cpp \
--        --replace 'usr/share/zoneinfo' 'etc/zoneinfo'
--    '';
--
--    postInstall = ''
--      for p in $(ls $out/bin/) ; do
--        wrapProgram $out/bin/$p \
--          --prefix PATH            ":" "${lib.makeBinPath ([ python3Packages.python glxinfo ] ++ lib.optional x11Support xdpyinfo ++ lib.optional sambaSupport samba)}" \
--          --prefix LD_LIBRARY_PATH ":" "${lib.makeLibraryPath
--              ([ curl systemd libmad libvdpau libcec libcec_platform libass ]
--                 ++ lib.optional nfsSupport libnfs
--                 ++ lib.optional rtmpSupport rtmpdump)}"
--      done
--
--      substituteInPlace $out/share/xsessions/kodi.desktop \
--        --replace kodi-standalone $out/bin/kodi-standalone
--    '';
--
--    doInstallCheck = true;
--
--    installCheckPhase = "$out/bin/kodi --version";
--
--    passthru = {
--      pythonPackages = python3Packages;
--    };
--
--    meta = with lib; {
--      description = "Media center";
--      homepage    = "https://kodi.tv/";
--      license     = licenses.gpl2;
--      platforms   = platforms.linux;
--      maintainers = with maintainers; [ titanous edwtjo peterhoeg sephalon ];
--    };
--}
-diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
-new file mode 100644
-index 000000000000..da338e17586d
---- /dev/null
-+++ b/pkgs/applications/video/kodi/unwrapped.nix
-@@ -0,0 +1,250 @@
-+{ stdenv, lib, fetchFromGitHub, autoconf, automake, libtool, makeWrapper
-+, pkg-config, cmake, gnumake, yasm, python3Packages
-+, libgcrypt, libgpgerror, libunistring
-+, boost, avahi, lame
-+, gettext, pcre-cpp, yajl, fribidi, which
-+, openssl, gperf, tinyxml2, taglib, libssh, swig, jre_headless
-+, gtest, ncurses, spdlog
-+, libxml2, systemd
-+, alsaLib, libGLU, libGL, fontconfig, freetype, ftgl
-+, libjpeg, libpng, libtiff
-+, libmpeg2, libsamplerate, libmad
-+, libogg, libvorbis, flac, libxslt
-+, lzo, libcdio, libmodplug, libass, libbluray
-+, sqlite, libmysqlclient, nasm, gnutls, libva, libdrm
-+, curl, bzip2, zip, unzip, glxinfo
-+, libcec, libcec_platform, dcadec, libuuid
-+, libcrossguid, libmicrohttpd
-+, bluez, doxygen, giflib, glib, harfbuzz, lcms2, libidn, libpthreadstubs, libtasn1
-+, libplist, p11-kit, zlib, flatbuffers, fmt, fstrcmp, rapidjson
-+, lirc
-+, x11Support ? true, libX11, xorgproto, libXt, libXmu, libXext, libXinerama, libXrandr, libXtst, libXfixes, xdpyinfo, libXdmcp
-+, dbusSupport ? true, dbus ? null
-+, joystickSupport ? true, cwiid ? null
-+, nfsSupport ? true, libnfs ? null
-+, pulseSupport ? true, libpulseaudio ? null
-+, rtmpSupport ? true, rtmpdump ? null
-+, sambaSupport ? true, samba ? null
-+, udevSupport ? true, udev ? null
-+, usbSupport  ? false, libusb-compat-0_1 ? null
-+, vdpauSupport ? true, libvdpau ? null
-+, useWayland ? false, wayland ? null, wayland-protocols ? null
-+, waylandpp ?  null, libxkbcommon ? null
-+, useGbm ? false, mesa ? null, libinput ? null
-+, buildPackages
-+}:
-+
-+assert dbusSupport  -> dbus != null;
-+assert nfsSupport   -> libnfs != null;
-+assert pulseSupport -> libpulseaudio != null;
-+assert rtmpSupport  -> rtmpdump != null;
-+assert sambaSupport -> samba != null;
-+assert udevSupport  -> udev != null;
-+assert usbSupport   -> libusb-compat-0_1 != null && ! udevSupport; # libusb-compat-0_1 won't be used if udev is avaliable
-+assert vdpauSupport -> libvdpau != null;
-+assert useWayland -> wayland != null && wayland-protocols != null && waylandpp != null && libxkbcommon != null;
-+assert useGbm || useWayland || x11Support;
-+
-+let
-+  kodiReleaseDate = "20210219";
-+  kodiVersion = "19.0";
-+  rel = "Matrix";
-+
-+  kodi_src = fetchFromGitHub {
-+    owner  = "xbmc";
-+    repo   = "xbmc";
-+    rev    = "${kodiVersion}-${rel}";
-+    sha256 = "097dg6a7v4ia85jx1pmlpwzdpqcqxlrmniqd005q73zvgj67zc2p";
-+  };
-+
-+  ffmpeg = stdenv.mkDerivation rec {
-+    pname = "kodi-ffmpeg";
-+    version = "4.3.1";
-+    src = fetchFromGitHub {
-+      owner   = "xbmc";
-+      repo    = "FFmpeg";
-+      rev     = "${version}-${rel}-Beta1";
-+      sha256  = "1c5rwlxn6xj501iw7masdv2p6wb9rkmd299lmlkx97sw1kvxvg2w";
-+    };
-+    preConfigure = ''
-+      cp ${kodi_src}/tools/depends/target/ffmpeg/{CMakeLists.txt,*.cmake} .
-+      sed -i 's/ --cpu=''${CPU}//' CMakeLists.txt
-+      sed -i 's/--strip=''${CMAKE_STRIP}/--strip=''${CMAKE_STRIP} --ranlib=''${CMAKE_RANLIB}/' CMakeLists.txt
-+    '';
-+    cmakeFlags = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-+      "-DCROSSCOMPILING=ON"
-+      "-DCPU=${stdenv.hostPlatform.parsed.cpu.name}"
-+      "-DOS=${stdenv.hostPlatform.parsed.kernel.name}"
-+      "-DPKG_CONFIG_EXECUTABLE=pkg-config"
-+    ];
-+    buildInputs = [ libidn libtasn1 p11-kit zlib libva ]
-+      ++ lib.optional  vdpauSupport    libvdpau;
-+    nativeBuildInputs = [ cmake nasm pkg-config gnutls ];
-+  };
-+
-+  # We can build these externally but FindLibDvd.cmake forces us to build it
-+  # them, so we currently just use them for the src.
-+  libdvdcss = fetchFromGitHub {
-+    owner = "xbmc";
-+    repo = "libdvdcss";
-+    rev = "1.4.2-${rel}-Beta-5";
-+    sha256 = "0j41ydzx0imaix069s3z07xqw9q95k7llh06fc27dcn6f7b8ydyl";
-+  };
-+
-+  libdvdnav = fetchFromGitHub {
-+    owner = "xbmc";
-+    repo = "libdvdnav";
-+    rev = "6.0.0-${rel}-Alpha-3";
-+    sha256 = "0qwlf4lgahxqxk1r2pzl866mi03pbp7l1fc0rk522sc0ak2s9jhb";
-+  };
-+
-+  libdvdread = fetchFromGitHub {
-+    owner = "xbmc";
-+    repo = "libdvdread";
-+    rev = "6.0.0-${rel}-Alpha-3";
-+    sha256 = "1xxn01mhkdnp10cqdr357wx77vyzfb5glqpqyg8m0skyi75aii59";
-+  };
-+
-+  kodi_platforms =
-+    lib.optional useGbm "gbm" ++
-+    lib.optional useWayland "wayland" ++
-+    lib.optional x11Support "x11"
-+  ;
-+
-+in stdenv.mkDerivation {
-+    name = "kodi-${lib.optionalString useWayland "wayland-"}${kodiVersion}";
-+
-+    src = kodi_src;
-+
-+    buildInputs = [
-+      gnutls libidn libtasn1 nasm p11-kit
-+      libxml2 python3Packages.python
-+      boost libmicrohttpd
-+      gettext pcre-cpp yajl fribidi libva libdrm
-+      openssl gperf tinyxml2 taglib libssh
-+      gtest ncurses spdlog
-+      alsaLib libGL libGLU fontconfig freetype ftgl
-+      libjpeg libpng libtiff
-+      libmpeg2 libsamplerate libmad
-+      libogg libvorbis flac libxslt systemd
-+      lzo libcdio libmodplug libass libbluray
-+      sqlite libmysqlclient avahi lame
-+      curl bzip2 zip unzip glxinfo
-+      libcec libcec_platform dcadec libuuid
-+      libgcrypt libgpgerror libunistring
-+      libcrossguid libplist
-+      bluez giflib glib harfbuzz lcms2 libpthreadstubs
-+      ffmpeg flatbuffers fmt fstrcmp rapidjson
-+      lirc
-+    ]
-+    ++ lib.optional x11Support [
-+      libX11 xorgproto libXt libXmu libXext.dev libXdmcp
-+      libXinerama libXrandr.dev libXtst libXfixes
-+    ]
-+    ++ lib.optional  dbusSupport     dbus
-+    ++ lib.optional joystickSupport cwiid
-+    ++ lib.optional  nfsSupport      libnfs
-+    ++ lib.optional  pulseSupport    libpulseaudio
-+    ++ lib.optional  rtmpSupport     rtmpdump
-+    ++ lib.optional  sambaSupport    samba
-+    ++ lib.optional  udevSupport     udev
-+    ++ lib.optional  usbSupport      libusb-compat-0_1
-+    ++ lib.optional  vdpauSupport    libvdpau
-+    ++ lib.optionals useWayland [
-+      wayland
-+      waylandpp.dev
-+      wayland-protocols
-+      # Not sure why ".dev" is needed here, but CMake doesn't find libxkbcommon otherwise
-+      libxkbcommon.dev
-+    ]
-+    ++ lib.optional useGbm [
-+      libxkbcommon.dev
-+      mesa.dev
-+      libinput.dev
-+    ];
-+
-+    nativeBuildInputs = [
-+      cmake
-+      doxygen
-+      makeWrapper
-+      which
-+      pkg-config gnumake
-+      autoconf automake libtool # still needed for some components. Check if that is the case with 19.0
-+      jre_headless yasm gettext python3Packages.python flatbuffers
-+
-+      # for TexturePacker
-+      giflib zlib libpng libjpeg lzo
-+    ] ++ lib.optionals useWayland [ wayland-protocols waylandpp.bin ];
-+
-+    depsBuildBuild = [
-+      buildPackages.stdenv.cc
-+    ];
-+
-+    cmakeFlags = [
-+      "-DAPP_RENDER_SYSTEM=${if useGbm then "gles" else "gl"}"
-+      "-Dlibdvdcss_URL=${libdvdcss}"
-+      "-Dlibdvdnav_URL=${libdvdnav}"
-+      "-Dlibdvdread_URL=${libdvdread}"
-+      "-DGIT_VERSION=${kodiReleaseDate}"
-+      "-DENABLE_EVENTCLIENTS=ON"
-+      "-DENABLE_INTERNAL_CROSSGUID=OFF"
-+      "-DENABLE_OPTICAL=ON"
-+      "-DLIRC_DEVICE=/run/lirc/lircd"
-+      "-DSWIG_EXECUTABLE=${buildPackages.swig}/bin/swig"
-+      "-DFLATBUFFERS_FLATC_EXECUTABLE=${buildPackages.flatbuffers}/bin/flatc"
-+      "-DPYTHON_EXECUTABLE=${buildPackages.python3Packages.python}/bin/python"
-+    ] ++ lib.optional useWayland [
-+      "-DWAYLANDPP_SCANNER=${buildPackages.waylandpp}/bin/wayland-scanner++"
-+    ];
-+
-+    # 14 tests fail but the biggest issue is that every test takes 30 seconds -
-+    # I'm guessing there is a thing waiting to time out
-+    doCheck = false;
-+
-+    preConfigure = ''
-+      cmakeFlagsArray+=("-DCORE_PLATFORM_NAME=${lib.concatStringsSep " " kodi_platforms}")
-+    '' + lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
-+      # Need these tools on the build system when cross compiling,
-+      # hacky, but have found no other way.
-+      CXX=${stdenv.cc.targetPrefix}c++ LD=ld make -C tools/depends/native/JsonSchemaBuilder
-+      cmakeFlags+=" -DWITH_JSONSCHEMABUILDER=$PWD/tools/depends/native/JsonSchemaBuilder/bin"
-+
-+      CXX=${stdenv.cc.targetPrefix}c++ LD=ld make EXTRA_CONFIGURE= -C tools/depends/native/TexturePacker
-+      cmakeFlags+=" -DWITH_TEXTUREPACKER=$PWD/tools/depends/native/TexturePacker/bin"
-+    '';
-+
-+    postPatch = ''
-+      substituteInPlace xbmc/platform/posix/PosixTimezone.cpp \
-+        --replace 'usr/share/zoneinfo' 'etc/zoneinfo'
-+    '';
-+
-+    postInstall = ''
-+      for p in $(ls $out/bin/) ; do
-+        wrapProgram $out/bin/$p \
-+          --prefix PATH            ":" "${lib.makeBinPath ([ python3Packages.python glxinfo ] ++ lib.optional x11Support xdpyinfo ++ lib.optional sambaSupport samba)}" \
-+          --prefix LD_LIBRARY_PATH ":" "${lib.makeLibraryPath
-+              ([ curl systemd libmad libvdpau libcec libcec_platform libass ]
-+                 ++ lib.optional nfsSupport libnfs
-+                 ++ lib.optional rtmpSupport rtmpdump)}"
-+      done
-+
-+      substituteInPlace $out/share/xsessions/kodi.desktop \
-+        --replace kodi-standalone $out/bin/kodi-standalone
-+    '';
-+
-+    doInstallCheck = true;
-+
-+    installCheckPhase = "$out/bin/kodi --version";
-+
-+    passthru = {
-+      pythonPackages = python3Packages;
-+    };
-+
-+    meta = with lib; {
-+      description = "Media center";
-+      homepage    = "https://kodi.tv/";
-+      license     = licenses.gpl2;
-+      platforms   = platforms.linux;
-+      maintainers = with maintainers; [ titanous edwtjo peterhoeg sephalon ];
-+    };
-+}
+   kodi-platform = stdenv.mkDerivation rec {
+     project = "kodi-platform";
+     version = "17.1";
+@@ -48,7 +43,7 @@ let self = rec {
+     };
+ 
+     nativeBuildInputs = [ cmake ];
+-    buildInputs = [ kodiPlain libcec_platform tinyxml ];
++    buildInputs = [ kodi libcec_platform tinyxml ];
+   };
+ 
+   buildKodiAddon =
+@@ -86,7 +81,7 @@ let self = rec {
+     dontStrip = true;
+ 
+     nativeBuildInputs = [ cmake ];
+-    buildInputs = [ kodiPlain kodi-platform libcec_platform ] ++ extraBuildInputs;
++    buildInputs = [ kodi kodi-platform libcec_platform ] ++ extraBuildInputs;
+ 
+     inherit extraRuntimeDependencies;
+ 
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 2bb4dde49dc5..53a769c461dd 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -303,6 +303,9 @@ mapAliases ({
+   json_glib = json-glib; # added 2018-02-25
+   kdecoration-viewer = throw "kdecoration-viewer has been removed from nixpkgs, as there is no upstream activity"; # 2020-06-16
+   k9copy = throw "k9copy has been removed from nixpkgs, as there is no upstream activity"; # 2020-11-06
++  kodiGBM = kodi-gbm;
++  kodiPlain = kodi;
++  kodiPlainWayland = kodi-wayland;
+   julia_07 = throw "julia_07 is deprecated in favor of julia_10 LTS"; # added 2020-09-15
+   julia_11 = throw "julia_11 is deprecated in favor of latest Julia version"; # added 2020-09-15
+   kdeconnect = plasma5Packages.kdeconnect-kde; # added 2020-10-28
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 23a90d2b0453..558d68501113 100644
+index 558d68501113..8561ef7e3f46 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -26254,13 +26254,13 @@ in
+@@ -26170,33 +26170,6 @@ in
+     cores = retroArchCores;
+   };
+ 
+-  wrapKodi = { kodi }: callPackage ../applications/video/kodi/wrapper.nix {
+-    inherit kodi;
+-    addons = let inherit (lib) optional optionals; in with kodiPackages;
+-      ([]
+-      ++ optional (config.kodi.enableAdvancedLauncher or false) advanced-launcher
+-      ++ optional (config.kodi.enableAdvancedEmulatorLauncher or false)
+-        advanced-emulator-launcher
+-      ++ optionals (config.kodi.enableControllers or false)
+-        (with controllers;
+-          [ default dreamcast gba genesis mouse n64 nes ps snes ])
+-      ++ optional (config.kodi.enableExodus or false) exodus
+-      ++ optionals (config.kodi.enableHyperLauncher or false)
+-           (with hyper-launcher; [ plugin service pdfreader ])
+-      ++ optional (config.kodi.enableJoystick or false) joystick
+-      ++ optional (config.kodi.enableOSMCskin or false) osmc-skin
+-      ++ optional (config.kodi.enableSVTPlay or false) svtplay
+-      ++ optional (config.kodi.enableSteamController or false) steam-controller
+-      ++ optional (config.kodi.enableSteamLauncher or false) steam-launcher
+-      ++ optional (config.kodi.enablePVRHTS or false) pvr-hts
+-      ++ optional (config.kodi.enablePVRHDHomeRun or false) pvr-hdhomerun
+-      ++ optional (config.kodi.enablePVRIPTVSimple or false) pvr-iptvsimple
+-      ++ optional (config.kodi.enableInputStreamAdaptive or false) inputstream-adaptive
+-      ++ optional (config.kodi.enableVFSSFTP or false) vfs-sftp
+-      ++ optional (config.kodi.enableVFSLibarchive or false) vfs-libarchive
+-      );
+-  };
+-
+   wsjtx = qt5.callPackage ../applications/radio/wsjtx { };
+ 
+   wxhexeditor = callPackage ../applications/editors/wxhexeditor {
+@@ -26254,28 +26227,16 @@ in
      gtk = gtk2;
    };
  
--  kodiPlain = callPackage ../applications/video/kodi { };
-+  kodiPlain = callPackage ../applications/video/kodi/unwrapped.nix { };
+-  kodiPlain = callPackage ../applications/video/kodi/unwrapped.nix { };
+-
+-  kodiPlainWayland = callPackage ../applications/video/kodi/unwrapped.nix {
+-    useWayland = true;
+-  };
+-
+-  kodiGBM = callPackage ../applications/video/kodi/unwrapped.nix {
+-    useGbm = true;
+-  };
+-
+   kodiPackages = recurseIntoAttrs (callPackage ../applications/video/kodi/packages.nix {});
  
--  kodiPlainWayland = callPackage ../applications/video/kodi {
-+  kodiPlainWayland = callPackage ../applications/video/kodi/unwrapped.nix {
-     useWayland = true;
+-  kodi = wrapKodi {
+-    kodi = kodiPlain;
+-  };
++  kodi = callPackage ../applications/video/kodi/unwrapped.nix { };
+ 
+-  kodi-wayland = wrapKodi {
+-    kodi = kodiPlainWayland;
++  kodi-wayland = callPackage ../applications/video/kodi/unwrapped.nix {
++    useWayland = true;
    };
  
--  kodiGBM = callPackage ../applications/video/kodi {
-+  kodiGBM = callPackage ../applications/video/kodi/unwrapped.nix {
-     useGbm = true;
+-  kodi-gbm = wrapKodi {
+-    kodi = kodiGBM;
++  kodi-gbm = callPackage ../applications/video/kodi/unwrapped.nix {
++    useGbm = true;
    };
  
+   kodi-cli = callPackage ../tools/misc/kodi-cli { };
