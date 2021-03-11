@@ -1,19 +1,17 @@
-From: "mdlayher" <mdlayher@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go_1_15: 1.15.8 -> 1.15.10, go_1_16: 1.16 -> 1.16.2
-Date: Thu, 11 Mar 2021 16:46:47 +0000
-Message-ID: <115962.r609980074@nixpkgs.nixlore.dev>
-In-Reply-To: <115962@nixpkgs.nixlore.dev>
-References: <115962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [20.09] nixUnstable: 2.4pre20201205_a5d85d0 -> 2.4pre20210308_1c0e3e4, hydra-unstable: 2020-10-20 -> 2021-03-10
+Date: Thu, 11 Mar 2021 16:48:06 +0000
+Message-ID: <115947.r609981531@nixpkgs.nixlore.dev>
+In-Reply-To: <115947@nixpkgs.nixlore.dev>
+References: <115947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115962#pullrequestreview-609980074
-X-GitHub-Login: mdlayher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115947#pullrequestreview-609981531
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM.
-
-Reviewed-by: mdlayher <mdlayher@users.noreply.github.com>
+Reviewed-by: roberth <roberth@users.noreply.github.com>
