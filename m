@@ -1,22 +1,21 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "maxhille" <maxhille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btcpayserver: 1.0.6.8 -> 1.0.7.0
-Date: Thu, 11 Mar 2021 15:48:12 +0000
-Message-ID: <115954.r609913631@nixpkgs.nixlore.dev>
-In-Reply-To: <115954@nixpkgs.nixlore.dev>
-References: <115954@nixpkgs.nixlore.dev>
+Subject: Brave and Wayland
+Date: Thu, 11 Mar 2021 15:49:21 +0000
+Message-ID: <115956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115954#pullrequestreview-609913631
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115956
+X-GitHub-Login: maxhille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I want to run Brave as a native Wayland app with working screensharing on Sway. As I already had set up Chromium a while ago to do the same I kind of knew what to do already. I prepared two changes which I am running right now and which seem to work:
 
-Things tested:
-- `pkgs/applications/blockchains/nbxplorer./update.sh` and
-   `pkgs/applications/blockchains/btcpayserver/update.sh` produce the same content as this PR.
-- The package builds and the nix-bitcoin VM test succeeds.
+* 185218ce8ef1ea39a34de49405ee215732c6f552 adds the Pipewire client library to the package to make Wayland screensharing work. There are continuous error outputs on the console while sharing the screen but it seems to work fine.
+* b5eec621761fa8935c9dcf596d3c631cfddead78 adds a way to let the user supply command line arguments via a config file. This is how Arch has it set up. The Nix Chromium build makes this possible via a more elaborate Chromium package.
 
-Reviewed-by: erikarvstedt <erikarvstedt@users.noreply.github.com>
+Since maintaining user modified Nix packages is very annoying and I am too stupid to inject the Pipewire depedency via an overlay, I open this issue so we can maybe get these changes Nix-upstream and use this as a place to track the progress of making Brave in NixOS run well in Wayland.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/115956
