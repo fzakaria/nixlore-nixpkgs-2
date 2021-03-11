@@ -1,20 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fio: 3.25 -> 3.26
-Date: Thu, 11 Mar 2021 12:03:58 +0000
-Message-ID: <115923.c796688221@nixpkgs.nixlore.dev>
-In-Reply-To: <115923@nixpkgs.nixlore.dev>
-References: <115923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pywebview: 3.3.1 -> 3.4
+Date: Thu, 11 Mar 2021 12:11:58 +0000
+Message-ID: <115915.c796692448@nixpkgs.nixlore.dev>
+In-Reply-To: <115915@nixpkgs.nixlore.dev>
+References: <115915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115923#issuecomment-796688221
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115915#issuecomment-796692448
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115923` at 2476dace run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+With the new version the run.sh scripts now exits with an error code when a test fails (https://github.com/r0x0r/pywebview/compare/3.3.1...3.4#diff-dd0c9cda3917fccebea6cea8d3fb46f46e4fbbeda2d6939864c9aaa9fc9c9571) - the build therefore now fails as expected when _not_ skipping the flaky test.
 
-  2 packages built successfully:
-
-- fio <https://gist.github.com/d632a87fc84ea2be1df482b1fb5ff4c6>
-- xfstests <https://gist.github.com/dbe90af658694c4c08d44818ab369463>
+GitHub seems not to like the above link ... https://github.com/r0x0r/pywebview/commit/81d32b04e7bf5e63edb09cf7830473208d3bde12 is the corresponding commit.
