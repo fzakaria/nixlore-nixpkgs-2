@@ -1,29 +1,68 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: packaging request: chromium-bsu (arcade game)
-Date: Thu, 11 Mar 2021 22:05:41 +0000
-Message-ID: <115993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fhs-userenv-bubblewrap: Add store path to readlink
+Date: Thu, 11 Mar 2021 22:08:16 +0000
+Message-ID: <115936.c797082546@nixpkgs.nixlore.dev>
+In-Reply-To: <115936@nixpkgs.nixlore.dev>
+References: <115936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115993
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115936#issuecomment-797082546
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-> Chromium B.S.U. is a fast paced, arcade-style, top-scrolling space shooter.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-This package is available in the Gentoo package repository: https://packages.gentoo.org/packages/games-action/chromium-bsu; [ebuild](https://gitweb.gentoo.org/repo/gentoo.git/tree/games-action/chromium-bsu/chromium-bsu-0.9.15.1-r1.ebuild) (the ebuild isn't for the latest released version, tho)
+Result of `nixpkgs-review pr 115936` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Metadata**
+47 packages built:
 
-* `pname = "chromium-bsu"`
-* homepage URL: http://chromium-bsu.sourceforge.net/
-* source URL: `mirror://sourceforge/${pname}/${pname}-${version}.tar.gz`
-  gentoo url, nixos has an equivalent to the sourceforge mirrors, but I don't know how to translate it.
-  see also: http://sf.net/projects/chromium-bsu/files
-* license: (according to gentoo) `Clarified-Artistic`, (according to project homepage) [The "Artistic License"](http://chromium-bsu.sourceforge.net/LICENSE)
-* platforms: unix. requires OpenGL
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/115993
+- Sylk
+- android-studio (androidStudioPackages.stable)
+- androidStudioPackages.beta
+- androidStudioPackages.canary
+- androidStudioPackages.dev
+- anki-bin
+- apple-music-electron
+- bottles
+- chrysalis
+- deltachat-electron
+- devdocs-desktop
+- electronplayer
+- irccloud
+- joplin-desktop
+- keeweb
+- kodiPlugins.steam-launcher
+- ledger-live-desktop
+- lens
+- lunar-client
+- lutris
+- lutris-free
+- marktext
+- minetime
+- molotov
+- mycrypto
+- notable
+- nuclear
+- p3x-onenote
+- playonlinux
+- plexamp
+- protontricks
+- radicle-upstream
+- rambox-pro
+- runwayml
+- ssb-patchwork
+- standardnotes
+- station
+- steam
+- steam-run
+- steam-run-native
+- steamcmd
+- timeular
+- trezor-suite
+- tusk
+- unityhub
+- wootility
+- zettlr
