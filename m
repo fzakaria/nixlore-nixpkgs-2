@@ -1,33 +1,63 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "Cyril Cohen" <cohen@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coqPackages.mathcomp-analysis: 0.3.1 -> 0.3.6
-Date: Thu, 11 Mar 2021 21:49:01 +0000
-Message-ID: <115992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coqPackages.mathcomp-analysis: 0.3.1 -> 0.3.6
+Date: Thu, 11 Mar 2021 21:49:02 +0000
+Message-ID: <115992.patch.f16c416fc6fe@nixpkgs.nixlore.dev>
+In-Reply-To: <115992@nixpkgs.nixlore.dev>
+References: <115992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115992/commits/f16c416fc6feab978b95cfd0776d0813c7e4fe08
 X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updating coqPackages.mathcomp-analysis
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115992
-base-commit: 381af7aa3f0880250ddc9bd4b221705feecdd444
+ .../coq-modules/mathcomp-analysis/default.nix | 21 ++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/coq-modules/mathcomp-analysis/default.nix b/pkgs/development/coq-modules/mathcomp-analysis/default.nix
+index 7d63c903795c..003727c608fc 100644
+--- a/pkgs/development/coq-modules/mathcomp-analysis/default.nix
++++ b/pkgs/development/coq-modules/mathcomp-analysis/default.nix
+@@ -1,17 +1,24 @@
+ { coq, mkCoqDerivation, mathcomp, mathcomp-finmap, mathcomp-bigenough, mathcomp-real-closed,
+-  lib, version ? null }:
++  hierarchy-builder, lib, version ? null }:
+ 
+-with lib; mkCoqDerivation {
++with lib;
++let mca = mkCoqDerivation {
+ 
+   namePrefix = [ "coq" "mathcomp" ];
+   pname = "analysis";
+   owner = "math-comp";
+ 
++  release."0.3.6".sha256 = "0g2j7b2hca4byz62ssgg90bkbc8wwp7xkb2d3225bbvihi92b4c5";
++  release."0.3.4".sha256 = "18mgycjgg829dbr7ps77z6lcj03h3dchjbj5iir0pybxby7gd45c";
++  release."0.3.3".sha256 = "1m2mxcngj368vbdb8mlr91hsygl430spl7lgyn9qmn3jykack867";
+   release."0.3.1".sha256 = "1iad288yvrjv8ahl9v18vfblgqb1l5z6ax644w49w9hwxs93f2k8";
+   release."0.2.3".sha256 = "0p9mr8g1qma6h10qf7014dv98ln90dfkwn76ynagpww7qap8s966";
+ 
+   inherit version;
+   defaultVersion = with versions; switch [ coq.version mathcomp.version ]  [
++      { cases = [ (range "8.11" "8.13") "1.12.0" ];             out = "0.3.6"; }
++      { cases = [ (range "8.11" "8.13") "1.11.0" ];             out = "0.3.4"; }
++      { cases = [ (range "8.10" "8.12") "1.11.0" ];             out = "0.3.3"; }
+       { cases = [ (range "8.10" "8.11") "1.11.0" ];             out = "0.3.1"; }
+       { cases = [ (range "8.8"  "8.11") (range "1.8" "1.10") ]; out = "0.2.3"; }
+     ] null;
+@@ -25,4 +32,12 @@ with lib; mkCoqDerivation {
+     maintainers = [ maintainers.cohencyril ];
+     license = licenses.cecill-c;
+   };
+-}
++}; in
++mca.overrideAttrs (o:
++  let ext = { propagatedBuildInputs = o.propagatedBuildInputs
++                                      ++ [ hierarchy-builder ]; };
++  in with versions; switch o.version [
++    {case = "dev";        out = ext;}
++    {case = isGe "0.3.4"; out = ext;}
++  ] {}
++)
