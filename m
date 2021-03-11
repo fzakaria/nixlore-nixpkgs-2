@@ -1,33 +1,35 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fioctl: init at v0.14.1
-Date: Thu, 11 Mar 2021 03:28:01 +0000
-Message-ID: <115885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add matthewcroughan
+Date: Thu, 11 Mar 2021 03:28:02 +0000
+Message-ID: <115885.patch.28719c5f6262@nixpkgs.nixlore.dev>
+In-Reply-To: <115885@nixpkgs.nixlore.dev>
+References: <115885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115885/commits/28719c5f626212a475d6be57c9d30e1d45076074
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add [fioctl](https://github.com/foundriesio/fioctl).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115885
-base-commit: 22e17d823d6f3591d7ad3ff7e120a3f1814d71e4
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2d122346fca5..dcd1f2ea970f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10602,6 +10602,12 @@
+     githubId = 3674056;
+     name = "Asad Saeeduddin";
+   };
++  matthewcroughan = {
++    email = "matt@croughan.sh";
++    github = "matthewcroughan";
++    githubId = 26458780;
++    name = "Matthew Croughan";
++  };
+   ngerstle = {
+     name = "Nicholas Gerstle";
+     email = "ngerstle@gmail.com";
