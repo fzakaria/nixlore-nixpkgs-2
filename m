@@ -1,33 +1,59 @@
-From: "Woky" <pampu.s.andrei@gmail.com>
+From: "Andrei Pampu" <pampu.s.andrei@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] jackett: remove unecessary newline
-Date: Thu, 11 Mar 2021 15:09:32 +0000
-Message-ID: <115945.patch.142a8c7627a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] jackett: 0.17.671 -> 0.17.677
+Date: Thu, 11 Mar 2021 15:09:33 +0000
+Message-ID: <115945.patch.3e41ea473218@nixpkgs.nixlore.dev>
 In-Reply-To: <115945@nixpkgs.nixlore.dev>
 References: <115945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115945/commits/142a8c7627a248905eafdc8f760862e86e42bd2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115945/commits/3e41ea4732185030e4f6852b47dc3319fa44e403
 X-GitHub-Login: andreisergiu98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/servers/jackett/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/servers/jackett/default.nix | 22 +++++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
-index 063f2cc14f8d..286a5ffe01f3 100644
+index 286a5ffe01f3..5d7fb7027e46 100644
 --- a/pkgs/servers/jackett/default.nix
 +++ b/pkgs/servers/jackett/default.nix
-@@ -17,8 +17,7 @@ stdenv.mkDerivation rec {
+@@ -1,12 +1,24 @@
+ { lib, stdenv, fetchurl, dotnetCorePackages, makeWrapper, curl, icu60, openssl, zlib, nixosTests }:
  
-     makeWrapper "${dotnetCorePackages.netcore_3_1}/bin/dotnet" $out/bin/Jackett \
-       --add-flags "$out/share/${pname}-${version}/jackett.dll" \
--      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [
--          curl icu60 openssl zlib ]}
-+      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ curl icu60 openssl zlib ]}
-   '';
+-stdenv.mkDerivation rec {
++let
++  suffix = {
++    x86_64-linux = "LinuxAMDx64";
++    aarch64-linux = "LinuxARM64";
++    x86_64-darwin = "macOS";
++  }."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++  hash = {
++    x86_64-linux = "1mpm8kji4npc44cs51r75xxdq74gxxdnfffazlbgypcabcb46gzp";
++    aarch64-linux = "18slsjzqs52frmbq6a0c3zrpa5fgf9sfxmzbkrffllc8m54rhcjn";
++    x86_64-darwin = "161df7s2skg8wbd7kpbs9qhyka0ywqcbc44zpz4c16mvax0a6wls";
++  }."${stdenv.hostPlatform.system}";
++
++in stdenv.mkDerivation rec {
+   pname = "jackett";
+-  version = "0.17.671";
++  version = "0.17.677";
  
-   passthru.tests = {
+   src = fetchurl {
+-    url = "https://github.com/Jackett/Jackett/releases/download/v${version}/Jackett.Binaries.LinuxAMDx64.tar.gz";
+-    sha256 = "19yhfyznkqdwj408hz5481lvaz7ri6sib7bsmh0lxg0mvx35rq9r";
++    url = "https://github.com/Jackett/Jackett/releases/download/v${version}/Jackett.Binaries.${suffix}.tar.gz";
++    sha256 = hash;
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -29,6 +41,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/Jackett/Jackett/";
+     license = licenses.gpl2Only;
+     maintainers = with maintainers; [ edwtjo nyanloutre purcell ];
+-    platforms = platforms.all;
++    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" ];
+   };
+ }
