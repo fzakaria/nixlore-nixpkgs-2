@@ -1,29 +1,31 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: packaging request: kaitai_compress
-Date: Thu, 11 Mar 2021 13:29:35 +0000
-Message-ID: <115931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitleaks: 7.2.2 -> 7.3.0
+Date: Thu, 11 Mar 2021 13:31:23 +0000
+Message-ID: <115844.r609760852@nixpkgs.nixlore.dev>
+In-Reply-To: <115844@nixpkgs.nixlore.dev>
+References: <115844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115931
-X-GitHub-Login: armijnhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115844#pullrequestreview-609760852
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-kaitai_compress is a helper package for use in the Kaitai Struct runtime environment providing some extra functionality. Currently nixpkgs only has the Python runtime environment for Kaitai Struct but more could follow in the future. I am wondering what the best way to package this would be:
+Approved.
 
-* supplying it as an input to the kaitai struct runtime environment
-* creating a separate module and somehow combining it
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/115844#issuecomment-796735068)
+- [ ] all depending packages build
+- [x] tested on x86_64
 
-Guidance would be appreciated. I think the first would be the easiest, but not entirely sure.
+```bash
+...ew/pr-115844]$ ./results/gitleaks/bin/gitleaks --version
+7.3.0
+...ew/pr-115844]$ ./results/gitleaks/bin/gitleaks -p /home/nix-pkg/nixpkgs/
+INFO[0000] opening /home/nix-pkg/nixpkgs/                   
+^CWARN[0029] halting gitleaks scan
+```
 
-**Metadata**
+Update looks good to me.
 
-* homepage URL: http://kaitai.io/
-* source URL: https://github.com/kaitai-io/kaitai_compress
-* license: MIT
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/115931
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
