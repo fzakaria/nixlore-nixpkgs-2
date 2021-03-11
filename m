@@ -1,31 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pywebview: 3.3.1 -> 3.4
-Date: Thu, 11 Mar 2021 10:15:11 +0000
-Message-ID: <115915.c796626645@nixpkgs.nixlore.dev>
-In-Reply-To: <115915@nixpkgs.nixlore.dev>
-References: <115915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3.pkgs.django-cacheops: init at 5.1
+Date: Thu, 11 Mar 2021 10:21:18 +0000
+Message-ID: <115916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115915#issuecomment-796626645
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115916
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115915` at dd5f0947 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  3 packages built successfully:
+Needed for Funkwhale
 
-- jellyfin-mpv-shim <https://gist.github.com/55fc5b537dfd1d403a6c6cc9d9fce857>
-- python38Packages.pywebview <https://gist.github.com/c95c1c7abb911fbdfd9f117cc364d5da>
-- python39Packages.pywebview <https://gist.github.com/a797ac1bb568636ae2e6a3bc669511fc>
+###### Things done
 
---------
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Result of `nixpkgs-review pr 115915` at dd5f0947 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- jellyfin-mpv-shim <https://gist.github.com/4f1830919a30599eccaf24b1398a21b3>
-- python38Packages.pywebview <https://gist.github.com/a146050fb2b763825e57eca0200b69ae>
-- python39Packages.pywebview <https://gist.github.com/7e5200519f2e7e584474196c00502b37>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115916
+base-commit: d02b1cc8ed29b6967119fd95267ee1a955015d59
