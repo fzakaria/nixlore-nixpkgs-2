@@ -1,32 +1,39 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] azure-cli: 2.18.0 -> 2.20.0
-Date: Thu, 11 Mar 2021 20:01:05 +0000
-Message-ID: <115983@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] python3Packages.azure-core: 1.10.0 -> 1.12.0
+Date: Thu, 11 Mar 2021 20:01:06 +0000
+Message-ID: <115983.patch.992140a40b3d@nixpkgs.nixlore.dev>
+In-Reply-To: <115983@nixpkgs.nixlore.dev>
+References: <115983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115983/commits/992140a40b3d2f0bf0ee0cf72298eb6a8a83bb99
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-routine bump
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115983
-base-commit: 06e916ee7901b4b1252306ae767f0460bee5e70f
+ pkgs/development/python-modules/azure-core/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/azure-core/default.nix b/pkgs/development/python-modules/azure-core/default.nix
+index e91a0fb07493..2bcb4d42646c 100644
+--- a/pkgs/development/python-modules/azure-core/default.nix
++++ b/pkgs/development/python-modules/azure-core/default.nix
+@@ -14,14 +14,14 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "1.10.0";
++  version = "1.12.0";
+   pname = "azure-core";
+   disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+     extension = "zip";
+-    sha256 = "b9cddf3eb239e32b14cf44750b21d7bc8d78b82aa53d57628523598dcd006803";
++    sha256 = "adf2b1c6ef150a92295b4b405f982a9d2c55c4846728cb14760ca592acbb09ec";
+   };
+ 
+   propagatedBuildInputs = [
