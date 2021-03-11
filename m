@@ -1,26 +1,26 @@
 From: "Steven Pease" <peasteven@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cocoapods: 1.10.0 -> 1.10.1
-Date: Thu, 11 Mar 2021 21:13:38 +0000
-Message-ID: <115989.patch.108aa14927f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cocoapods-beta: 1.10.0 -> 1.10.1
+Date: Thu, 11 Mar 2021 21:13:39 +0000
+Message-ID: <115989.patch.b2942f0e2aa2@nixpkgs.nixlore.dev>
 In-Reply-To: <115989@nixpkgs.nixlore.dev>
 References: <115989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115989/commits/108aa14927f7d3c04e8a6292d0a97e980291135b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115989/commits/b2942f0e2aa2821e0904fc280eed4cd828e39a16
 X-GitHub-Login: spease
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/mobile/cocoapods/Gemfile.lock | 22 +++++-----
- pkgs/development/mobile/cocoapods/gemset.nix  | 40 +++++++++----------
+ .../mobile/cocoapods/Gemfile-beta.lock        | 22 +++++-----
+ .../mobile/cocoapods/gemset-beta.nix          | 40 +++++++++----------
  2 files changed, 31 insertions(+), 31 deletions(-)
 
-diff --git a/pkgs/development/mobile/cocoapods/Gemfile.lock b/pkgs/development/mobile/cocoapods/Gemfile.lock
-index d4de7cd698d7..cf718b02c087 100644
---- a/pkgs/development/mobile/cocoapods/Gemfile.lock
-+++ b/pkgs/development/mobile/cocoapods/Gemfile.lock
+diff --git a/pkgs/development/mobile/cocoapods/Gemfile-beta.lock b/pkgs/development/mobile/cocoapods/Gemfile-beta.lock
+index 9c5e10d3a482..6f4522ebf1c9 100644
+--- a/pkgs/development/mobile/cocoapods/Gemfile-beta.lock
++++ b/pkgs/development/mobile/cocoapods/Gemfile-beta.lock
 @@ -1,8 +1,8 @@
  GEM
    remote: https://rubygems.org/
@@ -88,10 +88,10 @@ index d4de7cd698d7..cf718b02c087 100644
        thread_safe (~> 0.1)
      xcodeproj (1.19.0)
        CFPropertyList (>= 2.3.3, < 4.0)
-diff --git a/pkgs/development/mobile/cocoapods/gemset.nix b/pkgs/development/mobile/cocoapods/gemset.nix
-index 732d2a2cdd8d..90c1687aeaba 100644
---- a/pkgs/development/mobile/cocoapods/gemset.nix
-+++ b/pkgs/development/mobile/cocoapods/gemset.nix
+diff --git a/pkgs/development/mobile/cocoapods/gemset-beta.nix b/pkgs/development/mobile/cocoapods/gemset-beta.nix
+index 195f0901a19c..9c18d393bcb9 100644
+--- a/pkgs/development/mobile/cocoapods/gemset-beta.nix
++++ b/pkgs/development/mobile/cocoapods/gemset-beta.nix
 @@ -5,10 +5,10 @@
      platforms = [];
      source = {
@@ -105,7 +105,7 @@ index 732d2a2cdd8d..90c1687aeaba 100644
    };
    addressable = {
      dependencies = ["public_suffix"];
-@@ -45,10 +45,10 @@
+@@ -47,10 +47,10 @@
      platforms = [];
      source = {
        remotes = ["https://rubygems.org"];
@@ -118,7 +118,7 @@ index 732d2a2cdd8d..90c1687aeaba 100644
    };
    claide = {
      groups = ["default"];
-@@ -66,10 +66,10 @@
+@@ -68,10 +68,10 @@
      platforms = [];
      source = {
        remotes = ["https://rubygems.org"];
@@ -131,7 +131,7 @@ index 732d2a2cdd8d..90c1687aeaba 100644
    };
    cocoapods-core = {
      dependencies = ["activesupport" "addressable" "algoliasearch" "concurrent-ruby" "fuzzy_match" "nap" "netrc" "public_suffix" "typhoeus"];
-@@ -77,10 +77,10 @@
+@@ -79,10 +79,10 @@
      platforms = [];
      source = {
        remotes = ["https://rubygems.org"];
@@ -144,7 +144,7 @@ index 732d2a2cdd8d..90c1687aeaba 100644
    };
    cocoapods-deintegrate = {
      groups = ["default"];
-@@ -153,10 +153,10 @@
+@@ -161,10 +161,10 @@
      platforms = [];
      source = {
        remotes = ["https://rubygems.org"];
@@ -156,8 +156,8 @@ index 732d2a2cdd8d..90c1687aeaba 100644
 +    version = "1.1.8";
    };
    escape = {
-     source = {
-@@ -182,10 +182,10 @@
+     groups = ["default"];
+@@ -192,10 +192,10 @@
      platforms = [];
      source = {
        remotes = ["https://rubygems.org"];
@@ -170,7 +170,7 @@ index 732d2a2cdd8d..90c1687aeaba 100644
    };
    fourflusher = {
      groups = ["default"];
-@@ -229,30 +229,30 @@
+@@ -243,30 +243,30 @@
      platforms = [];
      source = {
        remotes = ["https://rubygems.org"];
@@ -206,8 +206,8 @@ index 732d2a2cdd8d..90c1687aeaba 100644
 +    version = "5.14.4";
    };
    molinillo = {
-     source = {
-@@ -333,10 +333,10 @@
+     groups = ["default"];
+@@ -355,10 +355,10 @@
      platforms = [];
      source = {
        remotes = ["https://rubygems.org"];
