@@ -1,16 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/privoxy: add https and settings options
-Date: Thu, 11 Mar 2021 07:19:51 +0000
-Message-ID: <115005.c796522175@nixpkgs.nixlore.dev>
-In-Reply-To: <115005@nixpkgs.nixlore.dev>
-References: <115005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [staging] openssh: 8.4p1 -> 8.5p1 and refactor
+Date: Thu, 11 Mar 2021 09:05:46 +0000
+Message-ID: <115012.rc592180731@nixpkgs.nixlore.dev>
+In-Reply-To: <115012.rc586732930@nixpkgs.nixlore.dev>
+References: <115012@nixpkgs.nixlore.dev> <115012.rc586732930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115005#issuecomment-796522175
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115012#discussion_r592180731
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an actual mistake: I fixed it in 7962df46feb. I tested your configuration in VM and now it's working.
-Thank you for reporting it.
+> diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +  configureFlags = [
+> +    "--sbindir=\${out}/bin"
+> +    "--localstatedir=/var"
+> +    "--with-pid-dir=/run"
+> +    "--with-mantype=man"
+> +    "--with-libedit=yes"
+> +    "--disable-strip"
+> +    (if pam != null then "--with-pam" else "--without-pam")
+
+``? null`` is not cleaner because it hides if the input is actually null all the time.
