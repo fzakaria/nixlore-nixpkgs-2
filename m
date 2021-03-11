@@ -1,51 +1,38 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "spease" <spease@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: PulseEffects on PipeWire frequently crashes when removing input device.
-Date: Thu, 11 Mar 2021 21:12:57 +0000
-Message-ID: <115988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cocoapods / cocoapods-beta: 1.10.0 -> 1.10.1
+Date: Thu, 11 Mar 2021 21:13:37 +0000
+Message-ID: <115989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115988
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115989
+X-GitHub-Login: spease
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
+Update cocoapods
 
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Insert bluetooth headphones.
-2. Start PulseEffects.
-3. Disconnect bluetooth headphones.
-
-Other programs also seem a little confused when audio devices appear or disappear however they don't tend to crash, they just don't see new devices generally.
-
-**Additional context**
-https://github.com/NixOS/nixpkgs/issues/102547
-
-**Notify maintainers**
-@jtojnar 
-
-**Metadata**
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.100, NixOS, 21.05pre275232.29b0d4d0b60 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(kevincox): `""`
- - channels(root): `"nixos-21.05pre275232.29b0d4d0b60, nixpkgs-21.05pre271547.a964d7094a3"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-- pulseeffects-pw
-module:
-- services.pipewire
+###### Things done
 ```
+./update
+```
+Used preexisting update script.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+@peterromfeldhk @lilyball
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/115988
+GitHub: https://github.com/NixOS/nixpkgs/pull/115989
+base-commit: fde0082ca4b830b1d9d69b4f4189322512f067d7
