@@ -1,55 +1,35 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jellyfin: 10.6.4 -> 10.7.0
-Date: Thu, 11 Mar 2021 22:58:52 +0000
-Message-ID: <115999.patch.10af81d98595@nixpkgs.nixlore.dev>
-In-Reply-To: <115999@nixpkgs.nixlore.dev>
-References: <115999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mcfgthreads: fix syntax
+Date: Thu, 11 Mar 2021 22:59:27 +0000
+Message-ID: <116000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115999/commits/10af81d98595accadbea7d7b6e7d73635e7572a5
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116000
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/jellyfin/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+PR #115603 / 8ad96b7786134cba3d856ad5572080cef94f1640 introduced a
+syntax error by introducing an '' inside an indented string and thus a
+syntax error. Was merged despite the failing ofborg check.
 
-diff --git a/pkgs/servers/jellyfin/default.nix b/pkgs/servers/jellyfin/default.nix
-index caca89bfd0db..1d74f956acbc 100644
---- a/pkgs/servers/jellyfin/default.nix
-+++ b/pkgs/servers/jellyfin/default.nix
-@@ -18,12 +18,12 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "jellyfin";
--  version = "10.6.4";
-+  version = "10.7.0";
- 
-   # Impossible to build anything offline with dotnet
-   src = fetchurl {
-     url = "https://repo.jellyfin.org/releases/server/portable/versions/stable/combined/${version}/jellyfin_${version}.tar.gz";
--    sha256 = "OqN070aUKPk0dXAy8R/lKUnSWen+si/AJ6tkYh5ibqo=";
-+    sha256 = "sha256-63T1EBjtTWxg41W5gBDYCthgnokZ/e/B1s6BmymO32w=";
-   };
- 
-   buildInputs = [
-@@ -32,7 +32,7 @@ in stdenv.mkDerivation rec {
-   ];
- 
-   propagatedBuildInputs = [
--    dotnetCorePackages.aspnetcore_3_1
-+    dotnetCorePackages.aspnetcore_5_0
-     sqlite
-   ];
- 
-@@ -41,7 +41,7 @@ in stdenv.mkDerivation rec {
-   installPhase = ''
-     install -dm 755 "$out/opt/jellyfin"
-     cp -r * "$out/opt/jellyfin"
--    makeWrapper "${dotnetCorePackages.aspnetcore_3_1}/bin/dotnet" $out/bin/jellyfin \
-+    makeWrapper "${dotnetCorePackages.aspnetcore_5_0}/bin/dotnet" $out/bin/jellyfin \
-       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [
-         sqlite fontconfig freetype stdenv.cc.cc.lib
-       ]}:$out/opt/jellyfin/runtimes/${runtimeDir}/native/" \
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116000
+base-commit: 793bc75c811ba532a3fe7d9d278f5bf60846312c
