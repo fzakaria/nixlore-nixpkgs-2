@@ -1,36 +1,29 @@
-From: "Olli Helenius" <liff@iki.fi>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.hcloud: 1.10.0 -> 1.11.0
-Date: Thu, 11 Mar 2021 19:42:25 +0000
-Message-ID: <115981.patch.66dce5b3f5f6@nixpkgs.nixlore.dev>
-In-Reply-To: <115981@nixpkgs.nixlore.dev>
-References: <115981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [20.09] podman: 2.1.0 -> 3.0.1
+Date: Thu, 11 Mar 2021 19:44:06 +0000
+Message-ID: <115977.c797000967@nixpkgs.nixlore.dev>
+In-Reply-To: <115977@nixpkgs.nixlore.dev>
+References: <115977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115981/commits/66dce5b3f5f66dae813bb28069b080a123337e40
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115977#issuecomment-797000967
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hcloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 115977` at 006ee14f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/hcloud/default.nix b/pkgs/development/python-modules/hcloud/default.nix
-index 8f9d69a8941d..192589cdc8fb 100644
---- a/pkgs/development/python-modules/hcloud/default.nix
-+++ b/pkgs/development/python-modules/hcloud/default.nix
-@@ -12,11 +12,11 @@
- 
- buildPythonPackage rec {
-   pname = "hcloud";
--  version = "1.10.0";
-+  version = "1.11.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "11sdyays90lmkbdxhllc8ccx0xhrafb7dknqgjlrfpzq04v67vyy";
-+    sha256 = "1yq7g9hk6b95nqd0f7kvh9r8ij8k9hs6gmjif83qip98xvkdwf0b";
-   };
- 
-   propagatedBuildInputs = [ future requests python-dateutil ];
+  2 packages built successfully:
+
+- podman
+- podman-unwrapped <https://gist.github.com/1b7a6a2877a1f033711e664de0e43e59>
+
+--------
+
+Result of `nixpkgs-review pr 115977` at 006ee14f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- podman
+- podman-unwrapped <https://gist.github.com/ca2c03468517f0b060371611074de99f>
