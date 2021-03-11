@@ -1,15 +1,35 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixUnstable: 2.4pre20201205_a5d85d0 -> 2.4pre20210308_1c0e3e4
-Date: Thu, 11 Mar 2021 00:17:18 +0000
-Message-ID: <114786.c796313293@nixpkgs.nixlore.dev>
-In-Reply-To: <114786@nixpkgs.nixlore.dev>
-References: <114786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] sage dependency updates
+Date: Thu, 11 Mar 2021 00:57:31 +0000
+Message-ID: <114881.c796336911@nixpkgs.nixlore.dev>
+In-Reply-To: <114881@nixpkgs.nixlore.dev>
+References: <114881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114786#issuecomment-796313293
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114881#issuecomment-796336911
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 It bumps nix further and hydra such that it can build against the most recent Nix without patches.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 114881` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+14 packages built:
+
+- arb
+- giac
+- giac-with-xcas
+- palp
+- python38Packages.cypari2
+- python38Packages.cysignals
+- python38Packages.fpylll
+- python38Packages.pplpy
+- python39Packages.cypari2
+- python39Packages.cysignals
+- python39Packages.fpylll
+- python39Packages.pplpy
+- rankwidth
+- sympow
