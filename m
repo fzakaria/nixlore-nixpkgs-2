@@ -1,64 +1,116 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mtd-utils: 2.1.1 -> 2.1.2
-Date: Thu, 11 Mar 2021 18:39:36 +0000
-Message-ID: <115972.patch.04cddeced705@nixpkgs.nixlore.dev>
-In-Reply-To: <115972@nixpkgs.nixlore.dev>
-References: <115972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.altair: propagate jinja2 as buildInput
+Date: Thu, 11 Mar 2021 18:39:41 +0000
+Message-ID: <115971.c796956042@nixpkgs.nixlore.dev>
+In-Reply-To: <115971@nixpkgs.nixlore.dev>
+References: <115971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115972/commits/04cddeced705e6fb8d81dcb5cc24f860612dd50d
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115971#issuecomment-796956042
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/mtdutils/default.nix | 24 ++++++++++-----------
- 1 file changed, 11 insertions(+), 13 deletions(-)
+Result of `nixpkgs-review pr 115971` at 868d15be run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/filesystems/mtdutils/default.nix b/pkgs/tools/filesystems/mtdutils/default.nix
-index d753e7c52042..5c89a5b3c323 100644
---- a/pkgs/tools/filesystems/mtdutils/default.nix
-+++ b/pkgs/tools/filesystems/mtdutils/default.nix
-@@ -1,30 +1,28 @@
--{ lib, stdenv, fetchurl, autoreconfHook, pkg-config, cmocka, acl, libuuid, lzo, zlib, zstd }:
--
-+{ stdenv, fetchurl, autoreconfHook, pkgconfig, cmocka, acl, libuuid, lzo, zlib, zstd, lib }:
- stdenv.mkDerivation rec {
-   pname = "mtd-utils";
--  version = "2.1.1";
-+  version = "2.1.2";
- 
-   src = fetchurl {
-     url = "ftp://ftp.infradead.org/pub/${pname}/${pname}-${version}.tar.bz2";
--    sha256 = "1lijl89l7hljx8xx70vrz9srd3h41v5gh4b0lvqnlv831yvyh5cd";
-+    sha256 = "sha256-itTF80cW1AZGqihySi9WFtMlpvEZJU+RTiaXbx926dY=";
-   };
- 
--  nativeBuildInputs = [ autoreconfHook pkg-config ] ++ lib.optional doCheck cmocka;
-+  nativeBuildInputs = [ autoreconfHook pkgconfig ] ++ lib.optional doCheck cmocka;
-   buildInputs = [ acl libuuid lzo zlib zstd ];
- 
--  configureFlags = [
--    (lib.enableFeature doCheck "unit-tests")
--    (lib.enableFeature doCheck "tests")
-+  configureFlags = with lib; [
-+    (enableFeature doCheck "unit-tests")
-+    (enableFeature doCheck "tests")
-   ];
--  enableParallelBuilding = true;
- 
-   doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
- 
--  meta = {
-+  meta = with lib; {
-     description = "Tools for MTD filesystems";
--    license = lib.licenses.gpl2Plus;
-+    license = licenses.gpl2Plus;
-     homepage = "http://www.linux-mtd.infradead.org/";
--    maintainers = with lib.maintainers; [ viric ];
--    platforms = with lib.platforms; linux;
-+    maintainers = with maintainers; [ viric superherointj ];
-+    platforms = with platforms; linux;
-   };
- }
+  3 packages built successfully:
+
+- python38Packages.altair <https://gist.github.com/6be9a3c96f59ddd3eff7b6351ad67c97>
+- python39Packages.altair <https://gist.github.com/aa87562045e25c8a832a328d91d95ba1>
+- streamlit <https://gist.github.com/7648b840369e0c50be9d05de94c479ec>
+
+  2 suggestions:
+
+- warning: duplicate-check-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/duplicate-check-inputs.md>
+
+Dependencies listed in `propagatedBuildInputs` should not be repeated in `checkInputs`.
+
+Detected duplicates:
+
+- python3.8-Jinja2-2.11.3
+
+Near pkgs/development/python-modules/altair/default.nix:39:3:
+```
+   |
+39 |   checkInputs = [
+   |   ^
+```
+Near pkgs/development/python-modules/altair/default.nix:29:3:
+```
+   |
+29 |   propagatedBuildInputs = [
+   |   ^
+```
+- warning: duplicate-check-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/duplicate-check-inputs.md>
+
+Dependencies listed in `propagatedBuildInputs` should not be repeated in `checkInputs`.
+
+Detected duplicates:
+
+- python3.9-Jinja2-2.11.3
+
+Near pkgs/development/python-modules/altair/default.nix:39:3:
+```
+   |
+39 |   checkInputs = [
+   |   ^
+```
+Near pkgs/development/python-modules/altair/default.nix:29:3:
+```
+   |
+29 |   propagatedBuildInputs = [
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 115971` at 868d15be run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- python38Packages.altair <https://gist.github.com/ccfaf8d113127af3a5e5c18d480d6a70>
+- python39Packages.altair <https://gist.github.com/4930f655534050905880aa78be33d89e>
+- streamlit <https://gist.github.com/304c54fb005652de6a52437297040769>
+
+  2 suggestions:
+
+- warning: duplicate-check-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/duplicate-check-inputs.md>
+
+Dependencies listed in `propagatedBuildInputs` should not be repeated in `checkInputs`.
+
+Detected duplicates:
+
+- python3.8-Jinja2-2.11.3
+
+Near pkgs/development/python-modules/altair/default.nix:39:3:
+```
+   |
+39 |   checkInputs = [
+   |   ^
+```
+Near pkgs/development/python-modules/altair/default.nix:29:3:
+```
+   |
+29 |   propagatedBuildInputs = [
+   |   ^
+```
+- warning: duplicate-check-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/duplicate-check-inputs.md>
+
+Dependencies listed in `propagatedBuildInputs` should not be repeated in `checkInputs`.
+
+Detected duplicates:
+
+- python3.9-Jinja2-2.11.3
+
+Near pkgs/development/python-modules/altair/default.nix:39:3:
+```
+   |
+39 |   checkInputs = [
+   |   ^
+```
+Near pkgs/development/python-modules/altair/default.nix:29:3:
+```
+   |
+29 |   propagatedBuildInputs = [
+   |   ^
+```
