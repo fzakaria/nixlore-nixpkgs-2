@@ -1,40 +1,31 @@
-From: "Lana Black" <lanablack@amok.cc>
+From: "mschuwalow" <mschuwalow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atom: Add global menu support
-Date: Thu, 11 Mar 2021 08:53:32 +0000
-Message-ID: <115908.patch.0bcaa16dd4e2@nixpkgs.nixlore.dev>
-In-Reply-To: <115908@nixpkgs.nixlore.dev>
-References: <115908@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] async-profiler: init at 1.8.4
+Date: Thu, 11 Mar 2021 09:06:29 +0000
+Message-ID: <115909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115908/commits/0bcaa16dd4e21270e2d39af826962e92a9c90648
-X-GitHub-Login: greydot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115909
+X-GitHub-Login: mschuwalow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/atom/env.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/atom/env.nix b/pkgs/applications/editors/atom/env.nix
-index 5e3c1070ad2b..3c0f348ebd52 100644
---- a/pkgs/applications/editors/atom/env.nix
-+++ b/pkgs/applications/editors/atom/env.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, zlib, glib, alsaLib, dbus, gtk3, atk, pango, freetype, fontconfig
- , libgnome-keyring3, gdk-pixbuf, cairo, cups, expat, libgpgerror, nspr
- , gconf, nss, xorg, libcap, systemd, libnotify, libsecret, libuuid, at-spi2-atk
--, at-spi2-core
-+, at-spi2-core, libdbusmenu
- }:
- 
- let
-@@ -11,7 +11,7 @@ let
-     xorg.libXrender xorg.libX11 xorg.libXext xorg.libXdamage xorg.libXtst
-     xorg.libXcomposite xorg.libXi xorg.libXfixes xorg.libXrandr
-     xorg.libXcursor xorg.libxkbfile xorg.libXScrnSaver libcap systemd libnotify
--    xorg.libxcb libsecret libuuid at-spi2-atk at-spi2-core
-+    xorg.libxcb libsecret libuuid at-spi2-atk at-spi2-core libdbusmenu
-   ];
- 
-   libPathNative = lib.makeLibraryPath packages;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115909
+base-commit: ee9b92ddf8734c48d554a920c038c1b569a72b74
