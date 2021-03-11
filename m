@@ -1,15 +1,15 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/manual/writing-nixos-tests: document how to disable Black silently
-Date: Thu, 11 Mar 2021 15:18:17 +0000
-Message-ID: <115879.merged.1615475897@nixpkgs.nixlore.dev>
+Date: Thu, 11 Mar 2021 15:18:24 +0000
+Message-ID: <115879.c796812182@nixpkgs.nixlore.dev>
 In-Reply-To: <115879@nixpkgs.nixlore.dev>
 References: <115879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115879#issuecomment-796812182
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 540af5fe053dd12e984bba59b10884c22d1f777e.
+Thanks for the PR!
