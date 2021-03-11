@@ -1,30 +1,15 @@
-From: "Eric Bailey" <yurrriq@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] m-cli: remove maintainer
-Date: Thu, 11 Mar 2021 02:58:07 +0000
-Message-ID: <115881.patch.9628427a858e@nixpkgs.nixlore.dev>
-In-Reply-To: <115881@nixpkgs.nixlore.dev>
-References: <115881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka-bin: 5.0.4 -> 5.0.5
+Date: Thu, 11 Mar 2021 02:58:31 +0000
+Message-ID: <115860.merged.1615431511@nixpkgs.nixlore.dev>
+In-Reply-To: <115860@nixpkgs.nixlore.dev>
+References: <115860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115881/commits/9628427a858e2e568ebd78a5dbf4d9b3173ca319
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115860
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/m-cli/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/darwin/m-cli/default.nix b/pkgs/os-specific/darwin/m-cli/default.nix
-index b69849d82453..f19f5a0275bc 100644
---- a/pkgs/os-specific/darwin/m-cli/default.nix
-+++ b/pkgs/os-specific/darwin/m-cli/default.nix
-@@ -40,6 +40,6 @@ stdenv.mkDerivation rec {
-     license = licenses.mit;
- 
-     platforms = platforms.darwin;
--    maintainers = with maintainers; [ yurrriq ];
-+    maintainers = with maintainers; [];
-   };
- }
+Merged into master as eb505d00f280a588b2dca4af347b2c2cfa5088cd.
