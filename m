@@ -1,95 +1,42 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] Fix collection26
-Date: Thu, 11 Mar 2021 00:57:50 +0000
-Message-ID: <115631.c796337079@nixpkgs.nixlore.dev>
-In-Reply-To: <115631@nixpkgs.nixlore.dev>
-References: <115631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mujs: 1.0.7 -> 1.0.9
+Date: Thu, 11 Mar 2021 00:57:57 +0000
+Message-ID: <115863.c796337138@nixpkgs.nixlore.dev>
+In-Reply-To: <115863@nixpkgs.nixlore.dev>
+References: <115863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115631#issuecomment-796337079
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115863#issuecomment-796337138
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+Result of `nixpkgs-review pr 115863` at c45ea4f8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Result of `nixpkgs-review pr 115631` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+  2 packages skipped due to time constraints:
 
-30 packages marked as broken and skipped:
+- plex-media-player
+- plex-mpv-shim
 
-- mirage-im
-- python39Packages.google-cloud-asset
-- python39Packages.google-cloud-automl
-- python39Packages.google-cloud-bigquery
-- python39Packages.google-cloud-bigquery-datatransfer
-- python39Packages.google-cloud-container
-- python39Packages.google-cloud-dataproc
-- python39Packages.google-cloud-datastore
-- python39Packages.google-cloud-dlp
-- python39Packages.google-cloud-error-reporting
-- python39Packages.google-cloud-iam
-- python39Packages.google-cloud-iot
-- python39Packages.google-cloud-kms
-- python39Packages.google-cloud-language
-- python39Packages.google-cloud-monitoring
-- python39Packages.google-cloud-os-config
-- python39Packages.google-cloud-pubsub
-- python39Packages.google-cloud-redis
-- python39Packages.google-cloud-secret-manager
-- python39Packages.google-cloud-securitycenter
-- python39Packages.google-cloud-spanner
-- python39Packages.google-cloud-speech
-- python39Packages.google-cloud-storage
-- python39Packages.google-cloud-tasks
-- python39Packages.google-cloud-texttospeech
-- python39Packages.google-cloud-translate
-- python39Packages.google-cloud-vision
-- python39Packages.google-cloud-websecurityscanner
-- python39Packages.hypothesmith
-- python39Packages.libcst
+  19 packages built successfully:
 
-41 packages built:
-
-- dvc-with-remotes
-- python38Packages.cairosvg
-- python38Packages.google-cloud-asset
-- python38Packages.google-cloud-automl
-- python38Packages.google-cloud-bigquery
-- python38Packages.google-cloud-bigquery-datatransfer
-- python38Packages.google-cloud-container
-- python38Packages.google-cloud-dataproc
-- python38Packages.google-cloud-datastore
-- python38Packages.google-cloud-dlp
-- python38Packages.google-cloud-error-reporting
-- python38Packages.google-cloud-iam
-- python38Packages.google-cloud-iot
-- python38Packages.google-cloud-kms
-- python38Packages.google-cloud-language
-- python38Packages.google-cloud-monitoring
-- python38Packages.google-cloud-os-config
-- python38Packages.google-cloud-pubsub
-- python38Packages.google-cloud-redis
-- python38Packages.google-cloud-secret-manager
-- python38Packages.google-cloud-securitycenter
-- python38Packages.google-cloud-spanner
-- python38Packages.google-cloud-speech
-- python38Packages.google-cloud-storage
-- python38Packages.google-cloud-tasks
-- python38Packages.google-cloud-texttospeech
-- python38Packages.google-cloud-translate
-- python38Packages.google-cloud-vision
-- python38Packages.google-cloud-websecurityscanner
-- python38Packages.hypothesmith
-- python38Packages.libcst
-- python38Packages.pygal
-- python38Packages.snowflake-connector-python
-- python38Packages.snowflake-sqlalchemy
-- python38Packages.weasyprint
-- xml2rfc (python38Packages.xml2rfc)
-- python39Packages.cairosvg
-- python39Packages.pygal
-- python39Packages.snowflake-connector-python
-- python39Packages.snowflake-sqlalchemy
-- sourcehut.metasrht
+- anki <https://gist.github.com/da0500c138987b1c09f49f73aeaf8709>
+- ankisyncd <https://gist.github.com/ad0209011e5a29365f2930daff467616>
+- celluloid <https://gist.github.com/a6b0b9151881ef767eb2c4f2fdc47d66>
+- curseradio <https://gist.github.com/56cc75e55ec06c9a1d651d72772fdfb6>
+- jellyfin-mpv-shim <https://gist.github.com/51999ffc0b5b144cff7902fafe44be2c>
+- jftui <https://gist.github.com/e6c7dc11495a280ad54595def020ae83>
+- minitube <https://gist.github.com/0383e5f9dd8740600b61ed624b2173b6>
+- mnemosyne <https://gist.github.com/8d673a857bd85d366fcd0ed4baf593d8>
+- mpc-qt <https://gist.github.com/7ab3a47139a52f9b284bfadfe2df4b23>
+- mpv
+- mpv-unwrapped <https://gist.github.com/fd28aaddb5f98833afb3f87e15b668b9>
+- mpvScripts.mpris <https://gist.github.com/d0fd563c9087ddb73fd51cdd102202c6>
+- mujs <https://gist.github.com/1bae5ba819ee543be26936760ef6d240>
+- python38Packages.mpv <https://gist.github.com/c029f414600a3e47c684683b8118f73d>
+- python39Packages.mpv <https://gist.github.com/a2715c0a32ad9344c420ffba241281e4>
+- qimgv <https://gist.github.com/8883f263d64c23e3795196417a21f0a5>
+- somafm-cli <https://gist.github.com/07401c78af7d72aacd019cf591e6beb4>
+- sublime-music <https://gist.github.com/719ad0438e1a7acae21f27287c51abb2>
+- ytfzf <https://gist.github.com/6a66f569d0a52c6147419a89fc05658a>
