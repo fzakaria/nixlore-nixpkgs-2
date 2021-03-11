@@ -1,33 +1,69 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "Sascha Grunert" <sgrunert@suse.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [20.09] podman: 2.1.0 -> 3.0.1
-Date: Thu, 11 Mar 2021 19:01:00 +0000
-Message-ID: <115977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] podman: 2.1.0 -> 2.2.0
+Date: Thu, 11 Mar 2021 19:01:01 +0000
+Message-ID: <115977.patch.177f134f288b@nixpkgs.nixlore.dev>
+In-Reply-To: <115977@nixpkgs.nixlore.dev>
+References: <115977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115977/commits/177f134f288b8b31af7e5ac7d91cf25bad0b05ef
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #113495 .
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Sascha Grunert <sgrunert@suse.com>
+(cherry picked from commit bd6067cd5d7e8ec4316ad290c4c4f16665e309c5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115977
-base-commit: 6be212cce73f4ce4f65375fbdebcf0b87b182bc0
+ nixos/tests/podman.nix                          | 17 ++++++++++++++++-
+ .../virtualization/podman/default.nix           |  4 ++--
+ 2 files changed, 18 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/tests/podman.nix b/nixos/tests/podman.nix
+index cd8c2b4308c8..9db7a9d7ed7e 100644
+--- a/nixos/tests/podman.nix
++++ b/nixos/tests/podman.nix
+@@ -53,7 +53,22 @@ import ./make-test-python.nix (
+           podman.succeed("podman stop sleeping")
+           podman.succeed("podman rm sleeping")
+ 
+-      with subtest("Run container rootless with runc"):
++      with subtest("Run container as root with the default backend"):
++          podman.succeed("tar cv --files-from /dev/null | podman import - scratchimg")
++          podman.succeed(
++              "podman run -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
++          )
++          podman.succeed("podman ps | grep sleeping")
++          podman.succeed("podman stop sleeping")
++          podman.succeed("podman rm sleeping")
++
++
++      podman.succeed(
++          "mkdir -p /tmp/podman-run-1000/libpod && chown alice -R /tmp/podman-run-1000"
++      )
++
++
++      with subtest("Run container rootless with crun"):
+           podman.succeed(su_cmd("tar cv --files-from /dev/null | podman import - scratchimg"))
+           podman.succeed(
+               su_cmd(
+diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
+index b05149fd1500..dd56efe60f83 100644
+--- a/pkgs/applications/virtualization/podman/default.nix
++++ b/pkgs/applications/virtualization/podman/default.nix
+@@ -16,13 +16,13 @@
+ 
+ buildGoModule rec {
+   pname = "podman";
+-  version = "2.1.1";
++  version = "2.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = "podman";
+     rev = "v${version}";
+-    sha256 = "0cy842wlyasxlxnwxkwhwgj148s30kfxnhgxa6ar26fly432aa68";
++    sha256 = "13na6ms0dapcmfb4pg8z3sds9nprr1lyyjs0v2izqifcyb1r1c00";
+   };
+ 
+   vendorSha256 = null;
