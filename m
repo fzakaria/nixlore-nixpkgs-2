@@ -1,52 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] python3Packages.azure-mgmt-applicationinsights: 0.3.0 -> 1.0.0
-Date: Thu, 11 Mar 2021 20:01:08 +0000
-Message-ID: <115983.patch.b58f9df804c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] python3Packages.azure-mgmt-compute: 18.1.0 -> 19.0.0
+Date: Thu, 11 Mar 2021 20:01:09 +0000
+Message-ID: <115983.patch.76b6b290bf27@nixpkgs.nixlore.dev>
 In-Reply-To: <115983@nixpkgs.nixlore.dev>
 References: <115983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115983/commits/b58f9df804c153263031ad28d05c76deb6a7bc03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115983/commits/76b6b290bf270e8ec797d5616b111aa14e4be7f8
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../azure-mgmt-applicationinsights/default.nix            | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../development/python-modules/azure-mgmt-compute/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-applicationinsights/default.nix b/pkgs/development/python-modules/azure-mgmt-applicationinsights/default.nix
-index 7330ef5fb3e1..b6593a663f9a 100644
---- a/pkgs/development/python-modules/azure-mgmt-applicationinsights/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-applicationinsights/default.nix
-@@ -5,24 +5,26 @@
- , msrest
- , msrestazure
- , azure-common
-+, azure-mgmt-core
- , azure-mgmt-nspkg
- , isPy3k
+diff --git a/pkgs/development/python-modules/azure-mgmt-compute/default.nix b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
+index e8a45ebf5aa4..af394f709783 100644
+--- a/pkgs/development/python-modules/azure-mgmt-compute/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
+@@ -8,13 +8,13 @@
  }:
  
  buildPythonPackage rec {
-   pname = "azure-mgmt-applicationinsights";
--  version = "0.3.0";
-+  version = "1.0.0";
+-  version = "18.1.0";
++  version = "19.0.0";
+   pname = "azure-mgmt-compute";
  
    src = fetchPypi {
      inherit pname version;
      extension = "zip";
--    sha256 = "3c788a54db4fbca1a8850151462ec1471ff59c86b3a10d6082952bbdaa7e6651";
-+    sha256 = "c287a2c7def4de19f92c0c31ba02867fac6f5b8df71b5dbdab19288bb455fc5b";
+-    sha256 = "02de691c5ce7237993e65b0ae6154b3bf8ec32bcb15f13ade72bc7f3cb3183d4";
++    sha256 = "65afe759c6ee87dd89d65d59c8da4b2c04d197c07c1fbfdc56ef1aea468e4525";
    };
  
    propagatedBuildInputs = [
-+    azure-common
-+    azure-mgmt-core
-     msrest
-     msrestazure
--    azure-common
-   ] ++ lib.optionals (!isPy3k) [
-     azure-mgmt-nspkg
-   ];
