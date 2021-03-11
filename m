@@ -1,20 +1,15 @@
-From: "contrun" <contrun@users.noreply.github.com>
+From: "dansbandit" <dansbandit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsproxy: 0.35.2 -> 0.35.5
-Date: Thu, 11 Mar 2021 02:09:55 +0000
-Message-ID: <115828.r609337354@nixpkgs.nixlore.dev>
-In-Reply-To: <115828@nixpkgs.nixlore.dev>
-References: <115828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polar-bookshelf: add version 1.100.14
+Date: Thu, 11 Mar 2021 02:11:07 +0000
+Message-ID: <115674.c796375366@nixpkgs.nixlore.dev>
+In-Reply-To: <115674@nixpkgs.nixlore.dev>
+References: <115674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115828#pullrequestreview-609337354
-X-GitHub-Login: contrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115674#issuecomment-796375366
+X-GitHub-Login: dansbandit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-[nix-shell:~/.cache/nixpkgs-review/pr-115828]$ ./results/dnsproxy/bin/dnsproxy
-the required flag `-u, --upstream' was not specified
-
-Reviewed-by: contrun <contrun@users.noreply.github.com>
+Thank you for your suggestions! I will incorporate these suggestions in a separate branch and create another pull request. Is that OK?
