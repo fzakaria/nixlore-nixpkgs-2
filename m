@@ -1,29 +1,21 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jbgi" <jbgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trace-cmd: 2.9-dev -> 2.9.1+2, kernelshark: 1.1 -> 1.2
-Date: Thu, 11 Mar 2021 12:57:36 +0000
-Message-ID: <115925.c796717001@nixpkgs.nixlore.dev>
-In-Reply-To: <115925@nixpkgs.nixlore.dev>
-References: <115925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/switch-to-configuration: don't try restart deleted sockets
+Date: Thu, 11 Mar 2021 12:59:25 +0000
+Message-ID: <115927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115925#issuecomment-796717001
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115927
+X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115925` at 4b1fa9dd run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+We have some deployments where we can disable systemd socket for a service. 
+In this case, switch-to-configuration will try to restart a systemd socket which unit no longer exist in the new configuration.
+This patch fix this case, by checking that the socket still exists in the new configuration before trying to restart it.
 
-  2 packages built successfully:
+Tested on nixos 20.09.
 
-- kernelshark <https://gist.github.com/2317355e540635610a5c95afc4836ab7>
-- trace-cmd <https://gist.github.com/ab6aabf60635b6d58d2a72f2499b78eb>
-
---------
-
-Result of `nixpkgs-review pr 115925` at 4b1fa9dd run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- kernelshark <https://gist.github.com/1991ea79709e16c6a2eff783f0084394>
-- trace-cmd <https://gist.github.com/43b72be002fae9394936d0cbbf56ffdc>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115927
+base-commit: ee9b92ddf8734c48d554a920c038c1b569a72b74
