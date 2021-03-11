@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fuse-emulator: 1.5.7 -> 1.6.0
-Date: Thu, 11 Mar 2021 12:38:18 +0000
-Message-ID: <115926.patch.029b6999af48@nixpkgs.nixlore.dev>
-In-Reply-To: <115926@nixpkgs.nixlore.dev>
-References: <115926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Revert "google-play-music-desktop-player: drop"
+Date: Thu, 11 Mar 2021 12:57:10 +0000
+Message-ID: <115907.c796716784@nixpkgs.nixlore.dev>
+In-Reply-To: <115907@nixpkgs.nixlore.dev>
+References: <115907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115926/commits/029b6999af486d7fd5aaaaaf6f69a84a15b6a0c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115907#issuecomment-796716784
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/fuse-emulator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/misc/emulators/fuse-emulator/default.nix b/pkgs/misc/emulators/fuse-emulator/default.nix
-index 3426b47daeac..35e28ba55f6a 100644
---- a/pkgs/misc/emulators/fuse-emulator/default.nix
-+++ b/pkgs/misc/emulators/fuse-emulator/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fuse-emulator";
--  version = "1.5.7";
-+  version = "1.6.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/${pname}/fuse-${version}.tar.gz";
--    sha256 = "0kaynjr28w42n3iha60mgr7nxm49w8j0v49plyrc7ka24qzmiqph";
-+    sha256 = "sha256-Oo/t8v/pR8VxVhusVaWa2tTFkzj3TkSbfnpn2coEcJY=";
-   };
- 
-   nativeBuildInputs = [ perl pkg-config wrapGAppsHook ];
+@anna328p Would you like to be one of the maintainers for this package?
