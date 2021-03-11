@@ -1,20 +1,29 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helm: 3.5.2 -> 3.5.3
-Date: Thu, 11 Mar 2021 22:01:35 +0000
-Message-ID: <115990.c797079135@nixpkgs.nixlore.dev>
-In-Reply-To: <115990@nixpkgs.nixlore.dev>
-References: <115990@nixpkgs.nixlore.dev>
+Subject: packaging request: chromium-bsu (arcade game)
+Date: Thu, 11 Mar 2021 22:05:41 +0000
+Message-ID: <115993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115990#issuecomment-797079135
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115993
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115990` at 956a64a0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
+> Chromium B.S.U. is a fast paced, arcade-style, top-scrolling space shooter.
 
-  2 packages built successfully:
+This package is available in the Gentoo package repository: https://packages.gentoo.org/packages/games-action/chromium-bsu; [ebuild](https://gitweb.gentoo.org/repo/gentoo.git/tree/games-action/chromium-bsu/chromium-bsu-0.9.15.1-r1.ebuild) (the ebuild isn't for the latest released version, tho)
 
-- helmfile <https://gist.github.com/fa74c929266f8e702857c7eb6d93c346>
-- kubernetes-helm <https://gist.github.com/a48aa40bc1f4a1d224e531ffec302b84>
+**Metadata**
+
+* `pname = "chromium-bsu"`
+* homepage URL: http://chromium-bsu.sourceforge.net/
+* source URL: `mirror://sourceforge/${pname}/${pname}-${version}.tar.gz`
+  gentoo url, nixos has an equivalent to the sourceforge mirrors, but I don't know how to translate it.
+  see also: http://sf.net/projects/chromium-bsu/files
+* license: (according to gentoo) `Clarified-Artistic`, (according to project homepage) [The "Artistic License"](http://chromium-bsu.sourceforge.net/LICENSE)
+* platforms: unix. requires OpenGL
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/115993
