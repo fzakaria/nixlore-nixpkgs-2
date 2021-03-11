@@ -1,21 +1,33 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.09] nixos/acme regression: chown: Operation not permitted
+Subject: [PATCH 0/4] [20.09] podman: 2.1.0 -> 3.0.1
 Date: Thu, 11 Mar 2021 19:01:00 +0000
-Message-ID: <115976.c796968960@nixpkgs.nixlore.dev>
-In-Reply-To: <115976@nixpkgs.nixlore.dev>
-References: <115976@nixpkgs.nixlore.dev>
+Message-ID: <115977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115976#issuecomment-796968960
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115977
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1f054921b5cd7b09cd1c2dd29283b67e5eaddf8a seems to have removed a log message that I would have found helpful here:
+###### Motivation for this change
 
-> Please fix the permissions under ${data.webroot}/.well-known/acme-challenge
+Fixes #113495 .
 
-That changes the error from a "this module is broken" to "this module is guiding me to do a manual data migration". That's a big deal.
+###### Things done
 
-Luckily 1f054921b5cd7b09cd1c2dd29283b67e5eaddf8a did add `set -x`, which was very helpful.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115977
+base-commit: 6be212cce73f4ce4f65375fbdebcf0b87b182bc0
