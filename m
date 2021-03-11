@@ -1,42 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-shadowsocks2: 0.1.3 -> 0.1.4
-Date: Thu, 11 Mar 2021 15:23:13 +0000
-Message-ID: <115950.patch.07adb96032a3@nixpkgs.nixlore.dev>
-In-Reply-To: <115950@nixpkgs.nixlore.dev>
-References: <115950@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boundary: 0.1.7 -> 0.1.8
+Date: Thu, 11 Mar 2021 15:23:30 +0000
+Message-ID: <115951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115950/commits/07adb96032a3bf6a28b9a1b2ef5f94ebc0ca17a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115951
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/go-shadowsocks2/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/go-shadowsocks2/default.nix b/pkgs/tools/networking/go-shadowsocks2/default.nix
-index c989f36da3d9..0c8505c7001e 100644
---- a/pkgs/tools/networking/go-shadowsocks2/default.nix
-+++ b/pkgs/tools/networking/go-shadowsocks2/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "go-shadowsocks2";
--  version = "0.1.3";
-+  version = "0.1.4";
- 
-   src = fetchFromGitHub {
-     owner = "shadowsocks";
-     repo = "go-shadowsocks2";
-     rev = "v${version}";
--    sha256 = "1wzy3ml4ld83iawcl6p313bskzs6zjhz8vlg8kpwgn71cnbv4pvi";
-+    sha256 = "sha256-ouJGrVribymak4SWaLbGhlp41iuw07VdxCypoBr1hWA=";
-   };
- 
--  vendorSha256 = "0iyak8af708h3rdrslndladbcjrix35j3rlhpsb8ljchqp09lksg";
-+  vendorSha256 = "sha256-RrHksWET5kicbdQ5HRDWhNxx4rTi2zaVeaPoLdg4uQw=";
- 
-   meta = with lib; {
-     description = "Fresh implementation of Shadowsocks in Go";
+Replaces #115906
+
+Bump boundary to `0.1.7`
+
+Move fetchsrc function
+Add pre and post install hooks
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115951
+base-commit: 540af5fe053dd12e984bba59b10884c22d1f777e
