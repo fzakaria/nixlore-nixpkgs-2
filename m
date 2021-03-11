@@ -1,25 +1,51 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lego: 4.2.0 -> 4.3.1
-Date: Thu, 11 Mar 2021 21:10:56 +0000
-Message-ID: <115869.c797051329@nixpkgs.nixlore.dev>
-In-Reply-To: <115869@nixpkgs.nixlore.dev>
-References: <115869@nixpkgs.nixlore.dev>
+Subject: PulseEffects on PipeWire frequently crashes when removing input device.
+Date: Thu, 11 Mar 2021 21:12:57 +0000
+Message-ID: <115988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115869#issuecomment-797051329
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115988
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://github.com/go-acme/lego/releases/tag/v4.3.0
-> 
-> > Warning: a test defined in passthru.tests did not pass
-> 
-> Already broken on master since 2021/01/30.
-> https://hydra.nixos.org/build/136070382
-> 
-> Bisected to [fccda5a](https://github.com/NixOS/nixpkgs/commit/fccda5aae6659e8abce91503194d618c2bfc6e59)
-> #108819
+**Describe the bug**
 
-Yeah this is already tracked in #114751. I will look into it ASAP
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Insert bluetooth headphones.
+2. Start PulseEffects.
+3. Disconnect bluetooth headphones.
+
+Other programs also seem a little confused when audio devices appear or disappear however they don't tend to crash, they just don't see new devices generally.
+
+**Additional context**
+https://github.com/NixOS/nixpkgs/issues/102547
+
+**Notify maintainers**
+@jtojnar 
+
+**Metadata**
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.100, NixOS, 21.05pre275232.29b0d4d0b60 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(kevincox): `""`
+ - channels(root): `"nixos-21.05pre275232.29b0d4d0b60, nixpkgs-21.05pre271547.a964d7094a3"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+- pulseeffects-pw
+module:
+- services.pipewire
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/115988
