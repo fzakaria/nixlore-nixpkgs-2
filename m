@@ -1,41 +1,46 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] go_1_16: 1.16 -> 1.16.2
-Date: Thu, 11 Mar 2021 16:17:57 +0000
-Message-ID: <115962.patch.4813acecd3c8@nixpkgs.nixlore.dev>
-In-Reply-To: <115962@nixpkgs.nixlore.dev>
-References: <115962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multipath-tools: fix the service path to multipathd
+Date: Thu, 11 Mar 2021 16:25:28 +0000
+Message-ID: <115960.c796862499@nixpkgs.nixlore.dev>
+In-Reply-To: <115960@nixpkgs.nixlore.dev>
+References: <115960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115962/commits/4813acecd3c8c0ab0d5a93a9a31c1ed811e35ee6
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115960#issuecomment-796862499
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes CVE-2021-27918, CVE-2021-27919
----
- pkgs/development/compilers/go/1.16.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 115960` at 94a291a5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/compilers/go/1.16.nix b/pkgs/development/compilers/go/1.16.nix
-index 8267e9745dc1..d6690a71088e 100644
---- a/pkgs/development/compilers/go/1.16.nix
-+++ b/pkgs/development/compilers/go/1.16.nix
-@@ -11,7 +11,7 @@ let
- 
-   inherit (lib) optionals optionalString;
- 
--  version = "1.16";
-+  version = "1.16.2";
- 
-   go_bootstrap = buildPackages.callPackage ./bootstrap.nix { };
- 
-@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://dl.google.com/go/go${version}.src.tar.gz";
--    sha256 = "0nn98xiw8zrvxf9f36p8dzc7ihrrkakr0g9jiy4haqb5alyhd23n";
-+    sha256 = "1sl33wkhp6pi9f15f6khp5a7l7xwmpc3sp1zmji8pjr3g8l19jip";
-   };
- 
-   # perl is used for testing go vet
+  6 packages marked as broken and skipped:
+
+- libvmi
+- qemu_xen
+- qemu_xen-light
+- qemu_xen_4_10
+- qemu_xen_4_10-light
+- qubes-core-vchan-xen
+
+  1 package built successfully:
+
+- multipath-tools <https://gist.github.com/2531d52bb3e109c30082c0786a0922f2>
+
+--------
+
+Result of `nixpkgs-review pr 115960` at 94a291a5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages still failed to build (pre-existing failures on hydra):
+
+- xen-light <https://gist.github.com/36fa005a30f706fb83c744ea676fa566> (xenPackages.xen-light ,xenPackages.xen_4_10-light ,xen_4_10-light)
+- qubes-core-vchan-xen <https://gist.github.com/487138d7e56705721388e81cb7ad0622>
+- qemu_xen <https://gist.github.com/208f30e5c14c8099ac14a527ff651c55> (qemu_xen_4_10)
+- xen <https://gist.github.com/5f166df42cf8bea6f2c6345e13f787b6> (xenPackages.xen-vanilla ,xenPackages.xen_4_10-vanilla ,xen_4_10)
+- qemu_xen-light <https://gist.github.com/2303abfecf2d68e86f4c7d8135eecdbb> (qemu_xen_4_10-light)
+- libvmi <https://gist.github.com/5a0838f99da183acd9510275f5338054>
+- xen-slim <https://gist.github.com/b4a3a258a1537136a925cd2c5228979d> (xenPackages.xen-slim ,xenPackages.xen_4_10-slim ,xen_4_10-slim)
+
+  1 package built successfully:
+
+- multipath-tools <https://gist.github.com/9040f79080a9bd814a8e26ec3fd87fc6>
