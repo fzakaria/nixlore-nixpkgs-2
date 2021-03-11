@@ -1,30 +1,15 @@
-From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maturinBuildHook: specify python interpreter
-Date: Thu, 11 Mar 2021 23:03:40 +0000
-Message-ID: <116001.patch.060c68e6aa68@nixpkgs.nixlore.dev>
-In-Reply-To: <116001@nixpkgs.nixlore.dev>
-References: <116001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.fzfWrapper: place the fzf binary in the plugin's bin dir
+Date: Thu, 11 Mar 2021 23:05:24 +0000
+Message-ID: <115818.merged.1615503924@nixpkgs.nixlore.dev>
+In-Reply-To: <115818@nixpkgs.nixlore.dev>
+References: <115818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116001/commits/060c68e6aa681a1adf998aa4d2b25068cb38b297
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115818
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/rust/hooks/maturin-build-hook.sh | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/build-support/rust/hooks/maturin-build-hook.sh b/pkgs/build-support/rust/hooks/maturin-build-hook.sh
-index 7e2599d92240..a8ca72775806 100644
---- a/pkgs/build-support/rust/hooks/maturin-build-hook.sh
-+++ b/pkgs/build-support/rust/hooks/maturin-build-hook.sh
-@@ -19,6 +19,7 @@ maturinBuildHook() {
-         --target @rustTargetPlatformSpec@ \
-         --manylinux off \
-         --strip \
-+        --interpreter $(command -v python) \
-         --release \
-         ${maturinBuildFlags-}
-     )
+Merged into master as 34cf38fca446c67002bcdb72444ebfc4afee5526.
