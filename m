@@ -1,38 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lbpdt" <lbpdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helmsman: 3.6.4 -> 3.6.5
-Date: Wed, 10 Mar 2021 23:51:27 +0000
-Message-ID: <115856.patch.549f11b944ec@nixpkgs.nixlore.dev>
-In-Reply-To: <115856@nixpkgs.nixlore.dev>
-References: <115856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dockerTools.buildLayeredImage: support fromImage
+Date: Thu, 11 Mar 2021 00:00:23 +0000
+Message-ID: <115857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115856/commits/549f11b944ec970998cecb2cd7c08b138299081d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115857
+X-GitHub-Login: lbpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/helmsman/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/helmsman/default.nix b/pkgs/applications/networking/cluster/helmsman/default.nix
-index ccfeb6ed87a5..32ecc8b7c174 100644
---- a/pkgs/applications/networking/cluster/helmsman/default.nix
-+++ b/pkgs/applications/networking/cluster/helmsman/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "helmsman";
--  version = "3.6.4";
-+  version = "3.6.5";
- 
-   src = fetchFromGitHub {
-     owner = "Praqma";
-     repo = "helmsman";
-     rev = "v${version}";
--    sha256 = "sha256-4oJ/undqDSNn+Xn8eFEgOx+7263tmdXTHxXBkyFLpsE=";
-+    sha256 = "sha256-FOBSGXVIb4mLDHMqOljZ04W0q/H/HOuFm9Cl2kK027s=";
-   };
- 
-   vendorSha256 = "sha256-mktq5Dnk1mBO2yy5SeMDxa/akXdO5i2WafMTGtH53H8=";
+It is now possible to pass a `fromImage` to `buildLayeredImage` and
+`streamLayeredImage`, similar to what `buildImage` currently supports.
+
+This will prepend the layers of the given base image to the resulting
+image, while ensuring that at most `maxLayers` are used.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/115857
+base-commit: b9d92a1329baefe5f6cb2caadf3b8b40a124e7a0
