@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: pyglossary
-Date: Mon, 08 Mar 2021 18:14:15 +0000
-Message-ID: <96968.c792964154@nixpkgs.nixlore.dev>
-In-Reply-To: <96968@nixpkgs.nixlore.dev>
-References: <96968@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 92: mujs-1.0.7: 1 advisory [7.8]
+Date: Thu, 11 Mar 2021 15:49:27 +0000
+Message-ID: <96809.closed.1615477767@nixpkgs.nixlore.dev>
+In-Reply-To: <96809@nixpkgs.nixlore.dev>
+References: <96809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96968#issuecomment-792964154
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96809
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still wanted.
+Closed.
