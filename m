@@ -1,10 +1,12 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openssl: cross compilation without host perl
-Date: Thu, 11 Mar 2021 09:30:58 +0000
-Message-ID: <115911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openssl: cross compilation without host perl
+Date: Thu, 11 Mar 2021 09:30:59 +0000
+Message-ID: <115911.patch.835d4df1ee51@nixpkgs.nixlore.dev>
+In-Reply-To: <115911@nixpkgs.nixlore.dev>
+References: <115911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115911/commits/835d4df1ee5138e51f430df846c246f6519f1278
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,86 +14,65 @@ Content-Transfer-Encoding: 8bit
 
 The perl reference is in the interpreter line for c_rehash, so fix
 that while we're here.
-
-###### Motivation for this change
-
-I initially ported perl-cross to darwin for aarch64-darwin bootstrap tools in #105026, but it wasn't of high enough quality to upstream. Looking at the dependency for perl, it was only from openssl, and not from any part used by the bootstrap tools.
-
-It seems to be only the interpreter line for `c_rehash`, which is currently inconsistent.
-
-Before
-```
-Native:
-1.0.2: #!/nix/store/76qi9w2yd4xb8kykw3maj7n5g35qk7k2-perl-5.32.1/bin/perl
-1.1: #!/usr/bin/env perl
-
-Cross:
-1.0.2: #!/nix/store/2gcqvw532bvcf4rvvg7a2rhpcyhxm28j-perl-5.32.1-aarch64-unknown-linux-gnu/bin/perl
-1.1: #!/usr/bin/env perl
-```
-After
-```
-Native:
-1.0.2: #!/nix/store/76qi9w2yd4xb8kykw3maj7n5g35qk7k2-perl-5.32.1/bin/perl
-1.1: #!/nix/store/76qi9w2yd4xb8kykw3maj7n5g35qk7k2-perl-5.32.1/bin/perl
-
-Cross:
-1.0.2: #!/nix/store/2gcqvw532bvcf4rvvg7a2rhpcyhxm28j-perl-5.32.1-aarch64-unknown-linux-gnu/bin/perl
-1.1: #!/nix/store/2gcqvw532bvcf4rvvg7a2rhpcyhxm28j-perl-5.32.1-aarch64-unknown-linux-gnu/bin/perl
-
-Cross without perl:
-1.0.2: #!/usr/bin/env perl
-1.1: #!/usr/bin/env perl
-```
-Test case
-```
-let
-  native = import ./. {
-    localSystem = "x86_64-linux";
-  };
-
-  cross = import ./. {
-    localSystem = "x86_64-linux";
-    crossSystem = "aarch64-linux";
-  };
-in native.runCommand "openssl-interpreters" {} ''
-  report() {
-    local version=$1
-    local pkg=$2
-    echo -n "$version: "
-    head -1 $pkg/bin/c_rehash
-  }
-  (
-    echo "Native:"
-    report 1.0.2 ${native.openssl_1_0_2}
-    report 1.1   ${native.openssl_1_1}
-    echo
-
-    echo "Cross:"
-    report 1.0.2 ${cross.openssl_1_0_2}
-    report 1.1   ${cross.openssl_1_1}
-    echo
-
-    echo "Cross without perl:"
-    report 1.0.2 ${cross.openssl_1_0_2.override { withPerl = false; }}
-    report 1.1   ${cross.openssl_1_1.override { withPerl = false; }}
-  ) > $out
-''
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115911
-base-commit: 54395344a827eb28d5a95ac1e624ad53622de1d9
+ .../development/libraries/openssl/default.nix | 28 ++++++++++++++++---
+ 1 file changed, 24 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index 2edf02e738f3..d203d693af00 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -3,8 +3,17 @@
+ , enableSSL2 ? false
+ , enableSSL3 ? false
+ , static ? stdenv.hostPlatform.isStatic
++# Used to avoid cross compiling perl, for example, in darwin bootstrap tools.
++# This will cause c_rehash to refer to perl via the environment, but otherwise
++# will produce a perfectly functional openssl binary and library.
++, withPerl ? true
+ }:
+ 
++assert (
++  lib.assertMsg (!withPerl -> stdenv.hostPlatform != stdenv.buildPlatform)
++  "withPerl should not be disabled unless cross compiling"
++);
++
+ # Note: this package is used for bootstrapping fetchurl, and thus
+ # cannot use fetchpatch! All mutable patches (generated by GitHub or
+ # cgit) that are needed here should be included directly in Nixpkgs as
+@@ -46,7 +55,10 @@ let
+     separateDebugInfo = !(stdenv.hostPlatform.useLLVM or false) && stdenv.cc.isGNU;
+ 
+     nativeBuildInputs = [ perl ];
+-    buildInputs = lib.optional withCryptodev cryptodev;
++    buildInputs = lib.optional withCryptodev cryptodev
++      # perl is included to allow the interpreter path fixup hook to set the
++      # correct interpreter in c_rehash.
++      ++ lib.optional withPerl perl;
+ 
+     # TODO(@Ericson2314): Improve with mass rebuild
+     configurePlatforms = [];
+@@ -108,12 +120,20 @@ let
+           rm "$out/lib/"*.a
+       fi
+ 
+-    '' +
+-    ''
+       mkdir -p $bin
+     '' + lib.optionalString (!stdenv.hostPlatform.isWindows)
++      # Fix bin/c_rehash's perl interpreter line
++      #
++      # - openssl 1_0_2: embeds a reference to buildPackages.perl
++      # - openssl 1_1:   emits "#!/usr/bin/env perl"
++      #
++      # In the case of openssl_1_0_2, reset the invalid reference and let the
++      # interpreter hook take care of it.
++      #
++      # In both cases, if withPerl = false, the intepreter line is expected be
++      # "#!/usr/bin/env perl"
+     ''
+-      substituteInPlace $out/bin/c_rehash --replace ${buildPackages.perl} ${perl}
++      substituteInPlace $out/bin/c_rehash --replace ${buildPackages.perl}/bin/perl "/usr/bin/env perl"
+     '' +
+     ''
+       mv $out/bin $bin/
