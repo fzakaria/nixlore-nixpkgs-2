@@ -1,15 +1,21 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.altair: propagate jinja2 as buildInput
-Date: Thu, 11 Mar 2021 18:58:39 +0000
-Message-ID: <115971.c796967458@nixpkgs.nixlore.dev>
-In-Reply-To: <115971@nixpkgs.nixlore.dev>
-References: <115971@nixpkgs.nixlore.dev>
+Subject: Re: [20.09] nixos/acme regression: chown: Operation not permitted
+Date: Thu, 11 Mar 2021 19:01:00 +0000
+Message-ID: <115976.c796968960@nixpkgs.nixlore.dev>
+In-Reply-To: <115976@nixpkgs.nixlore.dev>
+References: <115976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115971#issuecomment-796967458
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115976#issuecomment-796968960
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Implemented the recommendations.
+1f054921b5cd7b09cd1c2dd29283b67e5eaddf8a seems to have removed a log message that I would have found helpful here:
+
+> Please fix the permissions under ${data.webroot}/.well-known/acme-challenge
+
+That changes the error from a "this module is broken" to "this module is guiding me to do a manual data migration". That's a big deal.
+
+Luckily 1f054921b5cd7b09cd1c2dd29283b67e5eaddf8a did add `set -x`, which was very helpful.
