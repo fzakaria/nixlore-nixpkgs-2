@@ -1,33 +1,43 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] multipath-tools: fix the service path to multipathd
-Date: Thu, 11 Mar 2021 15:56:02 +0000
-Message-ID: <115960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] multipath-tools: fix the service path to multipathd
+Date: Thu, 11 Mar 2021 15:56:03 +0000
+Message-ID: <115960.patch.94a291a5b768@nixpkgs.nixlore.dev>
+In-Reply-To: <115960@nixpkgs.nixlore.dev>
+References: <115960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115960/commits/94a291a5b76823d08cf909b338ee8b9d04a877dd
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Allow using the upstream systemd units without redefining the units.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115960
-base-commit: a3228bb6e8bdbb9900f30a11fe09006fdabf7b71
+ pkgs/os-specific/linux/multipath-tools/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/multipath-tools/default.nix b/pkgs/os-specific/linux/multipath-tools/default.nix
+index 4784abc6c28e..241498057232 100644
+--- a/pkgs/os-specific/linux/multipath-tools/default.nix
++++ b/pkgs/os-specific/linux/multipath-tools/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, pkg-config, perl, lvm2, libaio, gzip, readline, systemd, liburcu, json_c }:
++{ lib, stdenv, fetchurl, pkg-config, perl, lvm2, libaio, gzip, readline, systemd, liburcu, json_c, kmod }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "multipath-tools";
+@@ -16,7 +16,13 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   postPatch = ''
+-    substituteInPlace libmultipath/Makefile --replace /usr/include/libdevmapper.h ${lib.getDev lvm2}/include/libdevmapper.h
++    substituteInPlace libmultipath/Makefile \
++      --replace /usr/include/libdevmapper.h ${lib.getDev lvm2}/include/libdevmapper.h
++
++    substituteInPlace multipathd/multipathd.service \
++      --replace /sbin/modprobe ${lib.getBin kmod}/sbin/modprobe \
++      --replace /sbin/multipathd "$out/bin/multipathd"
++
+     sed -i -re '
+       s,^( *#define +DEFAULT_MULTIPATHDIR\>).*,\1 "'"$out/lib/multipath"'",
+     ' libmultipath/defaults.h
