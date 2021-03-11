@@ -1,17 +1,21 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kodiPlugins: import addons from kodi repositories
-Date: Thu, 11 Mar 2021 02:43:39 +0000
-Message-ID: <115355.c796391807@nixpkgs.nixlore.dev>
-In-Reply-To: <115355@nixpkgs.nixlore.dev>
-References: <115355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.qtutilities: 6.3.0 -> 6.3.3
+Date: Thu, 11 Mar 2021 06:59:55 +0000
+Message-ID: <115497.rc592108860@nixpkgs.nixlore.dev>
+In-Reply-To: <115497.rc591615082@nixpkgs.nixlore.dev>
+References: <115497@nixpkgs.nixlore.dev> <115497.rc591615082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115355#issuecomment-796391807
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115497#discussion_r592108860
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> r-ryantm respects update scripts so if you can write a script in bash, python or maybe perl the bot can update it. There is an update script in the maintainers directory which I think the bot uses.
+> diff --git a/pkgs/development/libraries/qtutilities/default.nix b/pkgs/development/libraries/qtutilities/default.nix
+> @@ -27,7 +26,7 @@ stdenv.mkDerivation rec {
+>    meta = with lib; {
+>      homepage = "https://github.com/Martchus/qtutilities";
+>      description = "Common C++ classes and routines used by @Martchus' applications featuring argument parser, IO and conversion utilities";
 
-I didn't know that. I'll give my approach some thought. Thanks.
+Thanks @Martchus, will be fixed on the next update!
