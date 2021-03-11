@@ -1,38 +1,78 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boundary: 0.1.7 -> 0.1.8
-Date: Thu, 11 Mar 2021 15:23:30 +0000
-Message-ID: <115951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boundary: 0.1.7 -> 0.1.8
+Date: Thu, 11 Mar 2021 15:23:31 +0000
+Message-ID: <115951.patch.aa4e4b38296f@nixpkgs.nixlore.dev>
+In-Reply-To: <115951@nixpkgs.nixlore.dev>
+References: <115951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115951/commits/aa4e4b38296fd895f6438f68abf16674bb381149
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Replaces #115906
-
-Bump boundary to `0.1.7`
-
 Move fetchsrc function
 Add pre and post install hooks
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/115951
-base-commit: 540af5fe053dd12e984bba59b10884c22d1f777e
+ pkgs/tools/networking/boundary/default.nix | 39 ++++++++++++----------
+ 1 file changed, 21 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/tools/networking/boundary/default.nix b/pkgs/tools/networking/boundary/default.nix
+index 37cb23f9876f..50b3fa07782d 100644
+--- a/pkgs/tools/networking/boundary/default.nix
++++ b/pkgs/tools/networking/boundary/default.nix
+@@ -1,32 +1,35 @@
+ { stdenv, lib, fetchzip }:
+ 
+-let
+-  inherit (stdenv.hostPlatform) system;
+-  suffix = {
+-    x86_64-linux = "linux_amd64";
+-    aarch64-linux = "linux_arm64";
+-    x86_64-darwin = "darwin_amd64";
+-  }."${system}" or (throw "Unsupported system: ${system}");
+-  fetchsrc = version: sha256: fetchzip {
+-      url = "https://releases.hashicorp.com/boundary/${version}/boundary_${version}_${suffix}.zip";
+-      sha256 = sha256."${system}";
+-    };
+-in
+ stdenv.mkDerivation rec {
+   pname = "boundary";
+-  version = "0.1.7";
++  version = "0.1.8";
+ 
+-  src = fetchsrc version {
+-    x86_64-linux = "sha256-cSD9V/Hj/eEc6k+LMNRnSEA94fA6bQUfCgA+XdqAR4k=";
+-    aarch64-linux = "sha256-MG97PhG/t1rdmTF3n2YHYsTo8VODCaY3cfnv8YHgAY8=";
+-    x86_64-darwin = "sha256-p60UiIy9DGx7AaEvmyo4FLa0Z67MQRNJkw1nHaM6eww=";
+-  };
++  src =
++    let
++      inherit (stdenv.hostPlatform) system;
++      suffix = {
++        x86_64-linux = "linux_amd64";
++        aarch64-linux = "linux_arm64";
++        x86_64-darwin = "darwin_amd64";
++      }.${system} or (throw "Unsupported system: ${system}");
++      fetchsrc = version: sha256: fetchzip {
++        url = "https://releases.hashicorp.com/boundary/${version}/boundary_${version}_${suffix}.zip";
++        sha256 = sha256.${system};
++      };
++    in
++    fetchsrc version {
++      x86_64-linux = "sha256-CZueZqN1XoSmqOsocGwUoIZ5878uSHFYW2KDURWRHhM=";
++      aarch64-linux = "sha256-/pl9MzR4GFjiefc7Sde+jTGi/QaY3U/An8J5+KQR/68=";
++      x86_64-darwin = "sha256-kkqROFXvEpxRySByGtmGtFJPBr5Dw3BOPQ+bArqLxAA=";
++    };
+ 
+   dontConfigure = true;
+   dontBuild = true;
+ 
+   installPhase = ''
++    runHook preInstall
+     install -D boundary $out/bin/boundary
++    runHook postInstall
+   '';
+ 
+   doInstallCheck = true;
