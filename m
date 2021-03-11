@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "arapov" <arapov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libinput module failing to load, wanted `GLIBC_2.32` but have `glibc 2.31`
-Date: Wed, 10 Mar 2021 11:15:46 +0000
-Message-ID: <101457.c795267178@nixpkgs.nixlore.dev>
-In-Reply-To: <101457@nixpkgs.nixlore.dev>
-References: <101457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] uboot: init (firmwareOdroidC2/C4, ubootOdroidC4) Hardkernel's Odroid C4 and Odroid C2 board support, drop Armbian dependency
+Date: Thu, 11 Mar 2021 15:56:58 +0000
+Message-ID: <101454.c796840175@nixpkgs.nixlore.dev>
+In-Reply-To: <101454@nixpkgs.nixlore.dev>
+References: <101454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101457#issuecomment-795267178
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101454#issuecomment-796840175
+X-GitHub-Login: arapov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Wondering if it's related.
-
-I don't think so. This sounds like you need to reboot your system, because the mesa loader from `/run/opengl-driver/lib` is impure by design.
+One more *ping* to @samueldr, before I try to reach out you elsewhere... :)
