@@ -1,23 +1,18 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] [20.09] nixUnstable: 2.4pre20201205_a5d85d0 -> 2.4pre20210308_1c0e3e4, hydra-unstable: 2020-10-20 -> 2021-03-10
-Date: Thu, 11 Mar 2021 15:25:26 +0000
-Message-ID: <115947.rc592455199@nixpkgs.nixlore.dev>
-In-Reply-To: <115947.rc592447149@nixpkgs.nixlore.dev>
-References: <115947@nixpkgs.nixlore.dev> <115947.rc592447149@nixpkgs.nixlore.dev>
+Date: Thu, 11 Mar 2021 15:26:07 +0000
+Message-ID: <115947.r609887754@nixpkgs.nixlore.dev>
+In-Reply-To: <115947@nixpkgs.nixlore.dev>
+References: <115947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115947#discussion_r592455199
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115947#pullrequestreview-609887754
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/hydra/common.nix b/pkgs/development/tools/misc/hydra/common.nix
-> @@ -84,7 +84,7 @@ in stdenv.mkDerivation rec {
->        perlDeps perl nix
->        postgresql # for running the tests
->        nlohmann_json
-> -      boost
-> +      boost mdbook
+lowdown-related changes look good to me, the breaking changes in 0.8.0 are as follows:
 
-Since this is a backport, I don't expect a fix, but apparently my chance to comment on the other PR has already left
+* Library API changes for functions that may fail due to allocation errors. This is what `nixUnstable` actually needs and fine since no other package currently depends on lowdown as a library
+* The `--nroff-hardwrap` option got removed. This is most likely a breakage fine to backport since it is reasonably obscure.
