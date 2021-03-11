@@ -1,36 +1,26 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jenkins: 2.263.4 -> 2.277.1
-Date: Thu, 11 Mar 2021 17:53:06 +0000
-Message-ID: <115968.patch.ac618d6d9b96@nixpkgs.nixlore.dev>
-In-Reply-To: <115968@nixpkgs.nixlore.dev>
-References: <115968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghorg: 1.5.0 -> 1.5.1
+Date: Thu, 11 Mar 2021 17:55:30 +0000
+Message-ID: <115842.r610049261@nixpkgs.nixlore.dev>
+In-Reply-To: <115842@nixpkgs.nixlore.dev>
+References: <115842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115968/commits/ac618d6d9b965046c435bb20af27d592ad9eb617
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115842#pullrequestreview-610049261
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-index 6f11ee9e8773..9807866f1bdf 100644
---- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
-+++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jenkins";
--  version = "2.263.4";
-+  version = "2.277.1";
- 
-   src = fetchurl {
-     url = "http://mirrors.jenkins.io/war-stable/${version}/jenkins.war";
--    sha256 = "1disj0a0qh7gzjqm6bjb7dx0v74k74hkyvxpg12ahdj2g04p8jhx";
-+    sha256 = "0lficvngxzl7q088n3ssnnhjicd0xxr0k3n0inz7pvjj27dl35rr";
-   };
- 
-   buildCommand = ''
+* [x] Diff LGTM
+* [x] Commits LGTM
+* [x] Builds via ``nix-review`` on x86-64-linux
+
+```
+1 package built:
+ghorg
+```
+
+Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
