@@ -1,39 +1,39 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] lowdown: 0.7.9 -> 0.8.0
-Date: Thu, 11 Mar 2021 15:13:28 +0000
-Message-ID: <115947.patch.5ab0489b695c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] lowdown: 0.8.0 -> 0.8.1
+Date: Thu, 11 Mar 2021 15:13:29 +0000
+Message-ID: <115947.patch.79143cae19a1@nixpkgs.nixlore.dev>
 In-Reply-To: <115947@nixpkgs.nixlore.dev>
 References: <115947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115947/commits/5ab0489b695cab22482a2f833beaf2fa74d4506e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115947/commits/79143cae19a15bd820984284ea0fb323c77448b7
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8ee8dc8876fc8281dc6f4c84fe8d3c006b50cc9a)
+(cherry picked from commit 44f1a10aa0a5b51f451149583525eb4871c97efe)
 ---
  pkgs/tools/typesetting/lowdown/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/typesetting/lowdown/default.nix b/pkgs/tools/typesetting/lowdown/default.nix
-index 1d088bac6c6e..bb626add694d 100644
+index bb626add694d..3164bc1d21f2 100644
 --- a/pkgs/tools/typesetting/lowdown/default.nix
 +++ b/pkgs/tools/typesetting/lowdown/default.nix
 @@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
    pname = "lowdown";
--  version = "0.7.9";
-+  version = "0.8.0";
+-  version = "0.8.0";
++  version = "0.8.1";
  
    outputs = [ "out" "dev" ];
  
    src = fetchurl {
      url = "https://kristaps.bsd.lv/lowdown/snapshots/lowdown-${version}.tar.gz";
--    sha512 = "18q8i8lh8w127vzw697n0bzv4mchhna1p4s672hjvy39l3ls8rlj5nwq5npr5fry06yil62sjmq4652vw29r8l49wwk5j82a8l2nr7c";
-+    sha512 = "17w0hldlg7x0f4946bz1pmgkpp08dha3myz8pk0rx8n2lqlw76f3n9giq69kw82sgzg7qqy31sl9mxvgaxyf6hcdgmxnkr7h8d9xmak";
+-    sha512 = "17w0hldlg7x0f4946bz1pmgkpp08dha3myz8pk0rx8n2lqlw76f3n9giq69kw82sgzg7qqy31sl9mxvgaxyf6hcdgmxnkr7h8d9xmak";
++    sha512 = "28kwj053lm3510cq7pg4rqx6linv5zphhm2h6r9icigclfq7j9ybnd7vqbn2v4ay0r8ghac5cjbqab5zy8cjlgllwhwsxg0dnk75x2i";
    };
  
    nativeBuildInputs = [ which ];
