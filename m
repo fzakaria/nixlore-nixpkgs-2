@@ -1,31 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go_1_15: 1.15.8 -> 1.15.10, go_1_16: 1.16 -> 1.16.2
-Date: Thu, 11 Mar 2021 20:12:43 +0000
-Message-ID: <115962.c797017770@nixpkgs.nixlore.dev>
-In-Reply-To: <115962@nixpkgs.nixlore.dev>
-References: <115962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] treewide (darwin): fix or enable darwin build for many packages (5)
+Date: Thu, 11 Mar 2021 20:13:26 +0000
+Message-ID: <115974.rc592689664@nixpkgs.nixlore.dev>
+In-Reply-To: <115974.patch.d97968e29f1e@nixpkgs.nixlore.dev>
+References: <115974@nixpkgs.nixlore.dev> <115974.patch.d97968e29f1e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115962#issuecomment-797017770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115974#discussion_r592689664
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/development/libraries/htmlcxx/default.nix b/pkgs/development/libraries/htmlcxx/default.nix
+> @@ -9,12 +9,13 @@ stdenv.mkDerivation rec {
+>      sha256 = "1hgmyiad3qgbpf2dvv2jygzj6jpz4dl3n8ds4nql68a4l9g2nm07";
+>    };
+>  
+> +  buildInputs = [ libiconv ];
 
-Result of `nixpkgs-review pr 115962` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-2 packages built:
-
-- go_1_15
-- go_1_16
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-go_1_15:
-
-warning: EvalError
-Cannot evaluate attribute ‘go_1_15’ in ‘/nix/store/z4775fy02myl6j3yzz1zw1mss3cjyr8b-nixpkgs’.
+Is this only required for darwin?
