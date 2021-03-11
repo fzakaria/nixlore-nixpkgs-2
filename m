@@ -1,36 +1,43 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libfilezilla: 0.26.0 -> 0.27.0
-Date: Thu, 11 Mar 2021 23:34:32 +0000
-Message-ID: <116004.patch.ef2eb3e38737@nixpkgs.nixlore.dev>
-In-Reply-To: <116004@nixpkgs.nixlore.dev>
-References: <116004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mat2: init at 0.12.0
+Date: Thu, 11 Mar 2021 23:40:08 +0000
+Message-ID: <116005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116004/commits/ef2eb3e387370fcf4c73b0305193dcffd5af9cba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116005
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libfilezilla/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+fixes https://github.com/NixOS/nixpkgs/issues/115991
+closes https://github.com/NixOS/nixpkgs/pull/112413
 
-diff --git a/pkgs/development/libraries/libfilezilla/default.nix b/pkgs/development/libraries/libfilezilla/default.nix
-index daacf325e973..c7d84d9d8af6 100644
---- a/pkgs/development/libraries/libfilezilla/default.nix
-+++ b/pkgs/development/libraries/libfilezilla/default.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libfilezilla";
--  version = "0.26.0";
-+  version = "0.27.0";
- 
-   src = fetchurl {
-     url = "https://download.filezilla-project.org/${pname}/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-F+0iZZPo5GbOPD+M5YOzbHnxYxierVTWMWE8w9pcgL0=";
-+    sha256 = "sha256-c3ClGHyrNgqhubLA2njRrebjupN1tIKniF3OBNZJqXs=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+closes https://github.com/NixOS/nixpkgs/pull/112413
+
+Differences to https://github.com/NixOS/nixpkgs/pull/112413:
+* Python module since e.g. https://0xacab.org/jvoisin/mat2-web uses it
+* bubblewrap support
+* executable paths are patched in
+* path to `mime.types` is patched in (can be removed once https://github.com/NixOS/nixpkgs/pull/113908 is done)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+@nbraud Would you like to be added to `meta.maintainers`?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116005
+base-commit: e1ae077b4b5b3e8479221d107cde771568fe951b
