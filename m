@@ -1,25 +1,33 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: packaging request: metadata anonymization toolkit 2
-Date: Thu, 11 Mar 2021 21:48:37 +0000
-Message-ID: <115991@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coqPackages.mathcomp-analysis: 0.3.1 -> 0.3.6
+Date: Thu, 11 Mar 2021 21:49:01 +0000
+Message-ID: <115992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115991
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115992
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-> the job of mat2: getting rid, as much as possible, of metadata.
+###### Motivation for this change
 
-**Metadata**
+Updating coqPackages.mathcomp-analysis
 
-* proposed package name: `mat2`
-* homepage URL:https://0xacab.org/jvoisin/mat2
-* source URL: `https://0xacab.org/jvoisin/mat2/-/archive/${version}/mat2-${version}.zip`
-* license: `lgpl3Plus`
-* platforms: probably portable to all platforms which Nix supports. requires python3, exiftool, gobject introspection
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/115991
+GitHub: https://github.com/NixOS/nixpkgs/pull/115992
+base-commit: 381af7aa3f0880250ddc9bd4b221705feecdd444
