@@ -1,42 +1,41 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/33] kissfft: fix darwin build
-Date: Thu, 11 Mar 2021 18:52:15 +0000
-Message-ID: <115974.patch.076c9dbef27c@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/33] levmar: fix darwin build
+Date: Thu, 11 Mar 2021 18:52:16 +0000
+Message-ID: <115974.patch.fc348a5c6deb@nixpkgs.nixlore.dev>
 In-Reply-To: <115974@nixpkgs.nixlore.dev>
 References: <115974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115974/commits/076c9dbef27ce682c00fc5484a134843c88ca07c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115974/commits/fc348a5c6debb709e7d1584d0a10b8a9aba63c0b
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/kissfft/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/levmar/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/kissfft/default.nix b/pkgs/development/libraries/kissfft/default.nix
-index 5395ac4ab9c1..fe52adfa20d7 100644
---- a/pkgs/development/libraries/kissfft/default.nix
-+++ b/pkgs/development/libraries/kissfft/default.nix
-@@ -30,6 +30,11 @@ stdenv.mkDerivation rec {
-     })
-   ];
+diff --git a/pkgs/development/libraries/levmar/default.nix b/pkgs/development/libraries/levmar/default.nix
+index c5d6877a8446..ed945d9e5a08 100644
+--- a/pkgs/development/libraries/levmar/default.nix
++++ b/pkgs/development/libraries/levmar/default.nix
+@@ -9,8 +9,9 @@ stdenv.mkDerivation rec {
+   };
  
-+  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace "gcc" "${stdenv.cc.targetPrefix}cc" \
-+      --replace "ar" "${stdenv.cc.targetPrefix}ar"
-+  '';
-   makeFlags = [
-     "PREFIX=${placeholder "out"}"
-     "DATATYPE=double"
-@@ -40,6 +45,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/mborgerding/kissfft";
-     license = licenses.bsd3;
-     maintainers = [ maintainers.goibhniu ];
--    platforms = platforms.linux;
-+    platforms = platforms.all;
+   patchPhase = ''
+-    sed -i 's/define HAVE_LAPACK/undef HAVE_LAPACK/' levmar.h
++    substituteInPlace levmar.h --replace "define HAVE_LAPACK" "undef HAVE_LAPACK"
+     sed -i 's/LAPACKLIBS=.*/LAPACKLIBS=/' Makefile
++    substituteInPlace Makefile --replace "gcc" "${stdenv.cc.targetPrefix}cc"
+   '';
+ 
+   installPhase = ''
+@@ -23,6 +24,6 @@ stdenv.mkDerivation rec {
+     description = "ANSI C implementations of Levenberg-Marquardt, usable also from C++";
+     homepage = "https://www.ics.forth.gr/~lourakis/levmar/";
+     license = lib.licenses.gpl2Plus;
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.all;
    };
  }
