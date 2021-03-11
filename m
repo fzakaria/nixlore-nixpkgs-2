@@ -1,32 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams: 1.3.00.30857 -> 1.4.00.4855
-Date: Thu, 11 Mar 2021 19:49:16 +0000
-Message-ID: <115979.c797003962@nixpkgs.nixlore.dev>
-In-Reply-To: <115979@nixpkgs.nixlore.dev>
-References: <115979@nixpkgs.nixlore.dev>
+Subject: initrd.luks.devices.<dev>.fallbackToPassword IS NOT USED if the wrong keyfile is provided
+Date: Thu, 11 Mar 2021 19:52:02 +0000
+Message-ID: <115982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115979#issuecomment-797003962
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115982
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115979` at 34d58344 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Describe the bug**
+The password fallback for LUKS devices is only used if the keyfile is missing.
 
-  1 package built successfully:
+The machine is a dual-persona machine that sometimes boots under Hyper-V. When it boots there, it gets an extra hard drive that is the LUKS keyfile. But now, I'm physically booting it and some other random device is showing up at `/dev/sdb`.
 
-- teams <https://gist.github.com/e7982b8352ce99204103a13aa38046f4>
+One fix would be for me to have done this properly in the first place and used a `/dev/disk/by-id` sort of reference.
 
-  1 suggestion:
+But I also feel like we should try to handle this case. (Or maybe not, and just pour our efforts into using more systemd-cryptsetup goodness).
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Use a keyfile with LUKS
+2. Enable fallback
+3. Have an invalid keyfile available
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+**Expected behavior**
 
-Near pkgs/applications/networking/instant-messengers/teams/default.nix:45:3:
-```
-   |
-45 |   installPhase = ''
-   |   ^
-```
+Hope for it to fail with the keyfile and fallback to password.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/115982
