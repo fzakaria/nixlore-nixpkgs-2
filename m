@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages: Init ppx_cstubs at 0.6.1.1, add ppxlib 0.22.0, add ppx_deriving 5.2.1
-Date: Thu, 11 Mar 2021 07:28:05 +0000
-Message-ID: <115291.merged.1615447685@nixpkgs.nixlore.dev>
-In-Reply-To: <115291@nixpkgs.nixlore.dev>
-References: <115291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Drop Google Play Music-related packages
+Date: Thu, 11 Mar 2021 08:34:09 +0000
+Message-ID: <115239.c796565068@nixpkgs.nixlore.dev>
+In-Reply-To: <115239@nixpkgs.nixlore.dev>
+References: <115239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115291
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115239#issuecomment-796565068
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28c7e68e995213078ecab0d61a23b688bdb3cf3b.
+> I used Google Play Music Desktop Player to access YouTube Music (as it has support for the service). Can this package be reinstated?
+
+https://github.com/NixOS/nixpkgs/pull/115907
