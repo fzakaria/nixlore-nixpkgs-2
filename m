@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixUnstable: 2.4pre20201205_a5d85d0 -> 2.4pre20210308_1c0e3e4
-Date: Thu, 11 Mar 2021 13:36:09 +0000
-Message-ID: <114786.c796740038@nixpkgs.nixlore.dev>
+Date: Thu, 11 Mar 2021 13:37:53 +0000
+Message-ID: <114786.c796741121@nixpkgs.nixlore.dev>
 In-Reply-To: <114786@nixpkgs.nixlore.dev>
 References: <114786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114786#issuecomment-796740038
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114786#issuecomment-796741121
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shlevy can you also backport this?
+@Ma27 This is a breaking change to Nix's interfaces... why do we need it backported?
