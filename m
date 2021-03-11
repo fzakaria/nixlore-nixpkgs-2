@@ -1,18 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [20.09] nixUnstable: 2.4pre20201205_a5d85d0 -> 2.4pre20210308_1c0e3e4, hydra-unstable: 2020-10-20 -> 2021-03-10
-Date: Thu, 11 Mar 2021 15:26:07 +0000
-Message-ID: <115947.r609887754@nixpkgs.nixlore.dev>
-In-Reply-To: <115947@nixpkgs.nixlore.dev>
-References: <115947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boundary: 0.1.7 -> 0.1.8
+Date: Thu, 11 Mar 2021 15:27:03 +0000
+Message-ID: <115951.c796818298@nixpkgs.nixlore.dev>
+In-Reply-To: <115951@nixpkgs.nixlore.dev>
+References: <115951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115947#pullrequestreview-609887754
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115951#issuecomment-796818298
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lowdown-related changes look good to me, the breaking changes in 0.8.0 are as follows:
+Result of `nixpkgs-review pr 115951` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-* Library API changes for functions that may fail due to allocation errors. This is what `nixUnstable` actually needs and fine since no other package currently depends on lowdown as a library
-* The `--nroff-hardwrap` option got removed. This is most likely a breakage fine to backport since it is reasonably obscure.
+  1 package built:
+
+- boundary
