@@ -1,23 +1,17 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radarr: 0.2.0.1504 -> 3.0.2.4552
-Date: Thu, 11 Mar 2021 20:58:57 +0000
-Message-ID: <115938.r610218823@nixpkgs.nixlore.dev>
-In-Reply-To: <115938@nixpkgs.nixlore.dev>
-References: <115938@nixpkgs.nixlore.dev>
+Subject: Re: [20.09] nixos/acme regression: chown: Operation not permitted
+Date: Thu, 11 Mar 2021 21:08:32 +0000
+Message-ID: <115976.c797050030@nixpkgs.nixlore.dev>
+In-Reply-To: <115976@nixpkgs.nixlore.dev>
+References: <115976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115938#pullrequestreview-610218823
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115976#issuecomment-797050030
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> In a way it's weird that the code tries to do `chown` as non-root user, because it'll always fail if the ownership is not already correct. But maybe the point is just to _verify_ the ownership?
 
-This breaks Darwin support unfortunately:
-```
-./result/bin/Radarr
-A fatal error was encountered. The library 'libhostpolicy.dylib' required to execute the application was not found in '/nix/store/qq2adyldcdzcbllmhyqg4mvn21vmgwv7-radarr-3.0.2.4552/share/radarr-3.0.2.4552/'.
-Failed to run as a self-contained app. If this should be a framework-dependent app, specify the appropriate framework in /nix/store/qq2adyldcdzcbllmhyqg4mvn21vmgwv7-radarr-3.0.2.4552/share/radarr-3.0.2.4552/Radarr.runtimeconfig.json.
-```
-The previous revision worked fine. Unsure how to resolve the issue though sorry.
+Verifying the owner is correct, but setting the group is the main intention since it can be changed between rebuilds (and will work in normal circumstances). I guess `chgrp` would be clearer here now that I think about it, and would still raise and appropriate error if the owner is not acme. I'll add it to the list 👍 Thanks!
