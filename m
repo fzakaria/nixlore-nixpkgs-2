@@ -1,58 +1,60 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] podman: 2.2.0 -> 2.2.1
-Date: Thu, 11 Mar 2021 19:01:02 +0000
-Message-ID: <115977.patch.a85b8851323b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] podman: 2.2.1 -> 3.0.0
+Date: Thu, 11 Mar 2021 19:01:03 +0000
+Message-ID: <115977.patch.f2cdc2b6b828@nixpkgs.nixlore.dev>
 In-Reply-To: <115977@nixpkgs.nixlore.dev>
 References: <115977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115977/commits/a85b8851323bc0cd1dcd6837ddc716be3688f2b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115977/commits/f2cdc2b6b8287efdf8ebc744eed9ffec386e2e33
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/containers/podman/releases/tag/v2.2.1
-(cherry picked from commit cfbc1af189d81d7026b0fedf6439209aff232c27)
+https://github.com/containers/podman/releases/tag/v3.0.0
+(cherry picked from commit c831e4e9e4d2ba1ad75674b1ba352f93817873db)
 ---
- nixos/tests/podman.nix                              | 6 ------
- pkgs/applications/virtualization/podman/default.nix | 4 ++--
- 2 files changed, 2 insertions(+), 8 deletions(-)
+ pkgs/applications/virtualization/podman/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/tests/podman.nix b/nixos/tests/podman.nix
-index 9db7a9d7ed7e..3c6edc318916 100644
---- a/nixos/tests/podman.nix
-+++ b/nixos/tests/podman.nix
-@@ -62,12 +62,6 @@ import ./make-test-python.nix (
-           podman.succeed("podman stop sleeping")
-           podman.succeed("podman rm sleeping")
- 
--
--      podman.succeed(
--          "mkdir -p /tmp/podman-run-1000/libpod && chown alice -R /tmp/podman-run-1000"
--      )
--
--
-       with subtest("Run container rootless with crun"):
-           podman.succeed(su_cmd("tar cv --files-from /dev/null | podman import - scratchimg"))
-           podman.succeed(
 diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
-index dd56efe60f83..cd32c80f74eb 100644
+index cd32c80f74eb..a61792d7bc9a 100644
 --- a/pkgs/applications/virtualization/podman/default.nix
 +++ b/pkgs/applications/virtualization/podman/default.nix
 @@ -16,13 +16,13 @@
  
  buildGoModule rec {
    pname = "podman";
--  version = "2.2.0";
-+  version = "2.2.1";
+-  version = "2.2.1";
++  version = "3.0.0";
  
    src = fetchFromGitHub {
      owner = "containers";
      repo = "podman";
      rev = "v${version}";
--    sha256 = "13na6ms0dapcmfb4pg8z3sds9nprr1lyyjs0v2izqifcyb1r1c00";
-+    sha256 = "166ch73pqx76ppfkhfg3zqxr71jf5pk5asl5bb5rwhyzf7f057q5";
+-    sha256 = "166ch73pqx76ppfkhfg3zqxr71jf5pk5asl5bb5rwhyzf7f057q5";
++    sha256 = "141ii271w2azvhl8ragrgzmir9iq9npl8wmh5dr31kvq4z4syxw1";
    };
  
    vendorSha256 = null;
+@@ -55,8 +55,9 @@ buildGoModule rec {
+     mv bin/{podman-remote,podman}
+   '' + ''
+     install -Dm555 bin/podman $out/bin/podman
+-    installShellCompletion --bash completions/bash/podman
+-    installShellCompletion --zsh completions/zsh/_podman
++    installShellCompletion --bash completions/bash/*
++    installShellCompletion --fish completions/fish/*
++    installShellCompletion --zsh completions/zsh/*
+     MANDIR=$man/share/man make install.man-nobuild
+   '';
+ 
+@@ -65,6 +66,7 @@ buildGoModule rec {
+   meta = with stdenv.lib; {
+     homepage = "https://podman.io/";
+     description = "A program for managing pods, containers and container images";
++    changelog = "https://github.com/containers/podman/blob/v${version}/changelog.txt";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ marsam ] ++ teams.podman.members;
+     platforms = platforms.unix;
