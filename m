@@ -1,34 +1,37 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/61] update-nix-fetchgit: drop obsolete overrides to fix evaluation
-Date: Fri, 12 Mar 2021 20:27:54 +0000
-Message-ID: <116096.patch.e6bff67db0b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/61] cryptohash-{sha1,md5}: disable test suites to fix the build
+Date: Fri, 12 Mar 2021 20:27:55 +0000
+Message-ID: <116096.patch.0c38c5f6bba2@nixpkgs.nixlore.dev>
 In-Reply-To: <116096@nixpkgs.nixlore.dev>
 References: <116096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116096/commits/e6bff67db0b84c8e159d3098b45aa4459e28512b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116096/commits/0c38c5f6bba255cfc94f96285ab9269b0bc1183b
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index acb384292475..a060ca3b0068 100644
+index a060ca3b0068..eb6cdf107920 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1397,10 +1397,7 @@ self: super: {
-   #   PATH.
-   update-nix-fetchgit = let deps = [ pkgs.git pkgs.nix pkgs.nix-prefetch-git ];
-   in generateOptparseApplicativeCompletion "update-nix-fetchgit" (overrideCabal
--    (addTestToolDepends (super.update-nix-fetchgit.overrideScope (self: super: {
--      optparse-generic = self.optparse-generic_1_4_4;
--      optparse-applicative = self.optparse-applicative_0_16_1_0;
--    })) deps) (drv: {
-+    (addTestToolDepends super.update-nix-fetchgit deps) (drv: {
-       buildTools = drv.buildTools or [ ] ++ [ pkgs.makeWrapper ];
-       postInstall = drv.postInstall or "" + ''
-         wrapProgram "$out/bin/update-nix-fetchgit" --prefix 'PATH' ':' "${
+@@ -822,9 +822,12 @@ self: super: {
+   # Jailbreak is necessary to break out of tasty < 1.x dependency.
+   cryptohash-sha256 = markUnbroken (doJailbreak super.cryptohash-sha256);
+ 
++  # The test suite has all kinds of out-dated dependencies, so it feels easier
++  # to just disable it.
++  cryptohash-sha1 = dontCheck super.cryptohash-sha1;
++  cryptohash-md5 = dontCheck super.cryptohash-md5;
++
+   # Needs tasty-quickcheck ==0.8.*, which we don't have.
+-  cryptohash-sha1 = doJailbreak super.cryptohash-sha1;
+-  cryptohash-md5 = doJailbreak super.cryptohash-md5;
+   gitHUD = dontCheck super.gitHUD;
+   githud = dontCheck super.githud;
+ 
