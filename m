@@ -1,28 +1,31 @@
-From: "kevung" <kevung@users.noreply.github.com>
+From: =?utf-8?q?K=C3=A9vin_Unger?= <kevin.unger@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cockatrice: 2.8.0 -> 2.8.1-beta
-Date: Fri, 12 Mar 2021 20:54:03 +0000
-Message-ID: <116100@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cockatrice: 2.8.0 -> 2.8.1-beta
+Date: Fri, 12 Mar 2021 20:54:04 +0000
+Message-ID: <116100.patch.fb3f9b8749ea@nixpkgs.nixlore.dev>
+In-Reply-To: <116100@nixpkgs.nixlore.dev>
+References: <116100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116100/commits/fb3f9b8749ea2a5f56f54a1dc0e8ce82f7e49a39
 X-GitHub-Login: kevung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New version of Cockatrice
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Launched Cockatrice after local install with nix-env -f . -iA cockatrice in a clone of nixpkgs
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116100
-base-commit: e5deabe68b7f85467d2f8519efe1daabbd9a86b5
+ pkgs/games/cockatrice/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/games/cockatrice/default.nix b/pkgs/games/cockatrice/default.nix
+index cb51489de9c1..282d2e920b51 100644
+--- a/pkgs/games/cockatrice/default.nix
++++ b/pkgs/games/cockatrice/default.nix
+@@ -4,7 +4,7 @@
+ 
+ mkDerivation rec {
+   pname = "cockatrice";
+-  version = "2021-01-26-Release-2.8.0";
++  version = "2021-02-03-Development-2.8.1-beta";
+ 
+   src = fetchFromGitHub {
+     owner = "Cockatrice";
