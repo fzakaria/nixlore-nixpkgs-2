@@ -1,47 +1,29 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] pythonPackages.snowflake-connector-python: unpin pytz
-Date: Fri, 12 Mar 2021 19:00:09 +0000
-Message-ID: <116085.patch.675784ddda6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] pythonPackages.snowflake-sqlalchemy: add empty maintainers
+Date: Fri, 12 Mar 2021 19:00:10 +0000
+Message-ID: <116085.patch.545b85e0efa7@nixpkgs.nixlore.dev>
 In-Reply-To: <116085@nixpkgs.nixlore.dev>
 References: <116085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116085/commits/675784ddda6b5c6bfd861cb6c94a6f9c4887b2c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116085/commits/545b85e0efa7e5e1cc639ca224ed91655b709366
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../snowflake-connector-python/default.nix            | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/snowflake-sqlalchemy/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/snowflake-connector-python/default.nix b/pkgs/development/python-modules/snowflake-connector-python/default.nix
-index 9cbbf8c2ddad..0679b25ad417 100644
---- a/pkgs/development/python-modules/snowflake-connector-python/default.nix
-+++ b/pkgs/development/python-modules/snowflake-connector-python/default.nix
-@@ -33,6 +33,12 @@ buildPythonPackage rec {
-     sha256 = "ad62bfd31e677d39984449d9c68e233da2776b80894a988a2421aad412e4c44f";
+diff --git a/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix b/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix
+index bccca3ee6b67..9ec17443dd81 100644
+--- a/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix
++++ b/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix
+@@ -27,5 +27,6 @@ buildPythonPackage rec {
+     description = "Snowflake SQLAlchemy Dialect";
+     homepage = "https://www.snowflake.net/";
+     license = licenses.asl20;
++    maintainers = [ ];
    };
- 
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "'pyOpenSSL>=16.2.0,<20.0.0'," "'pyOpenSSL'," \
-+      --replace 'pytz<2021.0' 'pytz'
-+  '';
-+
-   propagatedBuildInputs = [
-     azure-storage-blob
-     asn1crypto
-@@ -55,11 +61,6 @@ buildPythonPackage rec {
-     urllib3
-   ];
- 
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "'pyOpenSSL>=16.2.0,<20.0.0'," "'pyOpenSSL',"
--  '';
--
-   # tests require encrypted secrets, see
-   # https://github.com/snowflakedb/snowflake-connector-python/tree/master/.github/workflows/parameters
-   doCheck = false;
+ }
