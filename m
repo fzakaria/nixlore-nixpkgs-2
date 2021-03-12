@@ -1,33 +1,35 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go: fix bootstrapping on 32-bit ARM
-Date: Fri, 12 Mar 2021 15:22:47 +0000
-Message-ID: <116063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go: fix bootstrapping on 32-bit ARM
+Date: Fri, 12 Mar 2021 15:22:48 +0000
+Message-ID: <116063.patch.ad20138fbd32@nixpkgs.nixlore.dev>
+In-Reply-To: <116063@nixpkgs.nixlore.dev>
+References: <116063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116063/commits/ad20138fbd32cc2a832a08659b8b1442ac92e622
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 32-bit ARM, the wrong name was used for the prebuilt bootstrap tarball, causing an eval failure.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+On 32-bit ARM, the wrong name was used for the prebuilt bootstrap tarball,
+causing an eval failure.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116063
-base-commit: d7bae4c43875b0a62b3f2220f937117976568390
+ pkgs/development/compilers/go/binary.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/binary.nix b/pkgs/development/compilers/go/binary.nix
+index 9a0dc3435462..7eb8f8f7b984 100644
+--- a/pkgs/development/compilers/go/binary.nix
++++ b/pkgs/development/compilers/go/binary.nix
+@@ -8,8 +8,8 @@ let
+     "i686" = "386";
+     "x86_64" = "amd64";
+     "aarch64" = "arm64";
+-    "armv6l" = "arm";
+-    "armv7l" = "arm";
++    "armv6l" = "armv6l";
++    "armv7l" = "armv6l";
+     "powerpc64le" = "ppc64le";
+   }.${platform.parsed.cpu.name} or (throw "Unsupported CPU ${platform.parsed.cpu.name}");
+ 
