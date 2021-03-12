@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.importlib-metadata: 1.7.0 -> 3.4.0
-Date: Fri, 12 Mar 2021 15:08:24 +0000
-Message-ID: <113028.rc593242598@nixpkgs.nixlore.dev>
+Date: Fri, 12 Mar 2021 15:28:26 +0000
+Message-ID: <113028.rc593257608@nixpkgs.nixlore.dev>
 In-Reply-To: <113028.rc592715300@nixpkgs.nixlore.dev>
 References: <113028@nixpkgs.nixlore.dev> <113028.rc592715300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113028#discussion_r593242598
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113028#discussion_r593257608
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = false; # Cyclic dependencies.
 
-I tried to remove `tests/test_main.py` which requests `pyflakefs` but there is more. For me it looks like that the circle is `importlib-metadata` -> `pluggy` -> `pytest` -> `importlib-metadata`.
+If you keep `doCheck = false`, you shouldn't remove any files though.
