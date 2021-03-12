@@ -1,22 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asciidoc: patchPhase -> postPatch
-Date: Fri, 12 Mar 2021 23:22:23 +0000
-Message-ID: <116003.c797810437@nixpkgs.nixlore.dev>
-In-Reply-To: <116003@nixpkgs.nixlore.dev>
-References: <116003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] Gnome 3.38.4 updates
+Date: Fri, 12 Mar 2021 23:23:35 +0000
+Message-ID: <116050.rc593504227@nixpkgs.nixlore.dev>
+In-Reply-To: <116050.rc593492385@nixpkgs.nixlore.dev>
+References: <116050@nixpkgs.nixlore.dev> <116050.rc593492385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116003#issuecomment-797810437
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116050#discussion_r593504227
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/desktops/gnome-3/core/dconf-editor/default.nix b/pkgs/desktops/gnome-3/core/dconf-editor/default.nix
+> @@ -3,13 +3,13 @@
+>  
+>  let
+>    pname = "dconf-editor";
 
-Result of `nixpkgs-review pr 116003` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- asciidoc
+Cleaned all this up. I've been avoiding doing cleanup, since I was told in a PR review it's wrong to do together with updates :woman_shrugging:
