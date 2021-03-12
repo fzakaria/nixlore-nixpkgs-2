@@ -1,34 +1,34 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/61] ghc: drop obsolete compiler version 8.10.1
-Date: Fri, 12 Mar 2021 20:27:29 +0000
-Message-ID: <116096.patch.d0ac5c04e093@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/61] ghc: drop obsolete compiler version 8.10.2
+Date: Fri, 12 Mar 2021 20:27:30 +0000
+Message-ID: <116096.patch.822fc150a11a@nixpkgs.nixlore.dev>
 In-Reply-To: <116096@nixpkgs.nixlore.dev>
 References: <116096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116096/commits/d0ac5c04e09337859cfe30defd5622ee01d6dba3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116096/commits/822fc150a11a142efe5843bd41b48fc3fda1df4d
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ghc/8.10.1.nix | 268 ----------------------
- pkgs/top-level/haskell-packages.nix       |  11 -
- 2 files changed, 279 deletions(-)
- delete mode 100644 pkgs/development/compilers/ghc/8.10.1.nix
+ pkgs/development/compilers/ghc/8.10.2.nix | 267 ----------------------
+ pkgs/top-level/haskell-packages.nix       |  15 --
+ 2 files changed, 282 deletions(-)
+ delete mode 100644 pkgs/development/compilers/ghc/8.10.2.nix
 
-diff --git a/pkgs/development/compilers/ghc/8.10.1.nix b/pkgs/development/compilers/ghc/8.10.1.nix
+diff --git a/pkgs/development/compilers/ghc/8.10.2.nix b/pkgs/development/compilers/ghc/8.10.2.nix
 deleted file mode 100644
-index 83604630545e..000000000000
---- a/pkgs/development/compilers/ghc/8.10.1.nix
+index a42dfce6468a..000000000000
+--- a/pkgs/development/compilers/ghc/8.10.2.nix
 +++ /dev/null
-@@ -1,268 +0,0 @@
+@@ -1,267 +0,0 @@
 -{ lib, stdenv, pkgsBuildTarget, targetPackages
 -
 -# build-tools
 -, bootPkgs
--, autoconf, automake, coreutils, fetchurl, perl, python3, m4, sphinx
+-, autoconf, automake, coreutils, fetchpatch, fetchurl, perl, python3, m4, sphinx
 -, bash
 -
 -, libiconv ? null, ncurses
@@ -81,28 +81,19 @@ index 83604630545e..000000000000
 -    (targetPlatform != hostPlatform)
 -    "${targetPlatform.config}-";
 -
--  buildMK = dontStrip: ''
+-  buildMK = ''
 -    BuildFlavour = ${ghcFlavour}
 -    ifneq \"\$(BuildFlavour)\" \"\"
 -    include mk/flavours/\$(BuildFlavour).mk
 -    endif
 -    DYNAMIC_GHC_PROGRAMS = ${if enableShared then "YES" else "NO"}
 -    INTEGER_LIBRARY = ${if enableIntegerSimple then "integer-simple" else "integer-gmp"}
--  ''
--    # We only need to build stage1 on most cross-compilation because
--    # we will be running the compiler on the native system. In some
--    # situations, like native Musl compilation, we need the compiler
--    # to actually link to our new Libc. The iOS simulator is a special
--    # exception because we can’t actually run simulators binaries
--    # ourselves.
--  + lib.optionalString (targetPlatform != hostPlatform) ''
--    Stage1Only = ${if (targetPlatform.system == hostPlatform.system && !targetPlatform.isiOS) then "NO" else "YES"}
+-  '' + lib.optionalString (targetPlatform != hostPlatform) ''
+-    Stage1Only = ${if targetPlatform.system == hostPlatform.system then "NO" else "YES"}
 -    CrossCompilePrefix = ${targetPrefix}
 -    HADDOCK_DOCS = NO
 -    BUILD_SPHINX_HTML = NO
 -    BUILD_SPHINX_PDF = NO
--  '' + lib.optionalString dontStrip ''
--    STRIP_CMD = :
 -  '' + lib.optionalString (!enableProfiledLibs) ''
 -    GhcLibWays = "v dyn"
 -  '' + lib.optionalString enableRelocatedStaticLibs ''
@@ -130,12 +121,12 @@ index 83604630545e..000000000000
 -
 -in
 -stdenv.mkDerivation (rec {
--  version = "8.10.1";
+-  version = "8.10.2";
 -  name = "${targetPrefix}ghc-${version}";
 -
 -  src = fetchurl {
 -    url = "https://downloads.haskell.org/ghc/${version}/ghc-${version}-src.tar.xz";
--    sha256 = "1xgdl6ig5jzli3bg054vfryfkg0y6wggf68g66c32sr67bw0ffsf";
+-    sha256 = "02w8n085bw38vyp694j0lfk5wcnwkdaj7hhp0saj71x74533lmww";
 -  };
 -
 -  enableParallelBuilding = true;
@@ -150,6 +141,15 @@ index 83604630545e..000000000000
 -    # upstream patch. Don't forget to check backport status of the upstream patch
 -    # when adding new GHC releases in nixpkgs.
 -    ./respect-ar-path.patch
+-
+-    # https://gitlab.haskell.org/ghc/ghc/-/issues/18549
+-    ./issue-18549.patch
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    # Make Block.h compile with c++ compilers. Remove with the next release
+-    (fetchpatch {
+-      url = "https://gitlab.haskell.org/ghc/ghc/-/commit/97d0b0a367e4c6a52a17c3299439ac7de129da24.patch";
+-      sha256 = "0r4zjj0bv1x1m2dgxp3adsf2xkr94fjnyj1igsivd9ilbs5ja0b5";
+-    })
 -  ];
 -
 -  postPatch = "patchShebangs .";
@@ -172,7 +172,7 @@ index 83604630545e..000000000000
 -    export READELF="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}readelf"
 -    export STRIP="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}strip"
 -
--    echo -n "${buildMK dontStrip}" > mk/build.mk
+-    echo -n "${buildMK}" > mk/build.mk
 -    sed -i -e 's|-isysroot /Developer/SDKs/MacOSX10.5.sdk||' configure
 -  '' + lib.optionalString (!stdenv.isDarwin) ''
 -    export NIX_LDFLAGS+=" -rpath $out/lib/ghc-${version}"
@@ -286,38 +286,41 @@ index 83604630545e..000000000000
 -    inherit (ghc.meta) license platforms;
 -  };
 -
--  dontStrip = (targetPlatform.useAndroidPrebuilt || targetPlatform.isWasm);
--
--} // lib.optionalAttrs targetPlatform.useAndroidPrebuilt{
+-} // lib.optionalAttrs targetPlatform.useAndroidPrebuilt {
+-  dontStrip = true;
 -  dontPatchELF = true;
 -  noAuditTmpdir = true;
 -})
 diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 9ab59f9c0ef4..84c0a2e7f399 100644
+index 84c0a2e7f399..e9bcdc39232d 100644
 --- a/pkgs/top-level/haskell-packages.nix
 +++ b/pkgs/top-level/haskell-packages.nix
-@@ -65,12 +65,6 @@ in {
+@@ -65,16 +65,6 @@ in {
        buildLlvmPackages = buildPackages.llvmPackages_7;
        llvmPackages = pkgs.llvmPackages_7;
      };
--    ghc8101 = callPackage ../development/compilers/ghc/8.10.1.nix {
--      bootPkgs = packages.ghc865Binary;
+-    ghc8102 = callPackage ../development/compilers/ghc/8.10.2.nix {
+-      # aarch64 ghc865Binary gets SEGVs due to haskell#15449 or similar
+-      bootPkgs = if stdenv.isAarch64 || stdenv.isAarch32 then
+-          packages.ghc8102BinaryMinimal
+-        else
+-          packages.ghc865Binary;
 -      inherit (buildPackages.python3Packages) sphinx;
 -      buildLlvmPackages = buildPackages.llvmPackages_9;
 -      llvmPackages = pkgs.llvmPackages_9;
 -    };
-     ghc8102 = callPackage ../development/compilers/ghc/8.10.2.nix {
+     ghc8103 = callPackage ../development/compilers/ghc/8.10.3.nix {
        # aarch64 ghc865Binary gets SEGVs due to haskell#15449 or similar
        bootPkgs = if stdenv.isAarch64 || stdenv.isAarch32 then
-@@ -165,11 +159,6 @@ in {
+@@ -159,11 +149,6 @@ in {
        ghc = bh.compiler.ghc884;
        compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-8.8.x.nix { };
      };
--    ghc8101 = callPackage ../development/haskell-modules {
--      buildHaskellPackages = bh.packages.ghc8101;
--      ghc = bh.compiler.ghc8101;
+-    ghc8102 = callPackage ../development/haskell-modules {
+-      buildHaskellPackages = bh.packages.ghc8102;
+-      ghc = bh.compiler.ghc8102;
 -      compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-8.10.x.nix { };
 -    };
-     ghc8102 = callPackage ../development/haskell-modules {
-       buildHaskellPackages = bh.packages.ghc8102;
-       ghc = bh.compiler.ghc8102;
+     ghc8103 = callPackage ../development/haskell-modules {
+       buildHaskellPackages = bh.packages.ghc8103;
+       ghc = bh.compiler.ghc8103;
