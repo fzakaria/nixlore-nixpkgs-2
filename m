@@ -1,24 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powershell: 7.1.0 -> 7.1.3
-Date: Fri, 12 Mar 2021 16:20:27 +0000
-Message-ID: <116068.rc593295089@nixpkgs.nixlore.dev>
-In-Reply-To: <116068.patch.81237434553d@nixpkgs.nixlore.dev>
-References: <116068@nixpkgs.nixlore.dev> <116068.patch.81237434553d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.bip_utils: 1.6.0 -> 1.7.0
+Date: Fri, 12 Mar 2021 16:24:51 +0000
+Message-ID: <116065.c797599624@nixpkgs.nixlore.dev>
+In-Reply-To: <116065@nixpkgs.nixlore.dev>
+References: <116065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116068#discussion_r593295089
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116065#issuecomment-797599624
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/powershell/default.nix b/pkgs/shells/powershell/default.nix
-> @@ -4,8 +4,8 @@
->  let platformString = if stdenv.isDarwin then "osx"
->                       else if stdenv.isLinux then "linux"
->                       else throw "unsupported platform";
-> -    platformSha = if stdenv.isDarwin then "0zv02h3njphrs8kgmicy7w40mmhmigdfl38f2dpwrs6z67f8vrm2"
-> -                     else if stdenv.isLinux then "0dka2q8ijg3ryzwmxapf8aq55d0sgaj6jj0rzj2738in9g4w2hbh"
-> +    platformSha = if stdenv.isDarwin then "0w44ws8b6zfixf7xz93hmplqsx18279n9x8j77y4rbzs13fldvsn"
+Result of `nixpkgs-review pr 116065` at 7c2ffed6 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It would be nice if there would be an update script for r-ryantm to use.
+  2 packages built successfully:
+
+- python38Packages.bip_utils <https://gist.github.com/784d08958591dcf8f5516cfddf01425c>
+- python39Packages.bip_utils <https://gist.github.com/21864a1921f9497dfddcc426b7ef9c85>
