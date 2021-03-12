@@ -1,37 +1,62 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/61] cryptohash-{sha1,md5}: disable test suites to fix the build
-Date: Fri, 12 Mar 2021 20:27:55 +0000
-Message-ID: <116096.patch.0c38c5f6bba2@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/61] hackage2nix: update list of broken builds to fix evaluation errors on Hydra
+Date: Fri, 12 Mar 2021 20:27:56 +0000
+Message-ID: <116096.patch.9b2593e79eaf@nixpkgs.nixlore.dev>
 In-Reply-To: <116096@nixpkgs.nixlore.dev>
 References: <116096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116096/commits/0c38c5f6bba255cfc94f96285ab9269b0bc1183b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116096/commits/9b2593e79eaf01f0b3078bc07eede8cb2d82d02a
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../haskell-modules/configuration-hackage2nix.yaml           | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index a060ca3b0068..eb6cdf107920 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -822,9 +822,12 @@ self: super: {
-   # Jailbreak is necessary to break out of tasty < 1.x dependency.
-   cryptohash-sha256 = markUnbroken (doJailbreak super.cryptohash-sha256);
- 
-+  # The test suite has all kinds of out-dated dependencies, so it feels easier
-+  # to just disable it.
-+  cryptohash-sha1 = dontCheck super.cryptohash-sha1;
-+  cryptohash-md5 = dontCheck super.cryptohash-md5;
-+
-   # Needs tasty-quickcheck ==0.8.*, which we don't have.
--  cryptohash-sha1 = doJailbreak super.cryptohash-sha1;
--  cryptohash-md5 = doJailbreak super.cryptohash-md5;
-   gitHUD = dontCheck super.gitHUD;
-   githud = dontCheck super.githud;
- 
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 2e79b35fe46b..1a65bbbbd2ab 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -6907,6 +6907,7 @@ broken-packages:
+   - http-wget
+   - http2-client-grpc
+   - http2-grpc-proto-lens
++  - http2-grpc-proto3-wire
+   - https-everywhere-rules
+   - https-everywhere-rules-raw
+   - httpspec
+@@ -6954,6 +6955,7 @@ broken-packages:
+   - hw-kafka-avro
+   - hw-prim-bits
+   - hw-simd
++  - hw-simd-cli
+   - hw-uri
+   - hwall-auth-iitk
+   - hweblib
+@@ -9174,6 +9176,7 @@ broken-packages:
+   - proto-lens-combinators
+   - proto-lens-descriptors
+   - proto3-suite
++  - proto3-wire
+   - protobuf-native
+   - protocol
+   - protocol-buffers-descriptor-fork
+@@ -10041,6 +10044,7 @@ broken-packages:
+   - Shpadoinkle-examples
+   - Shpadoinkle-html
+   - Shpadoinkle-router
++  - Shpadoinkle-template
+   - Shpadoinkle-widgets
+   - shpider
+   - shuffle
+@@ -11355,6 +11359,7 @@ broken-packages:
+   - wai-middleware-route
+   - wai-middleware-static-caching
+   - wai-middleware-travisci
++  - wai-middleware-validation
+   - wai-rate-limit-redis
+   - wai-request-spec
+   - wai-responsible
