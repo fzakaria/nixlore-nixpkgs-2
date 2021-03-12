@@ -1,34 +1,33 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "Anton-Latukha" <anton.latukha@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.hnix-store-core: 0.4.2.0
-Date: Fri, 12 Mar 2021 19:22:27 +0000
-Message-ID: <116089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.hnix-store-core: 0.4.2.0
+Date: Fri, 12 Mar 2021 19:22:28 +0000
+Message-ID: <116089.patch.562313118bf5@nixpkgs.nixlore.dev>
+In-Reply-To: <116089@nixpkgs.nixlore.dev>
+References: <116089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116089/commits/562313118bf5d88d1f6acaa917d8682175d2f7bd
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-_Third time the charm._
-###### Motivation for this change
-
-Release just being made, so patch applies after Hackage update.
-The `tasty-discover` no longer applies, it is properly added to `build-tool-depends:`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Release just was made, fixed the `tasty-discover`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116089
-base-commit: a7932e3f14dfab01d758738a9f2035070317860f
+ pkgs/development/haskell-modules/configuration-common.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index ad242777ec1c..6f29b539ff86 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -215,9 +215,6 @@ self: super: {
+   # 2020-06-05: HACK: does not pass own build suite - `dontCheck`
+   hnix = generateOptparseApplicativeCompletion "hnix" (dontCheck super.hnix);
+ 
+-  # https://github.com/haskell-nix/hnix-store/issues/127
+-  hnix-store-core = addTestToolDepend super.hnix-store-core self.tasty-discover;
+-
+   # Fails for non-obvious reasons while attempting to use doctest.
+   search = dontCheck super.search;
+ 
