@@ -1,23 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.ijson: 3.1.3 -> 3.1.4
-Date: Fri, 12 Mar 2021 21:33:21 +0000
-Message-ID: <116079.c797767942@nixpkgs.nixlore.dev>
-In-Reply-To: <116079@nixpkgs.nixlore.dev>
-References: <116079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dfmt: init at 1.2.0
+Date: Fri, 12 Mar 2021 21:36:04 +0000
+Message-ID: <116102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116079#issuecomment-797767942
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116102
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116079` at a6ae1d5d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+A smarter version of fmt, and simpler than par.
 
-  5 packages built successfully:
+The best part (IMO) is that it autodetects beginning-of-line / comment
+characters.
 
-- python38Packages.ijson <https://gist.github.com/c7d308526e9356dff799b06c95fbf74c>
-- python38Packages.pysnow <https://gist.github.com/ff02812e562fe68a2e4777fd4cb65b39>
-- python38Packages.snowflake-connector-python <https://gist.github.com/7f2f008bbcd8196e38368886720c4a28>
-- python38Packages.snowflake-sqlalchemy <https://gist.github.com/d4d762aedc6b395cd9176668ead41ecb>
-- python39Packages.ijson <https://gist.github.com/24602abd38b3bdfd55d9bf2ca879bebd>
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116102
+base-commit: e5deabe68b7f85467d2f8519efe1daabbd9a86b5
