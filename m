@@ -1,33 +1,37 @@
-From: "i077" <i077@users.noreply.github.com>
+From: "Imran Hossain" <hi@imranh.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] todoist-electron: Use electron_11 to run
-Date: Fri, 12 Mar 2021 21:41:34 +0000
-Message-ID: <116103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] todoist-electron: Use electron_11 to run
+Date: Fri, 12 Mar 2021 21:41:35 +0000
+Message-ID: <116103.patch.bf2f50639078@nixpkgs.nixlore.dev>
+In-Reply-To: <116103@nixpkgs.nixlore.dev>
+References: <116103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116103/commits/bf2f50639078fdbfcaad68ede0abe7bb26c5f92f
 X-GitHub-Login: i077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #116101 by replacing `electron` w/ `electron_11` as a dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116103
-base-commit: e5deabe68b7f85467d2f8519efe1daabbd9a86b5
+ pkgs/applications/misc/todoist-electron/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/todoist-electron/default.nix b/pkgs/applications/misc/todoist-electron/default.nix
+index f7ca72594159..945b0b324910 100644
+--- a/pkgs/applications/misc/todoist-electron/default.nix
++++ b/pkgs/applications/misc/todoist-electron/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, appimageTools, makeWrapper, electron, libsecret }:
++{ lib, stdenv, fetchurl, appimageTools, makeWrapper, electron_11, libsecret }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "todoist-electron";
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   postFixup = ''
+-    makeWrapper ${electron}/bin/electron $out/bin/${pname} \
++    makeWrapper ${electron_11}/bin/electron $out/bin/${pname} \
+       --add-flags $out/share/${pname}/resources/app.asar \
+       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.cc libsecret ]}"
+   '';
