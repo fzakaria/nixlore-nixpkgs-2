@@ -1,61 +1,42 @@
-From: "JonathanReeve" <JonathanReeve@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Emacs package map-2.1 fails to build, with a 404 error
-Date: Fri, 12 Mar 2021 22:02:31 +0000
-Message-ID: <116106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/hledger-web: add stateDir, use own user, fix ExecStart
+Date: Fri, 12 Mar 2021 22:03:02 +0000
+Message-ID: <116107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116106
-X-GitHub-Login: JonathanReeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116107
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+###### Motivation for this change
 
-Something in my emacs config apparently requires map.2.1.el, because when I try to rebuild my system, I get this error: 
+This allows for shared hledger installations, where the web interface is available via network and multiple user share a SSH access to the hledger user.
 
-```
-builder for '/nix/store/c6d7iynp8a2mc7fjylvk7blj3apacz8c-map-2.1.el.drv' failed with exit code 1; last 7 log lines:
-  
-  trying https://elpa.gnu.org/packages/map-2.1.el
-    % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                   Dload  Upload   Total   Spent    Left  Speed
-    0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-  curl: (22) The requested URL returned error: 404 Not Found
-  error: cannot download map-2.1.el from any mirror
-error: --- InvalidPath ------------------------------------------------------------------------------------------ nix
-path '/nix/store/40sfzgqqiwrdvn8fql6k5j6radqdfgmn-map-2.1.el' is not valid
-```
+Also added `--serve` to the CLI options, as hledger-web tries to open a webbrowser otherwise:
 
-I wish I knew more about this, like what package requires map-2.1. All I know is that it's something in my emacs config and/or Doom Emacs as per [nix-doom-emacs](https://github.com/vlaci/nix-doom-emacs). 
+`hledger-web: xdg-open: rawSystem: runInteractiveProcess: exec: does not exist (No such file or directory)`
 
-I also reported this [here on nix-doom-emacs](https://github.com/vlaci/nix-doom-emacs/issues/173).
+###### Things done
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Try to install the emacs package above, via nixpkgs. With nixpkgs on master, run `nix-build -A emacsPackages.map`. 
-2. Notice that it doesn't work, giving the errors above. 
+- Added dedicated user. I chose `hledger` over `hledger-web`, is this should be useful for users of Hledger in general, not only hledger-web.
+- Added `cfg.stateDir`
+- Added myself as maintainer.
+- Set `cfg.capabilities` as booleans, as I messed with shell escaping for too long and this seems more adequate to me.
 
-**Expected behavior**
-
-I expect my system to build. 
-
-**Additional context**
-[Here are all my relevant nix configuration files.](https://github.com/JonathanReeve/dotfiles/tree/master/dotfiles)
-
-
-**Metadata**
-
-```yaml
- - system: `"x86_64-linux"`
- - host os: `Linux 5.11.2, NixOS, 21.05.20210309.29b0d4d (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20201205_a5d85d0`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/116106
+GitHub: https://github.com/NixOS/nixpkgs/pull/116107
+base-commit: 71c55e53d7a6921ee1646e6585b65270600939ab
