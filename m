@@ -1,33 +1,20 @@
-From: "midchildan" <git@midchildan.org>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wget: fix darwin build
-Date: Fri, 12 Mar 2021 16:12:42 +0000
-Message-ID: <116070.patch.769aa398a54d@nixpkgs.nixlore.dev>
-In-Reply-To: <116070@nixpkgs.nixlore.dev>
-References: <116070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.databricks-connect: 7.3.9 -> 7.3.10
+Date: Fri, 12 Mar 2021 16:20:14 +0000
+Message-ID: <116057.c797596625@nixpkgs.nixlore.dev>
+In-Reply-To: <116057@nixpkgs.nixlore.dev>
+References: <116057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116070/commits/769aa398a54df4e2905a8463b19f207e2d80552d
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116057#issuecomment-797596625
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #116035.
----
- pkgs/tools/networking/wget/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Result of `nixpkgs-review pr 116057` at cc61bcb1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/wget/default.nix b/pkgs/tools/networking/wget/default.nix
-index 3427cd186c30..efdd16e630bc 100644
---- a/pkgs/tools/networking/wget/default.nix
-+++ b/pkgs/tools/networking/wget/default.nix
-@@ -37,6 +37,9 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = [
-     (lib.withFeatureAs (openssl != null) "ssl" "openssl")
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    # https://lists.gnu.org/archive/html/bug-wget/2021-01/msg00076.html
-+    "--without-included-regex"
-   ];
- 
-   doCheck = false;
+  2 packages built successfully:
+
+- python38Packages.databricks-connect <https://gist.github.com/872695c817dba7a0e9752699b9cbc450>
+- python39Packages.databricks-connect <https://gist.github.com/3b54e5dfa7363ad05abaf83bb9093701>
