@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 0.9.26 -> 8.0.27
-Date: Fri, 12 Mar 2021 07:09:14 +0000
-Message-ID: <115893.merged.1615532954@nixpkgs.nixlore.dev>
-In-Reply-To: <115893@nixpkgs.nixlore.dev>
-References: <115893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.mathcomp-analysis: 0.3.1 -> 0.3.6
+Date: Fri, 12 Mar 2021 07:16:37 +0000
+Message-ID: <115992.c797288756@nixpkgs.nixlore.dev>
+In-Reply-To: <115992@nixpkgs.nixlore.dev>
+References: <115992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115893
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115992#issuecomment-797288756
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 916ee862e87ac5ee2439f2fb7856386b4dc906ae.
+@vbgl good to go?
