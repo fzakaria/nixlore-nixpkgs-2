@@ -1,27 +1,15 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Virt-Manager: Can't use UEFI in QEMU
-Date: Fri, 12 Mar 2021 16:13:52 +0000
-Message-ID: <115996.c797592426@nixpkgs.nixlore.dev>
-In-Reply-To: <115996@nixpkgs.nixlore.dev>
-References: <115996@nixpkgs.nixlore.dev>
+Subject: Re: wget 1.21.1 is broken on macOS
+Date: Fri, 12 Mar 2021 16:17:37 +0000
+Message-ID: <116035.c797594955@nixpkgs.nixlore.dev>
+In-Reply-To: <116035@nixpkgs.nixlore.dev>
+References: <116035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115996#issuecomment-797592426
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116035#issuecomment-797594955
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for me:
-```
-virtualisation.libvirtd = {
-  allowedBridges = [
-    "nm-bridge"
-    "virbr0"
-  ];
-  enable = true;
-  qemuRunAsRoot = false;
-};
-```
-`~/.config/libvirt/qemu.conf`:
-`nvram = ["/run/libvirt/nix-ovmf/OVMF_CODE.fd:/run/libvirt/nix-ovmf/OVMF_VARS.fd"]`
+Related: https://github.com/NixOS/nixpkgs/pull/110647#issuecomment-766300643
