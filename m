@@ -1,28 +1,31 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/61] haskell-language-server: drop obsolete ghc-8.6.5 from the wrapper
-Date: Fri, 12 Mar 2021 20:27:32 +0000
-Message-ID: <116096.patch.bfc21fc31614@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/61] all-cabal-hashes: update to Hackage at 2021-03-12T19:55:03Z
+Date: Fri, 12 Mar 2021 20:27:33 +0000
+Message-ID: <116096.patch.e21a77518dcf@nixpkgs.nixlore.dev>
 In-Reply-To: <116096@nixpkgs.nixlore.dev>
 References: <116096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116096/commits/bfc21fc31614004a5e1215374ca8c90607a37506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116096/commits/e21a77518dcfa969ddeac0e6bc915fbbf7e39ee9
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/haskell/haskell-language-server/withWrapper.nix       | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/data/misc/hackage/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix b/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
-index 364117577bc3..23bd3dd3267f 100644
---- a/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
-+++ b/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
-@@ -1,4 +1,4 @@
--{ lib, supportedGhcVersions ? [ "865" "884" "8104" ], stdenv, haskellPackages
-+{ lib, supportedGhcVersions ? [ "884" "8104" ], stdenv, haskellPackages
- , haskell }:
- #
- # The recommended way to override this package is
+diff --git a/pkgs/data/misc/hackage/default.nix b/pkgs/data/misc/hackage/default.nix
+index d1d8b91bdacb..2a5448494293 100644
+--- a/pkgs/data/misc/hackage/default.nix
++++ b/pkgs/data/misc/hackage/default.nix
+@@ -1,6 +1,6 @@
+ { fetchurl }:
+ 
+ fetchurl {
+-  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/c0fe8e827d5ec71141700f5d5a90a6f6616ecbc5.tar.gz";
+-  sha256 = "16is1cipkfiabbh01i247vqfviwzjpfhgf6pkli61wwlhnk0q95s";
++  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/bab9a536691c2280293100b200064dd3c3b01ddf.tar.gz";
++  sha256 = "0p5p2zvfrq2z2k1p1yvniyg3aif68ihqnif5i2hr0b57a2ymr4a4";
+ }
