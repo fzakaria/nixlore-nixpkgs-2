@@ -1,32 +1,42 @@
-From: "ShrykeWindgrace" <ShrykeWindgrace@users.noreply.github.com>
+From: "ShrykeWindgrace" <shryke.windgrace@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] powershell: 7.1.0 -> 7.1.3
-Date: Fri, 12 Mar 2021 15:42:46 +0000
-Message-ID: <116068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] powershell: 7.1.0 -> 7.1.3
+Date: Fri, 12 Mar 2021 15:42:47 +0000
+Message-ID: <116068.patch.81237434553d@nixpkgs.nixlore.dev>
+In-Reply-To: <116068@nixpkgs.nixlore.dev>
+References: <116068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116068/commits/81237434553d66f2bac77e9e28b4c882862116fd
 X-GitHub-Login: ShrykeWindgrace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Previous PR https://github.com/NixOS/nixpkgs/pull/110208 seems to have stalled. The powershell had two more releases since then.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116068
-base-commit: d7bae4c43875b0a62b3f2220f937117976568390
+ pkgs/shells/powershell/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/shells/powershell/default.nix b/pkgs/shells/powershell/default.nix
+index 3f9d7130811a..dfc4f94e12b6 100644
+--- a/pkgs/shells/powershell/default.nix
++++ b/pkgs/shells/powershell/default.nix
+@@ -4,8 +4,8 @@
+ let platformString = if stdenv.isDarwin then "osx"
+                      else if stdenv.isLinux then "linux"
+                      else throw "unsupported platform";
+-    platformSha = if stdenv.isDarwin then "0zv02h3njphrs8kgmicy7w40mmhmigdfl38f2dpwrs6z67f8vrm2"
+-                     else if stdenv.isLinux then "0dka2q8ijg3ryzwmxapf8aq55d0sgaj6jj0rzj2738in9g4w2hbh"
++    platformSha = if stdenv.isDarwin then "0w44ws8b6zfixf7xz93hmplqsx18279n9x8j77y4rbzs13fldvsn"
++                     else if stdenv.isLinux then "0xm7l49zhkz2fly3d751kjd5cy3ws9zji9i0061lkd06dvkch7jy"
+                      else throw "unsupported platform";
+     platformLdLibraryPath = if stdenv.isDarwin then "DYLD_FALLBACK_LIBRARY_PATH"
+                      else if stdenv.isLinux then "LD_LIBRARY_PATH"
+@@ -15,7 +15,7 @@ let platformString = if stdenv.isDarwin then "osx"
+ in
+ stdenv.mkDerivation rec {
+   pname = "powershell";
+-  version = "7.1.0";
++  version = "7.1.3";
+ 
+   src = fetchzip {
+     url = "https://github.com/PowerShell/PowerShell/releases/download/v${version}/powershell-${version}-${platformString}-x64.tar.gz";
