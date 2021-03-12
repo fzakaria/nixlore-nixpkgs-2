@@ -1,27 +1,15 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Improve zs-apc-spdu-ctl
-Date: Fri, 12 Mar 2021 01:42:46 +0000
-Message-ID: <116015.rc592852160@nixpkgs.nixlore.dev>
-In-Reply-To: <116015@nixpkgs.nixlore.dev>
-References: <116015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lorri: 1.3.0 -> 1.3.1
+Date: Fri, 12 Mar 2021 01:44:37 +0000
+Message-ID: <115997.merged.1615513477@nixpkgs.nixlore.dev>
+In-Reply-To: <115997@nixpkgs.nixlore.dev>
+References: <115997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116015#discussion_r592852160
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115997
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/zs-apc-spdu-ctl.nix b/nixos/modules/programs/zs-apc-spdu-ctl.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +      description = "Set the hostname or IP address of host";
-> +    };
-> +
-> +    apc = mkOption {
-> +      type = types.str;
-> +      default = "";
-> +      description = "Set the APC for this host";
-> +    };
-
-This field should be required if `cfg.defaultApc` is not set (`= ""`).
+Merged into master as bb0d2365969d2baaa814a954dd60c368d5de6e83.
