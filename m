@@ -1,38 +1,37 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] pythonPackages.pytorch: remove ? null from inputs
-Date: Fri, 12 Mar 2021 19:00:13 +0000
-Message-ID: <116085.patch.d43e54487b02@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] minitube: remove not required enableParallelBuilding, format
+Date: Fri, 12 Mar 2021 19:00:14 +0000
+Message-ID: <116085.patch.48e404a9f7e9@nixpkgs.nixlore.dev>
 In-Reply-To: <116085@nixpkgs.nixlore.dev>
 References: <116085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116085/commits/d43e54487b02615a817460836f61c6a4b62df3ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116085/commits/48e404a9f7e92c654f76c2bee6cb76836c543e68
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytorch/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/applications/video/minitube/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
-index 0b2525abfeb1..22a87b386e18 100644
---- a/pkgs/development/python-modules/pytorch/default.nix
-+++ b/pkgs/development/python-modules/pytorch/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchFromGitHub, fetchpatch, buildPythonPackage, python,
--  cudaSupport ? false, cudatoolkit ? null, cudnn ? null, nccl ? null, magma ? null,
-+  cudaSupport ? false, cudatoolkit, cudnn, nccl, magma,
-   mklDnnSupport ? true, useSystemNccl ? true,
-   MPISupport ? false, mpi,
-   buildDocs ? false,
-@@ -30,8 +30,6 @@
-   isPy3k, pythonOlder }:
+diff --git a/pkgs/applications/video/minitube/default.nix b/pkgs/applications/video/minitube/default.nix
+index a1ccc353d561..84b5e2a1d735 100644
+--- a/pkgs/applications/video/minitube/default.nix
++++ b/pkgs/applications/video/minitube/default.nix
+@@ -16,12 +16,11 @@ mkDerivation rec {
+     fetchSubmodules = true;
+   };
  
- # assert that everything needed for cuda is present and that the correct cuda versions are used
--assert !cudaSupport || cudatoolkit != null;
--assert cudnn == null || cudatoolkit != null;
- assert !cudaSupport || (let majorIs = lib.versions.major cudatoolkit.version;
-                         in majorIs == "9" || majorIs == "10" || majorIs == "11");
+-  buildInputs = [ phonon phonon-backend-vlc qtbase qtdeclarative qtx11extras mpv ];
+   nativeBuildInputs = [ qmake qttools ];
  
+-  qmakeFlags = [ "DEFINES+=APP_GOOGLE_API_KEY=${withAPIKey}" ];
++  buildInputs = [ phonon phonon-backend-vlc qtbase qtdeclarative qtx11extras mpv ];
+ 
+-  enableParallelBuilding = true;
++  qmakeFlags = [ "DEFINES+=APP_GOOGLE_API_KEY=${withAPIKey}" ];
+ 
+   meta = with lib; {
+     description = "Stand-alone YouTube video player";
