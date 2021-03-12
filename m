@@ -1,32 +1,46 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.agate-sql: use fetchPypi
-Date: Fri, 12 Mar 2021 10:46:24 +0000
-Message-ID: <116042@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.agate-sql: use fetchPypi
+Date: Fri, 12 Mar 2021 10:46:25 +0000
+Message-ID: <116042.patch.fdc4f59ef314@nixpkgs.nixlore.dev>
+In-Reply-To: <116042@nixpkgs.nixlore.dev>
+References: <116042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116042/commits/fdc4f59ef31458ddcf814d744c9a6fb9788d3b23
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/wireservice/agate-sql/issues/34
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116042
-base-commit: 163ffe2fe41b9b0c757733388761c713e9457f39
+ pkgs/development/python-modules/agate-sql/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/agate-sql/default.nix b/pkgs/development/python-modules/agate-sql/default.nix
+index 7bbfc623d35b..890f44b4ad38 100644
+--- a/pkgs/development/python-modules/agate-sql/default.nix
++++ b/pkgs/development/python-modules/agate-sql/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , isPy27
+-, fetchFromGitHub
++, fetchPypi
+ , agate
+ , sqlalchemy
+ , crate
+@@ -15,11 +15,9 @@ buildPythonPackage rec {
+ 
+   disabled = isPy27;
+ 
+-  src = fetchFromGitHub {
+-    owner = "wireservice";
+-    repo = "agate-sql";
+-    rev = version;
+-    sha256 = "16rijcnvxrvw9mmyk4228dalrr2qb74y649g1l6qifiabx5ij78s";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "056dc9e587fbdfdf3f1c9950f4793a5ee87622c19deba31aa0a6d6681816dcde";
+   };
+ 
+   propagatedBuildInputs = [ agate sqlalchemy ];
