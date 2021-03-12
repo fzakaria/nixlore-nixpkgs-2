@@ -1,58 +1,108 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zstd: Remove no-pthread patch used for building with `mcfgthreads`
-Date: Fri, 12 Mar 2021 15:55:17 +0000
-Message-ID: <116069.patch.51011985ef00@nixpkgs.nixlore.dev>
-In-Reply-To: <116069@nixpkgs.nixlore.dev>
-References: <116069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] empty: init at 0.6.21b
+Date: Fri, 12 Mar 2021 15:56:09 +0000
+Message-ID: <116067.c797580559@nixpkgs.nixlore.dev>
+In-Reply-To: <116067@nixpkgs.nixlore.dev>
+References: <116067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116069/commits/51011985ef009bf950e3bfd76c1994c05fe7a361
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116067#issuecomment-797580559
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Evidentially upstream has improved their feature detection so we no
-longer need this patch.
+Result of `nixpkgs-review pr 116067` at 6ea7f7c1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-CC @lhmouse
----
- pkgs/tools/compression/zstd/default.nix             |  4 +---
- .../compression/zstd/mcfgthreads-no-pthread.patch   | 13 -------------
- 2 files changed, 1 insertion(+), 16 deletions(-)
- delete mode 100644 pkgs/tools/compression/zstd/mcfgthreads-no-pthread.patch
+  1 package failed to build (new failures):
 
-diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
-index e1437e3843db..2da5a725e71c 100644
---- a/pkgs/tools/compression/zstd/default.nix
-+++ b/pkgs/tools/compression/zstd/default.nix
-@@ -22,9 +22,7 @@ stdenv.mkDerivation rec {
- 
-   patches = [
-     ./playtests-darwin.patch
--  ] # This I didn't upstream because if you use posix threads with MinGW it will
--    # work fine, and I'm not sure how to write the condition.
--    ++ lib.optional stdenv.hostPlatform.isWindows ./mcfgthreads-no-pthread.patch;
-+  ];
- 
-   postPatch = lib.optionalString (!static) ''
-     substituteInPlace build/cmake/CMakeLists.txt \
-diff --git a/pkgs/tools/compression/zstd/mcfgthreads-no-pthread.patch b/pkgs/tools/compression/zstd/mcfgthreads-no-pthread.patch
-deleted file mode 100644
-index 69921c0c7bad..000000000000
---- a/pkgs/tools/compression/zstd/mcfgthreads-no-pthread.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/programs/Makefile b/programs/Makefile
--index 7882fe8c..1e8237bb 100644
----- a/programs/Makefile
--+++ b/programs/Makefile
--@@ -107,7 +107,7 @@ HAVE_THREAD := $(shell [ "$(HAVE_PTHREAD)" -eq "1" -o -n "$(filter Windows%,$(OS
-- ifeq ($(HAVE_THREAD), 1)
-- THREAD_MSG := ==> building with threading support
-- THREAD_CPP := -DZSTD_MULTITHREAD
---THREAD_LD := -pthread
--+THREAD_LD :=
-- else
-- THREAD_MSG := $(NO_THREAD_MSG)
-- endif
+- empty <https://gist.github.com/b67681e29e204a3f4877b2ec970d12fa>
+
+  4 suggestions:
+
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+which is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/tools/misc/empty/default.nix:18:3:
+```
+   |
+18 |   buildInputs = [ which ];
+   |   ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/tools/misc/empty/default.nix:24:3:
+```
+   |
+24 |   meta = with lib; {
+   |   ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/tools/misc/empty/default.nix:22:15:
+```
+   |
+22 |   patches = [ ./allow-prefix-override.patch ./fix-cc-parameter-order.patch ];
+   |               ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/tools/misc/empty/default.nix:22:45:
+```
+   |
+22 |   patches = [ ./allow-prefix-override.patch ./fix-cc-parameter-order.patch ];
+   |                                             ^
+```
+--------
+
+Result of `nixpkgs-review pr 116067` at 6ea7f7c1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build (new failures):
+
+- empty <https://gist.github.com/080e05f62a36356644bf2153b03556d0>
+
+  4 suggestions:
+
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+which is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/tools/misc/empty/default.nix:18:3:
+```
+   |
+18 |   buildInputs = [ which ];
+   |   ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/tools/misc/empty/default.nix:24:3:
+```
+   |
+24 |   meta = with lib; {
+   |   ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/tools/misc/empty/default.nix:22:15:
+```
+   |
+22 |   patches = [ ./allow-prefix-override.patch ./fix-cc-parameter-order.patch ];
+   |               ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/tools/misc/empty/default.nix:22:45:
+```
+   |
+22 |   patches = [ ./allow-prefix-override.patch ./fix-cc-parameter-order.patch ];
+   |                                             ^
+```
