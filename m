@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.cssutils: 2.0.0 -> 2.2.0
-Date: Fri, 12 Mar 2021 21:03:42 +0000
-Message-ID: <116082.rc593448731@nixpkgs.nixlore.dev>
-In-Reply-To: <116082.rc593435908@nixpkgs.nixlore.dev>
-References: <116082@nixpkgs.nixlore.dev> <116082.rc593435908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.hnix-store-core: 0.4.2.0
+Date: Fri, 12 Mar 2021 21:06:42 +0000
+Message-ID: <116089.c797755652@nixpkgs.nixlore.dev>
+In-Reply-To: <116089@nixpkgs.nixlore.dev>
+References: <116089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116082#discussion_r593448731
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116089#issuecomment-797755652
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cssutils/default.nix b/pkgs/development/python-modules/cssutils/default.nix
-> @@ -1,29 +1,43 @@
-> [...]
->      inherit pname version;
-> -    sha256 = "984b5dbe3a2a0483d7cb131609a17f4cbaa34dda306c419924858a88588fed7c";
-> +    sha256 = "5bef59f6b59bdccbea8e36cb292d2be1b6be1b485fc4a9f5886616f19eb31aaf";
->    };
->  
-> +  nativeBuildInputs = [
-> +    setuptools-scm
-> +    toml
-
-Well this isn't targetting staging.
+Package on Stackage LTS is `0.2`, but the package was removed from Nightly, so, This is fine:
+wrapper
+![Screenshot-2021-03-12-23:05:34](https://user-images.githubusercontent.com/20933385/110998443-7d3e7180-8387-11eb-97f9-1c3481cb5be7.png)
