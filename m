@@ -1,32 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/33] treewide (darwin): fix or enable darwin build for many packages (5)
-Date: Fri, 12 Mar 2021 01:54:44 +0000
-Message-ID: <115974.c797178365@nixpkgs.nixlore.dev>
-In-Reply-To: <115974@nixpkgs.nixlore.dev>
-References: <115974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcfgthreads: enable cross-compiling on Darwin
+Date: Fri, 12 Mar 2021 01:58:00 +0000
+Message-ID: <115603.c797179548@nixpkgs.nixlore.dev>
+In-Reply-To: <115603@nixpkgs.nixlore.dev>
+References: <115603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115974#issuecomment-797178365
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115603#issuecomment-797179548
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115974` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  14 packages built:
-
-- clucene_core (clucene_core_1)
-- gtkdatabox
-- guile-opengl
-- htmlcxx
-- kissfft
-- levmar
-- libcec_platform
-- libcli
-- libcredis
-- libcsptr
-- liblcf
-- libnatpmp
-- libnest2d
-- liboauth
+@lhmouse thanks!
