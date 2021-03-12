@@ -1,29 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.53.2 -> 1.54.2
-Date: Fri, 12 Mar 2021 00:33:44 +0000
-Message-ID: <116011.c797149622@nixpkgs.nixlore.dev>
-In-Reply-To: <116011@nixpkgs.nixlore.dev>
-References: <116011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spike: fix build and tests.
+Date: Fri, 12 Mar 2021 00:35:41 +0000
+Message-ID: <116010.rc592828592@nixpkgs.nixlore.dev>
+In-Reply-To: <116010.patch.ab42a2b2d27f@nixpkgs.nixlore.dev>
+References: <116010@nixpkgs.nixlore.dev> <116010.patch.ab42a2b2d27f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116011#issuecomment-797149622
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116010#discussion_r592828592
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116011` at 2a9193c0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/misc/riscv-pk/default.nix b/pkgs/misc/riscv-pk/default.nix
+> @@ -1,15 +1,13 @@
+> [...]
+> -  rev = "e5846a2bc707eaa58dc8ab6a8d20a090c6ee8570";
+> -  sha256 = "1clynpp70fnbgsjgxx7xi0vrdrj1v0h8zpv0x26i324kp2gwylf4";
+> -  revCount = "438";
+> -  shortRev = "e5846a2";
+> -in stdenv.mkDerivation {
+> -  name = "riscv-pk-0.1pre${revCount}_${shortRev}";
+> +{ lib, stdenv, fetchFromGitHub, autoreconfHook, payload ? null }:
+> +stdenv.mkDerivation rec {
 
-  2 packages built successfully:
+```suggestion
+{ lib, stdenv, fetchFromGitHub, autoreconfHook, payload ? null }:
 
-- vscode <https://gist.github.com/a42bd779648bb772c1172c052ad63e0b>
-- vscode-with-extensions
+stdenv.mkDerivation rec {
+```
 
---------
-
-Result of `nixpkgs-review pr 116011` at 2a9193c0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- vscode <https://gist.github.com/62cd7ed1e49f3d183b8515e1317f382d>
-- vscode-with-extensions
+small nit
