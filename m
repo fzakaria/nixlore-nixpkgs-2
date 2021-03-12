@@ -1,37 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plantuml: 1.2021.1 -> 1.2021.2
-Date: Fri, 12 Mar 2021 11:17:29 +0000
-Message-ID: <116043.patch.8d25cba7f389@nixpkgs.nixlore.dev>
-In-Reply-To: <116043@nixpkgs.nixlore.dev>
-References: <116043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: don't try restart deleted sockets
+Date: Fri, 12 Mar 2021 11:21:22 +0000
+Message-ID: <115927.rc593100043@nixpkgs.nixlore.dev>
+In-Reply-To: <115927.rc593074505@nixpkgs.nixlore.dev>
+References: <115927@nixpkgs.nixlore.dev> <115927.rc593074505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116043/commits/8d25cba7f389f9af28008199909ba03056f86734
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115927#discussion_r593100043
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/plantuml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
+> @@ -243,9 +243,13 @@ sub fingerprintUnit {
+> [...]
+> -                                    $socketActivated = 1;
+> +                                    # Only restart sockets that actually
+> +                                    # exist in new configuration:
+> +                                    if (-e "$out/etc/systemd/system/$socket") {
+> +                                        $unitsToStart{$socket} = 1;
+> +                                        recordUnit($startListFile, $socket);
+> +                                        $socketActivated = 1;
+> +                                    }
 
-diff --git a/pkgs/tools/misc/plantuml/default.nix b/pkgs/tools/misc/plantuml/default.nix
-index eb267e6007a4..ea49038724bf 100644
---- a/pkgs/tools/misc/plantuml/default.nix
-+++ b/pkgs/tools/misc/plantuml/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchurl, makeWrapper, jre, graphviz }:
- 
- stdenv.mkDerivation rec {
--  version = "1.2021.1";
-+  version = "1.2021.2";
-   pname = "plantuml";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/project/plantuml/${version}/plantuml.${version}.jar";
--    sha256 = "sha256-FOM+hao1lx6EJMccbhLzvVVmCR3F/igHTGN1vhhdmdQ=";
-+    sha256 = "sha256-06PrqYf1Cc4FZPr0K2xUc83t+/qGbwMXe/BOV81Fuxc=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Oh. Ignore this message. Might have been my own patch.
