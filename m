@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages: move overrides into new lines, drop not required
-Date: Fri, 12 Mar 2021 01:16:18 +0000
-Message-ID: <115500.merged.1615511778@nixpkgs.nixlore.dev>
-In-Reply-To: <115500@nixpkgs.nixlore.dev>
-References: <115500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/darwin: allow brotli reference from curl
+Date: Fri, 12 Mar 2021 02:28:53 +0000
+Message-ID: <115498.merged.1615516133@nixpkgs.nixlore.dev>
+In-Reply-To: <115498@nixpkgs.nixlore.dev>
+References: <115498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115500
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115498
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b839d7a0f38a0b137c6bb123ae53b4081e95699.
+Merged into staging-next as 91b3ede829ffb2a4879ae1017f5be838a5a671fa.
