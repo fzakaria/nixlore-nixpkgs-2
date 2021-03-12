@@ -1,43 +1,42 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] minikube: 1.18.0 -> 1.18.1
-Date: Fri, 12 Mar 2021 19:00:44 +0000
-Message-ID: <116085.patch.ae1c5e993bf8@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] minio: 2021-03-01T04-20-55Z -> 2021-03-10T05-11-33Z
+Date: Fri, 12 Mar 2021 19:00:45 +0000
+Message-ID: <116085.patch.ab60353f66c5@nixpkgs.nixlore.dev>
 In-Reply-To: <116085@nixpkgs.nixlore.dev>
 References: <116085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116085/commits/ae1c5e993bf8a121cd18b89ba2dc785563c192b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116085/commits/ab60353f66c5f33bd27e3e04992303fe75164545
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/minikube/default.nix | 6 +++---
+ pkgs/servers/minio/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/minikube/default.nix b/pkgs/applications/networking/cluster/minikube/default.nix
-index 66ff583e8c90..79cfebd2aff4 100644
---- a/pkgs/applications/networking/cluster/minikube/default.nix
-+++ b/pkgs/applications/networking/cluster/minikube/default.nix
-@@ -11,9 +11,9 @@
+diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
+index 044e9fa050ab..0758a863fced 100644
+--- a/pkgs/servers/minio/default.nix
++++ b/pkgs/servers/minio/default.nix
+@@ -2,16 +2,16 @@
  
  buildGoModule rec {
-   pname = "minikube";
--  version = "1.18.0";
-+  version = "1.18.1";
+   pname = "minio";
+-  version = "2021-03-01T04-20-55Z";
++  version = "2021-03-10T05-11-33Z";
  
--  vendorSha256 = "0fy9x9zlmwpncyj55scvriv4vr4kjvqss85b0a1zs2srvlnf8gz2";
-+  vendorSha256 = "sha256-rw1tqz+Y5iSXWIxXV4433Hwgyfz8jYMzKWurCi2hmhM=";
+   src = fetchFromGitHub {
+     owner = "minio";
+     repo = "minio";
+     rev = "RELEASE.${version}";
+-    sha256 = "sha256-VTmnpZzidongzv6BzPY01qggai0w+ztGL3grDv6VGD4=";
++    sha256 = "sha256-YwlVZE7TO9qr/8lwLXdZqjxy4NGxTkmLyKFDVlTZPqQ=";
+   };
+ 
+-  vendorSha256 = "sha256-m2Nv3OcPq/qc+4Cu/JUut59fZTDZwJn9gyG4jQ5n6Pg=";
++  vendorSha256 = "sha256-E+j+ysBKKSyTITmJwHieBcpXdF3+rtt4YS7OVPMC6vI=";
  
    doCheck = false;
  
-@@ -21,7 +21,7 @@ buildGoModule rec {
-     owner = "kubernetes";
-     repo = "minikube";
-     rev = "v${version}";
--    sha256 = "1yjcaq0lg5a7ip2qxjmnzq3pa1gjhdfdq9a4xk2zxyqcam4dh6v2";
-+    sha256 = "sha256-8QI/Kn5LHSD3at7icmEDhjuYP811A4l+2KrRmKTwi8w=";
-   };
- 
-   nativeBuildInputs = [ go-bindata installShellFiles pkg-config which ];
