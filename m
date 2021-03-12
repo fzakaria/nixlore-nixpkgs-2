@@ -1,40 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.casbin: 0.18.2 -> 0.18.3
-Date: Fri, 12 Mar 2021 22:13:21 +0000
-Message-ID: <116110.patch.aa757a035d52@nixpkgs.nixlore.dev>
-In-Reply-To: <116110@nixpkgs.nixlore.dev>
-References: <116110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: add option changeMaxTootChars
+Date: Fri, 12 Mar 2021 22:16:04 +0000
+Message-ID: <116104.c797787612@nixpkgs.nixlore.dev>
+In-Reply-To: <116104@nixpkgs.nixlore.dev>
+References: <116104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116110/commits/aa757a035d525f632279e823cf39dc36b17d352c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116104#issuecomment-797787612
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/casbin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'd rather not have this in Nixpkgs, sorry. Even if this wouldn't include a patch file, it would add a feature way beyond the scope of this module.
 
-diff --git a/pkgs/development/python-modules/casbin/default.nix b/pkgs/development/python-modules/casbin/default.nix
-index d6e33ff8cb62..6d86ccb95430 100644
---- a/pkgs/development/python-modules/casbin/default.nix
-+++ b/pkgs/development/python-modules/casbin/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "casbin";
--  version = "0.18.2";
-+  version = "0.18.3";
- 
-   disabled = isPy27;
- 
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = "pycasbin";
-     rev = "v${version}";
--    sha256 = "0gi7qm02sdlmmmz6vi8d7b7kibgw4q67kix55y4jsvi0bvwc0i8w";
-+    sha256 = "1wbwccwizndiww9a3x1jhixzpcg2qmqlxidk2rqnrzvp04lb8b0q";
-   };
- 
-   propagatedBuildInputs = [
+It is already possible to get what you want with this configuration on the user side (untested):
+
+```nix
+{ config, lib, ... }:{
+  nixpkgs.overlays = [
+    (
+      self: super: {
+         mastodon = super.mastodon.override {
+           srcOverride = lib.fetchgit { ... }; # your Mastodon fork
+         };
+      }
+    )
+  ];
+  systemd.services.mastodon-web.environment.MAX_TOOT_CHARS = "1312";
+}
+```
