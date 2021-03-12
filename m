@@ -1,15 +1,34 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mat2: init at 0.12.0
-Date: Fri, 12 Mar 2021 00:27:29 +0000
-Message-ID: <116005.c797147191@nixpkgs.nixlore.dev>
-In-Reply-To: <116005@nixpkgs.nixlore.dev>
-References: <116005@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apple-music-electron: 1.5.2 -> 1.5.5
+Date: Fri, 12 Mar 2021 00:27:35 +0000
+Message-ID: <116012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116005#issuecomment-797147191
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116012
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this currently installs the `dolphin` and `nautilus` extensions. **This isn't strictly needed**, but it would be a good idea to create an additional derivation for the `nautilus` extension, as it requires additional python modules, and is pretty independent from the rest (it only depends on `libmat2`, GTK, GDK, Nautilus). The `dolphin` extension is far easier, as it is just a `.desktop` file. imo this could also be placed in another derivation, which installs just the `.desktop` file, so that the extensions can be added and removed without needing to rebuild the main package.
+###### Motivation for this change
+Fails with the following error without the change in `pkgs/build-support/appimage/default.nix`:
+```
+/nix/store/48a25nl0bpcya9pdajcwxdx4k9cjfzgr-Apple.Music-1.5.5-extracted/apple-music-electron: error while loading shared libraries: libxshmfence.so.1: cannot open shared object file: No such file or directory
+```
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116012
+base-commit: 0fad702a50b12266722fce7df48003d4316eee85
