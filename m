@@ -1,17 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mat2: init at 0.12.0
-Date: Fri, 12 Mar 2021 18:10:09 +0000
-Message-ID: <116005.c797664946@nixpkgs.nixlore.dev>
-In-Reply-To: <116005@nixpkgs.nixlore.dev>
-References: <116005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fioctl: init at v0.14.1
+Date: Fri, 12 Mar 2021 18:11:06 +0000
+Message-ID: <115885.rc593365854@nixpkgs.nixlore.dev>
+In-Reply-To: <115885.rc592692246@nixpkgs.nixlore.dev>
+References: <115885@nixpkgs.nixlore.dev> <115885.rc592692246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116005#issuecomment-797664946
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115885#discussion_r593365854
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made the dolphin integration optional as it increases the closure size by about 500MiB (50%).
+> diff --git a/pkgs/tools/admin/fioctl/default.nix b/pkgs/tools/admin/fioctl/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A simple CLI to manage your Foundries Factory ";
+> +    homepage = https://github.com/foundriesio/fioctl;
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ nixinator matthewcroughan ];
+> +    platforms = platforms.linux ++ platforms.darwin;
 
-I also tried getting the nautilus extension to work by installing `natulis` as well as `nautilus-python` using `nix-env` and putting the script from ` nautilus/mat2.py` in `$out/share/nautilus-python/extensions`. But nautilus didn't even print any error messages. I have no clue how nautilus-python works. Maybe someone from @NixOS/gnome can help?
+https://nixos.org/manual/nixpkgs/stable/#ssec-go-modules
+
+This documentation suggests setting of `platforms =` with buildGoModule. Should we update the manual to reflect this?
