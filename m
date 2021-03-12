@@ -1,71 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.cssutils: 2.0.0 -> 2.2.0
-Date: Fri, 12 Mar 2021 18:51:47 +0000
-Message-ID: <116082.patch.f7c509ebe9d0@nixpkgs.nixlore.dev>
-In-Reply-To: <116082@nixpkgs.nixlore.dev>
-References: <116082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] nix: fix aarch64 build
+Date: Fri, 12 Mar 2021 18:52:00 +0000
+Message-ID: <116083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116082/commits/f7c509ebe9d01085b0cd312941e1deeae845fd71
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116083
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/cssutils/default.nix       | 24 +++++++++++++++----
- 1 file changed, 19 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/cssutils/default.nix b/pkgs/development/python-modules/cssutils/default.nix
-index 4ea08c8a7b0c..8bfe8ea2948d 100644
---- a/pkgs/development/python-modules/cssutils/default.nix
-+++ b/pkgs/development/python-modules/cssutils/default.nix
-@@ -1,29 +1,43 @@
- { lib
- , buildPythonPackage
--, isPy27
-+, pythonOlder
- , fetchPypi
-+, setuptools-scm
-+, toml
-+, importlib-metadata
- , mock
- , pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "cssutils";
--  version = "2.0.0";
-+  version = "2.2.0";
- 
--  disabled = isPy27;
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "984b5dbe3a2a0483d7cb131609a17f4cbaa34dda306c419924858a88588fed7c";
-+    sha256 = "5bef59f6b59bdccbea8e36cb292d2be1b6be1b485fc4a9f5886616f19eb31aaf";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools-scm
-+    toml
-+  ];
-+
-+  propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [
-+    importlib-metadata
-+  ];
-+
-   checkInputs = [
-     mock
-     pytestCheckHook
-   ];
- 
-   disabledTests = [
--    "test_parseUrl" # accesses network
-+    # access network
-+    "test_parseUrl"
-+    "encutils"
-   ];
- 
-   pythonImportsCheck = [ "cssutils" ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116083
+base-commit: aceb539221d6c4ad92c361ed32beb90e201b9204
