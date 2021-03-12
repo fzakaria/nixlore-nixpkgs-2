@@ -1,37 +1,39 @@
-From: "Pamplemousse" <xav.maso@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] mujs: 1.0.7 -> 1.0.9
-Date: Fri, 12 Mar 2021 19:00:34 +0000
-Message-ID: <116085.patch.c45ea4f814f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] jc: 1.14.3 -> 1.14.4
+Date: Fri, 12 Mar 2021 19:00:35 +0000
+Message-ID: <116085.patch.4b233fe7417a@nixpkgs.nixlore.dev>
 In-Reply-To: <116085@nixpkgs.nixlore.dev>
 References: <116085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116085/commits/c45ea4f814f7c059fd5b664de4ddcce29131a382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116085/commits/4b233fe7417a5015f14574169d51b6662254ba24
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Pamplemousse <xav.maso@gmail.com>
 ---
- pkgs/development/interpreters/mujs/default.nix | 4 ++--
+ pkgs/development/python-modules/jc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/mujs/default.nix b/pkgs/development/interpreters/mujs/default.nix
-index 5e600a92fb77..a0e23614ebc4 100644
---- a/pkgs/development/interpreters/mujs/default.nix
-+++ b/pkgs/development/interpreters/mujs/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/jc/default.nix b/pkgs/development/python-modules/jc/default.nix
+index e1318b51aefe..61c9e85ced2e 100644
+--- a/pkgs/development/python-modules/jc/default.nix
++++ b/pkgs/development/python-modules/jc/default.nix
+@@ -10,14 +10,14 @@
  
- stdenv.mkDerivation rec {
-   pname = "mujs";
--  version = "1.0.7";
-+  version = "1.0.9";
+ buildPythonPackage rec {
+   pname = "jc";
+-  version = "1.14.3";
++  version = "1.14.4";
+   disabled = isPy27;
  
-   src = fetchurl {
-     url = "https://mujs.com/downloads/mujs-${version}.tar.xz";
--    sha256 = "1ilhay15z4k7mlzs6g2d00snivin7vp72dfw5wwpmc0x70jr31l2";
-+    sha256 = "sha256-zKjWafQtO2OEPelF370s5KkArbT+gQv3lQQpYdGw6HY=";
+   src = fetchFromGitHub {
+     owner = "kellyjonbrazil";
+     repo = "jc";
+     rev = "v${version}";
+-    sha256 = "sha256-6ofw74onFECJYYSuZlOVcNVAVuJaJKV4pkaJ4cTrvPk=";
++    sha256 = "sha256-RJiJByORpdMWZkA7q7A+WoV4S/UcOP/VZ5TVxFMLYSg=";
    };
  
-   buildInputs = [ readline ];
+   propagatedBuildInputs = [ ruamel_yaml xmltodict pygments ];
