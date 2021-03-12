@@ -1,29 +1,29 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/61] ghc: drop obsolete compiler version 8.8.2
-Date: Fri, 12 Mar 2021 20:27:27 +0000
-Message-ID: <116096.patch.f189465dce5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/61] ghc: drop obsolete compiler version 8.8.3
+Date: Fri, 12 Mar 2021 20:27:28 +0000
+Message-ID: <116096.patch.a7932e3f14df@nixpkgs.nixlore.dev>
 In-Reply-To: <116096@nixpkgs.nixlore.dev>
 References: <116096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116096/commits/f189465dce5fdcf83ad1e1f9dcabe553c445053a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116096/commits/a7932e3f14dfab01d758738a9f2035070317860f
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ghc/8.8.2.nix | 263 -----------------------
- pkgs/top-level/haskell-packages.nix      |  11 -
- 2 files changed, 274 deletions(-)
- delete mode 100644 pkgs/development/compilers/ghc/8.8.2.nix
+ pkgs/development/compilers/ghc/8.8.3.nix | 268 -----------------------
+ pkgs/top-level/haskell-packages.nix      |  13 +-
+ 2 files changed, 1 insertion(+), 280 deletions(-)
+ delete mode 100644 pkgs/development/compilers/ghc/8.8.3.nix
 
-diff --git a/pkgs/development/compilers/ghc/8.8.2.nix b/pkgs/development/compilers/ghc/8.8.2.nix
+diff --git a/pkgs/development/compilers/ghc/8.8.3.nix b/pkgs/development/compilers/ghc/8.8.3.nix
 deleted file mode 100644
-index 144e46459759..000000000000
---- a/pkgs/development/compilers/ghc/8.8.2.nix
+index 9e99207d9aaa..000000000000
+--- a/pkgs/development/compilers/ghc/8.8.3.nix
 +++ /dev/null
-@@ -1,263 +0,0 @@
+@@ -1,268 +0,0 @@
 -{ lib, stdenv, pkgsBuildTarget, targetPackages
 -
 -# build-tools
@@ -48,6 +48,9 @@ index 144e46459759..000000000000
 -
 -, # If enabled, use -fPIC when compiling static libs.
 -  enableRelocatedStaticLibs ? stdenv.targetPlatform != stdenv.hostPlatform
+-
+-  # aarch64 outputs otherwise exceed 2GB limit
+-, enableProfiledLibs ? !stdenv.targetPlatform.isAarch64
 -
 -, # Whether to build dynamic libs for the standard library (on the target
 -  # platform). Static libs are always built.
@@ -100,6 +103,8 @@ index 144e46459759..000000000000
 -    BUILD_SPHINX_PDF = NO
 -  '' + lib.optionalString dontStrip ''
 -    STRIP_CMD = :
+-  '' + lib.optionalString (!enableProfiledLibs) ''
+-    GhcLibWays = "v dyn"
 -  '' + lib.optionalString enableRelocatedStaticLibs ''
 -    GhcLibHcOpts += -fPIC
 -    GhcRtsHcOpts += -fPIC
@@ -125,12 +130,12 @@ index 144e46459759..000000000000
 -
 -in
 -stdenv.mkDerivation (rec {
--  version = "8.8.2";
+-  version = "8.8.3";
 -  name = "${targetPrefix}ghc-${version}";
 -
 -  src = fetchurl {
 -    url = "https://downloads.haskell.org/ghc/${version}/ghc-${version}-src.tar.xz";
--    sha256 = "02qa6wgjpxgakg7hv4zfdlrx9k7zxa5i02wnr6y9fsv8j16sbkh1";
+-    sha256 = "128g932i3wix6ic03v04nh5755vyjiidzri9iybwad72yfmc1p70";
 -  };
 -
 -  enableParallelBuilding = true;
@@ -288,31 +293,40 @@ index 144e46459759..000000000000
 -  noAuditTmpdir = true;
 -})
 diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 95bdb6786623..30b23862da52 100644
+index 30b23862da52..9ab59f9c0ef4 100644
 --- a/pkgs/top-level/haskell-packages.nix
 +++ b/pkgs/top-level/haskell-packages.nix
 @@ -55,12 +55,6 @@ in {
        minimal = true;
      };
  
--    ghc882 = callPackage ../development/compilers/ghc/8.8.2.nix {
+-    ghc883 = callPackage ../development/compilers/ghc/8.8.3.nix {
 -      bootPkgs = packages.ghc865Binary;
 -      inherit (buildPackages.python3Packages) sphinx;
 -      buildLlvmPackages = buildPackages.llvmPackages_7;
 -      llvmPackages = pkgs.llvmPackages_7;
 -    };
-     ghc883 = callPackage ../development/compilers/ghc/8.8.3.nix {
-       bootPkgs = packages.ghc865Binary;
+     ghc884 = callPackage ../development/compilers/ghc/8.8.4.nix {
+       # aarch64 ghc865Binary gets SEGVs due to haskell#15449 or similar
+       bootPkgs = if stdenv.isAarch64 then
+@@ -114,7 +108,7 @@ in {
+       llvmPackages = pkgs.llvmPackages_10;
+     };
+     ghcHEAD = callPackage ../development/compilers/ghc/head.nix {
+-      bootPkgs = packages.ghc883; # no binary yet
++      bootPkgs = packages.ghc884; # no binary yet
        inherit (buildPackages.python3Packages) sphinx;
-@@ -172,11 +166,6 @@ in {
+       buildLlvmPackages = buildPackages.llvmPackages_10;
+       llvmPackages = pkgs.llvmPackages_10;
+@@ -166,11 +160,6 @@ in {
        compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-8.10.x.nix { };
        packageSetConfig = bootstrapPackageSet;
      };
--    ghc882 = callPackage ../development/haskell-modules {
--      buildHaskellPackages = bh.packages.ghc882;
--      ghc = bh.compiler.ghc882;
+-    ghc883 = callPackage ../development/haskell-modules {
+-      buildHaskellPackages = bh.packages.ghc883;
+-      ghc = bh.compiler.ghc883;
 -      compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-8.8.x.nix { };
 -    };
-     ghc883 = callPackage ../development/haskell-modules {
-       buildHaskellPackages = bh.packages.ghc883;
-       ghc = bh.compiler.ghc883;
+     ghc884 = callPackage ../development/haskell-modules {
+       buildHaskellPackages = bh.packages.ghc884;
+       ghc = bh.compiler.ghc884;
