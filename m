@@ -1,234 +1,318 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/61] ghcjs: drop obsolete configuration file
-Date: Fri, 12 Mar 2021 20:27:26 +0000
-Message-ID: <116096.patch.0ed2140a57e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/61] ghc: drop obsolete compiler version 8.8.2
+Date: Fri, 12 Mar 2021 20:27:27 +0000
+Message-ID: <116096.patch.f189465dce5f@nixpkgs.nixlore.dev>
 In-Reply-To: <116096@nixpkgs.nixlore.dev>
 References: <116096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116096/commits/0ed2140a57e6e60dacdc2cb2ea5fe16210c329c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116096/commits/f189465dce5fdcf83ad1e1f9dcabe553c445053a
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-ghcjs.nix   | 209 ------------------
- 1 file changed, 209 deletions(-)
- delete mode 100644 pkgs/development/haskell-modules/configuration-ghcjs.nix
+ pkgs/development/compilers/ghc/8.8.2.nix | 263 -----------------------
+ pkgs/top-level/haskell-packages.nix      |  11 -
+ 2 files changed, 274 deletions(-)
+ delete mode 100644 pkgs/development/compilers/ghc/8.8.2.nix
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghcjs.nix b/pkgs/development/haskell-modules/configuration-ghcjs.nix
+diff --git a/pkgs/development/compilers/ghc/8.8.2.nix b/pkgs/development/compilers/ghc/8.8.2.nix
 deleted file mode 100644
-index 00a8c8d520bb..000000000000
---- a/pkgs/development/haskell-modules/configuration-ghcjs.nix
+index 144e46459759..000000000000
+--- a/pkgs/development/compilers/ghc/8.8.2.nix
 +++ /dev/null
-@@ -1,209 +0,0 @@
--# GHCJS package fixes
--#
--# Please insert new packages *alphabetically*
--# in the OTHER PACKAGES section.
--{ pkgs, haskellLib }:
+@@ -1,263 +0,0 @@
+-{ lib, stdenv, pkgsBuildTarget, targetPackages
+-
+-# build-tools
+-, bootPkgs
+-, autoconf, automake, coreutils, fetchurl, perl, python3, m4, sphinx
+-, bash
+-
+-, libiconv ? null, ncurses
+-
+-, # GHC can be built with system libffi or a bundled one.
+-  libffi ? null
+-
+-, useLLVM ? !stdenv.targetPlatform.isx86
+-, # LLVM is conceptually a run-time-only depedendency, but for
+-  # non-x86, we need LLVM to bootstrap later stages, so it becomes a
+-  # build-time dependency too.
+-  buildLlvmPackages, llvmPackages
+-
+-, # If enabled, GHC will be built with the GPL-free but slower integer-simple
+-  # library instead of the faster but GPLed integer-gmp library.
+-  enableIntegerSimple ? !(lib.any (lib.meta.platformMatch stdenv.hostPlatform) gmp.meta.platforms), gmp
+-
+-, # If enabled, use -fPIC when compiling static libs.
+-  enableRelocatedStaticLibs ? stdenv.targetPlatform != stdenv.hostPlatform
+-
+-, # Whether to build dynamic libs for the standard library (on the target
+-  # platform). Static libs are always built.
+-  enableShared ? !stdenv.targetPlatform.isWindows && !stdenv.targetPlatform.useiOSPrebuilt
+-
+-, # Whether to build terminfo.
+-  enableTerminfo ? !stdenv.targetPlatform.isWindows
+-
+-, # What flavour to build. An empty string indicates no
+-  # specific flavour and falls back to ghc default values.
+-  ghcFlavour ? lib.optionalString (stdenv.targetPlatform != stdenv.hostPlatform)
+-    (if useLLVM then "perf-cross" else "perf-cross-ncg")
+-
+-, # Whether to disable the large address space allocator
+-  # necessary fix for iOS: https://www.reddit.com/r/haskell/comments/4ttdz1/building_an_osxi386_to_iosarm64_cross_compiler/d5qvd67/
+-  disableLargeAddressSpace ? stdenv.targetPlatform.isDarwin && stdenv.targetPlatform.isAarch64
+-}:
+-
+-assert !enableIntegerSimple -> gmp != null;
 -
 -let
--  removeLibraryHaskellDepends = pnames: depends:
--    builtins.filter (e: !(builtins.elem (e.pname or "") pnames)) depends;
+-  inherit (stdenv) buildPlatform hostPlatform targetPlatform;
+-
+-  inherit (bootPkgs) ghc;
+-
+-  # TODO(@Ericson2314) Make unconditional
+-  targetPrefix = lib.optionalString
+-    (targetPlatform != hostPlatform)
+-    "${targetPlatform.config}-";
+-
+-  buildMK = dontStrip: ''
+-    BuildFlavour = ${ghcFlavour}
+-    ifneq \"\$(BuildFlavour)\" \"\"
+-    include mk/flavours/\$(BuildFlavour).mk
+-    endif
+-    DYNAMIC_GHC_PROGRAMS = ${if enableShared then "YES" else "NO"}
+-    INTEGER_LIBRARY = ${if enableIntegerSimple then "integer-simple" else "integer-gmp"}
+-  ''
+-    # We only need to build stage1 on most cross-compilation because
+-    # we will be running the compiler on the native system. In some
+-    # situations, like native Musl compilation, we need the compiler
+-    # to actually link to our new Libc. The iOS simulator is a special
+-    # exception because we can’t actually run simulators binaries
+-    # ourselves.
+-  + lib.optionalString (targetPlatform != hostPlatform) ''
+-    Stage1Only = ${if (targetPlatform.system == hostPlatform.system && !targetPlatform.isiOS) then "NO" else "YES"}
+-    CrossCompilePrefix = ${targetPrefix}
+-    HADDOCK_DOCS = NO
+-    BUILD_SPHINX_HTML = NO
+-    BUILD_SPHINX_PDF = NO
+-  '' + lib.optionalString dontStrip ''
+-    STRIP_CMD = :
+-  '' + lib.optionalString enableRelocatedStaticLibs ''
+-    GhcLibHcOpts += -fPIC
+-    GhcRtsHcOpts += -fPIC
+-  '' + lib.optionalString targetPlatform.useAndroidPrebuilt ''
+-    EXTRA_CC_OPTS += -std=gnu99
+-  '';
+-
+-  # Splicer will pull out correct variations
+-  libDeps = platform: lib.optional enableTerminfo ncurses
+-    ++ [libffi]
+-    ++ lib.optional (!enableIntegerSimple) gmp
+-    ++ lib.optional (platform.libc != "glibc" && !targetPlatform.isWindows) libiconv;
+-
+-  toolsForTarget = [
+-    pkgsBuildTarget.targetPackages.stdenv.cc
+-  ] ++ lib.optional useLLVM buildLlvmPackages.llvm;
+-
+-  targetCC = builtins.head toolsForTarget;
+-
+-  # ld.gold is disabled for musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
+-  # see #84670 and #49071 for more background.
+-  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
+-
 -in
+-stdenv.mkDerivation (rec {
+-  version = "8.8.2";
+-  name = "${targetPrefix}ghc-${version}";
 -
--with haskellLib;
+-  src = fetchurl {
+-    url = "https://downloads.haskell.org/ghc/${version}/ghc-${version}-src.tar.xz";
+-    sha256 = "02qa6wgjpxgakg7hv4zfdlrx9k7zxa5i02wnr6y9fsv8j16sbkh1";
+-  };
 -
--self: super:
+-  enableParallelBuilding = true;
 -
--## GENERAL SETUP BASE PACKAGES
+-  outputs = [ "out" "doc" ];
 -
--  let # The stage 1 packages
--      stage1 = pkgs.lib.genAttrs super.ghc.stage1Packages (pkg: null);
--      # The stage 2 packages. Regenerate with ../compilers/ghcjs/gen-stage2.rb
--      stage2 = super.ghc.mkStage2 {
--        inherit (self) callPackage;
--      };
--  in stage1 // stage2 // {
+-  patches = [
+-    # See upstream patch at
+-    # https://gitlab.haskell.org/ghc/ghc/-/merge_requests/4885. Since we build
+-    # from source distributions, the auto-generated configure script needs to be
+-    # patched as well, therefore we use an in-tree patch instead of pulling the
+-    # upstream patch. Don't forget to check backport status of the upstream patch
+-    # when adding new GHC releases in nixpkgs.
+-    ./respect-ar-path.patch
+-  ];
 -
--  # GHCJS does not ship with the same core packages as GHC.
--  # https://github.com/ghcjs/ghcjs/issues/676
--  stm = self.stm_2_5_0_0;
--  ghc-compact = self.ghc-compact_0_1_0_0;
+-  postPatch = "patchShebangs .";
 -
--  network = addBuildTools super.network (pkgs.lib.optional pkgs.buildPlatform.isDarwin pkgs.buildPackages.darwin.libiconv);
--  zlib = addBuildTools super.zlib (pkgs.lib.optional pkgs.buildPlatform.isDarwin pkgs.buildPackages.darwin.libiconv);
--  unix-compat = addBuildTools super.unix-compat (pkgs.lib.optional pkgs.buildPlatform.isDarwin pkgs.buildPackages.darwin.libiconv);
+-  # GHC is a bit confused on its cross terminology.
+-  preConfigure = ''
+-    for env in $(env | grep '^TARGET_' | sed -E 's|\+?=.*||'); do
+-      export "''${env#TARGET_}=''${!env}"
+-    done
+-    # GHC is a bit confused on its cross terminology, as these would normally be
+-    # the *host* tools.
+-    export CC="${targetCC}/bin/${targetCC.targetPrefix}cc"
+-    export CXX="${targetCC}/bin/${targetCC.targetPrefix}cxx"
+-    # Use gold to work around https://sourceware.org/bugzilla/show_bug.cgi?id=16177
+-    export LD="${targetCC.bintools}/bin/${targetCC.bintools.targetPrefix}ld${lib.optionalString useLdGold ".gold"}"
+-    export AS="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}as"
+-    export AR="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}ar"
+-    export NM="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}nm"
+-    export RANLIB="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}ranlib"
+-    export READELF="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}readelf"
+-    export STRIP="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}strip"
 -
--  # LLVM is not supported on this GHC; use the latest one.
--  inherit (pkgs) llvmPackages;
+-    echo -n "${buildMK dontStrip}" > mk/build.mk
+-    sed -i -e 's|-isysroot /Developer/SDKs/MacOSX10.5.sdk||' configure
+-  '' + lib.optionalString (!stdenv.isDarwin) ''
+-    export NIX_LDFLAGS+=" -rpath $out/lib/ghc-${version}"
+-  '' + lib.optionalString stdenv.isDarwin ''
+-    export NIX_LDFLAGS+=" -no_dtrace_dof"
+-  '' + lib.optionalString targetPlatform.useAndroidPrebuilt ''
+-    sed -i -e '5i ,("armv7a-unknown-linux-androideabi", ("e-m:e-p:32:32-i64:64-v128:64:128-a:0:32-n32-S64", "cortex-a8", ""))' llvm-targets
+-  '' + lib.optionalString targetPlatform.isMusl ''
+-      echo "patching llvm-targets for musl targets..."
+-      echo "Cloning these existing '*-linux-gnu*' targets:"
+-      grep linux-gnu llvm-targets | sed 's/^/  /'
+-      echo "(go go gadget sed)"
+-      sed -i 's,\(^.*linux-\)gnu\(.*\)$,\0\n\1musl\2,' llvm-targets
+-      echo "llvm-targets now contains these '*-linux-musl*' targets:"
+-      grep linux-musl llvm-targets | sed 's/^/  /'
 -
--  inherit (self.ghc.bootPkgs)
--    jailbreak-cabal alex happy gtk2hs-buildtools rehoo hoogle;
+-      echo "And now patching to preserve '-musleabi' as done with '-gnueabi'"
+-      # (aclocal.m4 is actual source, but patch configure as well since we don't re-gen)
+-      for x in configure aclocal.m4; do
+-        substituteInPlace $x \
+-          --replace '*-android*|*-gnueabi*)' \
+-                    '*-android*|*-gnueabi*|*-musleabi*)'
+-      done
+-  '';
 -
--  # Don't set integer-simple to null!
--  # GHCJS uses integer-gmp, so any package expression that depends on
--  # integer-simple is wrong.
--  #integer-simple = null;
+-  # TODO(@Ericson2314): Always pass "--target" and always prefix.
+-  configurePlatforms = [ "build" "host" ]
+-    ++ lib.optional (targetPlatform != hostPlatform) "target";
 -
--  # These packages are core libraries in GHC 8.6..x, but not here.
--  bin-package-db = null;
--  haskeline = self.haskeline_0_7_5_0;
--  hpc = self.hpc_0_6_0_3;
--  terminfo = self.terminfo_0_4_1_4;
--  xhtml = self.xhtml_3000_2_2_1;
+-  # `--with` flags for libraries needed for RTS linker
+-  configureFlags = [
+-    "--datadir=$doc/share/doc/ghc"
+-    "--with-curses-includes=${ncurses.dev}/include" "--with-curses-libraries=${ncurses.out}/lib"
+-  ] ++ lib.optionals (libffi != null) [
+-    "--with-system-libffi"
+-    "--with-ffi-includes=${targetPackages.libffi.dev}/include"
+-    "--with-ffi-libraries=${targetPackages.libffi.out}/lib"
+-  ] ++ lib.optionals (targetPlatform == hostPlatform && !enableIntegerSimple) [
+-    "--with-gmp-includes=${targetPackages.gmp.dev}/include"
+-    "--with-gmp-libraries=${targetPackages.gmp.out}/lib"
+-  ] ++ lib.optionals (targetPlatform == hostPlatform && hostPlatform.libc != "glibc" && !targetPlatform.isWindows) [
+-    "--with-iconv-includes=${libiconv}/include"
+-    "--with-iconv-libraries=${libiconv}/lib"
+-  ] ++ lib.optionals (targetPlatform != hostPlatform) [
+-    "--enable-bootstrap-with-devel-snapshot"
+-  ] ++ lib.optionals useLdGold [
+-    "CFLAGS=-fuse-ld=gold"
+-    "CONF_GCC_LINKER_OPTS_STAGE1=-fuse-ld=gold"
+-    "CONF_GCC_LINKER_OPTS_STAGE2=-fuse-ld=gold"
+-  ] ++ lib.optionals (disableLargeAddressSpace) [
+-    "--disable-large-address-space"
+-  ];
 -
--## OTHER PACKAGES
+-  # Make sure we never relax`$PATH` and hooks support for compatibility.
+-  strictDeps = true;
 -
--  # haddock throws the error: No input file(s).
--  fail = dontHaddock super.fail;
+-  # Don’t add -liconv to LDFLAGS automatically so that GHC will add it itself.
+-  dontAddExtraLibs = true;
 -
--  cereal = addBuildDepend super.cereal [ self.fail ];
+-  nativeBuildInputs = [
+-    perl autoconf automake m4 python3 sphinx
+-    ghc bootPkgs.alex bootPkgs.happy bootPkgs.hscolour
+-  ];
 -
--  entropy = overrideCabal super.entropy (old: {
--    postPatch = old.postPatch or "" + ''
--      # cabal doesn’t find ghc in this script, since it’s in the bootPkgs
--      sed -e '/Simple.Program/a import Distribution.Simple.Program.Types' \
--          -e 's|mConf.*=.*$|mConf = Just $ simpleConfiguredProgram "ghc" (FoundOnSystem "${self.ghc.bootPkgs.ghc}/bin/ghc")|g' -i Setup.hs
--    '';
--  });
+-  # For building runtime libs
+-  depsBuildTarget = toolsForTarget;
 -
--  # https://github.com/kazu-yamamoto/logger/issues/97
--  fast-logger = overrideCabal super.fast-logger (old: {
--    postPatch = old.postPatch or "" + ''
--      # remove the Safe extensions, since ghcjs-boot directory
--      # doesn’t provide Trustworthy
--      sed -ie '/LANGUAGE Safe/d' System/Log/FastLogger/*.hs
--      cat System/Log/FastLogger/Date.hs
--    '';
--  });
+-  buildInputs = [ perl bash ] ++ (libDeps hostPlatform);
 -
--  # experimental
--  ghcjs-ffiqq = self.callPackage
--    ({ mkDerivation, base, template-haskell, ghcjs-base, split, containers, text, ghc-prim
--     }:
--     mkDerivation {
--       pname = "ghcjs-ffiqq";
--       version = "0.1.0.0";
--       src = pkgs.fetchFromGitHub {
--         owner = "ghcjs";
--         repo = "ghcjs-ffiqq";
--         rev = "b52338c2dcd3b0707bc8aff2e171411614d4aedb";
--         sha256 = "08zxfm1i6zb7n8vbz3dywdy67vkixfyw48580rwfp48rl1s2z1c7";
--       };
--       libraryHaskellDepends = [
--         base template-haskell ghcjs-base split containers text ghc-prim
--       ];
--       description = "FFI QuasiQuoter for GHCJS";
--       license = pkgs.lib.licenses.mit;
--     }) {};
--  # experimental
--  ghcjs-vdom = self.callPackage
--    ({ mkDerivation, base, ghc-prim, ghcjs-ffiqq, ghcjs-base, ghcjs-prim
--      , containers, split, template-haskell
--    }:
--    mkDerivation rec {
--      pname = "ghcjs-vdom";
--      version = "0.2.0.0";
--      src = pkgs.fetchFromGitHub {
--        owner = "ghcjs";
--        repo = pname;
--        rev = "1c1175ba22eca6d7efa96f42a72290ade193c148";
--        sha256 = "0c6l1dk2anvz94yy5qblrfh2iv495rjq4qmhlycc24dvd02f7n9m";
--      };
--      libraryHaskellDepends = [
--        base ghc-prim ghcjs-ffiqq ghcjs-base ghcjs-prim containers split
--        template-haskell
--      ];
--      license = pkgs.lib.licenses.mit;
--      description = "bindings for https://github.com/Matt-Esch/virtual-dom";
--    }) {};
+-  propagatedBuildInputs = [ targetPackages.stdenv.cc ]
+-    ++ lib.optional useLLVM llvmPackages.llvm;
 -
--  ghcjs-dom = overrideCabal super.ghcjs-dom (drv: {
--    libraryHaskellDepends = with self; [
--      ghcjs-base ghcjs-dom-jsffi text transformers
--    ];
--    configureFlags = [ "-fjsffi" "-f-webkit" ];
--  });
+-  depsTargetTarget = map lib.getDev (libDeps targetPlatform);
+-  depsTargetTargetPropagated = map (lib.getOutput "out") (libDeps targetPlatform);
 -
--  ghcjs-dom-jsffi = overrideCabal super.ghcjs-dom-jsffi (drv: {
--    libraryHaskellDepends = (drv.libraryHaskellDepends or []) ++ [ self.ghcjs-base self.text ];
--    isLibrary = true;
--  });
+-  # required, because otherwise all symbols from HSffi.o are stripped, and
+-  # that in turn causes GHCi to abort
+-  stripDebugFlags = [ "-S" ] ++ lib.optional (!targetPlatform.isDarwin) "--keep-file-symbols";
 -
--  ghc-paths = overrideCabal super.ghc-paths (drv: {
--    patches = [ ./patches/ghc-paths-nix-ghcjs.patch ];
--  });
+-  checkTarget = "test";
 -
--  http2 = addBuildDepends super.http2 [ self.aeson self.aeson-pretty self.hex self.unordered-containers self.vector self.word8 ];
--  # ghcjsBoot uses async 2.0.1.6, protolude wants 2.1.*
+-  hardeningDisable = [ "format" ] ++ lib.optional stdenv.targetPlatform.isMusl "pie";
 -
--  # These are the correct dependencies specified when calling `cabal2nix --compiler ghcjs`
--  # By default, the `miso` derivation present in hackage-packages.nix
--  # does not contain dependencies suitable for ghcjs
--  miso = overrideCabal super.miso (drv: {
--      libraryHaskellDepends = with self; [
--        BoundedChan bytestring containers ghcjs-base aeson base
--        http-api-data http-types network-uri scientific servant text
--        transformers unordered-containers vector
--      ];
--    });
+-  postInstall = ''
+-    # Install the bash completion file.
+-    install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
 -
--  pqueue = overrideCabal super.pqueue (drv: {
--    postPatch = ''
--      sed -i -e '12s|null|Data.PQueue.Internals.null|' Data/PQueue/Internals.hs
--      sed -i -e '64s|null|Data.PQueue.Internals.null|' Data/PQueue/Internals.hs
--      sed -i -e '32s|null|Data.PQueue.Internals.null|' Data/PQueue/Min.hs
--      sed -i -e '32s|null|Data.PQueue.Max.null|' Data/PQueue/Max.hs
--      sed -i -e '42s|null|Data.PQueue.Prio.Internals.null|' Data/PQueue/Prio/Min.hs
--      sed -i -e '42s|null|Data.PQueue.Prio.Max.null|' Data/PQueue/Prio/Max.hs
--    '';
--  });
+-    # Patch scripts to include "readelf" and "cat" in $PATH.
+-    for i in "$out/bin/"*; do
+-      test ! -h $i || continue
+-      egrep --quiet '^#!' <(head -n 1 $i) || continue
+-      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath [ targetPackages.stdenv.cc.bintools coreutils ]}"' $i
+-    done
+-  '';
 -
--  profunctors = overrideCabal super.profunctors (drv: {
--    preConfigure = ''
--      sed -i 's/^{-# ANN .* #-}//' src/Data/Profunctor/Unsafe.hs
--    '';
--  });
+-  passthru = {
+-    inherit bootPkgs targetPrefix;
 -
--  protolude = doJailbreak super.protolude;
+-    inherit llvmPackages;
+-    inherit enableShared;
 -
--  # reflex 0.3, made compatible with the newest GHCJS.
--  reflex = overrideCabal super.reflex (drv: {
--    src = pkgs.fetchFromGitHub {
--      owner = "ryantrinkle";
--      repo = "reflex";
--      rev = "cc62c11a6cde31412582758c236919d4bb766ada";
--      sha256 = "1j4vw0636bkl46lj8ry16i04vgpivjc6bs3ls54ppp1wfp63q7w4";
+-    # Our Cabal compiler name
+-    haskellCompilerName = "ghc-${version}";
+-  };
+-
+-  meta = {
+-    homepage = "http://haskell.org/ghc";
+-    description = "The Glasgow Haskell Compiler";
+-    maintainers = with lib.maintainers; [ marcweber andres peti ];
+-    timeout = 24 * 3600;
+-    inherit (ghc.meta) license platforms;
+-  };
+-
+-  dontStrip = (targetPlatform.useAndroidPrebuilt || targetPlatform.isWasm);
+-
+-} // lib.optionalAttrs targetPlatform.useAndroidPrebuilt{
+-  dontPatchELF = true;
+-  noAuditTmpdir = true;
+-})
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index 95bdb6786623..30b23862da52 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -55,12 +55,6 @@ in {
+       minimal = true;
+     };
+ 
+-    ghc882 = callPackage ../development/compilers/ghc/8.8.2.nix {
+-      bootPkgs = packages.ghc865Binary;
+-      inherit (buildPackages.python3Packages) sphinx;
+-      buildLlvmPackages = buildPackages.llvmPackages_7;
+-      llvmPackages = pkgs.llvmPackages_7;
 -    };
--  });
--
--  # reflex-dom 0.2, made compatible with the newest GHCJS.
--  reflex-dom = overrideCabal super.reflex-dom (drv: {
--    src = pkgs.fetchFromGitHub {
--      owner = "ryantrinkle";
--      repo = "reflex-dom";
--      rev = "639d9ca13c2def075e83344c9afca6eafaf24219";
--      sha256 = "0166ihbh3dbfjiym9w561svpgvj0x4i8i8ws70xaafi0cmpsxrar";
+     ghc883 = callPackage ../development/compilers/ghc/8.8.3.nix {
+       bootPkgs = packages.ghc865Binary;
+       inherit (buildPackages.python3Packages) sphinx;
+@@ -172,11 +166,6 @@ in {
+       compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-8.10.x.nix { };
+       packageSetConfig = bootstrapPackageSet;
+     };
+-    ghc882 = callPackage ../development/haskell-modules {
+-      buildHaskellPackages = bh.packages.ghc882;
+-      ghc = bh.compiler.ghc882;
+-      compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-8.8.x.nix { };
 -    };
--    libraryHaskellDepends =
--      removeLibraryHaskellDepends [
--        "glib" "gtk3" "webkitgtk3" "webkitgtk3-javascriptcore" "raw-strings-qq" "unix"
--      ] drv.libraryHaskellDepends;
--  });
--
--  transformers-compat = overrideCabal super.transformers-compat (drv: {
--    configureFlags = [];
--  });
--
--  # triggers an internal pattern match failure in haddock
--  # https://github.com/haskell/haddock/issues/553
--  wai = dontHaddock super.wai;
--
--  base-orphans = dontCheck super.base-orphans;
--  distributive = dontCheck super.distributive;
--
--  # https://github.com/glguy/th-abstraction/issues/53
--  th-abstraction = dontCheck super.th-abstraction;
--  # https://github.com/dreixel/syb/issues/21
--  syb = dontCheck super.syb;
--  # https://github.com/ghcjs/ghcjs/issues/677
--  hspec-core = dontCheck super.hspec-core;
--}
+     ghc883 = callPackage ../development/haskell-modules {
+       buildHaskellPackages = bh.packages.ghc883;
+       ghc = bh.compiler.ghc883;
