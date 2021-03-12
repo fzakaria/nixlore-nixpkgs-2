@@ -1,179 +1,33 @@
-From: "Thiago Franco de Moraes" <totonixsame@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3-openvino: init at 2021.2
-Date: Fri, 12 Mar 2021 22:50:30 +0000
-Message-ID: <116114.patch.2d25c6fbf2d0@nixpkgs.nixlore.dev>
-In-Reply-To: <116114@nixpkgs.nixlore.dev>
-References: <116114@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_pythonPackages.pytest*:_Move_pytest_to_buildInputs_?= =?utf-8?q?to_allow_easy_over=E2=80=A6?=
+Date: Fri, 12 Mar 2021 22:56:28 +0000
+Message-ID: <116115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116114/commits/2d25c6fbf2d067dc66374b2d4d1950060ea330b2
-X-GitHub-Login: tfmoraes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116115
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/openvino/default.nix            | 121 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   4 +
- pkgs/top-level/python-packages.nix            |   5 +
- 3 files changed, 130 insertions(+)
- create mode 100644 pkgs/development/libraries/openvino/default.nix
+…riding pytest
 
-diff --git a/pkgs/development/libraries/openvino/default.nix b/pkgs/development/libraries/openvino/default.nix
-new file mode 100644
-index 000000000000..a083c06a334f
---- /dev/null
-+++ b/pkgs/development/libraries/openvino/default.nix
-@@ -0,0 +1,121 @@
-+{ lib
-+, addOpenGLRunpath
-+, autoPatchelfHook
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, git
-+, protobuf
-+, tbb
-+, opencv
-+, unzip
-+, shellcheck
-+, python
-+, enablePython ? false
-+}:
-+
-+let
-+
-+  onnx_src = fetchFromGitHub {
-+    owner = "onnx";
-+    repo = "onnx";
-+    rev = "v1.8.1";
-+    sha256 = "+1zNnZ4lAyVYRptfk0PV7koIX9FqcfD1Ah33qj/G2rA=";
-+  };
-+
-+in
-+stdenv.mkDerivation rec {
-+  pname = "openvino";
-+  version = "2021.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "openvinotoolkit";
-+    repo = "openvino";
-+    rev = version;
-+    sha256 = "pv4WTfY1U5GbA9Yj07UOLQifvVH3oDfWptxxYW5IwVQ=";
-+    fetchSubmodules = true;
-+  };
-+
-+  dontUseCmakeBuildDir = true;
-+
-+  cmakeFlags = [
-+    "-DNGRAPH_USE_SYSTEM_PROTOBUF:BOOL=ON"
-+    "-DFETCHCONTENT_FULLY_DISCONNECTED:BOOL=ON"
-+    "-DFETCHCONTENT_SOURCE_DIR_EXT_ONNX:STRING=${onnx_src}"
-+    "-DENABLE_VPU:BOOL=OFF"
-+    "-DTBB_DIR:STRING=${tbb}"
-+    "-DENABLE_OPENCV:BOOL=ON"
-+    "-DOPENCV:STRING=${opencv}"
-+    "-DENABLE_GNA:BOOL=OFF"
-+    "-DENABLE_SPEECH_DEMO:BOOL=OFF"
-+    "-DBUILD_TESTING:BOOL=OFF"
-+    "-DENABLE_CLDNN_TESTS:BOOL=OFF"
-+    "-DNGRAPH_INTERPRETER_ENABLE:BOOL=ON"
-+    "-DNGRAPH_TEST_UTIL_ENABLE:BOOL=OFF"
-+    "-DNGRAPH_UNIT_TEST_ENABLE:BOOL=OFF"
-+    "-DENABLE_SAMPLES:BOOL=OFF"
-+    "-DENABLE_CPPLINT:BOOL=OFF"
-+  ] ++ lib.optional enablePython [
-+    "-DENABLE_PYTHON:BOOL=ON"
-+  ];
-+
-+  preConfigure = ''
-+    # To make install openvino inside /lib instead of /python
-+    substituteInPlace inference-engine/ie_bridges/python/CMakeLists.txt \
-+      --replace 'DESTINATION python/''${PYTHON_VERSION}/openvino' 'DESTINATION lib/''${PYTHON_VERSION}/site-packages/openvino' \
-+      --replace 'DESTINATION python/''${PYTHON_VERSION}' 'DESTINATION lib/''${PYTHON_VERSION}/site-packages/openvino'
-+    substituteInPlace inference-engine/ie_bridges/python/src/openvino/inference_engine/CMakeLists.txt \
-+      --replace 'python/''${PYTHON_VERSION}/openvino/inference_engine' 'lib/''${PYTHON_VERSION}/site-packages/openvino/inference_engine'
-+
-+    # Used to download OpenCV based on Linux Distro and make it use system OpenCV
-+    substituteInPlace inference-engine/cmake/dependencies.cmake \
-+        --replace 'include(linux_name)' ' ' \
-+        --replace 'if (ENABLE_OPENCV)' 'if (ENABLE_OPENCV AND NOT DEFINED OPENCV)'
-+
-+    cmakeDir=$PWD
-+    mkdir ../build
-+    cd ../build
-+  '';
-+
-+  autoPatchelfIgnoreMissingDeps = true;
-+
-+  nativeBuildInputs = [
-+    cmake
-+    autoPatchelfHook
-+    addOpenGLRunpath
-+  ];
-+
-+  buildInputs = [
-+    git
-+    protobuf
-+    opencv
-+    unzip
-+    python
-+    tbb
-+    shellcheck
-+  ] ++ lib.optional enablePython (with python.pkgs; [
-+    cython
-+    pybind11
-+  ]);
-+
-+  postFixup = ''
-+    # Link to OpenCL
-+    find $out -type f \( -name '*.so' -or -name '*.so.*' \) | while read lib; do
-+      addOpenGLRunpath "$lib"
-+    done
-+  '';
-+
-+  meta = with lib; {
-+    description = "OpenVINO™ Toolkit repository";
-+    longDescription = ''
-+      This toolkit allows developers to deploy pre-trained deep learning models through a high-level C++ Inference Engine API integrated with application logic.
-+
-+      This open source version includes several components: namely Model Optimizer, nGraph and Inference Engine, as well as CPU, GPU, MYRIAD,
-+      multi device and heterogeneous plugins to accelerate deep learning inferencing on Intel® CPUs and Intel® Processor Graphics.
-+      It supports pre-trained models from the Open Model Zoo, along with 100+ open source and public models in popular formats such as Caffe*, TensorFlow*, MXNet* and ONNX*.
-+    '';
-+    homepage = "https://docs.openvinotoolkit.org/";
-+    license = with licenses; [ asl20 ];
-+    maintainers = with maintainers; [ tfmoraes ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3870915745e4..245025f7b3a2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30595,6 +30595,10 @@ in
- 
-   openring = callPackage ../applications/misc/openring { };
- 
-+  openvino = callPackage ../development/libraries/openvino {
-+    python = python3;
-+  };
-+
-   phonetisaurus = callPackage ../development/libraries/phonetisaurus {};
- 
-   duti = callPackage ../os-specific/darwin/duti {
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ae06f4348b31..2f94e2cb6670 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4821,6 +4821,11 @@ in {
- 
-   opentracing = callPackage ../development/python-modules/opentracing { };
- 
-+  openvino = disabledIf isPy27 (toPythonModule (pkgs.openvino.override {
-+    inherit (self) python;
-+    enablePython = true;
-+  }));
-+
-   openwebifpy = callPackage ../development/python-modules/openwebifpy { };
- 
-   openwrt-luci-rpc = disabledIf (!isPy3k) (callPackage ../development/python-modules/openwrt-luci-rpc { });
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116115
+base-commit: 7eab1a2d2ea104850774fb1f156505e011eb9aad
