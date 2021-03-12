@@ -1,31 +1,33 @@
-From: "Philipp Riegger" <philipp@riegger.name>
+From: "priegger" <priegger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/release-notes/rl-2105.xml: fix typo
-Date: Fri, 12 Mar 2021 14:49:35 +0000
-Message-ID: <116061.patch.ac59cb82765d@nixpkgs.nixlore.dev>
-In-Reply-To: <116061@nixpkgs.nixlore.dev>
-References: <116061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] factorio: stable 1.1.25 -> 1.1.26, experimental 1.1.26 -> 1.1.27
+Date: Fri, 12 Mar 2021 14:59:12 +0000
+Message-ID: <116062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116061/commits/ac59cb82765d091caa124f4906dca7459f2333ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116062
 X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2105.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
-index e052632ecafd..678894a521d8 100644
---- a/nixos/doc/manual/release-notes/rl-2105.xml
-+++ b/nixos/doc/manual/release-notes/rl-2105.xml
-@@ -29,7 +29,7 @@
-    <listitem>
-     <para>
-      <link xlink:href="https://www.gnuradio.org/">GNURadio</link> 3.8 was
--     <link xlink:href="https://github.com/NixOS/nixpkgs/issues/82263">finnally</link>
-+     <link xlink:href="https://github.com/NixOS/nixpkgs/issues/82263">finally</link>
-      packaged, along with a rewrite to the Nix expressions, allowing users to
-      override the features upstream supports selecting to compile or not to.
-      Additionally, the attribute <code>gnuradio</code> and <code>gnuradio3_7</code>
+Factorio was updated again!
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116062
+base-commit: 305ad8297a1a78dc271713380876ddac33b9a946
