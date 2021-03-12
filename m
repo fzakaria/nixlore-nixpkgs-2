@@ -1,54 +1,33 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.ddt: 1.4.1 -> 1.4.2
-Date: Fri, 12 Mar 2021 22:39:02 +0000
-Message-ID: <116112.patch.b0494cc3e90e@nixpkgs.nixlore.dev>
-In-Reply-To: <116112@nixpkgs.nixlore.dev>
-References: <116112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.xmldiff: init at 2.4
+Date: Fri, 12 Mar 2021 22:40:07 +0000
+Message-ID: <116091.c797796443@nixpkgs.nixlore.dev>
+In-Reply-To: <116091@nixpkgs.nixlore.dev>
+References: <116091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116112/commits/b0494cc3e90eb80f36cb31c97b999e4332c0e9ba
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116091#issuecomment-797796443
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ddt/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/development/python-modules/ddt/default.nix b/pkgs/development/python-modules/ddt/default.nix
-index 4766d04c1f38..11d32adf3bfb 100644
---- a/pkgs/development/python-modules/ddt/default.nix
-+++ b/pkgs/development/python-modules/ddt/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, fetchpatch
- , six, pyyaml, mock
- , pytestCheckHook
- , enum34
-@@ -10,21 +9,13 @@
- 
- buildPythonPackage rec {
-   pname = "ddt";
--  version = "1.4.1";
-+  version = "1.4.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0595e70d074e5777771a45709e99e9d215552fb1076443a25fad6b23d8bf38da";
-+    sha256 = "sha256-ZKZzZqJxXmNriGlMxgdcwC2ykvAQmLjjhTl8iU05U3g=";
-   };
- 
--  patches = [
--    # fix tests with recent PyYAML, https://github.com/datadriventests/ddt/pull/96
--    (fetchpatch {
--      url = "https://github.com/datadriventests/ddt/commit/97f0a2315736e50f1b34a015447cd751da66ecb6.patch";
--      sha256 = "1g7l5h7m7s4yqfxlygrg7nnhb9xhz1drjld64ssi3fbsmn7klf0a";
--    })
--  ];
--
-   checkInputs = [ six pyyaml mock pytestCheckHook ];
- 
-   propagatedBuildInputs = lib.optionals (!isPy3k) [
+Result of `nixpkgs-review pr 116091` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- python38Packages.xmldiff
+- python39Packages.xmldiff
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+python38Packages.xmldiff:
+
+warning: python-include-tests
+Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
+
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
