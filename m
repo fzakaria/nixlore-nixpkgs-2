@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: Use appropriate targetPlatform
-Date: Fri, 12 Mar 2021 19:10:33 +0000
-Message-ID: <115296.merged.1615576233@nixpkgs.nixlore.dev>
-In-Reply-To: <115296@nixpkgs.nixlore.dev>
-References: <115296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/42] Update Haskell package set to Stackage Nightly 2021-03-06 (plus other fixes)
+Date: Fri, 12 Mar 2021 19:53:42 +0000
+Message-ID: <115256.merged.1615578822@nixpkgs.nixlore.dev>
+In-Reply-To: <115256@nixpkgs.nixlore.dev>
+References: <115256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115296
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115256
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ba904b85e2492fcce21ceef39e7a321b8386305.
+Merged into master as 795ef4f46f66c9ca6ab43929135f7ebb6170711b.
