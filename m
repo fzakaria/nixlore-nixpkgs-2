@@ -1,34 +1,73 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.ntc-templates: 1.6.0 -> 2.0.0
-Date: Fri, 12 Mar 2021 19:58:05 +0000
-Message-ID: <116093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.ntc-templates: 1.6.0 -> 2.0.0
+Date: Fri, 12 Mar 2021 19:58:06 +0000
+Message-ID: <116093.patch.bbd64139f6a2@nixpkgs.nixlore.dev>
+In-Reply-To: <116093@nixpkgs.nixlore.dev>
+References: <116093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116093/commits/bbd64139f6a24f8450bb1fc19c486c4a86cf238d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/networktocode/ntc-templates/releases/tag/v1.7.0
-https://github.com/networktocode/ntc-templates/releases/tag/v2.0.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116093
-base-commit: 795ef4f46f66c9ca6ab43929135f7ebb6170711b
+ .../python-modules/ntc-templates/default.nix  | 27 ++++++++++++++-----
+ 1 file changed, 21 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ntc-templates/default.nix b/pkgs/development/python-modules/ntc-templates/default.nix
+index a85bd0f8fc37..dc7ba5d8b681 100644
+--- a/pkgs/development/python-modules/ntc-templates/default.nix
++++ b/pkgs/development/python-modules/ntc-templates/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , isPy27
++, poetry-core
+ , textfsm
+ , pytestCheckHook
+ , ruamel_yaml
+@@ -10,22 +11,36 @@
+ 
+ buildPythonPackage rec {
+   pname = "ntc-templates";
+-  version = "1.6.0";
++  version = "2.0.0";
++  format = "pyproject";
+   disabled = isPy27;
+ 
+   src = fetchFromGitHub {
+     owner = "networktocode";
+     repo = pname;
+-    rev = "dc27599b0c5f3bb6ff23049e781b5dab2849c2c3";  # not tagged
+-    sha256 = "1vg5y5c51vc9dj3b8qcffh6dz85ri11zb1azxmyvgbq86pcvbx9f";
++    rev = "v${version}";
++    sha256 = "05ifbzps9jxrrkrqybsdbm67jhynfcjc298pqkhp21q5jwnlrl72";
+   };
+ 
+-  propagatedBuildInputs = [ textfsm ];
++  nativeBuildInputs = [
++    poetry-core
++  ];
+ 
+-  checkInputs = [ pytestCheckHook ruamel_yaml yamllint ];
++  propagatedBuildInputs = [
++    textfsm
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    ruamel_yaml
++    yamllint
++  ];
+ 
+   # https://github.com/networktocode/ntc-templates/issues/743
+-  disabledTests = [ "test_raw_data_against_mock" "test_verify_parsed_and_reference_data_exists" ];
++  disabledTests = [
++    "test_raw_data_against_mock"
++    "test_verify_parsed_and_reference_data_exists"
++  ];
+ 
+   meta = with lib; {
+     description = "TextFSM templates for parsing show commands of network devices";
