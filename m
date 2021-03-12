@@ -1,30 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tfk8s: init at 0.1.0
-Date: Fri, 12 Mar 2021 11:33:14 +0000
-Message-ID: <115544.rc593106452@nixpkgs.nixlore.dev>
-In-Reply-To: <115544.patch.c870a98ba32c@nixpkgs.nixlore.dev>
-References: <115544@nixpkgs.nixlore.dev> <115544.patch.c870a98ba32c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/42] Update Haskell package set to Stackage Nightly 2021-03-06 (plus other fixes)
+Date: Fri, 12 Mar 2021 11:50:11 +0000
+Message-ID: <115256.c797441793@nixpkgs.nixlore.dev>
+In-Reply-To: <115256@nixpkgs.nixlore.dev>
+References: <115256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115544#discussion_r593106452
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115256#issuecomment-797441793
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/tfk8s/default.nix b/pkgs/tools/misc/tfk8s/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  runVend = true;
-> +
-> +  buildFlagsArray = [
-> +    "-ldflags="
-> +    "-s"
-> +    "-w"
-> +    "-X main.toolVersion=${version}"
-> +    "-X main.builtBy=nixpkgs"
-
-```suggestion
-    "-X main.builtBy=NixOS"
-```
-maybe fits better but either is fine.
+This merge will include the long awaited 1.0 release of the haskell-language-server. :tada:
