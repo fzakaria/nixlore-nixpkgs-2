@@ -1,42 +1,31 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.caldav: run tests, update homepage
-Date: Fri, 12 Mar 2021 22:58:44 +0000
-Message-ID: <116116.patch.f5453b91a7ed@nixpkgs.nixlore.dev>
-In-Reply-To: <116116@nixpkgs.nixlore.dev>
-References: <116116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zxing-cpp: init at 1.1.1
+Date: Fri, 12 Mar 2021 23:03:45 +0000
+Message-ID: <116117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116116/commits/f5453b91a7edda14211c529e9d1e5412369cbd35
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116117
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/caldav/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/caldav/default.nix b/pkgs/development/python-modules/caldav/default.nix
-index a8f617e73910..2b50b5f2966a 100644
---- a/pkgs/development/python-modules/caldav/default.nix
-+++ b/pkgs/development/python-modules/caldav/default.nix
-@@ -34,6 +34,10 @@ buildPythonPackage rec {
-     tzlocal
-   ];
- 
-+  checkPhase = ''
-+    nosetests tests
-+  '';
-+
-   # xandikos and radicale is only a optional test dependency, not available for python3
-   postPatch = ''
-     substituteInPlace setup.py \
-@@ -45,7 +49,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "This project is a CalDAV (RFC4791) client library for Python.";
--    homepage = "https://pythonhosted.org/caldav/";
-+    homepage = "https://github.com/python-caldav/caldav";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ marenz ];
-     #broken = true; # requires radicale which is not packaged yet
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116117
+base-commit: 2a2df0501977b8187bac2a16ae2636c4b2a5f138
