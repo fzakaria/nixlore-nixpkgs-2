@@ -1,38 +1,42 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] go-ethereum: 1.10.0 -> 1.10.1
-Date: Fri, 12 Mar 2021 19:00:18 +0000
-Message-ID: <116085.patch.c706a9127f93@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] goreleaser: 0.158.0 -> 0.159.0
+Date: Fri, 12 Mar 2021 19:00:19 +0000
+Message-ID: <116085.patch.3ea4b29be747@nixpkgs.nixlore.dev>
 In-Reply-To: <116085@nixpkgs.nixlore.dev>
 References: <116085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116085/commits/c706a9127f939cb1e33b515b5f035782078f5f84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116085/commits/3ea4b29be7477e290a9bbec276594cee2a6d9f7a
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/blockchains/go-ethereum.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/goreleaser/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/blockchains/go-ethereum.nix b/pkgs/applications/blockchains/go-ethereum.nix
-index 4dab912cf155..0f99f28b42f6 100644
---- a/pkgs/applications/blockchains/go-ethereum.nix
-+++ b/pkgs/applications/blockchains/go-ethereum.nix
-@@ -8,13 +8,13 @@ let
+diff --git a/pkgs/tools/misc/goreleaser/default.nix b/pkgs/tools/misc/goreleaser/default.nix
+index f3dd909d22ba..b164c8c0ae0a 100644
+--- a/pkgs/tools/misc/goreleaser/default.nix
++++ b/pkgs/tools/misc/goreleaser/default.nix
+@@ -2,16 +2,16 @@
  
- in buildGoModule rec {
-   pname = "go-ethereum";
--  version = "1.10.0";
-+  version = "1.10.1";
+ buildGoModule rec {
+   pname = "goreleaser";
+-  version = "0.158.0";
++  version = "0.159.0";
  
    src = fetchFromGitHub {
-     owner = "ethereum";
+     owner = "goreleaser";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-pEzaEpqr+Ird8d5zmoXMyAoS0aEGBYFmpgdPcH4OsMI=";
-+    sha256 = "sha256-4lHT0P8Euau0AJNtg1YstJJRQ58WTUlIH+HCKEjCq/s=";
+-    sha256 = "sha256-ewwJHn55zzry2hhMNuRUlGwC995r0ooPJGqKYaCh4WE=";
++    sha256 = "sha256-02uM37tulJ78IwOAqXm5Ym30kHVepnMBVg+eTMj34qQ=";
    };
  
-   runVend = true;
+-  vendorSha256 = "sha256-awgkYMidTDcUjQt7hA5cSiwSAsNo5iUqKcG4+2lCXIM=";
++  vendorSha256 = "sha256-whcHI/qkNBPYcR5WLWQCPdHiwYdLEOgorbAKTTYIWDk=";
+ 
+   buildFlagsArray = [
+     "-ldflags="
