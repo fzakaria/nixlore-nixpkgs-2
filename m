@@ -1,17 +1,15 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toolbox: init at 0.0.99
-Date: Wed, 10 Mar 2021 16:59:25 +0000
-Message-ID: <110473.c795738905@nixpkgs.nixlore.dev>
-In-Reply-To: <110473@nixpkgs.nixlore.dev>
-References: <110473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powershell: 7.1.0 -> 7.1.1
+Date: Fri, 12 Mar 2021 16:18:24 +0000
+Message-ID: <110208.closed.1615565904@nixpkgs.nixlore.dev>
+In-Reply-To: <110208@nixpkgs.nixlore.dev>
+References: <110208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110473#issuecomment-795738905
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110208
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream patches have been merged! 🥳 
-
-Once a new release is cut, I'll go ahead and update the version, remove the patches from this PR, and implement a solution for linking glibc/toolbox into the container such that it will be updated when the store paths change.
+Closed without merging.
