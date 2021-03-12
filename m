@@ -1,53 +1,42 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] projectm: 3.1.11 -> 3.1.12
-Date: Fri, 12 Mar 2021 14:55:42 +0000
-Message-ID: <116044.c797540629@nixpkgs.nixlore.dev>
-In-Reply-To: <116044@nixpkgs.nixlore.dev>
-References: <116044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 7zz: init at 21.01
+Date: Fri, 12 Mar 2021 14:56:26 +0000
+Message-ID: <116054.c797541206@nixpkgs.nixlore.dev>
+In-Reply-To: <116054@nixpkgs.nixlore.dev>
+References: <116054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116044#issuecomment-797540629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116054#issuecomment-797541206
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116044` at 3126ebb1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 116054` at 210b115a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built successfully:
+  1 package built successfully:
 
-- clementine <https://gist.github.com/474be7f61e93b347f0a7f3a5cb209569>
-- projectm <https://gist.github.com/14347d2203f5792ec702fd7cfa0835c3>
+- _7zz <https://gist.github.com/7602f72d956fde90bc64262e61e40a14>
 
-  3 suggestions:
+  2 suggestions:
 
-- warning: fixup-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/fixup-phase.md>
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-`fixupPhase` should not be overridden, use `postFixup` instead.
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
 
-Near pkgs/applications/audio/projectm/default.nix:43:3:
+Near pkgs/tools/archivers/7zz/default.nix:29:3:
 ```
    |
-43 |   fixupPhase = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+29 |   buildPhase = "";
    |   ^
 ```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-Package does not have a maintainer. Consider adding yourself?
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-Near pkgs/applications/audio/projectm/default.nix:59:5:
+Near pkgs/tools/archivers/7zz/default.nix:31:3:
 ```
    |
-59 |     maintainers = with lib.maintainers; [ ];
-   |     ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`lgpl21` is a deprecated license, check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/audio/projectm/default.nix:57:5:
-```
-   |
-57 |     license = lib.licenses.lgpl21;
-   |     ^
+31 |   installPhase = ''
+   |   ^
 ```
