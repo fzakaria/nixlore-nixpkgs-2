@@ -1,15 +1,31 @@
-From: "andreisergiu98" <andreisergiu98@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radarr: 0.2.0.1504 -> 3.0.2.4552
-Date: Fri, 12 Mar 2021 09:43:25 +0000
-Message-ID: <115938.c797369899@nixpkgs.nixlore.dev>
-In-Reply-To: <115938@nixpkgs.nixlore.dev>
-References: <115938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nix: fix aarch64 build
+Date: Fri, 12 Mar 2021 09:43:58 +0000
+Message-ID: <116032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115938#issuecomment-797369899
-X-GitHub-Login: andreisergiu98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116032
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's working now, but I had to drop i686.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116032
+base-commit: 163ffe2fe41b9b0c757733388761c713e9457f39
