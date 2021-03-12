@@ -1,17 +1,17 @@
-From: "lambdadog" <lambdadog@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package DaVinci Resolve
-Date: Tue, 09 Mar 2021 22:34:41 +0000
-Message-ID: <94032.c794548073@nixpkgs.nixlore.dev>
-In-Reply-To: <94032@nixpkgs.nixlore.dev>
-References: <94032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/croc: init
+Date: Fri, 12 Mar 2021 11:23:52 +0000
+Message-ID: <93629.r610689411@nixpkgs.nixlore.dev>
+In-Reply-To: <93629@nixpkgs.nixlore.dev>
+References: <93629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94032#issuecomment-794548073
-X-GitHub-Login: lambdadog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93629#pullrequestreview-610689411
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-re: the bsdtar issues, it looks like the [updated version of the AUR package](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=davinci-resolve#n108) is just running the installer binary with some flags. Obviously this becomes more difficult using Nix, but definitely shouldn't be impossible if we setup `LD_LIBRARY_PATH` correctly (or use patchelf).
+Approved.
 
-As a result don't think not being able to use bsdtar should be much of an issue for further progress.
+Reviewed-by: wamserma <wamserma@users.noreply.github.com>
