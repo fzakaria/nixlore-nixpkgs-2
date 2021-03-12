@@ -1,19 +1,15 @@
-From: "mstrangfeld" <mstrangfeld@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tektoncd-cli: 0.16.0 -> 0.17.0
-Date: Fri, 12 Mar 2021 14:31:11 +0000
-Message-ID: <116036.r610838898@nixpkgs.nixlore.dev>
-In-Reply-To: <116036@nixpkgs.nixlore.dev>
-References: <116036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix: fix aarch64 build
+Date: Fri, 12 Mar 2021 14:35:41 +0000
+Message-ID: <116032.merged.1615559741@nixpkgs.nixlore.dev>
+In-Reply-To: <116032@nixpkgs.nixlore.dev>
+References: <116032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116036#pullrequestreview-610838898
-X-GitHub-Login: mstrangfeld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116032
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM :+1:
-
-Reviewed-by: mstrangfeld <mstrangfeld@users.noreply.github.com>
+Merged into master as 9e31505b740fd7d6459a2f77eeabad3093e92f79.
