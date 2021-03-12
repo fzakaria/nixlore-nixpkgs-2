@@ -1,29 +1,50 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/61] ghc: drop obsolete compiler version 8.10.2
-Date: Fri, 12 Mar 2021 20:27:30 +0000
-Message-ID: <116096.patch.822fc150a11a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/61] ghc: drop obsolete compiler version 8.10.3
+Date: Fri, 12 Mar 2021 20:27:31 +0000
+Message-ID: <116096.patch.021b8328cec9@nixpkgs.nixlore.dev>
 In-Reply-To: <116096@nixpkgs.nixlore.dev>
 References: <116096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116096/commits/822fc150a11a142efe5843bd41b48fc3fda1df4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116096/commits/021b8328cec9afcd1e7ffaf57cc25f02af430cb6
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ghc/8.10.2.nix | 267 ----------------------
- pkgs/top-level/haskell-packages.nix       |  15 --
- 2 files changed, 282 deletions(-)
- delete mode 100644 pkgs/development/compilers/ghc/8.10.2.nix
+ pkgs/development/compilers/elm/default.nix |   4 +-
+ pkgs/development/compilers/ghc/8.10.3.nix  | 264 ---------------------
+ pkgs/top-level/haskell-packages.nix        |  15 --
+ 3 files changed, 2 insertions(+), 281 deletions(-)
+ delete mode 100644 pkgs/development/compilers/ghc/8.10.3.nix
 
-diff --git a/pkgs/development/compilers/ghc/8.10.2.nix b/pkgs/development/compilers/ghc/8.10.2.nix
+diff --git a/pkgs/development/compilers/elm/default.nix b/pkgs/development/compilers/elm/default.nix
+index 333c8c202705..ebee80cba53e 100644
+--- a/pkgs/development/compilers/elm/default.nix
++++ b/pkgs/development/compilers/elm/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, pkgs
+-, haskell, nodejs
++, haskell, haskellPackages, nodejs
+ , fetchurl, fetchpatch, makeWrapper, writeScriptBin
+   # Rust dependecies
+ , rustPlatform, openssl, pkg-config, Security
+@@ -7,7 +7,7 @@
+ let
+   fetchElmDeps = import ./fetchElmDeps.nix { inherit stdenv lib fetchurl; };
+ 
+-  hsPkgs = haskell.packages.ghc8103.override {
++  hsPkgs = haskellPackages.override {
+     overrides = self: super: with haskell.lib; with lib;
+       let elmPkgs = rec {
+             elm = overrideCabal (self.callPackage ./packages/elm.nix { }) (drv: {
+diff --git a/pkgs/development/compilers/ghc/8.10.3.nix b/pkgs/development/compilers/ghc/8.10.3.nix
 deleted file mode 100644
-index a42dfce6468a..000000000000
---- a/pkgs/development/compilers/ghc/8.10.2.nix
+index fe160259f2b3..000000000000
+--- a/pkgs/development/compilers/ghc/8.10.3.nix
 +++ /dev/null
-@@ -1,267 +0,0 @@
+@@ -1,264 +0,0 @@
 -{ lib, stdenv, pkgsBuildTarget, targetPackages
 -
 -# build-tools
@@ -121,12 +142,12 @@ index a42dfce6468a..000000000000
 -
 -in
 -stdenv.mkDerivation (rec {
--  version = "8.10.2";
+-  version = "8.10.3";
 -  name = "${targetPrefix}ghc-${version}";
 -
 -  src = fetchurl {
 -    url = "https://downloads.haskell.org/ghc/${version}/ghc-${version}-src.tar.xz";
--    sha256 = "02w8n085bw38vyp694j0lfk5wcnwkdaj7hhp0saj71x74533lmww";
+-    sha256 = "0cdrdvs5qnqr93cr9zvrlfjv2xr671kjjghnsw4afa4hahcq7p6c";
 -  };
 -
 -  enableParallelBuilding = true;
@@ -141,9 +162,6 @@ index a42dfce6468a..000000000000
 -    # upstream patch. Don't forget to check backport status of the upstream patch
 -    # when adding new GHC releases in nixpkgs.
 -    ./respect-ar-path.patch
--
--    # https://gitlab.haskell.org/ghc/ghc/-/issues/18549
--    ./issue-18549.patch
 -  ] ++ lib.optionals stdenv.isDarwin [
 -    # Make Block.h compile with c++ compilers. Remove with the next release
 -    (fetchpatch {
@@ -292,14 +310,14 @@ index a42dfce6468a..000000000000
 -  noAuditTmpdir = true;
 -})
 diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 84c0a2e7f399..e9bcdc39232d 100644
+index e9bcdc39232d..da70103ad6bd 100644
 --- a/pkgs/top-level/haskell-packages.nix
 +++ b/pkgs/top-level/haskell-packages.nix
 @@ -65,16 +65,6 @@ in {
        buildLlvmPackages = buildPackages.llvmPackages_7;
        llvmPackages = pkgs.llvmPackages_7;
      };
--    ghc8102 = callPackage ../development/compilers/ghc/8.10.2.nix {
+-    ghc8103 = callPackage ../development/compilers/ghc/8.10.3.nix {
 -      # aarch64 ghc865Binary gets SEGVs due to haskell#15449 or similar
 -      bootPkgs = if stdenv.isAarch64 || stdenv.isAarch32 then
 -          packages.ghc8102BinaryMinimal
@@ -309,18 +327,18 @@ index 84c0a2e7f399..e9bcdc39232d 100644
 -      buildLlvmPackages = buildPackages.llvmPackages_9;
 -      llvmPackages = pkgs.llvmPackages_9;
 -    };
-     ghc8103 = callPackage ../development/compilers/ghc/8.10.3.nix {
+     ghc8104 = callPackage ../development/compilers/ghc/8.10.4.nix {
        # aarch64 ghc865Binary gets SEGVs due to haskell#15449 or similar
        bootPkgs = if stdenv.isAarch64 || stdenv.isAarch32 then
-@@ -159,11 +149,6 @@ in {
+@@ -149,11 +139,6 @@ in {
        ghc = bh.compiler.ghc884;
        compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-8.8.x.nix { };
      };
--    ghc8102 = callPackage ../development/haskell-modules {
--      buildHaskellPackages = bh.packages.ghc8102;
--      ghc = bh.compiler.ghc8102;
+-    ghc8103 = callPackage ../development/haskell-modules {
+-      buildHaskellPackages = bh.packages.ghc8103;
+-      ghc = bh.compiler.ghc8103;
 -      compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-8.10.x.nix { };
 -    };
-     ghc8103 = callPackage ../development/haskell-modules {
-       buildHaskellPackages = bh.packages.ghc8103;
-       ghc = bh.compiler.ghc8103;
+     ghc8104 = callPackage ../development/haskell-modules {
+       buildHaskellPackages = bh.packages.ghc8104;
+       ghc = bh.compiler.ghc8104;
