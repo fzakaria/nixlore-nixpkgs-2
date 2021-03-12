@@ -1,36 +1,15 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jruby: Fix JAVA_HOME to support proper jmod support
-Date: Fri, 12 Mar 2021 00:23:03 +0000
-Message-ID: <116009.c797145606@nixpkgs.nixlore.dev>
-In-Reply-To: <116009@nixpkgs.nixlore.dev>
-References: <116009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mat2: init at 0.12.0
+Date: Fri, 12 Mar 2021 00:27:29 +0000
+Message-ID: <116005.c797147191@nixpkgs.nixlore.dev>
+In-Reply-To: <116005@nixpkgs.nixlore.dev>
+References: <116005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116009#issuecomment-797145606
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116005#issuecomment-797147191
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here it is broken:
-```bash
-❯ nix-build -A jruby
-these paths will be fetched (21.88 MiB download, 34.48 MiB unpacked):
-  /nix/store/lc4pid2m8gf00lkjkzrcvpwxppsnyq1v-jruby-9.2.15.0
-copying path '/nix/store/lc4pid2m8gf00lkjkzrcvpwxppsnyq1v-jruby-9.2.15.0' from 'https://cache.nixos.org'...
-/nix/store/lc4pid2m8gf00lkjkzrcvpwxppsnyq1v-jruby-9.2.15.0
-
-❯ /nix/store/lc4pid2m8gf00lkjkzrcvpwxppsnyq1v-jruby-9.2.15.0/bin/jruby -e "p Time.now.to_java(java.sql.Date)"
-
-Unhandled Java exception: java.lang.NoClassDefFoundError: java/sql/Date
-java.lang.NoClassDefFoundError: java/sql/Date
-                toJava at org/jruby/RubyTime.java:1472
-```
-Here is the fix:
-```bash
-❯ nix-build -A jruby
-/nix/store/48m3lybmx0ar6bxxnvy3ah986ndjj2pk-jruby-9.2.15.0
-❯ git rebase -i nixpkgs-unstable
-❯ /nix/store/48m3lybmx0ar6bxxnvy3ah986ndjj2pk-jruby-9.2.15.0/bin/jruby -e "p Time.now.to_java(java.sql.Date)"
-#<Java::JavaSql::Date:0x6206b4a7>
-```
+I don't think this currently installs the `dolphin` and `nautilus` extensions. **This isn't strictly needed**, but it would be a good idea to create an additional derivation for the `nautilus` extension, as it requires additional python modules, and is pretty independent from the rest (it only depends on `libmat2`, GTK, GDK, Nautilus). The `dolphin` extension is far easier, as it is just a `.desktop` file. imo this could also be placed in another derivation, which installs just the `.desktop` file, so that the extensions can be added and removed without needing to rebuild the main package.
