@@ -1,31 +1,35 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mat2: init at 0.12.0
-Date: Fri, 12 Mar 2021 00:12:11 +0000
-Message-ID: <116005.rc592820029@nixpkgs.nixlore.dev>
-In-Reply-To: <116005.patch.c3cdab8fa03f@nixpkgs.nixlore.dev>
-References: <116005@nixpkgs.nixlore.dev> <116005.patch.c3cdab8fa03f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] spike: fix build and tests.
+Date: Fri, 12 Mar 2021 00:17:54 +0000
+Message-ID: <116010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116005#discussion_r592820029
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116010
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mat2/default.nix b/pkgs/development/python-modules/mat2/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "A handy tool to trash your metadata";
-> +    homepage = "https://0xacab.org/jvoisin/mat2";
-> +    changelog = "https://0xacab.org/jvoisin/mat2/-/blob/${version}/CHANGELOG.md";
-> +    license = licenses.lgpl3Plus;
-> +    maintainers = with maintainers; [ dotlambda ];
+###### Motivation for this change
 
-At least when bubblewrap/sandboxing is used, this only works on unix.
-```suggestion
-    maintainers = with maintainers; [ dotlambda ];
-    platforms = platforms.unix;
-```
+Spike failed to build (https://hydra.nixos.org/build/137765306). This PR back-ports the necessary commit from upstream to fix the build.
+
+For `nixos/tests/spike.nix` to run, `riscv-pk` needed to be updated along the way, and the test slightly adjusted.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116010
+base-commit: e5deabe68b7f85467d2f8519efe1daabbd9a86b5
