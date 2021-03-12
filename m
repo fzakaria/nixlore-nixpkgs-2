@@ -1,27 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3-openvino: init at 2021.2
-Date: Fri, 12 Mar 2021 23:43:45 +0000
-Message-ID: <116114.rc593509790@nixpkgs.nixlore.dev>
-In-Reply-To: <116114.patch.2d25c6fbf2d0@nixpkgs.nixlore.dev>
-References: <116114@nixpkgs.nixlore.dev> <116114.patch.2d25c6fbf2d0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system76-firmware: remove aarch64-linux support
+Date: Fri, 12 Mar 2021 23:44:34 +0000
+Message-ID: <116108.rc593509972@nixpkgs.nixlore.dev>
+In-Reply-To: <116108.rc593508828@nixpkgs.nixlore.dev>
+References: <116108@nixpkgs.nixlore.dev> <116108.rc593508828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116114#discussion_r593509790
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116108#discussion_r593509972
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openvino/default.nix b/pkgs/development/libraries/openvino/default.nix
-> @@ -0,0 +1,125 @@
+> diff --git a/pkgs/os-specific/linux/firmware/system76-firmware/default.nix b/pkgs/os-specific/linux/firmware/system76-firmware/default.nix
+> @@ -29,11 +29,11 @@ rustPlatform.buildRustPackage rec {
 > [...]
-> +      This toolkit allows developers to deploy pre-trained deep learning models through a high-level C++ Inference Engine API integrated with application logic.
-> +
-> +      This open source version includes several components: namely Model Optimizer, nGraph and Inference Engine, as well as CPU, GPU, MYRIAD, multi device and heterogeneous plugins to accelerate deep learning inferencing on Intel® CPUs and Intel® Processor Graphics. It supports pre-trained models from the Open Model Zoo, along with 100+ open source and public models in popular formats such as Caffe*, TensorFlow*, MXNet* and ONNX*.
-> +    '';
-> +    homepage = "http://gdcm.sourceforge.net/";
-> +    license = with licenses; [ asl20 ];
-> +    maintainers = with maintainers; [ tfmoraes ];
-> +    platforms = platforms.all;
+> -  meta = {
+> +  meta = with lib; {
+>      description = "Tools for managing firmware updates for system76 devices";
+>      homepage = "https://github.com/pop-os/system76-firmware";
+> -    license = lib.licenses.gpl3;
+> -    maintainers = [ lib.maintainers.shlevy ];
+> -    platforms = lib.platforms.linux;
+> +    license = licenses.gpl3;
 
-This will probably not work when enabling python.
+Not sure. Don't have much experience with licenses. Here it is:
+https://github.com/pop-os/system76-firmware/blob/master/LICENSE
+What do you think?
