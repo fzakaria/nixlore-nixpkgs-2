@@ -1,34 +1,46 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mcfgthreads: 9570e5ca -> 10y2x3x6
-Date: Fri, 12 Mar 2021 15:55:15 +0000
-Message-ID: <116069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mcfgthreads: 9570e5ca -> 10y2x3x6
+Date: Fri, 12 Mar 2021 15:55:16 +0000
+Message-ID: <116069.patch.bc1f7c5d7f96@nixpkgs.nixlore.dev>
+In-Reply-To: <116069@nixpkgs.nixlore.dev>
+References: <116069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116069/commits/bc1f7c5d7f9660d8198760196ae6ac65bd3539e6
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 The latest version non longer has `-Werror` (at our request; thanks!) so
 we no longer need to patch it out.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116069
-base-commit: d7bae4c43875b0a62b3f2220f937117976568390
+ pkgs/os-specific/windows/mcfgthreads/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/os-specific/windows/mcfgthreads/default.nix b/pkgs/os-specific/windows/mcfgthreads/default.nix
+index 122848a4e6ca..45c80ab89796 100644
+--- a/pkgs/os-specific/windows/mcfgthreads/default.nix
++++ b/pkgs/os-specific/windows/mcfgthreads/default.nix
+@@ -7,8 +7,8 @@ stdenv.mkDerivation {
+   src = fetchFromGitHub {
+     owner = "lhmouse";
+     repo = "mcfgthread";
+-    rev = "9570e5ca7b98002d707c502c919d951bf256b9c6";
+-    sha256 = "10y2x3x601a7c1hkd6zlr3xpfsnlr05xl28v23clf619756a5755";
++    rev = "c446cf4fcdc262fc899a188a4bb7136284c34222";
++    sha256 = "1ib90lrd4dz8irq4yvzwhxqa86i5vxl2q2z3z04sf1i8hw427p2f";
+   };
+ 
+   outputs = [ "out" "dev" ];
+@@ -18,10 +18,6 @@ stdenv.mkDerivation {
+     rm -r "$sourceRoot/debug" "$sourceRoot/release"
+   '';
+ 
+-  postPatch = ''
+-    substituteInPlace Makefile.am --replace '-Werror' ""
+-  '';
+-
+   nativeBuildInputs = [
+     autoreconfHook
+   ];
