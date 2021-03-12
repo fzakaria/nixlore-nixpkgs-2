@@ -1,27 +1,27 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mat2: init at 0.12.0
-Date: Fri, 12 Mar 2021 18:14:07 +0000
-Message-ID: <116005.rc593367505@nixpkgs.nixlore.dev>
-In-Reply-To: <116005.rc593135091@nixpkgs.nixlore.dev>
-References: <116005@nixpkgs.nixlore.dev> <116005.rc593135091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fioctl: init at v0.14.1
+Date: Fri, 12 Mar 2021 18:17:02 +0000
+Message-ID: <115885.rc593369188@nixpkgs.nixlore.dev>
+In-Reply-To: <115885.rc592692342@nixpkgs.nixlore.dev>
+References: <115885@nixpkgs.nixlore.dev> <115885.rc592692342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116005#discussion_r593367505
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115885#discussion_r593369188
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mat2/default.nix b/pkgs/development/python-modules/mat2/default.nix
-> @@ -0,0 +1,93 @@
+> diff --git a/pkgs/tools/admin/fioctl/default.nix b/pkgs/tools/admin/fioctl/default.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> +    ./executable-name.patch
-> +    # hardcode path to mat2 executable
-> +    ./tests.patch
-> +  ];
+> +  buildFlagsArray = ''
+> +    -ldflags=
+> +      -X github.com/foundriesio/fioctl/subcommands/version.Commit=${src.rev}
+> +  '';
 > +
-> +  postPatch = ''
-> +    substituteInPlace dolphin/mat2.desktop \
-> +      --replace "@mat2@" "$out/bin/mat2" \
+> +  meta = with lib; {
+> +    description = "A simple CLI to manage your Foundries Factory ";
+> +    homepage = https://github.com/foundriesio/fioctl;
 
-In sections where you can use the `$out` variable, you shouldn't use `placeholder "out"` at all.
+Is this because URI was formerly its own type? https://nixos.wiki/wiki/Nix_Expression_Language#Types
