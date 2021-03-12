@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages.mathcomp-analysis: 0.3.1 -> 0.3.6
-Date: Fri, 12 Mar 2021 09:11:11 +0000
-Message-ID: <115992.rc593017511@nixpkgs.nixlore.dev>
+Date: Fri, 12 Mar 2021 09:16:10 +0000
+Message-ID: <115992.rc593020758@nixpkgs.nixlore.dev>
 In-Reply-To: <115992.rc592973981@nixpkgs.nixlore.dev>
 References: <115992@nixpkgs.nixlore.dev> <115992.rc592973981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115992#discussion_r593017511
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115992#discussion_r593020758
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  let ext = { propagatedBuildInputs = o.propagatedBuildInputs
 > +                                      ++ [ hierarchy-builder ]; };
 
-Got it. Thanks for the clarification. But the result is a bit ugly, isn’t it? Can’t we do better?
+Right now we cannot, but I will do a small refactoring of `mkCoqDerivation` soon-ish to make this more beautiful
