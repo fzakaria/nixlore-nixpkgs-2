@@ -1,37 +1,90 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 55/61] haskell-aws: add jailbreak to fix the build with base16-bytestring version 1.x
-Date: Fri, 12 Mar 2021 20:28:16 +0000
-Message-ID: <116096.patch.d8333b3ab7a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 56/61] hackage2nix: disable Windows-only builds an aarch64-linux and armv7l-linux
+Date: Fri, 12 Mar 2021 20:28:17 +0000
+Message-ID: <116096.patch.27abb2ef12d5@nixpkgs.nixlore.dev>
 In-Reply-To: <116096@nixpkgs.nixlore.dev>
 References: <116096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116096/commits/d8333b3ab7a5875585ce5cab43e0a2d2b2adacd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116096/commits/27abb2ef12d5db4b4520573d726e7e8e4d725a78
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+ .../configuration-hackage2nix.yaml            | 42 +++++++++----------
+ 1 file changed, 21 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 1a040e75b7d0..481794c44a97 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -216,13 +216,7 @@ self: super: {
-   angel = dontCheck super.angel;
-   apache-md5 = dontCheck super.apache-md5;              # http://hydra.cryp.to/build/498709/nixlog/1/raw
-   app-settings = dontCheck super.app-settings;          # http://hydra.cryp.to/build/497327/log/raw
--  aws = appendPatch (dontCheck super.aws)               # needs aws credentials
--        (pkgs.fetchpatch {
--          # https://github.com/aristidb/aws/pull/271
--          # bump a version bound
--          url = https://github.com/aristidb/aws/commit/3639262ccd6761dea76f052692ac3aefbd254723.patch;
--          sha256 = "0nxaspldgayqjnidda8w7wps5gdpr2wz6vynl7vkaw8kzxks9bci";
--        });
-+  aws = doJailbreak (dontCheck super.aws);              # needs aws credentials, jailbreak for base16-bytestring
-   aws-kinesis = dontCheck super.aws-kinesis;            # needs aws credentials for testing
-   binary-protocol = dontCheck super.binary-protocol;    # http://hydra.cryp.to/build/499749/log/raw
-   binary-search = dontCheck super.binary-search;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index a92f4504812f..fe51ebadbd3d 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -2874,27 +2874,27 @@ unsupported-platforms:
+   alsa-mixer:                                   [ x86_64-darwin ]
+   alsa-pcm:                                     [ x86_64-darwin ]
+   alsa-seq:                                     [ x86_64-darwin ]
+-  AWin32Console:                                [ i686-linux, x86_64-linux, x86_64-darwin ]
+-  barbly:                                       [ i686-linux, x86_64-linux ]
++  AWin32Console:                                [ i686-linux, x86_64-linux, x86_64-darwin, aarch64-linux, armv7l-linux ]
++  barbly:                                       [ i686-linux, x86_64-linux, aarch64-linux, armv7l-linux ]
+   bindings-directfb:                            [ x86_64-darwin ]
+-  d3d11binding:                                 [ i686-linux, x86_64-linux, x86_64-darwin ]
+-  DirectSound:                                  [ i686-linux, x86_64-linux, x86_64-darwin ]
+-  dx9base:                                      [ i686-linux, x86_64-linux, x86_64-darwin ]
+-  dx9d3d:                                       [ i686-linux, x86_64-linux, x86_64-darwin ]
+-  dx9d3dx:                                      [ i686-linux, x86_64-linux, x86_64-darwin ]
++  d3d11binding:                                 [ i686-linux, x86_64-linux, x86_64-darwin, aarch64-linux, armv7l-linux ]
++  DirectSound:                                  [ i686-linux, x86_64-linux, x86_64-darwin, aarch64-linux, armv7l-linux ]
++  dx9base:                                      [ i686-linux, x86_64-linux, x86_64-darwin, aarch64-linux, armv7l-linux ]
++  dx9d3d:                                       [ i686-linux, x86_64-linux, x86_64-darwin, aarch64-linux, armv7l-linux ]
++  dx9d3dx:                                      [ i686-linux, x86_64-linux, x86_64-darwin, aarch64-linux, armv7l-linux ]
+   freenect:                                     [ x86_64-darwin ]
+   FTGL:                                         [ x86_64-darwin ]
+   gi-ostree:                                    [ x86_64-darwin ]
+-  gtk-mac-integration:                          [ i686-linux, x86_64-linux ]
++  gtk-mac-integration:                          [ i686-linux, x86_64-linux, aarch64-linux, armv7l-linux ]
+   hcwiid:                                       [ x86_64-darwin ]
+   HFuse:                                        [ x86_64-darwin ]
+-  hommage-ds:                                   [ i686-linux, x86_64-linux, x86_64-darwin ]
++  hommage-ds:                                   [ i686-linux, x86_64-linux, x86_64-darwin, aarch64-linux, armv7l-linux ]
+   lio-fs:                                       [ x86_64-darwin ]
+   midi-alsa:                                    [ x86_64-darwin ]
+   pam:                                          [ x86_64-darwin ]
+   PortMidi:                                     [ x86_64-darwin ]
+   Raincat:                                      [ x86_64-darwin ]
+-  reactivity:                                   [ i686-linux, x86_64-linux, x86_64-darwin ]
++  reactivity:                                   [ i686-linux, x86_64-linux, x86_64-darwin, aarch64-linux, armv7l-linux ]
+   rtlsdr:                                       [ x86_64-darwin ]
+   rubberband:                                   [ x86_64-darwin ]
+   sdl2-mixer:                                   [ x86_64-darwin ]
+@@ -2902,18 +2902,18 @@ unsupported-platforms:
+   tokyotyrant-haskell:                          [ x86_64-darwin ]
+   vulkan:                                       [ i686-linux, armv7l-linux ]
+   VulkanMemoryAllocator:                        [ i686-linux, armv7l-linux ]
+-  Win32-console:                                [ i686-linux, x86_64-linux, x86_64-darwin ]
+-  Win32-dhcp-server:                            [ i686-linux, x86_64-linux, x86_64-darwin ]
+-  Win32-errors:                                 [ i686-linux, x86_64-linux, x86_64-darwin ]
+-  Win32-extras:                                 [ i686-linux, x86_64-linux, x86_64-darwin ]
+-  Win32-junction-point:                         [ i686-linux, x86_64-linux, x86_64-darwin ]
+-  Win32-notify:                                 [ i686-linux, x86_64-linux, x86_64-darwin ]
+-  Win32-security:                               [ i686-linux, x86_64-linux, x86_64-darwin ]
+-  Win32-services-wrapper:                       [ i686-linux, x86_64-linux, x86_64-darwin ]
+-  Win32-services:                               [ i686-linux, x86_64-linux, x86_64-darwin ]
+-  Win32:                                        [ i686-linux, x86_64-linux, x86_64-darwin ]
++  Win32-console:                                [ i686-linux, x86_64-linux, x86_64-darwin, aarch64-linux, armv7l-linux ]
++  Win32-dhcp-server:                            [ i686-linux, x86_64-linux, x86_64-darwin, aarch64-linux, armv7l-linux ]
++  Win32-errors:                                 [ i686-linux, x86_64-linux, x86_64-darwin, aarch64-linux, armv7l-linux ]
++  Win32-extras:                                 [ i686-linux, x86_64-linux, x86_64-darwin, aarch64-linux, armv7l-linux ]
++  Win32-junction-point:                         [ i686-linux, x86_64-linux, x86_64-darwin, aarch64-linux, armv7l-linux ]
++  Win32-notify:                                 [ i686-linux, x86_64-linux, x86_64-darwin, aarch64-linux, armv7l-linux ]
++  Win32-security:                               [ i686-linux, x86_64-linux, x86_64-darwin, aarch64-linux, armv7l-linux ]
++  Win32-services-wrapper:                       [ i686-linux, x86_64-linux, x86_64-darwin, aarch64-linux, armv7l-linux ]
++  Win32-services:                               [ i686-linux, x86_64-linux, x86_64-darwin, aarch64-linux, armv7l-linux ]
++  Win32:                                        [ i686-linux, x86_64-linux, x86_64-darwin, aarch64-linux, armv7l-linux ]
+   xattr:                                        [ x86_64-darwin ]
+-  XInput:                                       [ i686-linux, x86_64-linux, x86_64-darwin ]
++  XInput:                                       [ i686-linux, x86_64-linux, x86_64-darwin, aarch64-linux, armv7l-linux ]
+   xmobar:                                       [ x86_64-darwin ]
+ 
+ dont-distribute-packages:
