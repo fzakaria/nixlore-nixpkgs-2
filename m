@@ -1,34 +1,19 @@
-From: "dramforever" <dramforever@live.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radvd: Add AR to makeFlags for cross-compiling
-Date: Fri, 12 Mar 2021 03:49:40 +0000
-Message-ID: <116023.patch.416adcf85b65@nixpkgs.nixlore.dev>
-In-Reply-To: <116023@nixpkgs.nixlore.dev>
-References: <116023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vector: 0.10.0 -> 0.12.1
+Date: Fri, 12 Mar 2021 03:55:22 +0000
+Message-ID: <116017.c797217231@nixpkgs.nixlore.dev>
+In-Reply-To: <116017@nixpkgs.nixlore.dev>
+References: <116017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116023/commits/416adcf85b65385c93e7b95f0aa33c0181e0a897
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116017#issuecomment-797217231
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/radvd/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Result of `nixpkgs-review pr 116017` at 5c812929 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/radvd/default.nix b/pkgs/tools/networking/radvd/default.nix
-index ddd196ebe567..de8b9a0a4f1e 100644
---- a/pkgs/tools/networking/radvd/default.nix
-+++ b/pkgs/tools/networking/radvd/default.nix
-@@ -12,6 +12,11 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkg-config bison flex check ];
-   buildInputs = [ libdaemon ];
- 
-+  # Needed for cross-compilation
-+  makeFlags = [
-+    "AR=${stdenv.cc.targetPrefix}ar"
-+  ];
-+
-   meta = with lib; {
-     homepage = "http://www.litech.org/radvd/";
-     description = "IPv6 Router Advertisement Daemon";
+  1 package failed to build (new failures):
+
+- vector <https://gist.github.com/97b5e20dbfca40599e74f459ddfc36f6>
