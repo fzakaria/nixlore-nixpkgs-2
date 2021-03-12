@@ -1,27 +1,15 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fioctl: init at v0.14.1
-Date: Fri, 12 Mar 2021 18:17:02 +0000
-Message-ID: <115885.rc593369188@nixpkgs.nixlore.dev>
-In-Reply-To: <115885.rc592692342@nixpkgs.nixlore.dev>
-References: <115885@nixpkgs.nixlore.dev> <115885.rc592692342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix: fix aarch64 build
+Date: Fri, 12 Mar 2021 18:20:34 +0000
+Message-ID: <116032.c797670294@nixpkgs.nixlore.dev>
+In-Reply-To: <116032@nixpkgs.nixlore.dev>
+References: <116032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115885#discussion_r593369188
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116032#issuecomment-797670294
+X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/fioctl/default.nix b/pkgs/tools/admin/fioctl/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  buildFlagsArray = ''
-> +    -ldflags=
-> +      -X github.com/foundriesio/fioctl/subcommands/version.Commit=${src.rev}
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "A simple CLI to manage your Foundries Factory ";
-> +    homepage = https://github.com/foundriesio/fioctl;
-
-Is this because URI was formerly its own type? https://nixos.wiki/wiki/Nix_Expression_Language#Types
+Can this be back ported too, since the update PR broke nix on aarch64 20.09.
