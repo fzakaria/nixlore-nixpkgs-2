@@ -1,31 +1,32 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nix: fix aarch64 build
-Date: Fri, 12 Mar 2021 09:43:58 +0000
-Message-ID: <116032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nix: fix aarch64 build
+Date: Fri, 12 Mar 2021 09:43:59 +0000
+Message-ID: <116032.patch.b73edccda275@nixpkgs.nixlore.dev>
+In-Reply-To: <116032@nixpkgs.nixlore.dev>
+References: <116032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116032/commits/b73edccda275870544709e15c2a74155c95c30f5
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116032
-base-commit: 163ffe2fe41b9b0c757733388761c713e9457f39
+ pkgs/tools/package-management/nix/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index 9c0beb224d2b..d52ab6c2405f 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -55,7 +55,8 @@ common =
+         ]
+         ++ lib.optionals stdenv.isDarwin [ Security ]
+         ++ lib.optional (stdenv.isLinux || stdenv.isDarwin) libsodium
+-        ++ lib.optionals is24 [ libarchive gmock lowdown libcpuid ]
++        ++ lib.optionals is24 [ libarchive gmock lowdown ]
++        ++ lib.optional (stdenv.isx86_64) libcpuid
+         ++ lib.optional withLibseccomp libseccomp
+         ++ lib.optional withAWS
+             ((aws-sdk-cpp.override {
