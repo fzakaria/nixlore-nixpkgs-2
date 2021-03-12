@@ -1,24 +1,44 @@
-From: "ShrykeWindgrace" <ShrykeWindgrace@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powershell: 7.1.0 -> 7.1.3
-Date: Fri, 12 Mar 2021 16:51:23 +0000
-Message-ID: <116068.rc593316768@nixpkgs.nixlore.dev>
-In-Reply-To: <116068.rc593295089@nixpkgs.nixlore.dev>
-References: <116068@nixpkgs.nixlore.dev> <116068.rc593295089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] discourse: Add package and NixOS module
+Date: Fri, 12 Mar 2021 16:57:16 +0000
+Message-ID: <116074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116068#discussion_r593316768
-X-GitHub-Login: ShrykeWindgrace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116074
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/powershell/default.nix b/pkgs/shells/powershell/default.nix
-> @@ -4,8 +4,8 @@
->  let platformString = if stdenv.isDarwin then "osx"
->                       else if stdenv.isLinux then "linux"
->                       else throw "unsupported platform";
-> -    platformSha = if stdenv.isDarwin then "0zv02h3njphrs8kgmicy7w40mmhmigdfl38f2dpwrs6z67f8vrm2"
-> -                     else if stdenv.isLinux then "0dka2q8ijg3ryzwmxapf8aq55d0sgaj6jj0rzj2738in9g4w2hbh"
-> +    platformSha = if stdenv.isDarwin then "0w44ws8b6zfixf7xz93hmplqsx18279n9x8j77y4rbzs13fldvsn"
+###### Motivation for this change
+Package [Discourse](https://www.discourse.org/) and add a NixOS module.
 
-@SuperSandro2000  Of that I have no doubt. I can take a look at that, but I can not promise anything tangible soon =)
+Also, update `v8` to version `8.4.255`, which was needed by the `libv8` and `mini_racer` gems.
+
+###### Todo
+
+- [x] Write manual entry
+- [x] Write NixOS test
+
+###### Nice to have
+
+- [x] Handling of incoming email
+- [x] Updater script
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116074
+base-commit: e2080b39e60b5d5113d6c226e49d946ce32b1a25
