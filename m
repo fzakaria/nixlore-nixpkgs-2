@@ -1,35 +1,34 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "dramforever" <dramforever@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radvd: Fix ar not found when cross-compiling
-Date: Fri, 12 Mar 2021 03:49:39 +0000
-Message-ID: <116023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radvd: Add AR to makeFlags for cross-compiling
+Date: Fri, 12 Mar 2021 03:49:40 +0000
+Message-ID: <116023.patch.416adcf85b65@nixpkgs.nixlore.dev>
+In-Reply-To: <116023@nixpkgs.nixlore.dev>
+References: <116023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116023/commits/416adcf85b65385c93e7b95f0aa33c0181e0a897
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`Makefile` of `radvd` assumes that `AR` is `ar`, but it is not the case when cross compiling. Using a `make` flag of `AR=$AR` to fix this.
-
-Not using `makeFlags` because this `$AR` comes from an environment variable.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116023
-base-commit: 13319a6717c06ffc5b11ee3c5a6cc80da7826e50
+ pkgs/tools/networking/radvd/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/tools/networking/radvd/default.nix b/pkgs/tools/networking/radvd/default.nix
+index ddd196ebe567..de8b9a0a4f1e 100644
+--- a/pkgs/tools/networking/radvd/default.nix
++++ b/pkgs/tools/networking/radvd/default.nix
+@@ -12,6 +12,11 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config bison flex check ];
+   buildInputs = [ libdaemon ];
+ 
++  # Needed for cross-compilation
++  makeFlags = [
++    "AR=${stdenv.cc.targetPrefix}ar"
++  ];
++
+   meta = with lib; {
+     homepage = "http://www.litech.org/radvd/";
+     description = "IPv6 Router Advertisement Daemon";
