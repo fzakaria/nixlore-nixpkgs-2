@@ -1,15 +1,17 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages.hnix-store-core: 0.4.2.0
-Date: Fri, 12 Mar 2021 19:03:47 +0000
-Message-ID: <116085.c797689272@nixpkgs.nixlore.dev>
-In-Reply-To: <116085@nixpkgs.nixlore.dev>
-References: <116085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] nix: fix aarch64 build
+Date: Fri, 12 Mar 2021 19:04:43 +0000
+Message-ID: <116083.r611070304@nixpkgs.nixlore.dev>
+In-Reply-To: <116083@nixpkgs.nixlore.dev>
+References: <116083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116085#issuecomment-797689272
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116083#pullrequestreview-611070304
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, my function automation is made for creating patch branches against main branches, so did this.
+Approved.
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
