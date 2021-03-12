@@ -1,67 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/33] treewide (darwin): fix or enable darwin build for many packages (5)
-Date: Fri, 12 Mar 2021 01:54:34 +0000
-Message-ID: <115974.c797178313@nixpkgs.nixlore.dev>
+Date: Fri, 12 Mar 2021 01:54:44 +0000
+Message-ID: <115974.c797178365@nixpkgs.nixlore.dev>
 In-Reply-To: <115974@nixpkgs.nixlore.dev>
 References: <115974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115974#issuecomment-797178313
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115974#issuecomment-797178365
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+Result of `nixpkgs-review pr 115974` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Result of `nixpkgs-review pr 115974` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+  14 packages built:
 
-12 packages built:
-
-- ardour_5
+- clucene_core (clucene_core_1)
+- gtkdatabox
+- guile-opengl
 - htmlcxx
 - kissfft
 - levmar
-- lgogdownloader
+- libcec_platform
 - libcli
+- libcredis
+- libcsptr
+- liblcf
 - libnatpmp
-- meshlab
-- netsniff-ng
-- qm-dsp
-- swift-im
-- torrential
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-ardour_5:
-
-warning: attribute-typo
-A likely typo in `wafConfigureFlags` argument was found, did you mean `configureFlags`?
-
-Near pkgs/applications/audio/ardour/5.nix:115:3:
-```
-    |
-115 |   wafConfigureFlags = [
-    |   ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/attribute-typo.md
-warning: unclear-gpl
-`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/audio/ardour/5.nix:158:5:
-```
-    |
-158 |     license = licenses.gpl2;
-    |     ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
-warning: unused-argument
-Unused argument: `glibc`.
-Near pkgs/applications/audio/ardour/5.nix:11:3:
-```
-   |
-11 | , glibc
-   |   ^
-```
+- libnest2d
+- liboauth
