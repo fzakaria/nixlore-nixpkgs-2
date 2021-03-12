@@ -1,24 +1,20 @@
-From: "jflanglois" <jflanglois@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-chrome: add optional libva and vulkan support
-Date: Fri, 12 Mar 2021 00:11:13 +0000
-Message-ID: <116007.rc592819732@nixpkgs.nixlore.dev>
-In-Reply-To: <116007.rc592816456@nixpkgs.nixlore.dev>
-References: <116007@nixpkgs.nixlore.dev> <116007.rc592816456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfilezilla: 0.26.0 -> 0.27.0
+Date: Fri, 12 Mar 2021 00:11:24 +0000
+Message-ID: <116004.c797141173@nixpkgs.nixlore.dev>
+In-Reply-To: <116004@nixpkgs.nixlore.dev>
+References: <116004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116007#discussion_r592819732
-X-GitHub-Login: jflanglois
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116004#issuecomment-797141173
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
-> @@ -39,6 +39,9 @@
->  
->  , gsettings-desktop-schemas
->  , gnome3
-> +
-> +# For video acceleration under libva
-> +, libvaSupport ? true, libva ? null
+Result of `nixpkgs-review pr 116004` at ef2eb3e3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@SuperSandro2000 So... When should someone use `? null` vs not?
+  2 packages built successfully:
+
+- filezilla <https://gist.github.com/97ad16eccf2b56cf318f98f3373a7e2e>
+- libfilezilla <https://gist.github.com/3eb530310c56f13ed79ee2fb876a8f80>
