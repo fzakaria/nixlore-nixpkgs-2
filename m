@@ -1,32 +1,32 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: add option changeMaxTootChars
-Date: Fri, 12 Mar 2021 22:16:04 +0000
-Message-ID: <116104.c797787612@nixpkgs.nixlore.dev>
-In-Reply-To: <116104@nixpkgs.nixlore.dev>
-References: <116104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.azure-mgmt-network: 17.1.0 -> 18.0.0
+Date: Fri, 12 Mar 2021 22:17:21 +0000
+Message-ID: <116105.c797788109@nixpkgs.nixlore.dev>
+In-Reply-To: <116105@nixpkgs.nixlore.dev>
+References: <116105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116104#issuecomment-797787612
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116105#issuecomment-797788109
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd rather not have this in Nixpkgs, sorry. Even if this wouldn't include a patch file, it would add a feature way beyond the scope of this module.
+Result of `nixpkgs-review pr 116105` at ebacd3b8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It is already possible to get what you want with this configuration on the user side (untested):
+  2 packages built successfully:
 
-```nix
-{ config, lib, ... }:{
-  nixpkgs.overlays = [
-    (
-      self: super: {
-         mastodon = super.mastodon.override {
-           srcOverride = lib.fetchgit { ... }; # your Mastodon fork
-         };
-      }
-    )
-  ];
-  systemd.services.mastodon-web.environment.MAX_TOOT_CHARS = "1312";
-}
+- azure-cli <https://gist.github.com/e0dc586a1f2a7036ed32b09321ff0410>
+- python38Packages.azure-mgmt-network <https://gist.github.com/d880bce712f069f0f20dc5695db49b9b>
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `azure-mgmt-common`.
+Near pkgs/development/python-modules/azure-mgmt-network/default.nix:5:3:
+```
+  |
+5 | , azure-mgmt-common
+  |   ^
 ```
