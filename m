@@ -1,17 +1,24 @@
-From: "mucaho" <mucaho@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tla-toolbox: 1.7.0 -> 1.7.1
-Date: Fri, 12 Mar 2021 07:19:10 +0000
-Message-ID: <115917.c797289991@nixpkgs.nixlore.dev>
-In-Reply-To: <115917@nixpkgs.nixlore.dev>
-References: <115917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maturinBuildHook: specify python interpreter
+Date: Fri, 12 Mar 2021 07:20:08 +0000
+Message-ID: <116001.rc592957524@nixpkgs.nixlore.dev>
+In-Reply-To: <116001.patch.060c68e6aa68@nixpkgs.nixlore.dev>
+References: <116001@nixpkgs.nixlore.dev> <116001.patch.060c68e6aa68@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115917#issuecomment-797289991
-X-GitHub-Login: mucaho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116001#discussion_r592957524
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Thank you for the review, I have applied the suggested changes and retested the application.
+> diff --git a/pkgs/build-support/rust/hooks/maturin-build-hook.sh b/pkgs/build-support/rust/hooks/maturin-build-hook.sh
+> @@ -19,6 +19,7 @@ maturinBuildHook() {
+>          --target @rustTargetPlatformSpec@ \
+>          --manylinux off \
+>          --strip \
+> +        --interpreter $(command -v python) \
 
-If this is ok now and gets merged, please also close #115663 .
+I am not familiar enough with the Python machinery. @FRidh is `python` on `PATH` the interpreter of the build platform or the host platform in cross-compilation?
+
+@rmcgibbo I mean true cross-compilation here, not compilation under AArch64 emulation, which is strictly not cross-compilation (I think).
