@@ -1,46 +1,58 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mcfgthreads: 9570e5ca -> 10y2x3x6
-Date: Fri, 12 Mar 2021 15:55:16 +0000
-Message-ID: <116069.patch.bc1f7c5d7f96@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zstd: Remove no-pthread patch used for building with `mcfgthreads`
+Date: Fri, 12 Mar 2021 15:55:17 +0000
+Message-ID: <116069.patch.51011985ef00@nixpkgs.nixlore.dev>
 In-Reply-To: <116069@nixpkgs.nixlore.dev>
 References: <116069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116069/commits/bc1f7c5d7f9660d8198760196ae6ac65bd3539e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116069/commits/51011985ef009bf950e3bfd76c1994c05fe7a361
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latest version non longer has `-Werror` (at our request; thanks!) so
-we no longer need to patch it out.
----
- pkgs/os-specific/windows/mcfgthreads/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+Evidentially upstream has improved their feature detection so we no
+longer need this patch.
 
-diff --git a/pkgs/os-specific/windows/mcfgthreads/default.nix b/pkgs/os-specific/windows/mcfgthreads/default.nix
-index 122848a4e6ca..45c80ab89796 100644
---- a/pkgs/os-specific/windows/mcfgthreads/default.nix
-+++ b/pkgs/os-specific/windows/mcfgthreads/default.nix
-@@ -7,8 +7,8 @@ stdenv.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "lhmouse";
-     repo = "mcfgthread";
--    rev = "9570e5ca7b98002d707c502c919d951bf256b9c6";
--    sha256 = "10y2x3x601a7c1hkd6zlr3xpfsnlr05xl28v23clf619756a5755";
-+    rev = "c446cf4fcdc262fc899a188a4bb7136284c34222";
-+    sha256 = "1ib90lrd4dz8irq4yvzwhxqa86i5vxl2q2z3z04sf1i8hw427p2f";
-   };
+CC @lhmouse
+---
+ pkgs/tools/compression/zstd/default.nix             |  4 +---
+ .../compression/zstd/mcfgthreads-no-pthread.patch   | 13 -------------
+ 2 files changed, 1 insertion(+), 16 deletions(-)
+ delete mode 100644 pkgs/tools/compression/zstd/mcfgthreads-no-pthread.patch
+
+diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
+index e1437e3843db..2da5a725e71c 100644
+--- a/pkgs/tools/compression/zstd/default.nix
++++ b/pkgs/tools/compression/zstd/default.nix
+@@ -22,9 +22,7 @@ stdenv.mkDerivation rec {
  
-   outputs = [ "out" "dev" ];
-@@ -18,10 +18,6 @@ stdenv.mkDerivation {
-     rm -r "$sourceRoot/debug" "$sourceRoot/release"
-   '';
+   patches = [
+     ./playtests-darwin.patch
+-  ] # This I didn't upstream because if you use posix threads with MinGW it will
+-    # work fine, and I'm not sure how to write the condition.
+-    ++ lib.optional stdenv.hostPlatform.isWindows ./mcfgthreads-no-pthread.patch;
++  ];
  
--  postPatch = ''
--    substituteInPlace Makefile.am --replace '-Werror' ""
--  '';
--
-   nativeBuildInputs = [
-     autoreconfHook
-   ];
+   postPatch = lib.optionalString (!static) ''
+     substituteInPlace build/cmake/CMakeLists.txt \
+diff --git a/pkgs/tools/compression/zstd/mcfgthreads-no-pthread.patch b/pkgs/tools/compression/zstd/mcfgthreads-no-pthread.patch
+deleted file mode 100644
+index 69921c0c7bad..000000000000
+--- a/pkgs/tools/compression/zstd/mcfgthreads-no-pthread.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/programs/Makefile b/programs/Makefile
+-index 7882fe8c..1e8237bb 100644
+---- a/programs/Makefile
+-+++ b/programs/Makefile
+-@@ -107,7 +107,7 @@ HAVE_THREAD := $(shell [ "$(HAVE_PTHREAD)" -eq "1" -o -n "$(filter Windows%,$(OS
+- ifeq ($(HAVE_THREAD), 1)
+- THREAD_MSG := ==> building with threading support
+- THREAD_CPP := -DZSTD_MULTITHREAD
+--THREAD_LD := -pthread
+-+THREAD_LD :=
+- else
+- THREAD_MSG := $(NO_THREAD_MSG)
+- endif
