@@ -1,30 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix: fix aarch64 build
-Date: Fri, 12 Mar 2021 14:36:01 +0000
-Message-ID: <116032.c797528658@nixpkgs.nixlore.dev>
-In-Reply-To: <116032@nixpkgs.nixlore.dev>
-References: <116032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcb2gcode: 2.2.3 -> 2.3.0
+Date: Fri, 12 Mar 2021 14:36:09 +0000
+Message-ID: <116033.c797528721@nixpkgs.nixlore.dev>
+In-Reply-To: <116033@nixpkgs.nixlore.dev>
+References: <116033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116032#issuecomment-797528658
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116033#issuecomment-797528721
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is that an unrelated build failure?
-> 
-> nix-build -A pkgsCross.aarch64-multiplatform.nix -A pkgsCross.aarch64-multiplatform.nixUnstable
-> 
-> ```
->   LD     /nix/store/5wajipic9r5nyis3imia7gz8xm71cczp-nix-2.4pre20210308_1c0e3e4-aarch64-unknown-linux-gnu/lib/libnixexpr.so
->   LD     src/libcmd/libnixcmd.so
->   LD     /nix/store/5wajipic9r5nyis3imia7gz8xm71cczp-nix-2.4pre20210308_1c0e3e4-aarch64-unknown-linux-gnu/lib/libnixcmd.so
->   LD     src/nix/nix
->   LD     /nix/store/5wajipic9r5nyis3imia7gz8xm71cczp-nix-2.4pre20210308_1c0e3e4-aarch64-unknown-linux-gnu/bin/nix
->   GEN    doc/manual/conf-file.json
-> /nix/store/5wajipic9r5nyis3imia7gz8xm71cczp-nix-2.4pre20210308_1c0e3e4-aarch64-unknown-linux-gnu/bin/nix: line 1: syntax error: unexpected "|"
-> make: *** [doc/manual/local.mk:61: doc/manual/conf-file.json] Error 2
-> ```
+Result of `nixpkgs-review pr 116033` at abe705e9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think so
+  1 package built successfully:
+
+- pcb2gcode <https://gist.github.com/28ef2125404473c3eaa054ec5cfec48b>
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `bash`.
+Near pkgs/tools/misc/pcb2gcode/default.nix:11:3:
+```
+   |
+11 | , bash
+   |   ^
+```
