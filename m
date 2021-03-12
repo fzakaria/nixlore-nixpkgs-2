@@ -1,28 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aforemny" <aforemny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nix: fix aarch64 build
-Date: Fri, 12 Mar 2021 14:04:04 +0000
-Message-ID: <116032.c797509916@nixpkgs.nixlore.dev>
+Date: Fri, 12 Mar 2021 14:05:43 +0000
+Message-ID: <116032.r610814208@nixpkgs.nixlore.dev>
 In-Reply-To: <116032@nixpkgs.nixlore.dev>
 References: <116032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116032#issuecomment-797509916
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116032#pullrequestreview-610814208
+X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is that an unrelated build failure?
+Approved.
 
-nix-build -A pkgsCross.aarch64-multiplatform.nix -A pkgsCross.aarch64-multiplatform.nixUnstable
+LGTM
 
-```
-  LD     /nix/store/5wajipic9r5nyis3imia7gz8xm71cczp-nix-2.4pre20210308_1c0e3e4-aarch64-unknown-linux-gnu/lib/libnixexpr.so
-  LD     src/libcmd/libnixcmd.so
-  LD     /nix/store/5wajipic9r5nyis3imia7gz8xm71cczp-nix-2.4pre20210308_1c0e3e4-aarch64-unknown-linux-gnu/lib/libnixcmd.so
-  LD     src/nix/nix
-  LD     /nix/store/5wajipic9r5nyis3imia7gz8xm71cczp-nix-2.4pre20210308_1c0e3e4-aarch64-unknown-linux-gnu/bin/nix
-  GEN    doc/manual/conf-file.json
-/nix/store/5wajipic9r5nyis3imia7gz8xm71cczp-nix-2.4pre20210308_1c0e3e4-aarch64-unknown-linux-gnu/bin/nix: line 1: syntax error: unexpected "|"
-make: *** [doc/manual/local.mk:61: doc/manual/conf-file.json] Error 2
-```
+I successfully built nix for aarch64 using qemu emulation on x86_64.
+
+Reviewed-by: aforemny <aforemny@users.noreply.github.com>
