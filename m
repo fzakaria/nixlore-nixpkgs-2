@@ -1,17 +1,30 @@
-From: "nixbitcoin" <nixbitcoin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btcpayserver: 1.0.6.8 -> 1.0.7.0
-Date: Fri, 12 Mar 2021 08:54:19 +0000
-Message-ID: <115954.c797339499@nixpkgs.nixlore.dev>
-In-Reply-To: <115954@nixpkgs.nixlore.dev>
-References: <115954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radvd: Fix ar not found when cross-compiling
+Date: Fri, 12 Mar 2021 09:02:18 +0000
+Message-ID: <116023.rc593011953@nixpkgs.nixlore.dev>
+In-Reply-To: <116023.rc593004130@nixpkgs.nixlore.dev>
+References: <116023@nixpkgs.nixlore.dev> <116023.rc593004130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115954#issuecomment-797339499
-X-GitHub-Login: nixbitcoin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116023#discussion_r593011953
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> See [#115954 (comment)](https://github.com/NixOS/nixpkgs/pull/115954#issuecomment-797095607)
+> diff --git a/pkgs/tools/networking/radvd/default.nix b/pkgs/tools/networking/radvd/default.nix
+> @@ -12,6 +12,11 @@ stdenv.mkDerivation rec {
+>    nativeBuildInputs = [ pkg-config bison flex check ];
+>    buildInputs = [ libdaemon ];
+>  
+> +  # Take AR from the environment, workaround for cross-compiling
+> +  preBuild = ''
+> +    makeFlags+=("AR=$AR")
+> +  '';
 
-Fixed
+The canonical way is:
+```suggestion
+  makeFlags = [
+    "AR=${stdenv.cc.targetPrefix}ar"
+  ];
+```
