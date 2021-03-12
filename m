@@ -1,33 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.django_contrib_comments: 2.0.0 -> 2.1.0
-Date: Fri, 12 Mar 2021 17:22:05 +0000
-Message-ID: <116077.c797636853@nixpkgs.nixlore.dev>
-In-Reply-To: <116077@nixpkgs.nixlore.dev>
-References: <116077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coqPackages.fourcolor: init at 1.2.3
+Date: Fri, 12 Mar 2021 17:33:16 +0000
+Message-ID: <116078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116077#issuecomment-797636853
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116078
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116077` at 3d91abbb run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Add proof of the Four Color theorem.
 
-  2 packages built successfully:
+###### Things done
 
-- python38Packages.django_contrib_comments <https://gist.github.com/ab7976db5baf928f95c15e5f1a563ad8>
-- python39Packages.django_contrib_comments <https://gist.github.com/ae8c90c8c9c1d9aa76aea65fbd14c17a>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/django_contrib_comments/default.nix:18:3:
-```
-   |
-18 |   meta = with lib; {
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116078
+base-commit: 17885fe3dbfcc4f239657742b2e4fb7d8ff67827
