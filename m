@@ -1,30 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radvd: Fix ar not found when cross-compiling
-Date: Fri, 12 Mar 2021 09:02:18 +0000
-Message-ID: <116023.rc593011953@nixpkgs.nixlore.dev>
-In-Reply-To: <116023.rc593004130@nixpkgs.nixlore.dev>
-References: <116023@nixpkgs.nixlore.dev> <116023.rc593004130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.mathcomp-analysis: 0.3.1 -> 0.3.6
+Date: Fri, 12 Mar 2021 09:11:11 +0000
+Message-ID: <115992.rc593017511@nixpkgs.nixlore.dev>
+In-Reply-To: <115992.rc592973981@nixpkgs.nixlore.dev>
+References: <115992@nixpkgs.nixlore.dev> <115992.rc592973981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116023#discussion_r593011953
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115992#discussion_r593017511
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/radvd/default.nix b/pkgs/tools/networking/radvd/default.nix
-> @@ -12,6 +12,11 @@ stdenv.mkDerivation rec {
->    nativeBuildInputs = [ pkg-config bison flex check ];
->    buildInputs = [ libdaemon ];
->  
-> +  # Take AR from the environment, workaround for cross-compiling
-> +  preBuild = ''
-> +    makeFlags+=("AR=$AR")
-> +  '';
+> diff --git a/pkgs/development/coq-modules/mathcomp-analysis/default.nix b/pkgs/development/coq-modules/mathcomp-analysis/default.nix
+> @@ -25,4 +32,12 @@ with lib; mkCoqDerivation {
+>      maintainers = [ maintainers.cohencyril ];
+>      license = licenses.cecill-c;
+>    };
+> -}
+> +}; in
+> +mca.overrideAttrs (o:
+> +  let ext = { propagatedBuildInputs = o.propagatedBuildInputs
+> +                                      ++ [ hierarchy-builder ]; };
 
-The canonical way is:
-```suggestion
-  makeFlags = [
-    "AR=${stdenv.cc.targetPrefix}ar"
-  ];
-```
+Got it. Thanks for the clarification. But the result is a bit ugly, isn’t it? Can’t we do better?
