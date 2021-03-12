@@ -1,20 +1,34 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python38Packages.ciscomobilityexpress: 1.0.0 -> 1.0.2
-Date: Fri, 12 Mar 2021 23:08:00 +0000
-Message-ID: <116111.c797805913@nixpkgs.nixlore.dev>
-In-Reply-To: <116111@nixpkgs.nixlore.dev>
-References: <116111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python38Packages.broadlink: 0.16.0 -> 0.17.0
+Date: Fri, 12 Mar 2021 23:08:43 +0000
+Message-ID: <116113.c797806139@nixpkgs.nixlore.dev>
+In-Reply-To: <116113@nixpkgs.nixlore.dev>
+References: <116113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116111#issuecomment-797805913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116113#issuecomment-797806139
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116111` at 8cba5f7c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 116113` at 6774bdda run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built successfully:
+  3 packages built successfully:
 
-- python38Packages.ciscomobilityexpress <https://gist.github.com/34152e628c23042fedb1e0d861b7f710>
-- python39Packages.ciscomobilityexpress <https://gist.github.com/f1b67ae404e80047c7cfe3f997007262>
+- broadlink-cli <https://gist.github.com/d71d40744337990f75ef6eaff2b92b90>
+- python38Packages.broadlink <https://gist.github.com/25390e83ff8529b0d80d4d4cbd049ec2>
+- python39Packages.broadlink <https://gist.github.com/bc23a9d502cdf2b231def2d529c25f86>
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/broadlink/default.nix:23:3:
+```
+   |
+23 |   meta = with lib; {
+   |   ^
+```
