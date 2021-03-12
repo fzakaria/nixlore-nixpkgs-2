@@ -1,33 +1,34 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix: fix aarch64 build
-Date: Fri, 12 Mar 2021 18:52:01 +0000
-Message-ID: <116083.patch.8ccd18ae2dc8@nixpkgs.nixlore.dev>
-In-Reply-To: <116083@nixpkgs.nixlore.dev>
-References: <116083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] factorio: 1.1.26 -> 1.1.27
+Date: Fri, 12 Mar 2021 18:55:02 +0000
+Message-ID: <116084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116083/commits/8ccd18ae2dc8a0806cafa52c0b09bfe4da9f351a
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116084
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b73edccda275870544709e15c2a74155c95c30f5)
----
- pkgs/tools/package-management/nix/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Some friends wanted to play
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index b65df19044b5..3a171032563e 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -54,7 +54,8 @@ common =
-           brotli boost editline
-         ]
-         ++ lib.optional (stdenv.isLinux || stdenv.isDarwin) libsodium
--        ++ lib.optionals is24 [ libarchive gmock lowdown_0_8 libcpuid ]
-+        ++ lib.optionals is24 [ libarchive gmock lowdown_0_8 ]
-+        ++ lib.optional (is24 && stdenv.isx86_64) libcpuid
-         ++ lib.optional withLibseccomp libseccomp
-         ++ lib.optional withAWS
-             ((aws-sdk-cpp.override {
+Also added an option to enable the `nonBlockingSaving` feature
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116084
+base-commit: da94be3001de6859e6131fa13f08d32bea64e31e
