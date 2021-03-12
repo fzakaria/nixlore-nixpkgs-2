@@ -1,23 +1,17 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] buildMix: fix: initial try
-Date: Thu, 11 Mar 2021 23:06:26 +0000
-Message-ID: <112477.c797110129@nixpkgs.nixlore.dev>
+Date: Fri, 12 Mar 2021 00:47:47 +0000
+Message-ID: <112477.c797154531@nixpkgs.nixlore.dev>
 In-Reply-To: <112477@nixpkgs.nixlore.dev>
 References: <112477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477#issuecomment-797110129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477#issuecomment-797154531
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@minijackson that mobilizon module is looking great!
-The elixir formating thing looks amazing. You should definitely open a PR for it.
-
-Here are my comments.
-- I like where you are going with runtime.exs. However I personally use it with environment variables. I'm not sure why mobilizon is not using it like that, but I think it would be more common to have env vars in there (not sure though). I don't know if many packages will actually require to build a runtime.exs. I would like some more opinions on that. (it doesn't change the fact that your elixir format thing is great and nixpkgs should have it!)
-- You are right about the COOKIE.
-- You are right about the bat file.
-
-I'm not sure I understand your point about copying the wrapper and pointing to the wrong location. The wrapper has an absolute path `/tmp` so it shouldn't point to a different location?
+I've removed the RELEASE_TMP wrapper anyways. If we need to provide another env var (RELEASE_COOKIE) that cannot be wrapped, we might as well get rid of it completely.
+removed the .bat file
+(I've confirmed that the bat file gets added on a build that is non windows)
