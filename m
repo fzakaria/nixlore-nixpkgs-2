@@ -1,43 +1,36 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] rbw: remove pinentry substitution
-Date: Fri, 12 Mar 2021 19:01:07 +0000
-Message-ID: <116085.patch.7008b7e01547@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] avidemux: 2.7.6 -> 2.7.8
+Date: Fri, 12 Mar 2021 19:01:08 +0000
+Message-ID: <116085.patch.0184d1e4c7ed@nixpkgs.nixlore.dev>
 In-Reply-To: <116085@nixpkgs.nixlore.dev>
 References: <116085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116085/commits/7008b7e0154709542f941347182df86fb3e12b35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116085/commits/0184d1e4c7edb4675cda8ea95493d5e3efe27128
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since rbw≥1.1.0 pinentry is configured trough `rbw config`.
 ---
- pkgs/tools/security/rbw/default.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/applications/video/avidemux/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/rbw/default.nix b/pkgs/tools/security/rbw/default.nix
-index 9f19a34c162c..c1f99719d76c 100644
---- a/pkgs/tools/security/rbw/default.nix
-+++ b/pkgs/tools/security/rbw/default.nix
-@@ -2,7 +2,6 @@
- , stdenv
- , rustPlatform
- , fetchCrate
--, pinentry
- , openssl
- , pkg-config
- , makeWrapper
-@@ -40,10 +39,7 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/applications/video/avidemux/default.nix b/pkgs/applications/video/avidemux/default.nix
+index da3c25def3f1..9b2073bc799e 100644
+--- a/pkgs/applications/video/avidemux/default.nix
++++ b/pkgs/applications/video/avidemux/default.nix
+@@ -25,11 +25,11 @@ assert !withQT -> default != "qt5";
  
-   buildInputs = lib.optionals stdenv.isDarwin [ Security libiconv ];
+ stdenv.mkDerivation rec {
+   pname = "avidemux";
+-  version = "2.7.6";
++  version = "2.7.8";
  
--  postPatch = ''
--    substituteInPlace src/pinentry.rs \
--      --replace 'Command::new("pinentry")' 'Command::new("${pinentry}/${pinentry.binaryPath or "bin/pinentry"}")'
--  '' + lib.optionalString withFzf ''
-+  postPatch = lib.optionalString withFzf ''
-     patchShebangs bin/rbw-fzf
-     substituteInPlace bin/rbw-fzf \
-         --replace fzf ${fzf}/bin/fzf \
+   src = fetchurl {
+     url = "mirror://sourceforge/avidemux/avidemux/${version}/avidemux_${version}.tar.gz";
+-    sha256 = "1kwkn976ppahrcr74bnv6sqx75pzl9y21m1mvr5ksi1m6lgp924s";
++    sha256 = "sha256-YopAT1If8oEnYHAK4+KqeOWBaw/z+2/QWsPnUkjZdAE=";
+   };
+ 
+   patches = [
