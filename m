@@ -1,33 +1,33 @@
-From: "Anton-Latukha" <anton.latukha@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.hnix-store-core: 0.4.2.0
-Date: Fri, 12 Mar 2021 19:22:28 +0000
-Message-ID: <116089.patch.562313118bf5@nixpkgs.nixlore.dev>
-In-Reply-To: <116089@nixpkgs.nixlore.dev>
-References: <116089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.ftputil: 4.0.0 -> 5.0.0
+Date: Fri, 12 Mar 2021 19:23:03 +0000
+Message-ID: <116087.c797701339@nixpkgs.nixlore.dev>
+In-Reply-To: <116087@nixpkgs.nixlore.dev>
+References: <116087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116089/commits/562313118bf5d88d1f6acaa917d8682175d2f7bd
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116087#issuecomment-797701339
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release just was made, fixed the `tasty-discover`.
----
- pkgs/development/haskell-modules/configuration-common.nix | 3 ---
- 1 file changed, 3 deletions(-)
+Result of `nixpkgs-review pr 116087` at cfca91dc run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index ad242777ec1c..6f29b539ff86 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -215,9 +215,6 @@ self: super: {
-   # 2020-06-05: HACK: does not pass own build suite - `dontCheck`
-   hnix = generateOptparseApplicativeCompletion "hnix" (dontCheck super.hnix);
- 
--  # https://github.com/haskell-nix/hnix-store/issues/127
--  hnix-store-core = addTestToolDepend super.hnix-store-core self.tasty-discover;
--
-   # Fails for non-obvious reasons while attempting to use doctest.
-   search = dontCheck super.search;
- 
+  2 packages built successfully:
+
+- python38Packages.ftputil <https://gist.github.com/d39cad0e0984da5b9543e99ebfb43437>
+- python39Packages.ftputil <https://gist.github.com/17bd79d8ff0a84dc70f212a34b3abc28>
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/ftputil/default.nix:27:3:
+```
+   |
+27 |   meta = with lib; {
+   |   ^
+```
