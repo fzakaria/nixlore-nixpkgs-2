@@ -1,15 +1,24 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "aforemny" <aforemny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] prometheus-jitsi-exporter: init at 0.2.18
-Date: Fri, 12 Mar 2021 12:26:08 +0000
-Message-ID: <116037.c797459351@nixpkgs.nixlore.dev>
-In-Reply-To: <116037@nixpkgs.nixlore.dev>
-References: <116037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix: fix aarch64 build
+Date: Fri, 12 Mar 2021 12:27:30 +0000
+Message-ID: <116032.rc593135963@nixpkgs.nixlore.dev>
+In-Reply-To: <116032.rc593049022@nixpkgs.nixlore.dev>
+References: <116032@nixpkgs.nixlore.dev> <116032.rc593049022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116037#issuecomment-797459351
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116032#discussion_r593135963
+X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does the exporter export only these two metrics, conferences and participants? There's [another one](https://github.com/karrieretutor/jitsi-prom-exporter) which seems to export more [detailed data](https://github.com/karrieretutor/jitsi-prom-exporter/blob/master/examples/example-metrics.md).
+> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+> @@ -55,7 +55,8 @@ common =
+>          ]
+>          ++ lib.optionals stdenv.isDarwin [ Security ]
+>          ++ lib.optional (stdenv.isLinux || stdenv.isDarwin) libsodium
+> -        ++ lib.optionals is24 [ libarchive gmock lowdown libcpuid ]
+> +        ++ lib.optionals is24 [ libarchive gmock lowdown ]
+> +        ++ lib.optional (stdenv.isx86_64) libcpuid
+
+Woops. It seems I left this open before this was fixed by @SuperSandro2000 . Sorry for the noise.
