@@ -1,20 +1,24 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.databricks-connect: 7.3.9 -> 7.3.10
-Date: Fri, 12 Mar 2021 16:20:14 +0000
-Message-ID: <116057.c797596625@nixpkgs.nixlore.dev>
-In-Reply-To: <116057@nixpkgs.nixlore.dev>
-References: <116057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powershell: 7.1.0 -> 7.1.3
+Date: Fri, 12 Mar 2021 16:20:27 +0000
+Message-ID: <116068.rc593295089@nixpkgs.nixlore.dev>
+In-Reply-To: <116068.patch.81237434553d@nixpkgs.nixlore.dev>
+References: <116068@nixpkgs.nixlore.dev> <116068.patch.81237434553d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116057#issuecomment-797596625
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116068#discussion_r593295089
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116057` at cc61bcb1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/shells/powershell/default.nix b/pkgs/shells/powershell/default.nix
+> @@ -4,8 +4,8 @@
+>  let platformString = if stdenv.isDarwin then "osx"
+>                       else if stdenv.isLinux then "linux"
+>                       else throw "unsupported platform";
+> -    platformSha = if stdenv.isDarwin then "0zv02h3njphrs8kgmicy7w40mmhmigdfl38f2dpwrs6z67f8vrm2"
+> -                     else if stdenv.isLinux then "0dka2q8ijg3ryzwmxapf8aq55d0sgaj6jj0rzj2738in9g4w2hbh"
+> +    platformSha = if stdenv.isDarwin then "0w44ws8b6zfixf7xz93hmplqsx18279n9x8j77y4rbzs13fldvsn"
 
-  2 packages built successfully:
-
-- python38Packages.databricks-connect <https://gist.github.com/872695c817dba7a0e9752699b9cbc450>
-- python39Packages.databricks-connect <https://gist.github.com/3b54e5dfa7363ad05abaf83bb9093701>
+It would be nice if there would be an update script for r-ryantm to use.
