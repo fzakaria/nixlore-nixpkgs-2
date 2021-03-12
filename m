@@ -1,74 +1,105 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireshark: 3.4.3 -> 3.4.4
-Date: Fri, 12 Mar 2021 02:58:55 +0000
-Message-ID: <116018.patch.ce6f2a2d1211@nixpkgs.nixlore.dev>
-In-Reply-To: <116018@nixpkgs.nixlore.dev>
-References: <116018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rivet: apply patches to fix several issues with make-plot
+Date: Fri, 12 Mar 2021 03:04:50 +0000
+Message-ID: <116016.c797202003@nixpkgs.nixlore.dev>
+In-Reply-To: <116016@nixpkgs.nixlore.dev>
+References: <116016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116018/commits/ce6f2a2d1211eb95d84384aa5a612ff03fc077c7
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116016#issuecomment-797202003
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.wireshark.org/docs/relnotes/wireshark-3.4.4.html
----
- .../networking/sniffers/wireshark/default.nix      | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+Result of `nixpkgs-review pr 116016` at 9684f2b5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
-index 5c5bb1ff96e1..cc179dc1e1d6 100644
---- a/pkgs/applications/networking/sniffers/wireshark/default.nix
-+++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchurl, pkg-config, pcre, perl, flex, bison, gettext, libpcap, libnl, c-ares
- , gnutls, libgcrypt, libgpgerror, geoip, openssl, lua5, python3, libcap, glib
--, libssh, nghttp2, zlib, cmake, fetchpatch, makeWrapper
-+, libssh, nghttp2, zlib, cmake, makeWrapper
- , withQt ? true, qt5 ? null
- , ApplicationServices, SystemConfiguration, gmp
- }:
-@@ -10,7 +10,7 @@ assert withQt  -> qt5  != null;
- with lib;
- 
- let
--  version = "3.4.3";
-+  version = "3.4.4";
-   variant = if withQt then "qt" else "cli";
- 
- in stdenv.mkDerivation {
-@@ -20,7 +20,7 @@ in stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://www.wireshark.org/download/src/all-versions/wireshark-${version}.tar.xz";
--    sha256 = "0ar6pxzrcpxdriz437d6ziwlhb8k5wlvrkalp3hgqwzwy1vwqrzl";
-+    sha256 = "0aad3m8nh4i75dgjs68217135bzqmhmlgjklmpjh1ihmjwgd373j";
-   };
- 
-   cmakeFlags = [
-@@ -33,13 +33,11 @@ in stdenv.mkDerivation {
-   # Avoid referencing -dev paths because of debug assertions.
-   NIX_CFLAGS_COMPILE = [ "-DQT_NO_DEBUG" ];
- 
--  nativeBuildInputs = [
--    bison cmake flex pkg-config
--  ] ++ optional withQt qt5.wrapQtAppsHook;
-+  nativeBuildInputs = [ bison cmake flex makeWrapper pkg-config ] ++ optional withQt qt5.wrapQtAppsHook;
- 
-   buildInputs = [
-     gettext pcre perl libpcap lua5 libssh nghttp2 openssl libgcrypt
--    libgpgerror gnutls geoip c-ares python3 glib zlib makeWrapper
-+    libgpgerror gnutls geoip c-ares python3 glib zlib
-   ] ++ optionals withQt  (with qt5; [ qtbase qtmultimedia qtsvg qttools ])
-     ++ optionals stdenv.isLinux  [ libcap libnl ]
-     ++ optionals stdenv.isDarwin [ SystemConfiguration ApplicationServices gmp ]
-@@ -96,7 +94,7 @@ in stdenv.mkDerivation {
-   meta = with lib; {
-     homepage = "https://www.wireshark.org/";
-     description = "Powerful network protocol analyzer";
--    license = licenses.gpl2;
-+    license = licenses.gpl2Plus;
- 
-     longDescription = ''
-       Wireshark (formerly known as "Ethereal") is a powerful network
+  2 packages skipped due to time constraints:
+
+- herwig
+- sherpa
+
+  3 packages built successfully:
+
+- rivet <https://gist.github.com/3a138fef6fae07fb067e31062d251fe9> (python38Packages.rivet)
+- python39Packages.rivet <https://gist.github.com/80293420ac80f1e621bfa869e61cd395>
+- thepeg <https://gist.github.com/6039f09c5d7cd9932ba81128f0ba0cbe>
+
+  3 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/development/libraries/physics/rivet/default.nix:13:5:
+```
+   |
+13 |     ./darwin.patch # configure relies on impure sw_vers to -Dunix
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/libraries/physics/rivet/default.nix:101:5:
+```
+    |
+101 |     license     = licenses.gpl3;
+    |     ^
+```
+- warning: unused-argument
+
+Unused argument: `gsl`.
+Near pkgs/development/libraries/physics/rivet/default.nix:1:77:
+```
+  |
+1 | { lib, stdenv, fetchurl, fetchpatch, fastjet, fastjet-contrib, ghostscript, gsl, hepmc, imagemagick, less, python3, rsync, texlive, yoda, which, makeWrapper }:
+  |                                                                             ^
+```
+--------
+
+Result of `nixpkgs-review pr 116016` at 9684f2b5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- herwig
+
+  1 package skipped due to time constraints:
+
+- sherpa
+
+  3 packages built successfully:
+
+- rivet <https://gist.github.com/498d52a59fb75dd69baeaa345680182f> (python38Packages.rivet)
+- python39Packages.rivet <https://gist.github.com/f4a3a92538804183f039e81393cccf4b>
+- thepeg <https://gist.github.com/49e85daca1ebf01e2f8e0446e5d267ed>
+
+  3 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/development/libraries/physics/rivet/default.nix:13:5:
+```
+   |
+13 |     ./darwin.patch # configure relies on impure sw_vers to -Dunix
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/libraries/physics/rivet/default.nix:101:5:
+```
+    |
+101 |     license     = licenses.gpl3;
+    |     ^
+```
+- warning: unused-argument
+
+Unused argument: `gsl`.
+Near pkgs/development/libraries/physics/rivet/default.nix:1:77:
+```
+  |
+1 | { lib, stdenv, fetchurl, fetchpatch, fastjet, fastjet-contrib, ghostscript, gsl, hepmc, imagemagick, less, python3, rsync, texlive, yoda, which, makeWrapper }:
+  |                                                                             ^
+```
