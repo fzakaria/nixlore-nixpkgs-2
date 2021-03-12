@@ -1,63 +1,43 @@
-From: "Benjamin Koch" <bbbsnowball@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] nixos/nextcloud: Use exportReferencesGraph for imagick test
-Date: Fri, 12 Mar 2021 19:00:43 +0000
-Message-ID: <116085.patch.1bd7941a6b19@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] minikube: 1.18.0 -> 1.18.1
+Date: Fri, 12 Mar 2021 19:00:44 +0000
+Message-ID: <116085.patch.ae1c5e993bf8@nixpkgs.nixlore.dev>
 In-Reply-To: <116085@nixpkgs.nixlore.dev>
 References: <116085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116085/commits/1bd7941a6b19a410ed4b38eaff8bf88592f21457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116085/commits/ae1c5e993bf8a121cd18b89ba2dc785563c192b1
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/nextcloud/basic.nix | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+ pkgs/applications/networking/cluster/minikube/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/nextcloud/basic.nix b/nixos/tests/nextcloud/basic.nix
-index 5d31165208cb..5074b6cdafef 100644
---- a/nixos/tests/nextcloud/basic.nix
-+++ b/nixos/tests/nextcloud/basic.nix
-@@ -54,7 +54,7 @@ in {
-         { services.nextcloud.disableImagemagick = true; } ];
+diff --git a/pkgs/applications/networking/cluster/minikube/default.nix b/pkgs/applications/networking/cluster/minikube/default.nix
+index 66ff583e8c90..79cfebd2aff4 100644
+--- a/pkgs/applications/networking/cluster/minikube/default.nix
++++ b/pkgs/applications/networking/cluster/minikube/default.nix
+@@ -11,9 +11,9 @@
+ 
+ buildGoModule rec {
+   pname = "minikube";
+-  version = "1.18.0";
++  version = "1.18.1";
+ 
+-  vendorSha256 = "0fy9x9zlmwpncyj55scvriv4vr4kjvqss85b0a1zs2srvlnf8gz2";
++  vendorSha256 = "sha256-rw1tqz+Y5iSXWIxXV4433Hwgyfz8jYMzKWurCi2hmhM=";
+ 
+   doCheck = false;
+ 
+@@ -21,7 +21,7 @@ buildGoModule rec {
+     owner = "kubernetes";
+     repo = "minikube";
+     rev = "v${version}";
+-    sha256 = "1yjcaq0lg5a7ip2qxjmnzq3pa1gjhdfdq9a4xk2zxyqcam4dh6v2";
++    sha256 = "sha256-8QI/Kn5LHSD3at7icmEDhjuYP811A4l+2KrRmKTwi8w=";
    };
  
--  testScript = let
-+  testScript = { nodes, ... }: let
-     withRcloneEnv = pkgs.writeScript "with-rclone-env" ''
-       #!${pkgs.runtimeShell}
-       export RCLONE_CONFIG_NEXTCLOUD_TYPE=webdav
-@@ -73,7 +73,17 @@ in {
-       #!${pkgs.runtimeShell}
-       diff <(echo 'hi') <(${pkgs.rclone}/bin/rclone cat nextcloud:test-shared-file)
-     '';
-+
-+    findInClosure = what: drv: pkgs.runCommand "find-in-closure" { exportReferencesGraph = [ "graph" drv ]; inherit what; } ''
-+      test -e graph
-+      grep "$what" graph >$out || true
-+    '';
-+    nextcloudUsesImagick = findInClosure "imagick" nodes.nextcloud.config.system.build.vm;
-+    nextcloudWithoutDoesntUseIt = findInClosure "imagick" nodes.nextcloudWithoutMagick.config.system.build.vm;
-   in ''
-+    assert open("${nextcloudUsesImagick}").read() != ""
-+    assert open("${nextcloudWithoutDoesntUseIt}").read() == ""
-+
-     nextcloud.start()
-     client.start()
-     nextcloud.wait_for_unit("multi-user.target")
-@@ -88,13 +98,5 @@ in {
-         "${withRcloneEnv} ${diffSharedFile}"
-     )
-     assert "hi" in client.succeed("cat /mnt/dav/test-shared-file")
--
--    #client.succeed("nix path-info -r " + nextcloud.script + " | grep imagick")
--    #client.fail("nix path-info -r " + nextcloudWithoutMagick.script + " | grep imagick")
--    assert os.system("nix path-info -r " + nextcloud.script + " | grep imagick") == 0
--    assert (
--        os.system("nix path-info -r " + nextcloudWithoutMagick.script + " | grep imagick")
--        != 0
--    )
-   '';
- })
+   nativeBuildInputs = [ go-bindata installShellFiles pkg-config which ];
