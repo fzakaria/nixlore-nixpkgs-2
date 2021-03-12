@@ -1,37 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python37Packages.hdmedians: 0.14.1 -> 0.14.2
-Date: Fri, 12 Mar 2021 19:00:22 +0000
-Message-ID: <116085.patch.bebad50c9489@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] python37Packages.Wand: 0.6.5 -> 0.6.6
+Date: Fri, 12 Mar 2021 19:00:23 +0000
+Message-ID: <116085.patch.5f1ab8c5b117@nixpkgs.nixlore.dev>
 In-Reply-To: <116085@nixpkgs.nixlore.dev>
 References: <116085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116085/commits/bebad50c94897db5310c5d620d41408d0b77fc2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116085/commits/5f1ab8c5b1175ba3a0a80debf4558911737923f9
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hdmedians/default.nix | 4 ++--
+ pkgs/development/python-modules/Wand/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hdmedians/default.nix b/pkgs/development/python-modules/hdmedians/default.nix
-index f1b0d13e56e5..cc953aa696e3 100644
---- a/pkgs/development/python-modules/hdmedians/default.nix
-+++ b/pkgs/development/python-modules/hdmedians/default.nix
-@@ -7,12 +7,12 @@
- }:
+diff --git a/pkgs/development/python-modules/Wand/default.nix b/pkgs/development/python-modules/Wand/default.nix
+index 054cce0ce520..4faedcada3b3 100644
+--- a/pkgs/development/python-modules/Wand/default.nix
++++ b/pkgs/development/python-modules/Wand/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
--  version = "0.14.1";
-+  version = "0.14.2";
-   pname = "hdmedians";
+   pname = "Wand";
+-  version = "0.6.5";
++  version = "0.6.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "ccefaae26302afd843c941b3b662f1119d5a36dec118077310f811a7a1ed8871";
-+    sha256 = "b47aecb16771e1ba0736557255d80ae0240b09156bff434321de559b359ac2d6";
+-    sha256 = "ec981b4f07f7582fc564aba8b57763a549392e9ef8b6a338e9da54cdd229cf95";
++    sha256 = "540a2da5fb3ada1f0abf6968e0fa01ca7de6cd517f3be5c52d03a4fc8d54d75e";
    };
  
-   # nose was specified in setup.py as a build dependency...
+   postPatch = ''
