@@ -1,32 +1,25 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zxing-cpp: init at 1.1.1
-Date: Fri, 12 Mar 2021 23:44:39 +0000
-Message-ID: <116117.c797816672@nixpkgs.nixlore.dev>
-In-Reply-To: <116117@nixpkgs.nixlore.dev>
-References: <116117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: add option changeMaxTootChars
+Date: Fri, 12 Mar 2021 23:46:49 +0000
+Message-ID: <116104.rc593510576@nixpkgs.nixlore.dev>
+In-Reply-To: <116104.patch.9d89bdb3b80f@nixpkgs.nixlore.dev>
+References: <116104@nixpkgs.nixlore.dev> <116104.patch.9d89bdb3b80f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116117#issuecomment-797816672
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116104#discussion_r593510576
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116117` at adaa9fce run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+> @@ -216,6 +217,12 @@ in {
+>          default = true;
+>        };
+>  
+> +      changeMaxTootChars = lib.mkOption {
+> +        description = "Change maximum allowed character count. Default 500 character count.";
+> +        type = lib.types.nullOr lib.types.int;
+> +        default = null;
 
-  1 package built successfully:
-
-- zxing-cpp <https://gist.github.com/9cbd9fb83e32e61cfd7762da5ba909c8>
-
-  1 suggestion:
-
-- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
-
-Package is missing a license
-
-Near pkgs/development/libraries/zxing-cpp/default.nix:28:3:
-```
-   |
-28 |   meta = with lib; {
-   |   ^
-```
+This is a bit confusing why the default is null but the text tells you 500.
