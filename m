@@ -1,31 +1,29 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rivet: apply patches to fix several issues with make-plot
-Date: Fri, 12 Mar 2021 02:16:03 +0000
-Message-ID: <116016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rivet: remove unused gsl input
+Date: Fri, 12 Mar 2021 02:16:04 +0000
+Message-ID: <116016.patch.6c24be79124a@nixpkgs.nixlore.dev>
+In-Reply-To: <116016@nixpkgs.nixlore.dev>
+References: <116016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116016/commits/6c24be79124a7b1996c5a6151fc4c449efb78994
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116016
-base-commit: 15577832cec72e9f33b8cc7521171f0f76274d8c
+ pkgs/development/libraries/physics/rivet/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/physics/rivet/default.nix b/pkgs/development/libraries/physics/rivet/default.nix
+index 7cacab9bdf47..f1078f7e7f69 100644
+--- a/pkgs/development/libraries/physics/rivet/default.nix
++++ b/pkgs/development/libraries/physics/rivet/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, fastjet, fastjet-contrib, ghostscript, gsl, hepmc, imagemagick, less, python3, rsync, texlive, yoda, which, makeWrapper }:
++{ lib, stdenv, fetchurl, fastjet, fastjet-contrib, ghostscript, hepmc, imagemagick, less, python3, rsync, texlive, yoda, which, makeWrapper }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "rivet";
