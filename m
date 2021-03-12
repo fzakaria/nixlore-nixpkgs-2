@@ -1,19 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-containerregistry: init at 0.4.1
-Date: Fri, 12 Mar 2021 01:05:26 +0000
-Message-ID: <115875.rc592839189@nixpkgs.nixlore.dev>
-In-Reply-To: <115875.rc592020660@nixpkgs.nixlore.dev>
-References: <115875@nixpkgs.nixlore.dev> <115875.rc592020660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ipfshttpclient: 0.4.2.post1 -> 0.7.0, rename from ipfsapi
+Date: Fri, 12 Mar 2021 01:07:14 +0000
+Message-ID: <115984.c797161455@nixpkgs.nixlore.dev>
+In-Reply-To: <115984@nixpkgs.nixlore.dev>
+References: <115984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115875#discussion_r592839189
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115984#issuecomment-797161455
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/go-containerregistry/default.nix b/pkgs/development/tools/go-containerregistry/default.nix
-> @@ -0,0 +1,30 @@
-> +{ lib, buildGoModule, fetchFromGitHub, subPackages ? [ "cmd/crane" "cmd/gcrane" ] }:
-
-How does one override a `buildGoModule` expression then? For example, I will likely always want `subPackages = [ "cmd/crane" ]`.
+Thank you, I implemented your suggestion.
