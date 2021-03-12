@@ -1,31 +1,44 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/61] hackage2nix: keep base16-bytestring-0.x around in the package set
-Date: Fri, 12 Mar 2021 20:28:01 +0000
-Message-ID: <116096.patch.6a77eb735e41@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/61] cabal-install: fix overrides for ghc-8.10.x
+Date: Fri, 12 Mar 2021 20:28:02 +0000
+Message-ID: <116096.patch.36d357d27901@nixpkgs.nixlore.dev>
 In-Reply-To: <116096@nixpkgs.nixlore.dev>
 References: <116096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116096/commits/6a77eb735e412e8347cd97bad3623286d0f42a7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116096/commits/36d357d279014bdbac1ee6b89034972d423593be
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need it to build cabal-install.
 ---
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ .../haskell-modules/configuration-ghc-8.10.x.nix  | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 1a65bbbbd2ab..fb1a312783ab 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -2731,6 +2731,7 @@ extra-packages:
-   - Cabal == 2.2.*                      # required for jailbreak-cabal etc.
-   - Cabal == 2.4.*                      # required for cabal-install etc.
-   - Cabal == 3.2.*                      # required for cabal-install etc.
-+  - base16-bytestring < 1               # required for cabal-install etc.
-   - dhall == 1.29.0                     # required for ats-pkg
-   - dhall == 1.37.1                     # required for spago 0.19.0.
-   - Diff < 0.4                          # required by liquidhaskell-0.8.10.2: https://github.com/ucsd-progsys/liquidhaskell/issues/1729
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+index f2950edd484b..46dea49b06bd 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+@@ -42,13 +42,14 @@ self: super: {
+   unix = null;
+   xhtml = null;
+ 
+-  cabal-install = super.cabal-install.override {
+-    Cabal = super.Cabal_3_4_0_0;
+-    hackage-security = super.hackage-security.override { Cabal = super.Cabal_3_4_0_0; };
+-    # Usung dontCheck to break test dependency cycles
+-    edit-distance = dontCheck (super.edit-distance.override { random = super.random_1_2_0; });
+-    random = super.random_1_2_0;
+-  };
++  # cabal-install needs more recent versions of Cabal and random, but an older
++  # version of base16-bytestring.
++  cabal-install = super.cabal-install.overrideScope (self: super: {
++    Cabal = self.Cabal_3_4_0_0;
++    base16-bytestring = self.base16-bytestring_0_1_1_7;
++    random = dontCheck super.random_1_2_0;  # break infinite recursion
++    hashable = doJailbreak super.hashable;  # allow random 1.2.x
++  });
+ 
+   # cabal-install-parsers is written for Cabal 3.4
+   cabal-install-parsers = super.cabal-install-parsers.override { Cabal = super.Cabal_3_4_0_0; };
