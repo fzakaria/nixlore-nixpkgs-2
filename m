@@ -1,38 +1,36 @@
 From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/19] gnome3.gnome-desktop: 3.38.2 -> 3.38.4
-Date: Fri, 12 Mar 2021 12:25:41 +0000
-Message-ID: <116050.patch.588505d1d0bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/19] gnome3.gnome-disk-utility: 3.38.1 -> 3.38.2
+Date: Fri, 12 Mar 2021 12:25:42 +0000
+Message-ID: <116050.patch.487eede06675@nixpkgs.nixlore.dev>
 In-Reply-To: <116050@nixpkgs.nixlore.dev>
 References: <116050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116050/commits/588505d1d0bd1fe335222cc17b5fd524398375aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116050/commits/487eede06675b305717d168ef4bed9bb98f951f0
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/gnome-desktop/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/core/gnome-disk-utility/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix b/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
-index bfe0bfe9d615..c6d8b319308d 100644
---- a/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/desktops/gnome-3/core/gnome-disk-utility/default.nix b/pkgs/desktops/gnome-3/core/gnome-disk-utility/default.nix
+index 95dfd0ef282c..5c573d2502c2 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-disk-utility/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-disk-utility/default.nix
+@@ -5,11 +5,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-desktop";
--  version = "3.38.2";
-+  version = "3.38.4";
- 
-   outputs = [ "out" "dev" "devdoc" ];
+   pname = "gnome-disk-utility";
+-  version = "3.38.1";
++  version = "3.38.2";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-desktop/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1m7iww1zk845szs9s3zc8a1s1wpd6kizndhq7gqy3575c0xgr2w9";
-+    sha256 = "sha256-P2A+pb/UdyLJLPybiFRGtGJg6gnIz7Y/a92f7+NC5Iw=";
+     url = "mirror://gnome/sources/gnome-disk-utility/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1TuF3BMDobXOHkIcH1xqwLMY4HzZqVk50uHwlZpe19k=";
++    sha256 = "sha256-EL7d5UlL6zTjoiDW8w2TIMiCUv7rhCa9mM760YNteOk=";
    };
  
    nativeBuildInputs = [
