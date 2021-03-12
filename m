@@ -1,12 +1,12 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maturinBuildHook: specify python interpreter
-Date: Fri, 12 Mar 2021 17:35:04 +0000
-Message-ID: <116001.rc593344831@nixpkgs.nixlore.dev>
+Date: Fri, 12 Mar 2021 17:36:15 +0000
+Message-ID: <116001.rc593345600@nixpkgs.nixlore.dev>
 In-Reply-To: <116001.rc592957524@nixpkgs.nixlore.dev>
 References: <116001@nixpkgs.nixlore.dev> <116001.rc592957524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116001#discussion_r593344831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116001#discussion_r593345600
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >          --strip \
 > +        --interpreter $(command -v python) \
 
-> ...however, I am not sure that that would be good either, isn't the Python interpreter metadata supposed to be for the platform you are building for?
-
-A separate build interpreter is built. This interpreter adds the host metadata to sysconfig.
+In CPython cross-compilation does not really get much attention, so many downstreams such as Nixpkgs and Yocto have their patches.
