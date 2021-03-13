@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terrascan: 1.3.3 -> 1.4.0
-Date: Sat, 13 Mar 2021 16:16:03 +0000
-Message-ID: <116213.c798573924@nixpkgs.nixlore.dev>
-In-Reply-To: <116213@nixpkgs.nixlore.dev>
-References: <116213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emplace: 1.2.0 -> 1.2.1
+Date: Sat, 13 Mar 2021 16:17:37 +0000
+Message-ID: <116139.merged.1615652257@nixpkgs.nixlore.dev>
+In-Reply-To: <116139@nixpkgs.nixlore.dev>
+References: <116139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116213#issuecomment-798573924
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116139
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please give maintainers some days to check PR's before merging.
+Merged into master as d84abf51b3a033a85fb2559380a57521c4b8cbaa.
