@@ -1,15 +1,15 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages.elm-{language-server,tooling,review}: Update versions
-Date: Fri, 12 Mar 2021 23:03:18 +0000
-Message-ID: <113018.c797804232@nixpkgs.nixlore.dev>
-In-Reply-To: <113018@nixpkgs.nixlore.dev>
-References: <113018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mautrix-telegram: substitute secrets in config file at runtime
+Date: Sat, 13 Mar 2021 03:01:38 +0000
+Message-ID: <112966.c797855346@nixpkgs.nixlore.dev>
+In-Reply-To: <112966@nixpkgs.nixlore.dev>
+References: <112966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113018#issuecomment-797804232
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112966#issuecomment-797855346
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm this one is getting old. I'm making not to check dependencies again and make sure it gets in.
+Sure, but please add a comment to the step added in preStart referencing the upstream issue.
