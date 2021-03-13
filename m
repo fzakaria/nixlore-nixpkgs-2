@@ -1,15 +1,21 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oneDNN: 2.1 -> 2.1.2
-Date: Sat, 13 Mar 2021 15:18:02 +0000
-Message-ID: <116163.merged.1615648682@nixpkgs.nixlore.dev>
-In-Reply-To: <116163@nixpkgs.nixlore.dev>
-References: <116163@nixpkgs.nixlore.dev>
+Subject: Re: nix-env can't list out paths for pkgsCross.*
+Date: Sat, 13 Mar 2021 15:19:01 +0000
+Message-ID: <116207.c798498634@nixpkgs.nixlore.dev>
+In-Reply-To: <116207@nixpkgs.nixlore.dev>
+References: <116207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116163
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116207#issuecomment-798498634
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 721daaff828c7e5190243b9a5cd609eedf96326a.
+I think its because of the lack of splicing for perl-packages. Note however, that when that is fixed, other package sets will fail with the same issue.
+
+cc @Ericson2314 
+
+https://github.com/NixOS/nixpkgs/pull/104201
+https://github.com/NixOS/nixpkgs/pull/105374
+https://github.com/NixOS/rfcs/pull/83
