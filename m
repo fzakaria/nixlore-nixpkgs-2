@@ -1,27 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clightd: 5.1 -> 5.2
-Date: Sat, 13 Mar 2021 13:08:19 +0000
-Message-ID: <116136.rc593749372@nixpkgs.nixlore.dev>
-In-Reply-To: <116136.patch.0279db70edbd@nixpkgs.nixlore.dev>
-References: <116136@nixpkgs.nixlore.dev> <116136.patch.0279db70edbd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fission: init at 1.12.0
+Date: Sat, 13 Mar 2021 13:09:00 +0000
+Message-ID: <116148.rc593749449@nixpkgs.nixlore.dev>
+In-Reply-To: <116148.patch.1b0385825b3a@nixpkgs.nixlore.dev>
+References: <116148@nixpkgs.nixlore.dev> <116148.patch.1b0385825b3a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116136#discussion_r593749372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116148#discussion_r593749449
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/clight/clightd.nix b/pkgs/applications/misc/clight/clightd.nix
-> @@ -9,39 +9,32 @@
+> diff --git a/pkgs/development/tools/fission/default.nix b/pkgs/development/tools/fission/default.nix
+> @@ -0,0 +1,31 @@
 > [...]
->      rev = version;
-> -    sha256 = "sha256-BEGum0t+FrCTAEQwTsWeYpoIqimTAz+Bv/ZQPQ3fePY=";
-> +    sha256 = "sha256-bb+PQsWLf4KnbzWUY6B42yHaDQKN9dtyfwSLe8FBaWU=";
->    };
->  
-> -  patches = [
-> -    # Not needed by next version bump
-> -    (fetchpatch {
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "The cli used by end user to interact Fission";
+> +    homepage = "https://fission.io";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ neverbehave ];
+> +    platforms = platforms.linux ++ platforms.darwin;
 
-Please remove fetchpatch from inputs.
+```suggestion
+```
+
+set by buildGoModule
