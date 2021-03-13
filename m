@@ -1,16 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "djwf" <djwf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools.streamLayeredImage: expose conf / streamScript in passthru
-Date: Sat, 13 Mar 2021 12:47:34 +0000
-Message-ID: <116119.c798316773@nixpkgs.nixlore.dev>
-In-Reply-To: <116119@nixpkgs.nixlore.dev>
-References: <116119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] empty: init at 0.6.21b
+Date: Sat, 13 Mar 2021 12:51:07 +0000
+Message-ID: <116067.rc593747589@nixpkgs.nixlore.dev>
+In-Reply-To: <116067.rc593438423@nixpkgs.nixlore.dev>
+References: <116067@nixpkgs.nixlore.dev> <116067.rc593438423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116119#issuecomment-798316773
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116067#discussion_r593747589
+X-GitHub-Login: djwf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think we should expose those implementation details. The format of this "conf" file is likely to change, for example when new layering solutions become available (#48462) or when other changes are made, for example to support all `buildImage` features.
-Perhaps you could add support for your use case directly? That way we can also have a test, ensuring that future changes to dockerTools don't break the tagging solution.
+> diff --git a/pkgs/tools/misc/empty/allow-prefix-override.patch b/pkgs/tools/misc/empty/allow-prefix-override.patch
+> @@ -0,0 +1,13 @@
+> [...]
+> +--- a/Makefile
+> ++++ b/Makefile
+> +@@ -13,7 +13,7 @@
+> + CC =	cc
+> + LIBS =	-lutil
+> + 
+> +-PREFIX = /usr/local
+> ++PREFIX ?= /usr/local
+
+Done.
