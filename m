@@ -1,15 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kernel build fail with no space left on disk,even with more than 500GB+
-Date: Sat, 13 Mar 2021 16:46:27 +0000
-Message-ID: <116030.closed.1615653987@nixpkgs.nixlore.dev>
-In-Reply-To: <116030@nixpkgs.nixlore.dev>
-References: <116030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: cross compilation without host perl
+Date: Sat, 13 Mar 2021 16:46:32 +0000
+Message-ID: <115911.merged.1615653992@nixpkgs.nixlore.dev>
+In-Reply-To: <115911@nixpkgs.nixlore.dev>
+References: <115911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116030
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115911
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging as ef24a2815ed949c86110339e048cef2b33b84297.
