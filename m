@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vector: 0.10.0 -> 0.11.0
-Date: Fri, 12 Mar 2021 03:29:26 +0000
-Message-ID: <107557.closed.1615519766@nixpkgs.nixlore.dev>
-In-Reply-To: <107557@nixpkgs.nixlore.dev>
-References: <107557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/spacecookie: convert into settings-style service module
+Date: Sat, 13 Mar 2021 01:41:04 +0000
+Message-ID: <107766.c797844390@nixpkgs.nixlore.dev>
+In-Reply-To: <107766@nixpkgs.nixlore.dev>
+References: <107766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107557
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107766#issuecomment-797844390
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg test spacecookie
