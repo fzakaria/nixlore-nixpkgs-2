@@ -1,21 +1,26 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: unstable-2021-03-01 -> unstable-2021-03-08
-Date: Sat, 13 Mar 2021 13:44:11 +0000
-Message-ID: <116188.c798400996@nixpkgs.nixlore.dev>
-In-Reply-To: <116188@nixpkgs.nixlore.dev>
-References: <116188@nixpkgs.nixlore.dev>
+Subject: Meson build issues during cross-compilation
+Date: Sat, 13 Mar 2021 13:45:34 +0000
+Message-ID: <116195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116188#issuecomment-798400996
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116195
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116188` at 242823ac run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I just want to have this in the issue tracker for later reference if anyone runs into this.
 
-  3 packages built successfully:
+This is the error:
 
-- rust-analyzer
-- rust-analyzer-unwrapped <https://gist.github.com/0f32232c6d03c999707ccf5dc7b9e4a9>
-- vscode-extensions.matklad.rust-analyzer <https://gist.github.com/6abb9a4d9ae991bb5822f433e8260270>
+`Pkg-config binary for machine MachineChoice.BUILD not found. Giving up.`
+
+It (probably?) means that you have to add `pkg-config` to `depsBuildBuild` (or make it if it doesn't exist yet). There, you need to add all the dependencies of the binary meson tries to generate / use on the build platform.
+
+This has to do with the way meson handles builds. It's actually very nice that everything in meson is made so cross-compilation should be easy, but in nixpkgs you should keep this in mind.
+
+Hope this helps for anyone seeing this problem in the future!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/116195
