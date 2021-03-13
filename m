@@ -1,35 +1,35 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] php74: 7.4.15 -> 7.4.16
-Date: Sat, 13 Mar 2021 09:18:38 +0000
-Message-ID: <116158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php74: 7.4.15 -> 7.4.16
+Date: Sat, 13 Mar 2021 09:18:39 +0000
+Message-ID: <116158.patch.06396124bfbc@nixpkgs.nixlore.dev>
+In-Reply-To: <116158@nixpkgs.nixlore.dev>
+References: <116158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116158/commits/06396124bfbc9415415561780ebbcba46256d810
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backport of #115973
-
 Changelog: https://www.php.net/ChangeLog-7.php#7.4.16
 (cherry picked from commit 82734e8ceb58fe3a5ad72001dac7b0212e73e69f)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116158
-base-commit: 60b18a066e8ce5dd21ebff5324345d3586a67ad9
+ pkgs/development/interpreters/php/7.4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/php/7.4.nix b/pkgs/development/interpreters/php/7.4.nix
+index 42aa28b65e63..812a59ec8a33 100644
+--- a/pkgs/development/interpreters/php/7.4.nix
++++ b/pkgs/development/interpreters/php/7.4.nix
+@@ -4,8 +4,8 @@ let
+   generic = (import ./generic.nix) _args;
+ 
+   base = callPackage generic (_args // {
+-    version = "7.4.15";
+-    sha256 = "0mvp7b16sy9j36v9v1mhixwz16hi8mhax7rwpqy3sv24jc1bxmqv";
++    version = "7.4.16";
++    sha256 = "0gnfb4vaj71fiap0q9lk6vs1xs7l6sha60isw6aaw3zxgh00ywc5";
+   });
+ 
+ in base.withExtensions ({ all, ... }: with all; ([
