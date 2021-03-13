@@ -1,38 +1,38 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] wireguard-tools: 1.0.20200827 -> 1.0.20210223
-Date: Sat, 13 Mar 2021 09:17:35 +0000
-Message-ID: <116157.patch.0349cb739460@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] linuxPackages.wireguard: 1.0.20210124 -> 1.0.20210219
+Date: Sat, 13 Mar 2021 09:17:36 +0000
+Message-ID: <116157.patch.04d07e74e259@nixpkgs.nixlore.dev>
 In-Reply-To: <116157@nixpkgs.nixlore.dev>
 References: <116157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116157/commits/0349cb739460d539fb3dc5a31c960419ba06fedc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116157/commits/04d07e74e259a376601617c58613d4646f355f28
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://lists.zx2c4.com/pipermail/wireguard/2021-February/006407.html
-(cherry picked from commit 706555036e9787c8887b2b12159000d9bbaf56d1)
+ChangeLog: https://lists.zx2c4.com/pipermail/wireguard/2021-February/006404.html
+(cherry picked from commit eb8911786c43e070d3beaf8fac02950e31726ee0)
 ---
- pkgs/tools/networking/wireguard-tools/default.nix | 4 ++--
+ pkgs/os-specific/linux/wireguard/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/wireguard-tools/default.nix b/pkgs/tools/networking/wireguard-tools/default.nix
-index a9f0d7e77d62..1ecdbd12e56c 100644
---- a/pkgs/tools/networking/wireguard-tools/default.nix
-+++ b/pkgs/tools/networking/wireguard-tools/default.nix
-@@ -13,11 +13,11 @@ with stdenv.lib;
+diff --git a/pkgs/os-specific/linux/wireguard/default.nix b/pkgs/os-specific/linux/wireguard/default.nix
+index 85b60c370c87..e52cad30066e 100644
+--- a/pkgs/os-specific/linux/wireguard/default.nix
++++ b/pkgs/os-specific/linux/wireguard/default.nix
+@@ -7,11 +7,11 @@ assert stdenv.lib.versionOlder kernel.version "5.6";
  
  stdenv.mkDerivation rec {
-   pname = "wireguard-tools";
--  version = "1.0.20200827";
-+  version = "1.0.20210223";
+   pname = "wireguard";
+-  version = "1.0.20210124";
++  version = "1.0.20210219";
  
    src = fetchzip {
-     url = "https://git.zx2c4.com/wireguard-tools/snapshot/wireguard-tools-${version}.tar.xz";
--    sha256 = "1d8rs1g6zy3kz327cc3hzkk5a44278x9p32gxasz6i94bq0b2bs3";
-+    sha256 = "sha256-YlqviVEYrGYZAJtUg2zAU8AzsQotxguljltC3N2ruUc=";
+     url = "https://git.zx2c4.com/wireguard-linux-compat/snapshot/wireguard-linux-compat-${version}.tar.xz";
+-    sha256 = "sha256-ZiHnKDYziiNvNV1/HjEluC83600RYCvgbUuPiRATRYE=";
++    sha256 = "sha256-ZYZBnfX8DP0IV3VEBSzg7wnFCnlCzOT6Ql3kFZ0klfQ=";
    };
  
-   outputs = [ "out" "man" ];
+   hardeningDisable = [ "pic" ];
