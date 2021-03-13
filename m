@@ -1,39 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub: 2.0.4 -> 2.0.6-rc1
-Date: Sat, 13 Mar 2021 01:13:47 +0000
-Message-ID: <115310.c797839804@nixpkgs.nixlore.dev>
-In-Reply-To: <115310@nixpkgs.nixlore.dev>
-References: <115310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] evolution-data-server: enable phone number support
+Date: Sat, 13 Mar 2021 01:42:12 +0000
+Message-ID: <115123.c797844538@nixpkgs.nixlore.dev>
+In-Reply-To: <115123@nixpkgs.nixlore.dev>
+References: <115123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115310#issuecomment-797839804
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115123#issuecomment-797844538
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tested this on my UEFI desktop and it still boots. The logs looks, as usual, unnecessarily concerning. I'm not sure why the `/share/locale` directory is missing.
+That error is misleading. Maybe the following patch from unstable version of folks can fix it?
 
-```
-Installing for x86_64-efi platform.
-/nix/store/bfkhdxc7s79c40vfkz3y5zgzwr9kqqw1-grub-2.06-rc1/sbin/grub-install: warning: cannot open directory `/nix/store/bfkhdxc7s79c40vfkz3y5zgzwr9kqqw1-grub-2.06-rc1/share/locale': No such file or directory.
-You have a memory leak (not released memory pool):
-[0x18c68d0] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
-[0x18c68d0] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
-[0x18c68d0] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
-[0x18c68d0] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
-[0x18c68d0] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
-[0x18c68d0] dtree
-Internal error: Unreleased memory pool(s) found.
-Installation finished. No error reported.
-```
+https://gitlab.gnome.org/GNOME/folks/-/commit/6d443480a137f6a6ff345b21bf3cb31066eefbcd
