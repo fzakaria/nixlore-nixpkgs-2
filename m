@@ -1,38 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zef: 0.11.4 -> 0.11.5
-Date: Sat, 13 Mar 2021 17:31:29 +0000
-Message-ID: <116234.patch.1ab22af205f1@nixpkgs.nixlore.dev>
-In-Reply-To: <116234@nixpkgs.nixlore.dev>
-References: <116234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.httplib2: Fix tests on darwin
+Date: Sat, 13 Mar 2021 17:44:01 +0000
+Message-ID: <116162.c798686533@nixpkgs.nixlore.dev>
+In-Reply-To: <116162@nixpkgs.nixlore.dev>
+References: <116162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116234/commits/1ab22af205f148a309b38eb4df3d482fb923c201
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116162#issuecomment-798686533
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/rakudo/zef.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+> If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> 
+> Result of `nixpkgs-review pr 116162` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> 
+> 1 package failed to build and already failed to build on hydra master:
+> * python38Packages.httplib2: [plain log](https://termbin.com/kzm8)  |  [pretty log ](https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/e7290a1ee7a8729219f0da49d1feb440/raw/index.html)
+> 
+> Also I am not sure if we directly want to target master with this.
 
-diff --git a/pkgs/development/interpreters/rakudo/zef.nix b/pkgs/development/interpreters/rakudo/zef.nix
-index 42e82cd3a51b..61008f242b91 100644
---- a/pkgs/development/interpreters/rakudo/zef.nix
-+++ b/pkgs/development/interpreters/rakudo/zef.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "zef";
--  version = "0.11.4";
-+  version = "0.11.5";
- 
-   src = fetchFromGitHub {
-     owner = "ugexe";
-     repo = "zef";
-     rev = "v${version}";
--    sha256 = "sha256-wccVMEUAfTWs/8hnrT7nrxfYPHyNl+lXt+KUDkyplto=";
-+    sha256 = "sha256-LLUAwqky/q9KvFltrcff5U2BSLvOk/BbDSj07QlePSg=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+I haven't been able to reproduce the issue with`test_timeout_subsequent`. I guess it's a flaky test or something like that.
