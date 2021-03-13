@@ -1,35 +1,52 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] chromium: 89.0.4389.72 -> 89.0.4389.82
-Date: Sat, 13 Mar 2021 15:35:43 +0000
-Message-ID: <116216.patch.8b9c0165eefa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] chromium: Make get-commit-message.py more robust
+Date: Sat, 13 Mar 2021 15:35:44 +0000
+Message-ID: <116216.patch.e1d7e8b111ac@nixpkgs.nixlore.dev>
 In-Reply-To: <116216@nixpkgs.nixlore.dev>
 References: <116216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116216/commits/8b9c0165eefa13fc530e0068e73a7c5ddf097023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116216/commits/e1d7e8b111aca6ec3989b0e66088d05821c76141
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b1c5aa5ef1950a062474481181f55e695d19a06d)
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Not all updates contain security fixes.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 7266d3e3524a..a58e3276470c 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,8 +1,8 @@
- {
-   "stable": {
--    "version": "89.0.4389.72",
--    "sha256": "0kxwq1m6zdsq3ns2agvk1hqkhwlv1693h41rlmvhy3nim9jhnsll",
--    "sha256bin64": "1h2dxgr660xy1rv52ck8ps6av0l5jdhj2k29lvs190ccpxaycglb",
-+    "version": "89.0.4389.82",
-+    "sha256": "0yg33d6zldz3j1jghhdci63fn46i10dkz3nb95jdrbv8gd018jfz",
-+    "sha256bin64": "1sqzzillq38qyh85449ncz8bni93mjxb6r4z8y5h8k2w3j38jc0q",
-     "deps": {
-       "gn": {
-         "version": "2021-01-07",
+(cherry picked from commit 17c4f6fa36b35b3bb92e465dd103bd927c8be8c9)
+---
+ .../browsers/chromium/get-commit-message.py   | 22 +++++++++----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/get-commit-message.py b/pkgs/applications/networking/browsers/chromium/get-commit-message.py
+index bbadb3153ee9..1aafc6147fd9 100755
+--- a/pkgs/applications/networking/browsers/chromium/get-commit-message.py
++++ b/pkgs/applications/networking/browsers/chromium/get-commit-message.py
+@@ -21,15 +21,15 @@ for entry in feed.entries:
+         continue
+     #print(url)  # For debugging purposes
+     version = re.search(r'\d+(\.\d+){3}', content).group(0)
+-    fixes = re.search(r'This update includes .+ security fixes\.', content).group(0)
+-    fixes = html_tags.sub('', fixes)
+-    zero_days = re.search(r'Google is aware of reports that .+ in the wild\.', content)
+-    if zero_days:
+-        fixes += " " + zero_days.group(0)
+-    cve_list = re.findall(r'CVE-[^: ]+', content)
+-    cve_string = ' '.join(cve_list)
+-    print('chromium: TODO -> ' + version + '\n')
+-    print(url + '\n')
+-    print('\n'.join(textwrap.wrap(fixes, width=72)) + '\n')
+-    print("CVEs:\n" + '\n'.join(textwrap.wrap(cve_string, width=72)))
++    print('chromium: TODO -> ' + version)
++    print('\n' + url)
++    if fixes := re.search(r'This update includes .+ security fixes\.', content):
++        fixes = html_tags.sub('', fixes.group(0))
++        zero_days = re.search(r'Google is aware of reports that .+ in the wild\.', content)
++        if zero_days:
++            fixes += " " + zero_days.group(0)
++        print('\n' + '\n'.join(textwrap.wrap(fixes, width=72)))
++    if cve_list := re.findall(r'CVE-[^: ]+', content):
++        cve_string = ' '.join(cve_list)
++        print("\nCVEs:\n" + '\n'.join(textwrap.wrap(cve_string, width=72)))
+     break  # We only care about the most recent stable channel update
