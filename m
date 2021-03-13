@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium: Remove the enableVaapi flag/option
-Date: Sat, 13 Mar 2021 15:43:16 +0000
-Message-ID: <116218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: Remove the enableVaapi flag/option
+Date: Sat, 13 Mar 2021 15:43:17 +0000
+Message-ID: <116218.patch.14e11862ea76@nixpkgs.nixlore.dev>
+In-Reply-To: <116218@nixpkgs.nixlore.dev>
+References: <116218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116218/commits/14e11862ea76597277de1693015eafdbe2acbe02
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +19,29 @@ Chromium is still compiled with use_vaapi=true but since M89 the
 Instead of updating our wrapper it seems like a better idea to drop
 enableVaapi entirely and let users use commandLineArgs or
 chrome://flags/ to enable hardware accelerated video decoding.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116218
-base-commit: 721daaff828c7e5190243b9a5cd609eedf96326a
+ pkgs/applications/networking/browsers/chromium/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+index cf2fedde97e2..c1b5711b02e4 100644
+--- a/pkgs/applications/networking/browsers/chromium/default.nix
++++ b/pkgs/applications/networking/browsers/chromium/default.nix
+@@ -13,7 +13,6 @@
+ , gnomeKeyringSupport ? false
+ , proprietaryCodecs ? true
+ , enableWideVine ? false
+-, enableVaapi ? false # Disabled by default due to unofficial support
+ , ungoogled ? false # Whether to build chromium or ungoogled-chromium
+ , cupsSupport ? true
+ , pulseSupport ? config.pulseaudio or stdenv.isLinux
+@@ -167,8 +166,7 @@ in stdenv.mkDerivation {
+     mkdir -p "$out/bin"
+ 
+     eval makeWrapper "${browserBinary}" "$out/bin/chromium" \
+-      --add-flags ${escapeShellArg (escapeShellArg commandLineArgs)} \
+-      ${lib.optionalString enableVaapi "--add-flags --enable-accelerated-video-decode"}
++      --add-flags ${escapeShellArg (escapeShellArg commandLineArgs)}
+ 
+     ed -v -s "$out/bin/chromium" << EOF
+     2i
