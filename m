@@ -1,23 +1,33 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.werkzeug,python3Packages.aiohttp,python3Packages.async-upnp-client: fix build; pythonPackages.urllib3: disable failing test
-Date: Sat, 13 Mar 2021 09:45:58 +0000
-Message-ID: <115564.rc593728990@nixpkgs.nixlore.dev>
-In-Reply-To: <115564.rc593713687@nixpkgs.nixlore.dev>
-References: <115564@nixpkgs.nixlore.dev> <115564.rc593713687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.30.1 -> 2.30.2 (CVE-2021-21300)
+Date: Sat, 13 Mar 2021 10:48:00 +0000
+Message-ID: <115597.c798140626@nixpkgs.nixlore.dev>
+In-Reply-To: <115597@nixpkgs.nixlore.dev>
+References: <115597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115564#discussion_r593728990
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115597#issuecomment-798140626
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/urllib3/default.nix b/pkgs/development/python-modules/urllib3/default.nix
-> @@ -46,6 +46,10 @@ buildPythonPackage rec {
->      trustme
->    ];
->  
-> +  disabledTests = [
-> +    "test_connection_closed_on_read_timeout_preload_false"
+> Should we backport this?
 
-pushed 2e0b261da8c4a08d642bcbf115ffbca5d69ff481 to staging-next
+@SuperSandro2000 Yes, it's already backported in #115600 (I mentioned it above but forgot to include [20.09] in the title to make it more clear).
+
+> I wonder what is people workflow around what channels are you using to get latest security patched packages.
+
+@d1egoaz That question's unfortunately off-topic here. The best place for such questions would probably be our Discourse (though IIRC this already came up a few times on GH and Discourse). A few very quick notes:
+
+> I don't know how long it's going to take to get those patched packages into the channels available in https://search.nixos.org/packages 20.03, 20.09, and unstable.
+
+https://status.nixos.org/
+
+> I won't be able to keep track what are the open security vulnerabilities that I'm not getting on my nix channels.
+
+https://github.com/flyingcircusio/vulnix could help
+
+> How do you guys keep your system secure with nix/nixpks?
+
+Nothing special, just trust your maintainers as on any distros, maintain unmaintained packages, and maybe watch some packages that are critical for your setup, etc.
