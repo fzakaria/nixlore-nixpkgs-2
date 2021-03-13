@@ -1,15 +1,15 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin stdenv can't bootstrap on macOS 11.0 Big Sur
-Date: Thu, 11 Mar 2021 12:14:10 +0000
-Message-ID: <104580.closed.1615464850@nixpkgs.nixlore.dev>
-In-Reply-To: <104580@nixpkgs.nixlore.dev>
-References: <104580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/71] Native support for Apple Silicon
+Date: Sat, 13 Mar 2021 11:19:31 +0000
+Message-ID: <105026.c798182811@nixpkgs.nixlore.dev>
+In-Reply-To: <105026@nixpkgs.nixlore.dev>
+References: <105026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104580
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026#issuecomment-798182811
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+https://github.com/Kloenk/nixpkgs/commit/d43b0b9331f6123ce54f097e2265703285a634c7 updates to the latest rustc, and removes the special case, as we now can bootstrap with rustc 1.49.0.
