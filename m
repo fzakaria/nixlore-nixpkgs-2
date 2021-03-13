@@ -1,41 +1,82 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] signal-desktop: 1.39.6 -> 1.40.0
-Date: Sat, 13 Mar 2021 09:16:22 +0000
-Message-ID: <116157.patch.d016173f6902@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] vorta: 0.7.1 -> 0.7.2
+Date: Sat, 13 Mar 2021 09:16:23 +0000
+Message-ID: <116157.patch.3e96e2e00315@nixpkgs.nixlore.dev>
 In-Reply-To: <116157@nixpkgs.nixlore.dev>
 References: <116157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116157/commits/d016173f6902e0a466f3e8a9948617c47103c643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116157/commits/3e96e2e003151e370107b2e5f5bce48d91a778b4
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7b41fd7bffe63207a8a0701439a643974c031900)
+(cherry picked from commit 621342dec94e74a5116e60c59fa4f58f160ce220)
 ---
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/backup/vorta/default.nix | 19 ++++++++++---------
+ pkgs/top-level/all-packages.nix            |  2 +-
+ 2 files changed, 11 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 3aca77daeff6..952e67b8ca0d 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -25,7 +25,7 @@ let
-       else "");
- in stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "1.39.6"; # Please backport all updates to the stable channel.
-+  version = "1.40.0"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -35,7 +35,7 @@ in stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/backup/vorta/default.nix b/pkgs/applications/backup/vorta/default.nix
+index fc7e6c0fc359..a1b5944a51e1 100644
+--- a/pkgs/applications/backup/vorta/default.nix
++++ b/pkgs/applications/backup/vorta/default.nix
+@@ -1,26 +1,27 @@
+-{ buildPythonApplication, fetchFromGitHub, lib, paramiko, peewee, pyqt5
+-, python-dateutil, APScheduler, psutil, qdarkstyle, secretstorage
+-, appdirs, setuptools, qt5
++{ lib
++, python3
++, fetchFromGitHub
++, wrapQtAppsHook
+ }:
  
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "04fd81vc0dxk0b47crm5zacf4x79pdn483xicygnc1z6v7mnrmgk";
-+    sha256 = "1xd38a9mi23c4r873k37rzip68hfk3a4bk9j4j24v2kb3yvixrpp";
+-buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "vorta";
+-  version = "0.7.1";
++  version = "0.7.2";
+ 
+   src = fetchFromGitHub {
+     owner = "borgbase";
+     repo = "vorta";
+     rev = "v${version}";
+-    sha256 = "069fq5gv324l2ap3g6m6i12lhq1iqm27dsmaagyc3sva945j0gxw";
++    sha256 = "1amq0fz3xrnxplzd6ih2azx6b4k1w496kcr7f8agfp617f5rkwa5";
    };
  
-   nativeBuildInputs = [
+   postPatch = ''
+     sed -i -e '/setuptools_git/d' -e '/pytest-runner/d' setup.cfg
+   '';
+ 
+-  nativeBuildInputs = [ qt5.wrapQtAppsHook ];
++  nativeBuildInputs = [ wrapQtAppsHook ];
+ 
+-  propagatedBuildInputs = [
++  propagatedBuildInputs = with python3.pkgs; [
+     paramiko peewee pyqt5 python-dateutil APScheduler psutil qdarkstyle
+     secretstorage appdirs setuptools
+   ];
+@@ -33,7 +34,7 @@ buildPythonApplication rec {
+   '';
+ 
+   meta = with lib; {
+-    license = licenses.gpl3;
++    license = licenses.gpl3Only;
+     homepage = "https://vorta.borgbase.com/";
+     maintainers = with maintainers; [ ma27 ];
+     description = "Desktop Backup Client for Borg";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 648da819f502..e4c749cd4687 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3352,7 +3352,7 @@ in
+ 
+   volctl = callPackage ../tools/audio/volctl { };
+ 
+-  vorta = python3Packages.callPackage ../applications/backup/vorta { };
++  vorta = libsForQt5.callPackage ../applications/backup/vorta { };
+ 
+   utahfs = callPackage ../applications/networking/utahfs { };
+ 
