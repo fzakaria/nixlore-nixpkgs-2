@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "andys8" <andys8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mautrix-telegram: substitute secrets in config file at runtime
-Date: Sat, 13 Mar 2021 12:56:17 +0000
-Message-ID: <112966.merged.1615640177@nixpkgs.nixlore.dev>
-In-Reply-To: <112966@nixpkgs.nixlore.dev>
-References: <112966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages.elm-{language-server,tooling,review}: Update versions
+Date: Sat, 13 Mar 2021 13:13:13 +0000
+Message-ID: <113018.c798355887@nixpkgs.nixlore.dev>
+In-Reply-To: <113018@nixpkgs.nixlore.dev>
+References: <113018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112966
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113018#issuecomment-798355887
+X-GitHub-Login: andys8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24133ead28dc4ece7ba016bc8f7624db0478e977.
+I'm working with Haskell and PureScript nowadays. So currently, I'd only run the script and see what changed.
+
+Are there more Elm-Nix people you could think of involving? Maybe Brian Hicks?
