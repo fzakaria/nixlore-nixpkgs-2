@@ -1,13 +1,13 @@
-From: "Pacman99" <Pacman99@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] evolution-data-server: enable phone number support
-Date: Sat, 13 Mar 2021 04:15:03 +0000
-Message-ID: <115123.rc593559375@nixpkgs.nixlore.dev>
+Date: Sat, 13 Mar 2021 04:31:20 +0000
+Message-ID: <115123.rc593571113@nixpkgs.nixlore.dev>
 In-Reply-To: <115123.rc593557485@nixpkgs.nixlore.dev>
 References: <115123@nixpkgs.nixlore.dev> <115123.rc593557485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115123#discussion_r593559375
-X-GitHub-Login: Pacman99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115123#discussion_r593571113
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    })
 > +    ./folks-eds-test-timeout.patch
 
-I tried that, and it brings the timeout to 30 instead of removing it. I think that commit was done along with other change to the test suite.
+You will need the timeout multiplier as mentioned in the commit message. https://mesonbuild.com/Release-notes-for-0-57-0.html#test-timeout-and-timeout_multiplier-value-0
+
+But that would mean we would have to invoke `meson test` manually with the flag. Perhaps we can just ignore it for now.
