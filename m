@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sd-local: 1.0.24 -> 1.0.26
-Date: Sat, 13 Mar 2021 13:29:47 +0000
-Message-ID: <116192.patch.1c6fd902f405@nixpkgs.nixlore.dev>
-In-Reply-To: <116192@nixpkgs.nixlore.dev>
-References: <116192@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_openorienteering-mapper:_0.9.4_=E2=86=92_0.9.5?=
+Date: Sat, 13 Mar 2021 13:32:17 +0000
+Message-ID: <116169.rc593751795@nixpkgs.nixlore.dev>
+In-Reply-To: <116169.rc593750660@nixpkgs.nixlore.dev>
+References: <116169@nixpkgs.nixlore.dev> <116169.rc593750660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116192/commits/1c6fd902f405c548928ac91cb85c41b87960c260
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116169#discussion_r593751795
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/sd-local/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/gis/openorienteering-mapper/default.nix b/pkgs/applications/gis/openorienteering-mapper/default.nix
+> @@ -81,7 +89,8 @@ mkDerivation rec {
+>        and provides a free alternative to the existing proprietary solution.
+>      '';
+>      homepage = "https://www.openorienteering.org/apps/mapper/";
+> -    license = licenses.gpl3;
+> +    changelog = "${src.meta.homepage}/releases/tag/v${version}";
 
-diff --git a/pkgs/development/tools/sd-local/default.nix b/pkgs/development/tools/sd-local/default.nix
-index 0f4f1740fac5..eea5dc9b10fc 100644
---- a/pkgs/development/tools/sd-local/default.nix
-+++ b/pkgs/development/tools/sd-local/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "sd-local";
--  version = "1.0.24";
-+  version = "1.0.26";
- 
-   src = fetchFromGitHub {
-     owner = "screwdriver-cd";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-dqjZQyh7SWkD2dBcB32pR3PgWPMGQYPo7AkOQURt0hs=";
-+    sha256 = "sha256-JQeqCvnGWE0VesLQ6HbH7gikwAP3im19nBnwr1ruQqk=";
-   };
- 
-   vendorSha256 = "sha256-3KNYG6RBnfFRgIoIyAe7QwAB56ZMF8bHdgt9Ghtod20=";
+You can't open the link as-is anyway (version should be filled). Generally, someone would evaluate that field from some scripting:
+```sh
+$ nix-instantiate --eval -A openorienteering-mapper.meta.changelog
+"https://github.com/OpenOrienteering/mapper/releases/tag/v0.9.5"
+```
