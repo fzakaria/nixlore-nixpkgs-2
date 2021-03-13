@@ -1,27 +1,23 @@
-From: "djwf" <djwf@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] empty: init at 0.6.21b
-Date: Sat, 13 Mar 2021 13:20:41 +0000
-Message-ID: <116067.rc593750581@nixpkgs.nixlore.dev>
-In-Reply-To: <116067.rc593438786@nixpkgs.nixlore.dev>
-References: <116067@nixpkgs.nixlore.dev> <116067.rc593438786@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_openorienteering-mapper:_0.9.4_=E2=86=92_0.9.5?=
+Date: Sat, 13 Mar 2021 13:21:44 +0000
+Message-ID: <116169.rc593750660@nixpkgs.nixlore.dev>
+In-Reply-To: <116169.patch.0149eb8a42c2@nixpkgs.nixlore.dev>
+References: <116169@nixpkgs.nixlore.dev> <116169.patch.0149eb8a42c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116067#discussion_r593750581
-X-GitHub-Login: djwf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116169#discussion_r593750660
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/empty/default.nix b/pkgs/tools/misc/empty/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  version = baseVersion + "+1-git-" + (builtins.substring 0 7 rev);
-> +  name = baseName + "-" + version;
-> +in stdenv.mkDerivation {
-> +  inherit name;
-> +
-> +  src = fetchgit {
-> +    inherit rev;
-> +    url = "https://git.code.sf.net/p/${name}/code";
+> diff --git a/pkgs/applications/gis/openorienteering-mapper/default.nix b/pkgs/applications/gis/openorienteering-mapper/default.nix
+> @@ -81,7 +89,8 @@ mkDerivation rec {
+>        and provides a free alternative to the existing proprietary solution.
+>      '';
+>      homepage = "https://www.openorienteering.org/apps/mapper/";
+> -    license = licenses.gpl3;
+> +    changelog = "${src.meta.homepage}/releases/tag/v${version}";
 
-This won't work - the repo is based on the name of the project (empty), and there's no version in the path.
+Can we use the full link here? Otherwise you can't easily open it in your browser from this file.
