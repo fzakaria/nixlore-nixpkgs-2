@@ -1,23 +1,54 @@
-From: "tashian" <tashian@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/step-ca: Declarative step-ca service
-Date: Sat, 13 Mar 2021 18:19:09 +0000
-Message-ID: <112322.c798734989@nixpkgs.nixlore.dev>
+Date: Sat, 13 Mar 2021 19:40:23 +0000
+Message-ID: <112322.c798773881@nixpkgs.nixlore.dev>
 In-Reply-To: <112322@nixpkgs.nixlore.dev>
 References: <112322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112322#issuecomment-798734989
-X-GitHub-Login: tashian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112322#issuecomment-798773881
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @mohe2015, just a thought I had today about what else would make certificate management easier in NixOS. If this belongs on some other forum let me know, I'd love to join in the discussion.
+@tashian I'm short on time right now but there actually already are options for enabling ACME. https://nixos.org/manual/nixos/stable/options.html#opt-services.nginx.virtualHosts._name_.enableACME is the option for nginx (Page loads really slow) and there exists the same option for apache2. As most services use these as reverse proxies almost every service has this builtin and otherwise you can and usually need to put them as a reverse proxy in front.
 
-I came across [this blog post from @Xe](https://christine.website/blog/prometheus-grafana-loki-nixos-2020-11-20) about setting up Grafana, Prometheus, loki, and node_exporter using NixOS. They mentioned doing TLS configuration using a custom CA. In their config it looks like they're pulling PEM files from an external HTTPS endpoint during setup.
+https://nixos.org/manual/nixos/stable/#module-security-acme-nginx is a bigger example from the official manual and I use step-ca in my test setup the following way:
 
-It got me wondering what it would take to make ACME and shorter-lived certs possible on the service level in NixOS, with automated renewal. Does NixOS have an ACME client that could be composed with services like NGINX that don't have internal ACME support? I think it would be an excellent complement to the `step-ca` package.
+```nix
+{
+  security.acme.server = "https://localhost:9443/acme/acme/directory";
+  security.acme.email = "root@example.org";
+  security.acme.acceptTerms = true;
 
-For step-ca we have a [TLS cert renewal approach that uses systemd timers](https://smallstep.com/docs/step-ca/certificate-authority-server-production#renewal-using-systemd-timers), but the cert-renewer@ service almost always needs to be overridden to make renewal work for a given service. Certificate files have to be installed into a service-specific location, or the service has to be sent a HUP signal or restarted, etc. And if you want to add configuration for mutual TLS authentication (we ❤️ mTLS), things get a little more complex because now clients need certs too.
+  services.step-ca = {
+    enable = true;
+    address = "127.0.0.1";
+    port = 9443;
+    intermediatePasswordFile = "/etc/nixos/secrets/pi-smallstep-ca"; # FIXME is world readable
+    settings = {
+      dnsNames = ["localhost"];
+      root = ../../../secrets/root_ca.crt;
+      crt = ../../../secrets/intermediate_ca.crt;
+      key = ../../../secrets/intermediate_ca.key;
+      db = {
+        type = "badger";
+        dataSource = "/var/lib/step-ca/db";
+      };
+      authority = {
+        provisioners = [
+          {
+            type = "ACME";
+            name = "acme";
+          }
+        ];
+      };
+    };
+  };
+}
+```
+https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/security/acme.nix contains the source of the acme module. The default seems to be checking daily for renewal which can also be configured. I don't know how good support for mTLS is but this would probably need to be implemented into nginx if it isn't already. If there is a simple config flag then you could also easily enable this in your local configuration.
 
-It would be amazing if there were some sort of NixOS cert management "sidecar" that just knew how do the right thing for a given service, and could be configured with an ACME CA.
+I don't know how well the services work with updating the certificate but that could probably be found out easily.
+Edit: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-servers/nginx/default.nix#L820 seems like nginx automatically reloads on renewal although I didn't read the code that thoroughly.
