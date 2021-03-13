@@ -1,42 +1,18 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "WillPower3309" <WillPower3309@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fatrace: 0.16.1 -> 0.16.2
-Date: Sat, 13 Mar 2021 05:08:11 +0000
-Message-ID: <116140.c797868674@nixpkgs.nixlore.dev>
-In-Reply-To: <116140@nixpkgs.nixlore.dev>
-References: <116140@nixpkgs.nixlore.dev>
+Subject: Query available configuration options
+Date: Sat, 13 Mar 2021 05:16:22 +0000
+Message-ID: <116141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116140#issuecomment-797868674
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116141
+X-GitHub-Login: WillPower3309
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116140` at b819ab8a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Nix does not currently offer a way to show configuration options. Many users expressed interest in a gentoo-like use flag system #12877, and this would be a prerequisite for that issue, although its a desirable feature in its own right as well.
 
-  1 package built successfully:
+A website similar to https://packages.gentoo.org/ and / or a command to show available config options for a given nix package would be the ideal implementation.
 
-- fatrace <https://gist.github.com/d9386aad4d13ca468abfddbcddd119b6>
-
-  2 suggestions:
-
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-which is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/os-specific/linux/fatrace/default.nix:18:3:
-```
-   |
-18 |   buildInputs = [ python3 which ];
-   |   ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/os-specific/linux/fatrace/default.nix:27:3:
-```
-   |
-27 |   meta = with lib; {
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/116141
