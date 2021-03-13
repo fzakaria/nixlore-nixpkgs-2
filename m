@@ -1,31 +1,60 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "Tom Hall" <tahall256@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pure-maps: fix wrapper to include python dependencies
-Date: Sat, 13 Mar 2021 15:09:12 +0000
-Message-ID: <116209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pure-maps: fix wrapper to include python dependencies
+Date: Sat, 13 Mar 2021 15:09:13 +0000
+Message-ID: <116209.patch.1a0cda55e3e7@nixpkgs.nixlore.dev>
+In-Reply-To: <116209@nixpkgs.nixlore.dev>
+References: <116209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116209/commits/1a0cda55e3e7ed2212af1bed033ff6c3bf4b3245
 X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-pure-maps currently only works in nix-shell, because it relies on propagatedBuildInputs to find its python dependencies. This PR builds the pythonPath and adds it to the wrapper produced by wrapQt.
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116209
-base-commit: d751ff883cafaf9183cdfb4a53a4c29f34bbe7ad
+ pkgs/applications/misc/pure-maps/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/pure-maps/default.nix b/pkgs/applications/misc/pure-maps/default.nix
+index 3ee87d58c083..c4871c5dc288 100644
+--- a/pkgs/applications/misc/pure-maps/default.nix
++++ b/pkgs/applications/misc/pure-maps/default.nix
+@@ -1,7 +1,7 @@
+ { lib, mkDerivation, fetchFromGitHub, wrapQtAppsHook
+ , qmake, qttools, kirigami2, qtquickcontrols2, qtlocation, qtsensors
+ , nemo-qml-plugin-dbus, mapbox-gl-qml, s2geometry
+-, python3, pyotherside, python3Packages
++, python3, pyotherside
+ }:
+ 
+ mkDerivation rec {
+@@ -16,12 +16,15 @@ mkDerivation rec {
+     fetchSubmodules = true;
+   };
+ 
+-  nativeBuildInputs = [ qmake python3 qttools wrapQtAppsHook ];
++  nativeBuildInputs = [
++    qmake python3 qttools wrapQtAppsHook python3.pkgs.wrapPython
++  ];
+   buildInputs = [
+     kirigami2 qtquickcontrols2 qtlocation qtsensors
+     nemo-qml-plugin-dbus pyotherside mapbox-gl-qml s2geometry
+   ];
+-  propagatedBuildInputs = with python3Packages; [ gpxpy pyxdg ];
++
++  pythonPath = with python3.pkgs; [ gpxpy pyxdg ];
+ 
+   postPatch = ''
+     substituteInPlace pure-maps.pro \
+@@ -32,8 +35,9 @@ mkDerivation rec {
+ 
+   dontWrapQtApps = true;
+   postInstall = ''
++    buildPythonPath "$out/share $pythonPath"
+     wrapQtApp $out/bin/pure-maps \
+-      --prefix PYTHONPATH : "$out/share"
++      --prefix PYTHONPATH : "$out/share:$program_PYTHONPATH"
+   '';
+ 
+   meta = with lib; {
