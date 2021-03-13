@@ -1,149 +1,37 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Query available configuration options
-Date: Sat, 13 Mar 2021 20:45:30 +0000
-Message-ID: <116141.c798783043@nixpkgs.nixlore.dev>
-In-Reply-To: <116141@nixpkgs.nixlore.dev>
-References: <116141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kgx: init at unstable-2021-03-13
+Date: Sat, 13 Mar 2021 20:50:22 +0000
+Message-ID: <116244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116141#issuecomment-798783043
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116244
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We currently have ~2 "use flags":
+###### Motivation for this change
 
-```
-# grep -rE '(\s|=|\?|\(|^)config\.(\w|\.)+\s+or(\s|$)' pkgs | grep -oE 'config\.(\w|\.)+' | sort | uniq -c
-      1 config.aegisub
-      1 config.ahoviewer.useUnrar
-     10 config.allowAliases
-      1 config.allowBroken
-      1 config.allowInsecurePredicate
-      1 config.allowUnfree
-      1 config.allowUnfreePredicate
-      1 config.allowUnsupportedSystem
-      1 config.allowlistedLicenses
-      1 config.android_sdk.accept_license
-      2 config.avahi
-      1 config.bind.enablePython
-      1 config.blacklistedLicenses
-      1 config.blocklistedLicenses
-      1 config.buildInputs
-      1 config.caffe
-      1 config.cairo.gl
-      1 config.checkMeta
-      1 config.checkMetaRecursively
-      2 config.chromium
-      1 config.clementine.cd
-      1 config.clementine.cloud
-      1 config.clementine.ipod
-      1 config.clementine.mtp
-      1 config.conky
-      1 config.coreclr.debug
-      1 config.cplex
-     15 config.cudaSupport
-      1 config.cudnnSupport
-      5 config.doCheckByDefault
-      1 config.emacsSupport
-      1 config.evilvte
-      1 config.evilwm.patches
-      1 config.extraDeps
-      1 config.fetchmtn
-      1 config.gams
-      1 config.ghostscript.cups
-      2 config.gnutls.guile
-      1 config.grub
-      1 config.gtk2.cups
-      3 config.i18n.defaultLocale
-      1 config.ihaskell.packages
-      1 config.inHydra
-      1 config.init
-      1 config.jetbrains.vmopts
-      1 config.joypixels.acceptLicense
-      1 config.kde_runtime.libcanberraWithoutGTK
-      1 config.kodi.enableAdvancedEmulatorLauncher
-      1 config.kodi.enableAdvancedLauncher
-      1 config.kodi.enableControllers
-      1 config.kodi.enableExodus
-      1 config.kodi.enableHyperLauncher
-      1 config.kodi.enableInputStreamAdaptive
-      1 config.kodi.enableJoystick
-      1 config.kodi.enableOSMCskin
-      1 config.kodi.enablePVRHDHomeRun
-      1 config.kodi.enablePVRHTS
-      1 config.kodi.enablePVRIPTVSimple
-      1 config.kodi.enableSVTPlay
-      1 config.kodi.enableSteamController
-      1 config.kodi.enableSteamLauncher
-      1 config.kodi.enableVFSLibarchive
-      1 config.kodi.enableVFSSFTP
-      1 config.libiodbc.gtk
-      1 config.libspotify
-      1 config.lxcfs.enableDebugBuild
-      1 config.makeFlags
-      1 config.meta
-      1 config.mplayer
-      1 config.mumble.jackSupport
-      1 config.mumble.speechdSupport
-      1 config.murmur.grpcSupport
-      1 config.murmur.iceSupport
-      1 config.neoload.accept_license
-      1 config.netbeans
-      1 config.nix.stateDir
-      2 config.nix.storeDir
-      1 config.nsd
-      1 config.oilrush.sha256
-      1 config.oilrush.url
-      1 config.packageOverrides
-      1 config.patches
-      1 config.pcmciaUtils.config
-      1 config.pcmciaUtils.firmware
-      1 config.perlDeps
-      1 config.perlPackageOverrides
-      1 config.permittedInsecurePackages
-      2 config.pidgin.gnutls
-      1 config.pidgin.openssl
-      2 config.planetary_annihilation
-      2 config.plugins
-      1 config.profanity
-     28 config.pulseaudio
-      1 config.rPackageOverrides
-      1 config.radare
-      1 config.retroarch
-      1 config.rsync
-      2 config.sane
-      1 config.scripts
-      1 config.simutrans.paksets
-      1 config.slock.conf
-      1 config.slstatus.conf
-      1 config.sourceFromHead.useLocalRepos
-      1 config.sox.enableLame
-      1 config.st.conf
-      1 config.st.extraLibs
-      1 config.st.patches
-      1 config.stdenv.userHook
-      1 config.steam.java
-      1 config.steam.primus
-      1 config.stoken
-      1 config.unison.enableX11
-      1 config.vim.cscope
-      1 config.vim.darwin
-      1 config.vim.ftNix
-      1 config.vim.gui
-      1 config.vim.lua
-      1 config.vim.multibyte
-      1 config.vim.nls
-      1 config.vim.perl
-      1 config.vim.python
-      1 config.vim.ruby
-      1 config.vim.tcl
-      1 config.vim.xim
-      1 config.vimacs.macvim
-      1 config.watchman.confFile
-      1 config.whitelistedLicenses
-      1 config.wine.build
-      1 config.wine.release
-      1 config.zathura.useMupdf
-```
+[King's Cross](https://gitlab.gnome.org/ZanderBrown/kgx) is a simple terminal emulator for GNOME. It's a popular terminal for use on mobile devices with Phosh.
+
+The last release (0.2.1) was tagged a year ago and a lot of changes have taken place since then, thus the unstable version is being submitted here.
+
+~~Upstream report for the missing `gio-unix-2.0` dependency (#36468): https://gitlab.gnome.org/ZanderBrown/kgx/-/issues/53~~ [Fixed](https://gitlab.gnome.org/ZanderBrown/kgx/-/commit/105adb6a8d09418a3ce622442aef6ae623dee787) by upstream
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116244
+base-commit: 86c7e9297d57437822ba166df98cc47f17ef255b
