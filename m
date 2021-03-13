@@ -1,110 +1,108 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "jcumming" <jcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] portfolio-filemanager: init at 0.9.10
-Date: Sat, 13 Mar 2021 23:53:21 +0000
-Message-ID: <116259.patch.39c0691ac487@nixpkgs.nixlore.dev>
-In-Reply-To: <116259@nixpkgs.nixlore.dev>
-References: <116259@nixpkgs.nixlore.dev>
+Subject: aarch64 stage-static-gcc-10.2.0 fails with missing assembler.
+Date: Sat, 13 Mar 2021 23:56:29 +0000
+Message-ID: <116260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116259/commits/39c0691ac487426d9f86ea506298789a2741a6bb
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116260
+X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/portfolio-filemanager/default.nix    | 71 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 73 insertions(+)
- create mode 100644 pkgs/applications/misc/portfolio-filemanager/default.nix
+**Describe the bug**
 
-diff --git a/pkgs/applications/misc/portfolio-filemanager/default.nix b/pkgs/applications/misc/portfolio-filemanager/default.nix
-new file mode 100644
-index 000000000000..6b4946976bf6
---- /dev/null
-+++ b/pkgs/applications/misc/portfolio-filemanager/default.nix
-@@ -0,0 +1,71 @@
-+{ lib
-+, python3
-+, fetchFromGitHub
-+, appstream-glib
-+, desktop-file-utils
-+, gettext
-+, glib
-+, gobject-introspection
-+, gtk3
-+, libhandy
-+, librsvg
-+, meson
-+, ninja
-+, pkg-config
-+, wrapGAppsHook
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "portfolio";
-+  version = "0.9.10";
-+
-+  format = "other";
-+
-+  src = fetchFromGitHub {
-+    owner = "tchx84";
-+    repo = "Portfolio";
-+    rev = "v${version}";
-+    sha256 = "06hk0kx6h8w263qa71bik68rg4r8qs94b6s60pyhzicfc822k0j4";
-+  };
-+
-+  postPatch = ''
-+    patchShebangs build-aux/meson
-+  '';
-+
-+  nativeBuildInputs = [
-+    appstream-glib
-+    desktop-file-utils
-+    gettext
-+    glib
-+    gobject-introspection
-+    gtk3
-+    meson
-+    ninja
-+    pkg-config
-+    wrapGAppsHook
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    gobject-introspection
-+    libhandy
-+    librsvg
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    pygobject3
-+  ];
-+
-+  postInstall = ''
-+    ln -s dev.tchx84.Portfolio "$out/bin/portfolio"
-+  '';
-+
-+  meta = with lib; {
-+    description = "A minimalist file manager for those who want to use Linux mobile devices";
-+    homepage = "https://github.com/tchx84/Portfolio";
-+    changelog = "https://github.com/tchx84/Portfolio/blob/v${version}/CHANGELOG.md";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 72fdc8cbbc4e..4766b24ab1b3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24711,6 +24711,8 @@ in
- 
-   ponymix = callPackage ../applications/audio/ponymix { };
- 
-+  portfolio-filemanager = callPackage ../applications/misc/portfolio-filemanager { };
-+
-   pothos = libsForQt5.callPackage ../applications/radio/pothos { };
- 
-   potrace = callPackage ../applications/graphics/potrace {};
+Off of nixpkgs/master rebuilding for a rpi3 on an x86_64 with binfmt_misc emulation on, the build fails during gcc bootstrapping with a missing assembler:
+
+```
+
+checking whether a default linker was specified... yes (/nix/store/3sjd4y2rdvxn9yqa33vqv9rqi1f23vha-aarch64-unknown-linux-gnu-binutil
+s-wrapper-2.35.1/bin/aarch64-unknown-linux-gnu-ld)
+configure: error: cannot execute: /nix/store/3sjd4y2rdvxn9yqa33vqv9rqi1f23vha-aarch64-unknown-linux-gnu-binutils-wrapper-2.35.1/bin/a
+arch64-unknown-linux-gnu-as: check --with-as or env. var. DEFAULT_ASSEMBLER
+yes
+```
+
+**To Reproduce**
+Steps to reproduce the behavior:
+
+On an x86_64 host, with:
+
+``` 
+boot.binfmt.emulatedSystems = [ "aarch64-linux" "armv7l-linux" ];
+```
+
+Try and deploy a `configuration.nix` of:
+
+```
+{ config, pkgs, lib, ... }:
+{
+  boot.loader.grub.enable = false;
+  boot.loader.raspberryPi = {
+    enable = true;
+    version = 3;
+    uboot.enable = true;
+  };
+
+  boot.kernelParams = ["cma=32M" "console=tty0" ];
+  boot.kernelPackages = pkgs.linuxPackages_rpi3;
+
+  hardware.enableRedistributableFirmware = true;
+  hardware.firmware = [ pkgs.wireless-regdb ];
+
+  fileSystems = {
+    "/boot/firmware" = {
+      device = "/dev/disk/by-label/FIRMWARE";
+      fsType = "vfat";
+      options = [ "nofail" "noauto" ];
+    };
+    "/" = {
+      device = "/dev/disk/by-label/NIXOS_SD";
+      fsType = "ext4";
+    };
+  };
+
+  swapDevices = [ { device = "/swapfile"; size = 8192; } ];
+
+  nixpkgs.crossSystem = { config = "aarch64-unknown-linux-gnu"; system = "aarch64-linux"; };
+  nixpkgs.localSystem = { config = "aarch64-unknown-linux-gnu"; system = "aarch64-linux"; };
+
+  environment.systemPackages = with pkgs; [
+    libraspberrypi vim git htop tmux picocom i2c-tools lsof gpio-utils libgpiod
+  ];
+
+  # image minimization
+  environment.noXlibs = lib.mkForce true;
+  services.xserver.enable = false;
+  services.xserver.desktopManager.xterm.enable = lib.mkForce false;
+  services.udisks2.enable = lib.mkForce false;
+  security.polkit.enable = lib.mkForce false;
+  boot.supportedFilesystems = lib.mkForce [ "vfat" ];
+  i18n.supportedLocales = lib.mkForce [ (config.i18n.defaultLocale + "/UTF-8") ];
+  system.stateVersion = "20.09";
+}
+```
+
+using:
+
+```
+NIXOS_CONFIG=$PWD/configuration.nix nixos-rebuild boot --build-host localhost --target-host root@xxx
+```
+
+**Expected behavior**
+
+Should build and deploy image to host xxx
+
+**Metadata**
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.84, NixOS, 21.05.git.fff6312e4c0M (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20201205_a5d85d0`
+ - nixpkgs: `/etc/nixos/nixpkgs`
+ ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/116260
