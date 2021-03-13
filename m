@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 99: podman-2.1.1: 1 advisory [7.5]
-Date: Fri, 12 Mar 2021 04:11:36 +0000
-Message-ID: <113495.closed.1615522296@nixpkgs.nixlore.dev>
-In-Reply-To: <113495@nixpkgs.nixlore.dev>
-References: <113495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] misc/vscode-extensions: improve scripts for updating VSC extensions
+Date: Sat, 13 Mar 2021 03:19:25 +0000
+Message-ID: <113280.c797857372@nixpkgs.nixlore.dev>
+In-Reply-To: <113280@nixpkgs.nixlore.dev>
+References: <113280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113495
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113280#issuecomment-797857372
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> Hopefully fixed doc build by giving the file a valid name
+
+It did.
