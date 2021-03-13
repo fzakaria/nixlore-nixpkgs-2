@@ -1,17 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-env can't list out paths for pkgsCross.*
-Date: Sat, 13 Mar 2021 21:29:13 +0000
-Message-ID: <116207.c798788505@nixpkgs.nixlore.dev>
-In-Reply-To: <116207@nixpkgs.nixlore.dev>
-References: <116207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tea: init at 0.7.0
+Date: Sat, 13 Mar 2021 21:32:18 +0000
+Message-ID: <116239.rc593803964@nixpkgs.nixlore.dev>
+In-Reply-To: <116239.patch.6c61c8cad25a@nixpkgs.nixlore.dev>
+References: <116239@nixpkgs.nixlore.dev> <116239.patch.6c61c8cad25a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116207#issuecomment-798788505
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116239#discussion_r593803964
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably multiple issues. Have seen that problem with building xwayland for aarch64 too. Removing makeWrapper helps but probably breaks it :(. But the deps don't cross-build anyway so never got that far for now.
+> diff --git a/pkgs/tools/misc/tea/default.nix b/pkgs/tools/misc/tea/default.nix
+> @@ -0,0 +1,21 @@
+> +{ lib, buildGoModule, fetchgit }:
+> +
+> +buildGoModule rec {
+> +  pname = "tea";
+> +  version = "v0.7.0";
 
-Was thinking about opening an issue but got caught up trying to find the issue -- to no avail. Not currently at my machine, might post it later.
+The numerical representation is enough.
+
+```suggestion
+  version = "0.7.0";
+```
