@@ -1,15 +1,15 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] prometheus-jitsi-exporter: init at 0.2.18
-Date: Sat, 13 Mar 2021 12:37:10 +0000
-Message-ID: <116037.merged.1615639030@nixpkgs.nixlore.dev>
-In-Reply-To: <116037@nixpkgs.nixlore.dev>
-References: <116037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 7zz: init at 21.01
+Date: Sat, 13 Mar 2021 13:21:02 +0000
+Message-ID: <116054.c798367551@nixpkgs.nixlore.dev>
+In-Reply-To: <116054@nixpkgs.nixlore.dev>
+References: <116054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116037
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116054#issuecomment-798367551
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3971cda05fdf7f3eaacb868f276f4ab066483d08.
+Result of `nixpkgs-review pr 116054` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
