@@ -1,18 +1,25 @@
-From: "WillPower3309" <WillPower3309@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Query available configuration options
-Date: Sat, 13 Mar 2021 05:16:22 +0000
-Message-ID: <116141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: add option changeMaxTootChars
+Date: Sat, 13 Mar 2021 05:28:00 +0000
+Message-ID: <116104.rc593612128@nixpkgs.nixlore.dev>
+In-Reply-To: <116104.rc593510576@nixpkgs.nixlore.dev>
+References: <116104@nixpkgs.nixlore.dev> <116104.rc593510576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116141
-X-GitHub-Login: WillPower3309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116104#discussion_r593612128
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nix does not currently offer a way to show configuration options. Many users expressed interest in a gentoo-like use flag system #12877, and this would be a prerequisite for that issue, although its a desirable feature in its own right as well.
+> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+> @@ -216,6 +217,12 @@ in {
+>          default = true;
+>        };
+>  
+> +      changeMaxTootChars = lib.mkOption {
+> +        description = "Change maximum allowed character count. Default 500 character count.";
+> +        type = lib.types.nullOr lib.types.int;
+> +        default = null;
 
-A website similar to https://packages.gentoo.org/ and / or a command to show available config options for a given nix package would be the ideal implementation.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/116141
+The `MAX_TOOT_CHARS` parameter is responsible for the number of characters. If it is not in the variables, then the `MAX_CHARS` value will be by default - 500 characters.
