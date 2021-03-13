@@ -1,33 +1,37 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "bramd" <bramd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/52] xfce: update to version 4.16
-Date: Sat, 13 Mar 2021 15:43:55 +0000
-Message-ID: <114567.c798532019@nixpkgs.nixlore.dev>
-In-Reply-To: <114567@nixpkgs.nixlore.dev>
-References: <114567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] brltty: 6.1 -> 6.3; nixos/brltty: use upstream units
+Date: Sat, 13 Mar 2021 22:26:30 +0000
+Message-ID: <114745.c798795258@nixpkgs.nixlore.dev>
+In-Reply-To: <114745@nixpkgs.nixlore.dev>
+References: <114745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114567#issuecomment-798532019
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114745#issuecomment-798795258
+X-GitHub-Login: bramd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> builder for '/nix/store/2rjsw7dlq6s0f1zf89zn37rj9g3sbf1z-xmonad-log-applet-xfce4-unstable-2017-09-15.drv' failed with exit code 1; last 10 log lines:
->   configure: error: Package requirements (libxfce4panel-1.0 >= 4.6.0) were not met:
-> 
->   No package 'libxfce4panel-1.0' found
-> 
->   Consider adjusting the PKG_CONFIG_PATH environment variable if you
->   installed software in a non-standard prefix.
-> 
->   Alternatively, you may set the environment variables LIBPANEL_CFLAGS
->   and LIBPANEL_LIBS to avoid the need to call pkg-config.
->   See the pkg-config man page for more details.
-> ```
+@rnhmjoj OK, first of all the device is showing:
 
-`xmonad-log-applet-xfce4` seems to be unmaintained. The last commit in https://github.com/kalj/xmonad-log-applet was on Sep 15, 2017.
+```
+[root@nixos:~]# systemctl status dev-ttyUSB0.device
+● dev-ttyUSB0.device - USB1.1 UHCI Controller
+   Follow: unit currently follows state of sys-devices-pci0000:00-0000:00:11.0-0000:02:00.0-usb1-1\x2d2-1\x2d2.1-1\x2d2.1:1.0-ttyUSB0-tty-ttyUSB0.device
+     Loaded: loaded
+     Active: active (plugged) since Sat 2021-03-13 22:09:03 CET; 34min ago
+     Device: /sys/devices/pci0000:00/0000:00:11.0/0000:02:00.0/usb1/1-2/1-2.1/1-2.1:1.0/ttyUSB0/tty/ttyUSB0
+```
 
-It is not compatible with the new xfce4-panel version.
+The brltty-device@ttyUSB0 unit is present, but doesn't seem to get activated:
 
-It was being packaged only by Fedora and Funtoo besides nixpkgs, according to [repology](https://repology.org/project/xmonad-log-applet/versions). And Fedora is just [removing it from their repository](https://src.fedoraproject.org/rpms/xmonad-log-applet/tree/rawhide). Probably we also have no viable alternative other than removing it from nixpkgs.
+```
+[root@nixos:~]# systemctl status brltty-device@dev-ttyUSB0
+● brltty-device@dev-ttyUSB0.service - Braille Device: dev/ttyUSB0
+     Loaded: loaded (/nix/store/i6m6ik31fpc3qap5aln9zq9pabwid80c-brltty-6.3/lib/systemd/system/brltty-device@.service; static)
+     Active: inactive (dead)
+       Docs: man:brltty(1)
+             http://brltty.app/
+```
+
+Any ideas what to try next?
