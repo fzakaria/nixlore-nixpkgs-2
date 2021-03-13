@@ -1,22 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mat2: init at 0.12.0
-Date: Sat, 13 Mar 2021 09:11:25 +0000
-Message-ID: <116005.rc593725378@nixpkgs.nixlore.dev>
-In-Reply-To: <116005.rc593373310@nixpkgs.nixlore.dev>
-References: <116005@nixpkgs.nixlore.dev> <116005.rc593373310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.werkzeug,python3Packages.aiohttp,python3Packages.async-upnp-client: fix build; pythonPackages.urllib3: disable failing test
+Date: Sat, 13 Mar 2021 09:45:58 +0000
+Message-ID: <115564.rc593728990@nixpkgs.nixlore.dev>
+In-Reply-To: <115564.rc593713687@nixpkgs.nixlore.dev>
+References: <115564@nixpkgs.nixlore.dev> <115564.rc593713687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116005#discussion_r593725378
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115564#discussion_r593728990
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2616,6 +2616,8 @@ in
+> diff --git a/pkgs/development/python-modules/urllib3/default.nix b/pkgs/development/python-modules/urllib3/default.nix
+> @@ -46,6 +46,10 @@ buildPythonPackage rec {
+>      trustme
+>    ];
 >  
->    massren = callPackage ../tools/misc/massren { };
->  
-> +  mat2 = with python3.pkgs; toPythonApplication mat2;
+> +  disabledTests = [
+> +    "test_connection_closed_on_read_timeout_preload_false"
 
-I think I got it: `kdialog` is an alias for `plasma5Packages.kdialog`.
+pushed 2e0b261da8c4a08d642bcbf115ffbca5d69ff481 to staging-next
