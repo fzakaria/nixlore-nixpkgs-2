@@ -1,24 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "bb2020" <bb2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-chrome: add optional libva and vulkan support
-Date: Sat, 13 Mar 2021 11:06:30 +0000
-Message-ID: <116007.rc593737047@nixpkgs.nixlore.dev>
-In-Reply-To: <116007.rc592816456@nixpkgs.nixlore.dev>
-References: <116007@nixpkgs.nixlore.dev> <116007.rc592816456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 7zz: init at 21.01
+Date: Sat, 13 Mar 2021 11:40:11 +0000
+Message-ID: <116054.c798214793@nixpkgs.nixlore.dev>
+In-Reply-To: <116054@nixpkgs.nixlore.dev>
+References: <116054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116007#discussion_r593737047
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116054#issuecomment-798214793
+X-GitHub-Login: bb2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
-> @@ -39,6 +39,9 @@
->  
->  , gsettings-desktop-schemas
->  , gnome3
-> +
-> +# For video acceleration under libva
-> +, libvaSupport ? true, libva ? null
-
-Might depend on the reviewer but AFAIK most are currently trying to avoid it whenever possible (i.e. almost always).
+It is sad we don't have the source code. It can't replace `p7zip` in this regard.
