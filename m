@@ -1,41 +1,42 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] age: 1.0.0-beta6 -> 1.0.0-rc.1
-Date: Sat, 13 Mar 2021 10:35:40 +0000
-Message-ID: <116170.patch.7ad770e2cc4c@nixpkgs.nixlore.dev>
-In-Reply-To: <116170@nixpkgs.nixlore.dev>
-References: <116170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oppai-ng: 4.0.0 -> 4.1.0
+Date: Sat, 13 Mar 2021 10:39:22 +0000
+Message-ID: <116165.c798129086@nixpkgs.nixlore.dev>
+In-Reply-To: <116165@nixpkgs.nixlore.dev>
+References: <116165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116170/commits/7ad770e2cc4c263b3358b1f82d208c8442c2e095
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116165#issuecomment-798129086
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/FiloSottile/age/releases/tag/v1.0.0-rc.1
----
- pkgs/tools/security/age/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 116165` at ee804544 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/age/default.nix b/pkgs/tools/security/age/default.nix
-index 74a2bb7a6206..e15618da3f18 100644
---- a/pkgs/tools/security/age/default.nix
-+++ b/pkgs/tools/security/age/default.nix
-@@ -2,14 +2,14 @@
- 
- buildGoModule rec {
-   pname = "age";
--  version = "1.0.0-beta6";
--  vendorSha256 = "sha256-FTByNpLkWWHAWe5wVDRBGtKap/5+XGHeBMQAIdlPCkA=";
-+  version = "1.0.0-rc.1";
-+  vendorSha256 = "1qx6pkhq00y0lsi6f82g8hxxh65zk1c0ls91ap6hdlj7ch79bhl2";
- 
-   src = fetchFromGitHub {
-     owner = "FiloSottile";
-     repo = "age";
-     rev = "v${version}";
--    sha256 = "sha256-1LCcCEf2/R0am0jpA8yKl44+AoUFkbepxp9V6/nZkBQ=";
-+    sha256 = "1n25wip4qnd3v9ial1apc2ybx10b9z6lwz7flyss6kvj3x5g9jd1";
-   };
- 
-   meta = with lib; {
+  1 package built successfully:
+
+- oppai-ng <https://gist.github.com/d6fda3c3365b924abb299047fa1d5aa7>
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/tools/misc/oppai-ng/default.nix:16:3:
+```
+   |
+16 |   buildPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/misc/oppai-ng/default.nix:21:3:
+```
+   |
+21 |   installPhase = ''
+   |   ^
+```
