@@ -1,32 +1,35 @@
-From: "j4m3s-s" <j4m3s-s@users.noreply.github.com>
+From: "James Landrein" <github@j4m3s.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tea: init at 0.7.0
-Date: Sat, 13 Mar 2021 19:01:20 +0000
-Message-ID: <116239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Add @j4m3s-s as maintainer
+Date: Sat, 13 Mar 2021 19:01:21 +0000
+Message-ID: <116239.patch.6a1b53a28c6f@nixpkgs.nixlore.dev>
+In-Reply-To: <116239@nixpkgs.nixlore.dev>
+References: <116239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116239/commits/6a1b53a28c6f4b943fa311944075a1d3b7575002
 X-GitHub-Login: j4m3s-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add gitea cli tool
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116239
-base-commit: 68e00abfcbdccf4786a321ebb66d4c3d5a4a1d9a
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a9bf9e61f97b..6607d32fc443 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4147,6 +4147,12 @@
+     github = "j0hax";
+     githubId = 3802620;
+   };
++  j4m3s = {
++    name = "James Landrein";
++    email = "github@j4m3s.eu";
++    github = "j4m3s-s";
++    githubId = 9413812;
++  };
+   jacg = {
+     name = "Jacek Generowicz";
+     email = "jacg@my-post-office.net";
