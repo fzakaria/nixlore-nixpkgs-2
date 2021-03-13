@@ -1,39 +1,41 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] age: 1.0.0-beta6 -> 1.0.0-rc.1
-Date: Sat, 13 Mar 2021 10:35:39 +0000
-Message-ID: <116170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] age: 1.0.0-beta6 -> 1.0.0-rc.1
+Date: Sat, 13 Mar 2021 10:35:40 +0000
+Message-ID: <116170.patch.7ad770e2cc4c@nixpkgs.nixlore.dev>
+In-Reply-To: <116170@nixpkgs.nixlore.dev>
+References: <116170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116170/commits/7ad770e2cc4c263b3358b1f82d208c8442c2e095
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Release notes: https://github.com/FiloSottile/age/releases/tag/v1.0.0-rc.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- age
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116170
-base-commit: 782afeb11c75caeea52b8ac780ce8f17541f8361
+ pkgs/tools/security/age/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/age/default.nix b/pkgs/tools/security/age/default.nix
+index 74a2bb7a6206..e15618da3f18 100644
+--- a/pkgs/tools/security/age/default.nix
++++ b/pkgs/tools/security/age/default.nix
+@@ -2,14 +2,14 @@
+ 
+ buildGoModule rec {
+   pname = "age";
+-  version = "1.0.0-beta6";
+-  vendorSha256 = "sha256-FTByNpLkWWHAWe5wVDRBGtKap/5+XGHeBMQAIdlPCkA=";
++  version = "1.0.0-rc.1";
++  vendorSha256 = "1qx6pkhq00y0lsi6f82g8hxxh65zk1c0ls91ap6hdlj7ch79bhl2";
+ 
+   src = fetchFromGitHub {
+     owner = "FiloSottile";
+     repo = "age";
+     rev = "v${version}";
+-    sha256 = "sha256-1LCcCEf2/R0am0jpA8yKl44+AoUFkbepxp9V6/nZkBQ=";
++    sha256 = "1n25wip4qnd3v9ial1apc2ybx10b9z6lwz7flyss6kvj3x5g9jd1";
+   };
+ 
+   meta = with lib; {
