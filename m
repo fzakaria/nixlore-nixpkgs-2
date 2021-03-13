@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powershell: 7.1.0 -> 7.1.1
-Date: Fri, 12 Mar 2021 16:18:24 +0000
-Message-ID: <110208.closed.1615565904@nixpkgs.nixlore.dev>
-In-Reply-To: <110208@nixpkgs.nixlore.dev>
-References: <110208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] deno: 1.6.3 -> 1.8.0 -> 1.8.1
+Date: Sat, 13 Mar 2021 11:32:15 +0000
+Message-ID: <110156.c798202483@nixpkgs.nixlore.dev>
+In-Reply-To: <110156@nixpkgs.nixlore.dev>
+References: <110156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110208
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110156#issuecomment-798202483
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+updated to 1.8.1 still need to resolve the mac issue
