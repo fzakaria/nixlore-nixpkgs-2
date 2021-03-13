@@ -1,90 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kevung" <kevung@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sdk-cpp: propagate Security framework
-Date: Sat, 13 Mar 2021 00:48:35 +0000
-Message-ID: <116099.c797834684@nixpkgs.nixlore.dev>
-In-Reply-To: <116099@nixpkgs.nixlore.dev>
-References: <116099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cockatrice: 2.8.0 -> 2.8.1-beta
+Date: Sat, 13 Mar 2021 00:52:39 +0000
+Message-ID: <116100.rc593530917@nixpkgs.nixlore.dev>
+In-Reply-To: <116100.rc593514341@nixpkgs.nixlore.dev>
+References: <116100@nixpkgs.nixlore.dev> <116100.rc593514341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116099#issuecomment-797834684
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116100#discussion_r593530917
+X-GitHub-Login: kevung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/games/cockatrice/default.nix b/pkgs/games/cockatrice/default.nix
+> @@ -4,7 +4,7 @@
+>  
+>  mkDerivation rec {
+>    pname = "cockatrice";
+> -  version = "2021-01-26-Release-2.8.0";
+> +  version = "2021-02-03-Development-2.8.1-beta";
+>  
+>    src = fetchFromGitHub {
+>      owner = "Cockatrice";
 
-Result of `nixpkgs-review pr 116099` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package marked as broken and skipped:
-
-- nix-exec
-
-2 packages blacklisted:
-
-- tests.nixos-functions.nixos-test
-- tests.nixos-functions.nixosTest-test
-
-  1 package failed to build and already failed to build on hydra master:
-
-- libnixxml: log was empty
-
-56 packages built:
-
-- aws-c-event-stream
-- aws-c-io
-- aws-sdk-cpp
-- bundix
-- cabal2nix
-- cachix
-- common-updater-scripts
-- crate2nix
-- crystal2nix
-- dep2nix
-- fusionInventory
-- go2nix
-- haskellPackages.cachix
-- haskellPackages.hercules-ci-agent
-- haskellPackages.hercules-ci-cnix-expr
-- haskellPackages.hercules-ci-cnix-store
-- haskellPackages.nix-paths
-- haskellPackages.update-nix-fetchgit
-- hercules-ci-agent
-- hydra-unstable
-- lispPackages.quicklisp-to-nix
-- lispPackages.quicklisp-to-nix-system-info
-- nix (nixStable)
-- nix-bundle
-- nix-direnv
-- nix-doc
-- nix-du
-- nix-index
-- nix-pin
-- nix-plugins
-- nix-prefetch
-- nix-prefetch-bzr
-- nix-prefetch-cvs
-- nix-prefetch-docker
-- nix-prefetch-git
-- nix-prefetch-hg
-- nix-prefetch-scripts
-- nix-prefetch-svn
-- nix-serve
-- nix-update
-- nix-update-source
-- nixFlakes (nixUnstable)
-- nixos-generators
-- nixos-rebuild
-- nixos-shell
-- nixpkgs-review
-- nixui
-- python38Packages.nix-kernel
-- python38Packages.nixpkgs
-- python38Packages.pythonix
-- python39Packages.nix-kernel
-- python39Packages.nixpkgs
-- python39Packages.pythonix
-- update-nix-fetchgit
-- vgo2nix
-- vulnix
+I am absolutely sorry... This should be fixed now. Thank you.
