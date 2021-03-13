@@ -1,15 +1,19 @@
-From: "bb2020" <bb2020@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 7zz: init at 21.01
-Date: Sat, 13 Mar 2021 11:40:11 +0000
-Message-ID: <116054.c798214793@nixpkgs.nixlore.dev>
-In-Reply-To: <116054@nixpkgs.nixlore.dev>
-References: <116054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-chrome: add optional libva and vulkan support
+Date: Sat, 13 Mar 2021 11:47:33 +0000
+Message-ID: <116007.r611590972@nixpkgs.nixlore.dev>
+In-Reply-To: <116007@nixpkgs.nixlore.dev>
+References: <116007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116054#issuecomment-798214793
-X-GitHub-Login: bb2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116007#pullrequestreview-611590972
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is sad we don't have the source code. It can't replace `p7zip` in this regard.
+Approved.
+
+@jflanglois hope you don't mind my minor edits. The diff LGTM now so let's go ahead and merge it :) Thank you for this contribution!
+
+Reviewed-by: primeos <primeos@users.noreply.github.com>
