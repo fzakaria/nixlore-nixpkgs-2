@@ -1,15 +1,27 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages.elm-{language-server,tooling,review}: Update versions
-Date: Sat, 13 Mar 2021 13:19:44 +0000
-Message-ID: <113018.c798365663@nixpkgs.nixlore.dev>
-In-Reply-To: <113018@nixpkgs.nixlore.dev>
-References: <113018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.importlib-metadata: 1.7.0 -> 3.4.0
+Date: Sat, 13 Mar 2021 21:38:46 +0000
+Message-ID: <113028.rc593804648@nixpkgs.nixlore.dev>
+In-Reply-To: <113028.rc593258330@nixpkgs.nixlore.dev>
+References: <113028@nixpkgs.nixlore.dev> <113028.rc593258330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113018#issuecomment-798365663
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113028#discussion_r593804648
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build elmPackages
+> diff --git a/pkgs/development/python-modules/importlib-metadata/2.nix b/pkgs/development/python-modules/importlib-metadata/2.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  propagatedBuildInputs = [ zipp ]
+> +    ++ lib.optionals (!isPy3k) [ pathlib2 contextlib2 configparser ];
+> +
+> +  doCheck = false; # Cyclic dependencies.
+> +
+> +  # removing test_main.py - it requires 'pyflakefs'
+> +  # and adding `pyflakefs` to `checkInputs` causes infinite recursion.
+> +  preCheck = ''
+
+Ups, that should have been part. Thanks.
