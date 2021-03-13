@@ -1,43 +1,40 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] cassandra: Invoke install hooks
-Date: Sat, 13 Mar 2021 09:16:33 +0000
-Message-ID: <116157.patch.c65af3f1e182@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] gh: 1.5.0 -> 1.6.0
+Date: Sat, 13 Mar 2021 09:16:34 +0000
+Message-ID: <116157.patch.1411652ecf32@nixpkgs.nixlore.dev>
 In-Reply-To: <116157@nixpkgs.nixlore.dev>
 References: <116157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116157/commits/c65af3f1e1825c7f69a3663498d4610b29b3902a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116157/commits/1411652ecf32cae2b30ca5816db7f9fde994d400
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @r-rmcgibbo for pointing that out
-
-(cherry picked from commit d18e47b7609fba0d71a55dfec077a5d0c1a176bc)
+https://github.com/cli/cli/releases/tag/v1.6.0
+(cherry picked from commit a7251011a677cee38eb81d0b57a28f82f0f84253)
 ---
- pkgs/servers/nosql/cassandra/generic.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../version-management/git-and-tools/gh/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/nosql/cassandra/generic.nix b/pkgs/servers/nosql/cassandra/generic.nix
-index f89b61217184..df1fb37992d5 100644
---- a/pkgs/servers/nosql/cassandra/generic.nix
-+++ b/pkgs/servers/nosql/cassandra/generic.nix
-@@ -31,6 +31,8 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ makeWrapper coreutils ];
+diff --git a/pkgs/applications/version-management/git-and-tools/gh/default.nix b/pkgs/applications/version-management/git-and-tools/gh/default.nix
+index 38413f990a01..1d9941f27786 100644
+--- a/pkgs/applications/version-management/git-and-tools/gh/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/gh/default.nix
+@@ -2,13 +2,13 @@
  
-   installPhase = ''
-+    runHook preInstall
-+
-     mkdir $out
-     mv * $out
+ buildGoModule rec {
+   pname = "gh";
+-  version = "1.5.0";
++  version = "1.6.0";
  
-@@ -86,6 +88,8 @@ stdenv.mkDerivation rec {
-     done
+   src = fetchFromGitHub {
+     owner = "cli";
+     repo = "cli";
+     rev = "v${version}";
+-    sha256 = "1f23b8bn867b4zihz8m91xmkclcw1jnqkwi06klhm5576akahigq";
++    sha256 = "1bylkv3rdz3imy8q4mix6n2yrsmc407c4mddv9l8hm23dxxfj8zh";
+   };
  
-     wrapProgram $out/bin/cqlsh --prefix PATH : ${python}/bin
-+
-+    runHook postInstall
-     '';
- 
-   passthru = {
+   vendorSha256 = "00adc0xjrkjrjh0gxk55vhpgxb5x0j5ialzrdvhlrvhpnb44qrcq";
