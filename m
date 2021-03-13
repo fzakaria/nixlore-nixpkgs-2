@@ -1,30 +1,30 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] nodejs-14_x: 14.15.4 -> 14.15.5
-Date: Sat, 13 Mar 2021 09:17:17 +0000
-Message-ID: <116157.patch.1144490cf941@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] nodejs-12_x: 12.20.1 -> 12.20.2
+Date: Sat, 13 Mar 2021 09:17:18 +0000
+Message-ID: <116157.patch.a77e34762f49@nixpkgs.nixlore.dev>
 In-Reply-To: <116157@nixpkgs.nixlore.dev>
 References: <116157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116157/commits/1144490cf941889f0da0e59f2ea7855521e7f3c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116157/commits/a77e34762f495e7041612ed2ade3cac241de39d8
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nodejs/node/releases/tag/v14.15.5
-(cherry picked from commit e25c04cf56bfab015da7dff62cfd30a3678358bc)
+https://github.com/nodejs/node/releases/tag/v12.20.2
+(cherry picked from commit ac2784162ff5d26dcd291efc5adcf6ce86695924)
 ---
- pkgs/development/web/nodejs/v14.nix | 8 ++++----
+ pkgs/development/web/nodejs/v12.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v14.nix b/pkgs/development/web/nodejs/v14.nix
-index 64439688c166..ee8ea72c05ea 100644
---- a/pkgs/development/web/nodejs/v14.nix
-+++ b/pkgs/development/web/nodejs/v14.nix
+diff --git a/pkgs/development/web/nodejs/v12.nix b/pkgs/development/web/nodejs/v12.nix
+index ab082612c9d4..9c5975a6e490 100644
+--- a/pkgs/development/web/nodejs/v12.nix
++++ b/pkgs/development/web/nodejs/v12.nix
 @@ -1,4 +1,4 @@
--{ callPackage, openssl, python3, stdenv, enableNpm ? true }:
-+{ callPackage, openssl, python3, lib, stdenv, enableNpm ? true }:
+-{ callPackage, openssl, icu, python2, stdenv, enableNpm ? true }:
++{ callPackage, openssl, icu, python2, lib, stdenv, enableNpm ? true }:
  
  let
    buildNodejs = callPackage ./nodejs.nix {
@@ -32,10 +32,10 @@ index 64439688c166..ee8ea72c05ea 100644
  in
    buildNodejs {
      inherit enableNpm;
--    version = "14.15.4";
--    sha256 = "177cxp4fhmglyx035j8smiy1bp5fz6q2phlcl0a2mdbldkvfrdxd";
+-    version = "12.20.1";
+-    sha256 = "0lqq6a2byw4qmig98j45gqnl0593xdhx1dr9k7x2nnvhblrfw3p0";
 -    patches = stdenv.lib.optional stdenv.isDarwin ./bypass-xcodebuild.diff;
-+    version = "14.15.5";
-+    sha256 = "0nv576mlmnf8pfs6yn7vsvwyg0a0xvs7m9pm4k131zjqx501v6z1";
++    version = "12.20.2";
++    sha256 = "0g3dxip7b5j7fzkw4b82ln93fphxn1zpdizbj1ikjv3hy00dc6ln";
 +    patches = lib.optional stdenv.isDarwin ./bypass-xcodebuild.diff;
    }
