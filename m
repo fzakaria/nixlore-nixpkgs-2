@@ -1,36 +1,20 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "stuebinm" <stuebinm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust-analyzer-unwrapped: unstable-2021-03-01 -> unstable-2021-03-08
-Date: Sat, 13 Mar 2021 13:00:38 +0000
-Message-ID: <116188.patch.242823ac2c86@nixpkgs.nixlore.dev>
-In-Reply-To: <116188@nixpkgs.nixlore.dev>
-References: <116188@nixpkgs.nixlore.dev>
+Subject: nextcloud: how to configure caching / no extraOptions-like hook?
+Date: Sat, 13 Mar 2021 13:01:49 +0000
+Message-ID: <116189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116188/commits/242823ac2c8629830cfa05547d97a6c36f7308f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116189
+X-GitHub-Login: stuebinm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/rust-analyzer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Currently, the nextcloud modules has a set list of config options (in `services.nextcloud.config`), and no `extraOptions`-style hook for freeform text which should be appended to nextcloud's configuration file.
 
-diff --git a/pkgs/development/tools/rust/rust-analyzer/default.nix b/pkgs/development/tools/rust/rust-analyzer/default.nix
-index e9a5150befa3..60a4a7b1cb1d 100644
---- a/pkgs/development/tools/rust/rust-analyzer/default.nix
-+++ b/pkgs/development/tools/rust/rust-analyzer/default.nix
-@@ -2,10 +2,10 @@
- 
- {
-   rust-analyzer-unwrapped = callPackage ./generic.nix rec {
--    rev = "2021-03-01";
-+    rev = "2021-03-08";
-     version = "unstable-${rev}";
--    sha256 = "10x4fk1nxk548cfxrbfvz0kpa2r955d0bcnxxn8k8zmrdqxs3sph";
--    cargoSha256 = "02s6qnq61vifx59hnbaalqmfvp8anfik62y6rzy3rwm1l9r85qrz";
-+    sha256 = "sha256-PqYU9WiEXfrVQCmbib2NiUtQnwWg863QoHS+Y0WVZw4=";
-+    cargoSha256 = "sha256-fcsbCjFH+EQ5dxeuS0Q/hYyobA7mMcgCekKmUgDX0ig=";
-   };
- 
-   rust-analyzer = callPackage ./wrapper.nix {} {
+In particular, I am unable to figure out how to set up redis caching with the nextcloud module — the description for [services.nextcloud.caching.redis](https://search.nixos.org/options?channel=20.09&show=services.nextcloud.caching.redis&from=0&size=50&sort=relevance&query=services.nextcloud.caching.redis) states that "you still need to enable Redis in your config.php", but there is no description of how to do that, and no corresponding option in the module.
+
+I think the module should offer something like `services.nextcloud.config.extraOptions`, particular since this is probably also an issue for other possible configurations of nextcloud (given that its [full list of configuration paramaters](https://docs.nextcloud.com/server/14/admin_manual/configuration_server/config_sample_php_parameters.html) is prohibitively long) — or am I just missing something obvious?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/116189
