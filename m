@@ -1,35 +1,37 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "Pamplemousse" <xav.maso@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ipmitool: fix security vulnerability
-Date: Sat, 13 Mar 2021 22:09:44 +0000
-Message-ID: <116250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ipmitool: fix security vulnerability
+Date: Sat, 13 Mar 2021 22:09:45 +0000
+Message-ID: <116250.patch.bf1beb93c53a@nixpkgs.nixlore.dev>
+In-Reply-To: <116250@nixpkgs.nixlore.dev>
+References: <116250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116250/commits/bf1beb93c53ac452eebea706a27d3ca7bf9eb8db
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Relates to #90825 .
-Version 1.8.18 is not released yet.
-So apply patch to fix security vulnerability.
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Pamplemousse <xav.maso@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116250
-base-commit: 04a37553f2fcd6f2f513b8e81b7e8e20ebf62d2b
+ pkgs/tools/system/ipmitool/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/tools/system/ipmitool/default.nix b/pkgs/tools/system/ipmitool/default.nix
+index 2f0e2c600d0a..e7d6130ffa60 100644
+--- a/pkgs/tools/system/ipmitool/default.nix
++++ b/pkgs/tools/system/ipmitool/default.nix
+@@ -22,6 +22,11 @@ stdenv.mkDerivation {
+       url = "https://github.com/ipmitool/ipmitool/commit/5db314f694f75c575cd7c9ffe9ee57aaf3a88866.patch";
+       sha256 = "01niwrgajhrdhl441gzmw6v1r1yc3i8kn98db4b6smfn5fwdp1pa";
+     })
++    (fetchpatch {
++      name = "CVE-2020-5208.patch";
++      url = "https://github.com/ipmitool/ipmitool/commit/e824c23316ae50beb7f7488f2055ac65e8b341f2.patch";
++      sha256 = "sha256-X7MnoX2fzByRpRY4p33xetT+V2aehlQ/qU+aeaqtTUY=";
++    })
+   ];
+ 
+   buildInputs = [ openssl ];
