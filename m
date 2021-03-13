@@ -1,19 +1,20 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 89.0.4389.82 -> 89.0.4389.90
-Date: Sat, 13 Mar 2021 19:59:14 +0000
-Message-ID: <116176.r611629081@nixpkgs.nixlore.dev>
-In-Reply-To: <116176@nixpkgs.nixlore.dev>
-References: <116176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gupnp-igd: 0.2.5 -> 1.2.0
+Date: Sat, 13 Mar 2021 20:06:27 +0000
+Message-ID: <116118.c798777532@nixpkgs.nixlore.dev>
+In-Reply-To: <116118@nixpkgs.nixlore.dev>
+References: <116118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116176#pullrequestreview-611629081
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116118#issuecomment-798777532
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Citrix failures are from needing to prefetch packages, same for `ib-controller`, haven't tested if they work when that's done.
+I'll look into what's with `luakit`, my build machine ran out of space while building webkitgtk so I haven't gotten to the log.
 
-Built and tested working on `x86_64-linux`.
+> adapta-gtk-theme
 
-Reviewed-by: danielfullmer <danielfullmer@users.noreply.github.com>
+Don't think that's related :sweat_smile: but I fixed the license for `gupnp-igd`. Not adding myself as a maintainer tho.
