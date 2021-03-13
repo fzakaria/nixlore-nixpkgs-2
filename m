@@ -1,17 +1,40 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "ishan9299" <ishan9299@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-task: 2.8.1 -> 3.0.0
-Date: Wed, 10 Mar 2021 12:42:39 +0000
-Message-ID: <98959.c795360596@nixpkgs.nixlore.dev>
-In-Reply-To: <98959@nixpkgs.nixlore.dev>
-References: <98959@nixpkgs.nixlore.dev>
+Subject: Re: [20.09][21.03] PRIME render offload doesn't work on latest builds
+Date: Sat, 13 Mar 2021 04:54:59 +0000
+Message-ID: <98942.c797867031@nixpkgs.nixlore.dev>
+In-Reply-To: <98942@nixpkgs.nixlore.dev>
+References: <98942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98959#issuecomment-795360596
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98942#issuecomment-797867031
+X-GitHub-Login: ishan9299
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Probably inserted there an incorrect hash of zeros, ran a `nix-build` and got the correct hash from the build error.
+@bryanasdev000 I had to enable nvidiaPersistenced to get it working.
+```
+❯ nvidia-smi
+Sat Mar 13 10:24:04 2021
++-----------------------------------------------------------------------------+
+| NVIDIA-SMI 460.56       Driver Version: 460.56       CUDA Version: 11.2     |
+|-------------------------------+----------------------+----------------------+
+| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
+|                               |                      |               MIG M. |
+|===============================+======================+======================|
+|   0  GeForce 930MX       On   | 00000000:01:00.0 Off |                  N/A |
+| N/A   59C    P8    N/A /  N/A |      3MiB /  2004MiB |      0%      Default |
+|                               |                      |                  N/A |
++-------------------------------+----------------------+----------------------+
 
-Precisely.
++-----------------------------------------------------------------------------+
+| Processes:                                                                  |
+|  GPU   GI   CI        PID   Type   Process name                  GPU Memory |
+|        ID   ID                                                   Usage      |
+|=============================================================================|
+|    0   N/A  N/A      2097      G   ...xorg-server-1.20.10/bin/X        2MiB |
++-----------------------------------------------------------------------------+
+
+```
+I am also using gdm currently.
