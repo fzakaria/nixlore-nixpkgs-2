@@ -1,28 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tickrs: 0.14.1 -> 0.14.2
-Date: Sat, 13 Mar 2021 21:24:01 +0000
-Message-ID: <116217.r611639110@nixpkgs.nixlore.dev>
-In-Reply-To: <116217@nixpkgs.nixlore.dev>
-References: <116217@nixpkgs.nixlore.dev>
+Subject: Re: nix-env can't list out paths for pkgsCross.*
+Date: Sat, 13 Mar 2021 21:29:13 +0000
+Message-ID: <116207.c798788505@nixpkgs.nixlore.dev>
+In-Reply-To: <116207@nixpkgs.nixlore.dev>
+References: <116207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116217#pullrequestreview-611639110
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116207#issuecomment-798788505
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Probably multiple issues. Have seen that problem with building xwayland for aarch64 too. Removing makeWrapper helps but probably breaks it :(. But the deps don't cross-build anyway so never got that far for now.
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/116217#issuecomment-798787752)
-- [ ] all depending packages build
-- [x] tested on x86_64
-
-```bash
-...ew/pr-116217]$ ./results/tickrs/bin/tickrs -V
-tickrs 0.14.2
-```
-
-Update looks good to me. UI works.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Was thinking about opening an issue but got caught up trying to find the issue -- to no avail. Not currently at my machine, might post it later.
