@@ -1,15 +1,19 @@
-From: "marcus7070" <marcus7070@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flatcam.x86_64-linux is broken
-Date: Sat, 13 Mar 2021 19:49:29 +0000
-Message-ID: <116124.closed.1615664969@nixpkgs.nixlore.dev>
-In-Reply-To: <116124@nixpkgs.nixlore.dev>
-References: <116124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: 89.0.4389.82 -> 89.0.4389.90
+Date: Sat, 13 Mar 2021 19:59:14 +0000
+Message-ID: <116176.r611629081@nixpkgs.nixlore.dev>
+In-Reply-To: <116176@nixpkgs.nixlore.dev>
+References: <116176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116124
-X-GitHub-Login: marcus7070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116176#pullrequestreview-611629081
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Built and tested working on `x86_64-linux`.
+
+Reviewed-by: danielfullmer <danielfullmer@users.noreply.github.com>
