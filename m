@@ -1,33 +1,34 @@
-From: "BenediktSeidl" <BenediktSeidl@users.noreply.github.com>
+From: "Benedikt Seidl" <benedikt.seidl@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obs-studio: add support for srt protocol
-Date: Sat, 13 Mar 2021 10:43:46 +0000
-Message-ID: <116173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obs-studio: add support for srt protocol
+Date: Sat, 13 Mar 2021 10:43:47 +0000
+Message-ID: <116173.patch.0cef0e910e29@nixpkgs.nixlore.dev>
+In-Reply-To: <116173@nixpkgs.nixlore.dev>
+References: <116173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116173/commits/0cef0e910e29421bdd793b69ee034dd8d7ffff6f
 X-GitHub-Login: BenediktSeidl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://obsproject.com/wiki/ advertises support of SRT Protocol, and the nixos package, but the nix package does not include support for the SRT Protocol.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of `obs` in `./result/bin/`
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+thanks @SuperSandro2000 for your support!
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116173
-base-commit: 782afeb11c75caeea52b8ac780ce8f17541f8361
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 906e90a82499..0f11751945b9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24395,7 +24395,9 @@ in
+ 
+   oberon-risc-emu = callPackage ../misc/emulators/oberon-risc-emu { };
+ 
+-  obs-studio = libsForQt5.callPackage ../applications/video/obs-studio { };
++  obs-studio = libsForQt5.callPackage ../applications/video/obs-studio {
++    ffmpeg = ffmpeg-full.override { srt = srt; };
++  };
+ 
+   obs-wlrobs = callPackage ../applications/video/obs-studio/wlrobs.nix { };
+ 
