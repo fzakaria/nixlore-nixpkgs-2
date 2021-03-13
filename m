@@ -1,39 +1,45 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] isync: 1.3.3 -> 1.3.5
-Date: Sat, 13 Mar 2021 09:17:10 +0000
-Message-ID: <116157.patch.28cfa9baf710@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] screen: apply patch for CVE-2021-26937
+Date: Sat, 13 Mar 2021 09:17:11 +0000
+Message-ID: <116157.patch.26e96de644a9@nixpkgs.nixlore.dev>
 In-Reply-To: <116157@nixpkgs.nixlore.dev>
 References: <116157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116157/commits/28cfa9baf710b9b01f0d77671b66522d5a471262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116157/commits/26e96de644a956dc7deea13330523df7553185ef
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2021-20247: isync/mbsync data leak/destruction vulnerability
+encoding.c in GNU Screen through 4.8.0 allows remote attackers to cause
+a denial of service (invalid write access and application crash) or
+possibly have unspecified other impact via a crafted UTF-8 character
+sequence.
 
-https://sourceforge.net/p/isync/mailman/message/37225234/
+Fixes: CVE-2021-26937
+(cherry picked from commit c3b54877209fd9a7a61b62f64daf2254213bf6bd)
 ---
- pkgs/tools/networking/isync/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/screen/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/isync/default.nix b/pkgs/tools/networking/isync/default.nix
-index 44eb5c50ba80..05605552cdc5 100644
---- a/pkgs/tools/networking/isync/default.nix
-+++ b/pkgs/tools/networking/isync/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/tools/misc/screen/default.nix b/pkgs/tools/misc/screen/default.nix
+index 9bc219289c44..b1ab1b669704 100644
+--- a/pkgs/tools/misc/screen/default.nix
++++ b/pkgs/tools/misc/screen/default.nix
+@@ -16,7 +16,14 @@ stdenv.mkDerivation rec {
+     "--enable-colors256"
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "isync";
--  version = "1.3.3";
-+  version = "1.3.5";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/isync/${pname}-${version}.tar.gz";
--    sha256 = "10n8ykag0q3ws6fc15xqyg3v980v5nq3kzpablly2rh2z7vkn8gj";
-+    sha256 = "0mbnrwac0p9na307r7qigzcaga69xcih74ixhwmv0d6lvkjk5xb8";
-   };
- 
-   nativeBuildInputs = [ pkg-config perl ];
+-  patches = stdenv.lib.optional stdenv.hostPlatform.isMusl
++  patches = [
++    (fetchpatch {
++      # Fixes denial of services in encoding.c, remove > 4.8.0
++      name = "CVE-2021-26937.patch";
++      url = "https://salsa.debian.org/debian/screen/-/raw/master/debian/patches/99_CVE-2021-26937.patch";
++      sha256 = "05f3p1c7s83nccwkhmavjzgaysxnvq41c7jffs31ra65kcpabqy0";
++    })
++  ] ++ stdenv.lib.optional stdenv.hostPlatform.isMusl
+     (fetchpatch {
+       url = "https://gist.githubusercontent.com/yujinakayama/4608863/raw/76b9f89af5e5a2e97d9a0f36aac989fb56cf1447/gistfile1.diff";
+       sha256 = "0f9bf83p8zdxaa1pr75jyf5g8xr3r8kv7cyzzbpraa1q4j15ss1p";
