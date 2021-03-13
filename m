@@ -1,27 +1,25 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] zerobin: update to v1.0.5
-Date: Sat, 13 Mar 2021 12:06:30 +0000
-Message-ID: <98734.rc593743038@nixpkgs.nixlore.dev>
-In-Reply-To: <98734.rc588857837@nixpkgs.nixlore.dev>
-References: <98734@nixpkgs.nixlore.dev> <98734.rc588857837@nixpkgs.nixlore.dev>
+Date: Sat, 13 Mar 2021 12:47:57 +0000
+Message-ID: <98734.c798317395@nixpkgs.nixlore.dev>
+In-Reply-To: <98734@nixpkgs.nixlore.dev>
+References: <98734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98734#discussion_r593743038
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98734#issuecomment-798317395
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/zerobin/default.nix b/pkgs/applications/networking/zerobin/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +
-> +    # relax version constraints of some dependencies
-> +    substituteInPlace setup.cfg \
-> +      --replace "bleach==3.1.5" "bleach>=3.1.5,<4" \
-> +      --replace "bottle==0.12.18" "bottle>=0.12.18,<1" \
-> +      --replace "Paste==3.4.3" "Paste>=3.4.3,<4"
-> +  '';
-> +  buildPhase = ''
+Result of `nixpkgs-review pr 98734` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done, thanks!
+  7 packages built:
+
+- python38Packages.beaker
+- python38Packages.pyramid_beaker
+- python38Packages.pyscss
+- python39Packages.beaker
+- python39Packages.pyramid_beaker
+- python39Packages.pyscss
+- zerobin
