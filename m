@@ -1,50 +1,70 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zulip-term: 0.5.2 -> 0.6.0
-Date: Sat, 13 Mar 2021 21:39:54 +0000
-Message-ID: <116248.patch.3f109f6f2750@nixpkgs.nixlore.dev>
-In-Reply-To: <116248@nixpkgs.nixlore.dev>
-References: <116248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meshlab: 2020.07 -> 2020.12
+Date: Sat, 13 Mar 2021 21:57:10 +0000
+Message-ID: <116247.c798791916@nixpkgs.nixlore.dev>
+In-Reply-To: <116247@nixpkgs.nixlore.dev>
+References: <116247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116248/commits/3f109f6f275016eb3d93a59be134302f5a27f1ea
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116247#issuecomment-798791916
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/zulip-term/default.nix  | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 116247` at 420b9550 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/zulip-term/default.nix b/pkgs/applications/networking/instant-messengers/zulip-term/default.nix
-index 8f4b2200cc55..77935b30f06d 100644
---- a/pkgs/applications/networking/instant-messengers/zulip-term/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/zulip-term/default.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "zulip-term";
--  version = "0.5.2";
-+  version = "0.6.0";
- 
-   # no tests on PyPI
-   src = fetchFromGitHub {
-     owner = "zulip";
-     repo = "zulip-terminal";
-     rev = version;
--    sha256 = "1xhhy3v4wck74a83avil0rnmsi2grrh03cww19n5mv80p2q1cjmf";
-+    sha256 = "sha256-nlvZaGMVRRCu8PZHxPWjNSxkqhZs0T/tE1js/3pDUFk=";
-   };
- 
-   patches = [
-@@ -26,7 +26,9 @@ python3.pkgs.buildPythonApplication rec {
-     urwid-readline
-     beautifulsoup4
-     lxml
--    mypy-extensions
-+    typing-extensions
-+    python-dateutil
-+    tzlocal
-   ];
- 
-   checkInputs = [
+  1 package built successfully:
+
+- meshlab <https://gist.github.com/f5ef7fad3d6eaf75cdb4a0c27c17c330>
+
+  2 suggestions:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/graphics/meshlab/default.nix:77:5:
+```
+   |
+77 |     license = lib.licenses.gpl3;
+   |     ^
+```
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/applications/graphics/meshlab/default.nix:4:3:
+```
+  |
+4 | , fetchpatch
+  |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 116247` at 420b9550 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- meshlab <https://gist.github.com/0b991b7bd1cf25bee14f59975d3989f5>
+
+  2 suggestions:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/graphics/meshlab/default.nix:77:5:
+```
+   |
+77 |     license = lib.licenses.gpl3;
+   |     ^
+```
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/applications/graphics/meshlab/default.nix:4:3:
+```
+  |
+4 | , fetchpatch
+  |   ^
+```
