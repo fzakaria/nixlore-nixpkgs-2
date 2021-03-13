@@ -1,29 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] evolution-data-server: enable phone number support
-Date: Sat, 13 Mar 2021 04:31:20 +0000
-Message-ID: <115123.rc593571113@nixpkgs.nixlore.dev>
-In-Reply-To: <115123.rc593557485@nixpkgs.nixlore.dev>
-References: <115123@nixpkgs.nixlore.dev> <115123.rc593557485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Sat, 13 Mar 2021 12:07:48 +0000
+Message-ID: <115435.c798256823@nixpkgs.nixlore.dev>
+In-Reply-To: <115435@nixpkgs.nixlore.dev>
+References: <115435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115123#discussion_r593571113
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115435#issuecomment-798256823
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/folks/default.nix b/pkgs/development/libraries/folks/default.nix
-> @@ -42,6 +43,16 @@ stdenv.mkDerivation rec {
-> [...]
-> +  patches = [
-> +    # Fix tests with e-d-s linked with libphonenumber support
-> +    # https://gitlab.gnome.org/GNOME/folks/merge_requests/40
-> +    (fetchpatch {
-> +      url = "https://gitlab.gnome.org/GNOME/folks/commit/6d443480a137f6a6ff345b21bf3cb31066eefbcd.patch";
-> +      sha256 = "D/Y2g12TT0qrcH+iJ2umu4Hmp0EJ3Hoedh0H3aWI+HY=";
-> +    })
-> +    ./folks-eds-test-timeout.patch
-
-You will need the timeout multiplier as mentioned in the commit message. https://mesonbuild.com/Release-notes-for-0-57-0.html#test-timeout-and-timeout_multiplier-value-0
-
-But that would mean we would have to invoke `meson test` manually with the flag. Perhaps we can just ignore it for now.
+modemmanager failure related to libqmi-glib
+```
+configure: error: Couldn't find libqmi-glib >= 1.26.0. Install it, or otherwise configure using --without-qmi to disable QMI support.
+builder for '/nix/store/ck5mfd3n51mqlmclv206ids1ll1daiiy-modem-manager-1.14.10.drv' failed with exit code 1
+```
+https://hydra.nixos.org/build/138722971 cc @jtojnar
