@@ -1,27 +1,39 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio: add support for srt protocol
-Date: Sat, 13 Mar 2021 11:11:15 +0000
-Message-ID: <116173.c798171433@nixpkgs.nixlore.dev>
-In-Reply-To: <116173@nixpkgs.nixlore.dev>
-References: <116173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: 89.0.4389.82 -> 89.0.4389.90
+Date: Sat, 13 Mar 2021 11:15:41 +0000
+Message-ID: <116176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116173#issuecomment-798171433
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116176
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116173` at 0cef0e91 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+https://chromereleases.googleblog.com/2021/03/stable-channel-update-for-desktop_12.html
 
-  1 package failed to build (new failures):
+This update includes 5 security fixes. Google is aware of reports that
+an exploit for CVE-2021-21193 exists in the wild.
 
-- obs-ndi <https://gist.github.com/fb3f13cad95c3cd05a21a4a4f65740fe>
+CVEs:
+CVE-2021-21191 CVE-2021-21192 CVE-2021-21193 CVE-2021-21193
 
-  5 packages built successfully:
+###### Motivation for this change
 
-- obs-gstreamer <https://gist.github.com/9388da5645ec95c43b91a6b56ef9c2b0>
-- obs-move-transition <https://gist.github.com/b11161ce6d0c63003c35ecc93a4c62eb>
-- obs-studio <https://gist.github.com/006e9a454431ce3e2f1100a21265021e>
-- obs-v4l2sink <https://gist.github.com/aa228e9dc34a73b8e7dced1ab40c72c9>
-- obs-wlrobs <https://gist.github.com/d7d2be5834a55ed2489dcea715155a1a>
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116176
+base-commit: 9fe8be66858a7d62a866b246f89c372bd4227e2f
