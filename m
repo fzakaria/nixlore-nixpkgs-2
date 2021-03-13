@@ -1,15 +1,32 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] Merge pull request #114342 from mweinelt/20.09/wee-slack
-Date: Sat, 13 Mar 2021 09:17:45 +0000
-Message-ID: <116157.patch.8bf91cc22fb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] flightgear: update icon source url
+Date: Sat, 13 Mar 2021 09:17:46 +0000
+Message-ID: <116157.patch.c9e315383e0c@nixpkgs.nixlore.dev>
 In-Reply-To: <116157@nixpkgs.nixlore.dev>
 References: <116157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116157/commits/8bf91cc22fb3c3bb5320752d5ae5b0b90ad09516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116157/commits/c9e315383e0ca801cdbbb3e9650905b677c8420a
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8bf91cc22fb3c3bb5320752d5ae5b0b90ad09516 is a merge and has no patch of its own.]
+(cherry picked from commit 3b45ec12c7bbfc1370d99d0da00281c8a67054b9)
+---
+ pkgs/games/flightgear/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/games/flightgear/default.nix b/pkgs/games/flightgear/default.nix
+index e32f2e96d4fa..60148f5630b3 100644
+--- a/pkgs/games/flightgear/default.nix
++++ b/pkgs/games/flightgear/default.nix
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+   # Of all the files in the source and data archives, there doesn't seem to be
+   # a decent icon :-)
+   iconsrc = fetchurl {
+-    url = "http://wiki.flightgear.org/images/6/62/FlightGear_logo.png";
++    url = "https://wiki.flightgear.org/w/images/6/62/FlightGear_logo.png";
+     sha256 = "1ikz413jia55vfnmx8iwrlxvx8p16ggm81mbrj66wam3q7s2dm5p";
+   };
+ 
