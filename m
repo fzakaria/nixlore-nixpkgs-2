@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] orchis: 2021-01-22 -> 2021-02-28
-Date: Sat, 13 Mar 2021 10:29:00 +0000
-Message-ID: <116167.patch.db7087dc09d5@nixpkgs.nixlore.dev>
-In-Reply-To: <116167@nixpkgs.nixlore.dev>
-References: <116167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.cocotb: 1.5.1 -> 1.5.2
+Date: Sat, 13 Mar 2021 10:32:54 +0000
+Message-ID: <116168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116167/commits/db7087dc09d57889680cf331a141d4b5a519e67a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116168
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/orchis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/themes/orchis/default.nix b/pkgs/data/themes/orchis/default.nix
-index ee315427e230..cf479021fb1d 100644
---- a/pkgs/data/themes/orchis/default.nix
-+++ b/pkgs/data/themes/orchis/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "orchis";
--  version = "2021-01-22";
-+  version = "2021-02-28";
- 
-   src = fetchFromGitHub {
-     repo = "Orchis-theme";
-     owner = "vinceliuice";
-     rev = version;
--    sha256 = "1m0wilvrscg2xnkp6a90j0iccxd8ywvfpza1345sc6xmml9gvjzc";
-+    sha256 = "sha256-HmC2e34n1eThFGgw9OzSgp5VFJOylyozpXgk9SO84+I=";
-   };
- 
-   nativeBuildInputs = [ gtk3 ];
+This switches from GitHub to PyPi, because the build requires a proper release tarball. Also PyPi release does contain tests, so we don't strictly require GitHub checkout
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116168
+base-commit: f8ed8033855bf07bd646485614f549f3d79e3cbd
