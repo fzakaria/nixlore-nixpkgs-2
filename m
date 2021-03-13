@@ -1,24 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.casbin: 0.18.2 -> 0.18.3
-Date: Sat, 13 Mar 2021 08:44:08 +0000
-Message-ID: <116110.r611580046@nixpkgs.nixlore.dev>
-In-Reply-To: <116110@nixpkgs.nixlore.dev>
-References: <116110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazygit: 0.25.1 -> 0.26
+Date: Sat, 13 Mar 2021 08:54:10 +0000
+Message-ID: <116152.merged.1615625650@nixpkgs.nixlore.dev>
+In-Reply-To: <116152@nixpkgs.nixlore.dev>
+References: <116152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116110#pullrequestreview-611580046
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116152
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 116110 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python38Packages.casbin
-- python39Packages.casbin
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 35f2535353dc12464c4b3abfd469774347edaecb.
