@@ -1,13 +1,13 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] zerobin: update to v1.0.5
-Date: Sat, 13 Mar 2021 11:45:25 +0000
-Message-ID: <98734.rc593740981@nixpkgs.nixlore.dev>
+Date: Sat, 13 Mar 2021 12:01:49 +0000
+Message-ID: <98734.rc593742609@nixpkgs.nixlore.dev>
 In-Reply-To: <98734.rc588857837@nixpkgs.nixlore.dev>
 References: <98734@nixpkgs.nixlore.dev> <98734.rc588857837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98734#discussion_r593740981
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98734#discussion_r593742609
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  '';
 > +  buildPhase = ''
 
-Is it a suggestion?
+> Is it a suggestion?
+
+Yes please, see: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md .
