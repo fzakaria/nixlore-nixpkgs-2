@@ -1,41 +1,37 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] gnome3: Package all the Gnome extensions
-Date: Sat, 13 Mar 2021 00:41:42 +0000
-Message-ID: <108414.c797833275@nixpkgs.nixlore.dev>
+Date: Sat, 13 Mar 2021 01:19:32 +0000
+Message-ID: <108414.c797840865@nixpkgs.nixlore.dev>
 In-Reply-To: <108414@nixpkgs.nixlore.dev>
 References: <108414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108414#issuecomment-797833275
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108414#issuecomment-797840865
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with @worldofpeace that it makes more sense to use UUIDs as primary identifier, rather than the numeric id. The former is inherent to the extension, while the latter is tied to the extension portal.
+> It is not clear to me what pk is and how it would disambiguate the extensions (in the code, pk seems to refer to GNOME version but the name is still unclear).
 
->     * The UUIDs are a horrible mess, we don't want that as our primary identifiers
-> 
->     * All extensions use their human readable name by default.
+Yeah sorry about that, I should have written it better. `pk` is a counting and unique index given to every extension. You find it in the URL of every extension's site. The confusing thing is that extension *versions* have a field called `pk` as well in the search results.
 
-This makes sense to me, thought maybe I would still index the extension in the JSON file by the UUID and use the human readable name as a second-level mapping.
+> In some cases, we might even not want to expose the duplicates by a human readable name, since many of those are long abandoned extensions that now live as forks. UUIDs might be sufficient to access them if someone really wants to.
 
->     * When a collision occurs, all packages get their name appended with their `pk`, which makes them unique. The old name gets an alias towards the first one.
+That is true. But in other cases, there are multiple independent and maintained extensions with the same name (for example `system-monitor`).
 
-It is not clear to me what `pk` is and how it would disambiguate the extensions (in the code, `pk` seems to refer to GNOME version but the name is still unclear).
+> Also, it would be nice to flesh out how the custom packaging fits into this a bit more.
 
-In some cases, we might even not want to expose the duplicates by a human readable name, since many of those are long abandoned extensions that now live as forks. UUIDs might be sufficient to access them if someone really wants to.
+I can try to do this. But my idea was to simply do something like `gnome36Extensions = lib.recurseIntoAttrs (produceExtensions "36") // { gsconnect = …; }`, there's nothing special about that.
 
->     * That alias can easily be overridden in an overlay. Maybe we will already use that for maintenance purposes (I think there are circumstances in which it is fine to swap out user's extensions). This as topic for a later day though.
+> And I am still not sure about having separate gnomeXYExtensions rather than just exposing the latest (since we don’t want to have multiple GNOME Shell versions in Nixpkgs).
 
-Yeah, with the two level structure, that will be easy. We will probably still need some hand curation to weed out the abandoneds anyway.
+My motivation for this is twofold: There may be differences between the packaged shell extensions and the nixpkgs Gnome shell. For example, when using the unstable shell on a release. In my case, I'm on Arch Linux and don't use the Gnome of nixpkgs at all (although I'll admit that's a very niche use case).
 
->     * An alternative is to have all extensions with the ID and always create an alias to the first one with a specific name. maralorn was against it because it would effectively duplicate the items in the list for nothing.
+The more important pain point though is that Gnome shell major bumps are rough. In the time around the update, few extensions are updated. If we filter all extensions that haven't updated yet, this means that users' config might not build once unstable bumped the version. Sometimes, older extensions work just fine so there should be a possibility to access them either way.
 
-I am for this but with separate lists and UUIDs instead.
+I propose adding `gnomeExtensions` as an alias to the currently matching extensions set. An alternative would be to simply package *all* the gnome extensions, unfiltered. I experimented with setting all of those that aren't up to date as "broken", but it wasn't a really pleasant experience.
 
----
+> And custom packages will not be compatible with that scheme either.
 
-Also, it would be nice to flesh out how the custom packaging fits into this a bit more. For example: https://github.com/NixOS/nixpkgs/blob/2a2df0501977b8187bac2a16ae2636c4b2a5f138/pkgs/desktops/gnome-3/extensions/gsconnect/default.nix
-
-And I am still not sure about having separate `gnomeXYExtensions` rather than just exposing the latest (since we don’t want to have multiple GNOME Shell versions in Nixpkgs). And custom packages will not be compatible with that scheme either.
+That is a very good point. It would work by adding the name in the override for every shell version that it supports. But that's not pretty indeed. I'll have to think about this some more
