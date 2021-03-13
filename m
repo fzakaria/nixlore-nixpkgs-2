@@ -1,15 +1,15 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "klDen" <klDen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plasma5 + i3 ignore qt theme settings
-Date: Fri, 05 Mar 2021 18:26:34 +0000
-Message-ID: <94482.closed.1614968794@nixpkgs.nixlore.dev>
-In-Reply-To: <94482@nixpkgs.nixlore.dev>
-References: <94482@nixpkgs.nixlore.dev>
+Subject: Re: Applications linked against fontconfig 2.12 do not see fonts on nixos-unstable
+Date: Sat, 13 Mar 2021 20:14:29 +0000
+Message-ID: <94073.c798778663@nixpkgs.nixlore.dev>
+In-Reply-To: <94073@nixpkgs.nixlore.dev>
+References: <94073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94482
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94073#issuecomment-798778663
+X-GitHub-Login: klDen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Had the same issue on my end. Following this https://discourse.nixos.org/t/thunderbird-crash-after-upgrade-to-20-09/9915 helped solve the issue for me!
