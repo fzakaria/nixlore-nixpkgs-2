@@ -1,43 +1,38 @@
-From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] mdbook: 0.4.4 -> 0.4.5
-Date: Sat, 13 Mar 2021 09:17:34 +0000
-Message-ID: <116157.patch.b6321073049d@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] wireguard-tools: 1.0.20200827 -> 1.0.20210223
+Date: Sat, 13 Mar 2021 09:17:35 +0000
+Message-ID: <116157.patch.0349cb739460@nixpkgs.nixlore.dev>
 In-Reply-To: <116157@nixpkgs.nixlore.dev>
 References: <116157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116157/commits/b6321073049d281803ba12906c5561be5462b794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116157/commits/0349cb739460d539fb3dc5a31c960419ba06fedc
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 397c5a3d0848c2c7ded3fe669d839ee1ee64e317)
+ChangeLog: https://lists.zx2c4.com/pipermail/wireguard/2021-February/006407.html
+(cherry picked from commit 706555036e9787c8887b2b12159000d9bbaf56d1)
 ---
- pkgs/tools/text/mdbook/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/wireguard-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/text/mdbook/default.nix b/pkgs/tools/text/mdbook/default.nix
-index 8e0350177425..d95f9854d544 100644
---- a/pkgs/tools/text/mdbook/default.nix
-+++ b/pkgs/tools/text/mdbook/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/tools/networking/wireguard-tools/default.nix b/pkgs/tools/networking/wireguard-tools/default.nix
+index a9f0d7e77d62..1ecdbd12e56c 100644
+--- a/pkgs/tools/networking/wireguard-tools/default.nix
++++ b/pkgs/tools/networking/wireguard-tools/default.nix
+@@ -13,11 +13,11 @@ with stdenv.lib;
  
- rustPlatform.buildRustPackage rec {
-   pname = "mdbook";
--  version = "0.4.4";
-+  version = "0.4.5";
+ stdenv.mkDerivation rec {
+   pname = "wireguard-tools";
+-  version = "1.0.20200827";
++  version = "1.0.20210223";
  
-   src = fetchFromGitHub {
-     owner = "rust-lang-nursery";
-     repo = "mdBook";
-     rev = "v${version}";
--    sha256 = "0nqr5a27i91m71fhpycf60q54qplc920y1fmk9hav3pbb9wcc5dl";
-+    sha256 = "11v2x0q8pn7hbmznqy872ksr7szyiki9cfhapymjhkf5nwfvcdbb";
+   src = fetchzip {
+     url = "https://git.zx2c4.com/wireguard-tools/snapshot/wireguard-tools-${version}.tar.xz";
+-    sha256 = "1d8rs1g6zy3kz327cc3hzkk5a44278x9p32gxasz6i94bq0b2bs3";
++    sha256 = "sha256-YlqviVEYrGYZAJtUg2zAU8AzsQotxguljltC3N2ruUc=";
    };
  
--  cargoSha256 = "1p72iwl9ca7a92nf6wyjjbn0qns0xxb4xrbz2r2nmd83cxs0fplg";
-+  cargoSha256 = "1psgqj04hzv7p18h4phsahxg4rj9yz38b8mh111k6l8m4r83kd75";
- 
-   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ CoreServices ];
- 
+   outputs = [ "out" "man" ];
