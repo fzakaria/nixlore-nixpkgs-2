@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: 3.24.24 -> 3.24.26
-Date: Sat, 13 Mar 2021 23:45:05 +0000
-Message-ID: <115987.c798803114@nixpkgs.nixlore.dev>
-In-Reply-To: <115987@nixpkgs.nixlore.dev>
-References: <115987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] Gnome 3.38.4 updates
+Date: Sat, 13 Mar 2021 23:54:13 +0000
+Message-ID: <116050.c798803950@nixpkgs.nixlore.dev>
+In-Reply-To: <116050@nixpkgs.nixlore.dev>
+References: <116050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115987#issuecomment-798803114
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116050#issuecomment-798803950
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+Those results are kinda useless, ran out of space towards the end and things failed to build because of that :woman_facepalming:
