@@ -1,15 +1,15 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mysql80: Can't compile due to 'TRUE' was not declared in this scope
-Date: Sat, 13 Mar 2021 00:07:50 +0000
-Message-ID: <116121.c797822850@nixpkgs.nixlore.dev>
-In-Reply-To: <116121@nixpkgs.nixlore.dev>
-References: <116121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.deepmerge: 0.1.1 -> 0.2.1
+Date: Sat, 13 Mar 2021 00:12:26 +0000
+Message-ID: <116094.merged.1615594346@nixpkgs.nixlore.dev>
+In-Reply-To: <116094@nixpkgs.nixlore.dev>
+References: <116094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116121#issuecomment-797822850
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116094
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c I see you are the maintainer for **icu** and the gentoo bug describes something that has changed as part of icu 68+
+Merged into master as 2a2df0501977b8187bac2a16ae2636c4b2a5f138.
