@@ -1,32 +1,66 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio-client: 2021-03-10T05-59-20Z -> 2021-03-12T03-36-59Z
+Subject: [PATCH 024/100] cassandra_2*: mark as insecure
 Date: Sat, 13 Mar 2021 09:16:30 +0000
-Message-ID: <116156.c798004295@nixpkgs.nixlore.dev>
-In-Reply-To: <116156@nixpkgs.nixlore.dev>
-References: <116156@nixpkgs.nixlore.dev>
+Message-ID: <116157.patch.533199795736@nixpkgs.nixlore.dev>
+In-Reply-To: <116157@nixpkgs.nixlore.dev>
+References: <116157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116156#issuecomment-798004295
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116157/commits/5331997957363d372343dd286aaf324846fc5957
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116156` at aee836c6 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+(cherry picked from commit 4ca1c4bcd544703064906f43e67f7ee67d10916f)
+---
+ pkgs/servers/nosql/cassandra/2.1.nix     | 4 ++++
+ pkgs/servers/nosql/cassandra/2.2.nix     | 4 ++++
+ pkgs/servers/nosql/cassandra/generic.nix | 3 ++-
+ 3 files changed, 10 insertions(+), 1 deletion(-)
 
-  1 package built successfully:
-
-- minio-client <https://gist.github.com/3ca491a3bd168d0de7d7a227452169da>
-
-  1 suggestion:
-
-- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
-
-`patchPhase` should not be overridden, use `postPatch` instead.
-
-Near pkgs/tools/networking/minio-client/default.nix:20:3:
-```
-   |
-20 |   patchPhase = ''
-   |   ^
-```
+diff --git a/pkgs/servers/nosql/cassandra/2.1.nix b/pkgs/servers/nosql/cassandra/2.1.nix
+index 4511fbcd040a..63d89a29d13f 100644
+--- a/pkgs/servers/nosql/cassandra/2.1.nix
++++ b/pkgs/servers/nosql/cassandra/2.1.nix
+@@ -4,4 +4,8 @@ callPackage ./generic.nix (args // {
+   version = "2.1.22";
+   sha256 = "1wk57dz0kmc6d5y8d8dkx269lzh3ark3751z734gxncwdlclcyz3";
+   generation = "2_1";
++  extraMeta.knownVulnerabilities = [
++    # Fixed in 3.* but 2.* hasn't been released since
++    "CVE-2020-17516"
++  ];
+ })
+diff --git a/pkgs/servers/nosql/cassandra/2.2.nix b/pkgs/servers/nosql/cassandra/2.2.nix
+index 5cec13e4cd18..dc04c374b3d5 100644
+--- a/pkgs/servers/nosql/cassandra/2.2.nix
++++ b/pkgs/servers/nosql/cassandra/2.2.nix
+@@ -4,4 +4,8 @@ callPackage ./generic.nix (args // {
+   version = "2.2.14";
+   sha256 = "1b2x3q1ach44qg07sh8wr7d8a10n36w5522drd3p35djbiwa3d9q";
+   generation = "2_2";
++  extraMeta.knownVulnerabilities = [
++    # Fixed in 3.* but 2.* hasn't been released since
++    "CVE-2020-17516"
++  ];
+ })
+diff --git a/pkgs/servers/nosql/cassandra/generic.nix b/pkgs/servers/nosql/cassandra/generic.nix
+index 5968e9611a54..f89b61217184 100644
+--- a/pkgs/servers/nosql/cassandra/generic.nix
++++ b/pkgs/servers/nosql/cassandra/generic.nix
+@@ -3,6 +3,7 @@
+ # generation is the attribute version suffix such as 3_11 in pkgs.cassandra_3_11
+ , generation
+ , version, sha256
++, extraMeta ? {}
+ , ...
+ }:
+ 
+@@ -102,5 +103,5 @@ stdenv.mkDerivation rec {
+     platforms = platforms.unix;
+     license = licenses.asl20;
+     maintainers = [];
+-  };
++  } // extraMeta;
+ }
