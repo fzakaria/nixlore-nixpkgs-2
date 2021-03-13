@@ -1,15 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lbpdt" <lbpdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tektoncd-cli: 0.16.0 -> 0.17.0
-Date: Sat, 13 Mar 2021 00:01:09 +0000
-Message-ID: <116036.merged.1615593669@nixpkgs.nixlore.dev>
-In-Reply-To: <116036@nixpkgs.nixlore.dev>
-References: <116036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools.buildLayeredImage: support fromImage
+Date: Sat, 13 Mar 2021 00:05:49 +0000
+Message-ID: <115857.rc593518410@nixpkgs.nixlore.dev>
+In-Reply-To: <115857.rc592761377@nixpkgs.nixlore.dev>
+References: <115857@nixpkgs.nixlore.dev> <115857.rc592761377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116036
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115857#discussion_r593518410
+X-GitHub-Login: lbpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as befb92ccf5b4267bfc8ce8a431aef19618fba741.
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -757,6 +759,18 @@ rec {
+> [...]
+> +      } ''
+> +        mkdir $out
+> +        if [[ -n "$fromImage" ]]; then
+> +          echo "Unpacking base image..."
+> +          tar -C $out -xpf "$fromImage"
+> +        fi
+> +      '';
+> +
+
+That makes more sense, yes.
+
+I moved the `fromImage` untar to `stream_layered_image.py` where I create a temporary folder to extract the archive.
