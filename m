@@ -1,37 +1,41 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] openssl: 1.1.1i -> 1.1.1j
-Date: Sat, 13 Mar 2021 09:16:19 +0000
-Message-ID: <116157.patch.c40154f6967e@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] signal-desktop: 1.39.4 -> 1.39.5
+Date: Sat, 13 Mar 2021 09:16:20 +0000
+Message-ID: <116157.patch.dff1f18c2e60@nixpkgs.nixlore.dev>
 In-Reply-To: <116157@nixpkgs.nixlore.dev>
 References: <116157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116157/commits/c40154f6967e72fc7d171554e41e5e50c15cc0d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116157/commits/dff1f18c2e606fe2716052b97e63ee92df51479b
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.openssl.org/news/secadv/20210216.txt
-
-Fixes: CVE-2021-23839, CVE-2021-23840, CVE-2021-23841
-(cherry picked from commit ff613e296eb1df98db5ac9aa88cf6b20156e1c07)
+(cherry picked from commit 69dc4dc2c130575a679a851d6bc759fe6ee0fe39)
 ---
- pkgs/development/libraries/openssl/default.nix | 4 ++--
+ .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index fcd12ba587d0..bdd35776904a 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -160,8 +160,8 @@ in {
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index 44df5f6be687..535a356bbaa2 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -25,7 +25,7 @@ let
+       else "");
+ in stdenv.mkDerivation rec {
+   pname = "signal-desktop";
+-  version = "1.39.4"; # Please backport all updates to the stable channel.
++  version = "1.39.5"; # Please backport all updates to the stable channel.
+   # All releases have a limited lifetime and "expire" 90 days after the release.
+   # When releases "expire" the application becomes unusable until an update is
+   # applied. The expiration date for the current release can be extracted with:
+@@ -35,7 +35,7 @@ in stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-    sha256 = "11rjz0vawwyny4rpdqsqyfh8pi177xykm69xxcj6kgcncxaxg0vb";
++    sha256 = "1x29ri4jxd1q2wbv5gf26x986x9sms4rxnhj7d5rhm6pz2ihzb2a";
    };
  
-   openssl_1_1 = common {
--    version = "1.1.1i";
--    sha256 = "0hjj1phcwkz69lx1lrvr9grhpl4y529mwqycqc1hdla1zqsnmgp8";
-+    version = "1.1.1j";
-+    sha256 = "1gw17520vh13izy1xf5q0a2fqgcayymjjj5bk0dlkxndfnszrwma";
-     patches = [
-       ./1.1/nix-ssl-cert-file.patch
- 
+   nativeBuildInputs = [
