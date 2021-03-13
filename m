@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] deadd-notification-center: 1.7.3 -> 2021-03-10 and service files for dbus and systemd
-Date: Sat, 13 Mar 2021 19:48:34 +0000
-Message-ID: <113222.c798775079@nixpkgs.nixlore.dev>
-In-Reply-To: <113222@nixpkgs.nixlore.dev>
-References: <113222@nixpkgs.nixlore.dev>
+Date: Sat, 13 Mar 2021 19:49:31 +0000
+Message-ID: <113222.rc593793095@nixpkgs.nixlore.dev>
+In-Reply-To: <113222.patch.02fa7b8edfed@nixpkgs.nixlore.dev>
+References: <113222@nixpkgs.nixlore.dev> <113222.patch.02fa7b8edfed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113222#issuecomment-798775079
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113222#discussion_r593793095
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`fetchpatch` cleans the patch a bit and only the result is hashed. `nix-prefetch-url` will return the hash of the unclean patch.
+> diff --git a/pkgs/applications/misc/deadd-notification-center/default.nix b/pkgs/applications/misc/deadd-notification-center/default.nix
+> @@ -7,19 +7,25 @@
+> [...]
+>  , gobject-introspection
+>  , libxml2
+> +, fetchpatch
+>  }:
+>  stdenv.mkDerivation rec {
+>    pname = "deadd-notification-center";
+> -  version = "1.7.3";
+> +  version = "2020-03-10";
+
+2021 probably
