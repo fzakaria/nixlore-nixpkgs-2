@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging] openssh: 8.4p1 -> 8.5p1 and refactor
-Date: Sat, 13 Mar 2021 13:48:44 +0000
-Message-ID: <115012.merged.1615643324@nixpkgs.nixlore.dev>
-In-Reply-To: <115012@nixpkgs.nixlore.dev>
-References: <115012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libofx: 0.10.0 -> 0.10.1
+Date: Sat, 13 Mar 2021 14:49:04 +0000
+Message-ID: <114934.merged.1615646944@nixpkgs.nixlore.dev>
+In-Reply-To: <114934@nixpkgs.nixlore.dev>
+References: <114934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114934
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0633ad919c2cbec7612f08643ad136ac19a7f9c6.
+Merged into master as b417a8aca34cef137446aaf3dd3a633329fbbc77.
