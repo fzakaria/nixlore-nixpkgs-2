@@ -1,16 +1,15 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Murmur doesn't build without re2, doesn't depend on it
-Date: Sat, 13 Mar 2021 23:17:33 +0000
-Message-ID: <115745.c798800556@nixpkgs.nixlore.dev>
-In-Reply-To: <115745@nixpkgs.nixlore.dev>
-References: <115745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk3: 3.24.24 -> 3.24.26
+Date: Sat, 13 Mar 2021 23:44:56 +0000
+Message-ID: <115987.merged.1615679096@nixpkgs.nixlore.dev>
+In-Reply-To: <115987@nixpkgs.nixlore.dev>
+References: <115987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115745#issuecomment-798800556
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115987
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no idea but what about:
-https://github.com/NixOS/nixpkgs/compare/master...mohe2015:mumble
+Merged into staging as 80134e07d5d3b1714e7d4b271e9014dc843cbff1.
