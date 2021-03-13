@@ -1,38 +1,88 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.pywemo: init at 0.6.4
-Date: Sat, 13 Mar 2021 23:30:04 +0000
-Message-ID: <116256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.pywemo: init at 0.6.4
+Date: Sat, 13 Mar 2021 23:30:05 +0000
+Message-ID: <116256.patch.305c7e609ccc@nixpkgs.nixlore.dev>
+In-Reply-To: <116256@nixpkgs.nixlore.dev>
+References: <116256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116256/commits/305c7e609ccc630375b97d4178c2ac7aa16ab2cc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python module to discover and control WeMo devices
-
-https://github.com/pywemo/pywemo
-
-This is a Home Assistant dependency.
-
-Depends on https://github.com/NixOS/nixpkgs/pull/113382
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116256
-base-commit: 8fd3894d852b8cf2c65d1d2245fcf677b3483e28
+ .../python-modules/pywemo/default.nix         | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pywemo/default.nix
+
+diff --git a/pkgs/development/python-modules/pywemo/default.nix b/pkgs/development/python-modules/pywemo/default.nix
+new file mode 100644
+index 000000000000..c7f36fec35a3
+--- /dev/null
++++ b/pkgs/development/python-modules/pywemo/default.nix
+@@ -0,0 +1,49 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, ifaddr
++, lxml
++, poetry-core
++, pytest-vcr
++, pytestCheckHook
++, pythonOlder
++, requests
++, urllib3
++}:
++
++buildPythonPackage rec {
++  pname = "pywemo";
++  version = "0.6.4";
++  format = "pyproject";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = pname;
++    repo = pname;
++    rev = version;
++    sha256 = "1hm1vs6m65vqar0lcjnynz0d9y9ri5s75fzhvp0yfjkcnp06gnfa";
++  };
++
++  nativeBuildInputs = [ poetry-core ];
++
++  propagatedBuildInputs = [
++    ifaddr
++    requests
++    urllib3
++    lxml
++  ];
++
++  checkInputs = [
++    pytest-vcr
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "pywemo" ];
++
++  meta = with lib; {
++    description = "Python module to discover and control WeMo devices";
++    homepage = "https://github.com/pywemo/pywemo";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index bf5777629be7..0ebbe6b5210e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7093,6 +7093,8 @@ in {
+ 
+   pywebview = callPackage ../development/python-modules/pywebview { };
+ 
++  pywemo = callPackage ../development/python-modules/pywemo { };
++
+   pywick = callPackage ../development/python-modules/pywick { };
+ 
+   pywilight = callPackage ../development/python-modules/pywilight { };
