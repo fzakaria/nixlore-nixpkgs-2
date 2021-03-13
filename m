@@ -1,29 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.Rtree: fix build
-Date: Sat, 13 Mar 2021 13:10:12 +0000
-Message-ID: <116128.c798351258@nixpkgs.nixlore.dev>
-In-Reply-To: <116128@nixpkgs.nixlore.dev>
-References: <116128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] intel-media-sdk: 20.4.1 -> 20.5.1
+Date: Sat, 13 Mar 2021 13:10:34 +0000
+Message-ID: <116190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116128#issuecomment-798351258
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116190
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+###### Motivation for this change
+Closes #106708. I realized that I had to use nixos-unstable to test this change, and it worked properly after I did.
 
-Result of `nixpkgs-review pr 116128` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
 
-3 packages marked as broken and skipped:
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- flatcam
-- python38Packages.osmnx
-- python39Packages.osmnx
-
-2 packages built:
-
-- python38Packages.Rtree
-- python39Packages.Rtree
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116190
+base-commit: 95e9fb16aea0f25b1e5e2d51e69459474bfd58b8
