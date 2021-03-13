@@ -1,36 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tfmoraes" <tfmoraes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upterm: 0.5.2 -> 0.6.5
-Date: Sat, 13 Mar 2021 21:17:10 +0000
-Message-ID: <116226.r611638444@nixpkgs.nixlore.dev>
-In-Reply-To: <116226@nixpkgs.nixlore.dev>
-References: <116226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meshlab: 2020.07 -> 2020.12
+Date: Sat, 13 Mar 2021 21:19:59 +0000
+Message-ID: <116247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116226#pullrequestreview-611638444
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116247
+X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/116226#issuecomment-798786762)
-- [ ] all depending packages build
-- [x] tested on x86_64
-```bash
-...ew/pr-116226]$ ./results/upterm/bin/upterm version
-Upterm version v0.6.5
-...ew/pr-116226]$ ./results/upterm/bin/upterm host -- bash
-The authenticity of host 'uptermd.upterm.dev (157.230.199.75)' can't be established.
-ED25519 key fingerprint is SHA256:9ajV8J....E.
-Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
-=== WB8NAI0EC5FT2N6A0OER                                                                 
-Command:                bash                                                            
-Force Command:          n/a                                                             
-Host:                   ssh://uptermd.upterm.dev:22                                     
-SSH Session:            ssh WB8....OjIy@uptermd.upterm.dev
-Press <q> or <ctrl-c> to continue...
-```
-Update looks good to me.
+Update Meshlab to last version.
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116247
+base-commit: 68e00abfcbdccf4786a321ebb66d4c3d5a4a1d9a
