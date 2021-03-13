@@ -1,39 +1,19 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libhandy: 1.0.3 -> 1.2.0
-Date: Sat, 13 Mar 2021 14:34:17 +0000
-Message-ID: <116200.patch.00286f1b1bd5@nixpkgs.nixlore.dev>
-In-Reply-To: <116200@nixpkgs.nixlore.dev>
-References: <116200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: add option changeMaxTootChars
+Date: Sat, 13 Mar 2021 14:34:53 +0000
+Message-ID: <116104.c798452096@nixpkgs.nixlore.dev>
+In-Reply-To: <116104@nixpkgs.nixlore.dev>
+References: <116104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116200/commits/00286f1b1bd5009b5b52772e53646111ad934a22
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116104#issuecomment-798452096
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libhandy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Izorkin It adds a non-trivial patch that needs to be maintained across Mastodon releases. Just following upstream releases and matching their feature set is a huge task in itself, which isn't even finished for v3.3.0 atm.
 
-diff --git a/pkgs/development/libraries/libhandy/default.nix b/pkgs/development/libraries/libhandy/default.nix
-index 43092f71c571..4532edfd884b 100644
---- a/pkgs/development/libraries/libhandy/default.nix
-+++ b/pkgs/development/libraries/libhandy/default.nix
-@@ -22,14 +22,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libhandy";
--  version = "1.0.3";
-+  version = "1.2.0";
- 
-   outputs = [ "out" "dev" "devdoc" "glade" ];
-   outputBin = "dev";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-VZuzrMLDYkiJF+ty7SW9wYH0riaslNF3Y0zF00yGf3o=";
-+    sha256 = "sha256-OfWQriCRDnb+HAYHsuvliXUPRWENau7Fww4u5gKiCyU=";
-   };
- 
-   nativeBuildInputs = [
+Also what comes next? Allowing this feature in would open the door to lots of other custom changes. And there are a lot of controversial contributions in the Mastodon community, that didn't make it into upstream.
+
+I'm strongly against supporting any features that aren't supported by upstream. This also seems to me like the community consensus for most of the modules in `nixos/`.
