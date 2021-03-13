@@ -1,47 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.hass-nabucasa: 0.41.0 -> 0.42.0
-Date: Sat, 13 Mar 2021 23:43:11 +0000
-Message-ID: <116258.patch.c47eacf4ccb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.convertdate: 2.3.1 -> 2.3.2
+Date: Sat, 13 Mar 2021 23:43:12 +0000
+Message-ID: <116258.patch.dcbfa026a314@nixpkgs.nixlore.dev>
 In-Reply-To: <116258@nixpkgs.nixlore.dev>
 References: <116258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116258/commits/c47eacf4ccb524030bc9e4ea2f6aa15165952a82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116258/commits/dcbfa026a3145c18332ee6db89d9cf4c4ee05073
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hass-nabucasa/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/convertdate/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
-index 102ab3a2540c..0397a2d7629e 100644
---- a/pkgs/development/python-modules/hass-nabucasa/default.nix
-+++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/development/python-modules/convertdate/default.nix b/pkgs/development/python-modules/convertdate/default.nix
+index 5c232f66ace0..cc26142d362b 100644
+--- a/pkgs/development/python-modules/convertdate/default.nix
++++ b/pkgs/development/python-modules/convertdate/default.nix
+@@ -9,16 +9,15 @@
  
  buildPythonPackage rec {
-   pname = "hass-nabucasa";
--  version = "0.41.0";
-+  version = "0.42.0";
+   pname = "convertdate";
+-  version = "2.3.1";
+-
++  version = "2.3.2";
+   disabled = isPy27;
  
+   # Tests are not available in the PyPI tarball so use GitHub instead.
    src = fetchFromGitHub {
-     owner = "nabucasa";
+     owner = "fitnr";
      repo = pname;
-     rev = version;
--    sha256 = "sha256-ewWw3PyJGRHP23J6WBBWs9YGl4vTb9/j/soZ6n5wbLM=";
-+    sha256 = "sha256-vDgjuNgwNp9cDgiCNxhACOcuaxcrR+0DW/U5OaSW0n4=";
+-    rev = version;
+-    sha256 = "1g8sgd3xc9viy0kb1i4xp6bdn1hzwhrnk8kmismla88scivrhq32";
++    rev = "v${version}";
++    sha256 = "0k7j59sbqwyi72vcjx5vsh3qb6hxfnkfjkd2i6f6lckdr1bkh7fz";
    };
  
-   postPatch = ''
-@@ -49,7 +49,7 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [
+@@ -30,6 +29,8 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
++  pythonImportsCheck = [ "convertdate" ];
++
    meta = with lib; {
-     homepage = "https://github.com/NabuCasa/hass-nabucasa";
-     description = "Home Assistant cloud integration by Nabu Casa, inc.";
--    license = licenses.gpl3;
-+    license = licenses.gpl3Only;
-     maintainers = with maintainers; [ Scriptkiddi ];
-   };
- }
+     homepage = "https://github.com/fitnr/convertdate";
+     description = "Utils for converting between date formats and calculating holidays";
