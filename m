@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ticker: 3.1.9 -> 4.0.3
-Date: Sat, 13 Mar 2021 16:59:15 +0000
-Message-ID: <116215.c798631781@nixpkgs.nixlore.dev>
-In-Reply-To: <116215@nixpkgs.nixlore.dev>
-References: <116215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libhandy: 1.0.3 -> 1.2.0
+Date: Sat, 13 Mar 2021 17:00:30 +0000
+Message-ID: <116200.merged.1615654830@nixpkgs.nixlore.dev>
+In-Reply-To: <116200@nixpkgs.nixlore.dev>
+References: <116200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116215#issuecomment-798631781
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116200
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116215` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- ticker
+Merged into master as 4f6919dcc7d95682e1a7368e131b2dc8bd56e224.
