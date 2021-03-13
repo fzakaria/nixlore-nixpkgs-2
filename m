@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crow-translate: 2.7.1 -> 2.8.0
-Date: Sat, 13 Mar 2021 03:45:34 +0000
-Message-ID: <116135.patch.612a687d1481@nixpkgs.nixlore.dev>
-In-Reply-To: <116135@nixpkgs.nixlore.dev>
-References: <116135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clightd: 5.1 -> 5.2
+Date: Sat, 13 Mar 2021 03:47:34 +0000
+Message-ID: <116136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116135/commits/612a687d14818882957c90b48fcec0b76765fdc1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116136
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/crow-translate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Dependency of https://github.com/NixOS/nixpkgs/pull/115819#pullrequestreview-609249159
 
-diff --git a/pkgs/applications/misc/crow-translate/default.nix b/pkgs/applications/misc/crow-translate/default.nix
-index 3db4872c0e04..fbfd592db4ab 100644
---- a/pkgs/applications/misc/crow-translate/default.nix
-+++ b/pkgs/applications/misc/crow-translate/default.nix
-@@ -46,13 +46,13 @@ let
- in
- mkDerivation rec {
-   pname = "crow-translate";
--  version = "2.7.1";
-+  version = "2.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "crow-translate";
-     repo = "crow-translate";
-     rev = version;
--    sha256 = "sha256-YOsp/noGsYthre18fMyBj9s+YFzdHJfIJzJSm43wiZ0=";
-+    sha256 = "sha256-kpr3Xn1ZLBS1fVhhJ/sxo8UgB4M+SdOVhddnU8pNUfA=";
-   };
- 
-   patches = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116136
+base-commit: 632ae0892e884a0777fafb364d8ec7728aaee487
