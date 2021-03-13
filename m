@@ -1,40 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] xterm: 353 -> 366
-Date: Sat, 13 Mar 2021 09:17:26 +0000
-Message-ID: <116157.patch.2161ecf0f988@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] pwntools: 4.2.1 -> 4.2.2
+Date: Sat, 13 Mar 2021 09:17:27 +0000
+Message-ID: <116157.patch.b8a0b7d90061@nixpkgs.nixlore.dev>
 In-Reply-To: <116157@nixpkgs.nixlore.dev>
 References: <116157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116157/commits/2161ecf0f988594cdf8e880109c879caebbf463b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116157/commits/b8a0b7d90061a316b80df407f6bc788e2e7873a0
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes CVE-2021-27135
+(cherry picked from commit 3b8c31e3013864f93739ec0271f0157b628a2b7e)
 ---
- pkgs/applications/misc/xterm/default.nix | 4 ++--
+ pkgs/development/python-modules/pwntools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/xterm/default.nix b/pkgs/applications/misc/xterm/default.nix
-index 109444fc5180..4e85fbd9abf3 100644
---- a/pkgs/applications/misc/xterm/default.nix
-+++ b/pkgs/applications/misc/xterm/default.nix
-@@ -3,14 +3,14 @@
+diff --git a/pkgs/development/python-modules/pwntools/default.nix b/pkgs/development/python-modules/pwntools/default.nix
+index 623140546e1d..fa4e4cc94191 100644
+--- a/pkgs/development/python-modules/pwntools/default.nix
++++ b/pkgs/development/python-modules/pwntools/default.nix
+@@ -24,12 +24,12 @@
  }:
  
- stdenv.mkDerivation rec {
--  name = "xterm-353";
-+  name = "xterm-366";
+ buildPythonPackage rec {
+-  version = "4.2.1";
++  version = "4.2.2";
+   pname = "pwntools";
  
-   src = fetchurl {
-     urls = [
-      "ftp://ftp.invisible-island.net/xterm/${name}.tgz"
-      "https://invisible-mirror.net/archives/xterm/${name}.tgz"
-    ];
--    sha256 = "0s5pkfn4r8iy09s1q1y78zhnr9f3sm6wgbqir7azaqggkppd68g5";
-+    sha256 = "0vmzffy3hzgcgwx305h07ars5sxsq6nnl1ir4xqpxs9zjs2ji2w5";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1fh7sq9wrcfvn44qryln9cyg99pilvyq9bp80758lgdd6ss6hdqd";
++    sha256 = "0iv802v67x2fy35q7m27j6xnz94l3w509z8c1286schgav1dw7f4";
    };
  
-   buildInputs =
+   # Upstream has set an upper bound on unicorn because of https://github.com/Gallopsled/pwntools/issues/1538,
