@@ -1,39 +1,149 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calc: 2.12.8.2 -> 2.12.9.0
-Date: Sat, 13 Mar 2021 20:37:56 +0000
-Message-ID: <116243.patch.57923f1ddfe5@nixpkgs.nixlore.dev>
-In-Reply-To: <116243@nixpkgs.nixlore.dev>
-References: <116243@nixpkgs.nixlore.dev>
+Subject: Re: Query available configuration options
+Date: Sat, 13 Mar 2021 20:45:30 +0000
+Message-ID: <116141.c798783043@nixpkgs.nixlore.dev>
+In-Reply-To: <116141@nixpkgs.nixlore.dev>
+References: <116141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116243/commits/57923f1ddfe5288d0ee893c755c36754f5043f8b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116141#issuecomment-798783043
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/calc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+We currently have ~2 "use flags":
 
-diff --git a/pkgs/applications/science/math/calc/default.nix b/pkgs/applications/science/math/calc/default.nix
-index 456ce878e49e..2df68b49e67f 100644
---- a/pkgs/applications/science/math/calc/default.nix
-+++ b/pkgs/applications/science/math/calc/default.nix
-@@ -3,14 +3,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "calc";
--  version = "2.12.8.2";
-+  version = "2.12.9.0";
- 
-   src = fetchurl {
-     urls = [
-       "https://github.com/lcn2/calc/releases/download/${version}/${pname}-${version}.tar.bz2"
-       "http://www.isthe.com/chongo/src/calc/${pname}-${version}.tar.bz2"
-     ];
--    sha256 = "sha256-yKe4PASm7qWH/nYv8BtYbi9m3xPpA0SZ02Hahj8DJC8=";
-+    sha256 = "sha256-334WUhPG30U72hwzpHAZRNdmr/uBleOvEhu3rW9d5dM=";
-   };
- 
-   postPatch = ''
+```
+# grep -rE '(\s|=|\?|\(|^)config\.(\w|\.)+\s+or(\s|$)' pkgs | grep -oE 'config\.(\w|\.)+' | sort | uniq -c
+      1 config.aegisub
+      1 config.ahoviewer.useUnrar
+     10 config.allowAliases
+      1 config.allowBroken
+      1 config.allowInsecurePredicate
+      1 config.allowUnfree
+      1 config.allowUnfreePredicate
+      1 config.allowUnsupportedSystem
+      1 config.allowlistedLicenses
+      1 config.android_sdk.accept_license
+      2 config.avahi
+      1 config.bind.enablePython
+      1 config.blacklistedLicenses
+      1 config.blocklistedLicenses
+      1 config.buildInputs
+      1 config.caffe
+      1 config.cairo.gl
+      1 config.checkMeta
+      1 config.checkMetaRecursively
+      2 config.chromium
+      1 config.clementine.cd
+      1 config.clementine.cloud
+      1 config.clementine.ipod
+      1 config.clementine.mtp
+      1 config.conky
+      1 config.coreclr.debug
+      1 config.cplex
+     15 config.cudaSupport
+      1 config.cudnnSupport
+      5 config.doCheckByDefault
+      1 config.emacsSupport
+      1 config.evilvte
+      1 config.evilwm.patches
+      1 config.extraDeps
+      1 config.fetchmtn
+      1 config.gams
+      1 config.ghostscript.cups
+      2 config.gnutls.guile
+      1 config.grub
+      1 config.gtk2.cups
+      3 config.i18n.defaultLocale
+      1 config.ihaskell.packages
+      1 config.inHydra
+      1 config.init
+      1 config.jetbrains.vmopts
+      1 config.joypixels.acceptLicense
+      1 config.kde_runtime.libcanberraWithoutGTK
+      1 config.kodi.enableAdvancedEmulatorLauncher
+      1 config.kodi.enableAdvancedLauncher
+      1 config.kodi.enableControllers
+      1 config.kodi.enableExodus
+      1 config.kodi.enableHyperLauncher
+      1 config.kodi.enableInputStreamAdaptive
+      1 config.kodi.enableJoystick
+      1 config.kodi.enableOSMCskin
+      1 config.kodi.enablePVRHDHomeRun
+      1 config.kodi.enablePVRHTS
+      1 config.kodi.enablePVRIPTVSimple
+      1 config.kodi.enableSVTPlay
+      1 config.kodi.enableSteamController
+      1 config.kodi.enableSteamLauncher
+      1 config.kodi.enableVFSLibarchive
+      1 config.kodi.enableVFSSFTP
+      1 config.libiodbc.gtk
+      1 config.libspotify
+      1 config.lxcfs.enableDebugBuild
+      1 config.makeFlags
+      1 config.meta
+      1 config.mplayer
+      1 config.mumble.jackSupport
+      1 config.mumble.speechdSupport
+      1 config.murmur.grpcSupport
+      1 config.murmur.iceSupport
+      1 config.neoload.accept_license
+      1 config.netbeans
+      1 config.nix.stateDir
+      2 config.nix.storeDir
+      1 config.nsd
+      1 config.oilrush.sha256
+      1 config.oilrush.url
+      1 config.packageOverrides
+      1 config.patches
+      1 config.pcmciaUtils.config
+      1 config.pcmciaUtils.firmware
+      1 config.perlDeps
+      1 config.perlPackageOverrides
+      1 config.permittedInsecurePackages
+      2 config.pidgin.gnutls
+      1 config.pidgin.openssl
+      2 config.planetary_annihilation
+      2 config.plugins
+      1 config.profanity
+     28 config.pulseaudio
+      1 config.rPackageOverrides
+      1 config.radare
+      1 config.retroarch
+      1 config.rsync
+      2 config.sane
+      1 config.scripts
+      1 config.simutrans.paksets
+      1 config.slock.conf
+      1 config.slstatus.conf
+      1 config.sourceFromHead.useLocalRepos
+      1 config.sox.enableLame
+      1 config.st.conf
+      1 config.st.extraLibs
+      1 config.st.patches
+      1 config.stdenv.userHook
+      1 config.steam.java
+      1 config.steam.primus
+      1 config.stoken
+      1 config.unison.enableX11
+      1 config.vim.cscope
+      1 config.vim.darwin
+      1 config.vim.ftNix
+      1 config.vim.gui
+      1 config.vim.lua
+      1 config.vim.multibyte
+      1 config.vim.nls
+      1 config.vim.perl
+      1 config.vim.python
+      1 config.vim.ruby
+      1 config.vim.tcl
+      1 config.vim.xim
+      1 config.vimacs.macvim
+      1 config.watchman.confFile
+      1 config.whitelistedLicenses
+      1 config.wine.build
+      1 config.wine.release
+      1 config.zathura.useMupdf
+```
