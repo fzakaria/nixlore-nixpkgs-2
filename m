@@ -1,26 +1,34 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libhandy: 1.0.3 -> 1.2.0
-Date: Sat, 13 Mar 2021 15:25:40 +0000
-Message-ID: <116200.r611605469@nixpkgs.nixlore.dev>
-In-Reply-To: <116200@nixpkgs.nixlore.dev>
-References: <116200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symengine: 0.6.0 -> 0.7.0
+Date: Sat, 13 Mar 2021 15:26:53 +0000
+Message-ID: <116205.c798509598@nixpkgs.nixlore.dev>
+In-Reply-To: <116205@nixpkgs.nixlore.dev>
+References: <116205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116200#pullrequestreview-611605469
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116205#issuecomment-798509598
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 116205` at 0c226d20 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changes look okay:
+  3 packages built successfully:
 
-- https://gitlab.gnome.org/GNOME/libhandy/-/commit/7b38a860ffcec6c2ad28153358cc3d037ddb618f
-- https://gitlab.gnome.org/GNOME/libhandy/-/commit/89a1610b62533c9d6c5267cfac0108e724df25ba
+- python38Packages.symengine <https://gist.github.com/285aeb175d543b69067104e5b5e08250>
+- python39Packages.symengine <https://gist.github.com/7d9f64113af034b050a9d9d5feeb9f4c>
+- symengine <https://gist.github.com/cde52b018a1835ab73daa73796a9ae79>
 
-I was worried about https://gitlab.gnome.org/GNOME/libhandy/-/merge_requests/734 but it turned out to be fine.
+  1 suggestion:
 
-I also diffed the output trees and did not notice anything alerting.
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
+
+Near pkgs/development/libraries/symengine/default.nix:35:3:
+```
+   |
+35 |   checkPhase = ''
+   |   ^
+```
