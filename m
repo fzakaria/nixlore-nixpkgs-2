@@ -1,33 +1,33 @@
-From: "mcdviii" <mcdviii@users.noreply.github.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: 'Unit fprintd.service could not be found
-Date: Sun, 14 Mar 2021 08:27:25 +0000
-Message-ID: <116291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rtlwifi_new: fix build & rename to rtw88
+Date: Sun, 14 Mar 2021 08:30:11 +0000
+Message-ID: <116292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116291
-X-GitHub-Login: mcdviii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116292
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-`sudo systemctl status/start fprintd` returns `Unit fprintd.service could not be found.`
+###### Motivation for this change
+The repository was moved to https://github.com/lwfinger/rtw88.
+Tested with RTL8821CE chip.
 
+###### Things done
 
-### Steps to reproduce
-Add user to `input` group via `extraGroups` & install `fprintd`, `libfprint` & `imagemagick` using `environment.systemPackeges`
-
-
-## Technical details
-
-`nix-shell -p nix-info --run "nix-info -m"`:
-
-- system: `"x86_64-linux"`
-- host os: `Linux 5.4.89, NixOS, 20.09.2642.88f00e7e12d (Nightingale)`
-- multi-user?: `yes`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.3.10`
-- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/116291
+GitHub: https://github.com/NixOS/nixpkgs/pull/116292
+base-commit: 299d054a7f5cc3d6d0e6731cea5bc4dc9ec2afdb
