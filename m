@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hashlink: init at 1.11
-Date: Sun, 14 Mar 2021 16:53:26 +0000
-Message-ID: <116321.r611716088@nixpkgs.nixlore.dev>
-In-Reply-To: <116321@nixpkgs.nixlore.dev>
-References: <116321@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_openorienteering-mapper:_0.9.4_=E2=86=92_0.9.5?=
+Date: Sun, 14 Mar 2021 16:53:33 +0000
+Message-ID: <116169.rc593929416@nixpkgs.nixlore.dev>
+In-Reply-To: <116169.rc593750660@nixpkgs.nixlore.dev>
+References: <116169@nixpkgs.nixlore.dev> <116169.rc593750660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116321#pullrequestreview-611716088
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116169#discussion_r593929416
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/gis/openorienteering-mapper/default.nix b/pkgs/applications/gis/openorienteering-mapper/default.nix
+> @@ -81,7 +89,8 @@ mkDerivation rec {
+>        and provides a free alternative to the existing proprietary solution.
+>      '';
+>      homepage = "https://www.openorienteering.org/apps/mapper/";
+> -    license = licenses.gpl3;
+> +    changelog = "${src.meta.homepage}/releases/tag/v${version}";
+
+Well, fixed.
