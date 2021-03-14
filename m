@@ -1,35 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Move TODO aliases to aliases.nix
-Date: Sun, 14 Mar 2021 19:13:08 +0000
-Message-ID: <116335.c798962455@nixpkgs.nixlore.dev>
-In-Reply-To: <116335@nixpkgs.nixlore.dev>
-References: <116335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.packageurl-python: init at 0.9.4
+Date: Sun, 14 Mar 2021 19:13:09 +0000
+Message-ID: <116325.rc593946815@nixpkgs.nixlore.dev>
+In-Reply-To: <116325.rc593946638@nixpkgs.nixlore.dev>
+References: <116325@nixpkgs.nixlore.dev> <116325.rc593946638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116335#issuecomment-798962455
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116325#discussion_r593946815
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pining the maintainers of the packages which aliases where moved.
-gtest:
-@Zoomulator @ivan-tkatchev (no github name)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -4809,6 +4809,8 @@ in {
+>  
+>    oyaml = callPackage ../development/python-modules/oyaml { };
+>  
+> +  packageurl = callPackage ../development/python-modules/packageurl-python { };
 
-iproute:
-@primeos @eelco @fpletz @globin 
-
-jack2:
-@goibhniu 
-
-libkrb5:
-has no maintainers
-
-xz:
-@svanderburg
-
-mariadb:
-@thoughtpolice
-
-bison:
-has no maintainers
+Sorry, but no. In a previous version of this PR I was asked to rename it from "packageurl-python" to "packageurl" ;-)
