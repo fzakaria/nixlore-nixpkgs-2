@@ -1,32 +1,34 @@
-From: "Florian Engel" <florianengel39@gmail.com>
+From: "kubek2k" <kubek2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix type description for attrByPath
-Date: Sun, 14 Mar 2021 09:33:33 +0000
-Message-ID: <116294.patch.22cb630a6642@nixpkgs.nixlore.dev>
-In-Reply-To: <116294@nixpkgs.nixlore.dev>
-References: <116294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] mupdf: fixing x11 and gl disabling
+Date: Sun, 14 Mar 2021 09:40:51 +0000
+Message-ID: <116295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116294/commits/22cb630a6642985237130ab5d232ee1ec66d52d4
-X-GitHub-Login: StillerHarpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116295
+X-GitHub-Login: kubek2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The output type was missing
----
- doc/functions/library/attrsets.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/doc/functions/library/attrsets.xml b/doc/functions/library/attrsets.xml
-index 9a4e640935fe..de8414249abf 100644
---- a/doc/functions/library/attrsets.xml
-+++ b/doc/functions/library/attrsets.xml
-@@ -7,7 +7,7 @@
-  <section xml:id="function-library-lib.attrsets.attrByPath">
-   <title><function>lib.attrset.attrByPath</function></title>
- 
--  <subtitle><literal>attrByPath :: [String] -> Any -> AttrSet</literal>
-+  <subtitle><literal>attrByPath :: [String] -> Any -> AttrSet -> Any</literal>
-   </subtitle>
- 
-   <xi:include href="./locations.xml" xpointer="lib.attrsets.attrByPath" />
+Disabling X11 and GL doesn't really work now for mupdf. This is fixed by this PR
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS (docker image nixpkgs/nix)
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+  - it can only go down by removing x11 and GL
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116295
+base-commit: 810d22fb35287e14125470e3b917b90488ae5ed5
