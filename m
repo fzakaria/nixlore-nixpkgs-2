@@ -1,43 +1,54 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] New tools
-Date: Sun, 14 Mar 2021 17:18:40 +0000
-Message-ID: <116283.c798944207@nixpkgs.nixlore.dev>
-In-Reply-To: <116283@nixpkgs.nixlore.dev>
-References: <116283@nixpkgs.nixlore.dev>
+Subject: appimagekit / appimagetool fails with "mksquashfs: invalid option"
+Date: Sun, 14 Mar 2021 17:20:43 +0000
+Message-ID: <116331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116283#issuecomment-798944207
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116331
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+**Describe the bug**
+appimagetool from nixpkgs fails with an error about invalid options to mksquashfs
 
-Result of `nixpkgs-review pr 116283` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix-shell -p appimagekit`
+2. `ARCH=x86_64 appimagetool ./thing.AppDir`
+3. error
 
-6 packages built:
+**Expected behavior**
+An AppImage will be produced
 
-- castxml
-- m2r
-- md4c
-- python38Packages.pygccxml
-- python39Packages.pygccxml
-- xmldiff
+**Additional context**
+A similar issue is mentioned here: https://github.com/AppImage/AppImageKit/issues/592 and the conclusion is that they were using an outdated version of AppImageKit, whereas more recent versions are bundled with a modified version of mksquashfs.
 
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
+Our version is fairly outdated, so it might be that, but it might also be that we specifically tell AppImageKit to use our system version of mksquashfs (https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/package-management/appimagekit/default.nix#L93), which presumably does not have those modifications. I see that we apply some modifications to squashfuse (https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/package-management/appimagekit/default.nix#L18), should we do the same thing with mksquashfs?
 
-castxml:
+I tried messing with some of these things, and couldn't get anything to build.
 
-warning: build-tools-in-build-inputs
-llvm is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+**Notify maintainers**
+@pedropombeiro you were the last person to make any significant change to this package. Did it work when you did? Does it still work? Do you know what might be going wrong?
 
-Near pkgs/development/tools/castxml/default.nix:37:3:
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.99, NixOS, 21.05pre272380.f6b5bfdb470 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20201205_a5d85d0`
+ - channels(root): `"nixos-21.05pre272380.f6b5bfdb470, nixos-hardware"`
+ - channels(qolen): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: appimagekit
+# a list of nixos modules affected by the problem
+module:
 ```
-   |
-37 |   buildInputs = [
-   |   ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/116331
