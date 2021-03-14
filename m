@@ -1,38 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mimalloc: 1.6.7 -> 2.0.0
-Date: Sun, 14 Mar 2021 14:34:53 +0000
-Message-ID: <116319.patch.0291c925e237@nixpkgs.nixlore.dev>
-In-Reply-To: <116319@nixpkgs.nixlore.dev>
-References: <116319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] newsflash: 1.3.0 -> 1.4.0
+Date: Sun, 14 Mar 2021 14:42:45 +0000
+Message-ID: <116320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116319/commits/0291c925e23775575d056e62819aea9dab338e6d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116320
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mimalloc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Upgrade to the latest version: https://gitlab.com/news-flash/news_flash_gtk/-/tags/1.4.0
 
-diff --git a/pkgs/development/libraries/mimalloc/default.nix b/pkgs/development/libraries/mimalloc/default.nix
-index 2ac2087054fe..36abc9f3276e 100644
---- a/pkgs/development/libraries/mimalloc/default.nix
-+++ b/pkgs/development/libraries/mimalloc/default.nix
-@@ -7,13 +7,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname   = "mimalloc";
--  version = "1.6.7";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner  = "microsoft";
-     repo   = pname;
-     rev    = "v${version}";
--    sha256 = "1ymffs3ixc4vkhpr09ph6xhyknm2cx8ij8j5l70cq6119mwilnwa";
-+    sha256 = "sha256-BMDCreY41CxJaPo9BdSRZlqh/YjtPC9aI/Zxt501e+0=";
-   };
- 
-   nativeBuildInputs = [ cmake ninja ];
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116320
+base-commit: e031b21364ca8982e4c1d01675ccaff0dee4c6ee
