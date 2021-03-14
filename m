@@ -1,39 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ioplker" <ioplker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jrnl: 2.7 -> 2.7.1
-Date: Sun, 14 Mar 2021 06:14:59 +0000
-Message-ID: <116285.patch.e6cd02967b17@nixpkgs.nixlore.dev>
-In-Reply-To: <116285@nixpkgs.nixlore.dev>
-References: <116285@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] textadept: 11.0_beta -> 11.1
+Date: Sun, 14 Mar 2021 06:16:08 +0000
+Message-ID: <116286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116285/commits/e6cd02967b17ff355e3adf1809d6aa86f4920857
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116286
+X-GitHub-Login: ioplker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/jrnl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Release of stable Textadept version.
+Also fixed some issues from #115378.
 
-diff --git a/pkgs/applications/misc/jrnl/default.nix b/pkgs/applications/misc/jrnl/default.nix
-index 8d2cabb5b8b2..7a5615bf40d5 100644
---- a/pkgs/applications/misc/jrnl/default.nix
-+++ b/pkgs/applications/misc/jrnl/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonApplication rec {
-   pname = "jrnl";
--  version = "2.7";
-+  version = "2.7.1";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "jrnl-org";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1hyjjw9mxy73n3pkliaaif135h2sd4iy43pw9d5zynid5abnr3yz";
-+    sha256 = "1m1shgnvwzzs0g6ph7rprwxd7w8zj0x4sbgiqsv9z41k6li7xj4r";
-   };
- 
-   nativeBuildInputs = [ poetry ];
+###### Things done
+Updated deps and Textadept varsions.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116286
+base-commit: 13a8519b4b50cb5e98a42b6b107b497791e5ca74
