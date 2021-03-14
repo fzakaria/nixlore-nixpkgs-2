@@ -1,23 +1,41 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/languages-frameworks/*: add missing languages to code fences
-Date: Sun, 14 Mar 2021 01:22:27 +0000
-Message-ID: <116257.rc593824363@nixpkgs.nixlore.dev>
-In-Reply-To: <116257.patch.2c143a461438@nixpkgs.nixlore.dev>
-References: <116257@nixpkgs.nixlore.dev> <116257.patch.2c143a461438@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] expliot: init at 0.9.6
+Date: Sun, 14 Mar 2021 01:23:26 +0000
+Message-ID: <116270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116257#discussion_r593824363
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116270
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/agda.section.md b/doc/languages-frameworks/agda.section.md
-> @@ -3,7 +3,7 @@
->  ## How to use Agda
->  
->  Agda can be installed from `agda`:
-> -```
-> +```shell
+###### Motivation for this change
+EXPLIoT is a Framework for security testing and exploiting IoT
+products and IoT infrastructure. It provides a set of plugins
+(test cases) which are used to perform the assessment and can
+be extended easily with new ones. The name EXPLIoT (pronounced
+expl-aa-yo-tee) is a pun on the word exploit and explains the
+purpose of the framework i.e. IoT exploitation.
 
-We typically use `ShellSession` since that is what GitHub uses.
+https://expliot.readthedocs.io/
+
+Related to #81418
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116270
+base-commit: 98fddac2b6ccdf85ff2cb8c91bbf70059bc0b144
