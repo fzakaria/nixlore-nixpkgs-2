@@ -1,17 +1,19 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turbovnc: Add programs.turbovnc, add test for headless software OpenGL
-Date: Sun, 14 Mar 2021 05:30:38 +0000
-Message-ID: <116282.c798836595@nixpkgs.nixlore.dev>
-In-Reply-To: <116282@nixpkgs.nixlore.dev>
-References: <116282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gofumpt: 0.1.0 -> 0.1.1
+Date: Sun, 14 Mar 2021 05:31:59 +0000
+Message-ID: <116144.r611661072@nixpkgs.nixlore.dev>
+In-Reply-To: <116144@nixpkgs.nixlore.dev>
+References: <116144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116282#issuecomment-798836595
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116144#pullrequestreview-611661072
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Screenshot that the test case produces:
+Approved.
 
-![glxgears.png](https://user-images.githubusercontent.com/399535/111058404-c3322d00-848e-11eb-9f0a-c978a6b3e4d4.png)
+Functions as expected
+
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>
