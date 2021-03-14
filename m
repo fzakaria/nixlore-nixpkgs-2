@@ -1,33 +1,39 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "Rouven Czerwinski" <rouven@czerwinskis.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.labgrid: 0.3.1 -> 0.3.2
-Date: Sun, 14 Mar 2021 07:10:12 +0000
-Message-ID: <116288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.labgrid: 0.3.1 -> 0.3.2
+Date: Sun, 14 Mar 2021 07:10:13 +0000
+Message-ID: <116288.patch.0848ac46197a@nixpkgs.nixlore.dev>
+In-Reply-To: <116288@nixpkgs.nixlore.dev>
+References: <116288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116288/commits/0848ac46197a742a069c7fa9229a15a57ae03698
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
 New upstream release with exporter bug fix.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116288
-base-commit: 8d301a28ad1e0d38e42adfed3b650b633ef64d0d
+ pkgs/development/python-modules/labgrid/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/labgrid/default.nix b/pkgs/development/python-modules/labgrid/default.nix
+index 9d42d97e0d84..d408555a0f20 100644
+--- a/pkgs/development/python-modules/labgrid/default.nix
++++ b/pkgs/development/python-modules/labgrid/default.nix
+@@ -22,13 +22,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "labgrid";
+-  version = "0.3.1";
++  version = "0.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "labgrid-project";
+     repo = "labgrid";
+     rev = "v${version}";
+-    sha256 = "15298prs2f4wiyn8lf475qicp3y22lcjdcpwp2fmrya642vnr6w5";
++    sha256 = "sha256-wMYsgZXNP8kTt/x8c4e96BXrbjIZZ6RsH04BfD0zGwo=";
+   };
+ 
+   patches = [
