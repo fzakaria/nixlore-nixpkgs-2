@@ -1,23 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/languages-frameworks/*: add missing languages to code fences
-Date: Sun, 14 Mar 2021 01:24:41 +0000
-Message-ID: <116257.rc593824503@nixpkgs.nixlore.dev>
-In-Reply-To: <116257.patch.2c143a461438@nixpkgs.nixlore.dev>
-References: <116257@nixpkgs.nixlore.dev> <116257.patch.2c143a461438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expliot: init at 0.9.6
+Date: Sun, 14 Mar 2021 01:27:28 +0000
+Message-ID: <116270.c798813662@nixpkgs.nixlore.dev>
+In-Reply-To: <116270@nixpkgs.nixlore.dev>
+References: <116270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116257#discussion_r593824503
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116270#issuecomment-798813662
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -89,7 +89,7 @@ Type "help", "copyright", "credits" or "license" for more information.
->  Note that no other modules are in scope, even if they were imperatively
->  installed into our user environment as a dependency of a Python application:
->  
-> -```
-> +```python
+Result of `nixpkgs-review pr 116270` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Maybe `Python console`? https://github.com/github/linguist/blob/1608215d478162d1e4fb732db230ab61117a3a38/lib/linguist/languages.yml#L4459
+  1 package built:
+
+- expliot
