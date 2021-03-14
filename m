@@ -1,15 +1,15 @@
 From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osu-lazer: 2021.226.0 -> 2021.312.0
-Date: Sun, 14 Mar 2021 05:52:48 +0000
-Message-ID: <116038.merged.1615701168@nixpkgs.nixlore.dev>
-In-Reply-To: <116038@nixpkgs.nixlore.dev>
-References: <116038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sonarr: 2.0.0.5344 -> 3.0.5.1144
+Date: Sun, 14 Mar 2021 05:56:11 +0000
+Message-ID: <115944.c798839877@nixpkgs.nixlore.dev>
+In-Reply-To: <115944@nixpkgs.nixlore.dev>
+References: <115944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115944#issuecomment-798839877
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cac752acb21fce5e0575ded2734e63ad715176cc.
+Functions on NixOS. Is there an update to platform?
