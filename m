@@ -1,12 +1,12 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] shortwave: port away from buildRustPackage
-Date: Sun, 14 Mar 2021 15:38:13 +0000
-Message-ID: <116324.patch.e3b0f976d44d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] gnome-podcasts: port away from buildRustPackage
+Date: Sun, 14 Mar 2021 15:38:14 +0000
+Message-ID: <116324.patch.c3b4d2d0739b@nixpkgs.nixlore.dev>
 In-Reply-To: <116324@nixpkgs.nixlore.dev>
 References: <116324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116324/commits/e3b0f976d44d1b4fee907496d904e3b648d72c26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116324/commits/c3b4d2d0739b4ac78e117506c050a96cea4ea722
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,82 +14,85 @@ Content-Transfer-Encoding: 8bit
 
 The new setup hooks compose better with Meson setup hooks.
 
-Had to add Git since mkDerivation does not bring it in any more.
+Also correct license.
 ---
- pkgs/applications/audio/shortwave/default.nix | 26 +++++++++----------
- 1 file changed, 13 insertions(+), 13 deletions(-)
+ .../audio/gnome-podcasts/default.nix          | 28 +++++++++----------
+ 1 file changed, 13 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/applications/audio/shortwave/default.nix b/pkgs/applications/audio/shortwave/default.nix
-index 96433221e932..36ee6c12eef9 100644
---- a/pkgs/applications/audio/shortwave/default.nix
-+++ b/pkgs/applications/audio/shortwave/default.nix
-@@ -1,10 +1,11 @@
+diff --git a/pkgs/applications/audio/gnome-podcasts/default.nix b/pkgs/applications/audio/gnome-podcasts/default.nix
+index fbd94ebd3d16..6524700ae156 100644
+--- a/pkgs/applications/audio/gnome-podcasts/default.nix
++++ b/pkgs/applications/audio/gnome-podcasts/default.nix
+@@ -1,11 +1,10 @@
 -{ lib
 +{ stdenv
 +, lib
- , fetchFromGitLab
--, cargo
- , dbus
- , desktop-file-utils
- , gdk-pixbuf
- , gettext
-+, gitMinimal
- , glib
- , gst_all_1
- , gtk3
-@@ -14,13 +15,12 @@
- , openssl
- , pkg-config
- , python3
--, rustc
  , rustPlatform
- , sqlite
+ , fetchFromGitLab
+ , meson
+ , ninja
+ , gettext
+-, cargo
+-, rustc
+ , python3
+ , pkg-config
+ , glib
+@@ -18,9 +17,9 @@
  , wrapGAppsHook
  }:
  
 -rustPlatform.buildRustPackage rec {
+-  version = "0.4.8";
 +stdenv.mkDerivation rec {
-   pname = "shortwave";
-   version = "1.1.1";
+   pname = "gnome-podcasts";
++  version = "0.4.8";
  
-@@ -32,18 +32,24 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "1vlhp2ss06j41simjrrjg38alp85jddhqyvccy6bhfzm0gzynwld";
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+@@ -30,16 +29,21 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "0y2332zjq7vf1v38wzwz98fs19vpzy9kl7y0xbdzqr303l59hjb1";
    };
  
--  cargoSha256 = "181699rlpr5dszc18wg0kbss3gfskxaz9lpxpgsc4yfb6ip89qnk";
+-  cargoSha256 = "1jbii9k4bkrivdk1ffr6556q1sgk9j4jbzwnn8vbxmksyl1x328q";
 +  cargoDeps = rustPlatform.fetchCargoTarball {
 +    inherit src;
 +    name = "${pname}-${version}";
-+    hash = "sha256-0+KEbjTLecL0u/3S9FWf2r2h9ZrgcRTY163kS3NKJqA=";
++    hash = "sha256-GInRA/V61r42spb/JYlM8+mATSkmOxdm2zHPRWaKcck=";
 +  };
  
    nativeBuildInputs = [
--    cargo
-     desktop-file-utils
-     gettext
-+    gitMinimal
-     glib # for glib-compile-schemas
      meson
      ninja
      pkg-config
-     python3
+     gettext
+-    cargo
 -    rustc
+     python3
 +    rustPlatform.rust.cargo
 +    rustPlatform.cargoSetupHook
 +    rustPlatform.rust.rustc
      wrapGAppsHook
+     glib
+   ];
+@@ -57,12 +61,6 @@ rustPlatform.buildRustPackage rec {
+     gst_all_1.gst-plugins-good
    ];
  
-@@ -62,12 +68,6 @@ rustPlatform.buildRustPackage rec {
-     gst-plugins-bad
-   ]);
- 
--  # Don't use buildRustPackage phases, only use it for rust deps setup
+-  # use Meson/Ninja phases
 -  configurePhase = null;
 -  buildPhase = null;
 -  checkPhase = null;
 -  installPhase = null;
 -
-   postPatch = ''
-     patchShebangs build-aux/meson/postinstall.py
-   '';
+   # tests require network
+   doCheck = false;
+ 
+@@ -74,7 +72,7 @@ rustPlatform.buildRustPackage rec {
+   meta = with lib; {
+     description = "Listen to your favorite podcasts";
+     homepage = "https://wiki.gnome.org/Apps/Podcasts";
+-    license = licenses.gpl3;
++    license = licenses.gpl3Plus;
+     maintainers = teams.gnome.members;
+     platforms = platforms.unix;
+   };
