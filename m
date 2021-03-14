@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] networkmanagerapplet: 1.18.0 -> 1.20.0
-Date: Sun, 14 Mar 2021 02:53:15 +0000
-Message-ID: <115415.c798823502@nixpkgs.nixlore.dev>
-In-Reply-To: <115415@nixpkgs.nixlore.dev>
-References: <115415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice-fresh: 7.1.0.3 -> 7.1.1.2
+Date: Sun, 14 Mar 2021 06:16:48 +0000
+Message-ID: <115127.r611663000@nixpkgs.nixlore.dev>
+In-Reply-To: <115127@nixpkgs.nixlore.dev>
+References: <115127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115415#issuecomment-798823502
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115127#pullrequestreview-611663000
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, the commit message should say `networkmanagerapplet` so that ofborg builds it.
+Approved.
+
+Works fine.
+
+Reviewed-by: taku0 <taku0@users.noreply.github.com>
