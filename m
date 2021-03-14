@@ -1,33 +1,32 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: =?utf-8?q?Samuel_Gr=C3=A4fenstein?= <git@samuelgrf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] nixos/plymouth: breeze-plymouth -> plasma5.breeze-plymouth
-Date: Sun, 14 Mar 2021 21:14:45 +0000
-Message-ID: <116351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/plymouth: breeze-plymouth -> plasma5.breeze-plymouth
+Date: Sun, 14 Mar 2021 21:14:46 +0000
+Message-ID: <116351.patch.c61fabc8b3b6@nixpkgs.nixlore.dev>
+In-Reply-To: <116351@nixpkgs.nixlore.dev>
+References: <116351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116351/commits/c61fabc8b3b62d6b4aad728d37db5b54899f3c82
 X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 Fixes building with `nixpkgs.config.allowAliases = false;`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116351
-base-commit: 60b18a066e8ce5dd21ebff5324345d3586a67ad9
+ nixos/modules/system/boot/plymouth.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
+index 55e5b07ed615..ddf5ef8a0a6a 100644
+--- a/nixos/modules/system/boot/plymouth.nix
++++ b/nixos/modules/system/boot/plymouth.nix
+@@ -9,7 +9,7 @@ let
+ 
+   cfg = config.boot.plymouth;
+ 
+-  nixosBreezePlymouth = pkgs.breeze-plymouth.override {
++  nixosBreezePlymouth = pkgs.plasma5.breeze-plymouth.override {
+     logoFile = cfg.logo;
+     logoName = "nixos";
+     osName = "NixOS";
