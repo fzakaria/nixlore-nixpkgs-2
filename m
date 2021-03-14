@@ -1,46 +1,55 @@
 From: "Thibault Gagnaux" <tgagnaux@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libmatroska: 1.6.2 -> 1.6.3
-Date: Sun, 14 Mar 2021 09:55:17 +0000
-Message-ID: <116296.patch.ad4daeefbd7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mkvtoolnix: 53.0.0 -> 55.0.0
+Date: Sun, 14 Mar 2021 09:55:18 +0000
+Message-ID: <116296.patch.9235d126cc37@nixpkgs.nixlore.dev>
 In-Reply-To: <116296@nixpkgs.nixlore.dev>
 References: <116296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116296/commits/ad4daeefbd7f007862b950ccc75687bf91f991a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116296/commits/9235d126cc377991479a81baac041040aef06d3c
 X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libmatroska/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/applications/video/mkvtoolnix/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libmatroska/default.nix b/pkgs/development/libraries/libmatroska/default.nix
-index 1d3cf4032dda..a89bf9fc4ab9 100644
---- a/pkgs/development/libraries/libmatroska/default.nix
-+++ b/pkgs/development/libraries/libmatroska/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
+index 39d2f1e21cee..d26acfd7c0b5 100644
+--- a/pkgs/applications/video/mkvtoolnix/default.nix
++++ b/pkgs/applications/video/mkvtoolnix/default.nix
+@@ -13,13 +13,13 @@ with lib;
  
  stdenv.mkDerivation rec {
-   pname = "libmatroska";
--  version = "1.6.2";
-+  version = "1.6.3";
+   pname = "mkvtoolnix";
+-  version = "53.0.0";
++  version = "55.0.0";
  
-   src = fetchFromGitHub {
-     owner  = "Matroska-Org";
-     repo   = "libmatroska";
+   src = fetchFromGitLab {
+     owner  = "mbunkus";
+     repo   = "mkvtoolnix";
      rev    = "release-${version}";
--    sha256 = "0yhr9hhgljva1fx3b0r4s3wkkypdfgsysbl35a4g3krkbhaa9rsd";
-+    sha256 = "01dg12ndxfdqgjx5v2qy4mff6xjdxglywyg82sr3if5aw6rp3dji";
+-    sha256 = "04wjs3sgb3gn85gl8y1svx177d1213hswx37zdsj80giw1k5df79";
++    sha256 = "129azp4cpdd05f6072gkxdjj811aqs29nbw6v6qm8vv47gfvjcf7";
    };
  
-   nativeBuildInputs = [ cmake pkg-config ];
-@@ -18,6 +18,7 @@ stdenv.mkDerivation rec {
- 
-   cmakeFlags = [
-     "-DBUILD_SHARED_LIBS=YES"
-+    "-DCMAKE_INSTALL_PREFIX="
+   nativeBuildInputs = [
+@@ -51,6 +51,7 @@ stdenv.mkDerivation rec {
    ];
  
+   CXXFLAGS = optional stdenv.cc.isClang "-std=c++17";
++  LDFLAGS = optional stdenv.cc.isClang "-lc++fs";
+ 
+   dontWrapQtApps = true;
+   postFixup = optionalString withGUI ''
+@@ -60,7 +61,7 @@ stdenv.mkDerivation rec {
    meta = with lib; {
+     description = "Cross-platform tools for Matroska";
+     homepage    = "http://www.bunkus.org/videotools/mkvtoolnix/";
+-    license     = licenses.gpl2;
++    license     = licenses.gpl2Only;
+     maintainers = with maintainers; [ codyopel rnhmjoj ];
+     platforms   = platforms.linux
+       ++ optionals (!withGUI) platforms.darwin;
