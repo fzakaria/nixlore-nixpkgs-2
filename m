@@ -1,17 +1,27 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.09] nixos/acme regression: chown: Operation not permitted
-Date: Sun, 14 Mar 2021 15:35:59 +0000
-Message-ID: <115976.c798928078@nixpkgs.nixlore.dev>
-In-Reply-To: <115976@nixpkgs.nixlore.dev>
-References: <115976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.thumbnail: init at unstable-2020-01-16
+Date: Sun, 14 Mar 2021 15:47:39 +0000
+Message-ID: <115800.rc593920325@nixpkgs.nixlore.dev>
+In-Reply-To: <115800.rc591795276@nixpkgs.nixlore.dev>
+References: <115800@nixpkgs.nixlore.dev> <115800.rc591795276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115976#issuecomment-798928078
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115800#discussion_r593920325
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The reason .well-known is also chown'ed is that lego (the ACME client that the module uses) tries to create acme-challenge every time, and will throw a permissions error before checking if it exists. I thought I had a copy of the error in #106857 comments somewhere but I can't find it now, so I will test it once again to make sure.
+> diff --git a/pkgs/applications/video/mpv/scripts/thumbnail.nix b/pkgs/applications/video/mpv/scripts/thumbnail.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  '';
+> +
+> +  passthru.scriptName = "mpv_thumbnail_script_{client_osc,server}.lua";
+> +
+> +  meta = with lib; {
+> +    description = "A lua script to show preview thumbnails in mpv's OSC seekbar";
+> +    homepage = "https://github.com/theamm/mpv_thumbnail_script";
+> +    license = licenses.gpl3;
 
-As for a more permanent fix, I think I will move these ownership fixes into the acme-fixperms.service which runs as root.
+gpl3Plus
