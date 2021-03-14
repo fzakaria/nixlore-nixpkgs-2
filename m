@@ -1,15 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speechd: 0.10.1 -> 0.10.2
-Date: Sun, 14 Mar 2021 03:49:20 +0000
-Message-ID: <115611.r611656800@nixpkgs.nixlore.dev>
-In-Reply-To: <115611@nixpkgs.nixlore.dev>
-References: <115611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.hitori: 3.38.0 -> 3.38.1
+Date: Sun, 14 Mar 2021 03:57:41 +0000
+Message-ID: <115946.merged.1615694261@nixpkgs.nixlore.dev>
+In-Reply-To: <115946@nixpkgs.nixlore.dev>
+References: <115946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115611#pullrequestreview-611656800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115946
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes look mostly okay. Sound icons support was added to generic backends which hardcodes a FHS path https://github.com/brailcom/speechd/commit/06c931318a1ae619032bb5700aa9d56975ca9790 but we have not packaged [sound icons](https://freebsoft.org/pub/projects/sound-icons/) yet anyway.
+Merged into master as eb362f9af966f04f74ee839f85562008a487eaf9.
