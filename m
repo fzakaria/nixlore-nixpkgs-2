@@ -1,13 +1,13 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "LEXUGE" <LEXUGE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] onlyoffice-bin: init at 6.1.0
-Date: Sun, 14 Mar 2021 23:36:19 +0000
-Message-ID: <116343.rc593980433@nixpkgs.nixlore.dev>
+Date: Sun, 14 Mar 2021 23:37:43 +0000
+Message-ID: <116343.rc593980689@nixpkgs.nixlore.dev>
 In-Reply-To: <116343.rc593961809@nixpkgs.nixlore.dev>
 References: <116343@nixpkgs.nixlore.dev> <116343.rc593961809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116343#discussion_r593980433
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116343#discussion_r593980689
+X-GitHub-Login: LEXUGE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  noto-fonts-cjk = fetchurl {
 
-@LEXUGE To clarify with "we tried in stock cjk fonts", you mean the `noto-fonts-cjk` package in nixpkgs with its `NotoSansCJK.ttc` file I mentioned above?
+Yes, the ttc file in nixpkgs is what we tried.
