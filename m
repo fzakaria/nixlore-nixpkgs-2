@@ -1,15 +1,27 @@
-From: "logan12358" <logan12358@users.noreply.github.com>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux-firmware: Unrecognized git object type: tag
-Date: Sat, 13 Mar 2021 23:32:03 +0000
-Message-ID: <114439.c798801869@nixpkgs.nixlore.dev>
-In-Reply-To: <114439@nixpkgs.nixlore.dev>
-References: <114439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] Update Gambit, Gerbil, Glow
+Date: Sun, 14 Mar 2021 02:58:05 +0000
+Message-ID: <114449.rc593832530@nixpkgs.nixlore.dev>
+In-Reply-To: <114449.rc589930661@nixpkgs.nixlore.dev>
+References: <114449@nixpkgs.nixlore.dev> <114449.rc589930661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114439#issuecomment-798801869
-X-GitHub-Login: logan12358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114449#discussion_r593832530
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like this happens because the tag looks like a hash (i.e. contains only hexadecimal characters). Before #104714 this worked because `nix-prefetch-git`'s `checkout_hash` function worked (surprisingly) when a tag was passed as the `hash` argument. It might be better to specify `rev = "refs/tags/${lib.replaceStrings ["-"] [""] version)";` than to use the commit hash.
+> diff --git a/lib/pop.md b/lib/pop.md
+> @@ -0,0 +1,433 @@
+> [...]
+> +"prototype object systems".
+> +
+> +The developers of Nix's extension mechanisms don't look like they ever intended
+> +these mechanisms to be object systems at all; and though they are now aware of
+> +how the "equivalence" these mechanisms are to such object systems, they seem
+> +to mostly dismiss the fact as a mere curiosity, trivial, irrelevant, or even
+> +annoying—a distraction. Instead, I suggest it can be a inspiration, both ways:
+> +Nix can learn from past object system designs to improve its modularity.
+
+OK, I created https://github.com/NixOS/nixpkgs/pull/116275 for POP with the first five commits in this set.
