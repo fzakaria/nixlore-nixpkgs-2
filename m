@@ -1,15 +1,18 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlformat: 0.16.0 -> 0.17.0
-Date: Sun, 14 Mar 2021 00:52:34 +0000
-Message-ID: <116066.merged.1615683154@nixpkgs.nixlore.dev>
-In-Reply-To: <116066@nixpkgs.nixlore.dev>
-References: <116066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squeekboard: init at unstable-2021-03-09
+Date: Sun, 14 Mar 2021 00:53:10 +0000
+Message-ID: <116253.c798809808@nixpkgs.nixlore.dev>
+In-Reply-To: <116253@nixpkgs.nixlore.dev>
+References: <116253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116066
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116253#issuecomment-798809808
+X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf0ae59408c9862a1e844a0ba4d5d2ebf63f41b3.
+Can't you just use `buildRustPackage` and pass cargoUpdateHook to that?
+ It looks like that would accomplish the same thing: https://github.com/NixOS/nixpkgs/blob/86c7e9297d57437822ba166df98cc47f17ef255b/pkgs/build-support/rust/default.nix#L65.
+
+Otherwise package looks great!
