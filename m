@@ -1,31 +1,60 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "pmahoney" <pmahoney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msmtp: 1.8.14 -> 1.8.15
-Date: Sun, 14 Mar 2021 13:59:25 +0000
-Message-ID: <116313.c798912679@nixpkgs.nixlore.dev>
-In-Reply-To: <116313@nixpkgs.nixlore.dev>
-References: <116313@nixpkgs.nixlore.dev>
+Subject: rtl88x2bu fails to compile with kernel 5.10, 5.11
+Date: Sun, 14 Mar 2021 14:00:00 +0000
+Message-ID: <116315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116313#issuecomment-798912679
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116315
+X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116313` at c90a7850 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Issue description
 
-  1 package built successfully:
+With this in `/etc/nixos/configuration.nix`:
 
-- msmtp <https://gist.github.com/e29b0cbabf6bf7b0ce6e913b1d279ecc>
-
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/applications/networking/msmtp/default.nix:20:5:
 ```
-   |
-20 |     ./paths.patch
-   |     ^
+  boot.kernelPackages = pkgs.linuxPackages_5_11;
+
+  boot.extraModulePackages = [
+    # asus usb wifi
+    config.boot.kernelPackages.rtl88x2bu
+  ]
 ```
+
+I get compilation errors similar to https://github.com/NixOS/nixpkgs/issues/107829
+
+## Fix
+
+I was able to get things compiling (and WiFi working) by bumping the version and applying https://github.com/cilynx/rtl88x2bu/pull/132
+
+```
+  boot.kernelPackages = pkgs.linuxPackages_5_11;
+
+  boot.extraModulePackages = [
+    # asus usb wifi
+    (config.boot.kernelPackages.rtl88x2bu.overrideAttrs (attrs: with pkgs; rec {
+      name = "rtl88x2bu-${version}";
+      version = "unstable-2021-01-20";
+      src = fetchFromGitHub {
+        owner = "cilynx";
+        repo = "rtl88x2BU";
+        # branch 5.6.1.6_35492.20191025_COEX20180928-6a6a @ 2021-01-20
+        rev = "28b98b018a4a83059f10439b79fb5a2f98b618f6";
+        sha256 = "077shn3na6spkr7qanrwmm2qyqsddxsxzbxnck3x2ijssnbbk6j3";
+      };
+      patches = [
+        (fetchpatch {
+          url = "https://github.com/cilynx/rtl88x2bu/pull/132.patch";
+          sha256 = "0gbznxnwm517jsh3c1njb4qbxd9jskqviqzg545ww217q5063h2w";
+        })
+      ];
+    }))
+  ];
+```
+
+@Ralith
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/116315
