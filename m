@@ -1,27 +1,15 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/79] pythonPackages.*: switch many packages to disabledTestPaths
-Date: Sun, 14 Mar 2021 16:48:55 +0000
-Message-ID: <115365.rc593928873@nixpkgs.nixlore.dev>
-In-Reply-To: <115365.patch.ac6f1388a14e@nixpkgs.nixlore.dev>
-References: <115365@nixpkgs.nixlore.dev> <115365.patch.ac6f1388a14e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cairocffi: 1.1.0 -> 1.2.0
+Date: Sun, 14 Mar 2021 16:51:32 +0000
+Message-ID: <115305.c798940070@nixpkgs.nixlore.dev>
+In-Reply-To: <115305@nixpkgs.nixlore.dev>
+References: <115305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115365#discussion_r593928873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115305#issuecomment-798940070
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/smbus-cffi/default.nix b/pkgs/development/python-modules/smbus-cffi/default.nix
-> @@ -26,16 +26,18 @@ buildPythonPackage rec {
-> [...]
->    propagatedBuildInputs = [ cffi ];
->  
-> +  checkInputs = [ pytestCheckHook pyserial ];
-> +
->    installCheckPhase = ''
->      # we want to import the installed module that also contains the compiled library
-> -    rm -rf smbus
-> +    rm -r smbu
-
-Mistake?
+`nixpkgs-review` happy macos 10.14
