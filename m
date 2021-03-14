@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zerobin. nixos/zerobin: Drop due to being unmaintained
-Date: Sun, 14 Mar 2021 20:39:53 +0000
-Message-ID: <116245.closed.1615754393@nixpkgs.nixlore.dev>
-In-Reply-To: <116245@nixpkgs.nixlore.dev>
-References: <116245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: adding ability to disable X11 support
+Date: Sun, 14 Mar 2021 20:43:09 +0000
+Message-ID: <116301.c798976352@nixpkgs.nixlore.dev>
+In-Reply-To: <116301@nixpkgs.nixlore.dev>
+References: <116301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116245
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116301#issuecomment-798976352
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@kubek2k I'm mainly looking into keeping the package up to date atm, can't say wether I'll find the time to look on this. Sorry.
