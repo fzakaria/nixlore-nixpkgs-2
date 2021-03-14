@@ -1,31 +1,35 @@
-From: "locallycompact" <locallycompact@users.noreply.github.com>
+From: "Daniel Firth" <dan.firth@homotopic.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] haxe: 3.4.6 -> 4.2.1
-Date: Sun, 14 Mar 2021 11:11:07 +0000
-Message-ID: <116302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] maintainers: add locallycompact
+Date: Sun, 14 Mar 2021 11:11:08 +0000
+Message-ID: <116302.patch.fd8e25b1907a@nixpkgs.nixlore.dev>
+In-Reply-To: <116302@nixpkgs.nixlore.dev>
+References: <116302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116302/commits/fd8e25b1907a5a8bebcd20a9c0c2a15925474266
 X-GitHub-Login: locallycompact
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116302
-base-commit: abb6266dbc7e305312431c99fd98310c13422be6
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a9bf9e61f97b..3d2f6ad3ea66 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5524,6 +5524,12 @@
+     githubId = 7622248;
+     name = "Sebastian Zivota";
+   };
++  locallycompact = {
++    email = "dan.firth@homotopic.tech";
++    github = "locallycompact";
++    githubId = 1267527;
++    name = "Daniel Firth";
++  };
+   lopsided98 = {
+     email = "benwolsieffer@gmail.com";
+     github = "lopsided98";
