@@ -1,31 +1,42 @@
-From: "penguwin" <penguwin@users.noreply.github.com>
+From: "Nicolas Martin" <penguwin@penguwin.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glow: 1.3.0 -> 1.4.0
-Date: Sun, 14 Mar 2021 03:23:13 +0000
-Message-ID: <116277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glow: 1.3.0 -> 1.4.0
+Date: Sun, 14 Mar 2021 03:23:14 +0000
+Message-ID: <116277.patch.524268252d46@nixpkgs.nixlore.dev>
+In-Reply-To: <116277@nixpkgs.nixlore.dev>
+References: <116277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116277/commits/524268252d468095e38415684824e52b554f10d4
 X-GitHub-Login: penguwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116277
-base-commit: ab4767964e843954db58ff8a4f81138a072f123c
+ pkgs/applications/editors/glow/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/glow/default.nix b/pkgs/applications/editors/glow/default.nix
+index 06013b50d63b..81cba221622a 100644
+--- a/pkgs/applications/editors/glow/default.nix
++++ b/pkgs/applications/editors/glow/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "glow";
+-  version = "1.3.0";
++  version = "1.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "charmbracelet";
+     repo = "glow";
+     rev = "v${version}";
+-    sha256 = "1y5cdqmyc2z2qk74l0r2c4mnw0jfibrf2ry7qcnmh96nhalq9m7j";
++    sha256 = "13ip29yxjc2fhsk12m6hj6mswrgc9a4m8gf0hiffd1nh5313mqxi";
+   };
+ 
+-  vendorSha256 = "11x6hshbqg1a39a1hwpfivgrhyk7ykw2aqylira3dqv039b1f639";
++  vendorSha256 = "0i49b1yq9x5n59k29yacxyif928r0w7hl6azfvr5k3rssg0y4l7f";
+ 
+   doCheck = false;
+ 
