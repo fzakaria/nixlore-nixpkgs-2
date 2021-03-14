@@ -1,43 +1,34 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libstdcxx5 fails to build (master)
-Date: Sun, 14 Mar 2021 00:03:49 +0000
-Message-ID: <116261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.xknx: 0.17.1 -> 0.17.2
+Date: Sun, 14 Mar 2021 00:07:25 +0000
+Message-ID: <116262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116261
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116262
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-libstdcxx5 doesn't build on master. I think there were some issues with it not that long ago as well.
+###### Motivation for this change
+Update to latest upstream release 0.17.2
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-env -i libstdcxx5`
+Change log: https://github.com/XKNX/xknx/releases/tag/0.17.2
 
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.18, NixOS, 21.05pre275822.916ee862e87 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(marek): `"nixos-21.03pre262347.257cbbcd3ab"`
- - channels(root): `"nixos-21.05pre275822.916ee862e87, nixos-hardware"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+###### Things done
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: [ libstdcxx5 ]
-# a list of nixos modules affected by the problem
-module:
-```
-
-cc @abbradar
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/116261
+GitHub: https://github.com/NixOS/nixpkgs/pull/116262
+base-commit: 86c7e9297d57437822ba166df98cc47f17ef255b
