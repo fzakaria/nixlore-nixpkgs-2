@@ -1,15 +1,16 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: adding ability to disable X11 support
-Date: Sun, 14 Mar 2021 20:43:09 +0000
-Message-ID: <116301.c798976352@nixpkgs.nixlore.dev>
-In-Reply-To: <116301@nixpkgs.nixlore.dev>
-References: <116301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mkvtoolnix: 53.0.0 -> 55.0.0
+Date: Sun, 14 Mar 2021 20:49:34 +0000
+Message-ID: <116296.c798977358@nixpkgs.nixlore.dev>
+In-Reply-To: <116296@nixpkgs.nixlore.dev>
+References: <116296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116301#issuecomment-798976352
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116296#issuecomment-798977358
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kubek2k I'm mainly looking into keeping the package up to date atm, can't say wether I'll find the time to look on this. Sorry.
+@rnhmjoj Done
+@SuperSandro2000 Done
