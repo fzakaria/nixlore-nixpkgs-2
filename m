@@ -1,12 +1,12 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] onlyoffice-bin: init at 6.1.0
-Date: Sun, 14 Mar 2021 23:30:23 +0000
-Message-ID: <116343.rc593979754@nixpkgs.nixlore.dev>
-In-Reply-To: <116343.rc593962011@nixpkgs.nixlore.dev>
-References: <116343@nixpkgs.nixlore.dev> <116343.rc593962011@nixpkgs.nixlore.dev>
+Date: Sun, 14 Mar 2021 23:30:24 +0000
+Message-ID: <116343.rc593979758@nixpkgs.nixlore.dev>
+In-Reply-To: <116343.rc593961885@nixpkgs.nixlore.dev>
+References: <116343@nixpkgs.nixlore.dev> <116343.rc593961885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116343#discussion_r593979754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116343#discussion_r593979758
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/office/onlyoffice-bin/default.nix b/pkgs/applications/office/onlyoffice-bin/default.nix
 > @@ -0,0 +1,163 @@
 > [...]
-> +  preFixup = ''
-> +    gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : "${runtimeLibs}" )
+> +    cp --no-preserve=mode,ownership ${noto-fonts-cjk} opt/onlyoffice/desktopeditors/fonts/
 > +  '';
 > +
-> +  meta = with lib; {
-> +    description = "Office suite that combines text, spreadsheet and presentation editors allowing to create, view and edit local documents";
-> +    homepage = "https://www.onlyoffice.com/";
-> +    platforms = platforms.linux;
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/share
+> +    mkdir -p $out/{bin,lib}
 
-Oh yes, fixed.
+Done.
