@@ -1,26 +1,17 @@
-From: "locallycompact" <locallycompact@users.noreply.github.com>
+From: "loewenheim" <loewenheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hashlink: init at 1.11
-Date: Sun, 14 Mar 2021 15:19:00 +0000
-Message-ID: <116321.rc593916342@nixpkgs.nixlore.dev>
-In-Reply-To: <116321.rc593912816@nixpkgs.nixlore.dev>
-References: <116321@nixpkgs.nixlore.dev> <116321.rc593912816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hidrd: init at unstable-2019-06-03
+Date: Sun, 14 Mar 2021 15:24:29 +0000
+Message-ID: <116314.r611707673@nixpkgs.nixlore.dev>
+In-Reply-To: <116314@nixpkgs.nixlore.dev>
+References: <116314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116321#discussion_r593916342
-X-GitHub-Login: locallycompact
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116314#pullrequestreview-611707673
+X-GitHub-Login: loewenheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -5524,6 +5524,12 @@
->      githubId = 7622248;
->      name = "Sebastian Zivota";
->    };
-> +  locallycompact = {
-> +    email = "dan.firth@homotopic.tech";
-> +    github = "locallycompact";
-> +    githubId = 1267527;
-> +    name = "Daniel Firth"
+Approved.
 
-Ok, I think it's good.
+Reviewed-by: loewenheim <loewenheim@users.noreply.github.com>
