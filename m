@@ -1,32 +1,50 @@
-From: "kubek2k" <kubek2k@users.noreply.github.com>
+From: "Jakub Janczak" <jakub.janczak@scrive.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pango: fix when x11 is disabled
-Date: Sun, 14 Mar 2021 10:20:07 +0000
-Message-ID: <116299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pango: fix when x11 is disabled
+Date: Sun, 14 Mar 2021 10:20:08 +0000
+Message-ID: <116299.patch.1731aad86ad0@nixpkgs.nixlore.dev>
+In-Reply-To: <116299@nixpkgs.nixlore.dev>
+References: <116299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116299/commits/1731aad86ad0f372bd56abb3f4bd865a0e591a32
 X-GitHub-Login: kubek2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Making `x11Enable = false` stop using Xft. GTKdocs also have to be disabled because they rely on Xft
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116299
-base-commit: abb6266dbc7e305312431c99fd98310c13422be6
+ pkgs/development/libraries/pango/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/pango/default.nix b/pkgs/development/libraries/pango/default.nix
+index 68511003215c..96c2ceb3f867 100644
+--- a/pkgs/development/libraries/pango/default.nix
++++ b/pkgs/development/libraries/pango/default.nix
+@@ -10,6 +10,7 @@ with lib;
+ let
+   pname = "pango";
+   version = "1.47.0";
++  generateGtkDocs = !stdenv.isDarwin && x11Support;
+ in stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+ 
+@@ -19,7 +20,7 @@ in stdenv.mkDerivation rec {
+   };
+ 
+   # FIXME: docs fail on darwin
+-  outputs = [ "bin" "dev" "out" ] ++ optional (!stdenv.isDarwin) "devdoc";
++  outputs = [ "bin" "dev" "out" ] ++ optional generateGtkDocs "devdoc";
+ 
+   nativeBuildInputs = [
+     meson ninja
+@@ -39,8 +40,8 @@ in stdenv.mkDerivation rec {
+     optional x11Support libXft;
+ 
+   mesonFlags = [
+-    "-Dgtk_doc=${if stdenv.isDarwin then "false" else "true"}"
+-  ] ++ lib.optionals stdenv.isDarwin [
++    "-Dgtk_doc=${if !generateGtkDocs then "false" else "true"}"
++  ] ++ lib.optionals (stdenv.isDarwin || !x11Support) [
+     "-Dxft=disabled"  # only works with x11
+   ];
+ 
