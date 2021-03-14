@@ -1,27 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.thumbnail: init at unstable-2020-01-16
-Date: Sun, 14 Mar 2021 15:47:39 +0000
-Message-ID: <115800.rc593920325@nixpkgs.nixlore.dev>
-In-Reply-To: <115800.rc591795276@nixpkgs.nixlore.dev>
-References: <115800@nixpkgs.nixlore.dev> <115800.rc591795276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tbb: 2019_U9 -> 2020_U3
+Date: Sun, 14 Mar 2021 16:06:23 +0000
+Message-ID: <115653.c798932956@nixpkgs.nixlore.dev>
+In-Reply-To: <115653@nixpkgs.nixlore.dev>
+References: <115653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115800#discussion_r593920325
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115653#issuecomment-798932956
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/scripts/thumbnail.nix b/pkgs/applications/video/mpv/scripts/thumbnail.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  '';
-> +
-> +  passthru.scriptName = "mpv_thumbnail_script_{client_osc,server}.lua";
-> +
-> +  meta = with lib; {
-> +    description = "A lua script to show preview thumbnails in mpv's OSC seekbar";
-> +    homepage = "https://github.com/theamm/mpv_thumbnail_script";
-> +    license = licenses.gpl3;
-
-gpl3Plus
+`nixpkgs-review` happy for me, macos 10.14 (apart from packages already marked as broken)
