@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: adding ability to disable X11 support
-Date: Sun, 14 Mar 2021 22:13:20 +0000
-Message-ID: <116301.r611743392@nixpkgs.nixlore.dev>
-In-Reply-To: <116301@nixpkgs.nixlore.dev>
-References: <116301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singularity: 3.7.1 -> 3.7.2
+Date: Sun, 14 Mar 2021 22:13:26 +0000
+Message-ID: <116197.merged.1615760006@nixpkgs.nixlore.dev>
+In-Reply-To: <116197@nixpkgs.nixlore.dev>
+References: <116197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116301#pullrequestreview-611743392
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116197
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please set `x11Support = false` for `imagemagick_light` (in `all-packages.nix`).
+Merged into master as 3b4d6238c971e5737461e8b17cb1cd37c76fe09a.
