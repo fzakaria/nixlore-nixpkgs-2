@@ -1,31 +1,80 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] New tools
-Date: Sun, 14 Mar 2021 05:37:56 +0000
-Message-ID: <116283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] xmldiff: init at 2.4
+Date: Sun, 14 Mar 2021 05:37:57 +0000
+Message-ID: <116283.patch.f0446d161f26@nixpkgs.nixlore.dev>
+In-Reply-To: <116283@nixpkgs.nixlore.dev>
+References: <116283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116283/commits/f0446d161f26335d0f2bbc401ade45815c9a8f22
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116283
-base-commit: 63a9f162355ec84c423690869a97848d73409fb8
+ pkgs/tools/text/xml/xmldiff/default.nix | 41 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/tools/text/xml/xmldiff/default.nix
+
+diff --git a/pkgs/tools/text/xml/xmldiff/default.nix b/pkgs/tools/text/xml/xmldiff/default.nix
+new file mode 100644
+index 000000000000..5814435e111b
+--- /dev/null
++++ b/pkgs/tools/text/xml/xmldiff/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, buildPythonApplication
++, fetchFromGitHub
++, lxml
++, six
++}:
++
++buildPythonApplication rec {
++  pname = "xmldiff";
++  version = "2.4";
++
++  src = fetchFromGitHub {
++    owner = "Shoobx";
++    repo = pname;
++    rev = version;
++    hash = "sha256-xqudHYfwOce2C0pcFzId0JDIIC6R5bllmVKsH+CvTdE=";
++  };
++
++  buildInputs = [
++    lxml
++    six
++  ];
++
++  meta = with lib; {
++    homepage = "https://xmldiff.readthedocs.io/en/stable/";
++    description = "A library and command line utility for diffing xml";
++    longDescription = ''
++      xmldiff is a library and a command-line utility for making diffs out of
++      XML. This may seem like something that doesn't need a dedicated utility,
++      but change detection in hierarchical data is very different from change
++      detection in flat data. XML type formats are also not only used for
++      computer readable data, it is also often used as a format for hierarchical
++      data that can be rendered into human readable formats. A traditional diff
++      on such a format would tell you line by line the differences, but this
++      would not be be readable by a human. xmldiff provides tools to make human
++      readable diffs in those situations.
++    '';
++    license = licenses.mit;
++    maintainers = with maintainers; [ AndersonTorres ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b9f8e3e6ab41..1024401bfbe6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9299,6 +9299,8 @@ in
+ 
+   xml2 = callPackage ../tools/text/xml/xml2 { };
+ 
++  xmldiff = python3Packages.callPackage ../tools/text/xml/xmldiff { };
++
+   xmlformat = callPackage ../tools/text/xml/xmlformat { };
+ 
+   xmlroff = callPackage ../tools/typesetting/xmlroff { };
