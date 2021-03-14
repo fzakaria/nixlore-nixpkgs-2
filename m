@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zita-resampler: 1.6.2 -> 1.8.0
-Date: Sun, 14 Mar 2021 16:36:23 +0000
-Message-ID: <115723.r611714631@nixpkgs.nixlore.dev>
-In-Reply-To: <115723@nixpkgs.nixlore.dev>
-References: <115723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smplayer: 20.6.0 -> 21.1.0
+Date: Sun, 14 Mar 2021 16:53:55 +0000
+Message-ID: <115580.c798940404@nixpkgs.nixlore.dev>
+In-Reply-To: <115580@nixpkgs.nixlore.dev>
+References: <115580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115723#pullrequestreview-611714631
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115580#issuecomment-798940404
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+X11 Errors on wayland/sway. Would like a confirmation/review that this works on a X11 system.
