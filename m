@@ -1,25 +1,35 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] New tools
-Date: Sun, 14 Mar 2021 15:38:08 +0000
-Message-ID: <116283.rc593919028@nixpkgs.nixlore.dev>
-In-Reply-To: <116283.rc593880962@nixpkgs.nixlore.dev>
-References: <116283@nixpkgs.nixlore.dev> <116283.rc593880962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Port meson projects away from buildRustPackage
+Date: Sun, 14 Mar 2021 15:38:10 +0000
+Message-ID: <116324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116283#discussion_r593919028
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116324
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5823,6 +5826,8 @@ in
->  
->    mcfly = callPackage ../tools/misc/mcfly { };
->  
-> +  m2r = python3Packages.callPackage ../tools/text/m2r { };
 
+###### Motivation for this change
+﻿The new setup hooks compose better with Meson setup hooks.
 
-This is a tool written in Python, using Python tools as dependencies and even using Python traditional tools for packaging. This is not a typical "gcc-configure-make" app.
+Fixes: https://github.com/NixOS/nixpkgs/issues/114850
 
-I can't see why not to use `python3Packages.callPackage` here. Is there some deprecation I am not aware?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116324
+base-commit: 5caaae33fb32a221e306bea7b40321b84ddc368a
