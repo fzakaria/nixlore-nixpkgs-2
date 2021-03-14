@@ -1,38 +1,75 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "nbren12" <nbren12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onlyoffice-bin: init at 6.1.0
-Date: Sun, 14 Mar 2021 23:27:10 +0000
-Message-ID: <116343.rc593979227@nixpkgs.nixlore.dev>
-In-Reply-To: <116343.rc593961809@nixpkgs.nixlore.dev>
-References: <116343@nixpkgs.nixlore.dev> <116343.rc593961809@nixpkgs.nixlore.dev>
+Subject: tensorflow-bin_2 fails on Mac OS
+Date: Sun, 14 Mar 2021 23:29:17 +0000
+Message-ID: <116364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116343#discussion_r593979227
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116364
+X-GitHub-Login: nbren12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/onlyoffice-bin/default.nix b/pkgs/applications/office/onlyoffice-bin/default.nix
-> @@ -0,0 +1,163 @@
-> [...]
-> +  #
-> +  # into `~/.local/share/fonts/`, otherwise the default template fonts, and
-> +  # things like bullet points, will not look as expected.
-> +
-> +  # TODO: Find out which of these fonts we'd be allowed to distribute along
-> +  #       with this package, or how to make this easier for users otherwise.
-> +
-> +  noto-fonts-cjk = fetchurl {
+**Describe the bug**
 
+Tensorflow binary builds don't work on mac os. (neither do the source build, but that's a separate issue)
 
-@GTrunSec You add fonts here: https://github.com/GTrunSec/onlyoffice-desktopeditors-flake/blob/6a404e6916a39e8b51211d64c438a3b25d139013/flake.nix#L70-L71
+**To Reproduce**
+```
+$ nix-build '<nixpkgs>' --show-trace -A python37Packages.tensorflow-bin_2                                                                                                     
+this derivation will be built:
+  /nix/store/cc5p6r864smaf5mm8bqb9dbp6d7jkb3x-python3.7-tensorflow-2.1.0.drv
+building '/nix/store/cc5p6r864smaf5mm8bqb9dbp6d7jkb3x-python3.7-tensorflow-2.1.0.drv'...
+Sourcing python-recompile-bytecode-hook.sh
+Sourcing python-remove-tests-dir-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing python-remove-bin-bytecode-hook.sh
+Sourcing wheel setup hook
+Using wheelUnpackPhase
+Sourcing pip-install-hook
+Using pipInstallPhase
+Sourcing python-imports-check-hook.sh
+Using pythonImportsCheckPhase
+Sourcing python-namespaces-hook
+unpacking sources
+Executing wheelUnpackPhase
+Finished executing wheelUnpackPhase
+patching sources
+configuring
+/private/tmp/nix-build-python3.7-tensorflow-2.1.0.drv-0/dist /private/tmp/nix-build-python3.7-tensorflow-2.1.0.drv-0
+Unpacking to: unpacked/tensorflow-2.1.0...OK
+substitute(): ERROR: file '--replace' does not exist
+error: --- Error ---------------------------------------------------------------------------------------------------------------------------------------------------------- nix-build
+builder for '/nix/store/cc5p6r864smaf5mm8bqb9dbp6d7jkb3x-python3.7-tensorflow-2.1.0.drv' failed with exit code 1
+```
+**Expected behavior**
 
-@LEXUGE You add fonts here:
+Tensorflow installs on my mac.
 
-https://github.com/icebox-nix/iceberg/blob/a49fa345b53cdf51a480cb53623a8194fb2d4b56/pkgs/office/onlyoffice-bin/default.nix#L67
+**Additional context**
 
-Can any of you tell whether these fonts are strictly necessary in onlyoffice?
+See https://discourse.nixos.org/t/tensorflow-on-20-09-mac/11931/2.
 
-As far as I understand, OnlyOffice should pick up the system fonts and the ones in `~/.local/share/fonts`.
+**Notify maintainers**
 
-Do you think it would be OK to remove the fonts installation as done here so far, or did you find them to be necessary? Both of them seem to be for non-Latin alphabets, and I'm not really an expert at testing for those.
+@jyp @abbradar
+
+**Metadata**
+```
+ - host os: `Darwin 19.6.0, macOS 10.15.7`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.4pre20201201_5a6ddb3`
+ - channels(noah): `"nixpkgs-20.09.3072.d4c29df154d, home-manager-20.09"`
+ - nixpkgs: `/Users/noah/.nix-defexpr/channels/nixpkgs`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/116364
