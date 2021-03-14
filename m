@@ -1,12 +1,12 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] contrast: port away from buildRustPackage
-Date: Sun, 14 Mar 2021 15:38:12 +0000
-Message-ID: <116324.patch.4853c6369d5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] shortwave: port away from buildRustPackage
+Date: Sun, 14 Mar 2021 15:38:13 +0000
+Message-ID: <116324.patch.e3b0f976d44d@nixpkgs.nixlore.dev>
 In-Reply-To: <116324@nixpkgs.nixlore.dev>
 References: <116324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116324/commits/4853c6369d5fd0af478091812b4de5b2789bd975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116324/commits/e3b0f976d44d1b4fee907496d904e3b648d72c26
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,76 +14,75 @@ Content-Transfer-Encoding: 8bit
 
 The new setup hooks compose better with Meson setup hooks.
 
-Needed to add libsass – not sure how sass-sys crate built without it before.
+Had to add Git since mkDerivation does not bring it in any more.
 ---
- .../accessibility/contrast/default.nix        | 23 +++++++++++--------
- 1 file changed, 13 insertions(+), 10 deletions(-)
+ pkgs/applications/audio/shortwave/default.nix | 26 +++++++++----------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/applications/accessibility/contrast/default.nix b/pkgs/applications/accessibility/contrast/default.nix
-index 689ad2735752..44bee86880a7 100644
---- a/pkgs/applications/accessibility/contrast/default.nix
-+++ b/pkgs/applications/accessibility/contrast/default.nix
-@@ -1,4 +1,5 @@
+diff --git a/pkgs/applications/audio/shortwave/default.nix b/pkgs/applications/audio/shortwave/default.nix
+index 96433221e932..36ee6c12eef9 100644
+--- a/pkgs/applications/audio/shortwave/default.nix
++++ b/pkgs/applications/audio/shortwave/default.nix
+@@ -1,10 +1,11 @@
 -{ lib
 +{ stdenv
 +, lib
  , fetchFromGitLab
- , cairo
+-, cargo
  , dbus
-@@ -7,17 +8,17 @@
+ , desktop-file-utils
+ , gdk-pixbuf
+ , gettext
++, gitMinimal
  , glib
+ , gst_all_1
  , gtk3
- , libhandy_0
-+, libsass
- , meson
- , ninja
- , pango
+@@ -14,13 +15,12 @@
+ , openssl
  , pkg-config
  , python3
 -, rustc
  , rustPlatform
+ , sqlite
  , wrapGAppsHook
  }:
  
 -rustPlatform.buildRustPackage rec {
 +stdenv.mkDerivation rec {
-   pname = "contrast";
-   version = "0.0.3";
+   pname = "shortwave";
+   version = "1.1.1";
  
-@@ -30,7 +31,11 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "0kk3mv7a6y258109xvgicmsi0lw0rcs00gfyivl5hdz7qh47iccy";
+@@ -32,18 +32,24 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "1vlhp2ss06j41simjrrjg38alp85jddhqyvccy6bhfzm0gzynwld";
    };
  
--  cargoSha256 = "0vi8nv4hkhsgqgz36xacwkk5cxirg6li44nbmk3x7vx7c64hzybq";
+-  cargoSha256 = "181699rlpr5dszc18wg0kbss3gfskxaz9lpxpgsc4yfb6ip89qnk";
 +  cargoDeps = rustPlatform.fetchCargoTarball {
 +    inherit src;
 +    name = "${pname}-${version}";
-+    hash = "sha256-ePkPiWGn79PHrMsSEql5OXZW5uRMdTP+w0/DCcm2KG4=";
++    hash = "sha256-0+KEbjTLecL0u/3S9FWf2r2h9ZrgcRTY163kS3NKJqA=";
 +  };
  
    nativeBuildInputs = [
+-    cargo
      desktop-file-utils
-@@ -39,6 +44,9 @@ rustPlatform.buildRustPackage rec {
+     gettext
++    gitMinimal
+     glib # for glib-compile-schemas
+     meson
      ninja
      pkg-config
      python3
+-    rustc
 +    rustPlatform.rust.cargo
 +    rustPlatform.cargoSetupHook
 +    rustPlatform.rust.rustc
      wrapGAppsHook
-     glib # for glib-compile-resources
-   ];
-@@ -49,6 +57,7 @@ rustPlatform.buildRustPackage rec {
-     glib
-     gtk3
-     libhandy_0
-+    libsass
-     pango
    ];
  
-@@ -56,12 +65,6 @@ rustPlatform.buildRustPackage rec {
-     patchShebangs build-aux/meson_post_install.py
-   '';
+@@ -62,12 +68,6 @@ rustPlatform.buildRustPackage rec {
+     gst-plugins-bad
+   ]);
  
 -  # Don't use buildRustPackage phases, only use it for rust deps setup
 -  configurePhase = null;
@@ -91,6 +90,6 @@ index 689ad2735752..44bee86880a7 100644
 -  checkPhase = null;
 -  installPhase = null;
 -
-   meta = with lib; {
-     description = "Checks whether the contrast between two colors meet the WCAG requirements";
-     homepage = "https://gitlab.gnome.org/World/design/contrast";
+   postPatch = ''
+     patchShebangs build-aux/meson/postinstall.py
+   '';
