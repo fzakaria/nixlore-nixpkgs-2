@@ -1,62 +1,31 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hidrd: init at unstable-2019-06-03
-Date: Sun, 14 Mar 2021 13:59:15 +0000
-Message-ID: <116314.patch.30b74d3695ea@nixpkgs.nixlore.dev>
-In-Reply-To: <116314@nixpkgs.nixlore.dev>
-References: <116314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msmtp: 1.8.14 -> 1.8.15
+Date: Sun, 14 Mar 2021 13:59:25 +0000
+Message-ID: <116313.c798912679@nixpkgs.nixlore.dev>
+In-Reply-To: <116313@nixpkgs.nixlore.dev>
+References: <116313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116314/commits/30b74d3695ea753eb2a2772529b4c5c0c9b6acaf
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116313#issuecomment-798912679
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/hidrd/default.nix | 23 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/tools/misc/hidrd/default.nix
+Result of `nixpkgs-review pr 116313` at c90a7850 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/hidrd/default.nix b/pkgs/tools/misc/hidrd/default.nix
-new file mode 100644
-index 000000000000..74bb771c1d48
---- /dev/null
-+++ b/pkgs/tools/misc/hidrd/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, stdenv, fetchFromGitHub, autoreconfHook }:
-+
-+stdenv.mkDerivation {
-+  pname = "hidrd";
-+  version = "unstable-2019-06-03";
-+
-+  src = fetchFromGitHub {
-+    owner = "DIGImend";
-+    repo = "hidrd";
-+    rev = "6c0ed39708a5777ac620f902f39c8a0e03eefe4e";
-+    sha256 = "1rnhq6b0nrmphdig1qrpzpbpqlg3943gzpw0v7p5rwcdynb6bb94";
-+  };
-+
-+  nativeBuildInputs = [ autoreconfHook ];
-+
-+  meta = with lib; {
-+    description = "HID report descriptor I/O library and conversion tool";
-+    homepage = "https://github.com/DIGImend/hidrd";
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ pacien ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 26f4e09cceab..53008bb09bbd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2514,6 +2514,8 @@ in
- 
-   hid-listen = callPackage ../tools/misc/hid-listen { };
- 
-+  hidrd = callPackage ../tools/misc/hidrd { };
-+
-   hocr-tools = with python3Packages; toPythonApplication hocr-tools;
- 
-   home-manager = callPackage ../tools/package-management/home-manager {};
+  1 package built successfully:
+
+- msmtp <https://gist.github.com/e29b0cbabf6bf7b0ce6e913b1d279ecc>
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/msmtp/default.nix:20:5:
+```
+   |
+20 |     ./paths.patch
+   |     ^
+```
