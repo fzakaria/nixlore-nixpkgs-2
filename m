@@ -1,29 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] New tools
-Date: Sun, 14 Mar 2021 05:41:06 +0000
-Message-ID: <116283.rc593846430@nixpkgs.nixlore.dev>
-In-Reply-To: <116283.patch.a6ada3b655b7@nixpkgs.nixlore.dev>
-References: <116283@nixpkgs.nixlore.dev> <116283.patch.a6ada3b655b7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pspg: 4.3.0 -> 4.3.1
+Date: Sun, 14 Mar 2021 05:41:38 +0000
+Message-ID: <116058.c798838521@nixpkgs.nixlore.dev>
+In-Reply-To: <116058@nixpkgs.nixlore.dev>
+References: <116058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116283#discussion_r593846430
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116058#issuecomment-798838521
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/castxml/default.nix b/pkgs/development/tools/castxml/default.nix
-> @@ -1,38 +1,50 @@
-> [...]
-> +, stdenv
-> +, fetchFromGitHub
-> +, clang-unwrapped 
->  , cmake
-> -, llvmPackages
-> -, libffi, libxml2, zlib
-> -, withMan ? true
-> +, libclang
+Result of `nixpkgs-review pr 116058` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-, libclang
-```
+  1 package built:
+
+- pspg
