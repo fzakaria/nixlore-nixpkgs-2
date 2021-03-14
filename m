@@ -1,29 +1,25 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xknx: 0.17.1 -> 0.17.2
-Date: Sun, 14 Mar 2021 00:25:29 +0000
-Message-ID: <116262.c798807279@nixpkgs.nixlore.dev>
-In-Reply-To: <116262@nixpkgs.nixlore.dev>
-References: <116262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.hass-nabucasa: 0.41.0 -> 0.42.0, python3Packages.convertdate: 2.3.1 -> 2.3.2
+Date: Sun, 14 Mar 2021 00:29:35 +0000
+Message-ID: <116258.c798807675@nixpkgs.nixlore.dev>
+In-Reply-To: <116258@nixpkgs.nixlore.dev>
+References: <116258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116262#issuecomment-798807279
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116258#issuecomment-798807675
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116262` at 4e701b58 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 116258` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built successfully:
+  7 packages built:
 
-- python38Packages.xknx <https://gist.github.com/a87ac853c9c6bdc8df372d45fc11b415>
-- python39Packages.xknx <https://gist.github.com/4d72388e682d8b9cde7b8fe1955aff07>
-
---------
-
-Result of `nixpkgs-review pr 116262` at 4e701b58 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.xknx <https://gist.github.com/eadfa6d98c1924121b296d1e1e21147e>
-- python39Packages.xknx <https://gist.github.com/e97808c6d6e332d86a0e5113fded9323>
+- home-assistant
+- python38Packages.convertdate
+- python38Packages.hass-nabucasa
+- python38Packages.holidays
+- python39Packages.convertdate
+- python39Packages.hass-nabucasa
+- python39Packages.holidays
