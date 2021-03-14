@@ -1,15 +1,28 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "alexherbo2" <alexherbo2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] brltty: 6.1 -> 6.3; nixos/brltty: use upstream units
-Date: Sun, 14 Mar 2021 17:25:14 +0000
-Message-ID: <114745.c798945223@nixpkgs.nixlore.dev>
-In-Reply-To: <114745@nixpkgs.nixlore.dev>
-References: <114745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kakoune.cr: init at unstable-2021-04-30
+Date: Sun, 14 Mar 2021 17:30:33 +0000
+Message-ID: <115011.rc593934356@nixpkgs.nixlore.dev>
+In-Reply-To: <115011.rc593917048@nixpkgs.nixlore.dev>
+References: <115011@nixpkgs.nixlore.dev> <115011.rc593917048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114745#issuecomment-798945223
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115011#discussion_r593934356
+X-GitHub-Login: alexherbo2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything in the journal for `brltty-device@dev-ttyUSB0.service`?
+> diff --git a/pkgs/applications/editors/kakoune.cr/default.nix b/pkgs/applications/editors/kakoune.cr/default.nix
+> @@ -25,16 +25,11 @@ crystal.buildCrystalPackage rec {
+>    lockFile = ./shard.lock;
+>  
+>    installPhase = ''
+
+If you want `nix-shell -p kakoune.cr` and have the shipped commands in your path yes.
+
+Otherwise, Nix users will need to enter the following commands:
+
+``` sh
+kcr install commands
+kcr install desktop
+```
