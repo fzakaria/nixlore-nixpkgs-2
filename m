@@ -1,15 +1,16 @@
 From: "InLaw" <InLaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python3x vs Python3xFull # interpreter does not know about replaced/stripped pacakges of minimal python called pkgs.python38
-Date: Sun, 14 Mar 2021 06:45:56 +0000
-Message-ID: <108840.c798844360@nixpkgs.nixlore.dev>
-In-Reply-To: <108840@nixpkgs.nixlore.dev>
-References: <108840@nixpkgs.nixlore.dev>
+Subject: Re: Python3x vs Python3xFull # overlay without effect - e.g. pytorch
+Date: Sun, 14 Mar 2021 07:02:40 +0000
+Message-ID: <108852.c798848659@nixpkgs.nixlore.dev>
+In-Reply-To: <108852@nixpkgs.nixlore.dev>
+References: <108852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108840#issuecomment-798844360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108852#issuecomment-798848659
 X-GitHub-Login: InLaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would be interested get to know about any quirks or workarounds.
+Hello @flokli,
+is there anything I can do to  to go a step further?
