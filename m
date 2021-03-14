@@ -1,15 +1,15 @@
-From: "andyrichardson" <andyrichardson@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.emmanuelbeziat.vscode-great-icons: Init at 2.1.64
-Date: Sun, 14 Mar 2021 13:31:36 +0000
-Message-ID: <113984.c798907350@nixpkgs.nixlore.dev>
-In-Reply-To: <113984@nixpkgs.nixlore.dev>
-References: <113984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] doc: Port stdenv to Markdown
+Date: Sun, 14 Mar 2021 14:45:49 +0000
+Message-ID: <113881.merged.1615733149@nixpkgs.nixlore.dev>
+In-Reply-To: <113881@nixpkgs.nixlore.dev>
+References: <113881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113984#issuecomment-798907350
-X-GitHub-Login: andyrichardson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113881
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 are you happy with this PR as it currently is?
+Merged into master as 99fe9787023ad58dfb68fbceede11774754a6da0.
