@@ -1,82 +1,61 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.devolo-home-control-api: 0.16.0 -> 0.17.0
-Date: Sun, 14 Mar 2021 00:56:24 +0000
-Message-ID: <116265.patch.e6fd98076c6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] appdaemon: allow later websocket-client releases
+Date: Sun, 14 Mar 2021 00:56:25 +0000
+Message-ID: <116265.patch.79a00cb24168@nixpkgs.nixlore.dev>
 In-Reply-To: <116265@nixpkgs.nixlore.dev>
 References: <116265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116265/commits/e6fd98076c6c1cf5529e3868bdd113ccff414e41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116265/commits/79a00cb241687ad666acdd5fa12fd5528a5817ae
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../devolo-home-control-api/default.nix       | 28 ++++++++++++-------
- 1 file changed, 18 insertions(+), 10 deletions(-)
+ pkgs/servers/home-assistant/appdaemon.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/devolo-home-control-api/default.nix b/pkgs/development/python-modules/devolo-home-control-api/default.nix
-index 1e388fd3a117..db26b089e419 100644
---- a/pkgs/development/python-modules/devolo-home-control-api/default.nix
-+++ b/pkgs/development/python-modules/devolo-home-control-api/default.nix
-@@ -2,28 +2,26 @@
- , aiohttp
- , buildPythonPackage
- , fetchFromGitHub
--, pytestCheckHook
--, pytest-cov
- , pytest-mock
-+, pytestCheckHook
-+, pythonOlder
- , requests
--, zeroconf
- , websocket_client
--, pytest-runner
-+, zeroconf
- }:
+diff --git a/pkgs/servers/home-assistant/appdaemon.nix b/pkgs/servers/home-assistant/appdaemon.nix
+index 4614e1d64cad..51f3d10cd0b0 100644
+--- a/pkgs/servers/home-assistant/appdaemon.nix
++++ b/pkgs/servers/home-assistant/appdaemon.nix
+@@ -1,4 +1,7 @@
+-{ lib, python3, fetchFromGitHub }:
++{ lib
++, python3
++, fetchFromGitHub
++}:
  
- buildPythonPackage rec {
-   pname = "devolo-home-control-api";
--  version = "0.16.0";
-+  version = "0.17.0";
-+  disabled = pythonOlder "3.6";
+ let
+   python = python3.override {
+@@ -24,10 +27,11 @@ let
+ in python.pkgs.buildPythonApplication rec {
+   pname = "appdaemon";
+   version = "4.0.5";
++  disabled = python.pythonOlder "3.6";
  
    src = fetchFromGitHub {
-     owner = "2Fake";
-     repo = "devolo_home_control_api";
-     rev = "v${version}";
--    sha256 = "19zzdbx0dxlm8pq0yk00nn9gqqblgpp16fgl7z6a98hsa6459zzb";
-+    sha256 = "sha256-g82YmlxlBdyNn7KPU+k+J3/P7ABWMMdLXUpXWnCkdpM=";
+-    owner = "home-assistant";
+-    repo = "appdaemon";
++    owner = "AppDaemon";
++    repo = pname;
+     rev = version;
+     sha256 = "7o6DrTufAC+qK3dDfpkuQMQWuduCZ6Say/knI4Y07QM=";
    };
- 
--  nativeBuildInputs = [ pytest-runner ];
--
-   propagatedBuildInputs = [
-     requests
-     zeroconf
-@@ -32,12 +30,22 @@ buildPythonPackage rec {
- 
-   checkInputs = [
-     pytestCheckHook
--    pytest-cov
-     pytest-mock
-   ];
- 
-+  postPatch = ''
-+    # setup.py is not able to detect the version with setuptools_scm
-+    substituteInPlace setup.py \
-+      --replace "setuptools_scm" "" \
-+      --replace 'use_scm_version=True' 'use_scm_version="${version}"'
-+  '';
-+
-   # Disable test that requires network access
--  disabledTests = [ "test__on_pong" ];
-+  disabledTests = [
-+    "test__on_pong"
-+    "TestMprm"
-+  ];
-+
-   pythonImportsCheck = [ "devolo_home_control_api" ];
+@@ -63,12 +67,13 @@ in python.pkgs.buildPythonApplication rec {
+       --replace "feedparser==5.2.1" "feedparser>=5.2.1" \
+       --replace "aiohttp_jinja2==1.2.0" "aiohttp_jinja2>=1.2.0" \
+       --replace "pygments==2.6.1" "pygments>=2.6.1" \
+-      --replace "paho-mqtt==1.5.0" "paho-mqtt>=1.5.0"
++      --replace "paho-mqtt==1.5.0" "paho-mqtt>=1.5.0" \
++      --replace "websocket-client==0.57.0" "websocket-client>=0.57.0"
+   '';
  
    meta = with lib; {
+     description = "Sandboxed Python execution environment for writing automation apps for Home Assistant";
+-    homepage = "https://github.com/home-assistant/appdaemon";
++    homepage = "https://github.com/AppDaemon/appdaemon";
+     license = licenses.mit;
+     maintainers = with maintainers; [ peterhoeg dotlambda ];
+   };
