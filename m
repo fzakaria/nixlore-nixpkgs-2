@@ -1,33 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "locallycompact" <locallycompact@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msmtp: 1.8.14 -> 1.8.15
-Date: Sun, 14 Mar 2021 14:51:55 +0000
-Message-ID: <116313.r611704415@nixpkgs.nixlore.dev>
-In-Reply-To: <116313@nixpkgs.nixlore.dev>
-References: <116313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hashlink: init at 1.11
+Date: Sun, 14 Mar 2021 14:52:01 +0000
+Message-ID: <116321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116313#pullrequestreview-611704415
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116321
+X-GitHub-Login: locallycompact
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/116313#issuecomment-798920567)
-- [ ] all depending packages build
-- [x] tested on x86_64
+###### Things done
 
-```bash
-...ew/pr-116313]$ ./results/msmtp/bin/msmtp --version
-msmtp version 1.8.15
-Platform: x86_64-pc-linux-gnu
-[...]
-...ew/pr-116313]$ ./results/msmtp/bin/msmtp
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-msmtp: no recipients found
-```
-
-Update looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116321
+base-commit: 7ae2804166dca5e96f115191ab70da210a99840d
