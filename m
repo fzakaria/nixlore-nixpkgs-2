@@ -1,36 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkgmap: 4604 -> 4608
-Date: Sun, 14 Mar 2021 13:20:36 +0000
-Message-ID: <116311.patch.a79bb1c72b19@nixpkgs.nixlore.dev>
-In-Reply-To: <116311@nixpkgs.nixlore.dev>
-References: <116311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.adafruit-platformdetect: 3.3.0 -> 3.4.0
+Date: Sun, 14 Mar 2021 13:34:41 +0000
+Message-ID: <116312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116311/commits/a79bb1c72b19495c593afb7b0da544101057802b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116312
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mkgmap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 3.4.0
 
-diff --git a/pkgs/applications/misc/mkgmap/default.nix b/pkgs/applications/misc/mkgmap/default.nix
-index bd5d96c599ce..f82881eb5bdf 100644
---- a/pkgs/applications/misc/mkgmap/default.nix
-+++ b/pkgs/applications/misc/mkgmap/default.nix
-@@ -14,11 +14,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "mkgmap";
--  version = "4604";
-+  version = "4608";
- 
-   src = fetchurl {
-     url = "http://www.mkgmap.org.uk/download/mkgmap-r${version}-src.tar.gz";
--    sha256 = "HmQwi3kIVhZOQpSfG3V48vUTbncsJLb/YCqsXrmtmQM=";
-+    sha256 = "uj/iZZHML4nqEKdFBQSDdegkalZFJdzEE4xQrOruEp0=";
-   };
- 
-   patches = [
+Change log: https://github.com/adafruit/Adafruit_Python_PlatformDetect/releases/tag/3.4.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116312
+base-commit: f7574a5c8fefd86b50def1827eadb9b8cb266ffd
