@@ -1,17 +1,36 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildMix: fix: initial try
-Date: Sat, 13 Mar 2021 16:09:31 +0000
-Message-ID: <112477.c798566091@nixpkgs.nixlore.dev>
-In-Reply-To: <112477@nixpkgs.nixlore.dev>
-References: <112477@nixpkgs.nixlore.dev>
+Subject: Re: moodle: Add way to add plugins
+Date: Sun, 14 Mar 2021 08:36:12 +0000
+Message-ID: <112488.c798869595@nixpkgs.nixlore.dev>
+In-Reply-To: <112488@nixpkgs.nixlore.dev>
+References: <112488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477#issuecomment-798566091
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112488#issuecomment-798869595
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cw789 I agree with you that the new name is much better, and quite like the 1-to-1 relation with `mix` commands.
+Moodle has the plugins inputs, where you can give plugins into the derivation.
 
-On the topic of the new `mixBuild`, I think we should open a new issue, or continue discussing on #105002, but my personal opinion is that since Elixir libraries are allowed to do basically anything at compile time, having built libraries package in nixpkgs is not feasible without maintenance work for each library, and deep understanding of what each library does at compile-time. The `mix.lock` issue of not being stable can be circumvented since it is a central point of the ecosystem, but maintaining each library seems harder unless we have a maintainer for each one, like we have for C libraries.
+~~~nix
+{ pkgs, ... }:
+let
+  bbb = pkgs.moodle-utils.buildMoodlePlugin {
+    name = "bigbluebuttonbn";
+    src = pkgs.fetchzip {
+      name = "bbb-moodle-plugin";
+      url =
+        "https://moodle.org/plugins/download.php/23293/mod_bigbluebuttonbn_moodle310_2019042011.zip";
+      sha256 =
+        "12aclcjm3wq8lz7ks3nk1pb0is2a2wljy7db6qjc2v4hjnybhrlq";
+      extraPostFetch = ''
+        echo fix perm: $out
+        chmod a-w -R $out
+      '';
+    };
+    pluginType = "mod";
+  };
+in pkgs.moodle.override { plugins = [ bbb ]; }
+~~~
