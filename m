@@ -1,27 +1,26 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.packageurl-python: init at 0.9.4
-Date: Sun, 14 Mar 2021 18:14:03 +0000
-Message-ID: <116325.rc593939693@nixpkgs.nixlore.dev>
-In-Reply-To: <116325.rc593938939@nixpkgs.nixlore.dev>
-References: <116325@nixpkgs.nixlore.dev> <116325.rc593938939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] grakn: init at version 1.8.4
+Date: Sun, 14 Mar 2021 18:14:09 +0000
+Message-ID: <116334.rc593939710@nixpkgs.nixlore.dev>
+In-Reply-To: <116334.patch.c85c1494e645@nixpkgs.nixlore.dev>
+References: <116334@nixpkgs.nixlore.dev> <116334.patch.c85c1494e645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116325#discussion_r593939693
-X-GitHub-Login: armijnhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116334#discussion_r593939710
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/packageurl-python/default.nix b/pkgs/development/python-modules/packageurl-python/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +  version = "0.9.4";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0mpvj8imsaqhrgfq1cxx16flc5201y78kqa7bh2i5zxsc29843mx";
-> +  };
-> +
-> +  pythonImportsCheck = [ "packageurl" ];
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -168,6 +168,8 @@ in
+>    buildFHSUserEnvChroot = callPackage ../build-support/build-fhs-userenv { };
+>    buildFHSUserEnvBubblewrap = callPackage ../build-support/build-fhs-userenv-bubblewrap { };
+>  
+> +  grakn = callPackage ../servers/grakn/grakn.nix {};
 
-OK, added
+```suggestion
+  grakn = callPackage ../servers/grakn/grakn.nix { };
+```
+
+Please sort the package in the right section alphabetically.
