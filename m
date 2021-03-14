@@ -1,21 +1,16 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile: 2.2.7 -> 3.0.5
-Date: Sun, 14 Mar 2021 10:44:41 +0000
-Message-ID: <115419.c798885055@nixpkgs.nixlore.dev>
-In-Reply-To: <115419@nixpkgs.nixlore.dev>
-References: <115419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Sun, 14 Mar 2021 10:51:46 +0000
+Message-ID: <115435.c798885911@nixpkgs.nixlore.dev>
+In-Reply-To: <115435@nixpkgs.nixlore.dev>
+References: <115435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115419#issuecomment-798885055
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115435#issuecomment-798885911
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115419` [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- guile
-
-It runs fine.
+go 1.16 build failure blocks staging-next https://hydra.nixos.org/build/138728621
+cc @NixOS/golang
