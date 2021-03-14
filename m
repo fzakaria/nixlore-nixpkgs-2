@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build gcc / qemu on riscv64-embedded
-Date: Sun, 14 Mar 2021 23:39:55 +0000
-Message-ID: <115799.c799002691@nixpkgs.nixlore.dev>
-In-Reply-To: <115799@nixpkgs.nixlore.dev>
-References: <115799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcb2gcode: 2.2.3 -> 2.3.0
+Date: Sun, 14 Mar 2021 23:59:24 +0000
+Message-ID: <116033.merged.1615766364@nixpkgs.nixlore.dev>
+In-Reply-To: <116033@nixpkgs.nixlore.dev>
+References: <116033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115799#issuecomment-799002691
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116033
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, it's definitely QEMU, I can build fine without it. I can't override the compiler and I'm stuck at this.
+Merged into master as 1561c538e7f9ed3faf64f45dae9e094724eb8e49.
