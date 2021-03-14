@@ -1,31 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Sun, 14 Mar 2021 23:03:30 +0000
-Message-ID: <116362.patch.46d8354af1a0@nixpkgs.nixlore.dev>
-In-Reply-To: <116362@nixpkgs.nixlore.dev>
-References: <116362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [20.09] imagemagick: 6.9.11-60 -> 6.9.12-3
+Date: Sun, 14 Mar 2021 23:03:41 +0000
+Message-ID: <116363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116362/commits/46d8354af1a0866c9ec613b6056e3334c8821217
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116363
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 7be68d087e77..1db6844afe7a 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -236,7 +236,7 @@
-     "etherscan" = ps: with ps; [ ]; # missing inputs: python-etherscan-api
-     "eufy" = ps: with ps; [ ]; # missing inputs: lakeside
-     "everlights" = ps: with ps; [ pyeverlights ];
--    "evohome" = ps: with ps; [ ]; # missing inputs: evohome-async
-+    "evohome" = ps: with ps; [ evohome-async ];
-     "ezviz" = ps: with ps; [ ]; # missing inputs: pyezviz
-     "faa_delays" = ps: with ps; [ faadelays ];
-     "facebook" = ps: with ps; [ ];
+###### Motivation for this change
+
+Essentially backport of #116330
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116363
+base-commit: d496d57fc767ddfc41e46694d5e5b17bfa4af741
