@@ -1,29 +1,15 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "InLaw" <InLaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] readline80 -> readline81
-Date: Sat, 13 Mar 2021 22:12:00 +0000
-Message-ID: <108721.rc593807831@nixpkgs.nixlore.dev>
-In-Reply-To: <108721.rc591936851@nixpkgs.nixlore.dev>
-References: <108721@nixpkgs.nixlore.dev> <108721.rc591936851@nixpkgs.nixlore.dev>
+Subject: Re: Python3x vs Python3xFull # interpreter does not know about replaced/stripped pacakges of minimal python called pkgs.python38
+Date: Sun, 14 Mar 2021 06:45:56 +0000
+Message-ID: <108840.c798844360@nixpkgs.nixlore.dev>
+In-Reply-To: <108840@nixpkgs.nixlore.dev>
+References: <108840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108721#discussion_r593807831
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108840#issuecomment-798844360
+X-GitHub-Login: InLaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/readline/8.1.nix b/pkgs/development/libraries/readline/8.1.nix
-> @@ -20,19 +20,19 @@ stdenv.mkDerivation rec {
-> [...]
->    patches =
->      [ ./link-against-ncurses.patch
->        ./no-arch_only-6.3.patch
->      ]
->      ++ upstreamPatches;
->  
-> -  meta = with lib; {
-> +  meta = with stdenv.lib; {
-
-Fixed.
-
-Thanks.
+I would be interested get to know about any quirks or workarounds.
