@@ -1,34 +1,38 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: =?utf-8?q?Samuel_Gr=C3=A4fenstein?= <git@samuelgrf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] steam: xlibs -> xorg
-Date: Sun, 14 Mar 2021 21:18:34 +0000
-Message-ID: <116352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] steam: xlibs -> xorg
+Date: Sun, 14 Mar 2021 21:18:35 +0000
+Message-ID: <116352.patch.e49888983dbc@nixpkgs.nixlore.dev>
+In-Reply-To: <116352@nixpkgs.nixlore.dev>
+References: <116352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116352/commits/e49888983dbc597942bddfe6311ce15c7c277585
 X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Fixes building with `allowAliases = false;` or `nixpkgs.config.allowAliases = false;` on NixOS.
-This PR doesn't cause any rebuilds.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes building with `allowAliases = false;`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116352
-base-commit: 87acb6d60bfe9469475dbaa80df90971aaa21997
+ pkgs/games/steam/fhsenv.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+index 6692f9bd9b2e..3600b2f1442a 100644
+--- a/pkgs/games/steam/fhsenv.nix
++++ b/pkgs/games/steam/fhsenv.nix
+@@ -143,10 +143,10 @@ in buildFHSUserEnv rec {
+     vulkan-loader
+     expat
+     wayland
+-    xlibs.libxcb
+-    xlibs.libXdamage
+-    xlibs.libxshmfence
+-    xlibs.libXxf86vm
++    xorg.libxcb
++    xorg.libXdamage
++    xorg.libxshmfence
++    xorg.libXxf86vm
+     llvm_11.lib
+     libelf
+   ] ++ (if (!nativeOnly) then [
