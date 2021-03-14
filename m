@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpython: Pull in the mime-types database
-Date: Sun, 14 Mar 2021 15:29:05 +0000
-Message-ID: <113908.c798926977@nixpkgs.nixlore.dev>
-In-Reply-To: <113908@nixpkgs.nixlore.dev>
-References: <113908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.packageurl: init at 0.9.4
+Date: Sun, 14 Mar 2021 15:46:10 +0000
+Message-ID: <113597.c798929615@nixpkgs.nixlore.dev>
+In-Reply-To: <113597@nixpkgs.nixlore.dev>
+References: <113597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113908#issuecomment-798926977
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113597#issuecomment-798929615
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By not having python3 override python3Minimal mime-types does not need to eval for python3Minimal, and so mime-types can stay as it is. Checking now whether nuke-refs removes too much. Do need a test for this.
+well, that git reworking didn't work for me and I have no time to figure stuff out right now. I will close this one and will recreate it.
