@@ -1,19 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_uutils-coreutils:_install_symlinks_again_by_con?= =?utf-8?q?verting_to_stdenv.mkDe=E2=80=A6?=
-Date: Sun, 14 Mar 2021 05:01:23 +0000
-Message-ID: <116269.r611659682@nixpkgs.nixlore.dev>
-In-Reply-To: <116269@nixpkgs.nixlore.dev>
-References: <116269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] armadillo: 10.2.2 -> 10.3.0
+Date: Sun, 14 Mar 2021 05:01:37 +0000
+Message-ID: <116240.merged.1615698097@nixpkgs.nixlore.dev>
+In-Reply-To: <116240@nixpkgs.nixlore.dev>
+References: <116240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116269#pullrequestreview-611659682
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116240
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Tested binaries.
-
-Reviewed-by: siraben <siraben@users.noreply.github.com>
+Merged into master as b94530c576691c09ebd60b801a55aa8a59aa16a3.
