@@ -1,27 +1,27 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/79] pythonPackages.*: switch many packages to disabledTestPaths
-Date: Sun, 14 Mar 2021 16:40:51 +0000
-Message-ID: <115365.rc593927823@nixpkgs.nixlore.dev>
-In-Reply-To: <115365.patch.4a3cc9ba097d@nixpkgs.nixlore.dev>
-References: <115365@nixpkgs.nixlore.dev> <115365.patch.4a3cc9ba097d@nixpkgs.nixlore.dev>
+Date: Sun, 14 Mar 2021 16:48:55 +0000
+Message-ID: <115365.rc593928873@nixpkgs.nixlore.dev>
+In-Reply-To: <115365.patch.ac6f1388a14e@nixpkgs.nixlore.dev>
+References: <115365@nixpkgs.nixlore.dev> <115365.patch.ac6f1388a14e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115365#discussion_r593927823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115365#discussion_r593928873
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/linkchecker/default.nix b/pkgs/tools/networking/linkchecker/default.nix
-> @@ -26,23 +26,28 @@ buildPythonApplication rec {
+> diff --git a/pkgs/development/python-modules/smbus-cffi/default.nix b/pkgs/development/python-modules/smbus-cffi/default.nix
+> @@ -26,16 +26,18 @@ buildPythonPackage rec {
 > [...]
-> -    sed -i 's/^requests.*$/requests>=2.2/' requirements.txt
-> -    sed -i "s/'request.*'/'requests >= 2.2'/" setup.py
-> +  # postPatch = ''
-> +  #   sed -i 's/^requests.*$/requests>=2.2/' requirements.txt
-> +  #   sed -i "s/'request.*'/'requests >= 2.2'/" setup.py
-> +  # '';
+>    propagatedBuildInputs = [ cffi ];
+>  
+> +  checkInputs = [ pytestCheckHook pyserial ];
 > +
-> +  # network tests fails on darwin
+>    installCheckPhase = ''
+>      # we want to import the installed module that also contains the compiled library
+> -    rm -rf smbus
+> +    rm -r smbu
 
-They fail to import?
+Mistake?
