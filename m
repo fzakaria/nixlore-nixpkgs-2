@@ -1,13 +1,13 @@
-From: "Pacman99" <Pacman99@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] evolution-data-server: enable phone number support
-Date: Sat, 13 Mar 2021 23:55:44 +0000
-Message-ID: <115123.rc593817131@nixpkgs.nixlore.dev>
+Date: Sun, 14 Mar 2021 00:07:56 +0000
+Message-ID: <115123.rc593818288@nixpkgs.nixlore.dev>
 In-Reply-To: <115123.rc593557485@nixpkgs.nixlore.dev>
 References: <115123@nixpkgs.nixlore.dev> <115123.rc593557485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115123#discussion_r593817131
-X-GitHub-Login: Pacman99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115123#discussion_r593818288
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    })
 > +    ./folks-eds-test-timeout.patch
 
-bumped the multiplier to 4, because it timed out on my server. I would like to just disable the time out, but I don't think that's a feature with the current meson version.
+Yeah, that requires Meson 0.57 (on #115435).
