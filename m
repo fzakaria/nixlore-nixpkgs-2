@@ -1,46 +1,17 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "TvoroG" <TvoroG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnsmasq: fix cross-compilation
-Date: Sun, 14 Mar 2021 20:34:26 +0000
-Message-ID: <116348.patch.b12f16f28370@nixpkgs.nixlore.dev>
-In-Reply-To: <116348@nixpkgs.nixlore.dev>
-References: <116348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtlwifi_new: fix build & rename to rtw88
+Date: Sun, 14 Mar 2021 20:35:19 +0000
+Message-ID: <116292.r611734988@nixpkgs.nixlore.dev>
+In-Reply-To: <116292@nixpkgs.nixlore.dev>
+References: <116292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116348/commits/b12f16f28370887a619716b96e9a5b2236ebcf0a
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116292#pullrequestreview-611734988
+X-GitHub-Login: TvoroG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is done by specifying pkg-config in the makeFlags, ensuring that
-the correct pkg-config is injected.
+Approved.
 
-Depends on changes that are currently only in staging:
-
-- 07ecf87693fec1032c19ba1f5b41dc9cf260abb2
-- 4f6ec19dbc322d7ce8df9108b76e0db79682353e
-
-See https://github.com/NixOS/nixpkgs/pull/114902 for those changes.
----
- pkgs/tools/networking/dnsmasq/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/networking/dnsmasq/default.nix b/pkgs/tools/networking/dnsmasq/default.nix
-index d8f4285e0b81..a9e4b1390a15 100644
---- a/pkgs/tools/networking/dnsmasq/default.nix
-+++ b/pkgs/tools/networking/dnsmasq/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchurl, pkg-config, dbus, nettle, fetchpatch
--, libidn, libnetfilter_conntrack }:
-+, libidn, libnetfilter_conntrack, buildPackages }:
- 
- with lib;
- let
-@@ -33,6 +33,7 @@ stdenv.mkDerivation rec {
-     "BINDIR=$(out)/bin"
-     "MANDIR=$(out)/man"
-     "LOCALEDIR=$(out)/share/locale"
-+    "PKG_CONFIG=${buildPackages.pkg-config}/bin/${buildPackages.pkg-config.targetPrefix}pkg-config"
-   ];
- 
-   hardeningEnable = [ "pie" ];
+Reviewed-by: TvoroG <TvoroG@users.noreply.github.com>
