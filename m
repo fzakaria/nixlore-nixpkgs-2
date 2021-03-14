@@ -1,15 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Re-new jasper
-Date: Sun, 14 Mar 2021 03:31:24 +0000
-Message-ID: <116221.merged.1615692684@nixpkgs.nixlore.dev>
-In-Reply-To: <116221@nixpkgs.nixlore.dev>
-References: <116221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stdenv: add uutils-coreutils stdenv
+Date: Sun, 14 Mar 2021 03:32:31 +0000
+Message-ID: <116274.rc593835490@nixpkgs.nixlore.dev>
+In-Reply-To: <116274.rc593834122@nixpkgs.nixlore.dev>
+References: <116274@nixpkgs.nixlore.dev> <116274.rc593834122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116221
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116274#discussion_r593835490
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0948de92e02ac90dcde4a412965a8f5f376268c5.
+> diff --git a/pkgs/tools/misc/uutils-coreutils/default.nix b/pkgs/tools/misc/uutils-coreutils/default.nix
+> @@ -13,21 +20,32 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> -  installPhase = "";
+> +  makeFlags = [
+> +    "CARGO=${cargo}/bin/cargo"
+> +    "PREFIX=${placeholder "out"}"
+> +    "PROFILE=release"
+> +    "INSTALLDIR_MAN=${placeholder "out"}/share/man/man1"
+> +  ] ++ lib.optionals (prefix != null) [ "PROG_PREFIX=${prefix}" ]
+> +  ++ lib.optionals buildMulticallBinary [ "MULTICALL=y" ];
+
+I guess that makes sense. I'll leave it up to Sandro.
