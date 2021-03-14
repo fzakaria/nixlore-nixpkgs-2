@@ -1,39 +1,24 @@
-From: "spacekookie" <spacekookie@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Emacs lsp-mode broken on nixos-unstable
-Date: Sun, 14 Mar 2021 22:04:10 +0000
-Message-ID: <116354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: adding ability to disable X11 support
+Date: Sun, 14 Mar 2021 22:10:50 +0000
+Message-ID: <116301.rc593969038@nixpkgs.nixlore.dev>
+In-Reply-To: <116301.patch.326a589064be@nixpkgs.nixlore.dev>
+References: <116301@nixpkgs.nixlore.dev> <116301.patch.326a589064be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116354
-X-GitHub-Login: spacekookie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116301#discussion_r593969038
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+> diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
+> @@ -62,7 +63,7 @@ stdenv.mkDerivation {
+>  
+>    propagatedBuildInputs =
+>      [ bzip2 freetype libjpeg lcms2 ]
+> -    ++ lib.optionals (!stdenv.hostPlatform.isMinGW)
+> +    ++ lib.optionals (x11Support && !stdenv.hostPlatform.isMinGW)
+>        [ libX11 libXext libXt libwebp ]
 
-Installing and using `lsp-mode` has been broken for a few days now.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install `emacs`
-2. Install `lsp-mode`
-3. Start emacs and try to start `lsp`
-
-Log messages:
-
-```
-Unable to activate package ‘lsp-mode’.
-Required package ‘f-0.20.0’ is unavailable
-Unable to activate package ‘lsp-ui’.
-Required package ‘lsp-mode-6.0’ is unavailable
-Unable to activate package ‘lsp-mode’.
-Required package ‘f-0.20.0’ is unavailable
-```
-
-**Expected behavior**
-
-`lsp-mode` is started.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/116354
+`libwebp` is only needed for X11 support?
