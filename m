@@ -1,49 +1,29 @@
-From: "aaronjanse" <aaronjanse@users.noreply.github.com>
+From: "Aaron Janse" <aaron@ajanse.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/hidpi: add xserver dpi
-Date: Sun, 14 Mar 2021 08:05:44 +0000
-Message-ID: <116290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/hidpi: add xserver dpi
+Date: Sun, 14 Mar 2021 08:05:45 +0000
+Message-ID: <116290.patch.28828c4e8fac@nixpkgs.nixlore.dev>
+In-Reply-To: <116290@nixpkgs.nixlore.dev>
+References: <116290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116290/commits/28828c4e8fac928ef8db7a2d6e04915c7b949c54
 X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Addresses a TODO comment. More importantly, this should improve NixOS's out-of-the-box experience.
-
-Some additions we may want to consider:
-```nix
-{
-  services.xserver.displayManager.sessionCommands = ''
-    ${pkgs.xorg.xrdb}/bin/xrdb -merge <<EOF
-      Xcursor.theme: Vanilla-DMZ
-      Xcursor.size: 32
-    EOF
-  '';
-  environment.variables = {
-    GDK_SCALE = "1.5";
-    GDK_DPI_SCALE = "0.75";
-    QT_AUTO_SCREEN_SCALE_FACTOR = "1";
-  };
-}
-  ```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116290
-base-commit: b40f1a81189d7f88b4754c7f719e621e97139881
+ nixos/modules/hardware/video/hidpi.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/hardware/video/hidpi.nix b/nixos/modules/hardware/video/hidpi.nix
+index ac72b652504e..c480cc481dfc 100644
+--- a/nixos/modules/hardware/video/hidpi.nix
++++ b/nixos/modules/hardware/video/hidpi.nix
+@@ -12,5 +12,6 @@ with lib;
+     boot.loader.systemd-boot.consoleMode = mkDefault "1";
+ 
+     # TODO Find reasonable defaults X11 & wayland
++    services.xserver.dpi = lib.mkDefault 192;
+   };
+ }
