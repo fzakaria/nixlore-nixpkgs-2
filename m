@@ -1,98 +1,237 @@
 From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] singular: import aarch64 support patch
-Date: Sun, 14 Mar 2021 23:45:11 +0000
-Message-ID: <116365.patch.aebef1703faf@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] singular: use older autoconf macro to unbreak aarch64
+Date: Sun, 14 Mar 2021 23:45:12 +0000
+Message-ID: <116365.patch.cd7cf5942b4e@nixpkgs.nixlore.dev>
 In-Reply-To: <116365@nixpkgs.nixlore.dev>
 References: <116365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116365/commits/aebef1703fafa705282df3ece34121f18b9a1b1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116365/commits/cd7cf5942b4e366f9058affeb90178dcc4dde858
 X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/math/singular/default.nix         |  9 +++--
- .../math/singular/redhat-aarch64.patch        | 38 +++++++++++++++++++
- 2 files changed, 44 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/applications/science/math/singular/redhat-aarch64.patch
+ .../science/math/singular/default.nix         |   6 +
+ .../use-older-ax-prog-cc-for-build.patch      | 194 ++++++++++++++++++
+ 2 files changed, 200 insertions(+)
+ create mode 100644 pkgs/applications/science/math/singular/use-older-ax-prog-cc-for-build.patch
 
 diff --git a/pkgs/applications/science/math/singular/default.nix b/pkgs/applications/science/math/singular/default.nix
-index add89c95a0c1..172004b9e094 100644
+index 172004b9e094..9a1d63169212 100644
 --- a/pkgs/applications/science/math/singular/default.nix
 +++ b/pkgs/applications/science/math/singular/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchFromGitHub, gmp, bison, perl, ncurses, readline, coreutils, pkg-config
- , lib
- , fetchpatch
--, autoreconfHook269
-+, autoreconfHook
- , sharutils
- , file
- , flint
-@@ -48,7 +48,10 @@ stdenv.mkDerivation rec {
-     fetchSubmodules = true;
-   };
- 
--  patches = lib.optionals enableDocs [
-+  patches = [
-+    # add aarch64 support to cpu-check.m4. copied from redhat.
-+    ./redhat-aarch64.patch
-+  ] ++ lib.optionals enableDocs [
+@@ -51,6 +51,12 @@ stdenv.mkDerivation rec {
+   patches = [
+     # add aarch64 support to cpu-check.m4. copied from redhat.
+     ./redhat-aarch64.patch
++
++    # the newest version of ax-prog-cc-for-build.m4 seems to trigger
++    # linker errors. see
++    # https://github.com/alsa-project/alsa-firmware/issues/3 for a
++    # related issue.
++    ./use-older-ax-prog-cc-for-build.patch
+   ] ++ lib.optionals enableDocs [
      # singular supports building without 4ti2, bertini, normaliz or
      # topcom just fine, but the docbuilding does not skip manual pages
-     # tagged as depending on those binaries (probably a bug in
-@@ -96,7 +99,7 @@ stdenv.mkDerivation rec {
-     bison
-     perl
-     pkg-config
--    autoreconfHook269
-+    autoreconfHook
-     sharutils # needed for regress.cmd install checks
-   ] ++ lib.optionals enableDocs [
-     doxygen
-diff --git a/pkgs/applications/science/math/singular/redhat-aarch64.patch b/pkgs/applications/science/math/singular/redhat-aarch64.patch
+diff --git a/pkgs/applications/science/math/singular/use-older-ax-prog-cc-for-build.patch b/pkgs/applications/science/math/singular/use-older-ax-prog-cc-for-build.patch
 new file mode 100644
-index 000000000000..e0db6e87f994
+index 000000000000..f664378617cf
 --- /dev/null
-+++ b/pkgs/applications/science/math/singular/redhat-aarch64.patch
-@@ -0,0 +1,38 @@
-+diff --git a/m4/cpu-check.m4 b/m4/cpu-check.m4
-+index 3cf0a7f08..12bb926ac 100644
-+--- a/m4/cpu-check.m4
-++++ b/m4/cpu-check.m4
-+@@ -37,6 +37,18 @@ if test "$ac_cv_singcpuname" = ppc; then
-+   AC_DEFINE(SI_CPU_PPC,1,"PPC")
-+   AC_SUBST(SI_CPU_PPC)
-+ fi
-++if test "$ac_cv_singcpuname" = arm -o "$ac_cv_singcpuname" = armel; then
-++  AC_DEFINE(SI_CPU_ARM,1,"ARM")
-++  AC_SUBST(SI_CPU_ARM)
-++fi
-++if test "$ac_cv_singcpuname" = aarch64; then
-++  AC_DEFINE(SI_CPU_AARCH64,1,"AARCH64")
-++  AC_SUBST(SI_CPU_AARCH64)
-++fi
-++if test "$ac_cv_singcpuname" = s390; then
-++  AC_DEFINE(SI_CPU_S390,1,"S390")
-++  AC_SUBST(SI_CPU_S390)
-++fi
++++ b/pkgs/applications/science/math/singular/use-older-ax-prog-cc-for-build.patch
+@@ -0,0 +1,194 @@
++diff --git a/m4/ax_prog_cc_for_build.m4 b/m4/ax_prog_cc_for_build.m4
++index f7410d74b..12cb005a5 100644
++--- a/m4/ax_prog_cc_for_build.m4
+++++ b/m4/ax_prog_cc_for_build.m4
++@@ -32,35 +32,31 @@
++ #   and this notice are preserved. This file is offered as-is, without any
++ #   warranty.
 + 
-+ # UNAME and PATH
-+ AC_MSG_CHECKING(uname for Singular)
-+@@ -65,6 +77,14 @@ dnl testet on: ppc_Linux, 740/750 PowerMac G3, 512k L2 cache
-+   [powerpc*|ppc*], [AC_DEFINE(HAVE_GENERIC_MULT,1,multiplication is fast on the cpu: a*b is with mod otherwise using tables of logartihms)],
-+ dnl the following settings seems to be better on arm processors
-+   [arm*], [],
-++dnl FIXME: need to run some tests
-++  [aarch64*], [
-++            AC_DEFINE(HAVE_MULT_MOD,1,multiplication is fast on the cpu: a*b is with mod otherwise using tables of logartihms)
-++            AC_DEFINE(HAVE_GENERIC_ADD,1,use branch for addition in Z/p otherwise it uses a generic add)
-++            AC_DEFINE(HAVE_DIV_MOD,1,division using extend euclidian algorithm otherwise using tables of logartihms)
-++            ],
-++dnl FIXME: need to run some tests
-++  [s390*], [AC_DEFINE(HAVE_GENERIC_ADD,1,use branch for addition in Z/p otherwise it uses a generic add)],
-+   []
-+ )
++-#serial 18
+++#serial 9
 + 
++ AU_ALIAS([AC_PROG_CC_FOR_BUILD], [AX_PROG_CC_FOR_BUILD])
++ AC_DEFUN([AX_PROG_CC_FOR_BUILD], [dnl
++ AC_REQUIRE([AC_PROG_CC])dnl
++ AC_REQUIRE([AC_PROG_CPP])dnl
++-AC_REQUIRE([AC_CANONICAL_BUILD])dnl
+++AC_REQUIRE([AC_EXEEXT])dnl
+++AC_REQUIRE([AC_CANONICAL_HOST])dnl
++ 
++ dnl Use the standard macros, but make them use other variable names
++ dnl
++ pushdef([ac_cv_prog_CPP], ac_cv_build_prog_CPP)dnl
++-pushdef([ac_cv_prog_cc_c89], ac_cv_build_prog_cc_c89)dnl
++ pushdef([ac_cv_prog_gcc], ac_cv_build_prog_gcc)dnl
++ pushdef([ac_cv_prog_cc_works], ac_cv_build_prog_cc_works)dnl
++ pushdef([ac_cv_prog_cc_cross], ac_cv_build_prog_cc_cross)dnl
++ pushdef([ac_cv_prog_cc_g], ac_cv_build_prog_cc_g)dnl
++-pushdef([ac_cv_c_compiler_gnu], ac_cv_build_c_compiler_gnu)dnl
++ pushdef([ac_cv_exeext], ac_cv_build_exeext)dnl
++ pushdef([ac_cv_objext], ac_cv_build_objext)dnl
++ pushdef([ac_exeext], ac_build_exeext)dnl
++ pushdef([ac_objext], ac_build_objext)dnl
++ pushdef([CC], CC_FOR_BUILD)dnl
++ pushdef([CPP], CPP_FOR_BUILD)dnl
++-pushdef([GCC], GCC_FOR_BUILD)dnl
++ pushdef([CFLAGS], CFLAGS_FOR_BUILD)dnl
++ pushdef([CPPFLAGS], CPPFLAGS_FOR_BUILD)dnl
++-pushdef([EXEEXT], BUILD_EXEEXT)dnl
++ pushdef([LDFLAGS], LDFLAGS_FOR_BUILD)dnl
++-pushdef([OBJEXT], BUILD_OBJEXT)dnl
++ pushdef([host], build)dnl
++ pushdef([host_alias], build_alias)dnl
++ pushdef([host_cpu], build_cpu)dnl
++@@ -71,29 +67,27 @@ pushdef([ac_cv_host_alias], ac_cv_build_alias)dnl
++ pushdef([ac_cv_host_cpu], ac_cv_build_cpu)dnl
++ pushdef([ac_cv_host_vendor], ac_cv_build_vendor)dnl
++ pushdef([ac_cv_host_os], ac_cv_build_os)dnl
++-pushdef([ac_tool_prefix], ac_build_tool_prefix)dnl
++-pushdef([am_cv_CC_dependencies_compiler_type], am_cv_build_CC_dependencies_compiler_type)dnl
++-pushdef([am_cv_prog_cc_c_o], am_cv_build_prog_cc_c_o)dnl
++-pushdef([cross_compiling], cross_compiling_build)dnl
+++pushdef([ac_cpp], ac_build_cpp)dnl
+++pushdef([ac_compile], ac_build_compile)dnl
+++pushdef([ac_link], ac_build_link)dnl
++ 
++-cross_compiling_build=no
+++save_cross_compiling=$cross_compiling
+++save_ac_tool_prefix=$ac_tool_prefix
+++cross_compiling=no
+++ac_tool_prefix=
++ 
++-ac_build_tool_prefix=
++-AS_IF([test -n "$build"],      [ac_build_tool_prefix="$build-"],
++-      [test -n "$build_alias"],[ac_build_tool_prefix="$build_alias-"])
++-
++-AC_LANG_PUSH([C])
++ AC_PROG_CC
++-_AC_COMPILER_EXEEXT
++-_AC_COMPILER_OBJEXT
++ AC_PROG_CPP
+++AC_EXEEXT
+++
+++ac_tool_prefix=$save_ac_tool_prefix
+++cross_compiling=$save_cross_compiling
++ 
++ dnl Restore the old definitions
++ dnl
++-popdef([cross_compiling])dnl
++-popdef([am_cv_prog_cc_c_o])dnl
++-popdef([am_cv_CC_dependencies_compiler_type])dnl
++-popdef([ac_tool_prefix])dnl
+++popdef([ac_link])dnl
+++popdef([ac_compile])dnl
+++popdef([ac_cpp])dnl
++ popdef([ac_cv_host_os])dnl
++ popdef([ac_cv_host_vendor])dnl
++ popdef([ac_cv_host_cpu])dnl
++@@ -104,33 +98,25 @@ popdef([host_vendor])dnl
++ popdef([host_cpu])dnl
++ popdef([host_alias])dnl
++ popdef([host])dnl
++-popdef([OBJEXT])dnl
++ popdef([LDFLAGS])dnl
++-popdef([EXEEXT])dnl
++ popdef([CPPFLAGS])dnl
++ popdef([CFLAGS])dnl
++-popdef([GCC])dnl
++ popdef([CPP])dnl
++ popdef([CC])dnl
++ popdef([ac_objext])dnl
++ popdef([ac_exeext])dnl
++ popdef([ac_cv_objext])dnl
++ popdef([ac_cv_exeext])dnl
++-popdef([ac_cv_c_compiler_gnu])dnl
++ popdef([ac_cv_prog_cc_g])dnl
++ popdef([ac_cv_prog_cc_cross])dnl
++ popdef([ac_cv_prog_cc_works])dnl
++-popdef([ac_cv_prog_cc_c89])dnl
++ popdef([ac_cv_prog_gcc])dnl
++ popdef([ac_cv_prog_CPP])dnl
++ 
++-dnl restore global variables ac_ext, ac_cpp, ac_compile,
++-dnl ac_link, ac_compiler_gnu (dependant on the current
++-dnl language after popping):
++-AC_LANG_POP([C])
++-
++ dnl Finally, set Makefile variables
++ dnl
+++BUILD_EXEEXT=$ac_build_exeext
+++BUILD_OBJEXT=$ac_build_objext
++ AC_SUBST(BUILD_EXEEXT)dnl
++ AC_SUBST(BUILD_OBJEXT)dnl
++ AC_SUBST([CFLAGS_FOR_BUILD])dnl
++diff --git a/m4/ax_prog_cxx_for_build.m4 b/m4/ax_prog_cxx_for_build.m4
++index 4d976769f..17c19a89f 100644
++--- a/m4/ax_prog_cxx_for_build.m4
+++++ b/m4/ax_prog_cxx_for_build.m4
++@@ -31,7 +31,7 @@
++ #   and this notice are preserved. This file is offered as-is, without any
++ #   warranty.
++ 
++-#serial 4
+++#serial 3
++ 
++ AU_ALIAS([AC_PROG_CXX_FOR_BUILD], [AX_PROG_CXX_FOR_BUILD])
++ AC_DEFUN([AX_PROG_CXX_FOR_BUILD], [dnl
++@@ -49,7 +49,6 @@ pushdef([ac_cv_prog_cxx_cross], ac_cv_build_prog_cxx_cross)dnl
++ pushdef([ac_cv_prog_cxx_g], ac_cv_build_prog_cxx_g)dnl
++ pushdef([CXX], CXX_FOR_BUILD)dnl
++ pushdef([CXXCPP], CXXCPP_FOR_BUILD)dnl
++-pushdef([GXX], GXX_FOR_BUILD)dnl
++ pushdef([CXXFLAGS], CXXFLAGS_FOR_BUILD)dnl
++ pushdef([CPPFLAGS], CPPFLAGS_FOR_BUILD)dnl
++ pushdef([CXXCPPFLAGS], CXXCPPFLAGS_FOR_BUILD)dnl
++@@ -63,25 +62,26 @@ pushdef([ac_cv_host_alias], ac_cv_build_alias)dnl
++ pushdef([ac_cv_host_cpu], ac_cv_build_cpu)dnl
++ pushdef([ac_cv_host_vendor], ac_cv_build_vendor)dnl
++ pushdef([ac_cv_host_os], ac_cv_build_os)dnl
++-pushdef([ac_tool_prefix], ac_build_tool_prefix)dnl
++-pushdef([am_cv_CXX_dependencies_compiler_type], am_cv_build_CXX_dependencies_compiler_type)dnl
++-pushdef([cross_compiling], cross_compiling_build)dnl
+++pushdef([ac_cxxcpp], ac_build_cxxcpp)dnl
+++pushdef([ac_compile], ac_build_compile)dnl
+++pushdef([ac_link], ac_build_link)dnl
++ 
++-cross_compiling_build=no
+++save_cross_compiling=$cross_compiling
+++save_ac_tool_prefix=$ac_tool_prefix
+++cross_compiling=no
+++ac_tool_prefix=
++ 
++-ac_build_tool_prefix=
++-AS_IF([test -n "$build"],      [ac_build_tool_prefix="$build-"],
++-      [test -n "$build_alias"],[ac_build_tool_prefix="$build_alias-"])
++-
++-AC_LANG_PUSH([C++])
++ AC_PROG_CXX
++ AC_PROG_CXXCPP
++ 
+++ac_tool_prefix=$save_ac_tool_prefix
+++cross_compiling=$save_cross_compiling
+++
++ dnl Restore the old definitions
++ dnl
++-popdef([cross_compiling])dnl
++-popdef([am_cv_CXX_dependencies_compiler_type])dnl
++-popdef([ac_tool_prefix])dnl
+++popdef([ac_link])dnl
+++popdef([ac_compile])dnl
+++popdef([ac_cxxcpp])dnl
++ popdef([ac_cv_host_os])dnl
++ popdef([ac_cv_host_vendor])dnl
++ popdef([ac_cv_host_cpu])dnl
++@@ -103,10 +103,6 @@ popdef([ac_cv_prog_cxx_works])dnl
++ popdef([ac_cv_prog_gxx])dnl
++ popdef([ac_cv_prog_CXXCPP])dnl
++ 
++-dnl restore global variables (dependant on the current
++-dnl language after popping):
++-AC_LANG_POP([C++])
++-
++ dnl Finally, set Makefile variables
++ dnl
++ AC_SUBST([CXXFLAGS_FOR_BUILD])dnl
