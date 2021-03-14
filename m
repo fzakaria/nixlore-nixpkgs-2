@@ -1,115 +1,196 @@
-From: =?utf-8?q?Garaba_Fl=C3=B3ri=C3=A1n?= <garaba.florian@protonmail.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] sage: use threejs fork
-Date: Sun, 14 Mar 2021 23:45:14 +0000
-Message-ID: <116365.patch.a0f410646c54@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] eclib: 20210223 -> 20190909
+Date: Sun, 14 Mar 2021 23:45:15 +0000
+Message-ID: <116365.patch.00d2e243952d@nixpkgs.nixlore.dev>
 In-Reply-To: <116365@nixpkgs.nixlore.dev>
 References: <116365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116365/commits/a0f410646c54c19f7bc239f25178cb1ffe7608d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116365/commits/00d2e243952dd582c34a2324509b6a0dc64dd1c7
 X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commits 003705ef0835d9b0db805a384b749172dfdca022
+and ef615b5a61c049317da5ed5637e4561b224dd66d.
 ---
- .../applications/science/math/sage/default.nix |  6 ++++--
- ...grep-threejs-version-from-minified-js.patch | 16 ----------------
- .../science/math/sage/sage-src.nix             |  3 ---
- .../science/math/sage/threejs-sage.nix         | 18 ++++++++++++++++++
- 4 files changed, 22 insertions(+), 21 deletions(-)
- delete mode 100644 pkgs/applications/science/math/sage/patches/dont-grep-threejs-version-from-minified-js.patch
- create mode 100644 pkgs/applications/science/math/sage/threejs-sage.nix
+ .../eclib-20210223-test-formatting.patch      | 131 ------------------
+ .../science/math/sage/sage-src.nix            |   3 -
+ pkgs/development/libraries/eclib/default.nix  |   4 +-
+ 3 files changed, 2 insertions(+), 136 deletions(-)
+ delete mode 100644 pkgs/applications/science/math/sage/patches/eclib-20210223-test-formatting.patch
 
-diff --git a/pkgs/applications/science/math/sage/default.nix b/pkgs/applications/science/math/sage/default.nix
-index 8ef1f5189e5b..4a18d1e88a60 100644
---- a/pkgs/applications/science/math/sage/default.nix
-+++ b/pkgs/applications/science/math/sage/default.nix
-@@ -38,14 +38,16 @@ let
-     logo64 = "${sage-src}/doc/common/themes/sage/static/sageicon.png";
-   };
- 
-+  three = callPackage ./threejs-sage.nix { };
-+
-   # A bash script setting various environment variables to tell sage where
-   # the files its looking fore are located. Also see `sage-env`.
-   env-locations = callPackage ./env-locations.nix {
-     inherit pari_data;
-     inherit singular maxima-ecl;
-+    inherit three;
-     ecl = maxima-ecl.ecl;
-     cysignals = python3.pkgs.cysignals;
--    three = nodePackages.three;
-     mathjax = nodePackages.mathjax;
-   };
- 
-@@ -70,8 +72,8 @@ let
-     inherit python3 pythonEnv;
-     inherit sage-env;
-     inherit pynac singular maxima-ecl;
-+    inherit three;
-     pkg-config = pkgs.pkg-config; # not to confuse with pythonPackages.pkg-config
--    three = nodePackages.three;
-   };
- 
-   # Doesn't actually build anything, just runs sages testsuite. This is a
-diff --git a/pkgs/applications/science/math/sage/patches/dont-grep-threejs-version-from-minified-js.patch b/pkgs/applications/science/math/sage/patches/dont-grep-threejs-version-from-minified-js.patch
+diff --git a/pkgs/applications/science/math/sage/patches/eclib-20210223-test-formatting.patch b/pkgs/applications/science/math/sage/patches/eclib-20210223-test-formatting.patch
 deleted file mode 100644
-index 88cb66506b1d..000000000000
---- a/pkgs/applications/science/math/sage/patches/dont-grep-threejs-version-from-minified-js.patch
+index 3fdb8f768e9d..000000000000
+--- a/pkgs/applications/science/math/sage/patches/eclib-20210223-test-formatting.patch
 +++ /dev/null
-@@ -1,16 +0,0 @@
--diff --git a/src/sage/repl/rich_output/display_manager.py b/src/sage/repl/rich_output/display_manager.py
--index fb21f7a9c9..f39470777d 100644
----- a/src/sage/repl/rich_output/display_manager.py
--+++ b/src/sage/repl/rich_output/display_manager.py
--@@ -749,9 +749,9 @@ class DisplayManager(SageObject):
--             import sage.env
--             import re
--             import os
---            with open(os.path.join(sage.env.THREEJS_DIR, 'build', 'three.min.js')) as f:
--+            with open(os.path.join(sage.env.THREEJS_DIR, 'build', 'three.js')) as f:
--                 text = f.read().replace('\n','')
---            version = re.search(r'REVISION="(\d+)"', text).group(1)
--+            version = re.search(r"REVISION = '(\d+)'", text).group(1)
--             return """
-- <script src="https://cdn.jsdelivr.net/gh/mrdoob/three.js@r{0}/build/three.min.js"></script>
-- <script src="https://cdn.jsdelivr.net/gh/mrdoob/three.js@r{0}/examples/js/controls/OrbitControls.js"></script>
+@@ -1,131 +0,0 @@
+-diff --git a/src/sage/libs/eclib/interface.py b/src/sage/libs/eclib/interface.py
+-index e898456720..6b98c12328 100644
+---- a/src/sage/libs/eclib/interface.py
+-+++ b/src/sage/libs/eclib/interface.py
+-@@ -758,78 +758,78 @@ class mwrank_MordellWeil(SageObject):
+- 
+-         sage: EQ = mwrank_MordellWeil(E, verbose=True)
+-         sage: EQ.search(1)
+--        P1 = [0:1:0]     is torsion point, order 1
+--        P1 = [-3:0:1]     is generator number 1
+--        saturating up to 20...Checking 2-saturation
+-+        P1 = [0:1:0]         is torsion point, order 1
+-+        P1 = [-3:0:1]         is generator number 1
+-+        saturating up to 20...Checking 2-saturation...
+-         Points have successfully been 2-saturated (max q used = 7)
+--        Checking 3-saturation
+-+        Checking 3-saturation...
+-         Points have successfully been 3-saturated (max q used = 7)
+--        Checking 5-saturation
+-+        Checking 5-saturation...
+-         Points have successfully been 5-saturated (max q used = 23)
+--        Checking 7-saturation
+-+        Checking 7-saturation...
+-         Points have successfully been 7-saturated (max q used = 41)
+--        Checking 11-saturation
+-+        Checking 11-saturation...
+-         Points have successfully been 11-saturated (max q used = 17)
+--        Checking 13-saturation
+-+        Checking 13-saturation...
+-         Points have successfully been 13-saturated (max q used = 43)
+--        Checking 17-saturation
+-+        Checking 17-saturation...
+-         Points have successfully been 17-saturated (max q used = 31)
+--        Checking 19-saturation
+-+        Checking 19-saturation...
+-         Points have successfully been 19-saturated (max q used = 37)
+-         done
+--        P2 = [-2:3:1]     is generator number 2
+--        saturating up to 20...Checking 2-saturation
+-+        P2 = [-2:3:1]         is generator number 2
+-+        saturating up to 20...Checking 2-saturation...
+-         possible kernel vector = [1,1]
+-         This point may be in 2E(Q): [14:-52:1]
+-         ...and it is!
+-         Replacing old generator #1 with new generator [1:-1:1]
+-         Points have successfully been 2-saturated (max q used = 7)
+-         Index gain = 2^1
+--        Checking 3-saturation
+-+        Checking 3-saturation...
+-         Points have successfully been 3-saturated (max q used = 13)
+--        Checking 5-saturation
+-+        Checking 5-saturation...
+-         Points have successfully been 5-saturated (max q used = 67)
+--        Checking 7-saturation
+-+        Checking 7-saturation...
+-         Points have successfully been 7-saturated (max q used = 53)
+--        Checking 11-saturation
+-+        Checking 11-saturation...
+-         Points have successfully been 11-saturated (max q used = 73)
+--        Checking 13-saturation
+-+        Checking 13-saturation...
+-         Points have successfully been 13-saturated (max q used = 103)
+--        Checking 17-saturation
+-+        Checking 17-saturation...
+-         Points have successfully been 17-saturated (max q used = 113)
+--        Checking 19-saturation
+-+        Checking 19-saturation...
+-         Points have successfully been 19-saturated (max q used = 47)
+-         done (index = 2).
+-         Gained index 2, new generators = [ [1:-1:1] [-2:3:1] ]
+--        P3 = [-14:25:8]   is generator number 3
+--        saturating up to 20...Checking 2-saturation
+-+        P3 = [-14:25:8]       is generator number 3
+-+        saturating up to 20...Checking 2-saturation...
+-         Points have successfully been 2-saturated (max q used = 11)
+--        Checking 3-saturation
+-+        Checking 3-saturation...
+-         Points have successfully been 3-saturated (max q used = 13)
+--        Checking 5-saturation
+-+        Checking 5-saturation...
+-         Points have successfully been 5-saturated (max q used = 71)
+--        Checking 7-saturation
+-+        Checking 7-saturation...
+-         Points have successfully been 7-saturated (max q used = 101)
+--        Checking 11-saturation
+-+        Checking 11-saturation...
+-         Points have successfully been 11-saturated (max q used = 127)
+--        Checking 13-saturation
+-+        Checking 13-saturation...
+-         Points have successfully been 13-saturated (max q used = 151)
+--        Checking 17-saturation
+-+        Checking 17-saturation...
+-         Points have successfully been 17-saturated (max q used = 139)
+--        Checking 19-saturation
+-+        Checking 19-saturation...
+-         Points have successfully been 19-saturated (max q used = 179)
+-         done (index = 1).
+--        P4 = [-1:3:1]    = -1*P1 + -1*P2 + -1*P3 (mod torsion)
+--        P4 = [0:2:1]     = 2*P1 + 0*P2 + 1*P3 (mod torsion)
+--        P4 = [2:13:8]    = -3*P1 + 1*P2 + -1*P3 (mod torsion)
+--        P4 = [1:0:1]     = -1*P1 + 0*P2 + 0*P3 (mod torsion)
+--        P4 = [2:0:1]     = -1*P1 + 1*P2 + 0*P3 (mod torsion)
+--        P4 = [18:7:8]    = -2*P1 + -1*P2 + -1*P3 (mod torsion)
+--        P4 = [3:3:1]     = 1*P1 + 0*P2 + 1*P3 (mod torsion)
+--        P4 = [4:6:1]     = 0*P1 + -1*P2 + -1*P3 (mod torsion)
+--        P4 = [36:69:64]  = 1*P1 + -2*P2 + 0*P3 (mod torsion)
+--        P4 = [68:-25:64]         = -2*P1 + -1*P2 + -2*P3 (mod torsion)
+--        P4 = [12:35:27]  = 1*P1 + -1*P2 + -1*P3 (mod torsion)
+-+        P4 = [-1:3:1]        = -1*P1 + -1*P2 + -1*P3 (mod torsion)
+-+        P4 = [0:2:1]         = 2*P1 + 0*P2 + 1*P3 (mod torsion)
+-+        P4 = [2:13:8]        = -3*P1 + 1*P2 + -1*P3 (mod torsion)
+-+        P4 = [1:0:1]         = -1*P1 + 0*P2 + 0*P3 (mod torsion)
+-+        P4 = [2:0:1]         = -1*P1 + 1*P2 + 0*P3 (mod torsion)
+-+        P4 = [18:7:8]        = -2*P1 + -1*P2 + -1*P3 (mod torsion)
+-+        P4 = [3:3:1]         = 1*P1 + 0*P2 + 1*P3 (mod torsion)
+-+        P4 = [4:6:1]         = 0*P1 + -1*P2 + -1*P3 (mod torsion)
+-+        P4 = [36:69:64]      = 1*P1 + -2*P2 + 0*P3 (mod torsion)
+-+        P4 = [68:-25:64]     = -2*P1 + -1*P2 + -2*P3 (mod torsion)
+-+        P4 = [12:35:27]      = 1*P1 + -1*P2 + -1*P3 (mod torsion)
+-         sage: EQ
+-         Subgroup of Mordell-Weil group: [[1:-1:1], [-2:3:1], [-14:25:8]]
+- 
+-@@ -1076,7 +1076,7 @@ class mwrank_MordellWeil(SageObject):
+-             sage: EQ.search(1)
+-             P1 = [0:1:0]         is torsion point, order 1
+-             P1 = [-3:0:1]         is generator number 1
+--            saturating up to 20...Checking 2-saturation
+-+            saturating up to 20...Checking 2-saturation...
+-             ...
+-             P4 = [12:35:27]      = 1*P1 + -1*P2 + -1*P3 (mod torsion)
+-             sage: EQ
 diff --git a/pkgs/applications/science/math/sage/sage-src.nix b/pkgs/applications/science/math/sage/sage-src.nix
-index 1fb605b35998..8ac5143f4436 100644
+index 8ac5143f4436..e90697257375 100644
 --- a/pkgs/applications/science/math/sage/sage-src.nix
 +++ b/pkgs/applications/science/math/sage/sage-src.nix
 @@ -131,9 +131,6 @@ stdenv.mkDerivation rec {
      # fix test output with sympy 1.7 (https://trac.sagemath.org/ticket/30985)
      ./patches/sympy-1.7-update.patch
  
--    # workaround until we use sage's fork of threejs, which contains a "version" file
--    ./patches/dont-grep-threejs-version-from-minified-js.patch
+-    # updated eclib output has punctuation changes and tidier whitespace
+-    ./patches/eclib-20210223-test-formatting.patch
 -
-     # updated eclib output has punctuation changes and tidier whitespace
-     ./patches/eclib-20210223-test-formatting.patch
+     # upgrade arb to 2.18.1 (https://trac.sagemath.org/ticket/28623)
+     (fetchSageDiff {
+       base = "9.3.beta3";
+diff --git a/pkgs/development/libraries/eclib/default.nix b/pkgs/development/libraries/eclib/default.nix
+index a8697207ed1a..4709441a1011 100644
+--- a/pkgs/development/libraries/eclib/default.nix
++++ b/pkgs/development/libraries/eclib/default.nix
+@@ -14,7 +14,7 @@ assert withFlint -> flint != null;
  
-diff --git a/pkgs/applications/science/math/sage/threejs-sage.nix b/pkgs/applications/science/math/sage/threejs-sage.nix
-new file mode 100644
-index 000000000000..0e4ad4dee955
---- /dev/null
-+++ b/pkgs/applications/science/math/sage/threejs-sage.nix
-@@ -0,0 +1,18 @@
-+{ stdenv, fetchFromGitHub }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "threejs-sage";
-+  version = "r122";
-+
-+  src = fetchFromGitHub {
-+    owner = "sagemath";
-+    repo = "threejs-sage";
-+    rev = version;
-+    sha256 = "sha256-xPAPt36Fon3hYQq6SOmGkIyUzAII2LMl10nqYG4UPI0=";
-+  };
-+
-+  installPhase = ''
-+    mkdir -p $out/lib/node_modules/three
-+    cp -r build version $out/lib/node_modules/three
-+  '';
-+}
+ stdenv.mkDerivation rec {
+   pname = "eclib";
+-  version = "20210223"; # upgrade might break the sage interface
++  version = "20190909"; # upgrade might break the sage interface
+   # sage tests to run:
+   # src/sage/interfaces/mwrank.py
+   # src/sage/libs/eclib
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+     owner = "JohnCremona";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-xnSw5cdg4PLa0GT/blCYDz/IG5aj+HG2NHSlyCiH9g0=";
++    sha256 = "0y1vdi4120gdw56gg2dn3wh625yr9wpyk3wpbsd25w4lv83qq5da";
+   };
+   buildInputs = [
+     pari
