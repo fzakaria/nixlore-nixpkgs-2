@@ -1,54 +1,34 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: appimagekit / appimagetool fails with "mksquashfs: invalid option"
-Date: Sun, 14 Mar 2021 17:20:43 +0000
-Message-ID: <116331@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] imagemagick: 7.0.10-61 -> 7.0.11-3
+Date: Sun, 14 Mar 2021 17:25:40 +0000
+Message-ID: <116332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116331
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116332
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-appimagetool from nixpkgs fails with an error about invalid options to mksquashfs
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-shell -p appimagekit`
-2. `ARCH=x86_64 appimagetool ./thing.AppDir`
-3. error
+###### Motivation for this change
 
-**Expected behavior**
-An AppImage will be produced
+###### Things done
 
-**Additional context**
-A similar issue is mentioned here: https://github.com/AppImage/AppImageKit/issues/592 and the conclusion is that they were using an outdated version of AppImageKit, whereas more recent versions are bundled with a modified version of mksquashfs.
+Also added myself as maintainer.
 
-Our version is fairly outdated, so it might be that, but it might also be that we specifically tell AppImageKit to use our system version of mksquashfs (https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/package-management/appimagekit/default.nix#L93), which presumably does not have those modifications. I see that we apply some modifications to squashfuse (https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/package-management/appimagekit/default.nix#L18), should we do the same thing with mksquashfs?
-
-I tried messing with some of these things, and couldn't get anything to build.
-
-**Notify maintainers**
-@pedropombeiro you were the last person to make any significant change to this package. Did it work when you did? Does it still work? Do you know what might be going wrong?
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.99, NixOS, 21.05pre272380.f6b5bfdb470 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20201205_a5d85d0`
- - channels(root): `"nixos-21.05pre272380.f6b5bfdb470, nixos-hardware"`
- - channels(qolen): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: appimagekit
-# a list of nixos modules affected by the problem
-module:
-```
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/116331
+GitHub: https://github.com/NixOS/nixpkgs/pull/116332
+base-commit: cc6e2d60db1987a5b896ef089c3f67b20d9861a9
