@@ -1,30 +1,17 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "Patagonicus" <Patagonicus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sonarr: 2.0.0.5344 -> 3.0.5.1144
-Date: Sun, 14 Mar 2021 07:39:59 +0000
-Message-ID: <115944.rc593857531@nixpkgs.nixlore.dev>
-In-Reply-To: <115944.patch.bdbb07ad6b31@nixpkgs.nixlore.dev>
-References: <115944@nixpkgs.nixlore.dev> <115944.patch.bdbb07ad6b31@nixpkgs.nixlore.dev>
+Subject: Re: [20.09] nixos/acme regression: chown: Operation not permitted
+Date: Sun, 14 Mar 2021 08:40:27 +0000
+Message-ID: <115976.c798870030@nixpkgs.nixlore.dev>
+In-Reply-To: <115976@nixpkgs.nixlore.dev>
+References: <115976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115944#discussion_r593857531
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115976#issuecomment-798870030
+X-GitHub-Login: Patagonicus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sonarr/default.nix b/pkgs/servers/sonarr/default.nix
-> @@ -1,30 +1,33 @@
-> [...]
-> +
->    meta = {
->      description = "Smart PVR for newsgroup and bittorrent users";
->      homepage = "https://sonarr.tv/";
-> -    license = lib.licenses.gpl3;
-> +    license = lib.licenses.gpl3Only;
->      maintainers = with lib.maintainers; [ fadenb purcell ];
->      platforms = lib.platforms.all;
+I stumbled upon this today. I'm slightly confused: Why does the module need ownership of `${data.webroot}/.well-known`? Shouldn't ownership of `${data.webroot}/.well-known/acme-challenge` be enough?
 
-perhaps? I'm not a regular user nor have tested. Not sure if the source url is actually restricting the valid platforms. Feel free to close if this is not true or not needed
-```suggestion
-    platforms = lib.platforms.linux;
-```
+I had the ownership of the acme-challenge directory correct, but .well-known was owned by root, so it broke for me. But my understanding of the challenge is that it should only write/delete files in the acme-challenge subdirectory.
