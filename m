@@ -1,54 +1,23 @@
-From: "bramd" <bramd@users.noreply.github.com>
+From: "loewenheim" <loewenheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] brltty: 6.1 -> 6.3; nixos/brltty: use upstream units
-Date: Sun, 14 Mar 2021 17:06:04 +0000
-Message-ID: <114745.c798942266@nixpkgs.nixlore.dev>
-In-Reply-To: <114745@nixpkgs.nixlore.dev>
-References: <114745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kakoune.cr: init at unstable-2021-04-30
+Date: Sun, 14 Mar 2021 17:15:54 +0000
+Message-ID: <115011.rc593932386@nixpkgs.nixlore.dev>
+In-Reply-To: <115011.rc593917048@nixpkgs.nixlore.dev>
+References: <115011@nixpkgs.nixlore.dev> <115011.rc593917048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114745#issuecomment-798942266
-X-GitHub-Login: bramd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115011#discussion_r593932386
+X-GitHub-Login: loewenheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now this is weird, no reverse dependencies on the device, but it is in the dependency list of the brltty service:
+> diff --git a/pkgs/applications/editors/kakoune.cr/default.nix b/pkgs/applications/editors/kakoune.cr/default.nix
+> @@ -25,16 +25,11 @@ crystal.buildCrystalPackage rec {
+>    lockFile = ./shard.lock;
+>  
+>    installPhase = ''
 
-```
-[root@nixos:~]# systemctl list-dependencies --reverse dev-ttyUSB0.device
-dev-ttyUSB0.device
-[root@nixos:~]# systemctl list-dependencies brltty-device@dev-ttyUSB0
-brltty-device@dev-ttyUSB0.service
-● ├─brltty@-dev-ttyUSB0.service
-● ├─dev-ttyUSB0.device
-● ├─system-brltty\x2ddevice.slice
-● └─sysinit.target
-●   ├─dev-hugepages.mount
-●   ├─dev-mqueue.mount
-●   ├─firewall.service
-●   ├─kmod-static-nodes.service
-●   ├─sys-fs-fuse-connections.mount
-●   ├─sys-kernel-config.mount
-●   ├─sys-kernel-debug.mount
-●   ├─systemd-ask-password-console.path
-●   ├─systemd-journal-catalog-update.service
-●   ├─systemd-journal-flush.service
-●   ├─systemd-journald.service
-●   ├─systemd-modules-load.service
-●   ├─systemd-random-seed.service
-●   ├─systemd-sysctl.service
-●   ├─systemd-timesyncd.service
-●   ├─systemd-tmpfiles-setup.service
-●   ├─systemd-udev-trigger.service
-●   ├─systemd-udevd.service
-●   ├─systemd-update-done.service
-●   ├─systemd-update-utmp.service
-●   ├─cryptsetup.target
-●   ├─local-fs.target
-●   │ ├─-.mount
-●   │ ├─systemd-fsck-root.service
-●   │ └─systemd-remount-fs.service
-●   └─swap.target
-●     └─var-swap.swap
+> @loewenheim It is important to copy the whole `bin` and `share` directories to `$out`, as `kcr` will look in `share`.
 
-```
+Do the various scripts in `share` still need to be linked into `bin`?
