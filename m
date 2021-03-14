@@ -1,12 +1,12 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] fractal: port away from buildRustPackage
-Date: Sun, 14 Mar 2021 15:38:11 +0000
-Message-ID: <116324.patch.6f0dd4247b51@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] contrast: port away from buildRustPackage
+Date: Sun, 14 Mar 2021 15:38:12 +0000
+Message-ID: <116324.patch.4853c6369d5f@nixpkgs.nixlore.dev>
 In-Reply-To: <116324@nixpkgs.nixlore.dev>
 References: <116324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116324/commits/6f0dd4247b51111acf1539f7eda7bff2a13cc95a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116324/commits/4853c6369d5fd0af478091812b4de5b2789bd975
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,64 +14,75 @@ Content-Transfer-Encoding: 8bit
 
 The new setup hooks compose better with Meson setup hooks.
 
-Also correct license.
+Needed to add libsass – not sure how sass-sys crate built without it before.
 ---
- .../instant-messengers/fractal/default.nix    | 24 ++++++++-----------
- 1 file changed, 10 insertions(+), 14 deletions(-)
+ .../accessibility/contrast/default.nix        | 23 +++++++++++--------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/fractal/default.nix b/pkgs/applications/networking/instant-messengers/fractal/default.nix
-index 14cf45e97bbd..9f5cd6f69bfd 100644
---- a/pkgs/applications/networking/instant-messengers/fractal/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/fractal/default.nix
-@@ -1,12 +1,9 @@
- { lib, stdenv
+diff --git a/pkgs/applications/accessibility/contrast/default.nix b/pkgs/applications/accessibility/contrast/default.nix
+index 689ad2735752..44bee86880a7 100644
+--- a/pkgs/applications/accessibility/contrast/default.nix
++++ b/pkgs/applications/accessibility/contrast/default.nix
+@@ -1,4 +1,5 @@
+-{ lib
++{ stdenv
++, lib
  , fetchFromGitLab
- , nix-update-script
--, fetchpatch
+ , cairo
+ , dbus
+@@ -7,17 +8,17 @@
+ , glib
+ , gtk3
+ , libhandy_0
++, libsass
  , meson
  , ninja
- , gettext
--, cargo
--, rustc
- , python3
- , rustPlatform
+ , pango
  , pkg-config
-@@ -24,7 +21,7 @@
+ , python3
+-, rustc
+ , rustPlatform
  , wrapGAppsHook
  }:
  
 -rustPlatform.buildRustPackage rec {
 +stdenv.mkDerivation rec {
-   pname = "fractal";
-   version = "4.4.0";
+   pname = "contrast";
+   version = "0.0.3";
  
-@@ -36,16 +33,21 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "DSNVd9YvI7Dd3s3+M0+wE594tmL1yPNMnD1W9wLhSuw=";
+@@ -30,7 +31,11 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "0kk3mv7a6y258109xvgicmsi0lw0rcs00gfyivl5hdz7qh47iccy";
    };
  
--  cargoSha256 = "xim5sOzeXJjRXbTOg2Gk/LHU0LioiyMK5nSr1LwMPjc=";
+-  cargoSha256 = "0vi8nv4hkhsgqgz36xacwkk5cxirg6li44nbmk3x7vx7c64hzybq";
 +  cargoDeps = rustPlatform.fetchCargoTarball {
 +    inherit src;
 +    name = "${pname}-${version}";
-+    hash = "sha256-xim5sOzeXJjRXbTOg2Gk/LHU0LioiyMK5nSr1LwMPjc=";
++    hash = "sha256-ePkPiWGn79PHrMsSEql5OXZW5uRMdTP+w0/DCcm2KG4=";
 +  };
  
    nativeBuildInputs = [
--    cargo
-     gettext
-     meson
+     desktop-file-utils
+@@ -39,6 +44,9 @@ rustPlatform.buildRustPackage rec {
      ninja
      pkg-config
      python3
--    rustc
 +    rustPlatform.rust.cargo
 +    rustPlatform.cargoSetupHook
 +    rustPlatform.rust.rustc
      wrapGAppsHook
-     glib
+     glib # for glib-compile-resources
    ];
-@@ -76,12 +78,6 @@ rustPlatform.buildRustPackage rec {
-     patchShebangs scripts/meson_post_install.py scripts/test.sh
+@@ -49,6 +57,7 @@ rustPlatform.buildRustPackage rec {
+     glib
+     gtk3
+     libhandy_0
++    libsass
+     pango
+   ];
+ 
+@@ -56,12 +65,6 @@ rustPlatform.buildRustPackage rec {
+     patchShebangs build-aux/meson_post_install.py
    '';
  
 -  # Don't use buildRustPackage phases, only use it for rust deps setup
@@ -80,15 +91,6 @@ index 14cf45e97bbd..9f5cd6f69bfd 100644
 -  checkPhase = null;
 -  installPhase = null;
 -
-   passthru = {
-     updateScript = nix-update-script {
-       attrPath = pname;
-@@ -91,7 +87,7 @@ rustPlatform.buildRustPackage rec {
    meta = with lib; {
-     description = "Matrix group messaging app";
-     homepage = "https://gitlab.gnome.org/GNOME/fractal";
--    license = licenses.gpl3;
-+    license = licenses.gpl3Plus;
-     broken = stdenv.isDarwin;
-     maintainers = with maintainers; [ dtzWill worldofpeace ];
-   };
+     description = "Checks whether the contrast between two colors meet the WCAG requirements";
+     homepage = "https://gitlab.gnome.org/World/design/contrast";
