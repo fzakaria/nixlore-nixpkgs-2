@@ -1,27 +1,56 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: improve Python section
-Date: Sun, 14 Mar 2021 19:36:28 +0000
-Message-ID: <116344.rc593949717@nixpkgs.nixlore.dev>
-In-Reply-To: <116344.patch.82064aa1d9d9@nixpkgs.nixlore.dev>
-References: <116344@nixpkgs.nixlore.dev> <116344.patch.82064aa1d9d9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osinfo-db: 20210215 -> 20210312
+Date: Sun, 14 Mar 2021 19:37:59 +0000
+Message-ID: <116337.c798966524@nixpkgs.nixlore.dev>
+In-Reply-To: <116337@nixpkgs.nixlore.dev>
+References: <116337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116344#discussion_r593949717
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116337#issuecomment-798966524
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -1551,13 +1551,11 @@ In a `setup.py` or `setup.cfg` it is common to declare dependencies:
-> [...]
-> 
-> -Following rules are desired to be respected:
-> +The following rules are desired to be respected:
-> 
->  * Python libraries are called from `python-packages.nix` and packaged with
->    `buildPythonPackage`. The expression of a library should be in
->    `pkgs/development/python-modules/<name>/default.nix`.
-> -* Libraries in `pkgs/top-level/python-packages.nix` are sorted
+Result of `nixpkgs-review pr 116337` at 332926ce run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Why is that line dropped? It is still true and almost all packages are sorted right now.
+  2 packages marked as broken and skipped:
+
+- gnome3.gnome-books
+- gnome3.gnome-documents
+
+  1 package failed to build (new failures):
+
+- virt-manager <https://gist.github.com/5a7a8030386f417ae1770522daa5c95f>
+
+  11 packages skipped due to time constraints:
+
+- gnome-photos (gnome3.gnome-photos)
+- gnome3.file-roller
+- gnome3.gnome-boxes
+- gnome3.gnome-control-center (gnome3.gnome_control_center)
+- gnome3.gnome-terminal (gnome3.gnome_terminal)
+- gnome3.gnome-user-share
+- gnome3.nautilus
+- gnome3.nautilus-python
+- tracker-miners (gnome3.tracker-miners)
+- kgx
+- ...
+
+  2 packages built successfully:
+
+- libosinfo <https://gist.github.com/7119cf853a4d7fd906a3254df65b1b7b>
+- osinfo-db <https://gist.github.com/40b369e742ca8477275c55ee53750b57>
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/data/misc/osinfo-db/default.nix:16:3:
+```
+   |
+16 |   installPhase = ''
+   |   ^
+```
