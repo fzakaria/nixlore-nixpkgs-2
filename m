@@ -1,71 +1,98 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] m2r: init at 0.2.1
-Date: Sun, 14 Mar 2021 05:37:58 +0000
-Message-ID: <116283.patch.a6121b9d472c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] md4c: init at 0.4.7
+Date: Sun, 14 Mar 2021 05:37:59 +0000
+Message-ID: <116283.patch.c87a5883667a@nixpkgs.nixlore.dev>
 In-Reply-To: <116283@nixpkgs.nixlore.dev>
 References: <116283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116283/commits/a6121b9d472c8072fddcab93a817862c8cc0ae0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116283/commits/c87a5883667a4c67a5083e4ea301161d005db723
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/m2r/default.nix | 32 ++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/tools/text/m2r/default.nix
+ pkgs/development/libraries/md4c/default.nix | 59 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/libraries/md4c/default.nix
 
-diff --git a/pkgs/tools/text/m2r/default.nix b/pkgs/tools/text/m2r/default.nix
+diff --git a/pkgs/development/libraries/md4c/default.nix b/pkgs/development/libraries/md4c/default.nix
 new file mode 100644
-index 000000000000..f6dda712d0b9
+index 000000000000..a711ecb7c768
 --- /dev/null
-+++ b/pkgs/tools/text/m2r/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/libraries/md4c/default.nix
+@@ -0,0 +1,59 @@
 +{ lib
-+, buildPythonApplication
++, stdenv
 +, fetchFromGitHub
-+, docutils
-+, mistune
-+, pygments
++, cmake
++, pkg-config
 +}:
 +
-+buildPythonApplication rec {
-+  pname = "m2r";
-+  version = "0.2.1";
++stdenv.mkDerivation rec {
++  pname = "md4c";
++  version = "0.4.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "miyakogi";
++    owner = "mity";
 +    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-JNLPEXMoiISh4RnKP+Afj9/PJp9Lrx9UYHsfuGAL7uI=";
++    rev = "release-${version}";
++    hash = "sha256-nfMXUP1wu3ifn1QVTO/+XcfFRsThG8PlmYRv+b8AYlQ=";
 +  };
 +
-+  buildInputs = [
-+    docutils
-+    mistune
-+    pygments
++  nativeBuildInputs = [
++    cmake
++    pkg-config
 +  ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/miyakogi/m2r";
-+    description = "Markdown-to-RestructuredText converter";
++    homepage = "https://github.com/mity/md4c";
++    description = "Markdown parser made in C";
++    longDescription = ''
++      MD4C is Markdown parser implementation in C, with the following features:
++
++      - Compliance: Generally, MD4C aims to be compliant to the latest version
++        of CommonMark specification. Currently, we are fully compliant to
++        CommonMark 0.29.
++      - Extensions: MD4C supports some commonly requested and accepted
++        extensions. See below.
++      - Performance: MD4C is very fast.
++      - Compactness: MD4C parser is implemented in one source file and one
++        header file. There are no dependencies other than standard C library.
++      - Embedding: MD4C parser is easy to reuse in other projects, its API is
++        very straightforward: There is actually just one function, md_parse().
++      - Push model: MD4C parses the complete document and calls few callback
++        functions provided by the application to inform it about a start/end of
++        every block, a start/end of every span, and with any textual contents.
++      - Portability: MD4C builds and works on Windows and POSIX-compliant
++        OSes. (It should be simple to make it run also on most other platforms,
++        at least as long as the platform provides C standard library, including
++        a heap memory management.)
++      - Encoding: MD4C by default expects UTF-8 encoding of the input
++        document. But it can be compiled to recognize ASCII-only control
++        characters (i.e. to disable all Unicode-specific code), or (on Windows)
++        to expect UTF-16 (i.e. what is on Windows commonly called just
++        "Unicode"). See more details below.
++      - Permissive license: MD4C is available under the MIT license.
++    '';
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ AndersonTorres ];
++    platforms = platforms.all;
 +  };
 +}
++# TODO: enable tests (needs Python)
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1024401bfbe6..24a173ad07b6 100644
+index 24a173ad07b6..de70ea5931be 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5831,6 +5831,8 @@ in
+@@ -16046,6 +16046,8 @@ in
  
-   mcfly = callPackage ../tools/misc/mcfly { };
+   mdctags = callPackage ../development/tools/misc/mdctags { };
  
-+  m2r = python3Packages.callPackage ../tools/text/m2r { };
++  md4c = callPackage ../development/libraries/md4c { };
 +
-   mdbook = callPackage ../tools/text/mdbook {
-     inherit (darwin.apple_sdk.frameworks) CoreServices;
-   };
+   mdds = callPackage ../development/libraries/mdds { };
+ 
+   mediastreamer = callPackage ../development/libraries/mediastreamer { };
