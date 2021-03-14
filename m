@@ -1,39 +1,34 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go_1_15: 1.15.8 -> 1.15.10
-Date: Sun, 14 Mar 2021 21:27:10 +0000
-Message-ID: <116353.patch.b479c9628ad3@nixpkgs.nixlore.dev>
-In-Reply-To: <116353@nixpkgs.nixlore.dev>
-References: <116353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prime-server: 0.6.7 -> 0.7.0
+Date: Sun, 14 Mar 2021 21:44:40 +0000
+Message-ID: <116350.c798985520@nixpkgs.nixlore.dev>
+In-Reply-To: <116350@nixpkgs.nixlore.dev>
+References: <116350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116353/commits/b479c9628ad338c9a79fd5709ff3d2d3f0fe1123
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116350#issuecomment-798985520
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes CVE-2021-27918, CVE-2021-27919
+Result of `nixpkgs-review pr 116350` at 63eb38c8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(cherry picked from commit 6a99841c113d0d7baf3849087d2670f8f6bc4bed)
----
- pkgs/development/compilers/go/1.15.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  3 packages built successfully:
 
-diff --git a/pkgs/development/compilers/go/1.15.nix b/pkgs/development/compilers/go/1.15.nix
-index d25b2c9d9cb4..2a836e39abbd 100644
---- a/pkgs/development/compilers/go/1.15.nix
-+++ b/pkgs/development/compilers/go/1.15.nix
-@@ -31,11 +31,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "go";
--  version = "1.15.8";
-+  version = "1.15.10";
- 
-   src = fetchurl {
-     url = "https://dl.google.com/go/go${version}.src.tar.gz";
--    sha256 = "1hlphkrsvb5nza5ajm24x4nrhyg4b0afs88kk4jd310hg2vhl32l";
-+    sha256 = "0rfx20y13cflv68nn8jci1fx34vfdn7qgyavm5hivd0h15pcmny1";
-   };
- 
-   # perl is used for testing go vet
+- osmscout-server <https://gist.github.com/55596b7f595f244b4fd967bc016fe3a4>
+- prime-server <https://gist.github.com/d572f3bf064c19efc1861df754d0da3e>
+- valhalla <https://gist.github.com/b7353a44b647a82fe740c25c25ba5adf>
+
+--------
+
+Result of `nixpkgs-review pr 116350` at 63eb38c8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package skipped due to time constraints:
+
+- osmscout-server
+
+  2 packages built successfully:
+
+- prime-server <https://gist.github.com/aca9f7ddc6d5fd0d0db8e23a63924d8f>
+- valhalla <https://gist.github.com/2317e65d27a08d35c85e748b32be9557>
