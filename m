@@ -1,22 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] New tools
-Date: Sun, 14 Mar 2021 16:57:08 +0000
-Message-ID: <116283.rc593929905@nixpkgs.nixlore.dev>
-In-Reply-To: <116283.rc593880962@nixpkgs.nixlore.dev>
-References: <116283@nixpkgs.nixlore.dev> <116283.rc593880962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Port meson projects away from buildRustPackage
+Date: Sun, 14 Mar 2021 16:58:10 +0000
+Message-ID: <116324.rc593930073@nixpkgs.nixlore.dev>
+In-Reply-To: <116324.rc593929537@nixpkgs.nixlore.dev>
+References: <116324@nixpkgs.nixlore.dev> <116324.rc593929537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116283#discussion_r593929905
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116324#discussion_r593930073
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5823,6 +5826,8 @@ in
->  
->    mcfly = callPackage ../tools/misc/mcfly { };
->  
-> +  m2r = python3Packages.callPackage ../tools/text/m2r { };
+> diff --git a/pkgs/applications/accessibility/contrast/default.nix b/pkgs/applications/accessibility/contrast/default.nix
+> @@ -39,6 +44,9 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>      pkg-config
+>      python3
+> +    rustPlatform.rust.cargo
+> +    rustPlatform.cargoSetupHook
+> +    rustPlatform.rust.rustc
+>      wrapGAppsHook
+>      glib # for glib-compile-resources
+>    ];
 
-IIRC if you add python to inputs it is a different python which is very hard to debug.
+For just three packages it just looks too clunky IMO so I tend to avoid `with` in my packages unless there are much more dependencies to make the savings significant enough to compensate for the visual clunkiness.
