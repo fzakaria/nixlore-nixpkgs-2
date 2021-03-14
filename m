@@ -1,33 +1,38 @@
-From: "Lily Ballard" <lily@sb.org>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] macvim: fix configuration
-Date: Sun, 14 Mar 2021 08:33:49 +0000
-Message-ID: <116293.patch.b0fde15bb2f0@nixpkgs.nixlore.dev>
-In-Reply-To: <116293@nixpkgs.nixlore.dev>
-References: <116293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtlwifi_new: fix build & rename to rtw88
+Date: Sun, 14 Mar 2021 08:59:28 +0000
+Message-ID: <116292.c798872063@nixpkgs.nixlore.dev>
+In-Reply-To: <116292@nixpkgs.nixlore.dev>
+References: <116292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116293/commits/b0fde15bb2f0880d17bb241a1491ae17d2131dc2
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116292#issuecomment-798872063
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-macvim.configure was broken in e03c068af5c because `buildEnv` doesn't take
-`nativeBuildInputs`. Revert the change for `macvim`.
----
- pkgs/applications/editors/vim/macvim-configurable.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 116292` [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/editors/vim/macvim-configurable.nix b/pkgs/applications/editors/vim/macvim-configurable.nix
-index 7ed3dee9b6b9..6ea6b6c60940 100644
---- a/pkgs/applications/editors/vim/macvim-configurable.nix
-+++ b/pkgs/applications/editors/vim/macvim-configurable.nix
-@@ -29,7 +29,7 @@ let
-           "/Applications/MacVim.app/Contents/MacOS"
-           "/Applications/MacVim.app/Contents/bin"
-         ];
--        nativeBuildInputs = [ makeWrapper ];
-+        buildInputs = [ makeWrapper ];
-         # We need to do surgery on the resulting app. We can't just make a wrapper for vim because this
-         # is a GUI app. We need to copy the actual GUI executable image as AppKit uses the loaded image's
-         # path to locate the bundle. We can use symlinks for other executables and resources though.
+  2 packages marked as broken and skipped:
+
+- linuxPackages-libre.rtlwifi_new
+- linuxPackages_latest-libre.rtlwifi_new
+
+  15 packages built:
+
+- linuxPackages.rtlwifi_new
+- linuxPackages_4_14.rtlwifi_new
+- linuxPackages_4_19.rtlwifi_new
+- linuxPackages_5_10.rtlwifi_new
+- linuxPackages_5_11.rtlwifi_new
+- linuxPackages_hardened.rtlwifi_new
+- linuxPackages_latest_hardened.rtlwifi_new
+- linuxPackages_latest_xen_dom0.rtlwifi_new
+- linuxPackages_latest_xen_dom0_hardened.rtlwifi_new
+- linuxPackages_lqx.rtlwifi_new
+- linuxPackages_testing_bcachefs.rtlwifi_new
+- linuxPackages_xen_dom0.rtlwifi_new
+- linuxPackages_xen_dom0_hardened.rtlwifi_new
+- linuxPackages_zen.rtlwifi_new
+- rtlwifi_new-firmware
