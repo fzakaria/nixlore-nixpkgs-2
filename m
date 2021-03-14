@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hashlink: init at 1.11
-Date: Sun, 14 Mar 2021 14:55:36 +0000
-Message-ID: <116321.r611704709@nixpkgs.nixlore.dev>
-In-Reply-To: <116321@nixpkgs.nixlore.dev>
-References: <116321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkgmap: 4604 -> 4608
+Date: Sun, 14 Mar 2021 14:58:23 +0000
+Message-ID: <116311.r611705025@nixpkgs.nixlore.dev>
+In-Reply-To: <116311@nixpkgs.nixlore.dev>
+References: <116311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116321#pullrequestreview-611704709
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116311#pullrequestreview-611705025
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Please read https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md.
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
