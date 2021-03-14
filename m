@@ -1,16 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Sun, 14 Mar 2021 10:51:46 +0000
-Message-ID: <115435.c798885911@nixpkgs.nixlore.dev>
-In-Reply-To: <115435@nixpkgs.nixlore.dev>
-References: <115435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] networkmanagerapplet: 1.18.0 -> 1.20.0
+Date: Sun, 14 Mar 2021 11:38:44 +0000
+Message-ID: <115415.c798892160@nixpkgs.nixlore.dev>
+In-Reply-To: <115415@nixpkgs.nixlore.dev>
+References: <115415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115435#issuecomment-798885911
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115415#issuecomment-798892160
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-go 1.16 build failure blocks staging-next https://hydra.nixos.org/build/138728621
-cc @NixOS/golang
+> Actually, the commit message should say networkmanagerapplet so that ofborg builds it.
+
+Fixed. The `pname` left me confused.
