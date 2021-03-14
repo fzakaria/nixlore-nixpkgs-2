@@ -1,27 +1,32 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] webkitgtk: fix build on darwin
-Date: Sun, 14 Mar 2021 00:17:03 +0000
-Message-ID: <116233.rc593819032@nixpkgs.nixlore.dev>
-In-Reply-To: <116233.rc593818661@nixpkgs.nixlore.dev>
-References: <116233@nixpkgs.nixlore.dev> <116233.rc593818661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] broadlink-cli: 0.16.0 -> 0.17.0
+Date: Sun, 14 Mar 2021 00:17:33 +0000
+Message-ID: <116263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116233#discussion_r593819032
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116263
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-> @@ -63,20 +64,45 @@ stdenv.mkDerivation rec {
-> [...]
-> +  patches = optionals stdenv.hostPlatform.isLinux [
->      (substituteAll {
->        src = ./fix-bubblewrap-paths.patch;
->        inherit (builtins) storeDir;
->      })
->      ./libglvnd-headers.patch
-> -  ];
-> +    ./darwin/patch-WTF-wtf-Randomdevice.diff
+###### Motivation for this change
+Update to latest upstream release 0.17.0
 
-Yes, I will once I get it building. These patches are all taken from the MacPort of nyxt browser (https://source.atlas.engineer/view/repository/macports-port), however, the maintainer of the MacPort will not be continuing packaging it, so I put this in tree until we either get them upstream which the WebKitGTK maintainers are amenable to (these are for MacOS compatibility not for nix) or find another home for them where we can keep them up to date.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116263
+base-commit: 86c7e9297d57437822ba166df98cc47f17ef255b
