@@ -1,29 +1,19 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "quyse" <quyse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] terraform-providers: Terraform 0.13 compatibility
-Date: Thu, 11 Mar 2021 18:53:37 +0000
-Message-ID: <99198.c796964351@nixpkgs.nixlore.dev>
-In-Reply-To: <99198@nixpkgs.nixlore.dev>
-References: <99198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub2: Properly disable zfs by default
+Date: Sun, 14 Mar 2021 01:26:16 +0000
+Message-ID: <99386.c798813567@nixpkgs.nixlore.dev>
+In-Reply-To: <99386@nixpkgs.nixlore.dev>
+References: <99386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99198#issuecomment-796964351
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99386#issuecomment-798813567
+X-GitHub-Login: quyse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry to bring it here, if you have something to say from your experience please share your thoughts here:  https://discourse.nixos.org/t/public-cloud-infrastructure-people-whats-you-workflow-with-terraform-terragrunt-providers/11669/4
+> I don't know if this is the proper change or if this breaks peoples system.
 
-for a couple of months trying to use nixos provided terraform and providers i faced multiple issues contributing to many people infra projects, like:
-* figuring out how to configure tf in nixos to install only needed providers and not to install all of them
-* issues mentioned in this pr
-* figuring out how to pin the tf version (i tried to overlay 0.14.4 and it failed to build, i did not look into it too deeply)
-* nixos built providers, which might be not always up to date
+It seems it is now required to set `boot.initrd.supportedFilesystems = ["zfs"]`, otherwise Grub says "unknown filesystem". Probably `boot.loader.grub.zfsSupport = true` would also work. At least in 20.09 it was enough to set `boot.supportedFilesystems = ["zfs"]` (i.e. non-initrd option), as the wiki says https://nixos.wiki/wiki/NixOS_on_ZFS#How_to_use_it .
 
-also tf 0.14 introduced a lock file to keep providers versions/hashes consistent for all contributors in repo, in case of nixos providers these hashes would be different, meaning we can't use this lock file in the same repo, me NixOS user and other engineers.
-
-again, i might using it all wrong, please share your workflow if my attitude towards nixos tf and providers are rather wrong.
-
-and yeah, just wondering what is the use case to manage/build providers in nixos, rather than using hashicorp ones? (that might be due to nixos source model, if that's the case I could not agree more).
-
-but for me, it brings much more inconvenience (maybe due to my workflow).
+Not sure if improvements can be easily made here, but detecting automatically if `filesystems` contain zfs entry would make installation much easier.
