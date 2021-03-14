@@ -1,35 +1,54 @@
-From: "haskie-lambda" <haskie-lambda@users.noreply.github.com>
+From: "faebl" <faebl.taylor@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] grakn: init at version 1.8.4
-Date: Sun, 14 Mar 2021 17:54:47 +0000
-Message-ID: <116334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] added initial grakn derivation
+Date: Sun, 14 Mar 2021 17:54:48 +0000
+Message-ID: <116334.patch.40fb8c0840cb@nixpkgs.nixlore.dev>
+In-Reply-To: <116334@nixpkgs.nixlore.dev>
+References: <116334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116334/commits/40fb8c0840cb614879e236704404bfcbcdc563e6
 X-GitHub-Login: haskie-lambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-provide an easy way to use grakn.ai for independent projects
-
-###### Things done
-****
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I was unaware that every commit should be of the specified form; but i guess that because it is an initial pull for a new package the commits can be squashed?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116334
-base-commit: abb6266dbc7e305312431c99fd98310c13422be6
+ pkgs/servers/grakn/grakn.nix | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+ create mode 100644 pkgs/servers/grakn/grakn.nix
+
+diff --git a/pkgs/servers/grakn/grakn.nix b/pkgs/servers/grakn/grakn.nix
+new file mode 100644
+index 000000000000..706a2d983f17
+--- /dev/null
++++ b/pkgs/servers/grakn/grakn.nix
+@@ -0,0 +1,29 @@
++{ lib, stdenv, openjdk, fetchTarball }:
++
++stdenv.mkDerivation rec {
++    pname = "grakn";
++    version = "1.8.4";
++
++    linux_src = fetchTarball {
++        url = "https://github.com/graknlabs/grakn/releases/download/2.0.0-alpha-9/grakn-core-all-linux-2.0.0-alpha-9.tar.gz";
++        sha3 = "813dce8b2e3eccc81430dfd7f6825597af46450f";
++    };
++
++    buildDepends = [ openjdk ];
++
++    doCheck = true;
++
++    meta = with lib; {
++        description = "Grakn Core: The Knowledge Graph";
++        longDescription = ''
++            Grakn is a distributed knowledge graph: 
++            a logical database to organise large and 
++            complex networks of data as one body of knowledge.
++        '';
++        homepage = "https://www.grakn.ai/";
++        #changelog = "https://git.savannah.gnu.org/cgit/hello.git/plain/NEWS?h=v${version}";
++        license = licenses.gpl3Plus;
++        #maintainers = [ maintainers.eelco ];
++        platforms = platforms.all;
++    };
++}
