@@ -1,34 +1,32 @@
-From: "kubek2k" <kubek2k@users.noreply.github.com>
+From: "Jakub Janczak" <jakub.janczak@scrive.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] mupdf: fixing x11 and gl disabling
-Date: Sun, 14 Mar 2021 09:40:51 +0000
-Message-ID: <116295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] mupdf: fixing GL support
+Date: Sun, 14 Mar 2021 09:40:52 +0000
+Message-ID: <116295.patch.7ea342b8c1ff@nixpkgs.nixlore.dev>
+In-Reply-To: <116295@nixpkgs.nixlore.dev>
+References: <116295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116295/commits/7ea342b8c1ffdaed74f3714a9b14820f60cebea4
 X-GitHub-Login: kubek2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Disabling X11 and GL doesn't really work now for mupdf. This is fixed by this PR
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS (docker image nixpkgs/nix)
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-  - it can only go down by removing x11 and GL
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The freeglut and libGLU should be added when GL is enabled - see below
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116295
-base-commit: 810d22fb35287e14125470e3b917b90488ae5ed5
+ pkgs/applications/misc/mupdf/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
+index 333e3cd93157..653a04742f29 100644
+--- a/pkgs/applications/misc/mupdf/default.nix
++++ b/pkgs/applications/misc/mupdf/default.nix
+@@ -54,7 +54,7 @@ in stdenv.mkDerivation rec {
+ 
+   makeFlags = [ "prefix=$(out) USE_SYSTEM_LIBS=yes" ];
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ freetype harfbuzz openjpeg jbig2dec libjpeg freeglut libGLU gumbo ]
++  buildInputs = [ freetype harfbuzz openjpeg jbig2dec libjpeg gumbo ]
+                 ++ lib.optionals enableX11 [ libX11 libXext libXi libXrandr ]
+                 ++ lib.optionals enableCurl [ curl openssl ]
+                 ++ lib.optionals enableGL (
