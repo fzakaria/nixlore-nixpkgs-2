@@ -1,17 +1,31 @@
-From: "kubek2k" <kubek2k@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: adding ability to disable X11 support
-Date: Sun, 14 Mar 2021 22:58:20 +0000
-Message-ID: <116301.c798995872@nixpkgs.nixlore.dev>
-In-Reply-To: <116301@nixpkgs.nixlore.dev>
-References: <116301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] smplayer: 20.6.0 -> 21.1.0
+Date: Sun, 14 Mar 2021 23:00:32 +0000
+Message-ID: <116360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116301#issuecomment-798995872
-X-GitHub-Login: kubek2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116360
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are you sure this is a necessary feature? Seems like setting some inputs to null like for imagemagick_light in all-packages.nix is totally sufficient.
+###### Motivation for this change
 
-if that is the "blessed" way of dealing with those, I am fine with changing the `imagemagick_light` (which I wasn't aware of TBPH).
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116360
+base-commit: 9b50aa683658976f96d3457296d2edefae19f4f0
