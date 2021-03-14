@@ -1,52 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _3mux: 1.0.1 -> 1.1.0
-Date: Sun, 14 Mar 2021 02:29:45 +0000
-Message-ID: <116272.c798821777@nixpkgs.nixlore.dev>
-In-Reply-To: <116272@nixpkgs.nixlore.dev>
-References: <116272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gopass: 1.12.1 -> 1.12.2
+Date: Sun, 14 Mar 2021 02:35:08 +0000
+Message-ID: <116273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116272#issuecomment-798821777
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116273
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116272` at b5b14ad6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+###### Motivation for this change
+https://github.com/gopasspw/gopass/releases/tag/v1.12.2
 
-- _3mux <https://gist.github.com/ca2ce28f72dcc87d71906f0850a2ea38>
+###### Things done
 
-  1 suggestion:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-makeWrapper is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/tools/misc/3mux/default.nix:14:3:
-```
-   |
-14 |   buildInputs = [ makeWrapper ];
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 116272` at b5b14ad6 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- _3mux <https://gist.github.com/b5c5b14b49baf5909c6893f2c0e5ff53>
-
-  1 suggestion:
-
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-makeWrapper is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/tools/misc/3mux/default.nix:14:3:
-```
-   |
-14 |   buildInputs = [ makeWrapper ];
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116273
+base-commit: ab4767964e843954db58ff8a4f81138a072f123c
