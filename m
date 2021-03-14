@@ -1,15 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtpms: 0.8.0 -> 0.8.2
-Date: Sun, 14 Mar 2021 15:19:16 +0000
-Message-ID: <116013.merged.1615735156@nixpkgs.nixlore.dev>
-In-Reply-To: <116013@nixpkgs.nixlore.dev>
-References: <116013@nixpkgs.nixlore.dev>
+Subject: Re: [20.09] nixos/acme regression: chown: Operation not permitted
+Date: Sun, 14 Mar 2021 15:35:59 +0000
+Message-ID: <115976.c798928078@nixpkgs.nixlore.dev>
+In-Reply-To: <115976@nixpkgs.nixlore.dev>
+References: <115976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116013
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115976#issuecomment-798928078
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3f5585c6c9c0f890bd12a9b5f42be58c0ffaa29.
+The reason .well-known is also chown'ed is that lego (the ACME client that the module uses) tries to create acme-challenge every time, and will throw a permissions error before checking if it exists. I thought I had a copy of the error in #106857 comments somewhere but I can't find it now, so I will test it once again to make sure.
+
+As for a more permanent fix, I think I will move these ownership fixes into the acme-fixperms.service which runs as root.
