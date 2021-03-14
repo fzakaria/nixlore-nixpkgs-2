@@ -1,29 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mastodon: add option changeMaxTootChars
-Date: Sun, 14 Mar 2021 15:45:59 +0000
-Message-ID: <116104.rc593920046@nixpkgs.nixlore.dev>
-In-Reply-To: <116104.rc593510576@nixpkgs.nixlore.dev>
-References: <116104@nixpkgs.nixlore.dev> <116104.rc593510576@nixpkgs.nixlore.dev>
+Date: Sun, 14 Mar 2021 15:47:56 +0000
+Message-ID: <116104.c798929883@nixpkgs.nixlore.dev>
+In-Reply-To: <116104@nixpkgs.nixlore.dev>
+References: <116104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116104#discussion_r593920046
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116104#issuecomment-798929883
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -216,6 +217,12 @@ in {
->          default = true;
->        };
->  
-> +      changeMaxTootChars = lib.mkOption {
-> +        description = "Change maximum allowed character count. Default 500 character count.";
-> +        type = lib.types.nullOr lib.types.int;
-> +        default = null;
+@Izorkin I think you want to create a PR at tootsuite/mastodon then. But I doubt it will be merged, see https://github.com/tootsuite/mastodon/pull/5697#issuecomment-345078582 for example.
 
-This variant?
-```
-        type = lib.types.int;
-        default = 500;
-```
+Another option would be to create an Mastodon article in the [NixOS wiki](https://nixos.wiki) and document your solution there?
