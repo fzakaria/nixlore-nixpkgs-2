@@ -1,29 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onlyoffice-bin: init at 6.1.0
-Date: Sun, 14 Mar 2021 21:14:16 +0000
-Message-ID: <116343.rc593961885@nixpkgs.nixlore.dev>
-In-Reply-To: <116343.patch.bec3b30b9ede@nixpkgs.nixlore.dev>
-References: <116343@nixpkgs.nixlore.dev> <116343.patch.bec3b30b9ede@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] nixos/plymouth: breeze-plymouth -> plasma5.breeze-plymouth
+Date: Sun, 14 Mar 2021 21:14:45 +0000
+Message-ID: <116351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116343#discussion_r593961885
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116351
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/onlyoffice-bin/default.nix b/pkgs/applications/office/onlyoffice-bin/default.nix
-> @@ -0,0 +1,163 @@
-> [...]
-> +    cp --no-preserve=mode,ownership ${noto-fonts-cjk} opt/onlyoffice/desktopeditors/fonts/
-> +  '';
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/share
-> +    mkdir -p $out/{bin,lib}
 
-```suggestion
-    mkdir -p $out/{share,bin,lib}
-```
+###### Motivation for this change
+Fixes building with `nixpkgs.config.allowAliases = false;`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116351
+base-commit: 60b18a066e8ce5dd21ebff5324345d3586a67ad9
