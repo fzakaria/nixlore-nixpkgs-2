@@ -1,29 +1,33 @@
-From: "Aaron Janse" <aaron@ajanse.me>
+From: "mcdviii" <mcdviii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/hidpi: add xserver dpi
-Date: Sun, 14 Mar 2021 08:05:45 +0000
-Message-ID: <116290.patch.28828c4e8fac@nixpkgs.nixlore.dev>
-In-Reply-To: <116290@nixpkgs.nixlore.dev>
-References: <116290@nixpkgs.nixlore.dev>
+Subject: 'Unit fprintd.service could not be found
+Date: Sun, 14 Mar 2021 08:27:25 +0000
+Message-ID: <116291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116290/commits/28828c4e8fac928ef8db7a2d6e04915c7b949c54
-X-GitHub-Login: aaronjanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116291
+X-GitHub-Login: mcdviii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/hardware/video/hidpi.nix | 1 +
- 1 file changed, 1 insertion(+)
+## Issue description
+`sudo systemctl status/start fprintd` returns `Unit fprintd.service could not be found.`
 
-diff --git a/nixos/modules/hardware/video/hidpi.nix b/nixos/modules/hardware/video/hidpi.nix
-index ac72b652504e..c480cc481dfc 100644
---- a/nixos/modules/hardware/video/hidpi.nix
-+++ b/nixos/modules/hardware/video/hidpi.nix
-@@ -12,5 +12,6 @@ with lib;
-     boot.loader.systemd-boot.consoleMode = mkDefault "1";
- 
-     # TODO Find reasonable defaults X11 & wayland
-+    services.xserver.dpi = lib.mkDefault 192;
-   };
- }
+
+### Steps to reproduce
+Add user to `input` group via `extraGroups` & install `fprintd`, `libfprint` & `imagemagick` using `environment.systemPackeges`
+
+
+## Technical details
+
+`nix-shell -p nix-info --run "nix-info -m"`:
+
+- system: `"x86_64-linux"`
+- host os: `Linux 5.4.89, NixOS, 20.09.2642.88f00e7e12d (Nightingale)`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.3.10`
+- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/116291
