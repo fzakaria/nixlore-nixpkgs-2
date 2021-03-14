@@ -1,15 +1,15 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musl: 1.2.1 -> 1.2.2
-Date: Sat, 13 Mar 2021 20:44:50 +0000
-Message-ID: <111610.c798782942@nixpkgs.nixlore.dev>
-In-Reply-To: <111610@nixpkgs.nixlore.dev>
-References: <111610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailcap: 2.1.48 -> 2.1.49
+Date: Sun, 14 Mar 2021 15:56:39 +0000
+Message-ID: <112020.c798931237@nixpkgs.nixlore.dev>
+In-Reply-To: <112020@nixpkgs.nixlore.dev>
+References: <112020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111610#issuecomment-798782942
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112020#issuecomment-798931237
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2020-28928 is already patched.
+In the meantime 2.1.50 and 2.1.52 have been released.
