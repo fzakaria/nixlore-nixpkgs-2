@@ -1,25 +1,29 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.hass-nabucasa: 0.41.0 -> 0.42.0, python3Packages.convertdate: 2.3.1 -> 2.3.2
-Date: Sun, 14 Mar 2021 00:42:50 +0000
-Message-ID: <116258.c798808939@nixpkgs.nixlore.dev>
-In-Reply-To: <116258@nixpkgs.nixlore.dev>
-References: <116258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.adguardhome: 0.4.2 -> 0.5.0
+Date: Sun, 14 Mar 2021 00:52:09 +0000
+Message-ID: <116264.c798809710@nixpkgs.nixlore.dev>
+In-Reply-To: <116264@nixpkgs.nixlore.dev>
+References: <116264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116258#issuecomment-798808939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116264#issuecomment-798809710
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116258` at dcbfa026 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 116264` at 89ca7d44 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  7 packages built successfully:
+  2 packages built successfully:
 
-- home-assistant <https://gist.github.com/1e01ac86225007dc67140b76ca0d51f8>
-- python38Packages.convertdate <https://gist.github.com/d3ca75f04c68166171b1b85453227988>
-- python38Packages.hass-nabucasa <https://gist.github.com/e82e709a104186b76a924202a80dcca0>
-- python38Packages.holidays <https://gist.github.com/64b63584b824b563df026c9805f7f058>
-- python39Packages.convertdate <https://gist.github.com/5707b1b6bc22cc66a0d0340928fb7389>
-- python39Packages.hass-nabucasa <https://gist.github.com/2a743ac8f2dbe9d9347da260e9ec2e4e>
-- python39Packages.holidays <https://gist.github.com/c33c7a226ddb8a0b67f650a23d118020>
+- python38Packages.adguardhome <https://gist.github.com/a526fef14fa95ea89116abda6b9d6357>
+- python39Packages.adguardhome <https://gist.github.com/bd20fc039ef4478319a1d22ddad27e8c>
+
+--------
+
+Result of `nixpkgs-review pr 116264` at 89ca7d44 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.adguardhome <https://gist.github.com/dfb721a36b33e2beb378b32e916a5ea5>
+- python39Packages.adguardhome <https://gist.github.com/eaad1eaf6b81505092e5fb36c085f68b>
