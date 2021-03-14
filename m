@@ -1,12 +1,12 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] onlyoffice-bin: init at 6.1.0
-Date: Sun, 14 Mar 2021 23:24:56 +0000
-Message-ID: <116343.rc593978890@nixpkgs.nixlore.dev>
+Date: Sun, 14 Mar 2021 23:27:10 +0000
+Message-ID: <116343.rc593979227@nixpkgs.nixlore.dev>
 In-Reply-To: <116343.rc593961809@nixpkgs.nixlore.dev>
 References: <116343@nixpkgs.nixlore.dev> <116343.rc593961809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116343#discussion_r593978890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116343#discussion_r593979227
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,18 +24,15 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  noto-fonts-cjk = fetchurl {
 
-That seems to be something slightly different, and 10x much larger:
 
-Nixpkgs' `noto-fonts-cjk`:
+@GTrunSec You add fonts here: https://github.com/GTrunSec/onlyoffice-desktopeditors-flake/blob/6a404e6916a39e8b51211d64c438a3b25d139013/flake.nix#L70-L71
 
-```
-115M	/nix/store/rylkxlfxqp95z0hxyx6mqzfxvnfpw3ld-noto-fonts-cjk-2.001/share/fonts/opentype/noto-cjk/NotoSansCJK.ttc
-```
+@LEXUGE You add fonts here:
 
-This one used:
+https://github.com/icebox-nix/iceberg/blob/a49fa345b53cdf51a480cb53623a8194fb2d4b56/pkgs/office/onlyoffice-bin/default.nix#L67
 
-```
-16M	/nix/store/zwpnc457ln4nf4brri9m2pcqa678cp48-onlyoffice-desktopeditors-6.1.0/share/desktopeditors/fonts/n1nd1bgihg5gwv2if7kcfqkbrlg8zwv4-NotoSansCJKsc-Regular.otf
-```
+Can any of you tell whether these fonts are strictly necessary in onlyoffice?
 
-I suppose `.ttc` is some kind of collection of multiple fonts?
+As far as I understand, OnlyOffice should pick up the system fonts and the ones in `~/.local/share/fonts`.
+
+Do you think it would be OK to remove the fonts installation as done here so far, or did you find them to be necessary? Both of them seem to be for non-Latin alphabets, and I'm not really an expert at testing for those.
