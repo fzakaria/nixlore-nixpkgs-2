@@ -1,23 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: adding ability to disable X11 support
-Date: Sun, 14 Mar 2021 14:50:48 +0000
-Message-ID: <116301.rc593912354@nixpkgs.nixlore.dev>
-In-Reply-To: <116301.patch.326a589064be@nixpkgs.nixlore.dev>
-References: <116301@nixpkgs.nixlore.dev> <116301.patch.326a589064be@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msmtp: 1.8.14 -> 1.8.15
+Date: Sun, 14 Mar 2021 14:51:55 +0000
+Message-ID: <116313.r611704415@nixpkgs.nixlore.dev>
+In-Reply-To: <116313@nixpkgs.nixlore.dev>
+References: <116313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116301#discussion_r593912354
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116313#pullrequestreview-611704415
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
-> @@ -62,7 +63,7 @@ stdenv.mkDerivation {
->  
->    propagatedBuildInputs =
->      [ bzip2 freetype libjpeg lcms2 ]
-> -    ++ lib.optionals (!stdenv.hostPlatform.isMinGW)
-> +    ++ lib.optionals (x11Support && !stdenv.hostPlatform.isMinGW)
+Approved.
 
-I'm wondering whether imagemagick7 even works on MinGW. Maybe @ajs124 knows? See https://github.com/NixOS/nixpkgs/commit/da0d4925f59f87fdec61237cbf910ea99ee04ae2.
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/116313#issuecomment-798920567)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+```bash
+...ew/pr-116313]$ ./results/msmtp/bin/msmtp --version
+msmtp version 1.8.15
+Platform: x86_64-pc-linux-gnu
+[...]
+...ew/pr-116313]$ ./results/msmtp/bin/msmtp
+
+msmtp: no recipients found
+```
+
+Update looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
