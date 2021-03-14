@@ -1,34 +1,41 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.bitarray: 1.7.0 -> 1.7.1
-Date: Sun, 14 Mar 2021 23:18:14 +0000
-Message-ID: <116356.r611750529@nixpkgs.nixlore.dev>
-In-Reply-To: <116356@nixpkgs.nixlore.dev>
-References: <116356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onlyoffice-bin: init at 6.1.0
+Date: Sun, 14 Mar 2021 23:24:56 +0000
+Message-ID: <116343.rc593978890@nixpkgs.nixlore.dev>
+In-Reply-To: <116343.rc593961809@nixpkgs.nixlore.dev>
+References: <116343@nixpkgs.nixlore.dev> <116343.rc593961809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116356#pullrequestreview-611750529
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116343#discussion_r593978890
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/office/onlyoffice-bin/default.nix b/pkgs/applications/office/onlyoffice-bin/default.nix
+> @@ -0,0 +1,163 @@
+> [...]
+> +  #
+> +  # into `~/.local/share/fonts/`, otherwise the default template fonts, and
+> +  # things like bullet points, will not look as expected.
+> +
+> +  # TODO: Find out which of these fonts we'd be allowed to distribute along
+> +  #       with this package, or how to make this easier for users otherwise.
+> +
+> +  noto-fonts-cjk = fetchurl {
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/116356#issuecomment-798998405)
-- [ ] all depending packages build
-- [x] tested on x86_64
+That seems to be something slightly different, and 10x much larger:
 
-```bash
-...ew/pr-116356/results/python38Packages.bitarray/lib/python3.8/site-packages]$ python
-Python 3.8.8 (default, Feb 19 2021, 11:04:50) 
-[GCC 10.2.0] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> from bitarray import bitarray
->>> a = bitarray([True, True, False, False])
->>> a
-bitarray('1100')
+Nixpkgs' `noto-fonts-cjk`:
+
+```
+115M	/nix/store/rylkxlfxqp95z0hxyx6mqzfxvnfpw3ld-noto-fonts-cjk-2.001/share/fonts/opentype/noto-cjk/NotoSansCJK.ttc
 ```
 
-Update looks good to me.
+This one used:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+```
+16M	/nix/store/zwpnc457ln4nf4brri9m2pcqa678cp48-onlyoffice-desktopeditors-6.1.0/share/desktopeditors/fonts/n1nd1bgihg5gwv2if7kcfqkbrlg8zwv4-NotoSansCJKsc-Regular.otf
+```
+
+I suppose `.ttc` is some kind of collection of multiple fonts?
