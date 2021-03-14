@@ -1,39 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.xknx: 0.17.1 -> 0.17.2
-Date: Sun, 14 Mar 2021 00:07:26 +0000
-Message-ID: <116262.patch.4e701b586ada@nixpkgs.nixlore.dev>
-In-Reply-To: <116262@nixpkgs.nixlore.dev>
-References: <116262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] webkitgtk: fix build on darwin
+Date: Sun, 14 Mar 2021 00:11:19 +0000
+Message-ID: <116233.rc593818581@nixpkgs.nixlore.dev>
+In-Reply-To: <116233.patch.374e34b062c3@nixpkgs.nixlore.dev>
+References: <116233@nixpkgs.nixlore.dev> <116233.patch.374e34b062c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116262/commits/4e701b586ada7abbdce1a7add69cd7f9437b56b7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116233#discussion_r593818581
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xknx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+> @@ -167,11 +196,16 @@ stdenv.mkDerivation rec {
+> [...]
+> +    "-DUSE_APPLE_ICU=OFF"
+> +    "-DENABLE_WEB_CRYPTO=OFF"
+> +  ] ++ optional (stdenv.hostPlatform.isLinux && enableGLES) "-DENABLE_GLES2=ON";
+>  
+>    postPatch = ''
+>      patchShebangs .
+> -  '';
+> +  '' + ''
 
-diff --git a/pkgs/development/python-modules/xknx/default.nix b/pkgs/development/python-modules/xknx/default.nix
-index 72a547488633..b1a1afbe201a 100644
---- a/pkgs/development/python-modules/xknx/default.nix
-+++ b/pkgs/development/python-modules/xknx/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "xknx";
--  version = "0.17.1";
-+  version = "0.17.2";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "XKNX";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-FNI6zodwlYdJDxncCOubClG9L1U6HGkQxdEEp0LdW04=";
-+    sha256 = "sha256-DJglvcpqGBVkycEjq+Oa9gz9Keop39+UR9SctX0lg/A=";
-   };
- 
-   propagatedBuildInputs = [
+Trailing whitespace.
