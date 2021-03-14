@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] grakn: init at version 1.8.4
-Date: Sun, 14 Mar 2021 18:17:34 +0000
-Message-ID: <116334.r611723177@nixpkgs.nixlore.dev>
-In-Reply-To: <116334@nixpkgs.nixlore.dev>
-References: <116334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luna-icons: 1.0 -> 1.1
+Date: Sun, 14 Mar 2021 18:17:57 +0000
+Message-ID: <116333.merged.1615745877@nixpkgs.nixlore.dev>
+In-Reply-To: <116333@nixpkgs.nixlore.dev>
+References: <116333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116334#pullrequestreview-611723177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116333
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please follow the contributing guide when naming your commits and reformat your code with two spaces indentation.
+Merged into master as 1ec933a65f6e2743217c51f0794005495efc8778.
