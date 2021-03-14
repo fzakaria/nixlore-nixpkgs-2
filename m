@@ -1,15 +1,17 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/71] Native support for Apple Silicon
-Date: Sat, 13 Mar 2021 11:19:31 +0000
-Message-ID: <105026.c798182811@nixpkgs.nixlore.dev>
-In-Reply-To: <105026@nixpkgs.nixlore.dev>
-References: <105026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Extend nix-prefetch-git to support passing tree hashes as "rev"
+Date: Sun, 14 Mar 2021 12:25:18 +0000
+Message-ID: <104714.c798898213@nixpkgs.nixlore.dev>
+In-Reply-To: <104714@nixpkgs.nixlore.dev>
+References: <104714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026#issuecomment-798182811
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104714#issuecomment-798898213
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Kloenk/nixpkgs/commit/d43b0b9331f6123ce54f097e2265703285a634c7 updates to the latest rustc, and removes the special case, as we now can bootstrap with rustc 1.49.0.
+FYI: This caused a regression that isn't the fault of this PR but it now becomes apparent that `checkout_hash()` is also relevant for some Git tags (which obviously fails now): #116307
+
+(Just to link that issue here in case anyone else runs into that and finds this PR.)
