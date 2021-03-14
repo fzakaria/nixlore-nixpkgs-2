@@ -1,19 +1,20 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "DIzFer" <DIzFer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zen-kernels: 5.11.1 -> 5.11.5
-Date: Sun, 14 Mar 2021 12:58:21 +0000
-Message-ID: <115920.r611693278@nixpkgs.nixlore.dev>
-In-Reply-To: <115920@nixpkgs.nixlore.dev>
-References: <115920@nixpkgs.nixlore.dev>
+Subject: Re: Murmur doesn't build without re2, doesn't depend on it
+Date: Sun, 14 Mar 2021 13:51:08 +0000
+Message-ID: <115745.c798911461@nixpkgs.nixlore.dev>
+In-Reply-To: <115745@nixpkgs.nixlore.dev>
+References: <115745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115920#pullrequestreview-611693278
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115745#issuecomment-798911461
+X-GitHub-Login: DIzFer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+On 14/03/2021 00:17, Moritz Hedtke wrote:
+> I have no idea but what about:
+> https://github.com/NixOS/nixpkgs/compare/master...mohe2015:mumble
 
-5.11.6 is already out though.
-
-Reviewed-by: andresilva <andresilva@users.noreply.github.com>
+This does it, and I assume is the properer fix. Now off to find out why
+I thought Nix was magically supposed to figure these things out...
