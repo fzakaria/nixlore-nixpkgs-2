@@ -1,21 +1,27 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] factorio: 1.1.26 -> 1.1.27
-Date: Sun, 14 Mar 2021 10:48:29 +0000
-Message-ID: <116084.r611682286@nixpkgs.nixlore.dev>
-In-Reply-To: <116084@nixpkgs.nixlore.dev>
-References: <116084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] New tools
+Date: Sun, 14 Mar 2021 10:54:39 +0000
+Message-ID: <116283.rc593880849@nixpkgs.nixlore.dev>
+In-Reply-To: <116283.patch.a6121b9d472c@nixpkgs.nixlore.dev>
+References: <116283@nixpkgs.nixlore.dev> <116283.patch.a6121b9d472c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116084#pullrequestreview-611682286
-X-GitHub-Login: priegger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116283#discussion_r593880849
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/text/m2r/default.nix b/pkgs/tools/text/m2r/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    hash = "sha256-JNLPEXMoiISh4RnKP+Afj9/PJp9Lrx9UYHsfuGAL7uI=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    docutils
+> +  ];
+> +
+> +  buildInputs = [
 
-Lgtm, thanks!
-
-Tested the linux client and headless version via the factorio service. I had the new option enabled and the game started and ran without any issue. Not sure, if non_blocking_saving was ever triggered during this time.
-
-Reviewed-by: priegger <priegger@users.noreply.github.com>
+If these need to be available during runtime then they should not be in `buildInputs`.
