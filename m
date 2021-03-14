@@ -1,44 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gopass: 1.12.1 -> 1.12.2
-Date: Sun, 14 Mar 2021 02:07:37 +0000
-Message-ID: <116271.patch.ad714f3f747d@nixpkgs.nixlore.dev>
-In-Reply-To: <116271@nixpkgs.nixlore.dev>
-References: <116271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _3mux: 1.0.1 -> 1.1.0
+Date: Sun, 14 Mar 2021 02:10:54 +0000
+Message-ID: <116272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116271/commits/ad714f3f747d66f77fd5e106e1eb573115feee2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116272
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gopass/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/gopass/default.nix b/pkgs/tools/security/gopass/default.nix
-index 0ffcad117f47..453cbf862a92 100644
---- a/pkgs/tools/security/gopass/default.nix
-+++ b/pkgs/tools/security/gopass/default.nix
-@@ -13,7 +13,7 @@
- 
- buildGoModule rec {
-   pname = "gopass";
--  version = "1.12.1";
-+  version = "1.12.2";
- 
-   nativeBuildInputs = [ installShellFiles makeWrapper ];
- 
-@@ -21,10 +21,10 @@ buildGoModule rec {
-     owner = "gopasspw";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0ickzq2swhabxqcg32n1i99bam6ip7c0mhhncgvmw332w6pzgvlb";
-+    sha256 = "sha256-iRMDT+lvmhMLSCV/2Abu6UtxmOx702njgWL0zM7a1JM=";
-   };
- 
--  vendorSha256 = "0i0dhipp1gdn0xdl4bpi13ksxf7dc9biz9riapm988bldcr5s1kr";
-+  vendorSha256 = "sha256-pKgyBoEX0NebqVKE2uyH+o0fL5on+nHQ3YG36TN8Xz4=";
- 
-   subPackages = [ "." ];
- 
+`3mux` recently released [v1.1.0](https://github.com/aaronjanse/3mux/releases/tag/v1.1.0), which has many bugfixes.
+
+I also shortened the description to match nixpkgs best practices.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116272
+base-commit: ab4767964e843954db58ff8a4f81138a072f123c
