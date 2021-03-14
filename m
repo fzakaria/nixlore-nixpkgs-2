@@ -1,26 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onlyoffice-bin: init at 6.1.0
-Date: Sun, 14 Mar 2021 21:12:57 +0000
-Message-ID: <116343.rc593961736@nixpkgs.nixlore.dev>
-In-Reply-To: <116343.patch.bec3b30b9ede@nixpkgs.nixlore.dev>
-References: <116343@nixpkgs.nixlore.dev> <116343.patch.bec3b30b9ede@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.bitstring:_4.0.1_=E2=86=92_4.1.0?=
+Date: Sun, 14 Mar 2021 21:13:32 +0000
+Message-ID: <116345.rc593961785@nixpkgs.nixlore.dev>
+In-Reply-To: <116345.rc593957583@nixpkgs.nixlore.dev>
+References: <116345@nixpkgs.nixlore.dev> <116345.rc593957583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116343#discussion_r593961736
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116345#discussion_r593961785
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/onlyoffice-bin/default.nix b/pkgs/applications/office/onlyoffice-bin/default.nix
-> @@ -0,0 +1,163 @@
-> +{ stdenv
-> +, lib
-> +, fetchurl
-> +
-> +, alsaLib
+> diff --git a/pkgs/development/ocaml-modules/bitstring/ppx.nix b/pkgs/development/ocaml-modules/bitstring/ppx.nix
+> @@ -3,6 +3,10 @@
+>  , ounit
+>  }:
+>  
+> +if !lib.versionAtLeast ppxlib.version "0.22.0"
+> +then throw "ppx_bitstring is not available for OCaml ${ocaml.version}"
 
-```suggestion
-, fetchurl
-, alsaLib
-```
+It's completely normal, `disabled` in `buildPythonPackage` does the exact same thing.
