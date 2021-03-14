@@ -1,27 +1,19 @@
-From: "LEXUGE" <LEXUGE@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onlyoffice-bin: init at 6.1.0
-Date: Sun, 14 Mar 2021 23:37:43 +0000
-Message-ID: <116343.rc593980689@nixpkgs.nixlore.dev>
-In-Reply-To: <116343.rc593961809@nixpkgs.nixlore.dev>
-References: <116343@nixpkgs.nixlore.dev> <116343.rc593961809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mkvtoolnix: 53.0.0 -> 55.0.0
+Date: Sun, 14 Mar 2021 23:37:53 +0000
+Message-ID: <116296.r611752753@nixpkgs.nixlore.dev>
+In-Reply-To: <116296@nixpkgs.nixlore.dev>
+References: <116296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116343#discussion_r593980689
-X-GitHub-Login: LEXUGE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116296#pullrequestreview-611752753
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/onlyoffice-bin/default.nix b/pkgs/applications/office/onlyoffice-bin/default.nix
-> @@ -0,0 +1,163 @@
-> [...]
-> +  #
-> +  # into `~/.local/share/fonts/`, otherwise the default template fonts, and
-> +  # things like bullet points, will not look as expected.
-> +
-> +  # TODO: Find out which of these fonts we'd be allowed to distribute along
-> +  #       with this package, or how to make this easier for users otherwise.
-> +
-> +  noto-fonts-cjk = fetchurl {
+Approved.
 
-Yes, the ttc file in nixpkgs is what we tried.
+Thank you, all. Looks good to me.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
