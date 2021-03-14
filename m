@@ -1,23 +1,22 @@
-From: "logan12358" <logan12358@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchgit cannot handle some tags that look like hashes anymore
-Date: Sun, 14 Mar 2021 19:16:02 +0000
-Message-ID: <116307.c798963157@nixpkgs.nixlore.dev>
-In-Reply-To: <116307@nixpkgs.nixlore.dev>
-References: <116307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.packageurl-python: init at 0.9.4
+Date: Sun, 14 Mar 2021 19:16:17 +0000
+Message-ID: <116325.rc593947182@nixpkgs.nixlore.dev>
+In-Reply-To: <116325.rc593946638@nixpkgs.nixlore.dev>
+References: <116325@nixpkgs.nixlore.dev> <116325.rc593946638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116307#issuecomment-798963157
-X-GitHub-Login: logan12358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116325#discussion_r593947182
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can offer two more possible solutions:
-- Merge `rev` and `hash` parameters into one
-  - Something like `rev_from_hash` would always be attempted, but might just return the original value if no matching hash is found
-  - `git fetch` would need to fail safely if given a hash as the last argument
-- Add a separate `tag` (and possibly `head`, for branches) parameter to `fetchgit`
-  - This might be a painful change
-  - It seems unlikely(?) that anyone wants to treat tags, hashes, and branches interchangeably when fetching sources
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -4809,6 +4809,8 @@ in {
+>  
+>    oyaml = callPackage ../development/python-modules/oyaml { };
+>  
+> +  packageurl = callPackage ../development/python-modules/packageurl-python { };
 
-Also, #115145 might be a case where `checkout_hash` _should_ handle a tag `rev` but doesn't. I agree that for just this case, adding support for the tag object type would be a hack.
+Didn't know that. I would say @rmcgibbo was wrong there, but maybe @SuperSandro2000, @FRidh, or @jonringer have an opinion on that. I thought the attribute name should always match `pname`.
