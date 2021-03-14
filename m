@@ -1,31 +1,24 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] zoom-us: use normal callPackage
-Date: Sun, 14 Mar 2021 22:11:17 +0000
-Message-ID: <116355.patch.e50d16f1efe6@nixpkgs.nixlore.dev>
-In-Reply-To: <116355@nixpkgs.nixlore.dev>
-References: <116355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: adding ability to disable X11 support
+Date: Sun, 14 Mar 2021 22:11:19 +0000
+Message-ID: <116301.rc593969068@nixpkgs.nixlore.dev>
+In-Reply-To: <116301.patch.326a589064be@nixpkgs.nixlore.dev>
+References: <116301@nixpkgs.nixlore.dev> <116301.patch.326a589064be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116355/commits/e50d16f1efe6e057718c5d778401920c5c8a65d3
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116301#discussion_r593969068
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
+> @@ -48,6 +48,7 @@ stdenv.mkDerivation {
+>        ]
+>      ++ lib.optionals stdenv.hostPlatform.isMinGW
+>        [ "--enable-static" "--disable-shared" ] # due to libxml2 being without DLLs ATM
+> +    ++ lib.optionals (!x11Support) ["--without-x"]
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 72fdc8cbbc4e..84faf5b25063 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -26564,7 +26564,7 @@ in
- 
-   zombietrackergps = libsForQt5.callPackage ../applications/gis/zombietrackergps { };
- 
--  zoom-us = libsForQt5.callPackage ../applications/networking/instant-messengers/zoom-us { };
-+  zoom-us = callPackage ../applications/networking/instant-messengers/zoom-us { };
- 
-   zotero = callPackage ../applications/office/zotero { };
- 
+```suggestion
+    ++ lib.optional (!x11Support) "--without-x"
+```
