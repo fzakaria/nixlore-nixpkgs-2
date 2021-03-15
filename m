@@ -1,25 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.google-cloud-os-config: 1.0.0 -> 1.1.0
-Date: Mon, 15 Mar 2021 02:23:19 +0000
-Message-ID: <116372.c799046303@nixpkgs.nixlore.dev>
-In-Reply-To: <116372@nixpkgs.nixlore.dev>
-References: <116372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] prometheus-postgres-exporter: add environment file
+Date: Mon, 15 Mar 2021 02:27:40 +0000
+Message-ID: <116373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116372#issuecomment-799046303
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116373
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116372` at 6690b812 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages marked as broken and skipped:
+postgres prometheus exporter is currently exposing DATA_SOURCE_NAME to the nix store.
+This PR adds an environmentFile configuration that enables hiding the postgres password from the nix store.
 
-- python39Packages.google-cloud-asset
-- python39Packages.google-cloud-os-config
+PS: version 0.9.0 was release at the begining of march
 
-  2 packages built successfully:
+###### Things done
 
-- python38Packages.google-cloud-asset <https://gist.github.com/0b97a235cb800bf090e2b511c6c158d4>
-- python38Packages.google-cloud-os-config <https://gist.github.com/385ed5eff09b530752a6e5a6e76367a1>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116373
+base-commit: 63a9f162355ec84c423690869a97848d73409fb8
