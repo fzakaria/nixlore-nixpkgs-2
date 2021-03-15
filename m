@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.evohome-async: init at 0.3.8
-Date: Mon, 15 Mar 2021 00:13:43 +0000
-Message-ID: <116362.merged.1615767223@nixpkgs.nixlore.dev>
-In-Reply-To: <116362@nixpkgs.nixlore.dev>
-References: <116362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] sage: 9.2 -> 9.3
+Date: Mon, 15 Mar 2021 00:15:09 +0000
+Message-ID: <116365.c799009335@nixpkgs.nixlore.dev>
+In-Reply-To: <116365@nixpkgs.nixlore.dev>
+References: <116365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116362
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116365#issuecomment-799009335
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41b5cb0a7caf0279b0ccc7fa2a1c19765cbb6b48.
+By the way, I would like to nominate @collares as a member of the Sage team if all of you @collares @timokau @7c6f434c agree, as @collares has tied up the loose ends on the 9.2 upgrade and worked actively on related packages during 21.05 development period.
