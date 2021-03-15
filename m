@@ -1,62 +1,32 @@
-From: "Michael Reilly" <OmnipotentEntity@gmail.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] katago: 1.8.0 -> 1.8.1
-Date: Mon, 15 Mar 2021 14:38:19 +0000
-Message-ID: <116419.patch.88c64f8a11ee@nixpkgs.nixlore.dev>
-In-Reply-To: <116419@nixpkgs.nixlore.dev>
-References: <116419@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.gruntfuggly.todo-tree: 0.0.204 -> 0.0.205
+Date: Mon, 15 Mar 2021 14:40:06 +0000
+Message-ID: <116420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116419/commits/88c64f8a11ee934296e9f3f581f9347d3607046c
-X-GitHub-Login: OmnipotentEntity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116420
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/katago/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/katago/default.nix b/pkgs/games/katago/default.nix
-index 283aa70f8d0d..50b6caee6214 100644
---- a/pkgs/games/katago/default.nix
-+++ b/pkgs/games/katago/default.nix
-@@ -6,7 +6,6 @@
- , cudnn
- , eigen
- , fetchFromGitHub
--, fetchpatch
- , gperftools
- , lib
- , libzip
-@@ -34,14 +33,14 @@ let
- 
- in env.mkDerivation rec {
-   pname = "katago";
--  version = "1.8.0";
--  githash = "8ffda1fe05c69c67342365013b11225d443445e8";
-+  version = "1.8.1";
-+  githash = "73bc3e38b3490cbe00179c9c37f5385dfd60c6bc";
- 
-   src = fetchFromGitHub {
-     owner = "lightvector";
-     repo = "katago";
-     rev = "v${version}";
--    sha256 = "18r75xjj6vv2gbl92k9aa5bd0cxf09zl1vxlji148y0xbvgv6p8c";
-+    sha256 = "sha256-Rj6fgj1ZQgYhz6TrZk5b8dCMsCPk5N3qN3kgqV+UEDc=";
-   };
- 
-   fakegit = writeShellScriptBin "git" "echo ${githash}";
-@@ -96,10 +95,13 @@ in env.mkDerivation rec {
-   '';
- 
-   installPhase = ''
-+    runHook preInstall
-     mkdir -p $out/bin; cp katago $out/bin;
-   '' + lib.optionalString enableCuda ''
-     wrapProgram $out/bin/katago \
-       --prefix LD_LIBRARY_PATH : "/run/opengl-driver/lib"
-+  '' + ''
-+    runHook postInstall
-   '';
- 
-   meta = with lib; {
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116420
+base-commit: 29970ca82602885657fb8024d5e2b06b78f27cd0
