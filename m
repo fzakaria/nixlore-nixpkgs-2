@@ -1,16 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] haxe: 3.4.6 -> 4.2.1
-Date: Mon, 15 Mar 2021 23:37:44 +0000
-Message-ID: <116302.c799832492@nixpkgs.nixlore.dev>
-In-Reply-To: <116302@nixpkgs.nixlore.dev>
-References: <116302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onlyoffice-bin: init at 6.1.0
+Date: Mon, 15 Mar 2021 23:43:52 +0000
+Message-ID: <116343.merged.1615851832@nixpkgs.nixlore.dev>
+In-Reply-To: <116343@nixpkgs.nixlore.dev>
+References: <116343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116302#issuecomment-799832492
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116343
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Please split up your updates into individual commits, i. e. the `extlib` update shouldn't be squashed together with the haxe update
-* The extlib breaks quite a few things, see #110374 for a discussion of the problems. Not sure if the situation has changed and we can update extlib without breaking stuff.
+Merged into master as cbd71a8732f4f635a4742876cfccbf5b7b3f9544.
