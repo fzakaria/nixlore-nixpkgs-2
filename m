@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trompeloeil: 39 -> 40
-Date: Mon, 15 Mar 2021 19:37:56 +0000
-Message-ID: <116461.patch.6a8d480b3e1b@nixpkgs.nixlore.dev>
-In-Reply-To: <116461@nixpkgs.nixlore.dev>
-References: <116461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.mpv: 0.4.7 -> 0.5.2
+Date: Mon, 15 Mar 2021 19:39:43 +0000
+Message-ID: <116462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116461/commits/6a8d480b3e1b684e4ced9bbf0de0786f54e08dfb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116462
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/trompeloeil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/trompeloeil/default.nix b/pkgs/development/libraries/trompeloeil/default.nix
-index 800b35640111..062c441063c0 100644
---- a/pkgs/development/libraries/trompeloeil/default.nix
-+++ b/pkgs/development/libraries/trompeloeil/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "trompeloeil";
--  version = "39";
-+  version = "40";
- 
-   src = fetchFromGitHub {
-     owner = "rollbear";
-     repo = "trompeloeil";
-     rev = "v${version}";
--    sha256 = "1053iw4isi7qsy94fqmh570wki999sg9n70jhqy8kfy1bniczh0l";
-+    sha256 = "sha256-q0iMM3Hb5Y21RUhhxFEd/q4OCJFJ12gozZd5jCDscro=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Package upgrade.
+
+Also clarifying license according to what is here: https://pypi.org/project/python-mpv/
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116462
+base-commit: fa5c65b7b3e26877c0e1d7a1f372f85db06d07f1
