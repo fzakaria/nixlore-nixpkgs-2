@@ -1,26 +1,33 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] bepasty: 0.5.0 -> 1.0.0
-Date: Mon, 15 Mar 2021 18:20:13 +0000
-Message-ID: <116429.c799643526@nixpkgs.nixlore.dev>
-In-Reply-To: <116429@nixpkgs.nixlore.dev>
-References: <116429@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust-analyzer: 2021-03-01 -> 2021-03-15
+Date: Mon, 15 Mar 2021 18:20:58 +0000
+Message-ID: <116452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116429#issuecomment-799643526
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116452
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > use nix-update or invalidate it and put the one in nix-build expected.
-> 
-> Invalidating meaning replacing e.g. a leading 1 with a 0.
-> For PyPI, you get also get it from https://pypi.org/project/bepasty/#copy-hash-modal-9b2695cc-eba4-41ec-9369-d9bf4bdaaeda.
+###### Motivation for this change
 
-I say the hashes shown on pypi.org, but they have they have the wrong length:
-Old hash: 1y3smw9620w2ia4zfsl2svb9j7mkfgc8z1bzjffyk1w5vryhwikh
-pypy : ae06ffc4562f678e09506c3e4587c955f83ab2d13fcbf62363a5d2c0edf64247
+###### Things done
 
-EDIT: I updated the hash with `nix-update` as @SuperSandro2000  suggested, shoud be right now.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I left the workaround mentioned in the code as is, maybe it's not needed anymore? https://github.com/NixOS/nixpkgs/blob/e08ee18bd98473dc9ff7a9f4f69564b24381a193/pkgs/tools/misc/bepasty/default.nix#L19-L21
+CC @oxalica @lovesegfault
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116452
+base-commit: 529607debbfed484fb7a1ed79b526ca8821927a1
