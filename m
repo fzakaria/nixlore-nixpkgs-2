@@ -1,27 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-loki: don't build test executables
-Date: Mon, 15 Mar 2021 18:24:52 +0000
-Message-ID: <116451.rc594582713@nixpkgs.nixlore.dev>
-In-Reply-To: <116451.patch.4fe666a3d79c@nixpkgs.nixlore.dev>
-References: <116451@nixpkgs.nixlore.dev> <116451.patch.4fe666a3d79c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksdb: 6.15.5 -> 6.17.3
+Date: Mon, 15 Mar 2021 18:25:01 +0000
+Message-ID: <116447.c799647161@nixpkgs.nixlore.dev>
+In-Reply-To: <116447@nixpkgs.nixlore.dev>
+References: <116447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116451#discussion_r594582713
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116447#issuecomment-799647161
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/loki/default.nix b/pkgs/servers/monitoring/loki/default.nix
-> @@ -14,7 +14,12 @@ buildGoModule rec {
-> [...]
->    vendorSha256 = null;
->  
-> -  subPackages = [ "..." ];
-> +  subPackages = [
-> +    "cmd/loki"
-> +    "cmd/loki-canary"
-> +    "cmd/promtail"
-> +    "cmd/logcli"
+Result of `nixpkgs-review pr 116447` at 3ec28b76 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-While at it, can we split promtail, loki and logcli into different packages? I don't need promtail and logcli on every machine reporting logs, its a 1:n relationship for most deployments. And logcli is also useful on machines not running loki themselves, but querying them.
+  1 package marked as broken and skipped:
+
+- bareos
+
+  1 package failed to build (new failures):
+
+- blockbook <https://gist.github.com/b525726449d0b7c1d60d7e21cc63adf7>
