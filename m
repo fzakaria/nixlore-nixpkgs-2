@@ -1,35 +1,39 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "Sumner Evans" <me@sumnerevans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.mpv: 0.4.7 -> 0.5.2
-Date: Mon, 15 Mar 2021 19:39:43 +0000
-Message-ID: <116462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.mpv: 0.4.7 -> 0.5.2
+Date: Mon, 15 Mar 2021 19:39:44 +0000
+Message-ID: <116462.patch.c6e28f003f9f@nixpkgs.nixlore.dev>
+In-Reply-To: <116462@nixpkgs.nixlore.dev>
+References: <116462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116462/commits/c6e28f003f9fad4bbc87460c6cf221a49af382d7
 X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package upgrade.
-
-Also clarifying license according to what is here: https://pypi.org/project/python-mpv/
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116462
-base-commit: fa5c65b7b3e26877c0e1d7a1f372f85db06d07f1
+ pkgs/development/python-modules/mpv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mpv/default.nix b/pkgs/development/python-modules/mpv/default.nix
+index 0ff66fa8132e..485ecc66fea7 100644
+--- a/pkgs/development/python-modules/mpv/default.nix
++++ b/pkgs/development/python-modules/mpv/default.nix
+@@ -4,14 +4,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "mpv";
+-  version = "0.4.7";
++  version = "0.5.2";
+   disabled = isPy27;
+ 
+   src = fetchFromGitHub {
+     owner = "jaseg";
+     repo = "python-mpv";
+     rev = "v${version}";
+-    sha256 = "1gq2ynzbpmc7bv066ddv2f4rnmvfsi7034vhf9ffp7yzbixf6ys8";
++    sha256 = "0ffskpynhl1252h6a05087lvpjgn1cn2z3caiv3i666dn1n79fjd";
+   };
+ 
+   buildInputs = [ mpv ];
