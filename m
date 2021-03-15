@@ -1,23 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.google-cloud-bigquery: 2.10.0 -> 2.11.0
-Date: Mon, 15 Mar 2021 04:23:47 +0000
-Message-ID: <116379.c799079383@nixpkgs.nixlore.dev>
-In-Reply-To: <116379@nixpkgs.nixlore.dev>
-References: <116379@nixpkgs.nixlore.dev>
+Subject: Fix usbip listing functionality
+Date: Mon, 15 Mar 2021 04:29:33 +0000
+Message-ID: <116380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116379#issuecomment-799079383
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116380
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116379` at 28d2d369 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Add `configureFlags = [ "--with-usbids-dir=${hwdata}/share/hwdata/" ];` to
+https://github.com/NixOS/nixpkgs/blob/3e6571316c65638e7a4c1aa2f2700e405be82487/pkgs/os-specific/linux/usbip/default.nix based on
+https://github.com/NixOS/nixpkgs-channels/blob/4762fba469e2baa82f983b262e2c06ac2fdaae67/pkgs/tools/admin/lxd/default.nix#L32 and 
+https://github.com/torvalds/linux/blob/fcadab740480e0e0e9fa9bd272acd409884d431a/tools/usb/usbip/configure.ac#L90
 
-  1 package marked as broken and skipped:
+before: 
+```
+$ usbip list -l
+usbip: error: failed to open /usr/share/hwdata//usb.ids
+ - busid 1-1 (0483:3748)
+   unknown vendor : unknown product (0483:3748)
+```
 
-- python39Packages.google-cloud-bigquery
+after: 
+```
+$ usbip --debug list -l
+ - busid 1-1 (0483:3748)
+   STMicroelectronics : ST-LINK/V2 (0483:3748)
+```
 
-  1 package built successfully:
-
-- python38Packages.google-cloud-bigquery <https://gist.github.com/45545fc0e0bee2098cb7854882013160>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/116380
