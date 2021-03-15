@@ -1,15 +1,57 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radarr: 0.2.0.1504 -> 3.0.2.4552
-Date: Mon, 15 Mar 2021 22:03:47 +0000
-Message-ID: <115938.c799785064@nixpkgs.nixlore.dev>
-In-Reply-To: <115938@nixpkgs.nixlore.dev>
-References: <115938@nixpkgs.nixlore.dev>
+Subject: Re: Cannot build gcc / qemu on riscv64-embedded
+Date: Mon, 15 Mar 2021 22:06:10 +0000
+Message-ID: <115799.c799786178@nixpkgs.nixlore.dev>
+In-Reply-To: <115799@nixpkgs.nixlore.dev>
+References: <115799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115938#issuecomment-799785064
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115799#issuecomment-799786178
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't really say what would be best. Perhaps @ryantm has some thoughts, since his bot is often the one making updates to these derivations.
+Got it work by switching out the `bash` implementation in an overlay:
+```nix
+let
+  pkgs = import <nixpkgs> {
+    crossSystem = (import <nixpkgs/lib>).systems.examples.riscv64-embedded;
+    overlays = [ (self: super: {
+        bash = super.bash_5;
+
+        gdb = super.gdb.overrideAttrs(old: {
+          pythonSupport = false;
+        });
+
+        qemu = super.qemu.overrideAttrs(old: { 
+          gtkSupport = false;
+          seccompSupport = false;
+          numaSupport = false;
+          pulseSupport = false;
+          sdlSupport = false;
+          vncSupport = false;
+          smartcardSupport = false;
+          tpmSupport = false;
+          spiceSupport = false;
+          usbredirSupport = false;
+          xenSupport = false;
+          cephSupport = false;
+          openGLSupport = false;
+          virglSupport = false;
+          smbdSupport = false;
+        });
+      })
+    ];
+  };
+
+  clangShell = pkgs.mkShell.override {
+    stdenv = pkgs.clangStdenv;
+  };
+
+  shell = { qemu, gdb, dtc }: clangShell {
+    nativeBuildInputs = [ gdb dtc ];
+  };
+
+in pkgs.callPackage shell {}
+```
