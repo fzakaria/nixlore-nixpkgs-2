@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] brltty: 6.1 -> 6.3; nixos/brltty: use upstream units
-Date: Mon, 15 Mar 2021 10:33:47 +0000
-Message-ID: <114745.c799309451@nixpkgs.nixlore.dev>
-In-Reply-To: <114745@nixpkgs.nixlore.dev>
-References: <114745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acme: Determine offline whether renewal is due
+Date: Mon, 15 Mar 2021 11:04:17 +0000
+Message-ID: <114752.c799329180@nixpkgs.nixlore.dev>
+In-Reply-To: <114752@nixpkgs.nixlore.dev>
+References: <114752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114745#issuecomment-799309451
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114752#issuecomment-799329180
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you run `systemctl show dev-ttyUSB0.device`? There should be a `Wants=` line that may be interesting.
+Hmmm it's fine; but also bit of an ugly workaround what is in essence a bug in the NixOS activation logic.
