@@ -1,92 +1,77 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] fastnlo: reformat
-Date: Mon, 15 Mar 2021 19:37:08 +0000
-Message-ID: <116460.patch.b0872a839ac7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] glpng: init at 1.46
+Date: Mon, 15 Mar 2021 19:37:09 +0000
+Message-ID: <116460.patch.5d0b55cc00da@nixpkgs.nixlore.dev>
 In-Reply-To: <116460@nixpkgs.nixlore.dev>
 References: <116460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116460/commits/b0872a839ac7944ad0121a86fd77b3af41945a0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116460/commits/5d0b55cc00daa59e611bef1bcf3e1542950fdd35
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Add longDescription
-- Update license to gpl3Plus
 ---
- .../libraries/physics/fastnlo/default.nix     | 51 +++++++++++++++----
- 1 file changed, 42 insertions(+), 9 deletions(-)
+ pkgs/development/libraries/glpng/default.nix | 38 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/libraries/glpng/default.nix
 
-diff --git a/pkgs/development/libraries/physics/fastnlo/default.nix b/pkgs/development/libraries/physics/fastnlo/default.nix
-index 916303f00cec..87e2ae9631c5 100644
---- a/pkgs/development/libraries/physics/fastnlo/default.nix
-+++ b/pkgs/development/libraries/physics/fastnlo/default.nix
-@@ -1,4 +1,15 @@
--{ lib, stdenv, fetchurl, boost, fastjet, gfortran, lhapdf, python2, root, yoda, zlib }:
+diff --git a/pkgs/development/libraries/glpng/default.nix b/pkgs/development/libraries/glpng/default.nix
+new file mode 100644
+index 000000000000..1194d988c073
+--- /dev/null
++++ b/pkgs/development/libraries/glpng/default.nix
+@@ -0,0 +1,38 @@
 +{ lib
 +, stdenv
-+, fetchurl
-+, boost
-+, fastjet
-+, gfortran
-+, lhapdf
-+, python2
-+, root
-+, yoda
++, fetchFromRepoOrCz
++, cmake
++, libGL
++, libpng
++, pkg-config
 +, zlib
 +}:
- 
- stdenv.mkDerivation rec {
-   pname = "fastnlo_toolkit";
-@@ -9,8 +20,19 @@ stdenv.mkDerivation rec {
-     sha256 = "1h41xnqcz401x3zbs8i2dsb4xlhbv8i5ps0561p6y7gcyridgcbl";
-   };
- 
--  buildInputs = [ boost fastjet gfortran gfortran.cc.lib lhapdf python2 root yoda ];
--  propagatedBuildInputs = [ zlib ];
-+  buildInputs = [
-+    boost
-+    fastjet
-+    gfortran
-+    gfortran.cc.lib
-+    lhapdf
-+    python2
-+    root
-+    yoda
++
++stdenv.mkDerivation rec {
++  pname = "glpng";
++  version = "1.46";
++
++  src = fetchFromRepoOrCz {
++    repo = "glpng";
++    rev = "v${version}";
++    hash = "sha256-C7EHaBN0PE/HJB6zcIaYU63+o7/MEz4WU1xr/kIOanM=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
 +  ];
-+  propagatedBuildInputs = [
++  buildInputs = [
++    libGL
++    libpng
 +    zlib
 +  ];
- 
-   preConfigure = ''
-     substituteInPlace ./fastnlotoolkit/Makefile.in \
-@@ -23,11 +45,22 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  meta = {
--    description = "A computer code to create and evaluate fast interpolation tables of pre-computed coefficients in perturbation theory for observables in hadron-induced processes";
--    license      = lib.licenses.gpl3;
--    homepage     = "http://fastnlo.hepforge.org";
--    platforms    = lib.platforms.unix;
--    maintainers = with lib.maintainers; [ veprbl ];
-+  meta = with lib; {
-+    homepage = "http://fastnlo.hepforge.org";
-+    description = "Fast pQCD calculations for hadron-induced processes";
-+    longDescription = ''
-+      The fastNLO project provides computer code to create and evaluate fast
-+      interpolation tables of pre-computed coefficients in perturbation theory
-+      for observables in hadron-induced processes.
 +
-+      This allows fast theory predictions of these observables for arbitrary
-+      parton distribution functions (of regular shape), renormalization or
-+      factorization scale choices, and/or values of alpha_s(Mz) as e.g. needed
-+      in PDF fits or in systematic studies. Very time consuming complete
-+      recalculations are thus avoided.
-+    '';
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ veprbl ];
++  meta = with lib; {
++    homepage = "https://repo.or.cz/glpng.git/blob_plain/HEAD:/glpng.htm";
++    description = "PNG loader for OpenGL";
++    license = licenses.mit;
++    maintainers = with maintainers; [ AndersonTorres ];
 +    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8b40b3f8877e..4eb661c684fc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17644,6 +17644,8 @@ in
+ 
+   zziplib = callPackage ../development/libraries/zziplib { };
+ 
++  glpng = callPackage ../development/libraries/glpng { };
++
+   gsignond = callPackage ../development/libraries/gsignond {
+     plugins = [];
    };
- }
