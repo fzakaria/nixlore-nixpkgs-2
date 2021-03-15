@@ -1,27 +1,17 @@
-From: "hugolgst" <hugolgst@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/luksroot: add renewKey option
-Date: Mon, 15 Mar 2021 13:17:03 +0000
-Message-ID: <107038.rc594324968@nixpkgs.nixlore.dev>
-In-Reply-To: <107038.rc591911485@nixpkgs.nixlore.dev>
-References: <107038@nixpkgs.nixlore.dev> <107038.rc591911485@nixpkgs.nixlore.dev>
+Date: Mon, 15 Mar 2021 13:23:39 +0000
+Message-ID: <107038.r612183734@nixpkgs.nixlore.dev>
+In-Reply-To: <107038@nixpkgs.nixlore.dev>
+References: <107038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107038#discussion_r594324968
-X-GitHub-Login: hugolgst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107038#pullrequestreview-612183734
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
-> @@ -277,38 +277,40 @@ let
-> [...]
-> -
-> -        if [ $? == 0 ]; then
-> -            echo -ne "$new_salt\n$new_iterations" > /crypt-storage${yubikey.storage.path}
-> -        else
-> -            echo "Warning: Could not update LUKS key, current challenge persists!"
-> -        fi
-> -
->          rm -f /crypt-ramfs/new_key
+Approved.
 
-Done
+Reviewed-by: fogti <fogti@users.noreply.github.com>
