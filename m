@@ -1,40 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nats-server: 2.1.9 -> 2.2.0
-Date: Mon, 15 Mar 2021 15:45:41 +0000
-Message-ID: <116433.patch.a8004c916d4d@nixpkgs.nixlore.dev>
-In-Reply-To: <116433@nixpkgs.nixlore.dev>
-References: <116433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terragrunt: 0.28.11 -> 0.28.12
+Date: Mon, 15 Mar 2021 15:48:52 +0000
+Message-ID: <116434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116433/commits/a8004c916d4df13f01751f8c7aabc05ff38da13c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116434
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nats-server/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/nats-server/default.nix b/pkgs/servers/nats-server/default.nix
-index d24fe89cc48e..06d7a954aa90 100644
---- a/pkgs/servers/nats-server/default.nix
-+++ b/pkgs/servers/nats-server/default.nix
-@@ -4,7 +4,7 @@ with lib;
- 
- buildGoPackage rec {
-   pname   = "nats-server";
--  version = "2.1.9";
-+  version = "2.2.0";
- 
-   goPackagePath = "github.com/nats-io/${pname}";
- 
-@@ -12,7 +12,7 @@ buildGoPackage rec {
-     rev    = "v${version}";
-     owner  = "nats-io";
-     repo   = pname;
--    sha256 = "0y92isca1dlvprik0lbiz8ny1w84svy4zn73brqhzrkxnqppcxi2";
-+    sha256 = "sha256-CNCdJUug99a9yE8YxSk7/s1CIEYJd9n8Gahz+B3ZyjI=";
-   };
- 
-   meta = {
+Bump terragrunt to `0.28.12`
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116434
+base-commit: 0b876eaed3ed4715ac566c59eb00004eca3114e8
