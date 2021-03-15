@@ -1,15 +1,32 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coursier: 2.0.12 -> 2.0.13
-Date: Mon, 15 Mar 2021 13:16:59 +0000
-Message-ID: <116134.merged.1615814219@nixpkgs.nixlore.dev>
-In-Reply-To: <116134@nixpkgs.nixlore.dev>
-References: <116134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linuxPackages.acpi_call: 2020-04-07 -> 1.2.1
+Date: Mon, 15 Mar 2021 13:17:39 +0000
+Message-ID: <116410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116134
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116410
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2996d6df1de087c18d94eda470be6b7618b8dc5c.
+###### Motivation for this change
+Use a version that other distros use too: https://repology.org/project/acpi-call
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116410
+base-commit: a1b2b1225c7196428dff004a23393265e7803e11
