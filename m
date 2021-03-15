@@ -1,77 +1,107 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] glpng: init at 1.46
-Date: Mon, 15 Mar 2021 19:37:09 +0000
-Message-ID: <116460.patch.5d0b55cc00da@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] chromium-bsu: init at 0.9.16.1
+Date: Mon, 15 Mar 2021 19:37:10 +0000
+Message-ID: <116460.patch.5069b4da474d@nixpkgs.nixlore.dev>
 In-Reply-To: <116460@nixpkgs.nixlore.dev>
 References: <116460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116460/commits/5d0b55cc00daa59e611bef1bcf3e1542950fdd35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116460/commits/5069b4da474d976b13c74d3410247f4704cac18c
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/glpng/default.nix | 38 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/libraries/glpng/default.nix
+ pkgs/games/chromium-bsu/default.nix | 68 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 +
+ 2 files changed, 70 insertions(+)
+ create mode 100644 pkgs/games/chromium-bsu/default.nix
 
-diff --git a/pkgs/development/libraries/glpng/default.nix b/pkgs/development/libraries/glpng/default.nix
+diff --git a/pkgs/games/chromium-bsu/default.nix b/pkgs/games/chromium-bsu/default.nix
 new file mode 100644
-index 000000000000..1194d988c073
+index 000000000000..1ab2fb8722b0
 --- /dev/null
-+++ b/pkgs/development/libraries/glpng/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/games/chromium-bsu/default.nix
+@@ -0,0 +1,68 @@
 +{ lib
 +, stdenv
-+, fetchFromRepoOrCz
-+, cmake
++, fetchurl
++, SDL2
++, SDL2_image
++, SDL2_mixer
++, fontconfig
++, freealut
++, freeglut
++, ftgl
++, gettext
++, glpng
 +, libGL
-+, libpng
++, libGLU
++, openal
 +, pkg-config
-+, zlib
++, quesoglc
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "glpng";
-+  version = "1.46";
++  pname = "chromium-bsu";
++  version = "0.9.16.1";
 +
-+  src = fetchFromRepoOrCz {
-+    repo = "glpng";
-+    rev = "v${version}";
-+    hash = "sha256-C7EHaBN0PE/HJB6zcIaYU63+o7/MEz4WU1xr/kIOanM=";
++  src = fetchurl {
++    url = "mirror://sourceforge/project/chromium-bsu/Chromium%20B.S.U.%20source%20code/${pname}-${version}.tar.gz";
++    hash = "sha256-ocFBo00ZpZYHroEWahmGTrjITPhrFVRi/tMabVbhYko=";
 +  };
 +
 +  nativeBuildInputs = [
-+    cmake
++    gettext
 +    pkg-config
 +  ];
 +  buildInputs = [
++    SDL2
++    SDL2_image
++    SDL2_mixer
++    fontconfig
++    freealut
++    freeglut
++    ftgl
++    glpng
 +    libGL
-+    libpng
-+    zlib
++    libGLU
++    openal
++    quesoglc
 +  ];
 +
++  # Autodetection is somewhat buggy; this is to avoid SLD1 to be loaded
++  configureFlags = [
++    "--disable-sdlimage"
++    "--disable-sdlmixer"
++  ];
++
++
++  postInstall = ''
++    install -D misc/chromium-bsu.png $out/share/pixmaps/chromium-bsu.png
++    install -D misc/chromium-bsu.desktop $out/share/applications/chromium-bsu.desktop
++  '';
++
 +  meta = with lib; {
-+    homepage = "https://repo.or.cz/glpng.git/blob_plain/HEAD:/glpng.htm";
-+    description = "PNG loader for OpenGL";
-+    license = licenses.mit;
++    homepage = "http://chromium-bsu.sourceforge.net/";
++    description = "A fast paced, arcade-style, top-scrolling space shooter";
++    license = licenses.artistic1;
 +    maintainers = with maintainers; [ AndersonTorres ];
 +    platforms = platforms.unix;
 +  };
 +}
++# TODO [ AndersonTorres ]: joystick; gothic uralic font
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8b40b3f8877e..4eb661c684fc 100644
+index 4eb661c684fc..ea12844146c9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17644,6 +17644,8 @@ in
+@@ -26843,6 +26843,8 @@ in
  
-   zziplib = callPackage ../development/libraries/zziplib { };
+   chiaki = libsForQt5.callPackage ../games/chiaki { };
  
-+  glpng = callPackage ../development/libraries/glpng { };
++  chromium-bsu = callPackage ../games/chromium-bsu { };
 +
-   gsignond = callPackage ../development/libraries/gsignond {
-     plugins = [];
-   };
+   chocolateDoom = callPackage ../games/chocolate-doom { };
+ 
+   clonehero-unwrapped = pkgs.callPackage ../games/clonehero { };
