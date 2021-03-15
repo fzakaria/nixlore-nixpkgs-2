@@ -1,36 +1,18 @@
-From: "StillerHarpo" <StillerHarpo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update envoy to 1.17.1
-Date: Mon, 15 Mar 2021 16:29:29 +0000
-Message-ID: <116439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] bepasty: 0.5.0 -> 1.0.0
+Date: Mon, 15 Mar 2021 16:32:40 +0000
+Message-ID: <116429.c799561772@nixpkgs.nixlore.dev>
+In-Reply-To: <116429@nixpkgs.nixlore.dev>
+References: <116429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116439
-X-GitHub-Login: StillerHarpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116429#issuecomment-799561772
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+> use nix-update or invalidate it and put the one in nix-build expected.
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: envoy
-
-current version: 1.16.2
-desired version: 1.17.1
-
-###### Notify maintainers
-
-maintainers: @lukegb
-
-###### Note for maintainers
-
-I was trying to update this package.  Simply changing the version won't work because  the patches can't be applied anymore.  Removing the patches don't work either.  Then bazel is complaining that the wrong version of bazel is specified in the workspace file.  I think I know to little about bazel to update this package myself.
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/116439
+Invalidating meaning replacing e.g. a leading 1 with a 0.
+For PyPI, you get also get it from https://pypi.org/project/bepasty/#copy-hash-modal-9b2695cc-eba4-41ec-9369-d9bf4bdaaeda.
