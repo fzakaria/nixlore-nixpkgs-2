@@ -1,13 +1,13 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] corrscope: init at 0.7.0
-Date: Mon, 15 Mar 2021 12:34:54 +0000
-Message-ID: <114221.rc594296135@nixpkgs.nixlore.dev>
+Date: Mon, 15 Mar 2021 12:37:37 +0000
+Message-ID: <114221.rc594297805@nixpkgs.nixlore.dev>
 In-Reply-To: <114221.rc594259433@nixpkgs.nixlore.dev>
 References: <114221@nixpkgs.nixlore.dev> <114221.rc594259433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114221#discussion_r594296135
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114221#discussion_r594297805
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +, qtbase
 > +, ffmpeg
 
-ok, then sort them alphabetically per group.
+Done.
