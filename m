@@ -1,27 +1,19 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Chromium BSU game
-Date: Mon, 15 Mar 2021 20:37:20 +0000
-Message-ID: <116460.rc594666097@nixpkgs.nixlore.dev>
-In-Reply-To: <116460.patch.5c9ab9faf828@nixpkgs.nixlore.dev>
-References: <116460@nixpkgs.nixlore.dev> <116460.patch.5c9ab9faf828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seaweedfs: 2.31 -> 2.32
+Date: Mon, 15 Mar 2021 20:38:46 +0000
+Message-ID: <116453.c799735319@nixpkgs.nixlore.dev>
+In-Reply-To: <116453@nixpkgs.nixlore.dev>
+References: <116453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116460#discussion_r594666097
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116453#issuecomment-799735319
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ftgl/default.nix b/pkgs/development/libraries/ftgl/default.nix
-> @@ -1,40 +1,49 @@
-> [...]
-> +  ] ++ (if stdenv.isDarwin
-> +        then [
-> +          OpenGL
-> +        ]
-> +        else [
-> +          libGL
-> +          libGLU
-> +        ]);
+Result of `nixpkgs-review pr 116453` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think this should **not** be changed.
+  1 package built:
+
+- seaweedfs
