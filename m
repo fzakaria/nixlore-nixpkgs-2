@@ -1,15 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs.dockertools.buildLayeredImage: support custom layer packing strategies
-Date: Mon, 15 Mar 2021 17:55:09 +0000
-Message-ID: <116446.c799623556@nixpkgs.nixlore.dev>
-In-Reply-To: <116446@nixpkgs.nixlore.dev>
-References: <116446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] go_1_15: 1.15.8 -> 1.15.10
+Date: Mon, 15 Mar 2021 17:59:29 +0000
+Message-ID: <116353.r612492840@nixpkgs.nixlore.dev>
+In-Reply-To: <116353@nixpkgs.nixlore.dev>
+References: <116353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116446#issuecomment-799623556
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116353#pullrequestreview-612492840
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks pretty cool.
+Approved.
+
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
