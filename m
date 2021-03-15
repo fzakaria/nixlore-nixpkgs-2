@@ -1,23 +1,42 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/acme: Fix webroot issues
-Date: Mon, 15 Mar 2021 10:52:16 +0000
-Message-ID: <116369.rc594232684@nixpkgs.nixlore.dev>
-In-Reply-To: <116369.rc594230124@nixpkgs.nixlore.dev>
-References: <116369@nixpkgs.nixlore.dev> <116369.rc594230124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] convbin: 3.0 -> 3.4
+Date: Mon, 15 Mar 2021 10:54:30 +0000
+Message-ID: <116399.c799322158@nixpkgs.nixlore.dev>
+In-Reply-To: <116399@nixpkgs.nixlore.dev>
+References: <116399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116369#discussion_r594232684
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116399#issuecomment-799322158
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-> @@ -24,7 +24,7 @@ let
->        Type = "oneshot";
->        User = "acme";
->        Group = mkDefault "acme";
-> -      UMask = 0023;
-> +      UMask = 0022;
+Result of `nixpkgs-review pr 116399` at 929ea1b0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I would assume that acme creates sensitive files with the appropriate permissions regardless of umask. Can we confirm this in the test?
+  1 package built successfully:
+
+- convbin <https://gist.github.com/ce9b555dc0537e422732dbab28217da5>
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
+
+Near pkgs/tools/misc/convbin/default.nix:18:3:
+```
+   |
+18 |   checkPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/misc/convbin/default.nix:27:3:
+```
+   |
+27 |   installPhase = ''
+   |   ^
+```
