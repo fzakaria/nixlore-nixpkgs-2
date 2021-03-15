@@ -1,27 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onlyoffice-bin: init at 6.1.0
-Date: Mon, 15 Mar 2021 00:07:07 +0000
-Message-ID: <116343.rc593984644@nixpkgs.nixlore.dev>
-In-Reply-To: <116343.rc593961809@nixpkgs.nixlore.dev>
-References: <116343@nixpkgs.nixlore.dev> <116343.rc593961809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prime-server: 0.6.7 -> 0.7.0
+Date: Mon, 15 Mar 2021 00:09:51 +0000
+Message-ID: <116350.merged.1615766991@nixpkgs.nixlore.dev>
+In-Reply-To: <116350@nixpkgs.nixlore.dev>
+References: <116350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116343#discussion_r593984644
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116350
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/onlyoffice-bin/default.nix b/pkgs/applications/office/onlyoffice-bin/default.nix
-> @@ -0,0 +1,163 @@
-> [...]
-> +  #
-> +  # into `~/.local/share/fonts/`, otherwise the default template fonts, and
-> +  # things like bullet points, will not look as expected.
-> +
-> +  # TODO: Find out which of these fonts we'd be allowed to distribute along
-> +  #       with this package, or how to make this easier for users otherwise.
-> +
-> +  noto-fonts-cjk = fetchurl {
-
-@LEXUGE Thanks, I've added a comment to the derivation about this.
+Merged into master as 3be819187c3bd2669f1015ee6e6a62f9ee05d342.
