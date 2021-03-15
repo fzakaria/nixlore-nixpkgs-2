@@ -1,23 +1,22 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.google-cloud-automl: 2.1.0 -> 2.2.0
-Date: Mon, 15 Mar 2021 02:12:46 +0000
-Message-ID: <116370.c799043139@nixpkgs.nixlore.dev>
-In-Reply-To: <116370@nixpkgs.nixlore.dev>
-References: <116370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpython: allow $out reference again
+Date: Mon, 15 Mar 2021 02:20:21 +0000
+Message-ID: <116366.rc594010032@nixpkgs.nixlore.dev>
+In-Reply-To: <116366.rc594005275@nixpkgs.nixlore.dev>
+References: <116366@nixpkgs.nixlore.dev> <116366.rc594005275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116370#issuecomment-799043139
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116366#discussion_r594010032
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116370` at 3c4ecc6b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+> @@ -330,6 +330,7 @@ in with passthru; stdenv.mkDerivation {
+>    postInstall = let
+>      # References *not* to nuke from (sys)config files
+>      keep-references = concatMapStringsSep " " (val: "-e ${val}") ([
+> +      "${placeholder "out"}"
 
-  1 package marked as broken and skipped:
-
-- python39Packages.google-cloud-automl
-
-  1 package built successfully:
-
-- python38Packages.google-cloud-automl <https://gist.github.com/ca9fb498e35caa41ba8a4f068ecc03b7>
+Tested this locally and it is a no op. I am waiting for ofborg, then pushing the change and then merging.
