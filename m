@@ -1,17 +1,15 @@
-From: "badmutex" <badmutex@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plexRaw: 1.21.4.4079-1b7748a7b -> 1.22.0.4163-d8c4875dd
-Date: Mon, 15 Mar 2021 00:04:13 +0000
-Message-ID: <116349.r611755842@nixpkgs.nixlore.dev>
-In-Reply-To: <116349@nixpkgs.nixlore.dev>
-References: <116349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.azure-mgmt-network: 17.1.0 -> 18.0.0
+Date: Mon, 15 Mar 2021 00:05:33 +0000
+Message-ID: <116105.c799007403@nixpkgs.nixlore.dev>
+In-Reply-To: <116105@nixpkgs.nixlore.dev>
+References: <116105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116349#pullrequestreview-611755842
-X-GitHub-Login: badmutex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116105#issuecomment-799007403
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: badmutex <badmutex@users.noreply.github.com>
+irrelevant with https://github.com/NixOS/nixpkgs/pull/115983
