@@ -1,27 +1,27 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zstd: 1.4.8 -> 1.4.9
-Date: Mon, 15 Mar 2021 22:48:06 +0000
-Message-ID: <115625.rc594734973@nixpkgs.nixlore.dev>
-In-Reply-To: <115625.patch.aea3ad0d4d2c@nixpkgs.nixlore.dev>
-References: <115625@nixpkgs.nixlore.dev> <115625.patch.aea3ad0d4d2c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dateparser: run tests
+Date: Mon, 15 Mar 2021 22:49:36 +0000
+Message-ID: <115843.rc594735633@nixpkgs.nixlore.dev>
+In-Reply-To: <115843.patch.798a02e46ab6@nixpkgs.nixlore.dev>
+References: <115843@nixpkgs.nixlore.dev> <115843.patch.798a02e46ab6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115625#discussion_r594734973
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115843#discussion_r594735633
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/zstd/playtests-darwin.patch b/pkgs/tools/compression/zstd/playtests-darwin.patch
-> @@ -1,18 +1,28 @@
+> diff --git a/pkgs/development/python-modules/dateparser/default.nix b/pkgs/development/python-modules/dateparser/default.nix
+> @@ -1,61 +1,54 @@
 > [...]
-> -@@ -109,5 +109,2 @@ esac
-> +@@ -112,17 +112,10 @@ case "$OS" in
-> + esac
-> + 
->   case "$UNAME" in
->  -  Darwin) MD5SUM="md5 -r" ;;
->  -  FreeBSD) MD5SUM="gmd5sum" ;;
-> +-  NetBSD) MD5SUM="md5 -n" ;;
+> +    repo = "dateparser";
+> +    rev = "v${version}";
+> +    sha256 = "0i6ci14lqfsqrmaif57dyilrjbxzmbl98hps1b565gkiy1xqmjhl";
+> +  };
+>  
+>    propagatedBuildInputs = [
+>      # install_requires
+>      dateutil pytz regex tzlocal
 
-What's the connection between these changes (adding netbsd to this patch) and the 1.48 -> 1.49 update? Also, what's the purpose of this patch?
+Are they supposed to be not under nativeBuildInputs?
