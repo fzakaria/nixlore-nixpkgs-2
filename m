@@ -1,27 +1,36 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "StillerHarpo" <StillerHarpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/mastodon: not working 'tootctl media remove' in cron
-Date: Mon, 15 Mar 2021 16:27:03 +0000
-Message-ID: <116418.c799557231@nixpkgs.nixlore.dev>
-In-Reply-To: <116418@nixpkgs.nixlore.dev>
-References: <116418@nixpkgs.nixlore.dev>
+Subject: Update envoy to 1.17.1
+Date: Mon, 15 Mar 2021 16:29:29 +0000
+Message-ID: <116439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116418#issuecomment-799557231
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116439
+X-GitHub-Login: StillerHarpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@erictapen really add this example options:
-```
-  services.mastodon = {
-  ...
-    cleanup = {
-      enable = true;
-      mediaPruneDays = 30;
-      previewCardsDays = 60;
-      ...
-    };
-  ...
-  };
-```
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: envoy
+
+current version: 1.16.2
+desired version: 1.17.1
+
+###### Notify maintainers
+
+maintainers: @lukegb
+
+###### Note for maintainers
+
+I was trying to update this package.  Simply changing the version won't work because  the patches can't be applied anymore.  Removing the patches don't work either.  Then bazel is complaining that the wrong version of bazel is specified in the workspace file.  I think I know to little about bazel to update this package myself.
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/116439
