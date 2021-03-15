@@ -1,15 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ``services.redmine.settings.production.email_delivery.smtp_settings`` has no effect
-Date: Sat, 13 Mar 2021 01:36:00 +0000
-Message-ID: <106992.c797843618@nixpkgs.nixlore.dev>
-In-Reply-To: <106992@nixpkgs.nixlore.dev>
-References: <106992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/luksroot: add renewKey option
+Date: Mon, 15 Mar 2021 09:40:50 +0000
+Message-ID: <107038.rc594182180@nixpkgs.nixlore.dev>
+In-Reply-To: <107038.rc591911485@nixpkgs.nixlore.dev>
+References: <107038@nixpkgs.nixlore.dev> <107038.rc591911485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106992#issuecomment-797843618
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107038#discussion_r594182180
+X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@massimo-zaniboni understood. Thanks for the reply!
+> diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+> @@ -277,38 +277,40 @@ let
+> [...]
+> -
+> -        if [ $? == 0 ]; then
+> -            echo -ne "$new_salt\n$new_iterations" > /crypt-storage${yubikey.storage.path}
+> -        else
+> -            echo "Warning: Could not update LUKS key, current challenge persists!"
+> -        fi
+> -
+>          rm -f /crypt-ramfs/new_key
+
+Should `umount /crypt-storage` be included too?
