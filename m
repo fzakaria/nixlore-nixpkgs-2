@@ -1,15 +1,36 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-watch: 7.5.0 -> 7.5.1
-Date: Mon, 15 Mar 2021 16:50:01 +0000
-Message-ID: <115811.merged.1615827001@nixpkgs.nixlore.dev>
-In-Reply-To: <115811@nixpkgs.nixlore.dev>
-References: <115811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dateparser: run tests
+Date: Mon, 15 Mar 2021 16:52:15 +0000
+Message-ID: <115843.c799576280@nixpkgs.nixlore.dev>
+In-Reply-To: <115843@nixpkgs.nixlore.dev>
+References: <115843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115811
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115843#issuecomment-799576280
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f19c6949b933dd81580af7ba82637a2424ae6325.
+`TZPATH` is set in `lib/python3.9/_sysconfigdata__linux_x86_64-linux-gnu.py `.
+```
+$ nix-shell -p python39 -I nixpkgs=. --pure --run "python3 -c 'import zoneinfo; zoneinfo.ZoneInfo(key=\"US/Eastern\")'"
+```
+functions as well.
+Same as
+```
+$ nix-shell -p python39.pkgs.setuptools -I nixpkgs=. --pure --run "python3 -c 'import zoneinfo; zoneinfo.ZoneInfo(key=\"US/Eastern\")'"
+```
+showing `buildPythonPackage` is not causing trouble either.
+
+```
+with import ./. {};
+
+runCommand "tztest" {} ''
+  ${python39.interpreter} -c "import zoneinfo; zoneinfo.ZoneInfo(key=\"US/Eastern\")"
+  touch $out
+''
+```
+succeed as wel for me.
+
+Maybe the tests override `TZPATH`?
