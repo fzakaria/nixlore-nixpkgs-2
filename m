@@ -1,27 +1,34 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: improve Python section
-Date: Mon, 15 Mar 2021 22:01:24 +0000
-Message-ID: <116344.rc594713443@nixpkgs.nixlore.dev>
-In-Reply-To: <116344.rc593949717@nixpkgs.nixlore.dev>
-References: <116344@nixpkgs.nixlore.dev> <116344.rc593949717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alsaUtils: fix fftw ref
+Date: Mon, 15 Mar 2021 22:07:20 +0000
+Message-ID: <116476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116344#discussion_r594713443
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116476
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -1551,13 +1551,11 @@ In a `setup.py` or `setup.cfg` it is common to declare dependencies:
-> [...]
-> 
-> -Following rules are desired to be respected:
-> +The following rules are desired to be respected:
-> 
->  * Python libraries are called from `python-packages.nix` and packaged with
->    `buildPythonPackage`. The expression of a library should be in
->    `pkgs/development/python-modules/<name>/default.nix`.
-> -* Libraries in `pkgs/top-level/python-packages.nix` are sorted
+It wants fftw for float. For alsabat analysis.
 
-I added the rationale to the last point.
+###### Motivation for this change
+Fix 'alsabat' analysis; it was built as without fftw, because we supplied fftw for double.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116476
+base-commit: 8989d8f457875bbf62c12cdbde8a8658c1e26a4b
