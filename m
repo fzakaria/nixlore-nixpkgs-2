@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.antfu.icons-carbon: init at 0.2.2
-Date: Mon, 15 Mar 2021 15:41:04 +0000
-Message-ID: <116422.merged.1615822864@nixpkgs.nixlore.dev>
-In-Reply-To: <116422@nixpkgs.nixlore.dev>
-References: <116422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] touchegg: 1.1.1 -> 2.0.8
+Date: Mon, 15 Mar 2021 15:41:52 +0000
+Message-ID: <116393.rc594449614@nixpkgs.nixlore.dev>
+In-Reply-To: <116393.patch.fc1f539222bb@nixpkgs.nixlore.dev>
+References: <116393@nixpkgs.nixlore.dev> <116393.patch.fc1f539222bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116393#discussion_r594449614
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 623629c10985b76fa4f990f7568394c67cbe7cbb.
+> diff --git a/pkgs/tools/inputmethods/touchegg/default.nix b/pkgs/tools/inputmethods/touchegg/default.nix
+> @@ -1,26 +1,39 @@
+> [...]
+> -  version = "1.1.1";
+> -  src = fetchurl {
+> -    url = "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/touchegg/${pname}-${version}.tar.gz";
+> -    sha256 = "95734815c7219d9a71282f3144b3526f2542b4fa270a8e69d644722d024b4038";
+> +  version = "2.0.8";
+> +  src = fetchFromGitHub {
+> +    owner = "JoseExposito";
+> +    repo = "${pname}";
+
+```suggestion
+    repo = pname;
+```
