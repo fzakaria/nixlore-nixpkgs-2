@@ -1,32 +1,83 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_pythonPackages:_Add_aliases_=F0=9F=8E=89?=
-Date: Mon, 15 Mar 2021 01:02:49 +0000
-Message-ID: <116367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages: Add aliases :tada:
+Date: Mon, 15 Mar 2021 01:02:50 +0000
+Message-ID: <116367.patch.02202fa90113@nixpkgs.nixlore.dev>
+In-Reply-To: <116367@nixpkgs.nixlore.dev>
+References: <116367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116367/commits/02202fa901134c274c755b4b1395dc2926be0517
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Just removing or renaming packages is not nice so I thought we want aliases for python packages. With this PR I included one package I used for testing. Most of the python-aliases.nix is copied from aliases.nix. If this PR is merged I am going to move some aliases which are currently in python-packages. I am probably not renaming all the packages though.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116367
-base-commit: 91f69cd0ad40d938d7433602bf8bba52190c9d2d
+ .../interpreters/python/default.nix           |  3 +-
+ pkgs/top-level/python-aliases.nix             | 37 +++++++++++++++++++
+ 2 files changed, 39 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/top-level/python-aliases.nix
+
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index 5f13418aa588..328ed715baee 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -73,13 +73,14 @@ with pkgs;
+           optionalExtensions = cond: as: if cond then as else [];
+           python2Extension = import ../../../top-level/python2-packages.nix;
+           extensions = lib.composeManyExtensions ((optionalExtensions (!self.isPy3k) [python2Extension]) ++ [ overrides ]);
++          aliases = self: super: lib.optionalAttrs (config.allowAliases or true) (import ../../../top-level/python-aliases.nix lib self super);
+         in lib.makeScopeWithSplicing
+           pkgs.splicePackages
+           pkgs.newScope
+           otherSplices
+           keep
+           extra
+-          (lib.extends extensions pythonPackagesFun))
++          (lib.extends (lib.composeExtensions aliases extensions) pythonPackagesFun))
+         {
+           overrides = packageOverrides;
+         };
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+new file mode 100644
+index 000000000000..761b187033f4
+--- /dev/null
++++ b/pkgs/top-level/python-aliases.nix
+@@ -0,0 +1,37 @@
++lib: self: super:
++
++with self;
++
++let
++  # Removing recurseForDerivation prevents derivations of aliased attribute
++  # set to appear while listing all the packages available.
++  removeRecurseForDerivations = alias: with lib;
++      if alias.recurseForDerivations or false then
++            removeAttrs alias ["recurseForDerivations"]
++                else alias;
++
++  # Disabling distribution prevents top-level aliases for non-recursed package
++  # sets from building on Hydra.
++  removeDistribute = alias: with lib;
++    if isDerivation alias then
++      dontDistribute alias
++    else alias;
++
++  # Make sure that we are not shadowing something from
++  # python-packages.nix.
++  checkInPkgs = n: alias: if builtins.hasAttr n super
++                          then throw "Alias ${n} is still in python-packages.nix"
++                          else alias;
++
++  mapAliases = aliases:
++    lib.mapAttrs (n: alias: removeDistribute
++                             (removeRecurseForDerivations
++                              (checkInPkgs n alias)))
++                     aliases;
++in
++
++  ### Deprecated aliases - for backward compatibility
++
++mapAliases ({
++  smart_open = smart-open; # added 2021-03-14
++})
