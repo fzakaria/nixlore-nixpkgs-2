@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 99: imagemagick-6.9.11-60: 79 advisories [9.8]
-Date: Sun, 14 Mar 2021 17:08:00 +0000
-Message-ID: <113454.c798942584@nixpkgs.nixlore.dev>
-In-Reply-To: <113454@nixpkgs.nixlore.dev>
-References: <113454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nodePackages: add @swc in separate directory
+Date: Mon, 15 Mar 2021 04:55:46 +0000
+Message-ID: <113294.c799089440@nixpkgs.nixlore.dev>
+In-Reply-To: <113294@nixpkgs.nixlore.dev>
+References: <113294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113454#issuecomment-798942584
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113294#issuecomment-799089440
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/insecure-imagemagick-version-in-nixos-20-09/11955/3
+I just discovered pnpm, it installs packages in a content adressable store.
+Just an idea of how to potentially package nodePackages in a different way.
+I don't think it can be used as is, but it could be a starting point for another solution.
