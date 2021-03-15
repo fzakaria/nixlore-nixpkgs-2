@@ -1,33 +1,48 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] OctoPrint-plugins: M84MotorsOff, CostEstimation, DisplayProgress, Telegram
-Date: Mon, 15 Mar 2021 21:47:47 +0000
-Message-ID: <116474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] octoprint.python.pkgs.costestimation: init at 3.2.0
+Date: Mon, 15 Mar 2021 21:47:48 +0000
+Message-ID: <116474.patch.88046a1ab13f@nixpkgs.nixlore.dev>
+In-Reply-To: <116474@nixpkgs.nixlore.dev>
+References: <116474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116474/commits/88046a1ab13f55a7730962fe0478f337a4e1befa
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-i am missing these four plugins on NixOs
-
-###### Things done
-so i added them one-by-one
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116474
-base-commit: 7015e86ece56ab25294646d7fcd52ac336162121
+ pkgs/applications/misc/octoprint/plugins.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+diff --git a/pkgs/applications/misc/octoprint/plugins.nix b/pkgs/applications/misc/octoprint/plugins.nix
+index df0409c8be48..c94e52b271c5 100644
+--- a/pkgs/applications/misc/octoprint/plugins.nix
++++ b/pkgs/applications/misc/octoprint/plugins.nix
+@@ -52,6 +52,25 @@ in {
+     };
+   };
+ 
++  costestimation = buildPlugin rec {
++    pname = "CostEstimation";
++    version = "3.2.0";
++
++    src = fetchFromGitHub {
++      owner = "OllisGit";
++      repo = "OctoPrint-${pname}";
++      rev = version;
++      sha256 = "1j476jcw7gh8zqqdc5vddwv5wpjns7cd1hhpn7m9fxq3d5bi077w";
++    };
++
++    meta = with lib; {
++      description = "Plugin to display the estimated print cost for the loaded model.";
++      homepage = "https://github.com/malnvenshorn/OctoPrint-CostEstimation";
++      license = licenses.agpl3Only;
++      maintainers = with maintainers; [ stunkymonkey ];
++    };
++  };
++
+   curaenginelegacy = buildPlugin rec {
+     pname = "CuraEngineLegacy";
+     version = "1.1.1";
