@@ -1,21 +1,33 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qtwebengine (5.12.10) build failed on macOS
-Date: Mon, 15 Mar 2021 14:05:01 +0000
-Message-ID: <116358.c799446832@nixpkgs.nixlore.dev>
-In-Reply-To: <116358@nixpkgs.nixlore.dev>
-References: <116358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boost-build: 2016.03 -> 4.4.1
+Date: Mon, 15 Mar 2021 14:06:26 +0000
+Message-ID: <116415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116358#issuecomment-799446832
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116415
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I found a similar issue here: #76715, `/.../-qtbase-5.12.10-dev/mkspecs/features/mac/default_post.prf:5: 'xcodeSDKInfo' is not a recognized replace function.`
+###### Motivation for this change
 
-This is something we see in builds on Hydra as well (e.g. see https://hydra.nixos.org/build/138418066)
+###### Things done
 
-> ninja: error: '../../../../../../../usr/lib/libsandbox.1.dylib', needed by 'obj/components/cdm/renderer/librenderer.a', missing and no known rule to make it
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-And /usr/lib/libsandbox.1.dylib is present on the filesystem and you are building without a sandbox?
+cc @itkatchev
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116415
+base-commit: 06ee8e7580b23e268ad1d3cc89954279fc9afb1d
