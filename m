@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-loki: don't build test executables
-Date: Mon, 15 Mar 2021 18:31:08 +0000
-Message-ID: <116451.rc594587470@nixpkgs.nixlore.dev>
-In-Reply-To: <116451.rc594582713@nixpkgs.nixlore.dev>
-References: <116451@nixpkgs.nixlore.dev> <116451.rc594582713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs.dockertools.buildLayeredImage: support custom layer packing strategies
+Date: Mon, 15 Mar 2021 18:33:10 +0000
+Message-ID: <116446.c799653372@nixpkgs.nixlore.dev>
+In-Reply-To: <116446@nixpkgs.nixlore.dev>
+References: <116446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116451#discussion_r594587470
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116446#issuecomment-799653372
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/loki/default.nix b/pkgs/servers/monitoring/loki/default.nix
-> @@ -14,7 +14,12 @@ buildGoModule rec {
-> [...]
->    vendorSha256 = null;
->  
-> -  subPackages = [ "..." ];
-> +  subPackages = [
-> +    "cmd/loki"
-> +    "cmd/loki-canary"
-> +    "cmd/promtail"
-> +    "cmd/logcli"
-
-I put a TODO above. I won't get sonish to do the split myself so it will be either merged with it or the PR stalls until I come back or someone else has implemented the change. Your call.
+The popularity sorting should be part of the pluggable strategy. @adrian-gierakowski is working on a strategy that's based on iterative closure splitting instead of the popularity algorithm. See https://github.com/NixOS/nixpkgs/issues/48462#issuecomment-794179817
