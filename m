@@ -1,23 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/languages-frameworks/*: add missing languages to code fences
-Date: Mon, 15 Mar 2021 15:52:31 +0000
-Message-ID: <116257.rc594459115@nixpkgs.nixlore.dev>
-In-Reply-To: <116257.patch.2c143a461438@nixpkgs.nixlore.dev>
-References: <116257@nixpkgs.nixlore.dev> <116257.patch.2c143a461438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo: 1.9.5p2 -> 1.9.6
+Date: Mon, 15 Mar 2021 15:55:00 +0000
+Message-ID: <116423.r612360163@nixpkgs.nixlore.dev>
+In-Reply-To: <116423@nixpkgs.nixlore.dev>
+References: <116423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116257#discussion_r594459115
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116423#pullrequestreview-612360163
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
-> @@ -2,7 +2,7 @@
->  
->  To install the rust compiler and cargo put
->  
-> -```
-> +```shell
+Approved.
 
-This is a Nix fragment.
+Thanks for the package bump and cleanup!
+
+Reviewed-by: delroth <delroth@users.noreply.github.com>
