@@ -1,15 +1,31 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/mastodon: not working 'tootctl media remove' in cron
-Date: Mon, 15 Mar 2021 15:55:50 +0000
-Message-ID: <116418.c799532817@nixpkgs.nixlore.dev>
-In-Reply-To: <116418@nixpkgs.nixlore.dev>
-References: <116418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firmwareLinuxNonfree: 2021-02-08 > 2021-03-15
+Date: Mon, 15 Mar 2021 16:17:26 +0000
+Message-ID: <116436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116418#issuecomment-799532817
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116436
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**If** you're using `cron` I would *always* recommend specifying the full executable path (`${pkgs.toot}/bin/tootctl`, or whatever)... but as @erictapen suggested you should be using a `systemd` unit instead.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116436
+base-commit: 01c6925eba5c3a88efdf776bf3238eac6e1949c0
