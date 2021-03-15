@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Kernels 2021-03-11
-Date: Mon, 15 Mar 2021 14:01:07 +0000
-Message-ID: <115939.c799443937@nixpkgs.nixlore.dev>
-In-Reply-To: <115939@nixpkgs.nixlore.dev>
-References: <115939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apple-music-electron: 1.5.2 -> 1.5.5
+Date: Mon, 15 Mar 2021 14:02:18 +0000
+Message-ID: <116012.c799444779@nixpkgs.nixlore.dev>
+In-Reply-To: <116012@nixpkgs.nixlore.dev>
+References: <116012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115939#issuecomment-799443937
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116012#issuecomment-799444779
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Port to 20.09: 3d3bee1345575a268bdb5d35679d4ec17fce4657...ebb0aefe503a4103cec9aad475b5f4371c827198
+Sounds good. I would still include that information in the commit message just to make it clear that this is the same source but it has been moved. It makes it easier for anyone else reading the commits to see what happened.
