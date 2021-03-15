@@ -1,31 +1,84 @@
-From: "yanganto" <yanganto@users.noreply.github.com>
+From: "Antonio Yang" <yanganto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] czkawka: init at 3.0.0
-Date: Mon, 15 Mar 2021 16:56:54 +0000
-Message-ID: <116441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] czkawka: init at 3.0.0
+Date: Mon, 15 Mar 2021 16:56:55 +0000
+Message-ID: <116441.patch.8483e9b3870a@nixpkgs.nixlore.dev>
+In-Reply-To: <116441@nixpkgs.nixlore.dev>
+References: <116441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116441/commits/8483e9b3870a7d08854bc0ca4c1ca07da881cc8b
 X-GitHub-Login: yanganto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116441
-base-commit: d0cb67f6694b2dcd71c998d027a1ff9972f4b621
+ pkgs/tools/misc/czkawka/default.nix | 45 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/tools/misc/czkawka/default.nix
+
+diff --git a/pkgs/tools/misc/czkawka/default.nix b/pkgs/tools/misc/czkawka/default.nix
+new file mode 100644
+index 000000000000..29748f781be3
+--- /dev/null
++++ b/pkgs/tools/misc/czkawka/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, pkg-config
++, glib
++, cairo
++, pango
++, gdk-pixbuf
++, atk
++, gtk3
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "czkawka";
++  version = "3.0.0";
++
++  src = fetchFromGitHub {
++    owner = "qarmin";
++    repo = pname;
++    rev = version;
++    sha256 = "1g5a9ns5lkiyk6hjsh08hgs41538dzj0a4lgn2c5cbad5psl0xa6";
++  };
++
++  cargoSha256 = "11ym2d7crp12w91111s3rv0gklkg2bzlq9g24cws4h7ipi0zfx5h";
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    glib
++    cairo
++    pango
++    gdk-pixbuf
++    atk
++    gtk3
++  ];
++
++  meta = with lib; {
++    description = "A simple, fast and easy to use app to remove unnecessary files from your computer";
++    homepage = "https://github.com/qarmin/czkawka";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ yanganto ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 668f8ed4ae11..5bb6d91e8e1d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1998,6 +1998,8 @@ in
+ 
+   cowsay = callPackage ../tools/misc/cowsay { };
+ 
++  czkawka = callPackage ../tools/misc/czkawka { };
++
+   cherrytree = callPackage ../applications/misc/cherrytree { };
+ 
+   chntpw = callPackage ../tools/security/chntpw { };
