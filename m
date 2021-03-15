@@ -1,15 +1,37 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc: fix build input propagation
-Date: Mon, 15 Mar 2021 21:01:35 +0000
-Message-ID: <116317.c799749512@nixpkgs.nixlore.dev>
-In-Reply-To: <116317@nixpkgs.nixlore.dev>
-References: <116317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jbidwatcher: remove
+Date: Mon, 15 Mar 2021 21:04:37 +0000
+Message-ID: <116470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116317#issuecomment-799749512
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116470
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gRPC generated code requires those libraries in addition to libgrpc itself. Propagating them makes it so every package that depends on gRPC also gets those libraries in its environment.
+###### Motivation for this change
+
+project was discontinued in march 2021. the program does not work anymore because ebay changed the login.
+
+https://web.archive.org/web/20210315205723/http://www.jbidwatcher.com/
+
+it did not even had a maintainer i could mention
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116470
+base-commit: a71e3a52723e949fcb93b67e59fbeacceec7d4cf
