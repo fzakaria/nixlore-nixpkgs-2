@@ -1,51 +1,26 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/mastodon: not working 'tootctl media remove' in cron
-Date: Mon, 15 Mar 2021 15:35:10 +0000
-Message-ID: <116418.c799517120@nixpkgs.nixlore.dev>
-In-Reply-To: <116418@nixpkgs.nixlore.dev>
-References: <116418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo: 1.9.5p2 -> 1.9.6
+Date: Mon, 15 Mar 2021 15:36:35 +0000
+Message-ID: <116423.rc594444722@nixpkgs.nixlore.dev>
+In-Reply-To: <116423.patch.b0d01a832a77@nixpkgs.nixlore.dev>
+References: <116423@nixpkgs.nixlore.dev> <116423.patch.b0d01a832a77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116418#issuecomment-799517120
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116423#discussion_r594444722
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cron does weird stuff. You might want to try something like this:
+> diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
+> @@ -58,7 +65,7 @@ stdenv.mkDerivation rec {
+>  
+>    postInstall =
+>      ''
+> -    rm -f $out/share/doc/sudo/ChangeLog
+> +      rm -f $out/share/doc/sudo/ChangeLog
 
-```nix
-{ config, pkgs, lib, ... }: {
-
-  systemd.services.mastodon-media-prune =
-    let
-      cfg = config.services.mastodon;
-    in
-    {
-      description = "Mastodon media prune";
-      environment = lib.filterAttrs (n: _: n != "PATH") config.systemd.services.mastodon-web.environment;
-      serviceConfig = {
-        Type = "oneshot";
-        # Remove remote media attachments older than one month.
-        ExecStart = "${cfg.package}/bin/tootctl media remove --days=30";
-        User = cfg.user;
-        Group = cfg.group;
-        EnvironmentFile = "/var/lib/mastodon/.secrets_env";
-        PrivateTmp = true;
-      };
-    };
-
-  systemd.timers.mastodon-media-prune = {
-    description = "Mastodon media prune";
-    wantedBy = [ "timers.target" ];
-    timerConfig = {
-      OnCalendar = "*-*-* 00:00:00"; # every day
-      Unit = "mastodon-media-prune.service";
-      AccuracySec = "60s";
-    };
-  };
-
-}
+```suggestion
+      rm $out/share/doc/sudo/ChangeLog
 ```
-
-We probably should include this into the Mastodon NixOS module.
+we want to notice when the file is missing.
