@@ -1,31 +1,49 @@
 From: "Pablo Ovelleiro Corral" <github@pablo.tools>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] fix sha256
-Date: Mon, 15 Mar 2021 15:12:17 +0000
-Message-ID: <116429.patch.e08ee18bd984@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] Add XStatic-asciinema-player
+Date: Mon, 15 Mar 2021 15:12:18 +0000
+Message-ID: <116429.patch.f4cecfacd163@nixpkgs.nixlore.dev>
 In-Reply-To: <116429@nixpkgs.nixlore.dev>
 References: <116429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116429/commits/e08ee18bd98473dc9ff7a9f4f69564b24381a193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116429/commits/f4cecfacd1632df7bf1a246b06e65f8e38ffc7e3
 X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/bepasty/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../XStatic-asciinema-player/default.nix      | 24 +++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+ create mode 100644 pkgs/development/python-modules/XStatic-asciinema-player/default.nix
 
-diff --git a/pkgs/tools/misc/bepasty/default.nix b/pkgs/tools/misc/bepasty/default.nix
-index 0fac3d3b5d30..b02bc6b15100 100644
---- a/pkgs/tools/misc/bepasty/default.nix
-+++ b/pkgs/tools/misc/bepasty/default.nix
-@@ -40,7 +40,7 @@ in with python.pkgs; buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1y3smw9620w2ia4zfsl2svb9j7mkfgc8z1bzjffyk1w5vryhwikh";
-+    sha256 = "sha256-rgb/xFYvZ44JUGw+RYfJVfg6stE/y/YjY6XSwO32Qkc=";
-   };
- 
-   checkInputs = [
+diff --git a/pkgs/development/python-modules/XStatic-asciinema-player/default.nix b/pkgs/development/python-modules/XStatic-asciinema-player/default.nix
+new file mode 100644
+index 000000000000..ece7814f6304
+--- /dev/null
++++ b/pkgs/development/python-modules/XStatic-asciinema-player/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildPythonPackage, fetchPypi }:
++
++buildPythonPackage rec {
++  pname = "XStatic-asciinema-player";
++  version = "1.0.0";
++
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "cb11ad0d43deff3a1c3690c74f0c731cff5b862c73339df2edd91133e1496fbc";
++  };
++
++  doCheck = false; # pypi version doesn't include tests
++
++  meta = {
++    description = "asciinema-player packaged for setuptools";
++    longDescription = ''
++      Web player for terminal session recordings (as produced by asciinema recorder)
++      that you can use on your website by simply adding <asciinema-player> tag
++    '';
++    homepage = "https://github.com/asciinema/asciinema-player";
++    license = lib.licenses.apache;
++  };
++}
