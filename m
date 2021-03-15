@@ -1,36 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.google-cloud-bigquery: 2.10.0 -> 2.11.0
-Date: Mon, 15 Mar 2021 04:05:18 +0000
-Message-ID: <116379.patch.28d2d369f495@nixpkgs.nixlore.dev>
-In-Reply-To: <116379@nixpkgs.nixlore.dev>
-References: <116379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.google-cloud-dataproc: 2.2.0 -> 2.3.0
+Date: Mon, 15 Mar 2021 04:08:18 +0000
+Message-ID: <116378.c799075013@nixpkgs.nixlore.dev>
+In-Reply-To: <116378@nixpkgs.nixlore.dev>
+References: <116378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116379/commits/28d2d369f495bc6a4bcff308a0e9a8106261d6d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116378#issuecomment-799075013
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-bigquery/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 116378` at 15a3a79f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/google-cloud-bigquery/default.nix b/pkgs/development/python-modules/google-cloud-bigquery/default.nix
-index 228f3b68b61b..2aa615a221f1 100644
---- a/pkgs/development/python-modules/google-cloud-bigquery/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-bigquery/default.nix
-@@ -17,11 +17,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-bigquery";
--  version = "2.10.0";
-+  version = "2.11.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "fac9adb1394d948e259fba1df4e86a6c34cfccaf19af7bdbdf9640cf6e313a71";
-+    sha256 = "d8f8464188e3eb03925a4f4acbf4e8fbfbde84a06145bd8a52c6b736113713ae";
-   };
- 
-   propagatedBuildInputs = [
+  1 package marked as broken and skipped:
+
+- python39Packages.google-cloud-dataproc
+
+  1 package built successfully:
+
+- python38Packages.google-cloud-dataproc <https://gist.github.com/4821044e83b9db916f43986c18d99aab>
