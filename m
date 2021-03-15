@@ -1,21 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] bepasty: 0.5.0 -> 1.0.0
-Date: Mon, 15 Mar 2021 20:53:27 +0000
-Message-ID: <116429.r612634141@nixpkgs.nixlore.dev>
-In-Reply-To: <116429@nixpkgs.nixlore.dev>
-References: <116429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Chromium BSU game
+Date: Mon, 15 Mar 2021 20:57:30 +0000
+Message-ID: <116460.rc594678608@nixpkgs.nixlore.dev>
+In-Reply-To: <116460.rc594669297@nixpkgs.nixlore.dev>
+References: <116460@nixpkgs.nixlore.dev> <116460.rc594669297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116429#pullrequestreview-612634141
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116460#discussion_r594678608
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/games/chromium-bsu/default.nix b/pkgs/games/chromium-bsu/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +, freealut
+> +, freeglut
+> +, ftgl
+> +, gettext
+> +, libGL
+> +, libGLU
+> +, openal
+> +, pkg-config
 
-```
-  ERROR: Could not find a version that satisfies the requirement XStatic-asciinema-player (from bepasty)
-  ERROR: No matching distribution found for XStatic-asciinema-player
-```
-That library is not in Nixpkgs yet, so you need to add it.
+But the list is `M-x sort-lines` sorted.
