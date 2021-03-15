@@ -1,34 +1,34 @@
-From: "viric" <viric@users.noreply.github.com>
+From: =?utf-8?q?Llu=C3=ADs_Batlle_i_Rossell?= <viric@viric.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alsaUtils: fix fftw ref
-Date: Mon, 15 Mar 2021 22:07:20 +0000
-Message-ID: <116476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alsaUtils: fix fftw ref
+Date: Mon, 15 Mar 2021 22:07:21 +0000
+Message-ID: <116476.patch.90cf12ffcdca@nixpkgs.nixlore.dev>
+In-Reply-To: <116476@nixpkgs.nixlore.dev>
+References: <116476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116476/commits/90cf12ffcdcae1615077fe57fc6656256429fe1e
 X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 It wants fftw for float. For alsabat analysis.
-
-###### Motivation for this change
-Fix 'alsabat' analysis; it was built as without fftw, because we supplied fftw for double.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116476
-base-commit: 8989d8f457875bbf62c12cdbde8a8658c1e26a4b
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f74a8e392dd5..a7fdcbf4d63f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18966,7 +18966,9 @@ in
+ 
+   alsaPluginWrapper = callPackage ../os-specific/linux/alsa-plugins/wrapper.nix { };
+ 
+-  alsaUtils = callPackage ../os-specific/linux/alsa-utils { };
++  alsaUtils = callPackage ../os-specific/linux/alsa-utils {
++    fftw = fftwFloat;
++  };
+   alsaOss = callPackage ../os-specific/linux/alsa-oss { };
+   alsaTools = callPackage ../os-specific/linux/alsa-tools { };
+ 
