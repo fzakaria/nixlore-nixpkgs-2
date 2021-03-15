@@ -1,22 +1,18 @@
-From: "kanwren" <kanwren@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmuxPlugins: re-add mkTmuxPlugin
-Date: Mon, 15 Mar 2021 03:32:05 +0000
-Message-ID: <116126.rc594028170@nixpkgs.nixlore.dev>
-In-Reply-To: <116126.rc593730650@nixpkgs.nixlore.dev>
-References: <116126@nixpkgs.nixlore.dev> <116126.rc593730650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stdenv: add uutils-coreutils stdenv
+Date: Mon, 15 Mar 2021 03:32:33 +0000
+Message-ID: <116274.c799065625@nixpkgs.nixlore.dev>
+In-Reply-To: <116274@nixpkgs.nixlore.dev>
+References: <116274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116126#discussion_r594028170
-X-GitHub-Login: kanwren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116274#issuecomment-799065625
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-> @@ -49,6 +49,8 @@ let
->      }));
->  
->  in rec {
-> +  inherit mkTmuxPlugin;
+> Is it ...practical?
+> Rust is funny, but `uutils-coreutils` is 80MB vs. 1.5MB of `coreutils`
 
-Yes, I agree
+The single binary is much smaller and when rust supports lining to shared find it will be reduced even further. https://github.com/uutils/coreutils/issues/747
