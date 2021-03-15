@@ -1,27 +1,29 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] OctoPrint-plugins: M84MotorsOff, CostEstimation, DisplayProgress, Telegram
-Date: Mon, 15 Mar 2021 22:22:23 +0000
-Message-ID: <116474.rc594723622@nixpkgs.nixlore.dev>
-In-Reply-To: <116474.rc594718654@nixpkgs.nixlore.dev>
-References: <116474@nixpkgs.nixlore.dev> <116474.rc594718654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add instructions to remove a package
+Date: Mon, 15 Mar 2021 22:22:37 +0000
+Message-ID: <116475.rc594723728@nixpkgs.nixlore.dev>
+In-Reply-To: <116475.patch.c0b5d5bb9e85@nixpkgs.nixlore.dev>
+References: <116475@nixpkgs.nixlore.dev> <116475.patch.c0b5d5bb9e85@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116474#discussion_r594723622
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116475#discussion_r594723728
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/octoprint/plugins.nix b/pkgs/applications/misc/octoprint/plugins.nix
-> @@ -240,6 +297,27 @@ in {
+> diff --git a/doc/contributing/submitting-changes.chapter.md b/doc/contributing/submitting-changes.chapter.md
+> @@ -82,6 +82,48 @@ If a security fix applies to both master and a stable release then, similar to r
 > [...]
-> +    };
+> +1. add error message for package name in `pkgs/top-level/aliases.nix`
 > +
-> +    propagatedBuildInputs = with super; [ pillow ];
+> +    For example in this case:
+> +    ```
+> +    jbidwatcher = throw "jbidwatcher was discontinued in march 2021"; # added 2021-03-15
+> +    ```
 > +
-> +    meta = with stdenv.lib; {
-> +      description = ''Plugin for octoprint to send status messages and receive commands via Telegram messenger.'';
-> +      homepage = "https://github.com/fabianonline/OctoPrint-Telegram";
-> +      license = licenses.agpl3;
+> +    Explain shortly why the package was removed for users that still have it installed.
 
-only
+```suggestion
+    The throw message should explain in short why the package was removed for users that still have it installed.
+```
