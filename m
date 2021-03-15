@@ -1,23 +1,31 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Should ghcWithPackages withLLVM default to true on platforms where ghc requires llvm?
-Date: Mon, 15 Mar 2021 01:03:38 +0000
-Message-ID: <116235.c799022766@nixpkgs.nixlore.dev>
-In-Reply-To: <116235@nixpkgs.nixlore.dev>
-References: <116235@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_pythonPackages:_Add_aliases_=F0=9F=8E=89?=
+Date: Mon, 15 Mar 2021 01:07:29 +0000
+Message-ID: <116367.rc593994632@nixpkgs.nixlore.dev>
+In-Reply-To: <116367.patch.b92a2bca03ba@nixpkgs.nixlore.dev>
+References: <116367@nixpkgs.nixlore.dev> <116367.patch.b92a2bca03ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116235#issuecomment-799022766
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116367#discussion_r593994632
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Thra11 This sounds reasonable to me, although I don't know anything about aarch64.
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +let
+> +  # Removing recurseForDerivation prevents derivations of aliased attribute
+> +  # set to appear while listing all the packages available.
+> +  removeRecurseForDerivations = alias: with lib;
+> +    if alias.recurseForDerivations or false then
+> +      removeAttrs alias ["recurseForDerivations"]
+> +    else alias;
 
-> GHC on aarch64 requires the llvm executables opt and llc to compile things
+```suggestion
+  removeRecurseForDerivations = alias: removeAttrs alias [ "recurseForDerivations" ];
+```
 
-If this is for compiling _anything_, I'm quite surprised that `withLLVM` is not set to to true by default then, as you suggest.
-
-It would be great to hear from other aarch64 users.  Maybe @domenkozar or @vcunat (they've participated in issues before for Haskell on aarch64)?
-
-Someone else who would probably immediately know the answer to this is @bgamari or @angerman (since I'm pretty sure they are both intimately familiar with GHC on aarch64).
+I'm pretty sure there's no performance gain in a check and conditional.
