@@ -1,31 +1,59 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_nnn:_3.5_=E2=86=92_3.6?=
-Date: Mon, 15 Mar 2021 20:01:00 +0000
-Message-ID: <116464@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_nnn:_3.5_=E2=86=92_3.6?=
+Date: Mon, 15 Mar 2021 20:01:01 +0000
+Message-ID: <116464.patch.6229fa2dd7ac@nixpkgs.nixlore.dev>
+In-Reply-To: <116464@nixpkgs.nixlore.dev>
+References: <116464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116464/commits/6229fa2dd7aca60805bcf9b9bf7dbfabe73525e1
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[CHANGELOG](https://github.com/jarun/nnn/blob/master/CHANGELOG)
-
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116464
-base-commit: c00c67653a5008f926add91798c7cffa201aa2bb
+ pkgs/applications/misc/nnn/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/misc/nnn/default.nix b/pkgs/applications/misc/nnn/default.nix
+index 4a72eecf9b37..a39e8267cf7f 100644
+--- a/pkgs/applications/misc/nnn/default.nix
++++ b/pkgs/applications/misc/nnn/default.nix
+@@ -7,13 +7,13 @@ assert withNerdIcons -> withIcons == false;
+ 
+ stdenv.mkDerivation rec {
+   pname = "nnn";
+-  version = "3.5";
++  version = "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "jarun";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1fa7cmwrzn6kx87kms8i98p9azdlwyh2gnif29l340syl9hkr5qy";
++    sha256 = "1hwv7ncp8pmzdir30877ni4qlmczmb3yjdkbfd1pssr08y1srsc7";
+   };
+ 
+   configFile = lib.optionalString (conf != null) (builtins.toFile "nnn.h" conf);
+@@ -22,10 +22,8 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ readline ncurses ];
+ 
+-  makeFlags = [
+-    "DESTDIR=${placeholder "out"}"
+-    "PREFIX="
+-  ] ++ lib.optional withIcons [ "O_ICONS=1" ]
++  makeFlags = [ "PREFIX=$(out)" ]
++    ++ lib.optional withIcons [ "O_ICONS=1" ]
+     ++ lib.optional withNerdIcons [ "O_NERD=1" ];
+ 
+   # shell completions
+@@ -38,6 +36,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Small ncurses-based file browser forked from noice";
+     homepage = "https://github.com/jarun/nnn";
++    changelog = "https://github.com/jarun/nnn/blob/v${version}/CHANGELOG";
+     license = licenses.bsd2;
+     platforms = platforms.all;
+     maintainers = with maintainers; [ jfrankenau Br1ght0ne ];
