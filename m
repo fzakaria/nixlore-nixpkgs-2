@@ -1,36 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.google-cloud-dataproc: 2.2.0 -> 2.3.0
-Date: Mon, 15 Mar 2021 03:47:15 +0000
-Message-ID: <116378.patch.15a3a79f90de@nixpkgs.nixlore.dev>
-In-Reply-To: <116378@nixpkgs.nixlore.dev>
-References: <116378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.google-cloud-bigquery-datatransfer: 3.0.0 -> 3.0.1
+Date: Mon, 15 Mar 2021 03:55:14 +0000
+Message-ID: <116377.c799071669@nixpkgs.nixlore.dev>
+In-Reply-To: <116377@nixpkgs.nixlore.dev>
+References: <116377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116378/commits/15a3a79f90de77ccba33218dd83f660c4bde1cae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116377#issuecomment-799071669
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-dataproc/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 116377` at e80fe29c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/google-cloud-dataproc/default.nix b/pkgs/development/python-modules/google-cloud-dataproc/default.nix
-index 095e01fbbd76..4308408bc59d 100644
---- a/pkgs/development/python-modules/google-cloud-dataproc/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-dataproc/default.nix
-@@ -11,11 +11,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-dataproc";
--  version = "2.2.0";
-+  version = "2.3.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "07rv2kgbaqkbd71k5i2zn9kcxasfzkkyai8jnbszhkf92k0lmi41";
-+    sha256 = "09e53889a60d84a71c505fe77174d242f00f28f989977aea91f6005cadfa466b";
-   };
- 
-   propagatedBuildInputs = [ google-api-core libcst proto-plus ];
+  1 package marked as broken and skipped:
+
+- python39Packages.google-cloud-bigquery-datatransfer
+
+  1 package built successfully:
+
+- python38Packages.google-cloud-bigquery-datatransfer <https://gist.github.com/be35a894dcb6c13ad54c7d28f29f5fc7>
