@@ -1,24 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sudo: 1.9.5p2 -> 1.9.6
-Date: Mon, 15 Mar 2021 15:36:52 +0000
-Message-ID: <116423.rc594444992@nixpkgs.nixlore.dev>
-In-Reply-To: <116423.patch.b0d01a832a77@nixpkgs.nixlore.dev>
-References: <116423@nixpkgs.nixlore.dev> <116423.patch.b0d01a832a77@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_sbt-extras:_2021-03-08_=E2=86=92_2021-03-13?=
+Date: Mon, 15 Mar 2021 15:37:05 +0000
+Message-ID: <116424.merged.1615822625@nixpkgs.nixlore.dev>
+In-Reply-To: <116424@nixpkgs.nixlore.dev>
+References: <116424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116423#discussion_r594444992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116424
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
-> @@ -58,7 +65,7 @@ stdenv.mkDerivation rec {
->  
->    postInstall =
->      ''
-
-```suggestion
-  postInstall = ''
-```
-when we are reformatting we should fix this, too.
+Merged into master as 2cb85a2979da2ab85a812b19e8313273a31cc7ad.
