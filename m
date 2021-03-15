@@ -1,39 +1,31 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maestral-gui: 1.4.2 -> 1.4.3
-Date: Mon, 15 Mar 2021 19:57:53 +0000
-Message-ID: <116463.patch.cf6923c51935@nixpkgs.nixlore.dev>
-In-Reply-To: <116463@nixpkgs.nixlore.dev>
-References: <116463@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_nnn:_3.5_=E2=86=92_3.6?=
+Date: Mon, 15 Mar 2021 20:01:00 +0000
+Message-ID: <116464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116463/commits/cf6923c51935f012bfbfd39da824bf7358c1fd8e
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116464
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/maestral-qt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+[CHANGELOG](https://github.com/jarun/nnn/blob/master/CHANGELOG)
 
-diff --git a/pkgs/applications/networking/maestral-qt/default.nix b/pkgs/applications/networking/maestral-qt/default.nix
-index 0929c745b212..69d3bde42e80 100644
---- a/pkgs/applications/networking/maestral-qt/default.nix
-+++ b/pkgs/applications/networking/maestral-qt/default.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "maestral-qt";
--  version = "1.4.2";
-+  version = "1.4.3";
-   disabled = python3.pkgs.pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "SamSchott";
-     repo = "maestral-qt";
-     rev = "v${version}";
--    sha256 = "sha256-cPH0wD7RL3OifDTD48x58I4qeaLALOMFnfWXjE2/lUQ=";
-+    sha256 = "sha256-+eBwBZx+kp2ACbFjtYK6ux9lcPmEQsunvxAAZ2HgAYw=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116464
+base-commit: c00c67653a5008f926add91798c7cffa201aa2bb
