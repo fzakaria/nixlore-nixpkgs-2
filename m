@@ -1,15 +1,23 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfslicer: init at 1.8.8
-Date: Mon, 15 Mar 2021 22:58:39 +0000
-Message-ID: <115627.c799810016@nixpkgs.nixlore.dev>
-In-Reply-To: <115627@nixpkgs.nixlore.dev>
-References: <115627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dateparser: run tests
+Date: Mon, 15 Mar 2021 22:59:36 +0000
+Message-ID: <115843.c799810422@nixpkgs.nixlore.dev>
+In-Reply-To: <115843@nixpkgs.nixlore.dev>
+References: <115843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115627#issuecomment-799810016
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115843#issuecomment-799810422
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This actually is a pretty nice tool. I built it on x86_64-linux and played around with the UI. Seems like a good addition that I would personally use from time to time.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 115843` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- python38Packages.dateparser
+- python39Packages.dateparser
