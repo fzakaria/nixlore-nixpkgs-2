@@ -1,31 +1,35 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.tzlocal: use pythonImportsCheck
-Date: Mon, 15 Mar 2021 16:23:21 +0000
-Message-ID: <116438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.tzlocal: use pythonImportsCheck
+Date: Mon, 15 Mar 2021 16:23:22 +0000
+Message-ID: <116438.patch.d71fd9a93d04@nixpkgs.nixlore.dev>
+In-Reply-To: <116438@nixpkgs.nixlore.dev>
+References: <116438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116438/commits/d71fd9a93d04b75e5e9ca644225a99891737eae8
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116438
-base-commit: 87dfa0433a919cacce354dbcf7ab86bb6b456b11
+ pkgs/development/python-modules/tzlocal/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/tzlocal/default.nix b/pkgs/development/python-modules/tzlocal/default.nix
+index a7cd91d6845b..c5514cfa53a4 100644
+--- a/pkgs/development/python-modules/tzlocal/default.nix
++++ b/pkgs/development/python-modules/tzlocal/default.nix
+@@ -15,9 +15,12 @@ buildPythonPackage rec {
+   # test fail (timezone test fail)
+   doCheck = false;
+ 
++  pythonImportsCheck = [ "tzlocal" ];
++
+   meta = with lib; {
+     description = "Tzinfo object for the local timezone";
+     homepage = "https://github.com/regebro/tzlocal";
+     license = licenses.cddl;
++    maintainers = with maintainers; [ dotlambda ];
+   };
+ }
