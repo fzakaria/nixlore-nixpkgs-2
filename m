@@ -1,15 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.azure-mgmt-network: 17.1.0 -> 18.0.0
-Date: Mon, 15 Mar 2021 00:05:33 +0000
-Message-ID: <116105.c799007403@nixpkgs.nixlore.dev>
-In-Reply-To: <116105@nixpkgs.nixlore.dev>
-References: <116105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onlyoffice-bin: init at 6.1.0
+Date: Mon, 15 Mar 2021 00:07:07 +0000
+Message-ID: <116343.rc593984644@nixpkgs.nixlore.dev>
+In-Reply-To: <116343.rc593961809@nixpkgs.nixlore.dev>
+References: <116343@nixpkgs.nixlore.dev> <116343.rc593961809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116105#issuecomment-799007403
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116343#discussion_r593984644
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-irrelevant with https://github.com/NixOS/nixpkgs/pull/115983
+> diff --git a/pkgs/applications/office/onlyoffice-bin/default.nix b/pkgs/applications/office/onlyoffice-bin/default.nix
+> @@ -0,0 +1,163 @@
+> [...]
+> +  #
+> +  # into `~/.local/share/fonts/`, otherwise the default template fonts, and
+> +  # things like bullet points, will not look as expected.
+> +
+> +  # TODO: Find out which of these fonts we'd be allowed to distribute along
+> +  #       with this package, or how to make this easier for users otherwise.
+> +
+> +  noto-fonts-cjk = fetchurl {
+
+@LEXUGE Thanks, I've added a comment to the derivation about this.
