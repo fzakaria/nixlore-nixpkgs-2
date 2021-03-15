@@ -1,17 +1,23 @@
-From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.53.2 -> 1.54.2
-Date: Mon, 15 Mar 2021 04:20:15 +0000
-Message-ID: <116182.r611815761@nixpkgs.nixlore.dev>
-In-Reply-To: <116182@nixpkgs.nixlore.dev>
-References: <116182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.google-cloud-bigquery: 2.10.0 -> 2.11.0
+Date: Mon, 15 Mar 2021 04:23:47 +0000
+Message-ID: <116379.c799079383@nixpkgs.nixlore.dev>
+In-Reply-To: <116379@nixpkgs.nixlore.dev>
+References: <116379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116182#pullrequestreview-611815761
-X-GitHub-Login: JesusMtnez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116379#issuecomment-799079383
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 116379` at 28d2d369 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: JesusMtnez <JesusMtnez@users.noreply.github.com>
+  1 package marked as broken and skipped:
+
+- python39Packages.google-cloud-bigquery
+
+  1 package built successfully:
+
+- python38Packages.google-cloud-bigquery <https://gist.github.com/45545fc0e0bee2098cb7854882013160>
