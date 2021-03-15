@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpython: Pull in the mime-types database
-Date: Sun, 14 Mar 2021 16:03:50 +0000
-Message-ID: <113908.closed.1615737830@nixpkgs.nixlore.dev>
-In-Reply-To: <113908@nixpkgs.nixlore.dev>
-References: <113908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] steam: fix proton versions with pressure-vessel
+Date: Mon, 15 Mar 2021 02:06:43 +0000
+Message-ID: <114024.c799041342@nixpkgs.nixlore.dev>
+In-Reply-To: <114024@nixpkgs.nixlore.dev>
+References: <114024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113908
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114024#issuecomment-799041342
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/steam-doesnt-detect-nvidia-graphics-device-after-update/11957/2
