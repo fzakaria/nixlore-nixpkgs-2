@@ -1,33 +1,36 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "Bryan A. S" <bryanasdev000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nextcloud-client: Add back qtWrapperArgs
-Date: Mon, 15 Mar 2021 13:02:33 +0000
-Message-ID: <116408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud-client: Add back qtWrapperArgs
+Date: Mon, 15 Mar 2021 13:02:34 +0000
+Message-ID: <116408.patch.2f0c6295b47a@nixpkgs.nixlore.dev>
+In-Reply-To: <116408@nixpkgs.nixlore.dev>
+References: <116408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116408/commits/2f0c6295b47aa73b682dc93a87437fe52716bad8
 X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This should fix https://github.com/NixOS/nixpkgs/issues/115383
 
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Bryan A. S <bryanasdev000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116408
-base-commit: 25a70a1548a4b2fefe3c31c1c50a288ca2860a4c
+ pkgs/applications/networking/nextcloud-client/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
+index 163faf02af0c..67ddcf599725 100644
+--- a/pkgs/applications/networking/nextcloud-client/default.nix
++++ b/pkgs/applications/networking/nextcloud-client/default.nix
+@@ -55,6 +55,10 @@ mkDerivation rec {
+     sqlite
+   ];
+ 
++  qtWrapperArgs = [
++    "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libsecret ]}"
++  ];
++
+   cmakeFlags = [
+     "-DCMAKE_INSTALL_LIBDIR=lib" # expected to be prefix-relative by build code setting RPATH
+     "-DNO_SHIBBOLETH=1" # allows to compile without qtwebkit
