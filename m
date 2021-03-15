@@ -1,38 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] convbin: 3.0 -> 3.4
-Date: Mon, 15 Mar 2021 10:37:29 +0000
-Message-ID: <116399.patch.929ea1b082f1@nixpkgs.nixlore.dev>
-In-Reply-To: <116399@nixpkgs.nixlore.dev>
-References: <116399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbabel3: Fix multiple output
+Date: Mon, 15 Mar 2021 10:39:09 +0000
+Message-ID: <116396.c799312622@nixpkgs.nixlore.dev>
+In-Reply-To: <116396@nixpkgs.nixlore.dev>
+References: <116396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116399/commits/929ea1b082f18fa57a2634e54936fec314fe5826
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116396#issuecomment-799312622
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/convbin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 116396` at 999ba6b4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/convbin/default.nix b/pkgs/tools/misc/convbin/default.nix
-index 7f57cab585bc..7405535edd43 100644
---- a/pkgs/tools/misc/convbin/default.nix
-+++ b/pkgs/tools/misc/convbin/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "convbin";
--  version = "3.0";
-+  version = "3.4";
- 
-   src = fetchFromGitHub {
-     owner = "mateoconlechuga";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0n502zj8igm583kbfvyv7zhd97vb71jac41ncb9jr2yz2v5ir8j9";
-+    sha256 = "sha256-JM9ixxOI3NnK3h54byFycTCJ/A+JTcNHKR71zxRed/s=";
-   };
- 
-   makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
+  1 package marked as broken and skipped:
+
+- libsForQt512.kalzium
+
+  3 packages built successfully:
+
+- libsForQt5.kalzium <https://gist.github.com/db1c6859828d90e3bf722295022afc69> (libsForQt515.kalzium ,plasma5Packages.kalzium)
+- libsForQt514.kalzium <https://gist.github.com/c21bc9aebcb8cd57a2dad62ff60b50ec>
+- openbabel <https://gist.github.com/2fdc2191daf7fbfb151072b1c078dd64> (openbabel3)
+
+--------
+
+Result of `nixpkgs-review pr 116396` at 999ba6b4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- libsForQt512.kalzium
+
+  3 packages built successfully:
+
+- libsForQt5.kalzium <https://gist.github.com/bd1aedba89953679b5ea07648919c8cb> (libsForQt515.kalzium ,plasma5Packages.kalzium)
+- libsForQt514.kalzium <https://gist.github.com/733699995abef23817ad0034300899f2>
+- openbabel <https://gist.github.com/ecfe3f46bbdd587ca4bde60459f11ed2> (openbabel3)
