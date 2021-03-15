@@ -1,15 +1,17 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: Remove the enableVaapi flag/option
-Date: Mon, 15 Mar 2021 11:14:24 +0000
-Message-ID: <116218.merged.1615806864@nixpkgs.nixlore.dev>
-In-Reply-To: <116218@nixpkgs.nixlore.dev>
-References: <116218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.21.74 -> 1.21.76
+Date: Mon, 15 Mar 2021 11:17:56 +0000
+Message-ID: <116130.c799338116@nixpkgs.nixlore.dev>
+In-Reply-To: <116130@nixpkgs.nixlore.dev>
+References: <116130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116218
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116130#issuecomment-799338116
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe3c3a2641bc659d7fdb17afb576d889aac8aba2.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/358
