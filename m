@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webdis: 0.1.11 -> 0.1.12
-Date: Mon, 15 Mar 2021 20:53:31 +0000
-Message-ID: <115701.merged.1615841611@nixpkgs.nixlore.dev>
-In-Reply-To: <115701@nixpkgs.nixlore.dev>
-References: <115701@nixpkgs.nixlore.dev>
+Subject: Re: update to projectm broke clementine
+Date: Mon, 15 Mar 2021 20:58:17 +0000
+Message-ID: <115772.c799747382@nixpkgs.nixlore.dev>
+In-Reply-To: <115772@nixpkgs.nixlore.dev>
+References: <115772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115701
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115772#issuecomment-799747382
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a71e3a52723e949fcb93b67e59fbeacceec7d4cf.
+This update to projectm fixes the issue: https://github.com/NixOS/nixpkgs/pull/116044
