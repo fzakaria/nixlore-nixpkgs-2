@@ -1,17 +1,15 @@
-From: "Hvassaa" <Hvassaa@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] touchegg: 1.1.1 -> 2.0.8
-Date: Mon, 15 Mar 2021 11:56:11 +0000
-Message-ID: <116393.c799360566@nixpkgs.nixlore.dev>
-In-Reply-To: <116393@nixpkgs.nixlore.dev>
-References: <116393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [20.09] imagemagick: 6.9.11-60 -> 6.9.12-3
+Date: Mon, 15 Mar 2021 12:05:25 +0000
+Message-ID: <116363.c799366574@nixpkgs.nixlore.dev>
+In-Reply-To: <116363@nixpkgs.nixlore.dev>
+References: <116363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116393#issuecomment-799360566
-X-GitHub-Login: Hvassaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116363#issuecomment-799366574
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The check from ofborg-eval `This PR does not cleanly list package outputs after merging.` gives the warning:
-```Warning: `stdenv.lib` is deprecated and will be removed in the next release. Please use `lib` instead.```
-I am not quite sure what the problem is. I tried fixing it in https://github.com/NixOS/nixpkgs/pull/116393/commits/d54f18ec5e346245e322984e19c7828224b600fb
+Proposal: make one commit renaming `default.nix` to `6.x.nix`. Then cherry-pick 7ac6fbfe5ae083da2020b8438ffc4e71c044ae15, 3210e91, and c528ddd. That will ease future backports.
