@@ -1,48 +1,50 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] octoprint.python.pkgs.displayprogress: init at 0.1.3
-Date: Mon, 15 Mar 2021 21:47:49 +0000
-Message-ID: <116474.patch.93279df201f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] octoprint.python.pkgs.telegram: init at 1.6.4
+Date: Mon, 15 Mar 2021 21:47:50 +0000
+Message-ID: <116474.patch.0593d850d951@nixpkgs.nixlore.dev>
 In-Reply-To: <116474@nixpkgs.nixlore.dev>
 References: <116474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116474/commits/93279df201f3abd39b5a68d0d4addb01bf2eb6df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116474/commits/0593d850d951a6ff9ee5854dd331d5f0be3fd994
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/octoprint/plugins.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ pkgs/applications/misc/octoprint/plugins.nix | 21 ++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
 diff --git a/pkgs/applications/misc/octoprint/plugins.nix b/pkgs/applications/misc/octoprint/plugins.nix
-index c94e52b271c5..332546a50564 100644
+index 332546a50564..549e1a0ba2f8 100644
 --- a/pkgs/applications/misc/octoprint/plugins.nix
 +++ b/pkgs/applications/misc/octoprint/plugins.nix
-@@ -90,6 +90,25 @@ in {
+@@ -278,6 +278,27 @@ in {
      };
    };
  
-+  displayprogress = buildPlugin rec {
-+    pname = "DisplayProgress";
-+    version = "0.1.3";
++  telegram = buildPlugin rec {
++    pname = "Telegram";
++    version = "1.6.4";
 +
 +    src = fetchFromGitHub {
-+      owner = "OctoPrint";
++      owner = "fabianonline";
 +      repo = "OctoPrint-${pname}";
 +      rev = version;
-+      sha256 = "080prvfwggl4vkzyi369vxh1n8231hrl8a44f399laqah3dn5qw4";
++      sha256 = "14d9f9a5m1prcikd7y26qks6c2ls6qq4b97amn24q5a8k5hbgl94";
 +    };
 +
++    propagatedBuildInputs = with super; [ pillow ];
++
 +    meta = with lib; {
-+      description = "Displays the job progress on the printer's display";
-+      homepage = "https://github.com/OctoPrint/OctoPrint-DisplayProgress";
++      description = "Plugin to send status messages and receive commands via Telegram messenger.";
++      homepage = "https://github.com/fabianonline/OctoPrint-Telegram";
 +      license = licenses.agpl3Only;
 +      maintainers = with maintainers; [ stunkymonkey ];
 +    };
 +  };
 +
-   displaylayerprogress = buildPlugin rec {
-     pname = "OctoPrint-DisplayLayerProgress";
-     version = "1.24.0";
+   themeify = buildPlugin rec {
+     pname = "Themeify";
+     version = "1.2.2";
