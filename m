@@ -1,23 +1,23 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "locallycompact" <locallycompact@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: Add back qtWrapperArgs
-Date: Tue, 16 Mar 2021 15:35:50 +0000
-Message-ID: <116408.rc595288871@nixpkgs.nixlore.dev>
-In-Reply-To: <116408.rc595184569@nixpkgs.nixlore.dev>
-References: <116408@nixpkgs.nixlore.dev> <116408.rc595184569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] haxe: 3.4.6 -> 4.2.1
+Date: Tue, 16 Mar 2021 15:51:48 +0000
+Message-ID: <116302.rc595303743@nixpkgs.nixlore.dev>
+In-Reply-To: <116302.rc594765161@nixpkgs.nixlore.dev>
+References: <116302@nixpkgs.nixlore.dev> <116302.rc594765161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116408#discussion_r595288871
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116302#discussion_r595303743
+X-GitHub-Login: locallycompact
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
-> @@ -55,6 +55,10 @@ mkDerivation rec {
->      sqlite
->    ];
->  
-> +  qtWrapperArgs = [
-> +    "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libsecret ]}"
+> diff --git a/pkgs/development/compilers/neko/default.nix b/pkgs/development/compilers/neko/default.nix
+> @@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+>      description = "A high-level dynamically typed programming language";
+>      homepage = "https://nekovm.org";
+>      license = licenses.lgpl21;
+> -    maintainers = [ maintainers.marcweber ];
+> +    maintainers = [ maintainers.locallycompact ];
 
-@zseri, can you explain what these changes do?
+He seems unresponsive and I have been wondering whether there would be a haxe update for several years already.
