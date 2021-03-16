@@ -1,27 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dateparser: run tests
-Date: Tue, 16 Mar 2021 12:50:09 +0000
-Message-ID: <115843.rc595137647@nixpkgs.nixlore.dev>
-In-Reply-To: <115843.rc595027498@nixpkgs.nixlore.dev>
-References: <115843@nixpkgs.nixlore.dev> <115843.rc595027498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vector: 0.10.0 -> 0.12.1
+Date: Tue, 16 Mar 2021 13:18:43 +0000
+Message-ID: <116017.c800250707@nixpkgs.nixlore.dev>
+In-Reply-To: <116017@nixpkgs.nixlore.dev>
+References: <116017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115843#discussion_r595137647
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116017#issuecomment-800250707
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dateparser/default.nix b/pkgs/development/python-modules/dateparser/default.nix
-> @@ -1,61 +1,54 @@
-> [...]
-> +  checkInputs = [
-> +    parameterized
-> +    pytestCheckHook
-> +    GitPython
-> +    ruamel_yaml
-> +  ];
-> +
-> +  pytestFlagsArray = [ "tests" ];
+Part of that is definitely just the use of `staging`, though... there's no available mac that can really make those rebuilds tolerable outside the Pro range.
 
-Without it. some tests from `dateparser_scripts/` are executed. I could use `disabledTestPaths` instead.
+I think we should probably just go ahead and let this percolate to `master` naturally, and issue darwin fixes as needed.
+
+I still haven't figured out the LevelDB thing.
