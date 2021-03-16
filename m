@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] kodi.packages: refactor, netflix: init at 1.14.1
-Date: Tue, 16 Mar 2021 08:45:48 +0000
-Message-ID: <116493.rc594963999@nixpkgs.nixlore.dev>
-In-Reply-To: <116493.patch.2d9ac443208a@nixpkgs.nixlore.dev>
-References: <116493@nixpkgs.nixlore.dev> <116493.patch.2d9ac443208a@nixpkgs.nixlore.dev>
+Date: Tue, 16 Mar 2021 08:46:25 +0000
+Message-ID: <116493.r612971429@nixpkgs.nixlore.dev>
+In-Reply-To: <116493@nixpkgs.nixlore.dev>
+References: <116493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116493#discussion_r594963999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116493#pullrequestreview-612971429
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi-packages/certifi/default.nix b/pkgs/applications/video/kodi-packages/certifi/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +
-> +  passthru.updateScript = addonUpdateScript {
-> +    attrPath = "kodi.packages.certifi";
-> +  };
-> +
-> +  meta = with lib; {
-> +    homepage = "https://certifi.io";
-> +    description = "Python package for providing Mozilla's CA Bundle";
-
-Missing maintainer.
+Sorry about the many comments but the meta sections could require some love.
