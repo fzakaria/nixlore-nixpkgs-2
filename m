@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode*: add libxshmfence to buildInputs
-Date: Tue, 16 Mar 2021 21:13:43 +0000
-Message-ID: <116553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode*: add libxshmfence to buildInputs
+Date: Tue, 16 Mar 2021 21:13:44 +0000
+Message-ID: <116553.patch.510171f2b6fb@nixpkgs.nixlore.dev>
+In-Reply-To: <116553@nixpkgs.nixlore.dev>
+References: <116553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116553/commits/510171f2b6fb7f2dbdc57e9d531a3758694b318f
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +19,27 @@ vscode is preparing to switch to electron 12.0.0 (https://github.com/microsoft/v
 This introduces libxshmfence to the buildInputs of generic.nix, allowing
 custom builds to reuse the same generic Nix. We'll also need this code
 as soon as a release with Electron 12.x is out.
-
-###### Motivation for this change
-vscode with native wayland support
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116553
-base-commit: b702a56d417647de4090ac56c0f18bdc7e646610
+ pkgs/applications/editors/vscode/generic.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+index 470683bad43f..e34a55238a93 100644
+--- a/pkgs/applications/editors/vscode/generic.nix
++++ b/pkgs/applications/editors/vscode/generic.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, makeDesktopItem
+-, unzip, libsecret, libXScrnSaver, wrapGAppsHook
++, unzip, libsecret, libXScrnSaver, libxshmfence, wrapGAppsHook
+ , gtk2, atomEnv, at-spi2-atk, autoPatchelfHook
+ , systemd, fontconfig, libdbusmenu
+ 
+@@ -63,7 +63,7 @@ in
+     buildInputs = (if stdenv.isDarwin
+       then [ unzip ]
+       else [ gtk2 at-spi2-atk wrapGAppsHook ] ++ atomEnv.packages)
+-        ++ [ libsecret libXScrnSaver ];
++        ++ [ libsecret libXScrnSaver libxshmfence ];
+ 
+     runtimeDependencies = lib.optional (stdenv.isLinux) [ (lib.getLib systemd) fontconfig.lib libdbusmenu ];
+ 
