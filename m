@@ -1,37 +1,46 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: =?utf-8?q?Samuel_Gr=C3=A4fenstein?= <git@samuelgrf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/24] treewide: don't reference aliases in packages
-Date: Tue, 16 Mar 2021 23:28:25 +0000
-Message-ID: <116564@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/24] treewide: gnome3.defaultIconTheme -> gnome3.adwaita-icon-theme
+Date: Tue, 16 Mar 2021 23:28:26 +0000
+Message-ID: <116564.patch.95173989739d@nixpkgs.nixlore.dev>
+In-Reply-To: <116564@nixpkgs.nixlore.dev>
+References: <116564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116564/commits/95173989739d6ac6e049aba3dc74b57903e5004a
 X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Fix building with `config.allowAliases = false;`.
-
-The only package rebuilds this causes are because of removing references to `perlPackages.TestMore` in https://github.com/NixOS/nixpkgs/commit/e5deebdf53c25cc38a58fb0bf8d51f0548503a04. This does not affect the packages in any way because TestMore has been merged into Perl and the alias already defines it as `null`:
-
-https://github.com/NixOS/nixpkgs/blob/496963f42819f4e20f5eea08da4c04b054aa4ce0/pkgs/top-level/perl-packages.nix#L23851
-https://github.com/NixOS/nixpkgs/blob/496963f42819f4e20f5eea08da4c04b054aa4ce0/pkgs/top-level/perl-packages.nix#L23783
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116564
-base-commit: 68d6ffc8d519df66dc2d233f8d8e71244b8a8529
+ pkgs/applications/science/electronics/kicad/default.nix | 2 +-
+ pkgs/applications/science/logic/coq/default.nix         | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
+index dcf51e657c4a..4b4acd90220a 100644
+--- a/pkgs/applications/science/electronics/kicad/default.nix
++++ b/pkgs/applications/science/electronics/kicad/default.nix
+@@ -186,7 +186,7 @@ stdenv.mkDerivation rec {
+   makeWrapperArgs = with passthru.libraries; [
+     "--prefix XDG_DATA_DIRS : ${base}/share"
+     "--prefix XDG_DATA_DIRS : ${hicolor-icon-theme}/share"
+-    "--prefix XDG_DATA_DIRS : ${gnome3.defaultIconTheme}/share"
++    "--prefix XDG_DATA_DIRS : ${gnome3.adwaita-icon-theme}/share"
+     "--prefix XDG_DATA_DIRS : ${wxGTK.gtk}/share/gsettings-schemas/${wxGTK.gtk.name}"
+     "--prefix XDG_DATA_DIRS : ${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}"
+     # wrapGAppsHook did these two as well, no idea if it matters...
+diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
+index 8713abe4bcff..2ac5a7dd6718 100644
+--- a/pkgs/applications/science/logic/coq/default.nix
++++ b/pkgs/applications/science/logic/coq/default.nix
+@@ -127,7 +127,7 @@ self = stdenv.mkDerivation {
+   buildInputs = [ ncurses ] ++ ocamlBuildInputs
+     ++ optionals buildIde
+       (if versionAtLeast "8.10"
+-       then [ ocamlPackages.lablgtk3-sourceview3 glib gnome3.defaultIconTheme wrapGAppsHook ]
++       then [ ocamlPackages.lablgtk3-sourceview3 glib gnome3.adwaita-icon-theme wrapGAppsHook ]
+        else [ ocamlPackages.lablgtk ]);
+ 
+   postPatch = ''
