@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.owl{,-base}: 1.0.0 -> 1.0.1
-Date: Tue, 16 Mar 2021 00:55:14 +0000
-Message-ID: <116489.c799862287@nixpkgs.nixlore.dev>
-In-Reply-To: <116489@nixpkgs.nixlore.dev>
-References: <116489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-network_2_6_3_1: disable test suite
+Date: Tue, 16 Mar 2021 00:57:31 +0000
+Message-ID: <116428.c799862926@nixpkgs.nixlore.dev>
+In-Reply-To: <116428@nixpkgs.nixlore.dev>
+References: <116428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116489#issuecomment-799862287
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116428#issuecomment-799862926
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build ocamlPackages.phylogenetics
+/rebase haskell-updates
