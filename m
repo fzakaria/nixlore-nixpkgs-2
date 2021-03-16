@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vector: 0.10.0 -> 0.12.1
-Date: Tue, 16 Mar 2021 04:50:23 +0000
-Message-ID: <116017.c799945611@nixpkgs.nixlore.dev>
-In-Reply-To: <116017@nixpkgs.nixlore.dev>
-References: <116017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xlog: 2.0.19 -> 2.0.20
+Date: Tue, 16 Mar 2021 07:13:20 +0000
+Message-ID: <115695.merged.1615878800@nixpkgs.nixlore.dev>
+In-Reply-To: <115695@nixpkgs.nixlore.dev>
+References: <115695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116017#issuecomment-799945611
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115695
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build takes 7 hours on my machine, I'll try to remember to trigger it before i go to sleep tonight.
+Merged into master as d4697cc2d114623669ad9c9c35580490e855195e.
