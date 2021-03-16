@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.dateparser: run tests
-Date: Tue, 16 Mar 2021 09:53:32 +0000
-Message-ID: <115843.rc595013802@nixpkgs.nixlore.dev>
+Date: Tue, 16 Mar 2021 10:02:45 +0000
+Message-ID: <115843.rc595020695@nixpkgs.nixlore.dev>
 In-Reply-To: <115843.rc594735633@nixpkgs.nixlore.dev>
 References: <115843@nixpkgs.nixlore.dev> <115843.rc594735633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115843#discussion_r595013802
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115843#discussion_r595020695
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      # install_requires
 >      dateutil pytz regex tzlocal
 
-Most python packages don't get there requires right. If it is not required at runtime it should be build or nativeBuildInputs depending if it is executed. If it is required at runtime this is fine.
+All four are imported outside of the tests.
