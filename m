@@ -1,23 +1,27 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] treewide: don't reference aliases in packages
-Date: Tue, 16 Mar 2021 23:42:07 +0000
-Message-ID: <116564.c800685008@nixpkgs.nixlore.dev>
-In-Reply-To: <116564@nixpkgs.nixlore.dev>
-References: <116564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.spacecookie: enable extra tests, install man pages
+Date: Tue, 16 Mar 2021 23:47:51 +0000
+Message-ID: <116560.rc595615639@nixpkgs.nixlore.dev>
+In-Reply-To: <116560.rc595606979@nixpkgs.nixlore.dev>
+References: <116560@nixpkgs.nixlore.dev> <116560.rc595606979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116564#issuecomment-800685008
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116560#discussion_r595615639
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116564` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1664,4 +1664,16 @@ self: super: {
+> [...]
+> +    # let testsuite discover the resulting binary
+> +    preCheck = ''
+> +      export SPACECOOKIE_TEST_BIN=./dist/build/spacecookie/spacecookie
+> +    '' + (old.preCheck or "");
+> +    # install man pages shipped in the sdist
+> +    postInstall = ''
+> +      install -Dm644 docs/man/*.1 -t "$out/share/man/man1"
+> +      install -Dm644 docs/man/*.5 -t "$out/share/man/man5"
 
-  5 packages built:
-
-- convos
-- perl530Packages.CatalystAuthenticationStoreLDAP
-- perl530Packages.NetLDAPServerTest
-- perl532Packages.CatalystAuthenticationStoreLDAP
-- perl532Packages.NetLDAPServerTest
+Indeed
