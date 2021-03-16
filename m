@@ -1,70 +1,88 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pytest-error-for-skips: init at 2.0.2
-Date: Tue, 16 Mar 2021 08:14:26 +0000
-Message-ID: <116505.patch.5b72839b7981@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.brother: 0.2.1 -> 0.2.2
+Date: Tue, 16 Mar 2021 08:14:27 +0000
+Message-ID: <116505.patch.1b6bac8a80cd@nixpkgs.nixlore.dev>
 In-Reply-To: <116505@nixpkgs.nixlore.dev>
 References: <116505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116505/commits/5b72839b7981aebdf9b09c4f012cf640ca60b9e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116505/commits/1b6bac8a80cd2fe8e1238b7185c4b656663db9f9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-error-for-skips/default.nix        | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-error-for-skips/default.nix
+ .../python-modules/brother/default.nix        | 36 ++++++++++++-------
+ 1 file changed, 23 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-error-for-skips/default.nix b/pkgs/development/python-modules/pytest-error-for-skips/default.nix
-new file mode 100644
-index 000000000000..60d3f16a1c97
---- /dev/null
-+++ b/pkgs/development/python-modules/pytest-error-for-skips/default.nix
-@@ -0,0 +1,31 @@
+diff --git a/pkgs/development/python-modules/brother/default.nix b/pkgs/development/python-modules/brother/default.nix
+index 3e86aac02f1f..e4f9d63bd6b1 100644
+--- a/pkgs/development/python-modules/brother/default.nix
++++ b/pkgs/development/python-modules/brother/default.nix
+@@ -1,25 +1,33 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, pytest
+ , pysnmp
+-, asynctest, pytestcov, pytestrunner, pytest-asyncio, pytest-trio, pytest-tornasync }:
++, pytest-asyncio
++, pytest-error-for-skips
++, pytest-runner
++, pytest-tornasync
++, pytest-trio
 +, pytestCheckHook
++, pythonOlder
 +}:
-+
-+buildPythonPackage rec {
-+  pname = "pytest-error-for-skips";
-+  version = "2.0.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "jankatins";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "04i4jd3bg4lgn2jfh0a0dzg3ml9b2bjv2ndia6b64w96r3r4p3qr";
-+  };
-+
-+  buildInputs = [ pytest ];
-+
-+  checkInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "pytest_error_for_skips" ];
-+
-+  meta = with lib; {
-+    description = "Pytest plugin to treat skipped tests a test failures";
-+    homepage = "https://github.com/jankatins/pytest-error-for-skips";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 53d99d3469f3..13438b0f3875 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6406,6 +6406,8 @@ in {
  
-   pytest-env = callPackage ../development/python-modules/pytest-env { };
+ buildPythonPackage rec {
+   pname = "brother";
+-  version = "0.2.1";
++  version = "0.2.2";
+   disabled = pythonOlder "3.8";
  
-+  pytest-error-for-skips = callPackage ../development/python-modules/pytest-error-for-skips { };
+   src = fetchFromGitHub {
+     owner = "bieniu";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-yOloGkOVhXcTt0PAjf3yWUItN1okO94DndRFsImiuz4=";
++    sha256 = "sha256-vIefcL3K3ZbAUxMFM7gbbTFdrnmufWZHcq4OA19SYXE=";
+   };
+ 
+-  # pytest-error-for-skips is not packaged
+   postPatch = ''
+     substituteInPlace pytest.ini \
+-      --replace " --error-for-skips" ""
+-    substituteInPlace setup.py \
+-      --replace "\"pytest-error-for-skips\"" ""
++      --replace "--cov --cov-report term-missing " ""
++    substituteInPlace requirements-test.txt \
++      --replace "pytest-cov" ""
+   '';
+ 
+   propagatedBuildInputs = [
+@@ -27,16 +35,18 @@ buildPythonPackage rec {
+   ];
+ 
+   checkInputs = [
+-    asynctest
+-    pytestcov
+-    pytestrunner
+     pytest-asyncio
+-    pytest-trio
++    pytest-error-for-skips
++    pytest-runner
+     pytest-tornasync
++    pytest-trio
++    pytestCheckHook
+   ];
+ 
++  pythonImportsCheck = [ "brother" ];
 +
-   pytest-expect = callPackage ../development/python-modules/pytest-expect { };
- 
-   pytest-factoryboy = callPackage ../development/python-modules/pytest-factoryboy { };
+   meta = with lib; {
+-    description = "Python wrapper for getting data from Brother laser and inkjet printers via SNMP.";
++    description = "Python wrapper for getting data from Brother laser and inkjet printers via SNMP";
+     homepage = "https://github.com/bieniu/brother";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ hexa ];
