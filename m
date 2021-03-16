@@ -1,15 +1,21 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-cbindgen: 0.17.0 -> 0.18.0
-Date: Tue, 16 Mar 2021 11:45:34 +0000
-Message-ID: <116448.c800189339@nixpkgs.nixlore.dev>
-In-Reply-To: <116448@nixpkgs.nixlore.dev>
-References: <116448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python37Packages.tensorflow-bin_2: fix tensorflow-bin_2 on mac
+Date: Tue, 16 Mar 2021 11:46:39 +0000
+Message-ID: <116496.c800189955@nixpkgs.nixlore.dev>
+In-Reply-To: <116496@nixpkgs.nixlore.dev>
+References: <116496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116448#issuecomment-800189339
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116496#issuecomment-800189955
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt do you know if we'll need this for the upcoming firefox release?
+The only package that evals for me is ``nix-build -A python37Packages.tensorflow-bin_2``. The others are disabled due to version constraints.
+
+And the python37 package then fails to build with:
+```
+  ERROR: Could not find a version that satisfies the requirement tensorboard<2.2.0,>=2.1.0 (from tensorflow-cpu)
+  ERROR: No matching distribution found for tensorboard<2.2.0,>=2.1
+```
