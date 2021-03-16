@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add .redist flag for licenses and auto-build all redist packages
-Date: Tue, 16 Mar 2021 03:45:58 +0000
-Message-ID: <97789.c799922259@nixpkgs.nixlore.dev>
-In-Reply-To: <97789@nixpkgs.nixlore.dev>
-References: <97789@nixpkgs.nixlore.dev>
+Subject: Re: chrony: Run as unprivileged user.
+Date: Tue, 16 Mar 2021 03:46:44 +0000
+Message-ID: <97718.c799922506@nixpkgs.nixlore.dev>
+In-Reply-To: <97718@nixpkgs.nixlore.dev>
+References: <97718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97789#issuecomment-799922259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97718#issuecomment-799922506
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
