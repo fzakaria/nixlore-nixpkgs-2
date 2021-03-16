@@ -1,15 +1,23 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] haxe: 3.4.6 -> 4.2.1
-Date: Tue, 16 Mar 2021 11:44:35 +0000
-Message-ID: <116302.c800188774@nixpkgs.nixlore.dev>
-In-Reply-To: <116302@nixpkgs.nixlore.dev>
-References: <116302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ocamlPackages.git: 3.3.0 -> 3.3.2; decompress: 1.2.0 -> 1.3.0; duff: 0.3 -> 0.4; and related updates
+Date: Tue, 16 Mar 2021 11:45:12 +0000
+Message-ID: <116486.rc595092232@nixpkgs.nixlore.dev>
+In-Reply-To: <116486.rc594961407@nixpkgs.nixlore.dev>
+References: <116486@nixpkgs.nixlore.dev> <116486.rc594961407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116302#issuecomment-800188774
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116486#discussion_r595092232
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Other packages are broken by extlib 1.7.8 we also need to care about. See the linked PR for a discussion of possible solutions. It seems we may need to keep to versions around after all if haxe 4.2.1 can't be made to work with a (patched) version of extlib 1.7.7.
+> diff --git a/pkgs/development/ocaml-modules/hxd/default.nix b/pkgs/development/ocaml-modules/hxd/default.nix
+> @@ -1,36 +1,37 @@
+>  { lib, buildDunePackage, fetchurl
+> -, dune-configurator, cmdliner, angstrom
+> -, rresult, stdlib-shims, fmt, fpath
+> +, dune-configurator, cmdliner
+> +, withLwt ? true, lwt
+
+Syntax error.
