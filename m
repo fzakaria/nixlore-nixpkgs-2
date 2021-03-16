@@ -1,240 +1,94 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] kodi.packages: add update script for addons from kodi repository
-Date: Tue, 16 Mar 2021 02:03:51 +0000
-Message-ID: <116493.patch.2d9ac443208a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] kodi.packages: refactor, netflix: init at 1.14.1
+Date: Tue, 16 Mar 2021 02:28:03 +0000
+Message-ID: <116493.c799894992@nixpkgs.nixlore.dev>
 In-Reply-To: <116493@nixpkgs.nixlore.dev>
 References: <116493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116493/commits/2d9ac443208ae5733fb9cb5b0eaa27e4a4c7c0fa
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116493#issuecomment-799894992
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../addon-update-script/default.nix           | 23 +++++++++++++++++++
- .../video/kodi-packages/certifi/default.nix   |  6 ++++-
- .../video/kodi-packages/chardet/default.nix   |  6 ++++-
- .../video/kodi-packages/idna/default.nix      |  6 ++++-
- .../inputstreamhelper/default.nix             |  6 ++++-
- .../video/kodi-packages/myconnpy/default.nix  |  6 ++++-
- .../video/kodi-packages/requests/default.nix  |  6 ++++-
- .../video/kodi-packages/signals/default.nix   |  6 ++++-
- .../video/kodi-packages/urllib3/default.nix   |  6 ++++-
- pkgs/top-level/kodi-packages.nix              |  4 ++++
- 10 files changed, 67 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/applications/video/kodi-packages/addon-update-script/default.nix
+Result of `nixpkgs-review pr 116493` at 581b7e5a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/video/kodi-packages/addon-update-script/default.nix b/pkgs/applications/video/kodi-packages/addon-update-script/default.nix
-new file mode 100644
-index 000000000000..17c1d45783fa
---- /dev/null
-+++ b/pkgs/applications/video/kodi-packages/addon-update-script/default.nix
-@@ -0,0 +1,23 @@
-+{ writeShellScript
-+, nix
-+, curl
-+, gzip
-+, xmlstarlet
-+, common-updater-scripts
-+}:
-+
-+{ attrPath }:
-+
-+let
-+  url = "http://mirrors.kodi.tv/addons/matrix/addons.xml.gz";
-+  updateScript = writeShellScript "update.sh" ''
-+    set -ex
-+
-+    attrPath=$1
-+    namespace=$(${nix}/bin/nix-instantiate $systemArg --eval -E "with import ./. {}; $attrPath.namespace" | tr -d '"')
-+    version=$(${curl}/bin/curl -s -L ${url} | ${gzip}/bin/gunzip -c | ${xmlstarlet}/bin/xml select -T -t -m "//addons/addon[@id='$namespace']" -v @version)
-+
-+    ${common-updater-scripts}/bin/update-source-version "$attrPath" "$version"
-+  '';
-+in
-+  [ updateScript attrPath ]
-diff --git a/pkgs/applications/video/kodi-packages/certifi/default.nix b/pkgs/applications/video/kodi-packages/certifi/default.nix
-index b27e612d86de..bfce47b7b2ce 100644
---- a/pkgs/applications/video/kodi-packages/certifi/default.nix
-+++ b/pkgs/applications/video/kodi-packages/certifi/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildKodiAddon, fetchzip }:
-+{ lib, buildKodiAddon, fetchzip, addonUpdateScript }:
- buildKodiAddon rec {
-   pname = "certifi";
-   namespace = "script.module.certifi";
-@@ -9,6 +9,10 @@ buildKodiAddon rec {
-     sha256 = "0vsd68izv1ix0hb1gm74qq3zff0sxmhfhjyh7y9005zzp2gpi62v";
-   };
- 
-+  passthru.updateScript = addonUpdateScript {
-+    attrPath = "kodi.packages.certifi";
-+  };
-+
-   meta = with lib; {
-     homepage = "https://certifi.io";
-     description = "Python package for providing Mozilla's CA Bundle";
-diff --git a/pkgs/applications/video/kodi-packages/chardet/default.nix b/pkgs/applications/video/kodi-packages/chardet/default.nix
-index 02ea0f54d526..1e37f6b46e2b 100644
---- a/pkgs/applications/video/kodi-packages/chardet/default.nix
-+++ b/pkgs/applications/video/kodi-packages/chardet/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildKodiAddon, fetchzip }:
-+{ lib, buildKodiAddon, fetchzip, addonUpdateScript }:
- buildKodiAddon rec {
-   pname = "chardet";
-   namespace = "script.module.chardet";
-@@ -9,6 +9,10 @@ buildKodiAddon rec {
-     sha256 = "05928dj4fsj2zg8ajdial3sdf8izddq64sr0al3zy1gqw91jp80f";
-   };
- 
-+  passthru.updateScript = addonUpdateScript {
-+    attrPath = "kodi.packages.chardet";
-+  };
-+
-   meta = with lib; {
-     homepage = "https://github.com/Freso/script.module.chardet";
-     description = "Universal encoding detector";
-diff --git a/pkgs/applications/video/kodi-packages/idna/default.nix b/pkgs/applications/video/kodi-packages/idna/default.nix
-index 96d317830fdc..abe5635e8281 100644
---- a/pkgs/applications/video/kodi-packages/idna/default.nix
-+++ b/pkgs/applications/video/kodi-packages/idna/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildKodiAddon, fetchzip }:
-+{ lib, buildKodiAddon, fetchzip, addonUpdateScript }:
- buildKodiAddon rec {
-   pname = "idna";
-   namespace = "script.module.idna";
-@@ -9,6 +9,10 @@ buildKodiAddon rec {
-     sha256 = "02s75fhfmbs3a38wvxba51aj3lv5bidshjdkl6yjfji6waxpr9xh";
-   };
- 
-+  passthru.updateScript = addonUpdateScript {
-+    attrPath = "kodi.packages.idna";
-+  };
-+
-   meta = with lib; {
-     homepage = "https://github.com/Freso/script.module.idna";
-     description = "Internationalized Domain Names for Python";
-diff --git a/pkgs/applications/video/kodi-packages/inputstreamhelper/default.nix b/pkgs/applications/video/kodi-packages/inputstreamhelper/default.nix
-index 3ccfdd1eb0dc..2bbcc6d9d2c3 100644
---- a/pkgs/applications/video/kodi-packages/inputstreamhelper/default.nix
-+++ b/pkgs/applications/video/kodi-packages/inputstreamhelper/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildKodiAddon, fetchzip }:
-+{ lib, buildKodiAddon, fetchzip, addonUpdateScript }:
- buildKodiAddon rec {
-   pname = "inputstreamhelper";
-   namespace = "script.module.inputstreamhelper";
-@@ -9,6 +9,10 @@ buildKodiAddon rec {
-     sha256 = "18lkksljfa57w69yklbldf7dgyykrm84pd10mdjdqdm88fdiiijk";
-   };
- 
-+  passthru.updateScript = addonUpdateScript {
-+    attrPath = "kodi.packages.inputstreamhelper";
-+  };
-+
-   meta = with lib; {
-     homepage = "https://github.com/emilsvennesson/script.module.inputstreamhelper";
-     description = "A simple Kodi module that makes life easier for add-on developers relying on InputStream based add-ons and DRM playback";
-diff --git a/pkgs/applications/video/kodi-packages/myconnpy/default.nix b/pkgs/applications/video/kodi-packages/myconnpy/default.nix
-index 386246122090..a1b255765242 100644
---- a/pkgs/applications/video/kodi-packages/myconnpy/default.nix
-+++ b/pkgs/applications/video/kodi-packages/myconnpy/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildKodiAddon, fetchzip }:
-+{ lib, buildKodiAddon, fetchzip, addonUpdateScript }:
- buildKodiAddon rec {
-   pname = "myconnpy";
-   namespace = "script.module.myconnpy";
-@@ -9,6 +9,10 @@ buildKodiAddon rec {
-     sha256 = "1cx3qdzw9lkkmbyvyrmc2i193is20fihn2sfl7kmv43f708vam0k";
-   };
- 
-+  passthru.updateScript = addonUpdateScript {
-+    attrPath = "kodi.packages.myconnpy";
-+  };
-+
-   meta = with lib; {
-     homepage = "http://dev.mysql.com/doc/connector-python/en/index.html";
-     description = "MySQL Connector/Python";
-diff --git a/pkgs/applications/video/kodi-packages/requests/default.nix b/pkgs/applications/video/kodi-packages/requests/default.nix
-index 73fa20f47fb7..05288b74b6c1 100644
---- a/pkgs/applications/video/kodi-packages/requests/default.nix
-+++ b/pkgs/applications/video/kodi-packages/requests/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildKodiAddon, fetchzip, certifi, chardet, idna, urllib3 }:
-+{ lib, buildKodiAddon, fetchzip, addonUpdateScript, certifi, chardet, idna, urllib3 }:
- buildKodiAddon rec {
-   pname = "requests";
-   namespace = "script.module.requests";
-@@ -16,6 +16,10 @@ buildKodiAddon rec {
-     urllib3
-   ];
- 
-+  passthru.updateScript = addonUpdateScript {
-+    attrPath = "kodi.packages.requests";
-+  };
-+
-   meta = with lib; {
-     homepage = "http://python-requests.org";
-     description = "Python HTTP for Humans";
-diff --git a/pkgs/applications/video/kodi-packages/signals/default.nix b/pkgs/applications/video/kodi-packages/signals/default.nix
-index 5ade48aa8139..9d49e632721f 100644
---- a/pkgs/applications/video/kodi-packages/signals/default.nix
-+++ b/pkgs/applications/video/kodi-packages/signals/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildKodiAddon, fetchzip }:
-+{ lib, buildKodiAddon, fetchzip, addonUpdateScript }:
- buildKodiAddon rec {
-   pname = "signals";
-   namespace = "script.module.addon.signals";
-@@ -9,6 +9,10 @@ buildKodiAddon rec {
-     sha256 = "1qcjbakch8hvx02wc01zv014nmzgn6ahc4n2bj5mzr114ppd3hjs";
-   };
- 
-+  passthru.updateScript = addonUpdateScript {
-+    attrPath = "kodi.packages.signals";
-+  };
-+
-   meta = with lib; {
-     homepage = "https://github.com/ruuk/script.module.addon.signals";
-     description = "Provides signal/slot mechanism for inter-addon communication";
-diff --git a/pkgs/applications/video/kodi-packages/urllib3/default.nix b/pkgs/applications/video/kodi-packages/urllib3/default.nix
-index 5d54aa6ea034..e81469879139 100644
---- a/pkgs/applications/video/kodi-packages/urllib3/default.nix
-+++ b/pkgs/applications/video/kodi-packages/urllib3/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildKodiAddon, fetchzip }:
-+{ lib, buildKodiAddon, fetchzip, addonUpdateScript }:
- buildKodiAddon rec {
-   pname = "urllib3";
-   namespace = "script.module.urllib3";
-@@ -9,6 +9,10 @@ buildKodiAddon rec {
-     sha256 = "080yq8ns0sag6rmdag1hjwi0whcmp35wzqjp3by92m81cpszs75q";
-   };
- 
-+  passthru.updateScript = addonUpdateScript {
-+    attrPath = "kodi.packages.urllib3";
-+  };
-+
-   meta = with lib; {
-     homepage = "https://urllib3.readthedocs.io/en/latest/";
-     description = "HTTP library with thread-safe connection pooling, file post, and more";
-diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
-index 0ff32f382173..f9b20dd2bc7e 100644
---- a/pkgs/top-level/kodi-packages.nix
-+++ b/pkgs/top-level/kodi-packages.nix
-@@ -30,6 +30,10 @@ let self = rec {
-     in
-       unique (modules ++ concatLists (catAttrs "requiredKodiAddons" modules));
- 
-+  # package update scripts
-+
-+  addonUpdateScript = callPackage ../applications/video/kodi-packages/addon-update-script { };
-+
-   # package builders
- 
-   buildKodiAddon = callPackage ../applications/video/kodi/build-kodi-addon.nix { };
+  9 packages built successfully:
+
+- kodiPackages.inputstream-adaptive <https://gist.github.com/06cb45a20e160a0919cea3ee24185068>
+- kodiPackages.joystick <https://gist.github.com/666cdecf29945e8530a7c1bf240a3e5e>
+- kodiPackages.pvr-hdhomerun <https://gist.github.com/fceef25633b034796dd291bca64e172d>
+- kodiPackages.pvr-hts <https://gist.github.com/108bfd8415c0d89991939b4641606063>
+- kodiPackages.pvr-iptvsimple <https://gist.github.com/23c421845faadeae44fb32bd487ea442>
+- kodiPackages.steam-controller <https://gist.github.com/ad784126f428feb9aff6d5444ef76777>
+- kodiPackages.svtplay <https://gist.github.com/27893cdbf9498c55078e3bd34196ff90>
+- kodiPackages.vfs-libarchive <https://gist.github.com/bcb7fd38c8d7f185cbef6ea473d11b1a>
+- kodiPackages.vfs-sftp <https://gist.github.com/7cb607a25c6aea96a333f5277abd504d>
+
+--------
+
+Result of `nixpkgs-review pr 116493` at 581b7e5a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  19 packages built successfully:
+
+- kodiPackages.certifi <https://gist.github.com/a597b6c898a5d93ee738d38dbf91dc98>
+- kodiPackages.chardet <https://gist.github.com/88e75587ee2d5f4a40913a6fc3ca3abf>
+- kodiPackages.idna <https://gist.github.com/2011cdaf53e7a8f0f16ad7808b48c4f8>
+- kodiPackages.inputstream-adaptive <https://gist.github.com/39be036e9fb491f0845c6afd7ef8b542>
+- kodiPackages.inputstreamhelper <https://gist.github.com/c4b91dd2f54464b9ec71567cd61960e6>
+- kodiPackages.joystick <https://gist.github.com/f01be2332194ff32cb6afdb58be2d998>
+- kodiPackages.kodi-platform <https://gist.github.com/718a6087f831db1dd5d17829689a444b>
+- kodiPackages.myconnpy <https://gist.github.com/9a36e1c8297703023bbb950bd4d3a1a1>
+- kodiPackages.netflix <https://gist.github.com/b8f0acdd189ba218fbef5b1841fa44a4>
+- kodiPackages.pvr-hdhomerun <https://gist.github.com/afd7eec3e76c9837101b1ac19b77284f>
+- kodiPackages.pvr-hts <https://gist.github.com/8a6c9c9022228b8465d25f82c697a96b>
+- kodiPackages.pvr-iptvsimple <https://gist.github.com/06aeb3d192069c8f331bf4d81beab40b>
+- kodiPackages.requests <https://gist.github.com/c36f7a0cba834ae29dd63876e58c9bef>
+- kodiPackages.signals <https://gist.github.com/7f20263776eba9ed5d4da7f321b7ba61>
+- kodiPackages.steam-controller <https://gist.github.com/8fdedee9bad079089f83d4e6d9a81db6>
+- kodiPackages.svtplay <https://gist.github.com/34b0e8bb33bfcac21a0f711cb2a8fa55>
+- kodiPackages.urllib3 <https://gist.github.com/17b0f418554b0a591fe74666fcde6749>
+- kodiPackages.vfs-libarchive <https://gist.github.com/4b3753f5380204f85710d02e57e85940>
+- kodiPackages.vfs-sftp <https://gist.github.com/81d251b5b551ef6d0bc9ba155c241040>
+
+  4 suggestions:
+
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license
+
+Near pkgs/applications/video/kodi-packages/kodi-platform/default.nix:14:3:
+```
+   |
+14 |   buildInputs = [ kodi libcec_platform tinyxml ];
+   |   ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/video/kodi-packages/kodi-platform/default.nix:14:3:
+```
+   |
+14 |   buildInputs = [ kodi libcec_platform tinyxml ];
+   |   ^
+```
+- warning: unused-argument
+
+Unused argument: `python3Packages`.
+Near pkgs/applications/video/kodi-packages/netflix/default.nix:1:89:
+```
+  |
+1 | { lib, buildKodiAddon, fetchFromGitHub, signals, inputstreamhelper, requests, myconnpy, python3Packages, toKodiAddon }:
+  |                                                                                         ^
+```
+- warning: unused-argument
+
+Unused argument: `toKodiAddon`.
+Near pkgs/applications/video/kodi-packages/netflix/default.nix:1:106:
+```
+  |
+1 | { lib, buildKodiAddon, fetchFromGitHub, signals, inputstreamhelper, requests, myconnpy, python3Packages, toKodiAddon }:
+  |                                                                                                          ^
+```
