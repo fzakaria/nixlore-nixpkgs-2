@@ -1,62 +1,38 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flexget: 3.1.103 -> 3.1.106
-Date: Tue, 16 Mar 2021 02:51:53 +0000
-Message-ID: <116494.c799903014@nixpkgs.nixlore.dev>
-In-Reply-To: <116494@nixpkgs.nixlore.dev>
-References: <116494@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] lib/systems: remove powerpc64 elfv1 support
+Date: Tue, 16 Mar 2021 03:02:59 +0000
+Message-ID: <116495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116494#issuecomment-799903014
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116495
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116494` at 1eb0d1e3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I was specifying the ELF ABI using -elfv1 and -elfv2 target config suffixes, which are nonstandard and no longer work with gnu-config.
 
-  6 packages built successfully:
+This was only added a couple weeks ago and I assume I'm the only user. It was a cool novelty to have the ability to easily build for elfv1 or elfv2 powerpc64, but I don't imagine anyone other than me will be sad it's gone.
 
-- flexget <https://gist.github.com/a44a7f5b6e4a34df613c6ed9143c2bb1>
-- python38Packages.APScheduler <https://gist.github.com/417d1c946a3024c2802bda82fb3c7a41>
-- python38Packages.python-telegram-bot <https://gist.github.com/7ea355e02f7b37ff763d68eb76f1ad68>
-- python39Packages.APScheduler <https://gist.github.com/fd987f960d449b8b40ce9c55a1826553>
-- python39Packages.python-telegram-bot <https://gist.github.com/39bb849680ae5e60bd9385bdf49db110>
-- vorta <https://gist.github.com/a5164a6081c433691e198be3792789b8>
+Fixes powerpc64 bootstrap tools.
+Closes https://github.com/NixOS/nixpkgs/issues/115312
 
-  1 suggestion:
+###### Motivation for this change
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+###### Things done
 
-Package does not have a maintainer. Consider adding yourself?
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Near pkgs/development/python-modules/APScheduler/default.nix:65:3:
-```
-   |
-65 |   meta = with lib; {
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 116494` at 1eb0d1e3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built successfully:
-
-- flexget <https://gist.github.com/68d2b1e5cb361906cfac860904dcd1b5>
-- python38Packages.APScheduler <https://gist.github.com/8609c30ccd15cc45d646c68df3e9e58d>
-- python38Packages.python-telegram-bot <https://gist.github.com/218370322739473e8c04c113ebd6eddd>
-- python39Packages.APScheduler <https://gist.github.com/d95c0de5da545d94d10b43684a0e313b>
-- python39Packages.python-telegram-bot <https://gist.github.com/e6fb0cff19f3934fac6fcd33f9411e69>
-- vorta <https://gist.github.com/e480b0c3c73db4bcc9014a853a7c3dad>
-
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/APScheduler/default.nix:65:3:
-```
-   |
-65 |   meta = with lib; {
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116495
+base-commit: 623851e197da048a7130969cf6cdc5ab134419ed
