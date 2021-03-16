@@ -1,21 +1,26 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.msldap: 0.3.27 -> 0.3.28
-Date: Tue, 16 Mar 2021 20:50:25 +0000
-Message-ID: <116550.c800595270@nixpkgs.nixlore.dev>
-In-Reply-To: <116550@nixpkgs.nixlore.dev>
-References: <116550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kwin: Unwrap executable name for desktop file search
+Date: Tue, 16 Mar 2021 20:52:33 +0000
+Message-ID: <116549.rc595532009@nixpkgs.nixlore.dev>
+In-Reply-To: <116549.rc595509493@nixpkgs.nixlore.dev>
+References: <116549@nixpkgs.nixlore.dev> <116549.rc595509493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116550#issuecomment-800595270
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116549#discussion_r595532009
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116550` at 6324cc32 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/desktops/plasma-5/kwin/default.nix b/pkgs/desktops/plasma-5/kwin/default.nix
+> @@ -37,6 +37,7 @@ mkDerivation {
+>    patches = [
+>      ./0001-follow-symlinks.patch
+>      ./0002-xwayland.patch
+> +    ./0001-NixOS-Unwrap-executable-name-for-.desktop-search.patch
 
-  3 packages built successfully:
+I don't think this is needed. `git format-patch` handles naming the file from the commit message. The prefix is to order patches *in a group*, so that e.g. patch 0002 happens after 0001, because the reverse will not necessarily apply.
 
-- python38Packages.lsassy <https://gist.github.com/87ba7623c71dea7bbfa1cf2897ff437d>
-- python38Packages.msldap <https://gist.github.com/69fd31b68832ed386b32053375c8aa25>
-- python38Packages.pypykatz <https://gist.github.com/2c12ab44b428c897f05d5c4b5719a1f1>
+`0001` here is fine as it is not linked to the other two patches. It can be applied before or after the other two patches.
+
+Or, let's say, let's see what the maintainer of the package thinks about that. But forcing arbitrary naming of the patch files compared to what the tooling gives is going to make it more awkward to work with.
