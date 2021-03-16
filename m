@@ -1,27 +1,37 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] kodi.packages: refactor, netflix: init at 1.14.1
-Date: Tue, 16 Mar 2021 08:38:55 +0000
-Message-ID: <116493.rc594959380@nixpkgs.nixlore.dev>
-In-Reply-To: <116493.patch.dd0d4cade891@nixpkgs.nixlore.dev>
-References: <116493@nixpkgs.nixlore.dev> <116493.patch.dd0d4cade891@nixpkgs.nixlore.dev>
+Subject: Re: nixos/mastodon: not working 'tootctl media remove' in cron
+Date: Tue, 16 Mar 2021 08:40:14 +0000
+Message-ID: <116418.c800067838@nixpkgs.nixlore.dev>
+In-Reply-To: <116418@nixpkgs.nixlore.dev>
+References: <116418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116493#discussion_r594959380
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116418#issuecomment-800067838
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi/build-kodi-binary-addon.nix b/pkgs/applications/video/kodi/build-kodi-binary-addon.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +, version
-> +, extraBuildInputs ? []
-> +, extraRuntimeDependencies ? []
-> +, extraInstallPhase ? "", ... } @ attrs:
-> +toKodiAddon (stdenv.mkDerivation ({
-> +  name = "kodi-" + name;
-> +
-> +  dontStrip = true;
+Found work variant:
+```
+  services.cron = {
+    enable = true;
+    systemCronJobs = [
+      "10 5 * * 3 root sudo su - mastodon -s /bin/sh -c 'mastodon-env tootctl media remove --days 14 --concurrency 4' > /dev/null 2>&1"
+      "10 5 * * 4 root sudo su - mastodon -s /bin/sh -c 'mastodon-env tootctl preview_cards remove --concurrency 4' > /dev/null 2>&1"
+      "10 2 * * * root sudo su - mastodon -s /bin/sh -c 'mastodon-env tootctl cache clear' > /dev/null 2>&1"
+      "10 3 * * * root sudo su - mastodon -s /bin/sh -c 'mastodon-env tootctl cache recount accounts --concurrency 4' > /dev/null 2>&1"
+      "10 4 * * * root sudo su - mastodon -s /bin/sh -c 'mastodon-env tootctl cache recount statuses --concurrency 4' > /dev/null 2>&1"
+    ];
+  };
 
-Why do we not want to strip?
+
+```
+
+
+```
+tail: /tmp/test.log: файл усечён
+
+Progress: |====================================================================|
+Removed 0 media attachments (approx. 0 байт) (DRY RUN)
+```
