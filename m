@@ -1,36 +1,32 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sudo: 1.9.6 -> 1.9.6p1
-Date: Tue, 16 Mar 2021 14:21:42 +0000
-Message-ID: <116524.patch.04b618792926@nixpkgs.nixlore.dev>
-In-Reply-To: <116524@nixpkgs.nixlore.dev>
-References: <116524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] awscli: 1.19.27 -> 1.19.28
+Date: Tue, 16 Mar 2021 14:22:08 +0000
+Message-ID: <116525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116524/commits/04b618792926cf2095d343732dc1a11023c6721c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116525
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/sudo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
-index cf4ccd9bcdfa..d8b99c51de2c 100644
---- a/pkgs/tools/security/sudo/default.nix
-+++ b/pkgs/tools/security/sudo/default.nix
-@@ -13,11 +13,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sudo";
--  version = "1.9.6";
-+  version = "1.9.6p1";
- 
-   src = fetchurl {
-     url = "https://www.sudo.ws/dist/${pname}-${version}.tar.gz";
--    sha256 = "sha256-YslYBJLNLn3WJztc/hl1YPLFCKg2SdHOT2HI7gL/OlU=";
-+    sha256 = "sha256-qenNwFj6/rnNPr+4ZMgXVeUk2YqgIhUnY/JbzoyjypA=";
-   };
- 
-   prePatch = ''
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116525
+base-commit: 9e2dea1753f491f3c6736fa18e83c5d9382c0fc3
