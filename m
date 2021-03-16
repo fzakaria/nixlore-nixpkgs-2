@@ -1,54 +1,31 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] vimPlugins.git-blame-nvim: init at 2021-02-20
-Date: Tue, 16 Mar 2021 15:44:46 +0000
-Message-ID: <116532.patch.b2165e882830@nixpkgs.nixlore.dev>
-In-Reply-To: <116532@nixpkgs.nixlore.dev>
-References: <116532@nixpkgs.nixlore.dev>
+Subject: packaging request: crate db
+Date: Tue, 16 Mar 2021 15:49:59 +0000
+Message-ID: <116533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116532/commits/b2165e8828305af548abb26ca91fe44b61c132f0
-X-GitHub-Login: onsails
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116533
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+**Project description**
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index fb168b3120cf..cca5dbd518e9 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -1605,6 +1605,18 @@ let
-     meta.homepage = "https://github.com/eagletmt/ghcmod-vim/";
-   };
- 
-+  git-blame-nvim = buildVimPluginFrom2Nix {
-+    pname = "git-blame-nvim";
-+    version = "2021-02-20";
-+    src = fetchFromGitHub {
-+      owner = "f-person";
-+      repo = "git-blame.nvim";
-+      rev = "0ae9a1bd371b92e666c55b64447d8f75d5c7665a";
-+      sha256 = "0i9gwpi00mn9mn20v8qz4q8v1dq79vq7f2i5f8ssnrgprqmc87zr";
-+    };
-+    meta.homepage = "https://github.com/f-person/git-blame.nvim/";
-+  };
-+
-   git-messenger-vim = buildVimPluginFrom2Nix {
-     pname = "git-messenger-vim";
-     version = "2021-02-28";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 1999d51e662f..d3e41050b0e2 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -115,6 +115,7 @@ ervandew/supertab
- esneider/YUNOcommit.vim
- euclidianAce/BetterLua.vim
- euclio/vim-markdown-composer
-+f-person/git-blame.nvim
- farmergreg/vim-lastplace
- fatih/vim-go
- fcpg/vim-osc52
+> CrateDB is a distributed SQL database that makes it simple to store and analyze massive amounts of machine data in real-time.
+>
+> CrateDB offers the scalability and flexibility typically associated with a NoSQL database, is designed to run on inexpensive commodity servers and can be deployed and run on any sort of network - from personal computers to multi-region hybrid clouds.
+>
+> The smallest CrateDB clusters can easily ingest tens of thousands of records per second. The data can be queried, ad-hoc, in parallel across the whole cluster in real time.
+
+**Metadata**
+
+* main dependencies: Java >=11 and Python >=3.7
+* build instrs: https://github.com/crate/crate/blob/master/devs/docs/basics.rst
+* homepage URL: https://crate.io/
+* source URL: on Github, https://github.com/crate/crate; tag name = `${version}`
+* license: Apache-2.0
+* platforms: `[x64 aarch64] && [linux windows mac]`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/116533
