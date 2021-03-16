@@ -1,46 +1,45 @@
 From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] electron_10: 10.3.0 -> 10.3.2
-Date: Tue, 16 Mar 2021 21:31:14 +0000
-Message-ID: <116554.patch.6e945033ed2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] electron_11: 11.2.1 -> 11.2.3
+Date: Tue, 16 Mar 2021 21:31:15 +0000
+Message-ID: <116554.patch.a2e15bc11b24@nixpkgs.nixlore.dev>
 In-Reply-To: <116554@nixpkgs.nixlore.dev>
 References: <116554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116554/commits/6e945033ed2e3ef872f10e4be90c38a680a78b93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116554/commits/a2e15bc11b241339cbbcc8eabe24af13e245d1be
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/electron/electron/releases/tag/v10.3.1
-https://github.com/electron/electron/releases/tag/v10.3.2
-(cherry picked from commit 60bbbec01c3ece5ce7b9a10eeda5ef7ce64376d0)
+https://github.com/electron/electron/releases/tag/v11.2.2
+https://github.com/electron/electron/releases/tag/v11.2.3
+(cherry picked from commit 7518755a8842568264b1489c3e03959158137009)
 ---
  pkgs/development/tools/electron/default.nix | 14 +++++++-------
  1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/tools/electron/default.nix b/pkgs/development/tools/electron/default.nix
-index ba2e7b9dfaea..7bb30379b9c0 100644
+index 7bb30379b9c0..7a3bdcb070ee 100644
 --- a/pkgs/development/tools/electron/default.nix
 +++ b/pkgs/development/tools/electron/default.nix
-@@ -79,13 +79,13 @@ rec {
-     headers = "0712160j1yvl9fmj2vm9lznkwnmji1hjzyicb4vis52lbrwx820l";
+@@ -88,12 +88,12 @@ rec {
+     headers = "00x71b18prc55pv3sykbzpmkxf8yjzf2cdnlqif993jab8fbwmqn";
    };
  
--  electron_10 = mkElectron "10.3.0" {
--    x86_64-linux = "1a4afb659400c7acca0734df1b981b867e5dfdd15d4d3b73fd276d87b682f089";
--    x86_64-darwin = "9c5cca484b28dc5cca89a7f1c77e65b3a04251f4eee740265c358efae351cb94";
--    i686-linux = "fcb298bca0ab229e92b92c418d3e352885ff4291f735a35c7822b3ca17ae8a86";
--    armv7l-linux = "48accf0fbef1f2d1a81e12c2e66b9280f871029b16947d0bebe036cf1fb71b1c";
--    aarch64-linux = "2c99b4ec87ba657c33efb3a7e907e3f3e315e87347954231cb8bae393c1c96fd";
--    headers = "1k97pfzxqrgw4y76js2chq13avgp9czin9q9mlh1zdf13bih96hj";
-+  electron_10 = mkElectron "10.3.2" {
-+    x86_64-linux = "e28748c813ddc69c611a47961d68ae2dc3761f547c509d9ce2c56c2c6eadc9a2";
-+    x86_64-darwin = "3120ae3eab94d9102003f6fa2dc833a0629295c7ec0e154b35f61116d55a4954";
-+    i686-linux = "13f42ad6ea0fa41553b8f50323d0baaa29272220a2e81ca5293ad4439cda1d79";
-+    armv7l-linux = "0e571f63697b8985782175af07bdd7069886195d9ccd7fc5c04578b4144ea922";
-+    aarch64-linux = "173551fa6cd3ca1fb52fab3bd3e7f0ffd3e4758e78a5174e6d636a45a282ab8f";
-+    headers = "00x71b18prc55pv3sykbzpmkxf8yjzf2cdnlqif993jab8fbwmqn";
+-  electron_11 = mkElectron "11.2.1" {
+-    x86_64-linux = "607d9d58c9a3b5c36461acc6bbe473bc604eee42a55c2c617ac46d095cf98abb";
+-    x86_64-darwin = "39d95668a3ea04bdc652ff9e2889c7a88f638534420e8e256679cbf4b7658a65";
+-    i686-linux = "59f226133d01fb6acf86fe98907964f79dcf2902054e5c4c9c4ff84a3ea88f4a";
+-    armv7l-linux = "85051d8eacf04aeec3dd74e46e7888d01bd4e6caf7ec2001122a1f3e11db44ee";
+-    aarch64-linux = "8aa9be5d6c139386390bad64f78b95756206a40fe4982fc9f199b67a7d06bec5";
+-    headers = "12sy8zzb0z654b85c5l1j8762nhwmkim1pbz1y3qzgbzvpbd5arq";
++  electron_11 = mkElectron "11.2.3" {
++    x86_64-linux = "9249901fd7b85a7f952abe0df2ce83a566df612ef3ee15cce488cb1d751bc94d";
++    x86_64-darwin = "e0b2784b25fd4a5ee4041d508d59bbb8386039c7ea7e9cea3e547c672f052b60";
++    i686-linux = "78b2dd2d7b5e891e695cd31c28ac5fa1e99967ff538b944aa9d1ec224e82a964";
++    armv7l-linux = "06178cd44792c7dceb72286460948cb7f575acba4e46cf72c154f243e93eaf65";
++    aarch64-linux = "e23f2572a6a66779aff5d7cf25149fd343b0eef420fbfa3e8c3742284ce6e613";
++    headers = "1yjc7zl7l5n3l2s2x3lbic2lc527alcd4mnwih7pjl5dhvdgmbm9";
    };
- 
-   electron_11 = mkElectron "11.2.1" {
+ }
