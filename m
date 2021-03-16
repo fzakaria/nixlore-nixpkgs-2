@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfslicer: init at 1.8.8
-Date: Tue, 16 Mar 2021 08:08:46 +0000
-Message-ID: <115627.rc594939560@nixpkgs.nixlore.dev>
-In-Reply-To: <115627.rc590828838@nixpkgs.nixlore.dev>
-References: <115627@nixpkgs.nixlore.dev> <115627.rc590828838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simgear: 2020.3.4 -> 2020.3.6
+Date: Tue, 16 Mar 2021 08:32:19 +0000
+Message-ID: <115594.c800063090@nixpkgs.nixlore.dev>
+In-Reply-To: <115594@nixpkgs.nixlore.dev>
+References: <115594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115627#discussion_r594939560
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115594#issuecomment-800063090
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/pdfslicer/default.nix b/pkgs/applications/misc/pdfslicer/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  pname = "pdfslicer";
-> +  version = "1.8.8";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "junrrein";
-> +    repo = "pdfslicer";
-> +    rev = "v${version}";
-> +    fetchSubmodules = true;
+> program called flightgear, which we don't appear to have in nixpkgs.
 
-I want to try doing that, but I won't have time for a while.
+???? the latest revision contains it
