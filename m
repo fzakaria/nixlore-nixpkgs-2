@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moinmoin: Fix usage of different root
-Date: Tue, 16 Mar 2021 03:46:01 +0000
-Message-ID: <94259.c799922274@nixpkgs.nixlore.dev>
-In-Reply-To: <94259@nixpkgs.nixlore.dev>
-References: <94259@nixpkgs.nixlore.dev>
+Subject: Re: xinit: startx upstream script creates a buggy X environment and requires patching
+Date: Tue, 16 Mar 2021 05:45:58 +0000
+Message-ID: <94375.c799970315@nixpkgs.nixlore.dev>
+In-Reply-To: <94375@nixpkgs.nixlore.dev>
+References: <94375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94259#issuecomment-799922274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94375#issuecomment-799970315
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
