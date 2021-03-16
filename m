@@ -1,17 +1,22 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "rskew" <rskew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] screen-message: 0.25 -> 0.26
-Date: Tue, 16 Mar 2021 04:05:37 +0000
-Message-ID: <115547.r612835914@nixpkgs.nixlore.dev>
-In-Reply-To: <115547@nixpkgs.nixlore.dev>
-References: <115547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiProlog: fix and document pack install
+Date: Tue, 16 Mar 2021 06:33:32 +0000
+Message-ID: <115381.rc594894044@nixpkgs.nixlore.dev>
+In-Reply-To: <115381.rc589251092@nixpkgs.nixlore.dev>
+References: <115381@nixpkgs.nixlore.dev> <115381.rc589251092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115547#pullrequestreview-612835914
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115381#discussion_r594894044
+X-GitHub-Login: rskew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/swi-prolog/default.nix b/pkgs/development/compilers/swi-prolog/default.nix
+> @@ -39,6 +69,8 @@ stdenv.mkDerivation {
+>  
+>    cmakeFlags = [ "-DSWIPL_INSTALL_IN_LIB=ON" ];
+>  
+> +  preInstall = "mkdir -p $out/lib/swipl/pack";
 
-Reviewed-by: rmcgibbo <rmcgibbo@users.noreply.github.com>
+Done
