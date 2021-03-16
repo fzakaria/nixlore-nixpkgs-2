@@ -1,27 +1,129 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] bepasty: 0.5.0 -> 1.0.0
-Date: Tue, 16 Mar 2021 07:59:38 +0000
-Message-ID: <116429.rc594934210@nixpkgs.nixlore.dev>
-In-Reply-To: <116429.patch.f3cd00858294@nixpkgs.nixlore.dev>
-References: <116429@nixpkgs.nixlore.dev> <116429.patch.f3cd00858294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.websocket_client: 0.57.0 -> 0.58.0, python3Packages.devolo-home-control-api: 0.16.0 -> 0.17.0
+Date: Tue, 16 Mar 2021 08:04:33 +0000
+Message-ID: <116265.c800045500@nixpkgs.nixlore.dev>
+In-Reply-To: <116265@nixpkgs.nixlore.dev>
+References: <116265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116429#discussion_r594934210
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116265#issuecomment-800045500
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xstatic-asciinema-player/default.nix b/pkgs/development/python-modules/xstatic-asciinema-player/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +
-> +  doCheck = false; # pypi version doesn't include tests
-> +
-> +  meta = {
-> +    description = "asciinema-player packaged for setuptools";
-> +    longDescription = ''
-> +      Web player for terminal session recordings (as produced by asciinema recorder)
-> +      that you can use on your website by simply adding <asciinema-player> tag
+Result of `nixpkgs-review pr 116265` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I don't think this description is very fitting here.
+  8 packages marked as broken and skipped:
+
+- awsebcli
+- mlflow-server
+- python38Packages.flower
+- python38Packages.mlflow
+- python38Packages.rl-coach
+- python39Packages.flower
+- python39Packages.mlflow
+- python39Packages.rl-coach
+
+  1 package failed to build:
+
+- python38Packages.gradient
+
+  96 packages built:
+
+- appdaemon
+- arion
+- aws-sam-cli
+- azure-cli
+- buildbot (python38Packages.buildbot)
+- buildbot-full (python38Packages.buildbot-full)
+- buildbot-ui (python38Packages.buildbot-ui)
+- dd-agent
+- docker-compose
+- errbot
+- fdroidserver
+- jellyfin-mpv-shim
+- ledger_agent (python38Packages.ledger_agent)
+- mpfshell
+- octoprint
+- onionshare
+- onionshare-gui
+- patroni
+- plex-mpv-shim
+- python38Packages.aioambient
+- python38Packages.aria2p
+- python38Packages.celery
+- python38Packages.devolo-home-control-api
+- python38Packages.django-raster
+- python38Packages.djmail
+- python38Packages.docker
+- python38Packages.docker-py
+- python38Packages.dockerspawner
+- python38Packages.flask-socketio
+- python38Packages.jellyfin-apiclient-python
+- python38Packages.jupyter-repo2docker
+- python38Packages.kubernetes
+- python38Packages.ledgerblue
+- python38Packages.libsoundtouch
+- python38Packages.moto
+- python38Packages.plexapi
+- python38Packages.praw
+- python38Packages.pushbullet
+- python38Packages.python-engineio
+- python38Packages.python-engineio_3
+- python38Packages.python-mpv-jsonipc
+- python38Packages.python-socketio
+- python38Packages.python-socketio_4
+- python38Packages.samsungctl
+- python38Packages.samsungtvws
+- python38Packages.slack-sdk
+- python38Packages.slackclient
+- python38Packages.sopel
+- python38Packages.tensorboardx
+- python38Packages.waterfurnace
+- python38Packages.websocket_client
+- python39Packages.aioambient
+- python39Packages.celery
+- python39Packages.devolo-home-control-api
+- python39Packages.django-raster
+- python39Packages.djmail
+- python39Packages.docker
+- python39Packages.docker-py
+- python39Packages.dockerspawner
+- python39Packages.flask-socketio
+- python39Packages.jellyfin-apiclient-python
+- python39Packages.jupyter-repo2docker
+- python39Packages.kubernetes
+- python39Packages.ledgerblue
+- python39Packages.libsoundtouch
+- python39Packages.moto
+- python39Packages.praw
+- python39Packages.pushbullet
+- python39Packages.python-engineio
+- python39Packages.python-engineio_3
+- python39Packages.python-socketio
+- python39Packages.python-socketio_4
+- python39Packages.samsungctl
+- python39Packages.samsungtvws
+- python39Packages.slack-sdk
+- python39Packages.slackclient
+- python39Packages.sopel
+- python39Packages.tensorboardx
+- python39Packages.waterfurnace
+- python39Packages.websocket_client
+- sourcehut.buildsrht
+- sourcehut.dispatchsrht
+- sourcehut.gitsrht
+- sourcehut.hgsrht
+- sourcehut.hubsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sourcehut.metasrht
+- sourcehut.pastesrht
+- sourcehut.todosrht
+- streamlink
+- streamlink-twitch-gui-bin
+- tts
+- ulauncher
+- weechatScripts.wee-slack
+- zeronet
