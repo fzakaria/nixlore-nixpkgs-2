@@ -1,27 +1,34 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sway: 1.5 -> 1.6; wlroots: 1.12 -> 1.13
-Date: Tue, 16 Mar 2021 21:00:06 +0000
-Message-ID: <116544.rc595536664@nixpkgs.nixlore.dev>
-In-Reply-To: <116544.patch.91fad635f070@nixpkgs.nixlore.dev>
-References: <116544@nixpkgs.nixlore.dev> <116544.patch.91fad635f070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nuclei: 2.2.0 -> 2.3.1
+Date: Tue, 16 Mar 2021 21:00:56 +0000
+Message-ID: <116551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116544#discussion_r595536664
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116551
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
-> @@ -2,23 +2,24 @@
-> [...]
-> -    sha256 = "1xsa3h8zhf29p0mi90baxpr76jkd9pd1gr97ky8cnjbcs4isj9j0";
-> +    sha256 = "0y3ycrvz72z8frvan12hv831v89vn8hx5v21q7w1y94izn8b08kk";
->    };
->  
->    patches = [
->      ./sway-config-no-nix-store-references.patch
->      ./load-configuration-from-etc.patch
-> +    ./sway-allow-wlroots-13.patch
+###### Motivation for this change
+Update to latest upstream release 2.3.1
 
-Is this a Nixpkgs-only patch?
+Change log: https://github.com/projectdiscovery/nuclei/releases/tag/v2.3.1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116551
+base-commit: 7144d47bb297e546cbb9e071554e9c667841b798
