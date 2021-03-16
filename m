@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] czkawka: init at 3.0.0
-Date: Tue, 16 Mar 2021 11:56:01 +0000
-Message-ID: <116441.merged.1615895761@nixpkgs.nixlore.dev>
-In-Reply-To: <116441@nixpkgs.nixlore.dev>
-References: <116441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/promtail: add supplementary groups option
+Date: Tue, 16 Mar 2021 11:56:21 +0000
+Message-ID: <116327.c800196002@nixpkgs.nixlore.dev>
+In-Reply-To: <116327@nixpkgs.nixlore.dev>
+References: <116327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116441
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116327#issuecomment-800196002
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fa9e2808fd5556ec36918a260bf27296c9a2fd6.
+While this is nice for convenience, you should just be able to specify that as `systemd.services.promtail.serviceConfig.SupplementaryGroups = [ "nginx" ];` in your system config and it should be merged, as those are lists of the same priority.
