@@ -1,12 +1,12 @@
 From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-deny: 0.8.8 -> 0.8.9
-Date: Tue, 16 Mar 2021 01:25:43 +0000
-Message-ID: <115805.r612780288@nixpkgs.nixlore.dev>
-In-Reply-To: <115805@nixpkgs.nixlore.dev>
-References: <115805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cvise: 2.2.0 -> 2.3.0
+Date: Tue, 16 Mar 2021 01:36:13 +0000
+Message-ID: <115825.r612783874@nixpkgs.nixlore.dev>
+In-Reply-To: <115825@nixpkgs.nixlore.dev>
+References: <115825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115805#pullrequestreview-612780288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115825#pullrequestreview-612783874
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,8 +14,8 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-![image](https://user-images.githubusercontent.com/641278/111242128-e961e500-85d4-11eb-9a79-9c587250ac98.png)
+Tested the [usage example](https://github.com/marxin/cvise#usage-example) manually, and it works.
 
-Seems to work fine (I think I'd need to make a proper config file for it to do what I want, but it runs and appears to generate interesting information.)
+![image](https://user-images.githubusercontent.com/641278/111242847-59249f80-85d6-11eb-906c-98c96b558aa4.png)
 
 Reviewed-by: rmcgibbo <rmcgibbo@users.noreply.github.com>
