@@ -1,39 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.slack-sdk: 3.4.0 -> 3.4.2
-Date: Tue, 16 Mar 2021 08:54:42 +0000
-Message-ID: <116506.patch.7c221f98caf7@nixpkgs.nixlore.dev>
-In-Reply-To: <116506@nixpkgs.nixlore.dev>
-References: <116506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.brother: 0.2.1 -> 0.2.2
+Date: Tue, 16 Mar 2021 08:57:00 +0000
+Message-ID: <116505.rc594972088@nixpkgs.nixlore.dev>
+In-Reply-To: <116505.patch.5b72839b7981@nixpkgs.nixlore.dev>
+References: <116505@nixpkgs.nixlore.dev> <116505.patch.5b72839b7981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116506/commits/7c221f98caf74045665140a45c5e9b954020a1f4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116505#discussion_r594972088
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/slack-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pytest-error-for-skips/default.nix b/pkgs/development/python-modules/pytest-error-for-skips/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "jankatins";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "04i4jd3bg4lgn2jfh0a0dzg3ml9b2bjv2ndia6b64w96r3r4p3qr";
+> +  };
+> +
+> +  propagatedBuildInputs = [ pytest ];
 
-diff --git a/pkgs/development/python-modules/slack-sdk/default.nix b/pkgs/development/python-modules/slack-sdk/default.nix
-index cb491cf60078..195bd720615c 100644
---- a/pkgs/development/python-modules/slack-sdk/default.nix
-+++ b/pkgs/development/python-modules/slack-sdk/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage rec {
-   pname = "slack-sdk";
--  version = "3.4.0";
-+  version = "3.4.2";
-   disabled = !isPy3k;
- 
-   src = fetchFromGitHub {
-     owner = "slackapi";
-     repo = "python-slack-sdk";
-     rev = "v${version}";
--    sha256 = "sha256-WlHVorltN8Apq0MZUStPlJZKbBFSbnAoIBQUZYGdDiY=";
-+    sha256 = "sha256-AbQqe6hCy6Ke5lwKHFWLJlXv7HdDApYYK++SPNQ2Nxg=";
-   };
- 
-   propagatedBuildInputs = [
+```suggestion
+  buildInputs = [ pytest ];
+```
+Otherwise we can't easily overwrite the pytest version.
