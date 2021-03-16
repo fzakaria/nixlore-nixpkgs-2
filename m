@@ -1,27 +1,24 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Second attempt at adding PeerTube package
-Date: Mon, 15 Mar 2021 17:17:56 +0000
-Message-ID: <106492.rc594531677@nixpkgs.nixlore.dev>
-In-Reply-To: <106492.rc593804099@nixpkgs.nixlore.dev>
-References: <106492@nixpkgs.nixlore.dev> <106492.rc593804099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ircdHybrid: 8.2.35 -> 8.2.36
+Date: Tue, 16 Mar 2021 22:58:32 +0000
+Message-ID: <106411.c800667519@nixpkgs.nixlore.dev>
+In-Reply-To: <106411@nixpkgs.nixlore.dev>
+References: <106411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106492#discussion_r594531677
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106411#issuecomment-800667519
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
-> @@ -0,0 +1,186 @@
-> [...]
-> +      "${name}" = {
-> +        inherit uid;
-> +        group = cfg.group;
-> +        description = "Peertube user";
-> +        home = cfg.runtimeDir;
-> +        useDefaultShell = true;
-> +        # todo: fix this. needed for postgres authentication
-> +        password = "peertube";
-
-@stevenroose see https://github.com/stevenroose/nixpkgs/pull/2. Feel free to squash the commits after merging. You can keep me as co-author if you like.
+It built for me.
+```
+Result of `nixpkgs-review pr 106411` at 4a8aa292 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+<details>
+  <summary>1 package built successfully:</summary>
+  <ul>
+    <li>ircdHybrid</li>
+  </ul>
+</details>
+```
