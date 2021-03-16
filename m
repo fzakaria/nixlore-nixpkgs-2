@@ -1,45 +1,23 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode*: add libxshmfence to buildInputs
-Date: Tue, 16 Mar 2021 21:13:44 +0000
-Message-ID: <116553.patch.510171f2b6fb@nixpkgs.nixlore.dev>
-In-Reply-To: <116553@nixpkgs.nixlore.dev>
-References: <116553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] operator-sdk: 1.4.2 -> 1.5.0
+Date: Tue, 16 Mar 2021 21:14:23 +0000
+Message-ID: <116546.r613729994@nixpkgs.nixlore.dev>
+In-Reply-To: <116546@nixpkgs.nixlore.dev>
+References: <116546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116553/commits/510171f2b6fb7f2dbdc57e9d531a3758694b318f
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116546#pullrequestreview-613729994
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Like recent chrom[e,ium], Electron >= 12 applications need libxshmfence.
+Approved.
 
-vscode is preparing to switch to electron 12.0.0 (https://github.com/microsoft/vscode/tree/electron-12.x.y).
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/116546#issuecomment-800591006)
+- [ ] all depending packages build
+- [x] tested on x86_64
 
-This introduces libxshmfence to the buildInputs of generic.nix, allowing
-custom builds to reuse the same generic Nix. We'll also need this code
-as soon as a release with Electron 12.x is out.
----
- pkgs/applications/editors/vscode/generic.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update looks good to me.
 
-diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-index 470683bad43f..e34a55238a93 100644
---- a/pkgs/applications/editors/vscode/generic.nix
-+++ b/pkgs/applications/editors/vscode/generic.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, makeDesktopItem
--, unzip, libsecret, libXScrnSaver, wrapGAppsHook
-+, unzip, libsecret, libXScrnSaver, libxshmfence, wrapGAppsHook
- , gtk2, atomEnv, at-spi2-atk, autoPatchelfHook
- , systemd, fontconfig, libdbusmenu
- 
-@@ -63,7 +63,7 @@ in
-     buildInputs = (if stdenv.isDarwin
-       then [ unzip ]
-       else [ gtk2 at-spi2-atk wrapGAppsHook ] ++ atomEnv.packages)
--        ++ [ libsecret libXScrnSaver ];
-+        ++ [ libsecret libXScrnSaver libxshmfence ];
- 
-     runtimeDependencies = lib.optional (stdenv.isLinux) [ (lib.getLib systemd) fontconfig.lib libdbusmenu ];
- 
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
