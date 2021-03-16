@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gphoto2: 2.5.26 -> 2.5.27
-Date: Sun, 14 Mar 2021 23:59:58 +0000
-Message-ID: <114068.merged.1615766398@nixpkgs.nixlore.dev>
-In-Reply-To: <114068@nixpkgs.nixlore.dev>
-References: <114068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluez: 5.55 -> 5.56
+Date: Tue, 16 Mar 2021 14:49:41 +0000
+Message-ID: <114126.c800324882@nixpkgs.nixlore.dev>
+In-Reply-To: <114126@nixpkgs.nixlore.dev>
+References: <114126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114068
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114126#issuecomment-800324882
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de61d42596fac0539d82cccd573b37d9ccf6b0ed.
+Out of curiosity is there a reason this is not in `master` ?
