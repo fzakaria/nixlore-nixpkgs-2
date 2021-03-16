@@ -1,29 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] professor: init at 2.3.3
-Date: Tue, 16 Mar 2021 08:25:07 +0000
-Message-ID: <116487.rc594949639@nixpkgs.nixlore.dev>
-In-Reply-To: <116487.patch.7adf3f81277a@nixpkgs.nixlore.dev>
-References: <116487@nixpkgs.nixlore.dev> <116487.patch.7adf3f81277a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.tzdata: run tests
+Date: Tue, 16 Mar 2021 08:27:48 +0000
+Message-ID: <116432.c800059969@nixpkgs.nixlore.dev>
+In-Reply-To: <116432@nixpkgs.nixlore.dev>
+References: <116432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116487#discussion_r594949639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116432#issuecomment-800059969
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -28281,6 +28281,10 @@ in
->  
->    elmerfem = callPackage ../applications/science/physics/elmerfem {};
->  
-> +  professor = callPackage ../applications/science/physics/professor {
-> +    python = python3;
-> +  };
-> +
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-```suggestion
-  professor = callPackage ../applications/science/physics/professor { };
+Result of `nixpkgs-review pr 116432` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-I think we could replace python with python3 but not that important.
+2 packages built:
+
+- python38Packages.tzdata
+- python39Packages.tzdata
