@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.yapf: 0.30.0 -> 0.31.0
-Date: Tue, 16 Mar 2021 23:40:27 +0000
-Message-ID: <116523.rc595613050@nixpkgs.nixlore.dev>
-In-Reply-To: <116523.rc595585590@nixpkgs.nixlore.dev>
-References: <116523@nixpkgs.nixlore.dev> <116523.rc595585590@nixpkgs.nixlore.dev>
+Date: Tue, 16 Mar 2021 23:42:00 +0000
+Message-ID: <116523.rc595613599@nixpkgs.nixlore.dev>
+In-Reply-To: <116523.rc595597077@nixpkgs.nixlore.dev>
+References: <116523@nixpkgs.nixlore.dev> <116523.rc595597077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116523#discussion_r595613050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116523#discussion_r595613599
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/yapf/default.nix b/pkgs/development/python-modules/yapf/default.nix
 > @@ -1,19 +1,56 @@
 > [...]
-> +      throughout the project and there's no point arguing about style in every
-> +      code review.
+> +    setuptools
+> +  ];
+> +  checkInputs = [
+> +    nose
+> +  ];
 > +
-> +      The ultimate goal is that the code YAPF produces is as good as the code
-> +      that a programmer would write if they were following the style guide. It
-> +      takes away some of the drudgery of maintaining your code.
-> +    '';
-> +    license = licenses.asl20;
+> +  checkPhase = ''
+> +    nosetests
 
-Pretty-formatting like this is superfluous.
+`Test`? Why not `Check`? I am confused.
