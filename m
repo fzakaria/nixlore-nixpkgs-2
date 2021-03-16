@@ -1,94 +1,96 @@
 From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heimdal: python2 -> python3
-Date: Tue, 16 Mar 2021 19:17:41 +0000
-Message-ID: <116543.c800537312@nixpkgs.nixlore.dev>
-In-Reply-To: <116543@nixpkgs.nixlore.dev>
-References: <116543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdkafka: python2 -> python3
+Date: Tue, 16 Mar 2021 19:25:13 +0000
+Message-ID: <116542.r613642752@nixpkgs.nixlore.dev>
+In-Reply-To: <116542@nixpkgs.nixlore.dev>
+References: <116542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116543#issuecomment-800537312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116542#pullrequestreview-613642752
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116543` at 08d0cc05 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages skipped due to time constraints:
+LGTM
 
-- citrix_workspace (citrix_workspace_21_01_0)
-- citrix_workspace_20_04_0
-- citrix_workspace_20_06_0
-- citrix_workspace_20_09_0
-- citrix_workspace_20_10_0
-- citrix_workspace_20_12_0
+------------
 
-  1 package built successfully:
+Result of `nixpkgs-review pr 116542` at 7c7c004a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- heimdal <https://gist.github.com/8a275d394d29b0231a92a86f53f46526> (libheimdal)
+  3 packages marked as broken and skipped:
 
-  2 suggestions:
+- bareos
+- samba4Full
+- sambaFull
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+  1 package failed to build because of an internal bot OOM condition:
 
-Package does not have a maintainer. Consider adding yourself?
+- vector <https://gist.github.com/f948775972b13a2d2ad8ba2b2da1d755>
 
-Near pkgs/development/libraries/kerberos/heimdal.nix:91:3:
-```
-   |
-91 |   meta = {
-   |   ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+  5 packages skipped due to time constraints:
 
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/development/libraries/kerberos/heimdal.nix:21:15:
-```
-   |
-21 |   patches = [ ./heimdal-make-missing-headers.patch ];
-   |               ^
-```
-----------------
+- ceph (ceph-dev)
+- ceph-client
+- clickhouse
+- libceph
+- qemu_full
 
-Result of `nixpkgs-review pr 116543` at 08d0cc05 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+  16 packages built successfully:
 
-  8 packages skipped due to time constraints:
+- collectd <https://gist.github.com/b01604b6f1a997c0014d426d1b5928aa>
+- collectd-data <https://gist.github.com/3e06fa873ed3925cba86274018de0510>
+- haskellPackages.haskakafka <https://gist.github.com/71217a44eea9e0e23b87a8a70db12a29>
+- haskellPackages.hw-kafka-client <https://gist.github.com/c49401428c34343cf180600c6bf774d4>
+- haskellPackages.hw-kafka-conduit <https://gist.github.com/2c67bb98f40099b630bb05418571ffbd>
+- haskellPackages.pipes-kafka <https://gist.github.com/813e67cee8ed6be41312f263307f82dd>
+- kafkacat <https://gist.github.com/1962c9dbf10d62b1c587f7fb32f8ec77>
+- php73Extensions.rdkafka <https://gist.github.com/d3258248e12b56255d654cfc5640a8ad>
+- php74Extensions.rdkafka <https://gist.github.com/fd53d7be128e8fee006cf5bb437b1529>
+- php80Extensions.rdkafka <https://gist.github.com/da4f9a770f411768702526af24b3b331>
+- python38Packages.confluent-kafka <https://gist.github.com/c89e92aafa34122ff703c3943b80a017>
+- python38Packages.streamz <https://gist.github.com/be7a103dcb563232bd33ff250b813bfe>
+- python39Packages.confluent-kafka <https://gist.github.com/5e28334dc3413635b17364378cf92efe>
+- python39Packages.streamz <https://gist.github.com/79acfcd79dc4a4bb6cf8671f2eabe667>
+- rdkafka <https://gist.github.com/05c77b616b010882df080905135b262f>
+- rsyslog <https://gist.github.com/fa2d8eeadb29ad12967ce5b48d87535d>
 
-- citrix_workspace (citrix_workspace_21_01_0)
-- citrix_workspace_20_04_0
-- citrix_workspace_20_06_0
-- citrix_workspace_20_09_0
-- citrix_workspace_20_10_0
-- citrix_workspace_20_12_0
-- firefox-beta-bin-unwrapped
-- firefox-devedition-bin-unwrapped
+-----------
 
-  5 packages built successfully:
+Result of `nixpkgs-review pr 116542` at 7c7c004a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- dropbox
-- dropbox-cli <https://gist.github.com/945e05f343df67c61bd58f728a041362>
-- firefox-bin-unwrapped <https://gist.github.com/04b87192136c0fd3776ac53aaaba0d06>
-- heimdal <https://gist.github.com/d1a02a7c2ec2bbd5b1de47c96ed321df> (libheimdal)
-- mate.caja-dropbox <https://gist.github.com/fc03c2af7ae47945bd080b8731953648>
+  4 packages marked as broken and skipped:
 
-  2 suggestions:
+- bareos
+- clickhouse
+- python38Packages.streamz
+- python39Packages.streamz
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+  1 package failed to build because of an internal bot OOM condition:
 
-Package does not have a maintainer. Consider adding yourself?
+- vector <https://gist.github.com/165e3f8fbc57ad78adc3ff0ff7b074f9>
 
-Near pkgs/development/libraries/kerberos/heimdal.nix:91:3:
-```
-   |
-91 |   meta = {
-   |   ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+  4 packages skipped due to time constraints:
 
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/development/libraries/kerberos/heimdal.nix:21:15:
-```
-   |
-21 |   patches = [ ./heimdal-make-missing-headers.patch ];
-   |               ^
-```
+- ceph (ceph-dev)
+- ceph-client
+- libceph
+- qemu_full
+
+  11 packages built successfully:
+
+- collectd <https://gist.github.com/621b8d96cee7c15bf56a0f70ad8882cd>
+- collectd-data <https://gist.github.com/9ce0a1f3a0c9c3ed65944e3ced90fe08>
+- haskellPackages.haskakafka <https://gist.github.com/86b0b2a8cd8ab58d44ba96141a5abda1>
+- haskellPackages.hw-kafka-client <https://gist.github.com/18705d7dadfe5bd7ed69065ed1002579>
+- haskellPackages.hw-kafka-conduit <https://gist.github.com/03946ad8adc8dddd6b96d6319203e746>
+- haskellPackages.pipes-kafka <https://gist.github.com/b641ac332a667d3fee635a25c9ef17bd>
+- kafkacat <https://gist.github.com/8c896a32375784c5f268c73f5756328b>
+- python38Packages.confluent-kafka <https://gist.github.com/63d93c27da23b878e652551fd4b677a6>
+- python39Packages.confluent-kafka <https://gist.github.com/ec145562a0fdd93c20fcf4f1e0f139a8>
+- rdkafka <https://gist.github.com/c3a296cb05a6a347b77d42012fa2029c>
+- rsyslog <https://gist.github.com/305facc57eefc7ba1215c3f0d917c306>
+
+Reviewed-by: rmcgibbo <rmcgibbo@users.noreply.github.com>
