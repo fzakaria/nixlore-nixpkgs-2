@@ -1,23 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.tzdata: run tests
-Date: Tue, 16 Mar 2021 08:27:48 +0000
-Message-ID: <116432.c800059969@nixpkgs.nixlore.dev>
+Date: Tue, 16 Mar 2021 08:28:05 +0000
+Message-ID: <116432.merged.1615883285@nixpkgs.nixlore.dev>
 In-Reply-To: <116432@nixpkgs.nixlore.dev>
 References: <116432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116432#issuecomment-800059969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116432
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 116432` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-2 packages built:
-
-- python38Packages.tzdata
-- python39Packages.tzdata
+Merged into staging as 8eadf113b745ad2117d5f8535267442a7831d573.
