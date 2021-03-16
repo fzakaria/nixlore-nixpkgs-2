@@ -1,32 +1,40 @@
-From: "Petter S. Storvik" <petterstorvik@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libplctag: fix incorrect spelling of repo
-Date: Tue, 16 Mar 2021 21:10:14 +0000
-Message-ID: <116552.patch.e1f5932aac0e@nixpkgs.nixlore.dev>
-In-Reply-To: <116552@nixpkgs.nixlore.dev>
-References: <116552@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode*: add libxshmfence to buildInputs
+Date: Tue, 16 Mar 2021 21:13:43 +0000
+Message-ID: <116553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116552/commits/e1f5932aac0e9373d78c8199bcd8a42026e9fe9d
-X-GitHub-Login: storvik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116553
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/development/libraries/libplctag/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Like recent chrom[e,ium], Electron >= 12 applications need libxshmfence.
 
-diff --git a/pkgs/development/libraries/libplctag/default.nix b/pkgs/development/libraries/libplctag/default.nix
-index b7249f364e24..ba39926576dd 100644
---- a/pkgs/development/libraries/libplctag/default.nix
-+++ b/pkgs/development/libraries/libplctag/default.nix
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchFromGitHub {
-     owner = "libplctag";
--    repo = "libpcltag";
-+    repo = "libplctag";
-     rev = "v${version}";
-     sha256 = "0brmzr863chybm5y0q5hld5mhf6kx0bl4dddr7j69adlraak7x6s";
-   };
+vscode is preparing to switch to electron 12.0.0 (https://github.com/microsoft/vscode/tree/electron-12.x.y).
+
+This introduces libxshmfence to the buildInputs of generic.nix, allowing
+custom builds to reuse the same generic Nix. We'll also need this code
+as soon as a release with Electron 12.x is out.
+
+###### Motivation for this change
+vscode with native wayland support
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116553
+base-commit: b702a56d417647de4090ac56c0f18bdc7e646610
