@@ -1,42 +1,66 @@
-From: "Sascha Grunert" <sgrunert@redhat.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ginkgo: 1.15.1 -> 1.15.2
-Date: Tue, 16 Mar 2021 12:51:26 +0000
-Message-ID: <116519.patch.0338730140aa@nixpkgs.nixlore.dev>
-In-Reply-To: <116519@nixpkgs.nixlore.dev>
-References: <116519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mmv: 1.01b -> 2.0
+Date: Tue, 16 Mar 2021 12:52:08 +0000
+Message-ID: <116518.c800232102@nixpkgs.nixlore.dev>
+In-Reply-To: <116518@nixpkgs.nixlore.dev>
+References: <116518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116519/commits/0338730140aa44f1f7c2cce354ebe89f25af0b46
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116518#issuecomment-800232102
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sascha Grunert <sgrunert@redhat.com>
----
- pkgs/development/tools/ginkgo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Build fails
 
-diff --git a/pkgs/development/tools/ginkgo/default.nix b/pkgs/development/tools/ginkgo/default.nix
-index fbbb773519ab..437013e1af2b 100644
---- a/pkgs/development/tools/ginkgo/default.nix
-+++ b/pkgs/development/tools/ginkgo/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "ginkgo";
--  version = "1.15.1";
-+  version = "1.15.2";
- 
-   src = fetchFromGitHub {
-     owner = "onsi";
-     repo = "ginkgo";
-     rev = "v${version}";
--    sha256 = "sha256-w2eP8mDGHHZGYQUU7lOe7gp3tdr9VO/NP5fFBWOWt/A=";
-+    sha256 = "sha256-lZ2PIfZSvBxVIAEpRgsLvTWPFRsh2ZpXkame6pk0Cio=";
-   };
--  vendorSha256 = "sha256-fB9/cf2VOMXWLHnnHJZDmOutIUvPleWBGCirJrypCts=";
-+  vendorSha256 = "sha256:1nqam6y2dar8320yb5fg9chsvswq8fb1rrvr5kbcaf4mzmqpy7vw";
-   doCheck = false;
- 
-   meta = with lib; {
+build log
+```
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking sources
+unpacking source archive /nix/store/q4j5szj838h1wmkb31dxf4jbcfk5471b-source
+source root is source
+setting SOURCE_DATE_EPOCH to timestamp 1615898705 of file source/opts.ggo
+@nix { "action": "setPhase", "phase": "patchPhase" }
+patching sources
+@nix { "action": "setPhase", "phase": "autoreconfPhase" }
+autoreconfPhase
+autoreconf: export WARNINGS=
+autoreconf: Entering directory '.'
+autoreconf: configure.ac: not using Gettext
+autoreconf: running: aclocal --force -I m4
+aclocal: warning: couldn't open directory 'm4': No such file or directory
+autoreconf: configure.ac: tracing
+autoreconf: configure.ac: not using Libtool
+autoreconf: configure.ac: not using Intltool
+autoreconf: configure.ac: not using Gtkdoc
+autoreconf: running: /nix/store/hm8xfxprfk4l1msb9hpjwgydilbqlvl5-autoconf-2.70/bin/autoconf --force
+configure.ac:29: warning: The macro `AC_PROG_CC_C99' is obsolete.
+configure.ac:29: You should run autoupdate.
+./lib/autoconf/c.m4:1621: AC_PROG_CC_C99 is expanded from...
+configure.ac:29: the top level
+configure.ac:33: warning: The macro `AC_GNU_SOURCE' is obsolete.
+configure.ac:33: You should run autoupdate.
+./lib/autoconf/specific.m4:312: AC_GNU_SOURCE is expanded from...
+configure.ac:33: the top level
+configure.ac:33: warning: AC_COMPILE_IFELSE was called before AC_USE_SYSTEM_EXTENSIONS
+./lib/autoconf/specific.m4:312: AC_GNU_SOURCE is expanded from...
+configure.ac:33: the top level
+configure.ac:76: warning: The macro `AC_CONFIG_HEADER' is obsolete.
+configure.ac:76: You should run autoupdate.
+./lib/autoconf/status.m4:719: AC_CONFIG_HEADER is expanded from...
+configure.ac:76: the top level
+configure.ac:77: warning: AC_OUTPUT should be used without arguments.
+configure.ac:77: You should run autoupdate.
+autoreconf: running: /nix/store/hm8xfxprfk4l1msb9hpjwgydilbqlvl5-autoconf-2.70/bin/autoheader --force
+autoreconf: running: automake --add-missing --copy --force-missing
+configure.ac:31: installing 'build-aux/ar-lib'
+configure.ac:29: installing 'build-aux/compile'
+configure.ac:25: installing 'build-aux/install-sh'
+configure.ac:25: installing 'build-aux/missing'
+Makefile.am: installing './INSTALL'
+configure.ac:77: error: required file 'lib/Makefile.in' not found
+Makefile.am: installing 'build-aux/depcomp'
+Makefile.am:22: error: required directory ./lib does not exist
+autoreconf: error: automake failed with exit status: 1
+```
