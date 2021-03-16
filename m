@@ -1,27 +1,34 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.brother: 0.2.1 -> 0.2.2
-Date: Tue, 16 Mar 2021 11:59:04 +0000
-Message-ID: <116505.rc595101992@nixpkgs.nixlore.dev>
-In-Reply-To: <116505.rc594972088@nixpkgs.nixlore.dev>
-References: <116505@nixpkgs.nixlore.dev> <116505.rc594972088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.gradient-utils: fix build, python3Packages.gradient: allow later websocket-client releases
+Date: Tue, 16 Mar 2021 12:04:32 +0000
+Message-ID: <116511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116505#discussion_r595101992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116511
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-error-for-skips/default.nix b/pkgs/development/python-modules/pytest-error-for-skips/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "jankatins";
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "04i4jd3bg4lgn2jfh0a0dzg3ml9b2bjv2ndia6b64w96r3r4p3qr";
-> +  };
-> +
-> +  propagatedBuildInputs = [ pytest ];
+###### Motivation for this change
+Fix build
 
-Changed, thanks.
+Issue came up in #116265
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116511
+base-commit: 5fa9e2808fd5556ec36918a260bf27296c9a2fd6
