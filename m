@@ -1,27 +1,17 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] haxe: 3.4.6 -> 4.2.1
-Date: Tue, 16 Mar 2021 17:20:02 +0000
-Message-ID: <116302.rc595383664@nixpkgs.nixlore.dev>
-In-Reply-To: <116302.rc594779180@nixpkgs.nixlore.dev>
-References: <116302@nixpkgs.nixlore.dev> <116302.rc594779180@nixpkgs.nixlore.dev>
+Subject: Re: mullvad-vpn has a hardcoded path for the GUI autostart.
+Date: Tue, 16 Mar 2021 17:36:56 +0000
+Message-ID: <116401.c800468472@nixpkgs.nixlore.dev>
+In-Reply-To: <116401@nixpkgs.nixlore.dev>
+References: <116401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116302#discussion_r595383664
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116401#issuecomment-800468472
+X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/luv/default.nix b/pkgs/development/ocaml-modules/luv/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +  version = "0.5.6";
-> +  useDune2 = true;
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/aantron/luv/releases/download/${version}/luv-${version}.tar.gz";
-> +    sha256 = "119nv250fsadvrs94nwzk7qvlwr0kvcpkbwcmfkh13byg8nhkn1m";
-> +  };
-> +
+I always use sway and just started it that way on launch so I didn't notice. This will probably, as you said, need a change away from the pre-built package. Right now I'm quite busy, but I'll do it soon. Will tag you in the PR so you can test (as I can't...).
 
-shouldn't `file` be `${file}/bin/file` instead?
+Did the `~/.config/autostart` dir exist before changing the setting?
