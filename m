@@ -1,29 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.imap-tools: 0.38.1 -> 0.39.0
-Date: Tue, 16 Mar 2021 09:38:09 +0000
-Message-ID: <116509.c800105420@nixpkgs.nixlore.dev>
-In-Reply-To: <116509@nixpkgs.nixlore.dev>
-References: <116509@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prs: 0.2.3 -> 0.2.4
+Date: Tue, 16 Mar 2021 09:47:38 +0000
+Message-ID: <116510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116509#issuecomment-800105420
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116510
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116509` at ee0fa6a2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages built successfully:
+###### Things done
 
-- python38Packages.imap-tools <https://gist.github.com/748238658807bd9d81f48bb7f1ed2ee2>
-- python39Packages.imap-tools <https://gist.github.com/278f983fd8af9e9734882e518246c9ec>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
---------
-
-Result of `nixpkgs-review pr 116509` at ee0fa6a2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.imap-tools <https://gist.github.com/fe84b207fe6ca86b25bee26fe8e40500>
-- python39Packages.imap-tools <https://gist.github.com/6ffedf8c30faa7ebe80f04beb00b039d>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116510
+base-commit: ebee209dcf9b2b94046a4e6c9a9b3a545128453d
