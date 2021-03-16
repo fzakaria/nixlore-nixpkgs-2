@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vsure: 1.7.2 -> 1.7.3
-Date: Tue, 16 Mar 2021 08:54:19 +0000
-Message-ID: <116502.merged.1615884859@nixpkgs.nixlore.dev>
-In-Reply-To: <116502@nixpkgs.nixlore.dev>
-References: <116502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.luv: init at 0.5.7
+Date: Tue, 16 Mar 2021 09:24:16 +0000
+Message-ID: <116490.rc594992095@nixpkgs.nixlore.dev>
+In-Reply-To: <116490.rc594859409@nixpkgs.nixlore.dev>
+References: <116490@nixpkgs.nixlore.dev> <116490.rc594859409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116502
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116490#discussion_r594992095
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 985de1a4ece7b7b3b1a9dc8c493a99dd6145b072.
+> diff --git a/pkgs/development/ocaml-modules/luv/default.nix b/pkgs/development/ocaml-modules/luv/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +}:
+> +
+> +buildDunePackage rec {
+> +  pname = "luv";
+> +  version = "0.5.7";
+> +  useDune2 = true;
+> +
+> +  src = fetchurl {
+
+No, you can’t use `fetchFromGitHub` to download that file.
