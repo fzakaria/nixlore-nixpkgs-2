@@ -1,15 +1,31 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poetry2nix: 1.16.0 -> 1.16.1
-Date: Tue, 16 Mar 2021 15:44:24 +0000
-Message-ID: <116530.merged.1615909464@nixpkgs.nixlore.dev>
-In-Reply-To: <116530@nixpkgs.nixlore.dev>
-References: <116530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] vimPlugins: fix update script, fix embark-vim branch, fix vim-clap cargoSha256, add nvim-nonicons & git-blame-nvim
+Date: Tue, 16 Mar 2021 15:44:39 +0000
+Message-ID: <116532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116530
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116532
+X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6af448d9e54d8a0af9bc73ed3eb0eed095b78d03.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116532
+base-commit: 6440e2e353e7f9bc64e09f133324fc3d561f18eb
