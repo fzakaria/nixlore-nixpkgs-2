@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Programmer dvorak does not have alt-layer in gnome
-Date: Tue, 16 Mar 2021 04:46:21 +0000
-Message-ID: <97447.c799944017@nixpkgs.nixlore.dev>
-In-Reply-To: <97447@nixpkgs.nixlore.dev>
-References: <97447@nixpkgs.nixlore.dev>
+Subject: Re: mumble-overlay: Build fails because ln doesn't want to overwrite file.
+Date: Tue, 16 Mar 2021 04:46:23 +0000
+Message-ID: <97542.c799944027@nixpkgs.nixlore.dev>
+In-Reply-To: <97542@nixpkgs.nixlore.dev>
+References: <97542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97447#issuecomment-799944017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97542#issuecomment-799944027
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
