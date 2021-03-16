@@ -1,17 +1,23 @@
-From: "locallycompact" <locallycompact@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] haxe: 3.4.6 -> 4.2.1
+Subject: Re: [PATCH 0/1] nextcloud-client: Add back qtWrapperArgs
 Date: Tue, 16 Mar 2021 15:52:34 +0000
-Message-ID: <116302.c800382859@nixpkgs.nixlore.dev>
-In-Reply-To: <116302@nixpkgs.nixlore.dev>
-References: <116302@nixpkgs.nixlore.dev>
+Message-ID: <116408.rc595304459@nixpkgs.nixlore.dev>
+In-Reply-To: <116408.rc595184569@nixpkgs.nixlore.dev>
+References: <116408@nixpkgs.nixlore.dev> <116408.rc595184569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116302#issuecomment-800382859
-X-GitHub-Login: locallycompact
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116408#discussion_r595304459
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Other packages are broken by extlib 1.7.8 we also need to care about. See the linked PR for a discussion of possible solutions. It seems we may need to keep to versions around after all if haxe 4.2.1 can't be made to work with a (patched) version of extlib 1.7.7.
+> diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
+> @@ -55,6 +55,10 @@ mkDerivation rec {
+>      sqlite
+>    ];
+>  
+> +  qtWrapperArgs = [
+> +    "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libsecret ]}"
 
-Would you trigger those packages so I can see?
+This basically just removes the indirection through `makeLibraryPath`, as it is only called with one argument, and thus the indirection (mapping + string concat) is not needed. But it would only make sense if it is not expected that additional paths might be added in the near future.
