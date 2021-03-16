@@ -1,19 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclei: 2.2.0 -> 2.3.1
-Date: Tue, 16 Mar 2021 21:19:04 +0000
-Message-ID: <116551.c800613106@nixpkgs.nixlore.dev>
-In-Reply-To: <116551@nixpkgs.nixlore.dev>
-References: <116551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.yapf: 0.30.0 -> 0.31.0
+Date: Tue, 16 Mar 2021 21:26:31 +0000
+Message-ID: <116523.c800617257@nixpkgs.nixlore.dev>
+In-Reply-To: <116523@nixpkgs.nixlore.dev>
+References: <116523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116551#issuecomment-800613106
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116523#issuecomment-800617257
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116551` at cc671894 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Oh man! Yes, it is.
 
-  1 package failed to build (new failures):
+I was seeking for package updates in Repology, and it appeared in some listings as "not included yet".
 
-- nuclei <https://gist.github.com/1720f5e1ad577472773479882d7ffd90>
+The good news: my version is newer! I will fix this.
