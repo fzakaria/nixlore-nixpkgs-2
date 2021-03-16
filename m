@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "zeorin" <zeorin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keepassxc: Auto-Type feature not available
-Date: Tue, 16 Mar 2021 04:46:15 +0000
-Message-ID: <94715.c799943967@nixpkgs.nixlore.dev>
-In-Reply-To: <94715@nixpkgs.nixlore.dev>
-References: <94715@nixpkgs.nixlore.dev>
+Subject: Re: Package LibreWolf
+Date: Tue, 16 Mar 2021 06:47:11 +0000
+Message-ID: <94918.c800000555@nixpkgs.nixlore.dev>
+In-Reply-To: <94918@nixpkgs.nixlore.dev>
+References: <94918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94715#issuecomment-799943967
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94918#issuecomment-800000555
+X-GitHub-Login: zeorin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+I would also love the ability to replace Firefox.
+
+I wonder if it would make sense to take the same approach that was taken for the Chromium browsers, and create a general `mkGeckoDerivation` that is then used by Firefox, Librewolf, and maybe even GNU IceCat's expressions.
