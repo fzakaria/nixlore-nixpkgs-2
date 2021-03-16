@@ -1,27 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] appimagekit: 2018-07-27 -> 2020-12-31
-Date: Tue, 16 Mar 2021 08:53:02 +0000
-Message-ID: <116501.rc594969072@nixpkgs.nixlore.dev>
-In-Reply-To: <116501.patch.8344282cc85a@nixpkgs.nixlore.dev>
-References: <116501@nixpkgs.nixlore.dev> <116501.patch.8344282cc85a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.slack-sdk: 3.4.0 -> 3.4.2
+Date: Tue, 16 Mar 2021 08:54:41 +0000
+Message-ID: <116506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116501#discussion_r594969072
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116506
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/appimagekit/default.nix b/pkgs/tools/package-management/appimagekit/default.nix
-> @@ -11,29 +11,30 @@ let
-> [...]
->  
-> -  # squashfuse adapted to nix from cmake experession in "${appimagekit_src}/cmake/dependencies.cmake"
-> +  # squashfuse adapted to nix from cmake experession in "${appimagekit_src}/lib/libappimage/cmake/dependencies.cmake"
->    appimagekit_squashfuse = squashfuse.overrideAttrs (attrs: rec {
-> -    name = "squashfuse-${version}";
-> -    version = "20161009";
-> +    pname = "squashfuse";
-> +    version = "2016-10-09";
+###### Motivation for this change
+Update to latest upstream release 3.4.2
 
-thats fine to do 👍🏼
+Change log: https://github.com/slackapi/python-slack-sdk/releases/tag/v3.4.2
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116506
+base-commit: 985de1a4ece7b7b3b1a9dc8c493a99dd6145b072
