@@ -1,23 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ocamlPackages.git: 3.3.0 -> 3.3.2; decompress: 1.2.0 -> 1.3.0; duff: 0.3 -> 0.4; and related updates
-Date: Tue, 16 Mar 2021 11:47:14 +0000
-Message-ID: <116486.rc595093522@nixpkgs.nixlore.dev>
-In-Reply-To: <116486.rc594961407@nixpkgs.nixlore.dev>
-References: <116486@nixpkgs.nixlore.dev> <116486.rc594961407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] czkawka: init at 3.0.0
+Date: Tue, 16 Mar 2021 11:56:01 +0000
+Message-ID: <116441.merged.1615895761@nixpkgs.nixlore.dev>
+In-Reply-To: <116441@nixpkgs.nixlore.dev>
+References: <116441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116486#discussion_r595093522
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116441
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/hxd/default.nix b/pkgs/development/ocaml-modules/hxd/default.nix
-> @@ -1,36 +1,37 @@
->  { lib, buildDunePackage, fetchurl
-> -, dune-configurator, cmdliner, angstrom
-> -, rresult, stdlib-shims, fmt, fpath
-> +, dune-configurator, cmdliner
-> +, withLwt ? true, lwt
-
-Thanks
+Merged into master as 5fa9e2808fd5556ec36918a260bf27296c9a2fd6.
