@@ -1,27 +1,37 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.spacecookie: enable extra tests, install man pages
-Date: Tue, 16 Mar 2021 23:24:24 +0000
-Message-ID: <116560.rc595606979@nixpkgs.nixlore.dev>
-In-Reply-To: <116560.patch.b8c710490cac@nixpkgs.nixlore.dev>
-References: <116560@nixpkgs.nixlore.dev> <116560.patch.b8c710490cac@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/24] treewide: don't reference aliases in packages
+Date: Tue, 16 Mar 2021 23:28:25 +0000
+Message-ID: <116564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116560#discussion_r595606979
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116564
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1664,4 +1664,16 @@ self: super: {
-> [...]
-> +    # let testsuite discover the resulting binary
-> +    preCheck = ''
-> +      export SPACECOOKIE_TEST_BIN=./dist/build/spacecookie/spacecookie
-> +    '' + (old.preCheck or "");
-> +    # install man pages shipped in the sdist
-> +    postInstall = ''
-> +      install -Dm644 docs/man/*.1 -t "$out/share/man/man1"
-> +      install -Dm644 docs/man/*.5 -t "$out/share/man/man5"
+###### Motivation for this change
+Fix building with `config.allowAliases = false;`.
 
-installManPage can be used here.
+The only package rebuilds this causes are because of removing references to `perlPackages.TestMore` in https://github.com/NixOS/nixpkgs/commit/e5deebdf53c25cc38a58fb0bf8d51f0548503a04. This does not affect the packages in any way because TestMore has been merged into Perl and the alias already defines it as `null`:
+
+https://github.com/NixOS/nixpkgs/blob/496963f42819f4e20f5eea08da4c04b054aa4ce0/pkgs/top-level/perl-packages.nix#L23851
+https://github.com/NixOS/nixpkgs/blob/496963f42819f4e20f5eea08da4c04b054aa4ce0/pkgs/top-level/perl-packages.nix#L23783
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116564
+base-commit: 68d6ffc8d519df66dc2d233f8d8e71244b8a8529
