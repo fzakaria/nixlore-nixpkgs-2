@@ -1,17 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.luv: init at 0.5.7
-Date: Tue, 16 Mar 2021 03:49:43 +0000
-Message-ID: <116490.r612830676@nixpkgs.nixlore.dev>
-In-Reply-To: <116490@nixpkgs.nixlore.dev>
-References: <116490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Chromium BSU game
+Date: Tue, 16 Mar 2021 03:59:51 +0000
+Message-ID: <116460.rc594845229@nixpkgs.nixlore.dev>
+In-Reply-To: <116460.rc594732869@nixpkgs.nixlore.dev>
+References: <116460@nixpkgs.nixlore.dev> <116460.rc594732869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116490#pullrequestreview-612830676
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116460#discussion_r594845229
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -26716,6 +26660,62 @@ in
+> [...]
+> +
+> +  xmage = callPackage ../games/xmage { };
+> +
+> +  flare = callPackage ../games/flare {
+> +    inherit (darwin.apple_sdk.frameworks) Cocoa;
+> +  };
+> +
+>    abbaye-des-morts = callPackage ../games/abbaye-des-morts { };
 
-Reviewed-by: marsam <marsam@users.noreply.github.com>
+done
