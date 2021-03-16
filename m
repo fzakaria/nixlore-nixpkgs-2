@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] kodi.packages: refactor, netflix: init at 1.14.1
-Date: Tue, 16 Mar 2021 08:41:12 +0000
-Message-ID: <116493.rc594960876@nixpkgs.nixlore.dev>
-In-Reply-To: <116493.patch.dd0d4cade891@nixpkgs.nixlore.dev>
-References: <116493@nixpkgs.nixlore.dev> <116493.patch.dd0d4cade891@nixpkgs.nixlore.dev>
+Date: Tue, 16 Mar 2021 08:41:40 +0000
+Message-ID: <116493.rc594961165@nixpkgs.nixlore.dev>
+In-Reply-To: <116493.patch.2d9ac443208a@nixpkgs.nixlore.dev>
+References: <116493@nixpkgs.nixlore.dev> <116493.patch.2d9ac443208a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116493#discussion_r594960876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116493#discussion_r594961165
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi-packages/vfs-sftp/default.nix b/pkgs/applications/video/kodi-packages/vfs-sftp/default.nix
-> @@ -0,0 +1,22 @@
+> diff --git a/pkgs/applications/video/kodi-packages/urllib3/default.nix b/pkgs/applications/video/kodi-packages/urllib3/default.nix
+> @@ -0,0 +1,21 @@
 > [...]
-> +    rev = "${version}-${rel}";
-> +    sha256 = "06w74sh8yagrrp7a7rjaz3xrh1j3wdqald9c4b72c33gpk5997dk";
+> +
+> +  passthru.updateScript = addonUpdateScript {
+> +    attrPath = "kodi.packages.urllib3";
 > +  };
 > +
 > +  meta = with lib; {
-> +    description = "SFTP Virtual Filesystem add-on for Kodi";
-> +    license = licenses.gpl2Plus;
-> +    platforms = platforms.all;
+> +    homepage = "https://urllib3.readthedocs.io/en/latest/";
+> +    description = "HTTP library with thread-safe connection pooling, file post, and more";
 
-The platform should be probably taken from kodi instead.
+Missing maintainers. Maybe a maintainer team should be created?
