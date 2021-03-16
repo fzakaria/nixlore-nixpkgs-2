@@ -1,72 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sudo: 1.9.6 -> 1.9.6p1
-Date: Tue, 16 Mar 2021 14:38:10 +0000
-Message-ID: <116524.c800315295@nixpkgs.nixlore.dev>
-In-Reply-To: <116524@nixpkgs.nixlore.dev>
-References: <116524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] terragrunt: 0.28.12 -> 0.28.13 -> 0.28.14 -> 0.28.15
+Date: Tue, 16 Mar 2021 14:38:53 +0000
+Message-ID: <116527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116524#issuecomment-800315295
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116527
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116524` at 2457d64a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package skipped due to time constraints:
+Bump terragrunt to ~`0.28.13`~ ~`0.28.14`~ `0.28.15`
 
-- mysql-workbench
+###### Things done
 
-  7 packages built successfully:
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- charliecloud <https://gist.github.com/8575ff46296d49939d378ccdc8699694>
-- interlock <https://gist.github.com/70d314c479d332650e33e4baf4932557>
-- lxqt.lxqt-sudo <https://gist.github.com/cc58a6e6dde45aa8bdb52abff33ca504>
-- passExtensions.pass-tomb <https://gist.github.com/f334ea6ee9cef9a91124abd0afd87786>
-- qsudo <https://gist.github.com/48b39809999e74808205c4a182d88537>
-- sudo <https://gist.github.com/67cc3724b42888ad5965c67c65d35db2>
-- tomb <https://gist.github.com/34978f5cc75c09cab3fc242f5e07af7f>
-
-  1 suggestion:
-
-- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
-
-`configureFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
-
-Near pkgs/tools/security/sudo/default.nix:45:3:
-```
-   |
-45 |   configureFlagsArray = [
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 116524` at 2457d64a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package skipped due to time constraints:
-
-- mysql-workbench
-
-  7 packages built successfully:
-
-- charliecloud <https://gist.github.com/84dc9e93de5df9060bd9ab74a954351d>
-- interlock <https://gist.github.com/facb24b1aafeac17d73ae4602373fb3c>
-- lxqt.lxqt-sudo <https://gist.github.com/2b9b64a2232e65132eb878b3fbd959a9>
-- passExtensions.pass-tomb <https://gist.github.com/3739a9677cbfb21fdd153f5066c94447>
-- qsudo <https://gist.github.com/3f61e6b3ecd6731094028e11919cf46f>
-- sudo <https://gist.github.com/519408fd04a3847a7363a4dacc8c2eec>
-- tomb <https://gist.github.com/55b38af454d16a59f4f296667f03aaea>
-
-  1 suggestion:
-
-- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
-
-`configureFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
-
-Near pkgs/tools/security/sudo/default.nix:45:3:
-```
-   |
-45 |   configureFlagsArray = [
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116527
+base-commit: 7015e86ece56ab25294646d7fcd52ac336162121
