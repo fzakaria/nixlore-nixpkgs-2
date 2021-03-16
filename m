@@ -1,28 +1,15 @@
-From: "haskie-lambda" <haskie-lambda@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] grakn: init at 2.0.0-alpha-9
-Date: Tue, 16 Mar 2021 12:40:25 +0000
-Message-ID: <116392.rc595130508@nixpkgs.nixlore.dev>
-In-Reply-To: <116392.rc594552581@nixpkgs.nixlore.dev>
-References: <116392@nixpkgs.nixlore.dev> <116392.rc594552581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo: 1.9.5p2 -> 1.9.6
+Date: Tue, 16 Mar 2021 12:49:20 +0000
+Message-ID: <116423.merged.1615898960@nixpkgs.nixlore.dev>
+In-Reply-To: <116423@nixpkgs.nixlore.dev>
+References: <116423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116392#discussion_r595130508
-X-GitHub-Login: haskie-lambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116423
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/grakn/grakn.nix b/pkgs/servers/grakn/grakn.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +
-> +  buildPhase = ''
-> +    graknFile=./${graknDir}/grakn
-> +    # replace the paths of the grakn boot script with the nix paths
-> +    sed -i "20s#^JAVA_BIN=java\$#JAVA_BIN=${openjdk}/bin/java#" ${graknDir}/grakn
-> +    sed -i "85s#java#${openjdk}/bin/java#" ${graknDir}/grakn
-> +    sed -i "54s#java#${openjdk}/bin/java#" ${graknDir}/grakn
-> +    sed -i "79s#java#${openjdk}/bin/java#" ${graknDir}/grakn
-
-I [could use awk instead](https://stackoverflow.com/a/12144342/4440871)
-or i could add a failsafe that throws an error if the file has not changed after any of the sed calls
+Merged into master as ee0e9fc0e176e68dabdb9cc625561230043160d3.
