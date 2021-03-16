@@ -1,23 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.slack-sdk: 3.4.0 -> 3.4.2
-Date: Tue, 16 Mar 2021 09:23:48 +0000
-Message-ID: <116506.c800095850@nixpkgs.nixlore.dev>
-In-Reply-To: <116506@nixpkgs.nixlore.dev>
-References: <116506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.imap-tools: 0.38.1 -> 0.39.0
+Date: Tue, 16 Mar 2021 09:24:22 +0000
+Message-ID: <116509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116506#issuecomment-800095850
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116509
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116506` at 7c221f98 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package failed to build (new failures):
+###### Things done
 
-- python38Packages.slack-sdk <https://gist.github.com/c897ea633f584e99b963dc98ce531919>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  1 package built successfully:
-
-- python39Packages.slack-sdk <https://gist.github.com/c27435e1900eb2db2444aa0ff5edc019>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116509
+base-commit: 985de1a4ece7b7b3b1a9dc8c493a99dd6145b072
