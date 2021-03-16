@@ -1,36 +1,70 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.brother: 0.2.1 -> 0.2.2
-Date: Tue, 16 Mar 2021 08:14:25 +0000
-Message-ID: <116505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pytest-error-for-skips: init at 2.0.2
+Date: Tue, 16 Mar 2021 08:14:26 +0000
+Message-ID: <116505.patch.5b72839b7981@nixpkgs.nixlore.dev>
+In-Reply-To: <116505@nixpkgs.nixlore.dev>
+References: <116505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116505/commits/5b72839b7981aebdf9b09c4f012cf640ca60b9e9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.2.2
-
-Change log: https://github.com/bieniu/brother/releases/tag/0.2.2
-
-Add `pytest-error-for-skips`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116505
-base-commit: 5fa9e2808fd5556ec36918a260bf27296c9a2fd6
+ .../pytest-error-for-skips/default.nix        | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-error-for-skips/default.nix
+
+diff --git a/pkgs/development/python-modules/pytest-error-for-skips/default.nix b/pkgs/development/python-modules/pytest-error-for-skips/default.nix
+new file mode 100644
+index 000000000000..60d3f16a1c97
+--- /dev/null
++++ b/pkgs/development/python-modules/pytest-error-for-skips/default.nix
+@@ -0,0 +1,31 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytest
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "pytest-error-for-skips";
++  version = "2.0.2";
++
++  src = fetchFromGitHub {
++    owner = "jankatins";
++    repo = pname;
++    rev = version;
++    sha256 = "04i4jd3bg4lgn2jfh0a0dzg3ml9b2bjv2ndia6b64w96r3r4p3qr";
++  };
++
++  buildInputs = [ pytest ];
++
++  checkInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "pytest_error_for_skips" ];
++
++  meta = with lib; {
++    description = "Pytest plugin to treat skipped tests a test failures";
++    homepage = "https://github.com/jankatins/pytest-error-for-skips";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 53d99d3469f3..13438b0f3875 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6406,6 +6406,8 @@ in {
+ 
+   pytest-env = callPackage ../development/python-modules/pytest-env { };
+ 
++  pytest-error-for-skips = callPackage ../development/python-modules/pytest-error-for-skips { };
++
+   pytest-expect = callPackage ../development/python-modules/pytest-expect { };
+ 
+   pytest-factoryboy = callPackage ../development/python-modules/pytest-factoryboy { };
