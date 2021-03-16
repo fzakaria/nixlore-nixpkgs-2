@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mixing versions of openiscsi daemon and clients for the daemon results in the clients hanging (and otherwise broken behaviour)
-Date: Tue, 16 Mar 2021 03:46:53 +0000
-Message-ID: <97875.c799922571@nixpkgs.nixlore.dev>
-In-Reply-To: <97875@nixpkgs.nixlore.dev>
-References: <97875@nixpkgs.nixlore.dev>
+Subject: Re: nixos-option does not support flakes
+Date: Tue, 16 Mar 2021 03:46:56 +0000
+Message-ID: <97855.c799922598@nixpkgs.nixlore.dev>
+In-Reply-To: <97855@nixpkgs.nixlore.dev>
+References: <97855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97875#issuecomment-799922571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97855#issuecomment-799922598
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
