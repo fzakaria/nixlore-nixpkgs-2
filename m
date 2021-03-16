@@ -1,26 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.configargparse: 1.3 -> 1.4
-Date: Tue, 16 Mar 2021 22:01:36 +0000
-Message-ID: <116540.rc595570943@nixpkgs.nixlore.dev>
-In-Reply-To: <116540.patch.e3f4a83e6efa@nixpkgs.nixlore.dev>
-References: <116540@nixpkgs.nixlore.dev> <116540.patch.e3f4a83e6efa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sway: 1.5 -> 1.6; wlroots: 1.12 -> 1.13
+Date: Tue, 16 Mar 2021 22:06:55 +0000
+Message-ID: <116544.rc595573670@nixpkgs.nixlore.dev>
+In-Reply-To: <116544.patch.e03dde82a74b@nixpkgs.nixlore.dev>
+References: <116544@nixpkgs.nixlore.dev> <116544.patch.e03dde82a74b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116540#discussion_r595570943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116544#discussion_r595573670
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/configargparse/default.nix b/pkgs/development/python-modules/configargparse/default.nix
-> @@ -7,7 +7,7 @@
+> diff --git a/pkgs/applications/window-managers/dwl/default.nix b/pkgs/applications/window-managers/dwl/default.nix
+> @@ -12,8 +12,25 @@
+> [...]
+>  }:
 >  
->  buildPythonPackage rec {
->    pname = "ConfigArgParse";
-> -  version = "1.3";
-> +  version = "1.4";
->  
->    src = fetchFromGitHub {
->      owner = "bw2";
+> +let
+> +  # Add two patches to fix compile errors with wlroots 0.13:
+> +  totalPatches = patches ++ [
+> +    # Fix the renamed constant WLR_KEY_PRESSED => WL_KEYBOARD_KEY_STATE_PRESSED
+> +    (fetchpatch {
+> +      url = "https://github.com/djpohly/dwl/pull/66.patch";
 
-You forgot to update the hash.
+Please don't fetch PRs but commits instead.
