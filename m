@@ -1,31 +1,31 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "Andrey Kuznetsov" <fear@loathing.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] vimPlugins: fix update script, fix embark-vim branch, fix vim-clap cargoSha256, add nvim-nonicons & git-blame-nvim
-Date: Tue, 16 Mar 2021 15:44:39 +0000
-Message-ID: <116532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] vimPlugins: fix pluginupdate.py
+Date: Tue, 16 Mar 2021 15:44:40 +0000
+Message-ID: <116532.patch.164fc8c49a1b@nixpkgs.nixlore.dev>
+In-Reply-To: <116532@nixpkgs.nixlore.dev>
+References: <116532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116532/commits/164fc8c49a1bd57227ee815d177b7e0b2e6f7b92
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116532
-base-commit: 6440e2e353e7f9bc64e09f133324fc3d561f18eb
+ maintainers/scripts/pluginupdate.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/scripts/pluginupdate.py b/maintainers/scripts/pluginupdate.py
+index 79c79c0f0932..9ac1ccffb789 100644
+--- a/maintainers/scripts/pluginupdate.py
++++ b/maintainers/scripts/pluginupdate.py
+@@ -514,7 +514,7 @@ def update_plugins(editor: Editor):
+         )
+ 
+     for plugin_line in args.add_plugins:
+-        rewrite_input(args.input_fil, editor.deprecated, append=(plugin_line + "\n",))
++        rewrite_input(args.input_file, editor.deprecated, append=(plugin_line + "\n",))
+         update()
+         plugin = fetch_plugin_from_pluginline(plugin_line)
+         commit(
