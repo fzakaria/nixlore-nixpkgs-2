@@ -1,25 +1,27 @@
 From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: Add back qtWrapperArgs
-Date: Tue, 16 Mar 2021 13:47:37 +0000
-Message-ID: <116408.rc595184569@nixpkgs.nixlore.dev>
-In-Reply-To: <116408.patch.2f0c6295b47a@nixpkgs.nixlore.dev>
-References: <116408@nixpkgs.nixlore.dev> <116408.patch.2f0c6295b47a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Chromium BSU game
+Date: Tue, 16 Mar 2021 14:47:13 +0000
+Message-ID: <116460.rc595240304@nixpkgs.nixlore.dev>
+In-Reply-To: <116460.patch.b0872a839ac7@nixpkgs.nixlore.dev>
+References: <116460@nixpkgs.nixlore.dev> <116460.patch.b0872a839ac7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116408#discussion_r595184569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116460#discussion_r595240304
 X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
-> @@ -55,6 +55,10 @@ mkDerivation rec {
->      sqlite
->    ];
->  
-> +  qtWrapperArgs = [
-> +    "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libsecret ]}"
+> diff --git a/pkgs/development/libraries/physics/fastnlo/default.nix b/pkgs/development/libraries/physics/fastnlo/default.nix
+> @@ -9,8 +20,19 @@ stdenv.mkDerivation rec {
+> [...]
+> +    lhapdf
+> +    python2
+> +    root
+> +    yoda
+> +  ];
+> +  propagatedBuildInputs = [
+> +    zlib
+> +  ];
 
-```suggestion
-    "--prefix LD_LIBRARY_PATH : ${lib.getOutput "lib" libsecret}/lib"
-```
+IMO this (`propagatedBuildInputs`) should be left as it was.
