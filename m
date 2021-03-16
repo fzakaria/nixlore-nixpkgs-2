@@ -1,47 +1,23 @@
-From: "Sascha Grunert" <sgrunert@redhat.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bats: 1.2.1 -> 1.3.0
-Date: Tue, 16 Mar 2021 09:16:46 +0000
-Message-ID: <116508.patch.3c240045d5e2@nixpkgs.nixlore.dev>
-In-Reply-To: <116508@nixpkgs.nixlore.dev>
-References: <116508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.slack-sdk: 3.4.0 -> 3.4.2
+Date: Tue, 16 Mar 2021 09:23:48 +0000
+Message-ID: <116506.c800095850@nixpkgs.nixlore.dev>
+In-Reply-To: <116506@nixpkgs.nixlore.dev>
+References: <116506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116508/commits/3c240045d5e2e558e65b0a5309a02d861d39078e
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116506#issuecomment-800095850
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sascha Grunert <sgrunert@redhat.com>
----
- pkgs/development/interpreters/bats/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 116506` at 7c221f98 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/interpreters/bats/default.nix b/pkgs/development/interpreters/bats/default.nix
-index aa3abc655343..01d1b61cb801 100644
---- a/pkgs/development/interpreters/bats/default.nix
-+++ b/pkgs/development/interpreters/bats/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bats";
--  version = "1.2.1";
-+  version = "1.3.0";
- 
-   src = fetchzip {
-     url = "https://github.com/bats-core/bats-core/archive/v${version}.tar.gz";
--    hash = "sha256-grB/rJaDU0fuw4Hm3/9nI2px8KZnSWqRjTJPd7Mmb7s=";
-+    hash = "sha256-+dboExOx2YELxV8Cwk9SVwk9G3p8EoP0LdaJ3o7GT6c=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
-@@ -22,6 +22,9 @@ stdenv.mkDerivation rec {
- 
-   inherit doCheck;
-   checkPhase = ''
-+    # TODO: cut if https://github.com/bats-core/bats-core/issues/418 allows
-+    sed -i '/test works even if PATH is reset/a skip' test/bats.bats
-+
-     # test generates file with absolute shebang dynamically
-     substituteInPlace test/install.bats --replace \
-       "/usr/bin/env bash" "${bash}/bin/bash"
+  1 package failed to build (new failures):
+
+- python38Packages.slack-sdk <https://gist.github.com/c897ea633f584e99b963dc98ce531919>
+
+  1 package built successfully:
+
+- python39Packages.slack-sdk <https://gist.github.com/c27435e1900eb2db2444aa0ff5edc019>
