@@ -1,17 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.json-schema-for-humans: 0.27.1 -> 0.31.0
-Date: Tue, 16 Mar 2021 19:14:11 +0000
-Message-ID: <115114.c800535231@nixpkgs.nixlore.dev>
-In-Reply-To: <115114@nixpkgs.nixlore.dev>
-References: <115114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomachine-client: 7.0.211 -> 7.2.3
+Date: Tue, 16 Mar 2021 21:52:58 +0000
+Message-ID: <115302.c800637024@nixpkgs.nixlore.dev>
+In-Reply-To: <115302@nixpkgs.nixlore.dev>
+References: <115302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115114#issuecomment-800535231
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115302#issuecomment-800637024
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @fabaff please resolve the merge conflict.
-
-Done
+@talyz could you elaborate on why this needs a port to stable?
