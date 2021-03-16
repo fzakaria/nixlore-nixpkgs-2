@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dateparser: run tests
-Date: Tue, 16 Mar 2021 07:48:21 +0000
-Message-ID: <115843.rc594927671@nixpkgs.nixlore.dev>
-In-Reply-To: <115843.rc594735857@nixpkgs.nixlore.dev>
-References: <115843@nixpkgs.nixlore.dev> <115843.rc594735857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zstd: 1.4.8 -> 1.4.9
+Date: Tue, 16 Mar 2021 07:58:33 +0000
+Message-ID: <115625.rc594933597@nixpkgs.nixlore.dev>
+In-Reply-To: <115625.rc594734973@nixpkgs.nixlore.dev>
+References: <115625@nixpkgs.nixlore.dev> <115625.rc594734973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115843#discussion_r594927671
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115625#discussion_r594933597
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dateparser/default.nix b/pkgs/development/python-modules/dateparser/default.nix
-> @@ -1,61 +1,54 @@
+> diff --git a/pkgs/tools/compression/zstd/playtests-darwin.patch b/pkgs/tools/compression/zstd/playtests-darwin.patch
+> @@ -1,18 +1,28 @@
 > [...]
-> -    jdatetime ruamel_yaml umalqurra
-> +    hijri-converter convertdate
->    ];
->  
-> +  checkInputs = [
-> +    parameterized
-> +    pytestCheckHook
-> +    GitPython
+> -@@ -109,5 +109,2 @@ esac
+> +@@ -112,17 +112,10 @@ case "$OS" in
+> + esac
+> + 
+>   case "$UNAME" in
+>  -  Darwin) MD5SUM="md5 -r" ;;
+>  -  FreeBSD) MD5SUM="gmd5sum" ;;
+> +-  NetBSD) MD5SUM="md5 -n" ;;
 
-Does that mean it will not build?
+I confirm I just adapted the existing patch to uptream changes. I will add a comment ;) .
