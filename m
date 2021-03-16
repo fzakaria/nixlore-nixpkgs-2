@@ -1,31 +1,20 @@
-From: "Patrick Hilhorst" <git@hilhorst.be>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] plexamp: update changelog for 3.4.4
-Date: Tue, 16 Mar 2021 12:25:49 +0000
-Message-ID: <116514.patch.3a035feceeda@nixpkgs.nixlore.dev>
-In-Reply-To: <116514@nixpkgs.nixlore.dev>
-References: <116514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.gradient-utils: fix build, python3Packages.gradient: allow later websocket-client releases
+Date: Tue, 16 Mar 2021 12:33:28 +0000
+Message-ID: <116511.c800220659@nixpkgs.nixlore.dev>
+In-Reply-To: <116511@nixpkgs.nixlore.dev>
+References: <116511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116514/commits/3a035feceeda988b41b3f2ba7e97de05e7f75c54
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116511#issuecomment-800220659
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/plexamp/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 116511` at d1a77e55 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/audio/plexamp/default.nix b/pkgs/applications/audio/plexamp/default.nix
-index 6f5eae1c2a44..cb682f91b6d3 100644
---- a/pkgs/applications/audio/plexamp/default.nix
-+++ b/pkgs/applications/audio/plexamp/default.nix
-@@ -32,7 +32,7 @@ in appimageTools.wrapType2 {
-   meta = with lib; {
-     description = "A beautiful Plex music player for audiophiles, curators, and hipsters";
-     homepage = "https://plexamp.com/";
--    changelog = "https://forums.plex.tv/t/plexamp-release-notes/221280/25";
-+    changelog = "https://forums.plex.tv/t/plexamp-release-notes/221280/26";
-     license = licenses.unfree;
-     maintainers = with maintainers; [ killercup synthetica ];
-     platforms = [ "x86_64-linux" ];
+  2 packages built successfully:
+
+- python38Packages.gradient <https://gist.github.com/8d6baf46abe635077a8f7c0a51c4766b>
+- python38Packages.gradient-utils <https://gist.github.com/5074fab37616ff841b25ab458953ec1e>
