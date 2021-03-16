@@ -1,59 +1,36 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: eval errors: makeWrapper problems with runtimeShell
-Date: Tue, 16 Mar 2021 07:45:33 +0000
-Message-ID: <116504@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.brother: 0.2.1 -> 0.2.2
+Date: Tue, 16 Mar 2021 08:14:25 +0000
+Message-ID: <116505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116504
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116505
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
+Update to latest upstream release 0.2.2
 
-There are still packages / wrappers broken (as in, they don't eval) due to https://github.com/NixOS/nixpkgs/pull/112276. This affects cross-compilation of those packages.
+Change log: https://github.com/bieniu/brother/releases/tag/0.2.2
 
-Related to https://github.com/NixOS/nixpkgs/issues/114687.
+Add `pytest-error-for-skips`.
 
-Seems to be related to makeWrapper. Removing makeWrapper as input (sometimes) works, but doesn't seem like the right solution.
+###### Things done
 
-**To Reproduce**
-Steps to reproduce the behavior:
-
-- `nix build --dry-run .#pkgsCross.aarch64-multiplatform.xwayland`
-- `nix build --dry-run .#pkgsCross.aarch64-multiplatform.weston`
-- `nix build --dry-run .#pkgsCross.aarch64-multiplatform.vorta`
-- `nix build --dry-run .#pkgsCross.aarch64-multiplatform.tmux`
-- `nix build --dry-run .#pkgsCross.aarch64-multiplatform.kdiff3`
-- `nix build --dry-run .#pkgsCross.aarch64-multiplatform.asciidoctor`
-
-On master (bed86681367c1f57324249db181d142e2efc1f0b). Seems to be the same on staging (611019db382135e0bd3d8a6a03dcc2375388400f).
-
-**Expected behavior**
-
-Eval works (I don't expect these packages to build properly, yet, but I'm looking into how far I can go). This might all be the exact same issue.
-
-**Additional context**
-
-```
-rick@nixos-asus:~/nixpkgs$ nix build --dry-run .#pkgsCross.aarch64-multiplatform.xwayland
-error: --- EvalError ------------------------------------------------------------------------------------------- nix
-at: (524:79) in file: /nix/store/lh57rp2235jzkzgfp6dfk4cpzydw5g1j-source/pkgs/top-level/all-packages.nix
-
-   523| 
-   524|   makeWrapper = makeSetupHook { deps = [ dieHook ]; substitutions = { shell = targetPackages.runtimeShell; }; }
-      |                                                                               ^
-   525|                               ../build-support/setup-hooks/make-wrapper.sh;
-
-attribute 'runtimeShell' missing
-```
-
-**Notify maintainers**
-
-@Ericson2314 (who else to ask?)
-
-PS: I wish I could figure out these issues myself, how would I go about it? I find it very hard to trace back where the issues come from.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/116504
+GitHub: https://github.com/NixOS/nixpkgs/pull/116505
+base-commit: 5fa9e2808fd5556ec36918a260bf27296c9a2fd6
