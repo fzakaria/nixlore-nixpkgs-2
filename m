@@ -1,17 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add Git 2.31.0 maintenance support
-Date: Tue, 16 Mar 2021 23:10:46 +0000
-Message-ID: <116512.c800672722@nixpkgs.nixlore.dev>
-In-Reply-To: <116512@nixpkgs.nixlore.dev>
-References: <116512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sway: 1.5 -> 1.6; wlroots: 1.12 -> 1.13
+Date: Tue, 16 Mar 2021 23:31:59 +0000
+Message-ID: <116544.rc595609906@nixpkgs.nixlore.dev>
+In-Reply-To: <116544.rc595536047@nixpkgs.nixlore.dev>
+References: <116544@nixpkgs.nixlore.dev> <116544.rc595536047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116512#issuecomment-800672722
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116544#discussion_r595609906
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't remember this being a problem on Linux
+> diff --git a/pkgs/applications/window-managers/labwc/default.nix b/pkgs/applications/window-managers/labwc/default.nix
+> @@ -42,6 +44,8 @@ stdenv.mkDerivation rec {
+>      libxcb
+>      libxkbcommon
+>      xwayland
+> +    libdrm
+> +    scdoc
 
-I often get problems with it because I open too fast lived shells in nixpkgs-review, the gc --auto stops and creates a log file which stops it forever.
+Yes, only scdoc
