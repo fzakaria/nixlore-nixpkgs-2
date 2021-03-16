@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mailpile service: allow multiple instances
-Date: Tue, 16 Mar 2021 03:45:58 +0000
-Message-ID: <97275.c799922256@nixpkgs.nixlore.dev>
-In-Reply-To: <97275@nixpkgs.nixlore.dev>
-References: <97275@nixpkgs.nixlore.dev>
+Subject: Re: php build with cliSupport = false fails
+Date: Tue, 16 Mar 2021 03:46:41 +0000
+Message-ID: <97382.c799922483@nixpkgs.nixlore.dev>
+In-Reply-To: <97382@nixpkgs.nixlore.dev>
+References: <97382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97275#issuecomment-799922256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97382#issuecomment-799922483
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
