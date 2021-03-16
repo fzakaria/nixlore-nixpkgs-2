@@ -1,36 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "viq" <viq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] portfolio: 0.51.1 -> 0.51.2
-Date: Tue, 16 Mar 2021 22:07:51 +0000
-Message-ID: <116556.patch.82c9b2cbf82a@nixpkgs.nixlore.dev>
-In-Reply-To: <116556@nixpkgs.nixlore.dev>
-References: <116556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] salt: update meta
+Date: Tue, 16 Mar 2021 22:10:44 +0000
+Message-ID: <116557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116556/commits/82c9b2cbf82a0e96cb0dc5887b5140bf3f1b8f9c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116557
+X-GitHub-Login: viq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/portfolio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Salt rebranded itself from https://saltstack.com to https://saltproject.io - reflect the changes in the URLs
 
-diff --git a/pkgs/applications/office/portfolio/default.nix b/pkgs/applications/office/portfolio/default.nix
-index 95d4ef34afb0..73cd5d7cd6c1 100644
---- a/pkgs/applications/office/portfolio/default.nix
-+++ b/pkgs/applications/office/portfolio/default.nix
-@@ -24,11 +24,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "PortfolioPerformance";
--  version = "0.51.1";
-+  version = "0.51.2";
- 
-   src = fetchurl {
-     url = "https://github.com/buchen/portfolio/releases/download/${version}/PortfolioPerformance-${version}-linux.gtk.x86_64.tar.gz";
--    sha256 = "sha256-sQisFv+MVGod/gmF0/EWNDvYzkpF3qbDuL5eDr7w0Bs=";
-+    sha256 = "sha256-5wBzGj4DkTOqtN7X8/EBDoiBtbYB6vGJJ5IkuME7a9A=";
-   };
- 
-   nativeBuildInputs = [
+###### Motivation for this change
+Update links to point at correct URLs.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116557
+base-commit: 68d6ffc8d519df66dc2d233f8d8e71244b8a8529
