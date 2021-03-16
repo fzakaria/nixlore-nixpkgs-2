@@ -1,17 +1,28 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] sage: 9.2 -> 9.3
-Date: Tue, 16 Mar 2021 00:20:07 +0000
-Message-ID: <116365.c799848374@nixpkgs.nixlore.dev>
-In-Reply-To: <116365@nixpkgs.nixlore.dev>
-References: <116365@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.bitstring:_4.0.1_=E2=86=92_4.1.0?=
+Date: Tue, 16 Mar 2021 00:20:45 +0000
+Message-ID: <116345.r612755892@nixpkgs.nixlore.dev>
+In-Reply-To: <116345@nixpkgs.nixlore.dev>
+References: <116345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116365#issuecomment-799848374
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116345#pullrequestreview-612755892
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> By the way, I would like to nominate @collares as a member of the Sage team if all of you @collares @timokau @7c6f434c agree, as @collares has tied up the loose ends on the 9.2 upgrade and worked actively on related packages during 21.05 development period.
+Changes requested.
 
-Thanks for nominating me, @omasanori! I would be very happy to join and help with maintaining Sage.
+For `ppx_bitstring` you can simply have the following as the minimum OCaml bound increased.
+
+```nix
+{
+  # …
+
+  minimumOCamlVersion = "4.08";
+  doCheck = true;
+
+  # …
+}
+```
