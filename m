@@ -1,30 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] kodi.packages: refactor, netflix: init at 1.14.1
-Date: Tue, 16 Mar 2021 08:43:02 +0000
-Message-ID: <116493.rc594962070@nixpkgs.nixlore.dev>
+Date: Tue, 16 Mar 2021 08:43:12 +0000
+Message-ID: <116493.rc594962196@nixpkgs.nixlore.dev>
 In-Reply-To: <116493.patch.dd0d4cade891@nixpkgs.nixlore.dev>
 References: <116493@nixpkgs.nixlore.dev> <116493.patch.dd0d4cade891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116493#discussion_r594962070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116493#discussion_r594962196
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi-packages/pvr-hts/default.nix b/pkgs/applications/video/kodi-packages/pvr-hts/default.nix
-> @@ -0,0 +1,21 @@
+> diff --git a/pkgs/applications/video/kodi-packages/pvr-hdhomerun/default.nix b/pkgs/applications/video/kodi-packages/pvr-hdhomerun/default.nix
+> @@ -0,0 +1,22 @@
 > [...]
-> +  meta = with lib; {
-> +    homepage = "https://github.com/kodi-pvr/pvr.hts";
-> +    description = "Kodi's Tvheadend HTSP client addon";
-> +    platforms = platforms.all;
-> +    maintainers = with maintainers; [ cpages ];
+> +  src = fetchFromGitHub {
+> +    owner = "kodi-pvr";
+> +    repo = "pvr.hdhomerun";
+> +    rev = "${version}-${rel}";
+> +    sha256 = "0gbwjssnd319csq2kwlyjj1rskg19m1dxac5dl2dymvx5hn3zrgm";
 > +  };
 > +
-> +}
+> +  meta = with lib; {
 
-```suggestion
-  };
-}
-```
+Meta should be last.
