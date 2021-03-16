@@ -1,25 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ocamlPackages.git: 3.3.0 -> 3.3.2; decompress: 1.2.0 -> 1.3.0; duff: 0.3 -> 0.4; and related updates
-Date: Tue, 16 Mar 2021 08:42:03 +0000
-Message-ID: <116486.rc594961407@nixpkgs.nixlore.dev>
-In-Reply-To: <116486.patch.bbb164486535@nixpkgs.nixlore.dev>
-References: <116486@nixpkgs.nixlore.dev> <116486.patch.bbb164486535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] kodi.packages: refactor, netflix: init at 1.14.1
+Date: Tue, 16 Mar 2021 08:42:05 +0000
+Message-ID: <116493.rc594961426@nixpkgs.nixlore.dev>
+In-Reply-To: <116493.patch.dd0d4cade891@nixpkgs.nixlore.dev>
+References: <116493@nixpkgs.nixlore.dev> <116493.patch.dd0d4cade891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116486#discussion_r594961407
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116493#discussion_r594961426
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/hxd/default.nix b/pkgs/development/ocaml-modules/hxd/default.nix
-> @@ -1,36 +1,37 @@
->  { lib, buildDunePackage, fetchurl
-> -, dune-configurator, cmdliner, angstrom
-> -, rresult, stdlib-shims, fmt, fpath
-> +, dune-configurator, cmdliner
-> +, withLwt ? true, lwt
+> diff --git a/pkgs/applications/video/kodi/build-kodi-addon.nix b/pkgs/applications/video/kodi/build-kodi-addon.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    cd $src/$sourceDir
+> +    d=$out${addonDir}/${namespace}
+> +    mkdir -p $d
+> +    sauce="."
+> +    [ -d ${namespace} ] && sauce=${namespace}
+> +    cp -R "$sauce/"* $d
 
-```suggestion
-, ocaml, withLwt ? lib.versionAtLeast ocaml.version "4.07", lwt
-```
+Missing meta.
