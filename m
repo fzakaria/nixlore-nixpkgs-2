@@ -1,33 +1,42 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "Sascha Grunert" <sgrunert@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ginkgo: 1.15.1 -> 1.15.2
-Date: Tue, 16 Mar 2021 12:51:25 +0000
-Message-ID: <116519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ginkgo: 1.15.1 -> 1.15.2
+Date: Tue, 16 Mar 2021 12:51:26 +0000
+Message-ID: <116519.patch.0338730140aa@nixpkgs.nixlore.dev>
+In-Reply-To: <116519@nixpkgs.nixlore.dev>
+References: <116519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116519/commits/0338730140aa44f1f7c2cce354ebe89f25af0b46
 X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Update to the latest release.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Sascha Grunert <sgrunert@redhat.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116519
-base-commit: 77297a7519b3d968f32abdd5a71ff03b9151131b
+ pkgs/development/tools/ginkgo/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/ginkgo/default.nix b/pkgs/development/tools/ginkgo/default.nix
+index fbbb773519ab..437013e1af2b 100644
+--- a/pkgs/development/tools/ginkgo/default.nix
++++ b/pkgs/development/tools/ginkgo/default.nix
+@@ -2,15 +2,15 @@
+ 
+ buildGoModule rec {
+   pname = "ginkgo";
+-  version = "1.15.1";
++  version = "1.15.2";
+ 
+   src = fetchFromGitHub {
+     owner = "onsi";
+     repo = "ginkgo";
+     rev = "v${version}";
+-    sha256 = "sha256-w2eP8mDGHHZGYQUU7lOe7gp3tdr9VO/NP5fFBWOWt/A=";
++    sha256 = "sha256-lZ2PIfZSvBxVIAEpRgsLvTWPFRsh2ZpXkame6pk0Cio=";
+   };
+-  vendorSha256 = "sha256-fB9/cf2VOMXWLHnnHJZDmOutIUvPleWBGCirJrypCts=";
++  vendorSha256 = "sha256:1nqam6y2dar8320yb5fg9chsvswq8fb1rrvr5kbcaf4mzmqpy7vw";
+   doCheck = false;
+ 
+   meta = with lib; {
