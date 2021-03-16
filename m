@@ -1,31 +1,32 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yapf: expose it via all-packages.nix
-Date: Tue, 16 Mar 2021 14:17:03 +0000
-Message-ID: <116523.patch.4cfce71f3177@nixpkgs.nixlore.dev>
-In-Reply-To: <116523@nixpkgs.nixlore.dev>
-References: <116523@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sudo: 1.9.6 -> 1.9.6p1
+Date: Tue, 16 Mar 2021 14:21:41 +0000
+Message-ID: <116524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116523/commits/4cfce71f31774d357629e3a9e45610972052bc91
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116524
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8b40b3f8877e..a001a42d8eb5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9360,6 +9360,8 @@ in
- 
-   yafaray-core = callPackage ../tools/graphics/yafaray-core { };
- 
-+  yapf = with python3Packages; toPythonApplication yapf;
-+
-   yarn = callPackage ../development/tools/yarn  { };
- 
-   yarn2nix-moretea = callPackage ../development/tools/yarn2nix-moretea/yarn2nix { };
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116524
+base-commit: 5e42fea124a2882cd6ac5e27c9827bdf97c29282
