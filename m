@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] raylib: init at 3.5.0
-Date: Mon, 08 Mar 2021 05:04:58 +0000
-Message-ID: <98030.merged.1615179898@nixpkgs.nixlore.dev>
-In-Reply-To: <98030@nixpkgs.nixlore.dev>
-References: <98030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] GnuPG: add scdaemon shared access patch
+Date: Tue, 16 Mar 2021 03:45:52 +0000
+Message-ID: <97951.c799922227@nixpkgs.nixlore.dev>
+In-Reply-To: <97951@nixpkgs.nixlore.dev>
+References: <97951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98030
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97951#issuecomment-799922227
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f93075ecec01577dc1a292367b96261dfdd698b0.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
