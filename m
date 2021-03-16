@@ -1,17 +1,39 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.gradient-utils: fix build, python3Packages.gradient: allow later websocket-client releases
-Date: Tue, 16 Mar 2021 16:00:12 +0000
-Message-ID: <116511.r613433169@nixpkgs.nixlore.dev>
-In-Reply-To: <116511@nixpkgs.nixlore.dev>
-References: <116511@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.ocaml_extlib: add support for OCaml 4.12
+Date: Tue, 16 Mar 2021 16:08:32 +0000
+Message-ID: <116534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116511#pullrequestreview-613433169
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116534
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Pull in patches from https://github.com/ygrek/ocaml-extlib/pull/55
+which add support for OCaml 4.12. These patches are also included in
+extlib 1.7.8, however extlib 1.7.8 includes some API changes which break
+for example google-drive-ocamlfuse.
 
-Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
+Therefore we follow the opam repository and patch our default extlib
+version: https://github.com/ocaml/opam-repository/pull/18041
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116534
+base-commit: 6af448d9e54d8a0af9bc73ed3eb0eed095b78d03
