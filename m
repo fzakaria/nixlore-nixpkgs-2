@@ -1,15 +1,17 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vector: 0.10.0 -> 0.12.1
-Date: Tue, 16 Mar 2021 03:25:47 +0000
-Message-ID: <116017.c799914750@nixpkgs.nixlore.dev>
-In-Reply-To: <116017@nixpkgs.nixlore.dev>
-References: <116017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxmaxima: 20.06.6 -> 21.02.0
+Date: Tue, 16 Mar 2021 04:06:29 +0000
+Message-ID: <115685.r612836184@nixpkgs.nixlore.dev>
+In-Reply-To: <115685@nixpkgs.nixlore.dev>
+References: <115685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116017#issuecomment-799914750
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115685#pullrequestreview-612836184
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build vector
+Approved.
+
+Reviewed-by: rmcgibbo <rmcgibbo@users.noreply.github.com>
