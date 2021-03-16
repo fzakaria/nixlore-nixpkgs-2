@@ -1,36 +1,78 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "Rouven Czerwinski" <rouven@czerwinskis.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libseat: init at 0.5.0
-Date: Tue, 16 Mar 2021 18:23:02 +0000
-Message-ID: <116545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libseat: init at 0.5.0
+Date: Tue, 16 Mar 2021 18:23:03 +0000
+Message-ID: <116545.patch.3a93da0a5849@nixpkgs.nixlore.dev>
+In-Reply-To: <116545@nixpkgs.nixlore.dev>
+References: <116545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116545/commits/3a93da0a5849691cce5c2057c1ff8c6fe3f661db
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 Wlroots will require libseat in the future, add the library to nixpkgs
 in preparation.
-
-Ref: https://github.com/swaywm/wlroots/issues/2755 & https://github.com/swaywm/wlroots/pull/2786
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116545
-base-commit: 7bb990871d9ed238f1dcdab13708920e687e4918
+ .../development/libraries/libseat/default.nix | 37 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/libraries/libseat/default.nix
+
+diff --git a/pkgs/development/libraries/libseat/default.nix b/pkgs/development/libraries/libseat/default.nix
+new file mode 100644
+index 000000000000..bdefb51b50f4
+--- /dev/null
++++ b/pkgs/development/libraries/libseat/default.nix
+@@ -0,0 +1,37 @@
++{ fetchFromSourcehut
++, lib
++, meson
++, ninja
++, pkg-config
++, stdenv
++, systemd
++}:
++
++stdenv.mkDerivation rec {
++  pname = "libseat";
++  version = "0.5.0";
++
++  src = fetchFromSourcehut {
++    owner = "~kennylevinsen";
++    repo = "seatd";
++    rev = version;
++    sha256 = "sha256-JwlJLHkRgSRqfQEhXbzuFTmhxfbwKVdLICPbTDbC9M0=";
++  };
++
++  nativeBuildInputs = [ meson ninja pkg-config ];
++
++  buildInputs = [
++    systemd
++  ];
++
++  mesonFlags = [ "-Dserver=disabled" "-Dseatd=disabled" "-Dlogind=enabled"];
++
++  meta = with lib; {
++    description = "A universal seat management library";
++    changelog   = "https://git.sr.ht/~kennylevinsen/seatd/refs/${version}";
++    homepage    = "https://sr.ht/~kennylevinsen/seatd/";
++    license     = licenses.mit;
++    platforms   = platforms.linux;
++    maintainers = with maintainers; [ emantor ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8b40b3f8877e..c7d003ec474b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15680,6 +15680,8 @@ in
+ 
+   libsearpc = callPackage ../development/libraries/libsearpc { };
+ 
++  libseat = callPackage ../development/libraries/libseat { };
++
+   libsigcxx = callPackage ../development/libraries/libsigcxx { };
+ 
+   libsigcxx12 = callPackage ../development/libraries/libsigcxx/1.2.nix { };
