@@ -1,31 +1,30 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/22] pythonPackages.gradient-utils: relax wheel depedency
-Date: Tue, 16 Mar 2021 16:14:51 +0000
-Message-ID: <116535.patch.c3c1358ca292@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/22] spring: mark broken
+Date: Tue, 16 Mar 2021 16:14:52 +0000
+Message-ID: <116535.patch.28fd5b36ea5f@nixpkgs.nixlore.dev>
 In-Reply-To: <116535@nixpkgs.nixlore.dev>
 References: <116535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116535/commits/c3c1358ca292fd836c30d8f1856968b512c9905e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116535/commits/28fd5b36ea5f31fe4ac97c7337fb9c5fc1da3131
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/gradient-utils/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/games/spring/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/gradient-utils/default.nix b/pkgs/development/python-modules/gradient-utils/default.nix
-index 49fff6f6cee8..ee8d1bde6222 100644
---- a/pkgs/development/python-modules/gradient-utils/default.nix
-+++ b/pkgs/development/python-modules/gradient-utils/default.nix
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     substituteInPlace pyproject.toml \
-       --replace 'numpy = "1.18.5"' 'numpy = "^1.18.5"' \
-       --replace 'hyperopt = "0.1.2"' 'hyperopt = ">=0.1.2"' \
--      --replace 'wheel = "^0.35.1"' 'wheel = "^0.36"'
-+      --replace 'wheel = "^0.35.1"' 'wheel = "*"'
-   '';
- 
-   nativeBuildInputs = [ poetry-core ];
+diff --git a/pkgs/games/spring/default.nix b/pkgs/games/spring/default.nix
+index fe16a8a0403a..fef1a0f09288 100644
+--- a/pkgs/games/spring/default.nix
++++ b/pkgs/games/spring/default.nix
+@@ -60,5 +60,7 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ phreedom qknight domenkozar sorki ];
+     platforms = platforms.linux;
++    # error: 'snprintf' was not declared in this scope
++    broken = true;
+   };
+ }
