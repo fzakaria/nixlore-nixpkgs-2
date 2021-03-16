@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] koules: init at 1.4
-Date: Tue, 16 Mar 2021 15:13:36 +0000
-Message-ID: <108990.c800350300@nixpkgs.nixlore.dev>
+Date: Tue, 16 Mar 2021 23:38:26 +0000
+Message-ID: <108990.r613809879@nixpkgs.nixlore.dev>
 In-Reply-To: <108990@nixpkgs.nixlore.dev>
 References: <108990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108990#issuecomment-800350300
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108990#pullrequestreview-613809879
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/359
+Built on x86_64-linux. Runs fine. LGTM.
+
+Reviewed-by: rmcgibbo <rmcgibbo@users.noreply.github.com>
