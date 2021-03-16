@@ -1,28 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "trepetti" <trepetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.bitstring:_4.0.1_=E2=86=92_4.1.0?=
-Date: Tue, 16 Mar 2021 00:20:45 +0000
-Message-ID: <116345.r612755892@nixpkgs.nixlore.dev>
-In-Reply-To: <116345@nixpkgs.nixlore.dev>
-References: <116345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svlint: 0.4.16 -> 0.4.18
+Date: Tue, 16 Mar 2021 00:21:17 +0000
+Message-ID: <116201.r612756959@nixpkgs.nixlore.dev>
+In-Reply-To: <116201@nixpkgs.nixlore.dev>
+References: <116201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116345#pullrequestreview-612755892
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116201#pullrequestreview-612756959
+X-GitHub-Login: trepetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-For `ppx_bitstring` you can simply have the following as the minimum OCaml bound increased.
+LGTM
 
-```nix
-{
-  # …
-
-  minimumOCamlVersion = "4.08";
-  doCheck = true;
-
-  # …
-}
-```
+Reviewed-by: trepetti <trepetti@users.noreply.github.com>
