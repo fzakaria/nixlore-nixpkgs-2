@@ -1,21 +1,32 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] salt: update meta
-Date: Tue, 16 Mar 2021 22:27:30 +0000
-Message-ID: <116557.r613776774@nixpkgs.nixlore.dev>
-In-Reply-To: <116557@nixpkgs.nixlore.dev>
-References: <116557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aiorun: 2020.6.1 -> 2020.12.1
+Date: Tue, 16 Mar 2021 22:38:44 +0000
+Message-ID: <116559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116557#pullrequestreview-613776774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116559
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you please update the commit message?
+###### Motivation for this change
+Update to latest upstream release 2020.12.1
 
-```bash
-salt: update meta
-```
+###### Things done
 
-See https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116559
+base-commit: 68d6ffc8d519df66dc2d233f8d8e71244b8a8529
