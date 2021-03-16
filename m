@@ -1,27 +1,27 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sway: 1.5 -> 1.6; wlroots: 1.12 -> 1.13
-Date: Tue, 16 Mar 2021 23:37:46 +0000
-Message-ID: <116544.rc595611994@nixpkgs.nixlore.dev>
-In-Reply-To: <116544.rc595536664@nixpkgs.nixlore.dev>
-References: <116544@nixpkgs.nixlore.dev> <116544.rc595536664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.yapf: 0.30.0 -> 0.31.0
+Date: Tue, 16 Mar 2021 23:40:27 +0000
+Message-ID: <116523.rc595613050@nixpkgs.nixlore.dev>
+In-Reply-To: <116523.rc595585590@nixpkgs.nixlore.dev>
+References: <116523@nixpkgs.nixlore.dev> <116523.rc595585590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116544#discussion_r595611994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116523#discussion_r595613050
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
-> @@ -2,23 +2,24 @@
+> diff --git a/pkgs/development/python-modules/yapf/default.nix b/pkgs/development/python-modules/yapf/default.nix
+> @@ -1,19 +1,56 @@
 > [...]
-> -    sha256 = "1xsa3h8zhf29p0mi90baxpr76jkd9pd1gr97ky8cnjbcs4isj9j0";
-> +    sha256 = "0y3ycrvz72z8frvan12hv831v89vn8hx5v21q7w1y94izn8b08kk";
->    };
->  
->    patches = [
->      ./sway-config-no-nix-store-references.patch
->      ./load-configuration-from-etc.patch
-> +    ./sway-allow-wlroots-13.patch
+> +      throughout the project and there's no point arguing about style in every
+> +      code review.
+> +
+> +      The ultimate goal is that the code YAPF produces is as good as the code
+> +      that a programmer would write if they were following the style guide. It
+> +      takes away some of the drudgery of maintaining your code.
+> +    '';
+> +    license = licenses.asl20;
 
-Do this via scripting, it will be easier to undo later.
+Pretty-formatting like this is superfluous.
