@@ -1,15 +1,15 @@
 From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskell-network_2_6_3_1: disable test suite
-Date: Tue, 16 Mar 2021 01:02:06 +0000
-Message-ID: <116428.reopened.1615856526@nixpkgs.nixlore.dev>
+Date: Tue, 16 Mar 2021 01:02:46 +0000
+Message-ID: <116428.c799865049@nixpkgs.nixlore.dev>
 In-Reply-To: <116428@nixpkgs.nixlore.dev>
 References: <116428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116428#issuecomment-799865049
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@GrahamcOfBorg build haskellPackages.network_2_6_3_1
