@@ -1,27 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "moaxcp" <moaxcp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-loki: don't build test executables
-Date: Tue, 16 Mar 2021 18:55:11 +0000
-Message-ID: <116451.rc595456737@nixpkgs.nixlore.dev>
-In-Reply-To: <116451.rc594582713@nixpkgs.nixlore.dev>
-References: <116451@nixpkgs.nixlore.dev> <116451.rc594582713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jbang: 0.67.1 -> 0.67.3
+Date: Tue, 16 Mar 2021 19:08:50 +0000
+Message-ID: <116414.r613629508@nixpkgs.nixlore.dev>
+In-Reply-To: <116414@nixpkgs.nixlore.dev>
+References: <116414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116451#discussion_r595456737
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116414#pullrequestreview-613629508
+X-GitHub-Login: moaxcp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/loki/default.nix b/pkgs/servers/monitoring/loki/default.nix
-> @@ -14,7 +14,12 @@ buildGoModule rec {
-> [...]
->    vendorSha256 = null;
->  
-> -  subPackages = [ "..." ];
-> +  subPackages = [
-> +    "cmd/loki"
-> +    "cmd/loki-canary"
-> +    "cmd/promtail"
-> +    "cmd/logcli"
+Approved.
 
-Different packages would be less surprising for users I guess because they can be overwritten and are more visible.
+Reviewed-by: moaxcp <moaxcp@users.noreply.github.com>
