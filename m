@@ -1,15 +1,15 @@
-From: "plabadens" <plabadens@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nnn fm plugins and icons feature
-Date: Sun, 14 Mar 2021 19:02:57 +0000
-Message-ID: <99822.c798960840@nixpkgs.nixlore.dev>
-In-Reply-To: <99822@nixpkgs.nixlore.dev>
-References: <99822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sublime-music: 0.11.7 -> 0.11.10
+Date: Tue, 16 Mar 2021 15:08:45 +0000
+Message-ID: <99663.c800343995@nixpkgs.nixlore.dev>
+In-Reply-To: <99663@nixpkgs.nixlore.dev>
+References: <99663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99822#issuecomment-798960840
-X-GitHub-Login: plabadens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99663#issuecomment-800343995
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nnn seems to expect plugins in `$XDG_CONFIG_HOME/nnn/plugins`. This might work better as a home-manager module, maybe with the plugins themselves as an output of nixpkgs. I might take a look at this next week.
+OK, it looks like I've fixed the build, now.
