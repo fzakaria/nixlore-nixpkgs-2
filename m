@@ -1,36 +1,52 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.vsure: 1.7.2 -> 1.7.3
-Date: Tue, 16 Mar 2021 07:29:08 +0000
-Message-ID: <116502.patch.504a98a05e8f@nixpkgs.nixlore.dev>
-In-Reply-To: <116502@nixpkgs.nixlore.dev>
-References: <116502@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_josm:_17428_=E2=86=92_17560?=
+Date: Tue, 16 Mar 2021 07:33:51 +0000
+Message-ID: <116500.c800027023@nixpkgs.nixlore.dev>
+In-Reply-To: <116500@nixpkgs.nixlore.dev>
+References: <116500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116502/commits/504a98a05e8fded1cf1f13ea6a07659cd44863e6
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116500#issuecomment-800027023
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/vsure/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 116500` at c55fc614 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/vsure/default.nix b/pkgs/development/python-modules/vsure/default.nix
-index 40b1b328f16f..bd592d686826 100644
---- a/pkgs/development/python-modules/vsure/default.nix
-+++ b/pkgs/development/python-modules/vsure/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "vsure";
--  version = "1.7.2";
-+  version = "1.7.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-EFat1sewh0Y9PHs08Grlk2RparA47GqkUv/WJ3J2494=";
-+    sha256 = "sha256-tnUL9krKHqHR79EROsmVflCy9uO1n0iV6evQc/YpxnM=";
-   };
- 
-   propagatedBuildInputs = [ requests ];
+  1 package built successfully:
+
+- josm <https://gist.github.com/cbe130dd91d111575752ed8c7b851fb3>
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/misc/josm/default.nix:29:3:
+```
+   |
+29 |   installPhase =
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 116500` at c55fc614 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- josm <https://gist.github.com/438f005eaf2e821a91b87a682e421e43>
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/misc/josm/default.nix:29:3:
+```
+   |
+29 |   installPhase =
+   |   ^
+```
