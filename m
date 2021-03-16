@@ -1,15 +1,18 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocaml_extlib: add support for OCaml 4.12
-Date: Tue, 16 Mar 2021 18:10:29 +0000
-Message-ID: <116534.merged.1615918229@nixpkgs.nixlore.dev>
-In-Reply-To: <116534@nixpkgs.nixlore.dev>
-References: <116534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sway: 1.5 -> 1.6; wlroots: 1.12 -> 1.13
+Date: Tue, 16 Mar 2021 18:17:07 +0000
+Message-ID: <116544.r613570198@nixpkgs.nixlore.dev>
+In-Reply-To: <116544@nixpkgs.nixlore.dev>
+References: <116544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116534
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116544#pullrequestreview-613570198
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b3290333a2048e07aadaa2dc934a2335525ba0a.
+Changes requested.
+
+Can you also run `nixpkgs-review` and investigate broken builds (e.g. by backporting patches, switching to a newer release, looking at issue trackers, etc.)?
+Other than that it looks good.
