@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] disfetch: 1.18 -> 1.20
-Date: Tue, 16 Mar 2021 21:58:18 +0000
-Message-ID: <115086.c800640101@nixpkgs.nixlore.dev>
-In-Reply-To: <115086@nixpkgs.nixlore.dev>
-References: <115086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomachine-client: 7.0.211 -> 7.2.3
+Date: Tue, 16 Mar 2021 22:00:16 +0000
+Message-ID: <115302.c800641110@nixpkgs.nixlore.dev>
+In-Reply-To: <115302@nixpkgs.nixlore.dev>
+References: <115302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115086#issuecomment-800640101
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115302#issuecomment-800641110
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@llathasa-veleth could you elaborate on why this needs a backport?
+Sure! NoMachine unfortunately remove their old versions, which means that the derivation breaks every time they release a new version, so `nomachine-client` always needs a port to stable.
