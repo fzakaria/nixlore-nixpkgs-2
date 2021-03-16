@@ -1,18 +1,15 @@
-From: "ShrykeWindgrace" <ShrykeWindgrace@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can not wrap "luajithbtex" in a TeX project that does not use luatex
-Date: Mon, 15 Mar 2021 15:24:32 +0000
-Message-ID: <107721.c799508617@nixpkgs.nixlore.dev>
-In-Reply-To: <107721@nixpkgs.nixlore.dev>
-References: <107721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] msbuild / omnisharp-roslyn updates
+Date: Tue, 16 Mar 2021 15:10:22 +0000
+Message-ID: <107977.c800346881@nixpkgs.nixlore.dev>
+In-Reply-To: <107977@nixpkgs.nixlore.dev>
+References: <107977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107721#issuecomment-799508617
-X-GitHub-Login: ShrykeWindgrace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107977#issuecomment-800346881
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl On WSL1, the error is 
-```
-Builder called die: Cannot wrap '/nix/store/labjf9z6h21zkjwsmpi7vnkx23x3nhrn-texlive-bin-2019/bin/mf' because it is not an executable file 
-```
+@SuperSandro2000 could you take another look?
