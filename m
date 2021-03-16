@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] terragrunt: 0.28.12 -> 0.28.13 -> 0.28.14 -> 0.28.15
-Date: Tue, 16 Mar 2021 17:45:02 +0000
-Message-ID: <116527.c800474370@nixpkgs.nixlore.dev>
-In-Reply-To: <116527@nixpkgs.nixlore.dev>
-References: <116527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sway: 1.5 -> 1.6; wlroots: 1.12 -> 1.13
+Date: Tue, 16 Mar 2021 17:45:23 +0000
+Message-ID: <116544.c800474638@nixpkgs.nixlore.dev>
+In-Reply-To: <116544@nixpkgs.nixlore.dev>
+References: <116544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116527#issuecomment-800474370
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116544#issuecomment-800474638
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116527` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- terragrunt
+Seems to build and run fine here. A few new dependencies were added, I just naively added them.
