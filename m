@@ -1,19 +1,27 @@
-From: "meithecatte" <meithecatte@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sameboy: 0.14.1 -> 0.14.2
-Date: Tue, 16 Mar 2021 18:32:44 +0000
-Message-ID: <116191.r613596876@nixpkgs.nixlore.dev>
-In-Reply-To: <116191@nixpkgs.nixlore.dev>
-References: <116191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-loki: don't build test executables
+Date: Tue, 16 Mar 2021 18:55:11 +0000
+Message-ID: <116451.rc595456737@nixpkgs.nixlore.dev>
+In-Reply-To: <116451.rc594582713@nixpkgs.nixlore.dev>
+References: <116451@nixpkgs.nixlore.dev> <116451.rc594582713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116191#pullrequestreview-613596876
-X-GitHub-Login: meithecatte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116451#discussion_r595456737
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/monitoring/loki/default.nix b/pkgs/servers/monitoring/loki/default.nix
+> @@ -14,7 +14,12 @@ buildGoModule rec {
+> [...]
+>    vendorSha256 = null;
+>  
+> -  subPackages = [ "..." ];
+> +  subPackages = [
+> +    "cmd/loki"
+> +    "cmd/loki-canary"
+> +    "cmd/promtail"
+> +    "cmd/logcli"
 
-Tested; found no issues
-
-Reviewed-by: meithecatte <meithecatte@users.noreply.github.com>
+Different packages would be less surprising for users I guess because they can be overwritten and are more visible.
