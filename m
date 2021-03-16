@@ -1,15 +1,15 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] awscli: 1.19.27 -> 1.19.28
-Date: Tue, 16 Mar 2021 15:35:30 +0000
-Message-ID: <116525.c800369396@nixpkgs.nixlore.dev>
-In-Reply-To: <116525@nixpkgs.nixlore.dev>
-References: <116525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poetry2nix: 1.16.0 -> 1.16.1
+Date: Tue, 16 Mar 2021 15:44:24 +0000
+Message-ID: <116530.merged.1615909464@nixpkgs.nixlore.dev>
+In-Reply-To: <116530@nixpkgs.nixlore.dev>
+References: <116530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116525#issuecomment-800369396
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116530
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aarch64 failure should be fixed by https://github.com/NixOS/nixpkgs/pull/116511
+Merged into master as 6af448d9e54d8a0af9bc73ed3eb0eed095b78d03.
