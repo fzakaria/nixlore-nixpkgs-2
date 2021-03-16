@@ -1,23 +1,15 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: Add back qtWrapperArgs
-Date: Tue, 16 Mar 2021 15:52:34 +0000
-Message-ID: <116408.rc595304459@nixpkgs.nixlore.dev>
-In-Reply-To: <116408.rc595184569@nixpkgs.nixlore.dev>
-References: <116408@nixpkgs.nixlore.dev> <116408.rc595184569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emplace: 1.2.1 -> 1.2.2
+Date: Tue, 16 Mar 2021 16:11:29 +0000
+Message-ID: <116406.merged.1615911089@nixpkgs.nixlore.dev>
+In-Reply-To: <116406@nixpkgs.nixlore.dev>
+References: <116406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116408#discussion_r595304459
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116406
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
-> @@ -55,6 +55,10 @@ mkDerivation rec {
->      sqlite
->    ];
->  
-> +  qtWrapperArgs = [
-> +    "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libsecret ]}"
-
-This basically just removes the indirection through `makeLibraryPath`, as it is only called with one argument, and thus the indirection (mapping + string concat) is not needed. But it would only make sense if it is not expected that additional paths might be added in the near future.
+Merged into master as ad82f47bd71236dac4e8e600c9f3342b58c99712.
