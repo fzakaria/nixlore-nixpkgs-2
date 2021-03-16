@@ -1,34 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.httpx: 0.17.0 -> 0.17.1
-Date: Tue, 16 Mar 2021 17:21:37 +0000
-Message-ID: <116541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.httpx: 0.17.0 -> 0.17.1
+Date: Tue, 16 Mar 2021 17:21:38 +0000
+Message-ID: <116541.patch.159f56703675@nixpkgs.nixlore.dev>
+In-Reply-To: <116541@nixpkgs.nixlore.dev>
+References: <116541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116541/commits/159f567036755bb14de5b2a1c8450a9d58c864f3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.17.1
-
-Change log: https://github.com/encode/httpx/releases/tag/0.17.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116541
-base-commit: 6440e2e353e7f9bc64e09f133324fc3d561f18eb
+ pkgs/development/python-modules/httpx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/httpx/default.nix b/pkgs/development/python-modules/httpx/default.nix
+index 9fe636c3591b..2aba203ea01f 100644
+--- a/pkgs/development/python-modules/httpx/default.nix
++++ b/pkgs/development/python-modules/httpx/default.nix
+@@ -18,14 +18,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "httpx";
+-  version = "0.17.0";
++  version = "0.17.1";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "encode";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-pRdhPAxKZOVbRhOm4881Dn+IRtpX5T3oFuYdtWp3cgY=";
++    sha256 = "sha256-P4Uki+vlAgVECBUz9UGvv1ip49jmf0kYbyU2/mkWE3U=";
+   };
+ 
+   propagatedBuildInputs = [
