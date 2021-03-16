@@ -1,27 +1,28 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "haskie-lambda" <haskie-lambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] kodi.packages: refactor, netflix: init at 1.14.1
-Date: Tue, 16 Mar 2021 12:37:24 +0000
-Message-ID: <116493.rc595128316@nixpkgs.nixlore.dev>
-In-Reply-To: <116493.rc594963999@nixpkgs.nixlore.dev>
-References: <116493@nixpkgs.nixlore.dev> <116493.rc594963999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] grakn: init at 2.0.0-alpha-9
+Date: Tue, 16 Mar 2021 12:40:25 +0000
+Message-ID: <116392.rc595130508@nixpkgs.nixlore.dev>
+In-Reply-To: <116392.rc594552581@nixpkgs.nixlore.dev>
+References: <116392@nixpkgs.nixlore.dev> <116392.rc594552581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116493#discussion_r595128316
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116392#discussion_r595130508
+X-GitHub-Login: haskie-lambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi-packages/certifi/default.nix b/pkgs/applications/video/kodi-packages/certifi/default.nix
-> @@ -0,0 +1,21 @@
+> diff --git a/pkgs/servers/grakn/grakn.nix b/pkgs/servers/grakn/grakn.nix
+> @@ -0,0 +1,77 @@
 > [...]
 > +
-> +  passthru.updateScript = addonUpdateScript {
-> +    attrPath = "kodi.packages.certifi";
-> +  };
-> +
-> +  meta = with lib; {
-> +    homepage = "https://certifi.io";
-> +    description = "Python package for providing Mozilla's CA Bundle";
+> +  buildPhase = ''
+> +    graknFile=./${graknDir}/grakn
+> +    # replace the paths of the grakn boot script with the nix paths
+> +    sed -i "20s#^JAVA_BIN=java\$#JAVA_BIN=${openjdk}/bin/java#" ${graknDir}/grakn
+> +    sed -i "85s#java#${openjdk}/bin/java#" ${graknDir}/grakn
+> +    sed -i "54s#java#${openjdk}/bin/java#" ${graknDir}/grakn
+> +    sed -i "79s#java#${openjdk}/bin/java#" ${graknDir}/grakn
 
-Many plugins in `kodi` do not have maintainers. I wonder if existing `kodi` maintainers are willing to join a team and take care of these packages... :thinking:
+I [could use awk instead](https://stackoverflow.com/a/12144342/4440871)
+or i could add a failsafe that throws an error if the file has not changed after any of the sed calls
