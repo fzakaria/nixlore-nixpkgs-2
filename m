@@ -1,29 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] OctoPrint-plugins: M84MotorsOff, CostEstimation, DisplayProgress, Telegram
-Date: Tue, 16 Mar 2021 12:16:18 +0000
-Message-ID: <116474.rc595113285@nixpkgs.nixlore.dev>
-In-Reply-To: <116474.rc594718338@nixpkgs.nixlore.dev>
-References: <116474@nixpkgs.nixlore.dev> <116474.rc594718338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: improve Python section
+Date: Tue, 16 Mar 2021 12:17:22 +0000
+Message-ID: <116344.r613171059@nixpkgs.nixlore.dev>
+In-Reply-To: <116344@nixpkgs.nixlore.dev>
+References: <116344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116474#discussion_r595113285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116344#pullrequestreview-613171059
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/octoprint/plugins.nix b/pkgs/applications/misc/octoprint/plugins.nix
-> @@ -52,6 +71,25 @@ in {
-> [...]
-> +      rev = version;
-> +      sha256 = "1j476jcw7gh8zqqdc5vddwv5wpjns7cd1hhpn7m9fxq3d5bi077w";
-> +    };
-> +
-> +    meta = with stdenv.lib; {
-> +      description = ''OctoPrint plugin to display the estimated print cost for the loaded model.'';
-> +      homepage = "https://github.com/malnvenshorn/OctoPrint-CostEstimation";
-> +      license = licenses.agpl3;
+Approved.
 
-```suggestion
-      license = licenses.agpl3Only;
-```
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
