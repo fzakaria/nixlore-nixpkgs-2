@@ -1,17 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dar: 2.6.13 -> 2.6.14
-Date: Tue, 16 Mar 2021 09:39:39 +0000
-Message-ID: <116492.r613029554@nixpkgs.nixlore.dev>
-In-Reply-To: <116492@nixpkgs.nixlore.dev>
-References: <116492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron_12: 12.0.0 -> 12.0.1
+Date: Tue, 16 Mar 2021 09:55:35 +0000
+Message-ID: <116454.merged.1615888535@nixpkgs.nixlore.dev>
+In-Reply-To: <116454@nixpkgs.nixlore.dev>
+References: <116454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116492#pullrequestreview-613029554
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116454
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+Merged into master as 1f77a4c8c74bbe896053994836790aa9bf6dc5ba.
