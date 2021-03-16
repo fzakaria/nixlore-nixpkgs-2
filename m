@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.json-schema-for-humans: 0.27.1 -> 0.31.0
-Date: Tue, 16 Mar 2021 12:29:25 +0000
-Message-ID: <115114.c800217838@nixpkgs.nixlore.dev>
-In-Reply-To: <115114@nixpkgs.nixlore.dev>
-References: <115114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Tue, 16 Mar 2021 13:19:45 +0000
+Message-ID: <115435.c800251459@nixpkgs.nixlore.dev>
+In-Reply-To: <115435@nixpkgs.nixlore.dev>
+References: <115435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115114#issuecomment-800217838
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115435#issuecomment-800251459
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff please resolve the merge conflict.
+> cc @NixOS/darwin-maintainers @r-burns libtiff seems to fail on darwin. https://hydra.nixos.org/build/138840562
+
+Quick PR: https://github.com/NixOS/nixpkgs/pull/116520
