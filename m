@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: 3.4.3 -> 3.4.4
-Date: Tue, 16 Mar 2021 22:15:20 +0000
-Message-ID: <116018.c800649122@nixpkgs.nixlore.dev>
-In-Reply-To: <116018@nixpkgs.nixlore.dev>
-References: <116018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mat2: init at 0.12.0
+Date: Tue, 16 Mar 2021 22:37:12 +0000
+Message-ID: <116005.c800659232@nixpkgs.nixlore.dev>
+In-Reply-To: <116005@nixpkgs.nixlore.dev>
+References: <116005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116018#issuecomment-800649122
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116005#issuecomment-800659232
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported in 52abed1c7ce95bd02a53ca4dd06d34ab5e826f84.
+Does anything remain to be done before this is merged?
