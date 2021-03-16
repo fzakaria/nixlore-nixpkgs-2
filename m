@@ -1,19 +1,19 @@
-From: "trepetti" <trepetti@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svls: 0.1.25 -> 0.1.27
-Date: Tue, 16 Mar 2021 00:31:58 +0000
-Message-ID: <116203.r612761064@nixpkgs.nixlore.dev>
-In-Reply-To: <116203@nixpkgs.nixlore.dev>
-References: <116203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add collares to the sage team
+Date: Tue, 16 Mar 2021 00:32:04 +0000
+Message-ID: <116488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116203#pullrequestreview-612761064
-X-GitHub-Login: trepetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116488
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+Save the maintainers some work in case I get approved by the Sage team. See https://github.com/NixOS/nixpkgs/pull/116365#issuecomment-799729754.
 
-Reviewed-by: trepetti <trepetti@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116488
+base-commit: ef0299137ef9e84558f34b8e945be78c26113d5f
