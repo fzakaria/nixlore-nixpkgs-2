@@ -1,46 +1,58 @@
-From: "upkeep-bot" <foo@bar.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscodium: 1.53.2 -> 1.54.3
-Date: Tue, 16 Mar 2021 12:17:06 +0000
-Message-ID: <116513.patch.5566b57df019@nixpkgs.nixlore.dev>
-In-Reply-To: <116513@nixpkgs.nixlore.dev>
-References: <116513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] plexamp: 3.4.3 -> 3.4.4
+Date: Tue, 16 Mar 2021 12:25:47 +0000
+Message-ID: <116514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116513/commits/5566b57df019c4183ab5db63e992c26cb5dd6269
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116514
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/vscodium.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-index bdc5552a64f9..06613485e7f9 100644
---- a/pkgs/applications/editors/vscode/vscodium.nix
-+++ b/pkgs/applications/editors/vscode/vscodium.nix
-@@ -13,10 +13,10 @@ let
-   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
- 
-   sha256 = {
--    x86_64-linux = "1b9pzfi034idhi6f3n0sz3fckf95ckf2qx3sgfn9fx2g52r9m9z1";
--    x86_64-darwin = "1983d8hn04xl5vw7p6842cv5x08q7vilqg7nhvy5yg3lj9q2rpp0";
--    aarch64-linux = "09l32abkq110ib4hjd0yv9avr8a2vg5vs7w4jpk0p499gzrysh2l";
--    armv7l-linux = "1s0gbq1fapq2i905c0xxfyh0656qnb7dmg00khlwbplxzd6i6m18";
-+    x86_64-linux = "1577wxmm8623aj513hxqcfim4d9p1r9wbla9my0c0c1x6pik0h8h";
-+    x86_64-darwin = "1n8q626nlqw78wlpfppzj365gmlz2swll6csg3ic7p4ik3nak95b";
-+    aarch64-linux = "1a7rkmhz456rsqw95lrknp1wqsdp63pkzh76vhzy5bazb1h081v0";
-+    armv7l-linux = "1qjik1r41c8n9fs7p09p0zdj8c5xgqjniwv23hcy6mp28i4whclr";
-   }.${system};
- 
-   sourceRoot = {
-@@ -33,7 +33,7 @@ in
- 
-     # Please backport all compatible updates to the stable release.
-     # This is important for the extension ecosystem.
--    version = "1.53.2";
-+    version = "1.54.3";
-     pname = "vscodium";
- 
-     executableName = "codium";
+###### Motivation for this change
+
+Changelog:
+
+Added
+
+    iOS: Siri shortcuts for the other radios (time travel, album, discovery).
+    Desktop: Escape key navigates back.
+    “Colorize Seekbar” setting.
+    Car View mode works in landscape.
+
+Fixed
+
+    Android: Crash when blurred action bar was enabled.
+    Don’t do “fast skipping” when tapping tracks in artist carousel.
+    Casting to Chromecast in some cases was broken.
+    Memory leak in player.
+    Stutter moving to library grid screens.
+    Player crash and memory leak.
+    Crash loading invalid URLs.
+    Buttons in Car View were ironically harder to tap.
+    Don’t show “undefined” as a source in the downloads list.
+    Make settings w/o explanation text easier to click/tap on.
+    Casting to Chromecast was broken on networks with DNS rebind protection.
+    Cast: Improved checking when playback fails.
+    Cast: Transferring cloud play queue to Sonos or Plex player failed.
+    Cast: Playing TIDAL items to Sonos devices didn’t work.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116514
+base-commit: f0b078ef9ddd1bcb960c0e2131fcfa4a3e78f549
