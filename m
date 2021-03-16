@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] freecad: unstable-2020-12-08 -> 0.19.1
-Date: Tue, 16 Mar 2021 15:20:19 +0000
-Message-ID: <116517.rc595273940@nixpkgs.nixlore.dev>
+Date: Tue, 16 Mar 2021 15:20:54 +0000
+Message-ID: <116517.rc595274447@nixpkgs.nixlore.dev>
 In-Reply-To: <116517.rc595238868@nixpkgs.nixlore.dev>
 References: <116517@nixpkgs.nixlore.dev> <116517.rc595238868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116517#discussion_r595273940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116517#discussion_r595274447
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +, python
 > +, python3Packages
 
-Ups, little mistake. I was reformatting the expression and forgot this.
-
-On the other hand, I prefer explicit dependencies instead of using `with pythonPackages`.
+P.S.: is it expected that it does not build locally in my machine? It was hanging...
