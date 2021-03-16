@@ -1,37 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.azure-mgmt-datafactory: 1.0.0 -> 1.1.0
-Date: Tue, 16 Mar 2021 23:22:12 +0000
-Message-ID: <116563.patch.eb1817dd95f0@nixpkgs.nixlore.dev>
-In-Reply-To: <116563@nixpkgs.nixlore.dev>
-References: <116563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.spacecookie: enable extra tests, install man pages
+Date: Tue, 16 Mar 2021 23:24:24 +0000
+Message-ID: <116560.rc595606979@nixpkgs.nixlore.dev>
+In-Reply-To: <116560.patch.b8c710490cac@nixpkgs.nixlore.dev>
+References: <116560@nixpkgs.nixlore.dev> <116560.patch.b8c710490cac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116563/commits/eb1817dd95f08982848764835a865c0357ae0ef6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116560#discussion_r595606979
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/azure-mgmt-datafactory/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1664,4 +1664,16 @@ self: super: {
+> [...]
+> +    # let testsuite discover the resulting binary
+> +    preCheck = ''
+> +      export SPACECOOKIE_TEST_BIN=./dist/build/spacecookie/spacecookie
+> +    '' + (old.preCheck or "");
+> +    # install man pages shipped in the sdist
+> +    postInstall = ''
+> +      install -Dm644 docs/man/*.1 -t "$out/share/man/man1"
+> +      install -Dm644 docs/man/*.5 -t "$out/share/man/man5"
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-datafactory/default.nix b/pkgs/development/python-modules/azure-mgmt-datafactory/default.nix
-index 91f420f11ae8..8454d4463f4b 100644
---- a/pkgs/development/python-modules/azure-mgmt-datafactory/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-datafactory/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-datafactory";
--  version = "1.0.0";
-+  version = "1.1.0";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "d4f3984eca74b1e3691467aadc09626e578ed1fc5ef410872d474f3e7653916a";
-+    sha256 = "433ad8e83bd8df4abc5af47a0e3a7a4515f79931db4036f2bccd65b5a9e88bfb";
-   };
- 
-   propagatedBuildInputs = [
+installManPage can be used here.
