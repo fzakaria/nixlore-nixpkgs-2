@@ -1,36 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.google-cloud-bigquery: 2.11.0 -> 2.12.0
-Date: Wed, 17 Mar 2021 06:41:03 +0000
-Message-ID: <116587.patch.370c6ed69090@nixpkgs.nixlore.dev>
-In-Reply-To: <116587@nixpkgs.nixlore.dev>
-References: <116587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pahole: 1.17 -> 1.20
+Date: Wed, 17 Mar 2021 06:50:30 +0000
+Message-ID: <116588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116587/commits/370c6ed6909015e1b49f2b103673d3bbebb92f29
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116588
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-bigquery/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Also make fetchSubodules explicit, it is strictly required by pahole
+build system until debian efforts to use system libbpf finish:
+see https://www.spinics.net/lists/dwarves/msg00732.html
 
-diff --git a/pkgs/development/python-modules/google-cloud-bigquery/default.nix b/pkgs/development/python-modules/google-cloud-bigquery/default.nix
-index 2aa615a221f1..6f2e6c473a34 100644
---- a/pkgs/development/python-modules/google-cloud-bigquery/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-bigquery/default.nix
-@@ -17,11 +17,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-bigquery";
--  version = "2.11.0";
-+  version = "2.12.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "d8f8464188e3eb03925a4f4acbf4e8fbfbde84a06145bd8a52c6b736113713ae";
-+    sha256 = "484bb733e5dd14bb82d28480a5d7f540b8ee59f081fcf32782546b717180d1b8";
-   };
- 
-   propagatedBuildInputs = [
+###### Motivation for this change
+Simple update before trying to build linux with CONFIG_DEBUG_INFO_BTF
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+  - tested pahole
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116588
+base-commit: e3597057e72fe32f2438b9d64b38c22fa54071a5
