@@ -1,29 +1,34 @@
 From: "Trundle" <Trundle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ponyc: 0.38.3 -> 0.39.0
-Date: Wed, 17 Mar 2021 21:12:19 +0000
-Message-ID: <115253.rc596386087@nixpkgs.nixlore.dev>
-In-Reply-To: <115253.rc588910942@nixpkgs.nixlore.dev>
-References: <115253@nixpkgs.nixlore.dev> <115253.rc588910942@nixpkgs.nixlore.dev>
+Date: Wed, 17 Mar 2021 21:26:06 +0000
+Message-ID: <115253.rc596394044@nixpkgs.nixlore.dev>
+In-Reply-To: <115253.rc588911028@nixpkgs.nixlore.dev>
+References: <115253@nixpkgs.nixlore.dev> <115253.rc588911028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115253#discussion_r596386087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115253#discussion_r596394044
 X-GitHub-Login: Trundle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
-> @@ -24,9 +24,9 @@ stdenv.mkDerivation (rec {
+> diff --git a/pkgs/development/compilers/ponyc/fix-libstdcpp-path.patch b/pkgs/development/compilers/ponyc/fix-libstdcpp-path.patch
+> @@ -0,0 +1,13 @@
 > [...]
->  
->    ponygbenchmark = fetchurl {
-> -    url = "https://github.com/google/benchmark/archive/v1.5.0.tar.gz";
-> -    sha256 = "06i2cr4rj126m1zfz0x1rbxv1mw1l7a11mzal5kqk56cdrdicsiw";
-> -    name = "v1.5.0.tar.gz";
-> +    url = "https://github.com/google/benchmark/archive/v1.5.2.tar.gz";
-> +    sha256 = "033hgsc76bcii1gwd8hdc7z1iqdnggk4f8cq0hzh98dsjsvxmjyw";
-> +    name = "v1.5.2.tar.gz";
+> +--- a/src/libponyc/CMakeLists.txt
+> ++++ b/src/libponyc/CMakeLists.txt
+> +@@ -136,7 +136,7 @@ elseif(${CMAKE_HOST_SYSTEM_NAME} MATCHES "DragonFly")
+> + else()
+> +     # add a rule to generate the standalone library if needed
+> +     add_custom_command(OUTPUT libponyc-standalone.a
+> +-        COMMAND cp `find /usr/lib/ -name 'libstdc++.a' -print -quit` libstdcpp.a
+> ++        COMMAND cp `${CMAKE_CXX_COMPILER} --print-file-name='libstdc++.a'` libstdcpp.a
 
-Can you elaborate what parametrized means/how it looks like?
+Like
 
-Also, I don't see how `fetchFromGitHub` improves things. Currently, `postUnpack` unpacks gbenchmark's source archive. `fetchFromGitHub` only provides a tree though, not an archive. The `tar` invocation could be changed to a `cp` of course. But then `postPatch` will fail, because it tries to patch shebangs, but the gbenchmark source has read-only permissions, as it's copied from nix store. That means we would need to fiddle around with permissions.
+```sh
+    substituteInPlace src/libponyc/CMakeLists.txt \
+        --replace "find /usr/lib/ -name 'libstdc++.a' -print -quit" ''\'''${CMAKE_CXX_COMPILER} --print-file-name="libstdc++.a"'
+```
+
+Doesn't feel like a big improvement over a patch that gives context and doesn't require escaping, but I also don't mind changing it.
