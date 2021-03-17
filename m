@@ -1,42 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surge: 1.7.1 -> 1.8.1
-Date: Wed, 17 Mar 2021 11:00:44 +0000
-Message-ID: <116606.c800991034@nixpkgs.nixlore.dev>
-In-Reply-To: <116606@nixpkgs.nixlore.dev>
-References: <116606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xa: fix typo in derivation
+Date: Wed, 17 Mar 2021 11:07:28 +0000
+Message-ID: <116611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116606#issuecomment-800991034
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116611
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116606` at d9eefb9d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built successfully:
+This derivation would not build due to a typo.
 
-- surge <https://gist.github.com/ac955d5d625b4dd5ea0975f366e5426a>
+###### Things done
 
-  2 suggestions:
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 116611"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/audio/surge/default.nix:29:3:
-```
-   |
-29 |   installPhase = ''
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/audio/surge/default.nix:45:5:
-```
-   |
-45 |     license = licenses.gpl3;
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116611
+base-commit: b9a840e8cebeacc1a0f64ec7848cd3dabe32a747
