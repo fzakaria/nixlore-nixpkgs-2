@@ -1,19 +1,15 @@
-From: "ivanbrennan" <ivanbrennan@users.noreply.github.com>
+From: "ggreif" <ggreif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fly: 7.0.0 -> 7.1.0
-Date: Wed, 17 Mar 2021 18:19:02 +0000
-Message-ID: <116614.r614649097@nixpkgs.nixlore.dev>
-In-Reply-To: <116614@nixpkgs.nixlore.dev>
-References: <116614@nixpkgs.nixlore.dev>
+Subject: Re: LLVM 12
+Date: Wed, 17 Mar 2021 18:22:13 +0000
+Message-ID: <116629.c801308091@nixpkgs.nixlore.dev>
+In-Reply-To: <116629@nixpkgs.nixlore.dev>
+References: <116629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116614#pullrequestreview-614649097
-X-GitHub-Login: ivanbrennan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116629#issuecomment-801308091
+X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me. I guess the `writeText` argument should be removed since it's not used, but I can push that change in an independent PR since it's orthogonal to this upgrade.
-
-Reviewed-by: ivanbrennan <ivanbrennan@users.noreply.github.com>
+I have to hand this over to you, Borg says the unit tests fail (on both platforms, consistently). Maybe the testing framework needs a bump?
