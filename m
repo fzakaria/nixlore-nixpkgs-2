@@ -1,27 +1,15 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bedops: init 2.4.39
-Date: Tue, 16 Mar 2021 23:47:45 +0000
-Message-ID: <108433.rc595615601@nixpkgs.nixlore.dev>
-In-Reply-To: <108433.patch.ed92157b900b@nixpkgs.nixlore.dev>
-References: <108433@nixpkgs.nixlore.dev> <108433.patch.ed92157b900b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdlib-purple: init at 0.7.6
+Date: Wed, 17 Mar 2021 08:09:23 +0000
+Message-ID: <108181.c800884712@nixpkgs.nixlore.dev>
+In-Reply-To: <108181@nixpkgs.nixlore.dev>
+References: <108181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108433#discussion_r595615601
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108181#issuecomment-800884712
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/bedops/default.nix b/pkgs/applications/science/biology/bedops/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +
-> +  postFixup = ''
-> +    for f in $out/bin/* ; do
-> +      wrapProgram $f --prefix PATH : "$out/bin"
-> +    done
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-
- ["trace: Warning: `stdenv.lib` is deprecated and will be removed in the next release. Please use `lib` instead. For more information see https://github.com/NixOS/nixpkgs/issues/108938", "trace: Warning: `stdenv.lib` is deprecated and will be removed in the next release. Please use `lib` instead. For more information see https://github.com/NixOS/nixpkgs/issues/108938", "trace: Warning: `stdenv.lib` is deprecated and will be removed in the next release. Please use `lib` instead. For more information see https://github.com/NixOS/nixpkgs/issues/108938"]
+well, not much I can do, since the tdlib version is nixpkgs is to new for this, even in 0.7.8 they want a very old version. so we either need to package tdlib in an old version for this or wait until tdlib-purple is updated to work with the new tdlib version
