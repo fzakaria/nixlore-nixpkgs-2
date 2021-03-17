@@ -1,13 +1,13 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] sway: 1.5 -> 1.6; wlroots: 1.12 -> 1.13
-Date: Wed, 17 Mar 2021 12:10:01 +0000
-Message-ID: <116544.rc595957063@nixpkgs.nixlore.dev>
+Date: Wed, 17 Mar 2021 12:44:22 +0000
+Message-ID: <116544.rc595979977@nixpkgs.nixlore.dev>
 In-Reply-To: <116544.rc595948147@nixpkgs.nixlore.dev>
 References: <116544@nixpkgs.nixlore.dev> <116544.rc595948147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116544#discussion_r595957063
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116544#discussion_r595979977
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      platforms = platforms.linux;
 > +    broken = true;
 
-There doesn't seem to be any upstream development in the past half year or so, so I marked it as broken for now. I'll add a note, and I guess we'll see what the status is when the final version of wlroots 0.13 is released.
+Ok, that makes sense then :) Thanks!
