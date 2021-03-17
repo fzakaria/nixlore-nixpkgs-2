@@ -1,17 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kwin: Unwrap executable name for desktop file search
-Date: Wed, 17 Mar 2021 03:31:31 +0000
-Message-ID: <116549.c800766606@nixpkgs.nixlore.dev>
-In-Reply-To: <116549@nixpkgs.nixlore.dev>
-References: <116549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libseat: init at 0.5.0
+Date: Wed, 17 Mar 2021 04:48:51 +0000
+Message-ID: <116545.rc595710644@nixpkgs.nixlore.dev>
+In-Reply-To: <116545.rc595574686@nixpkgs.nixlore.dev>
+References: <116545@nixpkgs.nixlore.dev> <116545.rc595574686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116549#issuecomment-800766606
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116545#discussion_r595710644
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ran this with a VM with a fresh plasma mobile shell setup. Worked quite well.
+> diff --git a/pkgs/development/libraries/libseat/default.nix b/pkgs/development/libraries/libseat/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "libseat";
+> +  version = "0.5.0";
+> +
+> +  src = fetchurl {
+> +    url = "https://git.sr.ht/~kennylevinsen/seatd/archive/${version}.tar.gz";
 
-An excellent choice to get working with Mobile NixOS :heart:
+Done.
