@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python3.8-APScheduler (resp. vorta) fails with "trollius-2.2.post1 not supported for interpreter python3.8"
-Date: Wed, 17 Mar 2021 12:02:18 +0000
-Message-ID: <116400.closed.1615982538@nixpkgs.nixlore.dev>
-In-Reply-To: <116400@nixpkgs.nixlore.dev>
-References: <116400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kakoune: Update plugins and fix powerline plugin
+Date: Wed, 17 Mar 2021 12:42:55 +0000
+Message-ID: <116485.c801051195@nixpkgs.nixlore.dev>
+In-Reply-To: <116485@nixpkgs.nixlore.dev>
+References: <116485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116400
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116485#issuecomment-801051195
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Take out the update of `auto-pairs-kak`, the updated `auto-pairs-kak` needs #115011, otherwise it fails to load.
