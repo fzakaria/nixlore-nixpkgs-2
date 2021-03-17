@@ -1,32 +1,39 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] birdtray: fix crash on wayland
-Date: Wed, 17 Mar 2021 17:43:55 +0000
-Message-ID: <116648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] birdtray: fix crash on wayland
+Date: Wed, 17 Mar 2021 17:43:56 +0000
+Message-ID: <116648.patch.c80bccd5eced@nixpkgs.nixlore.dev>
+In-Reply-To: <116648@nixpkgs.nixlore.dev>
+References: <116648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116648/commits/c80bccd5eceda5aeb408bb9038bd33ea59720f1f
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix crash on wayland.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116648
-base-commit: 91fbe357bdaff7233e6c2aa167d1c149662b2f80
+ pkgs/applications/misc/birdtray/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/birdtray/default.nix b/pkgs/applications/misc/birdtray/default.nix
+index ce8db160a755..f007fb71377b 100644
+--- a/pkgs/applications/misc/birdtray/default.nix
++++ b/pkgs/applications/misc/birdtray/default.nix
+@@ -36,11 +36,15 @@ mkDerivation rec {
+       --subst-var-by qttranslations ${qttranslations}
+   '';
+ 
++  # Wayland support is broken.
++  # https://github.com/gyunaev/birdtray/issues/113#issuecomment-621742315
++  qtWrapperArgs = [ "--set QT_QPA_PLATFORM xcb" ];
++
+   meta = with lib; {
+     description = "Mail system tray notification icon for Thunderbird";
+     homepage = "https://github.com/gyunaev/birdtray";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ Flakebi ];
++    maintainers = with maintainers; [ Flakebi oxalica ];
+     platforms = platforms.linux;
+   };
+ }
