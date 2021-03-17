@@ -1,19 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "djwf" <djwf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.influxdb-client: 1.14.0 -> 1.15.0
-Date: Wed, 17 Mar 2021 16:22:37 +0000
-Message-ID: <116375.c801221925@nixpkgs.nixlore.dev>
-In-Reply-To: <116375@nixpkgs.nixlore.dev>
-References: <116375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] empty: init at 0.6.21b
+Date: Wed, 17 Mar 2021 16:55:16 +0000
+Message-ID: <116067.c801246180@nixpkgs.nixlore.dev>
+In-Reply-To: <116067@nixpkgs.nixlore.dev>
+References: <116067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116375#issuecomment-801221925
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116067#issuecomment-801246180
+X-GitHub-Login: djwf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog https://github.com/influxdata/influxdb-client-python/releases/tag/v1.15.0
-
-Looks like a small change only. 
-
-@GrahamcOfBorg build home-assistant
+Is there anything else I need to do to get this merged? Or is it just a matter of time?
