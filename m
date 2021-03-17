@@ -1,192 +1,69 @@
 From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/node-red: add module
-Date: Wed, 17 Mar 2021 04:02:37 +0000
-Message-ID: <116578.patch.badbbb7e056e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/node-red: add test
+Date: Wed, 17 Mar 2021 04:02:38 +0000
+Message-ID: <116578.patch.b9c9d52aec8c@nixpkgs.nixlore.dev>
 In-Reply-To: <116578@nixpkgs.nixlore.dev>
 References: <116578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116578/commits/badbbb7e056e9252bc7ed98958a72a32957765a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116578/commits/b9c9d52aec8cc787629b4de6c7bb5732dca3ac0c
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a basic nixos module/service for node-red based on nodePackages.node-red
-
-Co-authored-by: Aaron Andersen <aaron@fosslib.net>
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
-Co-authored by: Adrian Parvin Ouano <adrianparvino@gmail.com>
-Co-authored-by: Norbert Melzer <nmelzer@nobbz.dev>
 ---
- nixos/modules/module-list.nix                |   1 +
- nixos/modules/services/web-apps/node-red.nix | 148 +++++++++++++++++++
- 2 files changed, 149 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/node-red.nix
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/node-red.nix  | 31 +++++++++++++++++++++++++++++++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 nixos/tests/node-red.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 3a1907ee201e..38fcacb6ec6e 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -907,6 +907,7 @@
-   ./services/web-apps/moodle.nix
-   ./services/web-apps/nextcloud.nix
-   ./services/web-apps/nexus.nix
-+  ./services/web-apps/node-red.nix
-   ./services/web-apps/plantuml-server.nix
-   ./services/web-apps/pgpkeyserver-lite.nix
-   ./services/web-apps/matomo.nix
-diff --git a/nixos/modules/services/web-apps/node-red.nix b/nixos/modules/services/web-apps/node-red.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 251f24a9a089..df384664f004 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -280,6 +280,7 @@ in
+   nginx-variants = handleTest ./nginx-variants.nix {};
+   nix-ssh-serve = handleTest ./nix-ssh-serve.nix {};
+   nixos-generate-config = handleTest ./nixos-generate-config.nix {};
++  node-red = handleTest ./node-red.nix {};
+   nomad = handleTest ./nomad.nix {};
+   novacomd = handleTestOn ["x86_64-linux"] ./novacomd.nix {};
+   nsd = handleTest ./nsd.nix {};
+diff --git a/nixos/tests/node-red.nix b/nixos/tests/node-red.nix
 new file mode 100644
-index 000000000000..16cfb29cf572
+index 000000000000..7660bc32f4c9
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/node-red.nix
-@@ -0,0 +1,148 @@
-+{ config, lib, pkgs, ... }:
++++ b/nixos/tests/node-red.nix
+@@ -0,0 +1,31 @@
++import ./make-test-python.nix ({ pkgs, ... }: {
++  name = "nodered";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ matthewcroughan ];
++  };
 +
-+with lib;
++  nodes = {
++    client = { config, pkgs, ... }: {
++      environment.systemPackages = [ pkgs.curl ];
++    };
++    nodered = { config, pkgs, ... }: {
++      services.node-red = {
++        enable = true;
++        openFirewall = true;
++      };
++    };
++  };
 +
-+let
-+  cfg = config.services.node-red;
-+  defaultUser = "node-red";
-+  finalPackage = if cfg.withNpmAndGcc then node-red_withNpmAndGcc else cfg.package;
-+  node-red_withNpmAndGcc = pkgs.runCommandNoCC "node-red" {
-+    nativeBuildInputs = [ pkgs.makeWrapper ];
-+  }
-+  ''
-+    mkdir -p $out/bin
-+    makeWrapper ${pkgs.nodePackages.node-red}/bin/node-red $out/bin/node-red \
-+      --set PATH '${lib.makeBinPath [ pkgs.nodePackages.npm pkgs.gcc ]}:$PATH' \
++  testScript = ''
++    start_all()
++    nodered.wait_for_unit("node-red.service")
++    nodered.wait_for_open_port("1880")
++
++    client.wait_for_unit("multi-user.target")
++
++    with subtest("Check that the Node-RED webserver can be reached."):
++        assert "<title>Node-RED</title>" in client.succeed(
++            "curl -sSf http:/nodered:1880/ | grep title"
++        )
 +  '';
-+in
-+{
-+  options.services.node-red = {
-+    enable = mkEnableOption "the Node-RED service";
-+
-+    package = mkOption {
-+      default = pkgs.nodePackages.node-red;
-+      defaultText = "pkgs.nodePackages.node-red";
-+      type = types.package;
-+      description = "Node-RED package to use.";
-+    };
-+
-+    openFirewall = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Open ports in the firewall for the server.
-+      '';
-+    };
-+
-+    withNpmAndGcc = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Give Node-RED access to NPM and GCC at runtime, so 'Nodes' can be
-+        downloaded and managed imperatively via the 'Palette Manager'.
-+      '';
-+    };
-+
-+    configFile = mkOption {
-+      type = types.path;
-+      default = "${cfg.package}/lib/node_modules/node-red/settings.js";
-+      defaultText = "\${cfg.package}/lib/node_modules/node-red/settings.js";
-+      description = ''
-+        Path to the JavaScript configuration file.
-+        See <link
-+        xlink:href="https://github.com/node-red/node-red/blob/master/packages/node_modules/node-red/settings.js"/>
-+        for a configuration example.
-+      '';
-+    };
-+
-+    port = mkOption {
-+      type = types.port;
-+      default = 1880;
-+      description = "Listening port.";
-+    };
-+
-+    user = mkOption {
-+      type = types.str;
-+      default = defaultUser;
-+      description = ''
-+        User under which Node-RED runs.If left as the default value this user
-+        will automatically be created on system activation, otherwise the
-+        sysadmin is responsible for ensuring the user exists.
-+      '';
-+    };
-+
-+    group = mkOption {
-+      type = types.str;
-+      default = defaultUser;
-+      description = ''
-+        Group under which Node-RED runs.If left as the default value this group
-+        will automatically be created on system activation, otherwise the
-+        sysadmin is responsible for ensuring the group exists.
-+      '';
-+    };
-+
-+    userDir = mkOption {
-+      type = types.path;
-+      default = "/var/lib/node-red";
-+      description = ''
-+        The directory to store all user data, such as flow and credential files and all library data. If left
-+        as the default value this directory will automatically be created before the node-red service starts,
-+        otherwise the sysadmin is responsible for ensuring the directory exists with appropriate ownership
-+        and permissions.
-+      '';
-+    };
-+
-+    safe = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = "Whether to launch Node-RED in --safe mode.";
-+    };
-+
-+    define = mkOption {
-+      type = types.attrs;
-+      default = {};
-+      description = "List of settings.js overrides to pass via -D to Node-RED.";
-+      example = literalExample ''
-+        {
-+          "logging.console.level" = "trace";
-+        }
-+      '';
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    users.users = optionalAttrs (cfg.user == defaultUser) {
-+      ${defaultUser} = {
-+        isSystemUser = true;
-+      };
-+    };
-+
-+    users.groups = optionalAttrs (cfg.group == defaultUser) {
-+      ${defaultUser} = { };
-+    };
-+
-+    networking.firewall = mkIf cfg.openFirewall {
-+      allowedTCPPorts = [ cfg.port ];
-+    };
-+
-+    systemd.services.node-red = {
-+      description = "Node-RED Service";
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "networking.target" ];
-+      environment = {
-+        HOME = cfg.userDir;
-+      };
-+      serviceConfig = mkMerge [
-+        {
-+          User = cfg.user;
-+          Group = cfg.group;
-+          ExecStart = "${finalPackage}/bin/node-red ${pkgs.lib.optionalString cfg.safe "--safe"} --settings ${cfg.configFile} --port ${toString cfg.port} --userDir ${cfg.userDir} ${concatStringsSep " " (mapAttrsToList (name: value: "-D ${name}=${value}") cfg.define)}";
-+          PrivateTmp = true;
-+          Restart = "always";
-+          WorkingDirectory = cfg.userDir;
-+        }
-+        (mkIf (cfg.userDir == "/var/lib/node-red") { StateDirectory = "node-red"; })
-+      ];
-+    };
-+  };
-+}
++})
