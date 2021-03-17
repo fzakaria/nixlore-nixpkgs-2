@@ -1,22 +1,17 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bats: 1.2.1 -> 1.3.0
-Date: Wed, 17 Mar 2021 08:52:18 +0000
-Message-ID: <116508.rc595819984@nixpkgs.nixlore.dev>
-In-Reply-To: <116508.rc595449099@nixpkgs.nixlore.dev>
-References: <116508@nixpkgs.nixlore.dev> <116508.rc595449099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode*: add libxshmfence to buildInputs
+Date: Wed, 17 Mar 2021 08:58:40 +0000
+Message-ID: <116553.c800913771@nixpkgs.nixlore.dev>
+In-Reply-To: <116553@nixpkgs.nixlore.dev>
+References: <116553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116508#discussion_r595819984
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116553#issuecomment-800913771
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/bats/default.nix b/pkgs/development/interpreters/bats/default.nix
-> @@ -22,6 +22,9 @@ stdenv.mkDerivation rec {
->  
->    inherit doCheck;
->    checkPhase = ''
-> +    # TODO: reenable this test when fixed
+> vscode with native wayland support
 
-Thank you! :pray:  Updated as suggested.
+Does it make sense to expand the integration test (`nixos/tests/vscodium.nix`) to include a wayland case?
