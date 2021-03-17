@@ -1,36 +1,43 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python38Packages.ckcc-protocol: 1.0.3 -> 1.1.0
-Date: Wed, 17 Mar 2021 06:12:49 +0000
-Message-ID: <116585.c800824856@nixpkgs.nixlore.dev>
-In-Reply-To: <116585@nixpkgs.nixlore.dev>
-References: <116585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netbeans: 12.2 -> 12.3
+Date: Wed, 17 Mar 2021 06:15:37 +0000
+Message-ID: <116586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116585#issuecomment-800824856
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116586
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116585` at 505e963d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to most recent version.
 
-  1 package skipped due to time constraints:
+###### Things done
 
-- electrum
-
-  2 packages built successfully:
-
-- python38Packages.ckcc-protocol <https://gist.github.com/5c61f9829a1a9977f27c4de8f6b9fb85>
-- python39Packages.ckcc-protocol <https://gist.github.com/9271202c63cb6956d460ce17a609f9f5>
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `pytest`.
-Near pkgs/development/python-modules/ckcc-protocol/default.nix:7:3:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
 ```
-  |
-7 | , pytest
-  |   ^
+ asbachb@nixo-t14s  ~/dev/src/nix/nixpkgs   update/netbeans  nix-shell -p nixpkgs-review --run "nixpkgs-review wip"
+$ git -c fetch.prune=false fetch --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0
+$ git worktree add /home/asbachb/.cache/nixpkgs-review/rev-5a3b102614f26f88f74770b52fe78c9c025f95f6-dirty-1/nixpkgs e3597057e72fe32f2438b9d64b38c22fa54071a5
+Preparing worktree (detached HEAD e3597057e72)
+Updating files: 100% (24890/24890), done.
+HEAD is now at e3597057e72 Merge #116040: firefox-bin: 86.0 -> 86.0.1
+$ nix-env -f /home/asbachb/.cache/nixpkgs-review/rev-5a3b102614f26f88f74770b52fe78c9c025f95f6-dirty-1/nixpkgs -qaP --xml --out-path --show-trace
+No diff detected, stopping review...
+$ git worktree prune
 ```
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116586
+base-commit: e3597057e72fe32f2438b9d64b38c22fa54071a5
