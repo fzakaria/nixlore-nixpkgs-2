@@ -1,15 +1,15 @@
-From: "arapov" <arapov@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] uboot: init (firmwareOdroidC2/C4, ubootOdroidC4) Hardkernel's Odroid C4 and Odroid C2 board support, drop Armbian dependency
-Date: Wed, 17 Mar 2021 08:42:33 +0000
-Message-ID: <101454.c800904038@nixpkgs.nixlore.dev>
-In-Reply-To: <101454@nixpkgs.nixlore.dev>
-References: <101454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libressl_3_2: init at 3.2.5, libressl_3_1: 3.1.4 -> 3.1.5
+Date: Wed, 17 Mar 2021 14:50:26 +0000
+Message-ID: <101510.c801146975@nixpkgs.nixlore.dev>
+In-Reply-To: <101510@nixpkgs.nixlore.dev>
+References: <101510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101454#issuecomment-800904038
-X-GitHub-Login: arapov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101510#issuecomment-801146975
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lopsided98, is there any specific way to reach out to @samueldr? I tried irc, e-mail, github, whatnot and the guy is not responsive. :-(
+Rebased and bumped to 3.2.5.
