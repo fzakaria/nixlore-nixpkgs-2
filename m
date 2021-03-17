@@ -1,17 +1,34 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Broken Nixops builds when documentation is enabled
-Date: Wed, 17 Mar 2021 21:01:49 +0000
-Message-ID: <116668.c801440392@nixpkgs.nixlore.dev>
-In-Reply-To: <116668@nixpkgs.nixlore.dev>
-References: <116668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_latest: 11 -> 12
+Date: Wed, 17 Mar 2021 21:01:59 +0000
+Message-ID: <116646.rc596379733@nixpkgs.nixlore.dev>
+In-Reply-To: <116646.r614779117@nixpkgs.nixlore.dev>
+References: <116646@nixpkgs.nixlore.dev> <116646.r614779117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116668#issuecomment-801440392
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116646#discussion_r596379733
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cab404 can you please check if you didn't do an accidental mixup of multiple nixpkgs versions? My first attempt to `nixops deploy --build-only` failed during evaluation (with a different error though) because of my `NIX_PATH`. By running `env NIX_PATH=nixpkgs=/nix/store/ki85w24ipk7czgqqr1n86h37y1by5hfx-source nixops deploy -d testconfig --build-only` (according to `nix develop -vv`, that's the store-path points to the nixpkgs input you're using) I managed to build your deployment.
+> diff --git a/pkgs/development/compilers/llvm/12/lldb.nix b/pkgs/development/compilers/llvm/12/lldb.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +, which
+> +, libedit
+> +, libxml2
+> +, llvm
+> +, clang-unwrapped
+> +, python3
+> +, version
+> +, darwin
 
-The store-path I got was `/nix/store/5mvxgz2pjal8zyi7lvjy0qn146mlajab-nixops-machines` btw.
+```suggestion
+, libobjc
+, xpc
+, Foundation
+, bootstrap_cmds
+, Carbon
+, Cocoa
+```
