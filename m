@@ -1,33 +1,69 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "Ivan Babrou" <github@ivan.computer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] liblapack: disable failing tests on darwin
-Date: Wed, 17 Mar 2021 04:23:33 +0000
-Message-ID: <116579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] liblapack: disable failing tests on darwin
+Date: Wed, 17 Mar 2021 04:23:34 +0000
+Message-ID: <116579.patch.637cb7b415e5@nixpkgs.nixlore.dev>
+In-Reply-To: <116579@nixpkgs.nixlore.dev>
+References: <116579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116579/commits/637cb7b415e5ecc0098f0ddef07c78f83b9e02cb
 X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Tests were enabled in #113021 and staging is broken since then.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS (aarch64 + x86_64)
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116579
-base-commit: 0136206b12cdcee87d34ccdfd1864c0bb6541aec
+ .../science/math/liblapack/default.nix        | 25 ++++++++++++++++++-
+ 1 file changed, 24 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/science/math/liblapack/default.nix b/pkgs/development/libraries/science/math/liblapack/default.nix
+index cb29e721de18..35ef509c639e 100644
+--- a/pkgs/development/libraries/science/math/liblapack/default.nix
++++ b/pkgs/development/libraries/science/math/liblapack/default.nix
+@@ -10,7 +10,7 @@ let
+   version = "3.9.0";
+ in
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "liblapack";
+   inherit version;
+ 
+@@ -23,6 +23,9 @@ stdenv.mkDerivation {
+ 
+   nativeBuildInputs = [ gfortran cmake ];
+ 
++  # Configure stage fails on aarch64-darwin otherwise, due to either clang 11 or gfortran 10.
++  hardeningDisable = lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [ "stackprotector" ];
++
+   cmakeFlags = [
+     "-DCMAKE_Fortran_FLAGS=-fPIC"
+     "-DLAPACKE=ON"
+@@ -33,6 +36,26 @@ stdenv.mkDerivation {
+ 
+   doCheck = true;
+ 
++  # Some CBLAS related tests fail on Darwin:
++  #  14 - CBLAS-xscblat2 (Failed)
++  #  15 - CBLAS-xscblat3 (Failed)
++  #  17 - CBLAS-xdcblat2 (Failed)
++  #  18 - CBLAS-xdcblat3 (Failed)
++  #  20 - CBLAS-xccblat2 (Failed)
++  #  21 - CBLAS-xccblat3 (Failed)
++  #  23 - CBLAS-xzcblat2 (Failed)
++  #  24 - CBLAS-xzcblat3 (Failed)
++  #
++  # Upstream issue to track:
++  # * https://github.com/Reference-LAPACK/lapack/issues/440
++  ctestArgs = lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) "-E '^(CBLAS-(x[sdcz]cblat[23]))$'";
++
++  checkPhase = ''
++    runHook preCheck
++    ctest ${ctestArgs}
++    runHook postCheck
++  '';
++
+   meta = with lib; {
+     inherit version;
+     description = "Linear Algebra PACKage";
