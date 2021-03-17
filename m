@@ -1,54 +1,57 @@
-From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPluging.vim-flog: init at 2021-03-16
-Date: Wed, 17 Mar 2021 10:03:38 +0000
-Message-ID: <116602.patch.6057486791ba@nixpkgs.nixlore.dev>
-In-Reply-To: <116602@nixpkgs.nixlore.dev>
-References: <116602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.fipy: 3.4.1 -> 3.4.2.1
+Date: Wed, 17 Mar 2021 10:08:48 +0000
+Message-ID: <116567.c800959102@nixpkgs.nixlore.dev>
+In-Reply-To: <116567@nixpkgs.nixlore.dev>
+References: <116567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116602/commits/6057486791ba10a65561cd69595fb1de1eceae14
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116567#issuecomment-800959102
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index da4f37d28a0a..132603410a19 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -5690,6 +5690,18 @@ let
-     meta.homepage = "https://github.com/voldikss/vim-floaterm/";
-   };
- 
-+  vim-flog = buildVimPluginFrom2Nix {
-+    pname = "vim-flog";
-+    version = "2021-03-16";
-+    src = fetchFromGitHub {
-+      owner = "rbong";
-+      repo = "vim-flog";
-+      rev = "904b964eb0f878e44f47d39898e72fc0b939756b";
-+      sha256 = "07x8xafcvpg6dgxlvmf46gh7a9xvnrxj7i326q73g3yfh5xpma6c";
-+    };
-+    meta.homepage = "https://github.com/rbong/vim-flog/";
-+  };
-+
-   vim-flutter = buildVimPluginFrom2Nix {
-     pname = "vim-flutter";
-     version = "2020-09-14";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 2076e24423d0..7062ef629d35 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -485,6 +485,7 @@ raghur/vim-ghost
- Raimondi/delimitMate
- rakr/vim-one
- rbgrouleff/bclose.vim
-+rbong/vim-flog
- reedes/vim-pencil
- reedes/vim-wordy
- rhysd/committia.vim
+Result of `nixpkgs-review pr 116567` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- python38Packages.fipy
+- python39Packages.fipy
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+python38Packages.fipy:
+
+warning: duplicate-check-inputs
+Dependencies listed in `propagatedBuildInputs` should not be repeated in `checkInputs`.
+
+Detected duplicates:
+
+- gmsh-4.8.0
+
+Near pkgs/development/python-modules/fipy/default.nix:45:5:
+```
+   |
+45 |     checkInputs = not_darwin_inputs;
+   |     ^
+```
+Near pkgs/development/python-modules/fipy/default.nix:33:5:
+```
+   |
+33 |     propagatedBuildInputs = [
+   |     ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/duplicate-check-inputs.md
+warning: unused-argument
+Unused argument: `fetchPypi`.
+Near pkgs/development/python-modules/fipy/default.nix:3:3:
+```
+  |
+3 | , fetchPypi
+  |   ^
+```
