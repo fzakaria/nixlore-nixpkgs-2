@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jackgerrits" <jackgerrits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vowpal-wabbit: init at 8.9.2
-Date: Wed, 17 Mar 2021 21:06:45 +0000
-Message-ID: <116645.rc596382589@nixpkgs.nixlore.dev>
-In-Reply-To: <116645.patch.0cb42bf343b6@nixpkgs.nixlore.dev>
-References: <116645@nixpkgs.nixlore.dev> <116645.patch.0cb42bf343b6@nixpkgs.nixlore.dev>
+Date: Wed, 17 Mar 2021 21:08:09 +0000
+Message-ID: <116645.rc596383537@nixpkgs.nixlore.dev>
+In-Reply-To: <116645.rc596382589@nixpkgs.nixlore.dev>
+References: <116645@nixpkgs.nixlore.dev> <116645.rc596382589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116645#discussion_r596382589
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116645#discussion_r596383537
+X-GitHub-Login: jackgerrits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      sha256 = "0np11nvxvbxgfdlm4q07lw7zni6mm4l93bf7pj0rif7fz15k8f3l";
 > +      fetchSubmodules = true;
 
-It would be great if we could unvendor the dependencies.
+It is possible to unvendor this dep. I can work that into this PR.
