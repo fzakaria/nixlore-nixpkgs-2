@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.dateparser: run tests
-Date: Wed, 17 Mar 2021 17:43:42 +0000
-Message-ID: <115843.rc596249545@nixpkgs.nixlore.dev>
+Date: Wed, 17 Mar 2021 18:17:20 +0000
+Message-ID: <115843.rc596274203@nixpkgs.nixlore.dev>
 In-Reply-To: <115843.rc595027498@nixpkgs.nixlore.dev>
 References: <115843@nixpkgs.nixlore.dev> <115843.rc595027498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115843#discussion_r596249545
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115843#discussion_r596274203
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  pytestFlagsArray = [ "tests" ];
 
-I think `pytestFlagsArray = [ "tests" ];` is good enough
+I didn't know some tests from other directories are executed. Max be worth a comment.
