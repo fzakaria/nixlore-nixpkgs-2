@@ -1,15 +1,22 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.ocaml-lsp: 1.4.0 -> 1.4.1
-Date: Wed, 17 Mar 2021 08:42:28 +0000
-Message-ID: <116584.merged.1615970548@nixpkgs.nixlore.dev>
-In-Reply-To: <116584@nixpkgs.nixlore.dev>
-References: <116584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] juniper: init at 2.3.0
+Date: Wed, 17 Mar 2021 08:42:31 +0000
+Message-ID: <116576.rc595813029@nixpkgs.nixlore.dev>
+In-Reply-To: <116576.patch.32d7db5e70b0@nixpkgs.nixlore.dev>
+References: <116576@nixpkgs.nixlore.dev> <116576.patch.32d7db5e70b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116584
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116576#discussion_r595813029
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61dc1a6bd01a2561ac83cec48814f17d11c44d1c.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -10888,4 +10888,10 @@
+>      github = "zupo";
+>      githubId = 311580;
+>    };
+> +  wunderbrick = {
+
+Please put this into a separate commit with the message ``maintainers: add wunderbrick``.
