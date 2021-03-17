@@ -1,42 +1,56 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frp: 0.35.1 -> 0.36.0
-Date: Wed, 17 Mar 2021 12:14:11 +0000
-Message-ID: <116616.patch.8c2064c7c308@nixpkgs.nixlore.dev>
-In-Reply-To: <116616@nixpkgs.nixlore.dev>
-References: <116616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pdfslicer: unvendor dependencies
+Date: Wed, 17 Mar 2021 12:15:00 +0000
+Message-ID: <116617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116616/commits/8c2064c7c308d6b7415f1ef5f0b6318aa893dfe5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116617
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/frp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I get
+```
+CMake Error at cmake-modules/Utils.cmake:4 (get_target_property):
+  get_target_property() called with non-existent target "range-v3".
+Call Stack (most recent call first):
+  src/backend/CMakeLists.txt:17 (target_link_libraries_system)
 
-diff --git a/pkgs/tools/networking/frp/default.nix b/pkgs/tools/networking/frp/default.nix
-index bc92d465699f..375d0dc1625e 100644
---- a/pkgs/tools/networking/frp/default.nix
-+++ b/pkgs/tools/networking/frp/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "frp";
--  version = "0.35.1";
-+  version = "0.36.0";
- 
-   src = fetchFromGitHub {
-     owner = "fatedier";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-QnD8Yo1GLlOuCnYgzAIGW8JQ5yihmAZGqDFJ412L+W0=";
-+    sha256 = "sha256-5BwSRHqsCLAD/p8U0zblAhtkpzkPVzHvS4VaTAYNF9o=";
-   };
- 
--  vendorSha256 = "sha256-odZPXLn5la2x9QIlT3g7+Rxb9tXGhjTycEvJPUPbM2s=";
-+  vendorSha256 = "sha256-Q4ZwCH/RTa8cLtSg06s1S790MdZLgfWOvaD+WAt/RBM=";
- 
-   doCheck = false;
- 
+
+CMake Error at cmake-modules/Utils.cmake:4 (get_target_property):
+  get_target_property() called with non-existent target
+  "fmt::fmt-header-only".
+Call Stack (most recent call first):
+  src/CMakeLists.txt:16 (target_link_libraries_system)
+
+
+CMake Error at cmake-modules/Utils.cmake:4 (get_target_property):
+  get_target_property() called with non-existent target "spdlog".
+Call Stack (most recent call first):
+  src/CMakeLists.txt:16 (target_link_libraries_system)
+```
+Does someone know how to fix that?
+
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/pull/115627#discussion_r590828838
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @strager @junrrein
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116617
+base-commit: 757637581797f148c50977b6127147c5d298f9e9
