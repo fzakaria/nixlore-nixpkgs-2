@@ -1,27 +1,39 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.jsonrpc-base: 1.1.0 -> 2.0.0
-Date: Wed, 17 Mar 2021 07:41:40 +0000
-Message-ID: <116589.c800868955@nixpkgs.nixlore.dev>
-In-Reply-To: <116589@nixpkgs.nixlore.dev>
-References: <116589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tailscale: 1.4.5 -> 1.6.0
+Date: Wed, 17 Mar 2021 07:58:21 +0000
+Message-ID: <116591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116589#issuecomment-800868955
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116591
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116589` at 3b9dc34d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages failed to build (new failures):
+Release Notes: https://github.com/tailscale/tailscale/wiki/Tailscale-1.6
 
-- python38Packages.jsonrpc-websocket <https://gist.github.com/6a3bbdba886a653a7efa4fc34cb9a975>
-- python39Packages.jsonrpc-websocket <https://gist.github.com/8883299e910952e378cf933ed1363480>
+###### Things done
 
-  4 packages built successfully:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- python38Packages.jsonrpc-async <https://gist.github.com/d3ec4070e984fb2ebeec9e7642f71a51>
-- python38Packages.jsonrpc-base <https://gist.github.com/243a2d7b46439f92daf72e17b6cc08cd>
-- python39Packages.jsonrpc-async <https://gist.github.com/79d36aed0358a71c07b776ff8cce9b2d>
-- python39Packages.jsonrpc-base <https://gist.github.com/7e7bf4c302c2527e7a1a41478977b560>
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tailscale
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116591
+base-commit: eba81031491d3e2a66a99b23625e238636f80ddd
