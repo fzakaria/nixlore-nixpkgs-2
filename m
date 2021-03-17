@@ -1,15 +1,15 @@
-From: "jackgerrits" <jackgerrits@users.noreply.github.com>
+From: "gares" <gares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vowpal-wabbit: init at 8.9.2
-Date: Wed, 17 Mar 2021 22:34:02 +0000
-Message-ID: <116645.c801485591@nixpkgs.nixlore.dev>
-In-Reply-To: <116645@nixpkgs.nixlore.dev>
-References: <116645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.coq-elpi: 1.9.3 -> 1.9.4
+Date: Wed, 17 Mar 2021 22:37:52 +0000
+Message-ID: <116654.c801487259@nixpkgs.nixlore.dev>
+In-Reply-To: <116654@nixpkgs.nixlore.dev>
+References: <116654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116645#issuecomment-801485591
-X-GitHub-Login: jackgerrits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116654#issuecomment-801487259
+X-GitHub-Login: gares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I've addressed your comments. Would you mind taking another look?
+That was fast!
