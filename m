@@ -1,80 +1,27 @@
 From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] gnome3: Package all the Gnome extensions
-Date: Wed, 17 Mar 2021 17:10:56 +0000
-Message-ID: <108414.c801257823@nixpkgs.nixlore.dev>
-In-Reply-To: <108414@nixpkgs.nixlore.dev>
-References: <108414@nixpkgs.nixlore.dev>
+Date: Wed, 17 Mar 2021 17:13:42 +0000
+Message-ID: <108414.rc596225336@nixpkgs.nixlore.dev>
+In-Reply-To: <108414.rc568037401@nixpkgs.nixlore.dev>
+References: <108414@nixpkgs.nixlore.dev> <108414.rc568037401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108414#issuecomment-801257823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108414#discussion_r596225336
 X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made all the collision handling to be per Shell version instead of global:
+> diff --git a/pkgs/desktops/gnome-3/extensions/update-extensions.py b/pkgs/desktops/gnome-3/extensions/update-extensions.py
+> @@ -0,0 +1,136 @@
+> [...]
+> +    return extension_versions
+> +
+> +
+> +# Download the extension and hash it
+> +def fetch_sha256sum(uuid: str, version: str) -> str:
+> +    import hashlib, base64
+> +
+> +    uuid = uuid.replace("@", "")
 
-```json
-{
-  "36": {
-    "applications-menu": [
-      "apps-menu@gnome-shell-extensions.gcampax.github.com",
-      "Applications_Menu@rmy.pobox.com"
-    ],
-    "lock-keys": [
-      "lockkeys@vaina.lt",
-      "lockkeys@fawtytoo"
-    ],
-    "noannoyance": [
-      "noannoyance@sindex.com",
-      "noannoyance@daase.net"
-    ],
-    "transparent-window": [
-      "transparent-window@pbxqdown.github.com",
-      "transparentwindows.mdirshad07"
-    ],
-    "floating-dock": [
-      "floatingDock@sun.wxg@gmail.com",
-      "floating-dock@nandoferreira_prof@hotmail.com"
-    ],
-    "remove-app-menu": [
-      "RemoveAppMenu@pemmoura.com",
-      "RemoveAppMenu@Dragon8oy.com"
-    ],
-    "wireguard-indicator": [
-      "wireguard-indicator@gregos.me",
-      "wireguard-indicator@atareao.es"
-    ],
-    "big-sur-status-area": [
-      "bigSur-StatusArea@korpsvart",
-      "BigSurStatusArea@korpsvart"
-    ]
-  },
-  "38": {
-    "applications-menu": [
-      "apps-menu@gnome-shell-extensions.gcampax.github.com",
-      "Applications_Menu@rmy.pobox.com"
-    ],
-    "workspace-indicator": [
-      "workspace-indicator@gnome-shell-extensions.gcampax.github.com",
-      "horizontal-workspace-indicator@tty2.io"
-    ],
-    "lock-keys": [
-      "lockkeys@vaina.lt",
-      "lockkeys@fawtytoo"
-    ],
-    "transparent-window": [
-      "transparent-window@pbxqdown.github.com",
-      "transparentwindows.mdirshad07"
-    ],
-    "floating-dock": [
-      "floatingDock@sun.wxg@gmail.com",
-      "floating-dock@nandoferreira_prof@hotmail.com"
-    ]
-  }
-}
-```
-
-As you can see, there are far less collisions, and most of them actually are different extensions with the same name. Resolution is done through a manually-maintained mapping (the `extensionRenames` field in the `default.nix`). The code is still a bit buggy though, and I don't really know why (try building `lock-keys` and `lock-keys-2`).
-
-I'd really like to test the search with all of these, but I couldn't manage to point `nix search` to use a local `nixpkgs` checkout.
+Just for the record: the UUID is an arbitrary, opaque text string for our purposes. It may even contain multiple '@' or none at all. The download URL is constructed by stripping the UUID of their '@'s and inserting that into some schema.
