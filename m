@@ -1,27 +1,17 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gnome3: Package all the Gnome extensions
-Date: Wed, 17 Mar 2021 17:13:42 +0000
-Message-ID: <108414.rc596225336@nixpkgs.nixlore.dev>
-In-Reply-To: <108414.rc568037401@nixpkgs.nixlore.dev>
-References: <108414@nixpkgs.nixlore.dev> <108414.rc568037401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] grocy: 2.7.1 -> 3.0.1 (CVE-2020-15253)
+Date: Wed, 17 Mar 2021 19:16:00 +0000
+Message-ID: <108500.c801343932@nixpkgs.nixlore.dev>
+In-Reply-To: <108500@nixpkgs.nixlore.dev>
+References: <108500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108414#discussion_r596225336
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108500#issuecomment-801343932
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/extensions/update-extensions.py b/pkgs/desktops/gnome-3/extensions/update-extensions.py
-> @@ -0,0 +1,136 @@
-> [...]
-> +    return extension_versions
-> +
-> +
-> +# Download the extension and hash it
-> +def fetch_sha256sum(uuid: str, version: str) -> str:
-> +    import hashlib, base64
-> +
-> +    uuid = uuid.replace("@", "")
+One major consumer of the REST API is the Android app which just broke for me. 
 
-Just for the record: the UUID is an arbitrary, opaque text string for our purposes. It may even contain multiple '@' or none at all. The download URL is constructed by stripping the UUID of their '@'s and inserting that into some schema.
+Would it be possible to keep both versions and set `knownVulnerabilities` on the old one?
