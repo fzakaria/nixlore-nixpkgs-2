@@ -1,30 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.ckcc-protocol: remove import
-Date: Wed, 17 Mar 2021 05:53:39 +0000
-Message-ID: <116585.patch.3b8e1c8532b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python38Packages.ckcc-protocol: 1.0.3 -> 1.1.0
+Date: Wed, 17 Mar 2021 06:12:49 +0000
+Message-ID: <116585.c800824856@nixpkgs.nixlore.dev>
 In-Reply-To: <116585@nixpkgs.nixlore.dev>
 References: <116585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116585/commits/3b8e1c8532b4e3f45d40bfc71a3d688e9a57db3b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116585#issuecomment-800824856
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ckcc-protocol/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+Result of `nixpkgs-review pr 116585` at 505e963d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/ckcc-protocol/default.nix b/pkgs/development/python-modules/ckcc-protocol/default.nix
-index bd9a0b2074b2..e15a062a8939 100644
---- a/pkgs/development/python-modules/ckcc-protocol/default.nix
-+++ b/pkgs/development/python-modules/ckcc-protocol/default.nix
-@@ -4,7 +4,6 @@
- , ecdsa
- , hidapi
- , fetchPypi
--, pytest
- , pyaes
- , pythonOlder
- }:
+  1 package skipped due to time constraints:
+
+- electrum
+
+  2 packages built successfully:
+
+- python38Packages.ckcc-protocol <https://gist.github.com/5c61f9829a1a9977f27c4de8f6b9fb85>
+- python39Packages.ckcc-protocol <https://gist.github.com/9271202c63cb6956d460ce17a609f9f5>
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `pytest`.
+Near pkgs/development/python-modules/ckcc-protocol/default.nix:7:3:
+```
+  |
+7 | , pytest
+  |   ^
+```
