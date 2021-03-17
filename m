@@ -1,34 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teler: 1.1.0 -> 1.1.1
-Date: Wed, 17 Mar 2021 22:14:42 +0000
-Message-ID: <116655.r614830361@nixpkgs.nixlore.dev>
-In-Reply-To: <116655@nixpkgs.nixlore.dev>
-References: <116655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vowpal-wabbit: init at 8.9.2
+Date: Wed, 17 Mar 2021 22:15:20 +0000
+Message-ID: <116645.r614830697@nixpkgs.nixlore.dev>
+In-Reply-To: <116645@nixpkgs.nixlore.dev>
+References: <116645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116655#pullrequestreview-614830361
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116645#pullrequestreview-614830697
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/116655#issuecomment-801476543)
-- [ ] all depending packages build
-- [x] tested on x86_64
+LGTM, great job!
 
-```bash
-...ew/pr-116655]$ ./results/teler/bin/teler
+Result of `nixpkgs-review pr 116645` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-          __      __       
-         / /____ / /__ ____
-        / __/ -_) / -_) __/
-        \__/\__/_/\__/_/   
-                        
-[...]
-```
+  1 package built:
 
-Update looks good to me.
+- vowpal-wabbit
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
