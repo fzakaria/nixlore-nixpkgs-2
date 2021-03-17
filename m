@@ -1,38 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tfsec: 0.39.6 -> 0.39.8
-Date: Wed, 17 Mar 2021 18:59:55 +0000
-Message-ID: <116656.patch.02b300fa3203@nixpkgs.nixlore.dev>
-In-Reply-To: <116656@nixpkgs.nixlore.dev>
-References: <116656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging] pythonPackages.python-dateutil: modernize expression
+Date: Wed, 17 Mar 2021 19:01:15 +0000
+Message-ID: <116657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116656/commits/02b300fa3203bebd61cdccf8a899e93339876a1d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116657
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/tfsec/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/analysis/tfsec/default.nix b/pkgs/development/tools/analysis/tfsec/default.nix
-index 09a77d0f9355..c3c3d2dd2bcd 100644
---- a/pkgs/development/tools/analysis/tfsec/default.nix
-+++ b/pkgs/development/tools/analysis/tfsec/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "tfsec";
--  version = "0.39.6";
-+  version = "0.39.8";
- 
-   src = fetchFromGitHub {
-     owner = "tfsec";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-2P+/y3iP/eMGGc0W1lHWWxO+uMy5gvlvjKzZ/8maJ9o=";
-+    sha256 = "sha256-7LC7QT92Ecva/uQPwYEfbLQUpIesxa8pXrauMxIwZ98=";
-   };
- 
-   goPackagePath = "github.com/tfsec/tfsec";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116657
+base-commit: 00aa8d3995584cb3b103efd7a0396f7aba40b872
