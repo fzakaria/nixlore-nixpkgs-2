@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams: reorder arguments produced by wrapper
-Date: Wed, 17 Mar 2021 14:32:03 +0000
-Message-ID: <116609.merged.1615991523@nixpkgs.nixlore.dev>
-In-Reply-To: <116609@nixpkgs.nixlore.dev>
-References: <116609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hwi: 1.2.1 -> 2.0.0
+Date: Wed, 17 Mar 2021 14:33:34 +0000
+Message-ID: <116598.merged.1615991614@nixpkgs.nixlore.dev>
+In-Reply-To: <116598@nixpkgs.nixlore.dev>
+References: <116598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116609
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116598
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41f345cbfc02af939e0e7cd14076345c6b17a41a.
+Merged into master as 3f11469e56d95eeb216330e8833e3ae4fcbf44d6.
