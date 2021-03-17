@@ -1,20 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minizinc: 2.5.3 -> 2.5.4
-Date: Wed, 17 Mar 2021 15:42:56 +0000
-Message-ID: <116638.c801188411@nixpkgs.nixlore.dev>
-In-Reply-To: <116638@nixpkgs.nixlore.dev>
-References: <116638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.09] python3Packages.aiohttp: 3.6.2 -> 3.6.3; patch CVE-2021-21330
+Date: Wed, 17 Mar 2021 15:50:07 +0000
+Message-ID: <116568.c801194176@nixpkgs.nixlore.dev>
+In-Reply-To: <116568@nixpkgs.nixlore.dev>
+References: <116568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116638#issuecomment-801188411
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116568#issuecomment-801194176
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116638` at e6d2e360 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> do you mind touching up `gns3-server`?
 
-  2 packages built successfully:
-
-- minizinc <https://gist.github.com/24ff311442aaeed1287b3ca9b8e06b39>
-- minizincide <https://gist.github.com/05f58d30398ac7749e98887b08391ab2>
+Done.
