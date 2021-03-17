@@ -1,36 +1,33 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "Alex Rice" <alexrice999@hotmail.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] agda nixos test: fix hello world program
-Date: Wed, 17 Mar 2021 22:05:03 +0000
-Message-ID: <116677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] agda nixos test: fix hello world program
+Date: Wed, 17 Mar 2021 22:05:04 +0000
+Message-ID: <116677.patch.c60bd180065e@nixpkgs.nixlore.dev>
+In-Reply-To: <116677@nixpkgs.nixlore.dev>
+References: <116677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116677/commits/c60bd180065e37891b952c7cbdbe93ed293d6165
 X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Agda standard library recently changed some of it's IO library, meaning the old hello world program in the agda test no longer works. See https://github.com/NixOS/nixpkgs/issues/114787
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @turion
-
-P.S. are unicode characters allowed in nixpkgs?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116677
-base-commit: d600f006643e074c2ef1d72e462e218b647a096c
+ nixos/tests/agda.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/tests/agda.nix b/nixos/tests/agda.nix
+index 3773907cff55..f282788519c8 100644
+--- a/nixos/tests/agda.nix
++++ b/nixos/tests/agda.nix
+@@ -3,8 +3,9 @@ import ./make-test-python.nix ({ pkgs, ... }:
+ let
+   hello-world = pkgs.writeText "hello-world" ''
+     open import IO
++    open import Level
+ 
+-    main = run(putStrLn "Hello World!")
++    main = run {0ℓ} (putStrLn "Hello World!")
+   '';
+ in
+ {
