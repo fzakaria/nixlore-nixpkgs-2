@@ -1,36 +1,73 @@
-From: "jumper149" <jumper149@users.noreply.github.com>
+From: "Felix Springer" <felixspringer149@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blucontrol-wrapper: init
-Date: Wed, 17 Mar 2021 18:04:19 +0000
-Message-ID: <116651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blucontrol-wrapper: init
+Date: Wed, 17 Mar 2021 18:04:20 +0000
+Message-ID: <116651.patch.f3f852f2013a@nixpkgs.nixlore.dev>
+In-Reply-To: <116651@nixpkgs.nixlore.dev>
+References: <116651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116651/commits/f3f852f2013ad64482e85a445a147dc2393f9e6e
 X-GitHub-Login: jumper149
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This wrapper is necessary for xmonad-like compiling.
-`haskellPackages.blucontrol` can't access ghc.
-
-###### Things done
-
-I mainly used [xmonad-wrapper](https://github.com/NixOS/nixpkgs/blob/nixos-20.09/pkgs/applications/window-managers/xmonad/wrapper.nix) for inspiration.
-In addition I put in meta information.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116651
-base-commit: bef62e8c81db43973597a62f8b35896ea80ece0a
+ pkgs/applications/misc/blucontrol/wrapper.nix | 32 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/applications/misc/blucontrol/wrapper.nix
+
+diff --git a/pkgs/applications/misc/blucontrol/wrapper.nix b/pkgs/applications/misc/blucontrol/wrapper.nix
+new file mode 100644
+index 000000000000..c0c76b4ef49d
+--- /dev/null
++++ b/pkgs/applications/misc/blucontrol/wrapper.nix
+@@ -0,0 +1,32 @@
++{ stdenv, lib, makeWrapper, ghcWithPackages, packages ? (_:[]) }:
++let
++  blucontrolEnv = ghcWithPackages (self: [ self.blucontrol ] ++ packages self);
++in
++  stdenv.mkDerivation {
++    pname = "blucontrol-with-packages";
++    version = blucontrolEnv.version;
++
++    nativeBuildInputs = [ makeWrapper ];
++
++    buildCommand = ''
++      makeWrapper ${blucontrolEnv}/bin/blucontrol $out/bin/blucontrol \
++        --prefix PATH : ${lib.makeBinPath [ blucontrolEnv ]}
++    '';
++
++    # trivial derivation
++    preferLocalBuild = true;
++    allowSubstitues = false;
++
++    meta = with lib; {
++      description = "Configurable blue light filter";
++      longDescription = ''
++        This application is a blue light filter, with the main focus on configurability.
++        Configuration is done in Haskell in the style of xmonad.
++        Blucontrol makes use of monad transformers and allows monadic calculation of gamma values and recoloring. The user chooses, what will be captured in the monadic state.
++      '';
++      license = licenses.bsd3;
++      homepage = "https://github.com/jumper149/blucontrol";
++      platforms = platforms.unix;
++      maintainers = with maintainers; [ jumper149 ];
++    };
++  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index af8f9ef559fb..6d72b189313d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21653,6 +21653,10 @@ in
+ 
+   blogc = callPackage ../applications/misc/blogc { };
+ 
++  blucontrol = callPackage ../applications/misc/blucontrol/wrapper.nix {
++    inherit (haskellPackages) ghcWithPackages;
++  };
++
+   bluefish = callPackage ../applications/editors/bluefish {
+     gtk = gtk3;
+   };
