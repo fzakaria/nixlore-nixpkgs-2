@@ -1,27 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdfslicer: unvendor dependencies
-Date: Wed, 17 Mar 2021 20:58:07 +0000
-Message-ID: <116617.rc596377360@nixpkgs.nixlore.dev>
-In-Reply-To: <116617.rc596320113@nixpkgs.nixlore.dev>
-References: <116617@nixpkgs.nixlore.dev> <116617.rc596320113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_latest: 11 -> 12
+Date: Wed, 17 Mar 2021 20:59:13 +0000
+Message-ID: <116646.rc596378020@nixpkgs.nixlore.dev>
+In-Reply-To: <116646.r614779117@nixpkgs.nixlore.dev>
+References: <116646@nixpkgs.nixlore.dev> <116646.r614779117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116617#discussion_r596377360
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116646#discussion_r596378020
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/pdfslicer/unvendor.patch b/pkgs/applications/misc/pdfslicer/unvendor.patch
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/development/compilers/llvm/12/llvm.nix b/pkgs/development/compilers/llvm/12/llvm.nix
+> @@ -0,0 +1,188 @@
 > [...]
-> + add_subdirectory (stduuid)
-> + 
-> + set (RANGE_V3_TESTS OFF)
-> + set (RANGE_V3_EXAMPLES OFF)
-> + set (RANGE_V3_PERF OFF)
-> + set (RANGE_V3_HEADER_CHECKS OFF)
-> +-add_subdirectory (range-v3)
-> ++find_package (range-v3 REQUIRED)
+> +} // lib.optionalAttrs enableManpages {
+> +  pname = "llvm-manpages";
+> +
+> +  buildPhase = ''
+> +    make docs-llvm-man
+> +  '';
+> +
+> +  propagatedBuildInputs = [];
 
-produces the exact same output
+```suggestion
+```
