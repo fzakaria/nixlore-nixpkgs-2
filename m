@@ -1,44 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lab: 0.20.0 -> 0.21.0
-Date: Wed, 17 Mar 2021 14:11:31 +0000
-Message-ID: <116628.patch.b5e9c378d445@nixpkgs.nixlore.dev>
-In-Reply-To: <116628@nixpkgs.nixlore.dev>
-References: <116628@nixpkgs.nixlore.dev>
+Subject: LLVM 12
+Date: Wed, 17 Mar 2021 14:12:01 +0000
+Message-ID: <116629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116628/commits/b5e9c378d445e99e725bcb8d36b00fd30a054f7b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116629
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/lab/default.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+LLVM 12 (not yet released, currently at RC3) will be required for building Chromium M90+ (currently in the beta channel; stable release planned for 2021-04-13; s. 5e42fea124a2882cd6ac5e27c9827bdf97c29282).
+cc @ggreif: I couldn't find a draft PR for LLVM 12 yet. Are you already working on it or currently busy?
 
-diff --git a/pkgs/applications/version-management/git-and-tools/lab/default.nix b/pkgs/applications/version-management/git-and-tools/lab/default.nix
-index a9138fa0c877..856ee616efb7 100644
---- a/pkgs/applications/version-management/git-and-tools/lab/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/lab/default.nix
-@@ -2,18 +2,18 @@
- 
- buildGoModule rec {
-   pname = "lab";
--  version = "0.20.0";
-+  version = "0.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "zaquestion";
-     repo = "lab";
-     rev = "v${version}";
--    sha256 = "sha256-EQqbWM/4CInFNndfD+k7embPUFLXgxRT44e/+Ik2TDs=";
-+    sha256 = "sha256-mkhJmrKpIISd0m0m8fQ9vKuEr6h23BBxK6yo5fB+xcA=";
-   };
- 
-   subPackages = [ "." ];
- 
--  vendorSha256 = "sha256-T6kGhje3K2HnR8xRuio6AsYbSwIdbWvAk3ZSnbm1NsA=";
-+  vendorSha256 = "sha256-cf+DVnGjSNV2eZ8S/Vk+VPlykoSjngrQuPeA9IshBUg=";
- 
-   doCheck = false;
- 
+LLVM Release Schedule:
+- 12.0.0:
+  - Jan 26: release/12.x branch, 12.0.0-rc1
+  - Feb 23: 12.0.0-rc2
+  - Mar 2: 12.0.0-final
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/116629
