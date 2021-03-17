@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud-client: segfault on startup
-Date: Wed, 17 Mar 2021 10:38:08 +0000
-Message-ID: <114468.closed.1615977488@nixpkgs.nixlore.dev>
-In-Reply-To: <114468@nixpkgs.nixlore.dev>
-References: <114468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages: etc
+Date: Wed, 17 Mar 2021 18:30:55 +0000
+Message-ID: <114151.c801315593@nixpkgs.nixlore.dev>
+In-Reply-To: <114151@nixpkgs.nixlore.dev>
+References: <114151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114468
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114151#issuecomment-801315593
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@GrahamcOfBorg build coqPackages_8_7 coqPackages_8_8 coqPackages_8_9 coqPackages_8_10
