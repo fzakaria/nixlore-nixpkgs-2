@@ -1,15 +1,22 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sway: 1.5 -> 1.6; wlroots: 1.12 -> 1.13
-Date: Wed, 17 Mar 2021 08:47:10 +0000
-Message-ID: <116544.c800906929@nixpkgs.nixlore.dev>
-In-Reply-To: <116544@nixpkgs.nixlore.dev>
-References: <116544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bats: 1.2.1 -> 1.3.0
+Date: Wed, 17 Mar 2021 08:52:18 +0000
+Message-ID: <116508.rc595819984@nixpkgs.nixlore.dev>
+In-Reply-To: <116508.rc595449099@nixpkgs.nixlore.dev>
+References: <116508@nixpkgs.nixlore.dev> <116508.rc595449099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116544#issuecomment-800906929
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116508#discussion_r595819984
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sway 1.6 also seems to fix an issue I was having with firefox, which is a nice plus
+> diff --git a/pkgs/development/interpreters/bats/default.nix b/pkgs/development/interpreters/bats/default.nix
+> @@ -22,6 +22,9 @@ stdenv.mkDerivation rec {
+>  
+>    inherit doCheck;
+>    checkPhase = ''
+> +    # TODO: reenable this test when fixed
+
+Thank you! :pray:  Updated as suggested.
