@@ -1,31 +1,54 @@
-From: "ari-becker" <ari-becker@users.noreply.github.com>
+From: "Ari Becker" <ari-becker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.vim-concourse: init at 2016-11-21
-Date: Wed, 17 Mar 2021 15:12:47 +0000
-Message-ID: <116636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.vim-concourse: init at 2016-11-21
+Date: Wed, 17 Mar 2021 15:12:48 +0000
+Message-ID: <116636.patch.d7d241b2d3f3@nixpkgs.nixlore.dev>
+In-Reply-To: <116636@nixpkgs.nixlore.dev>
+References: <116636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116636/commits/d7d241b2d3f398f1e4bc1b345e7bf64547e7889d
 X-GitHub-Login: ari-becker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116636
-base-commit: f137bcd5c92906ae0f924769a95b8c8e6602f90b
+ pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index da4f37d28a0a..3f5ef4f7878d 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -5186,6 +5186,18 @@ let
+     meta.homepage = "https://github.com/tpope/vim-commentary/";
+   };
+ 
++  vim-concourse = buildVimPluginFrom2Nix {
++    pname = "vim-concourse";
++    version = "2016-11-21";
++    src = fetchFromGitHub {
++      owner = "luan";
++      repo = "vim-concourse";
++      rev = "7f61ca5d291fddd6d7ff04b03bf347f04bfe4344";
++      sha256 = "0ilf7r0lwx8f7shqxbs9av3gsnary8nbh3xhrfzwsivh8psi7qf6";
++    };
++    meta.homepage = "https://github.com/luan/vim-concourse/";
++  };
++
+   vim-cool = buildVimPluginFrom2Nix {
+     pname = "vim-cool";
+     version = "2020-04-18";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 2076e24423d0..f491c6e381ff 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -301,6 +301,7 @@ liuchengxu/vim-which-key
+ liuchengxu/vista.vim
+ LnL7/vim-nix
+ lotabout/skim.vim
++luan/vim-concourse
+ LucHermitte/lh-brackets
+ LucHermitte/lh-vim-lib
+ ludovicchabant/vim-gutentags
