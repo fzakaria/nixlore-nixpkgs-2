@@ -1,33 +1,31 @@
-From: "akshaymankar" <akshaymankar@users.noreply.github.com>
+From: "Akshay Mankar" <itsakshaymankar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sphinx-autobuild: Use correct package
-Date: Wed, 17 Mar 2021 13:31:50 +0000
-Message-ID: <116624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sphinx-autobuild: Use correct package
+Date: Wed, 17 Mar 2021 13:31:51 +0000
+Message-ID: <116624.patch.2e8297c568e7@nixpkgs.nixlore.dev>
+In-Reply-To: <116624@nixpkgs.nixlore.dev>
+References: <116624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116624/commits/2e8297c568e7f37a687a206e5583ab00efaba186
 X-GitHub-Login: akshaymankar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The `sphinx-autobuild` attribute wrongly points to `sphinx-argparse`. This causes sphinx-autobuild to not be installable. 
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116624
-base-commit: bc202733924c2b0f1a338f853de08c6a0459ba54
+ pkgs/top-level/python-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2c65295c0970..26b5876ece43 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7807,7 +7807,7 @@ in {
+ 
+   sphinx-argparse = callPackage ../development/python-modules/sphinx-argparse { };
+ 
+-  sphinx-autobuild = callPackage ../development/python-modules/sphinx-argparse { };
++  sphinx-autobuild = callPackage ../development/python-modules/sphinx-autobuild { };
+ 
+   sphinx-jinja = callPackage ../development/python-modules/sphinx-jinja { };
+ 
