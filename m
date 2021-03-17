@@ -1,53 +1,32 @@
-From: "j0hax" <j0hax@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: No Video after Rebuild on unstable
-Date: Wed, 17 Mar 2021 12:36:22 +0000
-Message-ID: <116619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.luftdaten: 0.6.4 -> 0.6.5
+Date: Wed, 17 Mar 2021 12:38:37 +0000
+Message-ID: <116620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116619
-X-GitHub-Login: j0hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116620
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-After rebuilding with `nixpkgs-unstable`, I'm stuck at a blurry but functional console. Switching channels (or a flake's nixpkgs URL) to `nixos-20.09` and rebuilding, even without a reboot, has SDDM and Plasma working as expected again (presumably as SDDM gets restarted with different version). 
+###### Motivation for this change
+depends on https://github.com/NixOS/nixpkgs/pull/115435
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Use nixpkgs-unstable, SDDM, and an AMD GPU
-2. Rebuild
-3. Reboot
+###### Things done
 
-**Expected behavior**
-Have correctly-set resolution and a GUI at TTY7
-
-**Additional context**
-Running `nixos-rebuild` at some point in the past 3 weeks seems to have broken Video on my AMD R9 290X GPU. Before, the systemd boot text would at some point adapt to my screen resolution during boot, and SDDM would show afterwards. I'm also missing TTY7. Running `systemctl-status display-manager.serivce` reports SDDM is running without a complaint.
-
-I'm not sure which package is exactly causing trouble, as it could be a variety of things going wrong.
-
-**Metadata**
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.11.1-zen1, NixOS, 20.09.20210316.36e15cd (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210308_1c0e3e4`
- - channels(root): `"nixos-21.05pre276379.266dc8c3d05"`
- - channels(johannes): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module: [
-    services.xserver.sddm
-]
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/116619
+GitHub: https://github.com/NixOS/nixpkgs/pull/116620
+base-commit: 2115f2a22622220ed4b8c76590561150883360e0
