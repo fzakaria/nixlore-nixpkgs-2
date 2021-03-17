@@ -1,35 +1,62 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.hwi: 1.2.1 -> 2.0.0
-Date: Wed, 17 Mar 2021 09:34:07 +0000
-Message-ID: <116598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.hwi: 1.2.1 -> 2.0.0
+Date: Wed, 17 Mar 2021 09:34:08 +0000
+Message-ID: <116598.patch.d80b3b0f6429@nixpkgs.nixlore.dev>
+In-Reply-To: <116598@nixpkgs.nixlore.dev>
+References: <116598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116598/commits/d80b3b0f64295ee9d91c73b21c03362586ca352c
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-new major release
-
-supersedes https://github.com/NixOS/nixpkgs/pull/116592
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116598
-base-commit: 1b70a024817973750c2d97ca0b4b10abc8dd3f80
+ pkgs/development/python-modules/hwi/default.nix | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/hwi/default.nix b/pkgs/development/python-modules/hwi/default.nix
+index 7c34235a190b..0b52402ed441 100644
+--- a/pkgs/development/python-modules/hwi/default.nix
++++ b/pkgs/development/python-modules/hwi/default.nix
+@@ -7,28 +7,20 @@
+ , libusb1
+ , mnemonic
+ , pyaes
+-, pythonAtLeast
++, typing-extensions
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "hwi";
+-  version = "1.2.1";
+-  disabled = pythonAtLeast "3.9";
++  version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bitcoin-core";
+     repo = "HWI";
+     rev = version;
+-    sha256 = "0fs3152lw7y5l9ssr5as8gd739m9lb7wxpv1vc5m77k5nw7l8ax5";
++    sha256 = "0m8maxhjpfxnkry2l0x8143m1gmds8mbwyd9flnkfipxz0r0xwbr";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "'ecdsa>=0.13.0,<0.14.0'" "'ecdsa'" \
+-      --replace "'hidapi>=0.7.99,<0.8.0'" "'hidapi'" \
+-      --replace "'mnemonic>=0.18.0,<0.19.0'" "'mnemonic'"
+-  '';
+-
+   propagatedBuildInputs = [
+     bitbox02
+     ecdsa
+@@ -36,6 +28,7 @@ buildPythonPackage rec {
+     libusb1
+     mnemonic
+     pyaes
++    typing-extensions
+   ];
+ 
+   # tests require to clone quite a few firmwares
