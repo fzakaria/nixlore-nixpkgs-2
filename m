@@ -1,21 +1,29 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/40] [WIP] ipfs-cluster: systemd service
-Date: Thu, 11 Mar 2021 16:22:30 +0000
-Message-ID: <100871.c796860244@nixpkgs.nixlore.dev>
-In-Reply-To: <100871@nixpkgs.nixlore.dev>
-References: <100871@nixpkgs.nixlore.dev>
+Date: Wed, 17 Mar 2021 21:24:15 +0000
+Message-ID: <100871.rc596393068@nixpkgs.nixlore.dev>
+In-Reply-To: <100871.patch.97fdc3d91502@nixpkgs.nixlore.dev>
+References: <100871@nixpkgs.nixlore.dev> <100871.patch.97fdc3d91502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871#issuecomment-796860244
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871#discussion_r596393068
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we manage the user for the service?
+> diff --git a/nixos/modules/services/network-filesystems/ipfs-cluster.nix b/nixos/modules/services/network-filesystems/ipfs-cluster.nix
+> @@ -0,0 +1,115 @@
+> [...]
+> +      serviceConfig = {
+> +        ExecStart =
+> +          [ "" "${pkgs.ipfs-cluster}/bin/ipfs-cluster-service daemon" ];
+> +        User = cfg.user;
+> +        Group = cfg.group;
+> +      };
+> +    };
+> +    networking.firewall.allowedTCPPorts = [ 9096 ];
 
-```
-Starting ipfs-cluster-init.service...
-ipfs-cluster-init.service: Failed to determine user credentials: No such process
-ipfs-cluster-init.service: Failed at step USER spawning /nix/store/yvdiqsnw2d5f04wcc6lgz5hl30711dfz-ipfs-cluster-0.13.0/bin/ipfs-cluster-service: No such process
-```
+I don't think just opening a firewall port here is a good idea.
+
+If you want this it should be hidden behind a `openFirewall` option that is off by default.
