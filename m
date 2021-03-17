@@ -1,42 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tickrs: 0.14.2 -> 0.14.3
-Date: Wed, 17 Mar 2021 19:11:07 +0000
-Message-ID: <116659.patch.03538fdd53c6@nixpkgs.nixlore.dev>
-In-Reply-To: <116659@nixpkgs.nixlore.dev>
-References: <116659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/update-users-groups: read access to /etc/shadow for group shadow
+Date: Wed, 17 Mar 2021 19:15:26 +0000
+Message-ID: <116644.c801343421@nixpkgs.nixlore.dev>
+In-Reply-To: <116644@nixpkgs.nixlore.dev>
+References: <116644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116659/commits/03538fdd53c699dfa9474aec6d38963d1aae98a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116644#issuecomment-801343421
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/tickrs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I'd modify the nginx service and add `systemd.services.nginx.serviceConfig.SupplementaryGroups = [ "shadow" ];` -- that's how I do it for services that need my `keys` group.
 
-diff --git a/pkgs/applications/misc/tickrs/default.nix b/pkgs/applications/misc/tickrs/default.nix
-index fb6bfc6efe3a..601380fc6cb8 100644
---- a/pkgs/applications/misc/tickrs/default.nix
-+++ b/pkgs/applications/misc/tickrs/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tickrs";
--  version = "0.14.2";
-+  version = "0.14.3";
- 
-   src = fetchFromGitHub {
-     owner = "tarkah";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-8m4mIXTqc6rDMIjODbHJL7ipH5Y4WwgsWcSmw/SaiIo=";
-+    sha256 = "sha256-mHMBhYI9pJkuK/6tCg1fXPjTfGFe0gkMzplesuFvl5M=";
-   };
- 
--  cargoSha256 = "sha256-ZcRFQT2CxqpO35UqK79g2Jq5SPOLZ88WiG36issC5kY=";
-+  cargoSha256 = "sha256-XmLobbVTYO8dA8YVtI/ntlD1RB9sO3poP6NBdDOPIlE=";
- 
-   nativeBuildInputs = [ perl ];
- 
+---
+
+FWIW, my Pihole installation has `/etc/shadow` as `0640` as well. (A fresh Arch ISO has `0400`, but the file is owned by `root:root`.)
+
+I don't think it really matters, since it's owned by root... root can do whatever it wants with that file even if it's r/o.
