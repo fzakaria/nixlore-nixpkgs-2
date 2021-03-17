@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "hlandau" <hlandau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/unbound: add settings option, deprecate extraConfig
-Date: Thu, 11 Mar 2021 21:03:52 +0000
-Message-ID: <89572.c797047455@nixpkgs.nixlore.dev>
-In-Reply-To: <89572@nixpkgs.nixlore.dev>
-References: <89572@nixpkgs.nixlore.dev>
+Subject: Re: firefox: context menus stop working after opening an URL from the command line
+Date: Wed, 17 Mar 2021 17:17:20 +0000
+Message-ID: <89701.closed.1616001440@nixpkgs.nixlore.dev>
+In-Reply-To: <89701@nixpkgs.nixlore.dev>
+References: <89701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89572#issuecomment-797047455
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89701
+X-GitHub-Login: hlandau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It'd be great to get this landed!
+Closed.
