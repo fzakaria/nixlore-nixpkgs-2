@@ -1,37 +1,80 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] [WIP] Lomiri DE
-Date: Wed, 17 Mar 2021 12:05:13 +0000
-Message-ID: <108366.c801029129@nixpkgs.nixlore.dev>
-In-Reply-To: <108366@nixpkgs.nixlore.dev>
-References: <108366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gnome3: Package all the Gnome extensions
+Date: Wed, 17 Mar 2021 17:10:56 +0000
+Message-ID: <108414.c801257823@nixpkgs.nixlore.dev>
+In-Reply-To: <108414@nixpkgs.nixlore.dev>
+References: <108414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108366#issuecomment-801029129
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108414#issuecomment-801257823
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel Sorry for the ping but I could need some help from a Qt maintainer.
+I made all the collision handling to be per Shell version instead of global:
 
-[`b3ee755`](https://github.com/NixOS/nixpkgs/pull/108366/commits/b3ee7558475d47907cc25124b850eac61bfeac34#diff-44c732561d1011ad0701dda2bdadaefad111a90b511c0c49e80c3e66e2844188) has a change to a qtbase patch. It's been awhile so I'll have to read that code again & test things but I think the diff to that patch may boil down to \~ this after some cleanup:
-```patch
-   defineTest(qtPrepareTool) {
-       cmd = $$eval(QT_TOOL.$${2}.binary)
-       isEmpty(cmd) {
-  -        cmd = $$[QT_HOST_BINS]/$$2
-- +        cmd = $$system("command -v $$2")
-+ +        cmd = $$system("command -v $${2}.pl")
--          exists($${cmd}.pl) {
--              $${1}_EXE = $${cmd}.pl
--              cmd = perl -w $$system_path($${cmd}.pl)
-+ -        exists($${cmd}.pl) {
-+ -            $${1}_EXE = $${cmd}.pl
-+ -            cmd = perl -w $$system_path($${cmd}.pl)
-+ +        exists($${cmd}) {
-+ +            $${1}_EXE = $${cmd}
-+ +            cmd = perl -w $$system_path($${cmd})
+```json
+{
+  "36": {
+    "applications-menu": [
+      "apps-menu@gnome-shell-extensions.gcampax.github.com",
+      "Applications_Menu@rmy.pobox.com"
+    ],
+    "lock-keys": [
+      "lockkeys@vaina.lt",
+      "lockkeys@fawtytoo"
+    ],
+    "noannoyance": [
+      "noannoyance@sindex.com",
+      "noannoyance@daase.net"
+    ],
+    "transparent-window": [
+      "transparent-window@pbxqdown.github.com",
+      "transparentwindows.mdirshad07"
+    ],
+    "floating-dock": [
+      "floatingDock@sun.wxg@gmail.com",
+      "floating-dock@nandoferreira_prof@hotmail.com"
+    ],
+    "remove-app-menu": [
+      "RemoveAppMenu@pemmoura.com",
+      "RemoveAppMenu@Dragon8oy.com"
+    ],
+    "wireguard-indicator": [
+      "wireguard-indicator@gregos.me",
+      "wireguard-indicator@atareao.es"
+    ],
+    "big-sur-status-area": [
+      "bigSur-StatusArea@korpsvart",
+      "BigSurStatusArea@korpsvart"
+    ]
+  },
+  "38": {
+    "applications-menu": [
+      "apps-menu@gnome-shell-extensions.gcampax.github.com",
+      "Applications_Menu@rmy.pobox.com"
+    ],
+    "workspace-indicator": [
+      "workspace-indicator@gnome-shell-extensions.gcampax.github.com",
+      "horizontal-workspace-indicator@tty2.io"
+    ],
+    "lock-keys": [
+      "lockkeys@vaina.lt",
+      "lockkeys@fawtytoo"
+    ],
+    "transparent-window": [
+      "transparent-window@pbxqdown.github.com",
+      "transparentwindows.mdirshad07"
+    ],
+    "floating-dock": [
+      "floatingDock@sun.wxg@gmail.com",
+      "floating-dock@nandoferreira_prof@hotmail.com"
+    ]
+  }
+}
 ```
-The original patch ignores that `$$2` is only an incomplete program name because the `.pl` extension of the tool will be missing from the function call, so e.g. `command -v syncqt` would never find Qt's `syncqt.pl` script. I'd prefer to move this fix + iirc `fixShebang`ing Qt's Perl scripts into a separate PR due to the amount of rebuilding it'll causes.
 
-[`pkgs/development/libraries/qt-5/README.md`](https://github.com/NixOS/nixpkgs/blob/b9a840e8cebeacc1a0f64ec7848cd3dabe32a747/pkgs/development/libraries/qt-5/README.md) has instructions for Qt patches but they seem outdated, with your linked qt forks only going up to 5.9. Is there a different/updated workflow for this and the documentation is just lacking behind? If the patches are still being generated from a fork somewhere then I'm afraid that a major version bump to Qt may reintroduce the wrong patch if i just overwrite `pkgs/development/libraries/qt-5/5.1{2,4,5}/qtbase.patch.d/0003-qtbase-mkspecs.patch`.
+As you can see, there are far less collisions, and most of them actually are different extensions with the same name. Resolution is done through a manually-maintained mapping (the `extensionRenames` field in the `default.nix`). The code is still a bit buggy though, and I don't really know why (try building `lock-keys` and `lock-keys-2`).
+
+I'd really like to test the search with all of these, but I couldn't manage to point `nix search` to use a local `nixpkgs` checkout.
