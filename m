@@ -1,31 +1,21 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_latest: 11 -> 12
-Date: Wed, 17 Mar 2021 17:27:21 +0000
-Message-ID: <116646.patch.336eb64ae56b@nixpkgs.nixlore.dev>
-In-Reply-To: <116646@nixpkgs.nixlore.dev>
-References: <116646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/update-users-groups: read access to /etc/shadow for group shadow
+Date: Wed, 17 Mar 2021 17:29:08 +0000
+Message-ID: <116644.r614601034@nixpkgs.nixlore.dev>
+In-Reply-To: <116644@nixpkgs.nixlore.dev>
+References: <116644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116646/commits/336eb64ae56b69eb976281f2d7b0a221fc2dbb7b
-X-GitHub-Login: ggreif
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116644#pullrequestreview-614601034
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9cd45c2b5841..1c836042d6c6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11138,7 +11138,7 @@ in
-     stdenv = gcc7Stdenv;
-   }));
- 
--  llvmPackages_latest = llvmPackages_11;
-+  llvmPackages_latest = llvmPackages_12;
- 
-   llvmPackages_rocm = recurseIntoAttrs (callPackage ../development/compilers/llvm/rocm { });
- 
+Diff LGTM.
+
+This is also consistent with the Ubuntu docs in the issue linked in the PR that introduced this (https://wiki.debian.org/SystemGroups#Groups_without_an_associated_user): "shadow: /etc/shadow is readable by this group. Some programs that need to be able to access the file are SETGID shadow."
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
