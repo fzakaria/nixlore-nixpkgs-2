@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "akshaymankar" <akshaymankar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i2pd: 2.36.0 -> 2.37.0
-Date: Wed, 17 Mar 2021 13:24:04 +0000
-Message-ID: <116623.patch.7e0dcf059356@nixpkgs.nixlore.dev>
-In-Reply-To: <116623@nixpkgs.nixlore.dev>
-References: <116623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sphinx-autobuild: Use correct package
+Date: Wed, 17 Mar 2021 13:31:50 +0000
+Message-ID: <116624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116623/commits/7e0dcf059356417443ff23fd9be24e73e51b5eda
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116624
+X-GitHub-Login: akshaymankar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/i2pd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/i2pd/default.nix b/pkgs/tools/networking/i2pd/default.nix
-index 92465a9fc728..7f27efc87305 100644
---- a/pkgs/tools/networking/i2pd/default.nix
-+++ b/pkgs/tools/networking/i2pd/default.nix
-@@ -9,13 +9,13 @@ assert upnpSupport -> miniupnpc != null;
- 
- stdenv.mkDerivation rec {
-   pname = "i2pd";
--  version = "2.36.0";
-+  version = "2.37.0";
- 
-   src = fetchFromGitHub {
-     owner = "PurpleI2P";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-f1ew2i/tgRdIAo/oOgFIFquKve+ImRzqoZqmlzfwpz8=";
-+    sha256 = "sha256-//ootg0RZR2vzO702jGXuJ5qGMO49GSG0Lw6dKzGGt8=";
-   };
- 
-   buildInputs = with lib; [ boost zlib openssl ]
+The `sphinx-autobuild` attribute wrongly points to `sphinx-argparse`. This causes sphinx-autobuild to not be installable. 
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116624
+base-commit: bc202733924c2b0f1a338f853de08c6a0459ba54
