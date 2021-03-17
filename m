@@ -1,23 +1,15 @@
 From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xa: fix typo in derivation
-Date: Wed, 17 Mar 2021 19:56:44 +0000
-Message-ID: <116611.rc596338475@nixpkgs.nixlore.dev>
-In-Reply-To: <116611.rc596330178@nixpkgs.nixlore.dev>
-References: <116611@nixpkgs.nixlore.dev> <116611.rc596330178@nixpkgs.nixlore.dev>
+Date: Wed, 17 Mar 2021 19:57:11 +0000
+Message-ID: <116611.c801380715@nixpkgs.nixlore.dev>
+In-Reply-To: <116611@nixpkgs.nixlore.dev>
+References: <116611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116611#discussion_r596338475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116611#issuecomment-801380715
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/xa/xa.nix b/pkgs/development/compilers/xa/xa.nix
-> @@ -15,13 +15,12 @@ stdenv.mkDerivation rec {
->    dontConfigure = true;
->  
->    postPatch = ''
-> -    substitueInPlace \
-> +    substituteInPlace Makefile \
-
-personal preference. (and because that is how substituteInPlace is defined ;))
+Closed in favour of https://github.com/NixOS/nixpkgs/pull/116662
