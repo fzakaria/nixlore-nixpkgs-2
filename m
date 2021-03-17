@@ -1,20 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.aiolyric: 1.0.5 -> 1.0.6
-Date: Wed, 17 Mar 2021 00:43:04 +0000
-Message-ID: <116566.c800708829@nixpkgs.nixlore.dev>
-In-Reply-To: <116566@nixpkgs.nixlore.dev>
-References: <116566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lowdown: 0.8.2 -> 0.8.3
+Date: Wed, 17 Mar 2021 00:45:59 +0000
+Message-ID: <116571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116566#issuecomment-800708829
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116571
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116566` at b0abf5e1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bug fixes: https://github.com/kristapsdz/lowdown/blob/29cdf7b75e02fac8308f9891d8afdcf228a2459c/versions.xml#L1068-L1082
 
-  2 packages built successfully:
+###### Motivation for this change
 
-- python38Packages.aiolyric <https://gist.github.com/4015adc8fb0c169a8b8528e61aa4e726>
-- python39Packages.aiolyric <https://gist.github.com/12ecadeabd83e57af20b3f80aec28363>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116571
+base-commit: f295110b26195185e5d43a46bd87e639722cfba7
