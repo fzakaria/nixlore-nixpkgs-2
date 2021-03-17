@@ -1,18 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: go-task do not creates expected `task` executable
-Date: Wed, 17 Mar 2021 19:34:10 +0000
-Message-ID: <116555.c801354399@nixpkgs.nixlore.dev>
-In-Reply-To: <116555@nixpkgs.nixlore.dev>
-References: <116555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freecad: unstable-2020-12-08 -> 0.19.1
+Date: Wed, 17 Mar 2021 19:51:26 +0000
+Message-ID: <116517.merged.1616010686@nixpkgs.nixlore.dev>
+In-Reply-To: <116517@nixpkgs.nixlore.dev>
+References: <116517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116555#issuecomment-801354399
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116517
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @danieldk 
-cc #93619
-
-It should be fine to not not rename: nix-env should be able to handle it using `nix-env --set-flag priority 10 task-warrior`, `buildInputs` should preserve the order in the $PATH, and there is always an option to refer to an executable by its full name as `${go-task}/bin/task`.
+Merged into master as 3c61ca96208f4e0a2339c13a94b6da191df37d56.
