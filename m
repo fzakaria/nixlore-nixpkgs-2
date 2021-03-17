@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Wed, 17 Mar 2021 09:07:32 +0000
-Message-ID: <115435.c800919613@nixpkgs.nixlore.dev>
-In-Reply-To: <115435@nixpkgs.nixlore.dev>
-References: <115435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libtorch-bin: switch to CUDA 11.1, remove static libraries
+Date: Wed, 17 Mar 2021 12:50:15 +0000
+Message-ID: <115389.merged.1615985415@nixpkgs.nixlore.dev>
+In-Reply-To: <115389@nixpkgs.nixlore.dev>
+References: <115389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115435#issuecomment-800919613
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115389
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(x86_64-)darwin is suffering from a mass regression due to [python38Packages.lxml](https://hydra.nixos.org/build/138859711)
+Merged into master as e5fce8fd54f259f7a6141df00d11a4064c6bd0f3.
