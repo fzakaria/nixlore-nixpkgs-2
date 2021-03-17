@@ -1,33 +1,61 @@
 From: "Alex Rice" <alexrice999@hotmail.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] agda nixos test: fix hello world program
-Date: Wed, 17 Mar 2021 22:05:04 +0000
-Message-ID: <116677.patch.c60bd180065e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] agda nixos test: add to passthru for agda + stdlib
+Date: Wed, 17 Mar 2021 22:05:05 +0000
+Message-ID: <116677.patch.0e162b97d6a3@nixpkgs.nixlore.dev>
 In-Reply-To: <116677@nixpkgs.nixlore.dev>
 References: <116677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116677/commits/c60bd180065e37891b952c7cbdbe93ed293d6165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116677/commits/0e162b97d6a35cd96f10ecda5a1c295e6aeed612
 X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/agda.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/build-support/agda/default.nix                        | 7 +++++--
+ .../libraries/agda/standard-library/default.nix            | 3 ++-
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/agda.nix b/nixos/tests/agda.nix
-index 3773907cff55..f282788519c8 100644
---- a/nixos/tests/agda.nix
-+++ b/nixos/tests/agda.nix
-@@ -3,8 +3,9 @@ import ./make-test-python.nix ({ pkgs, ... }:
- let
-   hello-world = pkgs.writeText "hello-world" ''
-     open import IO
-+    open import Level
+diff --git a/pkgs/build-support/agda/default.nix b/pkgs/build-support/agda/default.nix
+index d610a8f9a611..984d61f1f751 100644
+--- a/pkgs/build-support/agda/default.nix
++++ b/pkgs/build-support/agda/default.nix
+@@ -1,6 +1,6 @@
+ # Builder for Agda packages.
  
--    main = run(putStrLn "Hello World!")
-+    main = run {0ℓ} (putStrLn "Hello World!")
+-{ stdenv, lib, self, Agda, runCommandNoCC, makeWrapper, writeText, mkShell, ghcWithPackages }:
++{ stdenv, lib, self, Agda, runCommandNoCC, makeWrapper, writeText, mkShell, ghcWithPackages, nixosTests }:
+ 
+ with lib.strings;
+ 
+@@ -18,7 +18,10 @@ let
+   in runCommandNoCC "${pname}-${version}" {
+     inherit pname version;
+     nativeBuildInputs = [ makeWrapper ];
+-    passthru.unwrapped = Agda;
++    passthru = {
++      unwrapped = Agda;
++      tests = { inherit (nixosTests) agda; };
++    };
+   } ''
+     mkdir -p $out/bin
+     makeWrapper ${Agda}/bin/agda $out/bin/agda \
+diff --git a/pkgs/development/libraries/agda/standard-library/default.nix b/pkgs/development/libraries/agda/standard-library/default.nix
+index 4bd5de8bd48d..fd20a0d9a97c 100644
+--- a/pkgs/development/libraries/agda/standard-library/default.nix
++++ b/pkgs/development/libraries/agda/standard-library/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, mkDerivation, fetchFromGitHub, ghcWithPackages }:
++{ lib, mkDerivation, fetchFromGitHub, ghcWithPackages, nixosTests }:
+ 
+ mkDerivation rec {
+   pname = "standard-library";
+@@ -19,6 +19,7 @@ mkDerivation rec {
+     rm EverythingSafe.agda EverythingSafeGuardedness.agda EverythingSafeSizedTypes.agda
    '';
- in
- {
+ 
++  passthru.tests = { inherit (nixosTests) agda; };
+   meta = with lib; {
+     homepage = "https://wiki.portal.chalmers.se/agda/pmwiki.php?n=Libraries.StandardLibrary";
+     description = "A standard library for use with the Agda compiler";
