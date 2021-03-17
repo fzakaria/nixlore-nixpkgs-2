@@ -1,23 +1,27 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usbview: init at 2.0
-Date: Wed, 17 Mar 2021 19:36:58 +0000
-Message-ID: <116450.rc596326416@nixpkgs.nixlore.dev>
-In-Reply-To: <116450.rc594619414@nixpkgs.nixlore.dev>
-References: <116450@nixpkgs.nixlore.dev> <116450.rc594619414@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_pythonPackages:_Add_aliases_=F0=9F=8E=89?=
+Date: Wed, 17 Mar 2021 19:39:32 +0000
+Message-ID: <116367.rc596328021@nixpkgs.nixlore.dev>
+In-Reply-To: <116367.rc593994632@nixpkgs.nixlore.dev>
+References: <116367@nixpkgs.nixlore.dev> <116367.rc593994632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116450#discussion_r596326416
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116367#discussion_r596328021
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -3316,6 +3316,10 @@ in
->  
->    usbsdmux = callPackage ../development/tools/misc/usbsdmux { };
->  
-> +  usbview = callPackage ../tools/misc/usbview {
-> +    inherit (gnome3) gtk;
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +let
+> +  # Removing recurseForDerivation prevents derivations of aliased attribute
+> +  # set to appear while listing all the packages available.
+> +  removeRecurseForDerivations = alias: with lib;
+> +    if alias.recurseForDerivations or false then
+> +      removeAttrs alias ["recurseForDerivations"]
+> +    else alias;
 
-Fixed.
+I am not sure about the internals of pythonPackages. Fridh self assigned this so I leave it up to him.
