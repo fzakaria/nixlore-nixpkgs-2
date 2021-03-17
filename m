@@ -1,15 +1,15 @@
-From: "aij" <aij@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add NixOps test
-Date: Tue, 16 Mar 2021 11:36:07 +0000
-Message-ID: <97166.c800184018@nixpkgs.nixlore.dev>
-In-Reply-To: <97166@nixpkgs.nixlore.dev>
-References: <97166@nixpkgs.nixlore.dev>
+Subject: Re: VSCode Segmentation fault after update
+Date: Wed, 17 Mar 2021 00:19:07 +0000
+Message-ID: <97443.c800699723@nixpkgs.nixlore.dev>
+In-Reply-To: <97443@nixpkgs.nixlore.dev>
+References: <97443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97166#issuecomment-800184018
-X-GitHub-Login: aij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97443#issuecomment-800699723
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests would still be nice. `nixopsUnstable` has been more broken than I expected...
+I haven't noticed this failure since then. Closing
