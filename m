@@ -1,39 +1,26 @@
-From: "oxalica" <oxalicc@pm.me>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] birdtray: fix crash on wayland
-Date: Wed, 17 Mar 2021 17:43:56 +0000
-Message-ID: <116648.patch.c80bccd5eced@nixpkgs.nixlore.dev>
-In-Reply-To: <116648@nixpkgs.nixlore.dev>
-References: <116648@nixpkgs.nixlore.dev>
+Subject: 'Viber' hash mismatch in release-20.09
+Date: Wed, 17 Mar 2021 17:46:25 +0000
+Message-ID: <116649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116648/commits/c80bccd5eceda5aeb408bb9038bd33ea59720f1f
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116649
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/birdtray/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+`viber` fails to build in `release-20.09` because of a hash mismatch
 
-diff --git a/pkgs/applications/misc/birdtray/default.nix b/pkgs/applications/misc/birdtray/default.nix
-index ce8db160a755..f007fb71377b 100644
---- a/pkgs/applications/misc/birdtray/default.nix
-+++ b/pkgs/applications/misc/birdtray/default.nix
-@@ -36,11 +36,15 @@ mkDerivation rec {
-       --subst-var-by qttranslations ${qttranslations}
-   '';
- 
-+  # Wayland support is broken.
-+  # https://github.com/gyunaev/birdtray/issues/113#issuecomment-621742315
-+  qtWrapperArgs = [ "--set QT_QPA_PLATFORM xcb" ];
-+
-   meta = with lib; {
-     description = "Mail system tray notification icon for Thunderbird";
-     homepage = "https://github.com/gyunaev/birdtray";
-     license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ Flakebi ];
-+    maintainers = with maintainers; [ Flakebi oxalica ];
-     platforms = platforms.linux;
-   };
- }
+```
+hash mismatch in fixed-output derivation '/nix/store/gb3nafqslnmmrz3853wxll4k4vdjj68b-viber.deb':
+  wanted: sha256:06mp2wvqx4y6rd5gs2mh442qcykjrrvwnkhlpx0lara331i2p0lj
+  got:    sha256:0rs26x0lycavybn6k1hbb5kzms0zzcmxlrmi4g8k7vyafj6s8dqh
+  ```
+Here's a log showing it: https://gist.github.com/r-rmcgibbo/87d89bb6733ad6ce0da72ef50a472c86
+I noticed this when @r-rmcgibbo built a PR for 20.09. It appears that the same package builds fine on `master`.
+
+cc @jagajaga
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/116649
