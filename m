@@ -1,35 +1,31 @@
-From: "ggreif" <ggreif@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages_latest: 11 -> 12
-Date: Wed, 17 Mar 2021 17:27:20 +0000
-Message-ID: <116646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages_latest: 11 -> 12
+Date: Wed, 17 Mar 2021 17:27:21 +0000
+Message-ID: <116646.patch.336eb64ae56b@nixpkgs.nixlore.dev>
+In-Reply-To: <116646@nixpkgs.nixlore.dev>
+References: <116646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116646/commits/336eb64ae56b69eb976281f2d7b0a221fc2dbb7b
 X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.llvm.org/pipermail/release-testers/2021-March/001496.html
-
-Fixes #116629.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116646
-base-commit: cf75c491be1e5296e7aeb8408b897b54fdac4336
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9cd45c2b5841..1c836042d6c6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11138,7 +11138,7 @@ in
+     stdenv = gcc7Stdenv;
+   }));
+ 
+-  llvmPackages_latest = llvmPackages_11;
++  llvmPackages_latest = llvmPackages_12;
+ 
+   llvmPackages_rocm = recurseIntoAttrs (callPackage ../development/compilers/llvm/rocm { });
+ 
