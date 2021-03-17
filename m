@@ -1,31 +1,41 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix typos in xa and dxa
-Date: Wed, 17 Mar 2021 19:51:55 +0000
-Message-ID: <116662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xa: fix a typo in substituteInPlace
+Date: Wed, 17 Mar 2021 19:51:56 +0000
+Message-ID: <116662.patch.6603130e7e1a@nixpkgs.nixlore.dev>
+In-Reply-To: <116662@nixpkgs.nixlore.dev>
+References: <116662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116662/commits/6603130e7e1a5d478b6f2be992a0aac9af9fb491
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Also, move the file argument
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116662
-base-commit: 0408ccf4ffe0eb4c56b2086ed6bec72589cabb5f
+ pkgs/development/compilers/xa/xa.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/compilers/xa/xa.nix b/pkgs/development/compilers/xa/xa.nix
+index 163b0bba513b..c445940f5cde 100644
+--- a/pkgs/development/compilers/xa/xa.nix
++++ b/pkgs/development/compilers/xa/xa.nix
+@@ -15,13 +15,12 @@ stdenv.mkDerivation rec {
+   dontConfigure = true;
+ 
+   postPatch = ''
+-    substitueInPlace \
++    substituteInPlace Makefile \
+       --replace "DESTDIR" "PREFIX" \
+-      --replace "CC = gcc" "CC = cc" \
+-      --replace "LDD = gcc" "LDD = ld" \
++      --replace "CC = gcc" "CC = ${stdenv.cc.targetPrefix}cc" \
++      --replace "LDD = gcc" "LDD = ${stdenv.cc.targetPrefix}cc" \
+       --replace "CFLAGS = -O2" "CFLAGS ?=" \
+-      --replace "LDFLAGS = -lc" "LDFLAGS ?= -lc" \
+-      Makefile
++      --replace "LDFLAGS = -lc" "LDFLAGS ?= -lc"
+   '';
+ 
+   makeFlags = [ "PREFIX=${placeholder "out"}" ];
