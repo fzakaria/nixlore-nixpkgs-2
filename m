@@ -1,42 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-expand: 1.0.5 -> 1.0.6
-Date: Wed, 17 Mar 2021 09:45:34 +0000
-Message-ID: <116599.patch.15835b1b8b40@nixpkgs.nixlore.dev>
-In-Reply-To: <116599@nixpkgs.nixlore.dev>
-References: <116599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hwi: 1.2.1 -> 2.0.0
+Date: Wed, 17 Mar 2021 09:48:13 +0000
+Message-ID: <116598.c800945700@nixpkgs.nixlore.dev>
+In-Reply-To: <116598@nixpkgs.nixlore.dev>
+References: <116598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116599/commits/15835b1b8b40c25e861237aa93c56d12f4cddde0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116598#issuecomment-800945700
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-expand/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 116598` at 76df5842 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/rust/cargo-expand/default.nix b/pkgs/development/tools/rust/cargo-expand/default.nix
-index 7cb366c5502c..934976f73866 100644
---- a/pkgs/development/tools/rust/cargo-expand/default.nix
-+++ b/pkgs/development/tools/rust/cargo-expand/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-expand";
--  version = "1.0.5";
-+  version = "1.0.6";
- 
-   src = fetchFromGitHub {
-     owner = "dtolnay";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-FWXSEGjTr2DewZ8NidzPdc6jhfNAUdV9qKyR7ZciWio=";
-+    sha256 = "sha256-6FjFG4RYvmsV/W7OMxj1ZWvruwUeP9Nvsdiv8toZmTk=";
-   };
- 
--  cargoSha256 = "sha256-uvTxOZPMTCd+3WQJeVfSC5mlJ487hJKs/0Dd2C8cpcM=";
-+  cargoSha256 = "sha256-1+A+n5VQS8zJULiR8IWLGo+RnFuVjg6ist8G3eCsXJM=";
- 
-   meta = with lib; {
-     description =
+  2 packages failed to build (new failures):
+
+- hwi <https://gist.github.com/dc57ed1b284ec03f69195701f5a4490e> (python38Packages.hwi)
+- python39Packages.hwi <https://gist.github.com/3b92d1690dd3b32a621384590acc4b7b>
+
+--------
+
+Result of `nixpkgs-review pr 116598` at 76df5842 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build (new failures):
+
+- hwi <https://gist.github.com/eead7d1afb1bc5cb94102bf271f716ba> (python38Packages.hwi)
+- python39Packages.hwi <https://gist.github.com/a62974652e45398c7f621f5c300e700a>
