@@ -1,54 +1,72 @@
-From: "Ari Becker" <ari-becker@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.vim-concourse: init at 2016-11-21
-Date: Wed, 17 Mar 2021 15:12:48 +0000
-Message-ID: <116636.patch.d7d241b2d3f3@nixpkgs.nixlore.dev>
-In-Reply-To: <116636@nixpkgs.nixlore.dev>
-References: <116636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apostrophe: 2.3 -> 2.4
+Date: Wed, 17 Mar 2021 15:16:04 +0000
+Message-ID: <116635.c801167164@nixpkgs.nixlore.dev>
+In-Reply-To: <116635@nixpkgs.nixlore.dev>
+References: <116635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116636/commits/d7d241b2d3f398f1e4bc1b345e7bf64547e7889d
-X-GitHub-Login: ari-becker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116635#issuecomment-801167164
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+Result of `nixpkgs-review pr 116635` at 49474628 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index da4f37d28a0a..3f5ef4f7878d 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -5186,6 +5186,18 @@ let
-     meta.homepage = "https://github.com/tpope/vim-commentary/";
-   };
- 
-+  vim-concourse = buildVimPluginFrom2Nix {
-+    pname = "vim-concourse";
-+    version = "2016-11-21";
-+    src = fetchFromGitHub {
-+      owner = "luan";
-+      repo = "vim-concourse";
-+      rev = "7f61ca5d291fddd6d7ff04b03bf347f04bfe4344";
-+      sha256 = "0ilf7r0lwx8f7shqxbs9av3gsnary8nbh3xhrfzwsivh8psi7qf6";
-+    };
-+    meta.homepage = "https://github.com/luan/vim-concourse/";
-+  };
-+
-   vim-cool = buildVimPluginFrom2Nix {
-     pname = "vim-cool";
-     version = "2020-04-18";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 2076e24423d0..f491c6e381ff 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -301,6 +301,7 @@ liuchengxu/vim-which-key
- liuchengxu/vista.vim
- LnL7/vim-nix
- lotabout/skim.vim
-+luan/vim-concourse
- LucHermitte/lh-brackets
- LucHermitte/lh-vim-lib
- ludovicchabant/vim-gutentags
+  1 package built successfully:
+
+- apostrophe <https://gist.github.com/f96eb2ca7c484045c6fe3e7ad953475f>
+
+  2 suggestions:
+
+- warning: meson-cmake <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/meson-cmake.md>
+
+Meson uses CMake as a fallback dependency resolution method and it likely is not necessary here. The message about cmake not being found is purely informational.
+
+Near pkgs/applications/editors/apostrophe/default.nix:26:3:
+```
+   |
+26 |   nativeBuildInputs = [ meson ninja cmake pkg-config desktop-file-utils
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/editors/apostrophe/default.nix:49:5:
+```
+   |
+49 |     license = licenses.gpl3;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 116635` at 49474628 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- apostrophe <https://gist.github.com/0aae32617c24fc3fc77e4a9b855538d3>
+
+  2 suggestions:
+
+- warning: meson-cmake <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/meson-cmake.md>
+
+Meson uses CMake as a fallback dependency resolution method and it likely is not necessary here. The message about cmake not being found is purely informational.
+
+Near pkgs/applications/editors/apostrophe/default.nix:26:3:
+```
+   |
+26 |   nativeBuildInputs = [ meson ninja cmake pkg-config desktop-file-utils
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/editors/apostrophe/default.nix:49:5:
+```
+   |
+49 |     license = licenses.gpl3;
+   |     ^
+```
