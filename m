@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hwi: 1.2.1 -> 2.0.0
-Date: Wed, 17 Mar 2021 19:33:42 +0000
-Message-ID: <116598.rc596324372@nixpkgs.nixlore.dev>
-In-Reply-To: <116598.patch.d80b3b0f6429@nixpkgs.nixlore.dev>
-References: <116598@nixpkgs.nixlore.dev> <116598.patch.d80b3b0f6429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] treewide (darwin): fix or enable darwin build for many packages (6)
+Date: Wed, 17 Mar 2021 19:35:09 +0000
+Message-ID: <116600.rc596325210@nixpkgs.nixlore.dev>
+In-Reply-To: <116600.patch.3bced99816f7@nixpkgs.nixlore.dev>
+References: <116600@nixpkgs.nixlore.dev> <116600.patch.3bced99816f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116598#discussion_r596324372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116600#discussion_r596325210
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hwi/default.nix b/pkgs/development/python-modules/hwi/default.nix
-> @@ -7,35 +7,28 @@
+> diff --git a/pkgs/tools/compression/zdelta/default.nix b/pkgs/tools/compression/zdelta/default.nix
+> @@ -1,16 +1,24 @@
 > [...]
->    propagatedBuildInputs = [
->      bitbox02
->      ecdsa
->      hidapi
->      libusb1
->      mnemonic
->      pyaes
-> +    typing-extensions
+> -  name = "zdelta-2.1";
+> -  builder = ./builder.sh;
+> +  pname = "zdelta";
+> +  version = "2.1";
+> +
+>    src = fetchurl {
+> -    url = "${meta.homepage}/downloads/${name}.tar.gz";
+> +    url = "http://cis.poly.edu/zdelta/downloads/${pname}-${version}.tar.gz";
 
-This package shouldn't be required in 3.7.
+Redirects to https://cse.engineering.nyu.edu/zdelta/downloads/zdelta-2.1.tar.gz and then 404s.
