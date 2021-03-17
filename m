@@ -1,15 +1,15 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_systemd:_allow_custom_unit_folders_to_be_config?= =?utf-8?q?ured_with_SYSTEMD=5FUNIT=E2=80=A6?=
-Date: Wed, 17 Mar 2021 08:59:37 +0000
-Message-ID: <116455.c800914330@nixpkgs.nixlore.dev>
-In-Reply-To: <116455@nixpkgs.nixlore.dev>
-References: <116455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strawberry: 0.8.5 -> 0.9.1
+Date: Wed, 17 Mar 2021 09:00:41 +0000
+Message-ID: <116457.merged.1615971641@nixpkgs.nixlore.dev>
+In-Reply-To: <116457@nixpkgs.nixlore.dev>
+References: <116457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116455#issuecomment-800914330
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116457
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse @arianvp Could you also give this a try and see if it works for you?
+Merged into master as 6cc709ff053a1692ae2ede72a44641deb7130861.
