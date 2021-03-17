@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] birdtray: fix crash on wayland
-Date: Wed, 17 Mar 2021 20:56:56 +0000
-Message-ID: <116648.merged.1616014616@nixpkgs.nixlore.dev>
-In-Reply-To: <116648@nixpkgs.nixlore.dev>
-References: <116648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdfslicer: unvendor dependencies
+Date: Wed, 17 Mar 2021 20:58:07 +0000
+Message-ID: <116617.rc596377360@nixpkgs.nixlore.dev>
+In-Reply-To: <116617.rc596320113@nixpkgs.nixlore.dev>
+References: <116617@nixpkgs.nixlore.dev> <116617.rc596320113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116648
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116617#discussion_r596377360
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20bc607ab57c9cd55c047d5060337cb8f5dad75c.
+> diff --git a/pkgs/applications/misc/pdfslicer/unvendor.patch b/pkgs/applications/misc/pdfslicer/unvendor.patch
+> @@ -0,0 +1,34 @@
+> [...]
+> + add_subdirectory (stduuid)
+> + 
+> + set (RANGE_V3_TESTS OFF)
+> + set (RANGE_V3_EXAMPLES OFF)
+> + set (RANGE_V3_PERF OFF)
+> + set (RANGE_V3_HEADER_CHECKS OFF)
+> +-add_subdirectory (range-v3)
+> ++find_package (range-v3 REQUIRED)
+
+produces the exact same output
