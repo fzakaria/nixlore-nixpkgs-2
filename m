@@ -1,15 +1,15 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sublime-music: 0.11.7 -> 0.11.10
-Date: Tue, 16 Mar 2021 15:08:45 +0000
-Message-ID: <99663.c800343995@nixpkgs.nixlore.dev>
-In-Reply-To: <99663@nixpkgs.nixlore.dev>
-References: <99663@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 93: fuseiso-20070708: 2 advisories [7.3]
+Date: Wed, 17 Mar 2021 16:16:15 +0000
+Message-ID: <99764.c801217000@nixpkgs.nixlore.dev>
+In-Reply-To: <99764@nixpkgs.nixlore.dev>
+References: <99764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99663#issuecomment-800343995
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99764#issuecomment-801217000
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, it looks like I've fixed the build, now.
+Patched in both [unstable](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/filesystems/fuseiso/default.nix#L23-L32) and [20.09](https://github.com/NixOS/nixpkgs/blob/release-20.09/pkgs/tools/filesystems/fuseiso/default.nix#L23-L32)!
