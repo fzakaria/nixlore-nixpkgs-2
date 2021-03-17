@@ -1,66 +1,68 @@
 From: "David Reiss" <dnr@dnr.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.baseline: init at 1.2.1
-Date: Wed, 17 Mar 2021 00:35:12 +0000
-Message-ID: <116570.patch.c58549c140da@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.plum-py: init at 0.4.0
+Date: Wed, 17 Mar 2021 00:35:13 +0000
+Message-ID: <116570.patch.7799d689ab66@nixpkgs.nixlore.dev>
 In-Reply-To: <116570@nixpkgs.nixlore.dev>
 References: <116570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116570/commits/c58549c140da809c049b541706229731692949ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116570/commits/7799d689ab66bb26aa465b5084125faa12b43941
 X-GitHub-Login: dnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/baseline/default.nix       | 27 +++++++++++++++++++
+ .../python-modules/plum-py/default.nix        | 29 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/baseline/default.nix
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/plum-py/default.nix
 
-diff --git a/pkgs/development/python-modules/baseline/default.nix b/pkgs/development/python-modules/baseline/default.nix
+diff --git a/pkgs/development/python-modules/plum-py/default.nix b/pkgs/development/python-modules/plum-py/default.nix
 new file mode 100644
-index 000000000000..0bee2295ed56
+index 000000000000..50a33266c8fa
 --- /dev/null
-+++ b/pkgs/development/python-modules/baseline/default.nix
-@@ -0,0 +1,27 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, isPy3k, pytestCheckHook }:
++++ b/pkgs/development/python-modules/plum-py/default.nix
+@@ -0,0 +1,29 @@
++{ lib, buildPythonPackage, fetchFromGitLab, isPy3k, pytest, baseline }:
 +
 +buildPythonPackage rec {
-+  pname = "baseline";
-+  version = "1.2.1";
++  pname = "plum-py";
++  version = "0.4.0";
 +  disabled = !isPy3k;
 +
-+  src = fetchFromGitHub {
-+    owner = "dmgass";
-+    repo = "baseline";
-+    rev = "95a0b71806ed16310eb0f27bc48aa5e21f731423";
-+    sha256 = "0qjg46ipyfjflvjqzqr5p7iylwwqn2mhhrq952d01vi8wvfds10d";
++  src = fetchFromGitLab {
++    owner = "dangass";
++    repo = "plum";
++    rev = "6a9ff863c0e9fa21f7b2230d25402155a5522e4b";
++    sha256 = "1iv62yb704c61b0dvsmyp3j6xpbmay532g9ny4pw4zbg3l69vd5j";
 +  };
 +
-+  checkInputs = [ pytestCheckHook ];
++  postPatch = ''
++    substituteInPlace src/plum/int/flag/_flag.py \
++      --replace 'if sys.version_info < (3, 7):' 'if True:'
++  '';
++
++  checkInputs = [ pytest baseline ];
++  checkPhase = "pytest tests";
 +
 +  meta = with lib; {
-+    description = "Easy String Baseline";
-+    longDescription = ''
-+      This tool streamlines creation and maintenance of tests which compare
-+      string output against a baseline.
-+    '';
-+    homepage = "https://github.com/dmgass/baseline";
++    description = "Classes and utilities for packing/unpacking bytes";
++    homepage = "https://plum-py.readthedocs.io/en/latest/index.html";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ dnr ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1f3b5e682ba0..6cc22e7aecaf 100644
+index 6cc22e7aecaf..077ff2ffbe20 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -906,6 +906,8 @@ in {
+@@ -5152,6 +5152,8 @@ in {
  
-   base58 = callPackage ../development/python-modules/base58 { };
+   plugwise = callPackage ../development/python-modules/plugwise { };
  
-+  baseline = callPackage ../development/python-modules/baseline { };
++  plum-py = callPackage ../development/python-modules/plum-py { };
 +
-   baselines = callPackage ../development/python-modules/baselines { };
+   plumbum = callPackage ../development/python-modules/plumbum { };
  
-   basemap = callPackage ../development/python-modules/basemap { };
+   ply = callPackage ../development/python-modules/ply { };
