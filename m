@@ -1,20 +1,49 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.asyncwhois: 0.3.0 -> 0.3.1
-Date: Wed, 17 Mar 2021 04:49:06 +0000
-Message-ID: <116580.c800791389@nixpkgs.nixlore.dev>
-In-Reply-To: <116580@nixpkgs.nixlore.dev>
-References: <116580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblapack: disable failing tests on darwin
+Date: Wed, 17 Mar 2021 04:55:38 +0000
+Message-ID: <116579.rc595712621@nixpkgs.nixlore.dev>
+In-Reply-To: <116579.rc595709448@nixpkgs.nixlore.dev>
+References: <116579@nixpkgs.nixlore.dev> <116579.rc595709448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116580#issuecomment-800791389
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116579#discussion_r595712621
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116580` at 3a8aa8da run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/science/math/liblapack/default.nix b/pkgs/development/libraries/science/math/liblapack/default.nix
+> @@ -33,6 +36,26 @@ stdenv.mkDerivation {
+> [...]
+> +  #
+> +  # Upstream issue to track:
+> +  # * https://github.com/Reference-LAPACK/lapack/issues/440
+> +  ctestArgs = lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) "-E '^(CBLAS-(x[sdcz]cblat[23]))$'";
+> +
+> +  checkPhase = ''
+> +    runHook preCheck
+> +    ctest ${ctestArgs}
 
-  2 packages built successfully:
+This doesn't seem to work, with `set -x` I see:
 
-- python38Packages.asyncwhois <https://gist.github.com/3ea01010603c35c6057298ef2343aece>
-- python39Packages.asyncwhois <https://gist.github.com/a03219c8e5379b9ddf4d647f9cc2d255>
+```
+running tests
+++ runHook preCheck
+++ local hookName=preCheck
+++ shift
+++ local 'hooksSlice=preCheckHooks[@]'
+++ local hook
+++ for hook in "_callImplicitHook 0 $hookName" ${!hooksSlice+"${!hooksSlice}"}
+++ _eval '_callImplicitHook 0 preCheck'
+++ declare -F '_callImplicitHook 0 preCheck'
+++ eval '_callImplicitHook 0 preCheck'
++++ _callImplicitHook 0 preCheck
++++ local def=0
++++ local hookName=preCheck
++++ declare -F preCheck
++++ type -p preCheck
++++ '[' -n '' ']'
++++ return 0
+++ return 0
+++ ctest -E
+```
