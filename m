@@ -1,22 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sjasmplus: init at 1.18.2
-Date: Wed, 17 Mar 2021 22:02:27 +0000
-Message-ID: <116671.c801471712@nixpkgs.nixlore.dev>
-In-Reply-To: <116671@nixpkgs.nixlore.dev>
-References: <116671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] agda nixos test: fix hello world program
+Date: Wed, 17 Mar 2021 22:05:03 +0000
+Message-ID: <116677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116671#issuecomment-801471712
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116677
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+###### Motivation for this change
+Agda standard library recently changed some of it's IO library, meaning the old hello world program in the agda test no longer works. See https://github.com/NixOS/nixpkgs/issues/114787
 
-Result of `nixpkgs-review pr 116671` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
 
-  1 package failed to build and already failed to build on hydra master:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- sjasmplus: plain log <https://termbin.com/bgae5>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/82be105e393298569637931c9ca83ba6/raw/index.html>
+cc @turion
+
+P.S. are unicode characters allowed in nixpkgs?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116677
+base-commit: d600f006643e074c2ef1d72e462e218b647a096c
