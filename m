@@ -1,19 +1,15 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mat2: init at 0.12.0
-Date: Tue, 16 Mar 2021 22:56:31 +0000
-Message-ID: <116005.r613791298@nixpkgs.nixlore.dev>
-In-Reply-To: <116005@nixpkgs.nixlore.dev>
-References: <116005@nixpkgs.nixlore.dev>
+Subject: Re: Murmur doesn't build without re2, doesn't depend on it
+Date: Wed, 17 Mar 2021 00:15:10 +0000
+Message-ID: <115745.c800697850@nixpkgs.nixlore.dev>
+In-Reply-To: <115745@nixpkgs.nixlore.dev>
+References: <115745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116005#pullrequestreview-613791298
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115745#issuecomment-800697850
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: fogti <fogti@users.noreply.github.com>
+@DIzFer I think this can be closed now.
