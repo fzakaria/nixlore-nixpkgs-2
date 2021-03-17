@@ -1,17 +1,17 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode*: add libxshmfence to buildInputs
-Date: Wed, 17 Mar 2021 08:58:40 +0000
-Message-ID: <116553.c800913771@nixpkgs.nixlore.dev>
+Date: Wed, 17 Mar 2021 09:26:16 +0000
+Message-ID: <116553.c800931321@nixpkgs.nixlore.dev>
 In-Reply-To: <116553@nixpkgs.nixlore.dev>
 References: <116553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116553#issuecomment-800913771
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116553#issuecomment-800931321
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> vscode with native wayland support
+We'd need to have a public binary with this code first.
 
-Does it make sense to expand the integration test (`nixos/tests/vscodium.nix`) to include a wayland case?
+My current testing case had `src` is pointing to a binary I built together manually, outside a Nix build, due to a pure vscode build inside nix being a bit out of reach.
