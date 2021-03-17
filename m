@@ -1,17 +1,36 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "jumper149" <jumper149@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vowpal-wabbit: init at 8.9.2
-Date: Wed, 17 Mar 2021 18:00:18 +0000
-Message-ID: <116645.r614632153@nixpkgs.nixlore.dev>
-In-Reply-To: <116645@nixpkgs.nixlore.dev>
-References: <116645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] blucontrol-wrapper: init
+Date: Wed, 17 Mar 2021 18:04:19 +0000
+Message-ID: <116651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116645#pullrequestreview-614632153
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116651
+X-GitHub-Login: jumper149
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+This wrapper is necessary for xmonad-like compiling.
+`haskellPackages.blucontrol` can't access ghc.
 
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+###### Things done
+
+I mainly used [xmonad-wrapper](https://github.com/NixOS/nixpkgs/blob/nixos-20.09/pkgs/applications/window-managers/xmonad/wrapper.nix) for inspiration.
+In addition I put in meta information.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116651
+base-commit: bef62e8c81db43973597a62f8b35896ea80ece0a
