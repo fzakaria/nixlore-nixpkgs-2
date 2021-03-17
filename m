@@ -1,36 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.google-cloud-logging: 2.2.0 -> 2.3.0
-Date: Wed, 17 Mar 2021 01:26:14 +0000
-Message-ID: <116575.patch.1b85a055ef46@nixpkgs.nixlore.dev>
-In-Reply-To: <116575@nixpkgs.nixlore.dev>
-References: <116575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lowdown: 0.8.2 -> 0.8.3
+Date: Wed, 17 Mar 2021 01:35:11 +0000
+Message-ID: <116571.c800726527@nixpkgs.nixlore.dev>
+In-Reply-To: <116571@nixpkgs.nixlore.dev>
+References: <116571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116575/commits/1b85a055ef463cb1115a0e0b08e801b8a7f09048
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116571#issuecomment-800726527
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-logging/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 116571` at a646e5d8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/google-cloud-logging/default.nix b/pkgs/development/python-modules/google-cloud-logging/default.nix
-index ab31a8ee4ed4..c266d3e7921d 100644
---- a/pkgs/development/python-modules/google-cloud-logging/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-logging/default.nix
-@@ -15,11 +15,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-logging";
--  version = "2.2.0";
-+  version = "2.3.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "8932ac382eee6af85cd08400a77586dd3139fbf40b61db757c4c492490899741";
-+    sha256 = "b5675ce159db4e9c1d755003b76190460766f426a7c3c1519014cdd5ce66e890";
-   };
- 
-   propagatedBuildInputs = [ google-api-core google-cloud-core proto-plus ];
+  6 packages built successfully:
+
+- hydra-unstable <https://gist.github.com/baa03f222998bf41bf7f0aa096b12d47>
+- lowdown <https://gist.github.com/515eeb52fb78e48badcc043516c97881>
+- nix-direnv <https://gist.github.com/3d3a97d06ead08583f54ab5b6f430774>
+- nix-update <https://gist.github.com/c79588d58fb6a72f00dc7693f2933ec9>
+- nixFlakes <https://gist.github.com/337ce6a77c697171f892709883fecf7f> (nixUnstable)
+- nixpkgs-review <https://gist.github.com/9e0f653a5ac387a915d9c3d80eb59cdc>
+
+--------
+
+Result of `nixpkgs-review pr 116571` at a646e5d8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built successfully:
+
+- hydra-unstable <https://gist.github.com/dad43fdad6cc61453f2afda6aa788033>
+- lowdown <https://gist.github.com/e7b891828f6f7465950c5ffd8e5ba448>
+- nix-direnv <https://gist.github.com/14d3694ec550d67adbe7422cf5ccd990>
+- nix-update <https://gist.github.com/958a2af78551d67199e72f2f8793d93d>
+- nixFlakes <https://gist.github.com/7be7d794a1e498960aa7e8f43d0abdf3> (nixUnstable)
+- nixpkgs-review <https://gist.github.com/c73350ad4faa70b974f7dceb2ec4f568>
