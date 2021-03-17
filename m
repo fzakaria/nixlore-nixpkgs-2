@@ -1,8 +1,8 @@
 From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] octoprint: add plugin option-type
-Date: Wed, 17 Mar 2021 13:24:20 +0000
-Message-ID: <104111.reopened.1615987460@nixpkgs.nixlore.dev>
+Date: Wed, 17 Mar 2021 13:25:42 +0000
+Message-ID: <104111.closed.1615987542@nixpkgs.nixlore.dev>
 In-Reply-To: <104111@nixpkgs.nixlore.dev>
 References: <104111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
