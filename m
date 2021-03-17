@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tickrs: 0.14.2 -> 0.14.3
-Date: Wed, 17 Mar 2021 21:41:47 +0000
-Message-ID: <116659.c801461955@nixpkgs.nixlore.dev>
-In-Reply-To: <116659@nixpkgs.nixlore.dev>
-References: <116659@nixpkgs.nixlore.dev>
+Subject: Re: Broken Nixops builds when documentation is enabled
+Date: Wed, 17 Mar 2021 21:44:33 +0000
+Message-ID: <116668.c801463229@nixpkgs.nixlore.dev>
+In-Reply-To: <116668@nixpkgs.nixlore.dev>
+References: <116668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116659#issuecomment-801461955
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116668#issuecomment-801463229
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116659` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- tickrs
+@cab404 I guess this happens because it looks up in NIX_PATH by default. IIRC you should be able to set e.g. `network.nixpkgs = ...`.
