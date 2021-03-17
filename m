@@ -1,32 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tfsec: 0.39.6 -> 0.39.8
-Date: Wed, 17 Mar 2021 22:12:35 +0000
-Message-ID: <116656.r614829154@nixpkgs.nixlore.dev>
-In-Reply-To: <116656@nixpkgs.nixlore.dev>
-References: <116656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teler: 1.1.0 -> 1.1.1
+Date: Wed, 17 Mar 2021 22:13:32 +0000
+Message-ID: <116655.c801476543@nixpkgs.nixlore.dev>
+In-Reply-To: <116655@nixpkgs.nixlore.dev>
+References: <116655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116656#pullrequestreview-614829154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116655#issuecomment-801476543
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 116655` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```bash
-...ew/pr-116656]$ ./results/tfsec/bin/tfsec -v
-0.39.8
-...ew/pr-116656]$ ./results/tfsec/bin/tfsec
+  1 package built:
 
-  times
-  ------------------------------------------
-  disk i/o             256.617384ms
-  parsing HCL          0s
-  evaluating values    0s
-  [...]
-```
-
-Update looks good to me
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- teler
