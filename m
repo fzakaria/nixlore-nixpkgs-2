@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hwi: 1.2.1 -> 2.0.0
-Date: Wed, 17 Mar 2021 14:33:34 +0000
-Message-ID: <116598.merged.1615991614@nixpkgs.nixlore.dev>
-In-Reply-To: <116598@nixpkgs.nixlore.dev>
-References: <116598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblapack: disable failing tests on darwin
+Date: Wed, 17 Mar 2021 14:38:47 +0000
+Message-ID: <116579.r614388317@nixpkgs.nixlore.dev>
+In-Reply-To: <116579@nixpkgs.nixlore.dev>
+References: <116579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116598
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116579#pullrequestreview-614388317
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f11469e56d95eeb216330e8833e3ae4fcbf44d6.
+We can also just disable the tests again. I don't know anything (and don't care to) about darwin, so if this fixes it for you, go ahead.
