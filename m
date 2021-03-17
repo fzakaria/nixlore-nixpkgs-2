@@ -1,27 +1,15 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libseat: init at 0.5.0
-Date: Wed, 17 Mar 2021 04:48:51 +0000
-Message-ID: <116545.rc595710644@nixpkgs.nixlore.dev>
-In-Reply-To: <116545.rc595574686@nixpkgs.nixlore.dev>
-References: <116545@nixpkgs.nixlore.dev> <116545.rc595574686@nixpkgs.nixlore.dev>
+Subject: Re: go-task do not creates expected `task` executable
+Date: Wed, 17 Mar 2021 05:11:51 +0000
+Message-ID: <116555.c800799192@nixpkgs.nixlore.dev>
+In-Reply-To: <116555@nixpkgs.nixlore.dev>
+References: <116555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116545#discussion_r595710644
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116555#issuecomment-800799192
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libseat/default.nix b/pkgs/development/libraries/libseat/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "libseat";
-> +  version = "0.5.0";
-> +
-> +  src = fetchurl {
-> +    url = "https://git.sr.ht/~kennylevinsen/seatd/archive/${version}.tar.gz";
-
-Done.
+cc @Parasrah
