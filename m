@@ -1,33 +1,32 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "Cyril Cohen" <cohen@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meta-fetch: etc
-Date: Wed, 17 Mar 2021 21:05:01 +0000
-Message-ID: <116674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] update
+Date: Wed, 17 Mar 2021 21:05:02 +0000
+Message-ID: <116674.patch.0aa8c72d8270@nixpkgs.nixlore.dev>
+In-Reply-To: <116674@nixpkgs.nixlore.dev>
+References: <116674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116674/commits/0aa8c72d82709eea39f7216a471efdc80c5c928b
 X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Attempt to fix #116670
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116674
-base-commit: 20bc607ab57c9cd55c047d5060337cb8f5dad75c
+ pkgs/build-support/coq/meta-fetch/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/coq/meta-fetch/default.nix b/pkgs/build-support/coq/meta-fetch/default.nix
+index e7b15af4f06e..b5c2e491c55d 100644
+--- a/pkgs/build-support/coq/meta-fetch/default.nix
++++ b/pkgs/build-support/coq/meta-fetch/default.nix
+@@ -1,7 +1,6 @@
+ { lib, stdenv, fetchzip }@args:
+-let lib' = lib; in
+-let lib = import ../extra-lib.nix {lib = lib';}; in
+-with builtins; with lib;
++let lib' = import ../extra-lib.nix {inherit lib;}; in
++with builtins; with lib';
+ let
+   default-fetcher = {domain ? "github.com", owner ? "", repo, rev, name ? "source", sha256 ? null, ...}@args:
+     let ext = if args?sha256 then "zip" else "tar.gz";
