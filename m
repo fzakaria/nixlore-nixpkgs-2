@@ -1,35 +1,42 @@
-From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teams: reorder arguments produced by wrapper
-Date: Wed, 17 Mar 2021 10:48:23 +0000
-Message-ID: <116609.patch.7dcceb329bef@nixpkgs.nixlore.dev>
-In-Reply-To: <116609@nixpkgs.nixlore.dev>
-References: <116609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renoise: fix installation
+Date: Wed, 17 Mar 2021 10:51:05 +0000
+Message-ID: <116605.c800985330@nixpkgs.nixlore.dev>
+In-Reply-To: <116605@nixpkgs.nixlore.dev>
+References: <116605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116609/commits/7dcceb329befbde997734b89d3c5cd70a02446f8
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116605#issuecomment-800985330
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this fixes launching meetings from links
----
- .../networking/instant-messengers/teams/default.nix          | 5 +++++
- 1 file changed, 5 insertions(+)
+Result of `nixpkgs-review pr 116605` at e6413d08 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/teams/default.nix b/pkgs/applications/networking/instant-messengers/teams/default.nix
-index 9e7a1f8154b0..aaa00e031d16 100644
---- a/pkgs/applications/networking/instant-messengers/teams/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/teams/default.nix
-@@ -82,6 +82,11 @@ stdenv.mkDerivation rec {
-       echo "Adding runtime dependencies to RPATH of Node module $mod"
-       patchelf --set-rpath "$runtime_rpath:$mod_rpath" "$mod"
-     done;
-+
-+    # fix for https://docs.microsoft.com/en-us/answers/questions/298724/open-teams-meeting-link-on-linux-doens39t-work.html?childToView=309406#comment-309406
-+    # while we create the wrapper ourselves, gappsWrapperArgs leads to the same issue
-+    # another option would be to introduce gappsWrapperAppendedArgs, to allow control of positioning
-+    substituteInPlace "$out/bin/teams" --replace '.teams-wrapped"  --disable-namespace-sandbox --disable-setuid-sandbox "$@"' '.teams-wrapped" "$@" --disable-namespace-sandbox --disable-setuid-sandbox'
-   '';
- 
-   meta = with lib; {
+  1 package built successfully:
+
+- renoise <https://gist.github.com/1833c9e88c43872b2d94220a14af4d2a>
+
+  2 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/audio/renoise/default.nix:83:5:
+```
+   |
+83 |     maintainers = [];
+   |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/audio/renoise/default.nix:35:3:
+```
+   |
+35 |   installPhase = ''
+   |   ^
+```
