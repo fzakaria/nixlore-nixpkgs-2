@@ -1,36 +1,41 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] sudo: 1.9.6 -> 1.9.6p1
-Date: Thu, 18 Mar 2021 23:01:01 +0000
-Message-ID: <116796.patch.ad0be5fd969f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_059/100]_oh-my-zsh:_2021-03-13_=E2=86=92_2021-03-15?=
+Date: Thu, 18 Mar 2021 23:01:02 +0000
+Message-ID: <116796.patch.e5622614c223@nixpkgs.nixlore.dev>
 In-Reply-To: <116796@nixpkgs.nixlore.dev>
 References: <116796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116796/commits/ad0be5fd969f08ec92c311997c03dfd5618785c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116796/commits/e5622614c223d21c3194be82677321f2aba354c9
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/sudo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/shells/zsh/oh-my-zsh/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
-index cf4ccd9bcdfa..d8b99c51de2c 100644
---- a/pkgs/tools/security/sudo/default.nix
-+++ b/pkgs/tools/security/sudo/default.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/shells/zsh/oh-my-zsh/default.nix b/pkgs/shells/zsh/oh-my-zsh/default.nix
+index 063d73fa3e34..6d5000e6f69f 100644
+--- a/pkgs/shells/zsh/oh-my-zsh/default.nix
++++ b/pkgs/shells/zsh/oh-my-zsh/default.nix
+@@ -5,15 +5,15 @@
+ , git, nix, nixfmt, jq, coreutils, gnused, curl, cacert }:
  
  stdenv.mkDerivation rec {
-   pname = "sudo";
--  version = "1.9.6";
-+  version = "1.9.6p1";
+-  version = "2021-03-13";
++  version = "2021-03-15";
+   pname = "oh-my-zsh";
+-  rev = "3bb5e97762ee764170cffa6cfd1d179a1ba92ff3";
++  rev = "95a06f3927a286db257dc99791b02caba757fe33";
  
-   src = fetchurl {
-     url = "https://www.sudo.ws/dist/${pname}-${version}.tar.gz";
--    sha256 = "sha256-YslYBJLNLn3WJztc/hl1YPLFCKg2SdHOT2HI7gL/OlU=";
-+    sha256 = "sha256-qenNwFj6/rnNPr+4ZMgXVeUk2YqgIhUnY/JbzoyjypA=";
+   src = fetchFromGitHub {
+     inherit rev;
+     owner = "ohmyzsh";
+     repo = "ohmyzsh";
+-    sha256 = "0c9l2a318bmh8amazybwd6nqljymaz16q91xv0khs4agm8ib7qqa";
++    sha256 = "1w0g68rvw17jg085qj1g264dsii25gph6vpp6gpn8wby0972h7n0";
    };
  
-   prePatch = ''
+   installPhase = ''
