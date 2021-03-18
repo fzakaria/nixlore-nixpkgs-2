@@ -1,16 +1,16 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freecad: add flatmesh library via '-D BUILD_FLAT_MESH:BOOL=ON'
-Date: Thu, 18 Mar 2021 21:07:26 +0000
-Message-ID: <116786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freecad: add flatmesh library via '-D BUILD_FLAT_MESH:BOOL=ON'
+Date: Thu, 18 Mar 2021 21:07:27 +0000
+Message-ID: <116786.patch.93ec1d1b71a9@nixpkgs.nixlore.dev>
+In-Reply-To: <116786@nixpkgs.nixlore.dev>
+References: <116786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116786/commits/93ec1d1b71a94b0dc0c5591954b0d929526bf2a3
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 It's arguable that the FreeCAD flatmesh library should be included by default.
 The upstream FreeCAD appimages are provided with this library compiled in.
@@ -19,20 +19,22 @@ See the following:
 https://github.com/FreeCAD/FreeCAD/commit/77a647010779d261679f6f1f965dacdfbf414c65
 https://github.com/FreeCAD/FreeCAD_Conda/commit/5bcddb3b868fb68f4c6c2dd332e593c3ce448cc1
 
-###### Things done
+Update pkgs/applications/graphics/freecad/default.nix
 
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116786
-base-commit: 5c663b24b68b209d2d8fa2e95b5eb0ba42fca75e
+ pkgs/applications/graphics/freecad/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
+index 5a3dffd0c367..b74dcccb14e6 100644
+--- a/pkgs/applications/graphics/freecad/default.nix
++++ b/pkgs/applications/graphics/freecad/default.nix
+@@ -101,6 +101,7 @@ mkDerivation rec {
+   ];
+ 
+   cmakeFlags = [
++    "-DBUILD_FLAT_MESH:BOOL=ON"
+     "-DBUILD_QT5=ON"
+     "-DSHIBOKEN_INCLUDE_DIR=${shiboken2}/include"
+     "-DSHIBOKEN_LIBRARY=Shiboken2::libshiboken"
