@@ -1,24 +1,17 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ircdHybrid: 8.2.35 -> 8.2.36
-Date: Tue, 16 Mar 2021 22:58:32 +0000
-Message-ID: <106411.c800667519@nixpkgs.nixlore.dev>
-In-Reply-To: <106411@nixpkgs.nixlore.dev>
-References: <106411@nixpkgs.nixlore.dev>
+Subject: Re: Monica
+Date: Thu, 18 Mar 2021 04:36:25 +0000
+Message-ID: <106354.c801617146@nixpkgs.nixlore.dev>
+In-Reply-To: <106354@nixpkgs.nixlore.dev>
+References: <106354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106411#issuecomment-800667519
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106354#issuecomment-801617146
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It built for me.
-```
-Result of `nixpkgs-review pr 106411` at 4a8aa292 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-<details>
-  <summary>1 package built successfully:</summary>
-  <ul>
-    <li>ircdHybrid</li>
-  </ul>
-</details>
-```
+This evokes me a question:
+
+How to package those webapps?
