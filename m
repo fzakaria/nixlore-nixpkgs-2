@@ -1,62 +1,43 @@
-From: "aaronjanse" <aaronjanse@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Julia 1.6.0
-Date: Thu, 18 Mar 2021 10:00:46 +0000
-Message-ID: <116697.c801789381@nixpkgs.nixlore.dev>
-In-Reply-To: <116697@nixpkgs.nixlore.dev>
-References: <116697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: update llvm on darwin to current
+Date: Thu, 18 Mar 2021 10:04:26 +0000
+Message-ID: <116700.c801791805@nixpkgs.nixlore.dev>
+In-Reply-To: <116700@nixpkgs.nixlore.dev>
+References: <116700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116697#issuecomment-801789381
-X-GitHub-Login: aaronjanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116700#issuecomment-801791805
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting a curl issue what was not resolved by adding curl in a bunch of places
+Trying to build this, I see failures in `llvmPackages_11.compiler-rt`:
+```
+fatal error: lipo: architecture specifed for fat input file: /tmp/nix-build-compiler-rt-11.1.0.drv-0/compiler-rt-11.1.0.src/build/lib/builtins/libclang_rt.cc_kext_i386_osx.a (architectures can't be specifed for fat input files)
+make[2]: *** [lib/builtins/CMakeFiles/clang_rt.cc_kext.dir/build.make:83: lib/darwin/libclang_rt.cc_kext.a] Error 1
+make[1]: *** [CMakeFiles/Makefile2:1262: lib/builtins/CMakeFiles/clang_rt.cc_kext.dir/all] Error 2
 
-Edit: ah, I see https://github.com/JuliaLang/julia/pull/37340
+[...]
+fatal error: lipo: architecture specifed for fat input file: /tmp/nix-build-compiler-rt-11.1.0.drv-0/compiler-rt-11.1.0.src/build/lib/builtins/libclang_rt.builtins_i386_osx.a (architectures can't be specifed for fat input files)
+make[2]: *** [lib/builtins/CMakeFiles/clang_rt.osx.dir/build.make:83: lib/darwin/libclang_rt.osx.a] Error 1
+make[1]: *** [CMakeFiles/Makefile2:1318: lib/builtins/CMakeFiles/clang_rt.osx.dir/all] Error 2
+```
 
+Setting `DARWIN_osx_BUILTIN_ARCHS` seems to work around the problem, as in
 ```diff
-diff --git a/pkgs/development/compilers/julia/1.5.nix b/pkgs/development/compilers/julia/1.5.nix
-index a523336b7b9..5ac0b896c02 100644
---- a/pkgs/development/compilers/julia/1.5.nix
-+++ b/pkgs/development/compilers/julia/1.5.nix
-@@ -18,9 +18,10 @@ with lib;
-
- let
-   majorVersion = "1";
--  minorVersion = "5";
--  maintenanceVersion = "3";
--  src_sha256 = "sha256:0jds8lrhk4hfdv7dg5p2ibzin9ivga7wrx7zwcmz6dqp3x792n1i";
-+  minorVersion = "6";
-+  maintenanceVersion = "0-rc3";
-+  url = "https://github.com/JuliaLang/julia/releases/download/v1.6.0-rc3/julia-1.6.0-rc3-full.tar.gz";
-+  src_sha256 = "sha256-VhQrs19jYQY+Xd2jEwiCNYoOpOi+3eBKrLuuimKDwlU=";
-   version = "${majorVersion}.${minorVersion}.${maintenanceVersion}";
- in
-
-@@ -62,10 +63,10 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     arpack fftw fftwSinglePrec libgit2 libunwind mpfr
-     pcre2.dev blas lapack openlibm openspecfun readline utf8proc
--    zlib
-+    zlib curl
-   ] ++ lib.optionals stdenv.isDarwin [CoreServices ApplicationServices];
-
--  nativeBuildInputs = [ curl gfortran m4 makeWrapper patchelf perl python2 which cmake ];
-+  nativeBuildInputs = [ gfortran m4 makeWrapper patchelf perl python2 which cmake curl ];
-
-   makeFlags =
-     let
-@@ -116,7 +117,7 @@ stdenv.mkDerivation rec {
-
-   LD_LIBRARY_PATH = makeLibraryPath [
-     arpack fftw fftwSinglePrec libgit2 mpfr blas openlibm
--    openspecfun pcre2 lapack
-+    openspecfun pcre2 lapack curl
-   ];
-
-   # Julia's tests require read/write access to $HOME
-   ```
-   
-   https://gist.github.com/aaronjanse/aab710f27ca5fb60b5018cff532b6d61
+diff --git a/pkgs/development/compilers/llvm/11/compiler-rt.nix b/pkgs/development/compilers/llvm/11/compiler-rt.nix
+index c42e07eac4c..88a412f6cb4 100644
+--- a/pkgs/development/compilers/llvm/11/compiler-rt.nix
++++ b/pkgs/development/compilers/llvm/11/compiler-rt.nix
+@@ -26,7 +26,8 @@ stdenv.mkDerivation rec {
+     "-DCMAKE_ASM_COMPILER_TARGET=${stdenv.hostPlatform.config}"
+   ] ++ lib.optionals (stdenv.isDarwin) [
+     "-DDARWIN_macosx_OVERRIDE_SDK_VERSION=ON"
+-    "-DDARWIN_osx_ARCHS=${stdenv.hostPlatform.parsed.cpu.name}"
++    "-DDARWIN_osx_ARCHS=${stdenv.hostPlatform.darwinArch}"
++    "-DDARWIN_osx_BUILTIN_ARCHS=${stdenv.hostPlatform.darwinArch}"
+   ] ++ lib.optionals (useLLVM || bareMetal || isMusl) [
+     "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
+     "-DCOMPILER_RT_BUILD_XRAY=OFF"
+```
