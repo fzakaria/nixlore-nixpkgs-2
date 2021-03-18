@@ -1,17 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jruby: build it from source
-Date: Thu, 18 Mar 2021 22:43:52 +0000
-Message-ID: <116758.c802360095@nixpkgs.nixlore.dev>
-In-Reply-To: <116758@nixpkgs.nixlore.dev>
-References: <116758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freecad: symlink uppercase executable names to lowercase in postFixup
+Date: Thu, 18 Mar 2021 22:44:04 +0000
+Message-ID: <116783.rc597291238@nixpkgs.nixlore.dev>
+In-Reply-To: <116783.rc597289196@nixpkgs.nixlore.dev>
+References: <116783@nixpkgs.nixlore.dev> <116783.rc597289196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116758#issuecomment-802360095
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116783#discussion_r597291238
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How long does it take to build the maven repo? Taking already 60 Minutes on datacenter speed.
+> diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
+> @@ -130,6 +130,8 @@ mkDerivation rec {
+>  
+>    postFixup = ''
+>      mv $out/share/doc $out
+> +    ln -s $out/bin/FreeCAD $out/bin/freecad
+> +    ln -s $out/bin/FreeCADCmd $out/bin/freecadcmd
 
-Edit: On closer inspection I think it loops trying to download something. Can we set a max amount how much it retries?
+Sure, this change can wait. Thanks for the review as always. :smile:
