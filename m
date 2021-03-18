@@ -1,30 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] caprine-bin: init at 2.55.2
-Date: Thu, 18 Mar 2021 20:06:31 +0000
-Message-ID: <108400.rc597206226@nixpkgs.nixlore.dev>
+Date: Thu, 18 Mar 2021 20:07:42 +0000
+Message-ID: <108400.rc597207041@nixpkgs.nixlore.dev>
 In-Reply-To: <108400.r615827162@nixpkgs.nixlore.dev>
 References: <108400@nixpkgs.nixlore.dev> <108400.r615827162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108400#discussion_r597206226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108400#discussion_r597207041
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/caprine-bin/dmg.nix b/pkgs/applications/networking/instant-messengers/caprine-bin/dmg.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/applications/networking/instant-messengers/caprine-bin/appimage.nix b/pkgs/applications/networking/instant-messengers/caprine-bin/appimage.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> +    url =
-> +      "https://github.com/sindresorhus/caprine/releases/download/v${version}/${nameSource}";
-> +    name = nameSource;
-> +    sha256 = "1043g1qcykdxd4dp7pcz6bp3wg1ldmimvnlv39glmxwbblb6i9yi";
-> +  };
-> +in stdenv.mkDerivation {
+> +    substituteInPlace $out/share/applications/${nameExecutable}.desktop \
+> +        --replace AppRun ${nameExecutable}
+> +  '';
 > +
-> +  inherit pname version src;
+> +  meta.platforms = with lib.platforms;
+> +    (lib.lists.intersectLists x86_64 (
+> +      linux ++ freebsd ++ netbsd ++ openbsd
+> +    ));
 
 ```suggestion
-in stdenv.mkDerivation {
-  inherit pname version src;
+  meta.platforms = with lib.platforms [ x86_64-linux ];
 ```
