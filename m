@@ -1,31 +1,57 @@
 From: "Vincent Haupert" <mail@vincent-haupert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/21] nixos/github-runner: use types.path for `tokenFile` option
-Date: Thu, 18 Mar 2021 20:01:36 +0000
-Message-ID: <116775.patch.095f3772849c@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/21] nixos/github-runner: escape options used as shell arguments
+Date: Thu, 18 Mar 2021 20:01:37 +0000
+Message-ID: <116775.patch.64f4d4aa1b1f@nixpkgs.nixlore.dev>
 In-Reply-To: <116775@nixpkgs.nixlore.dev>
 References: <116775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116775/commits/095f3772849cc9b83f563d0cf0b5841d0f9488e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116775/commits/64f4d4aa1b1f418abda7d6abb38bdc99c5277d13
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/continuous-integration/github-runner.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../continuous-integration/github-runner.nix         | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/nixos/modules/services/continuous-integration/github-runner.nix b/nixos/modules/services/continuous-integration/github-runner.nix
-index 9cf06b0c51b2..a22b411c2afe 100644
+index a22b411c2afe..da3f258befcb 100644
 --- a/nixos/modules/services/continuous-integration/github-runner.nix
 +++ b/nixos/modules/services/continuous-integration/github-runner.nix
-@@ -37,7 +37,7 @@ in
-     };
+@@ -172,7 +172,7 @@ in
+             ];
+             ownConfigTokens = writeScript "own-config-tokens" ''
+               # Copy current and new token file to runtime dir and make it accessible to the service user
+-              cp "${cfg.tokenFile}" "$RUNTIME_DIRECTORY/${newConfigTokenFilename}"
++              cp ${escapeShellArg cfg.tokenFile} "$RUNTIME_DIRECTORY/${newConfigTokenFilename}"
+               chmod 600 "$RUNTIME_DIRECTORY/${newConfigTokenFilename}"
+               chown "$USER" "$RUNTIME_DIRECTORY/${newConfigTokenFilename}"
  
-     tokenFile = mkOption {
--      type = types.str;
-+      type = types.path;
-       description = ''
-         The full path to a file which contains the runner registration token.
-         The file should contain exactly one line with the token without any newline.
+@@ -211,12 +211,12 @@ in
+                 RUNNER_ROOT="$STATE_DIRECTORY" ${pkgs.github-runner}/bin/config.sh \
+                   --unattended \
+                   --work "$RUNTIME_DIRECTORY" \
+-                  --url '${cfg.url}' \
++                  --url ${escapeShellArg cfg.url} \
+                   --token "$token" \
+-                  --labels '${concatStringsSep "," cfg.extraLabels}' \
+-                  --name '${cfg.name}' \
++                  --labels ${escapeShellArg (concatStringsSep "," cfg.extraLabels)} \
++                  --name ${escapeShellArg cfg.name} \
+                   ${optionalString cfg.replace "--replace"} \
+-                  ${optionalString (cfg.runnerGroup != null) "--runnergroup '${cfg.runnerGroup}'"}
++                  ${optionalString (cfg.runnerGroup != null) "--runnergroup ${escapeShellArg cfg.runnerGroup}"}
+ 
+                 # Move the automatically created _diag dir to the logs dir
+                 mkdir -p  "$STATE_DIRECTORY/_diag"
+@@ -239,7 +239,7 @@ in
+               ln -s "$STATE_DIRECTORY"/{${lib.concatStringsSep "," runnerCredFiles}} "$RUNTIME_DIRECTORY/"
+             '';
+           in
+-          map (x: ''${x} "${stateDir}" "${runtimeDir}" "${logsDir}"'') [
++          map (x: "${x} ${escapeShellArgs [stateDir runtimeDir logsDir]}") [
+             "+${ownConfigTokens}" # runs as root
+             unconfigureRunner
+             configureRunner
