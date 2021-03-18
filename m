@@ -1,42 +1,100 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] emplace: 1.2.2 -> 1.3.0
-Date: Thu, 18 Mar 2021 23:00:45 +0000
-Message-ID: <116796.patch.202b18123c0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] leocad: 19.07.1 -> 21.03
+Date: Thu, 18 Mar 2021 23:00:46 +0000
+Message-ID: <116796.patch.fc14612d12b1@nixpkgs.nixlore.dev>
 In-Reply-To: <116796@nixpkgs.nixlore.dev>
 References: <116796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116796/commits/202b18123c0a7f39a8024b126d83f7587d98a1d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116796/commits/fc14612d12b1d177866693f6beabba1f3bf134cc
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/package-management/emplace/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/graphics/leocad/default.nix | 42 ++++++++++++++-----
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 33 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/tools/package-management/emplace/default.nix b/pkgs/tools/package-management/emplace/default.nix
-index 2d901103374f..c41ef6836a7a 100644
---- a/pkgs/tools/package-management/emplace/default.nix
-+++ b/pkgs/tools/package-management/emplace/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/applications/graphics/leocad/default.nix b/pkgs/applications/graphics/leocad/default.nix
+index 39a287900a9a..9c16e23ebb59 100644
+--- a/pkgs/applications/graphics/leocad/default.nix
++++ b/pkgs/applications/graphics/leocad/default.nix
+@@ -1,31 +1,53 @@
++{ lib
++, mkDerivation
++, fetchFromGitHub
++, fetchurl
++, qmake
++, qttools
++, zlib
++}:
++
+ /*
+ To use aditional parts libraries
+ set the variable LEOCAD_LIB=/path/to/libs/ or use option -l /path/to/libs/
+ */
  
- rustPlatform.buildRustPackage rec {
-   pname = "emplace";
--  version = "1.2.2";
-+  version = "1.3.0";
+-{ lib, stdenv, fetchFromGitHub, qt4, qmake4Hook, zlib }:
++let
++  parts = fetchurl {
++    url = "https://web.archive.org/web/20190715142541/https://www.ldraw.org/library/updates/complete.zip";
++    sha256 = "sha256-PW3XCbFwRaNkx4EgCnl2rXH7QgmpNgjTi17kZ5bladA=";
++  };
+ 
+-stdenv.mkDerivation rec {
++in
++mkDerivation rec {
+   pname = "leocad";
+-  version = "19.07.1";
++  version = "21.03";
  
    src = fetchFromGitHub {
-     owner = "tversteeg";
-     repo = pname;
+     owner = "leozide";
+     repo = "leocad";
      rev = "v${version}";
--    sha256 = "sha256-68fOJlDuuVFqGHXojN/y0h8kcPwrg7F480UOr5zrjFg=";
-+    sha256 = "sha256-02Pn5saPrw1PIFZXVSCgsnvo/78CdT17/rCtS9R9bvU=";
+-    sha256 = "02kv1m18g6s4dady9jv4sjivfkrp192bmdw2a3d9lzlp60zks0p2";
++    sha256 = "sha256-69Ocfk5dBXwcRqAZWEP9Xg41o/tAQo76dIOk9oYhCUE=";
    };
  
--  cargoSha256 = "sha256-KZEtkD/6ygyvkeebdX70vB8n+B7JODWT2h63dUd5CoQ=";
-+  cargoSha256 = "sha256-ety50v0jxm45fzzkR9c/rvpJn3mWQUvAOHcHSJTTSd4=";
+-  nativeBuildInputs = [ qmake4Hook ];
+-  buildInputs = [ qt4 zlib ];
+-  postPatch = ''
+-    export qmakeFlags="$qmakeFlags INSTALL_PREFIX=$out"
+-  '';
++  nativeBuildInputs = [ qmake qttools ];
++
++  buildInputs = [ zlib ];
++
++  qmakeFlags = [
++    "INSTALL_PREFIX=${placeholder "out"}"
++    "DISABLE_UPDATE_CHECK=1"
++  ];
++
++  qtWrapperArgs = [
++    "--set-default LEOCAD_LIB ${parts}"
++  ];
  
    meta = with lib; {
-     description = "Mirror installed software on multiple machines";
+     description = "CAD program for creating virtual LEGO models";
+     homepage = "https://www.leocad.org/";
+-    license = licenses.gpl2;
++    license = licenses.gpl2Only;
++    maintainers = with maintainers; [ peterhoeg ];
+     platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6246f8f75e93..af8f9ef559fb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5709,7 +5709,7 @@ in
+ 
+   lego = callPackage ../tools/admin/lego { };
+ 
+-  leocad = callPackage ../applications/graphics/leocad { };
++  leocad = libsForQt5.callPackage ../applications/graphics/leocad { };
+ 
+   less = callPackage ../tools/misc/less { };
+ 
