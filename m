@@ -1,24 +1,15 @@
-From: "uncomfyhalomacro" <uncomfyhalomacro@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Julia 1.6.0
-Date: Thu, 18 Mar 2021 02:47:36 +0000
-Message-ID: <116697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs-15_x: 15.11.0 -> 15.12.0
+Date: Thu, 18 Mar 2021 03:05:25 +0000
+Message-ID: <116694.merged.1616036725@nixpkgs.nixlore.dev>
+In-Reply-To: <116694@nixpkgs.nixlore.dev>
+References: <116694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116697
-X-GitHub-Login: uncomfyhalomacro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116694
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-_Julia 1.6.0-rc2_
-
-**Metadata**
-
-* homepage URL: https://julialang.org/
-* source URL: https://github.com/JuliaLang/julia/releases/download/v1.6.0/julia-1.6.0.tar.gz
-* license: mit
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/116697
+Merged into master as 8463b9959d888ce70d07fdd1cb1e9c62ce2e6dd2.
