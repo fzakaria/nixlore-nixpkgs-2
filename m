@@ -1,36 +1,75 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python3Packages.openwrt-luci-rpc: 1.1.7 -> 1.1.8
-Date: Thu, 18 Mar 2021 23:00:05 +0000
-Message-ID: <116796.patch.36e263f43097@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python3Packages.openwrt-luci-rpc: update testing part and meta
+Date: Thu, 18 Mar 2021 23:00:06 +0000
+Message-ID: <116796.patch.877ec087cd21@nixpkgs.nixlore.dev>
 In-Reply-To: <116796@nixpkgs.nixlore.dev>
 References: <116796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116796/commits/36e263f430972b4f0c12bd0dd45c05a8f545251b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116796/commits/877ec087cd2111de7327d6a5e76e6ce295f720ec
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/openwrt-luci-rpc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../openwrt-luci-rpc/default.nix              | 36 +++++++++++--------
+ 1 file changed, 21 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/development/python-modules/openwrt-luci-rpc/default.nix b/pkgs/development/python-modules/openwrt-luci-rpc/default.nix
-index 2e7666d3ab0b..811d67bec267 100644
+index 811d67bec267..7661295ba239 100644
 --- a/pkgs/development/python-modules/openwrt-luci-rpc/default.nix
 +++ b/pkgs/development/python-modules/openwrt-luci-rpc/default.nix
-@@ -10,11 +10,11 @@ with lib;
+@@ -1,13 +1,12 @@
+-{ buildPythonPackage
+-, fetchPypi
+-, lib
++{ lib
++, buildPythonPackage
+ , click
+-, requests
++, fetchPypi
+ , packaging
++, pytestCheckHook
++, requests
+ }:
  
+-with lib;
+-
  buildPythonPackage rec {
    pname = "openwrt-luci-rpc";
--  version = "1.1.7";
-+  version = "1.1.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "8074c1ed24cdd1fadc5a99bd63d9313a0a44703714473ed781ed11e7fb45c96f";
-+    sha256 = "sha256-bo9HLT0q0yiLJI7i5v/36G82FHbGCtnAI50iGniyKSU=";
+   version = "1.1.8";
+@@ -17,17 +16,24 @@ buildPythonPackage rec {
+     sha256 = "sha256-bo9HLT0q0yiLJI7i5v/36G82FHbGCtnAI50iGniyKSU=";
    };
  
-   postPatch = ''
+-  postPatch = ''
+-    substituteInPlace setup.py --replace "requests==2.21.0" "requests"
+-    substituteInPlace setup.py --replace "packaging==19.1" "packaging"
+-  '';
++  propagatedBuildInputs = [
++    click
++    requests
++    packaging
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+-  propagatedBuildInputs = [ click requests packaging ];
++  pythonImportsCheck = [ "openwrt_luci_rpc" ];
+ 
+-  meta = {
+-    description = ''
+-      Python3 module for interacting with the OpenWrt Luci RPC interface.
+-      Supports 15.X & 17.X & 18.X or newer releases of OpenWrt.
++  meta = with lib; {
++    description = "Python module for interacting with the OpenWrt Luci RPC interface";
++    longDescription = ''
++      This module allows you to use the Luci RPC interface to fetch connected devices
++      on your OpenWrt based router. Supports 15.X & 17.X & 18.X or newer releases of
++      OpenWrt.
+     '';
+     homepage = "https://github.com/fbradyirl/openwrt-luci-rpc";
+     license = licenses.asl20;
