@@ -1,19 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Remove packages which are no longer required after #116317 in packages that use grpc
-Date: Thu, 18 Mar 2021 18:56:25 +0000
-Message-ID: <116531.r615761951@nixpkgs.nixlore.dev>
-In-Reply-To: <116531@nixpkgs.nixlore.dev>
-References: <116531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer: fix build on darwin
+Date: Thu, 18 Mar 2021 19:55:58 +0000
+Message-ID: <116537.merged.1616097358@nixpkgs.nixlore.dev>
+In-Reply-To: <116537@nixpkgs.nixlore.dev>
+References: <116537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116531#pullrequestreview-615761951
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116537
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Rippled looks fine to me.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Merged into master as 1c7f116d1d4bed01185e68d97d5ed6f774684ca2.
