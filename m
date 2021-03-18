@@ -1,20 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pymitv: 1.4.3 -> 1.5.0
-Date: Thu, 18 Mar 2021 12:17:43 +0000
-Message-ID: <116720.c801880194@nixpkgs.nixlore.dev>
-In-Reply-To: <116720@nixpkgs.nixlore.dev>
-References: <116720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.PerlMagick: enable hdri
+Date: Thu, 18 Mar 2021 12:18:13 +0000
+Message-ID: <116726.merged.1616069893@nixpkgs.nixlore.dev>
+In-Reply-To: <116726@nixpkgs.nixlore.dev>
+References: <116726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116720#issuecomment-801880194
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116726
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116720` at 377a1d02 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.pymitv <https://gist.github.com/5ec2562b8f9cfefc99be700251db69f3>
-- python39Packages.pymitv <https://gist.github.com/00a6b80cbcb0e6f24a3d6bde43d87b00>
+Merged into master as 0374811c0f0030a74266fd74f80289261b9177a4.
