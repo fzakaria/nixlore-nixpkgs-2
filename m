@@ -1,27 +1,32 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdfslicer: unvendor dependencies
-Date: Thu, 18 Mar 2021 01:00:19 +0000
-Message-ID: <116617.rc596481737@nixpkgs.nixlore.dev>
-In-Reply-To: <116617.rc596320113@nixpkgs.nixlore.dev>
-References: <116617@nixpkgs.nixlore.dev> <116617.rc596320113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bshapr: 0.10 -> 0.12
+Date: Thu, 18 Mar 2021 01:03:10 +0000
+Message-ID: <116687.c801539551@nixpkgs.nixlore.dev>
+In-Reply-To: <116687@nixpkgs.nixlore.dev>
+References: <116687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116617#discussion_r596481737
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116687#issuecomment-801539551
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/pdfslicer/unvendor.patch b/pkgs/applications/misc/pdfslicer/unvendor.patch
-> @@ -0,0 +1,34 @@
-> [...]
-> + add_subdirectory (stduuid)
-> + 
-> + set (RANGE_V3_TESTS OFF)
-> + set (RANGE_V3_EXAMPLES OFF)
-> + set (RANGE_V3_PERF OFF)
-> + set (RANGE_V3_HEADER_CHECKS OFF)
-> +-add_subdirectory (range-v3)
-> ++find_package (range-v3 REQUIRED)
+Result of `nixpkgs-review pr 116687` at 00cf6a01 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I poked at this as well, and couldn't get it to work (although I don't know anything about CMake). I suspect someone whose proficient with CMake could whip this into shape.
+  1 package built successfully:
+
+- bshapr <https://gist.github.com/dc527a09b375efd5a54b9f72a2c6b32e>
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/audio/bshapr/default.nix:26:5:
+```
+   |
+26 |     license = licenses.gpl3;
+   |     ^
+```
