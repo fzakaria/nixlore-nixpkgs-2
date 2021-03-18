@@ -1,31 +1,49 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fish: 3.2.0 -> 3.2.1
-Date: Thu, 18 Mar 2021 06:25:48 +0000
-Message-ID: <116705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fish: 3.2.0 -> 3.2.1
+Date: Thu, 18 Mar 2021 06:25:49 +0000
+Message-ID: <116705.patch.54e316faa64d@nixpkgs.nixlore.dev>
+In-Reply-To: <116705@nixpkgs.nixlore.dev>
+References: <116705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116705/commits/54e316faa64de6791502bf73eb0654c3c2cffd8d
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116705
-base-commit: 4307699fdbdd687c22548cd5eed381a690edc93f
+ pkgs/shells/fish/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
+index 581785beb7a5..c467c04c3ff6 100644
+--- a/pkgs/shells/fish/default.nix
++++ b/pkgs/shells/fish/default.nix
+@@ -131,7 +131,7 @@ let
+ 
+   fish = stdenv.mkDerivation rec {
+     pname = "fish";
+-    version = "3.2.0";
++    version = "3.2.1";
+ 
+     src = fetchurl {
+       # There are differences between the release tarball and the tarball GitHub
+@@ -141,7 +141,7 @@ let
+       # --version`), as well as the local documentation for all builtins (and
+       # maybe other things).
+       url = "https://github.com/fish-shell/fish-shell/releases/download/${version}/${pname}-${version}.tar.xz";
+-      sha256 = "sha256-TwKT7Z9qa3fkfUHvq+YvMxnobvyL+DzFhzMET7xvkhE=";
++      sha256 = "2OSfQJDTd43xfdgl5KKoAZIBVoJCPNndArZnXWXDr1s=";
+     };
+ 
+     # Fix FHS paths in tests
+@@ -214,7 +214,7 @@ let
+ 
+     checkInputs = [
+       coreutils
+-      (python3.withPackages(ps: [ps.pexpect]))
++      (python3.withPackages (ps: [ ps.pexpect ]))
+       procps
+     ];
+ 
