@@ -1,15 +1,27 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [20.09] Staging
-Date: Thu, 18 Mar 2021 15:14:26 +0000
-Message-ID: <115394.c802009712@nixpkgs.nixlore.dev>
-In-Reply-To: <115394@nixpkgs.nixlore.dev>
-References: <115394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Dlang update
+Date: Thu, 18 Mar 2021 15:14:48 +0000
+Message-ID: <115265.rc596966433@nixpkgs.nixlore.dev>
+In-Reply-To: <115265.patch.6cfbedcac298@nixpkgs.nixlore.dev>
+References: <115265@nixpkgs.nixlore.dev> <115265.patch.6cfbedcac298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115394#issuecomment-802009712
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115265#discussion_r596966433
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, I don't see the package failing in that hydra link.. It says OK and completes all the phases. So, I'm not quite sure what's the issue..
+> diff --git a/pkgs/development/tools/literate-programming/Literate/default.nix b/pkgs/development/tools/literate-programming/Literate/default.nix
+> @@ -1,16 +1,16 @@
+> [...]
+> +{ lib, stdenv, fetchgit, ldc, dub }:
+>  
+>  stdenv.mkDerivation {
+>    pname = "Literate";
+> -  version = "unstable-2020-09-02";
+> +  version = "unstable-2021-01-22";
+>  
+>    src = fetchgit {
+
+That should use fetchFromGitHub.
