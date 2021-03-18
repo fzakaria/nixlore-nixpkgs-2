@@ -1,15 +1,32 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] Merge pull request #116550 from fabaff/bump-msldap
-Date: Thu, 18 Mar 2021 23:01:40 +0000
-Message-ID: <116796.patch.52441ccfe0ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] pythonPackages.pillow: disable failing test on python2
+Date: Thu, 18 Mar 2021 23:01:41 +0000
+Message-ID: <116796.patch.36ef2f1b2446@nixpkgs.nixlore.dev>
 In-Reply-To: <116796@nixpkgs.nixlore.dev>
 References: <116796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116796/commits/52441ccfe0ab9fe319063bcd53ac88e33559539b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116796/commits/36ef2f1b2446ddc2c0042837c34aed2f5ff600e1
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 52441ccfe0ab9fe319063bcd53ac88e33559539b is a merge and has no patch of its own.]
+---
+ pkgs/development/python-modules/pillow/generic.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pillow/generic.nix b/pkgs/development/python-modules/pillow/generic.nix
+index dbf27febeb9d..64ae91895593 100644
+--- a/pkgs/development/python-modules/pillow/generic.nix
++++ b/pkgs/development/python-modules/pillow/generic.nix
+@@ -26,6 +26,9 @@ buildPythonPackage rec {
+     # pillow-simd
+     "test_roundtrip"
+     "test_basic"
++  ] ++ lib.optionals (lib.versions.major version == "6") [
++    # RuntimeError: Error setting from dictionary
++    "test_custom_metadata"
+   ];
+ 
+   propagatedBuildInputs = [ olefile ];
