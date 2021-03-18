@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jdk: 15.0.1-ga -> 16+36
-Date: Thu, 18 Mar 2021 14:54:10 +0000
-Message-ID: <116717.rc596947620@nixpkgs.nixlore.dev>
+Date: Thu, 18 Mar 2021 14:56:16 +0000
+Message-ID: <116717.rc596949633@nixpkgs.nixlore.dev>
 In-Reply-To: <116717.rc596835210@nixpkgs.nixlore.dev>
 References: <116717@nixpkgs.nixlore.dev> <116717.rc596835210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116717#discussion_r596947620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116717#discussion_r596949633
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      maintainers = with maintainers; [ edwtjo ];
 > +      platforms = [ "i686-linux" "x86_64-linux" "aarch64-linux" "armv7l-linux" "armv6l-linux" ];
 
-I think the bootstrap jdk is only available for those architectures.
+By the way all your comments are on a file that was not actually changed. Feel free to make a PR to improve the jdk{11,13,14,15} packages, but this is not the topic of this PR.
