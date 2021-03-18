@@ -1,25 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freecad: symlink uppercase executable names to lowercase in postFixup
-Date: Thu, 18 Mar 2021 22:39:14 +0000
-Message-ID: <116783.rc597289196@nixpkgs.nixlore.dev>
-In-Reply-To: <116783.patch.6a31db4e8fb3@nixpkgs.nixlore.dev>
-References: <116783@nixpkgs.nixlore.dev> <116783.patch.6a31db4e8fb3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handlr: init at 0.5.0
+Date: Thu, 18 Mar 2021 22:39:53 +0000
+Message-ID: <116790.rc597289496@nixpkgs.nixlore.dev>
+In-Reply-To: <116790.patch.272e287c7eed@nixpkgs.nixlore.dev>
+References: <116790@nixpkgs.nixlore.dev> <116790.patch.272e287c7eed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116783#discussion_r597289196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116790#discussion_r597289496
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
-> @@ -130,6 +130,8 @@ mkDerivation rec {
->  
->    postFixup = ''
->      mv $out/share/doc $out
-> +    ln -s $out/bin/FreeCAD $out/bin/freecad
-> +    ln -s $out/bin/FreeCADCmd $out/bin/freecadcmd
+> diff --git a/pkgs/tools/misc/handlr/default.nix b/pkgs/tools/misc/handlr/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "1f4gmlqzgw1r8n0w9dr9lpsn94f2hlnak9bbq5xgf6jwgc9mwqzg";
+> +  };
+> +
+> +  cargoSha256 = "16d4dywwkgvvxw6ninrx87rqhx0whdq3yy01m27qjy4gz6z6ad8p";
+> +
+> +  doCheck = false;
 
-Not sure if we maybe just want to move them.
-
-Lets wait a few days for the other maintainers.
+Please add a comment why you disabled tests.
