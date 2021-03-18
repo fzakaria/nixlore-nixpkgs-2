@@ -1,40 +1,37 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.09] nixos/acme regression: chown: Operation not permitted
-Date: Thu, 18 Mar 2021 17:15:33 +0000
-Message-ID: <115976.c802137094@nixpkgs.nixlore.dev>
-In-Reply-To: <115976@nixpkgs.nixlore.dev>
-References: <115976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go_1_15: 1.15.8 -> 1.15.10, go_1_16: 1.16 -> 1.16.2
+Date: Thu, 18 Mar 2021 17:27:04 +0000
+Message-ID: <115962.c802145277@nixpkgs.nixlore.dev>
+In-Reply-To: <115962@nixpkgs.nixlore.dev>
+References: <115962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115976#issuecomment-802137094
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115962#issuecomment-802145277
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I completely wiped my `/var/lib/acme` directory but starting acme fails with:
+I'm not quite sure, but it seems this might have broken my `crossSystem.config = "x86_64-linux-musl"` builds:
 
 ```
-Mar 18 18:10:38 arianvp.me acme-arianvp.me-start[17709]: + mkdir -p /var/lib/acme/acme-challenge/.well-known/acme-challenge
-Mar 18 18:10:38 arianvp.me acme-arianvp.me-start[17710]: mkdir: cannot create directory ‘/var/lib/acme/acme-challenge’: Permission denied
-Mar 18 18:10:38 arianvp.me systemd[1]: acme-arianvp.me.service: Main process exited, code=exited, status=1/FAILURE
-Mar 18 18:10:38 arianvp.me systemd[1]: acme-arianvp.me.service: Failed with result 'exit-code'.
-Mar 18 18:10:38 arianvp.me systemd[1]: Failed to start Renew ACME certificate for arianvp.me.
-```
+...
+@nix { "action": "setPhase", "phase": "buildPhase" }
+building
+no Makefile, doing nothing
+Building Go cmd/dist using /nix/store/zqxddsxd8966icxc5x3iaz6py941r3h1-go-bootstrap/share/go. (go1.16 linux/amd64)
+Building Go toolchain1 using /nix/store/zqxddsxd8966icxc5x3iaz6py941r3h1-go-bootstrap/share/go.
+Building Go bootstrap cmd/go (go_bootstrap) using Go toolchain1.
+Building Go toolchain2 using go_bootstrap and Go toolchain1.
+Building Go toolchain3 using go_bootstrap and Go toolchain2.
+Building packages and commands for linux/amd64.
+---
+Installed Go for linux/amd64 in /build/go
+Installed commands in /build/go/bin
 
-This is on 20.09.   `/var/lib/acme` does not exist yet when this is run. 
-
-Is this the same issue in a dfiferent flavor?  i don't have any acme related state on the machine and this is the entire config:
-
-```
-  services.nginx = {
-    enable = true;
-    virtualHosts = {
-      "arianvp.me" = {
-        forceSSL = true;
-        enableACME = true;
-        locations."/".root = pkgs.arianvp-website;
-      };
-    };
-  };
+The binaries expect /build/go to be copied or moved to /nix/store/7wxa60hfzvjsg9nsgndbfkjgmsp1cga6-go-1.16.2-x86_64-linux-musl/share/go
+@nix { "action": "setPhase", "phase": "installPhase" }
+installing
+mv: missing destination file operand after 'bin'
+Try 'mv --help' for more information.
 ```
