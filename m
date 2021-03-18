@@ -1,33 +1,40 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nss: 3.62 -> 3.63
-Date: Thu, 18 Mar 2021 19:09:38 +0000
-Message-ID: <116771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nspr: 4.29 -> 4.30
+Date: Thu, 18 Mar 2021 19:09:39 +0000
+Message-ID: <116771.patch.381364d5a4ed@nixpkgs.nixlore.dev>
+In-Reply-To: <116771@nixpkgs.nixlore.dev>
+References: <116771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116771/commits/381364d5a4ed4fa1c2fc97567c8a8162d6e24c55
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream release.
-
-There aren't any release notes yet and this is **NOT NEEDED FOR THE UPCOMING FIREFOX RELEASE** in five days, but for the one after that, next month.
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s): firefox
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116771
-base-commit: 92716914e7ad9330a12479023f8e3fffef5d4939
+ pkgs/development/libraries/nspr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/nspr/default.nix b/pkgs/development/libraries/nspr/default.nix
+index 17b8b9226d50..159f343cf4de 100644
+--- a/pkgs/development/libraries/nspr/default.nix
++++ b/pkgs/development/libraries/nspr/default.nix
+@@ -2,7 +2,7 @@
+ , CoreServices ? null
+ , buildPackages }:
+ 
+-let version = "4.29"; in
++let version = "4.30"; in
+ 
+ stdenv.mkDerivation {
+   pname = "nspr";
+@@ -10,7 +10,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "mirror://mozilla/nspr/releases/v${version}/src/nspr-${version}.tar.gz";
+-    sha256 = "22286bdb8059d74632cc7c2865c139e63953ecfb33bf4362ab58827e86e92582";
++    sha256 = "0fwivizfz88625lwv1ngxirnal7w9csq1q9i7m6dr14l83wdhk4d";
+   };
+ 
+   patches = [
