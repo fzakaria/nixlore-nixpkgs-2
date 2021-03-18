@@ -1,17 +1,27 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cudatensor: Init at 1.2.2
-Date: Thu, 18 Mar 2021 19:30:55 +0000
-Message-ID: <116666.c802228563@nixpkgs.nixlore.dev>
-In-Reply-To: <116666@nixpkgs.nixlore.dev>
-References: <116666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblapack: disable failing tests on darwin
+Date: Thu, 18 Mar 2021 19:33:57 +0000
+Message-ID: <116579.rc597185982@nixpkgs.nixlore.dev>
+In-Reply-To: <116579.rc596574551@nixpkgs.nixlore.dev>
+References: <116579@nixpkgs.nixlore.dev> <116579.rc596574551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116666#issuecomment-802228563
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116579#discussion_r597185982
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm curious: do you actually have a use case to make use of multiple cudatoolkit versions or do you write the derivations for the older cudatoolkits for "completeness sake"?
-I once thought about proposing to drop all but the most recent cudatoolkit because I managed to get the cudatoolkit 11 derivation pretty "clean", just because reducing the maintenance effort would be nice.
-Up until now I have not experienced any problems where newer toolkits would cause any troubles.
+> diff --git a/pkgs/development/libraries/science/math/liblapack/default.nix b/pkgs/development/libraries/science/math/liblapack/default.nix
+> @@ -33,6 +36,26 @@ stdenv.mkDerivation {
+> [...]
+> +  #  20 - CBLAS-xccblat2 (Failed)
+> +  #  21 - CBLAS-xccblat3 (Failed)
+> +  #  23 - CBLAS-xzcblat2 (Failed)
+> +  #  24 - CBLAS-xzcblat3 (Failed)
+> +  #
+> +  # Upstream issue to track:
+> +  # * https://github.com/Reference-LAPACK/lapack/issues/440
+> +  ctestArgs = lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) "-E '^(CBLAS-(x[sdcz]cblat[23]))$'";
+
+Still need to apply for x86_64-darwin
