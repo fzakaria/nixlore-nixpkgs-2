@@ -1,25 +1,20 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.PerlMagick: enable hdri
-Date: Thu, 18 Mar 2021 12:00:49 +0000
-Message-ID: <116726.rc596803541@nixpkgs.nixlore.dev>
-In-Reply-To: <116726.rc596777283@nixpkgs.nixlore.dev>
-References: <116726@nixpkgs.nixlore.dev> <116726.rc596777283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.ajsonrpc: init at 1.1.0
+Date: Thu, 18 Mar 2021 12:17:22 +0000
+Message-ID: <116727.c801879990@nixpkgs.nixlore.dev>
+In-Reply-To: <116727@nixpkgs.nixlore.dev>
+References: <116727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116726#discussion_r596803541
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116727#issuecomment-801879990
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -16756,6 +16752,10 @@ let
->      preConfigure =
->        ''
->          sed -i -e 's|my \$INC_magick = .*|my $INC_magick = "-I${pkgs.imagemagick.dev}/include/ImageMagick";|' Makefile.PL
-> +
-> +        # Enable HDRI support to match the native ImageMagick 7 defaults
-> +        # See: https://github.com/ImageMagick/ImageMagick/issues/3402#issuecomment-801195538
-> +        sed -i 's|MAGICKCORE_HDRI_ENABLE=0|MAGICKCORE_HDRI_ENABLE=1|' Makefile.PL
+Result of `nixpkgs-review pr 116727` at 256f4e77 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-No reason really. It's amended.
+  2 packages built successfully:
+
+- python38Packages.ajsonrpc <https://gist.github.com/783aa77b0bf955bf19dcd705c27b822d>
+- python39Packages.ajsonrpc <https://gist.github.com/9a44486ec605a7a10ad223e08ffb220e>
