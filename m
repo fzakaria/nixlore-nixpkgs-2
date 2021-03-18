@@ -1,36 +1,57 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sagemaker: 2.29.2 -> 2.30.0
-Date: Thu, 18 Mar 2021 15:11:27 +0000
-Message-ID: <116753.patch.c80b0011ad8b@nixpkgs.nixlore.dev>
-In-Reply-To: <116753@nixpkgs.nixlore.dev>
-References: <116753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gomobile: init at 2020-06-22
+Date: Thu, 18 Mar 2021 15:13:36 +0000
+Message-ID: <116747.rc596965339@nixpkgs.nixlore.dev>
+In-Reply-To: <116747.rc596904732@nixpkgs.nixlore.dev>
+References: <116747@nixpkgs.nixlore.dev> <116747.rc596904732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116753/commits/c80b0011ad8b9b8dd9344fa50941d7198a0da6f0
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116747#discussion_r596965339
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sagemaker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/mobile/gomobile/default.nix b/pkgs/development/mobile/gomobile/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +{ xcodeWrapperArgs ? { }
+> +, xcodeWrapper ? xcodeenv.composeXcodeWrapper xcodeWrapperArgs
+> +, androidPkgs ? androidenv.androidPkgs_9_0.androidsdk }:
+> +
+> +let
+> +  inherit (stdenv) isDarwin;
+> +  inherit (lib) optional strings;
+> +in buildGoPackage rec {
 
-diff --git a/pkgs/development/python-modules/sagemaker/default.nix b/pkgs/development/python-modules/sagemaker/default.nix
-index 7d9a985e39be..f95696e20b99 100644
---- a/pkgs/development/python-modules/sagemaker/default.nix
-+++ b/pkgs/development/python-modules/sagemaker/default.nix
-@@ -14,11 +14,11 @@
- 
- buildPythonPackage rec {
-   pname = "sagemaker";
--  version = "2.29.2";
-+  version = "2.30.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-e+yrjtDC6d47+zEFv6WY7xGw9kDfKLrNyMh/IkC/bQs=";
-+    sha256 = "sha256-3BxRDoaKxaXlKYGYQqhQ2DUO3XONvf6dlofE0pbXIho=";
-   };
- 
-   pythonImportsCheck = [
+I tried out `buildGoModule` but it seems to fail on tests. I'll have to investigate that.
+```
+=== RUN   TestGobind
+=== RUN   TestGobind/GOPATH
+    gobind_test.go:117: go tool not available: 'go env GOROOT' does not match runtime.GOROOT:
+                go env: /nix/store/pc8lwdfhcljkmmmjnwdanfhp7bqj4lh3-go-1.15.10/share/go
+                GOROOT: go
+=== RUN   TestGobind/Modules
+    gobind_test.go:117: go tool not available: 'go env GOROOT' does not match runtime.GOROOT:
+                go env: /nix/store/pc8lwdfhcljkmmmjnwdanfhp7bqj4lh3-go-1.15.10/share/go
+                GOROOT: go
+--- FAIL: TestGobind (0.10s)
+    --- FAIL: TestGobind/GOPATH (0.09s)
+    --- FAIL: TestGobind/Modules (0.01s)
+=== RUN   TestDocs
+=== RUN   TestDocs/GOPATH
+    gobind_test.go:151: go tool not available: 'go env GOROOT' does not match runtime.GOROOT:
+                go env: /nix/store/pc8lwdfhcljkmmmjnwdanfhp7bqj4lh3-go-1.15.10/share/go
+                GOROOT: go
+=== RUN   TestDocs/Modules
+    gobind_test.go:151: go tool not available: 'go env GOROOT' does not match runtime.GOROOT:
+                go env: /nix/store/pc8lwdfhcljkmmmjnwdanfhp7bqj4lh3-go-1.15.10/share/go
+                GOROOT: go
+--- FAIL: TestDocs (0.10s)
+    --- FAIL: TestDocs/GOPATH (0.09s)
+    --- FAIL: TestDocs/Modules (0.01s)
+FAIL
+FAIL    golang.org/x/mobile/cmd/gobind  0.589s
+FAIL
+```
+What's the advantage of `buildGoModule` over `buildGoPackage`?
