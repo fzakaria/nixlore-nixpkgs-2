@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jdk: 15.0.1-ga -> 16+36
-Date: Thu, 18 Mar 2021 12:48:41 +0000
-Message-ID: <116717.rc596835210@nixpkgs.nixlore.dev>
-In-Reply-To: <116717.patch.5f84520f7d4c@nixpkgs.nixlore.dev>
-References: <116717@nixpkgs.nixlore.dev> <116717.patch.5f84520f7d4c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qt5.qtwebengine: 5.15.2 -> 5.15.3
+Date: Thu, 18 Mar 2021 12:50:56 +0000
+Message-ID: <116724.rc596836819@nixpkgs.nixlore.dev>
+In-Reply-To: <116724.patch.506641394a41@nixpkgs.nixlore.dev>
+References: <116724@nixpkgs.nixlore.dev> <116724.patch.506641394a41@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116717#discussion_r596835210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116724#discussion_r596836819
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/openjdk/15.nix b/pkgs/development/compilers/openjdk/15.nix
-> @@ -0,0 +1,158 @@
+> diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+> @@ -40,9 +49,17 @@ qtModule {
 > [...]
-> +    disallowedReferences = [ openjdk15-bootstrap ];
+> -      ( cd src/3rdparty/chromium; patchShebangs . )
+> +      # Patch Chromium build tools
+> +      (
+> +        cd src/3rdparty/chromium;
 > +
-> +    meta = with lib; {
-> +      homepage = "https://openjdk.java.net/";
-> +      license = licenses.gpl2;
-> +      description = "The open-source Java Development Kit";
-> +      maintainers = with maintainers; [ edwtjo ];
-> +      platforms = [ "i686-linux" "x86_64-linux" "aarch64-linux" "armv7l-linux" "armv6l-linux" ];
+> +        # Manually fix unsupported shebangs
+> +        substituteInPlace third_party/harfbuzz-ng/src/src/update-unicode-tables.make \
+> +          --replace "/usr/bin/env -S make -f" "/usr/bin/make -f" || true
 
-Maybe simply only linux instead of 5 arches of it?
+NixOS shouldn't contain /usr/bin/make either, right?
