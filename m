@@ -1,26 +1,15 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: packaging request: xfce4-screensaver
-Date: Thu, 18 Mar 2021 22:58:59 +0000
-Message-ID: <116795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: Fix bash completion for gcloud, gsutil
+Date: Thu, 18 Mar 2021 22:59:30 +0000
+Message-ID: <116772.merged.1616108370@nixpkgs.nixlore.dev>
+In-Reply-To: <116772@nixpkgs.nixlore.dev>
+References: <116772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116795
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116772
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-> Xfce4-screensaver is a screen saver and locker that aims to have simple, sane, secure defaults and be well integrated with the desktop.
-> [...]. It has been tightly integrated with the Xfce desktop, utilizing Xfce libraries and the Xfconf configuration backend.
-
-**Metadata**
-
-* homepage URL: https://gitlab.xfce.org/apps/xfce4-screensaver, https://docs.xfce.org/apps/xfce4-screensaver/start
-* source URL: https://gitlab.xfce.org/apps/xfce4-screensaver
-* license: LGPL, GPL-2
-* platforms: Linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/116795
+Merged into master as 1c762e19152c3769aede408a42c80200be7c235d.
