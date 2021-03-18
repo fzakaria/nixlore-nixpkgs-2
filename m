@@ -1,35 +1,45 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] magnetophonDSP.MBdistortion: fix build
-Date: Thu, 18 Mar 2021 17:19:32 +0000
-Message-ID: <116763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] magnetophonDSP.MBdistortion: fix build
+Date: Thu, 18 Mar 2021 17:19:33 +0000
+Message-ID: <116763.patch.5c3029eaae5e@nixpkgs.nixlore.dev>
+In-Reply-To: <116763@nixpkgs.nixlore.dev>
+References: <116763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116763/commits/5c3029eaae5ebabb9a68c68e33ee040d1a3c47d9
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Apply upstream patch fixing the issue observed in nixpkgs previously.
-Resolves #114854. Thanks to @turboMaCk  for fixing this up and
+Resolves #114854. Thanks to Marek Fajkus for fixing this up and
 reporting back.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116763
-base-commit: b50a4339fb299937e250382a196a14f21651c52b
+ .../audio/magnetophonDSP/MBdistortion/default.nix        | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/audio/magnetophonDSP/MBdistortion/default.nix b/pkgs/applications/audio/magnetophonDSP/MBdistortion/default.nix
+index f951486e3fa3..32f43eaed9cb 100644
+--- a/pkgs/applications/audio/magnetophonDSP/MBdistortion/default.nix
++++ b/pkgs/applications/audio/magnetophonDSP/MBdistortion/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, faust2jaqt, faust2lv2 }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, faust2jaqt, faust2lv2 }:
+ stdenv.mkDerivation rec {
+   pname = "MBdistortion";
+   version = "1.1.1";
+@@ -10,6 +10,13 @@ stdenv.mkDerivation rec {
+     sha256 = "0mdzaqmxzgspfgx9w1hdip18y17hwpdcgjyq1rrfm843vkascwip";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/magnetophon/MBdistortion/commit/10e35084b88c559f1b63760cf40fd5ef5a6745a5.patch";
++      sha256 = "0hwjl3rzvn3id0sr0qs8f37jdmr915mdan8miaf78ra0ir3wnk76";
++    })
++  ];
++
+   buildInputs = [ faust2jaqt faust2lv2 ];
+ 
+   buildPhase = ''
