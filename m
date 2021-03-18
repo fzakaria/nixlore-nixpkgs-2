@@ -1,33 +1,33 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.labltk: add version 8.06.10 for OCaml 4.12
-Date: Thu, 18 Mar 2021 10:34:48 +0000
-Message-ID: <116732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.labltk: add version 8.06.10 for OCaml 4.12
+Date: Thu, 18 Mar 2021 10:34:49 +0000
+Message-ID: <116732.patch.7479675ca122@nixpkgs.nixlore.dev>
+In-Reply-To: <116732@nixpkgs.nixlore.dev>
+References: <116732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116732/commits/7479675ca122e06d15c76233f804bbaf67ae5f45
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix evaluation error for 4.12
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116732
-base-commit: 800a3dd90970a277e3f6853633bd7faf04d6691e
+ pkgs/development/ocaml-modules/labltk/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/ocaml-modules/labltk/default.nix b/pkgs/development/ocaml-modules/labltk/default.nix
+index 65ea4d4b82ec..3ee09b2d51c9 100644
+--- a/pkgs/development/ocaml-modules/labltk/default.nix
++++ b/pkgs/development/ocaml-modules/labltk/default.nix
+@@ -56,6 +56,10 @@ let param =
+     version = "8.06.9";
+     sha256 = "1k42k3bjkf22gk39lwwzqzfhgjyhxnclslldrzpg5qy1829pbnc0";
+   };
++  "4.12" = mkNewParam {
++    version = "8.06.10";
++    sha256 = "06cck7wijq4zdshzhxm6jyl8k3j0zglj2axsyfk6q1sq754zyf4a";
++  };
+ }.${builtins.substring 0 4 ocaml.version};
+ in
+ 
