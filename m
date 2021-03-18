@@ -1,21 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pymazda: 0.0.9 -> 0.0.10
-Date: Thu, 18 Mar 2021 09:22:54 +0000
-Message-ID: <116712.c801765674@nixpkgs.nixlore.dev>
-In-Reply-To: <116712@nixpkgs.nixlore.dev>
-References: <116712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pylast: 4.1.0 -> 4.2.0
+Date: Thu, 18 Mar 2021 09:23:09 +0000
+Message-ID: <116725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116712#issuecomment-801765674
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116725
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116712` at 74175d61 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 4.2.0
 
-  3 packages built successfully:
+Change log: https://github.com/pylast/pylast/blob/master/CHANGELOG.md#420---2021-03-14
 
-- home-assistant
-- python38Packages.pymazda <https://gist.github.com/520775185ba3285d68a9fff903146d9f>
-- python39Packages.pymazda <https://gist.github.com/8674ceda4682590572f33cacdc98362a>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116725
+base-commit: f7393191e740d7ab695c5ffeac4766b7dc66cfee
