@@ -1,15 +1,19 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_fwupd:_1.5.5_=E2=86=92_1.5.7?=
-Date: Thu, 18 Mar 2021 13:23:23 +0000
-Message-ID: <116435.merged.1616073803@nixpkgs.nixlore.dev>
-In-Reply-To: <116435@nixpkgs.nixlore.dev>
-References: <116435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goffice: 0.10.48 -> 0.10.49
+Date: Thu, 18 Mar 2021 13:30:15 +0000
+Message-ID: <116498.r615385834@nixpkgs.nixlore.dev>
+In-Reply-To: <116498@nixpkgs.nixlore.dev>
+References: <116498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116498#pullrequestreview-615385834
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca4e26d1e662231d33831651c2e2ed83b1442cb7.
+Approved.
+
+http://www.gnumeric.org/announcements/1.12/gnumeric-1.12.49.html look okay
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
