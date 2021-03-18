@@ -1,35 +1,39 @@
-From: "Erin van der Veen" <erin@erinvanderveen.nl>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] maintainers: add erin
-Date: Thu, 18 Mar 2021 23:00:57 +0000
-Message-ID: <116796.patch.2a88ea4333b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] chromiumBeta,chromiumDev: Mark as broken
+Date: Thu, 18 Mar 2021 23:00:58 +0000
+Message-ID: <116796.patch.5e42fea124a2@nixpkgs.nixlore.dev>
 In-Reply-To: <116796@nixpkgs.nixlore.dev>
 References: <116796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116796/commits/2a88ea4333b134153f3ef2f1b98938c946988c57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116796/commits/5e42fea124a2882cd6ac5e27c9827bdf97c29282
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+The builds currently fail with (should work with LLVM 12 [0]):
+../../base/check.h:88:3: error: 'nomerge' attribute cannot be applied to a declaration
+  NOMERGE ~CheckError();
+  ^       ~
+../../base/compiler_specific.h:344:19: note: expanded from macro 'NOMERGE'
+#define NOMERGE [[clang::nomerge]]
+                  ^
+1 error generated.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 9efca53200f9..044747daac34 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2889,6 +2889,12 @@
-     githubId = 3787281;
-     name = "Erik Rybakken";
+[0]: https://github.com/llvm/llvm-project/commit/fb0f7288051eb2745bb9211306f53ff9aa6f73e2
+---
+ pkgs/applications/networking/browsers/chromium/browser.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/browser.nix b/pkgs/applications/networking/browsers/chromium/browser.nix
+index c4a5508b7537..989368f198ca 100644
+--- a/pkgs/applications/networking/browsers/chromium/browser.nix
++++ b/pkgs/applications/networking/browsers/chromium/browser.nix
+@@ -89,5 +89,6 @@ mkChromiumDerivation (base: rec {
+       then ["aarch64-linux" "x86_64-linux"]
+       else [];
+     timeout = 172800; # 48 hours (increased from the Hydra default of 10h)
++    broken = elem channel [ "beta" "dev" ]; # Build requires LLVM 12
    };
-+  erin = {
-+    name = "Erin van der Veen";
-+    email = "erin@erinvanderveen.nl";
-+    github = "ErinvanderVeen";
-+    githubId = 10973664;
-+  };
-   erosennin = {
-     email = "ag@sologoc.com";
-     github = "erosennin";
+ })
