@@ -1,62 +1,37 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] distrho-ports: 2020-07-14 -> 2021-03-15
-Date: Thu, 18 Mar 2021 00:43:08 +0000
-Message-ID: <116608.c801532761@nixpkgs.nixlore.dev>
-In-Reply-To: <116608@nixpkgs.nixlore.dev>
-References: <116608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.lxml: fix build on darwin
+Date: Thu, 18 Mar 2021 00:44:07 +0000
+Message-ID: <116669.c801533061@nixpkgs.nixlore.dev>
+In-Reply-To: <116669@nixpkgs.nixlore.dev>
+References: <116669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116608#issuecomment-801532761
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116669#issuecomment-801533061
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 116608` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- distrho
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-distrho:
-
-warning: unclear-gpl
-`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/audio/distrho/default.nix:81:5:
+@SuperSandro2000 your command seems to rebase onto `master`:
 ```
-   |
-81 |     license = with licenses; [ gpl2 gpl3 gpl2Plus lgpl3 mit ];
-   |     ^
+$ git rebase --onto=origin/staging --onto=origin/staging-next --onto=origin/master HEAD~1
+Current branch ivan/lxml-darwin is up to date.
 ```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
-warning: unclear-gpl
-`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+```
+$ git log -2
+commit fd04a5e15401f1ae17791c5e0ac66cc423f0f70f (HEAD -> ivan/lxml-darwin)
+Author: Ivan Babrou <github@ivan.computer>
+Date:   Wed Mar 17 13:32:48 2021 -0700
 
-Near pkgs/applications/audio/distrho/default.nix:81:5:
-```
-   |
-81 |     license = with licenses; [ gpl2 gpl3 gpl2Plus lgpl3 mit ];
-   |     ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
-warning: unclear-gpl
-`lgpl3` is a deprecated license, check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
+    pythonPackages.lxml: fix build on darwin
 
-Near pkgs/applications/audio/distrho/default.nix:81:5:
-```
-   |
-81 |     license = with licenses; [ gpl2 gpl3 gpl2Plus lgpl3 mit ];
-   |     ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
+commit ea68396a78b6143fc97c8319ba29c408a80faf9f (origin/master, origin/HEAD)
+Merge: 3643876a3c1 59617f748e5
+Author: Sandro <sandro.jaeckel@gmail.com>
+Date:   Thu Mar 18 01:41:03 2021 +0100
 
-----
+    Merge pull request #101510 from omasanori/libressl-3.2.2
 
-please take a look at the licenses.
+    libressl_3_2: init at 3.2.5, libressl_3_1: 3.1.4 -> 3.1.5
+```
+It may be easier to ask the bot to do the right thing.
