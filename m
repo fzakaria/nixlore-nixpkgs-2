@@ -1,27 +1,15 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shticker-book-unwritten: init at 1.0.3
-Date: Thu, 18 Mar 2021 15:52:39 +0000
-Message-ID: <115422.rc597001589@nixpkgs.nixlore.dev>
-In-Reply-To: <115422.patch.897cbe092899@nixpkgs.nixlore.dev>
-References: <115422@nixpkgs.nixlore.dev> <115422.patch.897cbe092899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [20.09] Staging
+Date: Thu, 18 Mar 2021 16:10:33 +0000
+Message-ID: <115394.c802054947@nixpkgs.nixlore.dev>
+In-Reply-To: <115394@nixpkgs.nixlore.dev>
+References: <115394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115422#discussion_r597001589
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115394#issuecomment-802054947
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/shticker-book-unwritten/default.nix b/pkgs/games/shticker-book-unwritten/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +
-> +  dontUnpack = true;
-> +  dontConfigure = true;
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    ln -s ${env}/bin/* $out/bin/shticker_book_unwritten
-
-What does/should this line do?
+@roberth Ah, ok! :+1:
