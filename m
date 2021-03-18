@@ -1,33 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "nbren12" <nbren12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] kodi.packages: refactor, netflix: init at 1.14.1
-Date: Thu, 18 Mar 2021 02:12:06 +0000
-Message-ID: <116493.c801562803@nixpkgs.nixlore.dev>
-In-Reply-To: <116493@nixpkgs.nixlore.dev>
-References: <116493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python37Packages.tensorflow-bin_2: fix tensorflow-bin_2 on mac
+Date: Thu, 18 Mar 2021 05:44:56 +0000
+Message-ID: <116496.c801646412@nixpkgs.nixlore.dev>
+In-Reply-To: <116496@nixpkgs.nixlore.dev>
+References: <116496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116493#issuecomment-801562803
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116496#issuecomment-801646412
+X-GitHub-Login: nbren12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Future work:
-- create `kodi` maintainers team and apply to packages
-- `inputstream-adaptive.meta.license = [ gpl2Only ];`
-- `peripheral.joystick.meta.license = [ gpl2Only ];`
-- `kodi-platform.meta.license` ... presumably the same as `kodi`
-- `pdfreader.meta.license = [ gpl2Plus ];`
-- `pvr-hdhomerun.meta.license = [ gpl2Only ];`
-- `pvr-hts.meta.license = [ gpl2Only ];`
-- `peripheral.steamcontroller.meta.license = [ gpl2Only ];`
-- `steam-launcher.meta.license = [ gpl2Only ];`
-- `svtplay.meta.license = [ gpl3Plus ];`
-- code formatting on a number of files as mentioned by @SuperSandro2000
-- rename some packages so naming is consistent? (I think having a `.` in the `pname` is probably undesirable, also see `controllers.*`)
-- make sure @r-ryantm updates packages in `kodi.packages.` automatically and investigate if not
-- "properly" (according to upstream) package `kodi`, `kodi-x11`, `kodi-wayland`, and `kodi-gbm`
-  - `kodi` should build with `x11Support`, `waylandSupport`, and `gbmSupport`
-  - `kodi-x11`, `kodi-wayland`, and `kodi-gbm` should **only** build with the respective options
-
-I'll create a PR (or PRs) to cover the above once this is merged.
+Thanks for the review @SuperSandro2000. I apologize for it not being cleaner. I was working off an old master before rebasing 285b260f60c3fa9486fc1ebacd92ba0bc555fe4a. It looks like this package is now broken on master (4307699fdbdd687c22548cd5eed381a690edc93f) becase httplib2 has test failures.
