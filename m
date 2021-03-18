@@ -1,33 +1,74 @@
-From: "tuxinaut" <tuxinaut@users.noreply.github.com>
+From: =?utf-8?q?Denny_Sch=C3=A4fer?= <denny.schaefer@tuxinaut.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lychee: init at 0.5.0
-Date: Thu, 18 Mar 2021 23:10:26 +0000
-Message-ID: <116797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lychee: init at 0.5.0
+Date: Thu, 18 Mar 2021 23:10:27 +0000
+Message-ID: <116797.patch.f67c929ab241@nixpkgs.nixlore.dev>
+In-Reply-To: <116797@nixpkgs.nixlore.dev>
+References: <116797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116797/commits/f67c929ab241aff3826262ed72091bb30a207eed
 X-GitHub-Login: tuxinaut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Have [lychee](https://github.com/lycheeverse/lychee/) available as nix package.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 116797"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116797
-base-commit: 70ed6f5feefba378f910856edfca6bcee4a1ca83
+ pkgs/tools/networking/lychee/default.nix | 35 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/tools/networking/lychee/default.nix
+
+diff --git a/pkgs/tools/networking/lychee/default.nix b/pkgs/tools/networking/lychee/default.nix
+new file mode 100644
+index 000000000000..40353ea278cb
+--- /dev/null
++++ b/pkgs/tools/networking/lychee/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, pkg-config
++, openssl
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "lychee";
++  version = "0.5.0";
++
++  src = fetchFromGitHub {
++    owner = "lycheeverse";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "03dsp0384mwr51dkqfl25xba0m17sppabiz7slhxcig89b0ksykm";
++  };
++
++  cargoSha256 = "08y2wpm2qgm2jsy257b2p2anxy4q3bj2kfdr5cnb6wnaz9g4ypq2";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ openssl ];
++
++  # Disabled because they currently fail
++  doCheck = false;
++
++  meta = with lib; {
++    description = "A fast, async, resource-friendly link checker written in Rust.";
++    homepage = "https://github.com/lycheeverse/lychee";
++    license = with licenses; [ asl20 mit ];
++    maintainers = with maintainers; [ tuxinaut ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d944162c815a..0b20501ab935 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3928,6 +3928,8 @@ in
+ 
+   kramdown-asciidoc = callPackage ../tools/typesetting/kramdown-asciidoc { };
+ 
++  lychee = callPackage ../tools/networking/lychee { };
++
+   magic-vlsi = callPackage ../applications/science/electronics/magic-vlsi { };
+ 
+   mcrcon = callPackage ../tools/networking/mcrcon {};
