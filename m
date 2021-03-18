@@ -1,27 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Dlang update
-Date: Thu, 18 Mar 2021 15:41:52 +0000
-Message-ID: <115265.rc596991709@nixpkgs.nixlore.dev>
-In-Reply-To: <115265.rc596966433@nixpkgs.nixlore.dev>
-References: <115265@nixpkgs.nixlore.dev> <115265.rc596966433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [20.09] Staging
+Date: Thu, 18 Mar 2021 15:52:27 +0000
+Message-ID: <115394.c802039872@nixpkgs.nixlore.dev>
+In-Reply-To: <115394@nixpkgs.nixlore.dev>
+References: <115394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115265#discussion_r596991709
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115394#issuecomment-802039872
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/literate-programming/Literate/default.nix b/pkgs/development/tools/literate-programming/Literate/default.nix
-> @@ -1,16 +1,16 @@
-> [...]
-> +{ lib, stdenv, fetchgit, ldc, dub }:
->  
->  stdenv.mkDerivation {
->    pname = "Literate";
-> -  version = "unstable-2020-09-02";
-> +  version = "unstable-2021-01-22";
->  
->    src = fetchgit {
-
-This fetches a submodule.
+@jluttine It must have been restarted. Next time I'll copy the log. It was probably just a flaky test, but it would be nice to figure out so this doesn't happen again. Next time...
