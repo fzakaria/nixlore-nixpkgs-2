@@ -1,42 +1,38 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jenkins-job-builder: 3.8.0 -> 3.9.0
-Date: Thu, 18 Mar 2021 12:43:22 +0000
-Message-ID: <116723.c801894498@nixpkgs.nixlore.dev>
-In-Reply-To: <116723@nixpkgs.nixlore.dev>
-References: <116723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] procps-ng: cleanup, format, remove ? null from inputs
+Date: Thu, 18 Mar 2021 12:44:27 +0000
+Message-ID: <116676.c801895148@nixpkgs.nixlore.dev>
+In-Reply-To: <116676@nixpkgs.nixlore.dev>
+References: <116676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116723#issuecomment-801894498
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116676#issuecomment-801895148
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116723` at 3df59a7a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-  2 packages built successfully:
+Result of `nixpkgs-review pr 116676` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- jenkins-job-builder <https://gist.github.com/1e8f6988237c62ea68646328e5be03e7> (python38Packages.jenkins-job-builder)
-- python39Packages.jenkins-job-builder <https://gist.github.com/3d4e49ce2f4a65fc9c5658720b07625c>
+1 package built:
 
-  2 suggestions:
+- procps-ng
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
 
-Package does not have a maintainer. Consider adding yourself?
+procps-ng:
 
-Near pkgs/development/python-modules/jenkins-job-builder/default.nix:33:5:
+warning: unclear-gpl
+`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/os-specific/linux/procps-ng/default.nix:64:5:
 ```
    |
-33 |     maintainers = with maintainers; [ ];
+64 |     license = licenses.gpl2;
    |     ^
 ```
-- warning: unused-argument
-
-Unused argument: `isPy27`.
-Near pkgs/development/python-modules/jenkins-job-builder/default.nix:1:39:
-```
-  |
-1 | { lib, buildPythonPackage, fetchPypi, isPy27
-  |                                       ^
-```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
