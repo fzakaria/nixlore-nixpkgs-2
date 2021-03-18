@@ -1,27 +1,33 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jruby: build it from source
-Date: Thu, 18 Mar 2021 16:35:50 +0000
-Message-ID: <116758.rc597051409@nixpkgs.nixlore.dev>
-In-Reply-To: <116758.patch.739df9658847@nixpkgs.nixlore.dev>
-References: <116758@nixpkgs.nixlore.dev> <116758.patch.739df9658847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] waypoint: 0.2.3 -> 0.2.4
+Date: Thu, 18 Mar 2021 16:37:55 +0000
+Message-ID: <116759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116758#discussion_r597051409
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116759
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/jruby/default.nix b/pkgs/development/interpreters/jruby/default.nix
-> @@ -1,67 +1,106 @@
-> [...]
-> +    rev = "${jrubyVersion}";
-> +    sha256 = "14zs1xr9rb7ydna7kfr2xvsvgwpm8lr5ngmb8dqgdv1hq687h6wz";
-> +  };
-> +  # Nixpkgs works by disallowing Internet access in order to enforce
-> +  # reproducibility. One way around that however is if your build is already
-> +  # binary reproducible, which you can toggle by specifying outputHash.
-> +  # We create a maven repository (~/.m2) for use in the build further down.
-> +  maven-repository = stdenv.mkDerivation {
+###### Motivation for this change
 
-Seeking input on how to make this easy to override in overlays, when there's a fixed-output-derivation involved.
+bump waypoint to `0.2.4`
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116759
+base-commit: fcab19deb78fbb5ea24e19b133cf34358176396a
