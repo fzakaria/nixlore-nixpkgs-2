@@ -1,31 +1,30 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools.buildLayeredImage: support fromImage
-Date: Thu, 18 Mar 2021 20:58:25 +0000
-Message-ID: <115857.rc597237722@nixpkgs.nixlore.dev>
-In-Reply-To: <115857.rc593554815@nixpkgs.nixlore.dev>
-References: <115857@nixpkgs.nixlore.dev> <115857.rc593554815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tclap: 1.2.2 -> 1.2.3
+Date: Thu, 18 Mar 2021 22:21:05 +0000
+Message-ID: <115673.c802346802@nixpkgs.nixlore.dev>
+In-Reply-To: <115673@nixpkgs.nixlore.dev>
+References: <115673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115857#discussion_r597237722
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115673#issuecomment-802346802
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/docker/stream_layered_image.py b/pkgs/build-support/docker/stream_layered_image.py
-> @@ -130,6 +132,51 @@ def extract(self):
-> [...]
-> +    mtime: 'mtime' of the added layer tarballs.
-> +    """
-> +    if from_image is None:
-> +        print("No 'fromImage' provided", file=sys.stderr)
-> +        return []
-> +
-> +    with tempfile.TemporaryDirectory() as base_layers:
-> +        tarfile.open(from_image).extractall(base_layers)
+Notes:
+```
+NOTE: The current development version of TCLAP is 1.4, it is recommended for use by new projects. The stable version of TCLAP is 1.2 and it will only receive critical bug fixes. You can find the documentation for v1.2 here. 
+```
 
-The tarfile module presents a random-access interface to tarfiles, whereas tar files in general do not support random access, because they don't have an index and the data typically comes from a stream without random access (because of compression (or types I guess ;) ) ).
-So if I understand the code correctly, we'll need two passes if we don't want to write to the filesystem. In the first pass, we only keep the `manifest.json` (probably easiest to use `TarFile.getmember`); in the second pass we stream the layers we need using TarFile.next() exclusively.
-I'm basing this solely on the `tarfile` docs and general knowledge about tar and constant-memory streaming. Sadly the python docs don't document anything about performance or memory side effects, so if a lot of caching happens implicitly, `TarFile.getmember` may be a stupid recommendation. idk. `TarFile.next` seems like a low level method at least. I guess.
+changelog
+```
+2021-01-06 00:01 macbishop
+	* Minor release for 1.2 branch (v1.2.3):
+	  - v1.2 is now in maintanance mode, 1.4 is the development version
+	  - Documentation improvements
+	  - Minor obscure bug fixes
+          - Improvements to test code
+```        
 
-TBH I don't think the current read + write + read is much worse than read + read and optimizing it to be read + read will make the code a bit harder to follow.
+Given that this builds and has no downstream users and the update is small, I'd say "LGTM".
