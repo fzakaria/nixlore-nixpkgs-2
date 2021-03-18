@@ -1,15 +1,38 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wire-desktop: linux 3.22.2937 -> 3.23.2938, mac 3.21.3959 -> 3.23.4046
-Date: Thu, 18 Mar 2021 00:38:50 +0000
-Message-ID: <116621.merged.1616027930@nixpkgs.nixlore.dev>
-In-Reply-To: <116621@nixpkgs.nixlore.dev>
-References: <116621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surge: 1.7.1 -> 1.8.1
+Date: Thu, 18 Mar 2021 00:39:06 +0000
+Message-ID: <116606.c801531490@nixpkgs.nixlore.dev>
+In-Reply-To: <116606@nixpkgs.nixlore.dev>
+References: <116606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116606#issuecomment-801531490
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67dc9e721b49e378f0c6849e89f10bf84a1836ea.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 116606` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- surge
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+surge:
+
+warning: unclear-gpl
+`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/audio/surge/default.nix:45:5:
+```
+   |
+45 |     license = licenses.gpl3;
+   |     ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
