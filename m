@@ -1,37 +1,21 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deltachat-electron: 1.15.2 -> 1.15.3
-Date: Thu, 18 Mar 2021 20:42:57 +0000
-Message-ID: <116782.patch.d14d15058c5a@nixpkgs.nixlore.dev>
-In-Reply-To: <116782@nixpkgs.nixlore.dev>
-References: <116782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: update llvm on darwin to current
+Date: Thu, 18 Mar 2021 20:48:59 +0000
+Message-ID: <116700.c802287122@nixpkgs.nixlore.dev>
+In-Reply-To: <116700@nixpkgs.nixlore.dev>
+References: <116700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116782/commits/d14d15058c5a350eacaa85f18c72673a5b7da806
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116700#issuecomment-802287122
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/deltachat-electron/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Kloenk `x86_64-darwin` defaults LLVM (and by extension `stdenv`) to LLVM 7:
 
-diff --git a/pkgs/applications/networking/instant-messengers/deltachat-electron/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-electron/default.nix
-index c579220cdde1..396dec1cd09f 100644
---- a/pkgs/applications/networking/instant-messengers/deltachat-electron/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/deltachat-electron/default.nix
-@@ -2,12 +2,12 @@
- 
- let
-   pname = "deltachat-electron";
--  version = "1.15.2";
-+  version = "1.15.3";
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "https://download.delta.chat/desktop/v${version}/DeltaChat-${version}.AppImage";
--    sha256 = "sha256-iw2tU8qqXWbtEdLGlW8HNBHx8F2CgnCGCBUWpM407us=";
-+    sha256 = "sha256-cYb0uruuWpNr1jF5WZ48quBZRIVXiHr99mLPLKMOX5M=";
-   };
- 
-   appimageContents = appimageTools.extract { inherit name src; };
+* https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix#L10687-L10697
+
+I don't know why it hasn't been updated since, but it's a separate (and probably a bigger) issue from just Rust.
+
+@thefloweringash it doesn't seem to happen to me on either `aarch64-darwin` or `x86_64-darwin` (`master` branch there). How can I replicate this?
