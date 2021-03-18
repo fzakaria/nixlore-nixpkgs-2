@@ -1,12 +1,12 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] haxePackages.flixel-addons: init at 2.9.0
-Date: Thu, 18 Mar 2021 23:44:58 +0000
-Message-ID: <116800.patch.dff582044f3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] haxePackages.flixel-ui: init at 2.3.3
+Date: Thu, 18 Mar 2021 23:44:59 +0000
+Message-ID: <116800.patch.cec1002ee184@nixpkgs.nixlore.dev>
 In-Reply-To: <116800@nixpkgs.nixlore.dev>
 References: <116800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116800/commits/dff582044f3b1c95e23e09f8582115d6b9077c94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116800/commits/cec1002ee18447112fd050fa47e6d79584e2f519
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/top-level/haxe-packages.nix b/pkgs/top-level/haxe-packages.nix
-index 593934d7d0d8..fb1ff9529edc 100644
+index fb1ff9529edc..9d8b3e3e9b96 100644
 --- a/pkgs/top-level/haxe-packages.nix
 +++ b/pkgs/top-level/haxe-packages.nix
-@@ -158,5 +158,15 @@ let
+@@ -168,5 +168,15 @@ let
        };
      };
  
-+    flixel-addons = buildHaxeLib {
-+      libname = "flixel-addons";
-+      version = "2.9.0";
-+      sha256 = "1zz1pcp20j3r87m0laq32dg0708kir3188dpgpx7c3c3mmxlw6sp";
++    flixel-ui = buildHaxeLib {
++      libname = "flixel-ui";
++      version = "2.3.3";
++      sha256 = "1xrsjzcg1wv7j9fbifcg5v9zvfr1vhs0spar8nmi86liiqv1iwka";
 +      meta = with lib; {
 +        license = licenses.mit;
-+        description = "Set of useful, but optional classes for HaxeFlixel created by the community";
++        description = "UI library for Flixel";
 +      };
 +    };
 +
