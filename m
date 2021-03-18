@@ -1,36 +1,41 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] haxePackages.newgrounds: init at 1.1.4
-Date: Thu, 18 Mar 2021 23:45:00 +0000
-Message-ID: <116800.patch.c2cb37bc6353@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] haxePackages.polymod: init at unstable-2021-04-06
+Date: Thu, 18 Mar 2021 23:45:01 +0000
+Message-ID: <116800.patch.57a60368ffd4@nixpkgs.nixlore.dev>
 In-Reply-To: <116800@nixpkgs.nixlore.dev>
 References: <116800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116800/commits/c2cb37bc6353aed0534e8145ca4fa75b32043fdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116800/commits/57a60368ffd4f616b7a269d8df79c1770dc5802e
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/haxe-packages.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/top-level/haxe-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/top-level/haxe-packages.nix b/pkgs/top-level/haxe-packages.nix
-index 9d8b3e3e9b96..d1081e8e86e6 100644
+index d1081e8e86e6..0999c083ae77 100644
 --- a/pkgs/top-level/haxe-packages.nix
 +++ b/pkgs/top-level/haxe-packages.nix
-@@ -178,5 +178,15 @@ let
+@@ -188,5 +188,20 @@ let
        };
      };
  
-+    newgrounds = buildHaxeLib {
-+      libname = "newgrounds";
-+      version = "1.1.4";
-+      sha256 = "0lk4wiqj3k209qfxc1c6qs038m6a3hd1mhjk0z40y90r13n3hfzj";
++    polymod = buildHaxeLib {
++      libname = "polymod";
++      version = "unstable-2021-04-06";
++      src = fetchFromGitHub {
++        owner = "larsiusprime";
++        repo = "polymod";
++        rev = "bb5f0a120419ac3a7132d96aff1e6f7a36b97d67";
++        sha256 = "1afrajf4mcw0kqz64gsa8h71r54c4i6hhb2pn6kw6z4rg3ilixlf";
++      };
 +      meta = with lib; {
 +        license = licenses.mit;
-+        description = "Newgrounds API for haxe";
++        description = "Atomic modding framework for Haxe games/apps";
 +      };
 +    };
 +
