@@ -1,38 +1,15 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] terragrunt: 0.28.14 -> 0.28.15
-Date: Thu, 18 Mar 2021 23:00:47 +0000
-Message-ID: <116796.patch.29ecdc78bf89@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] Merge pull request #116591 from LeSuisse/tailscale-1.6.0
+Date: Thu, 18 Mar 2021 23:00:48 +0000
+Message-ID: <116796.patch.f301487585ad@nixpkgs.nixlore.dev>
 In-Reply-To: <116796@nixpkgs.nixlore.dev>
 References: <116796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116796/commits/29ecdc78bf89844b09ceacd593905ab6c36844ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116796/commits/f301487585ad5024f59667b4cf0efcb4ac31c3fb
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/terragrunt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/terragrunt/default.nix b/pkgs/applications/networking/cluster/terragrunt/default.nix
-index 5025cdf5bbd1..c7097f6868f7 100644
---- a/pkgs/applications/networking/cluster/terragrunt/default.nix
-+++ b/pkgs/applications/networking/cluster/terragrunt/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "terragrunt";
--  version = "0.28.14";
-+  version = "0.28.15";
- 
-   src = fetchFromGitHub {
-     owner = "gruntwork-io";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-dehS1ODTuXnLq0hsOs0X4SEWuTc4uZDUttZ75xkhI5E=";
-+    sha256 = "sha256-PhTFgYoSaGv54uak8QB7p963OBSgo9s1UM9/XBmYC8g=";
-   };
- 
-   vendorSha256 = "sha256-vHKqowc3euQQyvgfaTbIgSXOhPcf2nSoteQK0a574Kc=";
+[nixlore: commit f301487585ad5024f59667b4cf0efcb4ac31c3fb is a merge and has no patch of its own.]
