@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.lxml: fix build on darwin
-Date: Thu, 18 Mar 2021 00:45:46 +0000
-Message-ID: <116669.c801533603@nixpkgs.nixlore.dev>
-In-Reply-To: <116669@nixpkgs.nixlore.dev>
-References: <116669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocaml-freestanding: init at 0.6.4
+Date: Thu, 18 Mar 2021 00:46:05 +0000
+Message-ID: <116693.c801533702@nixpkgs.nixlore.dev>
+In-Reply-To: <116693@nixpkgs.nixlore.dev>
+References: <116693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116669#issuecomment-801533603
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116693#issuecomment-801533702
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @SuperSandro2000 your command seems to rebase onto `master`:
-
-🤔 might be. Using the bot is not a bad idea.
+@ofborg build ocaml-ng.ocamlPackages_4_08.ocaml-freestanding ocaml-ng.ocamlPackages_4_09.ocaml-freestanding ocaml-ng.ocamlPackages_4_10.ocaml-freestanding ocaml-ng.ocamlPackages_4_11.ocaml-freestanding ocaml-ng.ocamlPackages_4_12.ocaml-freestanding
