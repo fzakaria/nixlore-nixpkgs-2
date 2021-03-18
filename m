@@ -1,40 +1,25 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sqlint: 0.1.10 -> 0.2.0
-Date: Thu, 18 Mar 2021 22:30:41 +0000
-Message-ID: <116785.c802352397@nixpkgs.nixlore.dev>
-In-Reply-To: <116785@nixpkgs.nixlore.dev>
-References: <116785@nixpkgs.nixlore.dev>
+Date: Thu, 18 Mar 2021 22:32:01 +0000
+Message-ID: <116785.rc597286112@nixpkgs.nixlore.dev>
+In-Reply-To: <116785.patch.bfc3efd1561d@nixpkgs.nixlore.dev>
+References: <116785@nixpkgs.nixlore.dev> <116785.patch.bfc3efd1561d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116785#issuecomment-802352397
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116785#discussion_r597286112
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116785` at ffcfecb3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+> @@ -211,12 +211,12 @@ in
+>      '';
+>    };
+>  
+> -  pg_query = attrs: lib.optionalAttrs (attrs.version == "1.3.0") {
+> +  pg_query = attrs: lib.optionalAttrs (attrs.version == "2.0.1") {
 
-  2 packages failed to build (new failures):
+This change breaks gitlab.
 
-- gitlab <https://gist.github.com/497476ce4592cbf0303b6b98184ebe4a>
-- gitlab-ee <https://gist.github.com/c5d66d5ab2316a12b793f3a36d9c1355>
-
---------
-
-Result of `nixpkgs-review pr 116785` at 2024293f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- sqlint
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `fetchurl`.
-Near pkgs/development/tools/sqlint/default.nix:1:20:
-```
-  |
-1 | { lib, bundlerApp, fetchurl, bundlerUpdateScript }:
-  |                    ^
-```
+@fpletz @globin @krav @talyz
