@@ -1,27 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qt5.qtwebengine: 5.15.2 -> 5.15.3
-Date: Thu, 18 Mar 2021 14:17:32 +0000
-Message-ID: <116724.rc596913570@nixpkgs.nixlore.dev>
-In-Reply-To: <116724.rc596837503@nixpkgs.nixlore.dev>
-References: <116724@nixpkgs.nixlore.dev> <116724.rc596837503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mplfinance: init at 0.12.7a7
+Date: Thu, 18 Mar 2021 14:20:17 +0000
+Message-ID: <116728.rc596916145@nixpkgs.nixlore.dev>
+In-Reply-To: <116728.rc596752056@nixpkgs.nixlore.dev>
+References: <116728@nixpkgs.nixlore.dev> <116728.rc596752056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116724#discussion_r596913570
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116728#discussion_r596916145
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-> @@ -48,6 +48,35 @@ let
+> diff --git a/pkgs/development/python-modules/mplfinance/default.nix b/pkgs/development/python-modules/mplfinance/default.nix
+> @@ -0,0 +1,26 @@
 > [...]
-> +          inherit rev branchName;
-> +          leaveDotGit = true;
-> +        };
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-pATiprTELt8GrEkeKjILPfpdNDVoex5t+Mc+6Gg7cPY=";
+> +  };
 > +
-> +        postUnpack = ''
-> +          # Set Chromium branch
-> +          git submodule set-branch --branch 87-based src/3rdparty
-> +          git submodule update
+> +  meta = with lib; {
+> +    description =
+> +      "Matplotlib utilities for the visualization, and visual analysis, of financial data";
 
-I opted to leave the submodule as is: it's already pointing to the right chromium branch, at least for now.
+yeah, thats the reason why I switched to nixpkgs-fmt which does not do such line breaks.
