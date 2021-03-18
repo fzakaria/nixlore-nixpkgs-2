@@ -1,58 +1,28 @@
-From: "Alvar Penning" <post@0x21.biz>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.bleak: 0.10.0 -> 0.11.0
-Date: Thu, 18 Mar 2021 10:31:15 +0000
-Message-ID: <116731.patch.d94723cea3d8@nixpkgs.nixlore.dev>
-In-Reply-To: <116731@nixpkgs.nixlore.dev>
-References: <116731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.PerlMagick: enable hdri
+Date: Thu, 18 Mar 2021 10:33:16 +0000
+Message-ID: <116726.c801810910@nixpkgs.nixlore.dev>
+In-Reply-To: <116726@nixpkgs.nixlore.dev>
+References: <116726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116731/commits/d94723cea3d85f25508172e26b00827e07b538af
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116726#issuecomment-801810910
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/development/python-modules/bleak/default.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+Result of `nixpkgs-review pr 116726` at b482ac8e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/bleak/default.nix b/pkgs/development/python-modules/bleak/default.nix
-index 38390e8377e9..f229beb2b049 100644
---- a/pkgs/development/python-modules/bleak/default.nix
-+++ b/pkgs/development/python-modules/bleak/default.nix
-@@ -1,14 +1,16 @@
--{ lib, buildPythonPackage, isPy3k, fetchPypi, bluez, txdbus, pytest, pytestcov }:
-+{ lib, buildPythonPackage, isPy3k, fetchPypi
-+, bluez, dbus-next, pytestCheckHook, pytest-cov
-+}:
- 
- buildPythonPackage rec {
-   pname = "bleak";
--  version = "0.10.0";
-+  version = "0.11.0";
- 
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "5c3a873965f2910865895e572e7a4f10533d6e150e6ba17936397426bf8d1eee";
-+    sha256 = "1zs5lz3r17a2xn19i4na132iccyjsl9navj0d3v7gks7hlcad5kp";
-   };
- 
-   postPatch = ''
-@@ -19,10 +21,11 @@ buildPythonPackage rec {
-       --replace \"bluetoothctl\" \"${bluez}/bin/bluetoothctl\"
-   '';
- 
--  propagatedBuildInputs = [ txdbus ];
--  checkInputs = [ pytest pytestcov ];
-+  propagatedBuildInputs = [ dbus-next ];
- 
--  checkPhase = "AGENT_OS=linux py.test";
-+  checkInputs = [ pytestCheckHook pytest-cov ];
-+
-+  pythonImportsCheck = [ "bleak" ];
- 
-   meta = with lib; {
-     description = "Bluetooth Low Energy platform Agnostic Klient for Python";
+  10 packages built successfully:
+
+- cd-hit <https://gist.github.com/c31afd23ceaf0a1e4f4f4bb5bf83564e>
+- docbook2odf <https://gist.github.com/0dc9c56c9f4631bdafc4b502cfd80d82>
+- gscan2pdf <https://gist.github.com/38993a9f281b9b044e14a6dd8fa2bd1d>
+- ikiwiki <https://gist.github.com/4c5096b8dff50b43004eced993ca6cd2>
+- perl530Packages.Gtk3ImageView <https://gist.github.com/ef940a6960eecd7bba8817defdc72fb9>
+- perl530Packages.PerlMagick <https://gist.github.com/23e84bd0fe378b0642ac538c89ffc68d>
+- perl532Packages.Gtk3ImageView <https://gist.github.com/86f65ee8e498ec2146feea65afcd1ffc>
+- perl532Packages.PerlMagick <https://gist.github.com/bf8e2df3407db234baea9412a06bdc2e>
+- shutter <https://gist.github.com/d2e925bf4ad456517e9670d139e1b492>
+- timelapse-deflicker <https://gist.github.com/d343e68fa54f356124d0883e088212d2>
