@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "miniBill" <miniBill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: fix bootstrapping on 32-bit ARM
-Date: Thu, 18 Mar 2021 08:59:34 +0000
-Message-ID: <116063.merged.1616057974@nixpkgs.nixlore.dev>
-In-Reply-To: <116063@nixpkgs.nixlore.dev>
-References: <116063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zoom-us: unset Qt env variables to fix dialog boxes
+Date: Thu, 18 Mar 2021 09:05:51 +0000
+Message-ID: <116355.c801754841@nixpkgs.nixlore.dev>
+In-Reply-To: <116355@nixpkgs.nixlore.dev>
+References: <116355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116063
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116355#issuecomment-801754841
+X-GitHub-Login: miniBill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8178d877ac3cd0a97176d50ca89ce1c2d9406ca4.
+Thank you @Yarny0, I really appreciate you taking the time to investigate and create a fix
