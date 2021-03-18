@@ -1,57 +1,32 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gomobile: init at 2020-06-22
-Date: Thu, 18 Mar 2021 15:13:36 +0000
-Message-ID: <116747.rc596965339@nixpkgs.nixlore.dev>
-In-Reply-To: <116747.rc596904732@nixpkgs.nixlore.dev>
-References: <116747@nixpkgs.nixlore.dev> <116747.rc596904732@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] Kernels 2021-03-18
+Date: Thu, 18 Mar 2021 15:15:05 +0000
+Message-ID: <116754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116747#discussion_r596965339
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116754
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/gomobile/default.nix b/pkgs/development/mobile/gomobile/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +{ xcodeWrapperArgs ? { }
-> +, xcodeWrapper ? xcodeenv.composeXcodeWrapper xcodeWrapperArgs
-> +, androidPkgs ? androidenv.androidPkgs_9_0.androidsdk }:
-> +
-> +let
-> +  inherit (stdenv) isDarwin;
-> +  inherit (lib) optional strings;
-> +in buildGoPackage rec {
+###### Motivation for this change
+Updates
 
-I tried out `buildGoModule` but it seems to fail on tests. I'll have to investigate that.
-```
-=== RUN   TestGobind
-=== RUN   TestGobind/GOPATH
-    gobind_test.go:117: go tool not available: 'go env GOROOT' does not match runtime.GOROOT:
-                go env: /nix/store/pc8lwdfhcljkmmmjnwdanfhp7bqj4lh3-go-1.15.10/share/go
-                GOROOT: go
-=== RUN   TestGobind/Modules
-    gobind_test.go:117: go tool not available: 'go env GOROOT' does not match runtime.GOROOT:
-                go env: /nix/store/pc8lwdfhcljkmmmjnwdanfhp7bqj4lh3-go-1.15.10/share/go
-                GOROOT: go
---- FAIL: TestGobind (0.10s)
-    --- FAIL: TestGobind/GOPATH (0.09s)
-    --- FAIL: TestGobind/Modules (0.01s)
-=== RUN   TestDocs
-=== RUN   TestDocs/GOPATH
-    gobind_test.go:151: go tool not available: 'go env GOROOT' does not match runtime.GOROOT:
-                go env: /nix/store/pc8lwdfhcljkmmmjnwdanfhp7bqj4lh3-go-1.15.10/share/go
-                GOROOT: go
-=== RUN   TestDocs/Modules
-    gobind_test.go:151: go tool not available: 'go env GOROOT' does not match runtime.GOROOT:
-                go env: /nix/store/pc8lwdfhcljkmmmjnwdanfhp7bqj4lh3-go-1.15.10/share/go
-                GOROOT: go
---- FAIL: TestDocs (0.10s)
-    --- FAIL: TestDocs/GOPATH (0.09s)
-    --- FAIL: TestDocs/Modules (0.01s)
-FAIL
-FAIL    golang.org/x/mobile/cmd/gobind  0.589s
-FAIL
-```
-What's the advantage of `buildGoModule` over `buildGoPackage`?
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116754
+base-commit: b77372d43df82b8f834eeb0ebe938610dad69486
