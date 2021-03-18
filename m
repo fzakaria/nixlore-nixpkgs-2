@@ -1,38 +1,27 @@
-From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nano-wallet: add runHooks to build and check phase
-Date: Thu, 18 Mar 2021 20:35:02 +0000
-Message-ID: <116780.patch.46f0da08d5bb@nixpkgs.nixlore.dev>
-In-Reply-To: <116780@nixpkgs.nixlore.dev>
-References: <116780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblapack: disable failing tests on darwin
+Date: Thu, 18 Mar 2021 20:35:44 +0000
+Message-ID: <116579.rc597224069@nixpkgs.nixlore.dev>
+In-Reply-To: <116579.rc596574551@nixpkgs.nixlore.dev>
+References: <116579@nixpkgs.nixlore.dev> <116579.rc596574551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116780/commits/46f0da08d5bb007cda564184899513a574b18e2e
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116579#discussion_r597224069
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/nano-wallet/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/development/libraries/science/math/liblapack/default.nix b/pkgs/development/libraries/science/math/liblapack/default.nix
+> @@ -33,6 +36,26 @@ stdenv.mkDerivation {
+> [...]
+> +  #  20 - CBLAS-xccblat2 (Failed)
+> +  #  21 - CBLAS-xccblat3 (Failed)
+> +  #  23 - CBLAS-xzcblat2 (Failed)
+> +  #  24 - CBLAS-xzcblat3 (Failed)
+> +  #
+> +  # Upstream issue to track:
+> +  # * https://github.com/Reference-LAPACK/lapack/issues/440
+> +  ctestArgs = lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) "-E '^(CBLAS-(x[sdcz]cblat[23]))$'";
 
-diff --git a/pkgs/applications/blockchains/nano-wallet/default.nix b/pkgs/applications/blockchains/nano-wallet/default.nix
-index ff6419ed5e47..0e39587fabb3 100644
---- a/pkgs/applications/blockchains/nano-wallet/default.nix
-+++ b/pkgs/applications/blockchains/nano-wallet/default.nix
-@@ -33,11 +33,15 @@ stdenv.mkDerivation rec {
-   buildInputs = [ boost libGL qtbase ];
- 
-   buildPhase = ''
-+    runHook preBuild
-     make nano_wallet
-+    runHook postBuild
-   '';
- 
-   checkPhase = ''
-+    runHook preCheck
-     ./core_test
-+    runHook postCheck
-   '';
- 
-   meta = {
+Done
