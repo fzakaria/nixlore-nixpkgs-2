@@ -1,36 +1,32 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] awscli: 1.19.29 -> 1.19.30
-Date: Thu, 18 Mar 2021 15:11:15 +0000
-Message-ID: <116752.patch.f751465f4218@nixpkgs.nixlore.dev>
-In-Reply-To: <116752@nixpkgs.nixlore.dev>
-References: <116752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sagemaker: 2.29.2 -> 2.30.0
+Date: Thu, 18 Mar 2021 15:11:26 +0000
+Message-ID: <116753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116752/commits/f751465f421840264a71140e3b915ffd2ecd1933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116753
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/awscli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
-index a110a7cbb575..58d87a033f6b 100644
---- a/pkgs/tools/admin/awscli/default.nix
-+++ b/pkgs/tools/admin/awscli/default.nix
-@@ -28,11 +28,11 @@ let
- in
- with py.pkgs; buildPythonApplication rec {
-   pname = "awscli";
--  version = "1.19.29"; # N.B: if you change this, change botocore and boto3 to a matching version too
-+  version = "1.19.30"; # N.B: if you change this, change botocore and boto3 to a matching version too
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-d4PdFzIJSMJSpQta7JqCRwIkcgfh8XHgBKOEc/95r3w=";
-+    sha256 = "sha256-XD0CwBTDUvCTSL7JrcQCAd8zq+Ve0zSDpfz0Vzi8oeM=";
-   };
- 
-   # https://github.com/aws/aws-cli/issues/4837
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116753
+base-commit: b77372d43df82b8f834eeb0ebe938610dad69486
