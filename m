@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gegl=5F0=5F4:_0.4.26_=E2=86=92_0.4.28?=
-Date: Thu, 18 Mar 2021 21:26:06 +0000
-Message-ID: <116478.c802312182@nixpkgs.nixlore.dev>
-In-Reply-To: <116478@nixpkgs.nixlore.dev>
-References: <116478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hledger-web: add stateDir, use own user, fix ExecStart
+Date: Thu, 18 Mar 2021 21:27:08 +0000
+Message-ID: <116107.rc597253675@nixpkgs.nixlore.dev>
+In-Reply-To: <116107.patch.55c7cb3d3124@nixpkgs.nixlore.dev>
+References: <116107@nixpkgs.nixlore.dev> <116107.patch.55c7cb3d3124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116478#issuecomment-802312182
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116107#discussion_r597253675
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I had dot in the environment. https://github.com/NixOS/nixpkgs/pull/116787 should fix that.
+> diff --git a/nixos/modules/services/web-apps/hledger-web.nix b/nixos/modules/services/web-apps/hledger-web.nix
+> @@ -50,28 +74,60 @@ in {
+> [...]
+> +    };
+> +
+>    };
+>  
+>    config = mkIf cfg.enable {
+> -    systemd.services.hledger-web = {
+> +
+> +    users.extraUsers.hledger = {
+
+You should update to the more modern `users.users`. You should also set [isSystemUser = true;](https://github.com/NixOS/nixpkgs/pull/115332#issue-586258503) in here.
