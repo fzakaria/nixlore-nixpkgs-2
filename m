@@ -1,40 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.autobahn: 20.12.3 -> 21.3.1
-Date: Tue, 16 Mar 2021 19:46:06 +0000
-Message-ID: <112318.c800554869@nixpkgs.nixlore.dev>
-In-Reply-To: <112318@nixpkgs.nixlore.dev>
-References: <112318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mat2: Init at 0.12.0
+Date: Thu, 18 Mar 2021 15:53:53 +0000
+Message-ID: <112413.closed.1616082833@nixpkgs.nixlore.dev>
+In-Reply-To: <112413@nixpkgs.nixlore.dev>
+References: <112413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112318#issuecomment-800554869
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112413
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112318` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  22 packages built:
-
-- buildbot (python38Packages.buildbot)
-- buildbot-full (python38Packages.buildbot-full)
-- buildbot-ui (python38Packages.buildbot-ui)
-- gnome-keysign
-- grab-site
-- magic-wormhole (python38Packages.magic-wormhole)
-- python38Packages.autobahn
-- python38Packages.channels
-- python38Packages.channels-redis
-- python38Packages.daphne
-- python38Packages.labgrid
-- python38Packages.magic-wormhole-mailbox-server
-- python38Packages.python-binance
-- python38Packages.txaio
-- python39Packages.autobahn
-- python39Packages.channels
-- python39Packages.channels-redis
-- python39Packages.daphne
-- python39Packages.labgrid
-- python39Packages.magic-wormhole-mailbox-server
-- python39Packages.python-binance
-- python39Packages.txaio
+Closed without merging.
