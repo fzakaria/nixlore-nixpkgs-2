@@ -1,33 +1,49 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mattermost: 5.25.3 -> 5.32.1
-Date: Thu, 18 Mar 2021 14:30:45 +0000
-Message-ID: <116750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mattermost: 5.25.3 -> 5.32.1
+Date: Thu, 18 Mar 2021 14:30:46 +0000
+Message-ID: <116750.patch.df8fc751da37@nixpkgs.nixlore.dev>
+In-Reply-To: <116750@nixpkgs.nixlore.dev>
+References: <116750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116750/commits/df8fc751da377a52a9e1987378c29a53d04b5d9e
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream release
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116750
-base-commit: 2af233afacd91a7f20d435b4097522e63a849e83
+ pkgs/servers/mattermost/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/mattermost/default.nix b/pkgs/servers/mattermost/default.nix
+index f63f76efabae..6a7ba06df885 100644
+--- a/pkgs/servers/mattermost/default.nix
++++ b/pkgs/servers/mattermost/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchurl, fetchFromGitHub, buildGoPackage, buildEnv }:
+ 
+ let
+-  version = "5.25.3";
++  version = "5.32.1";
+ 
+   mattermost-server = buildGoPackage rec {
+     pname = "mattermost-server";
+@@ -11,7 +11,7 @@ let
+       owner = "mattermost";
+       repo = "mattermost-server";
+       rev = "v${version}";
+-      sha256 = "03xcwlbb9ff5whsdn2m3kqskxpwpfciikjjndbhksc8k8963z07j";
++      sha256 = "BssrTfkIxUbXYXIfz9i+5b4rEYSzBim+/riK78m8Bxo=";
+     };
+ 
+     goPackagePath = "github.com/mattermost/mattermost-server";
+@@ -29,7 +29,7 @@ let
+ 
+     src = fetchurl {
+       url = "https://releases.mattermost.com/${version}/mattermost-${version}-linux-amd64.tar.gz";
+-      sha256 = "1p1qxzrd6rj1i43vj18ysknrw2v02s7llx94nrdd5lk10ayzmg63";
++      sha256 = "kRerl3fYRTrotj86AIFSor3GpjhABkCmego1ms9HmkQ=";
+     };
+ 
+     installPhase = ''
