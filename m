@@ -1,27 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xedit: init at 1.2.2
-Date: Thu, 18 Mar 2021 20:38:19 +0000
-Message-ID: <116778.rc597225741@nixpkgs.nixlore.dev>
-In-Reply-To: <116778.patch.c236b3c14ef5@nixpkgs.nixlore.dev>
-References: <116778@nixpkgs.nixlore.dev> <116778.patch.c236b3c14ef5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Update liblinphone and dependencies
+Date: Thu, 18 Mar 2021 20:40:20 +0000
+Message-ID: <116768.rc597226944@nixpkgs.nixlore.dev>
+In-Reply-To: <116768.patch.fc31e95415eb@nixpkgs.nixlore.dev>
+References: <116768@nixpkgs.nixlore.dev> <116768.patch.fc31e95415eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116778#discussion_r597225741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116768#discussion_r597226944
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/xedit/default.nix b/pkgs/applications/editors/xedit/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    homepage = "https://gitlab.freedesktop.org/xorg/app/xedit";
-> +    license = with licenses; [ mit ];
-> +    maintainers = with maintainers; [ shamilton ];
-> +    platforms = platforms.linux;
-> +  };
-> +}
-> +
-> +
+> diff --git a/pkgs/development/libraries/bzrtp/default.nix b/pkgs/development/libraries/bzrtp/default.nix
+> @@ -7,7 +7,7 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "bzrtp";
+> -  version = "4.4.9";
+> +  version = "4.4.34";
+>  
+>    src = fetchFromGitLab {
+>      domain = "gitlab.linphone.org";
 
-please remove the 2 final new lines that are to much.
+You missed updating the hash.
