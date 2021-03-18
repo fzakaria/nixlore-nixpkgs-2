@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mindustry fails to start
-Date: Mon, 15 Mar 2021 21:24:05 +0000
-Message-ID: <109798.reopened.1615843445@nixpkgs.nixlore.dev>
-In-Reply-To: <109798@nixpkgs.nixlore.dev>
-References: <109798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bookstack: init at 0.31.7, nixos/bookstack: init
+Date: Thu, 18 Mar 2021 00:37:03 +0000
+Message-ID: <109711.merged.1616027823@nixpkgs.nixlore.dev>
+In-Reply-To: <109711@nixpkgs.nixlore.dev>
+References: <109711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109798
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109711
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 7cdd6238dd4bb0e8a35c2584f08d385858f1e081.
