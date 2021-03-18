@@ -1,38 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drm_info: 2.2.0 -> 2.3.0
-Date: Thu, 18 Mar 2021 01:10:48 +0000
-Message-ID: <116695.patch.85075adbc67b@nixpkgs.nixlore.dev>
-In-Reply-To: <116695@nixpkgs.nixlore.dev>
-References: <116695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] licenses.odbl: init at 1.0
+Date: Thu, 18 Mar 2021 01:54:16 +0000
+Message-ID: <116696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116695/commits/85075adbc67bf90b4839b8a1c99f59d45fcc269e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116696
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/drm_info/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+`pkgs.kodi.packages.controllers.*` are missing a `meta.license` field. The license isn't listed under `lib/licenses.nix`.
 
-diff --git a/pkgs/development/tools/drm_info/default.nix b/pkgs/development/tools/drm_info/default.nix
-index 86d55ab07804..26124b1054fb 100644
---- a/pkgs/development/tools/drm_info/default.nix
-+++ b/pkgs/development/tools/drm_info/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "drm_info";
--  version = "2.2.0";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "ascent12";
-     repo = "drm_info";
-     rev = "v${version}";
--    sha256 = "0s4zp8xz21zcpinbcwdvg48rf0xr7rs0dqri28q093vfmllsk36f";
-+    sha256 = "sha256-UTDYLe3QezPCyG9CIp+O+KX716JDTL9mn+OEjjyTwlg=";
-   };
- 
-   nativeBuildInputs = [ meson ninja pkg-config ];
+https://spdx.org/licenses/ODbL-1.0.html
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116696
+base-commit: 5bbc8251b2f629fa127808c92bc54a85cf7fa8e8
