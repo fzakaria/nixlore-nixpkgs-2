@@ -1,36 +1,33 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.urllib3: remove obsolete SSL dependencies
-Date: Thu, 18 Mar 2021 22:50:37 +0000
-Message-ID: <116793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python2Packages.urllib3: re-enable
+Date: Thu, 18 Mar 2021 22:50:38 +0000
+Message-ID: <116793.patch.8fff8b7127e1@nixpkgs.nixlore.dev>
+In-Reply-To: <116793@nixpkgs.nixlore.dev>
+References: <116793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116793/commits/8fff8b7127e1be38215c1af0ac1c6995f40135bc
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same as
-https://github.com/gentoo/gentoo/pull/19383
+Was disabled for no explained reason.
 
-###### Motivation for this change
-
-Drop build time dependency on Rust
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes: dced68b7 ('python3Packages.urllib3: enable tests (#114282)')
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116793
-base-commit: 2cf3641a5c5739155d2cd90c07e2894766c3c7ff
+ pkgs/development/python-modules/urllib3/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/urllib3/default.nix b/pkgs/development/python-modules/urllib3/default.nix
+index fa323fb960ba..c8d98fe9307e 100644
+--- a/pkgs/development/python-modules/urllib3/default.nix
++++ b/pkgs/development/python-modules/urllib3/default.nix
+@@ -21,7 +21,6 @@
+ buildPythonPackage rec {
+   pname = "urllib3";
+   version = "1.26.3";
+-  disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
