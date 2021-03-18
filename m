@@ -1,22 +1,25 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.minidump: 0.0.13 -> 0.0.15
-Date: Thu, 18 Mar 2021 22:50:49 +0000
-Message-ID: <116791.c802363612@nixpkgs.nixlore.dev>
-In-Reply-To: <116791@nixpkgs.nixlore.dev>
-References: <116791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlint: 0.1.10 -> 0.2.0
+Date: Thu, 18 Mar 2021 22:52:22 +0000
+Message-ID: <116785.rc597294618@nixpkgs.nixlore.dev>
+In-Reply-To: <116785.rc597286112@nixpkgs.nixlore.dev>
+References: <116785@nixpkgs.nixlore.dev> <116785.rc597286112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116791#issuecomment-802363612
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116785#discussion_r597294618
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116791` at f6d222e5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+> @@ -211,12 +211,12 @@ in
+>      '';
+>    };
+>  
+> -  pg_query = attrs: lib.optionalAttrs (attrs.version == "1.3.0") {
+> +  pg_query = attrs: lib.optionalAttrs (attrs.version == "2.0.1") {
 
-  4 packages built successfully:
+I've pushed a version which selects either the old or new libpg_query according to the gem version: this should fix the gitlab build, but I'm on darwin so can't easily test it locally.
 
-- python38Packages.lsassy <https://gist.github.com/695cbaf658403a156e3ed646f9947b02>
-- python38Packages.minidump <https://gist.github.com/775dc860c2df4fd1d16c1f9ee3fe51c6>
-- python38Packages.pypykatz <https://gist.github.com/a018b9f7ec8187aa603a82ef62c8f0ac>
-- python39Packages.minidump <https://gist.github.com/e9a72960a5fcb2d402bf8f3dc71b8ec3>
+There's still an open question about whether the gitlab-pg_query definition is still needed.
