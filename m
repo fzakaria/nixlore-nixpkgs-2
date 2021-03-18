@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: Add withPlugins
-Date: Thu, 18 Mar 2021 12:06:51 +0000
-Message-ID: <116547.c801874247@nixpkgs.nixlore.dev>
-In-Reply-To: <116547@nixpkgs.nixlore.dev>
-References: <116547@nixpkgs.nixlore.dev>
+Subject: Re: Add Git 2.31.0 maintenance support
+Date: Thu, 18 Mar 2021 12:25:08 +0000
+Message-ID: <116512.c801884067@nixpkgs.nixlore.dev>
+In-Reply-To: <116512@nixpkgs.nixlore.dev>
+References: <116512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116547#issuecomment-801874247
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116512#issuecomment-801884067
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am a bit skeptical this is needed (the improvement looks marginal over just adding the grammars as buildinput) but why not. will let others chime in.
+> git-maintenance can still be useful (e.g. pre-fetching) but I wonder how many users actually need or even want that.
+
+It seems really convenient when you work a lot on public transportation or your internet is not that great and you have the latest change already fetched, which in theory should speed up `git pull` since no or very few objects need to be transferred.
