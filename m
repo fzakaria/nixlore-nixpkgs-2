@@ -1,21 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "telotortium" <telotortium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qt5.qtwebengine: 5.15.2 -> 5.15.3
-Date: Thu, 18 Mar 2021 17:20:36 +0000
-Message-ID: <116724.c802140877@nixpkgs.nixlore.dev>
-In-Reply-To: <116724@nixpkgs.nixlore.dev>
-References: <116724@nixpkgs.nixlore.dev>
+Subject: Re: undefined variable 'isPath' in pkgs/build-support/coq/meta-fetch/default.nix
+Date: Thu, 18 Mar 2021 17:26:25 +0000
+Message-ID: <116670.c802144810@nixpkgs.nixlore.dev>
+In-Reply-To: <116670@nixpkgs.nixlore.dev>
+References: <116670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116724#issuecomment-802140877
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116670#issuecomment-802144810
+X-GitHub-Login: telotortium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I built the version before the force-push and it looked good:
-
 ```
-Backend: QtWebEngine 5.15.3, Chromium 87.0.4280.144
+$ nix --version
+nix (Nix) 2.2.2
+$ nix eval '({x}: let x.y = true; in with x; y) {x.y = false;}'
+true
 ```
-
-Now building from the new commit.
