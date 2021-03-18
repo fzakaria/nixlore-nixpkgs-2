@@ -1,22 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.minidump: 0.0.13 -> 0.0.15
-Date: Thu, 18 Mar 2021 21:41:36 +0000
-Message-ID: <116791.c802321777@nixpkgs.nixlore.dev>
-In-Reply-To: <116791@nixpkgs.nixlore.dev>
-References: <116791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fdtools: set platforms to linux only
+Date: Thu, 18 Mar 2021 21:44:24 +0000
+Message-ID: <116776.r615898652@nixpkgs.nixlore.dev>
+In-Reply-To: <116776@nixpkgs.nixlore.dev>
+References: <116776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116791#issuecomment-802321777
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116776#pullrequestreview-615898652
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116791` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+LGTM
 
-- python38Packages.lsassy
-- python38Packages.minidump
-- python38Packages.pypykatz
-- python39Packages.minidump
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
