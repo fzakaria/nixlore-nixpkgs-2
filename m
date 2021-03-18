@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jdk: 15.0.1-ga -> 16+36
-Date: Thu, 18 Mar 2021 12:48:01 +0000
-Message-ID: <116717.rc596834780@nixpkgs.nixlore.dev>
+Date: Thu, 18 Mar 2021 12:48:08 +0000
+Message-ID: <116717.rc596834849@nixpkgs.nixlore.dev>
 In-Reply-To: <116717.patch.5f84520f7d4c@nixpkgs.nixlore.dev>
 References: <116717@nixpkgs.nixlore.dev> <116717.patch.5f84520f7d4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116717#discussion_r596834780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116717#discussion_r596834849
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/compilers/openjdk/15.nix b/pkgs/development/compilers/openjdk/15.nix
 > @@ -0,0 +1,158 @@
 > [...]
+> +      ln -s $out/lib/openjdk/man $out/share/man
+> +      ln -s $out/lib/openjdk/lib/src.zip $out/lib/src.zip
 > +
-> +    installPhase = ''
-> +      mkdir -p $out/lib
+> +      # jni.h expects jni_md.h to be in the header search path.
+> +      ln -s $out/include/linux/*_md.h $out/include/
 > +
-> +      mv build/*/images/jdk $out/lib/openjdk
-> +
-> +      # Remove some broken manpages.
-> +      rm -rf $out/lib/openjdk/man/ja*
+> +      # Remove crap from the installation.
+> +      rm -rf $out/lib/openjdk/demo
 
 ```suggestion
-      rm -r $out/lib/openjdk/man/ja*
+      rm -r $out/lib/openjdk/demo
 ```
-just to make sure we remove something. Maybe they move in the future or rename, etc.
