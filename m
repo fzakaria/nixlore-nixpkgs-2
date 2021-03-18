@@ -1,19 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fdtools: fix missing gcc -> $CC replacement
-Date: Thu, 18 Mar 2021 19:54:38 +0000
-Message-ID: <116774.r615817819@nixpkgs.nixlore.dev>
-In-Reply-To: <116774@nixpkgs.nixlore.dev>
-References: <116774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/update-users-groups: read access to /etc/shadow for group shadow
+Date: Thu, 18 Mar 2021 19:59:02 +0000
+Message-ID: <116644.c802247607@nixpkgs.nixlore.dev>
+In-Reply-To: <116644@nixpkgs.nixlore.dev>
+References: <116644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116774#pullrequestreview-615817819
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116644#issuecomment-802247607
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+And you restarted the nginx unit afterwards? I've seen services need to be manually restarted despite the service definition changing underneath it.
 
-LGTM, `nix-build -E 'with (import ./. {}); fdtools.override { inherit (llvmPackages_latest) stdenv; }'` now works as expected.
+Also try plain old `serviceConfig.Group = "shadow";`.
 
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+If still no dice, I have no idea :(
