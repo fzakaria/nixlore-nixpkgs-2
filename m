@@ -1,39 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] essentia-extractor: format
-Date: Thu, 18 Mar 2021 23:01:43 +0000
-Message-ID: <116796.patch.ca55365711fe@nixpkgs.nixlore.dev>
-In-Reply-To: <116796@nixpkgs.nixlore.dev>
-References: <116796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.minidump: 0.0.13 -> 0.0.15
+Date: Thu, 18 Mar 2021 23:01:44 +0000
+Message-ID: <116791.merged.1616108504@nixpkgs.nixlore.dev>
+In-Reply-To: <116791@nixpkgs.nixlore.dev>
+References: <116791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116796/commits/ca55365711fed1c1c8045b6cbdf98b3b63522652
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116791
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/essentia-extractor/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/audio/essentia-extractor/default.nix b/pkgs/tools/audio/essentia-extractor/default.nix
-index a02cca6a3d65..63ebbb0ffc0b 100644
---- a/pkgs/tools/audio/essentia-extractor/default.nix
-+++ b/pkgs/tools/audio/essentia-extractor/default.nix
-@@ -14,13 +14,13 @@ let
- 
-   arch = arch_table.${stdenv.system};
-   sha = sha_table.${stdenv.system};
--in stdenv.mkDerivation rec {
-+in
-+stdenv.mkDerivation rec {
-   pname = "essentia-extractor";
-   version = "2.1_beta2";
- 
-   src = fetchurl {
--    url =
--      "ftp://ftp.acousticbrainz.org/pub/acousticbrainz/essentia-extractor-v${version}-${arch}.tar.gz";
-+    url = "ftp://ftp.acousticbrainz.org/pub/acousticbrainz/essentia-extractor-v${version}-${arch}.tar.gz";
-     sha256 = sha;
-   };
- 
+Merged into master as 06c1672d54b0800e61a0ebe6fc58494d58a6eacd.
