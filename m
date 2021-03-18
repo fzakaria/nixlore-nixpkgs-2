@@ -1,15 +1,21 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trustme: skip disallowed w+x test on aarch64-darwin
-Date: Thu, 18 Mar 2021 07:55:40 +0000
-Message-ID: <115226.c801711963@nixpkgs.nixlore.dev>
-In-Reply-To: <115226@nixpkgs.nixlore.dev>
-References: <115226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [20.09] Staging
+Date: Thu, 18 Mar 2021 15:07:05 +0000
+Message-ID: <115394.c802004064@nixpkgs.nixlore.dev>
+In-Reply-To: <115394@nixpkgs.nixlore.dev>
+References: <115394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115226#issuecomment-801711963
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115394#issuecomment-802004064
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this only a test failure, or does the underlying pyOpenSSL issue make this package non-functional?
+@roberth Hmm.. This builds fine:
+```
+nix-build '<nixpkgs>' -I https://github.com/NixOS/nixpkgs/archive/staging-20.09.tar.gz -A python37Packages.salmon-mail
+```
+(Not quite sure if that was the correct way to build on that branch though. But I built it also by explicitly setting that branch as my nixpkgs and got the same result.)
+
+Or, well, it doesn't build it from source, just fetches from the cache, but then it has built just fine on hydra.
