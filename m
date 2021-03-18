@@ -1,27 +1,26 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wiki-js: init at 2.5.191
-Date: Thu, 18 Mar 2021 13:42:54 +0000
-Message-ID: <116738.rc596880703@nixpkgs.nixlore.dev>
-In-Reply-To: <116738.rc596845176@nixpkgs.nixlore.dev>
-References: <116738@nixpkgs.nixlore.dev> <116738.rc596845176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mplfinance: init at 0.12.7a7
+Date: Thu, 18 Mar 2021 13:43:22 +0000
+Message-ID: <116728.rc596881088@nixpkgs.nixlore.dev>
+In-Reply-To: <116728.rc596749883@nixpkgs.nixlore.dev>
+References: <116728@nixpkgs.nixlore.dev> <116728.rc596749883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116738#discussion_r596880703
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116728#discussion_r596881088
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/wiki-js/default.nix b/pkgs/servers/web-apps/wiki-js/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  '';
+> diff --git a/pkgs/development/python-modules/mplfinance/default.nix b/pkgs/development/python-modules/mplfinance/default.nix
+> @@ -0,0 +1,26 @@
+> +{ lib, buildPythonPackage, fetchPypi, matplotlib, pandas, pytest, tox }:
 > +
-> +  passthru.tests = { inherit (nixosTests) wiki-js; };
+> +buildPythonPackage rec {
+> +  pname = "mplfinance";
+> +  version = "0.12.7a7";
 > +
-> +  meta = with lib; {
-> +    homepage = "https://js.wiki/";
-> +    description = "A modern and powerful wiki app built on Node.js";
-> +    license = licenses.agpl3;
+> +  propagatedBuildInputs = [ matplotlib pandas ];
+> +  checkInputs = [ pytest tox ];
 
-What exactly is the difference? This not very helpful "or later" clause from spdx.org seems to mean that later versions of agpl3 though AFAIU there's only a agpl3 as latest version.
+No real tests here it seems.
