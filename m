@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lldb: Switch from llvmPackages_latest to llvmPackages
-Date: Thu, 18 Mar 2021 11:15:10 +0000
-Message-ID: <116736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lldb: Switch from llvmPackages_latest to llvmPackages
+Date: Thu, 18 Mar 2021 11:15:11 +0000
+Message-ID: <116736.patch.929fd6aaa70e@nixpkgs.nixlore.dev>
+In-Reply-To: <116736@nixpkgs.nixlore.dev>
+References: <116736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116736/commits/929fd6aaa70e9ab73404a37d7937d6da2087e41a
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 I don't think this was ever supposed to use llvmPackages_latest.
 Now it's consistent with the other LLVM attributes (lld, llvm, etc.).
-
-###### Motivation for this change
-
-Noticed this while checking https://github.com/NixOS/nixpkgs/issues/116629#issuecomment-801287228 (cc @ggreif) now https://discourse.nixos.org/t/llvm-lldb-11-in-20-09-vs-unstable/10837 makes sense as well.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116736
-base-commit: 800a3dd90970a277e3f6853633bd7faf04d6691e
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 867cd4c75ddd..96df71a46d10 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10646,7 +10646,7 @@ in
+   lld_10 = llvmPackages_10.lld;
+   lld_11 = llvmPackages_11.lld;
+ 
+-  lldb = llvmPackages_latest.lldb;
++  lldb = llvmPackages.lldb;
+   lldb_5 = llvmPackages_5.lldb;
+   lldb_6 = llvmPackages_6.lldb;
+   lldb_7 = llvmPackages_7.lldb;
