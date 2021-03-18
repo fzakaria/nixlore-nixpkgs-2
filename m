@@ -1,15 +1,32 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2021.03.03 -> 2021.03.14
-Date: Thu, 18 Mar 2021 09:22:05 +0000
-Message-ID: <116718.c801765204@nixpkgs.nixlore.dev>
-In-Reply-To: <116718@nixpkgs.nixlore.dev>
-References: <116718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] qt5.qtwebengine: 5.15.2 -> 5.15.3
+Date: Thu, 18 Mar 2021 09:22:28 +0000
+Message-ID: <116724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116718#issuecomment-801765204
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116724
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`20.09`: 01897afb96063f5e2d6ee6f76ff843c413e7b271
+###### Motivation for this change
+Updating QtWebEngine for qutebrowser. This "release" includes lots of bug and security fixes.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116724
+base-commit: a839c811a555396113d9d74d510a376284e4269d
