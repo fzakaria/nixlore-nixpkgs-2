@@ -1,22 +1,22 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bshapr: 0.10 -> 0.12
-Date: Thu, 18 Mar 2021 01:03:10 +0000
-Message-ID: <116687.c801539551@nixpkgs.nixlore.dev>
-In-Reply-To: <116687@nixpkgs.nixlore.dev>
-References: <116687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bsequencer: 1.8.6 -> 1.8.8
+Date: Thu, 18 Mar 2021 01:04:32 +0000
+Message-ID: <116688.c801540007@nixpkgs.nixlore.dev>
+In-Reply-To: <116688@nixpkgs.nixlore.dev>
+References: <116688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116687#issuecomment-801539551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116688#issuecomment-801540007
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116687` at 00cf6a01 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 116688` at e1edf255 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built successfully:
 
-- bshapr <https://gist.github.com/dc527a09b375efd5a54b9f72a2c6b32e>
+- bsequencer <https://gist.github.com/3123d9c1ab8bda47aa4918caa0f0cdb3>
 
   1 suggestion:
 
@@ -24,7 +24,7 @@ Result of `nixpkgs-review pr 116687` at 00cf6a01 run on aarch64-linux [1](https:
 
 `gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
 
-Near pkgs/applications/audio/bshapr/default.nix:26:5:
+Near pkgs/applications/audio/bsequencer/default.nix:26:5:
 ```
    |
 26 |     license = licenses.gpl3;
