@@ -1,23 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.bleak: 0.10.0 -> 0.11.0
-Date: Thu, 18 Mar 2021 14:12:45 +0000
-Message-ID: <116731.rc596909414@nixpkgs.nixlore.dev>
-In-Reply-To: <116731.patch.d94723cea3d8@nixpkgs.nixlore.dev>
-References: <116731@nixpkgs.nixlore.dev> <116731.patch.d94723cea3d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] fcitx5: bump packages to fix positioning issue on wayland
+Date: Thu, 18 Mar 2021 14:14:14 +0000
+Message-ID: <116748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116731#discussion_r596909414
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116748
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bleak/default.nix b/pkgs/development/python-modules/bleak/default.nix
-> @@ -1,14 +1,16 @@
-> -{ lib, buildPythonPackage, isPy3k, fetchPypi, bluez, txdbus, pytest, pytestcov }:
-> +{ lib, buildPythonPackage, isPy3k, fetchPypi
-> +, bluez, dbus-next, pytestCheckHook, pytestcov
+###### Motivation for this change
+Bump fcitx5 packages. Also fix the issue that input method window is displayed on wrong position far from input place, on wayland.
+Tested to work fine with `fcitx5-rime` in Qt programs on plasma-wayland (#100057).
 
-```suggestion
-, bluez, dbus-next, pytestCheckHook, pytest-cov
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116748
+base-commit: 2af233afacd91a7f20d435b4097522e63a849e83
