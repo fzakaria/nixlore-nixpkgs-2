@@ -1,48 +1,35 @@
-From: "Ivan Babrou" <github@ivan.computer>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustc: update llvm on darwin to current
-Date: Thu, 18 Mar 2021 04:05:26 +0000
-Message-ID: <116700.patch.df2cdfad43c0@nixpkgs.nixlore.dev>
-In-Reply-To: <116700@nixpkgs.nixlore.dev>
-References: <116700@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_flow:_0.145.0_=E2=86=92_0.146.0?=
+Date: Thu, 18 Mar 2021 04:14:30 +0000
+Message-ID: <116701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116700/commits/df2cdfad43c08da5fca796716e47cea221c79347
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116701
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We downgraded when LLVM 10 wasn't working well on Darwin: #101136.
-Now that we're using LLVM 11, the issue is no longer present.
----
- pkgs/development/compilers/rust/1_50.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/rust/1_50.nix b/pkgs/development/compilers/rust/1_50.nix
-index 06449d59dad6..4e393a588fb3 100644
---- a/pkgs/development/compilers/rust/1_50.nix
-+++ b/pkgs/development/compilers/rust/1_50.nix
-@@ -15,7 +15,7 @@
- , CoreFoundation, Security
- , pkgsBuildTarget, pkgsBuildBuild, pkgsBuildHost
- , makeRustPlatform
--, llvmPackages_5, llvm_11
-+, llvmPackages_11, llvm_11
- } @ args:
- 
- import ./default.nix {
-@@ -26,7 +26,7 @@ import ./default.nix {
-   llvmSharedForHost = pkgsBuildHost.llvm_11.override { enableSharedLibraries = true; };
-   llvmSharedForTarget = pkgsBuildTarget.llvm_11.override { enableSharedLibraries = true; };
- 
--  llvmBootstrapForDarwin = llvmPackages_5;
-+  llvmBootstrapForDarwin = llvmPackages_11;
- 
-   # For use at runtime
-   llvmShared = llvm_11.override { enableSharedLibraries = true; };
-@@ -54,4 +54,4 @@ import ./default.nix {
-   ];
- }
- 
--(builtins.removeAttrs args [ "fetchpatch" "pkgsBuildHost" "llvmPackages_5" "llvm_11"])
-+(builtins.removeAttrs args [ "fetchpatch" "pkgsBuildHost" "llvmPackages_11" "llvm_11"])
+Use a more recent version of OCaml.
+
+cc maintainers @marsam @puffnfresh.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116701
+base-commit: 8463b9959d888ce70d07fdd1cb1e9c62ce2e6dd2
