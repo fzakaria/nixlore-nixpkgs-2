@@ -1,15 +1,45 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] limesurvey: mark as insecure
-Date: Mon, 15 Mar 2021 17:18:58 +0000
-Message-ID: <111291.c799596838@nixpkgs.nixlore.dev>
-In-Reply-To: <111291@nixpkgs.nixlore.dev>
-References: <111291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xserver: use modern video drivers
+Date: Thu, 18 Mar 2021 16:30:17 +0000
+Message-ID: <111551.c802082766@nixpkgs.nixlore.dev>
+In-Reply-To: <111551@nixpkgs.nixlore.dev>
+References: <111551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111291#issuecomment-799596838
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111551#issuecomment-802082766
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As discussed in https://github.com/NixOS/nixpkgs/pull/111218, limesurvery needs a new maintainer that upgrades it to the latest version.
+The addition of "amdgpu" before "radeon" broke the xserver startup on my setup with a Radeon HD 7870:
+
+```
+xserver-wrapper[928]: (II) Module glx: vendor="X.Org Foundation"
+xserver-wrapper[928]:         compiled for 1.20.10, module version = 1.0.0
+xserver-wrapper[928]:         ABI class: X.Org Server Extension, version 10.0
+xserver-wrapper[928]: (II) LoadModule: "amdgpu"
+xserver-wrapper[928]: (II) Loading /nix/store/wskn8nd4310xyx2rs6lay19hr93iqcn5-xf86-video-amdgpu-19.1.0/lib/xorg/modules/drivers/amdgpu_drv.so
+xserver-wrapper[928]: (II) Module amdgpu: vendor="X.Org Foundation"
+xserver-wrapper[928]:         compiled for 1.20.10, module version = 19.1.0
+xserver-wrapper[928]:         Module class: X.Org Video Driver
+xserver-wrapper[928]:         ABI class: X.Org Video Driver, version 24.1
+xserver-wrapper[928]: (II) AMDGPU: Driver for AMD Radeon:
+xserver-wrapper[928]:         All GPUs supported by the amdgpu kernel driver
+xserver-wrapper[928]: (II) AMDGPU(0): [KMS] drm report modesetting isn't supported.
+xserver-wrapper[928]: (EE) Screen 0 deleted because of no matching config section.
+xserver-wrapper[928]: (II) UnloadModule: "amdgpu"
+xserver-wrapper[928]: (EE) Device(s) detected, but none match those in the config file.
+xserver-wrapper[928]: (EE)
+xserver-wrapper[928]: Fatal server error:
+xserver-wrapper[928]: (EE) no screens found(EE)
+xserver-wrapper[928]: (EE)
+xserver-wrapper[928]: Please consult the The X.Org Foundation support
+xserver-wrapper[928]:          at http://wiki.x.org
+xserver-wrapper[928]:  for help.
+xserver-wrapper[928]: (EE) Please also check the log file at "/dev/null" for additional information.
+xserver-wrapper[928]: (EE)
+xserver-wrapper[928]: (EE) Server terminated with error (1). Closing log file.
+```
+
+Every change of defaults will probably beak somebody's setup. I'm not sure if there is something we can/should do about this. I can work around it by forcing the radeon driver. It would be nice if it worked out of the box though.
