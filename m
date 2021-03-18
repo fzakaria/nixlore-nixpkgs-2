@@ -1,40 +1,40 @@
 From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] mediastreamer: 4.4.32 -> 4.4.35
-Date: Thu, 18 Mar 2021 18:19:19 +0000
-Message-ID: <116768.patch.de8658c0e65a@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] lime: 4.4.21 -> 4.4.34
+Date: Thu, 18 Mar 2021 18:19:20 +0000
+Message-ID: <116768.patch.674ad1501ad9@nixpkgs.nixlore.dev>
 In-Reply-To: <116768@nixpkgs.nixlore.dev>
 References: <116768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116768/commits/de8658c0e65a032014be00c08d83b88e2f853751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116768/commits/674ad1501ad9d3a71d3fe485274a239500c04ade
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mediastreamer/default.nix | 4 ++--
+ pkgs/development/libraries/lime/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/mediastreamer/default.nix b/pkgs/development/libraries/mediastreamer/default.nix
-index 6321e35f7f46..ad770046d338 100644
---- a/pkgs/development/libraries/mediastreamer/default.nix
-+++ b/pkgs/development/libraries/mediastreamer/default.nix
-@@ -33,7 +33,7 @@
+diff --git a/pkgs/development/libraries/lime/default.nix b/pkgs/development/libraries/lime/default.nix
+index e6996a53c832..ad4fb661a392 100644
+--- a/pkgs/development/libraries/lime/default.nix
++++ b/pkgs/development/libraries/lime/default.nix
+@@ -9,7 +9,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "mediastreamer2";
--  version = "4.4.32";
-+  version = "4.4.35";
+   pname = "lime";
+-  version = "4.4.21";
++  version = "4.4.34";
  
    src = fetchFromGitLab {
      domain = "gitlab.linphone.org";
-@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
      group = "BC";
      repo = pname;
      rev = version;
--    sha256 = "sha256-kaNQuhxsUx74hBhfpB76NuNTT+8h74nfiv1re43tHps=";
-+    sha256 = "18qmg678m087k7qsaxwfcv2p875z2kpy91pqryiv955km40drl0g";
+-    sha256 = "sha256-3whr2KSAULRe3McgOtJlA3NEPF8NO6YHp+4vqeMPT5I=";
++    sha256 = "14jg1zisjbzflw3scfqdbwy48wq3cp93l867vigb8l40lkc6n26z";
    };
  
-   patches = [
+   buildInputs = [ bctoolbox soci belle-sip sqlite ];
