@@ -1,52 +1,33 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xorg.xkbcomp: 1.4.4 -> 1.4.5
-Date: Thu, 18 Mar 2021 03:25:42 +0000
-Message-ID: <116699.patch.8d351c013d83@nixpkgs.nixlore.dev>
-In-Reply-To: <116699@nixpkgs.nixlore.dev>
-References: <116699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustc: update llvm on darwin to current
+Date: Thu, 18 Mar 2021 04:05:25 +0000
+Message-ID: <116700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116699/commits/8d351c013d834c8233a5189252feabd844568ec0
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116700
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.x.org/archives/xorg-announce/2021-March/003075.html
----
- pkgs/servers/x11/xorg/default.nix   | 6 +++---
- pkgs/servers/x11/xorg/tarballs.list | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 59879c652f90..11dcd57d9cc6 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -2471,11 +2471,11 @@ lib.makeScope newScope (self: with self; {
-   }) {};
- 
-   xkbcomp = callPackage ({ stdenv, pkg-config, fetchurl, libX11, libxkbfile, xorgproto }: stdenv.mkDerivation {
--    name = "xkbcomp-1.4.4";
-+    name = "xkbcomp-1.4.5";
-     builder = ./builder.sh;
-     src = fetchurl {
--      url = "mirror://xorg/individual/app/xkbcomp-1.4.4.tar.bz2";
--      sha256 = "0zpjkbap9160pdd6jpgb5f0yg5281w0rkkx1l0i7g887lq1ydk2r";
-+      url = "mirror://xorg/individual/app/xkbcomp-1.4.5.tar.bz2";
-+      sha256 = "0pmhshqinwqh5rip670l3szjpywky67hv232ql6gvdj489n0hlb8";
-     };
-     hardeningDisable = [ "bindnow" "relro" ];
-     nativeBuildInputs = [ pkg-config ];
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index aaab0c994f6d..1da718095027 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -46,7 +46,7 @@ mirror://xorg/individual/app/xgc-1.0.5.tar.bz2
- mirror://xorg/individual/app/xhost-1.0.8.tar.bz2
- mirror://xorg/individual/app/xinit-1.4.1.tar.bz2
- mirror://xorg/individual/app/xinput-1.6.3.tar.bz2
--mirror://xorg/individual/app/xkbcomp-1.4.4.tar.bz2
-+mirror://xorg/individual/app/xkbcomp-1.4.5.tar.bz2
- mirror://xorg/individual/app/xkbevd-1.1.4.tar.bz2
- mirror://xorg/individual/app/xkbprint-1.0.4.tar.bz2
- mirror://xorg/individual/app/xkbutils-1.0.4.tar.bz2
+We downgraded when LLVM 10 wasn't working well on Darwin: #101136. Now that we're using LLVM 11, the issue is no longer present. This also removes the need for any special conditions on `aarch64-darwin` (#105026), which doesn't work with LLVM 5.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS (aarch64 + x86_64)
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116700
+base-commit: c7a1f01c95069bb2b5de66752206dd3977f1b7a5
