@@ -1,43 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] soci: 4.0.0 -> 4.0.1
-Date: Thu, 18 Mar 2021 18:19:16 +0000
-Message-ID: <116768.patch.56e36a836eb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] bctoolbox: 4.4.24 -> 4.4.34
+Date: Thu, 18 Mar 2021 18:19:17 +0000
+Message-ID: <116768.patch.67c0595753af@nixpkgs.nixlore.dev>
 In-Reply-To: <116768@nixpkgs.nixlore.dev>
 References: <116768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116768/commits/56e36a836eb5ef92bd2a5ceffcd759315da60b1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116768/commits/67c0595753af7c2f427ccd32cdf969adf3388e2e
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/soci/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/bctoolbox/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/soci/default.nix b/pkgs/development/libraries/soci/default.nix
-index f561864a7502..2c87d421babe 100644
---- a/pkgs/development/libraries/soci/default.nix
-+++ b/pkgs/development/libraries/soci/default.nix
-@@ -6,17 +6,17 @@
+diff --git a/pkgs/development/libraries/bctoolbox/default.nix b/pkgs/development/libraries/bctoolbox/default.nix
+index 700fe4f46860..dc585217cea7 100644
+--- a/pkgs/development/libraries/bctoolbox/default.nix
++++ b/pkgs/development/libraries/bctoolbox/default.nix
+@@ -7,7 +7,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "soci";
--  version = "4.0.0";
-+  version = "4.0.1";
+   pname = "bctoolbox";
+-  version = "4.4.24";
++  version = "4.4.34";
  
-   src = fetchFromGitHub {
-     owner = "SOCI";
+   nativeBuildInputs = [ cmake bcunit ];
+   buildInputs = [ mbedtls ];
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+     group = "BC";
      repo = pname;
      rev = version;
--    sha256 = "06faswdxd2frqr9xnx6bxc7zwarlzsbdi3bqpz7kwdxsjvq41rnb";
-+    sha256 = "sha256-d4GtxDaB+yGfyCnbvnLRUYcrPSMkUF7Opu6+SZd8opM=";
+-    sha256 = "sha256-RfjD+E8FLFNBkwpOohNAKDINHAhSNEkeVArqtjfn2i0=";
++    sha256 = "0bfswwvvdshaahg4jd2j10f0sci8809s4khajd0m6b059zwc7y25";
    };
  
    # Do not build static libraries
--  cmakeFlags = [ "-DSOCI_STATIC=OFF" ];
-+  cmakeFlags = [ "-DSOCI_STATIC=OFF" "-DCMAKE_CXX_STANDARD=11" ];
- 
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ sqlite ];
