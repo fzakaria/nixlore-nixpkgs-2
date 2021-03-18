@@ -1,27 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qt5.qtwebengine: 5.15.2 -> 5.15.3
-Date: Thu, 18 Mar 2021 12:51:57 +0000
-Message-ID: <116724.rc596837803@nixpkgs.nixlore.dev>
-In-Reply-To: <116724.patch.506641394a41@nixpkgs.nixlore.dev>
-References: <116724@nixpkgs.nixlore.dev> <116724.patch.506641394a41@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spdx-license-list-data: 3.11 -> 3.12
+Date: Thu, 18 Mar 2021 12:54:14 +0000
+Message-ID: <116729.rc596840299@nixpkgs.nixlore.dev>
+In-Reply-To: <116729.patch.b710d5929587@nixpkgs.nixlore.dev>
+References: <116729@nixpkgs.nixlore.dev> <116729.patch.b710d5929587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116724#discussion_r596837803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116729#discussion_r596840299
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-> @@ -48,6 +48,35 @@ let
+> diff --git a/pkgs/data/misc/spdx-license-list-data/default.nix b/pkgs/data/misc/spdx-license-list-data/default.nix
+> @@ -2,25 +2,30 @@
 > [...]
-> +        version = "${branchName}-${lib.substring 0 8 rev}";
-> +
-> +        src = fetchgit {
-> +          url = "https://github.com/qt/qtwebengine.git";
-> +          sha256 = "19l1i4sk3pvnwbvz5s97jchqawfz8k1xmjza29bgvkp1zz96r0jx";
-> +          inherit rev branchName;
-> +          leaveDotGit = true;
-> +        };
+>      owner = "spdx";
+>      repo = "license-list-data";
+>      rev = "v${version}";
+> -    sha256 = "1iwyqhh6lh51a47mhfy98zvjan8yjsvlym8qz0isx2i1zzxlj47a";
+> +    sha256 = "09xci8dzblg3d30jf7s43zialbcxlxly03zrkiymcvnzixg8v48f";
+>    };
+>  
+>    phases = [ "unpackPhase" "installPhase" ];
 
-Please use fetchFromGitHub.
+```suggestion
+```
