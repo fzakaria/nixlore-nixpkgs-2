@@ -1,27 +1,30 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liblapack: disable failing tests on darwin
-Date: Thu, 18 Mar 2021 20:35:44 +0000
-Message-ID: <116579.rc597224069@nixpkgs.nixlore.dev>
-In-Reply-To: <116579.rc596574551@nixpkgs.nixlore.dev>
-References: <116579@nixpkgs.nixlore.dev> <116579.rc596574551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xedit: init at 1.2.2
+Date: Thu, 18 Mar 2021 20:37:42 +0000
+Message-ID: <116778.rc597225369@nixpkgs.nixlore.dev>
+In-Reply-To: <116778.patch.c236b3c14ef5@nixpkgs.nixlore.dev>
+References: <116778@nixpkgs.nixlore.dev> <116778.patch.c236b3c14ef5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116579#discussion_r597224069
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116778#discussion_r597225369
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/liblapack/default.nix b/pkgs/development/libraries/science/math/liblapack/default.nix
-> @@ -33,6 +36,26 @@ stdenv.mkDerivation {
+> diff --git a/pkgs/applications/editors/xedit/default.nix b/pkgs/applications/editors/xedit/default.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> +  #  20 - CBLAS-xccblat2 (Failed)
-> +  #  21 - CBLAS-xccblat3 (Failed)
-> +  #  23 - CBLAS-xzcblat2 (Failed)
-> +  #  24 - CBLAS-xzcblat3 (Failed)
-> +  #
-> +  # Upstream issue to track:
-> +  # * https://github.com/Reference-LAPACK/lapack/issues/440
-> +  ctestArgs = lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) "-E '^(CBLAS-(x[sdcz]cblat[23]))$'";
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "xedit";
+> +  version = "1.2.2";
+> +
+> +  src = fetchFromGitLab {
+> +    owner = "xorg/app";
+> +    domain = "gitlab.freedesktop.org";
 
-Done
+```suggestion
+    domain = "gitlab.freedesktop.org";
+    owner = "xorg/app";
+```
