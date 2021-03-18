@@ -1,15 +1,25 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spdx-license-list-data: 3.11 -> 3.12
-Date: Thu, 18 Mar 2021 12:00:02 +0000
-Message-ID: <116729.c801869999@nixpkgs.nixlore.dev>
-In-Reply-To: <116729@nixpkgs.nixlore.dev>
-References: <116729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.PerlMagick: enable hdri
+Date: Thu, 18 Mar 2021 12:00:49 +0000
+Message-ID: <116726.rc596803541@nixpkgs.nixlore.dev>
+In-Reply-To: <116726.rc596777283@nixpkgs.nixlore.dev>
+References: <116726@nixpkgs.nixlore.dev> <116726.rc596777283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116729#issuecomment-801869999
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116726#discussion_r596803541
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have updated the PR to address the nixpkgs-hammering issues raised by @r-rmcgibbo. In this process, I set myself as this package's maintainer.
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -16756,6 +16752,10 @@ let
+>      preConfigure =
+>        ''
+>          sed -i -e 's|my \$INC_magick = .*|my $INC_magick = "-I${pkgs.imagemagick.dev}/include/ImageMagick";|' Makefile.PL
+> +
+> +        # Enable HDRI support to match the native ImageMagick 7 defaults
+> +        # See: https://github.com/ImageMagick/ImageMagick/issues/3402#issuecomment-801195538
+> +        sed -i 's|MAGICKCORE_HDRI_ENABLE=0|MAGICKCORE_HDRI_ENABLE=1|' Makefile.PL
+
+No reason really. It's amended.
