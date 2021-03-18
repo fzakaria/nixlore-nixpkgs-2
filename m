@@ -1,62 +1,50 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "Thomas Churchman" <thomas@kepow.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] python3Packages.hwi: 1.2.1 -> 2.0.0
-Date: Thu, 18 Mar 2021 23:00:38 +0000
-Message-ID: <116796.patch.d80b3b0f6429@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] surge: 1.7.1 -> 1.8.1
+Date: Thu, 18 Mar 2021 23:00:39 +0000
+Message-ID: <116796.patch.d9eefb9dc315@nixpkgs.nixlore.dev>
 In-Reply-To: <116796@nixpkgs.nixlore.dev>
 References: <116796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116796/commits/d80b3b0f64295ee9d91c73b21c03362586ca352c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116796/commits/d9eefb9dc3156d02a5b78a659852e69eadf14b6d
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hwi/default.nix | 15 ++++-----------
- 1 file changed, 4 insertions(+), 11 deletions(-)
+ pkgs/applications/audio/surge/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hwi/default.nix b/pkgs/development/python-modules/hwi/default.nix
-index 7c34235a190b..0b52402ed441 100644
---- a/pkgs/development/python-modules/hwi/default.nix
-+++ b/pkgs/development/python-modules/hwi/default.nix
-@@ -7,28 +7,20 @@
- , libusb1
- , mnemonic
- , pyaes
--, pythonAtLeast
-+, typing-extensions
- }:
+diff --git a/pkgs/applications/audio/surge/default.nix b/pkgs/applications/audio/surge/default.nix
+index 831253246947..ed15d49cfe03 100644
+--- a/pkgs/applications/audio/surge/default.nix
++++ b/pkgs/applications/audio/surge/default.nix
+@@ -4,13 +4,13 @@
  
- buildPythonPackage rec {
-   pname = "hwi";
--  version = "1.2.1";
--  disabled = pythonAtLeast "3.9";
-+  version = "2.0.0";
+ stdenv.mkDerivation rec {
+   pname = "surge";
+-  version = "1.7.1";
++  version = "1.8.1";
  
    src = fetchFromGitHub {
-     owner = "bitcoin-core";
-     repo = "HWI";
-     rev = version;
--    sha256 = "0fs3152lw7y5l9ssr5as8gd739m9lb7wxpv1vc5m77k5nw7l8ax5";
-+    sha256 = "0m8maxhjpfxnkry2l0x8143m1gmds8mbwyd9flnkfipxz0r0xwbr";
+     owner = "surge-synthesizer";
+     repo = pname;
+     rev = "release_${version}";
+-    sha256 = "1b3ccc78vrpzy18w7070zfa250dnd1bww147xxcnj457vd6n065s";
++    sha256 = "0lla860g7zgn9n1zgy14g4j72d5n5y7isyxz2w5xy2fzdpdg24ql";
+     leaveDotGit = true; # for SURGE_VERSION
+     fetchSubmodules = true;
    };
+@@ -20,9 +20,10 @@ stdenv.mkDerivation rec {
  
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "'ecdsa>=0.13.0,<0.14.0'" "'ecdsa'" \
--      --replace "'hidapi>=0.7.99,<0.8.0'" "'hidapi'" \
--      --replace "'mnemonic>=0.18.0,<0.19.0'" "'mnemonic'"
--  '';
--
-   propagatedBuildInputs = [
-     bitbox02
-     ecdsa
-@@ -36,6 +28,7 @@ buildPythonPackage rec {
-     libusb1
-     mnemonic
-     pyaes
-+    typing-extensions
-   ];
+   postPatch = ''
+     substituteInPlace src/common/SurgeStorage.cpp --replace "/usr/share/Surge" "$out/share/surge"
+-    substituteInPlace src/common/gui/PopupEditorDialog.cpp --replace '"zenity' '"${zenity}/bin/zenity'
+     substituteInPlace src/linux/UserInteractionsLinux.cpp --replace '"zenity' '"${zenity}/bin/zenity'
+     substituteInPlace vstgui.surge/vstgui/lib/platform/linux/x11fileselector.cpp --replace /usr/bin/zenity ${zenity}/bin/zenity
++    patchShebangs scripts/linux/emit-vector-piggy
++    patchShebangs scripts/linux/generate-lv2-ttl
+   '';
  
-   # tests require to clone quite a few firmwares
+   installPhase = ''
