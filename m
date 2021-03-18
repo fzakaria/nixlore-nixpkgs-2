@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] oxefmsynth: init at 1.3.5
-Date: Thu, 18 Mar 2021 14:38:12 +0000
-Message-ID: <108859.rc596933153@nixpkgs.nixlore.dev>
-In-Reply-To: <108859.patch.b052255e34da@nixpkgs.nixlore.dev>
-References: <108859@nixpkgs.nixlore.dev> <108859.patch.b052255e34da@nixpkgs.nixlore.dev>
+Date: Thu, 18 Mar 2021 14:38:22 +0000
+Message-ID: <108859.r615469001@nixpkgs.nixlore.dev>
+In-Reply-To: <108859@nixpkgs.nixlore.dev>
+References: <108859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108859#discussion_r596933153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108859#pullrequestreview-615469001
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/oxefmsynth/default.nix b/pkgs/applications/audio/oxefmsynth/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  buildInputs = [ libX11 ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/lib/lxvst
-> +    install -Dm644 oxevst64.so -t $out/lib/lxvst
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-
-```suggestion
-  meta = with lib; {
-```
+Changes requested.
