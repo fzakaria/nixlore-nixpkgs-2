@@ -1,35 +1,46 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Jacek Galowicz" <jacek@galowicz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firmwareLinuxNonfree: 2021-02-08 -> 2021-03-15
-Date: Thu, 18 Mar 2021 11:03:34 +0000
-Message-ID: <116734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firmwareLinuxNonfree: 2021-02-08 -> 2021-03-15
+Date: Thu, 18 Mar 2021 11:03:35 +0000
+Message-ID: <116734.patch.38d6838cf489@nixpkgs.nixlore.dev>
+In-Reply-To: <116734@nixpkgs.nixlore.dev>
+References: <116734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116734/commits/38d6838cf48937e4268e3b4ae128aae6b8f969a0
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This fixes wifi on the raspberry pi 4 image, after the last firmware blob update d7c4ca2 unfortunately had a negative impact on rpi4 wifi.
-
-see also https://github.com/NixOS/nixpkgs/issues/63720
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116734
-base-commit: 800a3dd90970a277e3f6853633bd7faf04d6691e
+ .../linux/firmware/firmware-linux-nonfree/default.nix       | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix b/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
+index 6e7f8d89dde9..b66c4e73084f 100644
+--- a/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
++++ b/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "firmware-linux-nonfree";
+-  version = "2021-02-08";
++  version = "2021-03-15";
+ 
+   src = fetchgit {
+     url = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git";
+     rev = "refs/tags/" + lib.replaceStrings ["-"] [""] version;
+-    sha256 = "0c85cd659312isfz1r87qswsgfhy0rljagcwspnvjljqrh9bsgzq";
++    sha256 = "sha256-BnYqveVFJk/tVYgYuggXgYGcUCZT9iPkCQIi48FOTWc=";
+   };
+ 
+   installFlags = [ "DESTDIR=$(out)" ];
+@@ -17,7 +17,7 @@ stdenvNoCC.mkDerivation rec {
+ 
+   outputHashMode = "recursive";
+   outputHashAlgo = "sha256";
+-  outputHash = "0l4xsgxdvjffad7a98n42nyqy3ihs6m6hy3qsfkqin9z10413x5n";
++  outputHash = "sha256-TzAMGj7IDhzXcFhHAd15aZvAqyN+OKlJTkIhVGoTkIs=";
+ 
+   meta = with lib; {
+     description = "Binary firmware collection packaged by kernel.org";
