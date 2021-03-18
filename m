@@ -1,39 +1,48 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Erin van der Veen" <erin@erinvanderveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] chromiumBeta,chromiumDev: Mark as broken
-Date: Thu, 18 Mar 2021 23:00:58 +0000
-Message-ID: <116796.patch.5e42fea124a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] clean: change to bsd2 license
+Date: Thu, 18 Mar 2021 23:00:59 +0000
+Message-ID: <116796.patch.2e698f6ba749@nixpkgs.nixlore.dev>
 In-Reply-To: <116796@nixpkgs.nixlore.dev>
 References: <116796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116796/commits/5e42fea124a2882cd6ac5e27c9827bdf97c29282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116796/commits/2e698f6ba7494b015303e5275a00741b44eba3b1
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The builds currently fail with (should work with LLVM 12 [0]):
-../../base/check.h:88:3: error: 'nomerge' attribute cannot be applied to a declaration
-  NOMERGE ~CheckError();
-  ^       ~
-../../base/compiler_specific.h:344:19: note: expanded from macro 'NOMERGE'
-#define NOMERGE [[clang::nomerge]]
-                  ^
-1 error generated.
+Clean is released under the bsd2 license as can be seen here:
+https://clean.cs.ru.nl/Download_Clean
 
-[0]: https://github.com/llvm/llvm-project/commit/fb0f7288051eb2745bb9211306f53ff9aa6f73e2
+For the full license, see:
+https://ftp.cs.ru.nl/Clean/Clean30/CleanLicenseConditions.txt
 ---
- pkgs/applications/networking/browsers/chromium/browser.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/compilers/clean/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/browser.nix b/pkgs/applications/networking/browsers/chromium/browser.nix
-index c4a5508b7537..989368f198ca 100644
---- a/pkgs/applications/networking/browsers/chromium/browser.nix
-+++ b/pkgs/applications/networking/browsers/chromium/browser.nix
-@@ -89,5 +89,6 @@ mkChromiumDerivation (base: rec {
-       then ["aarch64-linux" "x86_64-linux"]
-       else [];
-     timeout = 172800; # 48 hours (increased from the Hydra default of 10h)
-+    broken = elem channel [ "beta" "dev" ]; # Build requires LLVM 12
+diff --git a/pkgs/development/compilers/clean/default.nix b/pkgs/development/compilers/clean/default.nix
+index f8121958e292..e360bb05f40d 100644
+--- a/pkgs/development/compilers/clean/default.nix
++++ b/pkgs/development/compilers/clean/default.nix
+@@ -1,7 +1,8 @@
+ { lib, stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation {
+-  name = "clean-3.0";
++  pname = "clean";
++  version = "3.0";
+ 
+   src =
+     if stdenv.hostPlatform.system == "i686-linux" then (fetchurl {
+@@ -45,8 +46,8 @@ stdenv.mkDerivation {
+     '';
+ 
+     homepage = "http://wiki.clean.cs.ru.nl/Clean";
+-    license = lib.licenses.lgpl21;
+-    maintainers = [ lib.maintainers.kkallio ];
++    license = lib.licenses.bsd2;
++    maintainers = [ lib.maintainers.erin ];
+     platforms = [ "i686-linux" "x86_64-linux" ];
    };
- })
+ }
