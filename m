@@ -1,27 +1,27 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spdx-license-list-data: 3.11 -> 3.12
-Date: Thu, 18 Mar 2021 12:58:41 +0000
-Message-ID: <116729.rc596843637@nixpkgs.nixlore.dev>
-In-Reply-To: <116729.rc596840299@nixpkgs.nixlore.dev>
-References: <116729@nixpkgs.nixlore.dev> <116729.rc596840299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wiki-js: init at 2.5.191
+Date: Thu, 18 Mar 2021 13:00:40 +0000
+Message-ID: <116738.rc596845176@nixpkgs.nixlore.dev>
+In-Reply-To: <116738.patch.47cc45ad77ed@nixpkgs.nixlore.dev>
+References: <116738@nixpkgs.nixlore.dev> <116738.patch.47cc45ad77ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116729#discussion_r596843637
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116738#discussion_r596845176
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/misc/spdx-license-list-data/default.nix b/pkgs/data/misc/spdx-license-list-data/default.nix
-> @@ -2,25 +2,30 @@
+> diff --git a/pkgs/servers/web-apps/wiki-js/default.nix b/pkgs/servers/web-apps/wiki-js/default.nix
+> @@ -0,0 +1,25 @@
 > [...]
->      owner = "spdx";
->      repo = "license-list-data";
->      rev = "v${version}";
-> -    sha256 = "1iwyqhh6lh51a47mhfy98zvjan8yjsvlym8qz0isx2i1zzxlj47a";
-> +    sha256 = "09xci8dzblg3d30jf7s43zialbcxlxly03zrkiymcvnzixg8v48f";
->    };
->  
->    phases = [ "unpackPhase" "installPhase" ];
+> +  '';
+> +
+> +  passthru.tests = { inherit (nixosTests) wiki-js; };
+> +
+> +  meta = with lib; {
+> +    homepage = "https://js.wiki/";
+> +    description = "A modern and powerful wiki app built on Node.js";
+> +    license = licenses.agpl3;
 
-I have removed this one.
+agpl3Plus or agpl3Only?
