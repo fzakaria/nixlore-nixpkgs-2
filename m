@@ -1,44 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] lab: 0.20.0 -> 0.21.0
-Date: Thu, 18 Mar 2021 23:01:00 +0000
-Message-ID: <116796.patch.b5e9c378d445@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] sudo: 1.9.6 -> 1.9.6p1
+Date: Thu, 18 Mar 2021 23:01:01 +0000
+Message-ID: <116796.patch.ad0be5fd969f@nixpkgs.nixlore.dev>
 In-Reply-To: <116796@nixpkgs.nixlore.dev>
 References: <116796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116796/commits/b5e9c378d445e99e725bcb8d36b00fd30a054f7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116796/commits/ad0be5fd969f08ec92c311997c03dfd5618785c8
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/git-and-tools/lab/default.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/sudo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/lab/default.nix b/pkgs/applications/version-management/git-and-tools/lab/default.nix
-index a9138fa0c877..856ee616efb7 100644
---- a/pkgs/applications/version-management/git-and-tools/lab/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/lab/default.nix
-@@ -2,18 +2,18 @@
+diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
+index cf4ccd9bcdfa..d8b99c51de2c 100644
+--- a/pkgs/tools/security/sudo/default.nix
++++ b/pkgs/tools/security/sudo/default.nix
+@@ -13,11 +13,11 @@
  
- buildGoModule rec {
-   pname = "lab";
--  version = "0.20.0";
-+  version = "0.21.0";
+ stdenv.mkDerivation rec {
+   pname = "sudo";
+-  version = "1.9.6";
++  version = "1.9.6p1";
  
-   src = fetchFromGitHub {
-     owner = "zaquestion";
-     repo = "lab";
-     rev = "v${version}";
--    sha256 = "sha256-EQqbWM/4CInFNndfD+k7embPUFLXgxRT44e/+Ik2TDs=";
-+    sha256 = "sha256-mkhJmrKpIISd0m0m8fQ9vKuEr6h23BBxK6yo5fB+xcA=";
+   src = fetchurl {
+     url = "https://www.sudo.ws/dist/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-YslYBJLNLn3WJztc/hl1YPLFCKg2SdHOT2HI7gL/OlU=";
++    sha256 = "sha256-qenNwFj6/rnNPr+4ZMgXVeUk2YqgIhUnY/JbzoyjypA=";
    };
  
-   subPackages = [ "." ];
- 
--  vendorSha256 = "sha256-T6kGhje3K2HnR8xRuio6AsYbSwIdbWvAk3ZSnbm1NsA=";
-+  vendorSha256 = "sha256-cf+DVnGjSNV2eZ8S/Vk+VPlykoSjngrQuPeA9IshBUg=";
- 
-   doCheck = false;
- 
+   prePatch = ''
