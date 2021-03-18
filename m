@@ -1,59 +1,37 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/bird: add services.bird*.checkConfig option
-Date: Thu, 18 Mar 2021 13:27:37 +0000
-Message-ID: <116743.patch.7d266264cec7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/bird: check config during reload
+Date: Thu, 18 Mar 2021 13:27:38 +0000
+Message-ID: <116743.patch.2b03d3a1cf8b@nixpkgs.nixlore.dev>
 In-Reply-To: <116743@nixpkgs.nixlore.dev>
 References: <116743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116743/commits/7d266264cec7f338bd22d74e573332c1cbbcbcf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116743/commits/2b03d3a1cf8b756b553d9e09a0b530f38404fcbc
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is useful when the config doesn't entirely live in the Nix store,
-but is configured to include mutable config files written at runtime.
+`birdc configure` seems to not return a nonzero exit code if the reload
+failed.
+
+Context: https://bird.network.cz/pipermail/bird-users/2018-January/011858.html
 
 Co-Authored-By: Puck Meerburg <puck@puck.moe>
 ---
- nixos/modules/services/networking/bird.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ nixos/modules/services/networking/bird.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/networking/bird.nix b/nixos/modules/services/networking/bird.nix
-index 4ae35875c0f0..52ea3a409206 100644
+index 52ea3a409206..6d7e7760d94e 100644
 --- a/nixos/modules/services/networking/bird.nix
 +++ b/nixos/modules/services/networking/bird.nix
-@@ -1,7 +1,7 @@
- { config, lib, pkgs, ... }:
- 
- let
--  inherit (lib) mkEnableOption mkIf mkOption types;
-+  inherit (lib) mkEnableOption mkIf mkOption optionalString types;
- 
-   generic = variant:
-     let
-@@ -26,6 +26,14 @@ let
-               <link xlink:href='http://bird.network.cz/'/>
-             '';
-           };
-+          checkConfig = mkOption {
-+            type = types.bool;
-+            default = true;
-+            description = ''
-+              Whether the config should be checked at build time.
-+              Disabling this might become necessary if the config includes files not present during build time.
-+            '';
-+          };
-         };
-       };
- 
-@@ -36,7 +44,7 @@ let
-         environment.etc."bird/${variant}.conf".source = pkgs.writeTextFile {
-           name = "${variant}.conf";
-           text = cfg.config;
--          checkPhase = ''
-+          checkPhase = optionalString cfg.checkConfig ''
-             ${pkg}/bin/${birdBin} -d -p -c $out
-           '';
-         };
+@@ -58,7 +58,7 @@ let
+             Type = "forking";
+             Restart = "on-failure";
+             ExecStart = "${pkg}/bin/${birdBin} -c /etc/bird/${variant}.conf -u ${variant} -g ${variant}";
+-            ExecReload = "${pkg}/bin/${birdc} configure";
++            ExecReload = "/bin/sh -c '${pkg}/bin/${birdBin} -c /etc/bird/${variant}.conf -p && ${pkg}/bin/${birdc} configure'";
+             ExecStop = "${pkg}/bin/${birdc} down";
+             CapabilityBoundingSet = [ "CAP_CHOWN" "CAP_FOWNER" "CAP_DAC_OVERRIDE" "CAP_SETUID" "CAP_SETGID"
+                                       # see bird/sysdep/linux/syspriv.h
