@@ -1,36 +1,36 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] moarvm: 2020.12 -> 2021.02
-Date: Thu, 18 Mar 2021 10:47:33 +0000
-Message-ID: <116733.patch.8aea46b3d27f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] rakudo: 2020.12 -> 2021.02.1
+Date: Thu, 18 Mar 2021 10:47:34 +0000
+Message-ID: <116733.patch.d34c7d51486a@nixpkgs.nixlore.dev>
 In-Reply-To: <116733@nixpkgs.nixlore.dev>
 References: <116733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116733/commits/8aea46b3d27ff8ba91585bd547d43b5bf6dae955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116733/commits/d34c7d51486a19f5aff3869a6a7d14baac2d54b5
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/rakudo/moarvm.nix | 4 ++--
+ pkgs/development/interpreters/rakudo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/rakudo/moarvm.nix b/pkgs/development/interpreters/rakudo/moarvm.nix
-index f833c153b964..e5baacf5c295 100644
---- a/pkgs/development/interpreters/rakudo/moarvm.nix
-+++ b/pkgs/development/interpreters/rakudo/moarvm.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/interpreters/rakudo/default.nix b/pkgs/development/interpreters/rakudo/default.nix
+index 99a812905d42..358b8663196b 100644
+--- a/pkgs/development/interpreters/rakudo/default.nix
++++ b/pkgs/development/interpreters/rakudo/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "moarvm";
+   pname = "rakudo";
 -  version = "2020.12";
-+  version = "2021.02";
++  version = "2021.02.1";
  
    src = fetchurl {
-     url = "https://www.moarvm.org/releases/MoarVM-${version}.tar.gz";
--    sha256 = "18iys1bdb92asggrsz7sg1hh76j7kq63c3fgg33fnla18qf4z488";
-+    sha256 = "08ri9mvbk97qfxcy6lj4cb7j3a789ck052m2vqfhis3vkrkw780r";
-    };
+     url    = "https://www.rakudo.org/dl/rakudo/rakudo-${version}.tar.gz";
+-    sha256 = "1g3ciwhlac85d6l2kqslw8pm4bjjd1z79m1c5ll0fxmr6awgpk67";
++    sha256 = "1xwqx4357bw7h5pdmwxm5wxh8wjvrcdk4rvr3wyrhg1wzy5qvsn8";
+   };
  
-   buildInputs = [ perl ] ++ lib.optionals stdenv.isDarwin [ CoreServices ApplicationServices ];
+   buildInputs = [ icu zlib gmp perl ];
