@@ -1,58 +1,62 @@
-From: "Alvar Penning" <post@0x21.biz>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spdx-license-list-data: 3.11 -> 3.12
-Date: Thu, 18 Mar 2021 09:58:40 +0000
-Message-ID: <116729.patch.b710d5929587@nixpkgs.nixlore.dev>
-In-Reply-To: <116729@nixpkgs.nixlore.dev>
-References: <116729@nixpkgs.nixlore.dev>
+Subject: Re: Julia 1.6.0
+Date: Thu, 18 Mar 2021 10:00:46 +0000
+Message-ID: <116697.c801789381@nixpkgs.nixlore.dev>
+In-Reply-To: <116697@nixpkgs.nixlore.dev>
+References: <116697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116729/commits/b710d59295875d6b7813f61f84c8d18889e8cc8a
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116697#issuecomment-801789381
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/spdx-license-list-data/default.nix     | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+I'm getting a curl issue what was not resolved by adding curl in a bunch of places
 
-diff --git a/pkgs/data/misc/spdx-license-list-data/default.nix b/pkgs/data/misc/spdx-license-list-data/default.nix
-index 19f02a16f470..f4ab4c058512 100644
---- a/pkgs/data/misc/spdx-license-list-data/default.nix
-+++ b/pkgs/data/misc/spdx-license-list-data/default.nix
-@@ -2,25 +2,28 @@
- 
- stdenv.mkDerivation rec {
-   pname = "spdx-license-list-data";
--  version = "3.11";
-+  version = "3.12";
- 
-   src = fetchFromGitHub {
-     owner = "spdx";
-     repo = "license-list-data";
-     rev = "v${version}";
--    sha256 = "1iwyqhh6lh51a47mhfy98zvjan8yjsvlym8qz0isx2i1zzxlj47a";
-+    sha256 = "09xci8dzblg3d30jf7s43zialbcxlxly03zrkiymcvnzixg8v48f";
-   };
- 
--  phases = [ "unpackPhase" "installPhase" ];
--
-   installPhase = ''
-+    runHook preInstall
-+
-     install -vDt $out/json json/licenses.json
-+
-+    runHook postInstall
-   '';
- 
--  meta = {
-+  meta = with lib; {
-     description = "Various data formats for the SPDX License List";
-     homepage = "https://github.com/spdx/license-list-data";
--    license = lib.licenses.cc0;
--    platforms = lib.platforms.all;
-+    license = licenses.cc0;
-+    maintainers = with maintainers; [ oxzi ];
-+    platforms = platforms.all;
-   };
- }
+Edit: ah, I see https://github.com/JuliaLang/julia/pull/37340
+
+```diff
+diff --git a/pkgs/development/compilers/julia/1.5.nix b/pkgs/development/compilers/julia/1.5.nix
+index a523336b7b9..5ac0b896c02 100644
+--- a/pkgs/development/compilers/julia/1.5.nix
++++ b/pkgs/development/compilers/julia/1.5.nix
+@@ -18,9 +18,10 @@ with lib;
+
+ let
+   majorVersion = "1";
+-  minorVersion = "5";
+-  maintenanceVersion = "3";
+-  src_sha256 = "sha256:0jds8lrhk4hfdv7dg5p2ibzin9ivga7wrx7zwcmz6dqp3x792n1i";
++  minorVersion = "6";
++  maintenanceVersion = "0-rc3";
++  url = "https://github.com/JuliaLang/julia/releases/download/v1.6.0-rc3/julia-1.6.0-rc3-full.tar.gz";
++  src_sha256 = "sha256-VhQrs19jYQY+Xd2jEwiCNYoOpOi+3eBKrLuuimKDwlU=";
+   version = "${majorVersion}.${minorVersion}.${maintenanceVersion}";
+ in
+
+@@ -62,10 +63,10 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     arpack fftw fftwSinglePrec libgit2 libunwind mpfr
+     pcre2.dev blas lapack openlibm openspecfun readline utf8proc
+-    zlib
++    zlib curl
+   ] ++ lib.optionals stdenv.isDarwin [CoreServices ApplicationServices];
+
+-  nativeBuildInputs = [ curl gfortran m4 makeWrapper patchelf perl python2 which cmake ];
++  nativeBuildInputs = [ gfortran m4 makeWrapper patchelf perl python2 which cmake curl ];
+
+   makeFlags =
+     let
+@@ -116,7 +117,7 @@ stdenv.mkDerivation rec {
+
+   LD_LIBRARY_PATH = makeLibraryPath [
+     arpack fftw fftwSinglePrec libgit2 mpfr blas openlibm
+-    openspecfun pcre2 lapack
++    openspecfun pcre2 lapack curl
+   ];
+
+   # Julia's tests require read/write access to $HOME
+   ```
+   
+   https://gist.github.com/aaronjanse/aab710f27ca5fb60b5018cff532b6d61
