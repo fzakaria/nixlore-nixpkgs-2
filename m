@@ -1,32 +1,27 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darwin/make-bootstrap-tools: avoid brotli dependency
-Date: Thu, 18 Mar 2021 19:34:41 +0000
-Message-ID: <116773.patch.bcd7b0dd5d6b@nixpkgs.nixlore.dev>
-In-Reply-To: <116773@nixpkgs.nixlore.dev>
-References: <116773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblapack: disable failing tests on darwin
+Date: Thu, 18 Mar 2021 19:45:17 +0000
+Message-ID: <116579.rc597193436@nixpkgs.nixlore.dev>
+In-Reply-To: <116579.rc596574551@nixpkgs.nixlore.dev>
+References: <116579@nixpkgs.nixlore.dev> <116579.rc596574551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116773/commits/bcd7b0dd5d6b48db6640888c6f791a4908568177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116579#discussion_r597193436
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed as of e3d19670a0f6b012aac5e05b50951d8a991ba143
----
- pkgs/stdenv/darwin/make-bootstrap-tools.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/science/math/liblapack/default.nix b/pkgs/development/libraries/science/math/liblapack/default.nix
+> @@ -33,6 +36,26 @@ stdenv.mkDerivation {
+> [...]
+> +  #  20 - CBLAS-xccblat2 (Failed)
+> +  #  21 - CBLAS-xccblat3 (Failed)
+> +  #  23 - CBLAS-xzcblat2 (Failed)
+> +  #  24 - CBLAS-xzcblat3 (Failed)
+> +  #
+> +  # Upstream issue to track:
+> +  # * https://github.com/Reference-LAPACK/lapack/issues/440
+> +  ctestArgs = lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) "-E '^(CBLAS-(x[sdcz]cblat[23]))$'";
 
-diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-index 1d5abdc8b4a6..7b68c877a6ef 100644
---- a/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-+++ b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-@@ -18,7 +18,7 @@ in rec {
-   bzip2_ = bzip2.override (args: { linkStatic = true; });
- 
-   # Avoid messing with libkrb5 and libnghttp2.
--  curl_ = curl.override (args: { gssSupport = false; http2Support = false; });
-+  curl_ = curlMinimal.override (args: { gssSupport = false; http2Support = false; });
- 
-   build = stdenv.mkDerivation {
-     name = "stdenv-bootstrap-tools";
+Are we ok with just pushing this suggestion to staging-next as a fixup commit then?
