@@ -1,31 +1,21 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] qutebrowser: add pynacl for qute-keepassxc
-Date: Thu, 18 Mar 2021 09:22:32 +0000
-Message-ID: <116724.patch.3a711876fcd0@nixpkgs.nixlore.dev>
-In-Reply-To: <116724@nixpkgs.nixlore.dev>
-References: <116724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymazda: 0.0.9 -> 0.0.10
+Date: Thu, 18 Mar 2021 09:22:54 +0000
+Message-ID: <116712.c801765674@nixpkgs.nixlore.dev>
+In-Reply-To: <116712@nixpkgs.nixlore.dev>
+References: <116712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116724/commits/3a711876fcd0eaef47eb3c8f2d06e0cdda7bbd04
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116712#issuecomment-801765674
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requested by @wedens.
----
- pkgs/applications/networking/browsers/qutebrowser/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 116712` at 74175d61 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-index 593b1ec2718f..6fa585e7ded4 100644
---- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
-+++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-@@ -60,6 +60,7 @@ in mkDerivationWith python3Packages.buildPythonApplication rec {
-     # scripts and userscripts libs
-     tldextract beautifulsoup4
-     pyreadability pykeepass stem
-+    pynacl
-     # extensive ad blocking
-     adblock
-   ]
+  3 packages built successfully:
+
+- home-assistant
+- python38Packages.pymazda <https://gist.github.com/520775185ba3285d68a9fff903146d9f>
+- python39Packages.pymazda <https://gist.github.com/8674ceda4682590572f33cacdc98362a>
