@@ -1,27 +1,15 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "heijligen" <heijligen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gomobile: init at 2020-06-22
-Date: Thu, 18 Mar 2021 15:22:38 +0000
-Message-ID: <116747.rc596974075@nixpkgs.nixlore.dev>
-In-Reply-To: <116747.rc596904732@nixpkgs.nixlore.dev>
-References: <116747@nixpkgs.nixlore.dev> <116747.rc596904732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio: add wayland to buildInputs
+Date: Thu, 18 Mar 2021 15:30:21 +0000
+Message-ID: <116742.c802022734@nixpkgs.nixlore.dev>
+In-Reply-To: <116742@nixpkgs.nixlore.dev>
+References: <116742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116747#discussion_r596974075
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116742#issuecomment-802022734
+X-GitHub-Login: heijligen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/gomobile/default.nix b/pkgs/development/mobile/gomobile/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +{ xcodeWrapperArgs ? { }
-> +, xcodeWrapper ? xcodeenv.composeXcodeWrapper xcodeWrapperArgs
-> +, androidPkgs ? androidenv.androidPkgs_9_0.androidsdk }:
-> +
-> +let
-> +  inherit (stdenv) isDarwin;
-> +  inherit (lib) optional strings;
-> +in buildGoPackage rec {
-
-I can build it with `doCheck = false` but not sure if that's advised...
+@SuperSandro2000 `obs-ndi` requires `nix-prefetch-url` and therefore can't be build automatically
