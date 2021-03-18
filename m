@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tfk8s: 0.1.0 -> 0.1.2
-Date: Thu, 18 Mar 2021 22:41:37 +0000
-Message-ID: <116765.c802358901@nixpkgs.nixlore.dev>
-In-Reply-To: <116765@nixpkgs.nixlore.dev>
-References: <116765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nss: 3.62 -> 3.63
+Date: Thu, 18 Mar 2021 22:42:02 +0000
+Message-ID: <116771.c802359142@nixpkgs.nixlore.dev>
+In-Reply-To: <116771@nixpkgs.nixlore.dev>
+References: <116771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116765#issuecomment-802358901
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116771#issuecomment-802359142
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why is it trying to download things for aarch64?
+Both firefoxes build for me with this nss+nspr pair, so I trust they will be fine.  As we don't need to hurry, I'd probably still wait for the release notes.
