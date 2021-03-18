@@ -1,25 +1,31 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "thmzlt" <thmzlt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlint: 0.1.10 -> 0.2.0
-Date: Thu, 18 Mar 2021 22:52:22 +0000
-Message-ID: <116785.rc597294618@nixpkgs.nixlore.dev>
-In-Reply-To: <116785.rc597286112@nixpkgs.nixlore.dev>
-References: <116785@nixpkgs.nixlore.dev> <116785.rc597286112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fluxcd: 0.8.2 -> 0.10.0
+Date: Thu, 18 Mar 2021 22:53:00 +0000
+Message-ID: <116794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116785#discussion_r597294618
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116794
+X-GitHub-Login: thmzlt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-> @@ -211,12 +211,12 @@ in
->      '';
->    };
->  
-> -  pg_query = attrs: lib.optionalAttrs (attrs.version == "1.3.0") {
-> +  pg_query = attrs: lib.optionalAttrs (attrs.version == "2.0.1") {
+###### Motivation for this change
 
-I've pushed a version which selects either the old or new libpg_query according to the gem version: this should fix the gitlab build, but I'm on darwin so can't easily test it locally.
+###### Things done
 
-There's still an open question about whether the gitlab-pg_query definition is still needed.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116794
+base-commit: 00cecf2731ad470adf0f5d71cc8200b57bdcafe6
