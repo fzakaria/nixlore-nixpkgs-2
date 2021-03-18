@@ -1,19 +1,36 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.PerlMagick: enable hdri
-Date: Thu, 18 Mar 2021 11:51:27 +0000
-Message-ID: <116726.r615291718@nixpkgs.nixlore.dev>
-In-Reply-To: <116726@nixpkgs.nixlore.dev>
-References: <116726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab: 13.8.5 -> 13.8.6
+Date: Thu, 18 Mar 2021 11:56:01 +0000
+Message-ID: <116740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116726#pullrequestreview-615291718
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116740
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://about.gitlab.com/releases/2021/03/17/security-release-gitlab-13-9-4-released/
 
-LGTM
+This is an unscheduled release that fixes a **remote code execution** vulnerability.
+So I'd like to merge it soon if there are no concerns.
 
-Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116740
+base-commit: de4012ac80df34f1b77f07c70e935e4908729e71
