@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bcc32" <bcc32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rspamd: 2.6 -> 2.7
-Date: Thu, 18 Mar 2021 17:16:30 +0000
-Message-ID: <115541.merged.1616087790@nixpkgs.nixlore.dev>
-In-Reply-To: <115541@nixpkgs.nixlore.dev>
-References: <115541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages: recurse into all ocamlPackages sets
+Date: Thu, 18 Mar 2021 18:07:01 +0000
+Message-ID: <115246.r615718617@nixpkgs.nixlore.dev>
+In-Reply-To: <115246@nixpkgs.nixlore.dev>
+References: <115246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115541
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115246#pullrequestreview-615718617
+X-GitHub-Login: bcc32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b50a4339fb299937e250382a196a14f21651c52b.
+Approved.
+
+Reviewed-by: bcc32 <bcc32@users.noreply.github.com>
