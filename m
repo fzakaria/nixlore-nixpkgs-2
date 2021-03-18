@@ -1,45 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.configargparse: 1.3 -> 1.4
-Date: Thu, 18 Mar 2021 11:36:09 +0000
-Message-ID: <116540.c801849209@nixpkgs.nixlore.dev>
-In-Reply-To: <116540@nixpkgs.nixlore.dev>
-References: <116540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: Add withPlugins
+Date: Thu, 18 Mar 2021 12:03:32 +0000
+Message-ID: <116547.rc596805110@nixpkgs.nixlore.dev>
+In-Reply-To: <116547.patch.6f508c23222e@nixpkgs.nixlore.dev>
+References: <116547@nixpkgs.nixlore.dev> <116547.patch.6f508c23222e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116540#issuecomment-801849209
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116547#discussion_r596805110
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116540` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
+> @@ -71,6 +71,35 @@ let
+> [...]
+> +          let
+> +            name = lib.strings.getName drv;
+> +          in
+> +          {
+> +            name =
+> +              (lib.strings.removePrefix "tree-sitter-"
+> +                (lib.strings.removeSuffix "-grammar" name))
+> +              + stdenv.hostPlatform.extensions.sharedLibrary;
 
-  27 packages built:
-
-- acpilight
-- bashup-events32
-- bashup-events44
-- certbot (letsencrypt ,python38Packages.certbot)
-- certbot-full
-- coursera-dl
-- gixy
-- keepkey_agent (python38Packages.keepkey_agent)
-- ledger_agent (python38Packages.ledger_agent)
-- linkchecker
-- python38Packages.ConfigArgParse
-- python38Packages.certbot-dns-cloudflare
-- python38Packages.certbot-dns-rfc2136
-- python38Packages.certbot-dns-route53
-- python38Packages.libagent
-- trezor_agent (python38Packages.trezor_agent)
-- xml2rfc (python38Packages.xml2rfc)
-- python39Packages.ConfigArgParse
-- python39Packages.certbot
-- python39Packages.certbot-dns-cloudflare
-- python39Packages.certbot-dns-rfc2136
-- python39Packages.certbot-dns-route53
-- resholve
-- rofimoji
-- snakemake
-- styx
-- yle-dl
+isn't this opiniated ?
