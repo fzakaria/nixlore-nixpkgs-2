@@ -1,70 +1,121 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dot-merlin-reader: 3.4.2 -> 4.1
-Date: Thu, 18 Mar 2021 16:17:52 +0000
-Message-ID: <116756.patch.9f536e0d5d4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages_4_{11,12}: merlin: 3.4.2 -> 4.1
+Date: Thu, 18 Mar 2021 16:17:53 +0000
+Message-ID: <116756.patch.9276e328d4be@nixpkgs.nixlore.dev>
 In-Reply-To: <116756@nixpkgs.nixlore.dev>
 References: <116756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116756/commits/9f536e0d5d4ce39d69906e7859bb2e79731d8ece
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116756/commits/9276e328d4beaf6698536bcc9cf5d10cfa8ffc86
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-4.1 uncoupled the versions between merlin and dot-merlin-reader which
-means we can and must update them independently of each other since
-merlin 4.1 is only available in specific versions for OCaml 4.11 and
-4.12 respectively.
-
-Therefore merlin now fetches its own source instead of inheriting it
-from dot-merlin-reader.
+Add nix expression for the OCaml-version specific versions of merlin
+4.1 and conditionally call it in ocaml-packages.nix.
 ---
- pkgs/development/tools/ocaml/merlin/default.nix           | 8 +++++++-
- pkgs/development/tools/ocaml/merlin/dot-merlin-reader.nix | 8 ++++----
- 2 files changed, 11 insertions(+), 5 deletions(-)
+ pkgs/development/tools/ocaml/merlin/4.x.nix | 77 +++++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix           |  5 +-
+ 2 files changed, 81 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/tools/ocaml/merlin/4.x.nix
 
-diff --git a/pkgs/development/tools/ocaml/merlin/default.nix b/pkgs/development/tools/ocaml/merlin/default.nix
-index ce168084f2c6..1c9b549d6120 100644
---- a/pkgs/development/tools/ocaml/merlin/default.nix
-+++ b/pkgs/development/tools/ocaml/merlin/default.nix
-@@ -3,8 +3,14 @@
- 
- buildDunePackage rec {
-   pname = "merlin";
-+  version = "3.4.2";
- 
--  inherit (dot-merlin-reader) src version useDune2;
-+  src = fetchurl {
-+    url = "https://github.com/ocaml/merlin/releases/download/v${version}/merlin-v${version}.tbz";
-+    sha256 = "e1b7b897b11119d92995c558530149fd07bd67a4aaf140f55f3c4ffb5e882a81";
+diff --git a/pkgs/development/tools/ocaml/merlin/4.x.nix b/pkgs/development/tools/ocaml/merlin/4.x.nix
+new file mode 100644
+index 000000000000..77595169565f
+--- /dev/null
++++ b/pkgs/development/tools/ocaml/merlin/4.x.nix
+@@ -0,0 +1,77 @@
++{ lib
++, substituteAll
++, fetchurl
++, ocaml
++, dune_2
++, buildDunePackage
++, yojson
++, csexp
++, result
++, dot-merlin-reader
++, jq
++, menhir
++}:
++
++let
++  merlinVersion = "4.1";
++
++  hashes = {
++    "4.1-411" = "9e2e6fc799c93ce1f2c7181645eafa37f64e43ace062b69218e1c29ac459937d";
++    "4.1-412" = "fb4caede73bdb8393bd60e31792af74b901ae2d319ac2f2a2252c694d2069d8d";
 +  };
 +
++  ocamlVersionShorthand = lib.concatStrings
++    (lib.take 2 (lib.splitVersion ocaml.version));
++
++  version = "${merlinVersion}-${ocamlVersionShorthand}";
++in
++
++if !lib.hasAttr version hashes
++then builtins.throw "merlin ${merlinVersion} is not available for OCaml ${ocaml.version}"
++else
++
++buildDunePackage {
++  pname = "merlin";
++  inherit version;
++
++  src = fetchurl {
++    url = "https://github.com/ocaml/merlin/releases/download/v${version}/merlin-v${version}.tbz";
++    sha256 = hashes."${version}";
++  };
++
++  patches = [
++    (substituteAll {
++      src = ./fix-paths.patch;
++      dot_merlin_reader = "${dot-merlin-reader}/bin/dot-merlin-reader";
++      dune = "${dune_2}/bin/dune";
++    })
++  ];
++
 +  useDune2 = true;
++
++  buildInputs = [
++    dot-merlin-reader
++    yojson
++    csexp
++    result
++  ];
++
++  doCheck = true;
++  checkPhase = ''
++    runHook preCheck
++    patchShebangs tests/merlin-wrapper
++    dune runtest # filtering with -p disables tests
++    runHook postCheck
++  '';
++  checkInputs = [
++    jq
++    menhir
++  ];
++
++  meta = with lib; {
++    description = "An editor-independent tool to ease the development of programs in OCaml";
++    homepage = "https://github.com/ocaml/merlin";
++    license = licenses.mit;
++    maintainers = [ maintainers.vbgl maintainers.sternenseemann ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index fd8165085f08..aa7f2f7b19ed 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -620,7 +620,10 @@ let
  
-   minimumOCamlVersion = "4.02.3";
+     menhir = callPackage ../development/ocaml-modules/menhir { };
  
-diff --git a/pkgs/development/tools/ocaml/merlin/dot-merlin-reader.nix b/pkgs/development/tools/ocaml/merlin/dot-merlin-reader.nix
-index 009998a3f851..3539f087b25d 100644
---- a/pkgs/development/tools/ocaml/merlin/dot-merlin-reader.nix
-+++ b/pkgs/development/tools/ocaml/merlin/dot-merlin-reader.nix
-@@ -4,15 +4,15 @@ with ocamlPackages;
+-    merlin = callPackage ../development/tools/ocaml/merlin { };
++    merlin =
++      if lib.versionAtLeast ocaml.version "4.11"
++      then callPackage ../development/tools/ocaml/merlin/4.x.nix { }
++      else callPackage ../development/tools/ocaml/merlin { };
  
- buildDunePackage rec {
-   pname = "dot-merlin-reader";
--  version = "3.4.2";
-+  version = "4.1";
+     merlin-extend = callPackage ../development/ocaml-modules/merlin-extend { };
  
-   useDune2 = true;
- 
--  minimumOCamlVersion = "4.02.1";
-+  minimumOCamlVersion = "4.06";
- 
-   src = fetchurl {
--    url = "https://github.com/ocaml/merlin/releases/download/v${version}/merlin-v${version}.tbz";
--    sha256 = "109ai1ggnkrwbzsl1wdalikvs1zx940m6n65jllxj68in6bvidz1";
-+    url = "https://github.com/ocaml/merlin/releases/download/v${version}/dot-merlin-reader-v${version}.tbz";
-+    sha256 = "14a36d6fb8646a5df4530420a7861722f1a4ee04753717947305e3676031e7cd";
-   };
- 
-   buildInputs = [ yojson csexp result ];
