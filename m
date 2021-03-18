@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpm2targz: init at 2021.03.16
-Date: Thu, 18 Mar 2021 15:55:25 +0000
-Message-ID: <116469.merged.1616082925@nixpkgs.nixlore.dev>
-In-Reply-To: <116469@nixpkgs.nixlore.dev>
-References: <116469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbview: init at 2.0
+Date: Thu, 18 Mar 2021 17:10:13 +0000
+Message-ID: <116450.rc597079878@nixpkgs.nixlore.dev>
+In-Reply-To: <116450.rc596649502@nixpkgs.nixlore.dev>
+References: <116450@nixpkgs.nixlore.dev> <116450.rc596649502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116469
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116450#discussion_r597079878
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af6d8c71d5edde2362fe5b32a87530d7bbf1d7b6.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -3316,6 +3316,9 @@ in
+>  
+>    usbsdmux = callPackage ../development/tools/misc/usbsdmux { };
+>  
+> +  usbview = callPackage ../tools/misc/usbview {
+> +  };
+
+Fixed.
