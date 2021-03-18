@@ -1,31 +1,44 @@
-From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
+From: "Mrinal Purohit" <github@mrinalpurohit.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] google-cloud-sdk: 328.0.0 -> 332.0.0
-Date: Thu, 18 Mar 2021 05:33:40 +0000
-Message-ID: <116703@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] google-cloud-sdk: 328.0.0 -> 332.0.0
+Date: Thu, 18 Mar 2021 05:33:41 +0000
+Message-ID: <116703.patch.3f7a86cf65a7@nixpkgs.nixlore.dev>
+In-Reply-To: <116703@nixpkgs.nixlore.dev>
+References: <116703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116703/commits/3f7a86cf65a7fda79bb2b2a638da34c92c9d07b5
 X-GitHub-Login: iAmMrinal0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116703
-base-commit: 4307699fdbdd687c22548cd5eed381a690edc93f
+ pkgs/tools/admin/google-cloud-sdk/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
+index 1d585514f7e0..7ae644d15bbe 100644
+--- a/pkgs/tools/admin/google-cloud-sdk/default.nix
++++ b/pkgs/tools/admin/google-cloud-sdk/default.nix
+@@ -21,18 +21,18 @@ let
+   sources = name: system: {
+     x86_64-darwin = {
+       url = "${baseUrl}/${name}-darwin-x86_64.tar.gz";
+-      sha256 = "sha256-aHFwcynt4xQ0T1J+OTSxgttU9W3VFJAqCwmQSdVg8Fk=";
++      sha256 = "09jhcv0ysq37k06b4rw3f9w33spvkkxx7fydraikm3zzvy28l58x";
+     };
+ 
+     x86_64-linux = {
+       url = "${baseUrl}/${name}-linux-x86_64.tar.gz";
+-      sha256 = "sha256-MfldToK7ZfdWZiZnI1qKI1o/dSiUcysxzUkTYMVZ5u4=";
++      sha256 = "1971fz8cv69y7kvirgw9n0xr7z9b1yyh4y43mg10lvv3glx46xcy";
+     };
+   }.${system};
+ 
+ in stdenv.mkDerivation rec {
+   pname = "google-cloud-sdk";
+-  version = "328.0.0";
++  version = "332.0.0";
+ 
+   src = fetchurl (sources "${pname}-${version}" stdenv.hostPlatform.system);
+ 
