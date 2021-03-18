@@ -1,33 +1,43 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <milan@petabyte.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gitlab: add option for tls wrapper-mode smtp
-Date: Thu, 18 Mar 2021 23:54:57 +0000
-Message-ID: <116801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gitlab: add option for tls wrapper-mode smtp
+Date: Thu, 18 Mar 2021 23:54:58 +0000
+Message-ID: <116801.patch.1d86482e2d94@nixpkgs.nixlore.dev>
+In-Reply-To: <116801@nixpkgs.nixlore.dev>
+References: <116801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116801/commits/1d86482e2d94847dd338efc2af596e950580b04d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is required when SMTP with TLS wrapped-mode on port 465 is used as shown [here](https://docs.gitlab.com/omnibus/settings/smtp.html#ovh).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116801
-base-commit: 4e415a8e063735fe231a77847064a08abd6d7f99
+ nixos/modules/services/misc/gitlab.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index 1d45af36349c..c9dd10ec5572 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -196,6 +196,7 @@ let
+         domain: "${cfg.smtp.domain}",
+         ${optionalString (cfg.smtp.authentication != null) "authentication: :${cfg.smtp.authentication},"}
+         enable_starttls_auto: ${boolToString cfg.smtp.enableStartTLSAuto},
++        tls: ${boolToString cfg.smtp.tls},
+         ca_file: "/etc/ssl/certs/ca-certificates.crt",
+         openssl_verify_mode: '${cfg.smtp.opensslVerifyMode}'
+       }
+@@ -463,6 +464,12 @@ in {
+           description = "Whether to try to use StartTLS.";
+         };
+ 
++        tls = mkOption {
++          type = types.bool;
++          default = false;
++          description = "Whether to use TLS wrapper-mode.";
++        };
++
+         opensslVerifyMode = mkOption {
+           type = types.str;
+           default = "peer";
