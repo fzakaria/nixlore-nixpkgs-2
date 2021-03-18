@@ -1,29 +1,37 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages_4_{11,12}: merlin: 3.4.2 -> 4.1; dot-merlin-reader: 3.4.2 -> 4.1
+Subject: [PATCH 0/1] sqlint: 0.1.10 -> 0.2.0
 Date: Thu, 18 Mar 2021 21:04:12 +0000
-Message-ID: <116756.rc597241064@nixpkgs.nixlore.dev>
-In-Reply-To: <116756.patch.9276e328d4be@nixpkgs.nixlore.dev>
-References: <116756@nixpkgs.nixlore.dev> <116756.patch.9276e328d4be@nixpkgs.nixlore.dev>
+Message-ID: <116785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116756#discussion_r597241064
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116785
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/merlin/4.x.nix b/pkgs/development/tools/ocaml/merlin/4.x.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +    menhir
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "An editor-independent tool to ease the development of programs in OCaml";
-> +    homepage = "https://github.com/ocaml/merlin";
-> +    license = licenses.mit;
-> +    maintainers = [ maintainers.vbgl maintainers.sternenseemann ];
+###### Motivation for this change
 
-```suggestion
-    maintainers = with maintainers; [ vbgl sternenseemann ];
-```
+New release with support for PostgreSQL 12 and 13 syntax.
+
+- Updates libpg_query to 2.0.0 in gem config, used by pg_query gem 2.0.1
+- Remove redundant gem config override in sqlint expression
+- Add myself as a maintainer
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116785
+base-commit: 296c47d7b225445adeda4cad61a2031180099a75
