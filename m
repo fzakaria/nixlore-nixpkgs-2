@@ -1,44 +1,32 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kapp: install completion
-Date: Thu, 18 Mar 2021 09:02:36 +0000
-Message-ID: <116719.patch.cc563d84328b@nixpkgs.nixlore.dev>
-In-Reply-To: <116719@nixpkgs.nixlore.dev>
-References: <116719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pymitv: 1.4.3 -> 1.5.0
+Date: Thu, 18 Mar 2021 09:04:36 +0000
+Message-ID: <116720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116719/commits/cc563d84328bd3e77802a2ea02f2f2e6c1394253
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116720
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/kapp/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Update to latest upstream release 1.5.0
 
-diff --git a/pkgs/tools/networking/kapp/default.nix b/pkgs/tools/networking/kapp/default.nix
-index dfb641348714..2ff2fd8daec1 100644
---- a/pkgs/tools/networking/kapp/default.nix
-+++ b/pkgs/tools/networking/kapp/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
- buildGoModule rec {
-   pname = "kapp";
-   version = "0.36.0";
-@@ -14,6 +14,15 @@ buildGoModule rec {
- 
-   subPackages = [ "cmd/kapp" ];
- 
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    for shell in bash fish zsh; do
-+      $out/bin/kapp completion $shell > kapp.$shell
-+      installShellCompletion kapp.$shell
-+    done
-+  '';
-+
-   meta = with lib; {
-     description = "CLI tool that encourages Kubernetes users to manage bulk resources with an application abstraction for grouping";
-     homepage = "https://get-kapp.io";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116720
+base-commit: 651c0d0a514344485f056fc6d330053aab68390a
