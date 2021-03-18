@@ -1,21 +1,27 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sdlpop: init at 1.21
-Date: Tue, 16 Mar 2021 23:54:04 +0000
-Message-ID: <109146.r613816196@nixpkgs.nixlore.dev>
-In-Reply-To: <109146@nixpkgs.nixlore.dev>
-References: <109146@nixpkgs.nixlore.dev>
+Date: Thu, 18 Mar 2021 20:14:35 +0000
+Message-ID: <109146.rc597211193@nixpkgs.nixlore.dev>
+In-Reply-To: <109146.patch.7d927c544869@nixpkgs.nixlore.dev>
+References: <109146@nixpkgs.nixlore.dev> <109146.patch.7d927c544869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109146#pullrequestreview-613816196
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109146#discussion_r597211193
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/games/sdlpop/default.nix b/pkgs/games/sdlpop/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +    comment     = "An open-source port of Prince of Persia";
+> +    categories  = "Game;AdventureGame;";
+> +  }) ];
+> +
+> +  meta = with lib; {
+> +    description = "Open-source port of Prince of Persia";
+> +    homepage    = "https://github.com/NagyD/SDLPoP";
+> +    license     = licenses.gpl3;
 
-![image](https://user-images.githubusercontent.com/641278/111394546-4fac3d80-8691-11eb-906e-8699b5b94d57.png)
-
-`prince` boots and runs fine
-
-Reviewed-by: rmcgibbo <rmcgibbo@users.noreply.github.com>
+gpl3Plus or gpl3Only?
