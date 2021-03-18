@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pymitv: 1.4.3 -> 1.5.0
-Date: Thu, 18 Mar 2021 09:27:56 +0000
-Message-ID: <116720.c801768840@nixpkgs.nixlore.dev>
-In-Reply-To: <116720@nixpkgs.nixlore.dev>
-References: <116720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymazda: 0.0.9 -> 0.0.10
+Date: Thu, 18 Mar 2021 09:34:54 +0000
+Message-ID: <116712.merged.1616060094@nixpkgs.nixlore.dev>
+In-Reply-To: <116712@nixpkgs.nixlore.dev>
+References: <116712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116720#issuecomment-801768840
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116712
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116720` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python38Packages.pymitv
-- python39Packages.pymitv
+Merged into master as 79d0277791e3c7312bce75b6c0ffc24decd92664.
