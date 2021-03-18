@@ -1,59 +1,71 @@
-From: "vroad" <vroad@users.noreply.github.com>
+From: "vroad" <396351+vroad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] dockerTools.streamLayeredImage: add fakeRootCommands option
-Date: Thu, 18 Mar 2021 14:26:47 +0000
-Message-ID: <116749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] dockerTools.streamLayeredImage: add fakeRootCommands option
+Date: Thu, 18 Mar 2021 14:26:48 +0000
+Message-ID: <116749.patch.b4d92811befd@nixpkgs.nixlore.dev>
+In-Reply-To: <116749@nixpkgs.nixlore.dev>
+References: <116749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116749/commits/b4d92811befd66f5ab86450b650e6f6c033f956b
 X-GitHub-Login: vroad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Allow adding files/directories owned by users other than root.
-You can now optionally specify owner of files by running chown, For example:
-```nix
-let
-  sources = import ./nix/sources.nix;
-  overlay = _: pkgs: {
-    dockerTools = (import sources.nixpkgs-vroad {}).dockerTools;
-  };
-  pkgs = import sources.nixpkgs {
-    overlays = [ overlay ];
-  };
-in
-  pkgs.dockerTools.buildLayeredImage {
-    name = "my-app";
-    contents = with pkgs; [
-      busybox
-    ];
-    fakeRootCommands = ''
-      mkdir -p ./home/jenkins
-      chown 1000:1000 ./home/jenkins
-    '';
-  }
-```
-I removed user name to user id mapping of the archive by adding `--numeric-owner` option to tar command, since it didn't seem to be needed for creating a docker image.
-
-https://github.com/NixOS/nixpkgs/issues/94636 talks about implementing similar fakeRoot feature, though OP was talking about adding the feature to buildImage, not buildLayeredImage or streamLayeredImage.
-
-It's even possible to allow running programs other than fakeRoot (by adding more options to `streamLayeredImage` ), though to minimize the scope of the pull request, I didn't include it in the changes.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions (WSL Ubuntu, nixos/nix container image)
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116749
-base-commit: c5383d6046432443fb5b9103af7041ef09a55c5b
+ pkgs/build-support/docker/default.nix | 22 ++++++++++++++++------
+ 1 file changed, 16 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index fec289f0ff1e..8453ea4deedd 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -7,6 +7,7 @@
+   coreutils,
+   docker,
+   e2fsprogs,
++  fakeroot,
+   findutils,
+   go,
+   jq,
+@@ -738,6 +739,9 @@ rec {
+     created ? "1970-01-01T00:00:01Z",
+     # Optional bash script to run on the files prior to fixturizing the layer.
+     extraCommands ? "",
++    # Optional bash script to run inside fakeroot environment.
++    # Could be used for changing ownership of files in customisation layer.
++    fakeRootCommands ? "",
+     # We pick 100 to ensure there is plenty of room for extension. I
+     # believe the actual maximum is 128.
+     maxLayers ? 100
+@@ -764,18 +768,24 @@ rec {
+         name = "${baseName}-customisation-layer";
+         paths = contentsList;
+         inherit extraCommands;
++        inherit fakeRootCommands;
++        nativeBuildInputs = [ fakeroot ];
+         postBuild = ''
+           mv $out old_out
+           (cd old_out; eval "$extraCommands" )
+ 
+           mkdir $out
+ 
+-          tar \
+-            --sort name \
+-            --owner 0 --group 0 --mtime "@$SOURCE_DATE_EPOCH" \
+-            --hard-dereference \
+-            -C old_out \
+-            -cf $out/layer.tar .
++          fakeroot bash -c '
++            set -e
++            cd old_out
++            eval "$fakeRootCommands"
++            tar \
++              --sort name \
++              --numeric-owner --mtime "@$SOURCE_DATE_EPOCH" \
++              --hard-dereference \
++              -cf $out/layer.tar .
++          '
+ 
+           sha256sum $out/layer.tar \
+             | cut -f 1 -d ' ' \
