@@ -1,39 +1,33 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "AlexeyRaga" <AlexeyRaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cascadia-code: 2102.03 -> 2102.25
-Date: Thu, 18 Mar 2021 03:16:54 +0000
-Message-ID: <116698.patch.5bdef5e698f6@nixpkgs.nixlore.dev>
-In-Reply-To: <116698@nixpkgs.nixlore.dev>
-References: <116698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eventstore: add x86_64-darwin to supported platforms
+Date: Thu, 18 Mar 2021 03:25:41 +0000
+Message-ID: <116689.c801590137@nixpkgs.nixlore.dev>
+In-Reply-To: <116689@nixpkgs.nixlore.dev>
+References: <116689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116698/commits/5bdef5e698f69796ff05a3e0df89756ca9112490
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116689#issuecomment-801590137
+X-GitHub-Login: AlexeyRaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/microsoft/cascadia-code/releases/tag/v2102.25
----
- pkgs/data/fonts/cascadia-code/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+$ NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1 nix-shell -p eventstore
+these derivations will be built:
+  /nix/store/0m7a8xyx9b44hnzbyc32gbcgflrfcq2y-EventStore-5.0.8.drv
+these paths will be fetched (194.97 MiB download, 564.37 MiB unpacked):
+...
+Starting test execution, please wait...
+...
+Test Run Successful.
+Total tests: 1598
+     Passed: 1565
+    Skipped: 13
+ Total time: 2.0714 Minutes
+...
 
-diff --git a/pkgs/data/fonts/cascadia-code/default.nix b/pkgs/data/fonts/cascadia-code/default.nix
-index a2b67a22e2d5..e09ad70f1468 100644
---- a/pkgs/data/fonts/cascadia-code/default.nix
-+++ b/pkgs/data/fonts/cascadia-code/default.nix
-@@ -1,13 +1,13 @@
- { lib, fetchzip }:
- let
--  version = "2102.03";
-+  version = "2102.25";
- in
- fetchzip {
-   name = "cascadia-code-${version}";
- 
-   url = "https://github.com/microsoft/cascadia-code/releases/download/v${version}/CascadiaCode-${version}.zip";
- 
--  sha256 = "076l44cyyp3cf15qyn2hzx34kzqm73d218fgwf8n69m8a1v34hs2";
-+  sha256 = "14qhawcf1jmv68zdfbi2zfqdw4cf8fpk7plxzphmkqsp7hlw9pzx";
- 
-   postFetch = ''
-     mkdir -p $out/share/fonts/
+
+[nix-shell:~]$ eventstored --version
+EventStore version 0.0.0.0 (Unknown/Unknown, Unknown)
+```
