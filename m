@@ -1,43 +1,30 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: overridding arguments to cudnn is difficult
-Date: Thu, 18 Mar 2021 00:32:38 +0000
-Message-ID: <116691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sjasmplus: init at 1.18.2
+Date: Thu, 18 Mar 2021 00:35:11 +0000
+Message-ID: <116671.c801530175@nixpkgs.nixlore.dev>
+In-Reply-To: <116671@nixpkgs.nixlore.dev>
+References: <116671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116691
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116671#issuecomment-801530175
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-The way the CUDNN packages are defined makes it difficult to override any of the values.  This is due to the slightly weird interaction between how CUDNN uses `callPackages` and `callPackage`.
+Result of `nixpkgs-review pr 116671` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-For instance, even though the CUDNN derivations take `fetchurl` as an argument, you can't override `fetchurl` in the CUDNN derivation:
-```console
-$ nix-build -E 'with import ./. {}; cudnn_cudatoolkit_11_2.override { fetchurl = fetchurl; }'
-error: anonymous function at pkgs/development/libraries/science/math/cudnn/default.nix:1:1 called with unexpected argument 'fetchurl', at lib/customisation.nix:170:63
-```
-The above is run on commit e3c1c3b.
+1 package built:
 
-I explain why this happens, give a workaround, and suggest a fix in this comment: https://github.com/NixOS/nixpkgs/pull/115768#issuecomment-796397428
+- sjasmplus
 
-**Notify maintainers**
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
 
-@mdaiter
+sjasmplus:
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-  - cudnn
-  - cudnnPackages
-  - cudnn_cudatoolkit_11
-  - cudnn_cudatoolkit_11_2
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/116691
+Using CC=cc, CXX=c++, AR=ar or LD=cc prevents cross compiling.
+Please use ``CC=${stdenv.cc.targetPrefix}cc``, ``CXX=${stdenv.cc.targetPrefix}c++``, ``AR=${stdenv.cc.targetPrefix}ar`` or ``LD=${stdenv.cc.targetPrefix}cc``.
