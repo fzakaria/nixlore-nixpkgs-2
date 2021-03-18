@@ -1,17 +1,20 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] deno: 1.6.3 -> 1.8.0 -> 1.8.1
-Date: Thu, 18 Mar 2021 07:19:26 +0000
-Message-ID: <110156.c801692729@nixpkgs.nixlore.dev>
-In-Reply-To: <110156@nixpkgs.nixlore.dev>
-References: <110156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] primesieve: 7.5 -> 7.6
+Date: Thu, 18 Mar 2021 21:58:44 +0000
+Message-ID: <110262.c802332670@nixpkgs.nixlore.dev>
+In-Reply-To: <110262@nixpkgs.nixlore.dev>
+References: <110262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110156#issuecomment-801692729
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110262#issuecomment-802332670
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can confirm that it builds fine on my Intel Mac.
+Result of `nixpkgs-review pr 110262` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Ooh nice. I had a look around for that missing header file but couldn't find anything. Thanks @marsam
+  2 packages built:
+
+- haskellPackages.primesieve
+- primesieve
