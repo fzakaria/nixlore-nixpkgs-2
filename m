@@ -1,17 +1,22 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/71] Native support for Apple Silicon
-Date: Thu, 18 Mar 2021 05:54:36 +0000
-Message-ID: <105026.c801650472@nixpkgs.nixlore.dev>
-In-Reply-To: <105026@nixpkgs.nixlore.dev>
-References: <105026@nixpkgs.nixlore.dev>
+Subject: Re: CMake generates incorrect compilation database with missing include path.
+Date: Thu, 18 Mar 2021 15:15:39 +0000
+Message-ID: <104622.c802010748@nixpkgs.nixlore.dev>
+In-Reply-To: <104622@nixpkgs.nixlore.dev>
+References: <104622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026#issuecomment-801650472
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104622#issuecomment-802010748
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#115226 and #114702 are two other things of interest that should fix a bunch of python packages.
-
-#116579 and #116672 unlock numpy, which should add a whole bunch of packages that currently don't evaluate due to missing openblas config for `aarch64-darwin`.
+I think the gcc wrapper is biting us here.
+If you unset the following everything should work fine.
+```
+unset NIX_CFLAGS_COMPILE_FOR_TARGET
+unset NIX_CFLAGS_COMPILE
+unset NIX_LDFLAGS
+unset NIX_LDFLAGS_FOR_TARGET
+```
