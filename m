@@ -1,15 +1,17 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] matrix-appservice-irc: init at 0.25.0
-Date: Wed, 17 Mar 2021 17:56:54 +0000
-Message-ID: <113988.c801291151@nixpkgs.nixlore.dev>
-In-Reply-To: <113988@nixpkgs.nixlore.dev>
-References: <113988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platformio: 5.0.4 -> 5.1.1
+Date: Thu, 18 Mar 2021 09:53:02 +0000
+Message-ID: <114014.c801784247@nixpkgs.nixlore.dev>
+In-Reply-To: <114014@nixpkgs.nixlore.dev>
+References: <114014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113988#issuecomment-801291151
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114014#issuecomment-801784247
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@puffnfresh @JJJollyjim Is anybody of you *not* comfortable with maintaining this package?
+I have updated and rebased this pull request for PlatformIO's latest release 5.1.1. This introduced a new dependency, ajsonrpc, for which I created another PR #116727. However, to make this changes work, the starlette package update needs to be merged first, #112701.
+
+I have successfully tested this package with those two changes applied locally.
