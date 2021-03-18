@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fdtools: fix missing gcc -> $CC replacement
-Date: Thu, 18 Mar 2021 20:04:07 +0000
-Message-ID: <116774.c802250532@nixpkgs.nixlore.dev>
-In-Reply-To: <116774@nixpkgs.nixlore.dev>
-References: <116774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jdk: 15.0.1-ga -> 16+36
+Date: Thu, 18 Mar 2021 20:04:58 +0000
+Message-ID: <116717.c802251002@nixpkgs.nixlore.dev>
+In-Reply-To: <116717@nixpkgs.nixlore.dev>
+References: <116717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116774#issuecomment-802250532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116717#issuecomment-802251002
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,370 @@ Content-Transfer-Encoding: 8bit
 This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Result of `nixpkgs-review pr 116774` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 116717` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build and already failed to build on hydra master:
+18 packages marked as broken and skipped:
 
-- fdtools: plain log <https://termbin.com/f5xk>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/2d18591860f9d65db8d6266f93708bf4/raw/index.html>
+- aldor
+- foo-yc20
+- jboss
+- junit
+- junixsocket
+- octave-jit
+- octavePackages.fem-fenics
+- octavePackages.vibes
+- octavePackages.vrml
+- openfire
+- pig
+- plm
+- purePackages.faust
+- python38Packages.skein
+- python39Packages.skein
+- spark
+- spring
+- springLobby
 
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
+  5 packages failed to build and already failed to build on hydra master:
 
-fdtools:
+- graalvm8: log was empty
+- jvmci8: log was empty
+- magnetophonDSP.MBdistortion: log was empty
+- sweethome3d.furniture-editor: log was empty
+- sweethome3d.textures-editor: log was empty
 
-warning: EvalError
-Cannot evaluate attribute ‘fdtools’ in ‘/nix/store/18hy8vmkz50kmsc7801sd7dzhw00la2i-nixpkgs’.
+  18 packages failed to build and are new build failures:
+
+- kodi: log was empty
+- (kodiPackages.kodi): log was empty
+- kodi-gbm: log was empty
+- kodi-wayland: log was empty
+- kodiPackages.inputstream-adaptive: log was empty
+- kodiPackages.joystick: log was empty
+- kodiPackages.kodi-platform: log was empty
+- kodiPackages.pvr-hdhomerun: log was empty
+- kodiPackages.pvr-hts: log was empty
+- kodiPackages.pvr-iptvsimple: log was empty
+- kodiPackages.steam-controller: log was empty
+- kodiPackages.vfs-libarchive: log was empty
+- kodiPackages.vfs-sftp: log was empty
+- mindustry: log was empty
+- mindustry-server: log was empty
+- mindustry-wayland: log was empty
+- plantuml-server: log was empty
+- yed: log was empty
+
+313 packages built:
+
+- alchemy
+- alda
+- ammonite (ammonite_2_13)
+- ammonite_2_12
+- apache-directory-studio
+- apache-flex-sdk
+- apktool
+- archi
+- arduino
+- arduino-core
+- asciidoc-full-with-plugins
+- asciidoctorj
+- aspectj
+- astrolabe-generator
+- atlassian-cli
+- avro-tools
+- aws_mturk_clt
+- awstats
+- axis2
+- basex
+- bfg-repo-cleaner
+- bftools
+- bitwig-studio1
+- bitwig-studio2
+- bloop
+- bonnmotion
+- boot
+- briss
+- ccemux
+- cfr
+- checkstyle
+- clooj
+- closurecompiler
+- confluent-platform
+- coursier
+- cryptomator
+- davmail
+- dex2jar
+- ditaa
+- domination
+- ec2_api_tools
+- emem
+- emscripten
+- epubcheck
+- ergo
+- exhibitor
+- faust (faust2)
+- faust2alqt
+- faust2alsa
+- faust2csound
+- faust2firefox
+- faust2jack
+- faust2jackrust
+- faust2jaqt
+- faust2ladspa
+- faust2lv2
+- faustlive
+- flexibee
+- flink
+- flyway
+- frostwire
+- frostwire-bin
+- gama
+- ganttproject-bin
+- geoipjava
+- gephi
+- global-platform-pro
+- gogui
+- gpsprune
+- graylog
+- gremlin-console
+- groove
+- groovy
+- h2
+- haxePackages.hxjava
+- hdfview
+- hsqldb
+- html5validator
+- hydraAntLogger
+- imagej
+- ino
+- ipscan
+- jadx
+- jameica
+- jbake
+- jbang
+- jd-gui
+- jdiskreport
+- jdk (jdk16 ,jre ,openjdk ,openjdk16)
+- jre_headless (jdk16_headless ,openjdk16_headless ,openjdk_headless)
+- jedit
+- jflex
+- jicofo
+- jing (jing-trang)
+- jitsi-videobridge
+- jmeter
+- jnetmap
+- josm
+- jre_minimal
+- jruby
+- jugglinglab
+- jython
+- kapitonov-plugins-pack
+- key
+- keycloak
+- kotlin
+- ktlint
+- languagetool
+- leiningen
+- leo3-bin
+- libreoffice-fresh
+- libreoffice-fresh-unwrapped
+- libreoffice-qt
+- libreoffice-still
+- libreoffice-unwrapped (libreoffice-still-unwrapped)
+- librsb
+- liquibase
+- logisim
+- logstash (logstash6)
+- logstash6-oss
+- logstash7
+- logstash7-oss
+- lombok
+- ma1sd
+- macse
+- magnetophonDSP.CharacterCompressor
+- magnetophonDSP.CompBus
+- magnetophonDSP.ConstantDetuneChorus
+- magnetophonDSP.LazyLimiter
+- magnetophonDSP.RhythmDelay
+- magnetophonDSP.VoiceOfFaust
+- magnetophonDSP.faustCompressors
+- magnetophonDSP.pluginUtils
+- magnetophonDSP.shelfMultiBand
+- makemkv
+- martyr
+- marvin
+- maven (maven3)
+- mediathekview
+- metals
+- micronaut
+- mill
+- minc_widgets
+- minecraft
+- minecraft-server
+- mkgmap
+- mkgmap-splitter
+- mooSpace
+- msgviewer
+- munin
+- mxisd
+- nailgun
+- netlogo
+- nexus
+- nzbhydra2
+- octave
+- octaveFull
+- octavePackages.arduino
+- octavePackages.audio
+- octavePackages.bim
+- octavePackages.bsltl
+- octavePackages.cgi
+- octavePackages.communications
+- octavePackages.control
+- octavePackages.data-smoothing
+- octavePackages.database
+- octavePackages.dataframe
+- octavePackages.dicom
+- octavePackages.divand
+- octavePackages.doctest
+- octavePackages.econometrics
+- octavePackages.financial
+- octavePackages.fits
+- octavePackages.fpl
+- octavePackages.fuzzy-logic-toolkit
+- octavePackages.ga
+- octavePackages.general
+- octavePackages.generate_html
+- octavePackages.geometry
+- octavePackages.gsl
+- octavePackages.image
+- octavePackages.image-acquisition
+- octavePackages.instrument-control
+- octavePackages.interval
+- octavePackages.io
+- octavePackages.level-set
+- octavePackages.linear-algebra
+- octavePackages.lssa
+- octavePackages.ltfat
+- octavePackages.mapping
+- octavePackages.matgeom
+- octavePackages.miscellaneous
+- octavePackages.msh
+- octavePackages.mvn
+- octavePackages.nan
+- octavePackages.ncarray
+- octavePackages.netcdf
+- octavePackages.nurbs
+- octavePackages.ocl
+- octavePackages.octclip
+- octavePackages.octproj
+- octavePackages.optics
+- octavePackages.optim
+- octavePackages.optiminterp
+- octavePackages.parallel
+- octavePackages.quaternion
+- octavePackages.queueing
+- octavePackages.signal
+- octavePackages.sockets
+- octavePackages.sparsersb
+- octavePackages.splines
+- octavePackages.statistics
+- octavePackages.stk
+- octavePackages.strings
+- octavePackages.struct
+- octavePackages.symbolic
+- octavePackages.tisean
+- octavePackages.tsa
+- octavePackages.video
+- octavePackages.windows
+- octavePackages.zeromq
+- odpdown
+- omegat
+- opa
+- open-ecard
+- openapi-generator-cli
+- openapi-generator-cli-unstable
+- openems
+- opengrok
+- openjdk16-bootstrap
+- openjump
+- papermc
+- perl530Packages.NetZooKeeper
+- perl532Packages.NetZooKeeper
+- picard-tools
+- picolisp
+- plantuml
+- portmod
+- prometheus-jmx-httpserver
+- python38Packages.databricks-connect
+- python38Packages.python-csxcad
+- python38Packages.python-openems
+- python38Packages.sphinxcontrib_plantuml
+- python39Packages.databricks-connect
+- python39Packages.python-csxcad
+- python39Packages.python-openems
+- python39Packages.sphinxcontrib_plantuml
+- quantomatic
+- rascal
+- riemann
+- runelite
+- saxon
+- saxon-he
+- saxonb (saxonb_8_8)
+- saxonb_9_1
+- sbt (simpleBuildTool)
+- sbt-extras
+- sbt-with-scala-native
+- scalafmt
+- schemaspy
+- selendroid
+- selenium-server-standalone
+- seyren
+- shattered-pixel-dungeon
+- smc
+- snpeff
+- soapui
+- solr
+- sonar-scanner-cli
+- sourcetrail
+- spring-boot-cli
+- squirrel-sql
+- sshoogr
+- stm32cubemx
+- storm
+- subgit
+- subsonic
+- swagger-codegen
+- sweethome3d.application
+- swingsane
+- swt
+- tabula
+- tabula-java
+- tambura
+- teensyduino
+- tessera
+- tomcat-native
+- tomcat_connectors
+- tr-patcher
+- turbovnc
+- tuxguitar
+- tvbrowser-bin
+- umlet
+- unciv
+- unoconv
+- varscan
+- vassal
+- vimPlugins.lens-vim
+- vimPlugins.vim-grammarous
+- visualvm
+- vue
+- vuze
+- weka
+- workcraft
+- xmind
+- xmloscopy
+- youtrack
+- yuicompressor
+- zap
+- zipkin
+- zkfuse
+- zookeeper_mt
+- zxing
