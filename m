@@ -1,27 +1,19 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?`mermaid-cli`_deprecated=E2=80=94replace_`mermaid-cli`_with_`me?= =?utf-8?q?rmaid`?=
-Date: Fri, 19 Mar 2021 18:03:03 +0000
-Message-ID: <116951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdu: 4.8.0 -> 4.8.1
+Date: Fri, 19 Mar 2021 18:04:02 +0000
+Message-ID: <116851.c803014579@nixpkgs.nixlore.dev>
+In-Reply-To: <116851@nixpkgs.nixlore.dev>
+References: <116851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116951
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116851#issuecomment-803014579
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As of mermaid v0.3.0, `mermaid-cli` is **deprecated** with functionality merged into mermaid core.
+Result of `nixpkgs-review pr 116851` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Deprecation notice available at: https://www.npmjs.com/package/mermaid-cli
+  1 package built:
 
-I believe the correct course of action is to replace `mermaid-cli` in `nodePackages` with `mermaid`.
-
-**Metadata**
-
-* homepage URL: https://www.npmjs.com/package/mermaid
-* source URL: https://github.com/mermaid-js/mermaid
-* license: MIT
-* platforms: Unix
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/116951
+- gdu
