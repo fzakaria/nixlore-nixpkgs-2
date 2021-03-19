@@ -1,50 +1,34 @@
-From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rdkit: 2020.09.3 -> 2020.09.5
-Date: Fri, 19 Mar 2021 20:44:53 +0000
-Message-ID: <116968.patch.c0406d8c934f@nixpkgs.nixlore.dev>
-In-Reply-To: <116968@nixpkgs.nixlore.dev>
-References: <116968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] privacyIDEA: 3.3 -> 3.5.1
+Date: Fri, 19 Mar 2021 20:56:05 +0000
+Message-ID: <116969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116968/commits/c0406d8c934f85ddcd5c2d78d62e64886d2a92ed
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116969
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rdkit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rdkit/default.nix b/pkgs/development/python-modules/rdkit/default.nix
-index b747304446b7..97f2e5a6afc2 100644
---- a/pkgs/development/python-modules/rdkit/default.nix
-+++ b/pkgs/development/python-modules/rdkit/default.nix
-@@ -40,8 +40,8 @@ let
-   };
- in
- buildPythonPackage rec {
--  version = "2020.09.3";
-   pname = "rdkit";
-+  version = "2020.09.5";
- 
-   src =
-     let
-@@ -51,7 +51,7 @@ buildPythonPackage rec {
-       owner = pname;
-       repo = pname;
-       rev = "Release_${versionTag}";
--      sha256 = "1k1wvzcd1yfx4nhz3iq2aaadzdk5w6sfcb4imhvm7pkbzij0nicx";
-+      sha256 = "1ycbjia223d0w9xiwk36x2vkdidsx198rzkfyxz48cbax9vvklzq";
-     };
- 
-   unpackPhase = ''
-@@ -89,7 +89,7 @@ buildPythonPackage rec {
-   ];
- 
-   hardeningDisable = [ "format" ]; # required by yaehmop
--  # doCheck = false;
-+
-   dontUseSetuptoolsBuild = true;
-   dontUsePipInstall = true;
-   dontUseSetuptoolsCheck = true;
+###### Motivation for this change
+
+ChangeLog: https://github.com/privacyidea/privacyidea/blob/v3.5.1/Changelog
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116969
+base-commit: a839c811a555396113d9d74d510a376284e4269d
