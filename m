@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skawarePackages: updates released on 15 Feb 2021
-Date: Thu, 18 Mar 2021 19:30:32 +0000
-Message-ID: <113782.c802228347@nixpkgs.nixlore.dev>
-In-Reply-To: <113782@nixpkgs.nixlore.dev>
-References: <113782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] minio: 2020-08-08T04-50-06Z -> 2021-02-14T04-01-33Z
+Date: Fri, 19 Mar 2021 03:45:23 +0000
+Message-ID: <113642.merged.1616125523@nixpkgs.nixlore.dev>
+In-Reply-To: <113642@nixpkgs.nixlore.dev>
+References: <113642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113782#issuecomment-802228347
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113642
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build skawarePackages.sdnotify-wrapper
+Merged into release-20.09 as bfd0e91bffd731ab3ecc0ec1bb7837ff19147a88.
