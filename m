@@ -1,34 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uriparser: 0.9.4 -> 0.9.5
-Date: Fri, 19 Mar 2021 16:47:19 +0000
-Message-ID: <116939.c802968622@nixpkgs.nixlore.dev>
-In-Reply-To: <116939@nixpkgs.nixlore.dev>
-References: <116939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.redhat.java: init at 0.76.0
+Date: Fri, 19 Mar 2021 16:48:05 +0000
+Message-ID: <116941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116939#issuecomment-802968622
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116941
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116939` at 0af4cf59 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  4 packages built successfully:
+Add support for [Language Support for Java(TM) by Red Hat](https://marketplace.visualstudio.com/items?itemName=redhat.java) VS Code extension.
 
-- boca <https://gist.github.com/88012d1ab45042cbc1aeb34ae19a8633>
-- freac <https://gist.github.com/632d0b07db41217e6574c8711b09d1be>
-- libkml <https://gist.github.com/ca8c48d1ee7ccaaeab41ace53f22839f>
-- uriparser <https://gist.github.com/446b2725d5c0520a4326843f636f2bb9>
+###### Things done
 
-  1 suggestion:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: unused-argument
-
-Unused argument: `fetchpatch`.
-Near pkgs/development/libraries/uriparser/default.nix:1:26:
-```
-  |
-1 | { lib, stdenv, fetchurl, fetchpatch, cmake, gtest }:
-  |                          ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116941
+base-commit: a04bdd8fbe386dc3b2d3635db18aa83d2e4279c1
