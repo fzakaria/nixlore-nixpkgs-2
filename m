@@ -1,33 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "mbrgm" <mbrgm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.ftputil: 5.0.0 -> 5.0.1
-Date: Fri, 19 Mar 2021 09:29:10 +0000
-Message-ID: <116825.c802685614@nixpkgs.nixlore.dev>
-In-Reply-To: <116825@nixpkgs.nixlore.dev>
-References: <116825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appdaemon: fix astral dependency
+Date: Fri, 19 Mar 2021 09:30:38 +0000
+Message-ID: <116777.rc597526407@nixpkgs.nixlore.dev>
+In-Reply-To: <116777.rc597284308@nixpkgs.nixlore.dev>
+References: <116777@nixpkgs.nixlore.dev> <116777.rc597284308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116825#issuecomment-802685614
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116777#discussion_r597526407
+X-GitHub-Login: mbrgm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116825` at 63434d0e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/home-assistant/appdaemon.nix b/pkgs/servers/home-assistant/appdaemon.nix
+> @@ -6,6 +6,14 @@
+>  let
+>    python = python3.override {
+>      packageOverrides = self: super: {
+> +      astral = super.astral.overridePythonAttrs (oldAttrs: rec {
 
-  2 packages built successfully:
+There is no upstream issue. The derivation introduces the regression by unpinning the astral package version. See the commit message for detailed information. Here's a traceback of the symptom:
 
-- python38Packages.ftputil <https://gist.github.com/70188579d8f927bc005ec92a42dc7936>
-- python39Packages.ftputil <https://gist.github.com/e64d7da20ec63b5b33e13e271759f3b6>
-
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/ftputil/default.nix:27:3:
 ```
-   |
-27 |   meta = with lib; {
-   |   ^
+Mar 17 00:38:00 nixos appdaemon[9134]: Traceback (most recent call last):
+Mar 17 00:38:00 nixos appdaemon[9134]:   File "/nix/store/la71x6y3npq1fzrvkv2f7kb481c2yls4-appdaemon-4.0.5/lib/python3.8/site-packages/appdaemon/__main__.py", line 117,>
+Mar 17 00:38:00 nixos appdaemon[9134]:     self.AD = ad.AppDaemon(self.logging, loop, **appdaemon)
+Mar 17 00:38:00 nixos appdaemon[9134]:   File "/nix/store/la71x6y3npq1fzrvkv2f7kb481c2yls4-appdaemon-4.0.5/lib/python3.8/site-packages/appdaemon/appdaemon.py", line 187>
+Mar 17 00:38:00 nixos appdaemon[9134]:     self.sched = scheduler.Scheduler(self)
+Mar 17 00:38:00 nixos appdaemon[9134]:   File "/nix/store/la71x6y3npq1fzrvkv2f7kb481c2yls4-appdaemon-4.0.5/lib/python3.8/site-packages/appdaemon/scheduler.py", line 62,>
+Mar 17 00:38:00 nixos appdaemon[9134]:     self.init_sun()
+Mar 17 00:38:00 nixos appdaemon[9134]:   File "/nix/store/la71x6y3npq1fzrvkv2f7kb481c2yls4-appdaemon-4.0.5/lib/python3.8/site-packages/appdaemon/scheduler.py", line 220>
+Mar 17 00:38:00 nixos appdaemon[9134]:     self.location = astral.Location(("", "", latitude, longitude, self.AD.tz.zone, elevation))
+Mar 17 00:38:00 nixos appdaemon[9134]: AttributeError: module 'astral' has no attribute 'Location'
 ```
