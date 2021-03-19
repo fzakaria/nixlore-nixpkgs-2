@@ -1,77 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixUnstable: pre20210308_1c0e3e4 -> pre20210317_8a5203d, nixos-rebuild: nix flake info -> nix flake metadata
-Date: Fri, 19 Mar 2021 01:10:44 +0000
-Message-ID: <116807.c802434106@nixpkgs.nixlore.dev>
-In-Reply-To: <116807@nixpkgs.nixlore.dev>
-References: <116807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pipewire: 0.3.23 -> 0.3.24
+Date: Fri, 19 Mar 2021 01:18:34 +0000
+Message-ID: <116811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116807#issuecomment-802434106
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116811
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116807` at 85f5d9a6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+You know the drill. Seems to work out of the box with default configs. Not sure how nice changing config is atm (especially with the new arrays for `context.modules` and possibly other places). I'll try to update this PR based on feedback if I have time before it gets merged. If not, I'll do a separate PR or add the changes when the next release drops.
 
-  6 packages built successfully:
+###### Motivation for this change
 
-- hydra-unstable <https://gist.github.com/6164b777ce0774a3d85abb2525adf700>
-- nix-direnv <https://gist.github.com/43a2d1863fc8ec88f2dbfb4ac5c7769f>
-- nix-update <https://gist.github.com/8e9beb8eeea4b4c38951c8f0813fa732>
-- nixFlakes <https://gist.github.com/4ca45305dba5988d7149a1dc283b425c> (nixUnstable)
-- nixos-rebuild
-- nixpkgs-review <https://gist.github.com/ea992f971434197577f0d958bf4f9bec>
+https://gitlab.freedesktop.org/pipewire/pipewire/-/releases/0.3.24
 
-  2 suggestions:
+###### Things done
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/tools/package-management/nix/default.nix:204:16:
-```
-    |
-204 |     patches = [(
-    |                ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/tools/package-management/nix/default.nix:67:17:
-```
-   |
-67 |                 ./aws-sdk-cpp-TransferManager-ContentEncoding.patch
-   |                 ^
-```
---------
-
-Result of `nixpkgs-review pr 116807` at 85f5d9a6 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built successfully:
-
-- hydra-unstable <https://gist.github.com/12b285f1e080ba3a5ecf6cdf1d212060>
-- nix-direnv <https://gist.github.com/43696c113c1685fe703df4b4799a4e07>
-- nix-update <https://gist.github.com/e5a7eeb84c446855f259ca5390b21987>
-- nixFlakes <https://gist.github.com/b53dbaba7aa7dbf5a05f60b961417037> (nixUnstable)
-- nixpkgs-review <https://gist.github.com/f4bf71710432a6dd8d67921cb2aa377d>
-
-  2 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/tools/package-management/nix/default.nix:204:16:
-```
-    |
-204 |     patches = [(
-    |                ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/tools/package-management/nix/default.nix:67:17:
-```
-   |
-67 |                 ./aws-sdk-cpp-TransferManager-ContentEncoding.patch
-   |                 ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116811
+base-commit: 30467aa9dd93c48873aba3814743f9d67d034f45
