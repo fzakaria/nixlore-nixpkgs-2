@@ -1,42 +1,91 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emplace: 1.3.0 -> 1.4.0
-Date: Fri, 19 Mar 2021 13:34:20 +0000
-Message-ID: <116846.patch.10644b3ba270@nixpkgs.nixlore.dev>
-In-Reply-To: <116846@nixpkgs.nixlore.dev>
-References: <116846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Bump (lib)sidplayfp
+Date: Fri, 19 Mar 2021 13:34:28 +0000
+Message-ID: <116826.c802836752@nixpkgs.nixlore.dev>
+In-Reply-To: <116826@nixpkgs.nixlore.dev>
+References: <116826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116846/commits/10644b3ba2708c2a69d6c3343f3b210ea11bacaa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116826#issuecomment-802836752
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/emplace/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Still running nixpkgs-review but I got 1 build failure of a reverse dependency so far, will update with the full results when it's done & try to fix it later.
 
-diff --git a/pkgs/tools/package-management/emplace/default.nix b/pkgs/tools/package-management/emplace/default.nix
-index c41ef6836a7a..1b8aa8fc3f9d 100644
---- a/pkgs/tools/package-management/emplace/default.nix
-+++ b/pkgs/tools/package-management/emplace/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "emplace";
--  version = "1.3.0";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "tversteeg";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-02Pn5saPrw1PIFZXVSCgsnvo/78CdT17/rCtS9R9bvU=";
-+    sha256 = "sha256-6dmXWqkf8Z+cc4wnOuVCe4+Byfk3VTYXehTN1MCiFLE=";
-   };
- 
--  cargoSha256 = "sha256-ety50v0jxm45fzzkR9c/rvpJn3mWQUvAOHcHSJTTSd4=";
-+  cargoSha256 = "sha256-uDoxMHSNoqH/AOixmkV6pwrDu/XSqXBCrAz4L7MMPU8=";
- 
-   meta = with lib; {
-     description = "Mirror installed software on multiple machines";
+Edit: Result of `nixpkgs-review pr 116826` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- blackmagic
+- qlcplus
+
+  62 packages built:
+
+- arachne-pnr
+- audacious (audaciousQt5)
+- avrdude
+- avrdudess
+- cadence
+- collectd
+- collectd-data
+- dvdstyler
+- fbida
+- fgallery
+- flashrom
+- fujprog
+- geeqie
+- gjay
+- glasgow (python38Packages.glasgow)
+- icestorm
+- indi-3rdparty
+- indi-full
+- ino
+- kodi (kodiPackages.kodi)
+- kodi-gbm
+- kodi-wayland
+- kodiPackages.inputstream-adaptive
+- kodiPackages.joystick
+- kodiPackages.kodi-platform
+- kodiPackages.pvr-hdhomerun
+- kodiPackages.pvr-hts
+- kodiPackages.pvr-iptvsimple
+- kodiPackages.steam-controller
+- kodiPackages.vfs-libarchive
+- kodiPackages.vfs-sftp
+- kstars
+- libexsid
+- libftdi1
+- libsidplayfp
+- libsigrok
+- libsigrok-0-3-0
+- libsigrokdecode
+- lirc (python38Packages.lirc)
+- nextpnr
+- nextpnrWithGui
+- openfpgaloader
+- openocd
+- opentx
+- paprefs
+- phd2
+- pulseaudio-hsphfpd
+- pulseaudio-modules-bt
+- pulseaudioFull
+- pulseview
+- python38Packages.pylibftdi
+- python39Packages.glasgow
+- python39Packages.lirc
+- python39Packages.pylibftdi
+- qmplay2
+- rosegarden
+- sd-mux-ctrl
+- sidplayfp
+- sigrok-cli
+- tinygo
+- urjtag
+- xineUI
+
+qlcplus already fails on current master and blackmagic looks fixable through a simple bump.
+
+Edit 2: Pulled in a patch for blackmagic.
