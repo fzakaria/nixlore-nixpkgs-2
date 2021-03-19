@@ -1,22 +1,34 @@
 From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nano-wallet: 20.0 -> 21.3
-Date: Fri, 19 Mar 2021 05:34:03 +0000
-Message-ID: <116780.c802570351@nixpkgs.nixlore.dev>
-In-Reply-To: <116780@nixpkgs.nixlore.dev>
-References: <116780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Update liblinphone and dependencies
+Date: Fri, 19 Mar 2021 05:46:58 +0000
+Message-ID: <116768.rc597421030@nixpkgs.nixlore.dev>
+In-Reply-To: <116768.rc597226944@nixpkgs.nixlore.dev>
+References: <116768@nixpkgs.nixlore.dev> <116768.rc597226944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116780#issuecomment-802570351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116768#discussion_r597421030
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 But didn't it build fine on aarch64?
+> diff --git a/pkgs/development/libraries/bzrtp/default.nix b/pkgs/development/libraries/bzrtp/default.nix
+> @@ -7,7 +7,7 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "bzrtp";
+> -  version = "4.4.9";
+> +  version = "4.4.34";
+>  
+>    src = fetchFromGitLab {
+>      domain = "gitlab.linphone.org";
 
-> Result of `nixpkgs-review pr 116780` at [d131e01](https://github.com/NixOS/nixpkgs/commit/d131e01943d179122abae714d47a5f1725d3bd49) run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-> 1 package built successfully:
-> 
->     * [nano-wallet](https://gist.github.com/92f5e62a4b75db99406f22a092101938)
+Well spotted! But, actually, I didn't.. The tags just seem to point to the same commit. :open_mouth: 
 
-Or what don't I understand?
+https://gitlab.linphone.org/BC/public/bzrtp/-/tags
+
+And it looks like there really hasn't been many commits even though the tag has been bumped a lot:
+
+https://gitlab.linphone.org/BC/public/bzrtp/-/commits/master/
+
+So, I suppose they (Linphone) just tag all the projects so that their versions are in sync even if some projects haven't had any changes they want to release yet. Or that's my interpretation. Weird.
