@@ -1,20 +1,23 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 100: gradle-6.6: 1 advisory [7.5]
-Date: Fri, 19 Mar 2021 14:50:52 +0000
-Message-ID: <116880@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 100: hdf5-1.10.7: 4 advisories [5.5]
+Date: Fri, 19 Mar 2021 14:50:53 +0000
+Message-ID: <116881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116881
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=gradle&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=gradle+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=hdf5&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=hdf5+in%3Apath&type=Code)
 
-* [ ] [CVE-2020-11979](https://nvd.nist.gov/vuln/detail/CVE-2020-11979) CVSSv3=7.5 (nixos-20.09)
+* [x] [CVE-2020-10809](https://nvd.nist.gov/vuln/detail/CVE-2020-10809) CVSSv3=5.5 (nixos-unstable)
+* [x] [CVE-2020-10810](https://nvd.nist.gov/vuln/detail/CVE-2020-10810) CVSSv3=5.5 (nixos-unstable)
+* [x] [CVE-2020-10811](https://nvd.nist.gov/vuln/detail/CVE-2020-10811) CVSSv3=5.5 (nixos-unstable)
+* [x] [CVE-2020-10812](https://nvd.nist.gov/vuln/detail/CVE-2020-10812) CVSSv3=5.5 (nixos-unstable)
 
-Scanned versions: nixos-20.09: 12d9950bf47.
+Scanned versions: nixos-unstable: 1f77a4c8c74.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/116880
+GitHub: https://github.com/NixOS/nixpkgs/issues/116881
