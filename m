@@ -1,68 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s2n-tls: 1.0.0 -> 1.0.1
-Date: Fri, 19 Mar 2021 22:32:54 +0000
-Message-ID: <116973.c803171272@nixpkgs.nixlore.dev>
-In-Reply-To: <116973@nixpkgs.nixlore.dev>
-References: <116973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qownnotes: 20.2.5 -> 21.3.2
+Date: Fri, 19 Mar 2021 22:33:42 +0000
+Message-ID: <116983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116973#issuecomment-803171272
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116983
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116973` at 31f5b45f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package marked as broken and skipped:
+###### Things done
 
-- nix-exec
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  55 packages skipped due to time constraints:
-
-- aws-sdk-cpp
-- bundix
-- cabal2nix
-- cachix
-- common-updater-scripts
-- crate2nix
-- crystal2nix
-- dep2nix
-- fusionInventory
-- go2nix
-- ...
-
-  3 packages built successfully:
-
-- aws-c-event-stream <https://gist.github.com/cda8daf7f506858cf60138d94c4f8ec8>
-- aws-c-io <https://gist.github.com/3271d3f5e94f73edf00799370a1bda32>
-- s2n-tls <https://gist.github.com/19cc6539ac54432825fc30d36991bdb2>
-
---------
-
-Result of `nixpkgs-review pr 116973` at 31f5b45f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- nix-exec
-- nixui
-
-  48 packages skipped due to time constraints:
-
-- aws-sdk-cpp
-- bundix
-- cabal2nix
-- cachix
-- crate2nix
-- dep2nix
-- fusionInventory
-- go2nix
-- haskellPackages.cachix
-- haskellPackages.hercules-ci-agent
-- ...
-
-  3 packages built successfully:
-
-- aws-c-event-stream <https://gist.github.com/fc4563c586e19894595f1807d64cf8fa>
-- aws-c-io <https://gist.github.com/72d2e01e0cb6f3edb23d66c4adc1efe1>
-- s2n-tls <https://gist.github.com/1642323387552f7f89d2dc69a2c9fbdc>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116983
+base-commit: dc8a72ea6d30adf280bddd7cff11c1b2f5257614
