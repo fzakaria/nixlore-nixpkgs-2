@@ -1,21 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "haskie-lambda" <haskie-lambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fission: init at 1.12.0
-Date: Fri, 19 Mar 2021 09:31:12 +0000
-Message-ID: <116148.rc597526789@nixpkgs.nixlore.dev>
-In-Reply-To: <116148.patch.1b0385825b3a@nixpkgs.nixlore.dev>
-References: <116148@nixpkgs.nixlore.dev> <116148.patch.1b0385825b3a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] grakn: init at 2.0.0-alpha-9
+Date: Fri, 19 Mar 2021 09:34:40 +0000
+Message-ID: <116392.rc597528838@nixpkgs.nixlore.dev>
+In-Reply-To: <116392.rc594552581@nixpkgs.nixlore.dev>
+References: <116392@nixpkgs.nixlore.dev> <116392.rc594552581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116148#discussion_r597526789
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116392#discussion_r597528838
+X-GitHub-Login: haskie-lambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/fission/default.nix b/pkgs/development/tools/fission/default.nix
-> @@ -0,0 +1,30 @@
-> +{ lib, fetchFromGitHub, buildGoModule, ... }:
+> diff --git a/pkgs/servers/grakn/grakn.nix b/pkgs/servers/grakn/grakn.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +
+> +  buildPhase = ''
+> +    graknFile=./${graknDir}/grakn
+> +    # replace the paths of the grakn boot script with the nix paths
+> +    sed -i "20s#^JAVA_BIN=java\$#JAVA_BIN=${openjdk}/bin/java#" ${graknDir}/grakn
+> +    sed -i "85s#java#${openjdk}/bin/java#" ${graknDir}/grakn
+> +    sed -i "54s#java#${openjdk}/bin/java#" ${graknDir}/grakn
+> +    sed -i "79s#java#${openjdk}/bin/java#" ${graknDir}/grakn
 
-```suggestion
-{ lib, fetchFromGitHub, buildGoModule }:
-```
+@SuperSandro2000 i changed the sed replacements to awk now, letting the build fail when the replacements could not be done.
