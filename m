@@ -1,15 +1,17 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dfmt: init at 1.2.0
-Date: Fri, 19 Mar 2021 01:37:07 +0000
-Message-ID: <116102.merged.1616117827@nixpkgs.nixlore.dev>
-In-Reply-To: <116102@nixpkgs.nixlore.dev>
-References: <116102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python37Packages.tensorflow-bin_2: fix tensorflow-bin_2 on mac
+Date: Fri, 19 Mar 2021 02:18:08 +0000
+Message-ID: <116496.c802471105@nixpkgs.nixlore.dev>
+In-Reply-To: <116496@nixpkgs.nixlore.dev>
+References: <116496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116102
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116496#issuecomment-802471105
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5383d6046432443fb5b9103af7041ef09a55c5b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/482
