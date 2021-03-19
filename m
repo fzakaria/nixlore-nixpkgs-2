@@ -1,73 +1,33 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib3mf: 2.0.0 -> 2.1.1
-Date: Fri, 19 Mar 2021 18:32:06 +0000
-Message-ID: <116952.patch.1a5ccd133975@nixpkgs.nixlore.dev>
-In-Reply-To: <116952@nixpkgs.nixlore.dev>
-References: <116952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.09] zoom-us: unset Qt env variables to fix dialog boxes
+Date: Fri, 19 Mar 2021 18:40:50 +0000
+Message-ID: <116821.c803035766@nixpkgs.nixlore.dev>
+In-Reply-To: <116821@nixpkgs.nixlore.dev>
+References: <116821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116952/commits/1a5ccd133975c33f6ef65dd762eb854aef8bea06
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116821#issuecomment-803035766
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/lib3mf/default.nix | 33 ++++++++++++++-----
- 1 file changed, 24 insertions(+), 9 deletions(-)
+### Review/Test
 
-diff --git a/pkgs/development/libraries/lib3mf/default.nix b/pkgs/development/libraries/lib3mf/default.nix
-index fec910bd5952..b75b1b833d73 100644
---- a/pkgs/development/libraries/lib3mf/default.nix
-+++ b/pkgs/development/libraries/lib3mf/default.nix
-@@ -1,26 +1,41 @@
--{ lib, stdenv, fetchFromGitHub, cmake, ninja, libuuid, libossp_uuid, gtest }:
-+{ lib, stdenv, fetchFromGitHub, cmake, ninja, automaticcomponenttoolkit
-+, pkg-config, libzip, gtest, openssl, libuuid, libossp_uuid }:
- 
- stdenv.mkDerivation rec {
-   pname = "lib3mf";
--  version = "2.0.0";
-+  version = "2.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "3MFConsortium";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0w4d9zvl95g1x3r5nyd6cr27g6fwhhwaivh8a5r1xs5l6if21x19";
-+    sha256 = "1417xlxc1y5jnipixhbjfrrjgkrprbbraj8647sff9051m3hpxc3";
-   };
- 
--  nativeBuildInputs = [ cmake ninja ];
-+  nativeBuildInputs = [ cmake ninja pkg-config ];
- 
--  buildInputs = if stdenv.isDarwin then [ libossp_uuid ] else [ libuuid ];
-+  outputs = [ "out" "dev" ];
- 
--  postPatch = ''
--    rmdir Tests/googletest
--    ln -s ${gtest.src} Tests/googletest
-+  cmakeFlags = [
-+    "-DCMAKE_INSTALL_INCLUDEDIR=${placeholder "out"}/include/lib3mf"
-+    "-DUSE_INCLUDED_ZLIB=OFF"
-+    "-DUSE_INCLUDED_LIBZIP=OFF"
-+    "-DUSE_INCLUDED_GTEST=OFF"
-+    "-DUSE_INCLUDED_SSL=OFF"
-+  ];
-+
-+  buildInputs = [
-+    libzip gtest openssl
-+  ] ++ (if stdenv.isDarwin then [ libossp_uuid ] else [ libuuid ]);
- 
-+  postPatch = ''
-     # fix libdir=''${exec_prefix}/@CMAKE_INSTALL_LIBDIR@
--    sed -i 's,=''${\(exec_\)\?prefix}/,=,' lib3MF.pc.in
-+    sed -i 's,=''${\(exec_\)\?prefix}/,=,' lib3mf.pc.in
-+
-+    # replace bundled binaries
-+    for i in AutomaticComponentToolkit/bin/act.*; do
-+      ln -sf ${automaticcomponenttoolkit}/bin/act $i
-+    done
-   '';
- 
-   meta = with lib; {
+* [x]  Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+* Built on platform(s)
+  * [x]  NixOS *x86-64*
+  * [ ]  macOS
+  * [ ]  other Linux distributions
+* [ ]  Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+* [ ]  Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+* [x]  Tested execution of all binary files (usually in `./result/bin/`)
+* [ ]  Determined the impact on package closure size (by running `nix path-info -S` before and after)
+* [ ]  Ensured that relevant documentation is up to date
+* [x]  Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+More:
+
+* Built package after rebasing this pull request's branch (80e3fe7a92b28ab144edf4eb54a3817432b1c929) onto current nixos-20.09 channel (12d9950bf47e0ac20d4d04e189448ee075242117).
+* Tested on x86-64, in Plasma5 environment.
+* Conference with audio and video working.  Participants lists shows up correctly.
