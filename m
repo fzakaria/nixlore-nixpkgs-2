@@ -1,30 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Skipper: init at 3.2.25.1701
-Date: Thu, 18 Mar 2021 23:30:00 +0000
-Message-ID: <99233.rc597309234@nixpkgs.nixlore.dev>
-In-Reply-To: <99233.patch.fc34784b8dc3@nixpkgs.nixlore.dev>
-References: <99233@nixpkgs.nixlore.dev> <99233.patch.fc34784b8dc3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nncp: 5.3.3 -> 6.2.0
+Date: Fri, 19 Mar 2021 09:31:33 +0000
+Message-ID: <99304.rc597526975@nixpkgs.nixlore.dev>
+In-Reply-To: <99304.patch.2b16ff345726@nixpkgs.nixlore.dev>
+References: <99304@nixpkgs.nixlore.dev> <99304.patch.2b16ff345726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99233#discussion_r597309234
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99304#discussion_r597526975
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/inventic/skipper.nix b/pkgs/applications/editors/inventic/skipper.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/pkgs/tools/misc/nncp/default.nix b/pkgs/tools/misc/nncp/default.nix
+> @@ -9,24 +10,29 @@
 > [...]
-> +    rm -r ./libs ./bearer ./platforms
-> +
-> +    mkdir -p $out/opt
-> +    chmod +x ./Skipper
-> +    mv ./* $out/opt
-> +
-> +    makeWrapper $out/opt/Skipper $out/bin/skipper \
-> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeDependencies}
+> +  nativeBuildInputs = [ go redo-apenwarr ];
+>  
+> -  preConfigure = ''
+> +  buildPhase = ''
+>      export GOCACHE=$PWD/.cache
+> +    export CFGPATH=/etc/nncp.hjson
+> +    export SENDMAIL=sendmail # default value for generated config file
+> +    redo ''${enableParallelBuilding:+-j''${NIX_BUILD_CORES}}
 
-```suggestion
-      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeDependencies} \
-      ''${qtWrapperArgs[@]}
-```
+Hooks https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md .
