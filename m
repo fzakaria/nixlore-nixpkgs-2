@@ -1,13 +1,13 @@
-From: "pborzenkov" <pborzenkov@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] calibre-web: init at 0.6.11
-Date: Fri, 19 Mar 2021 14:48:21 +0000
-Message-ID: <113994.rc597739422@nixpkgs.nixlore.dev>
+Date: Fri, 19 Mar 2021 15:02:12 +0000
+Message-ID: <113994.rc597750702@nixpkgs.nixlore.dev>
 In-Reply-To: <113994.rc590746333@nixpkgs.nixlore.dev>
 References: <113994@nixpkgs.nixlore.dev> <113994.rc590746333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113994#discussion_r597739422
-X-GitHub-Login: pborzenkov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113994#discussion_r597750702
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,6 @@ Content-Transfer-Encoding: 8bit
 >        # shadow = 318; # unused
 > +      calibre-web = 319;
 
-> Aren't hard-coded uids for services supposed to stop being used?
+Can't you just not specify an ID for the `calibre-web` user and group. NixOS should pick an ID automatically.
 
-@SuperSandro2000 Ok, will remove. What is the correct way to specify user/group in this case? `calibre-web` needs r/w access to Calibre DB. What should I do in this case? Should I use systemd's `DynamicUser` and add provide some `SupplimentaryGroups` that have r/w access to the DB?
+You might need to specify that it is a system user.
