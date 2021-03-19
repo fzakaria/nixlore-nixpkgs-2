@@ -1,24 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "rguevara84" <rguevara84@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inchi: 1.05 -> 1.06
-Date: Fri, 19 Mar 2021 21:07:01 +0000
-Message-ID: <116963.c803133952@nixpkgs.nixlore.dev>
-In-Reply-To: <116963@nixpkgs.nixlore.dev>
-References: <116963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ccloud-cli: v0.202.0 -> v1.25.0
+Date: Fri, 19 Mar 2021 21:13:31 +0000
+Message-ID: <116970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116963#issuecomment-803133952
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116970
+X-GitHub-Login: rguevara84
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116963` at 41ceb637 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages skipped due to time constraints:
+###### Things done
 
-- python38Packages.rdkit
-- python39Packages.rdkit
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  1 package built successfully:
-
-- inchi <https://gist.github.com/09b0a642f7bc5b3fc4e9e7be9a329e50>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116970
+base-commit: 8c43e7749829aa10485fd7b31b32c61097182afc
