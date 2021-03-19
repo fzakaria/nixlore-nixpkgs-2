@@ -1,59 +1,37 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.setuptools-rust: do no mix Python versions in tests
-Date: Fri, 19 Mar 2021 19:29:03 +0000
-Message-ID: <116954.patch.cf66c08b8436@nixpkgs.nixlore.dev>
-In-Reply-To: <116954@nixpkgs.nixlore.dev>
-References: <116954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.transformers: 4.3.3 -> 4.4.2
+Date: Fri, 19 Mar 2021 19:32:22 +0000
+Message-ID: <116955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116954/commits/cf66c08b8436c02b11ab4a4fb665fc4731abaee0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116955
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The passthru test used python3Packages, mixing different Python
-version when testing on a Python version different that the python3
-alias.
----
- pkgs/development/tools/rust/maturin/pyo3-test/default.nix | 4 ++--
- pkgs/development/tools/rust/maturin/pyo3-test/generic.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/rust/maturin/pyo3-test/default.nix b/pkgs/development/tools/rust/maturin/pyo3-test/default.nix
-index b118309b36d7..7f79c8565d23 100644
---- a/pkgs/development/tools/rust/maturin/pyo3-test/default.nix
-+++ b/pkgs/development/tools/rust/maturin/pyo3-test/default.nix
-@@ -1,8 +1,8 @@
--{ callPackage
-+{ python3
- , rustPlatform
- }:
- 
--callPackage ./generic.nix {
-+python3.pkgs.callPackage ./generic.nix {
-   buildAndTestSubdir = "examples/word-count";
- 
-   nativeBuildInputs = with rustPlatform; [
-diff --git a/pkgs/development/tools/rust/maturin/pyo3-test/generic.nix b/pkgs/development/tools/rust/maturin/pyo3-test/generic.nix
-index 84ca2ddf77f6..41175ad8538a 100644
---- a/pkgs/development/tools/rust/maturin/pyo3-test/generic.nix
-+++ b/pkgs/development/tools/rust/maturin/pyo3-test/generic.nix
-@@ -3,7 +3,7 @@
- 
- { lib
- , fetchFromGitHub
--, python3Packages
-+, python
- , rustPlatform
- 
- , nativeBuildInputs
-@@ -13,7 +13,7 @@
- , preConfigure ? ""
- }:
- 
--python3Packages.buildPythonPackage rec {
-+python.pkgs.buildPythonPackage rec {
-   pname = "word-count";
-   version = "0.13.2";
- 
+Changelog:
+
+https://github.com/huggingface/transformers/releases/tag/v4.4.2
+https://github.com/huggingface/transformers/releases/tag/v4.4.1
+https://github.com/huggingface/transformers/releases/tag/v4.4.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116955
+base-commit: 70ed6f5feefba378f910856edfca6bcee4a1ca83
