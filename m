@@ -1,25 +1,32 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haxe: add 4.2.1 and update default version
-Date: Fri, 19 Mar 2021 20:27:33 +0000
-Message-ID: <116953.rc597956357@nixpkgs.nixlore.dev>
-In-Reply-To: <116953.patch.520698f4d5f8@nixpkgs.nixlore.dev>
-References: <116953@nixpkgs.nixlore.dev> <116953.patch.520698f4d5f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.gremlinpython: 3.4.8 -> 3.4.10
+Date: Fri, 19 Mar 2021 20:29:06 +0000
+Message-ID: <116964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116953#discussion_r597956357
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116964
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/neko/default.nix b/pkgs/development/compilers/neko/default.nix
-> @@ -32,7 +34,7 @@ stdenv.mkDerivation rec {
->      description = "A high-level dynamically typed programming language";
->      homepage = "https://nekovm.org";
->      license = licenses.lgpl21;
-> -    maintainers = [ maintainers.marcweber ];
-> +    maintainers = [ maintainers.marcweber maintainers.locallycompact ];
+###### Motivation for this change
+Failing to build on master: https://github.com/NixOS/nixpkgs/pull/116957#issuecomment-803098766
 
-```suggestion
-    maintainers = with maintainers; [ marcweber locallycompact ];
-```
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116964
+base-commit: a839c811a555396113d9d74d510a376284e4269d
