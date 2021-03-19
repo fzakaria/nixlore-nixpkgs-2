@@ -1,22 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.urllib3: remove obsolete SSL dependencies
-Date: Fri, 19 Mar 2021 19:07:05 +0000
-Message-ID: <116793.rc597915311@nixpkgs.nixlore.dev>
-In-Reply-To: <116793.rc597485166@nixpkgs.nixlore.dev>
-References: <116793@nixpkgs.nixlore.dev> <116793.rc597485166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.nbconvert: include templates in search paths
+Date: Fri, 19 Mar 2021 19:12:08 +0000
+Message-ID: <116937.rc597917974@nixpkgs.nixlore.dev>
+In-Reply-To: <116937.rc597816475@nixpkgs.nixlore.dev>
+References: <116937@nixpkgs.nixlore.dev> <116937.rc597816475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116793#discussion_r597915311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116937#discussion_r597917974
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/urllib3/default.nix b/pkgs/development/python-modules/urllib3/default.nix
-> @@ -23,7 +23,8 @@ buildPythonPackage rec {
->    doCheck = false;
->  
->    checkInputs = [ pytest mock tornado ];
-> -  propagatedBuildInputs = [ pyopenssl cryptography idna certifi ipaddress pysocks ];
+> diff --git a/pkgs/development/python-modules/nbconvert/default.nix b/pkgs/development/python-modules/nbconvert/default.nix
+> @@ -30,6 +31,16 @@ buildPythonPackage rec {
+> [...]
+> +  patches = [
+> +    ./templates.patch
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteAllInPlace ./nbconvert/exporters/templateexporter.py
+> +  '';
+> +
 
-Indeed. So let's just remove it completely.
+Won't `placeholder "out"` produce the output path of the derivation for the patch?
