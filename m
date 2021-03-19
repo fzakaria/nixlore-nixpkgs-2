@@ -1,131 +1,88 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] libsidplayfp: 2.0.5 -> 2.1.1
-Date: Fri, 19 Mar 2021 09:44:07 +0000
-Message-ID: <116826.patch.29072962edec@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] sidplayfp: 2.0.2 -> 2.1.1
+Date: Fri, 19 Mar 2021 09:44:08 +0000
+Message-ID: <116826.patch.b85a2687bf58@nixpkgs.nixlore.dev>
 In-Reply-To: <116826@nixpkgs.nixlore.dev>
 References: <116826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116826/commits/29072962edecfc64d971e99fe82474b64031ae1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116826/commits/b85a2687bf58f7e64abfdec3a373dffdbfc6d9fa
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libsidplayfp/default.nix        | 83 ++++++++++++++-----
- 1 file changed, 63 insertions(+), 20 deletions(-)
+ pkgs/applications/audio/sidplayfp/default.nix | 43 +++++++++++--------
+ 1 file changed, 25 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/libraries/libsidplayfp/default.nix b/pkgs/development/libraries/libsidplayfp/default.nix
-index d5f8dd6e5730..97991a0cffbf 100644
---- a/pkgs/development/libraries/libsidplayfp/default.nix
-+++ b/pkgs/development/libraries/libsidplayfp/default.nix
-@@ -1,45 +1,88 @@
+diff --git a/pkgs/applications/audio/sidplayfp/default.nix b/pkgs/applications/audio/sidplayfp/default.nix
+index cebf0d83e16b..65f21c136121 100644
+--- a/pkgs/applications/audio/sidplayfp/default.nix
++++ b/pkgs/applications/audio/sidplayfp/default.nix
+@@ -1,40 +1,47 @@
  { stdenv
  , lib
 -, fetchurl
 +, fetchFromGitHub
-+, fetchpatch
 +, autoreconfHook
- , pkg-config
 +, perl
-+, unittest-cpp
-+, xa
-+, libgcrypt
-+, libexsid
- , docSupport ? true
--, doxygen ? null
--, graphviz ? null
-+, doxygen
-+, graphviz
+ , pkg-config
+ , libsidplayfp
+ , alsaSupport ? stdenv.hostPlatform.isLinux
+ , alsaLib
+ , pulseSupport ? stdenv.hostPlatform.isLinux
+ , libpulseaudio
++, out123Support ? stdenv.hostPlatform.isDarwin
++, mpg123
  }:
  
--assert docSupport -> doxygen != null && graphviz != null;
+-assert alsaSupport -> alsaLib != null;
+-assert pulseSupport -> libpulseaudio != null;
 -let
--  inherit (lib) optionals optionalString;
+-  inherit (lib) optional;
 -  inherit (lib.versions) majorMinor;
 -in
  stdenv.mkDerivation rec {
-   pname = "libsidplayfp";
--  version = "2.0.5";
+   pname = "sidplayfp";
+-  version = "2.0.2";
 +  version = "2.1.1";
  
 -  src = fetchurl {
--    url = "mirror://sourceforge/sidplay-residfp/${pname}/${majorMinor version}/${pname}-${version}.tar.gz";
--    sha256 = "04vdrrkh5y9x9rrmj6gdp242ah70b4sslwqfby8wp2riis4hr9z0";
+-    url = "mirror://sourceforge/sidplay-residfp/sidplayfp/${majorMinor version}/${pname}-${version}.tar.gz";
+-    sha256 = "1s2dfs9z1hwarpfzawg11wax9nh0zcqx4cafwq7iysckyg4scz4k";
 +  src = fetchFromGitHub {
 +    owner = "libsidplayfp";
-+    repo = "libsidplayfp";
++    repo = "sidplayfp";
 +    rev = "v${version}";
-+    fetchSubmodules = true;
-+    sha256 = "0487gap2b0ypikyra74lk1qwqwr0vncldamk5xb1db2x97v504fd";
++    sha256 = "0s3xmg3yzfqbsnlh2y46w7b5jim5zq7mshs6hx03q8wdr75cvwh4";
    };
  
 -  nativeBuildInputs = [ pkg-config ]
--    ++ optionals docSupport [ doxygen graphviz ];
-+  # https://github.com/libsidplayfp/libsidplayfp/issues/13
-+  # Remove on next version bump
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/libsidplayfp/libsidplayfp/commit/84f5498f5653261ed84328e1b5676c31e3ba9e6e.patch";
-+      sha256 = "1vysbl4fkdzm11k40msng2ag6i6mb6z9jsw32vyj9calcfha5957";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/libsidplayfp/libsidplayfp/commit/c1a1b732cc2e791d910522d58f47c6d094493c6d.patch";
-+      sha256 = "1d3sgdly0q9dysgkx5afxbwfas6p0m8n3lw1hmj4n6wm3j9sdz4g";
-+    })
+-    ++ optional alsaSupport alsaLib
+-    ++ optional pulseSupport libpulseaudio;
++  nativeBuildInputs = [ autoreconfHook perl pkg-config ];
+ 
+-  buildInputs = [ libsidplayfp ];
++  buildInputs = [ libsidplayfp ]
++    ++ lib.optional alsaSupport alsaLib
++    ++ lib.optional pulseSupport libpulseaudio
++    ++ lib.optional out123Support mpg123;
++
++  configureFlags = lib.optionals out123Support [
++    "--with-out123"
 +  ];
-+
-+  postPatch = ''
-+    patchShebangs .
-+  '';
-+
-+  nativeBuildInputs = [ autoreconfHook pkg-config perl xa ]
-+    ++ lib.optionals docSupport [ doxygen graphviz ];
-+
-+  buildInputs = [ libgcrypt libexsid ];
-+
-+  doCheck = true;
-+
-+  checkInputs = [ unittest-cpp ];
 +
 +  enableParallelBuilding = true;
  
-   installTargets = [ "install" ]
--    ++ optionals docSupport [ "doc" ];
-+    ++ lib.optionals docSupport [ "doc" ];
- 
-   outputs = [ "out" ]
--    ++ optionals docSupport [ "doc" ];
-+    ++ lib.optionals docSupport [ "doc" ];
-+
-+  configureFlags = [
-+    "--enable-hardsid"
-+    "--with-gcrypt"
-+    "--with-exsid"
-+  ]
-+  ++ lib.optional doCheck "--enable-tests";
- 
--  postInstall = optionalString docSupport ''
-+  postInstall = lib.optionalString docSupport ''
-     mkdir -p $doc/share/doc/libsidplayfp
-     mv docs/html $doc/share/doc/libsidplayfp/
-   '';
- 
    meta = with lib; {
-     description = "A library to play Commodore 64 music derived from libsidplay2";
+     description = "A SID player using libsidplayfp";
 -    homepage = "https://sourceforge.net/projects/sidplay-residfp/";
-+    longDescription = ''
-+      libsidplayfp is a C64 music player library which integrates
-+      the reSID SID chip emulation into a cycle-based emulator
-+      environment, constantly aiming to improve emulation of the
-+      C64 system and the SID chips.
-+    '';
-+    homepage = "https://github.com/libsidplayfp/libsidplayfp";
++    homepage = "https://github.com/libsidplayfp/sidplayfp";
      license = with licenses; [ gpl2Plus ];
--    maintainers = with maintainers; [ ramkromberg ];
--    platforms = with platforms; unix;
-+    maintainers = with maintainers; [ ramkromberg OPNA2608 ];
+-    maintainers = with maintainers; [ dezgeg ];
+-    platforms = with platforms; linux;
++    maintainers = with maintainers; [ dezgeg OPNA2608 ];
 +    platforms = platforms.all;
    };
  }
