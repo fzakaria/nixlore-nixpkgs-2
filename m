@@ -1,51 +1,70 @@
 From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.setuptools-rust: 0.11.6 -> 0.12.1
-Date: Fri, 19 Mar 2021 19:29:01 +0000
-Message-ID: <116954.patch.807f70aff686@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.setuptools-rust: fix passthru test
+Date: Fri, 19 Mar 2021 19:29:02 +0000
+Message-ID: <116954.patch.313177129b52@nixpkgs.nixlore.dev>
 In-Reply-To: <116954@nixpkgs.nixlore.dev>
 References: <116954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116954/commits/807f70aff6868dcf5220260b680931516bd4fe6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116954/commits/313177129b521e49d2acc7ad884cf798e3a01b4c
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-
-https://github.com/PyO3/setuptools-rust/releases/tag/v0.12.1
-https://github.com/PyO3/setuptools-rust/releases/tag/v0.12.0
+The build wanted to create a Cargo.lock in the top-level source
+directory (presumably because it is also a Cargo project), since we
+were crating the lock file in sourceRoot (which was set to the example
+project). This failed because the sources are read-only. Change the
+test to create the lock file in the top-level crate directory, which
+is Cargo's default behavior.
 ---
- .../python-modules/setuptools-rust/default.nix            | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/setuptools-rust/pyo3-test/default.nix    | 6 +++++-
+ pkgs/development/tools/rust/maturin/pyo3-test/generic.nix   | 6 +++---
+ 2 files changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/setuptools-rust/default.nix b/pkgs/development/python-modules/setuptools-rust/default.nix
-index e3d8a35186a9..f7cc04c4eebc 100644
---- a/pkgs/development/python-modules/setuptools-rust/default.nix
-+++ b/pkgs/development/python-modules/setuptools-rust/default.nix
-@@ -2,7 +2,7 @@
- , lib
- , buildPythonPackage
- , fetchPypi
--, isPy27
-+, pythonOlder
- , semantic-version
- , setuptools
- , setuptools-scm
-@@ -11,12 +11,12 @@
+diff --git a/pkgs/development/python-modules/setuptools-rust/pyo3-test/default.nix b/pkgs/development/python-modules/setuptools-rust/pyo3-test/default.nix
+index 9af17aa5159c..31730d6ff2dc 100644
+--- a/pkgs/development/python-modules/setuptools-rust/pyo3-test/default.nix
++++ b/pkgs/development/python-modules/setuptools-rust/pyo3-test/default.nix
+@@ -17,5 +17,9 @@ callPackage ../../../tools/rust/maturin/pyo3-test/generic.nix {
+     rust.rustc
+   ]);
  
- buildPythonPackage rec {
-   pname = "setuptools-rust";
--  version = "0.11.6";
--  disabled = isPy27;
-+  version = "0.12.1";
-+  disabled = pythonOlder "3.6";
+-  sourceRoot = "source/examples/word-count";
++  preConfigure = ''
++    # sourceRoot puts Cargo.lock in the wrong place due to the
++    # example setup.
++    cd examples/word-count
++  '';
+ }
+diff --git a/pkgs/development/tools/rust/maturin/pyo3-test/generic.nix b/pkgs/development/tools/rust/maturin/pyo3-test/generic.nix
+index f82c988fc512..84ca2ddf77f6 100644
+--- a/pkgs/development/tools/rust/maturin/pyo3-test/generic.nix
++++ b/pkgs/development/tools/rust/maturin/pyo3-test/generic.nix
+@@ -10,7 +10,7 @@
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "a5b5954909cbc5d66b914ee6763f81fa2610916041c7266105a469f504a7c4ca";
-+    sha256 = "647009e924f0ae439c7f3e0141a184a69ad247ecb9044c511dabde232d3d570e";
+ , buildAndTestSubdir ? null
+ , format ? "pyproject"
+-, sourceRoot ? "source"
++, preConfigure ? ""
+ }:
+ 
+ python3Packages.buildPythonPackage rec {
+@@ -25,14 +25,14 @@ python3Packages.buildPythonPackage rec {
    };
  
-   nativeBuildInputs = [ setuptools-scm ];
+   cargoDeps = rustPlatform.fetchCargoTarball {
+-    inherit src sourceRoot patches;
++    inherit src patches;
+     name = "${pname}-${version}";
+     hash = "sha256-//TmozgWy9zrSpMKX92XdHj4fw/T1Elfgn4YhhR7ot0=";
+   };
+ 
+   patches = [ ./Cargo.lock.patch ];
+ 
+-  inherit buildAndTestSubdir format nativeBuildInputs sourceRoot;
++  inherit buildAndTestSubdir format nativeBuildInputs preConfigure;
+ 
+   pythonImportsCheck = [ "word_count" ];
+ 
