@@ -1,29 +1,33 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "V" <v@anomalous.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vsce/MS-vsliveshare.vsliveshare: 1.0.3912 -> 1.0.3968
-Date: Fri, 19 Mar 2021 06:24:44 +0000
-Message-ID: <116820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vsce/MS-vsliveshare.vsliveshare: 1.0.3912 -> 1.0.3968
+Date: Fri, 19 Mar 2021 06:24:45 +0000
+Message-ID: <116820.patch.ea677101b70f@nixpkgs.nixlore.dev>
+In-Reply-To: <116820@nixpkgs.nixlore.dev>
+References: <116820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116820/commits/ea677101b70ff77e70b8bc89f77b39416cdbcaf5
 X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116820
-base-commit: e35acbb6d89cd2c2a9cdc97138b3aae352de8c3f
+ .../vscode-extensions/ms-vsliveshare-vsliveshare/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix b/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix
+index e8e8ead9dbde..836b9cc2a2b9 100644
+--- a/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix
++++ b/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix
+@@ -38,8 +38,8 @@ in ((vscode-utils.override { stdenv = gccStdenv; }).buildVscodeMarketplaceExtens
+   mktplcRef = {
+     name = "vsliveshare";
+     publisher = "ms-vsliveshare";
+-    version = "1.0.3912";
+-    sha256 = "1k5yy04q85jjr7hzrv0s7x1m2251kglb038wcvvbs568vpscghi8";
++    version = "1.0.3968";
++    sha256 = "1nmhkxrlg9blxcqh7a3hl0wc5mkk2p77mn228lvmcirpbk3acsx5";
+   };
+ }).overrideAttrs({ nativeBuildInputs ? [], buildInputs ? [], ... }: {
+   nativeBuildInputs = nativeBuildInputs ++ [
