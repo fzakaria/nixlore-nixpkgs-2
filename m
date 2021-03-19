@@ -1,17 +1,15 @@
-From: "dnr" <dnr@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gphotos-sync: init at 2.14.2
-Date: Fri, 19 Mar 2021 23:33:48 +0000
-Message-ID: <116570.c803191091@nixpkgs.nixlore.dev>
-In-Reply-To: <116570@nixpkgs.nixlore.dev>
-References: <116570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.jsonrpc-base: 1.1.0 -> 2.0.0
+Date: Fri, 19 Mar 2021 23:41:16 +0000
+Message-ID: <116589.c803193132@nixpkgs.nixlore.dev>
+In-Reply-To: <116589@nixpkgs.nixlore.dev>
+References: <116589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116570#issuecomment-803191091
-X-GitHub-Login: dnr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116589#issuecomment-803193132
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, got it. I saw a few overrides in `python-modules` and that seemed like the way to go, but now that I look, I see a lot of substituting version bounds also.
-
-I changed it to relax the version bound. It builds and imports fine. I manually ran the tests (from the git repo) with the newer dependency version and they all pass.
+Looks like it will need a bump of `jsonrpc-websocket` to 3.0.0: https://github.com/emlove/jsonrpc-websocket/commit/262e393b752713af04775be45ca8370084e859a4
