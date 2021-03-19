@@ -1,15 +1,27 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] disfetch: 1.18 -> 1.20
-Date: Fri, 19 Mar 2021 19:02:53 +0000
-Message-ID: <115086.c803047967@nixpkgs.nixlore.dev>
-In-Reply-To: <115086@nixpkgs.nixlore.dev>
-References: <115086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/79] pythonPackages.*: switch many packages to disabledTestPaths
+Date: Fri, 19 Mar 2021 20:06:09 +0000
+Message-ID: <115365.rc597945688@nixpkgs.nixlore.dev>
+In-Reply-To: <115365.rc593928873@nixpkgs.nixlore.dev>
+References: <115365@nixpkgs.nixlore.dev> <115365.rc593928873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115086#issuecomment-803047967
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115365#discussion_r597945688
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mean I could backport it, but usually this is only done for security reasons or for heavy bug fixes. In June 2021 the new stable release 21.05 will come out. Then your package would be available in the newest version. Couldn't you wait until then?
+> diff --git a/pkgs/development/python-modules/smbus-cffi/default.nix b/pkgs/development/python-modules/smbus-cffi/default.nix
+> @@ -26,16 +26,18 @@ buildPythonPackage rec {
+> [...]
+>    propagatedBuildInputs = [ cffi ];
+>  
+> +  checkInputs = [ pytestCheckHook pyserial ];
+> +
+>    installCheckPhase = ''
+>      # we want to import the installed module that also contains the compiled library
+> -    rm -rf smbus
+> +    rm -r smbu
+
+No, I mean `smbu` -> `smbus`
