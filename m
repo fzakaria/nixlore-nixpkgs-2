@@ -1,19 +1,20 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "dansbandit" <dansbandit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages: recurse into all ocamlPackages sets
-Date: Fri, 19 Mar 2021 08:13:31 +0000
-Message-ID: <115246.r616148574@nixpkgs.nixlore.dev>
-In-Reply-To: <115246@nixpkgs.nixlore.dev>
-References: <115246@nixpkgs.nixlore.dev>
+Subject: Re: Update polar-bookshelf to 1.100.14
+Date: Fri, 19 Mar 2021 08:16:54 +0000
+Message-ID: <115163.c802641284@nixpkgs.nixlore.dev>
+In-Reply-To: <115163@nixpkgs.nixlore.dev>
+References: <115163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115246#pullrequestreview-616148574
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115163#issuecomment-802641284
+X-GitHub-Login: dansbandit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I created an amended PR: https://github.com/NixOS/nixpkgs/pull/116822
 
-Cool! The white-list stuff is indeed not ideal. It would be nice to be able to tell hydra: “don’t build this unless it is a dependency of a package you have to build”.
+https://github.com/NixOS/nixpkgs/pull/115674#pullrequestreview-608460583
+>You forgot to add load the file from top level.
 
-Reviewed-by: vbgl <vbgl@users.noreply.github.com>
+@noneucat can you need to help me load the file from top level?
