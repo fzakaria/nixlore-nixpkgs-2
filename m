@@ -1,27 +1,27 @@
-From: "vroad" <vroad@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dockerTools.streamLayeredImage: add fakeRootCommands option
-Date: Fri, 19 Mar 2021 02:09:24 +0000
-Message-ID: <116749.rc597359975@nixpkgs.nixlore.dev>
-In-Reply-To: <116749.rc597027768@nixpkgs.nixlore.dev>
-References: <116749@nixpkgs.nixlore.dev> <116749.rc597027768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] logseq: init at 0.0.13
+Date: Fri, 19 Mar 2021 02:11:37 +0000
+Message-ID: <116745.rc597360570@nixpkgs.nixlore.dev>
+In-Reply-To: <116745.rc597168762@nixpkgs.nixlore.dev>
+References: <116745@nixpkgs.nixlore.dev> <116745.rc597168762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116749#discussion_r597359975
-X-GitHub-Login: vroad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116745#discussion_r597360570
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-> @@ -764,18 +768,24 @@ rec {
+> diff --git a/pkgs/applications/misc/logseq/default.nix b/pkgs/applications/misc/logseq/default.nix
+> @@ -0,0 +1,52 @@
 > [...]
-> -          tar \
-> -            --sort name \
-> -            --owner 0 --group 0 --mtime "@$SOURCE_DATE_EPOCH" \
-> -            --hard-dereference \
-> -            -C old_out \
-> -            -cf $out/layer.tar .
-> +          fakeroot bash -c '
-> +            set -e
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/logseq/logseq/releases/download/${version}/logseq-linux-x64-${version}.AppImage";
+> +    sha256 = "0a7c33f7d5ylcy6lqkpxp78wwyi4n5q4jdy7b8nx7p34sn2jnpf7";
+> +    name = "${pname}-${version}.AppImage";
+> +  };
+> +
+> +  appimageContents = appimageTools.extractType2 {
 
-That seems better as it makes many utility functions available to fakeRootCommands. I changed that line to `source $stdenv/setup`.
+thanks, good to know!
