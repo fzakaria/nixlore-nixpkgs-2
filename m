@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 100: go-1.14.15: 1 advisory [7.5]
-Date: Fri, 19 Mar 2021 14:50:47 +0000
-Message-ID: <116876@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 100: go-1.4-bootstrap-20161024: 1 advisory [7.5]
+Date: Fri, 19 Mar 2021 14:50:48 +0000
+Message-ID: <116877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116877
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,7 @@ Content-Transfer-Encoding: 8bit
 
 Scanned versions: nixos-20.09: 12d9950bf47.
 
-Cc @Frostman
-Cc @c00w
 Cc @cstrahan
-Cc @kalbasit
-Cc @mdlayher
-Cc @mic92
-Cc @orivej
-Cc @rvolosatovs
-Cc @zowoq
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/116876
+GitHub: https://github.com/NixOS/nixpkgs/issues/116877
