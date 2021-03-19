@@ -1,81 +1,33 @@
-From: "Malte Brandy" <malte.brandy@maralorn.de>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/60] haskellPackages.stm-containers: Fix build and enter maintainer
-Date: Fri, 19 Mar 2021 20:30:08 +0000
-Message-ID: <116965.patch.4b7b0fdd9bc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/60] haskellPackages.git-annex: update src sha256
+Date: Fri, 19 Mar 2021 20:30:09 +0000
+Message-ID: <116965.patch.d5eac5c07f86@nixpkgs.nixlore.dev>
 In-Reply-To: <116965@nixpkgs.nixlore.dev>
 References: <116965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116965/commits/4b7b0fdd9bc7465aee2c55be52edeb8ebe0425b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116965/commits/d5eac5c07f86f378ffa31a2eca170cf52979c895
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+git-annex saw a new release to hackage this week and consequently the
+sha256 hash in configuration-common.nix needs to change as well.
 ---
- .../haskell-modules/configuration-hackage2nix.yaml         | 4 +---
- pkgs/development/haskell-modules/hackage-packages.nix      | 7 +------
- 2 files changed, 2 insertions(+), 9 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 43fe0974986c..64bb3d56fc2f 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -2850,6 +2850,7 @@ package-maintainers:
-     - haskell-language-server
-     - shake-bench
-     - iCalendar
-+    - stm-containers
-   sorki:
-     - cayene-lpp
-     - data-stm32
-@@ -9116,7 +9117,6 @@ broken-packages:
-   - primitive-checked
-   - primitive-containers
-   - primitive-convenience
--  - primitive-extras
-   - primitive-foreign
-   - primitive-indexed
-   - primitive-maybe
-@@ -10428,9 +10428,7 @@ broken-packages:
-   - STL
-   - STLinkUSB
-   - stm-chunked-queues
--  - stm-containers
-   - stm-firehose
--  - stm-hamt
-   - stm-promise
-   - stm-stats
-   - STM32-Zombie
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index c532b527aa76..9a927733010f 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -210352,8 +210352,6 @@ self: {
-        ];
-        description = "Extras for the \"primitive\" library";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "primitive-foreign" = callPackage
-@@ -248979,8 +248977,7 @@ self: {
-        ];
-        description = "Containers for STM";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-+       maintainers = with lib.maintainers; [ maralorn ];
-      }) {};
- 
-   "stm-delay" = callPackage
-@@ -249050,8 +249047,6 @@ self: {
-        ];
-        description = "STM-specialised Hash Array Mapped Trie";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "stm-incremental" = callPackage
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 0d906e7bf316..5ebd43402902 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -64,7 +64,7 @@ self: super: {
+       name = "git-annex-${super.git-annex.version}-src";
+       url = "git://git-annex.branchable.com/";
+       rev = "refs/tags/" + super.git-annex.version;
+-      sha256 = "1y9js3n8ml2g492nivy7gk371rdmibwydb4fwzzwbviya280akaq";
++      sha256 = "13n62v3cdkx23fywdccczcr8vsf0vmjbimmgin766bf428jlhh6h";
+     };
+   }).override {
+     dbus = if pkgs.stdenv.isLinux then self.dbus else null;
