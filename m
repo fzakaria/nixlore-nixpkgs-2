@@ -1,33 +1,54 @@
-From: "plabadens" <plabadens@users.noreply.github.com>
+From: "Pierre Labadens" <labadens.pierre@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.nnn-vim: init at 2021-02-28
-Date: Fri, 19 Mar 2021 13:33:24 +0000
-Message-ID: <116845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.nnn-vim: init at 2021-02-28
+Date: Fri, 19 Mar 2021 13:33:25 +0000
+Message-ID: <116845.patch.a49bfd136883@nixpkgs.nixlore.dev>
+In-Reply-To: <116845@nixpkgs.nixlore.dev>
+References: <116845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116845/commits/a49bfd1368836e94ebe2cb66feef15a32cfb88b7
 X-GitHub-Login: plabadens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add the `mcchrish/nnn.vim` plugin to `vimPlugins`. This is a plugin that allows the use of the `nnn` command line file manager inside of vim.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116845
-base-commit: a48b87fda4291818e46f77b709d0f760fb6e9419
+ pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index 08d76932f025..810622cfe8e1 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -2926,6 +2926,18 @@ let
+     meta.homepage = "https://github.com/tjdevries/nlua.nvim/";
+   };
+ 
++  nnn-vim = buildVimPluginFrom2Nix {
++    pname = "nnn-vim";
++    version = "2021-02-28";
++    src = fetchFromGitHub {
++      owner = "mcchrish";
++      repo = "nnn.vim";
++      rev = "edfc91e1189a36a5f0d5438d7f9c575571f759fa";
++      sha256 = "11dzqhd2kp537ig8zcny0j56644mmrgygiw3wvfh1ly9gb9l2r9f";
++    };
++    meta.homepage = "https://github.com/mcchrish/nnn.vim/";
++  };
++
+   nord-vim = buildVimPluginFrom2Nix {
+     pname = "nord-vim";
+     version = "2020-07-06";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index a8d58da8efa4..b37679f896ba 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -345,6 +345,7 @@ maximbaz/lightline-ale
+ MaxMEllon/vim-jsx-pretty
+ mbbill/undotree
+ mboughaba/i3config.vim
++mcchrish/nnn.vim
+ megaannum/forms
+ megaannum/self
+ mengelbrecht/lightline-bufferline
