@@ -1,40 +1,35 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] findomain: 3.1.0 -> 4.0.1
-Date: Fri, 19 Mar 2021 18:25:06 +0000
-Message-ID: <116848.r616686459@nixpkgs.nixlore.dev>
-In-Reply-To: <116848@nixpkgs.nixlore.dev>
-References: <116848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lib3mf: 2.0.0 -> 2.1.1
+Date: Fri, 19 Mar 2021 18:32:04 +0000
+Message-ID: <116952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116848#pullrequestreview-616686459
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116952
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/116848#issuecomment-803024419)
-- [ ] all depending packages build
-- [x] tested on x86_64
+Fixes #116888
 
-```bash
-...ew/pr-116848]$ ./results/findomain/bin/findomain -t nixos.org
+openscad's 3MF support has been broken since #101105, since lib3mf 2.0 has a different API.  I believe the easiest way to fix this is to wait for the next openscad release (with the new cmake build system).
 
-Target ==> nixos.org
-[...]
-monitoring.nixos.org
-www-test.nixos.org
-ssl.nixos.org
-cache.ngi0.nixos.org
-weekly.nixos.org
-tarballs-test.nixos.org
-channels.nixos.org
-www.nixos.org
+###### Things done
 
-Job finished in 5 seconds.
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Update looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116952
+base-commit: c430ccbb77a263866d2b68e65a74ead595f55a76
