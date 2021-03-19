@@ -1,12 +1,12 @@
 From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.autobahn: 20.12.3 -> 21.3.1
-Date: Fri, 19 Mar 2021 21:29:23 +0000
-Message-ID: <112318.rc597984523@nixpkgs.nixlore.dev>
+Date: Fri, 19 Mar 2021 21:29:48 +0000
+Message-ID: <112318.rc597984690@nixpkgs.nixlore.dev>
 In-Reply-To: <112318.patch.5c42f1081bde@nixpkgs.nixlore.dev>
 References: <112318@nixpkgs.nixlore.dev> <112318.patch.5c42f1081bde@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112318#discussion_r597984523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112318#discussion_r597984690
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/autobahn/default.nix b/pkgs/development/python-modules/autobahn/default.nix
 > @@ -1,34 +1,80 @@
 > [...]
-> +, buildPythonPackage
-> +, cbor
-> +, cbor2
-> +, cffi
-> +, cryptography
-> +, fetchPypi
-> +, flatbuffers
-> +, futures
+> +    cbor2
+> +    cffi
+> +    cryptography
+> +    flatbuffers
+> +    msgpack
+> +    passlib
+> +    pynacl
+> +    six
 
-futures is no longer required
+six can be removed
