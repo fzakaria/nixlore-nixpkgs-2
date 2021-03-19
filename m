@@ -1,19 +1,17 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "chessai" <chessai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: module request: usb-modeswitch module
-Date: Fri, 19 Mar 2021 22:00:33 +0000
-Message-ID: <116979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simdjson: 0.8.2 -> 0.9.1
+Date: Fri, 19 Mar 2021 22:01:11 +0000
+Message-ID: <116978.r616819577@nixpkgs.nixlore.dev>
+In-Reply-To: <116978@nixpkgs.nixlore.dev>
+References: <116978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116979
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116978#pullrequestreview-616819577
+X-GitHub-Login: chessai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I bought a usb wifi adapter that (seems to) require the use of `usb-modeswitch`. Otherwise, it just appears as a USB MSD.
+Approved.
 
-It would be nice to have a `services.usb-switchmode.enable`, etc.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/116979
+Reviewed-by: chessai <chessai@users.noreply.github.com>
