@@ -1,32 +1,32 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crcpp: 1.0.1.0 -> 1.1.0.0
-Date: Fri, 19 Mar 2021 14:26:24 +0000
-Message-ID: <116842.c802872039@nixpkgs.nixlore.dev>
-In-Reply-To: <116842@nixpkgs.nixlore.dev>
-References: <116842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsproxy: 0.35.5 -> 0.36.0
+Date: Fri, 19 Mar 2021 14:27:15 +0000
+Message-ID: <116843.c802872637@nixpkgs.nixlore.dev>
+In-Reply-To: <116843@nixpkgs.nixlore.dev>
+References: <116843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116842#issuecomment-802872039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116843#issuecomment-802872637
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116842` at 4877b084 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 116843` at f8f128ca run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built successfully:
 
-- crcpp <https://gist.github.com/5b8d390af7c87f43a48448f1027e58b6>
+- dnsproxy <https://gist.github.com/3602686a4597f2e14571311bf4bea1a3>
 
   1 suggestion:
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
 
-Near pkgs/development/libraries/crcpp/default.nix:18:3:
+Near pkgs/tools/networking/dnsproxy/default.nix:21:5:
 ```
    |
-18 |   installPhase = ''
-   |   ^
+21 |     license = licenses.gpl3;
+   |     ^
 ```
