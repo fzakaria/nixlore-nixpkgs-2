@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trilium: 0.43.4 -> 0.45.10
-Date: Fri, 19 Mar 2021 17:29:19 +0000
-Message-ID: <114844.merged.1616174959@nixpkgs.nixlore.dev>
-In-Reply-To: <114844@nixpkgs.nixlore.dev>
-References: <114844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kakoune.cr: init at unstable-2021-04-30
+Date: Fri, 19 Mar 2021 23:39:53 +0000
+Message-ID: <115011.c803192785@nixpkgs.nixlore.dev>
+In-Reply-To: <115011@nixpkgs.nixlore.dev>
+References: <115011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114844
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115011#issuecomment-803192785
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c6b845e3852bc388e829298aaa0218c81000da6.
+> @peterhoeg any news?
+
+https://github.com/NixOS/nixpkgs/pull/116981
