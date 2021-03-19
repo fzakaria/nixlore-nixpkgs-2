@@ -1,52 +1,77 @@
-From: "cust0dian-old" <cust0dian-old@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adoptopenjdk: add 16.0.0
-Date: Fri, 19 Mar 2021 01:06:45 +0000
-Message-ID: <116781.rc597340963@nixpkgs.nixlore.dev>
-In-Reply-To: <116781.rc597284378@nixpkgs.nixlore.dev>
-References: <116781@nixpkgs.nixlore.dev> <116781.rc597284378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixUnstable: pre20210308_1c0e3e4 -> pre20210317_8a5203d, nixos-rebuild: nix flake info -> nix flake metadata
+Date: Fri, 19 Mar 2021 01:10:44 +0000
+Message-ID: <116807.c802434106@nixpkgs.nixlore.dev>
+In-Reply-To: <116807@nixpkgs.nixlore.dev>
+References: <116807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116781#discussion_r597340963
-X-GitHub-Login: cust0dian-old
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116807#issuecomment-802434106
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/adoptopenjdk-bin/sources.json b/pkgs/development/compilers/adoptopenjdk-bin/sources.json
-> @@ -146,27 +146,27 @@
->        "jdk": {
->          "hotspot": {
->            "aarch64": {
-> -            "build": "8",
-> +            "build": "8.1",
+Result of `nixpkgs-review pr 116807` at 85f5d9a6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@SuperSandro2000 that's what AdoptOpenJDK API responds with:
+  6 packages built successfully:
 
+- hydra-unstable <https://gist.github.com/6164b777ce0774a3d85abb2525adf700>
+- nix-direnv <https://gist.github.com/43a2d1863fc8ec88f2dbfb4ac5c7769f>
+- nix-update <https://gist.github.com/8e9beb8eeea4b4c38951c8f0813fa732>
+- nixFlakes <https://gist.github.com/4ca45305dba5988d7149a1dc283b425c> (nixUnstable)
+- nixos-rebuild
+- nixpkgs-review <https://gist.github.com/ea992f971434197577f0d958bf4f9bec>
+
+  2 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/tools/package-management/nix/default.nix:204:16:
 ```
-$ curl -s https://api.adoptopenjdk.net/v2/latestAssets/releases/openjdk13 | jq 'map(select(.os == "linux" and .architecture == "aarch64" and .binary_type == "jdk"))[0]'
-{
-  "os": "linux",
-  "architecture": "aarch64",
-  "binary_type": "jdk",
-  "openjdk_impl": "hotspot",
-  "binary_name": "OpenJDK13U-jdk_aarch64_linux_hotspot_13.0.2_8.tar.gz",
-  "binary_link": "https://github.com/AdoptOpenJDK/openjdk13-binaries/releases/download/jdk-13.0.2%2B8/OpenJDK13U-jdk_aarch64_linux_hotspot_13.0.2_8.tar.gz",
-  "binary_size": 206018212,
-  "checksum_link": "https://github.com/AdoptOpenJDK/openjdk13-binaries/releases/download/jdk-13.0.2%2B8/OpenJDK13U-jdk_aarch64_linux_hotspot_13.0.2_8.tar.gz.sha256.txt",
-  "version": "13",
-  "version_data": {
-    "openjdk_version": "13.0.2+8",
-    "semver": "13.0.2+8.1"
-  },
-  "heap_size": "normal",
-  "download_count": 3076,
-  "updated_at": "2020-01-21T09:21:39Z",
-  "timestamp": "2020-01-21T09:21:39Z",
-  "release_name": "jdk-13.0.2+8",
-  "release_link": "https://github.com/AdoptOpenJDK/openjdk13-binaries/releases/tag/jdk-13.0.2%2B8"
-}
+    |
+204 |     patches = [(
+    |                ^
 ```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
 
-see `semver` in `version_data`: that's what is being used [in `generate-sources.py`](https://github.com/NixOS/nixpkgs/blob/3ee1fb4f09/pkgs/development/compilers/adoptopenjdk-bin/generate-sources.py#L37) (I just run `generate-sources.py` to update `sources.json` for the reference, didn't edit it manually)
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/tools/package-management/nix/default.nix:67:17:
+```
+   |
+67 |                 ./aws-sdk-cpp-TransferManager-ContentEncoding.patch
+   |                 ^
+```
+--------
 
-If I were to guess, maybe something changed in AdoptOpenJDK's build process for those versions, but the underlying source and expected output is the same?
+Result of `nixpkgs-review pr 116807` at 85f5d9a6 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built successfully:
+
+- hydra-unstable <https://gist.github.com/12b285f1e080ba3a5ecf6cdf1d212060>
+- nix-direnv <https://gist.github.com/43696c113c1685fe703df4b4799a4e07>
+- nix-update <https://gist.github.com/e5a7eeb84c446855f259ca5390b21987>
+- nixFlakes <https://gist.github.com/b53dbaba7aa7dbf5a05f60b961417037> (nixUnstable)
+- nixpkgs-review <https://gist.github.com/f4bf71710432a6dd8d67921cb2aa377d>
+
+  2 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/tools/package-management/nix/default.nix:204:16:
+```
+    |
+204 |     patches = [(
+    |                ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/tools/package-management/nix/default.nix:67:17:
+```
+   |
+67 |                 ./aws-sdk-cpp-TransferManager-ContentEncoding.patch
+   |                 ^
+```
