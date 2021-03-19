@@ -1,17 +1,19 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-language-server: Fix build
-Date: Fri, 19 Mar 2021 13:40:30 +0000
-Message-ID: <116841.c802840789@nixpkgs.nixlore.dev>
-In-Reply-To: <116841@nixpkgs.nixlore.dev>
-References: <116841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] androidStudioPackages.{stable,beta,canary,dev}: update
+Date: Fri, 19 Mar 2021 13:47:55 +0000
+Message-ID: <116837.r616417969@nixpkgs.nixlore.dev>
+In-Reply-To: <116837@nixpkgs.nixlore.dev>
+References: <116837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116841#issuecomment-802840789
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116837#pullrequestreview-616417969
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don‘t understand why the x86 build failed.
+Approved.
 
-@GrahamcOfBorg build haskell-language-server
+Thanks!
+
+Reviewed-by: primeos <primeos@users.noreply.github.com>
