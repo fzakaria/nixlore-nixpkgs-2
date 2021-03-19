@@ -1,15 +1,19 @@
-From: "locallycompact" <locallycompact@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] haxe: 3.4.6 -> 4.2.1
-Date: Fri, 19 Mar 2021 18:52:07 +0000
-Message-ID: <116302.c803042101@nixpkgs.nixlore.dev>
-In-Reply-To: <116302@nixpkgs.nixlore.dev>
-References: <116302@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_pythonPackages:_Add_aliases_=F0=9F=8E=89?=
+Date: Fri, 19 Mar 2021 18:52:48 +0000
+Message-ID: <116367.c803042495@nixpkgs.nixlore.dev>
+In-Reply-To: <116367@nixpkgs.nixlore.dev>
+References: <116367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116302#issuecomment-803042101
-X-GitHub-Login: locallycompact
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116367#issuecomment-803042495
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann Not at all, thank you very much. I was about to. :)
+> ```diff
+> +          aliases = lib.optionalAttrs (config.allowAliases or true) (import ../../../top-level/python-aliases.nix lib);
+> ```
+
+This won't work, since `aliases == {}` if `config.AllowAliases == false` when it should be a function in that case.
