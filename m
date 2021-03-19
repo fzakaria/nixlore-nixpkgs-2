@@ -1,38 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rpm-ostree: 2021.2 -> 2021.3
-Date: Fri, 19 Mar 2021 20:35:05 +0000
-Message-ID: <116966.patch.6a1c01faf846@nixpkgs.nixlore.dev>
-In-Reply-To: <116966@nixpkgs.nixlore.dev>
-References: <116966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.APScheduler: drop Py2K support
+Date: Fri, 19 Mar 2021 20:43:12 +0000
+Message-ID: <116967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116966/commits/6a1c01faf8462188bd36b501bc695e287e997380
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116967
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/rpm-ostree/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/rpm-ostree/default.nix b/pkgs/tools/misc/rpm-ostree/default.nix
-index 38a43c7ac3dd..e7533cabb186 100644
---- a/pkgs/tools/misc/rpm-ostree/default.nix
-+++ b/pkgs/tools/misc/rpm-ostree/default.nix
-@@ -40,13 +40,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rpm-ostree";
--  version = "2021.2";
-+  version = "2021.3";
- 
-   outputs = [ "out" "dev" "man" "devdoc" ];
- 
-   src = fetchurl {
-     url = "https://github.com/coreos/${pname}/releases/download/v${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-msu5LReTYupgoS6Rm2nrMz9jauciAD99hh+w8BhSYn4=";
-+    sha256 = "sha256-r8vMVJc1mPQe1WDPOisn+Gx9ICNYzjHWXSDmw6KMYRI=";
-   };
- 
-   nativeBuildInputs = [
+https://github.com/NixOS/nixpkgs/issues/116950
+This is a first step to remove the orphaned trollius package.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116967
+base-commit: 3bfce611c3dccb0f8b73a39c8cc2ed0874fafa4a
