@@ -1,41 +1,48 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskellPackages.hedgehog-classes: unbreak
-Date: Fri, 19 Mar 2021 15:21:33 +0000
-Message-ID: <116931.patch.72f247439bc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskellPackages.hgeometry{,-combinatorial}: unbreak
+Date: Fri, 19 Mar 2021 15:21:34 +0000
+Message-ID: <116931.patch.07e100d638c8@nixpkgs.nixlore.dev>
 In-Reply-To: <116931@nixpkgs.nixlore.dev>
 References: <116931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116931/commits/72f247439bc5ef5834760e9b71235c7e103f25d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116931/commits/07e100d638c803d88c93c5067b68d67deca085c0
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hedgehog 0.2.5.2 fixed this.
-
-vector-circular also builds again.
+hegdehog-classes allows us to build these now, hgeometry-combinatorial
+needs disabling of test suite since doctests cause some kind of run time
+linking issue.
 ---
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix     | 4 ++++
+ .../haskell-modules/configuration-hackage2nix.yaml            | 2 --
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 0bfe615c31bf..78da06f22498 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1672,4 +1672,8 @@ self: super: {
+   # https://github.com/jgm/pandoc/issues/7163
+   pandoc = dontCheck super.pandoc;
+ 
++  # test suite triggers some kind of linking bug at runtime
++  # https://github.com/noinia/hgeometry/issues/132
++  hgeometry-combinatorial = dontCheck super.hgeometry-combinatorial;
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index fe51ebadbd3d..ebdfce6d13e5 100644
+index ebdfce6d13e5..28d25d773149 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -6352,7 +6352,6 @@ broken-packages:
-   - heckle
-   - hedgehog-checkers
-   - hedgehog-checkers-lens
--  - hedgehog-classes
-   - hedgehog-fakedata
-   - hedgehog-gen-json
-   - hedgehog-generic
-@@ -11263,7 +11262,6 @@ broken-packages:
-   - vect-floating-accelerate
-   - vect-opengl
-   - vector-bytestring
--  - vector-circular
-   - vector-clock
-   - vector-conduit
-   - vector-endian
+@@ -6439,8 +6439,6 @@ broken-packages:
+   - hGelf
+   - hgen
+   - hgeometric
+-  - hgeometry
+-  - hgeometry-combinatorial
+   - hgeometry-ipe
+   - hgeometry-svg
+   - hgeos
