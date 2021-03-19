@@ -1,67 +1,72 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librespeed-cli: init at 1.0.7
-Date: Fri, 19 Mar 2021 22:43:15 +0000
-Message-ID: <116986.patch.12ebccaf3818@nixpkgs.nixlore.dev>
-In-Reply-To: <116986@nixpkgs.nixlore.dev>
-References: <116986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sc-im: 0.7.0 -> 0.8.0
+Date: Fri, 19 Mar 2021 22:43:44 +0000
+Message-ID: <116975.c803174873@nixpkgs.nixlore.dev>
+In-Reply-To: <116975@nixpkgs.nixlore.dev>
+References: <116975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116986/commits/12ebccaf38184e164c822eeace156377c79e6370
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116975#issuecomment-803174873
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/librespeed-cli/default.nix | 28 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/tools/misc/librespeed-cli/default.nix
+Result of `nixpkgs-review pr 116975` at 08a7427e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/librespeed-cli/default.nix b/pkgs/tools/misc/librespeed-cli/default.nix
-new file mode 100644
-index 000000000000..d2396f0086c4
---- /dev/null
-+++ b/pkgs/tools/misc/librespeed-cli/default.nix
-@@ -0,0 +1,28 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
-+
-+buildGoModule rec {
-+  pname = "librespeed-cli";
-+  version = "1.0.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "librespeed";
-+    repo = "speedtest-cli";
-+    rev = "v${version}";
-+    sha256 = "03bhxx33fy1cgp83anm51fm8v079v0az0d0p785dz98jg14vzibl";
-+  };
-+
-+  vendorSha256 = "1kccxmmzbkzbrxypcrz0j1zz51c0q1d5hh25lcpfbkm3498mj02c";
-+
-+  # Tests have additonal requirements
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Command line client for LibreSpeed";
-+    homepage = "https://github.com/librespeed/speedtest-cli";
-+    license = with licenses; [ lgpl3Only ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 14ef0ad7986a..950d97e77d25 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6142,6 +6142,8 @@ in
- 
-   libzmf = callPackage ../development/libraries/libzmf {};
- 
-+  librespeed-cli = callPackage ../tools/misc/librespeed-cli { };
-+
-   libreswan = callPackage ../tools/networking/libreswan { };
- 
-   librest = callPackage ../development/libraries/librest { };
+  1 package built successfully:
+
+- sc-im <https://gist.github.com/c7ca141d7f4b5bbe0af47f4aae967ab6>
+
+  5 suggestions:
+
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+bison is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/applications/misc/sc-im/default.nix:15:3:
+```
+   |
+15 |   buildInputs = [ yacc ncurses libxml2 libzip libxls ];
+   |   ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+yacc is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/applications/misc/sc-im/default.nix:15:3:
+```
+   |
+15 |   buildInputs = [ yacc ncurses libxml2 libzip libxls ];
+   |   ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/misc/sc-im/default.nix:39:5:
+```
+   |
+39 |     maintainers = [ ];
+   |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/applications/misc/sc-im/default.nix:17:3:
+```
+   |
+17 |   buildPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/misc/sc-im/default.nix:31:3:
+```
+   |
+31 |   installPhase = ''
+   |   ^
+```
