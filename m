@@ -1,17 +1,31 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tree-sitter: Add withPlugins
-Date: Fri, 19 Mar 2021 10:43:36 +0000
-Message-ID: <116547.c802731627@nixpkgs.nixlore.dev>
-In-Reply-To: <116547@nixpkgs.nixlore.dev>
-References: <116547@nixpkgs.nixlore.dev>
+Date: Fri, 19 Mar 2021 11:11:18 +0000
+Message-ID: <116547.rc597595932@nixpkgs.nixlore.dev>
+In-Reply-To: <116547.rc596805110@nixpkgs.nixlore.dev>
+References: <116547@nixpkgs.nixlore.dev> <116547.rc596805110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116547#issuecomment-802731627
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116547#discussion_r597595932
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am a bit skeptical this is needed (the improvement looks marginal over just adding the grammars as buildinput) but why not. will let others chime in.
+> diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
+> @@ -71,6 +71,35 @@ let
+> [...]
+> +          let
+> +            name = lib.strings.getName drv;
+> +          in
+> +          {
+> +            name =
+> +              (lib.strings.removePrefix "tree-sitter-"
+> +                (lib.strings.removeSuffix "-grammar" name))
+> +              + stdenv.hostPlatform.extensions.sharedLibrary;
 
-@teto you mean the whole PR or just a specific part? While what I'm doing here is not difficult to do on your personal nix configuration, I think it'd be helpful for people not familiar with the nix language
+I also like the shorter names but wanted to check out the reason.
+
+> , because is the format expected by nvim-treesitter ($LANG_NAME.so),
+
+So without the renaming, nvim-treesitter's checkhealth wont work ?
