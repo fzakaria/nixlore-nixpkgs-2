@@ -1,15 +1,27 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "eliaslfox" <eliaslfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vsce/MS-vsliveshare.vsliveshare: 1.0.3912 -> 1.0.3968
-Date: Fri, 19 Mar 2021 12:15:51 +0000
-Message-ID: <116820.c802792107@nixpkgs.nixlore.dev>
-In-Reply-To: <116820@nixpkgs.nixlore.dev>
-References: <116820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-audit: 0.13.1 -> 0.14.0
+Date: Fri, 19 Mar 2021 12:16:24 +0000
+Message-ID: <116838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116820#issuecomment-802792107
-X-GitHub-Login: deviant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116838
+X-GitHub-Login: eliaslfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jraygauthier alright! This is fine to merge as-is; I'll add myself in a future PR.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116838
+base-commit: 24d3016208bc6140fb416a0c151300b568e48808
