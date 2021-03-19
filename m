@@ -1,31 +1,49 @@
-From: "manojkarthick" <manojkarthick@users.noreply.github.com>
+From: "Manoj Karthick" <manojkarthick@ymail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] reddsaver: 0.3.1 -> 0.3.2
-Date: Fri, 19 Mar 2021 13:23:33 +0000
-Message-ID: <116844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] reddsaver: 0.3.1 -> 0.3.2
+Date: Fri, 19 Mar 2021 13:23:34 +0000
+Message-ID: <116844.patch.f2c5391c41c1@nixpkgs.nixlore.dev>
+In-Reply-To: <116844@nixpkgs.nixlore.dev>
+References: <116844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116844/commits/f2c5391c41c1af5b904a389718f16dcd9f84d1db
 X-GitHub-Login: manojkarthick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116844
-base-commit: d00e4cd1feff75def05d1627abd95a5eccbdc0b9
+ pkgs/applications/misc/reddsaver/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/reddsaver/default.nix b/pkgs/applications/misc/reddsaver/default.nix
+index bdb589d8f95e..279d3e4b15d9 100644
+--- a/pkgs/applications/misc/reddsaver/default.nix
++++ b/pkgs/applications/misc/reddsaver/default.nix
+@@ -8,22 +8,22 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "reddsaver";
+-  version = "0.3.1";
++  version = "0.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "manojkarthick";
+     repo = "reddsaver";
+     rev = "v${version}";
+-    sha256 = "0kww3abgvxr7azr7yb8aiw28fz13qb4sn3x7nnz1ihmd4yczi9fg";
++    sha256 = "0ffci3as50f55n1v36hji4n0b3lkch5ylc75awjz65jz2gd2y2j4";
+   };
+ 
+-  cargoSha256 = "09xm22vgmd3dc0wr6n3jczxvhwpcsijwfbv50dz1lnsx57g8mgmd";
++  cargoSha256 = "1cx3sqr7zb1vlfdvbcxp0yva9xh654qczpy8s09c8cviy8hac5sr";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl ]
+     ++ lib.optional stdenv.isDarwin Security;
+ 
+-  # package does not contain tests as of v0.3.1
++  # package does not contain tests as of v0.3.2
+   docCheck = false;
+ 
+   meta = with lib; {
