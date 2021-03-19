@@ -1,30 +1,29 @@
-From: "tyrion" <tyrion@users.noreply.github.com>
+From: "aisamu" <aisamu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pytest does not build on python310
-Date: Fri, 19 Mar 2021 17:36:33 +0000
-Message-ID: <116948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.GitAutoFixup: fix too long shebang under darwin
+Date: Fri, 19 Mar 2021 17:40:10 +0000
+Message-ID: <116799.rc597864484@nixpkgs.nixlore.dev>
+In-Reply-To: <116799.rc597516923@nixpkgs.nixlore.dev>
+References: <116799@nixpkgs.nixlore.dev> <116799.rc597516923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116948
-X-GitHub-Login: tyrion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116799#discussion_r597864484
+X-GitHub-Login: aisamu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-❯ nix build github:NixOS/nixpkgs/master#legacyPackages.x86_64-linux.python310.pkgs.pytest
-builder for '/nix/store/c8a3la4lrsycly2z26sg4pg5azkny4jj-python3.10-pytest-6.1.2.drv' failed with exit code 1; last 10 log lines:
-  spec = ModuleSpec(name='pkg_resources.extern.appdirs', loader=<pkg_resources.extern.VendorImporter object at 0x7ffff47d6ee0>)
-  
-  >   ???
-  E   ImportWarning: VendorImporter.exec_module() not found; falling back to load_module()
-  
-  <frozen importlib._bootstrap>:681: ImportWarning
-  =========================== short test summary info ============================
-  FAILED testing/test_monkeypatch.py::test_syspath_prepend - ImportWarning: Ven...
-  !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
-  ============ 1 failed, 403 passed, 2 skipped, 1 deselected in 7.38s ============
-```
-I tried to fix this, but I was not able. I believe the problem is due to setuptools (see https://github.com/pypa/setuptools/issues/2481 ). So, it might be enough to update setuptools for python 310.
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -8682,6 +8682,10 @@ let
+>        url = "mirror://cpan/authors/id/T/TO/TORBIAK/App-Git-Autofixup-0.003001.tar.gz";
+>        sha256 = "1q7im0zj238k5agwi7d1mz26a8r0wrxwfwp1l8n5k777gx3b5xhp";
+>      };
+> +    nativeBuildInputs = pkgs.lib.optional pkgs.stdenv.isDarwin pkgs.shortenPerlShebang;
+> +    postInstall = pkgs.lib.optionalString pkgs.stdenv.isDarwin ''
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/116948
+Done and done!
+
+> change perl-packages.GitAutoFixup to perlPackages.GitAutoFixup
+
+I was a bit confused about what to name it, since we use it as (e.g.) `perl532Packages.***`, but this would also change the the other perl versions as well (e.g. `perl530Packages.***` )! 
+
+Does the snake-case -> camelCase pattern apply to all top-level packages?
