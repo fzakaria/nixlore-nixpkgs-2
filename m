@@ -1,34 +1,63 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.APScheduler: drop Py2K support
-Date: Fri, 19 Mar 2021 20:43:12 +0000
-Message-ID: <116967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.APScheduler: drop Py2K support
+Date: Fri, 19 Mar 2021 20:43:13 +0000
+Message-ID: <116967.patch.12bcf91ec2a6@nixpkgs.nixlore.dev>
+In-Reply-To: <116967@nixpkgs.nixlore.dev>
+References: <116967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116967/commits/12bcf91ec2a66e8338f8ce17de97fea58501e4b5
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/issues/116950
-This is a first step to remove the orphaned trollius package.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116967
-base-commit: 3bfce611c3dccb0f8b73a39c8cc2ed0874fafa4a
+ pkgs/development/python-modules/APScheduler/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/APScheduler/default.nix b/pkgs/development/python-modules/APScheduler/default.nix
+index a4dd79cd58b2..1a27c8c1f0fc 100644
+--- a/pkgs/development/python-modules/APScheduler/default.nix
++++ b/pkgs/development/python-modules/APScheduler/default.nix
+@@ -11,20 +11,19 @@
+ , tornado
+ , twisted
+ , mock
+-, trollius
+ , gevent
+ , six
+ , pytz
+ , tzlocal
+ , funcsigs
+-, futures
+ , setuptools
+-, isPy3k
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "APScheduler";
+   version = "3.7.0";
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+@@ -45,7 +44,7 @@ buildPythonPackage rec {
+     twisted
+     mock
+     gevent
+-  ] ++ lib.optionals (!isPy3k) [ trollius ];
++  ];
+ 
+   propagatedBuildInputs = [
+     six
+@@ -53,7 +52,7 @@ buildPythonPackage rec {
+     tzlocal
+     funcsigs
+     setuptools
+-  ] ++ lib.optional (!isPy3k) futures;
++  ];
+ 
+   disabledTests = lib.optionals stdenv.isDarwin [
+     "test_submit_job"
