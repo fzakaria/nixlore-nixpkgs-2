@@ -1,15 +1,24 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.astroid: 2.4.2 -> 2.5.0
-Date: Fri, 19 Mar 2021 02:42:12 +0000
-Message-ID: <112908.c802496894@nixpkgs.nixlore.dev>
-In-Reply-To: <112908@nixpkgs.nixlore.dev>
-References: <112908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harfbuzz: fix cross compilation
+Date: Fri, 19 Mar 2021 12:30:24 +0000
+Message-ID: <112695.c802800134@nixpkgs.nixlore.dev>
+In-Reply-To: <112695@nixpkgs.nixlore.dev>
+References: <112695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112908#issuecomment-802496894
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112695#issuecomment-802800134
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#116814 fixes darwin build of `pylint` after this PR.
+> Something broken in gtk-doc on staging
+
+It executes the python for the target platform on the build platform.
+
+> Or my own patches to asciidoc make the difference, that's also possible.
+
+That shouldn't make any difference because the error is in gtk-doc.
+
+
+I think we need to tell gtk-doc to use the python of the build platform with some flag but I am unsure how and which. @jtojnar can you help?
