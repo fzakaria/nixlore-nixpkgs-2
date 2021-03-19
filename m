@@ -1,48 +1,34 @@
-From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.autobahn: 20.12.3 -> 21.3.1
-Date: Fri, 19 Mar 2021 21:20:01 +0000
-Message-ID: <116971.patch.8f10e3d4683c@nixpkgs.nixlore.dev>
-In-Reply-To: <116971@nixpkgs.nixlore.dev>
-References: <116971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boltbrowser: init at 2.0
+Date: Fri, 19 Mar 2021 21:21:11 +0000
+Message-ID: <116972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116971/commits/8f10e3d4683c31f5203d2c06faed465d4f1374d3
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116972
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+ disable on Py27 to remove broken trollius
----
- pkgs/development/python-modules/autobahn/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Motivation for this change
+A CLI Browser for BoltDB Files
 
-diff --git a/pkgs/development/python-modules/autobahn/default.nix b/pkgs/development/python-modules/autobahn/default.nix
-index 12aa86774d88..95c5223c7ad5 100644
---- a/pkgs/development/python-modules/autobahn/default.nix
-+++ b/pkgs/development/python-modules/autobahn/default.nix
-@@ -1,18 +1,18 @@
--{ lib, buildPythonPackage, fetchPypi, isPy3k,
--  six, txaio, twisted, zope_interface, cffi, trollius, futures,
-+{ lib, buildPythonPackage, fetchPypi, iyPy27,
-+  txaio, twisted, zope_interface, cffi,
-   mock, pytest, cryptography, pynacl
- }:
- buildPythonPackage rec {
-   pname = "autobahn";
--  version = "20.12.3";
-+  version = "21.3.1";
-+  disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "15b8zm7jalwisfwc08szxy3bh2bnn0hd41dbsnswi0lqwbh962j1";
-+    sha256 = "00wf9dkfgakg80gy62prg650lb8zz9y9fdlxwxcznwp8hgsw29p1";
-   };
- 
--  propagatedBuildInputs = [ six txaio twisted zope_interface cffi cryptography pynacl ] ++
--    (lib.optionals (!isPy3k) [ trollius futures ]);
-+  propagatedBuildInputs = [ txaio twisted zope_interface cffi cryptography pynacl ];
- 
-   checkInputs = [ mock pytest ];
-   checkPhase = ''
+https://github.com/br0xen/boltbrowser
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116972
+base-commit: 3054fdf8d67e130797625d6e2f765aaf1d27838f
