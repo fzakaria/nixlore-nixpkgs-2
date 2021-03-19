@@ -1,15 +1,19 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k6: 0.31.0 -> 0.31.1
-Date: Fri, 19 Mar 2021 15:46:10 +0000
-Message-ID: <116713.merged.1616168770@nixpkgs.nixlore.dev>
-In-Reply-To: <116713@nixpkgs.nixlore.dev>
-References: <116713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 13.8.5 -> 13.9.4
+Date: Fri, 19 Mar 2021 15:46:25 +0000
+Message-ID: <116798.r616543851@nixpkgs.nixlore.dev>
+In-Reply-To: <116798@nixpkgs.nixlore.dev>
+References: <116798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116713
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116798#pullrequestreview-616543851
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b92b911cfaf64be743efec52b0e20d1b96e1140.
+Approved.
+
+LGTM. Can you rebase on master, so we get rid of the merge commit?
+
+Reviewed-by: talyz <talyz@users.noreply.github.com>
