@@ -1,42 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grype: 0.7.0 -> 0.8.0
-Date: Fri, 19 Mar 2021 15:32:11 +0000
-Message-ID: <116933.patch.4d57eb17c542@nixpkgs.nixlore.dev>
-In-Reply-To: <116933@nixpkgs.nixlore.dev>
-References: <116933@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.sphinxcontrib-bayesnet: init at 0.1
+Date: Fri, 19 Mar 2021 15:32:42 +0000
+Message-ID: <116934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116933/commits/4d57eb17c542b1e8b93f6bf1dd540ae19ec32639
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116934
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/grype/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/grype/default.nix b/pkgs/tools/security/grype/default.nix
-index dc4b487747c6..6d67f038e4a0 100644
---- a/pkgs/tools/security/grype/default.nix
-+++ b/pkgs/tools/security/grype/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "grype";
--  version = "0.7.0";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "anchore";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-co00Ye/QVNSG4h67m56+37JLilBVzHxUwMs1vS3wYX4=";
-+    sha256 = "sha256-/OgAh33DF0UkBcc5GriGgeoZ7kae9GhGnUnIX6lGlys=";
-   };
- 
--  vendorSha256 = "sha256-q7n8WLw/A2wr3z5h7zaFERY7lO5UIsmTD2mrcH/vpNs=";
-+  vendorSha256 = "sha256-SGO8RKSOK0PHqSIJfTdcuAmqMtFuo9MBdiEylDUpOFo=";
- 
-   propagatedBuildInputs = [ docker ];
- 
+Add `sphinxcontrib-bayesnet` Python package.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116934
+base-commit: 14edfb4cd7cc6a5a332318e37f1bf6a844b3e9c6
