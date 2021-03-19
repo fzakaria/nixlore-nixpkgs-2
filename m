@@ -1,75 +1,43 @@
-From: "evanrelf" <evanrelf@users.noreply.github.com>
+From: "klautcomputing" <klautcomputing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `git maintenance start` doesn't use `launchctl` on Darwin
-Date: Fri, 19 Mar 2021 20:07:50 +0000
-Message-ID: <116961@nixpkgs.nixlore.dev>
+Subject: x1 nano fn keys and other issues
+Date: Fri, 19 Mar 2021 20:09:25 +0000
+Message-ID: <116962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116961
-X-GitHub-Login: evanrelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116962
+X-GitHub-Login: klautcomputing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Describe the bug**
-The `git` package provided by Nixpkgs doesn't handle `git maintenance start` on Darwin properly.
-
-The `git maintenance start` command attempts to modify the user's crontab to schedule regular maintenance tasks, but this doesn't work on Darwin:
-
-> While macOS technically supports `cron`, using `crontab -e` requires elevated privileges and the executed process does not have a full user context. Without a full user context, Git and its credential helpers cannot access stored credentials, so some maintenance tasks are not functional.
->
-> Instead, `git maintenance start` interacts with the `launchctl` tool, which is the recommended way to schedule timed jobs in macOS. Scheduling maintenance through `git maintenance (start|stop)` requires some `launchctl` features available only in macOS 10.11 or later.
->
-> ...
-
-From <https://git-scm.com/docs/git-maintenance>
+Fn keys on the x1 nano seem to not work with the exception of the disable WiFi one.
+Screen brightness cannot be adjusted via e.g. `light`.
 
 **To Reproduce**
 Steps to reproduce the behavior:
-1. Install `pkgs.git` from a recent revision of Nixpkgs on a Darwin machine
-2. Go into a random Git repository
-3. Run `git maintenance start`
+1. buy a x1 nano
+2. install nixos
+3. press fn keys
+4. try to change display brightness with e.g. `light`
 
 **Expected behavior**
-Git exits without any error, indicating it started/scheduled the tasks successfully.
+Fn keys and brightness should work
 
-**Actual behavior**
-```
-λ git maintenance start
-crontab: no crontab for evan
-```
 **Additional context**
-After running into the error above, I installed Git from Homebrew via `brew install git`, and was able to successfully start/schedule the maintenance tasks.
-
-After running `git maintenance start` with Git provided by Homebrew, the Git I got from Nixpkgs started working (`stop` and `start` both execute without any errors, in all the repositories I tried).
-
-**Notify maintainers**
-@primeos @peti @wmertens @globin
+tbh I am not sure this is a NixOS or "the Linux Kernel hasn't caught up with new hardware yet" problem. 
 
 **Metadata**
-```
- - system: `"x86_64-darwin"`
- - host os: `Darwin 19.6.0, macOS 10.15.7`
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.11.6, NixOS, 21.05pre276515.1f77a4c8c74 (Okapi)`
  - multi-user?: `yes`
- - sandbox: `no`
+ - sandbox: `yes`
  - version: `nix-env (Nix) 2.3.10`
- - channels(root): `"nixpkgs-21.03pre264882.92c884dfd71"`
- - nixpkgs: `/Users/evan/.nix-profile/channels/default`
-```
-```
-# Nixpkgs
-λ ~/.nix-profile/bin/git --version
-git version 2.30.0
+ - channels(root): `"nixos-21.05pre276515.1f77a4c8c74"`
+ - channels(leex): `"home-manager-20.09, nixpkgs-unstable-21.05pre276390.2996d6df1de"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
-# Homebrew
-λ /usr/local/bin/git --version
-git version 2.30.1
-```
-Maintainer information:
-```yaml
-attribute:
-  - "git"
-  - "gitAndTools.gitFull"
-```
+Any ideas are appreciated! :+1:
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/116961
+GitHub: https://github.com/NixOS/nixpkgs/issues/116962
