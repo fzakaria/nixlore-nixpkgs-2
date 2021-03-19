@@ -1,29 +1,40 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.onnx: fix build
-Date: Fri, 19 Mar 2021 20:24:19 +0000
-Message-ID: <116959.c803102633@nixpkgs.nixlore.dev>
-In-Reply-To: <116959@nixpkgs.nixlore.dev>
-References: <116959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.imbalanced-learn: 0.7.0 -> 0.8.0
+Date: Fri, 19 Mar 2021 20:25:39 +0000
+Message-ID: <116960.c803103694@nixpkgs.nixlore.dev>
+In-Reply-To: <116960@nixpkgs.nixlore.dev>
+References: <116960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116959#issuecomment-803102633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116960#issuecomment-803103694
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116959` at 6a3ab6a5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 116960` at 3c2e40c1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages built successfully:
 
-- python38Packages.onnx <https://gist.github.com/1a1fb65c6a0f2f3794a3584262337590>
-- python39Packages.onnx <https://gist.github.com/ba1813c57e17cca811ba7f6cd6e49ce7>
+- python38Packages.imbalanced-learn <https://gist.github.com/75f575af59a6000e9a6f13c3cc4f3c77>
+- python39Packages.imbalanced-learn <https://gist.github.com/dcb0b9f700afa6133f4132b7abd2a565>
 
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/development/python-modules/imbalanced-learn/default.nix:2:3:
+```
+  |
+2 | , fetchpatch
+  |   ^
+```
 --------
 
-Result of `nixpkgs-review pr 116959` at 6a3ab6a5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 116960` at a6c50aff run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages built successfully:
 
-- python38Packages.onnx <https://gist.github.com/77f7c1169f02b12c8038297ab7001fa5>
-- python39Packages.onnx <https://gist.github.com/76cf6ad94527785a417f58ae3516e134>
+- python38Packages.imbalanced-learn <https://gist.github.com/8dc5cc335a0fb900453a6795ae6aadef>
+- python39Packages.imbalanced-learn <https://gist.github.com/01917000094989d251b9e9e4949c0db4>
