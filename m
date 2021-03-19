@@ -1,69 +1,75 @@
-From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
+From: "evanrelf" <evanrelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.imbalanced-learn: 0.7.0 -> 0.8.0
-Date: Fri, 19 Mar 2021 20:05:52 +0000
-Message-ID: <116960.patch.a6c50aff9d3a@nixpkgs.nixlore.dev>
-In-Reply-To: <116960@nixpkgs.nixlore.dev>
-References: <116960@nixpkgs.nixlore.dev>
+Subject: `git maintenance start` doesn't use `launchctl` on Darwin
+Date: Fri, 19 Mar 2021 20:07:50 +0000
+Message-ID: <116961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116960/commits/a6c50aff9d3a7c8a445dbb94c34f26c74e7f4826
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116961
+X-GitHub-Login: evanrelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../imbalanced-learn/default.nix              | 23 ++++++++-----------
- 1 file changed, 9 insertions(+), 14 deletions(-)
+**Describe the bug**
+The `git` package provided by Nixpkgs doesn't handle `git maintenance start` on Darwin properly.
 
-diff --git a/pkgs/development/python-modules/imbalanced-learn/default.nix b/pkgs/development/python-modules/imbalanced-learn/default.nix
-index 3805b55bcf19..cf3fca9aa03c 100644
---- a/pkgs/development/python-modules/imbalanced-learn/default.nix
-+++ b/pkgs/development/python-modules/imbalanced-learn/default.nix
-@@ -1,5 +1,7 @@
--{ lib, buildPythonPackage, fetchPypi, isPy27
--, fetchpatch
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, isPy27
- , pandas
- , pytestCheckHook
- , scikitlearn
-@@ -7,24 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "imbalanced-learn";
--  version = "0.7.0";
-+  version = "0.8.0";
-   disabled = isPy27; # scikit-learn>=0.21 doesn't work on python2
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "da59de0d1c0fa66f62054dd9a0a295a182563aa1abbb3bf9224a3678fcfe8fa4";
-+    sha256 = "0a9xrw4qsh95g85pg2611hvj6xcfncw646si2icaz22haw1x410w";
-   };
- 
--  patches = [
--    # Fix compatibility with scikit-learn 0.24. This patch will be included in releases of
--    # imbalanced-learn after 0.7.0
--    (fetchpatch {
--      url = "https://github.com/scikit-learn-contrib/imbalanced-learn/commit/dc4051fe0011c68d900be05971b71016d4ad9e90.patch";
--      sha256 = "1rv61k9wv4q37a0v943clr8fflcg9ly530smgndgkjlxkyzw6swh";
--      excludes = ["doc/conf.py" "build_tools/*" "azure-pipelines.yml"];
--    })
--  ];
--
-   propagatedBuildInputs = [ scikitlearn ];
-   checkInputs = [ pytestCheckHook pandas ];
-   preCheck = ''
-@@ -37,6 +29,9 @@ buildPythonPackage rec {
-     "show_versions"
-     "test_make_imbalanced_iris"
-     "test_rusboost[SAMME.R]"
-+
-+    # https://github.com/scikit-learn-contrib/imbalanced-learn/issues/824
-+    "ValueDifferenceMetric"
-   ];
- 
-   meta = with lib; {
+The `git maintenance start` command attempts to modify the user's crontab to schedule regular maintenance tasks, but this doesn't work on Darwin:
+
+> While macOS technically supports `cron`, using `crontab -e` requires elevated privileges and the executed process does not have a full user context. Without a full user context, Git and its credential helpers cannot access stored credentials, so some maintenance tasks are not functional.
+>
+> Instead, `git maintenance start` interacts with the `launchctl` tool, which is the recommended way to schedule timed jobs in macOS. Scheduling maintenance through `git maintenance (start|stop)` requires some `launchctl` features available only in macOS 10.11 or later.
+>
+> ...
+
+From <https://git-scm.com/docs/git-maintenance>
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install `pkgs.git` from a recent revision of Nixpkgs on a Darwin machine
+2. Go into a random Git repository
+3. Run `git maintenance start`
+
+**Expected behavior**
+Git exits without any error, indicating it started/scheduled the tasks successfully.
+
+**Actual behavior**
+```
+λ git maintenance start
+crontab: no crontab for evan
+```
+**Additional context**
+After running into the error above, I installed Git from Homebrew via `brew install git`, and was able to successfully start/schedule the maintenance tasks.
+
+After running `git maintenance start` with Git provided by Homebrew, the Git I got from Nixpkgs started working (`stop` and `start` both execute without any errors, in all the repositories I tried).
+
+**Notify maintainers**
+@primeos @peti @wmertens @globin
+
+**Metadata**
+```
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 19.6.0, macOS 10.15.7`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(root): `"nixpkgs-21.03pre264882.92c884dfd71"`
+ - nixpkgs: `/Users/evan/.nix-profile/channels/default`
+```
+```
+# Nixpkgs
+λ ~/.nix-profile/bin/git --version
+git version 2.30.0
+
+# Homebrew
+λ /usr/local/bin/git --version
+git version 2.30.1
+```
+Maintainer information:
+```yaml
+attribute:
+  - "git"
+  - "gitAndTools.gitFull"
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/116961
