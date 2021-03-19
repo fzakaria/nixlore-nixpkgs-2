@@ -1,22 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sddm: source /etc/profile on wayland with zsh default shell
-Date: Fri, 19 Mar 2021 15:17:54 +0000
-Message-ID: <116647.rc597762969@nixpkgs.nixlore.dev>
-In-Reply-To: <116647.rc597157627@nixpkgs.nixlore.dev>
-References: <116647@nixpkgs.nixlore.dev> <116647.rc597157627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] libetpan: Fix CVE-2020-15953
+Date: Fri, 19 Mar 2021 15:20:10 +0000
+Message-ID: <116642.c802910288@nixpkgs.nixlore.dev>
+In-Reply-To: <116642@nixpkgs.nixlore.dev>
+References: <116642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116647#discussion_r597762969
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116642#issuecomment-802910288
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/display-managers/sddm/default.nix b/pkgs/applications/display-managers/sddm/default.nix
-> @@ -19,6 +19,10 @@ in mkDerivation {
->  
->    patches = [
->      ./sddm-ignore-config-mtime.patch
-> +    (fetchpatch {
-
-Added.
+Looks good
