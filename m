@@ -1,19 +1,26 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_pythonPackages:_Add_aliases_=F0=9F=8E=89?=
-Date: Fri, 19 Mar 2021 18:52:48 +0000
-Message-ID: <116367.c803042495@nixpkgs.nixlore.dev>
-In-Reply-To: <116367@nixpkgs.nixlore.dev>
-References: <116367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/languages-frameworks/*: add missing languages to code fences
+Date: Fri, 19 Mar 2021 18:55:25 +0000
+Message-ID: <116257.rc597909025@nixpkgs.nixlore.dev>
+In-Reply-To: <116257.patch.2c143a461438@nixpkgs.nixlore.dev>
+References: <116257@nixpkgs.nixlore.dev> <116257.patch.2c143a461438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116367#issuecomment-803042495
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116257#discussion_r597909025
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```diff
-> +          aliases = lib.optionalAttrs (config.allowAliases or true) (import ../../../top-level/python-aliases.nix lib);
-> ```
+> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+> @@ -2,9 +2,11 @@
+>  
+>  To install the rust compiler and cargo put
+>  
+> -```
+> -rustc
+> -cargo
+> +```nix
+> +environment.systemPackages = [
 
-This won't work, since `aliases == {}` if `config.AllowAliases == false` when it should be a function in that case.
+I just converted this to some actual nix code.
