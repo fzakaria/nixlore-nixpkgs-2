@@ -1,42 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-about: 0.2.3 -> 0.3.0
-Date: Fri, 19 Mar 2021 12:09:31 +0000
-Message-ID: <116836.patch.e394b88a9baf@nixpkgs.nixlore.dev>
-In-Reply-To: <116836@nixpkgs.nixlore.dev>
-References: <116836@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] androidStudioPackages.{stable,beta,canary,dev}: update
+Date: Fri, 19 Mar 2021 12:11:04 +0000
+Message-ID: <116837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116836/commits/e394b88a9baf48691e26c9e50b86d7e077fc08a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116837
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/cargo-about/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/package-management/cargo-about/default.nix b/pkgs/tools/package-management/cargo-about/default.nix
-index c2cda02ca255..3cb5340d1d7c 100644
---- a/pkgs/tools/package-management/cargo-about/default.nix
-+++ b/pkgs/tools/package-management/cargo-about/default.nix
-@@ -1,16 +1,16 @@
- { lib, rustPlatform, fetchFromGitHub }:
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-about";
--  version = "0.2.3";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "EmbarkStudios";
-     repo = "cargo-about";
-     rev = version;
--    sha256 = "1jdp5ksxm4rsqhirgl5zwpiahrz2lx046pkvf6xvr6ms70l2xiwj";
-+    sha256 = "sha256-MsXNneKj2xCci1guj1TKcIrX7XByJ5/lWUmjxAsgzPY=";
-   };
- 
--  cargoSha256 = "07bjxsg5kgx8dg3wf6mvi5460db206l68irqc21hz10plz5llmnr";
-+  cargoSha256 = "sha256-NdzgIB6uXMtGiLwOACEIeAb4iv7mYLnwRte3M/TkSMA=";
- 
-   meta = with lib; {
-     description = "Cargo plugin to generate list of all licenses for a crate";
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116837
+base-commit: 24d3016208bc6140fb416a0c151300b568e48808
