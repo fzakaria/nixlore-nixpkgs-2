@@ -1,12 +1,12 @@
 From: "pborzenkov" <pborzenkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] calibre-web: init at 0.6.11
-Date: Fri, 19 Mar 2021 15:09:15 +0000
-Message-ID: <113994.rc597756074@nixpkgs.nixlore.dev>
+Date: Fri, 19 Mar 2021 15:12:39 +0000
+Message-ID: <113994.rc597758839@nixpkgs.nixlore.dev>
 In-Reply-To: <113994.rc590746333@nixpkgs.nixlore.dev>
 References: <113994@nixpkgs.nixlore.dev> <113994.rc590746333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113994#discussion_r597756074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113994#discussion_r597758839
 X-GitHub-Login: pborzenkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        # shadow = 318; # unused
 > +      calibre-web = 319;
 
-> Can't you just not specify an ID for the `calibre-web` user and group. NixOS should pick an ID automatically.
-
-Sure I can. But this automatically generated user won't have write permissions to the original Calibre DB.
+Oh, I see. I've misread the RFC in question. So the real user will be created (won't be a `DynamicUser` and I can grant write permissions to it. Ok, will update the PR.
