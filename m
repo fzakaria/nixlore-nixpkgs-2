@@ -1,27 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sumo: init at 1.8.0
-Date: Fri, 19 Mar 2021 15:04:46 +0000
-Message-ID: <116849.rc597752565@nixpkgs.nixlore.dev>
-In-Reply-To: <116849@nixpkgs.nixlore.dev>
-References: <116849@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 100: imagemagick-6.9.12-3: 82 advisories [9.8]
+Date: Fri, 19 Mar 2021 15:05:29 +0000
+Message-ID: <116883.c802900221@nixpkgs.nixlore.dev>
+In-Reply-To: <116883@nixpkgs.nixlore.dev>
+References: <116883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116849#discussion_r597752565
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116883#issuecomment-802900221
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/misc/sumo/default.nix b/pkgs/applications/science/misc/sumo/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +
-> +  pname = "sumo";
-> +  version = "1.8.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "eclipse";
-> +    repo = "sumo";
-> +    rev = "4820708f3db155db9001523cac05803ceadceeff";
-
-why not using version, they dont tag releases ?
+See previous imagemagick issues for discussion: #113454
