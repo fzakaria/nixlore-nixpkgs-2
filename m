@@ -1,39 +1,115 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] llvmPackages_{10,11}.compiler-rt: restrict build to current arch
-Date: Fri, 19 Mar 2021 11:48:56 +0000
-Message-ID: <116833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llvmPackages_*.compiler-rt: use darwinArch
+Date: Fri, 19 Mar 2021 11:48:57 +0000
+Message-ID: <116833.patch.8cc0010f0c22@nixpkgs.nixlore.dev>
+In-Reply-To: <116833@nixpkgs.nixlore.dev>
+References: <116833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116833/commits/8cc0010f0c22ed2d0562042341927f58eafe9e77
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix `llvmPackages_10.compiler-rt` and `llvmPackages_11.compiler-rt` on `staging-next`.
-
-These packages were broken by #114817 (see https://github.com/NixOS/nixpkgs/pull/114817#issuecomment-802709527).
-
-While I'm here, use `darwinArch` for all compiler-rts, which is a no-op on `x86_64-darwin`.
-
-I assert this change is correct in that nixpkgs only targets a single architecture at once, so building for extra platforms is unnecessary work. The alternative is to remove the `-arch` argument from the cc/bintools wrappers (revert fc0456bed1372ccff51fc6fd578e5d2a09d64534, b26e0bac8dab068e54b0c8ee1bf8fd5fe5683b39 and 8feb949ab540130063d1c57db7244024887c4ed9).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116833
-base-commit: 70ed6f5feefba378f910856edfca6bcee4a1ca83
+ pkgs/development/compilers/llvm/10/compiler-rt.nix | 2 +-
+ pkgs/development/compilers/llvm/11/compiler-rt.nix | 2 +-
+ pkgs/development/compilers/llvm/5/compiler-rt.nix  | 2 +-
+ pkgs/development/compilers/llvm/6/compiler-rt.nix  | 2 +-
+ pkgs/development/compilers/llvm/7/compiler-rt.nix  | 2 +-
+ pkgs/development/compilers/llvm/8/compiler-rt.nix  | 2 +-
+ pkgs/development/compilers/llvm/9/compiler-rt.nix  | 2 +-
+ 7 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/10/compiler-rt.nix b/pkgs/development/compilers/llvm/10/compiler-rt.nix
+index 37515b5039d8..bdc99427c27e 100644
+--- a/pkgs/development/compilers/llvm/10/compiler-rt.nix
++++ b/pkgs/development/compilers/llvm/10/compiler-rt.nix
+@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
+     # The compiler-rt build infrastructure sniffs supported platforms on Darwin
+     # and finds i386;x86_64;x86_64h. We only build for x86_64, so linking fails
+     # when it tries to use libc++ and libc++api for i386.
+-    "-DDARWIN_osx_ARCHS=${stdenv.hostPlatform.parsed.cpu.name}"
++    "-DDARWIN_osx_ARCHS=${stdenv.hostPlatform.darwinArch}"
+   ];
+ 
+   outputs = [ "out" "dev" ];
+diff --git a/pkgs/development/compilers/llvm/11/compiler-rt.nix b/pkgs/development/compilers/llvm/11/compiler-rt.nix
+index c42e07eac4ca..fe326b004131 100644
+--- a/pkgs/development/compilers/llvm/11/compiler-rt.nix
++++ b/pkgs/development/compilers/llvm/11/compiler-rt.nix
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+     "-DCMAKE_ASM_COMPILER_TARGET=${stdenv.hostPlatform.config}"
+   ] ++ lib.optionals (stdenv.isDarwin) [
+     "-DDARWIN_macosx_OVERRIDE_SDK_VERSION=ON"
+-    "-DDARWIN_osx_ARCHS=${stdenv.hostPlatform.parsed.cpu.name}"
++    "-DDARWIN_osx_ARCHS=${stdenv.hostPlatform.darwinArch}"
+   ] ++ lib.optionals (useLLVM || bareMetal || isMusl) [
+     "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
+     "-DCOMPILER_RT_BUILD_XRAY=OFF"
+diff --git a/pkgs/development/compilers/llvm/5/compiler-rt.nix b/pkgs/development/compilers/llvm/5/compiler-rt.nix
+index 909c6b190536..81dbe7048e6b 100644
+--- a/pkgs/development/compilers/llvm/5/compiler-rt.nix
++++ b/pkgs/development/compilers/llvm/5/compiler-rt.nix
+@@ -45,7 +45,7 @@ stdenv.mkDerivation {
+     # The compiler-rt build infrastructure sniffs supported platforms on Darwin
+     # and finds i386;x86_64;x86_64h. We only build for x86_64, so linking fails
+     # when it tries to use libc++ and libc++api for i386.
+-    "-DDARWIN_osx_ARCHS=${stdenv.hostPlatform.parsed.cpu.name}"
++    "-DDARWIN_osx_ARCHS=${stdenv.hostPlatform.darwinArch}"
+   ];
+ 
+   outputs = [ "out" "dev" ];
+diff --git a/pkgs/development/compilers/llvm/6/compiler-rt.nix b/pkgs/development/compilers/llvm/6/compiler-rt.nix
+index 6e47ffe8acaf..11d46289afe8 100644
+--- a/pkgs/development/compilers/llvm/6/compiler-rt.nix
++++ b/pkgs/development/compilers/llvm/6/compiler-rt.nix
+@@ -45,7 +45,7 @@ stdenv.mkDerivation {
+     # The compiler-rt build infrastructure sniffs supported platforms on Darwin
+     # and finds i386;x86_64;x86_64h. We only build for x86_64, so linking fails
+     # when it tries to use libc++ and libc++api for i386.
+-    "-DDARWIN_osx_ARCHS=${stdenv.hostPlatform.parsed.cpu.name}"
++    "-DDARWIN_osx_ARCHS=${stdenv.hostPlatform.darwinArch}"
+   ];
+ 
+   outputs = [ "out" "dev" ];
+diff --git a/pkgs/development/compilers/llvm/7/compiler-rt.nix b/pkgs/development/compilers/llvm/7/compiler-rt.nix
+index 6320a3405d27..0f91f3c5e6c1 100644
+--- a/pkgs/development/compilers/llvm/7/compiler-rt.nix
++++ b/pkgs/development/compilers/llvm/7/compiler-rt.nix
+@@ -45,7 +45,7 @@ stdenv.mkDerivation {
+     # The compiler-rt build infrastructure sniffs supported platforms on Darwin
+     # and finds i386;x86_64;x86_64h. We only build for x86_64, so linking fails
+     # when it tries to use libc++ and libc++api for i386.
+-    "-DDARWIN_osx_ARCHS=${stdenv.hostPlatform.parsed.cpu.name}"
++    "-DDARWIN_osx_ARCHS=${stdenv.hostPlatform.darwinArch}"
+   ];
+ 
+   outputs = [ "out" "dev" ];
+diff --git a/pkgs/development/compilers/llvm/8/compiler-rt.nix b/pkgs/development/compilers/llvm/8/compiler-rt.nix
+index 2e49ef17346d..a9dabebb59a0 100644
+--- a/pkgs/development/compilers/llvm/8/compiler-rt.nix
++++ b/pkgs/development/compilers/llvm/8/compiler-rt.nix
+@@ -45,7 +45,7 @@ stdenv.mkDerivation {
+     # The compiler-rt build infrastructure sniffs supported platforms on Darwin
+     # and finds i386;x86_64;x86_64h. We only build for x86_64, so linking fails
+     # when it tries to use libc++ and libc++api for i386.
+-    "-DDARWIN_osx_ARCHS=${stdenv.hostPlatform.parsed.cpu.name}"
++    "-DDARWIN_osx_ARCHS=${stdenv.hostPlatform.darwinArch}"
+   ];
+ 
+   outputs = [ "out" "dev" ];
+diff --git a/pkgs/development/compilers/llvm/9/compiler-rt.nix b/pkgs/development/compilers/llvm/9/compiler-rt.nix
+index 2ab9dc8ffa2e..1e9aa1d5d1bf 100644
+--- a/pkgs/development/compilers/llvm/9/compiler-rt.nix
++++ b/pkgs/development/compilers/llvm/9/compiler-rt.nix
+@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
+     # The compiler-rt build infrastructure sniffs supported platforms on Darwin
+     # and finds i386;x86_64;x86_64h. We only build for x86_64, so linking fails
+     # when it tries to use libc++ and libc++api for i386.
+-    "-DDARWIN_osx_ARCHS=${stdenv.hostPlatform.parsed.cpu.name}"
++    "-DDARWIN_osx_ARCHS=${stdenv.hostPlatform.darwinArch}"
+   ];
+ 
+   outputs = [ "out" "dev" ];
