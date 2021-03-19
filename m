@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] juno-theme: init at 0.0.1
-Date: Fri, 19 Mar 2021 18:46:48 +0000
-Message-ID: <114437.merged.1616179608@nixpkgs.nixlore.dev>
-In-Reply-To: <114437@nixpkgs.nixlore.dev>
-References: <114437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corrscope: init at 0.7.0
+Date: Fri, 19 Mar 2021 22:00:00 +0000
+Message-ID: <114221.r616819086@nixpkgs.nixlore.dev>
+In-Reply-To: <114221@nixpkgs.nixlore.dev>
+References: <114221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114437
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114221#pullrequestreview-616819086
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 981d01332f8c0b96c09cd6eb9c9a7fb17529fb45.
+Approved.
+
+diff LGTM
+gui launches fine
+
+```
+https://github.com/NixOS/nixpkgs/pull/114221
+
+1 package built:
+corrscope
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
