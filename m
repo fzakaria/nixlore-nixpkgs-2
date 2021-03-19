@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsidplayfp: 2.0.5 -> 2.1.0
-Date: Fri, 19 Mar 2021 09:57:33 +0000
-Message-ID: <113169.closed.1616147853@nixpkgs.nixlore.dev>
-In-Reply-To: <113169@nixpkgs.nixlore.dev>
-References: <113169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] KDE Applications 20.12.2
+Date: Fri, 19 Mar 2021 20:16:59 +0000
+Message-ID: <113116.c803097466@nixpkgs.nixlore.dev>
+In-Reply-To: <113116@nixpkgs.nixlore.dev>
+References: <113116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113169
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113116#issuecomment-803097466
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hey, @ttuegel, apologies for necrobumping this: Do you already have plans which KDE applications version is supposed to get into release 21.05? Do you think we can manage KDE applications 21.04? That'd be very useful as it e.g includes PDF signing support in Okular, which is very useful in a pandemic. https://cloudstore.zih.tu-dresden.de/index.php/s/j5BKKyJYZFBzGsB
