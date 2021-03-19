@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grype: 0.7.0 -> 0.8.0
-Date: Fri, 19 Mar 2021 18:15:17 +0000
-Message-ID: <116933.merged.1616177717@nixpkgs.nixlore.dev>
-In-Reply-To: <116933@nixpkgs.nixlore.dev>
-References: <116933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.20.4 -> 1.20.5
+Date: Fri, 19 Mar 2021 18:20:30 +0000
+Message-ID: <116940.r616683047@nixpkgs.nixlore.dev>
+In-Reply-To: <116940@nixpkgs.nixlore.dev>
+References: <116940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116933
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116940#pullrequestreview-616683047
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9e8aa4dd489ec97f07f17c456fac3b29429c4b1.
+Approved.
+
+LGTM
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
