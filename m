@@ -1,15 +1,35 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] libetpan: Fix CVE-2020-15953
-Date: Fri, 19 Mar 2021 15:20:15 +0000
-Message-ID: <116642.merged.1616167215@nixpkgs.nixlore.dev>
-In-Reply-To: <116642@nixpkgs.nixlore.dev>
-References: <116642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskellPackages.{hedgehog-classes, hgeometry, hgeometry-combinatorial}: unbreak
+Date: Fri, 19 Mar 2021 15:21:32 +0000
+Message-ID: <116931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116642
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116931
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 3858fbc08e6c0bc92e0571a006319ff06c9a893a.
+hedgehog has a too strict bound on semirings which breaks its build.
+Unfortunately we need to patch the cabal source since the bound is
+conditional.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116931
+base-commit: 895b59a39c41560d4e08eee5d7cd8b12d3792cba
