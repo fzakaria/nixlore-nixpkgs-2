@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_{10,11}.compiler-rt: restrict build to current arch
-Date: Fri, 19 Mar 2021 21:49:49 +0000
-Message-ID: <116833.merged.1616190589@nixpkgs.nixlore.dev>
-In-Reply-To: <116833@nixpkgs.nixlore.dev>
-References: <116833@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 100: minio-2020-08-08T04-50-06Z: 1 advisory [6.5]
+Date: Fri, 19 Mar 2021 22:02:09 +0000
+Message-ID: <116893.c803159346@nixpkgs.nixlore.dev>
+In-Reply-To: <116893@nixpkgs.nixlore.dev>
+References: <116893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116833
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116893#issuecomment-803159346
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 097933d70bbad193056e9191df60c4f555cf221c.
+This was adressed in https://github.com/NixOS/nixpkgs/pull/113642. But it only reached nixos-20.09-small, not nixos-20.09.
