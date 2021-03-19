@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/61] Update Haskell package set to Stackage Nightly 2021-03-17 (plus other fixes)
-Date: Fri, 19 Mar 2021 20:29:42 +0000
-Message-ID: <116096.c803107642@nixpkgs.nixlore.dev>
-In-Reply-To: <116096@nixpkgs.nixlore.dev>
-References: <116096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system76-firmware: remove aarch64-linux support
+Date: Fri, 19 Mar 2021 20:35:15 +0000
+Message-ID: <116108.r616774415@nixpkgs.nixlore.dev>
+In-Reply-To: <116108@nixpkgs.nixlore.dev>
+References: <116108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116096#issuecomment-803107642
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116108#pullrequestreview-616774415
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We'll merge https://github.com/NixOS/nixpkgs/pull/116965 next week.
+Approved.
+
+Reviewed-by: shlevy <shlevy@users.noreply.github.com>
