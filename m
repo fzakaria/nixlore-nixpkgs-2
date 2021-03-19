@@ -1,36 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] distrho-ports: 2020-07-14 -> 2021-03-15
-Date: Fri, 19 Mar 2021 09:37:17 +0000
-Message-ID: <116608.c802690789@nixpkgs.nixlore.dev>
-In-Reply-To: <116608@nixpkgs.nixlore.dev>
-References: <116608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] funkin: init at unstable-2021-04-02
+Date: Fri, 19 Mar 2021 09:42:53 +0000
+Message-ID: <116800.rc597534290@nixpkgs.nixlore.dev>
+In-Reply-To: <116800.rc597518198@nixpkgs.nixlore.dev>
+References: <116800@nixpkgs.nixlore.dev> <116800.rc597518198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116608#issuecomment-802690789
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116800#discussion_r597534290
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Vitalium uses dlopen to find `libfftw3f.so`, otherwise it uses fallback, how would we go about this?
-> It can't directly link to it because of the GPL
-> 
-> Can we somehow wrap library? ¯×¯
-> 
-> To test if it uses fftw3 i did this:
-> 
-> ```
-> > DEBUGGER='ltrace -e dlopen' LD_LIBRARY_PATH="/nix/store/k4la012nqx1fql8wik7rvxd57r6zjn4s-fftw-single-3.3.9/lib" ardour6
-> ...
-> vitalium_lv2.so->dlopen("libfftw3f.so", 2)                      = 0x7f65f098ab60
-> ...
-> ```
-> 
-> ```
-> > DEBUGGER='ltrace -e dlopen' ardour6
-> ...
-> vitalium_lv2.so->dlopen("libfftw3f.so", 2)                      = 0
-> ...
-> ```
+> diff --git a/pkgs/games/funkin/default.nix b/pkgs/games/funkin/default.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +
+> +      Originally made for Ludum Dare 47 "Stuck In a Loop".
+> +    '';
+> +    homepage = "https://ninja-muffin24.itch.io/funkin";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ OPNA2608 ];
+> +    platforms = with platforms; windows ++ darwin ++ linux;
+> +    broken = stdenv.system != "x86_64-linux";
 
-You can use patchelf on this this library to extend the RPATH. Have a look at pkgs/applications/misc/alacritty/default.nix on how to do this.
+I guess that's fine while we're not building from source.
