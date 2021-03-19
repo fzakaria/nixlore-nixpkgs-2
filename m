@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: 0.8.2 -> 0.10.0
-Date: Fri, 19 Mar 2021 00:56:34 +0000
-Message-ID: <116794.rc597337847@nixpkgs.nixlore.dev>
-In-Reply-To: <116794.patch.41739638187c@nixpkgs.nixlore.dev>
-References: <116794@nixpkgs.nixlore.dev> <116794.patch.41739638187c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cudatensor: Init at 1.2.2
+Date: Fri, 19 Mar 2021 00:56:40 +0000
+Message-ID: <116666.c802426363@nixpkgs.nixlore.dev>
+In-Reply-To: <116666@nixpkgs.nixlore.dev>
+References: <116666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116794#discussion_r597337847
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116666#issuecomment-802426363
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/fluxcd/default.nix b/pkgs/applications/networking/cluster/fluxcd/default.nix
-> @@ -1,26 +1,36 @@
-> [...]
-> -
->    subPackages = [ "cmd/flux" ];
->  
->    buildFlagsArray = [ "-ldflags=-s -w -X main.VERSION=${version}" ];
->  
-> +  postUnpack =
-> +    let
-> +      manifests = fetchurl {
-
-Can you move the let in part before buildGoModule? Also can we use fetchzip to auto unpack the archive?
+I am indeed just following the pattern. 11 is the only one I need. I don't know what the situation is with GPU / driver compat or what led us to have so many versions in the first place.
