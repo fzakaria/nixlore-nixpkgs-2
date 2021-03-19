@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiProlog: fix and document pack install
-Date: Fri, 19 Mar 2021 13:00:01 +0000
-Message-ID: <115381.merged.1616158801@nixpkgs.nixlore.dev>
-In-Reply-To: <115381@nixpkgs.nixlore.dev>
-References: <115381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] collection: format, fix cross-compile, cleanups, etc.
+Date: Fri, 19 Mar 2021 14:11:32 +0000
+Message-ID: <115197.c802862082@nixpkgs.nixlore.dev>
+In-Reply-To: <115197@nixpkgs.nixlore.dev>
+References: <115197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115381
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115197#issuecomment-802862082
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d00e4cd1feff75def05d1627abd95a5eccbdc0b9.
+This PR introduced breaking changes to the public interface of nixpkgs mixed in with trivial formatting changes and cleanups and was merged within little over 24h after all but one review (which was done before the breakage was introduced).
+
+I can sympathize with the desire to bring the attribute names in `pythonPackages` in line with the upstream names and PyPi, but downstream users depend on these attributes and removing them introduces unnecessary and unmanaged breakage (for example [this is how I got wind of this PR](https://code.tvl.fyi/commit/third_party/lieer/default.nix?id=90fdd7f23d6cc0d1374332d49218aef9a0d6a52f)). Maybe the renames should have waited until we have [alias support for pythonPackages](https://github.com/NixOS/nixpkgs/pull/116367)?
