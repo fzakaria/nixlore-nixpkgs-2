@@ -1,38 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bettercap: 2.30 -> 2.30.2
-Date: Fri, 19 Mar 2021 11:22:51 +0000
-Message-ID: <116832.patch.835349c16738@nixpkgs.nixlore.dev>
-In-Reply-To: <116832@nixpkgs.nixlore.dev>
-References: <116832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 7.4.3 -> 7.4.5
+Date: Fri, 19 Mar 2021 11:28:40 +0000
+Message-ID: <116829.c802765543@nixpkgs.nixlore.dev>
+In-Reply-To: <116829@nixpkgs.nixlore.dev>
+References: <116829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116832/commits/835349c1673892028a580d54612f69bf3e8af7a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116829#issuecomment-802765543
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/bettercap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 116829` at 9a3f2457 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/bettercap/default.nix b/pkgs/tools/security/bettercap/default.nix
-index 940086788af4..1383de79feb5 100644
---- a/pkgs/tools/security/bettercap/default.nix
-+++ b/pkgs/tools/security/bettercap/default.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "bettercap";
--  version = "2.30";
-+  version = "2.30.2";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Ge+fbNEWq+84LypUbNrnNMOxcDJb8rFlP/QUoE7yEds=";
-+    sha256 = "sha256-5CAWMW0u/8BUn/8JJBApyHGH+/Tz8hzAmSChoT2gFr8=";
-   };
- 
-   vendorSha256 = "sha256-fApxHxdzEEc+M+U5f0271VgrkXTGkUD75BpDXpVYd5k=";
+  1 package failed to build (new failures):
+
+- grafana <https://gist.github.com/bdc53a91837081769f43edbe4a3e662a>
