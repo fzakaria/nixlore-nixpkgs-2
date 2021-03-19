@@ -1,48 +1,98 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] logstash: Use jdk11_headless
-Date: Fri, 19 Mar 2021 15:46:48 +0000
-Message-ID: <116936.patch.05f8f9ac35f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] logstash-*-oss: Add passthru.tests
+Date: Fri, 19 Mar 2021 15:46:49 +0000
+Message-ID: <116936.patch.9011d5975855@nixpkgs.nixlore.dev>
 In-Reply-To: <116936@nixpkgs.nixlore.dev>
 References: <116936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116936/commits/05f8f9ac35f987b5aa0d656af91c4e4d42b35e7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116936/commits/9011d5975855649ca68423ac33e97bdf8a4bd1ef
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ nixos/tests/elk.nix              |  1 +
+ pkgs/tools/misc/logstash/6.x.nix | 13 +++++++++++--
+ pkgs/tools/misc/logstash/7.x.nix | 13 +++++++++++--
+ 3 files changed, 23 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fd86483198fa..97781149901e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5823,13 +5823,23 @@ in
+diff --git a/nixos/tests/elk.nix b/nixos/tests/elk.nix
+index 8488c97c01e8..fee350de65b5 100644
+--- a/nixos/tests/elk.nix
++++ b/nixos/tests/elk.nix
+@@ -120,6 +120,7 @@ let
+           };
+       };
  
-   lockfileProgs = callPackage ../tools/misc/lockfile-progs { };
++    passthru.elkPackages = elk;
+     testScript = ''
+       import json
  
--  logstash6 = callPackage ../tools/misc/logstash/6.x.nix { };
-+  logstash6 = callPackage ../tools/misc/logstash/6.x.nix {
-+    # https://www.elastic.co/support/matrix#logstash-and-jvm
-+    jre = jdk11_headless;
-+  };
-   logstash6-oss = callPackage ../tools/misc/logstash/6.x.nix {
-     enableUnfree = false;
-+    # https://www.elastic.co/support/matrix#logstash-and-jvm
-+    jre = jdk11_headless;
-+  };
-+  logstash7 = callPackage ../tools/misc/logstash/7.x.nix {
-+    # https://www.elastic.co/support/matrix#logstash-and-jvm
-+    jre = jdk11_headless;
+diff --git a/pkgs/tools/misc/logstash/6.x.nix b/pkgs/tools/misc/logstash/6.x.nix
+index 97ee5b2ed3f3..1c7ab29cbc86 100644
+--- a/pkgs/tools/misc/logstash/6.x.nix
++++ b/pkgs/tools/misc/logstash/6.x.nix
+@@ -3,12 +3,13 @@
+ , lib, stdenv
+ , fetchurl
+ , makeWrapper
++, nixosTests
+ , jre
+ }:
+ 
+ with lib;
+ 
+-stdenv.mkDerivation rec {
++let this = stdenv.mkDerivation rec {
+   version = elk6Version;
+   name = "logstash-${optionalString (!enableUnfree) "oss-"}${version}";
+ 
+@@ -52,4 +53,12 @@ stdenv.mkDerivation rec {
+     platforms   = platforms.unix;
+     maintainers = with maintainers; [ wjlroe offline basvandijk ];
    };
--  logstash7 = callPackage ../tools/misc/logstash/7.x.nix { };
-   logstash7-oss = callPackage ../tools/misc/logstash/7.x.nix {
-     enableUnfree = false;
-+    # https://www.elastic.co/support/matrix#logstash-and-jvm
-+    jre = jdk11_headless;
-   };
-   logstash = logstash6;
+-}
++  passthru.tests =
++    optionalAttrs (!enableUnfree) (
++      assert this.drvPath == nixosTests.elk.ELK-6.elkPackages.logstash.drvPath;
++      {
++        elk = nixosTests.elk.ELK-6;
++      }
++    );
++};
++in this
+diff --git a/pkgs/tools/misc/logstash/7.x.nix b/pkgs/tools/misc/logstash/7.x.nix
+index 0817a7ab087e..1abc0ff9bf82 100644
+--- a/pkgs/tools/misc/logstash/7.x.nix
++++ b/pkgs/tools/misc/logstash/7.x.nix
+@@ -3,12 +3,13 @@
+ , lib, stdenv
+ , fetchurl
+ , makeWrapper
++, nixosTests
+ , jre
+ }:
  
+ with lib;
+ 
+-stdenv.mkDerivation rec {
++let this = stdenv.mkDerivation rec {
+   version = elk7Version;
+   name = "logstash-${optionalString (!enableUnfree) "oss-"}${version}";
+ 
+@@ -52,4 +53,12 @@ stdenv.mkDerivation rec {
+     platforms   = platforms.unix;
+     maintainers = with maintainers; [ wjlroe offline basvandijk ];
+   };
+-}
++  passthru.tests =
++    optionalAttrs (!enableUnfree) (
++      assert this.drvPath == nixosTests.elk.ELK-7.elkPackages.logstash.drvPath;
++      {
++        elk = nixosTests.elk.ELK-7;
++      }
++    );
++};
++in this
