@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mtreca" <mtreca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libquotient: 0.6.5 -> 0.6.6
-Date: Fri, 19 Mar 2021 16:54:18 +0000
-Message-ID: <116944.patch.8c99d2e345a2@nixpkgs.nixlore.dev>
-In-Reply-To: <116944@nixpkgs.nixlore.dev>
-References: <116944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sumo: init at 1.8.0
+Date: Fri, 19 Mar 2021 16:54:22 +0000
+Message-ID: <116849.rc597833679@nixpkgs.nixlore.dev>
+In-Reply-To: <116849.rc597752565@nixpkgs.nixlore.dev>
+References: <116849@nixpkgs.nixlore.dev> <116849.rc597752565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116944/commits/8c99d2e345a2be6bf2ad42100d838991abe9414f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116849#discussion_r597833679
+X-GitHub-Login: mtreca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libquotient/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/science/misc/sumo/default.nix b/pkgs/applications/science/misc/sumo/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +
+> +  pname = "sumo";
+> +  version = "1.8.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "eclipse";
+> +    repo = "sumo";
+> +    rev = "4820708f3db155db9001523cac05803ceadceeff";
 
-diff --git a/pkgs/development/libraries/libquotient/default.nix b/pkgs/development/libraries/libquotient/default.nix
-index 24cd29dcb10b..5405391a1e61 100644
---- a/pkgs/development/libraries/libquotient/default.nix
-+++ b/pkgs/development/libraries/libquotient/default.nix
-@@ -2,13 +2,13 @@
- 
- mkDerivation rec {
-   pname = "libquotient";
--  version = "0.6.5";
-+  version = "0.6.6";
- 
-   src = fetchFromGitHub {
-     owner = "quotient-im";
-     repo = "libQuotient";
-     rev = version;
--    sha256 = "sha256-TAfo4BkNHE8r32FPT2iDjddq2lk1yC9DrRGZurSO48c=";
-+    sha256 = "sha256-QSpkcQEDTMsFbQBa7dTuL/5HraVChUHqUuJdNMty/4s=";
-   };
- 
-   buildInputs = [ qtbase qtmultimedia ];
+I usually do not track releases, but it makes more sense for this PR. Fixed.
