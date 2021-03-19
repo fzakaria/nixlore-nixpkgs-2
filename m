@@ -1,20 +1,16 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-install broken by new nix
-Date: Fri, 19 Mar 2021 16:04:37 +0000
-Message-ID: <116938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdk14: init (restore)
+Date: Fri, 19 Mar 2021 16:06:39 +0000
+Message-ID: <116882.c802942361@nixpkgs.nixlore.dev>
+In-Reply-To: <116882@nixpkgs.nixlore.dev>
+References: <116882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116938
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116882#issuecomment-802942361
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/e30d87f22237fe25618136eb9f818ecefaeb02a9/nixos/modules/installer/tools/nixos-install.sh#L128
-
-this line is broken by https://github.com/NixOS/nix/issues/4613#
-
- `nix flake list-inputs` + `nix flake info` = `nix flake metadata`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/116938
+According to logstash docs, yes. See https://github.com/NixOS/nixpkgs/pull/116936
+I also noticed https://github.com/NixOS/nixpkgs/pull/116935
