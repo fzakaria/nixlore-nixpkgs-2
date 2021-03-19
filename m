@@ -1,27 +1,27 @@
 From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.APScheduler: drop Py2K support
-Date: Fri, 19 Mar 2021 22:29:18 +0000
-Message-ID: <116967.rc598005523@nixpkgs.nixlore.dev>
-In-Reply-To: <116967.rc598003235@nixpkgs.nixlore.dev>
-References: <116967@nixpkgs.nixlore.dev> <116967.rc598003235@nixpkgs.nixlore.dev>
+Date: Fri, 19 Mar 2021 22:30:04 +0000
+Message-ID: <116967.rc598005781@nixpkgs.nixlore.dev>
+In-Reply-To: <116967.rc598003304@nixpkgs.nixlore.dev>
+References: <116967@nixpkgs.nixlore.dev> <116967.rc598003304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116967#discussion_r598005523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116967#discussion_r598005781
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/APScheduler/default.nix b/pkgs/development/python-modules/APScheduler/default.nix
-> @@ -11,20 +11,19 @@
+> @@ -45,15 +44,15 @@ buildPythonPackage rec {
 > [...]
-> -, isPy3k
-> +, isPy27
->  }:
+>      tzlocal
+>      funcsigs
+>      setuptools
+> -  ] ++ lib.optional (!isPy3k) futures;
+> +  ];
 >  
->  buildPythonPackage rec {
->    pname = "APScheduler";
->    version = "3.7.0";
-> +  disabled = isPy27;
+>    disabledTests = lib.optionals stdenv.isDarwin [
+>      "test_submit_job"
 
-Right. Fixed.
+No, this was just a random package bump.
