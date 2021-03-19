@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.mergedeep: 1.3.1 -> 1.3.4
-Date: Thu, 18 Mar 2021 18:28:56 +0000
-Message-ID: <112736.merged.1616092136@nixpkgs.nixlore.dev>
-In-Reply-To: <112736@nixpkgs.nixlore.dev>
-References: <112736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.astroid: 2.4.2 -> 2.5.0
+Date: Fri, 19 Mar 2021 02:42:12 +0000
+Message-ID: <112908.c802496894@nixpkgs.nixlore.dev>
+In-Reply-To: <112908@nixpkgs.nixlore.dev>
+References: <112908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112736
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112908#issuecomment-802496894
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c048a53666d98027ee2ec6df852b5c733164df42.
+#116814 fixes darwin build of `pylint` after this PR.
