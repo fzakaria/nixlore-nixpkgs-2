@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "j0hax" <j0hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.nbconvert: include templates in search paths
-Date: Fri, 19 Mar 2021 19:12:08 +0000
-Message-ID: <116937.rc597917974@nixpkgs.nixlore.dev>
-In-Reply-To: <116937.rc597816475@nixpkgs.nixlore.dev>
-References: <116937@nixpkgs.nixlore.dev> <116937.rc597816475@nixpkgs.nixlore.dev>
+Subject: Re: No Video after Rebuild on unstable
+Date: Fri, 19 Mar 2021 19:13:14 +0000
+Message-ID: <116619.c803053127@nixpkgs.nixlore.dev>
+In-Reply-To: <116619@nixpkgs.nixlore.dev>
+References: <116619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116937#discussion_r597917974
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116619#issuecomment-803053127
+X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nbconvert/default.nix b/pkgs/development/python-modules/nbconvert/default.nix
-> @@ -30,6 +31,16 @@ buildPythonPackage rec {
-> [...]
-> +  patches = [
-> +    ./templates.patch
-> +  ];
-> +
-> +  postPatch = ''
-> +    substituteAllInPlace ./nbconvert/exporters/templateexporter.py
-> +  '';
-> +
+Problem has been resolved by manually setting `boot.kernelParams = [ "radeon.cik_support=0" "amdgpu.cik_support=1" ];` in configuration.nix as per the [wiki](https://nixos.wiki/wiki/AMD_GPU).
 
-Won't `placeholder "out"` produce the output path of the derivation for the patch?
+Strangely my graphics always worked without it being set before, but as everything is working now, I'll close.
