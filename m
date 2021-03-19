@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 100: connect-1.105: 3 advisories [7.8]
-Date: Fri, 19 Mar 2021 15:01:16 +0000
-Message-ID: <116866.closed.1616166076@nixpkgs.nixlore.dev>
-In-Reply-To: <116866@nixpkgs.nixlore.dev>
-References: <116866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_{10,11}.compiler-rt: restrict build to current arch
+Date: Fri, 19 Mar 2021 15:01:36 +0000
+Message-ID: <116833.c802897525@nixpkgs.nixlore.dev>
+In-Reply-To: <116833@nixpkgs.nixlore.dev>
+References: <116833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116866
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116833#issuecomment-802897525
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I like this change. If we ever want to support multi-arch stuff, I would make cc-wrapper more clever by e.g. only adding an `-arch` if none is passed, not reverting those commits :).
