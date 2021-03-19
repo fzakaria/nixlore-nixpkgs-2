@@ -1,17 +1,41 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/60] Update Haskell package set to Stackage Nightly 2021-03-21 (plus other fixes)
-Date: Fri, 19 Mar 2021 20:29:24 +0000
-Message-ID: <116965@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/60] haskellPackages.hedgehog-classes: unbreak
+Date: Fri, 19 Mar 2021 20:29:25 +0000
+Message-ID: <116965.patch.72f247439bc5@nixpkgs.nixlore.dev>
+In-Reply-To: <116965@nixpkgs.nixlore.dev>
+References: <116965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116965/commits/72f247439bc5ef5834760e9b71235c7e103f25d1
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR is test-built by Hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. I'll fix up the remaining errors and merge it on **Friday, 2021-04-02 20:00 UTC+2**. Everyone can participate in that process live on Twitch at https://www.twitch.tv/peti343. In addition to the chat features offered by Twitch, there is also a voice conference at https://discord.gg/YTEa3XR viewers can use to chat with me and with each other.
+hedgehog 0.2.5.2 fixed this.
 
+vector-circular also builds again.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116965
-base-commit: 71c55e53d7a6921ee1646e6585b65270600939ab
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index fe51ebadbd3d..ebdfce6d13e5 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -6352,7 +6352,6 @@ broken-packages:
+   - heckle
+   - hedgehog-checkers
+   - hedgehog-checkers-lens
+-  - hedgehog-classes
+   - hedgehog-fakedata
+   - hedgehog-gen-json
+   - hedgehog-generic
+@@ -11263,7 +11262,6 @@ broken-packages:
+   - vect-floating-accelerate
+   - vect-opengl
+   - vector-bytestring
+-  - vector-circular
+   - vector-clock
+   - vector-conduit
+   - vector-endian
