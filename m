@@ -1,37 +1,43 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.transformers: 4.3.3 -> 4.4.2
-Date: Fri, 19 Mar 2021 19:32:22 +0000
-Message-ID: <116955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.transformers: 4.3.3 -> 4.4.2
+Date: Fri, 19 Mar 2021 19:32:23 +0000
+Message-ID: <116955.patch.29a4b21c351d@nixpkgs.nixlore.dev>
+In-Reply-To: <116955@nixpkgs.nixlore.dev>
+References: <116955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116955/commits/29a4b21c351d434d728179aa4c295bd0736f2223
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Changelog:
 
 https://github.com/huggingface/transformers/releases/tag/v4.4.2
 https://github.com/huggingface/transformers/releases/tag/v4.4.1
 https://github.com/huggingface/transformers/releases/tag/v4.4.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116955
-base-commit: 70ed6f5feefba378f910856edfca6bcee4a1ca83
+ pkgs/development/python-modules/transformers/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
+index bebd32877dfa..19dcc708651d 100644
+--- a/pkgs/development/python-modules/transformers/default.nix
++++ b/pkgs/development/python-modules/transformers/default.nix
+@@ -16,13 +16,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "transformers";
+-  version = "4.3.3";
++  version = "4.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "huggingface";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-KII7ZR+vnCxCxUcBOQo9y0KxZa+XuIIAkSJejk8HrlA=";
++    hash = "sha256-kl1Z2FBo+yqVXUqLaUtet6IycmdcAtfydNTI4MNNrkc=";
+   };
+ 
+   propagatedBuildInputs = [
