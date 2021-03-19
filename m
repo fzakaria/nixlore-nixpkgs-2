@@ -1,33 +1,37 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.autobahn: 20.12.3 -> 21.3.1
-Date: Fri, 19 Mar 2021 21:19:58 +0000
-Message-ID: <116971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.txaio: 20.4.1 -> 21.2.1
+Date: Fri, 19 Mar 2021 21:19:59 +0000
+Message-ID: <116971.patch.f4a031764a33@nixpkgs.nixlore.dev>
+In-Reply-To: <116971@nixpkgs.nixlore.dev>
+References: <116971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116971/commits/f4a031764a33e9433096410f949ee999321e14aa
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump and dropping of Py27 support of dependencies.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116971
-base-commit: 3054fdf8d67e130797625d6e2f765aaf1d27838f
+ pkgs/development/python-modules/txaio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/txaio/default.nix b/pkgs/development/python-modules/txaio/default.nix
+index 814b6234ee3b..02124285c57b 100644
+--- a/pkgs/development/python-modules/txaio/default.nix
++++ b/pkgs/development/python-modules/txaio/default.nix
+@@ -2,12 +2,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "txaio";
+-  version = "20.4.1";
++  version = "21.2.1";
+   disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "17938f2bca4a9cabce61346758e482ca4e600160cbc28e861493eac74a19539d";
++    sha256 = "1j0xpa6lrl0g9hbvwqkrlfkx522yvx4bgpdr9lf3y8w0ars8jvvx";
+   };
+ 
+   checkInputs = [ pytest mock ];
