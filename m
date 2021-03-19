@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] omnisharp-roslyn: fix outdated built-in msbuild for unity
-Date: Fri, 19 Mar 2021 13:31:03 +0000
-Message-ID: <98435.merged.1616160663@nixpkgs.nixlore.dev>
-In-Reply-To: <98435@nixpkgs.nixlore.dev>
-References: <98435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poco: propagate dependencies imported by CMake scripts
+Date: Fri, 19 Mar 2021 21:54:54 +0000
+Message-ID: <98186.c803155942@nixpkgs.nixlore.dev>
+In-Reply-To: <98186@nixpkgs.nixlore.dev>
+References: <98186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98435
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98186#issuecomment-803155942
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a48b87fda4291818e46f77b709d0f760fb6e9419.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
