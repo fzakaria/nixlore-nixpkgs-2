@@ -1,27 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] spotify-unwrapped: 1.1.46.916.g416cacf1 -> 1.1.55.494.gca75f788
-Date: Fri, 19 Mar 2021 22:02:22 +0000
-Message-ID: <116805.rc597996850@nixpkgs.nixlore.dev>
-In-Reply-To: <116805.rc597519130@nixpkgs.nixlore.dev>
-References: <116805@nixpkgs.nixlore.dev> <116805.rc597519130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib3mf: 2.0.0 -> 2.1.1
+Date: Fri, 19 Mar 2021 22:29:26 +0000
+Message-ID: <116952.rc598005568@nixpkgs.nixlore.dev>
+In-Reply-To: <116952.patch.1a5ccd133975@nixpkgs.nixlore.dev>
+References: <116952@nixpkgs.nixlore.dev> <116952.patch.1a5ccd133975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116805#discussion_r597996850
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116952#discussion_r598005568
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
-> @@ -78,11 +79,10 @@ stdenv.mkDerivation {
+> diff --git a/pkgs/development/libraries/lib3mf/default.nix b/pkgs/development/libraries/lib3mf/default.nix
+> @@ -1,26 +1,26 @@
 > [...]
-> +    sha512 = "5d61a2d5b26be651620ab5d18d3a204d8d7b09dcec8a733ddc176c44cb43e9176c4350933ebe4498b065ba219113f3226c13bea9659da738fe635f41d01db303";
->    };
 >  
-> -  nativeBuildInputs = [ makeWrapper ];
-> -  buildInputs = [ squashfsTools ];
-> +  nativeBuildInputs = [ makeWrapper squashfsTools ];
->  
->    dontStrip = true;
+>    src = fetchFromGitHub {
+>      owner = "3MFConsortium";
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "0w4d9zvl95g1x3r5nyd6cr27g6fwhhwaivh8a5r1xs5l6if21x19";
+> +    sha256 = "0qah4dgird4z1l4lhcfijr5fwnclhfxk5br7fwmqcwkws82y8nia";
+> +    fetchSubmodules = true;
 
-Oops, I just realized you commented on line 87, not 84-85... That's a great question re `dontStrip`. That decision was before my time... Perhaps one of the maintainers would know?
+I think we should unvendor libressl and googletest.
