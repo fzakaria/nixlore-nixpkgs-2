@@ -1,39 +1,35 @@
 From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixUnstable: pre20210308_1c0e3e4 -> pre20210317_8a5203d
-Date: Fri, 19 Mar 2021 00:37:08 +0000
-Message-ID: <116807.patch.370a401ee0cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos-rebuild: nix flake info -> nix flake metadata
+Date: Fri, 19 Mar 2021 00:37:09 +0000
+Message-ID: <116807.patch.85f5d9a6ed5b@nixpkgs.nixlore.dev>
 In-Reply-To: <116807@nixpkgs.nixlore.dev>
 References: <116807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116807/commits/370a401ee0cf0470f85d760128c1711ebf1c5dee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116807/commits/85f5d9a6ed5b5734c884798f6c9558f9df5e39e0
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+As of
+https://github.com/NixOS/nix/commit/66fa1c7375e4b3073a16df4678cf1d37446ed20b,
+the `nix flake info` and `nix flake list-inputs` commands were merged into
+`nix flake metadata`.
 ---
- pkgs/tools/package-management/nix/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index d39af405da53..352a6a546656 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -213,13 +213,13 @@ in rec {
+diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+index 47179afe515f..5874f334fedb 100644
+--- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
++++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+@@ -295,7 +295,7 @@ fi
  
-   nixUnstable = lib.lowPrio (callPackage common rec {
-     name = "nix-2.4${suffix}";
--    suffix = "pre20210308_1c0e3e4";
-+    suffix = "pre20210317_8a5203d";
+ # Resolve the flake.
+ if [[ -n $flake ]]; then
+-    flake=$(nix "${flakeFlags[@]}" flake info --json "${extraBuildFlags[@]}" "${lockFlags[@]}" -- "$flake" | jq -r .url)
++    flake=$(nix "${flakeFlags[@]}" flake metadata --json "${extraBuildFlags[@]}" "${lockFlags[@]}" -- "$flake" | jq -r .url)
+ fi
  
-     src = fetchFromGitHub {
-       owner = "NixOS";
-       repo = "nix";
--      rev = "1c0e3e453d41b869e4ac7e25dc1c00c349a7c411";
--      sha256 = "17killwp42d25f17yq2jida64j7d0ipz6zish78iqi450yrd9wrd";
-+      rev = "8a5203d3b836497c2c5f157f85008aa8bcb6a1d2";
-+      sha256 = "IMzdmoWAX6Lerhslsf7h2814xjJolPnl2bICDixRgdk=";
-     };
- 
-     inherit storeDir stateDir confDir boehmgc;
+ # Find configuration.nix and open editor instead of building.
