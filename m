@@ -1,37 +1,39 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixUnstable: pre20210308_1c0e3e4 -> pre20210317_8a5203d, nixos-rebuild: nix flake info -> nix flake metadata
-Date: Fri, 19 Mar 2021 00:37:07 +0000
-Message-ID: <116807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixUnstable: pre20210308_1c0e3e4 -> pre20210317_8a5203d
+Date: Fri, 19 Mar 2021 00:37:08 +0000
+Message-ID: <116807.patch.370a401ee0cf@nixpkgs.nixlore.dev>
+In-Reply-To: <116807@nixpkgs.nixlore.dev>
+References: <116807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116807/commits/370a401ee0cf0470f85d760128c1711ebf1c5dee
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://logs.nix.samueldr.com/nixos/2021-03-19#4750832
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/package-management/nix/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Do we want to have a fallback? e.g. add `|| (old command)`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/116807
-base-commit: 67272ac8fa32bfbb0ba04228ef44ca5d0e4e5af0
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index d39af405da53..352a6a546656 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -213,13 +213,13 @@ in rec {
+ 
+   nixUnstable = lib.lowPrio (callPackage common rec {
+     name = "nix-2.4${suffix}";
+-    suffix = "pre20210308_1c0e3e4";
++    suffix = "pre20210317_8a5203d";
+ 
+     src = fetchFromGitHub {
+       owner = "NixOS";
+       repo = "nix";
+-      rev = "1c0e3e453d41b869e4ac7e25dc1c00c349a7c411";
+-      sha256 = "17killwp42d25f17yq2jida64j7d0ipz6zish78iqi450yrd9wrd";
++      rev = "8a5203d3b836497c2c5f157f85008aa8bcb6a1d2";
++      sha256 = "IMzdmoWAX6Lerhslsf7h2814xjJolPnl2bICDixRgdk=";
+     };
+ 
+     inherit storeDir stateDir confDir boehmgc;
