@@ -1,15 +1,22 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "jorsn" <jorsn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Cannot_install_CouchDB_on_MacOS_because_Mozilla=E2=80=99s_S?= =?utf-8?q?piderMonkey_isn=E2=80=99t_available?=
-Date: Tue, 16 Mar 2021 04:46:04 +0000
-Message-ID: <91415.c799943890@nixpkgs.nixlore.dev>
-In-Reply-To: <91415@nixpkgs.nixlore.dev>
-References: <91415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openlp: init at 2.4.6
+Date: Fri, 19 Mar 2021 23:32:30 +0000
+Message-ID: <91291.c803190717@nixpkgs.nixlore.dev>
+In-Reply-To: <91291@nixpkgs.nixlore.dev>
+References: <91291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91415#issuecomment-799943890
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91291#issuecomment-803190717
+X-GitHub-Login: jorsn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Still building and running:
+
+Result of `nixpkgs-review pr 91291` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- openlp
+- openlpFull
