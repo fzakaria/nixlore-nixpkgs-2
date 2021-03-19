@@ -1,38 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdu: 4.8.0 -> 4.8.1
-Date: Fri, 19 Mar 2021 14:40:23 +0000
-Message-ID: <116851.patch.df412f6927bf@nixpkgs.nixlore.dev>
-In-Reply-To: <116851@nixpkgs.nixlore.dev>
-References: <116851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.GitAutoFixup: fix too long shebang under darwin
+Date: Fri, 19 Mar 2021 14:47:25 +0000
+Message-ID: <116799.rc597738598@nixpkgs.nixlore.dev>
+In-Reply-To: <116799.rc597516923@nixpkgs.nixlore.dev>
+References: <116799@nixpkgs.nixlore.dev> <116799.rc597516923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116851/commits/df412f6927bf9737eba6b8744a03f53437e10e9d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116799#discussion_r597738598
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/gdu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -8682,6 +8682,10 @@ let
+>        url = "mirror://cpan/authors/id/T/TO/TORBIAK/App-Git-Autofixup-0.003001.tar.gz";
+>        sha256 = "1q7im0zj238k5agwi7d1mz26a8r0wrxwfwp1l8n5k777gx3b5xhp";
+>      };
+> +    nativeBuildInputs = pkgs.lib.optional pkgs.stdenv.isDarwin pkgs.shortenPerlShebang;
+> +    postInstall = pkgs.lib.optionalString pkgs.stdenv.isDarwin ''
 
-diff --git a/pkgs/tools/system/gdu/default.nix b/pkgs/tools/system/gdu/default.nix
-index 46ba57cea141..303e78d82ed8 100644
---- a/pkgs/tools/system/gdu/default.nix
-+++ b/pkgs/tools/system/gdu/default.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "gdu";
--  version = "4.8.0";
-+  version = "4.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "dundee";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-3u3tsUwxj7lzqoydycIoYSd7ifb9pLlehDA3NwvzPOo=";
-+    sha256 = "sha256-3qx9nL1lzVbtvVW3O9kQw4FoVuCqo8fxl8u1WXZNRFs=";
-   };
- 
-   vendorSha256 = "sha256-QiO5p0x8kmIN6f0uYS0IR2MlWtRYTHeZpW6Nmupjias=";
+Yes pls (as long as it results in one commit matching CONTRIBUTING.md). Also, it would be great if you could change the attribute name in the commit message from `perl-packages.GitAutoFixup` to `perlPackages.GitAutoFixup`
