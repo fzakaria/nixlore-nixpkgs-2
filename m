@@ -1,27 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] spotify-unwrapped: 1.1.46.916.g416cacf1 -> 1.1.55.494.gca75f788
-Date: Fri, 19 Mar 2021 20:00:21 +0000
-Message-ID: <116805.rc597943025@nixpkgs.nixlore.dev>
-In-Reply-To: <116805.rc597519130@nixpkgs.nixlore.dev>
-References: <116805@nixpkgs.nixlore.dev> <116805.rc597519130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scimark: init at 4c
+Date: Fri, 19 Mar 2021 20:06:41 +0000
+Message-ID: <116932.rc597945940@nixpkgs.nixlore.dev>
+In-Reply-To: <116932.rc597813698@nixpkgs.nixlore.dev>
+References: <116932@nixpkgs.nixlore.dev> <116932.rc597813698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116805#discussion_r597943025
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116932#discussion_r597945940
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
-> @@ -78,11 +79,10 @@ stdenv.mkDerivation {
+> diff --git a/pkgs/misc/scimark/default.nix b/pkgs/misc/scimark/default.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +    sha512 = "5d61a2d5b26be651620ab5d18d3a204d8d7b09dcec8a733ddc176c44cb43e9176c4350933ebe4498b065ba219113f3226c13bea9659da738fe635f41d01db303";
->    };
->  
-> -  nativeBuildInputs = [ makeWrapper ];
-> -  buildInputs = [ squashfsTools ];
-> +  nativeBuildInputs = [ makeWrapper squashfsTools ];
->  
->    dontStrip = true;
+> +  src = fetchurl {
+> +    url = "https://math.nist.gov/scimark2/${pname}${version}.zip";
+> +    hash = "sha256-kcg5vKYp0B7+bC/CmFMO/tMwxf9q6nvuFv0vRSy3MbE=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    unzip
+> +  ];
 
-I'm not sure. This was just the suggestion in @r-rmcgibbo's comment.
+Well, why? The original src is not "machine-generated", it doesn't change over time.
