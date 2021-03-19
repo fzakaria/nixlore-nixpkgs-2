@@ -1,29 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] privacyIDEA: 3.3 -> 3.5.1
-Date: Fri, 19 Mar 2021 22:24:05 +0000
-Message-ID: <116969.rc598003778@nixpkgs.nixlore.dev>
-In-Reply-To: <116969.patch.d0a55e85bbb2@nixpkgs.nixlore.dev>
-References: <116969@nixpkgs.nixlore.dev> <116969.patch.d0a55e85bbb2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haxe: add 4.2.1 and update default version
+Date: Fri, 19 Mar 2021 22:27:04 +0000
+Message-ID: <116953.rc598004739@nixpkgs.nixlore.dev>
+In-Reply-To: <116953.patch.7f91827debe0@nixpkgs.nixlore.dev>
+References: <116953@nixpkgs.nixlore.dev> <116953.patch.7f91827debe0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116969#discussion_r598003778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116953#discussion_r598004739
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydash/default.nix b/pkgs/development/python-modules/pydash/default.nix
-> @@ -0,0 +1,24 @@
+> diff --git a/pkgs/development/compilers/haxe/default.nix b/pkgs/development/compilers/haxe/default.nix
+> @@ -1,14 +1,39 @@
 > [...]
-> +  };
-> +
-> +  patches = [ ./0001-Only-build-unit-tests.patch ];
-> +
-> +  checkInputs = [ mock pytestCheckHook invoke ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://pypi.org/project/pydash/";
+>        inherit version;
+>  
+> -      buildInputs = [ocaml zlib pcre neko camlp4];
+> +      buildInputs = [ zlib pcre neko ]
+> +        ++ lib.optional (lib.versionAtLeast version "4.1") [ mbedtls ]
+> +        ++ ocamlDependencies version;
+>  
+>        src = fetchgit {
 
-```suggestion
-    homepage = "https://github.com/dgilland/pydash";
-```
+Can we use fetchFromGitHub?
