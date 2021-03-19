@@ -1,43 +1,144 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.jupyter_console: 6.2.0 -> 6.3.0
-Date: Fri, 19 Mar 2021 03:54:30 +0000
-Message-ID: <116815.c802531925@nixpkgs.nixlore.dev>
-In-Reply-To: <116815@nixpkgs.nixlore.dev>
-References: <116815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] epkowa: add epson perfection v600 photo
+Date: Fri, 19 Mar 2021 03:55:46 +0000
+Message-ID: <116812.c802532438@nixpkgs.nixlore.dev>
+In-Reply-To: <116812@nixpkgs.nixlore.dev>
+References: <116812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116815#issuecomment-802531925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116812#issuecomment-802532438
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116815` at 5dda0ad9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 116812` at 67230d58 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  1 package built successfully:
 
-- python38Packages.skein
-- python39Packages.skein
+- epkowa <https://gist.github.com/a24991ce9a413e71e4ec254ae44bf6d8>
 
-  7 packages built successfully:
+  6 suggestions:
 
-- python38Packages.ansible-kernel <https://gist.github.com/4b7f06b276a5f0d170afe9cf6acf2cff>
-- python38Packages.jupyter <https://gist.github.com/bb9f51b58e2725de66a1b128eec3b7f7>
-- python38Packages.jupyter_console <https://gist.github.com/0279035b6a25ad1400297b1b6e4ee110>
-- python38Packages.vega <https://gist.github.com/522b7afe9419ba44115d29e9b196fd35>
-- python39Packages.jupyter <https://gist.github.com/be8a3144fd51c974c14ea557e7960b8a>
-- python39Packages.jupyter_console <https://gist.github.com/34521486a3871ad840edb7bf134d0796>
-- python39Packages.vega <https://gist.github.com/2431622b23f661827e5cf66d8910fc86>
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
 
-  1 suggestion:
+libtool is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+Near pkgs/misc/drivers/epkowa/default.nix:328:3:
+```
+    |
+328 |   buildInputs = [
+    |   ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
 
-Package does not have a maintainer. Consider adding yourself?
+makeWrapper is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
 
-Near pkgs/development/python-modules/jupyter_console/default.nix:40:3:
+Near pkgs/misc/drivers/epkowa/default.nix:328:3:
+```
+    |
+328 |   buildInputs = [
+    |   ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/misc/drivers/epkowa/default.nix:338:5:
+```
+    |
+338 |     (fetchpatch {
+    |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/misc/drivers/epkowa/default.nix:345:5:
+```
+    |
+345 |     ./firmware_location.patch
+    |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/misc/drivers/epkowa/default.nix:346:5:
+```
+    |
+346 |     ./sscanf.patch
+    |     ^
+```
+- warning: unused-argument
+
+Unused argument: `patchelf`.
+Near pkgs/misc/drivers/epkowa/default.nix:16:3:
 ```
    |
-40 |   meta = {
+16 | , patchelf
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 116812` at 67230d58 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- epkowa <https://gist.github.com/9ca9fb551ebfe08406dd0431729bb50f>
+
+  6 suggestions:
+
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+libtool is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/misc/drivers/epkowa/default.nix:328:3:
+```
+    |
+328 |   buildInputs = [
+    |   ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+makeWrapper is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/misc/drivers/epkowa/default.nix:328:3:
+```
+    |
+328 |   buildInputs = [
+    |   ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/misc/drivers/epkowa/default.nix:338:5:
+```
+    |
+338 |     (fetchpatch {
+    |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/misc/drivers/epkowa/default.nix:345:5:
+```
+    |
+345 |     ./firmware_location.patch
+    |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/misc/drivers/epkowa/default.nix:346:5:
+```
+    |
+346 |     ./sscanf.patch
+    |     ^
+```
+- warning: unused-argument
+
+Unused argument: `patchelf`.
+Near pkgs/misc/drivers/epkowa/default.nix:16:3:
+```
+   |
+16 | , patchelf
    |   ^
 ```
