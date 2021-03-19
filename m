@@ -1,13 +1,13 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tree-sitter: Add withPlugins
-Date: Fri, 19 Mar 2021 14:09:11 +0000
-Message-ID: <116547.rc597707780@nixpkgs.nixlore.dev>
+Date: Fri, 19 Mar 2021 14:46:27 +0000
+Message-ID: <116547.rc597737683@nixpkgs.nixlore.dev>
 In-Reply-To: <116547.rc596805110@nixpkgs.nixlore.dev>
 References: <116547@nixpkgs.nixlore.dev> <116547.rc596805110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116547#discussion_r597707780
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116547#discussion_r597737683
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                (lib.strings.removeSuffix "-grammar" name))
 > +              + stdenv.hostPlatform.extensions.sharedLibrary;
 
-Not sure if it won't work, but the `TSInstallInfo` command reports that no grammars are installed (on my current nvim-treesitter, which is 1-2 weeks old)
+LANG_NAME.so is actually a neovim convention so it's valid concern even without nvim-treesitter and actually justifies the wrapper a bit ^^ Maybe other editors dont follow that convention in which case the renaming function could be an argument but maybe it's too early to add this complexity yet.
