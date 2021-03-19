@@ -1,42 +1,28 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tickrs: 0.14.3 -> 0.14.4
-Date: Fri, 19 Mar 2021 23:16:08 +0000
-Message-ID: <116991.patch.d32dfcbc0a2d@nixpkgs.nixlore.dev>
-In-Reply-To: <116991@nixpkgs.nixlore.dev>
-References: <116991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shards: 0.14.0 -> 0.14.1
+Date: Fri, 19 Mar 2021 23:27:10 +0000
+Message-ID: <116981.c803189103@nixpkgs.nixlore.dev>
+In-Reply-To: <116981@nixpkgs.nixlore.dev>
+References: <116981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116991/commits/d32dfcbc0a2da659ec931da4b0e77d523d3beb00
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116981#issuecomment-803189103
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/tickrs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 116981` at d93f5723 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/tickrs/default.nix b/pkgs/applications/misc/tickrs/default.nix
-index 601380fc6cb8..8866e2a07c2e 100644
---- a/pkgs/applications/misc/tickrs/default.nix
-+++ b/pkgs/applications/misc/tickrs/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tickrs";
--  version = "0.14.3";
-+  version = "0.14.4";
- 
-   src = fetchFromGitHub {
-     owner = "tarkah";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-mHMBhYI9pJkuK/6tCg1fXPjTfGFe0gkMzplesuFvl5M=";
-+    sha256 = "sha256-OOsBo+NCfn++2XyfQVoeEPcbSv645Ng7g9s4W7X2xg4=";
-   };
- 
--  cargoSha256 = "sha256-XmLobbVTYO8dA8YVtI/ntlD1RB9sO3poP6NBdDOPIlE=";
-+  cargoSha256 = "sha256-PW8f4PZGctHd8YBBRvmueR8UgtyDQZpqf2lTU1t68iM=";
- 
-   nativeBuildInputs = [ perl ];
- 
+  1 package failed to build (new failures):
+
+- mint <https://gist.github.com/f9007e286d9fa9694002600cd37cbdcf>
+
+  6 packages built successfully:
+
+- ameba <https://gist.github.com/32e4fabd1fd8c1b28d27d85185b481e9>
+- crystal2nix <https://gist.github.com/c589cdc5adda34f6095f60a353ce3a60>
+- icr <https://gist.github.com/550b8e2d79287b1c3b04067a439f7dd8>
+- scry <https://gist.github.com/95abeea0e04ccc356605e67575c011cd>
+- shards <https://gist.github.com/5a1fa0969074161f050dab9d5fa45716> (shards_0_14)
+- thicket <https://gist.github.com/4a9ee4772d64e2574bd9f386e1e0f803>
