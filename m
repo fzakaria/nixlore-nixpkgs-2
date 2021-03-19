@@ -1,33 +1,15 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/60] haskellPackages.yarn-lock: remove unnecessary override
-Date: Fri, 19 Mar 2021 20:29:54 +0000
-Message-ID: <116965.patch.b4075305e2a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/60] Merge pull request #117997 from sternenseemann/yarn-lock-no-override
+Date: Fri, 19 Mar 2021 20:29:55 +0000
+Message-ID: <116965.patch.1baff535f696@nixpkgs.nixlore.dev>
 In-Reply-To: <116965@nixpkgs.nixlore.dev>
 References: <116965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116965/commits/b4075305e2a7e58b763fce997add87d5b6585b9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116965/commits/1baff535f6969bfd167a3d5e68b6b019618256c8
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hackage.haskell.org/package/yarn-lock-0.6.3/changelog
----
- pkgs/development/haskell-modules/configuration-common.nix | 3 ---
- 1 file changed, 3 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 832feda59fcc..19965b692f8f 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1611,9 +1611,6 @@ self: super: {
-   vivid-osc = dontCheck super.vivid-osc;
-   vivid-supercollider = dontCheck super.vivid-supercollider;
- 
--  # Overly strict version bounds: https://github.com/Profpatsch/yarn-lock/issues/8
--  yarn-lock = doJailbreak super.yarn-lock;
--
-   # Dependency to regex-tdfa-text can be removed for later regex-tdfa versions.
-   # Fix protolude compilation error by applying patch from pull-request.
-   # Override can be removed for the next release > 0.8.0.
+[nixlore: commit 1baff535f6969bfd167a3d5e68b6b019618256c8 is a merge and has no patch of its own.]
