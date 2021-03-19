@@ -1,35 +1,41 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages.{hedgehog-classes, hgeometry, hgeometry-combinatorial}: unbreak
-Date: Fri, 19 Mar 2021 15:21:32 +0000
-Message-ID: <116931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.hedgehog-classes: unbreak
+Date: Fri, 19 Mar 2021 15:21:33 +0000
+Message-ID: <116931.patch.72f247439bc5@nixpkgs.nixlore.dev>
+In-Reply-To: <116931@nixpkgs.nixlore.dev>
+References: <116931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116931/commits/72f247439bc5ef5834760e9b71235c7e103f25d1
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hedgehog has a too strict bound on semirings which breaks its build.
-Unfortunately we need to patch the cabal source since the bound is
-conditional.
+hedgehog 0.2.5.2 fixed this.
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+vector-circular also builds again.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116931
-base-commit: 895b59a39c41560d4e08eee5d7cd8b12d3792cba
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index fe51ebadbd3d..ebdfce6d13e5 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -6352,7 +6352,6 @@ broken-packages:
+   - heckle
+   - hedgehog-checkers
+   - hedgehog-checkers-lens
+-  - hedgehog-classes
+   - hedgehog-fakedata
+   - hedgehog-gen-json
+   - hedgehog-generic
+@@ -11263,7 +11262,6 @@ broken-packages:
+   - vect-floating-accelerate
+   - vect-opengl
+   - vector-bytestring
+-  - vector-circular
+   - vector-clock
+   - vector-conduit
+   - vector-endian
