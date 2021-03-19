@@ -1,20 +1,21 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.azure-mgmt-netapp: 1.0.0 -> 2.0.0
-Date: Fri, 19 Mar 2021 00:29:51 +0000
-Message-ID: <116804.c802412732@nixpkgs.nixlore.dev>
-In-Reply-To: <116804@nixpkgs.nixlore.dev>
-References: <116804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] maintainers/teams: add kodi team
+Date: Fri, 19 Mar 2021 00:35:12 +0000
+Message-ID: <116806.c802415399@nixpkgs.nixlore.dev>
+In-Reply-To: <116806@nixpkgs.nixlore.dev>
+References: <116806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116804#issuecomment-802412732
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116806#issuecomment-802415399
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116804` at c1bedbdd run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Future work:
+- rename some packages so naming is consistent? (I think having a `.` in the `pname` is probably undesirable, also see `controllers.*`)
+- "properly" (according to upstream) package `kodi`, `kodi-x11`, `kodi-wayland`, and `kodi-gbm`
+  - `kodi` should build with `x11Support`, `waylandSupport`, and `gbmSupport`
+  - `kodi-x11`, `kodi-wayland`, and `kodi-gbm` should **only** build with the respective options
 
-  2 packages built successfully:
-
-- azure-cli <https://gist.github.com/14ed43e38df2d9b6920b6df8c25b6de1>
-- python38Packages.azure-mgmt-netapp <https://gist.github.com/76f61dc44c9029e84bc66af9d63a585b>
+Do we know anyone who runs `kodi-gbm` and could do some testing? :thinking:
