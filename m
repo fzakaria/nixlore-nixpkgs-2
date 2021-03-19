@@ -1,29 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] losslesscut-bin: init at 3.33.1
-Date: Thu, 18 Mar 2021 20:12:57 +0000
-Message-ID: <108512.rc597210226@nixpkgs.nixlore.dev>
-In-Reply-To: <108512@nixpkgs.nixlore.dev>
-References: <108512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeplane: init at 1.8.11
+Date: Fri, 19 Mar 2021 09:32:10 +0000
+Message-ID: <108092.rc597527349@nixpkgs.nixlore.dev>
+In-Reply-To: <108092.patch.c1f3e25adae2@nixpkgs.nixlore.dev>
+References: <108092@nixpkgs.nixlore.dev> <108092.patch.c1f3e25adae2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108512#discussion_r597210226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108092#discussion_r597527349
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/lossless-cut-bin/appimage.nix b/pkgs/applications/video/lossless-cut-bin/appimage.nix
-> @@ -0,0 +1,48 @@
+> diff --git a/pkgs/applications/misc/freeplane/default.nix b/pkgs/applications/misc/freeplane/default.nix
+> @@ -0,0 +1,131 @@
 > [...]
-> +    substituteInPlace $out/share/applications/${nameExecutable}.desktop \
-> +        --replace AppRun ${nameExecutable}
+> +    makeWrapper $out/share/${pname}/${pname}.sh $out/bin/${pname} \
+> +      --set FREEPLANE_BASE_DIR $out/share/${pname} \
+> +      --set JAVA_HOME ${jdk11} \
+> +      --prefix PATH : ${lib.makeBinPath [ jdk11 which ]}
+> +    runHook postInstall
 > +  '';
 > +
-> +  meta.platforms = with lib.platforms;
-> +    (lib.lists.intersectLists x86_64 (
-> +      linux ++ freebsd ++ netbsd ++ openbsd
-> +    ));
+> +  meta = with stdenv.lib; {
 
 ```suggestion
-  meta.platforms = with lib.platforms; [ "x86_64-linux" ];
+  meta = with lib; {
 ```
