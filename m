@@ -1,40 +1,30 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "tyrion" <tyrion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lightburn: 0.9.20 -> 0.9.21
-Date: Fri, 19 Mar 2021 17:33:42 +0000
-Message-ID: <116947.patch.d6e4eed8bd6d@nixpkgs.nixlore.dev>
-In-Reply-To: <116947@nixpkgs.nixlore.dev>
-References: <116947@nixpkgs.nixlore.dev>
+Subject: pytest does not build on python310
+Date: Fri, 19 Mar 2021 17:36:33 +0000
+Message-ID: <116948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116947/commits/d6e4eed8bd6d61f0885c1b1d255ec02be496b108
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116948
+X-GitHub-Login: tyrion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/lightburn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+❯ nix build github:NixOS/nixpkgs/master#legacyPackages.x86_64-linux.python310.pkgs.pytest
+builder for '/nix/store/c8a3la4lrsycly2z26sg4pg5azkny4jj-python3.10-pytest-6.1.2.drv' failed with exit code 1; last 10 log lines:
+  spec = ModuleSpec(name='pkg_resources.extern.appdirs', loader=<pkg_resources.extern.VendorImporter object at 0x7ffff47d6ee0>)
+  
+  >   ???
+  E   ImportWarning: VendorImporter.exec_module() not found; falling back to load_module()
+  
+  <frozen importlib._bootstrap>:681: ImportWarning
+  =========================== short test summary info ============================
+  FAILED testing/test_monkeypatch.py::test_syspath_prepend - ImportWarning: Ven...
+  !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+  ============ 1 failed, 403 passed, 2 skipped, 1 deselected in 7.38s ============
+```
+I tried to fix this, but I was not able. I believe the problem is due to setuptools (see https://github.com/pypa/setuptools/issues/2481 ). So, it might be enough to update setuptools for python 310.
 
-diff --git a/pkgs/applications/graphics/lightburn/default.nix b/pkgs/applications/graphics/lightburn/default.nix
-index 18fe87b128de..e839650af9a7 100644
---- a/pkgs/applications/graphics/lightburn/default.nix
-+++ b/pkgs/applications/graphics/lightburn/default.nix
-@@ -6,7 +6,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lightburn";
--  version = "0.9.20";
-+  version = "0.9.21";
- 
-   nativeBuildInputs = [
-     p7zip
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://github.com/LightBurnSoftware/deployment/releases/download/${version}/LightBurn-Linux64-v${version}.7z";
--    sha256 = "sha256-FtkBIoz5u70DbZZBH4uSaAkmOphWA9H0uYuukIPVGUM=";
-+    sha256 = "sha256-Tnv+vfKOdDWIU36T9ZqwdTwuMd2AOGyKBY0IkPfrZlc=";
-   };
- 
-   buildInputs = [
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/116948
