@@ -1,36 +1,51 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.setuptools-rust: 0.11.6 -> 0.12.1
-Date: Fri, 19 Mar 2021 19:29:00 +0000
-Message-ID: <116954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.setuptools-rust: 0.11.6 -> 0.12.1
+Date: Fri, 19 Mar 2021 19:29:01 +0000
+Message-ID: <116954.patch.807f70aff686@nixpkgs.nixlore.dev>
+In-Reply-To: <116954@nixpkgs.nixlore.dev>
+References: <116954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116954/commits/807f70aff6868dcf5220260b680931516bd4fe6b
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Changelog:
 
 https://github.com/PyO3/setuptools-rust/releases/tag/v0.12.1
 https://github.com/PyO3/setuptools-rust/releases/tag/v0.12.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116954
-base-commit: 11187b30ca9e5b345fa67887ec0fc4d887bae8aa
+ .../python-modules/setuptools-rust/default.nix            | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/setuptools-rust/default.nix b/pkgs/development/python-modules/setuptools-rust/default.nix
+index e3d8a35186a9..f7cc04c4eebc 100644
+--- a/pkgs/development/python-modules/setuptools-rust/default.nix
++++ b/pkgs/development/python-modules/setuptools-rust/default.nix
+@@ -2,7 +2,7 @@
+ , lib
+ , buildPythonPackage
+ , fetchPypi
+-, isPy27
++, pythonOlder
+ , semantic-version
+ , setuptools
+ , setuptools-scm
+@@ -11,12 +11,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "setuptools-rust";
+-  version = "0.11.6";
+-  disabled = isPy27;
++  version = "0.12.1";
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "a5b5954909cbc5d66b914ee6763f81fa2610916041c7266105a469f504a7c4ca";
++    sha256 = "647009e924f0ae439c7f3e0141a184a69ad247ecb9044c511dabde232d3d570e";
+   };
+ 
+   nativeBuildInputs = [ setuptools-scm ];
