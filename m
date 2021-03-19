@@ -1,17 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] maintainers/teams: add kodi team
-Date: Fri, 19 Mar 2021 00:38:19 +0000
-Message-ID: <116806.c802416778@nixpkgs.nixlore.dev>
-In-Reply-To: <116806@nixpkgs.nixlore.dev>
-References: <116806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxcd: 0.8.2 -> 0.10.0
+Date: Fri, 19 Mar 2021 00:56:34 +0000
+Message-ID: <116794.rc597337847@nixpkgs.nixlore.dev>
+In-Reply-To: <116794.patch.41739638187c@nixpkgs.nixlore.dev>
+References: <116794@nixpkgs.nixlore.dev> <116794.patch.41739638187c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116806#issuecomment-802416778
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116794#discussion_r597337847
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> When someone has a sec, can they remove me as a maintainer from kodi packages? Thanks!
+> diff --git a/pkgs/applications/networking/cluster/fluxcd/default.nix b/pkgs/applications/networking/cluster/fluxcd/default.nix
+> @@ -1,26 +1,36 @@
+> [...]
+> -
+>    subPackages = [ "cmd/flux" ];
+>  
+>    buildFlagsArray = [ "-ldflags=-s -w -X main.VERSION=${version}" ];
+>  
+> +  postUnpack =
+> +    let
+> +      manifests = fetchurl {
 
-Can do. Sorry to see you go, but thanks for your work! :cry:
+Can you move the let in part before buildGoModule? Also can we use fetchzip to auto unpack the archive?
