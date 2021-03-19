@@ -1,19 +1,21 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsviz: 0.9.2 -> 0.9.3
-Date: Thu, 18 Mar 2021 22:28:03 +0000
-Message-ID: <116029.r615924515@nixpkgs.nixlore.dev>
-In-Reply-To: <116029@nixpkgs.nixlore.dev>
-References: <116029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools.buildLayeredImage: support fromImage
+Date: Fri, 19 Mar 2021 01:53:24 +0000
+Message-ID: <115857.r616003832@nixpkgs.nixlore.dev>
+In-Reply-To: <115857@nixpkgs.nixlore.dev>
+References: <115857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116029#pullrequestreview-615924515
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115857#pullrequestreview-616003832
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed git diff, built with nixpkgs-review, binary runs fine.
+> TBH I don't think the current read + write + read is much worse than read + read and optimizing it to be read + read will make the code a bit harder to follow.
 
-Reviewed-by: rmcgibbo <rmcgibbo@users.noreply.github.com>
+Agreed, as it stands this looks pretty efficient, and keeping the code simple/readable seems best to me.
+
+Reviewed-by: bhipple <bhipple@users.noreply.github.com>
