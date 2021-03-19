@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] gphotos-sync: init at 2.14.2
-Date: Fri, 19 Mar 2021 23:51:37 +0000
-Message-ID: <116570.rc598025796@nixpkgs.nixlore.dev>
+Date: Fri, 19 Mar 2021 23:53:16 +0000
+Message-ID: <116570.rc598026101@nixpkgs.nixlore.dev>
 In-Reply-To: <116570.rc598025733@nixpkgs.nixlore.dev>
 References: <116570@nixpkgs.nixlore.dev> <116570.rc598025733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116570#discussion_r598025796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116570#discussion_r598026101
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchPypi {
 > +    inherit pname version format;
 
-this would also bring access to tests to the package
+looks pretty trivial to package, only has a setup_requires on setuptools, which should be available through the default `buildPythonPackage` behavior
+
+https://gitlab.com/dangass/plum/-/blob/master/setup.cfg#L5
