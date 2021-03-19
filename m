@@ -1,37 +1,17 @@
-From: "Timothy Klim" <git@timothyklim.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvidia-x11: 460.56 -> 460.67
-Date: Fri, 19 Mar 2021 02:47:59 +0000
-Message-ID: <116816.patch.dbb4c63de60d@nixpkgs.nixlore.dev>
-In-Reply-To: <116816@nixpkgs.nixlore.dev>
-References: <116816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pylint: fix build on darwin
+Date: Fri, 19 Mar 2021 02:50:11 +0000
+Message-ID: <116814.c802500919@nixpkgs.nixlore.dev>
+In-Reply-To: <116814@nixpkgs.nixlore.dev>
+References: <116814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116816/commits/dbb4c63de60d7885f88ba4236e2d569647f0473c
-X-GitHub-Login: timothyklim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116814#issuecomment-802500919
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nvidia-x11/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> The test no longer exists after #112908:
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index a5a02206c477..1da25db7ae35 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -28,10 +28,10 @@ rec {
-   # Policy: use the highest stable version as the default (on our master).
-   stable = if stdenv.hostPlatform.system == "x86_64-linux"
-     then generic {
--      version = "460.56";
--      sha256_64bit = "003kwlsghlix2kilrqad7mn7ygkb755rzjlxd0b52vqz1nx1qmsf";
--      settingsSha256 = "1xwhbd78q0bc3v8fnlss9amkl03vnvf91ffpfnz0v7clvn3xymkf";
--      persistencedSha256 = "0sh2csv04fkimf1msbmdc608gxb3j95g8i3rqf32b1pl9jv0p5ly";
-+      version = "460.67";
-+      sha256_64bit = "L2cRySVw7mgYSN25mJV+b4uOeHTdjLGvFPEkwyFgtec=";
-+      settingsSha256 = "DB+ZeKm6cYQuVkJWjVd71qOTOmwIcRqx1CxfkgMbDpg=";
-+      persistencedSha256 = "HCmZZRlNhOHi5yN2lNHhBILZkdng73q0vCbv7CIX/8s=";
-     }
-     else legacy_390;
- 
+Actually, it was added then https://github.com/NixOS/nixpkgs/pull/112908/commits/da92fff6d1c79f3d8e9d3077c24f732447af289d#diff-b3997a2cf51e3fb2bf21d5050d3db98472c53ed1b34cf8ce003dba62b484272cR66
