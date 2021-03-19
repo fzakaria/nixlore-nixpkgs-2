@@ -1,36 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.databricks-cli: 0.14.2 -> 0.14.3
-Date: Fri, 19 Mar 2021 02:21:17 +0000
-Message-ID: <116813.patch.ec57c46a4f8a@nixpkgs.nixlore.dev>
-In-Reply-To: <116813@nixpkgs.nixlore.dev>
-References: <116813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pylint: fix build on darwin
+Date: Fri, 19 Mar 2021 02:41:19 +0000
+Message-ID: <116814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116813/commits/ec57c46a4f8a394a7c42e0d1116fb61622a8b2b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116814
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/databricks-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/databricks-cli/default.nix b/pkgs/development/python-modules/databricks-cli/default.nix
-index 54cec0f98add..547b9a3af7a2 100644
---- a/pkgs/development/python-modules/databricks-cli/default.nix
-+++ b/pkgs/development/python-modules/databricks-cli/default.nix
-@@ -9,11 +9,11 @@
- 
- buildPythonPackage rec {
-   pname = "databricks-cli";
--  version = "0.14.2";
-+  version = "0.14.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "9e956f0efb7aad100d9963f223db986392cf2dc3e9922f2f83e55d372e84ef16";
-+    sha256 = "bdf89a3917a3f8f8b99163e38d40e66dc478c7408954747f145cd09816b05e2c";
-   };
- 
-   checkInputs = [
+The test no longer exists after #112908:
+```
+Disabled tests path "pylint/test/test_functional.py" does not exist. Aborting
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116814
+base-commit: d73a492e831d91dc62f97132e3e545bb9247dfc8
