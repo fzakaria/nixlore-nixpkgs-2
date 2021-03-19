@@ -1,27 +1,56 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.redhat.java: init at 0.76.0
-Date: Fri, 19 Mar 2021 17:10:17 +0000
-Message-ID: <116941.rc597844678@nixpkgs.nixlore.dev>
-In-Reply-To: <116941.patch.be9a983b6629@nixpkgs.nixlore.dev>
-References: <116941@nixpkgs.nixlore.dev> <116941.patch.be9a983b6629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.gruntfuggly.todo-tree: 0.0.205 -> 0.0.206
+Date: Fri, 19 Mar 2021 17:11:19 +0000
+Message-ID: <116943.c802984229@nixpkgs.nixlore.dev>
+In-Reply-To: <116943@nixpkgs.nixlore.dev>
+References: <116943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116941#discussion_r597844678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116943#issuecomment-802984229
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-> @@ -582,6 +582,19 @@ let
-> [...]
-> +      redhat.java = buildVscodeMarketplaceExtension {
-> +        mktplcRef = {
-> +          name = "java";
-> +          publisher = "redhat";
-> +          version = "0.76.0";
-> +          sha256 = "0xb9brki4s00piv4kqgz6idm16nk6x1j6502jljz7y9pif38z32y";
-> +        };
-> +        buildInputs = assert lib.versionAtLeast jdk.version "11"; [ jdk ];
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Can we use broken instead?
+Result of `nixpkgs-review pr 116943` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- vscode-extensions.gruntfuggly.todo-tree
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+vscode-extensions.gruntfuggly.todo-tree:
+
+warning: maintainers-missing
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/misc/vscode-extensions/default.nix:383:9:
+```
+    |
+383 |         meta = with lib; {
+    |         ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+warning: build-tools-in-build-inputs
+unzip is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/misc/vscode-extensions/vscode-utils.nix:25:5:
+```
+   |
+25 |     buildInputs = [ unzip ] ++ buildInputs;
+   |     ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md
+warning: unused-argument
+Unused argument: `src`.
+Near pkgs/misc/vscode-extensions/vscode-utils.nix:5:5:
+```
+  |
+5 |     src,
+  |     ^
+```
