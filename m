@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbonsai: 1.0.1 -> 1.0.4
-Date: Fri, 19 Mar 2021 11:03:28 +0000
-Message-ID: <116683.merged.1616151808@nixpkgs.nixlore.dev>
-In-Reply-To: <116683@nixpkgs.nixlore.dev>
-References: <116683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.09] zoom-us: unset Qt env variables to fix dialog boxes
+Date: Fri, 19 Mar 2021 11:05:49 +0000
+Message-ID: <116821.r616286718@nixpkgs.nixlore.dev>
+In-Reply-To: <116821@nixpkgs.nixlore.dev>
+References: <116821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116683
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116821#pullrequestreview-616286718
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ed9e5f8c386eda4ac65891a6ff8ebaf02c38781.
+Approved.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
