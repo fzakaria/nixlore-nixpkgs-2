@@ -1,22 +1,24 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "spacekookie" <spacekookie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] androidStudioPackages.{stable,beta,canary,dev}: update
-Date: Fri, 19 Mar 2021 12:35:14 +0000
-Message-ID: <116837.c802802586@nixpkgs.nixlore.dev>
-In-Reply-To: <116837@nixpkgs.nixlore.dev>
-References: <116837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: fix code formatting
+Date: Fri, 19 Mar 2021 12:38:51 +0000
+Message-ID: <116840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116837#issuecomment-802802586
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116840
+X-GitHub-Login: spacekookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116837` at 148758e4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  4 packages built successfully:
+Make the code not look bad.
 
-- android-studio (androidStudioPackages.stable)
-- androidStudioPackages.beta
-- androidStudioPackages.canary
-- androidStudioPackages.dev
+###### Things done
+
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116840
+base-commit: 24d3016208bc6140fb416a0c151300b568e48808
