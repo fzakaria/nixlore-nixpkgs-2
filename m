@@ -1,107 +1,24 @@
-From: "mtreca" <maxime.treca@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sumo: init at 1.8.0
-Date: Fri, 19 Mar 2021 14:17:40 +0000
-Message-ID: <116849.patch.157eedbe30f5@nixpkgs.nixlore.dev>
-In-Reply-To: <116849@nixpkgs.nixlore.dev>
-References: <116849@nixpkgs.nixlore.dev>
+Subject: Re: LLVM 12
+Date: Fri, 19 Mar 2021 14:20:19 +0000
+Message-ID: <116629.c802867905@nixpkgs.nixlore.dev>
+In-Reply-To: <116629@nixpkgs.nixlore.dev>
+References: <116629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116849/commits/157eedbe30f50c2260ca9e8dd93631d927641a49
-X-GitHub-Login: mtreca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116629#issuecomment-802867905
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/networking/sumo/default.nix       | 68 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 70 insertions(+)
- create mode 100644 pkgs/applications/science/networking/sumo/default.nix
+The `pkgs/top-level/all-packages.nix: llvm = llvm_10;` match is a bit out of context:
+```
+  faust2 = callPackage ../applications/audio/faust/faust2.nix {
+    llvm = llvm_10;
+  };
+```
 
-diff --git a/pkgs/applications/science/networking/sumo/default.nix b/pkgs/applications/science/networking/sumo/default.nix
-new file mode 100644
-index 000000000000..af252da04f81
---- /dev/null
-+++ b/pkgs/applications/science/networking/sumo/default.nix
-@@ -0,0 +1,68 @@
-+{ lib, bzip2, cmake, eigen, fetchFromGitHub, ffmpeg, fox_1_6, gdal,
-+  git, gl2ps, gpp , gtest, jdk, libGL, libGLU, libX11, libjpeg,
-+  libpng, libtiff, openscenegraph , proj, python3, python37Packages,
-+  stdenv, swig, xercesc, xorg, zlib }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "sumo";
-+  version = "1.8.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "eclipse";
-+    repo = "sumo";
-+    rev = "v${lib.replaceStrings ["."] ["_"] version}";
-+    sha256 = "1w9im1zz8xnkdwmv4v11kn1xcqm889268g1fw4y2s9f6shi41mxx";
-+    fetchSubmodules = true;
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    git
-+    swig
-+  ];
-+
-+  buildInputs = [
-+    bzip2
-+    eigen
-+    ffmpeg
-+    fox_1_6
-+    gdal
-+    gl2ps
-+    gpp
-+    gtest
-+    jdk
-+    libGL
-+    libGLU
-+    libX11
-+    libjpeg
-+    libpng
-+    libtiff
-+    openscenegraph
-+    proj
-+    python37Packages.setuptools
-+    xercesc
-+    zlib
-+    python3
-+  ] ++ (with xorg; [
-+    libXcursor
-+    libXext
-+    libXfixes
-+    libXft
-+    libXrandr
-+    libXrender
-+  ]);
-+
-+  meta = with lib; {
-+    description = "The SUMO traffic simulator";
-+    longDescription = ''
-+      Eclipse SUMO is an open source, highly
-+      portable, microscopic and continuous traffic simulation package
-+      designed to handle large networks. It allows for intermodal
-+      simulation including pedestrians and comes with a large set of
-+      tools for scenario creation.
-+    '';
-+    homepage = "https://github.com/eclipse/sumo";
-+    license = licenses.epl20;
-+    maintainers = with maintainers; [ mtreca ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 14ef0ad7986a..062b6f37ed46 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28811,6 +28811,8 @@ in
- 
-   simgrid = callPackage ../applications/science/misc/simgrid { };
- 
-+  sumo = callPackage ../applications/science/networking/sumo { };
-+
-   spyder = with python3.pkgs; toPythonApplication spyder;
- 
-   openspace = callPackage ../applications/science/astronomy/openspace { };
+We have `llvmPackages_latest = llvmPackages_11;` so everything should be fine.
+
+@kvtb ok, thanks for that information! If I understand that correctly you've tried compiling `chromiumBeta` or `chromiumDev` with #116646 and it requires cherry-picking https://github.com/llvm/llvm-project/commit/81a9707723845a5b880245da24633c519493205c as well (which would be unfortunate because that commit might not be part of the final release; they don't seem to have a dedicated branch for the LLVM 12 release and I don't know where/how/if they track and provide that information - **Edit:** Oh, they have a `release/12.x` branch (the GitHub UI doesn't seem show all branches that a commit is part of) but https://github.com/llvm/llvm-project/commit/81a9707723845a5b880245da24633c519493205c wasn't cherry-picked so far).
