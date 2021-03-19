@@ -1,19 +1,17 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "klautcomputing" <klautcomputing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] croc: 8.6.10 -> 8.6.11
-Date: Fri, 19 Mar 2021 21:38:36 +0000
-Message-ID: <116604.r616809722@nixpkgs.nixlore.dev>
-In-Reply-To: <116604@nixpkgs.nixlore.dev>
-References: <116604@nixpkgs.nixlore.dev>
+Subject: Re: pulseaudio-modules-bt breaks pulseaudio
+Date: Fri, 19 Mar 2021 21:38:38 +0000
+Message-ID: <116956.c803148710@nixpkgs.nixlore.dev>
+In-Reply-To: <116956@nixpkgs.nixlore.dev>
+References: <116956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116604#pullrequestreview-616809722
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116956#issuecomment-803148710
+X-GitHub-Login: klautcomputing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Test ran fine.
-
-Reviewed-by: wamserma <wamserma@users.noreply.github.com>
+Two questions remain for me: 
+- Why is 14.2 in PATH but 13.0 gets used by systemd?
+- And why does the bt line break the systemd version?
