@@ -1,86 +1,63 @@
 From: "klautcomputing" <klautcomputing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: pulseaudio-modules-bt breaks pulseaudio
-Date: Fri, 19 Mar 2021 20:55:51 +0000
-Message-ID: <116956.c803126146@nixpkgs.nixlore.dev>
+Date: Fri, 19 Mar 2021 20:59:32 +0000
+Message-ID: <116956.c803128465@nixpkgs.nixlore.dev>
 In-Reply-To: <116956@nixpkgs.nixlore.dev>
 References: <116956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116956#issuecomment-803126146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116956#issuecomment-803128465
 X-GitHub-Login: klautcomputing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-systemctl --user status pulseaudio
-● pulseaudio.service - Sound Service
-     Loaded: loaded (/nix/store/spchay1hsf4zwsxg3246s747080g3lry-pulseaudio-13.0/lib/systemd/user/pulseaudio.service; enabled; vendor >
-    Drop-In: /nix/store/i9j1a7sms0vf7r2hg2jl1ya1b9zgng7p-user-units/pulseaudio.service.d
-             └─overrides.conf
-     Active: failed (Result: exit-code) since Fri 2021-03-19 14:45:47 MDT; 7min ago
-TriggeredBy: ● pulseaudio.socket
-    Process: 1399 ExecStart=/nix/store/spchay1hsf4zwsxg3246s747080g3lry-pulseaudio-13.0/bin/pulseaudio --daemonize=no (code=exited, st>
-   Main PID: 1399 (code=exited, status=1/FAILURE)
-        CPU: 29ms
-
-Mar 19 14:45:47 xray systemd[1284]: pulseaudio.service: Scheduled restart job, restart counter is at 5.
-Mar 19 14:45:47 xray systemd[1284]: Stopped Sound Service.
-Mar 19 14:45:47 xray systemd[1284]: pulseaudio.service: Start request repeated too quickly.
-Mar 19 14:45:47 xray systemd[1284]: pulseaudio.service: Failed with result 'exit-code'.
-Mar 19 14:45:47 xray systemd[1284]: Failed to start Sound Service.
-```
-
-```
-cat /nix/store/i9j1a7sms0vf7r2hg2jl1ya1b9zgng7p-user-units/pulseaudio.service.d/overrides.conf
-
-[Unit]
-
-[Service]
-Environment="LOCALE_ARCHIVE=/nix/store/g6yjvan3vsb0brxc5x66nzm1hzfh4yjq-glibc-locales-2.32-37/lib/locale/locale-archive"
-Environment="PATH=/nix/store/w21pgi6691202iafl0cnr7hk6wvvdz3n-coreutils-8.32/bin:/nix/store/70qfzyc5hmvssj7d0dqkqhn827xwgmy3-findutils-4.7.0/bin:/nix/store/3mx947xcmsyk79izqc8ifv31qafp80pc-gnugrep-3.6/bin:/nix/store/n0516fv7vwjbl41nl4q58w9si80ab93i-gnused-4.8/bin:/nix/store/68nknmy289lhldmf4yrrbb3r77d5ba9d-systemd-247.3/bin:/nix/store/w21pgi6691202iafl0cnr7hk6wvvdz3n-coreutils-8.32/sbin:/nix/store/70qfzyc5hmvssj7d0dqkqhn827xwgmy3-findutils-4.7.0/sbin:/nix/store/3mx947xcmsyk79izqc8ifv31qafp80pc-gnugrep-3.6/sbin:/nix/store/n0516fv7vwjbl41nl4q58w9si80ab93i-gnused-4.8/sbin:/nix/store/68nknmy289lhldmf4yrrbb3r77d5ba9d-systemd-247.3/sbin"
-Environment="TZDIR=/nix/store/kzywnca37s1hav4cb950v0c6255nimys-tzdata-2020f/share/zoneinfo"
-
-
-
-PassEnvironment=DISPLAY
-RestartSec=500ms
-```
-
-```
-cat /nix/store/spchay1hsf4zwsxg3246s747080g3lry-pulseaudio-13.0/lib/systemd/user/pulseaudio.service
-[Unit]
-Description=Sound Service
-
-# We require pulseaudio.socket to be active before starting the daemon, because
-# while it is possible to use the service without the socket, it is not clear
-# why it would be desirable.
-#
-# A user installing pulseaudio and doing `systemctl --user start pulseaudio`
-# will not get the socket started, which might be confusing and problematic if
-# the server is to be restarted later on, as the client autospawn feature
-# might kick in. Also, a start of the socket unit will fail, adding to the
-# confusion.
-#
-# After=pulseaudio.socket is not needed, as it is already implicit in the
-# socket-service relationship, see systemd.socket(5).
-Requires=pulseaudio.socket
-ConditionUser=!root
-
-[Service]
-ExecStart=/nix/store/spchay1hsf4zwsxg3246s747080g3lry-pulseaudio-13.0/bin/pulseaudio --daemonize=no
-LockPersonality=yes
-MemoryDenyWriteExecute=yes
-NoNewPrivileges=yes
-Restart=on-failure
-RestrictNamespaces=yes
-SystemCallArchitectures=native
-SystemCallFilter=@system-service
-# Note that notify will only work if --daemonize=no
-Type=notify
-UMask=0077
-
-[Install]
-Also=pulseaudio.socket
-WantedBy=default.target
-```
+If I run the 13.0 version from my terminal, it seems I am get the same errors as systemd did as shown in the journal log:
+```/nix/store/spchay1hsf4zwsxg3246s747080g3lry-pulseaudio-13.0/bin/pulseaudio
+E: [pulseaudio] ltdl-bind-now.c: Failed to open module /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulse-14.2/modules/module-device-restore.so: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulseaudio/libpulsecommon-14.2.so)
+E: [pulseaudio] module.c: Failed to open module "module-device-restore".
+E: [pulseaudio] ltdl-bind-now.c: Failed to open module /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulse-14.2/modules/module-stream-restore.so: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulseaudio/libpulsecommon-14.2.so)
+E: [pulseaudio] module.c: Failed to open module "module-stream-restore".
+E: [pulseaudio] ltdl-bind-now.c: Failed to open module /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulse-14.2/modules/module-card-restore.so: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulseaudio/libpulsecommon-14.2.so)
+E: [pulseaudio] module.c: Failed to open module "module-card-restore".
+E: [pulseaudio] ltdl-bind-now.c: Failed to open module /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulse-14.2/modules/module-augment-properties.so: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulseaudio/libpulsecommon-14.2.so)
+E: [pulseaudio] module.c: Failed to open module "module-augment-properties".
+E: [pulseaudio] ltdl-bind-now.c: Failed to open module /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulse-14.2/modules/module-switch-on-port-available.so: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulseaudio/libpulsecommon-14.2.so)
+E: [pulseaudio] module.c: Failed to open module "module-switch-on-port-available".
+E: [pulseaudio] ltdl-bind-now.c: Failed to open module /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulse-14.2/modules/module-udev-detect.so: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulseaudio/libpulsecommon-14.2.so)
+E: [pulseaudio] module.c: Failed to open module "module-udev-detect".
+E: [pulseaudio] ltdl-bind-now.c: Failed to open module /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulse-14.2/modules/module-jackdbus-detect.so: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulseaudio/libpulsecommon-14.2.so)
+E: [pulseaudio] module.c: Failed to open module "module-jackdbus-detect".
+E: [pulseaudio] ltdl-bind-now.c: Failed to open module /nix/store/pcwrrwh1bmclpcrcgbbxhy0pp4aqhvw1-pulseaudio-modules-bt-1.4/lib/pulse-14.2/modules/module-bluetooth-policy.so: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulseaudio/libpulsecommon-14.2.so)
+E: [pulseaudio] module.c: Failed to open module "module-bluetooth-policy".
+E: [pulseaudio] ltdl-bind-now.c: Failed to open module /nix/store/pcwrrwh1bmclpcrcgbbxhy0pp4aqhvw1-pulseaudio-modules-bt-1.4/lib/pulse-14.2/modules/module-bluetooth-discover.so: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulseaudio/libpulsecommon-14.2.so)
+E: [pulseaudio] module.c: Failed to open module "module-bluetooth-discover".
+E: [pulseaudio] ltdl-bind-now.c: Failed to open module /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulse-14.2/modules/module-esound-protocol-unix.so: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulseaudio/libpulsecommon-14.2.so)
+E: [pulseaudio] module.c: Failed to open module "module-esound-protocol-unix".
+E: [pulseaudio] ltdl-bind-now.c: Failed to open module /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulse-14.2/modules/module-native-protocol-unix.so: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulseaudio/libpulsecommon-14.2.so)
+E: [pulseaudio] module.c: Failed to open module "module-native-protocol-unix".
+E: [pulseaudio] ltdl-bind-now.c: Failed to open module /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulse-14.2/modules/module-gsettings.so: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulseaudio/libpulsecommon-14.2.so)
+E: [pulseaudio] module.c: Failed to open module "module-gsettings".
+E: [pulseaudio] ltdl-bind-now.c: Failed to open module /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulse-14.2/modules/module-default-device-restore.so: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulseaudio/libpulsecommon-14.2.so)
+E: [pulseaudio] module.c: Failed to open module "module-default-device-restore".
+E: [pulseaudio] ltdl-bind-now.c: Failed to open module /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulse-14.2/modules/module-always-sink.so: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulseaudio/libpulsecommon-14.2.so)
+E: [pulseaudio] module.c: Failed to open module "module-always-sink".
+E: [pulseaudio] ltdl-bind-now.c: Failed to open module /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulse-14.2/modules/module-intended-roles.so: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulseaudio/libpulsecommon-14.2.so)
+E: [pulseaudio] module.c: Failed to open module "module-intended-roles".
+E: [pulseaudio] ltdl-bind-now.c: Failed to open module /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulse-14.2/modules/module-suspend-on-idle.so: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulseaudio/libpulsecommon-14.2.so)
+E: [pulseaudio] module.c: Failed to open module "module-suspend-on-idle".
+E: [pulseaudio] ltdl-bind-now.c: Failed to open module /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulse-14.2/modules/module-console-kit.so: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulseaudio/libpulsecommon-14.2.so)
+E: [pulseaudio] module.c: Failed to open module "module-console-kit".
+E: [pulseaudio] ltdl-bind-now.c: Failed to open module /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulse-14.2/modules/module-systemd-login.so: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulseaudio/libpulsecommon-14.2.so)
+E: [pulseaudio] module.c: Failed to open module "module-systemd-login".
+E: [pulseaudio] ltdl-bind-now.c: Failed to open module /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulse-14.2/modules/module-position-event-sounds.so: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulseaudio/libpulsecommon-14.2.so)
+E: [pulseaudio] module.c: Failed to open module "module-position-event-sounds".
+E: [pulseaudio] ltdl-bind-now.c: Failed to open module /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulse-14.2/modules/module-role-cork.so: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulseaudio/libpulsecommon-14.2.so)
+E: [pulseaudio] module.c: Failed to open module "module-role-cork".
+E: [pulseaudio] ltdl-bind-now.c: Failed to open module /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulse-14.2/modules/module-filter-heuristics.so: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulseaudio/libpulsecommon-14.2.so)
+E: [pulseaudio] module.c: Failed to open module "module-filter-heuristics".
+E: [pulseaudio] ltdl-bind-now.c: Failed to open module /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulse-14.2/modules/module-filter-apply.so: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulseaudio/libpulsecommon-14.2.so)
+E: [pulseaudio] module.c: Failed to open module "module-filter-apply".
+E: [pulseaudio] ltdl-bind-now.c: Failed to open module /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulse-14.2/modules/module-switch-on-connect.so: /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6: version `GLIBC_2.32' not found (required by /nix/store/lcgm9ib1y9vzz1aal6gji32x1gvmwj1d-pulseaudio-14.2/lib/pulseaudio/libpulsecommon-14.2.so)
+E: [pulseaudio] module.c: Failed to open module "module-switch-on-connect".
+E: [pulseaudio] main.c: Daemon startup without any loaded modules, refusing to work.```
