@@ -1,101 +1,88 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pydash: init at 4.9.3
-Date: Fri, 19 Mar 2021 20:56:06 +0000
-Message-ID: <116969.patch.eb4c782a6f0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] privacyIDEA: 3.3 -> 3.5.1
+Date: Fri, 19 Mar 2021 20:56:07 +0000
+Message-ID: <116969.patch.61cd842704b1@nixpkgs.nixlore.dev>
 In-Reply-To: <116969@nixpkgs.nixlore.dev>
 References: <116969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116969/commits/eb4c782a6f0ac23c8a2ae8e7aecb3c31d6256db5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116969/commits/61cd842704b17638d9632a87425d9fd53e38d062
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ChangeLog: https://github.com/privacyidea/privacyidea/blob/v3.5.1/Changelog
 ---
- .../pydash/0001-Only-build-unit-tests.patch   | 30 +++++++++++++++++++
- .../python-modules/pydash/default.nix         | 24 +++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 3 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/pydash/0001-Only-build-unit-tests.patch
- create mode 100644 pkgs/development/python-modules/pydash/default.nix
+ .../python-modules/privacyidea/default.nix    | 31 ++++++++++++++-----
+ 1 file changed, 23 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydash/0001-Only-build-unit-tests.patch b/pkgs/development/python-modules/pydash/0001-Only-build-unit-tests.patch
-new file mode 100644
-index 000000000000..56a5ff391194
---- /dev/null
-+++ b/pkgs/development/python-modules/pydash/0001-Only-build-unit-tests.patch
-@@ -0,0 +1,30 @@
-+From 2fe7a445bafedee2c43050e40697d8b0fd7f7b30 Mon Sep 17 00:00:00 2001
-+From: Maximilian Bosch <maximilian@mbosch.me>
-+Date: Fri, 19 Mar 2021 19:37:34 +0100
-+Subject: [PATCH] Only build unit-tests
-+
-+---
-+ setup.cfg | 7 -------
-+ 1 file changed, 7 deletions(-)
-+
-+diff --git a/setup.cfg b/setup.cfg
-+index 2c2f49f..a5ec152 100644
-+--- a/setup.cfg
-++++ b/setup.cfg
-+@@ -83,13 +83,6 @@ force_sort_within_sections = true
-+ junit_family = xunit2
-+ addopts =
-+     --verbose
-+-    --doctest-modules
-+-    --no-cov-on-fail
-+-    --cov-fail-under=100
-+-    --cov-report=term-missing
-+-    --cov-report=xml:build/coverage/coverage.xml
-+-    --cov-report=html:build/coverage
-+-    --junitxml=build/testresults/junit.xml
-+ 
-+ [coverage:run]
-+ omit =
-+-- 
-+2.29.3
-+
-diff --git a/pkgs/development/python-modules/pydash/default.nix b/pkgs/development/python-modules/pydash/default.nix
-new file mode 100644
-index 000000000000..da12bf363908
---- /dev/null
-+++ b/pkgs/development/python-modules/pydash/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, mock, pytestCheckHook, invoke }:
-+
-+buildPythonPackage rec {
-+  pname = "pydash";
-+  version = "4.9.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "dgilland";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-BAyiSnILvujUOFOAkiXSgyozs2Q809pYihHwa+6BHcQ=";
-+  };
-+
-+  patches = [ ./0001-Only-build-unit-tests.patch ];
-+
-+  checkInputs = [ mock pytestCheckHook invoke ];
-+
-+  meta = with lib; {
-+    homepage = "https://pypi.org/project/pydash/";
-+    description = "The kitchen sink of Python utility libraries for doing \"stuff\" in a functional way. Based on the Lo-Dash Javascript library.";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ma27 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2b35c242edb3..44a1176787c3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5583,6 +5583,8 @@ in {
+diff --git a/pkgs/development/python-modules/privacyidea/default.nix b/pkgs/development/python-modules/privacyidea/default.nix
+index 84cc4530b34e..37f0a135993f 100644
+--- a/pkgs/development/python-modules/privacyidea/default.nix
++++ b/pkgs/development/python-modules/privacyidea/default.nix
+@@ -1,22 +1,24 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, cacert, openssl, python
++{ lib, buildPythonPackage, fetchFromGitHub, cacert, openssl, python, nixosTests
  
-   pydantic = callPackage ../development/python-modules/pydantic { };
+ , cryptography, pyrad, pymysql, python-dateutil, flask-versioned, flask_script
+ , defusedxml, croniter, flask_migrate, pyjwt, configobj, sqlsoup, pillow
+ , python-gnupg, passlib, pyopenssl, beautifulsoup4, smpplib, flask-babel
+ , ldap3, huey, pyyaml, qrcode, oauth2client, requests, lxml, cbor2, psycopg2
++, pydash
  
-+  pydash = callPackage ../development/python-modules/pydash { };
+-, mock, pytest, responses, testfixtures
++, mock, pytestCheckHook, responses, testfixtures
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "privacyIDEA";
+-  version = "3.3";
++  version = "3.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "188ki924dig899wlih45xfsm0s7mjkya56vii26bg02h91izrb4b";
++    sha256 = "sha256-XJnrrpU0x2Axu7W4G3oDTjSJuqEyh3C/0Aga5D0gw9k=";
++    fetchSubmodules = true;
+   };
+ 
+   propagatedBuildInputs = [
+@@ -24,11 +26,24 @@ buildPythonPackage rec {
+     defusedxml croniter flask_migrate pyjwt configobj sqlsoup pillow
+     python-gnupg passlib pyopenssl beautifulsoup4 smpplib flask-babel
+     ldap3 huey pyyaml qrcode oauth2client requests lxml cbor2 psycopg2
++    pydash
+   ];
+ 
+-  checkInputs = [ openssl mock pytest responses testfixtures ];
+-  # issues with hardware token tests
+-  doCheck = false;
++  passthru.tests = { inherit (nixosTests) privacyidea; };
 +
-   pydbus = callPackage ../development/python-modules/pydbus { };
++  checkInputs = [ openssl mock pytestCheckHook responses testfixtures ];
++  disabledTests = [
++    "AESHardwareSecurityModuleTestCase"
++    "test_01_cert_request"
++    "test_01_loading_scripts"
++    "test_02_cert_enrolled"
++    "test_02_enroll_rights"
++    "test_02_get_resolvers"
++    "test_02_success"
++    "test_03_get_identifiers"
++    "test_04_remote_user_auth"
++    "test_14_convert_timestamp_to_utc"
++  ];
  
-   pydenticon = callPackage ../development/python-modules/pydenticon { };
+   pythonImportsCheck = [ "privacyidea" ];
+ 
+@@ -46,6 +61,6 @@ buildPythonPackage rec {
+     description = "Multi factor authentication system (2FA, MFA, OTP Server)";
+     license = licenses.agpl3Plus;
+     homepage = "http://www.privacyidea.org";
+-    maintainers = [ maintainers.globin ];
++    maintainers = with maintainers; [ globin ma27 ];
+   };
+ }
