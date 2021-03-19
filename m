@@ -1,27 +1,36 @@
 From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] funkin: init at unstable-2021-04-02
-Date: Fri, 19 Mar 2021 09:42:53 +0000
-Message-ID: <116800.rc597534290@nixpkgs.nixlore.dev>
-In-Reply-To: <116800.rc597518198@nixpkgs.nixlore.dev>
-References: <116800@nixpkgs.nixlore.dev> <116800.rc597518198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Bump (lib)sidplayfp
+Date: Fri, 19 Mar 2021 09:44:03 +0000
+Message-ID: <116826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116800#discussion_r597534290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116826
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/funkin/default.nix b/pkgs/games/funkin/default.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +
-> +      Originally made for Ludum Dare 47 "Stuck In a Loop".
-> +    '';
-> +    homepage = "https://ninja-muffin24.itch.io/funkin";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ OPNA2608 ];
-> +    platforms = with platforms; windows ++ darwin ++ linux;
-> +    broken = stdenv.system != "x86_64-linux";
+Closes #113169
+Closes #115619
+Closes #117590
 
-I guess that's fine while we're not building from source.
+###### Motivation for this change
+Upstream moved from SourceForge to GitHub & changed their build system abit. Added some new dependencies & myself as a maintainer for (lib)sidplayfp.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116826
+base-commit: acf0dbcc90ba66f560f4c77603727a9f9fe2e90d
