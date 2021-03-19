@@ -1,32 +1,30 @@
-From: "iosmanthus" <iosmanthus@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tilix fails to build due to dmd
-Date: Fri, 19 Mar 2021 08:19:51 +0000
-Message-ID: <103829.c802642911@nixpkgs.nixlore.dev>
-In-Reply-To: <103829@nixpkgs.nixlore.dev>
-References: <103829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vendor-reset: init at unstable-2021-02-16
+Date: Fri, 19 Mar 2021 22:03:26 +0000
+Message-ID: <103816.rc597997166@nixpkgs.nixlore.dev>
+In-Reply-To: <103816.patch.0968946551ab@nixpkgs.nixlore.dev>
+References: <103816@nixpkgs.nixlore.dev> <103816.patch.0968946551ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103829#issuecomment-802642911
-X-GitHub-Login: iosmanthus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103816#discussion_r597997166
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @cawilliamson I'd been using the following (although this issue did prompt me to try out Alacritty so by now I've switched to that):
-> 
-> ```nix
-> {
->   nixpkgs.overlays = [
->     (self: super: {
->       # https://github.com/NixOS/nixpkgs/issues/103829
->       tilix = (import (builtins.fetchTarball {
->         url =
->           "https://github.com/NixOS/nixpkgs/archive/dc0f5ed6d20bef391a0bbc9986c24f1388a20c6b.tar.gz";
->         sha256 = "0lfh5d8nl9266iwymp14xg1xpkn1cyr13c2r82bs3h49551qid8p";
->       }) { config = { allowUnfree = true; }; }).tilix;
->     })
->   ];
-> }
-> ```
+> diff --git a/pkgs/os-specific/linux/vendor-reset/default.nix b/pkgs/os-specific/linux/vendor-reset/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Linux kernel vendor specific hardware reset module";
+> +    homepage = "https://github.com/gnif/vendor-reset";
+> +    license = licenses.gpl2Only;
+> +    maintainers = with maintainers; [ wedens ];
+> +    platforms = [ "x86_64-linux" ];
 
-This version of `tilix` has some "bugs" which complain about the library was too old. This causes my input method to fail to work in `tilix` but works in the `archlinux` becuase its gtk version is too old.
+```suggestion
+    platforms = [ "x86_64-linux" ];
+    broken = kernel.kernelOlder "4.19";
+```
