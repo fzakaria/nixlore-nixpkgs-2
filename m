@@ -1,31 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: Add withPlugins
-Date: Fri, 19 Mar 2021 11:11:18 +0000
-Message-ID: <116547.rc597595932@nixpkgs.nixlore.dev>
-In-Reply-To: <116547.rc596805110@nixpkgs.nixlore.dev>
-References: <116547@nixpkgs.nixlore.dev> <116547.rc596805110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.53.2 -> 1.54.3
+Date: Fri, 19 Mar 2021 11:50:36 +0000
+Message-ID: <116513.r616318127@nixpkgs.nixlore.dev>
+In-Reply-To: <116513@nixpkgs.nixlore.dev>
+References: <116513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116547#discussion_r597595932
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116513#pullrequestreview-616318127
+X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
-> @@ -71,6 +71,35 @@ let
-> [...]
-> +          let
-> +            name = lib.strings.getName drv;
-> +          in
-> +          {
-> +            name =
-> +              (lib.strings.removePrefix "tree-sitter-"
-> +                (lib.strings.removeSuffix "-grammar" name))
-> +              + stdenv.hostPlatform.extensions.sharedLibrary;
+Approved.
 
-I also like the shorter names but wanted to check out the reason.
-
-> , because is the format expected by nvim-treesitter ($LANG_NAME.so),
-
-So without the renaming, nvim-treesitter's checkhealth wont work ?
+Reviewed-by: JesusMtnez <JesusMtnez@users.noreply.github.com>
