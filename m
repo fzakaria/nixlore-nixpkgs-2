@@ -1,15 +1,31 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vsce/MS-vsliveshare.vsliveshare: 1.0.3912 -> 1.0.3968
-Date: Fri, 19 Mar 2021 12:42:39 +0000
-Message-ID: <116820.merged.1616157759@nixpkgs.nixlore.dev>
-In-Reply-To: <116820@nixpkgs.nixlore.dev>
-References: <116820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell-language-server: Fix build
+Date: Fri, 19 Mar 2021 12:43:40 +0000
+Message-ID: <116841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116820
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116841
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65f9b13d1faf9a87ccca1f385e11cb513a4612be.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116841
+base-commit: f28d3b655317bd35f735079ffe46520254f9279a
