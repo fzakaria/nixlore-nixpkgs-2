@@ -1,15 +1,30 @@
-From: "jcumming" <jcumming@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aarch64 stage-static-gcc-10.2.0 fails with missing assembler.
-Date: Sat, 20 Mar 2021 23:18:38 +0000
-Message-ID: <116260.closed.1616282318@nixpkgs.nixlore.dev>
-In-Reply-To: <116260@nixpkgs.nixlore.dev>
-References: <116260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] empty: init at 0.6.21b
+Date: Sat, 20 Mar 2021 23:30:45 +0000
+Message-ID: <116067.rc598185583@nixpkgs.nixlore.dev>
+In-Reply-To: <116067.rc593439195@nixpkgs.nixlore.dev>
+References: <116067@nixpkgs.nixlore.dev> <116067.rc593439195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116260
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116067#discussion_r598185583
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/tools/misc/empty/default.nix b/pkgs/tools/misc/empty/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +      - can be easily invoked directly from shell prompt or script
+> +      - does not use TCL, Perl, PHP, Python or anything else as an underlying language
+> +      - is written entirely in C
+> +      - has small and simple source code
+> +      - can easily be ported to almost all UNIX-like systems
+> +    '';
+> +    maintainers = [ maintainers.djwf ];
+> +    priority = 10;
+
+```suggestion
+```
+
+Then I don't think we need this.
