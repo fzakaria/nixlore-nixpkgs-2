@@ -1,27 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] WIP: android: Fix prebuilt toolchain
-Date: Sat, 20 Mar 2021 17:31:43 +0000
-Message-ID: <113122.rc598138043@nixpkgs.nixlore.dev>
-In-Reply-To: <113122@nixpkgs.nixlore.dev>
-References: <113122@nixpkgs.nixlore.dev>
+Date: Sat, 20 Mar 2021 18:42:01 +0000
+Message-ID: <113122.rc598145386@nixpkgs.nixlore.dev>
+In-Reply-To: <113122.rc598137681@nixpkgs.nixlore.dev>
+References: <113122@nixpkgs.nixlore.dev> <113122.rc598137681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113122#discussion_r598138043
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113122#discussion_r598145386
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/httpx/default.nix b/pkgs/development/python-modules/httpx/default.nix
-> @@ -18,14 +18,14 @@
+> diff --git a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
+> @@ -48,35 +48,52 @@ let
 > [...]
->  
->    src = fetchFromGitHub {
->      owner = "encode";
->      repo = pname;
->      rev = version;
-> -    sha256 = "sha256-pRdhPAxKZOVbRhOm4881Dn+IRtpX5T3oFuYdtWp3cgY=";
-> +    sha256 = "sha256-P4Uki+vlAgVECBUz9UGvv1ip49jmf0kYbyU2/mkWE3U=";
->    };
+> +    installPhase = ''
+> +      ${androidndk}/libexec/android-sdk/ndk-bundle/build/tools/make-standalone-toolchain.sh --arch=${targetInfo.arch} --install-dir=$out/toolchain --platform=${sdkVer} --force
+> +      ln -vfs $out/toolchain/sysroot/usr/lib $out/lib
+> +      ln -s $out/toolchain/sysroot/usr/lib/${targetInfo.triple}/*.so $out/lib/
+> +      ln -s $out/toolchain/sysroot/usr/lib/${targetInfo.triple}/*.a $out/lib/
+> +      chmod +w $out/lib/*
+> +      ln -s $out/toolchain/sysroot/usr/lib/${targetInfo.triple}/${sdkVer}/*.so $out/lib/
+> +      ln -s $out/toolchain/sysroot/usr/lib/${targetInfo.triple}/${sdkVer}/*.o $out/lib/
 
-is this commit included by mistake?
+So what should I do? Move this stuff to libraries?
