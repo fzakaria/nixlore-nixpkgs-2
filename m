@@ -1,15 +1,15 @@
-From: "lenzj" <lenzj@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] epkowa: add epson perfection v600 photo
-Date: Sat, 20 Mar 2021 13:52:35 +0000
-Message-ID: <116812.c803330403@nixpkgs.nixlore.dev>
-In-Reply-To: <116812@nixpkgs.nixlore.dev>
-References: <116812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 13.8.5 -> 13.9.4
+Date: Sat, 20 Mar 2021 14:04:54 +0000
+Message-ID: <116798.merged.1616249094@nixpkgs.nixlore.dev>
+In-Reply-To: <116798@nixpkgs.nixlore.dev>
+References: <116798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116812#issuecomment-803330403
-X-GitHub-Login: lenzj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116798
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @SuperSandro2000.  I believe all of those warnings have been addressed with commit 5f0d9af, but let me know if I missed anything.  Thank you!
+Merged into master as 3df0d950d87d00461ed04c3ddd35fc1347a0a28b.
