@@ -1,38 +1,36 @@
 From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] gnome3.mutter: 3.38.2 -> 3.38.3
-Date: Sat, 20 Mar 2021 09:18:10 +0000
-Message-ID: <117015.patch.c98ccc1bc261@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] gnome3.simple-scan: 3.38.1 -> 3.38.2
+Date: Sat, 20 Mar 2021 09:18:11 +0000
+Message-ID: <117015.patch.16d37723ea11@nixpkgs.nixlore.dev>
 In-Reply-To: <117015@nixpkgs.nixlore.dev>
 References: <117015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117015/commits/c98ccc1bc261c08b4f22e03447794609129efb38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117015/commits/16d37723ea11d7a08a29bf74b9ff6b6e18bdd104
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/mutter/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/core/simple-scan/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/mutter/default.nix b/pkgs/desktops/gnome-3/core/mutter/default.nix
-index 1ac0be1b1945..07e3b536a410 100644
---- a/pkgs/desktops/gnome-3/core/mutter/default.nix
-+++ b/pkgs/desktops/gnome-3/core/mutter/default.nix
-@@ -42,13 +42,13 @@
+diff --git a/pkgs/desktops/gnome-3/core/simple-scan/default.nix b/pkgs/desktops/gnome-3/core/simple-scan/default.nix
+index 6d2822839255..64009cd75eb3 100644
+--- a/pkgs/desktops/gnome-3/core/simple-scan/default.nix
++++ b/pkgs/desktops/gnome-3/core/simple-scan/default.nix
+@@ -24,11 +24,11 @@
  
- let self = stdenv.mkDerivation rec {
-   pname = "mutter";
--  version = "3.38.2";
-+  version = "3.38.3";
- 
-   outputs = [ "out" "dev" "man" ];
+ stdenv.mkDerivation rec {
+   pname = "simple-scan";
+-  version = "3.38.1";
++  version = "3.38.2";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/mutter/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "03a612m0c7v6y72bs3ghmpyk49177fzq6gdy1jrz4608vnalx5yr";
-+    sha256 = "sha256-sjIec9Hj/i6Q5jAfQrugf02UvGR1aivxPXWunW+qIB8=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0grscz96bwj79ka4qvxh8h75avdx6824k8k38ylmaj6xbl6gi0hy";
++    sha256 = "sha256-qI2AcpaCiIZJzfzfqGkrCjSs3ladwICIjyea/DqcTQs=";
    };
  
-   patches = [
+   nativeBuildInputs = [
