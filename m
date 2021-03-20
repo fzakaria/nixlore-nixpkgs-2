@@ -1,33 +1,29 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] !fixup add myself as maintainer for the module
-Date: Sat, 20 Mar 2021 23:01:13 +0000
-Message-ID: <117073.patch.76d9fe762903@nixpkgs.nixlore.dev>
-In-Reply-To: <117073@nixpkgs.nixlore.dev>
-References: <117073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] emacs.pkgs: 2021-03-21
+Date: Sat, 20 Mar 2021 23:03:00 +0000
+Message-ID: <117074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117073/commits/76d9fe7629036a065b80d795ec7a3405ea7bd232
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117074
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/inspircd.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Things done
 
-diff --git a/nixos/modules/services/networking/inspircd.nix b/nixos/modules/services/networking/inspircd.nix
-index fcac8d34cce6..8cb2b406ee28 100644
---- a/nixos/modules/services/networking/inspircd.nix
-+++ b/nixos/modules/services/networking/inspircd.nix
-@@ -6,6 +6,10 @@ let
-   configFile = pkgs.writeText "inspircd.conf" cfg.config;
- 
- in {
-+  meta = {
-+    maintainers = [ lib.maintainers.sternenseemann ];
-+  };
-+
-   options = {
-     services.inspircd = {
-       enable = lib.mkEnableOption "InspIRCd";
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117074
+base-commit: f84b4b9dcce19e86ea7bd9f3d3e47ebcf45ea161
