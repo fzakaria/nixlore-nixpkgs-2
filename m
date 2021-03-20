@@ -1,29 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wiki-js: init at 2.5.191
-Date: Sat, 20 Mar 2021 19:28:27 +0000
-Message-ID: <116738.rc598150263@nixpkgs.nixlore.dev>
-In-Reply-To: <116738.rc596845176@nixpkgs.nixlore.dev>
-References: <116738@nixpkgs.nixlore.dev> <116738.rc596845176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nano-wallet: 20.0 -> 21.3
+Date: Sat, 20 Mar 2021 19:40:27 +0000
+Message-ID: <116780.c803452937@nixpkgs.nixlore.dev>
+In-Reply-To: <116780@nixpkgs.nixlore.dev>
+References: <116780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116738#discussion_r598150263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116780#issuecomment-803452937
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/wiki-js/default.nix b/pkgs/servers/web-apps/wiki-js/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  '';
-> +
-> +  passthru.tests = { inherit (nixosTests) wiki-js; };
-> +
-> +  meta = with lib; {
-> +    homepage = "https://js.wiki/";
-> +    description = "A modern and powerful wiki app built on Node.js";
-> +    license = licenses.agpl3;
+> @SuperSandro2000 Do you mean this: [#116780 (checks)](https://github.com/NixOS/nixpkgs/pull/116780/checks?check_run_id=2146441484)
+> 
+> It just seems to timeout. It really takes a long time to build nano-wallet. On my machines about 30-40min I guess. So, I suppose, it might timeout because of 3600s limit. Not sure, but that's how it looks to me. Can't see any real failure, just a timeout.
 
-The license text contains ``or at your option any later version`` if it is plus.
-
-According to there headers it would be agpl3Only because they do not mention or any later version. https://github.com/Requarks/wiki/blob/dev/server/index.js#L3
+oh yeah... lets wait what hydra will say about it.
