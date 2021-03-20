@@ -1,22 +1,29 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.nbconvert: include templates in search paths
-Date: Sat, 20 Mar 2021 07:42:39 +0000
-Message-ID: <116937.rc598078198@nixpkgs.nixlore.dev>
-In-Reply-To: <116937.patch.6c89e52a89d6@nixpkgs.nixlore.dev>
-References: <116937@nixpkgs.nixlore.dev> <116937.patch.6c89e52a89d6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python38Packages.digi-xbee: 1.3.0 -> 1.4.0
+Date: Sat, 20 Mar 2021 07:44:11 +0000
+Message-ID: <116828.rc598078304@nixpkgs.nixlore.dev>
+In-Reply-To: <116828.patch.cac58fc23596@nixpkgs.nixlore.dev>
+References: <116828@nixpkgs.nixlore.dev> <116828.patch.cac58fc23596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116937#discussion_r598078198
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116828#discussion_r598078304
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nbconvert/default.nix b/pkgs/development/python-modules/nbconvert/default.nix
-> @@ -19,6 +19,7 @@
->  , tornado
->  , jupyter_client
->  , defusedxml
-> +, substituteAll
+> diff --git a/pkgs/development/python-modules/digi-xbee/default.nix b/pkgs/development/python-modules/digi-xbee/default.nix
+> @@ -2,21 +2,39 @@
+> [...]
+> +    "digi.xbee.sender"
+> +    "digi.xbee.serial"
+> +    "digi.xbee.xsocket"
+> +  ];
+> +
+>    meta = with lib; {
+> -    description = "Python library to interact with Digi International's XBee radio frequency modules";
+> +    description = "Python library to interact with Digi International's XBee radio frequencys";
 
-Don't think this is needed, because you use the substitute* bash functions, instead of the substitute* Nix function.
+```suggestion
+    description = "Python library to interact with Digi International's XBee radio frequencies";
+```
