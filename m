@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "luc65r" <luc65r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mksh: fix license
-Date: Sat, 20 Mar 2021 18:50:33 +0000
-Message-ID: <117048.c803444747@nixpkgs.nixlore.dev>
-In-Reply-To: <117048@nixpkgs.nixlore.dev>
-References: <117048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonlight-qt: init at 3.1.0
+Date: Sat, 20 Mar 2021 18:50:34 +0000
+Message-ID: <117049.c803444754@nixpkgs.nixlore.dev>
+In-Reply-To: <117049@nixpkgs.nixlore.dev>
+References: <117049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117048#issuecomment-803444747
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117049#issuecomment-803444754
+X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> According to official documentation (http://www.mirbsd.org/TaC-mksh.txt), mksh
-> licensing changes according to build-time configuration. According to it, the
-> license was changed.
-
-I think we should just list all possible variations and add a comment to check their documentation for details.
+I will test on wayland later
