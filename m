@@ -1,15 +1,80 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] Merge staging-next into staging
-Date: Sat, 20 Mar 2021 09:18:17 +0000
-Message-ID: <117015.patch.977005c64f5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] cpython: Pull in the mime-types database
+Date: Sat, 20 Mar 2021 09:18:18 +0000
+Message-ID: <117015.patch.faf0f8a8a413@nixpkgs.nixlore.dev>
 In-Reply-To: <117015@nixpkgs.nixlore.dev>
 References: <117015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117015/commits/977005c64f5f972f8c7ef52b483f2227d3623fc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117015/commits/faf0f8a8a4134edbeec0a73de7f938453444186d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 977005c64f5f972f8c7ef52b483f2227d3623fc9 is a merge and has no patch of its own.]
+Closes #113901
+---
+ .../interpreters/python/cpython/default.nix   |  5 ++++
+ .../python/cpython/mimetypes.patch            | 23 +++++++++++++++++++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/interpreters/python/cpython/mimetypes.patch
+
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 51043a884eb5..d796e45dc06d 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -4,6 +4,7 @@
+ , libffi
+ , gdbm
+ , lzma
++, mime-types
+ , ncurses
+ , openssl
+ , readline
+@@ -187,6 +188,8 @@ in with passthru; stdenv.mkDerivation {
+     # (since it will do a futile invocation of gcc (!) to find
+     # libuuid, slowing down program startup a lot).
+     (./. + "/${sourceVersion.major}.${sourceVersion.minor}/no-ldconfig.patch")
++    # Make the mimetypes module refer to the right file
++    ./mimetypes.patch
+   ] ++ optionals (isPy35 || isPy36) [
+     # Determinism: Write null timestamps when compiling python files.
+     ./3.5/force_bytecode_determinism.patch
+@@ -247,6 +250,8 @@ in with passthru; stdenv.mkDerivation {
+   postPatch = ''
+     substituteInPlace Lib/subprocess.py \
+       --replace "'/bin/sh'" "'${bash}/bin/sh'"
++    substituteInPlace Lib/mimetypes.py \
++      --replace "@mime-types@" "${mime-types}"
+   '' + optionalString (x11Support && (tix != null)) ''
+     substituteInPlace "Lib/tkinter/tix.py" --replace "os.environ.get('TIX_LIBRARY')" "os.environ.get('TIX_LIBRARY') or '${tix}/lib'"
+   '';
+diff --git a/pkgs/development/interpreters/python/cpython/mimetypes.patch b/pkgs/development/interpreters/python/cpython/mimetypes.patch
+new file mode 100644
+index 000000000000..4ea700a1f2a7
+--- /dev/null
++++ b/pkgs/development/interpreters/python/cpython/mimetypes.patch
+@@ -0,0 +1,23 @@
++diff --git i/Lib/mimetypes.py w/Lib/mimetypes.py
++index f3343c8..ab5b886 100644
++--- i/Lib/mimetypes.py
+++++ w/Lib/mimetypes.py
++@@ -40,16 +40,8 @@
++ ]
++ 
++ knownfiles = [
++-    "/etc/mime.types",
++-    "/etc/httpd/mime.types",                    # Mac OS X
++-    "/etc/httpd/conf/mime.types",               # Apache
++-    "/etc/apache/mime.types",                   # Apache 1
++-    "/etc/apache2/mime.types",                  # Apache 2
++-    "/usr/local/etc/httpd/conf/mime.types",
++-    "/usr/local/lib/netscape/mime.types",
++-    "/usr/local/etc/httpd/conf/mime.types",     # Apache 1.2
++-    "/usr/local/etc/mime.types",                # Apache 1.3
++-    ]
+++    "@mime-types@/etc/mime.types",
+++]
++ 
++ inited = False
++ _db = None
