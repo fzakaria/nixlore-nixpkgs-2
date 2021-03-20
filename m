@@ -1,21 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kodi.packages.jellyfin: init at 0.7.1, a few fixups
-Date: Sat, 20 Mar 2021 19:39:10 +0000
-Message-ID: <117034.rc598151331@nixpkgs.nixlore.dev>
-In-Reply-To: <117034.rc598121951@nixpkgs.nixlore.dev>
-References: <117034@nixpkgs.nixlore.dev> <117034.rc598121951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-next] pythonPackages.drf-yasg: does not depend on packaging
+Date: Sat, 20 Mar 2021 19:47:01 +0000
+Message-ID: <117055.c803453807@nixpkgs.nixlore.dev>
+In-Reply-To: <117055@nixpkgs.nixlore.dev>
+References: <117055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117034#discussion_r598151331
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117055#issuecomment-803453807
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi-packages/jellyfin/default.nix b/pkgs/applications/video/kodi-packages/jellyfin/default.nix
-> @@ -0,0 +1,49 @@
-> +{ lib, addonDir, buildKodiAddon, fetchFromGitHub, python3, requests, dateutil, six, kodi-six, signals }:
-> +let
-> +  python = python3.withPackages (p: with p; [ pyyaml ]);
+> I think we should add a pythonImportsCheck.
 
-It is usually not that easy to debug so it should be avoided even if it makes no difference.
+done
