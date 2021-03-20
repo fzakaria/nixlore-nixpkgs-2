@@ -1,23 +1,26 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kodi.packages.jellyfin: init at 0.7.1, a few fixups
-Date: Sat, 20 Mar 2021 15:07:46 +0000
-Message-ID: <117034.rc598122379@nixpkgs.nixlore.dev>
-In-Reply-To: <117034.rc598121951@nixpkgs.nixlore.dev>
-References: <117034@nixpkgs.nixlore.dev> <117034.rc598121951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openblas: apply patch to prevent SIGILL on aarch64
+Date: Sat, 20 Mar 2021 15:09:17 +0000
+Message-ID: <117004.r616919421@nixpkgs.nixlore.dev>
+In-Reply-To: <117004@nixpkgs.nixlore.dev>
+References: <117004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117034#discussion_r598122379
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117004#pullrequestreview-616919421
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi-packages/jellyfin/default.nix b/pkgs/applications/video/kodi-packages/jellyfin/default.nix
-> @@ -0,0 +1,49 @@
-> +{ lib, addonDir, buildKodiAddon, fetchFromGitHub, python3, requests, dateutil, six, kodi-six, signals }:
-> +let
-> +  python = python3.withPackages (p: with p; [ pyyaml ]);
+Just curious: why does the output contain an empty bin directory?
 
-I thought since it is just being used as a `nativeBuildInputs` dependency it shouldn't matter... but even if that is correct you make a good point: why bother pulling in multiple versions of `python`?
+---
 
-Thanks @SuperSandro2000!
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 117004` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- openblas
