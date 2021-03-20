@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.thumbnail: init at unstable-2020-01-16
-Date: Sat, 20 Mar 2021 23:39:15 +0000
-Message-ID: <115800.merged.1616283555@nixpkgs.nixlore.dev>
-In-Reply-To: <115800@nixpkgs.nixlore.dev>
-References: <115800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.django-cacheops: init at 5.1
+Date: Sat, 20 Mar 2021 23:39:46 +0000
+Message-ID: <115916.merged.1616283586@nixpkgs.nixlore.dev>
+In-Reply-To: <115916@nixpkgs.nixlore.dev>
+References: <115916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115916
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 884039f4a13f275ddb6f140ed9df953a632520c5.
+Merged into master as 10422678bc95785677ff787a41926514221de93b.
