@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbfd: Patch CVE-2020-35448
-Date: Sat, 20 Mar 2021 16:21:44 +0000
-Message-ID: <116757.c803398140@nixpkgs.nixlore.dev>
-In-Reply-To: <116757@nixpkgs.nixlore.dev>
-References: <116757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] logseq: init at 0.0.13
+Date: Sat, 20 Mar 2021 16:32:31 +0000
+Message-ID: <116745.c803400349@nixpkgs.nixlore.dev>
+In-Reply-To: <116745@nixpkgs.nixlore.dev>
+References: <116745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116757#issuecomment-803398140
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116745#issuecomment-803400349
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably better aimed at `staging`
+Result of `nixpkgs-review pr 116745` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- logseq
