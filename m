@@ -1,31 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopass: 1.12.2 -> 1.12.4
-Date: Sat, 20 Mar 2021 22:25:22 +0000
-Message-ID: <117063.c803472300@nixpkgs.nixlore.dev>
-In-Reply-To: <117063@nixpkgs.nixlore.dev>
-References: <117063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvchecker: 2.2 -> 2.3
+Date: Sat, 20 Mar 2021 22:31:16 +0000
+Message-ID: <117068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117063#issuecomment-803472300
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117068
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117063` at cefa27d2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  3 packages built successfully:
+###### Things done
 
-- git-credential-gopass <https://gist.github.com/4f1ef03dbd031623570f0f8a615b2201>
-- gopass <https://gist.github.com/3a98d112905cbd565194cc270f5679ab>
-- gopass-jsonapi <https://gist.github.com/cc667c03a1ef59e728ea0a35ab48e7e9>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
---------
-
-Result of `nixpkgs-review pr 117063` at cefa27d2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- git-credential-gopass <https://gist.github.com/cda72fca3a15c9ea3effd1f40c100822>
-- gopass <https://gist.github.com/93db0028cab43bc788efa7641f8409f9>
-- gopass-jsonapi <https://gist.github.com/66df565d147a4c8e10107e91312db77a>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117068
+base-commit: 2adc24feb8a2c43505c0d6d1015b1cde2165f9d3
