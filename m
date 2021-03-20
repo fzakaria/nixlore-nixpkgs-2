@@ -1,33 +1,31 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpd: fix build on darwin
-Date: Sat, 20 Mar 2021 23:10:28 +0000
-Message-ID: <117076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpd: fix build on darwin
+Date: Sat, 20 Mar 2021 23:10:29 +0000
+Message-ID: <117076.patch.9e76601be059@nixpkgs.nixlore.dev>
+In-Reply-To: <117076@nixpkgs.nixlore.dev>
+References: <117076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117076/commits/9e76601be059f55b5a3020ca0a104c91c0799feb
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes https://github.com/NixOS/nixpkgs/issues/117061
-cc: @smancill
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117076
-base-commit: f84b4b9dcce19e86ea7bd9f3d3e47ebcf45ea161
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c3d74cd78ad0..9a2737858183 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18316,7 +18316,7 @@ in
+   mod_pkcs12 = pkgs.apacheHttpdPackages.mod_pkcs12;
+   mod_timestamp = pkgs.apacheHttpdPackages.mod_timestamp;
+ 
+-  inherit (callPackages ../servers/mpd { })
++  inherit (callPackages ../servers/mpd { stdenv = if stdenv.cc.isClang then llvmPackages_8.stdenv else stdenv; })
+     mpd mpd-small mpdWithFeatures;
+ 
+   libmpdclient = callPackage ../servers/mpd/libmpdclient.nix { };
