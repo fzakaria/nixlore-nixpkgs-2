@@ -1,33 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Staging next
-Date: Sat, 20 Mar 2021 09:16:43 +0000
-Message-ID: <117015@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] Merge staging-next into staging
+Date: Sat, 20 Mar 2021 09:16:44 +0000
+Message-ID: <117015.patch.8c93f75f491f@nixpkgs.nixlore.dev>
+In-Reply-To: <117015@nixpkgs.nixlore.dev>
+References: <117015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117015/commits/8c93f75f491f0269818e0a231f245a7a5f8917e0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/117015
-base-commit: d4ad51086d0f0cf561bb9e4cded9cc64f4651b78
+[nixlore: commit 8c93f75f491f0269818e0a231f245a7a5f8917e0 is a merge and has no patch of its own.]
