@@ -1,33 +1,47 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] doc: clarify dep spec into
-Date: Sat, 20 Mar 2021 02:10:11 +0000
-Message-ID: <117001.rc598047323@nixpkgs.nixlore.dev>
-In-Reply-To: <117001.patch.39648017c269@nixpkgs.nixlore.dev>
-References: <117001@nixpkgs.nixlore.dev> <117001.patch.39648017c269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haxe: add 4.2.1 and update default version
+Date: Sat, 20 Mar 2021 02:13:02 +0000
+Message-ID: <116953.c803227282@nixpkgs.nixlore.dev>
+In-Reply-To: <116953@nixpkgs.nixlore.dev>
+References: <116953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117001#discussion_r598047323
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116953#issuecomment-803227282
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -116,18 +116,19 @@ On Linux, `stdenv` also includes the `patchelf` utility.
-> 
->  ## Specifying dependencies {#ssec-stdenv-dependencies}
-> 
-> -As described in the Nix manual, almost any `*.drv` store path in a derivation’s attribute set will induce a dependency on that derivation. `mkDerivation`, however, takes a few attributes intended to, between them, include all the dependencies of a package. This is done both for structure and consistency, but also so that certain other setup can take place. For example, certain dependencies need their bin directories added to the `PATH`. That is built-in, but other setup is done via a pluggable mechanism that works in conjunction with these dependency attributes. See <xref linkend="ssec-setup-hooks" /> for details.
-> +While _derivations_ collect their dependencies by references to store paths of other _derivations_, `mkDerivation`, furthermore deals with _package_ depdencies along four axes: build, host & target platform and wether they are propagated. Details can be found in <xref linkend="chap-cross" />, but, for quick reminder, the machine you are building on is _build_, the machine that you are building for _host_, and the machine that the compiler will produce code for _target_. If build, host, and target are all the same, this is called a _native_. If build and host are the same but target is different, this is called a _cross_. If host and target are the same, but build is different, you are using a _cross-compiler_ to build a _native_ for a different system, a _cross-built native_, because target is the machine that the compiler will produce code for, while running on build.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-```suggestion
-While _derivations_ collect their dependencies by references to store paths of other _derivations_, `mkDerivation`, furthermore deals with _package_ depdencies along four axes: build, host & target platform and wether they are propagated. Details can be found in <xref linkend="chap-cross" />, but, for quick reminder, 
-- the machine you are building on is _build_, 
-- the machine that you are building for _host_, 
-- and the machine that the compiler will produce code for _target_. 
+Result of `nixpkgs-review pr 116953` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Accordingly:
-- If build, host, and target are all the same, this is called a _native_. 
-- If build and host are the same but target is different, this is called a _cross_.
-- If host and target are the same, but build is different, you are using a _cross-compiler_ to build a _native_ for a different system, a _cross-built native_, because target is the machine that the compiler will produce code for, while running on build.
+10 packages built:
+
+- haxe (haxe_4_2)
+- hxcpp (haxePackages.hxcpp)
+- haxePackages.hxcs
+- haxePackages.hxjava
+- haxePackages.hxnodejs_4
+- haxe_3_2
+- haxe_3_4
+- haxe_4_0
+- haxe_4_1
+- neko
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+haxe:
+
+warning: unclear-gpl
+`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/haxe/default.nix:107:9:
 ```
+    |
+107 |         license = with licenses; [ gpl2 bsd2 /*?*/ ];  # -> docs/license.txt
+    |         ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
