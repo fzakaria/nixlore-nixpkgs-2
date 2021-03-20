@@ -1,31 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] home-assistant: update component-packages
-Date: Sat, 20 Mar 2021 22:39:13 +0000
-Message-ID: <117069.patch.8e0d487ed006@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] home-assistant: enable simplisafe tests
+Date: Sat, 20 Mar 2021 22:39:14 +0000
+Message-ID: <117069.patch.8ba0c68815b2@nixpkgs.nixlore.dev>
 In-Reply-To: <117069@nixpkgs.nixlore.dev>
 References: <117069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117069/commits/8e0d487ed00657b18162009b186e363e76ca208e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117069/commits/8ba0c68815b293a7c749d58576fca34a1211d9e7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/home-assistant/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 98fba35b9f11..e9c5f2740c00 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -741,7 +741,7 @@
-     "sighthound" = ps: with ps; [ pillow simplehound ];
-     "signal_messenger" = ps: with ps; [ ]; # missing inputs: pysignalclirestapi
-     "simplepush" = ps: with ps; [ ]; # missing inputs: simplepush
--    "simplisafe" = ps: with ps; [ ]; # missing inputs: simplisafe-python
-+    "simplisafe" = ps: with ps; [ simplisafe-python ];
-     "simulated" = ps: with ps; [ ];
-     "sinch" = ps: with ps; [ ]; # missing inputs: clx-sdk-xms
-     "sisyphus" = ps: with ps; [ ]; # missing inputs: sisyphus-control
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index dc61317876b0..0fd906bdbe1a 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -274,6 +274,7 @@ in with py.pkgs; buildPythonApplication rec {
+     "search"
+     "shell_command"
+     "shopping_list"
++    "simplisafe"
+     "simulated"
+     "sensor"
+     "smarttub"
