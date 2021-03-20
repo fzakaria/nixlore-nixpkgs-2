@@ -1,69 +1,48 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] python3: mimetypesSupport is optional
-Date: Sat, 20 Mar 2021 09:18:19 +0000
-Message-ID: <117015.patch.5b1abe5dd2f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] python3: express references to keep as a nix list
+Date: Sat, 20 Mar 2021 09:18:20 +0000
+Message-ID: <117015.patch.738746a34b67@nixpkgs.nixlore.dev>
 In-Reply-To: <117015@nixpkgs.nixlore.dev>
 References: <117015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117015/commits/5b1abe5dd2f4ababb8e0ccd3bddfb0e821e0a60a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117015/commits/738746a34b675297624338ab9aa3adb3d3cd4cf6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/python/cpython/default.nix | 6 +++++-
- pkgs/development/interpreters/python/default.nix         | 1 +
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ .../interpreters/python/cpython/default.nix          | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index d796e45dc06d..a98950eeb3e8 100644
+index a98950eeb3e8..fdc60b44bfbd 100644
 --- a/pkgs/development/interpreters/python/cpython/default.nix
 +++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -4,7 +4,7 @@
- , libffi
- , gdbm
- , lzma
--, mime-types
-+, mime-types ? null, mimetypesSupport ? true
- , ncurses
- , openssl
- , readline
-@@ -55,6 +55,8 @@ assert x11Support -> tcl != null
+@@ -327,7 +327,13 @@ in with passthru; stdenv.mkDerivation {
  
- assert bluezSupport -> bluez != null;
+   setupHook = python-setup-hook sitePackages;
  
-+assert mimetypesSupport -> mime-types != null;
-+
- assert lib.assertMsg (enableOptimizations -> (!stdenv.cc.isClang))
-   "Optimizations with clang are not supported. configure: error: llvm-profdata is required for a --enable-optimizations build but could not be found.";
+-  postInstall = ''
++  postInstall = let
++    # References *not* to nuke from (sys)config files
++    keep-references = concatMapStringsSep " " (val: "-e ${val}") ([
++    ] ++ optionals tzdataSupport [
++      tzdata
++    ]);
++  in ''
+     # needed for some packages, especially packages that backport functionality
+     # to 2.x from 3.x
+     for item in $out/lib/${libPrefix}/test/*; do
+@@ -363,8 +369,8 @@ in with passthru; stdenv.mkDerivation {
+     done
  
-@@ -188,6 +190,7 @@ in with passthru; stdenv.mkDerivation {
-     # (since it will do a futile invocation of gcc (!) to find
-     # libuuid, slowing down program startup a lot).
-     (./. + "/${sourceVersion.major}.${sourceVersion.minor}/no-ldconfig.patch")
-+  ] ++ optionals mimetypesSupport [
-     # Make the mimetypes module refer to the right file
-     ./mimetypes.patch
-   ] ++ optionals (isPy35 || isPy36) [
-@@ -250,6 +253,7 @@ in with passthru; stdenv.mkDerivation {
-   postPatch = ''
-     substituteInPlace Lib/subprocess.py \
-       --replace "'/bin/sh'" "'${bash}/bin/sh'"
-+  '' + optionalString mimetypesSupport ''
-     substituteInPlace Lib/mimetypes.py \
-       --replace "@mime-types@" "${mime-types}"
-   '' + optionalString (x11Support && (tix != null)) ''
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 3334e378ed16..56496979dc4c 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -208,6 +208,7 @@ in {
-     stripBytecode = true;
-     includeSiteCustomize = false;
-     enableOptimizations = false;
-+    mimetypesSupport = false;
-   }).overrideAttrs(old: {
-     pname = "python3-minimal";
-     meta = old.meta // {
+     # Further get rid of references. https://github.com/NixOS/nixpkgs/issues/51668
+-    find $out/lib/python*/config-* -type f -print -exec nuke-refs -e $out ${optionalString tzdataSupport "-e ${tzdata}"} '{}' +
+-    find $out/lib -name '_sysconfigdata*.py*' -print -exec nuke-refs -e $out ${optionalString tzdataSupport "-e ${tzdata}"} '{}' +
++    find $out/lib/python*/config-* -type f -print -exec nuke-refs ${keep-references} '{}' +
++    find $out/lib -name '_sysconfigdata*.py*' -print -exec nuke-refs ${keep-references} '{}' +
+ 
+     # Make the sysconfigdata module accessible on PYTHONPATH
+     # This allows build Python to import host Python's sysconfigdata
