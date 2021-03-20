@@ -1,36 +1,41 @@
-From: "matthewmazzanti" <matthewmazzanti@users.noreply.github.com>
+From: "Matthew Mazzanti" <matthew.mazzanti@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.sphinx: Add missing "packaging" dependency
-Date: Sat, 20 Mar 2021 18:57:26 +0000
-Message-ID: <117050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.sphinx: Add missing "packaging" dependency
+Date: Sat, 20 Mar 2021 18:57:27 +0000
+Message-ID: <117050.patch.037249658551@nixpkgs.nixlore.dev>
+In-Reply-To: <117050@nixpkgs.nixlore.dev>
+References: <117050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117050/commits/037249658551cc0893529e8e248fc2bb3f5426ee
 X-GitHub-Login: matthewmazzanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Upstream sphinx has a dependency on "packaging", which is not duplicated
-in the nix expression, causing build failures on staging.
-
-###### Things done
-
-Add dependency to fix this build
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+in the nix expression, causing build failusres on staging. Add
+dependency to fix this build
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117050
-base-commit: 8e0d42897bcb59e36ecd8a732f9c5153fbb49161
+ pkgs/development/python-modules/sphinx/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/sphinx/default.nix b/pkgs/development/python-modules/sphinx/default.nix
+index e4a3c94711fa..0eb5c3989233 100644
+--- a/pkgs/development/python-modules/sphinx/default.nix
++++ b/pkgs/development/python-modules/sphinx/default.nix
+@@ -19,6 +19,7 @@
+ , whoosh
+ , imagesize
+ , requests
++, packaging
+ , sphinxcontrib-applehelp
+ , sphinxcontrib-devhelp
+ , sphinxcontrib-htmlhelp
+@@ -58,6 +59,7 @@ buildPythonPackage rec {
+     whoosh
+     imagesize
+     requests
++    packaging
+     sphinxcontrib-applehelp
+     sphinxcontrib-devhelp
+     sphinxcontrib-htmlhelp
