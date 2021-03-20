@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: -nostdlib does not imply -nostdinc++
-Date: Sat, 20 Mar 2021 08:26:05 +0000
-Message-ID: <111970.merged.1616228765@nixpkgs.nixlore.dev>
-In-Reply-To: <111970@nixpkgs.nixlore.dev>
-References: <111970@nixpkgs.nixlore.dev>
+Subject: Re: bash_5 fails to build on master
+Date: Sat, 20 Mar 2021 20:14:21 +0000
+Message-ID: <111805.c803457109@nixpkgs.nixlore.dev>
+In-Reply-To: <111805@nixpkgs.nixlore.dev>
+References: <111805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111970
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111805#issuecomment-803457109
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 54c7a0f42287f63c2db8086a8ad46ac981364378.
+I’m closing this as a duplicate of #115177, even though this was filed first, because that one has what I think is the root cause.
