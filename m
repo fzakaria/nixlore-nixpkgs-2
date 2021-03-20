@@ -1,32 +1,51 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsbep: 0.1.0 -> 0.2.0
-Date: Sat, 20 Mar 2021 21:12:47 +0000
-Message-ID: <117058.c803463941@nixpkgs.nixlore.dev>
-In-Reply-To: <117058@nixpkgs.nixlore.dev>
-References: <117058@nixpkgs.nixlore.dev>
+Subject: mpd 0.22.6 doesn't build in Darwin
+Date: Sat, 20 Mar 2021 21:17:15 +0000
+Message-ID: <117061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117058#issuecomment-803463941
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117061
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117058` at ff439147 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Describe the bug**
+mpd 0.22.6 doesn't build in Darwin, because it requires C++17.
 
-  1 package built successfully:
+**To Reproduce**
+Log from latest Hydra job:
 
-- rsbep <https://gist.github.com/fb7053771d1490ee3c31418693696ff4>
+https://hydra.nixos.org/build/139209751/nixlog/1
 
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/tools/backup/rsbep/default.nix:42:5:
+Relevant lines:
 ```
-   |
-42 |     license = licenses.gpl3;
-   |     ^
+../src/ls.cxx:46:14: error: no member named 'merge' in 'std::__1::set<std::__1::basic_string<char>, std::__1::less<std::__1::basic_string<char> >, std::__1::allocator<std::__1::basic_string<char> > >'
+                        protocols.merge(plugin.protocols());
+                        ~~~~~~~~~ ^
+../src/ls.cxx:44:29: warning: lambda capture 'protocols' is not required to be captured for this use [-Wunused-lambda-capture]
+        decoder_plugins_for_each([&protocols](const auto &plugin){
+                                  ~^~~~~~~~~
+../src/ls.cxx:66:14: error: no member named 'merge' in 'std::__1::set<std::__1::basic_string<char>, std::__1::less<std::__1::basic_string<char> >, std::__1::allocator<std::__1::basic_string<char> > >'
+                        protocols.merge(plugin.protocols());
+                        ~~~~~~~~~ ^
+../src/ls.cxx:64:37: warning: lambda capture 'protocols' is not required to be captured for this use [-Wunused-lambda-capture]
+        decoder_plugins_for_each_enabled([&protocols](const auto &plugin){
+                                          ~^~~~~~~~~
+2 warnings and 2 errors generated.
 ```
+**Additional context**
+The error is related to `std::set::merge` not found. It was added in C++17.
+
+**Notify maintainers**
+
+@tobim @fpletz
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: [mpd, mpd-small]
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/117061
