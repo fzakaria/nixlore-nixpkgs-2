@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kakoune.cr: init at unstable-2021-04-30
-Date: Fri, 19 Mar 2021 23:46:12 +0000
-Message-ID: <115011.c803194565@nixpkgs.nixlore.dev>
-In-Reply-To: <115011@nixpkgs.nixlore.dev>
-References: <115011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asciidoctor: 2.0.10 -> 2.0.12
+Date: Sat, 20 Mar 2021 08:27:20 +0000
+Message-ID: <114880.merged.1616228840@nixpkgs.nixlore.dev>
+In-Reply-To: <114880@nixpkgs.nixlore.dev>
+References: <114880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115011#issuecomment-803194565
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114880
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suggest you use `format = "shards";` and then do the copying in the `postInstall` hook. You can use `install` instead of first creating a directory and then `cp`ing the file afterwards. Please also use a recent `shards` that supports the v2 format (crystal2nix now handles this correctly in v0.1.1).
+Merged into staging as eb5cd6e4d835d4163eb409df9e34c42cf50ae26a.
