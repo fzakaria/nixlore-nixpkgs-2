@@ -1,37 +1,31 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Matthew O'Gorman" <mog@rldn.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] libqmi: propagate requireds
-Date: Sat, 20 Mar 2021 09:17:29 +0000
-Message-ID: <117015.patch.6eed4a89f6fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] gtk3: add broadwayd to path (#116053)
+Date: Sat, 20 Mar 2021 09:17:30 +0000
+Message-ID: <117015.patch.b71eb2869aa7@nixpkgs.nixlore.dev>
 In-Reply-To: <117015@nixpkgs.nixlore.dev>
 References: <117015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117015/commits/6eed4a89f6feaa0797418626619562ec287c7ed6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117015/commits/b71eb2869aa7647eff3fd9f6850ae34d3661132f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-glib and libqrtr-glib are listed in the Requires field of the pkg-config file so we need to propagate them in order for depenents to be able to use this library.
 ---
- pkgs/development/libraries/libqmi/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/gtk/3.x.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/libqmi/default.nix b/pkgs/development/libraries/libqmi/default.nix
-index 783469157d87..8a3179b03427 100644
---- a/pkgs/development/libraries/libqmi/default.nix
-+++ b/pkgs/development/libraries/libqmi/default.nix
-@@ -34,9 +34,12 @@ stdenv.mkDerivation rec {
-   ];
+diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
+index f9d739a43ea7..330d17a67a95 100644
+--- a/pkgs/development/libraries/gtk/3.x.nix
++++ b/pkgs/development/libraries/gtk/3.x.nix
+@@ -188,6 +188,8 @@ stdenv.mkDerivation rec {
+     moveToOutput bin/gtk-update-icon-cache "$out"
+     # Launcher
+     moveToOutput bin/gtk-launch "$out"
++    # Broadway daemon
++    moveToOutput bin/broadwayd "$out"
  
-   buildInputs = [
--    glib
-     libgudev
-     libmbim
-+  ];
-+
-+  propagatedBuildInputs = [
-+    glib
-     libqrtr-glib
-   ];
- 
+     # TODO: patch glib directly
+     for f in $dev/bin/gtk-encode-symbolic-svg; do
