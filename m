@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surface-control: 0.3.1-1 -> 0.3.1-2
-Date: Sat, 20 Mar 2021 23:26:31 +0000
-Message-ID: <116985.merged.1616282791@nixpkgs.nixlore.dev>
-In-Reply-To: <116985@nixpkgs.nixlore.dev>
-References: <116985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-next] pythonPackages.drf-yasg: does not depend on packaging
+Date: Sat, 20 Mar 2021 23:32:27 +0000
+Message-ID: <117055.merged.1616283147@nixpkgs.nixlore.dev>
+In-Reply-To: <117055@nixpkgs.nixlore.dev>
+References: <117055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116985
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117055
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8efca926314ac3634fd306a1fd06e2d07fa270ba.
+Merged into staging-next as 5147e2f017f53756292f5925865d146204d155ae.
