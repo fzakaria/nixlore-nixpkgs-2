@@ -1,15 +1,17 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darwin.xnu: update and restructure
-Date: Sat, 20 Mar 2021 20:13:24 +0000
-Message-ID: <110840.c803457001@nixpkgs.nixlore.dev>
-In-Reply-To: <110840@nixpkgs.nixlore.dev>
-References: <110840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] nixos/shells-pkgs: added environment.shellPkgs option
+Date: Sat, 20 Mar 2021 23:30:01 +0000
+Message-ID: <110762.c803478265@nixpkgs.nixlore.dev>
+In-Reply-To: <110762@nixpkgs.nixlore.dev>
+References: <110762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110840#issuecomment-803457001
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110762#issuecomment-803478265
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@holymonson still interested? I posted some kludges I used to build stdenv - if you have more principled fixes for these, maybe we can move forward with this PR?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/485
