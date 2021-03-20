@@ -1,32 +1,34 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [staging-next] pythonPackages.drf-yasg: does not depend on packaging
-Date: Sat, 20 Mar 2021 19:18:49 +0000
-Message-ID: <117055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.drf-yasg: does not depend on packaging
+Date: Sat, 20 Mar 2021 19:18:50 +0000
+Message-ID: <117055.patch.55a489ac9ea8@nixpkgs.nixlore.dev>
+In-Reply-To: <117055@nixpkgs.nixlore.dev>
+References: <117055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117055/commits/55a489ac9ea8d6c695b827211bbeb2fa8c121fff
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-build is broken
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117055
-base-commit: 8191fbba81ae1283417bb23c25f12e2cb1bf05a5
+ pkgs/development/python-modules/drf-yasg/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/python-modules/drf-yasg/default.nix b/pkgs/development/python-modules/drf-yasg/default.nix
+index d69ece809bb9..3935119971b6 100644
+--- a/pkgs/development/python-modules/drf-yasg/default.nix
++++ b/pkgs/development/python-modules/drf-yasg/default.nix
+@@ -19,6 +19,11 @@ buildPythonPackage rec {
+     sha256 = "d50f197c7f02545d0b736df88c6d5cf874f8fea2507ad85ad7de6ae5bf2d9e5a";
+   };
+ 
++  postPatch = ''
++    # https://github.com/axnsan12/drf-yasg/pull/710
++    substituteInPlace requirements/base.txt --replace packaging ""
++  '';
++
+   nativeBuildInputs = [
+     setuptools_scm
+   ];
