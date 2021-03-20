@@ -1,35 +1,53 @@
-From: "matthewmazzanti" <matthewmazzanti@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openssh: Fix cross-compile regression from c99c499
-Date: Sat, 20 Mar 2021 19:04:52 +0000
-Message-ID: <117053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mksh: fix license
+Date: Sat, 20 Mar 2021 19:04:53 +0000
+Message-ID: <117048.c803446580@nixpkgs.nixlore.dev>
+In-Reply-To: <117048@nixpkgs.nixlore.dev>
+References: <117048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117053
-X-GitHub-Login: matthewmazzanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117048#issuecomment-803446580
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Result of `nixpkgs-review pr 117048` at 36a43891 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Recent refactoring from c99c499 into a "common.nix" dropped some unusual details that allowed cross-compilation. See https://github.com/NixOS/nixpkgs/pull/107606 for more details on the original patch.
+  1 package built successfully:
 
-###### Things done
+- mksh <https://gist.github.com/f9513b15dfca0f19bb6064b4027d8de9>
 
-This patch reinstates those, and adds comments for posterity linking to cross compilation discussion.
+  1 suggestion:
 
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/117053
-base-commit: 5147e2f017f53756292f5925865d146204d155ae
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/shells/mksh/default.nix:25:3:
+```
+   |
+25 |   buildPhase = "sh ./Build.sh -r";
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 117048` at 36a43891 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- kwalletcli <https://gist.github.com/f03b5377b54fba18e4eaf52436ea5729>
+- mksh <https://gist.github.com/84d9112caac0c91095610a0ae44fc60e>
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/shells/mksh/default.nix:25:3:
+```
+   |
+25 |   buildPhase = "sh ./Build.sh -r";
+   |   ^
+```
