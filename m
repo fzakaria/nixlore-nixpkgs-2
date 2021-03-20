@@ -1,24 +1,27 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.setuptools-rust: 0.11.6 -> 0.12.1
-Date: Sat, 20 Mar 2021 07:42:00 +0000
-Message-ID: <116954.rc598078163@nixpkgs.nixlore.dev>
-In-Reply-To: <116954.rc598020287@nixpkgs.nixlore.dev>
-References: <116954@nixpkgs.nixlore.dev> <116954.rc598020287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.nbconvert: include templates in search paths
+Date: Sat, 20 Mar 2021 07:42:37 +0000
+Message-ID: <116937.rc598078197@nixpkgs.nixlore.dev>
+In-Reply-To: <116937.rc597816475@nixpkgs.nixlore.dev>
+References: <116937@nixpkgs.nixlore.dev> <116937.rc597816475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116954#discussion_r598078163
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116937#discussion_r598078197
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/setuptools-rust/default.nix b/pkgs/development/python-modules/setuptools-rust/default.nix
-> @@ -11,12 +11,12 @@
->  
->  buildPythonPackage rec {
->    pname = "setuptools-rust";
-> -  version = "0.11.6";
-> +  version = "0.12.1";
->    disabled = isPy27;
+> diff --git a/pkgs/development/python-modules/nbconvert/default.nix b/pkgs/development/python-modules/nbconvert/default.nix
+> @@ -30,6 +31,16 @@ buildPythonPackage rec {
+> [...]
+> +  patches = [
+> +    ./templates.patch
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteAllInPlace ./nbconvert/exporters/templateexporter.py
+> +  '';
+> +
 
-Fixed. Also fixed the passthru test.
+If you would patch the patch in a separate derivation, then yes. Here the patching is done in the main derivation, so $out points to that of the main derivation. But right, it won't work with @SuperSandro2000 suggestion.
