@@ -1,15 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circleci-cli: 0.1.15108 -> 0.1.15149
-Date: Sat, 20 Mar 2021 06:58:48 +0000
-Message-ID: <117008.merged.1616223528@nixpkgs.nixlore.dev>
-In-Reply-To: <117008@nixpkgs.nixlore.dev>
-References: <117008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] macfuse-stubs: replace osxfuse 3.8.3
+Date: Sat, 20 Mar 2021 07:24:36 +0000
+Message-ID: <116958.rc598076568@nixpkgs.nixlore.dev>
+In-Reply-To: <116958.rc598001815@nixpkgs.nixlore.dev>
+References: <116958@nixpkgs.nixlore.dev> <116958.rc598001815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117008
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116958#discussion_r598076568
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa488cd9bf424907e602b1c3b8803c08d326b5d1.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -19312,7 +19312,9 @@ in
+>      inherit (pkgs.darwin.apple_sdk.frameworks) IOKit;
+>    };
+>  
+> -  osxfuse = callPackage ../os-specific/darwin/osxfuse { };
+> +  macfuse-stubs = callPackage ../os-specific/darwin/macfuse {
+
+Fixed.
