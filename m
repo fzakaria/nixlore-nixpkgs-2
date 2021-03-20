@@ -1,54 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pure-maps: fix
-Date: Sat, 20 Mar 2021 18:23:14 +0000
-Message-ID: <117045.c803439107@nixpkgs.nixlore.dev>
-In-Reply-To: <117045@nixpkgs.nixlore.dev>
-References: <117045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtksourceview4: fix intermittent "resource not found" build errors
+Date: Sat, 20 Mar 2021 18:42:20 +0000
+Message-ID: <117047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117045#issuecomment-803439107
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117047
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117045` at ebd9adf9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  3 packages built successfully:
+Fixes intermittent build errors. See https://github.com/NixOS/nixpkgs/pull/114981#issuecomment-799042784 for the build logs and https://gitlab.gnome.org/GNOME/gtksourceview/-/commit/290d2a7258540ca53b37bb4b932e86f1de43e0f2 for discussion.
 
-- pure-maps <https://gist.github.com/fc575e798dc0e292828983c7dd5c6169>
-- python38Packages.geomag <https://gist.github.com/6c7ff91fb194923173c27a261a0aae93>
-- python39Packages.geomag <https://gist.github.com/e5e9090ce8a0de8f4c88f695cf12e068>
+###### Things done
 
-  1 suggestion:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/applications/misc/pure-maps/default.nix:19:5:
-```
-   |
-19 |     ./unvendor.patch
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 117045` at ebd9adf9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- pure-maps <https://gist.github.com/f3057a426a49cd061753d1e816df99bd>
-- python38Packages.geomag <https://gist.github.com/8b11cf5ee49659bc21a6b73d306485f9>
-- python39Packages.geomag <https://gist.github.com/5a338ccb13f2d7ece388277850688bf5>
-
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/applications/misc/pure-maps/default.nix:19:5:
-```
-   |
-19 |     ./unvendor.patch
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117047
+base-commit: 76b34118a911102a887401c059b10ecaa4af3326
