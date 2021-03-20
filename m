@@ -1,19 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wormhole-william: 1.0.4 -> 1.0.5
-Date: Sat, 20 Mar 2021 02:28:59 +0000
-Message-ID: <116993.c803229515@nixpkgs.nixlore.dev>
-In-Reply-To: <116993@nixpkgs.nixlore.dev>
-References: <116993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inchi: 1.05 -> 1.06
+Date: Sat, 20 Mar 2021 02:29:11 +0000
+Message-ID: <116963.merged.1616207351@nixpkgs.nixlore.dev>
+In-Reply-To: <116963@nixpkgs.nixlore.dev>
+References: <116963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116993#issuecomment-803229515
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116963
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116993` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- wormhole-william
+Merged into master as 20cb1fc781ac5016d50a4b2de9bf2d23f32fe333.
