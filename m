@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] foot: 1.6.4 -> 1.7.0
-Date: Sat, 20 Mar 2021 13:21:03 +0000
-Message-ID: <117028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] foot: 1.6.4 -> 1.7.0
+Date: Sat, 20 Mar 2021 13:21:04 +0000
+Message-ID: <117028.patch.70dee97cae6f@nixpkgs.nixlore.dev>
+In-Reply-To: <117028@nixpkgs.nixlore.dev>
+References: <117028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117028/commits/70dee97cae6f2fa91a1f29943a5fb22b4af54d6d
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,23 +15,44 @@ Content-Transfer-Encoding: 8bit
 Most notably introducing a native URL mode.
 
 https://codeberg.org/dnkl/foot/releases/tag/1.7.0
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117028
-base-commit: a04bdd8fbe386dc3b2d3635db18aa83d2e4279c1
+ pkgs/applications/terminal-emulators/foot/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/foot/default.nix b/pkgs/applications/terminal-emulators/foot/default.nix
+index 63642af708f6..2631bae57e50 100644
+--- a/pkgs/applications/terminal-emulators/foot/default.nix
++++ b/pkgs/applications/terminal-emulators/foot/default.nix
+@@ -21,19 +21,21 @@
+ }:
+ 
+ let
+-  version = "1.6.4";
++  version = "1.7.0";
+ 
+   # build stimuli file for PGO build and the script to generate it
+   # independently of the foot's build, so we can cache the result
+   # and avoid unnecessary rebuilds as it can take relatively long
+   # to generate
++  #
++  # For every bump, make sure that the hash is still accurate.
+   stimulusGenerator = stdenv.mkDerivation {
+     pname = "foot-generate-alt-random-writes";
+     inherit version;
+ 
+     src = fetchurl {
+       url = "https://codeberg.org/dnkl/foot/raw/tag/${version}/scripts/generate-alt-random-writes.py";
+-      sha256 = "0pnc5nvqrbgx5618ylrkrs9fyxjh4jcsbryfk6vlnk8x4wyyaibz";
++      sha256 = "019bdiqfi3wx2lwrv3nhq83knc1r3lmqd5zgisa33wwshm2kyv7p";
+     };
+ 
+     dontUnpack = true;
+@@ -87,7 +89,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchzip {
+     url = "https://codeberg.org/dnkl/${pname}/archive/${version}.tar.gz";
+-    sha256 = "0awv53l3039s1rnkhdkzc0gwawlnd1m8cl4qhaijhxzzq68w0dfb";
++    sha256 = "0w07fw7y31g891335ji3fm783r4dsk5py82qp0zx6z3rfr07paby";
+   };
+ 
+   nativeBuildInputs = [
