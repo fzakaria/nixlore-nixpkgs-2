@@ -1,36 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.opensensemap-api: 0.1.5 -> 0.1.6
-Date: Sat, 20 Mar 2021 21:35:39 +0000
-Message-ID: <117062.patch.729a67a3c216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Home Assistant dependencies updates
+Date: Sat, 20 Mar 2021 21:38:23 +0000
+Message-ID: <117062.c803467123@nixpkgs.nixlore.dev>
 In-Reply-To: <117062@nixpkgs.nixlore.dev>
 References: <117062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117062/commits/729a67a3c216f93e5b4973bdcd758645b009ef39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117062#issuecomment-803467123
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/opensensemap-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 117062` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/opensensemap-api/default.nix b/pkgs/development/python-modules/opensensemap-api/default.nix
-index d9f4cb6b1add..8311cb6c57e1 100644
---- a/pkgs/development/python-modules/opensensemap-api/default.nix
-+++ b/pkgs/development/python-modules/opensensemap-api/default.nix
-@@ -7,11 +7,11 @@
- 
- buildPythonPackage rec {
-   pname = "opensensemap-api";
--  version = "0.1.5";
-+  version = "0.1.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1f3iqwl8ynvrkdd961v2hjsbldwbr217pv5pay2m5f0m974bhblx";
-+    sha256 = "sha256-e60aVIoKFqo++WJHUYGutugkjB8YgyNQgJbILgAyOOY=";
-   };
- 
-   propagatedBuildInputs = [
+  10 packages built:
+
+- python38Packages.glances-api
+- python38Packages.netdata
+- python38Packages.opensensemap-api
+- python38Packages.python-opendata-transport
+- python38Packages.volkszaehler
+- python39Packages.glances-api
+- python39Packages.netdata
+- python39Packages.opensensemap-api
+- python39Packages.python-opendata-transport
+- python39Packages.volkszaehler
