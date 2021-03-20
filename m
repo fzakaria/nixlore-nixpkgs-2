@@ -1,21 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zen-kernels: 5.11.1 -> 5.11.5
-Date: Sat, 20 Mar 2021 23:37:05 +0000
-Message-ID: <115920.c803478881@nixpkgs.nixlore.dev>
-In-Reply-To: <115920@nixpkgs.nixlore.dev>
-References: <115920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.thumbnail: init at unstable-2020-01-16
+Date: Sat, 20 Mar 2021 23:39:15 +0000
+Message-ID: <115800.merged.1616283555@nixpkgs.nixlore.dev>
+In-Reply-To: <115800@nixpkgs.nixlore.dev>
+References: <115800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115920#issuecomment-803478881
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115800
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-Reminder: This Pull Request is **awaiting merger**. If you are the assigned reviewer with commit permission, please have a look. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+Merged into master as 884039f4a13f275ddb6f140ed9df953a632520c5.
