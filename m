@@ -1,27 +1,22 @@
-From: "rassmike" <rassmike@users.noreply.github.com>
+From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] passage: init at 0.1.0
-Date: Sat, 20 Mar 2021 09:57:58 +0000
-Message-ID: <117000.rc598090951@nixpkgs.nixlore.dev>
-In-Reply-To: <117000.rc598045170@nixpkgs.nixlore.dev>
-References: <117000@nixpkgs.nixlore.dev> <117000.rc598045170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openblas: apply patch to prevent SIGILL on aarch64
+Date: Sat, 20 Mar 2021 10:03:35 +0000
+Message-ID: <117004.rc598091405@nixpkgs.nixlore.dev>
+In-Reply-To: <117004.rc598056276@nixpkgs.nixlore.dev>
+References: <117004@nixpkgs.nixlore.dev> <117004.rc598056276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117000#discussion_r598090951
-X-GitHub-Login: rassmike
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117004#discussion_r598091405
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/passage/default.nix b/pkgs/tools/security/passage/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    ref = "master";
-> +    rev = "9bddfe8e03b39ceccfa736e88924d3b4cb59748f";
-> +  };
-> +
-> +  cargoSha256 = "06clfavpxc7a11jxml0vkw8x7lya5kipv8xyi59f8fqsksj79k8m";
-> +
-> +  nativeBuildInputs = [ asciidoctor python3 installShellFiles ];
-> +  buildInputs = [ xorg.libxcb.dev ];
+> diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
+> @@ -116,6 +116,15 @@ stdenv.mkDerivation rec {
+>      sha256 = "14jxh0v3jfbw4mfjx4mcz4dd51lyq7pqvh9k8dg94539ypzjr2lj";
+>    };
+>  
+> +  # remove this when updating from 0.3.13
 
-Yeah, you're right xorg.libxcb is indeed enough. Hadn't checked.
+I have changed the comment so that it's accurate again in https://github.com/NixOS/nixpkgs/pull/117004/commits/7d472d8ecafa28851e142e8ceef8b65a48b35c9d.
