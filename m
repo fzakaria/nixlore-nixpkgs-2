@@ -1,31 +1,34 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pyflunearyou: switch to disabledTestPaths
-Date: Sat, 20 Mar 2021 23:06:39 +0000
-Message-ID: <117075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pyflunearyou: switch to disabledTestPaths
+Date: Sat, 20 Mar 2021 23:06:40 +0000
+Message-ID: <117075.patch.2f50a9eb6129@nixpkgs.nixlore.dev>
+In-Reply-To: <117075@nixpkgs.nixlore.dev>
+References: <117075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117075/commits/2f50a9eb6129b3bec3bd85f0844f2de0e2f1edc5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117075
-base-commit: f84b4b9dcce19e86ea7bd9f3d3e47ebcf45ea161
+ pkgs/development/python-modules/pyflunearyou/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyflunearyou/default.nix b/pkgs/development/python-modules/pyflunearyou/default.nix
+index c8706760343e..3114918fbc33 100644
+--- a/pkgs/development/python-modules/pyflunearyou/default.nix
++++ b/pkgs/development/python-modules/pyflunearyou/default.nix
+@@ -42,9 +42,8 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  # Ignore the examples directory as the files are prefixed with test_.
+-  # disabledTestFiles doesn't seem to work here
+-  pytestFlagsArray = [ "--ignore examples/" ];
++  disabledTestPaths = [ "examples" ];
++
+   pythonImportsCheck = [ "pyflunearyou" ];
+ 
+   meta = with lib; {
