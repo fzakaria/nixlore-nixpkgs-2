@@ -1,32 +1,31 @@
-From: "midchildan" <git@midchildan.org>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poke: fix darwin build
-Date: Sat, 20 Mar 2021 11:44:11 +0000
-Message-ID: <117025.patch.1b5e28c89691@nixpkgs.nixlore.dev>
-In-Reply-To: <117025@nixpkgs.nixlore.dev>
-References: <117025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mat2: 0.12.0 -> 0.12.1
+Date: Sat, 20 Mar 2021 11:47:16 +0000
+Message-ID: <117026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117025/commits/1b5e28c89691cbcd9c9f93d50796b63f1a6e7706
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117026
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This removes nbd support on Darwin because it's incompatible.
----
- pkgs/applications/editors/poke/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/poke/default.nix b/pkgs/applications/editors/poke/default.nix
-index 1c6f005863b0..e65d210b5bf0 100644
---- a/pkgs/applications/editors/poke/default.nix
-+++ b/pkgs/applications/editors/poke/default.nix
-@@ -10,7 +10,7 @@
- , readline
- , guiSupport ? false, tcl, tcllib, tk
- , miSupport ? true, json_c
--, nbdSupport ? true, libnbd
-+, nbdSupport ? !stdenv.isDarwin, libnbd
- , textStylingSupport ? true
- , dejagnu
- }:
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117026
+base-commit: b9bb86d1992608ab8a9b5150b91c783eaca21e20
