@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.niv: Try to fix build
-Date: Sat, 20 Mar 2021 12:40:34 +0000
-Message-ID: <117023.merged.1616244034@nixpkgs.nixlore.dev>
-In-Reply-To: <117023@nixpkgs.nixlore.dev>
-References: <117023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sc-im: 0.7.0 -> 0.8.0
+Date: Sat, 20 Mar 2021 12:55:23 +0000
+Message-ID: <116975.c803314150@nixpkgs.nixlore.dev>
+In-Reply-To: <116975@nixpkgs.nixlore.dev>
+References: <116975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117023
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116975#issuecomment-803314150
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f54d970ddb43d237ff0645500818875bf61388e.
+The executable used to be called `scim`. Now it's called `sc-im`. Should we create a symlink?
