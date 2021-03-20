@@ -1,48 +1,87 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python3: express references to keep as a nix list
-Date: Sat, 20 Mar 2021 09:18:20 +0000
-Message-ID: <117015.patch.738746a34b67@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] python3Minimal and python3: don't override python3
+Date: Sat, 20 Mar 2021 09:18:21 +0000
+Message-ID: <117015.patch.0c1aa67215a3@nixpkgs.nixlore.dev>
 In-Reply-To: <117015@nixpkgs.nixlore.dev>
 References: <117015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117015/commits/738746a34b675297624338ab9aa3adb3d3cd4cf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117015/commits/0c1aa67215a3b165a6036f2a6302e01dd6938752
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reduces the amount of packages that are required to use
+builtins.fetchurl to fetch. Without this change, mime-types
+would not be able to use fetchzip when mime-types support is
+added to python3.
 ---
- .../interpreters/python/cpython/default.nix          | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ .../interpreters/python/default.nix           | 29 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index a98950eeb3e8..fdc60b44bfbd 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -327,7 +327,13 @@ in with passthru; stdenv.mkDerivation {
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index 56496979dc4c..39e27ec9944a 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -108,6 +108,19 @@ with pkgs;
+           python = self;
+         };
+   };
++
++  sources = {
++    "python38" = {
++      sourceVersion = {
++        major = "3";
++        minor = "8";
++        patch = "8";
++        suffix = "";
++      };
++      sha256 = "fGZCSf935EPW6g5M8OWH6ukYyjxI0IHRkV/iofG8xcw=";
++    };
++  };
++
+ in {
  
-   setupHook = python-setup-hook sitePackages;
+   python27 = callPackage ./cpython/2.7 {
+@@ -149,18 +162,11 @@ in {
+     inherit passthruFun;
+   };
  
--  postInstall = ''
-+  postInstall = let
-+    # References *not* to nuke from (sys)config files
-+    keep-references = concatMapStringsSep " " (val: "-e ${val}") ([
-+    ] ++ optionals tzdataSupport [
-+      tzdata
-+    ]);
-+  in ''
-     # needed for some packages, especially packages that backport functionality
-     # to 2.x from 3.x
-     for item in $out/lib/${libPrefix}/test/*; do
-@@ -363,8 +369,8 @@ in with passthru; stdenv.mkDerivation {
-     done
+-  python38 = callPackage ./cpython {
++  python38 = callPackage ./cpython ({
+     self = python38;
+-    sourceVersion = {
+-      major = "3";
+-      minor = "8";
+-      patch = "8";
+-      suffix = "";
+-    };
+-    sha256 = "fGZCSf935EPW6g5M8OWH6ukYyjxI0IHRkV/iofG8xcw=";
+     inherit (darwin) configd;
+     inherit passthruFun;
+-  };
++  } // sources.python38);
  
-     # Further get rid of references. https://github.com/NixOS/nixpkgs/issues/51668
--    find $out/lib/python*/config-* -type f -print -exec nuke-refs -e $out ${optionalString tzdataSupport "-e ${tzdata}"} '{}' +
--    find $out/lib -name '_sysconfigdata*.py*' -print -exec nuke-refs -e $out ${optionalString tzdataSupport "-e ${tzdata}"} '{}' +
-+    find $out/lib/python*/config-* -type f -print -exec nuke-refs ${keep-references} '{}' +
-+    find $out/lib -name '_sysconfigdata*.py*' -print -exec nuke-refs ${keep-references} '{}' +
+   python39 = callPackage ./cpython {
+     self = python39;
+@@ -189,8 +195,9 @@ in {
+   };
  
-     # Make the sysconfigdata module accessible on PYTHONPATH
-     # This allows build Python to import host Python's sysconfigdata
+   # Minimal versions of Python (built without optional dependencies)
+-  python3Minimal = (python38.override {
++  python3Minimal = (callPackage ./cpython ({
+     self = python3Minimal;
++    inherit passthruFun;
+     pythonAttr = "python3Minimal";
+     # strip down that python version as much as possible
+     openssl = null;
+@@ -209,7 +216,7 @@ in {
+     includeSiteCustomize = false;
+     enableOptimizations = false;
+     mimetypesSupport = false;
+-  }).overrideAttrs(old: {
++  } // sources.python38)).overrideAttrs(old: {
+     pname = "python3-minimal";
+     meta = old.meta // {
+       maintainers = [];
