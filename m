@@ -1,31 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] demjson,j2cli: add top level entry
-Date: Sat, 20 Mar 2021 15:02:49 +0000
-Message-ID: <117035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] demjson: add top level entry
+Date: Sat, 20 Mar 2021 15:02:50 +0000
+Message-ID: <117035.patch.b40a3018e7e7@nixpkgs.nixlore.dev>
+In-Reply-To: <117035@nixpkgs.nixlore.dev>
+References: <117035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117035/commits/b40a3018e7e776321015a2a3508a077a74d10916
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117035
-base-commit: 13e762e940885436a750cff0975fdea045442c9c
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3444df357987..45c09f169d92 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29039,6 +29039,8 @@ in
+ 
+   dell-530cdn = callPackage ../misc/drivers/dell-530cdn {};
+ 
++  demjson = with python3Packages; toPythonApplication demjson;
++
+   dosbox = callPackage ../misc/emulators/dosbox { };
+ 
+   emu2 = callPackage ../misc/emulators/emu2 { };
