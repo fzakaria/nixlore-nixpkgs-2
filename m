@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nq: 0.3.1 -> 0.4
-Date: Sat, 20 Mar 2021 15:24:04 +0000
-Message-ID: <116767.merged.1616253844@nixpkgs.nixlore.dev>
-In-Reply-To: <116767@nixpkgs.nixlore.dev>
-References: <116767@nixpkgs.nixlore.dev>
+Subject: Re: sudo nixos-rebuild switch --upgrade: trollius-2.2.post1 not supported for interpreter python3.8
+Date: Sat, 20 Mar 2021 15:30:15 +0000
+Message-ID: <116950.c803380166@nixpkgs.nixlore.dev>
+In-Reply-To: <116950@nixpkgs.nixlore.dev>
+References: <116950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116767
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116950#issuecomment-803380166
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9f90c8896fc7985d1316dc546ac866d83890b97.
+The nixpkgs-unstable in the issue is using 29b0d4d0b60, the fix has landed after that in c75c92f536ed32a83081a4725fd77b3162a07c9f. The 20.09 is not affected because, there, the APScheduler has `doCheck = false`.
