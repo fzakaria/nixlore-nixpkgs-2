@@ -1,46 +1,78 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "Malte Brandy" <malte.brandy@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.niv: Try to fix build
-Date: Sat, 20 Mar 2021 11:17:30 +0000
-Message-ID: <117023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.niv: Fix build
+Date: Sat, 20 Mar 2021 11:17:31 +0000
+Message-ID: <117023.patch.b37db3928282@nixpkgs.nixlore.dev>
+In-Reply-To: <117023@nixpkgs.nixlore.dev>
+References: <117023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117023/commits/b37db3928282639d6cb604d64a5ba600016863f3
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-niv is broken on master right now (compare https://github.com/nmattia/niv/issues/312).
-
-I need help on this one! /cc @peti @sternenseemann @cdepillabout
-
-I am trying to fix this by overriding the optparse-applicative version to something older.
-This should be total routine and a 5 minute job, but I have now tried for at least 30 minutes, but no matter what I do my override does not have any effect. It always tries to build with optparse-applicative-0.16.1 not with 0.15.1.
-
-What I have tried:
-* Doing the override (I know it's crazy) in all-packages.nix
-* Disabling the completion generation.
-* Disabling the separate bin output (as configured in configuration-nix.nix).
-* When I replace the self.optparse_applicative_0_15_1_0 with anything that doesn‘t evaluate I get an error. When I replace it with anything that does evaluate it has no effect.
-
-This is either something really stupid from my side or something really tricky in mkDerivation …
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117023
-base-commit: b9bb86d1992608ab8a9b5150b91c783eaca21e20
+ .../haskell-modules/configuration-common.nix  |  5 ++++-
+ .../configuration-hackage2nix.yaml            |  1 +
+ .../haskell-modules/hackage-packages.nix      | 19 +++++++++++++++++++
+ 3 files changed, 24 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 0bfe615c31bf..18d85c5775ed 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -946,7 +946,10 @@ self: super: {
+ 
+   # Generate shell completion.
+   cabal2nix = generateOptparseApplicativeCompletion "cabal2nix" super.cabal2nix;
+-  niv = generateOptparseApplicativeCompletion "niv" super.niv;
++  niv = generateOptparseApplicativeCompletion "niv" (super.niv.overrideScope (self: super: {
++   # Needs override because of: https://github.com/nmattia/niv/issues/312
++   optparse-applicative = self.optparse-applicative_0_15_1_0;
++  }));
+   ormolu = generateOptparseApplicativeCompletion "ormolu" super.ormolu;
+   stack = generateOptparseApplicativeCompletion "stack" super.stack;
+ 
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index fe51ebadbd3d..08fb8aa88f75 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -2753,6 +2753,7 @@ extra-packages:
+   - haskell-lsp == 0.23.0.0             # required by hls-plugin-api 0.7.0.0, 2021-02-08
+   - haskell-lsp-types == 0.23.0.0       # required by hls-plugin-api 0.7.0.0, 2021-02-08
+   - lsp-test == 0.11.0.7                # required by hls-plugin-api 0.7.0.0, 2021-02-08
++  - optparse-applicative < 0.16         # needed for niv-0.2.19
+ 
+ package-maintainers:
+   peti:
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index c94d9153359b..345632ddd8b4 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -192102,6 +192102,25 @@ self: {
+        broken = true;
+      }) {};
+ 
++  "optparse-applicative_0_15_1_0" = callPackage
++    ({ mkDerivation, ansi-wl-pprint, base, bytestring, process
++     , QuickCheck, transformers, transformers-compat
++     }:
++     mkDerivation {
++       pname = "optparse-applicative";
++       version = "0.15.1.0";
++       sha256 = "1ws6y3b3f6hsgv0ff0yp6lw4hba1rps4dnvry3yllng0s5gngcsd";
++       revision = "1";
++       editedCabalFile = "0zmhqkd96v2z1ilhqdkd9z4jgsnsxb8yi2479ind8m5zm9363zr9";
++       libraryHaskellDepends = [
++         ansi-wl-pprint base process transformers transformers-compat
++       ];
++       testHaskellDepends = [ base bytestring QuickCheck ];
++       description = "Utilities and combinators for parsing command line options";
++       license = lib.licenses.bsd3;
++       hydraPlatforms = lib.platforms.none;
++     }) {};
++
+   "optparse-applicative" = callPackage
+     ({ mkDerivation, ansi-wl-pprint, base, process, QuickCheck
+      , transformers, transformers-compat
