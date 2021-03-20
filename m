@@ -1,15 +1,20 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.GitAutoFixup: fix too long shebang under darwin
-Date: Sat, 20 Mar 2021 11:15:22 +0000
-Message-ID: <116799.c803292691@nixpkgs.nixlore.dev>
-In-Reply-To: <116799@nixpkgs.nixlore.dev>
-References: <116799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.ftputil: 5.0.0 -> 5.0.1
+Date: Sat, 20 Mar 2021 12:20:04 +0000
+Message-ID: <116825.c803300981@nixpkgs.nixlore.dev>
+In-Reply-To: <116825@nixpkgs.nixlore.dev>
+References: <116825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116799#issuecomment-803292691
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116825#issuecomment-803300981
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Can you test on darwin pls? My darwin machine is unavailable today :-/
+Result of `nixpkgs-review pr 116825` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.ftputil
+- python39Packages.ftputil
