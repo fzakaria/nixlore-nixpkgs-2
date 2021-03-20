@@ -1,31 +1,20 @@
-From: "Konrad Borowski" <konrad@borowski.pw>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] snes9x-gtk: update homepage URL to use HTTPS
-Date: Sat, 20 Mar 2021 10:30:43 +0000
-Message-ID: <117019.patch.29ca7e63f817@nixpkgs.nixlore.dev>
-In-Reply-To: <117019@nixpkgs.nixlore.dev>
-References: <117019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.iaqualink: init at 0.4.0
+Date: Sat, 20 Mar 2021 10:39:05 +0000
+Message-ID: <117013.c803288188@nixpkgs.nixlore.dev>
+In-Reply-To: <117013@nixpkgs.nixlore.dev>
+References: <117013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117019/commits/29ca7e63f81734e5157e884477d4ddd4961d52ee
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117013#issuecomment-803288188
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/snes9x-gtk/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 117013` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/misc/emulators/snes9x-gtk/default.nix b/pkgs/misc/emulators/snes9x-gtk/default.nix
-index 9df813cc4167..3b5cb487f77a 100644
---- a/pkgs/misc/emulators/snes9x-gtk/default.nix
-+++ b/pkgs/misc/emulators/snes9x-gtk/default.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-   preConfigure = "cd gtk";
- 
-   meta = with lib; {
--    homepage = "http://www.snes9x.com";
-+    homepage = "https://www.snes9x.com";
-     description = "Super Nintendo Entertainment System (SNES) emulator";
- 
-     longDescription = ''
+  2 packages built:
+
+- python38Packages.iaqualink
+- python39Packages.iaqualink
