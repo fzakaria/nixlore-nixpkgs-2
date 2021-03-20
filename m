@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foot: 1.6.4 -> 1.7.0
-Date: Sat, 20 Mar 2021 13:27:48 +0000
-Message-ID: <117028.c803318913@nixpkgs.nixlore.dev>
-In-Reply-To: <117028@nixpkgs.nixlore.dev>
-References: <117028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-20.09] popt: 1.16 -> 1.18
+Date: Sat, 20 Mar 2021 13:42:12 +0000
+Message-ID: <117020.c803324017@nixpkgs.nixlore.dev>
+In-Reply-To: <117020@nixpkgs.nixlore.dev>
+References: <117020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117028#issuecomment-803318913
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117020#issuecomment-803324017
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build foot
+The commit you reference in your cherry-pick (6e48e122f3bf2606d8e927cdd0a65d3302834664) isn't the final commit that made it into `master` - it was probably rebase-merged.
