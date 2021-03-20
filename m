@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.luftdaten: 0.6.4 -> 0.6.5
-Date: Sat, 20 Mar 2021 13:29:16 +0000
-Message-ID: <116620.c803319081@nixpkgs.nixlore.dev>
-In-Reply-To: <116620@nixpkgs.nixlore.dev>
-References: <116620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.09] python3Packages.aiohttp: 3.6.2 -> 3.6.3; patch CVE-2021-21330
+Date: Sat, 20 Mar 2021 13:37:45 +0000
+Message-ID: <116568.c803323504@nixpkgs.nixlore.dev>
+In-Reply-To: <116568@nixpkgs.nixlore.dev>
+References: <116568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116620#issuecomment-803319081
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116568#issuecomment-803323504
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116620` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python38Packages.luftdaten
-- python39Packages.luftdaten
+`aiohttp` and a small selection of packages build happily for me, macos 10.14
