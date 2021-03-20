@@ -1,15 +1,33 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.bcc: 0.18.0 -> 0.19.0
-Date: Sat, 20 Mar 2021 17:05:05 +0000
-Message-ID: <117043.c803413157@nixpkgs.nixlore.dev>
-In-Reply-To: <117043@nixpkgs.nixlore.dev>
-References: <117043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/factorio: update admin setting
+Date: Sat, 20 Mar 2021 17:12:09 +0000
+Message-ID: <117044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117043#issuecomment-803413157
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117044
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if this is in-scope for this bump, but one problem I noticed with linuxPackages.bcc is that when using it as a python module, it seemed like there were some import runtime dependencies on `bzip2` (and maybe something else) being on the `PATH` that were not encoded in the bcc nix expression. I noticed this in the context of this script: https://github.com/rmcgibbo/oom-enospc-notify
+###### Motivation for this change
+Friends noticed they couldn't do any admin actions, seems admin settings have been moved into a separate file.
+
+cc @SuperSandro2000
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117044
+base-commit: ce419340d54a58f1d6d8eface1ab814666026dee
