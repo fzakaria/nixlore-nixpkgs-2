@@ -1,17 +1,22 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_systemd:_allow_custom_unit_folders_to_be_config?= =?utf-8?q?ured_with_SYSTEMD=5FUNIT=E2=80=A6?=
-Date: Sat, 20 Mar 2021 12:47:46 +0000
-Message-ID: <116455.c803313144@nixpkgs.nixlore.dev>
-In-Reply-To: <116455@nixpkgs.nixlore.dev>
-References: <116455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pywemo: init at 0.6.4
+Date: Sat, 20 Mar 2021 14:53:20 +0000
+Message-ID: <116256.c803369664@nixpkgs.nixlore.dev>
+In-Reply-To: <116256@nixpkgs.nixlore.dev>
+References: <116256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116455#issuecomment-803313144
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116256#issuecomment-803369664
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any objections integrating this? I have the privileges to do merge this, if nobody objects.
+> Result of `nixpkgs-review pr 116256` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> 2 packages failed to build and are new build failures:
+> 
+>     * python38Packages.pywemo: [plain log](https://termbin.com/iym3y)  |  [pretty log ](https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/83931d74950335faf92df6c93ddba669/raw/index.html)
+> 
+>     * python39Packages.pywemo: log was empty
 
-I have implemented all the feedback given so far. Furthermore, I've been using it for my own use cases already for several days and seems to work just fine.
+Cannot reproduce this test failure.
