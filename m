@@ -1,33 +1,35 @@
-From: "kvtb" <76634406+kvtb@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] less.nix: fix escape
-Date: Sat, 20 Mar 2021 22:17:36 +0000
-Message-ID: <117066.patch.757c617bcc73@nixpkgs.nixlore.dev>
-In-Reply-To: <117066@nixpkgs.nixlore.dev>
-References: <117066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] assh: set version
+Date: Sat, 20 Mar 2021 22:22:54 +0000
+Message-ID: <117067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117066/commits/757c617bcc73993f8874d8be32a687416f890db0
-X-GitHub-Login: vobloeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117067
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-$$ does not escape $
-\$ does
----
- nixos/modules/programs/less.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Set version for `-v` output.
+```bash
+...:~/nixpkgs]$ ./result/bin/assh -v
+assh version 2.11.3 (n/a)
+```
+###### Things done
 
-diff --git a/nixos/modules/programs/less.nix b/nixos/modules/programs/less.nix
-index 75b3e707d576..09cb6030e661 100644
---- a/nixos/modules/programs/less.nix
-+++ b/nixos/modules/programs/less.nix
-@@ -40,7 +40,7 @@ in
-       configFile = mkOption {
-         type = types.nullOr types.path;
-         default = null;
--        example = literalExample "$${pkgs.my-configs}/lesskey";
-+        example = literalExample "\${pkgs.my-configs}/lesskey";
-         description = ''
-           Path to lesskey configuration file.
- 
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117067
+base-commit: 2adc24feb8a2c43505c0d6d1015b1cde2165f9d3
