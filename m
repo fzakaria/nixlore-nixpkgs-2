@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nano-wallet: 20.0 -> 21.3
-Date: Sat, 20 Mar 2021 19:40:52 +0000
-Message-ID: <116780.merged.1616269252@nixpkgs.nixlore.dev>
-In-Reply-To: <116780@nixpkgs.nixlore.dev>
-References: <116780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.GitAutoFixup: fix too long shebang under darwin
+Date: Sat, 20 Mar 2021 19:43:35 +0000
+Message-ID: <116799.c803453311@nixpkgs.nixlore.dev>
+In-Reply-To: <116799@nixpkgs.nixlore.dev>
+References: <116799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116799#issuecomment-803453311
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96a4b2a14108b4586e2bde597ee2cd6afeef169d.
+> @SuperSandro2000 Can you test on darwin pls? My darwin machine is unavailable today :-/
+
+Tested and works fine.
