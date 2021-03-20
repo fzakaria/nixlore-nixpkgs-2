@@ -1,23 +1,32 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sks: 1.1.6 -> unstable-2021-02-04; use ocaml 4.10
-Date: Sat, 20 Mar 2021 15:43:44 +0000
-Message-ID: <117032.rc598126224@nixpkgs.nixlore.dev>
-In-Reply-To: <117032.rc598123507@nixpkgs.nixlore.dev>
-References: <117032@nixpkgs.nixlore.dev> <117032.rc598123507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mupdf: fix CVE-2021-3407
+Date: Sat, 20 Mar 2021 15:47:06 +0000
+Message-ID: <117040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117032#discussion_r598126224
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117040
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sks/default.nix b/pkgs/servers/sks/default.nix
-> @@ -24,6 +24,10 @@ stdenv.mkDerivation rec {
->      sed -i \
->        -e "s:^LIBDB=.*$:LIBDB=-ldb:g" \
->        Makefile.local
-> +
-> +    make cryptokit-1.7/README.txt
+###### Motivation for this change
+fixes https://github.com/NixOS/nixpkgs/issues/116896
 
-I'm currently debating with myself if we should maybe update to master, it has some compatibility fixes and even drops `camlp4` which is only available for <4.08
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117040
+base-commit: 19f61789773d7c2b7eb52026dd7e8f3cc6dd6637
