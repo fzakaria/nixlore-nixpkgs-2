@@ -1,28 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "matthewmazzanti" <matthewmazzanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/factorio: update admin setting
-Date: Sat, 20 Mar 2021 18:55:39 +0000
-Message-ID: <117044.rc598146760@nixpkgs.nixlore.dev>
-In-Reply-To: <117044.patch.b9df8edfda30@nixpkgs.nixlore.dev>
-References: <117044@nixpkgs.nixlore.dev> <117044.patch.b9df8edfda30@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sphinx: Add missing "packaging" dependency
+Date: Sat, 20 Mar 2021 18:57:26 +0000
+Message-ID: <117050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117044#discussion_r598146760
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117050
+X-GitHub-Login: matthewmazzanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/games/factorio.nix b/nixos/modules/services/games/factorio.nix
-> @@ -35,10 +35,10 @@ let
->      auto_pause = true;
->      only_admins_can_pause_the_game = true;
->      autosave_only_on_server = true;
-> -    admins = [];
->      non_blocking_saving = cfg.nonBlockingSaving;
->    } // cfg.extraSettings;
->    serverSettingsFile = pkgs.writeText "server-settings.json" (builtins.toJSON (filterAttrsRecursive (n: v: v != null) serverSettings));
-> +  serverAdminsFile = pkgs.writeText "server-admins.json" (builtins.toJSON cfg.admins);
+###### Motivation for this change
 
-You are sure it is not server-adminlist.json?
+Upstream sphinx has a dependency on "packaging", which is not duplicated
+in the nix expression, causing build failures on staging.
 
-https://wiki.factorio.com/Multiplayer#Miscellaneous_Tips
+###### Things done
+
+Add dependency to fix this build
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117050
+base-commit: 8e0d42897bcb59e36ecd8a732f9c5153fbb49161
