@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gophernotes: 0.7.1 -> 0.7.2
-Date: Sat, 20 Mar 2021 12:35:46 +0000
-Message-ID: <116930.c803311683@nixpkgs.nixlore.dev>
-In-Reply-To: <116930@nixpkgs.nixlore.dev>
-References: <116930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.09] python3Packages.aiohttp: 3.6.2 -> 3.6.3; patch CVE-2021-21330
+Date: Sat, 20 Mar 2021 12:36:11 +0000
+Message-ID: <116568.c803311736@nixpkgs.nixlore.dev>
+In-Reply-To: <116568@nixpkgs.nixlore.dev>
+References: <116568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116930#issuecomment-803311683
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116568#issuecomment-803311736
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 116930` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- gophernotes
+@FRidh that's more appropriate for `master` isn't it?
