@@ -1,36 +1,100 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.simplisafe-python: init at 9.6.9
-Date: Sat, 20 Mar 2021 22:39:11 +0000
-Message-ID: <117069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.simplisafe-python: init at 9.6.9
+Date: Sat, 20 Mar 2021 22:39:12 +0000
+Message-ID: <117069.patch.6d92b004ceca@nixpkgs.nixlore.dev>
+In-Reply-To: <117069@nixpkgs.nixlore.dev>
+References: <117069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117069/commits/6d92b004ceca0c45055be7c1d1d8721ea0d60055
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python library the SimpliSafe API
-
-https://simplisafe-python.readthedocs.io/
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117069
-base-commit: 2adc24feb8a2c43505c0d6d1015b1cde2165f9d3
+ .../simplisafe-python/default.nix             | 61 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/development/python-modules/simplisafe-python/default.nix
+
+diff --git a/pkgs/development/python-modules/simplisafe-python/default.nix b/pkgs/development/python-modules/simplisafe-python/default.nix
+new file mode 100644
+index 000000000000..5b8925b0a4c6
+--- /dev/null
++++ b/pkgs/development/python-modules/simplisafe-python/default.nix
+@@ -0,0 +1,61 @@
++{ lib
++, aiohttp
++, aresponses
++, asynctest
++, buildPythonPackage
++, fetchFromGitHub
++, poetry-core
++, pytest-asyncio
++, pytest-cov
++, pytestCheckHook
++, python-engineio
++, python-socketio
++, pythonOlder
++, pytz
++, voluptuous
++, websockets
++}:
++
++buildPythonPackage rec {
++  pname = "simplisafe-python";
++  version = "9.6.9";
++  format = "pyproject";
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "bachya";
++    repo = pname;
++    rev = version;
++    sha256 = "1q5w5pvrgj94bzd5wig79l4hipkfrcdah54rvwyi7b8q46gw77sg";
++  };
++
++  nativeBuildInputs = [ poetry-core ];
++
++  propagatedBuildInputs = [
++    aiohttp
++    python-engineio
++    python-socketio
++    pytz
++    voluptuous
++    websockets
++  ];
++
++  checkInputs = [
++    aresponses
++    asynctest
++    pytest-asyncio
++    pytest-cov
++    pytestCheckHook
++  ];
++
++  disabledTestPaths = [ "examples/" ];
++
++  pythonImportsCheck = [ "simplipy" ];
++
++  meta = with lib; {
++    description = "Python library the SimpliSafe API";
++    homepage = "https://simplisafe-python.readthedocs.io/";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3f3f3278e7a5..3b1634921cc8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7631,6 +7631,8 @@ in {
+ 
+   simple-websocket-server = callPackage ../development/python-modules/simple-websocket-server { };
+ 
++  simplisafe-python = callPackage ../development/python-modules/simplisafe-python { };
++
+   simpy = callPackage ../development/python-modules/simpy { };
+ 
+   singledispatch = callPackage ../development/python-modules/singledispatch { };
