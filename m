@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Home Assistant dependencies updates
-Date: Sat, 20 Mar 2021 22:51:30 +0000
-Message-ID: <117062.merged.1616280690@nixpkgs.nixlore.dev>
-In-Reply-To: <117062@nixpkgs.nixlore.dev>
-References: <117062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.simplisafe-python: init at 9.6.9
+Date: Sat, 20 Mar 2021 22:55:39 +0000
+Message-ID: <117069.c803475138@nixpkgs.nixlore.dev>
+In-Reply-To: <117069@nixpkgs.nixlore.dev>
+References: <117069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117062
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117069#issuecomment-803475138
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a41d14475171ff66efa053bc30f1233052c0499.
+Result of `nixpkgs-review pr 117069` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- home-assistant
+
+  2 packages built:
+
+- python38Packages.simplisafe-python
+- python39Packages.simplisafe-python
