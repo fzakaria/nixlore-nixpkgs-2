@@ -1,29 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager: 1.30.0 -> 1.30.2
-Date: Sat, 20 Mar 2021 19:06:53 +0000
-Message-ID: <117030.c803447117@nixpkgs.nixlore.dev>
-In-Reply-To: <117030@nixpkgs.nixlore.dev>
-References: <117030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pure-maps: fix
+Date: Sat, 20 Mar 2021 19:07:19 +0000
+Message-ID: <117045.c803447187@nixpkgs.nixlore.dev>
+In-Reply-To: <117045@nixpkgs.nixlore.dev>
+References: <117045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117030#issuecomment-803447117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117045#issuecomment-803447187
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When evaling with aliases disabled I get the following error:
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-```
-error: --- EvalError ----------------------------------------------------------------------------------------------------------------------------------------------- nix-shellat: (284:9) in file: /home/hotpi/.cache/nixpkgs-review/pr-117030/shell.nix
+Result of `nixpkgs-review pr 117045` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-   283|         xfce."xfce4-netload-plugin"
-   284|         xfce."xfce4notifyd"
-      |         ^
-   285|         xfce."xfce4panel"
+3 packages built:
 
-attribute 'xfce4notifyd' missing
-(use '--show-trace' to show detailed location information)
-```
-
-which is most likely unrelated.
+- pure-maps
+- python38Packages.geomag
+- python39Packages.geomag
