@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python37Packages.tensorflow-bin_2: fix tensorflow-bin_2 on mac
-Date: Sat, 20 Mar 2021 19:48:11 +0000
-Message-ID: <116496.r616939799@nixpkgs.nixlore.dev>
-In-Reply-To: <116496@nixpkgs.nixlore.dev>
-References: <116496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] findutils: 4.7.0 -> 4.8.0
+Date: Sat, 20 Mar 2021 20:00:35 +0000
+Message-ID: <116075.c803455526@nixpkgs.nixlore.dev>
+In-Reply-To: <116075@nixpkgs.nixlore.dev>
+References: <116075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116496#pullrequestreview-616939799
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116075#issuecomment-803455526
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I should specify I cherry-picked these commits onto master - I'm not too hot on doing a full bootstrap just to see that there are unrelated failures in staging :/
 
-Did you try ``__darwinAllowLocalNetworking = true;``?
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Also, I'm not sure how you installed nix on darwin, but I get best results with a multi-user install with sandboxing enabled.
