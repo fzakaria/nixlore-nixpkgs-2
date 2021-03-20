@@ -1,25 +1,15 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] openblas: apply patch to prevent SIGILL on aarch64
-Date: Sat, 20 Mar 2021 03:39:54 +0000
-Message-ID: <117004.rc598056276@nixpkgs.nixlore.dev>
-In-Reply-To: <117004.patch.022622046b30@nixpkgs.nixlore.dev>
-References: <117004@nixpkgs.nixlore.dev> <117004.patch.022622046b30@nixpkgs.nixlore.dev>
+Date: Sat, 20 Mar 2021 03:40:41 +0000
+Message-ID: <117004.r616879667@nixpkgs.nixlore.dev>
+In-Reply-To: <117004@nixpkgs.nixlore.dev>
+References: <117004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117004#discussion_r598056276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117004#pullrequestreview-616879667
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
-> @@ -116,6 +116,15 @@ stdenv.mkDerivation rec {
->      sha256 = "14jxh0v3jfbw4mfjx4mcz4dd51lyq7pqvh9k8dg94539ypzjr2lj";
->    };
->  
-> +  # remove this when updating from 0.3.13
-
-```suggestion
-  # apply https://github.com/xianyi/OpenBLAS/pull/3060 to fix a crash on arm
-  # remove this when updating from 0.3.14
-```
+I would refer to patch by the commit hash
