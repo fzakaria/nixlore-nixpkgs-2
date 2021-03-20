@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: updates
-Date: Sat, 20 Mar 2021 21:03:58 +0000
-Message-ID: <116595.merged.1616274238@nixpkgs.nixlore.dev>
-In-Reply-To: <116595@nixpkgs.nixlore.dev>
-References: <116595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] maintainers/teams: add kodi team
+Date: Sat, 20 Mar 2021 22:56:02 +0000
+Message-ID: <116806.c803475180@nixpkgs.nixlore.dev>
+In-Reply-To: <116806@nixpkgs.nixlore.dev>
+References: <116806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116595
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116806#issuecomment-803475180
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac1d24c91176805a561116fbc5be249e96180717.
+I have created the @NixOS/kodi team and invited the members from this PR.
