@@ -1,17 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/60] Update Haskell package set to Stackage Nightly 2021-03-21 (plus other fixes)
-Date: Sat, 20 Mar 2021 12:57:39 +0000
-Message-ID: <116965.c803314589@nixpkgs.nixlore.dev>
-In-Reply-To: <116965@nixpkgs.nixlore.dev>
-References: <116965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sc-im: 0.7.0 -> 0.8.0
+Date: Sat, 20 Mar 2021 12:59:44 +0000
+Message-ID: <116975.c803314829@nixpkgs.nixlore.dev>
+In-Reply-To: <116975@nixpkgs.nixlore.dev>
+References: <116975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116965#issuecomment-803314589
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116975#issuecomment-803314829
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-niv has been fixed on `master` (#117023), we should port the fix to `haskell-updates` or merge `master` into here.
+> 2\. String data appears dark, unreadable on terminal.
 
-Also wondering whether it might be the lesser evil to downgrade optparse-applicative?
+I applied upstream patches to solve that.
