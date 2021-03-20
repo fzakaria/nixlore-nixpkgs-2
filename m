@@ -1,15 +1,15 @@
-From: "cyplo" <cyplo@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] genpass: 0.4.9 -> 0.4.12
-Date: Sat, 20 Mar 2021 14:00:15 +0000
-Message-ID: <117018.c803343134@nixpkgs.nixlore.dev>
-In-Reply-To: <117018@nixpkgs.nixlore.dev>
-References: <117018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-20.09] popt: 1.16 -> 1.18
+Date: Sat, 20 Mar 2021 14:01:46 +0000
+Message-ID: <117020.c803345415@nixpkgs.nixlore.dev>
+In-Reply-To: <117020@nixpkgs.nixlore.dev>
+References: <117020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117018#issuecomment-803343134
-X-GitHub-Login: cyplo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117020#issuecomment-803345415
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks ! should be done now @fabaff :)
+It's possible we'd be able to simply apply https://github.com/rpm-software-management/popt/commit/74bc72a1bfc1e713672ac01cdbae4123d5ad333f as a patch, but it's unclear so it's probably better to be safe than sorry.
