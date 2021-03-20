@@ -1,22 +1,31 @@
-From: "mschwaig" <mschwaig@users.noreply.github.com>
+From: "cyplo" <cyplo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openblas: apply patch to prevent SIGILL on aarch64
-Date: Sat, 20 Mar 2021 10:03:35 +0000
-Message-ID: <117004.rc598091405@nixpkgs.nixlore.dev>
-In-Reply-To: <117004.rc598056276@nixpkgs.nixlore.dev>
-References: <117004@nixpkgs.nixlore.dev> <117004.rc598056276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] genpass: 0.4.9 -> 0.4.12
+Date: Sat, 20 Mar 2021 10:07:55 +0000
+Message-ID: <117018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117004#discussion_r598091405
-X-GitHub-Login: mschwaig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117018
+X-GitHub-Login: cyplo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
-> @@ -116,6 +116,15 @@ stdenv.mkDerivation rec {
->      sha256 = "14jxh0v3jfbw4mfjx4mcz4dd51lyq7pqvh9k8dg94539ypzjr2lj";
->    };
->  
-> +  # remove this when updating from 0.3.13
+###### Motivation for this change
 
-I have changed the comment so that it's accurate again in https://github.com/NixOS/nixpkgs/pull/117004/commits/7d472d8ecafa28851e142e8ceef8b65a48b35c9d.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117018
+base-commit: a04bdd8fbe386dc3b2d3635db18aa83d2e4279c1
