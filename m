@@ -1,46 +1,35 @@
-From: "Mauricio Collares" <mauricio@collares.org>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtksourceview4: fix intermittent "resource not found" build errors
-Date: Sat, 20 Mar 2021 18:42:21 +0000
-Message-ID: <117047.patch.380220c3c20e@nixpkgs.nixlore.dev>
-In-Reply-To: <117047@nixpkgs.nixlore.dev>
-References: <117047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mksh: fix license
+Date: Sat, 20 Mar 2021 18:47:59 +0000
+Message-ID: <117048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117047/commits/380220c3c20ed6e7c62bcd9ea58f10c665ef557e
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117048
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gtksourceview/4.x.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+According to official documentation (http://www.mirbsd.org/TaC-mksh.txt), mksh
+licensing changes according to build-time configuration. According to it, the
+license was changed.
 
-diff --git a/pkgs/development/libraries/gtksourceview/4.x.nix b/pkgs/development/libraries/gtksourceview/4.x.nix
-index 72646fc198bb..9ead894e0d25 100644
---- a/pkgs/development/libraries/gtksourceview/4.x.nix
-+++ b/pkgs/development/libraries/gtksourceview/4.x.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, pkg-config, atk, cairo, glib, gtk3, pango, fribidi, vala
-+{ lib, stdenv, fetchurl, fetchpatch, pkg-config, atk, cairo, glib, gtk3, pango, fribidi, vala
- , libxml2, perl, gettext, gnome3, gobject-introspection, dbus, xvfb_run, shared-mime-info
- , meson, ninja }:
- 
-@@ -26,7 +26,16 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ atk cairo glib pango fribidi libxml2 ];
- 
--  patches = [ ./4.x-nix_share_path.patch ];
-+  patches = [
-+    ./4.x-nix_share_path.patch
-+
-+    # fixes intermittent "gtksourceview-gresources.h: no such file" errors
-+    (fetchpatch {
-+      name = "ensure-access-to-resources-in-corelib-build.patch";
-+      url = "https://gitlab.gnome.org/GNOME/gtksourceview/-/commit/9bea9d1c4a56310701717bb106c52a5324ee392a.patch";
-+      sha256 = "sha256-rSB6lOFEyz58HfOSj7ZM48/tHxhqbtWWbh60JuySAZ0=";
-+    })
-+  ];
- 
-   enableParallelBuilding = true;
- 
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117048
+base-commit: 3102a54e171f88c7dce3aabcfc66dd5e0def4c0c
