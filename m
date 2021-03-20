@@ -1,17 +1,27 @@
 From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nano-wallet: 20.0 -> 21.3
-Date: Sat, 20 Mar 2021 09:56:47 +0000
-Message-ID: <116780.c803282035@nixpkgs.nixlore.dev>
-In-Reply-To: <116780@nixpkgs.nixlore.dev>
-References: <116780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.nbconvert: include templates in search paths
+Date: Sat, 20 Mar 2021 10:03:51 +0000
+Message-ID: <116937.rc598091431@nixpkgs.nixlore.dev>
+In-Reply-To: <116937.rc597816475@nixpkgs.nixlore.dev>
+References: <116937@nixpkgs.nixlore.dev> <116937.rc597816475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116780#issuecomment-803282035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116937#discussion_r598091431
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Do you mean this: https://github.com/NixOS/nixpkgs/pull/116780/checks?check_run_id=2146441484
+> diff --git a/pkgs/development/python-modules/nbconvert/default.nix b/pkgs/development/python-modules/nbconvert/default.nix
+> @@ -30,6 +31,16 @@ buildPythonPackage rec {
+> [...]
+> +  patches = [
+> +    ./templates.patch
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteAllInPlace ./nbconvert/exporters/templateexporter.py
+> +  '';
+> +
 
-It just seems to timeout. It really takes a long time to build nano-wallet. On my machines about 30-40min I guess. So, I suppose, it might timeout because of 3600s limit. Not sure, but that's how it looks to me. Can't see any real failure, just a timeout.
+Thanks, nice to know about `placeholder`! :+1: So, did I now understand correctly that I shouldn't make the change requested by @SuperSandro2000 because it wouldn't work (because `out = placeholder "out"` would use the output path of the patched patch, not the output path of nbconvert)?
