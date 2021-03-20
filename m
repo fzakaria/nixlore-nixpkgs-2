@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3.pkgs.cssutils: 2.0.0 -> 2.2.0
-Date: Sat, 20 Mar 2021 15:36:55 +0000
-Message-ID: <116082.rc598125511@nixpkgs.nixlore.dev>
+Date: Sat, 20 Mar 2021 15:43:09 +0000
+Message-ID: <116082.rc598126144@nixpkgs.nixlore.dev>
 In-Reply-To: <116082.rc593435908@nixpkgs.nixlore.dev>
 References: <116082@nixpkgs.nixlore.dev> <116082.rc593435908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116082#discussion_r598125511
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116082#discussion_r598126144
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    setuptools-scm
 > +    toml
 
-I am not sure if this would cause a duplicated input or another error when staging ist merged.
+No, that's not a problem.
