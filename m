@@ -1,15 +1,21 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ocamlPackages: recurse into all ocamlPackages sets
-Date: Sat, 20 Mar 2021 14:14:16 +0000
-Message-ID: <115246.c803356891@nixpkgs.nixlore.dev>
+Date: Sat, 20 Mar 2021 14:18:35 +0000
+Message-ID: <115246.c803358708@nixpkgs.nixlore.dev>
 In-Reply-To: <115246@nixpkgs.nixlore.dev>
 References: <115246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115246#issuecomment-803356891
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115246#issuecomment-803358708
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~4.04 should be removed for this one: https://www.cvedetails.com/cve/CVE-2017-9772/~ 4.04.2 seems to fix it, though I'm not sure we should keep a 4 year old version of a compiler which has had lots of more recent releases.
+I'm not too happy with the current state of this PR. It looks like what we have now should actually work, but it has the following annoyances:
+
+* We have to maintain the whitelist
+* We need to override packages exposed in `all-packages.nix` to revert the `hydraPlatforms = [];` for every package we expose or add them to the whitelist which means building them for _every_ set.
+* The override doing a `mapAttrs` over the entire set is probably not good for eval time as well.
+
+Another option I could imagine would be only adding `recurseIntoAttrs` for some sets like say >= 4.08 and gradually trying to get rid of the older sets although it seems this will require a bit of patching for some stuff we have in top level.
