@@ -1,17 +1,44 @@
-From: "mbrgm" <mbrgm@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appdaemon: fix astral dependency
-Date: Sat, 20 Mar 2021 10:08:35 +0000
-Message-ID: <116777.c803283673@nixpkgs.nixlore.dev>
-In-Reply-To: <116777@nixpkgs.nixlore.dev>
-References: <116777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.nbconvert: include templates in search paths
+Date: Sat, 20 Mar 2021 10:11:49 +0000
+Message-ID: <116937.rc598092175@nixpkgs.nixlore.dev>
+In-Reply-To: <116937.rc597816475@nixpkgs.nixlore.dev>
+References: <116937@nixpkgs.nixlore.dev> <116937.rc597816475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116777#issuecomment-803283673
-X-GitHub-Login: mbrgm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116937#discussion_r598092175
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we use the patches from [AppDaemon/appdaemon#1168](https://github.com/AppDaemon/appdaemon/pull/1168) instead?
+> diff --git a/pkgs/development/python-modules/nbconvert/default.nix b/pkgs/development/python-modules/nbconvert/default.nix
+> @@ -30,6 +31,16 @@ buildPythonPackage rec {
+> [...]
+> +  patches = [
+> +    ./templates.patch
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteAllInPlace ./nbconvert/exporters/templateexporter.py
+> +  '';
+> +
 
-Sure... however upstream author is planning to release a new version soon (https://github.com/AppDaemon/appdaemon/issues/1217) and my motivation to rebase the patch you mentioned and re-author this PR is quite low regarding it would only be effective for a few days and I have a solution in place already. So I'd either stay with this fix or close the PR to wait for the new appdaemon version.
+Indeed, that's what happens. Using this:
+
+```
+  patches = [
+    (substituteAll {
+      src = ./templates.patch;
+      out = placeholder "out";
+    })
+  ];
+```
+
+I get the following line in the final output:
+
+```
+        root_dirs.append(os.path.join("/nix/store/nwvxx6bc870aj89p3vkwsrm5fp6xji2b-templates.patch", "share", "jupyter"))
+```
+
+So, indeed, it's not pointing to nbconvert but the patch.
