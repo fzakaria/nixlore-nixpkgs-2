@@ -1,19 +1,18 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 2.22.0 -> 2.23.2
-Date: Sat, 20 Mar 2021 22:15:00 +0000
-Message-ID: <117060.c803471152@nixpkgs.nixlore.dev>
-In-Reply-To: <117060@nixpkgs.nixlore.dev>
-References: <117060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] less.nix: fix escape
+Date: Sat, 20 Mar 2021 22:17:35 +0000
+Message-ID: <117066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117060#issuecomment-803471152
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117066
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117060` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+`$$` does not escape `$`
+`\$` does
 
-  1 package failed to build:
-
-- pulumi-bin
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117066
+base-commit: 2adc24feb8a2c43505c0d6d1015b1cde2165f9d3
