@@ -1,36 +1,15 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] nixos/doc: Fix release notes syntax
-Date: Sat, 20 Mar 2021 09:18:05 +0000
-Message-ID: <117015.patch.b19f08ec61c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] Merge branch 'staging-next' into staging
+Date: Sat, 20 Mar 2021 09:18:06 +0000
+Message-ID: <117015.patch.a16ce801935c@nixpkgs.nixlore.dev>
 In-Reply-To: <117015@nixpkgs.nixlore.dev>
 References: <117015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117015/commits/b19f08ec61c731c18cd12090af9bed24111362e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117015/commits/a16ce801935ce8b6e47f9716bfaeb62e4e4c7fda
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2105.xml | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
-index 39b441a0049b..8a6343123b1e 100644
---- a/nixos/doc/manual/release-notes/rl-2105.xml
-+++ b/nixos/doc/manual/release-notes/rl-2105.xml
-@@ -58,10 +58,10 @@
-     </para>
-    </listitem>
-    <listitem>
--    </para>
--    Python optimizations were disabled again. Builds with optimizations enabled
--    are not reproducible. Optimizations can now be enabled with an option.
-     <para>
-+     Python optimizations were disabled again. Builds with optimizations enabled
-+     are not reproducible. Optimizations can now be enabled with an option.
-+    </para>
-    </listitem>
-   </itemizedlist>
-  </section>
+[nixlore: commit a16ce801935ce8b6e47f9716bfaeb62e4e4c7fda is a merge and has no patch of its own.]
