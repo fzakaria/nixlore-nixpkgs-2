@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] assh: set version
-Date: Sat, 20 Mar 2021 23:48:34 +0000
-Message-ID: <117067.merged.1616284114@nixpkgs.nixlore.dev>
-In-Reply-To: <117067@nixpkgs.nixlore.dev>
-References: <117067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.simplisafe-python: init at 9.6.9
+Date: Sat, 20 Mar 2021 23:50:44 +0000
+Message-ID: <117069.c803480971@nixpkgs.nixlore.dev>
+In-Reply-To: <117069@nixpkgs.nixlore.dev>
+References: <117069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117067
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117069#issuecomment-803480971
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df4a9849fe3a5b1c43b56ab7a55d8b19bcc18864.
+Result of `nixpkgs-review pr 117069` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- home-assistant
+- python38Packages.simplisafe-python
+- python39Packages.simplisafe-python
