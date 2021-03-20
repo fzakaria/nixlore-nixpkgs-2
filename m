@@ -1,24 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "matthewmazzanti" <matthewmazzanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mapbox-gl-native: use upstream version plus patch
-Date: Sat, 20 Mar 2021 19:30:28 +0000
-Message-ID: <117052.c803451718@nixpkgs.nixlore.dev>
-In-Reply-To: <117052@nixpkgs.nixlore.dev>
-References: <117052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssh: Fix cross-compile regression from c99c499
+Date: Sat, 20 Mar 2021 19:34:14 +0000
+Message-ID: <117053.rc598150798@nixpkgs.nixlore.dev>
+In-Reply-To: <117053.rc598149422@nixpkgs.nixlore.dev>
+References: <117053@nixpkgs.nixlore.dev> <117053.rc598149422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117052#issuecomment-803451718
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117053#discussion_r598150798
+X-GitHub-Login: matthewmazzanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
+> @@ -8,6 +8,9 @@
+>  }:
+>  
+>  { lib, stdenv
+> +# This *is* correct, though unusual. as a way of getting krb5-config from the
+> +# pacakge without splicing See: https://github.com/NixOS/nixpkgs/pull/107606
 
-Result of `nixpkgs-review pr 117052` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-3 packages built:
-
-- mapbox-gl-native
-- mapbox-gl-qml
-- pure-maps
+Running with "buildPackages" instead of "pkgs" fails with the same error as the unpatched version. I'll admit that I'm new to the whole cross compiling on nix business, so I don't quite understand why.
