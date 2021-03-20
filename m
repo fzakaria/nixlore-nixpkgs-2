@@ -1,46 +1,34 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] dnsmasq: fix cross-compilation
-Date: Sat, 20 Mar 2021 09:18:23 +0000
-Message-ID: <117015.patch.b12f16f28370@nixpkgs.nixlore.dev>
-In-Reply-To: <117015@nixpkgs.nixlore.dev>
-References: <117015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lmdb: 0.9.25 -> 0.9.28
+Date: Sat, 20 Mar 2021 09:25:26 +0000
+Message-ID: <117016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117015/commits/b12f16f28370887a619716b96e9a5b2236ebcf0a
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117016
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is done by specifying pkg-config in the makeFlags, ensuring that
-the correct pkg-config is injected.
+https://github.com/LMDB/lmdb/blob/LMDB_0.9.28/libraries/liblmdb/CHANGES
 
-Depends on changes that are currently only in staging:
+- - -
+I think it's pretty safe (and seems to work for me), but let me open a PR for a few days.
 
-- 07ecf87693fec1032c19ba1f5b41dc9cf260abb2
-- 4f6ec19dbc322d7ce8df9108b76e0db79682353e
+###### Things done
 
-See https://github.com/NixOS/nixpkgs/pull/114902 for those changes.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/tools/networking/dnsmasq/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/networking/dnsmasq/default.nix b/pkgs/tools/networking/dnsmasq/default.nix
-index d8f4285e0b81..a9e4b1390a15 100644
---- a/pkgs/tools/networking/dnsmasq/default.nix
-+++ b/pkgs/tools/networking/dnsmasq/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchurl, pkg-config, dbus, nettle, fetchpatch
--, libidn, libnetfilter_conntrack }:
-+, libidn, libnetfilter_conntrack, buildPackages }:
- 
- with lib;
- let
-@@ -33,6 +33,7 @@ stdenv.mkDerivation rec {
-     "BINDIR=$(out)/bin"
-     "MANDIR=$(out)/man"
-     "LOCALEDIR=$(out)/share/locale"
-+    "PKG_CONFIG=${buildPackages.pkg-config}/bin/${buildPackages.pkg-config.targetPrefix}pkg-config"
-   ];
- 
-   hardeningEnable = [ "pie" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/117016
+base-commit: 8e32d8739dd3d704308872adf6c1647422cecbca
