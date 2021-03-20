@@ -1,30 +1,42 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] !fixup simplify zipListsWith call
-Date: Sat, 20 Mar 2021 23:01:11 +0000
-Message-ID: <117073.patch.726db56d68cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] !fixup add nixos tests to passthru.tests
+Date: Sat, 20 Mar 2021 23:01:12 +0000
+Message-ID: <117073.patch.19225b869015@nixpkgs.nixlore.dev>
 In-Reply-To: <117073@nixpkgs.nixlore.dev>
 References: <117073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117073/commits/726db56d68cc5c017b9fe58600543825655f362e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117073/commits/19225b869015d37a14d7c6604a7ef89808d270eb
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/inspircd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/irc/inspircd/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/tests/inspircd.nix b/nixos/tests/inspircd.nix
-index ceeca970f5fe..f4d82054011c 100644
---- a/nixos/tests/inspircd.nix
-+++ b/nixos/tests/inspircd.nix
-@@ -88,6 +88,6 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
-       # to the next one.
-     '' + lib.concatStrings
-       (reduce
--        (a: b: lib.zipListsWith (cs: c: cs + "\n" + c) a b)
-+        (lib.zipListsWith (cs: c: cs + c))
-         (builtins.map clientScript clients));
- })
+diff --git a/pkgs/servers/irc/inspircd/default.nix b/pkgs/servers/irc/inspircd/default.nix
+index 6339ca67b939..f907e337ce6d 100644
+--- a/pkgs/servers/irc/inspircd/default.nix
++++ b/pkgs/servers/irc/inspircd/default.nix
+@@ -61,7 +61,7 @@ in
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
++, nixosTests
+ , perl
+ , pkg-config
+ , libargon2
+@@ -192,6 +192,10 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  passthru.tests = {
++    nixos-test = nixosTests.inspircd;
++  };
++
+   meta = {
+     description = "A modular C++ IRC server";
+     license = [ lib.licenses.gpl2Only ]
