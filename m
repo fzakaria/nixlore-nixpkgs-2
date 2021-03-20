@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pure-maps: init at 2.6.0
-Date: Sat, 20 Mar 2021 19:02:39 +0000
-Message-ID: <107836.c803446306@nixpkgs.nixlore.dev>
-In-Reply-To: <107836@nixpkgs.nixlore.dev>
-References: <107836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.jupyterlab: 2.2.9 -> 3.0.11
+Date: Sat, 20 Mar 2021 19:29:26 +0000
+Message-ID: <107869.merged.1616268566@nixpkgs.nixlore.dev>
+In-Reply-To: <107869@nixpkgs.nixlore.dev>
+References: <107869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107836#issuecomment-803446306
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107869
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/117052.
+Merged into master as 3510e3710f7e241ca6cd96d99e8d4064dd5a16fd.
