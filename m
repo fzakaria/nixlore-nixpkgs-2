@@ -1,21 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.aionotion: init at 3.0.1
-Date: Sat, 20 Mar 2021 23:10:30 +0000
-Message-ID: <117070.c803476502@nixpkgs.nixlore.dev>
-In-Reply-To: <117070@nixpkgs.nixlore.dev>
-References: <117070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] inspircd: init at 3.9.0
+Date: Sat, 20 Mar 2021 23:12:00 +0000
+Message-ID: <117073.rc598174811@nixpkgs.nixlore.dev>
+In-Reply-To: <117073.patch.19225b869015@nixpkgs.nixlore.dev>
+References: <117073@nixpkgs.nixlore.dev> <117073.patch.19225b869015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117070#issuecomment-803476502
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117073#discussion_r598174811
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117070` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/irc/inspircd/default.nix b/pkgs/servers/irc/inspircd/default.nix
+> @@ -0,0 +1,192 @@
+> [...]
+> +    "ssl_gnutls"
+> +  ] ++ lib.optionals (compatible lib stdenv.cc.libc) libcModules;
+> +
+> +in
+> +
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
 
-  3 packages built:
-
-- home-assistant
-- python38Packages.aionotion
-- python39Packages.aionotion
+I’d move the package header to the top, to not confuse any automatic scripts people might run.
