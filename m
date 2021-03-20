@@ -1,21 +1,29 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kodi.packages.jellyfin: init at 0.7.1, a few fixups
-Date: Sat, 20 Mar 2021 23:00:55 +0000
-Message-ID: <117034.rc598170477@nixpkgs.nixlore.dev>
-In-Reply-To: <117034.rc598121951@nixpkgs.nixlore.dev>
-References: <117034@nixpkgs.nixlore.dev> <117034.rc598121951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mapbox-gl-native: use upstream version plus patch
+Date: Sat, 20 Mar 2021 23:01:56 +0000
+Message-ID: <117052.rc598170523@nixpkgs.nixlore.dev>
+In-Reply-To: <117052.patch.42f157fd07d8@nixpkgs.nixlore.dev>
+References: <117052@nixpkgs.nixlore.dev> <117052.patch.42f157fd07d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117034#discussion_r598170477
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117052#discussion_r598170523
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi-packages/jellyfin/default.nix b/pkgs/applications/video/kodi-packages/jellyfin/default.nix
-> @@ -0,0 +1,49 @@
-> +{ lib, addonDir, buildKodiAddon, fetchFromGitHub, python3, requests, dateutil, six, kodi-six, signals }:
-> +let
-> +  python = python3.withPackages (p: with p; [ pyyaml ]);
+> diff --git a/pkgs/development/libraries/mapbox-gl-native/default.nix b/pkgs/development/libraries/mapbox-gl-native/default.nix
+> @@ -1,20 +1,38 @@
+> [...]
+> +    rev = "maps-v${version}";
+> +    sha256 = "027rw23yvd5a6nl9b5hsanddc44nyb17l2whdcq9fxb9n6vcda4c";
+>      fetchSubmodules = true;
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "add-support-for-using-qmapboxgl-as-proper-cmake-dependency.patch";
 
-Definitely good points :+1:
+This commit is actually called "Add support for qmapboxgl installation"
+
+I think we should also add ["add-support-for-using-qmapboxgl-as-proper-cmake-dependency"](https://github.com/mapbox/mapbox-gl-native/pull/16591/commits/ab27b9b8207754ef731b588d187c470ffb084455) from the same PR as the first patch too: with it, I believe we'll be able to update to the latest mapbox-gl-qml version, switch to building mapbox-gl-qml with cmake and drop some hacks.
