@@ -1,19 +1,28 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yq-go: add simple test
-Date: Sat, 20 Mar 2021 02:52:35 +0000
-Message-ID: <117005.c803232279@nixpkgs.nixlore.dev>
-In-Reply-To: <117005@nixpkgs.nixlore.dev>
-References: <117005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openblas: apply patch to prevent SIGILL on aarch64
+Date: Sat, 20 Mar 2021 03:37:52 +0000
+Message-ID: <117004.rc598056087@nixpkgs.nixlore.dev>
+In-Reply-To: <117004.patch.022622046b30@nixpkgs.nixlore.dev>
+References: <117004@nixpkgs.nixlore.dev> <117004.patch.022622046b30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117005#issuecomment-803232279
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117004#discussion_r598056087
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using `installCheckPhase` makes this a bit simpler and it's run as part of the build not a separate step.
+> diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
+> @@ -116,6 +116,15 @@ stdenv.mkDerivation rec {
+>      sha256 = "14jxh0v3jfbw4mfjx4mcz4dd51lyq7pqvh9k8dg94539ypzjr2lj";
+>    };
+>  
+> +  # remove this when updating from 0.3.13
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "label-get_cpu_ftr-as-volatile.patch";
+> +      url = "https://github.com/xianyi/OpenBLAS/pull/3060.patch";
 
-https://github.com/NixOS/nixpkgs/blob/d600f006643e074c2ef1d72e462e218b647a096c/pkgs/tools/text/ripgrep/default.nix#L39-L47
-
-https://github.com/NixOS/nixpkgs/blob/d600f006643e074c2ef1d72e462e218b647a096c/pkgs/applications/misc/dasel/default.nix#L23-L32
+```suggestion
+      url = "https://github.com/xianyi/OpenBLAS/commit/6fe0f1fab9d6a7f46d71d37ebb210fbf56924fbc.diff";
+```
