@@ -1,50 +1,42 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_071/100]_gtk3:_3.24.26_=E2=86=92_3.24.27?=
-Date: Sat, 20 Mar 2021 09:17:54 +0000
-Message-ID: <117015.patch.4fc9a95b48b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] gnome3.dconf-editor: 3.38.0 -> 3.38.2, cleanup
+Date: Sat, 20 Mar 2021 09:17:55 +0000
+Message-ID: <117015.patch.64ecd414fdea@nixpkgs.nixlore.dev>
 In-Reply-To: <117015@nixpkgs.nixlore.dev>
 References: <117015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117015/commits/4fc9a95b48b394c9cbbbc05ca965aaeb2a93b76a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117015/commits/64ecd414fdeabe3949b7574b5c68fcd3f520c0e0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also add GNOME to maintainers.
 ---
- pkgs/development/libraries/gtk/3.x.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/desktops/gnome-3/core/dconf-editor/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
-index 6bfc22399f38..d1e478ded262 100644
---- a/pkgs/development/libraries/gtk/3.x.nix
-+++ b/pkgs/development/libraries/gtk/3.x.nix
-@@ -62,7 +62,7 @@ in
+diff --git a/pkgs/desktops/gnome-3/core/dconf-editor/default.nix b/pkgs/desktops/gnome-3/core/dconf-editor/default.nix
+index 4e7892c048f9..1374cfc9358a 100644
+--- a/pkgs/desktops/gnome-3/core/dconf-editor/default.nix
++++ b/pkgs/desktops/gnome-3/core/dconf-editor/default.nix
+@@ -1,15 +1,13 @@
+ { lib, stdenv, fetchurl, meson, ninja, vala, libxslt, pkg-config, glib, gtk3, gnome3, python3, dconf
+ , libxml2, gettext, docbook_xsl, wrapGAppsHook, gobject-introspection }:
  
- stdenv.mkDerivation rec {
-   pname = "gtk+3";
--  version = "3.24.26";
-+  version = "3.24.27";
- 
-   outputs = [ "out" "dev" ] ++ lib.optional withGtkDoc "devdoc";
-   outputBin = "dev";
-@@ -74,7 +74,7 @@ stdenv.mkDerivation rec {
+-let
++stdenv.mkDerivation rec {
+   pname = "dconf-editor";
+-  version = "3.38.0";
+-in stdenv.mkDerivation rec {
+-  name = "${pname}-${version}";
++  version = "3.38.2";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gtk+/${lib.versions.majorMinor version}/gtk+-${version}.tar.xz";
--    sha256 = "1sgizys2bdvdrv9msx3p8s6iwcyqzxamq4dxd9dx45ddbkfb5h9c";
-+    sha256 = "09ksflq5j257bf5zn8q2nnf2flicg9qqgfy7za79z7rkf1shc77p";
+-    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "1d1y33c6fm86xz9xbh3bfz4y2pyas01a58lmirmdx0lh6yd292bd";
++    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    sha256 = "sha256-ElPa2H5iE/vzE/+eydxDWKobECYfKAcsHcDgmXuS+DU=";
    };
  
-   patches = [
-@@ -228,7 +228,7 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = "https://www.gtk.org/";
-     license = licenses.lgpl2Plus;
--    maintainers = with maintainers; [ raskin lethalman worldofpeace ];
-+    maintainers = with maintainers; [ raskin ] ++ teams.gnome.members;
-     platforms = platforms.all;
-     changelog = "https://gitlab.gnome.org/GNOME/gtk/-/raw/${version}/NEWS";
-   };
+   nativeBuildInputs = [
