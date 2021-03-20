@@ -1,37 +1,52 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] popt: 1.16 -> 1.18
-Date: Sat, 20 Mar 2021 10:59:03 +0000
-Message-ID: <117020.patch.bf59c472412c@nixpkgs.nixlore.dev>
-In-Reply-To: <117020@nixpkgs.nixlore.dev>
-References: <117020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] genpass: 0.4.9 -> 0.4.12
+Date: Sat, 20 Mar 2021 11:00:10 +0000
+Message-ID: <117018.c803290822@nixpkgs.nixlore.dev>
+In-Reply-To: <117018@nixpkgs.nixlore.dev>
+References: <117018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117020/commits/bf59c472412cc562b0b7de7cd7c5fcf6d5d728ea
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117018#issuecomment-803290822
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2e4e20f4f69fd08c81dc7d3ed4186ce91fa26b42)
----
- pkgs/development/libraries/popt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 117018` at 4872f7a3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/popt/default.nix b/pkgs/development/libraries/popt/default.nix
-index b04a2242ab7a..1c6fdb6da7c7 100644
---- a/pkgs/development/libraries/popt/default.nix
-+++ b/pkgs/development/libraries/popt/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "popt";
--  version = "1.16";
-+  version = "1.18";
- 
-   src = fetchurl {
-     url = "mirror://debian/pool/main/p/popt/popt_${version}.orig.tar.gz";
--    sha256 = "1j2c61nn2n351nhj4d25mnf3vpiddcykq005w2h6kw79dwlysa77";
-+    sha256 = "1lf5zlj5rbg6s4bww7hbhpca97prgprnarx978vcwa0bl81vqnai";
-   };
- 
-   patches = stdenv.lib.optionals stdenv.isCygwin [
+  1 package built successfully:
+
+- genpass <https://gist.github.com/c428a76eaa4ee0cf8c93d00d5be468d3>
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`agpl3` is a deprecated license, check if project uses `agpl3Plus` or `agpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/security/genpass/default.nix:25:5:
+```
+   |
+25 |     license = licenses.agpl3;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 117018` at 4872f7a3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- genpass <https://gist.github.com/5dc2ae1d0f5d887c3a654f45bb88497b>
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`agpl3` is a deprecated license, check if project uses `agpl3Plus` or `agpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/security/genpass/default.nix:25:5:
+```
+   |
+25 |     license = licenses.agpl3;
+   |     ^
+```
