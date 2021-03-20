@@ -1,17 +1,35 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tex" <tex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] pythonPackages.graphite-web: update dependencies
-Date: Sat, 20 Mar 2021 20:13:33 +0000
-Message-ID: <117056.c803457016@nixpkgs.nixlore.dev>
-In-Reply-To: <117056@nixpkgs.nixlore.dev>
-References: <117056@nixpkgs.nixlore.dev>
+Subject: nix-shell with xonsh
+Date: Sat, 20 Mar 2021 20:20:05 +0000
+Message-ID: <117057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117056#issuecomment-803457016
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117057
+X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
+So I set xonsh as default shell with
 
-I have no clue how https://github.com/graphite-project/graphite-web/blob/1.1.7/tox.ini#L20 works and I also don't which module I would try importing for `pythonImportsCheck`.
+```
+  users.defaultUserShell = "/run/current-system/sw/bin/xonsh";
+```
+
+but when I do this
+
+```
+xonsh> nix-shell -p gcc
+bash: cannot set terminal process group (-1): Inappropriate ioctl for device
+bash: no job control in this shell
+bash>
+```
+
+it gets me to bash. I would expect xonsh. Also it prints some weird error messages, but the package is installed and works.
+
+Also now if I run nvim, it gets arror keys and other non-ascii characters incorrectly and tries print them instead of process them as it should.
+
+Any idea?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/117057
