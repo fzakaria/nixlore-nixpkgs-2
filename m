@@ -1,50 +1,36 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] makemkv: 1.15.4 -> 1.16.3
-Date: Sat, 20 Mar 2021 08:23:23 +0000
-Message-ID: <117012.patch.d6fc82e87716@nixpkgs.nixlore.dev>
-In-Reply-To: <117012@nixpkgs.nixlore.dev>
-References: <117012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.iaqualink: init at 0.4.0
+Date: Sat, 20 Mar 2021 09:01:32 +0000
+Message-ID: <117013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117012/commits/d6fc82e877166ca84b7373c07d54e889c5fe2a44
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117013
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
+###### Motivation for this change
+Python library for Jandy iAqualink
 
-https://www.makemkv.com/download/
+https://github.com/flz/iaqualink-py
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/applications/video/makemkv/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/video/makemkv/default.nix b/pkgs/applications/video/makemkv/default.nix
-index cec6468c43be..817daf31d0aa 100644
---- a/pkgs/applications/video/makemkv/default.nix
-+++ b/pkgs/applications/video/makemkv/default.nix
-@@ -13,21 +13,21 @@
- }:
- 
- let
--  version = "1.15.4";
-+  version = "1.16.3";
-   # Using two URLs as the first one will break as soon as a new version is released
-   src_bin = fetchurl {
-     urls = [
-       "http://www.makemkv.com/download/makemkv-bin-${version}.tar.gz"
-       "http://www.makemkv.com/download/old/makemkv-bin-${version}.tar.gz"
-     ];
--    hash = "sha256-Reun5hp7Rnsf6N5yL6iQ1Vbhnz/AKnt/jYRqyOK625o=";
-+    hash = "sha256-G2XceMwiFu4fWT4L3HJzDB/rD3eSX6ko6RdVw72QLzg=";
-   };
-   src_oss = fetchurl {
-     urls = [
-       "http://www.makemkv.com/download/makemkv-oss-${version}.tar.gz"
-       "http://www.makemkv.com/download/old/makemkv-oss-${version}.tar.gz"
-     ];
--    hash = "sha256-gtBi1IRNF5ASk/ZdzkDmOuEIT9gazNaRNCftqbLEP+M=";
-+    hash = "sha256-YUGozP9B6vmWQ4WxctSbezzu+0yLJXNKQk9TwnQF8F0=";
-   };
- in mkDerivation {
-   pname = "makemkv";
+GitHub: https://github.com/NixOS/nixpkgs/pull/117013
+base-commit: 6976cad5c7e95f3061894ddd9e62338ecccb2e81
