@@ -1,43 +1,15 @@
-From: "Austin Seipp" <aseipp@pobox.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] vector: 0.12.0 -> 0.12.1
-Date: Sat, 20 Mar 2021 09:17:50 +0000
-Message-ID: <117015.patch.b527f11db893@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] Merge pull request #116183 from r-ryantm/auto-update/rdma-core
+Date: Sat, 20 Mar 2021 09:17:51 +0000
+Message-ID: <117015.patch.86d56f10fc22@nixpkgs.nixlore.dev>
 In-Reply-To: <117015@nixpkgs.nixlore.dev>
 References: <117015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117015/commits/b527f11db893ebf8aef3543c40f2243f88ff2f79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117015/commits/86d56f10fc22687aa5af4c5cbb2edcc7094be2ab
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Austin Seipp <aseipp@pobox.com>
----
- pkgs/tools/misc/vector/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/misc/vector/default.nix b/pkgs/tools/misc/vector/default.nix
-index 6b32defb1f10..6de64acfafc5 100644
---- a/pkgs/tools/misc/vector/default.nix
-+++ b/pkgs/tools/misc/vector/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "vector";
--  version = "0.12.0";
-+  version = "0.12.1";
- 
-   src = fetchFromGitHub {
-     owner  = "timberio";
-     repo   = pname;
-     rev    = "v${version}";
--    sha256 = "02qbn9w9286ran8vjry9090r9ym9bj9xxvyzavw7gk53sg56m8gl";
-+    sha256 = "0sw05472znxmggckxjbrl3b8ky8nsw42xmrsb41p8z4q0aw115fd";
-   };
- 
--  cargoSha256 = "0zynyc7vkdf5pzz4svymsn3w8r834hc5gqxm1jk6myidvnyh2xsp";
-+  cargoSha256 = "0mfhrdqry6qrzfx5px1zqgfv5iqa186vl2yh290ibinkxy0x5fa9";
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl protobuf rdkafka ]
-                 ++ lib.optional stdenv.isDarwin [ Security libiconv coreutils CoreServices ];
+[nixlore: commit 86d56f10fc22687aa5af4c5cbb2edcc7094be2ab is a merge and has no patch of its own.]
