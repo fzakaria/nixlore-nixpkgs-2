@@ -1,33 +1,31 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mariadb-connector-c: correct license, lgpl 2.1 or later
-Date: Sat, 20 Mar 2021 00:41:58 +0000
-Message-ID: <116997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mariadb-connector-c: correct license, lgpl 2.1 or later
+Date: Sat, 20 Mar 2021 00:41:59 +0000
+Message-ID: <116997.patch.92887309bbf5@nixpkgs.nixlore.dev>
+In-Reply-To: <116997@nixpkgs.nixlore.dev>
+References: <116997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116997/commits/92887309bbf58ec288f6f5bfb7302a774af64687
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-<https://mariadb.com/kb/en/about-mariadb-connector-c/#license>
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/116997
-base-commit: 27746002e1119c5871424bffec11fdbcb0644c4c
+ pkgs/servers/sql/mariadb/connector-c/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/sql/mariadb/connector-c/default.nix b/pkgs/servers/sql/mariadb/connector-c/default.nix
+index 37c697f3676e..22110f3b4f05 100644
+--- a/pkgs/servers/sql/mariadb/connector-c/default.nix
++++ b/pkgs/servers/sql/mariadb/connector-c/default.nix
+@@ -56,7 +56,7 @@ stdenv.mkDerivation {
+ 
+   meta = {
+     description = "Client library that can be used to connect to MySQL or MariaDB";
+-    license = licenses.lgpl21;
++    license = licenses.lgpl21Plus;
+     maintainers = with maintainers; [ globin ];
+     platforms = platforms.all;
+   };
