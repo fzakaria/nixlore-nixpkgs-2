@@ -1,22 +1,17 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "mbrgm" <mbrgm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.nbconvert: include templates in search paths
-Date: Sat, 20 Mar 2021 10:08:07 +0000
-Message-ID: <116937.rc598091861@nixpkgs.nixlore.dev>
-In-Reply-To: <116937.rc598078198@nixpkgs.nixlore.dev>
-References: <116937@nixpkgs.nixlore.dev> <116937.rc598078198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appdaemon: fix astral dependency
+Date: Sat, 20 Mar 2021 10:08:35 +0000
+Message-ID: <116777.c803283673@nixpkgs.nixlore.dev>
+In-Reply-To: <116777@nixpkgs.nixlore.dev>
+References: <116777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116937#discussion_r598091861
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116777#issuecomment-803283673
+X-GitHub-Login: mbrgm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nbconvert/default.nix b/pkgs/development/python-modules/nbconvert/default.nix
-> @@ -19,6 +19,7 @@
->  , tornado
->  , jupyter_client
->  , defusedxml
-> +, substituteAll
+> Can we use the patches from [AppDaemon/appdaemon#1168](https://github.com/AppDaemon/appdaemon/pull/1168) instead?
 
-Yes, indeed, I forgot it after I first tried to use `substituteAll` similarly as suggested in another review comment. I now removed this, thanks! :+1:
+Sure... however upstream author is planning to release a new version soon (https://github.com/AppDaemon/appdaemon/issues/1217) and my motivation to rebase the patch you mentioned and re-author this PR is quite low regarding it would only be effective for a few days and I have a solution in place already. So I'd either stay with this fix or close the PR to wait for the new appdaemon version.
