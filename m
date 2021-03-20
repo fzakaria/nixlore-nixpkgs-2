@@ -1,35 +1,32 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.niv: Try to fix build
-Date: Sat, 20 Mar 2021 11:41:47 +0000
-Message-ID: <117023.c803295873@nixpkgs.nixlore.dev>
-In-Reply-To: <117023@nixpkgs.nixlore.dev>
-References: <117023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] poke: fix darwin build
+Date: Sat, 20 Mar 2021 11:44:10 +0000
+Message-ID: <117025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117023#issuecomment-803295873
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117025
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might be worth trying `overrideScope` (compilation still running on my machine…):
+###### Motivation for this change
+This removes nbd support on Darwin because it's incompatible.
 
-```diff
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 7d71b9e77a1..70f38b3e7f9 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -946,9 +946,9 @@ self: super: {
- 
-   # Generate shell completion.
-   cabal2nix = generateOptparseApplicativeCompletion "cabal2nix" super.cabal2nix;
--  niv = generateOptparseApplicativeCompletion "niv" (super.niv.override ({
--   # Needs override because of: https://github.com/nmattia/niv/issues/312
--   optparse-applicative = super.optparse-applicative_0_15_1_0;
-+  niv = generateOptparseApplicativeCompletion "niv" (super.niv.overrideScope (self: super: {
-+    # Needs override because of: https://github.com/nmattia/niv/issues/312
-+    optparse-applicative = super.optparse-applicative_0_15_1_0;
-   }));
-   ormolu = generateOptparseApplicativeCompletion "ormolu" super.ormolu;
-   stack = generateOptparseApplicativeCompletion "stack" super.stack;
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117025
+base-commit: b9bb86d1992608ab8a9b5150b91c783eaca21e20
