@@ -1,35 +1,31 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-shell with xonsh
-Date: Sat, 20 Mar 2021 20:20:05 +0000
-Message-ID: <117057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rsbep: 0.1.0 -> 0.2.0
+Date: Sat, 20 Mar 2021 20:23:17 +0000
+Message-ID: <117058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117057
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117058
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I set xonsh as default shell with
+This release is currently available only through GitHub, hence the change to `fetchFromGithub`.
 
-```
-  users.defaultUserShell = "/run/current-system/sw/bin/xonsh";
-```
+###### Things done
 
-but when I do this
-
-```
-xonsh> nix-shell -p gcc
-bash: cannot set terminal process group (-1): Inappropriate ioctl for device
-bash: no job control in this shell
-bash>
-```
-
-it gets me to bash. I would expect xonsh. Also it prints some weird error messages, but the package is installed and works.
-
-Also now if I run nvim, it gets arror keys and other non-ascii characters incorrectly and tries print them instead of process them as it should.
-
-Any idea?
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/117057
+GitHub: https://github.com/NixOS/nixpkgs/pull/117058
+base-commit: b1de2b453033f7c2ef281dafc5c0d74c7ae1bb7b
