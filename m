@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add .container derivation to nixos/default.nix building ./bin/run-nixos-container
-Date: Fri, 19 Mar 2021 21:55:28 +0000
-Message-ID: <98133.c803156231@nixpkgs.nixlore.dev>
-In-Reply-To: <98133@nixpkgs.nixlore.dev>
-References: <98133@nixpkgs.nixlore.dev>
+Subject: Re: Empty (but defined) bridges.*.interfaces = [ ] doesn't trigger restart of `network-setup` service on config switch
+Date: Sat, 20 Mar 2021 00:54:35 +0000
+Message-ID: <98311.c803211328@nixpkgs.nixlore.dev>
+In-Reply-To: <98311@nixpkgs.nixlore.dev>
+References: <98311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98133#issuecomment-803156231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98311#issuecomment-803211328
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
