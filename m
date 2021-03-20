@@ -1,19 +1,15 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "maxhbr" <maxhbr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zeroad: 0.0.23b -> 0.0.24b
-Date: Sat, 20 Mar 2021 17:25:00 +0000
-Message-ID: <114031.r616929453@nixpkgs.nixlore.dev>
-In-Reply-To: <114031@nixpkgs.nixlore.dev>
-References: <114031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeplane: init at 1.8.11
+Date: Sat, 20 Mar 2021 20:38:50 +0000
+Message-ID: <113935.c803460015@nixpkgs.nixlore.dev>
+In-Reply-To: <113935@nixpkgs.nixlore.dev>
+References: <113935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114031#pullrequestreview-616929453
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113935#issuecomment-803460015
+X-GitHub-Login: maxhbr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Started a game using this exact patch, and I've played at least 10 games using some version of this patch over the past few weeks.
-
-Reviewed-by: chvp <chvp@users.noreply.github.com>
+closed, in favor of https://github.com/NixOS/nixpkgs/pull/108092
