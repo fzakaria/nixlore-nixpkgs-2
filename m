@@ -1,13 +1,13 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] inspircd: init at 3.9.0
-Date: Sat, 20 Mar 2021 23:14:42 +0000
-Message-ID: <117073.rc598176385@nixpkgs.nixlore.dev>
+Date: Sat, 20 Mar 2021 23:16:33 +0000
+Message-ID: <117073.rc598177521@nixpkgs.nixlore.dev>
 In-Reply-To: <117073.rc598174811@nixpkgs.nixlore.dev>
 References: <117073@nixpkgs.nixlore.dev> <117073.rc598174811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117073#discussion_r598176385
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117073#discussion_r598177521
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +, stdenv
 > +, fetchFromGitHub
 
-update, I noticed that it references the modules from above
+Yep, I also don't like it too much, but it's better than inlining a huge if else thingy
