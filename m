@@ -1,32 +1,30 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: add maxeaubrey to the gnome team
-Date: Sun, 21 Mar 2021 10:30:35 +0000
-Message-ID: <117112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add maxeaubrey to the gnome team
+Date: Sun, 21 Mar 2021 10:30:36 +0000
+Message-ID: <117112.patch.4660c8c15311@nixpkgs.nixlore.dev>
+In-Reply-To: <117112@nixpkgs.nixlore.dev>
+References: <117112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117112/commits/4660c8c1531106f3dd5f46565e3014038c457f8e
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adding myself to the gnome team.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117112
-base-commit: c430ccbb77a263866d2b68e65a74ead595f55a76
+ maintainers/team-list.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 0575b87b7472..691c8581d6f9 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -82,6 +82,7 @@ with lib.maintainers; {
+       jtojnar
+       worldofpeace
+       dasj19
++      maxeaubrey
+     ];
+     scope = "Maintain GNOME desktop environment and platform.";
+   };
