@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "matthewmazzanti" <matthewmazzanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.iaqualink: init at 0.4.0
-Date: Sun, 21 Mar 2021 03:17:10 +0000
-Message-ID: <117013.c803504973@nixpkgs.nixlore.dev>
-In-Reply-To: <117013@nixpkgs.nixlore.dev>
-References: <117013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnutls: Fix failing patch for Aarch32
+Date: Sun, 21 Mar 2021 04:07:05 +0000
+Message-ID: <117051.c803508806@nixpkgs.nixlore.dev>
+In-Reply-To: <117051@nixpkgs.nixlore.dev>
+References: <117051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117013#issuecomment-803504973
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117051#issuecomment-803508806
+X-GitHub-Login: matthewmazzanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should fix the tests until upstream has caught up with v0.4.0.
+Removed the patch.
