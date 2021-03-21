@@ -1,37 +1,46 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] GNOME 40 fixups
-Date: Sun, 21 Mar 2021 12:38:18 +0000
-Message-ID: <117115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] fixup! atkmm: 2.28.0 -> 2.36.0
+Date: Sun, 21 Mar 2021 12:38:19 +0000
+Message-ID: <117115.patch.0f50ee4e91fe@nixpkgs.nixlore.dev>
+In-Reply-To: <117115@nixpkgs.nixlore.dev>
+References: <117115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117115/commits/0f50ee4e91feef7cadae08babc583cc4b55294e8
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-For #117081.
-
-atkmm reverted and bumped to 2.28.1, fixed building
-gtkmm bumped to 3.24.4
-libsigcxx bumped to 2.10.6, fixed building
-libgudev fixed building
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117115
-base-commit: 2f12b652e7660c46fc14307981736cc1de39eddb
+ pkgs/development/libraries/atkmm/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/atkmm/default.nix b/pkgs/development/libraries/atkmm/default.nix
+index 0f0410637c74..c352426a53ee 100644
+--- a/pkgs/development/libraries/atkmm/default.nix
++++ b/pkgs/development/libraries/atkmm/default.nix
+@@ -1,19 +1,19 @@
+-{ lib, stdenv, fetchurl, atk, glibmm, pkg-config, gnome3 }:
++{ lib, stdenv, fetchurl, atk, glibmm, pkg-config, meson, ninja, python3, gnome3 }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "atkmm";
+-  version = "2.36.0";
++  version = "2.28.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0wwr0663jrqx2klsasffd9wpk3kqnwisj1y3ahdkjdk5hzrsjgy9";
++    sha256 = "sha256-EWh2YEdwZBpFDjnB9QMCiEhIzpzEjUPF3I6O/DHzG60=";
+   };
+ 
+   outputs = [ "out" "dev" ];
+ 
+   propagatedBuildInputs = [ atk glibmm ];
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [ pkg-config meson ninja python3 ];
+ 
+   doCheck = true;
+ 
