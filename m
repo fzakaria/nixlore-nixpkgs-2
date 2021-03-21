@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/g810-led: init
-Date: Tue, 16 Mar 2021 03:46:01 +0000
-Message-ID: <92124.c799922279@nixpkgs.nixlore.dev>
-In-Reply-To: <92124@nixpkgs.nixlore.dev>
-References: <92124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Adding LDCad Package
+Date: Sun, 21 Mar 2021 03:44:13 +0000
+Message-ID: <92293.c803507061@nixpkgs.nixlore.dev>
+In-Reply-To: <92293@nixpkgs.nixlore.dev>
+References: <92293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92124#issuecomment-799922279
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92293#issuecomment-803507061
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closing since the author did not respond in a few months. Feel free to reopen.
