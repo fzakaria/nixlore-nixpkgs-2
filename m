@@ -1,20 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "bhankas" <bhankas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.django-simple-captcha: 0.5.13 -> 0.5.14
-Date: Sun, 21 Mar 2021 03:16:25 +0000
-Message-ID: <117095.c803504891@nixpkgs.nixlore.dev>
-In-Reply-To: <117095@nixpkgs.nixlore.dev>
-References: <117095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xh: 0.7.0 -> 0.9.1
+Date: Sun, 21 Mar 2021 03:38:01 +0000
+Message-ID: <117097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117095#issuecomment-803504891
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117097
+X-GitHub-Login: bhankas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117095` at 91a3c768 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to upstream package
 
-  2 packages built successfully:
+###### Things done
 
-- python38Packages.django-simple-captcha <https://gist.github.com/66c9bf11b41b35bfd5ce1f326efc6826>
-- python39Packages.django-simple-captcha <https://gist.github.com/a9f69287faa86081b9969298eafd172f>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117097
+base-commit: c850fc863a5888c5db458f79778eeef549c35a4a
