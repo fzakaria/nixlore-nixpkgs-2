@@ -1,25 +1,15 @@
-From: "djwf" <djwf@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] empty: init at 0.6.21b
-Date: Sun, 21 Mar 2021 01:57:59 +0000
-Message-ID: <116067.rc598207055@nixpkgs.nixlore.dev>
-In-Reply-To: <116067.rc598185726@nixpkgs.nixlore.dev>
-References: <116067@nixpkgs.nixlore.dev> <116067.rc598185726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-minimap: 0.5.0 -> 0.5.1
+Date: Sun, 21 Mar 2021 02:41:56 +0000
+Message-ID: <116398.merged.1616294516@nixpkgs.nixlore.dev>
+In-Reply-To: <116398@nixpkgs.nixlore.dev>
+References: <116398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116067#discussion_r598207055
-X-GitHub-Login: djwf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116398
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/empty/default.nix b/pkgs/tools/misc/empty/default.nix
-> @@ -0,0 +1,47 @@
-> +{ fetchzip, lib, stdenv, which }:
-> +
-> +let
-> +  pname = "empty";
-> +  version = "0.6.21b";
-> +in stdenv.mkDerivation {
-> +  inherit pname version;
-
-Done and pushed.
+Merged into master as 770f01c278aec2315015a41ecabca933e4be4831.
