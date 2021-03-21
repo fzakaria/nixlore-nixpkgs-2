@@ -1,15 +1,15 @@
-From: "erosennin" <erosennin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] catatonit: init at 0.1.5, fix podman --init
-Date: Sun, 21 Mar 2021 20:32:02 +0000
-Message-ID: <114821.c803655079@nixpkgs.nixlore.dev>
-In-Reply-To: <114821@nixpkgs.nixlore.dev>
-References: <114821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apt-cacher-ng: 3.6 -> 3.6.1
+Date: Sun, 21 Mar 2021 22:08:41 +0000
+Message-ID: <114677.merged.1616364521@nixpkgs.nixlore.dev>
+In-Reply-To: <114677@nixpkgs.nixlore.dev>
+References: <114677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114821#issuecomment-803655079
-X-GitHub-Login: erosennin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114677
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added a test for `podman run --init` while we are at it. I actually thoght that `podman --init` stuff should go into a separate PR but why not. :)
+Merged into master as fc5221128c246dbd7a01d0ba76bfa4722a687332.
