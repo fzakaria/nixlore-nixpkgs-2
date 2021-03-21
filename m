@@ -1,21 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_pythonPackages:_Add_aliases_=F0=9F=8E=89?=
-Date: Sun, 21 Mar 2021 04:56:50 +0000
-Message-ID: <116367.c803512397@nixpkgs.nixlore.dev>
-In-Reply-To: <116367@nixpkgs.nixlore.dev>
-References: <116367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio-filemanager: init at 0.9.10
+Date: Sun, 21 Mar 2021 05:08:08 +0000
+Message-ID: <116259.merged.1616303288@nixpkgs.nixlore.dev>
+In-Reply-To: <116259@nixpkgs.nixlore.dev>
+References: <116259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116367#issuecomment-803512397
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116259
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > ```diff
-> > +          aliases = lib.optionalAttrs (config.allowAliases or true) (import ../../../top-level/python-aliases.nix lib);
-> > ```
-> 
-> This won't work, since `aliases == {}` if `config.AllowAliases == false` when it should be a function in that case.
-
-What would be the correct syntax or does it not require any change at all?
+Merged into master as 06e6f8f49c6481bb643f3c715f2d09156f281a84.
