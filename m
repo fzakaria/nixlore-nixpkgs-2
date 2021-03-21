@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kodi.packages.jellyfin: init at 0.7.1, a few fixups
-Date: Sun, 21 Mar 2021 14:58:12 +0000
-Message-ID: <117034.c803597630@nixpkgs.nixlore.dev>
-In-Reply-To: <117034@nixpkgs.nixlore.dev>
-References: <117034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sks: 1.1.6 -> unstable-2021-02-04; use ocaml 4.10
+Date: Sun, 21 Mar 2021 15:08:37 +0000
+Message-ID: <117032.c803599881@nixpkgs.nixlore.dev>
+In-Reply-To: <117032@nixpkgs.nixlore.dev>
+References: <117032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117034#issuecomment-803597630
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117032#issuecomment-803599881
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the testing! And yes, this add-on is awesome! Totally replaced my `mysql` setup for managing multiple `kodi` machines.
+<https://github.com/SKS-Keyserver/sks-keyserver/issues/86>
