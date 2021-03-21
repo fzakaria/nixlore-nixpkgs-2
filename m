@@ -1,27 +1,16 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mbp2018-bridge-drv: init at 0.01
-Date: Sun, 21 Mar 2021 18:40:46 +0000
-Message-ID: <113093.rc598320391@nixpkgs.nixlore.dev>
-In-Reply-To: <113093.rc598303336@nixpkgs.nixlore.dev>
-References: <113093@nixpkgs.nixlore.dev> <113093.rc598303336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux_5_10: 5.10.15 -> 5.10.16, linux_5_11: init at 5.11
+Date: Sun, 21 Mar 2021 19:17:39 +0000
+Message-ID: <113194.c803644464@nixpkgs.nixlore.dev>
+In-Reply-To: <113194@nixpkgs.nixlore.dev>
+References: <113194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113093#discussion_r598320391
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113194#issuecomment-803644464
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/mbp-modules/mbp2018-bridge-drv/default.nix b/pkgs/os-specific/linux/mbp-modules/mbp2018-bridge-drv/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    owner = "MCMrARM";
-> +    repo = "mbp2018-bridge-drv";
-> +    rev = "${version}";
-> +    sha256 = "0ac2l51ybfrvg8m36x67rsvgjqs1vwp7c89ssvbjkrcq3y4qdb53";
-> +  };
-> +
-> +  buildPhase = ''
-> +    make -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build \
-
-No because installPhase has different flags.
+@Ma27 We usually do after one or two dot-releases in order to see whether everything works on `master` and the hardened patch sets are available.
+We are probably at the point where we could PR 5.11 to `release-20.09`.
