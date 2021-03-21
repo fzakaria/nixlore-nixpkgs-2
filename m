@@ -1,92 +1,32 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plasmatube: init at unstable-2021-03-18
-Date: Sun, 21 Mar 2021 13:17:04 +0000
-Message-ID: <117117.patch.0adfc0407d57@nixpkgs.nixlore.dev>
-In-Reply-To: <117117@nixpkgs.nixlore.dev>
-References: <117117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.nginx-vim: init at 2021-02-25
+Date: Sun, 21 Mar 2021 13:17:58 +0000
+Message-ID: <117118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117117/commits/0adfc0407d57bbae5463bedb8054bbab227aabb9
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117118
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/video/plasmatube/default.nix | 53 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/applications/video/plasmatube/default.nix
+###### Motivation for this change
+Add https://github.com/chr4/nginx.vim
 
-diff --git a/pkgs/applications/video/plasmatube/default.nix b/pkgs/applications/video/plasmatube/default.nix
-new file mode 100644
-index 000000000000..41bcde2de357
---- /dev/null
-+++ b/pkgs/applications/video/plasmatube/default.nix
-@@ -0,0 +1,53 @@
-+{ lib
-+, mkDerivation
-+, fetchFromGitLab
-+, cmake
-+, extra-cmake-modules
-+, kcoreaddons
-+, kdeclarative
-+, ki18n
-+, kirigami2
-+, mpv
-+, qtmultimedia
-+, qtquickcontrols2
-+, youtube-dl
-+}:
-+
-+mkDerivation rec {
-+  pname = "plasmatube";
-+  version = "unstable-2021-03-18";
-+
-+  src = fetchFromGitLab {
-+    domain = "invent.kde.org";
-+    owner = "lnj";
-+    repo = "plasmatube";
-+    rev = "48dd9056326f512c2b67a2d7faecb7c02b1fe253";
-+    sha256 = "14p623ra2m5n1r4aly5nlrd7qbb85ycnjf1mzb9mspm8r22nlv4g";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    extra-cmake-modules
-+  ];
-+
-+  buildInputs = [
-+    kcoreaddons
-+    kdeclarative
-+    ki18n
-+    kirigami2
-+    mpv
-+    qtmultimedia
-+    qtquickcontrols2
-+  ];
-+
-+  qtWrapperArgs = [
-+    "--prefix" "PATH" ":" (lib.makeBinPath [ youtube-dl ])
-+  ];
-+
-+  meta = with lib; {
-+    description = "Kirigami YouTube video player based on libmpv and youtube-dl";
-+    homepage = "https://invent.kde.org/lnj/plasmatube";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6619457a8b14..23765ad8192a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24837,6 +24837,8 @@ in
- 
-   piston-cli = callPackage ../tools/misc/piston-cli { };
- 
-+  plasmatube = libsForQt5.callPackage ../applications/video/plasmatube { };
-+
-   plater = libsForQt5.callPackage ../applications/misc/plater { };
- 
-   plexamp = callPackage ../applications/audio/plexamp { };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117118
+base-commit: 6259a47c45a11e8097464446660318873edc23d1
