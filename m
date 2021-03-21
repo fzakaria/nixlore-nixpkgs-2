@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeplane: init at 1.8.11
-Date: Sat, 20 Mar 2021 23:11:17 +0000
-Message-ID: <108092.merged.1616281877@nixpkgs.nixlore.dev>
-In-Reply-To: <108092@nixpkgs.nixlore.dev>
-References: <108092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gnome3: Package all the Gnome extensions
+Date: Sun, 21 Mar 2021 03:56:33 +0000
+Message-ID: <108414.c803507928@nixpkgs.nixlore.dev>
+In-Reply-To: <108414@nixpkgs.nixlore.dev>
+References: <108414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108092
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108414#issuecomment-803507928
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eede8180970886f33f16cc45ea1cfcbaea6ac9e7.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/what-are-your-goals-for-21-05/11559/17
