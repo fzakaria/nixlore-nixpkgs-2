@@ -1,114 +1,49 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_096/100]_gnome3.gnome-disk-utility:_3.38.2_=E2=86=92_40.?= =?utf-8?q?1?=
-Date: Sun, 21 Mar 2021 00:48:12 +0000
-Message-ID: <117081.patch.a1d088c545d0@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_097/100]_gnome3.gnome-font-viewer:_3.34.0_=E2=86=92_40.0?=
+Date: Sun, 21 Mar 2021 00:48:13 +0000
+Message-ID: <117081.patch.cac228bdd327@nixpkgs.nixlore.dev>
 In-Reply-To: <117081@nixpkgs.nixlore.dev>
 References: <117081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081/commits/a1d088c545d01ea2cb7060142954f885eaf035ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081/commits/cac228bdd32727ccca4cf4bb565a23556b4ecfd8
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: Maxine Aubrey <maxeaubrey@gmail.com>
 ---
- .../core/gnome-disk-utility/default.nix       | 68 +++++++++++++++----
- 1 file changed, 54 insertions(+), 14 deletions(-)
+ .../gnome-3/core/gnome-font-viewer/default.nix         | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-disk-utility/default.nix b/pkgs/desktops/gnome-3/core/gnome-disk-utility/default.nix
-index 5c573d2502c2..87b89c3a05ba 100644
---- a/pkgs/desktops/gnome-3/core/gnome-disk-utility/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-disk-utility/default.nix
-@@ -1,26 +1,66 @@
--{ lib, stdenv, gettext, fetchurl, pkg-config, udisks2, libsecret, libdvdread
--, meson, ninja, gtk3, glib, wrapGAppsHook, python3, libnotify
--, itstool, gnome3, libxml2, gsettings-desktop-schemas
--, libcanberra-gtk3, libxslt, docbook_xsl, libpwquality, systemd }:
-+{ lib
-+, stdenv
-+, gettext
-+, fetchurl
-+, pkg-config
-+, udisks2
-+, libhandy
-+, libsecret
-+, libdvdread
-+, meson
-+, ninja
-+, gtk3
-+, glib
-+, wrapGAppsHook
-+, python3
-+, libnotify
-+, itstool
-+, gnome3
-+, libxml2
-+, gsettings-desktop-schemas
-+, libcanberra-gtk3
-+, libxslt
-+, docbook-xsl-nons
-+, libpwquality
-+, systemd
-+}:
+diff --git a/pkgs/desktops/gnome-3/core/gnome-font-viewer/default.nix b/pkgs/desktops/gnome-3/core/gnome-font-viewer/default.nix
+index 83563c7d212c..6e9b6d22f57c 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-font-viewer/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-font-viewer/default.nix
+@@ -1,20 +1,20 @@
+ { lib, stdenv, meson, ninja, gettext, fetchurl
+-, pkg-config, gtk3, glib, libxml2, gnome-desktop, adwaita-icon-theme
++, pkg-config, gtk3, glib, libxml2, gnome-desktop, adwaita-icon-theme, libhandy
+ , wrapGAppsHook, gnome3, harfbuzz }:
  
  stdenv.mkDerivation rec {
-   pname = "gnome-disk-utility";
--  version = "3.38.2";
-+  version = "40.1";
+   pname = "gnome-font-viewer";
+-  version = "3.34.0";
++  version = "40.0";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/gnome-disk-utility/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-EL7d5UlL6zTjoiDW8w2TIMiCUv7rhCa9mM760YNteOk=";
-+    url = "mirror://gnome/sources/gnome-disk-utility/${lib.versions.major version}/${pname}-${version}.tar.xz";
-+    sha256 = "sha256-KkuZrBHKIzlLKMVYS56WKE6MWk2mXPBiB95U9Csf8UE=";
+-    url = "mirror://gnome/sources/gnome-font-viewer/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "12xrsqwmvid7hksiw4zhj4jd1qwxn8w0czskbq4yqfprwn1havxa";
++    url = "mirror://gnome/sources/gnome-font-viewer/${lib.versions.major version}/${pname}-${version}.tar.xz";
++    sha256 = "0hpyi0sz3gcqqs9lkwyk8b6hr39m3n27432x98kxr436jj37dk6j";
    };
  
-   nativeBuildInputs = [
--    meson ninja pkg-config gettext itstool libxslt docbook_xsl
--    wrapGAppsHook python3 libxml2
-+    meson
-+    ninja
-+    pkg-config
-+    gettext
-+    itstool
-+    libxslt
-+    docbook-xsl-nons
-+    wrapGAppsHook
-+    python3
-+    libxml2
-   ];
+   doCheck = true;
  
-   buildInputs = [
--    gtk3 glib libsecret libpwquality libnotify libdvdread libcanberra-gtk3
--    udisks2 gnome3.adwaita-icon-theme systemd
--    gnome3.gnome-settings-daemon gsettings-desktop-schemas
-+    gtk3
-+    glib
-+    libhandy
-+    libsecret
-+    libpwquality
-+    libnotify
-+    libdvdread
-+    libcanberra-gtk3
-+    udisks2
-+    gnome3.adwaita-icon-theme
-+    systemd
-+    gnome3.gnome-settings-daemon
-+    gsettings-desktop-schemas
-   ];
+   nativeBuildInputs = [ meson ninja pkg-config gettext wrapGAppsHook libxml2 ];
+-  buildInputs = [ gtk3 glib gnome-desktop adwaita-icon-theme harfbuzz ];
++  buildInputs = [ gtk3 glib gnome-desktop adwaita-icon-theme harfbuzz libhandy ];
  
-   postPatch = ''
-@@ -36,10 +76,10 @@ stdenv.mkDerivation rec {
-   };
- 
-   meta = with lib; {
--    homepage = "https://en.wikipedia.org/wiki/GNOME_Disks";
-+    homepage = "https://wiki.gnome.org/Apps/Disks";
-     description = "A udisks graphical front-end";
-     maintainers = teams.gnome.members;
--    license = licenses.gpl2;
-+    license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-   };
- }
+   # Do not run meson-postinstall.sh
+   preConfigure = "sed -i '2,$ d'  meson-postinstall.sh";
