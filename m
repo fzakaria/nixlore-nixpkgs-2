@@ -1,33 +1,31 @@
-From: "anmonteiro" <anmonteiro@users.noreply.github.com>
+From: "Antonio Nuno Monteiro" <anmonteiro@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bs-platform: remove myself from maintainers
-Date: Sun, 21 Mar 2021 18:22:02 +0000
-Message-ID: <117134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bs-platform: remove myself from maintainers
+Date: Sun, 21 Mar 2021 18:22:03 +0000
+Message-ID: <117134.patch.7a0533d43802@nixpkgs.nixlore.dev>
+In-Reply-To: <117134@nixpkgs.nixlore.dev>
+References: <117134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117134/commits/7a0533d43802698f69547a68358b41a4bfc79941
 X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Not planning on bringing in more changes to this package.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117134
-base-commit: e6ca7b6e5b222cbbd0c91289a78c1f59a47f946d
+ pkgs/development/compilers/bs-platform/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/bs-platform/default.nix b/pkgs/development/compilers/bs-platform/default.nix
+index 50274c9eca67..ea56b85dec9e 100644
+--- a/pkgs/development/compilers/bs-platform/default.nix
++++ b/pkgs/development/compilers/bs-platform/default.nix
+@@ -21,7 +21,7 @@ in
+     description = "A JavaScript backend for OCaml focused on smooth integration and clean generated code";
+     homepage = "https://bucklescript.github.io";
+     license = licenses.lgpl3;
+-    maintainers = with maintainers; [ turbomack gamb anmonteiro ];
++    maintainers = with maintainers; [ turbomack gamb ];
+     platforms = platforms.all;
+   };
+ })
