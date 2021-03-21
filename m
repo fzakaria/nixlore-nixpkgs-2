@@ -1,32 +1,65 @@
-From: "bhankas" <bhankas@users.noreply.github.com>
+From: "Payas Relekar" <relekarpayas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-org: init at 1.4.0
-Date: Sun, 21 Mar 2021 05:44:46 +0000
-Message-ID: <117100@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-org: init at 1.4.0
+Date: Sun, 21 Mar 2021 05:44:47 +0000
+Message-ID: <117100.patch.e468ecbf8a01@nixpkgs.nixlore.dev>
+In-Reply-To: <117100@nixpkgs.nixlore.dev>
+References: <117100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117100/commits/e468ecbf8a016b8301279f286e13a79b880e4259
 X-GitHub-Login: bhankas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Added new package: go-org : org-mode parser and static site generator in go.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117100
-base-commit: e3307308fa8de6b93055917a7dddb92e6d76df1d
+ pkgs/applications/misc/go-org/default.nix | 26 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/applications/misc/go-org/default.nix
+
+diff --git a/pkgs/applications/misc/go-org/default.nix b/pkgs/applications/misc/go-org/default.nix
+new file mode 100644
+index 000000000000..cc2225af07ca
+--- /dev/null
++++ b/pkgs/applications/misc/go-org/default.nix
+@@ -0,0 +1,26 @@
++{ lib, fetchFromGitHub, buildGoModule }:
++
++buildGoModule rec {
++  pname = "go-org";
++  version = "1.4.0";
++
++  src = fetchFromGitHub {
++    owner = "niklasfasching";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-nMZzRbu3lxunIlnnmb49Ljt8oSiYpj+8gZ0u/OFRRDM=";
++  };
++
++  vendorSha256 = "sha256-njx89Ims7GZql8sbVmH/E9gM/ONRWiPRLVs+FzsCSzI=";
++
++  postInstallCheck = ''
++    $out/bin/go-org > /dev/null
++  '';
++
++  meta = with lib; {
++    description = "Org-mode parser and static site generator in go";
++    homepage = "https://niklasfasching.github.io/go-org";
++    license = licenses.mit;
++    maintainers = with maintainers; [ payas ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 48023ca80bcd..4157e5060d5f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23146,6 +23146,8 @@ in
+ 
+   hugo = callPackage ../applications/misc/hugo { };
+ 
++  go-org = callPackage ../applications/misc/go-org { };
++
+   hydrogen = qt5.callPackage ../applications/audio/hydrogen { };
+   hydrogen_0 = callPackage ../applications/audio/hydrogen/0.nix { }; # Old stable, has GMKit.
+ 
