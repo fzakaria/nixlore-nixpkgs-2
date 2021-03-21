@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kwin: allow using wrapper for qpa
-Date: Sun, 21 Mar 2021 02:50:02 +0000
-Message-ID: <107476.c803502975@nixpkgs.nixlore.dev>
-In-Reply-To: <107476@nixpkgs.nixlore.dev>
-References: <107476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform-providers.checkly: init at 0.7.1
+Date: Sun, 21 Mar 2021 02:50:28 +0000
+Message-ID: <107147.rc598211267@nixpkgs.nixlore.dev>
+In-Reply-To: <107147.patch.32ea1158f283@nixpkgs.nixlore.dev>
+References: <107147@nixpkgs.nixlore.dev> <107147.patch.32ea1158f283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107476#issuecomment-803502975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107147#discussion_r598211267
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel Can you take a look at this?
+> diff --git a/pkgs/applications/networking/cluster/terraform-providers/checkly/default.nix b/pkgs/applications/networking/cluster/terraform-providers/checkly/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    sha256 = "1wv7zdzzg8cjcz5h8vvnaznnbp8r7kbdc9hj10s8dmnmqkf9rf83";
+> +  };
+> +
+> +  vendorSha256 = "1k4rpin0ijs31hlfcrgyz97yll89ff6lbnkkscyfiw61xcsz6mhm";
+> +
+> +  postInstall = "mv $out/bin/terraform-provider-checkly{,_v${version}}";
+> +
+> +  meta = with stdenv.lib; {
+
+```suggestion
+  meta = with lib; {
+```
