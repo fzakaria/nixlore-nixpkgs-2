@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpg_query: init at 13-2.0.4
-Date: Sun, 21 Mar 2021 00:50:04 +0000
-Message-ID: <117080.rc598201230@nixpkgs.nixlore.dev>
-In-Reply-To: <117080.patch.8c75d49d43fc@nixpkgs.nixlore.dev>
-References: <117080@nixpkgs.nixlore.dev> <117080.patch.8c75d49d43fc@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_3.38_=E2=86=92_40?=
+Date: Sun, 21 Mar 2021 00:51:21 +0000
+Message-ID: <117081.rc598201324@nixpkgs.nixlore.dev>
+In-Reply-To: <117081.rc598201090@nixpkgs.nixlore.dev>
+References: <117081@nixpkgs.nixlore.dev> <117081.rc598201090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117080#discussion_r598201230
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081#discussion_r598201324
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libpg_query/default.nix b/pkgs/development/libraries/libpg_query/default.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/desktops/gnome-3/core/baobab/default.nix b/pkgs/desktops/gnome-3/core/baobab/default.nix
+> @@ -4,13 +4,13 @@
 > [...]
-> +    repo = "libpg_query";
-> +    rev = version;
-> +    sha256 = "1wv5ga7pzq8y8ra1q01ndcizslcccx1rv57s3plj64qqb35rix4d";
-> +  };
-> +
-> +  nativeBuildInputs = [ which ];
-> +
-> +  makeFlags = "build";
+> +  version = "40.0";
+>  in stdenv.mkDerivation rec {
+>    name = "${pname}-${version}";
+>  
+>    src = fetchurl {
+>      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${name}.tar.xz";
+> -    sha256 = "0ac3fbl15l836yvgw724q4whbkws9v4b6l2xy6bnp0b0g0a6i104";
+> +    sha256 = "0000000000000000000000000000000000000000000000000000000000000000";
 
-```suggestion
-  makeFlags = [ "build" ];
-```
+For some reason the servers are timing out for me.
