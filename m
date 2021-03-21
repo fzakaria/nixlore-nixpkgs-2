@@ -1,22 +1,15 @@
-From: "apeyroux" <apeyroux@users.noreply.github.com>
+From: "lenzj" <lenzj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: minecraft-launcher: Authentification with Microsoft account is imposible
-Date: Sun, 21 Mar 2021 21:02:14 +0000
-Message-ID: <117143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] epkowa: add epson perfection v600 and v37/v370
+Date: Sun, 21 Mar 2021 21:09:35 +0000
+Message-ID: <117124.c803660385@nixpkgs.nixlore.dev>
+In-Reply-To: <117124@nixpkgs.nixlore.dev>
+References: <117124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117143
-X-GitHub-Login: apeyroux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117124#issuecomment-803660385
+X-GitHub-Login: lenzj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-
-When we want to log in with a Microsoft account, after authenticating with Microsoft the "let's go" button remains inactive and we cannot continue authenticating on the application.
-```
-[0321/215708.450532:INFO:CONSOLE(1)] "Uncaught SyntaxError: Invalid regular expression: /^/client/(?<version>[^/\s]+)/(?<clientId>[^/\s]+)/view/(?<pageName>[^/\s]+.html)$/: Invalid group", source: https://sisu.xboxlive.com/client/v14/00000000402b5328/shared/index.bundle.js (1)
-```
-![2021-03-21-220128_534x699_scrot](https://user-images.githubusercontent.com/1078530/111920757-0d1fa200-8a91-11eb-9ad3-2ca104678aa8.png)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/117143
+@symphorien that sounds reasonable.  I will close this pull request and instead do a pull request to update master with the changes in 9ea85b3.  I will also wait at least two weeks before submitting a backport to 20.09.  Thank you!
