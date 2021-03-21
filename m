@@ -1,39 +1,55 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_033/100]_dconf:_0.38.0_=E2=86=92_0.40.0?=
-Date: Sun, 21 Mar 2021 00:47:09 +0000
-Message-ID: <117081.patch.6a0bd28074a2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_034/100]_gnome3.evince:_3.38.2_=E2=86=92_40.1?=
+Date: Sun, 21 Mar 2021 00:47:10 +0000
+Message-ID: <117081.patch.0ed59166bea9@nixpkgs.nixlore.dev>
 In-Reply-To: <117081@nixpkgs.nixlore.dev>
 References: <117081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081/commits/6a0bd28074a2c53557fe4811dead43a0621ec27b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081/commits/0ed59166bea9d7e9cf64009e88edea967348e575
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/dconf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome-3/core/evince/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/dconf/default.nix b/pkgs/development/libraries/dconf/default.nix
-index 709beacd3c84..26862ee99f01 100644
---- a/pkgs/development/libraries/dconf/default.nix
-+++ b/pkgs/development/libraries/dconf/default.nix
-@@ -19,14 +19,14 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "dconf";
--  version = "0.38.0";
-+  version = "0.40.0";
+diff --git a/pkgs/desktops/gnome-3/core/evince/default.nix b/pkgs/desktops/gnome-3/core/evince/default.nix
+index 31828bad0af1..59eb31e19180 100644
+--- a/pkgs/desktops/gnome-3/core/evince/default.nix
++++ b/pkgs/desktops/gnome-3/core/evince/default.nix
+@@ -19,6 +19,7 @@
+ , djvulibre
+ , libspectre
+ , libarchive
++, libhandy
+ , libsecret
+ , wrapGAppsHook
+ , librsvg
+@@ -43,13 +44,13 @@
  
-   outputs = [ "out" "lib" "dev" ]
-     ++ lib.optional (!isCross) "devdoc";
+ stdenv.mkDerivation rec {
+   pname = "evince";
+-  version = "3.38.2";
++  version = "40.1";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0n2gqkp6d61h7gnnp2xnxp6w5wcl7w9ay58krrf729qd6d0hzxj5";
-+    sha256 = "0cs5nayg080y8pb9b7qccm1ni8wkicdmqp1jsgc22110r6j24zyg";
+-    url = "mirror://gnome/sources/evince/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "J9QZ1f7WMF4HRijtz94MtzT//aIF1jysMjORwEkDvZQ=";
++    url = "mirror://gnome/sources/evince/${lib.versions.major version}/${pname}-${version}.tar.xz";
++    sha256 = "0bfg7prmjk3z8irx1nfkkqph3igg3cy4pwd7pcxjxbshqdin6rks";
    };
  
-   nativeBuildInputs = [
+   postPatch = ''
+@@ -86,6 +87,7 @@ stdenv.mkDerivation rec {
+     gspell
+     gtk3
+     libarchive
++    libhandy
+     librsvg
+     libsecret
+     libspectre
