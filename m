@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.python-awair: 0.2.1 -> 0.2.2
-Date: Sun, 21 Mar 2021 09:25:09 +0000
-Message-ID: <114579.c803540469@nixpkgs.nixlore.dev>
-In-Reply-To: <114579@nixpkgs.nixlore.dev>
-References: <114579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] catatonit: init at 0.1.5, fix podman --init
+Date: Sun, 21 Mar 2021 11:30:11 +0000
+Message-ID: <114821.c803559725@nixpkgs.nixlore.dev>
+In-Reply-To: <114821@nixpkgs.nixlore.dev>
+References: <114821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114579#issuecomment-803540469
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114821#issuecomment-803559725
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on #117108
+@GrahamcOfBorg test podman
