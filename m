@@ -1,36 +1,48 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_040/100]_gnome-multi-writer:_3.32.1_=E2=86=92_3.35.90?=
-Date: Sun, 21 Mar 2021 00:47:16 +0000
-Message-ID: <117081.patch.73ad04612b81@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_041/100]_gnome-online-accounts:_3.38.1_=E2=86=92_3.40.0?=
+Date: Sun, 21 Mar 2021 00:47:17 +0000
+Message-ID: <117081.patch.c64764e8690e@nixpkgs.nixlore.dev>
 In-Reply-To: <117081@nixpkgs.nixlore.dev>
 References: <117081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081/commits/73ad04612b81f7f03cc04e94149525817ac6c057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081/commits/c64764e8690eeeedb577b2779b366ea5b7678b60
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/gnome-multi-writer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gnome-online-accounts/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/gnome-multi-writer/default.nix b/pkgs/applications/misc/gnome-multi-writer/default.nix
-index 89a967d718bf..c97a492e1bdf 100644
---- a/pkgs/applications/misc/gnome-multi-writer/default.nix
-+++ b/pkgs/applications/misc/gnome-multi-writer/default.nix
-@@ -19,11 +19,11 @@
+diff --git a/pkgs/development/libraries/gnome-online-accounts/default.nix b/pkgs/development/libraries/gnome-online-accounts/default.nix
+index ab71b2ccf9a9..ecb4390df269 100644
+--- a/pkgs/development/libraries/gnome-online-accounts/default.nix
++++ b/pkgs/development/libraries/gnome-online-accounts/default.nix
+@@ -30,7 +30,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-multi-writer";
--  version = "3.32.1";
-+  version = "3.35.90";
+   pname = "gnome-online-accounts";
+-  version = "3.38.1";
++  version = "3.40.0";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1apdd8yi12zagf82k376a9wmdm27wzwdxpm2wf2pnwkaf786rmdw";
-+    sha256 = "07vgzjjdrxcp7h73z13h9agafxb4vmqx5i81bcfyw0ilw9kkdzmp";
+   # https://gitlab.gnome.org/GNOME/gnome-online-accounts/issues/87
+   src = fetchFromGitLab {
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+     owner = "GNOME";
+     repo = "gnome-online-accounts";
+     rev = version;
+-    sha256 = "sha256-th7P++MC3GXX+349PJFEwHGGeMhxsGgoEDGnSYpY7E4=";
++    sha256 = "sha256-GuUWypfmfbovpDKnj6wSBuNeKJIfIyipY+01u/p4znU=";
    };
  
-   nativeBuildInputs = [
+   outputs = [ "out" "man" "dev" "devdoc" ];
+@@ -46,7 +46,6 @@ stdenv.mkDerivation rec {
+   mesonFlags = [
+     "-Dfedora=false" # not useful in NixOS or for NixOS users.
+     "-Dgtk_doc=true"
+-    "-Dlastfm=true"
+     "-Dman=true"
+     "-Dmedia_server=true"
+   ];
