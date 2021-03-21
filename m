@@ -1,72 +1,38 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_051/100]_libgudev:_234_=E2=86=92_236?=
-Date: Sun, 21 Mar 2021 00:47:27 +0000
-Message-ID: <117081.patch.b0f8f45b39c6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_052/100]_libpeas:_1.28.0_=E2=86=92_1.30.0?=
+Date: Sun, 21 Mar 2021 00:47:28 +0000
+Message-ID: <117081.patch.f545faf9a901@nixpkgs.nixlore.dev>
 In-Reply-To: <117081@nixpkgs.nixlore.dev>
 References: <117081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081/commits/b0f8f45b39c6071cdfc3a607fa6a529663dbbbc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081/commits/f545faf9a901abd162e0849515a521c7ff22d587
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libgudev/default.nix            | 27 ++++++++++++++-----
- 1 file changed, 21 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/libpeas/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libgudev/default.nix b/pkgs/development/libraries/libgudev/default.nix
-index feeae05bf526..d3482456f2e4 100644
---- a/pkgs/development/libraries/libgudev/default.nix
-+++ b/pkgs/development/libraries/libgudev/default.nix
-@@ -1,28 +1,43 @@
- { lib, stdenv
- , fetchurl
- , pkg-config
-+, meson
-+, ninja
- , udev
- , glib
- , gobject-introspection
- , gnome3
-+, vala
- }:
+diff --git a/pkgs/development/libraries/libpeas/default.nix b/pkgs/development/libraries/libpeas/default.nix
+index 43cb30248b90..5d3bad6d6205 100644
+--- a/pkgs/development/libraries/libpeas/default.nix
++++ b/pkgs/development/libraries/libpeas/default.nix
+@@ -4,13 +4,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "libgudev";
--  version = "234";
-+  version = "236";
+   pname = "libpeas";
+-  version = "1.28.0";
++  version = "1.30.0";
  
    outputs = [ "out" "dev" ];
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0drf39qhsdz35kwb18hnfj2ig4yfxhfks66m783zlhnvy2narbhv";
-+    sha256 = "094mgjmwgsgqrr1i0vd20ynvlkihvs3vgbmpbrhswjsrdp86j0z5";
+-    sha256 = "05cb7drn6arc4gi02wgsvzibigi2riz5gnfnmlb0zmbfnj9ikna2";
++    sha256 = "18xrk1c1ixlhkmykcfiafrl2am470ws687xqvjlq40zwkcp5dx8b";
    };
  
--  nativeBuildInputs = [ pkg-config gobject-introspection ];
--  buildInputs = [ udev glib ];
-+  nativeBuildInputs = [
-+    pkg-config
-+    gobject-introspection
-+    meson
-+    ninja
-+    vala
-+  ];
- 
--  # There's a dependency cycle with umockdev and the tests fail to LD_PRELOAD anyway.
--  configureFlags = [ "--disable-umockdev" ];
-+  buildInputs = [
-+    udev
-+    glib
-+  ];
-+
-+  mesonFlags = [
-+    # There's a dependency cycle with umockdev and the tests fail to LD_PRELOAD anyway
-+    "-Dtests=disabled"
-+  ];
- 
-   passthru = {
-     updateScript = gnome3.updateScript {
+   nativeBuildInputs = [ pkg-config meson ninja gettext gobject-introspection ];
