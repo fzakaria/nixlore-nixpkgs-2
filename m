@@ -1,36 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gallery-dl: 1.17.0 -> 1.17.1
-Date: Sun, 21 Mar 2021 00:10:51 +0000
-Message-ID: <117079.patch.de2db6ff5ce9@nixpkgs.nixlore.dev>
-In-Reply-To: <117079@nixpkgs.nixlore.dev>
-References: <117079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 2.22.0 -> 2.23.2
+Date: Sun, 21 Mar 2021 00:17:14 +0000
+Message-ID: <117060.c803489329@nixpkgs.nixlore.dev>
+In-Reply-To: <117060@nixpkgs.nixlore.dev>
+References: <117060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117079/commits/de2db6ff5ce9d07f4fbbff1ba38a8dce2a96afb8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117060#issuecomment-803489329
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gallery-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/applications/misc/gallery-dl/default.nix b/pkgs/applications/misc/gallery-dl/default.nix
-index 438d466ab588..ad0970e0fe29 100644
---- a/pkgs/applications/misc/gallery-dl/default.nix
-+++ b/pkgs/applications/misc/gallery-dl/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonApplication rec {
-   pname = "gallery_dl";
--  version = "1.17.0";
-+  version = "1.17.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "bf5196b9e18a45d62d7e823894f12def310264a258956882cbac13b5e856bf00";
-+    sha256 = "1cfaa3a617d5d222d4b9b41634b1bdede2673a8620d6b0e62fb755ae224ca2ac";
-   };
- 
-   propagatedBuildInputs = [ requests ];
+Result of `nixpkgs-review pr 117060` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- pulumi-bin
