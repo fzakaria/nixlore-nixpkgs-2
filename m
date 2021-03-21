@@ -1,33 +1,32 @@
-From: "InLaw" <InLaw@users.noreply.github.com>
+From: "P33_ae" <marsweb@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] add pname into python-modules/mxnet
-Date: Sun, 21 Mar 2021 05:57:40 +0000
-Message-ID: <117101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] add pname into python-modules/mxnet
+Date: Sun, 21 Mar 2021 05:57:41 +0000
+Message-ID: <117101.patch.bd72dc0ba228@nixpkgs.nixlore.dev>
+In-Reply-To: <117101@nixpkgs.nixlore.dev>
+References: <117101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117101/commits/bd72dc0ba2281b704349e1b6938f47fc622c44d4
 X-GitHub-Login: InLaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: P33_ae <marsweb@gmx.de>
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117101
-base-commit: e3307308fa8de6b93055917a7dddb92e6d76df1d
+ pkgs/development/python-modules/mxnet/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/mxnet/default.nix b/pkgs/development/python-modules/mxnet/default.nix
+index 2ad3b9fd6df1..3fcb00f951fb 100644
+--- a/pkgs/development/python-modules/mxnet/default.nix
++++ b/pkgs/development/python-modules/mxnet/default.nix
+@@ -9,7 +9,7 @@
+ }:
+ 
+ buildPythonPackage {
+-  inherit (pkgs.mxnet) name version src meta;
++  inherit (pkgs.mxnet) name pname version src meta;
+ 
+   buildInputs = [ pkgs.mxnet ];
+   propagatedBuildInputs = [ requests numpy graphviz ];
