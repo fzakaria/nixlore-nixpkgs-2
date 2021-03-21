@@ -1,15 +1,19 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "GTrunSec" <GTrunSec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_`mermaid-cli`_deprecated=E2=80=94replace_`mermaid-cli`_with?= =?utf-8?q?_`mermaid`?=
-Date: Sun, 21 Mar 2021 21:42:12 +0000
-Message-ID: <116951.c803664728@nixpkgs.nixlore.dev>
-In-Reply-To: <116951@nixpkgs.nixlore.dev>
-References: <116951@nixpkgs.nixlore.dev>
+Subject: Re: Julia 1.6.0
+Date: Sun, 21 Mar 2021 21:44:45 +0000
+Message-ID: <116697.c803665065@nixpkgs.nixlore.dev>
+In-Reply-To: <116697@nixpkgs.nixlore.dev>
+References: <116697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116951#issuecomment-803664728
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116697#issuecomment-803665065
+X-GitHub-Login: GTrunSec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My mistake, thank you @marsam!
+> Edit: ah, I see [JuliaLang/julia#37340](https://github.com/JuliaLang/julia/pull/37340)
+
+I guess using replace string to https://github.com/JuliaLang/julia/blob/7d117dceb0f791e9ab9a7d5864e32809c3ce16c0/stdlib/LibCURL_jll/src/LibCURL_jll.jl#L26 path of ${curl.out}/lib will be fine.
+
+Can you try it?
