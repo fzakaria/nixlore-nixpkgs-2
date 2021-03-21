@@ -1,38 +1,34 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bearssl: init at 0.6 & s6-networking bearssl backend
-Date: Sun, 21 Mar 2021 19:38:49 +0000
-Message-ID: <117136.rc598327141@nixpkgs.nixlore.dev>
-In-Reply-To: <117136.patch.bee7f7cf7627@nixpkgs.nixlore.dev>
-References: <117136@nixpkgs.nixlore.dev> <117136.patch.bee7f7cf7627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] perldevel: 5.33.6 -> 5.33.8, perl-cross: 1.3.5 -> e53999d
+Date: Sun, 21 Mar 2021 19:40:26 +0000
+Message-ID: <117139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117136#discussion_r598327141
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117139
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/bearssl/default.nix b/pkgs/development/libraries/bearssl/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  installPhase = ''
-> +    install -D build/brssl $bin/brssl
-> +    install -D build/testcrypto $bin/testcrypto
-> +    install -Dm644 build/libbearssl.so $lib/lib/libbearssl.so
-> +    install -Dm644 build/libbearssl.a $lib/lib/libbearssl.a
-> +    install -Dm644 -t $dev/include inc/*.h
-> +    touch $out
-> +  '';
+###### Motivation for this change
 
-```suggestion
-  installPhase = ''
-    runHook preInstall
-    install -D build/brssl $bin/brssl
-    install -D build/testcrypto $bin/testcrypto
-    install -Dm644 build/libbearssl.so $lib/lib/libbearssl.so
-    install -Dm644 build/libbearssl.a $lib/lib/libbearssl.a
-    install -Dm644 -t $dev/include inc/*.h
-    touch $out
-    runHook postInstall
-  '';
-```
+https://metacpan.org/changes/release/ATOOMIC/perl-5.33.8
+https://github.com/arsv/perl-cross/commit/e53999d0c340769792ba18d749751b0df3d1d177
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117139
+base-commit: 8330471b98090c9f731629a766330a11d6401935
