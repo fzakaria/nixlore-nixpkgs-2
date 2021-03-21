@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] batik: 1.13 -> 1.14
-Date: Sat, 20 Mar 2021 01:13:38 +0000
-Message-ID: <111133.merged.1616202818@nixpkgs.nixlore.dev>
-In-Reply-To: <111133@nixpkgs.nixlore.dev>
-References: <111133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] test-driver: Run ptpython REPL at global scope
+Date: Sun, 21 Mar 2021 03:38:40 +0000
+Message-ID: <111486.c803506653@nixpkgs.nixlore.dev>
+In-Reply-To: <111486@nixpkgs.nixlore.dev>
+References: <111486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111133
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111486#issuecomment-803506653
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4abc71dd99ea93908e8cebdd133a99233ffe5f91.
+ping @tfc @flokli
