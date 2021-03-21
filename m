@@ -1,15 +1,19 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libquotient: 0.6.5 -> 0.6.6
-Date: Sun, 21 Mar 2021 06:52:46 +0000
-Message-ID: <116944.merged.1616309566@nixpkgs.nixlore.dev>
-In-Reply-To: <116944@nixpkgs.nixlore.dev>
-References: <116944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adoptopenjdk-{13,14}: mark insecure
+Date: Sun, 21 Mar 2021 07:44:51 +0000
+Message-ID: <116935.r616991436@nixpkgs.nixlore.dev>
+In-Reply-To: <116935@nixpkgs.nixlore.dev>
+References: <116935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116944
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116935#pullrequestreview-616991436
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6cdd34382a04c3af313beda0091781270513d781.
+Approved.
+
+Works as expected.
+
+Reviewed-by: taku0 <taku0@users.noreply.github.com>
