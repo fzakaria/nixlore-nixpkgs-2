@@ -1,51 +1,33 @@
-From: "illustris" <rharikrishnan95@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] blender: fix build error
-Date: Sun, 21 Mar 2021 15:33:49 +0000
-Message-ID: <117128.patch.4785114b293a@nixpkgs.nixlore.dev>
-In-Reply-To: <117128@nixpkgs.nixlore.dev>
-References: <117128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.influxdb: disable failing test
+Date: Sun, 21 Mar 2021 15:42:58 +0000
+Message-ID: <117129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117128/commits/4785114b293a66dd3cf013b497d1947f2bf2955a
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117129
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/blender/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-index 039dfe59ff70..69f0d58159e4 100644
---- a/pkgs/applications/misc/blender/default.nix
-+++ b/pkgs/applications/misc/blender/default.nix
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
- 
-   patches = lib.optional stdenv.isDarwin ./darwin.patch;
- 
--  nativeBuildInputs = [ cmake ] ++ optional cudaSupport addOpenGLRunpath;
-+  nativeBuildInputs = [ cmake makeWrapper ] ++ optional cudaSupport addOpenGLRunpath;
-   buildInputs =
-     [ boost ffmpeg gettext glew ilmbase
-       freetype libjpeg libpng libsamplerate libsndfile libtiff
-@@ -41,9 +41,9 @@ stdenv.mkDerivation rec {
-       alembic
-       (opensubdiv.override { inherit cudaSupport; })
-       tbb
--      makeWrapper
-       embree
-       gmp
-+      pugixml
-     ]
-     ++ (if (!stdenv.isDarwin) then [
-       libXi libX11 libXext libXrender
-@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
-       openvdb
-     ]
-     else [
--      pugixml llvmPackages.openmp SDL Cocoa CoreGraphics ForceFeedback OpenAL OpenGL
-+      llvmPackages.openmp SDL Cocoa CoreGraphics ForceFeedback OpenAL OpenGL
-     ])
-     ++ optional jackaudioSupport libjack2
-     ++ optional cudaSupport cudatoolkit
+https://github.com/NixOS/nixpkgs/pull/114545#issuecomment-803603826
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117129
+base-commit: d9d6f7934c6e8c8f6b987317b3e689b13631a3a2
