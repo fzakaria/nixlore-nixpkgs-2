@@ -1,17 +1,27 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] inspircd: init at 3.9.0
-Date: Sun, 21 Mar 2021 13:34:53 +0000
-Message-ID: <117073.c803581158@nixpkgs.nixlore.dev>
-In-Reply-To: <117073@nixpkgs.nixlore.dev>
-References: <117073@nixpkgs.nixlore.dev>
+Date: Sun, 21 Mar 2021 13:35:48 +0000
+Message-ID: <117073.rc598281090@nixpkgs.nixlore.dev>
+In-Reply-To: <117073.patch.19225b869015@nixpkgs.nixlore.dev>
+References: <117073@nixpkgs.nixlore.dev> <117073.patch.19225b869015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117073#issuecomment-803581158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117073#discussion_r598281090
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Next step is to add a small test that starts a server and uses e.g. ii to connect and send a message.
+> diff --git a/pkgs/servers/irc/inspircd/default.nix b/pkgs/servers/irc/inspircd/default.nix
+> @@ -150,45 +151,43 @@ stdenv.mkDerivation rec {
+> [...]
+> -  patches = [
+> -    # Remove at next release, makes --prefix and --system work together
+> -    (fetchpatch {
+> -      url = "https://github.com/inspircd/inspircd/commit/b378b5087b41f72a1624ebb58990180e0b0140aa.patch";
+> -      sha256 = "0c0fmhjbkfh2r1cmjrm5d4whcignwsyi6kwkhmcvqy9mv99pj2ir";
+> -    })
+> -  ];
+> +  outputs = [ "bin" "lib" "man" "doc" "out" ];
 
-Thinking about going full send and writing a simple module + nixos test as well.
+Doesn't this need `outputBin = "out"` or something?
