@@ -1,15 +1,17 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mupdf: fixing x11 and gl disabling
-Date: Sun, 21 Mar 2021 16:41:05 +0000
-Message-ID: <116295.c803618734@nixpkgs.nixlore.dev>
+Date: Sun, 21 Mar 2021 16:41:12 +0000
+Message-ID: <116295.r617039140@nixpkgs.nixlore.dev>
 In-Reply-To: <116295@nixpkgs.nixlore.dev>
 References: <116295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116295#issuecomment-803618734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116295#pullrequestreview-617039140
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds, runs for me with and without x11/gl enabled, x86_64 linux.
+Approved.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
