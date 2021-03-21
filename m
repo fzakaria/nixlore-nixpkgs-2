@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 100: screen-4.8.0: 1 advisory [9.8]
-Date: Sun, 21 Mar 2021 11:59:02 +0000
-Message-ID: <116920.closed.1616327942@nixpkgs.nixlore.dev>
-In-Reply-To: <116920@nixpkgs.nixlore.dev>
-References: <116920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magnetophonDSP.MBdistortion: fix build
+Date: Sun, 21 Mar 2021 12:33:11 +0000
+Message-ID: <116763.c803570317@nixpkgs.nixlore.dev>
+In-Reply-To: <116763@nixpkgs.nixlore.dev>
+References: <116763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116920
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116763#issuecomment-803570317
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks all, sorry to be MIA.
