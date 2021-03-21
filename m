@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "matthewmazzanti" <matthewmazzanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] demjson,j2cli: add top level entry
-Date: Sun, 21 Mar 2021 02:06:32 +0000
-Message-ID: <117035.merged.1616292392@nixpkgs.nixlore.dev>
-In-Reply-To: <117035@nixpkgs.nixlore.dev>
-References: <117035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnutls: Fix failing patch for Aarch32
+Date: Sun, 21 Mar 2021 02:56:00 +0000
+Message-ID: <117051.c803503417@nixpkgs.nixlore.dev>
+In-Reply-To: <117051@nixpkgs.nixlore.dev>
+References: <117051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117035
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117051#issuecomment-803503417
+X-GitHub-Login: matthewmazzanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc09fd8797323fdb7bc284db28a2765f38fa8d30.
+Well I can remove the patch entirely, thats no problem. Do you want me to remove the other version dependent reference as well, or leave it in?
