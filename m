@@ -1,365 +1,42 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-20.09] python3Packages.django_2: 2.2.18 -> 2.2.19
-Date: Sun, 21 Mar 2021 01:39:22 +0000
-Message-ID: <117082.c803497317@nixpkgs.nixlore.dev>
-In-Reply-To: <117082@nixpkgs.nixlore.dev>
-References: <117082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 3.6.2165.36-1 -> 3.7.2218.45-1
+Date: Sun, 21 Mar 2021 01:40:27 +0000
+Message-ID: <117083.c803497396@nixpkgs.nixlore.dev>
+In-Reply-To: <117083@nixpkgs.nixlore.dev>
+References: <117083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117082#issuecomment-803497317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117083#issuecomment-803497396
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117082` at 1e16bda5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 117083` at 46318ab4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  5 packages marked as broken and skipped:
+  1 package built successfully:
 
-- prospector
-- python37Packages.django-sampledatahelper
-- python37Packages.django_pipeline
-- python38Packages.django-sampledatahelper
-- python38Packages.django_pipeline
+- vivaldi <https://gist.github.com/71b56dd017a7bdad96d91671c04571a2>
 
-  25 packages skipped due to time constraints:
+  2 suggestions:
 
-- buildbot (python38Packages.buildbot)
-- buildbot-full (python38Packages.buildbot-full)
-- buildbot-ui (python38Packages.buildbot-ui)
-- cura
-- gns3-gui
-- gns3-server
-- mailman-web (python38Packages.mailman-web)
-- octoprint
-- python37Packages.alerta-server
-- python37Packages.buildbot
-- ...
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-  148 packages built successfully:
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
 
-- mkdocs <https://gist.github.com/25ec9ded4069cf50aa574c0a352b6da7>
-- python37Packages.channels <https://gist.github.com/f0e5445072ad2ce60703eff045747331>
-- python37Packages.channels-redis <https://gist.github.com/3afa3e9e5dc50fb1ed222703af5fb87d>
-- python37Packages.coreapi <https://gist.github.com/06b3a8d042ddb039c852a9546c0c6239>
-- python37Packages.django <https://gist.github.com/1eca4e1cafa6d3d4a537b62b12be095f> (python37Packages.django_2_2 ,python37Packages.django_lts)
-- python37Packages.django-allauth <https://gist.github.com/b8f5fadd493760434a9fcf413522547f>
-- python37Packages.django-anymail <https://gist.github.com/8af6926f37f6070d5319b21f619c95a5>
-- python37Packages.django-auth-ldap <https://gist.github.com/8dac1a37e7c16def303ec93af0d14021>
-- python37Packages.django-cleanup <https://gist.github.com/7c8d008901aac370a85c0272710079f5>
-- python37Packages.django-configurations <https://gist.github.com/84ef11ab9643e89f81126a14f0f80636>
-- python37Packages.django-cors-headers <https://gist.github.com/ae35b9cf78866a4644c847d2274b3a82>
-- python37Packages.django-csp <https://gist.github.com/78a3c257537df223875f7a174704a8d0>
-- python37Packages.django-discover-runner <https://gist.github.com/55812d18a9692b863b2e596cd6b01bb0>
-- python37Packages.django-dynamic-preferences <https://gist.github.com/8053cbdd0cf4b0d7b6bf5d30831e0dd9>
-- python37Packages.django-filter <https://gist.github.com/ff5575e78e88f47ceae3c5ee8b12e59a>
-- python37Packages.django-haystack <https://gist.github.com/2c6b745ac2c4c143bb63642ddabb0f77>
-- python37Packages.django-ipware <https://gist.github.com/d6b334cf5442fe088364605bb8653eaf>
-- python37Packages.django-jinja <https://gist.github.com/d323f6673869d7ce88a7c444f7e88bac>
-- python37Packages.django-logentry-admin <https://gist.github.com/5d8d14aff70f605427cd332b915f952f>
-- python37Packages.django-mailman3 <https://gist.github.com/1e46399382d621455b50246a83f6d6b6>
-- python37Packages.django-maintenance-mode <https://gist.github.com/3fdc0d210077c857379d4ab9c559b531>
-- python37Packages.django-multiselectfield <https://gist.github.com/6cb376744c00edc36b6d0effdf8824d0>
-- python37Packages.django-oauth-toolkit <https://gist.github.com/b185acb1e595c5601e7b59e1aa6b6a7d>
-- python37Packages.django-pglocks <https://gist.github.com/15dfd3a0691b02d27f5e6de958690b52>
-- python37Packages.django-picklefield <https://gist.github.com/ace09901ea4b37686ea81ca4b3dd92ae>
-- python37Packages.django-postgresql-netfields <https://gist.github.com/2431f9e4a7863ba48af960b5ef21e0dc>
-- python37Packages.django-q <https://gist.github.com/55f82da18b63fa0d99ca601656145743>
-- python37Packages.django-ranged-response <https://gist.github.com/de193671ca5b4f9f8c5c04b6b2a7c768>
-- python37Packages.django-raster <https://gist.github.com/2ae41dbd0267bd43c8b34844d34a0fda>
-- python37Packages.django-rest-auth <https://gist.github.com/8f98f5139008159cf8a1659547eb08d1>
-- python37Packages.django-sesame <https://gist.github.com/bd5fbe20215c01d98bcbab912ef02019>
-- python37Packages.django-simple-captcha <https://gist.github.com/0e6daba67d8aeef27229b930ded696cb>
-- python37Packages.django-sites <https://gist.github.com/c0750ffd6086afd7e6c278b022a7458a>
-- python37Packages.django-sr <https://gist.github.com/94bb23830ec8628d38ef9361cd464da2>
-- python37Packages.django-storages <https://gist.github.com/08a1a1a8923977e040d537a4d35d32c8>
-- python37Packages.django-widget-tweaks <https://gist.github.com/1c3a84a46d6fff22443dd1dab41d471e>
-- python37Packages.django_appconf <https://gist.github.com/8eb98e98d5e8badc75d01bd85e86f53a>
-- python37Packages.django_classytags <https://gist.github.com/f2f4244838203c3abd92036db8a8d913>
-- python37Packages.django_colorful <https://gist.github.com/138e1053822c43f727852f05801b8591>
-- python37Packages.django_compat <https://gist.github.com/82205ba38cc87ffb069056e832d46d11>
-- python37Packages.django_compressor <https://gist.github.com/d520b74d27982e9125edff8aa033563e>
-- python37Packages.django_contrib_comments <https://gist.github.com/a3632e81fd54f1fb7080d9a24e2e182a>
-- python37Packages.django_environ <https://gist.github.com/4a364fce8a5d2f4395bf50e8afe4709f>
-- python37Packages.django_extensions <https://gist.github.com/8e48dd1e109d8a06b1448ed99c95fcef>
-- python37Packages.django_guardian <https://gist.github.com/68dc3de22a1289a2353f302239622026>
-- python37Packages.django_hijack <https://gist.github.com/d94f921782fd0938db7dd0fe46564c3c>
-- python37Packages.django_hijack_admin <https://gist.github.com/bc268ade46dbfa7fa6d291db652867e5>
-- python37Packages.django_nose <https://gist.github.com/365453c8273bb0d63700710e91b53099>
-- python37Packages.django_polymorphic <https://gist.github.com/3ce180625882f5dd8d117a4972643d75>
-- python37Packages.django_redis <https://gist.github.com/5161de1ffd74d7add1c707f718e2fd0d>
-- python37Packages.django_reversion <https://gist.github.com/17e350d4a8418f786378d1b89bfb7f31>
-- python37Packages.django_tagging <https://gist.github.com/2c53d4affc76c86577f36fa3a1450913>
-- python37Packages.django_taggit <https://gist.github.com/751741384eb6ce9f65b85a60d48a5188>
-- python37Packages.django_treebeard <https://gist.github.com/f969bdb4989f60b170b5704b0c2504f9>
-- python37Packages.djangoql <https://gist.github.com/f4f1a3f49791a383488ce84fd9c86b0b>
-- python37Packages.djangorestframework <https://gist.github.com/60629749950ab1b768886ddaaaa63377>
-- python37Packages.djangorestframework-jwt <https://gist.github.com/32063ca0bc7a76c89d9db6f0405187c1>
-- python37Packages.djangorestframework-simplejwt <https://gist.github.com/7e5426eabaa469a1e3de37cd8e10ae70>
-- python37Packages.djmail <https://gist.github.com/f088e35d18bb2999829c2cfb1fc77b7b>
-- python37Packages.drf-yasg <https://gist.github.com/1e07f366d2cc9a5119a944eb36d8a898>
-- python37Packages.easy-thumbnails <https://gist.github.com/e225a32949a69a6cd265350fd09903a2>
-- python37Packages.filebrowser_safe <https://gist.github.com/408e40c77a6beccf352c41cd35bfe693>
-- python37Packages.google_cloud_error_reporting <https://gist.github.com/529052d30bcd59fc934bbcdba94e55f4>
-- python37Packages.google_cloud_logging <https://gist.github.com/5c9f1de6a87d1aa0d925fd80fd30cf22>
-- python37Packages.libthumbor <https://gist.github.com/0e2052d2b3854791b3298a70ab1409e2>
-- python37Packages.livereload <https://gist.github.com/7e25804d871df16b8883eec4a91dc33b>
-- python37Packages.nplusone <https://gist.github.com/7fa520ec5a4883b72cfa20573de66750>
-- python37Packages.postorius <https://gist.github.com/566ee8f809a17b2d1d730a99026ed53a>
-- python37Packages.pyjade <https://gist.github.com/18e43a639b099ea4b209d1bffc35565f>
-- python37Packages.pylint-django <https://gist.github.com/3ecc3bb6cfa72e6a3914b300b5dbb401>
-- python37Packages.pytest-django <https://gist.github.com/c305ad3d4f5670bc16aad2efe5b6ad76>
-- python37Packages.suseapi <https://gist.github.com/b3b570825e7469e696b9a46d90a5d5ae>
-- python37Packages.typogrify <https://gist.github.com/aa357432854ec6d9aa7336f23d0bb628>
-- python37Packages.waitress-django <https://gist.github.com/865cb24d1f8a3545c89176769f1cff22>
-- python38Packages.channels <https://gist.github.com/1c8d9590866f59d6654ab74903eb8416>
-- python38Packages.channels-redis <https://gist.github.com/611c0af5d80c05949bbe2b1b825f575c>
-- python38Packages.coreapi <https://gist.github.com/3153dedc54ee20115a31e00863f54d48>
-- python38Packages.django <https://gist.github.com/13bd91e954194c192fc7448d1a5b4e84> (python38Packages.django_2_2 ,python38Packages.django_lts)
-- python38Packages.django-allauth <https://gist.github.com/7b7abd7873708683ee19905acd9d1868>
-- python38Packages.django-anymail <https://gist.github.com/fc287a5ba29bb177ffbc562f39d65984>
-- python38Packages.django-auth-ldap <https://gist.github.com/7c2a6cc826aa9d3c52f9089f2f0aa150>
-- python38Packages.django-cleanup <https://gist.github.com/6382f64ba14753a0b28584cc947a9864>
-- python38Packages.django-configurations <https://gist.github.com/6bd157fc3186f260147aa5bb79658218>
-- python38Packages.django-cors-headers <https://gist.github.com/567675994233f16182b3c4f6ed341c3b>
-- python38Packages.django-csp <https://gist.github.com/c8414c01720b365512b451964b60f163>
-- python38Packages.django-discover-runner <https://gist.github.com/c45ace13cdafdd43cf5cb7a2df11eba7>
-- python38Packages.django-dynamic-preferences <https://gist.github.com/73cbcb5f425296d8a7bf0a811d2a721e>
-- python38Packages.django-filter <https://gist.github.com/13b0caab58521e0d706f3e1beb2b6bf1>
-- python38Packages.django-haystack <https://gist.github.com/2fb76c3489f0868991634cb586a7bf03>
-- python38Packages.django-ipware <https://gist.github.com/b8f9910910843b5c652ddf889a36d6e1>
-- python38Packages.django-jinja <https://gist.github.com/52962a6049d8dd9741438229a76db2ed>
-- python38Packages.django-logentry-admin <https://gist.github.com/27aefbbf6d25d3d693f08deec342ed6e>
-- python38Packages.django-mailman3 <https://gist.github.com/2565649ab7eacb1844127bd36eeb0ccb>
-- python38Packages.django-maintenance-mode <https://gist.github.com/a66ad2d2e9befcbbdfbe212df6aac407>
-- python38Packages.django-multiselectfield <https://gist.github.com/daddb00171973b1117b4fe09350c647f>
-- python38Packages.django-oauth-toolkit <https://gist.github.com/8b677d2c2997bdbd17c967a7d4ebe470>
-- python38Packages.django-pglocks <https://gist.github.com/53846ca0d10873812600b02a9b4ccce6>
-- python38Packages.django-picklefield <https://gist.github.com/6c3a1ad32510074562569f3fc0fa9b5c>
-- python38Packages.django-postgresql-netfields <https://gist.github.com/c9534953508580f854a88c08feb6c0f4>
-- python38Packages.django-q <https://gist.github.com/280f5fbe4194f9ac6c12d95c14d568a7>
-- python38Packages.django-ranged-response <https://gist.github.com/c38f105dab89cec9587bad84e6e03d14>
-- python38Packages.django-raster <https://gist.github.com/20180466f28a939442ec6e30a1bc5134>
-- python38Packages.django-rest-auth <https://gist.github.com/b48d5515d99dda8507f11535ff5011fe>
-- python38Packages.django-sesame <https://gist.github.com/eb003914a55b1daea6f735d15c3bda9a>
-- python38Packages.django-simple-captcha <https://gist.github.com/f5f0dab3c20eb09d28c56d6f2d648453>
-- python38Packages.django-sites <https://gist.github.com/3984bddb287930aa71d6a48bbf7b9462>
-- python38Packages.django-sr <https://gist.github.com/6f96825d0a47df7ada1972f0ed70919e>
-- python38Packages.django-storages <https://gist.github.com/338932ee9acdd4e9a09f63b9a2b2b19c>
-- python38Packages.django-widget-tweaks <https://gist.github.com/1b3a582f97e2b0ff66d0303b8e324c55>
-- python38Packages.django_appconf <https://gist.github.com/614d24fabbe6b9c132d3ec86f861820c>
-- python38Packages.django_classytags <https://gist.github.com/68cf48c19510d49e090ffc32579730c6>
-- python38Packages.django_colorful <https://gist.github.com/99a853144b367bafd5668e3b41bde5bd>
-- python38Packages.django_compat <https://gist.github.com/1200ec762cca24e34fc498ccdc67f50b>
-- python38Packages.django_compressor <https://gist.github.com/0694f6253da09153e2774edf62bf6802>
-- python38Packages.django_contrib_comments <https://gist.github.com/0b7f08b9b4efe49a24481061da255caa>
-- python38Packages.django_environ <https://gist.github.com/844549dfb6574c26f010cd6ea7953dfa>
-- python38Packages.django_extensions <https://gist.github.com/06a149a99a1a4f28c18d875b06fb3a60>
-- python38Packages.django_guardian <https://gist.github.com/9d8ca86e782144008df8b72b02d941db>
-- python38Packages.django_hijack <https://gist.github.com/7d5309557c7c9e01b86b1c782cf7a61c>
-- python38Packages.django_hijack_admin <https://gist.github.com/1a699956635eac000f05d85f8f8782f9>
-- python38Packages.django_nose <https://gist.github.com/15d8b96a8e4545ef55452482fb3f0db5>
-- python38Packages.django_polymorphic <https://gist.github.com/468fac591332c5c2df28e554cf36eb85>
-- python38Packages.django_redis <https://gist.github.com/03ac481cfa55d6650c1cc8ef710bc706>
-- python38Packages.django_reversion <https://gist.github.com/dfe3b771f3cfa406b1fb5fd597e6501a>
-- python38Packages.django_tagging <https://gist.github.com/b00c3810f187b4bb61eb88875ff03a46>
-- python38Packages.django_taggit <https://gist.github.com/0d3253eb358134fe32789ee232a90a37>
-- python38Packages.django_treebeard <https://gist.github.com/f2a56d9d06852be5fc287a386cc106e1>
-- python38Packages.djangoql <https://gist.github.com/4baaa8af615ac1335be6baffd5ceb09e>
-- python38Packages.djangorestframework <https://gist.github.com/252b732f6d736737756299ca3dd472b6>
-- python38Packages.djangorestframework-jwt <https://gist.github.com/b110ea22e65db509bb74df24dbc856c5>
-- python38Packages.djangorestframework-simplejwt <https://gist.github.com/927e05cd68b7b815af1e89a489224489>
-- python38Packages.djmail <https://gist.github.com/1773263a1b3f92656ef7f098c294e7a7>
-- python38Packages.drf-yasg <https://gist.github.com/4ea31a1557de597a89c3ea50b0c908c3>
-- python38Packages.easy-thumbnails <https://gist.github.com/ccbda5ab91bb7ca9dd0508992174ca1b>
-- python38Packages.filebrowser_safe <https://gist.github.com/103dc7e0a731e1c7d70ab81de7605d5b>
-- python38Packages.google_cloud_error_reporting <https://gist.github.com/44908075c4f174c172e724185c8a19c6>
-- python38Packages.google_cloud_logging <https://gist.github.com/a7600003dff9999112e2812109acc4ea>
-- python38Packages.hyperkitty <https://gist.github.com/0aef0b97d113d882bc4f52538501c40a>
-- python38Packages.libthumbor <https://gist.github.com/9f1ab56a6b7a094f18086f05282ca8b3>
-- python38Packages.livereload <https://gist.github.com/268f7fcb0ccbd564f3f6064a274c61df>
-- python38Packages.nplusone <https://gist.github.com/0d0a122d6d04400d58bc3698d9db576a>
-- python38Packages.postorius <https://gist.github.com/8715d78130a35cc5b207e3f5d52ed0a4>
-- python38Packages.pyjade <https://gist.github.com/27e2e60748ebcc063a00b751438cc1a8>
-- python38Packages.pylint-django <https://gist.github.com/697048e24073db8ea4b43fad219976c0>
-- python38Packages.pytest-django <https://gist.github.com/9e5f66ab9247b9e1d7b72416ed2fcdad>
-- python38Packages.suseapi <https://gist.github.com/29df57ae96425d55143399a70a2a1681>
-- python38Packages.typogrify <https://gist.github.com/e3444d1b9df8ffb796227ddfec28a62f>
-- python38Packages.waitress-django <https://gist.github.com/24e38ada79ceef052b031ed14da91999>
+Near pkgs/applications/networking/browsers/vivaldi/default.nix:49:3:
+```
+   |
+49 |   buildPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
---------
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-Result of `nixpkgs-review pr 117082` at 1e16bda5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages marked as broken and skipped:
-
-- prospector
-- python37Packages.django-sampledatahelper
-- python37Packages.django_pipeline
-- python38Packages.django-sampledatahelper
-- python38Packages.django_pipeline
-
-  17 packages skipped due to time constraints:
-
-- cura
-- gns3-gui
-- gns3-server
-- mailman-web (python38Packages.mailman-web)
-- octoprint
-- python37Packages.alerta-server
-- python37Packages.django_silk
-- python37Packages.graphite-web
-- python37Packages.hyperkitty
-- python37Packages.mailman-web
-- ...
-
-  148 packages built successfully:
-
-- mkdocs <https://gist.github.com/c3581332336f7e53d68066ed0ac0409d>
-- python37Packages.channels <https://gist.github.com/d66f2e34359119c4ca8f572f565b4ac0>
-- python37Packages.channels-redis <https://gist.github.com/f79350d5407b4424494df646b0835498>
-- python37Packages.coreapi <https://gist.github.com/448d83bf14d36615d3c3d4bd2883311e>
-- python37Packages.django <https://gist.github.com/fe5590305e90040d617bb525a263a9cb> (python37Packages.django_2_2 ,python37Packages.django_lts)
-- python37Packages.django-allauth <https://gist.github.com/d3cd768d12f9018b0b0da527301007ec>
-- python37Packages.django-anymail <https://gist.github.com/01c7d2bad67868bc6f09cef3a6e8f95c>
-- python37Packages.django-auth-ldap <https://gist.github.com/adfcd5fc00197bc768d85c7a71e08158>
-- python37Packages.django-cleanup <https://gist.github.com/bb54edbddb4ce340f544286bdbc2e30c>
-- python37Packages.django-configurations <https://gist.github.com/e3346c332ce87fc7646809b847d7bfbf>
-- python37Packages.django-cors-headers <https://gist.github.com/51f82f2e82efba47f6dd59b1a8d7541e>
-- python37Packages.django-csp <https://gist.github.com/6428b846164ca7f53f67e111bf2e92ec>
-- python37Packages.django-discover-runner <https://gist.github.com/013762d92e0f625ac16e25425e55d742>
-- python37Packages.django-dynamic-preferences <https://gist.github.com/ecc4767ad2fd22440d673e744b7da17b>
-- python37Packages.django-filter <https://gist.github.com/c4358b24a0cd8a8d83604d216ab53cc9>
-- python37Packages.django-haystack <https://gist.github.com/f2f948b891b2cb99791f50375ae14de3>
-- python37Packages.django-ipware <https://gist.github.com/a840785837498a17cea5b75998e970de>
-- python37Packages.django-jinja <https://gist.github.com/49d43470a542a35a407013b0b45d3d81>
-- python37Packages.django-logentry-admin <https://gist.github.com/9dcaf9708fb4e501c80408247e024571>
-- python37Packages.django-mailman3 <https://gist.github.com/ef0d742c5798df68f6b81906d820775a>
-- python37Packages.django-maintenance-mode <https://gist.github.com/3d3e1a66d784c50fa8e266a498b630bc>
-- python37Packages.django-multiselectfield <https://gist.github.com/2408187393fb9f8d0762913f41028730>
-- python37Packages.django-oauth-toolkit <https://gist.github.com/2d99bf20a2f77a459582be96f8339b0f>
-- python37Packages.django-pglocks <https://gist.github.com/117d03dd45954a1e45d02b1a18ec1c1b>
-- python37Packages.django-picklefield <https://gist.github.com/9ff870061c3ec1e6140d3f804522846d>
-- python37Packages.django-postgresql-netfields <https://gist.github.com/28f15018a4099c8191ac91293713c31d>
-- python37Packages.django-q <https://gist.github.com/0571a461ed8bb6382667d3d38e1c910d>
-- python37Packages.django-ranged-response <https://gist.github.com/3e29d7e750e760bafe99051d895167f3>
-- python37Packages.django-raster <https://gist.github.com/6dedf4d5de6399be05737b90aad71555>
-- python37Packages.django-rest-auth <https://gist.github.com/ba3758d93b393fb4f5dc95b7bc5898c4>
-- python37Packages.django-sesame <https://gist.github.com/3089013f424c275e652d4667a440ce36>
-- python37Packages.django-simple-captcha <https://gist.github.com/c5fdefa960a7f35e55244cd803c7d02b>
-- python37Packages.django-sites <https://gist.github.com/7a2fe07d82d423c88743f0d4056fc9c7>
-- python37Packages.django-sr <https://gist.github.com/763731ba0d9dcd9563d72fea8528b61c>
-- python37Packages.django-storages <https://gist.github.com/aedbb14e9f76dab65731399f8d875699>
-- python37Packages.django-widget-tweaks <https://gist.github.com/690c6862767dacc8abe40feb4ded0e42>
-- python37Packages.django_appconf <https://gist.github.com/99975a4c9273dd76b7136352d1628f86>
-- python37Packages.django_classytags <https://gist.github.com/41b52e165724055282980c94b03a4f4a>
-- python37Packages.django_colorful <https://gist.github.com/40a641f48147a0ac826933c52813ca7c>
-- python37Packages.django_compat <https://gist.github.com/ce82aff0a7d2dc9b5c190880629e9340>
-- python37Packages.django_compressor <https://gist.github.com/ae08519dda4a6c6a91ea2186c6f8c49a>
-- python37Packages.django_contrib_comments <https://gist.github.com/4b3255685ea729f8c44c282b14372ea3>
-- python37Packages.django_environ <https://gist.github.com/15e3a29296ba3cd62a6e0d259fa3b676>
-- python37Packages.django_extensions <https://gist.github.com/141c72605c4270379628626c4a970cb6>
-- python37Packages.django_guardian <https://gist.github.com/bc6fa01ef4c8a805cd35c99b6f5a5ba9>
-- python37Packages.django_hijack <https://gist.github.com/ad5336b82699d81494cf41ea8b3c1801>
-- python37Packages.django_hijack_admin <https://gist.github.com/ffa7deb0c802cf8513e3561dc3fcc5f8>
-- python37Packages.django_nose <https://gist.github.com/812772240a428605f53124475260450d>
-- python37Packages.django_polymorphic <https://gist.github.com/6e1adcad2a4e911d7e7adda0fed5e1aa>
-- python37Packages.django_redis <https://gist.github.com/aba10c75eb82a9c926c61fad4998c181>
-- python37Packages.django_reversion <https://gist.github.com/ab736f39301ca4100c80decbe9a374a7>
-- python37Packages.django_tagging <https://gist.github.com/daf82af8190834af9daf8ecf934b7408>
-- python37Packages.django_taggit <https://gist.github.com/2b9d78b45be31071e055fe33c8987a20>
-- python37Packages.django_treebeard <https://gist.github.com/4fa8c05c156b760b020167f4e136f4bc>
-- python37Packages.djangoql <https://gist.github.com/57def72c617616b4ad2656e35b29fbb7>
-- python37Packages.djangorestframework <https://gist.github.com/7f8e6a3269cf41c41e8266f73fe0de41>
-- python37Packages.djangorestframework-jwt <https://gist.github.com/42bad8842b83eb0085294d932bfafe89>
-- python37Packages.djangorestframework-simplejwt <https://gist.github.com/b321f21607a66b99864578d466255d5a>
-- python37Packages.djmail <https://gist.github.com/7b9180c18e8600ff888a036d48cbf2d9>
-- python37Packages.drf-yasg <https://gist.github.com/d86e2c1c9ed02225662211e9ac70735d>
-- python37Packages.easy-thumbnails <https://gist.github.com/df1b8ad6e109d65591d654150bce3ff0>
-- python37Packages.filebrowser_safe <https://gist.github.com/487ae0380eec898a87f14618a219b67f>
-- python37Packages.google_cloud_error_reporting <https://gist.github.com/ebb1431a2c9c13eb2bd6952f6f12dc94>
-- python37Packages.google_cloud_logging <https://gist.github.com/5db24b69303c04ea8bb788ddb7bab0b3>
-- python37Packages.libthumbor <https://gist.github.com/c63d86e5cc78a860152bda7e230c6bbb>
-- python37Packages.livereload <https://gist.github.com/7dfdc0bc85183046b329ea529c43a9ea>
-- python37Packages.nplusone <https://gist.github.com/ba423e94593a6d69f3001aece7817555>
-- python37Packages.postorius <https://gist.github.com/88dbc36bbfc608d1e64b2d03313a33b0>
-- python37Packages.pyjade <https://gist.github.com/760fe6754a578706e4be895564848f75>
-- python37Packages.pylint-django <https://gist.github.com/794f4db567407dde80cc2d1e3b1da03f>
-- python37Packages.pytest-django <https://gist.github.com/adcb47b8e08879ca0f4551246cb0cbb4>
-- python37Packages.suseapi <https://gist.github.com/b2df032e3410e7bd9ba0213d7097ad56>
-- python37Packages.typogrify <https://gist.github.com/2508c6310e354e95e068b89b73db8629>
-- python37Packages.waitress-django <https://gist.github.com/392c67b02002675c310877aa58b5fa7f>
-- python38Packages.channels <https://gist.github.com/aee73e7343c2c5cc8ef46c49c06f566e>
-- python38Packages.channels-redis <https://gist.github.com/dc41bab4e36a2391ef4ebda89b71f4aa>
-- python38Packages.coreapi <https://gist.github.com/9b5b6d66ebe6844d0756a692810a1da2>
-- python38Packages.django <https://gist.github.com/44cf34f64b8cb4afdb372da7a0cb5894> (python38Packages.django_2_2 ,python38Packages.django_lts)
-- python38Packages.django-allauth <https://gist.github.com/92cdb89cabc1fe43bc0863fc5e1dea93>
-- python38Packages.django-anymail <https://gist.github.com/850b7811526c8bbd93cd737581a9e44c>
-- python38Packages.django-auth-ldap <https://gist.github.com/8d8677b2cfc3938d20efc0f8fd136dcf>
-- python38Packages.django-cleanup <https://gist.github.com/52f4d0e809c63f24f4abad1a58d6239b>
-- python38Packages.django-configurations <https://gist.github.com/085dcb150b6046870180a796685a59f4>
-- python38Packages.django-cors-headers <https://gist.github.com/5e0eba92b5d4a44c9a04b15613d80311>
-- python38Packages.django-csp <https://gist.github.com/4b42cdb7102764a72e06491dd359f4e1>
-- python38Packages.django-discover-runner <https://gist.github.com/fa34e5d469140c91db4104e1968ba6d7>
-- python38Packages.django-dynamic-preferences <https://gist.github.com/17d5933a2383db0ac1c3e2771fc47a32>
-- python38Packages.django-filter <https://gist.github.com/9265ae70c70c7d3f1da212f2072fe5ce>
-- python38Packages.django-haystack <https://gist.github.com/03bb70d4f59806236841a99d4c015f44>
-- python38Packages.django-ipware <https://gist.github.com/74846084db2fcb49cb55d2ea08173f40>
-- python38Packages.django-jinja <https://gist.github.com/1137dd3737a4603a8966c90a05db0784>
-- python38Packages.django-logentry-admin <https://gist.github.com/a350c80c84914f177bf0839b1fa6a3b4>
-- python38Packages.django-mailman3 <https://gist.github.com/827ee01c9a6de93c3a4392a6318f8b03>
-- python38Packages.django-maintenance-mode <https://gist.github.com/d653cfe8df98d0afd35fdece9f361ee4>
-- python38Packages.django-multiselectfield <https://gist.github.com/45ca6c28d341a72754884190cf12907e>
-- python38Packages.django-oauth-toolkit <https://gist.github.com/93b82f8d425c93d6446976bc2f810d26>
-- python38Packages.django-pglocks <https://gist.github.com/a8bcbaff60cada7c96bc624120544724>
-- python38Packages.django-picklefield <https://gist.github.com/dba2a71aff7660da4863418f2eb8e7bb>
-- python38Packages.django-postgresql-netfields <https://gist.github.com/f5a6717ce0d50ff32f05898343a5ed2c>
-- python38Packages.django-q <https://gist.github.com/3caa798ec8c21f1dcd6e8ef90784f7fa>
-- python38Packages.django-ranged-response <https://gist.github.com/85d89bd6142886d205fd7257b807c228>
-- python38Packages.django-raster <https://gist.github.com/c6fed8c73338ff6031bfb1e53dba1eee>
-- python38Packages.django-rest-auth <https://gist.github.com/2be726aa58a652f4a56d596de92c101e>
-- python38Packages.django-sesame <https://gist.github.com/b6375f1a81490b1b23f946b26fa01d7e>
-- python38Packages.django-simple-captcha <https://gist.github.com/3c5bdf57e37c0294eb6232e1850e60d9>
-- python38Packages.django-sites <https://gist.github.com/53691041f74aa89b05793817ed6c4768>
-- python38Packages.django-sr <https://gist.github.com/e056ada057561d423deb309294b256e3>
-- python38Packages.django-storages <https://gist.github.com/f1128edd5c0a4e7c3ca85e107c243f67>
-- python38Packages.django-widget-tweaks <https://gist.github.com/cad965654ee8550dc9d5d8000611b635>
-- python38Packages.django_appconf <https://gist.github.com/133ab07ddcbc14334e4825ac22a3d27d>
-- python38Packages.django_classytags <https://gist.github.com/905c1387eafbb5c798d5171eb2721d3e>
-- python38Packages.django_colorful <https://gist.github.com/a75c91af59f17940694dee816f5bba45>
-- python38Packages.django_compat <https://gist.github.com/928e7d56e26d9ed3ae3f89728c83b624>
-- python38Packages.django_compressor <https://gist.github.com/fc94bf6f085d10d4be2ed8a409c98ad9>
-- python38Packages.django_contrib_comments <https://gist.github.com/19195278d7eacfbd66df1bb1067fa19c>
-- python38Packages.django_environ <https://gist.github.com/eb14eadd031f08522642b4dff18f94b5>
-- python38Packages.django_extensions <https://gist.github.com/fc3b1c9ca136e3feafb958c0c0237d03>
-- python38Packages.django_guardian <https://gist.github.com/5140fb159b9c5409d5497290cfe91782>
-- python38Packages.django_hijack <https://gist.github.com/cb830a3cc000f983d100fe802075f3b5>
-- python38Packages.django_hijack_admin <https://gist.github.com/5a4a5c7dc52bbab573e4fc40c3297df8>
-- python38Packages.django_nose <https://gist.github.com/eb76670ce124ebb3c31033da1d5037ff>
-- python38Packages.django_polymorphic <https://gist.github.com/4d0501c3e6736729c1f3f4e72d9cf6f3>
-- python38Packages.django_redis <https://gist.github.com/c3a6bf0c94ef6487101d00e62e461887>
-- python38Packages.django_reversion <https://gist.github.com/9366150dc69443dfebce8eb7554b1b4b>
-- python38Packages.django_tagging <https://gist.github.com/1f3b0f9602ef634f196256d2f3db7096>
-- python38Packages.django_taggit <https://gist.github.com/d94a319cc96fbbcad30081e0f40978c4>
-- python38Packages.django_treebeard <https://gist.github.com/28bef99e193bfc30972f458bb6b60e47>
-- python38Packages.djangoql <https://gist.github.com/80d5160892af5b001c4ac9b9ff6b5942>
-- python38Packages.djangorestframework <https://gist.github.com/3fd1e2093eb6c27202f8c00e989d55fa>
-- python38Packages.djangorestframework-jwt <https://gist.github.com/4662f7186c4ff54250844806248461f9>
-- python38Packages.djangorestframework-simplejwt <https://gist.github.com/e63ed07ddcb8b0649d438c82b4b07506>
-- python38Packages.djmail <https://gist.github.com/0ba206dcc6ff151bd1002e83fbb25a5e>
-- python38Packages.drf-yasg <https://gist.github.com/dff08fb3983c50c7abd1a7218c8b10ee>
-- python38Packages.easy-thumbnails <https://gist.github.com/5a81c57c0a5732b49e564ca57d5e5556>
-- python38Packages.filebrowser_safe <https://gist.github.com/7d7ad4a06390b0e889b7ef6c9a89a95d>
-- python38Packages.google_cloud_error_reporting <https://gist.github.com/39459f579a8f00c9fda73173c584f7d9>
-- python38Packages.google_cloud_logging <https://gist.github.com/4462b9dd18bf95691ae9cb13acdcce52>
-- python38Packages.hyperkitty <https://gist.github.com/c97c9039ec40aa3c49075bea30cf29bc>
-- python38Packages.libthumbor <https://gist.github.com/10998e5e0106fb0400a0097d7012bc17>
-- python38Packages.livereload <https://gist.github.com/a55dabbc9e039f4d1ffc15add2e2293c>
-- python38Packages.nplusone <https://gist.github.com/f1f63a0aef2c8c9c35dd1b339334afe4>
-- python38Packages.postorius <https://gist.github.com/6aafb62489d5105ef5adffbcfed0f608>
-- python38Packages.pyjade <https://gist.github.com/d592470982f768e0bbe4e824870e4bc2>
-- python38Packages.pylint-django <https://gist.github.com/7b2b71147e61f4a708f4c733b2876bf5>
-- python38Packages.pytest-django <https://gist.github.com/e306a920c4c14abc32efaf0fc694539f>
-- python38Packages.suseapi <https://gist.github.com/5b3e8d8692bc2213c93a0486cd3cab89>
-- python38Packages.typogrify <https://gist.github.com/ffcce2713edf75c1ecea805bdf10bc48>
-- python38Packages.waitress-django <https://gist.github.com/00064816b673b2f21d4e677db8cfc5c6>
+Near pkgs/applications/networking/browsers/vivaldi/default.nix:64:3:
+```
+   |
+64 |   installPhase = ''
+   |   ^
+```
