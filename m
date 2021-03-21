@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mplfinance: init at 0.12.7a7
-Date: Sun, 21 Mar 2021 00:04:13 +0000
-Message-ID: <116728.c803488072@nixpkgs.nixlore.dev>
-In-Reply-To: <116728@nixpkgs.nixlore.dev>
-References: <116728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trunk: init at 0.10.0
+Date: Sun, 21 Mar 2021 00:16:38 +0000
+Message-ID: <116751.c803489265@nixpkgs.nixlore.dev>
+In-Reply-To: <116751@nixpkgs.nixlore.dev>
+References: <116751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116728#issuecomment-803488072
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116751#issuecomment-803489265
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I took the bravery and fixed all the issues for you.
+Result of `nixpkgs-review pr 116751` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- trunk
