@@ -1,17 +1,15 @@
-From: "jhillyerd" <jhillyerd@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chezmoi: 1.8.11 -> 2.0.0
-Date: Sun, 21 Mar 2021 15:43:37 +0000
-Message-ID: <116601.c803606872@nixpkgs.nixlore.dev>
-In-Reply-To: <116601@nixpkgs.nixlore.dev>
-References: <116601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.redhat.java: init at 0.76.0
+Date: Sun, 21 Mar 2021 16:51:41 +0000
+Message-ID: <116941.c803620843@nixpkgs.nixlore.dev>
+In-Reply-To: <116941@nixpkgs.nixlore.dev>
+References: <116941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116601#issuecomment-803606872
-X-GitHub-Login: jhillyerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116941#issuecomment-803620843
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The darwin check has been queued for days, is it stuck?
-
-Note that the author of chezmoi immediately released 2.0.1 to fix some issues, and 2.0.2 is already out -- probably safe to skip this version.
+Something went wrong with the `versionAtLeast` check, and this is blocking channels: https://nix-cache.s3.amazonaws.com/log/zb6c22znzcvcnjkdmar5ylj3944vy1a1-nixpkgs-tarball-21.05pre277906.c430ccbb77a.drv
