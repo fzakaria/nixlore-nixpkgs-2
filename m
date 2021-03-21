@@ -1,79 +1,92 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_012/100]_libhandy:_1.2.0_=E2=86=92_1.2.2?=
-Date: Sun, 21 Mar 2021 00:46:48 +0000
-Message-ID: <117081.patch.1579a427cd45@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] libhandy: build glade catalog separately
+Date: Sun, 21 Mar 2021 00:46:49 +0000
+Message-ID: <117081.patch.adedc49f60b8@nixpkgs.nixlore.dev>
 In-Reply-To: <117081@nixpkgs.nixlore.dev>
 References: <117081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081/commits/1579a427cd4535f271ab8e3ca6900a1f46cf0f1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081/commits/adedc49f60b87cedb5ccc0f9ff2264684074e199
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+So that libhandy itself does not have webkitgtk in build time closure through glade.
 ---
- .../development/libraries/libhandy/default.nix | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ .../libraries/libhandy/default.nix            | 26 +++++++++++++++++--
+ 1 file changed, 24 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/libhandy/default.nix b/pkgs/development/libraries/libhandy/default.nix
-index 4532edfd884b..73393411cc6a 100644
+index 73393411cc6a..1e0a4990b019 100644
 --- a/pkgs/development/libraries/libhandy/default.nix
 +++ b/pkgs/development/libraries/libhandy/default.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , fetchurl
- , meson
- , ninja
-@@ -6,7 +7,7 @@
- , gobject-introspection
- , vala
- , gtk-doc
--, docbook_xsl
-+, docbook-xsl-nons
+@@ -10,6 +10,7 @@
+ , docbook-xsl-nons
  , docbook_xml_dtd_43
  , gtk3
++, enableGlade ? false
  , glade
-@@ -18,23 +19,24 @@
- , hicolor-icon-theme
+ , dbus
+ , xvfb_run
+@@ -20,13 +21,21 @@
  , at-spi2-atk
  , at-spi2-core
-+, gnome3
+ , gnome3
++, libhandy
++, replaceDependency
  }:
  
  stdenv.mkDerivation rec {
    pname = "libhandy";
--  version = "1.2.0";
-+  version = "1.2.2";
+   version = "1.2.2";
  
-   outputs = [ "out" "dev" "devdoc" "glade" ];
+-  outputs = [ "out" "dev" "devdoc" "glade" ];
++  outputs = [
++    "out"
++    "dev"
++    "devdoc"
++  ] ++ lib.optionals enableGlade [
++    "glade"
++  ];
    outputBin = "dev";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-OfWQriCRDnb+HAYHsuvliXUPRWENau7Fww4u5gKiCyU=";
-+    sha256 = "sha256-R//Shl0CvRyleVIt6t1+L5U2Lx8gJGL9XuriuBZosEg=";
+@@ -48,9 +57,10 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     gdk-pixbuf
+-    glade
+     gtk3
+     libxml2
++  ] ++ lib.optionals enableGlade [
++    glade
+   ];
+ 
+   checkInputs = [
+@@ -64,6 +74,7 @@ stdenv.mkDerivation rec {
+ 
+   mesonFlags = [
+     "-Dgtk_doc=true"
++    "-Dglade_catalog=${if enableGlade then "enabled" else "disabled"}"
+   ];
+ 
+   # Uses define_variable in pkg-config, but we still need it to use the glade output
+@@ -85,6 +96,17 @@ stdenv.mkDerivation rec {
+     updateScript = gnome3.updateScript {
+       packageName = pname;
+     };
++  } // lib.optionalAttrs (!enableGlade) {
++    glade =
++      let
++        libhandyWithGlade = libhandy.override {
++          enableGlade = true;
++        };
++      in (replaceDependency {
++        drv = libhandyWithGlade.glade;
++        oldDependency = libhandyWithGlade.out;
++        newDependency = libhandy.out;
++      });
    };
  
-   nativeBuildInputs = [
-     docbook_xml_dtd_43
--    docbook_xsl
-+    docbook-xsl-nons
-     gobject-introspection
-     gtk-doc
-     libxml2
-@@ -79,6 +81,12 @@ stdenv.mkDerivation rec {
-       meson test --print-errorlogs
-   '';
- 
-+  passthru = {
-+    updateScript = gnome3.updateScript {
-+      packageName = pname;
-+    };
-+  };
-+
    meta = with lib; {
-     changelog = "https://gitlab.gnome.org/GNOME/libhandy/-/tags/${version}";
-     description = "Building blocks for modern adaptive GNOME apps";
