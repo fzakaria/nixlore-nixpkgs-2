@@ -1,12 +1,12 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.jpylyzer: 1.18.0 -> 2.0.0
-Date: Sun, 21 Mar 2021 20:17:40 +0000
-Message-ID: <94098.rc598331736@nixpkgs.nixlore.dev>
+Date: Sun, 21 Mar 2021 20:33:55 +0000
+Message-ID: <94098.rc598333803@nixpkgs.nixlore.dev>
 In-Reply-To: <94098.rc598331308@nixpkgs.nixlore.dev>
 References: <94098@nixpkgs.nixlore.dev> <94098.rc598331308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94098#discussion_r598331736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94098#discussion_r598333803
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  doCheck = false;
 > +  checkInputs = [ pytest ];
 
-lol. I don't know if it even existed when I opened this PR.
+Done & rebased too.
