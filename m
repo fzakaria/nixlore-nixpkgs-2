@@ -1,27 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ags: init at 3.5.0.30
-Date: Sun, 21 Mar 2021 04:05:57 +0000
-Message-ID: <114190.rc598217150@nixpkgs.nixlore.dev>
-In-Reply-To: <114190.patch.39ceef0089a6@nixpkgs.nixlore.dev>
-References: <114190@nixpkgs.nixlore.dev> <114190.patch.39ceef0089a6@nixpkgs.nixlore.dev>
+Date: Sun, 21 Mar 2021 04:06:11 +0000
+Message-ID: <114190.rc598217169@nixpkgs.nixlore.dev>
+In-Reply-To: <114190.patch.68a0db82b7c3@nixpkgs.nixlore.dev>
+References: <114190@nixpkgs.nixlore.dev> <114190.patch.68a0db82b7c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114190#discussion_r598217150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114190#discussion_r598217169
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/ags/default.nix b/pkgs/games/ags/default.nix
-> @@ -0,0 +1,93 @@
-> [...]
-> +  buildInputs = [ alsaLib dumb libjack2 libogg SDL2 libtheora libvorbis libXext libXxf86vm libX11 ];
-> +
-> +  installPhase = "install -Dm755 ags -t $out/bin";
-> +
-> +  meta = with lib; {
-> +    description = "Adventure Game Studio runtime engine";
-> +    homepage = "https://www.adventuregamestudio.co.uk/";
-> +    license = licenses.artistic2;
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -150,6 +150,11 @@ in
+>  
+>    alda = callPackage ../development/interpreters/alda { };
+>  
+> +  ags = callPackage ../games/ags {
+> +    inherit (xorg) libXext libXxf86vm ;
+> +    inherit (pkgs.xorg) libX11 ;
 
-Please add yourself as a maintainer.
+```suggestion
+    inherit (xorg) libX11 libXext libXxf86vm ;
+```
