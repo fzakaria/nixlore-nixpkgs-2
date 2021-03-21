@@ -1,35 +1,67 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "illustris" <rharikrishnan95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Openimageio, Blender: fix failing builds
-Date: Sun, 21 Mar 2021 15:33:46 +0000
-Message-ID: <117128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] openimageio2: 2.1.9.0 -> 2.2.12.0
+Date: Sun, 21 Mar 2021 15:33:47 +0000
+Message-ID: <117128.patch.db380da1d9c2@nixpkgs.nixlore.dev>
+In-Reply-To: <117128@nixpkgs.nixlore.dev>
+References: <117128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117128/commits/db380da1d9c2bc6d8a80408db689a815c365e6d1
 X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-On master as of 42ad5a66366314c1f8527620a4568429c933e750 blender and its dependency openimageio fail to build.
-
-###### Things done
-- Add a patch to fix failing builds for openimageio 1.8.17 based on https://github.com/OpenImageIO/oiio/pull/2539
-- Bump openimageio2 to 2.2.12.0
-- Make pugixml a dependency for all targets to fix failing blender build on Linux
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117128
-base-commit: 342c7e724eb7fb1f60da3eaf082cfe6ea0df1e8f
+ pkgs/applications/graphics/openimageio/2.x.nix | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/graphics/openimageio/2.x.nix b/pkgs/applications/graphics/openimageio/2.x.nix
+index f5595da47adf..5982e4abe0f7 100644
+--- a/pkgs/applications/graphics/openimageio/2.x.nix
++++ b/pkgs/applications/graphics/openimageio/2.x.nix
+@@ -1,6 +1,5 @@
+ { lib, stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , boost
+ , cmake
+ , ilmbase
+@@ -11,26 +10,20 @@
+ , openexr
+ , robin-map
+ , unzip
++, fmt
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "openimageio";
+-  version = "2.1.9.0";
++  version = "2.2.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenImageIO";
+     repo = "oiio";
+     rev = "Release-${version}";
+-    sha256 = "1bbxx3bcc5jlb90ffxbk29gb8227097rdr8vg97vj9axw2mjd5si";
++    sha256 = "16z8lnsqhljbfaarfwx9rc95p0a9wxf4p271j6kxdfknjb88p56i";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/OpenImageIO/oiio/pull/2441/commits/e9bdd69596103edf41b659ad8ab0ca4ce002f6f5.patch";
+-      sha256 = "0x1wmjf1jrm19d1izhs1cs3y1if9al1zx48lahkfswyjag3r5dn0";
+-    })
+-  ];
+-
+   outputs = [ "bin" "out" "dev" "doc" ];
+ 
+   nativeBuildInputs = [
+@@ -47,6 +40,7 @@ stdenv.mkDerivation rec {
+     opencolorio
+     openexr
+     robin-map
++    fmt
+   ];
+ 
+   cmakeFlags = [
