@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mupdf: fix CVE-2021-3407
-Date: Sun, 21 Mar 2021 12:53:44 +0000
-Message-ID: <117040.r617017071@nixpkgs.nixlore.dev>
-In-Reply-To: <117040@nixpkgs.nixlore.dev>
-References: <117040@nixpkgs.nixlore.dev>
+Subject: Re: openimageio fails to build on unstable and latest master
+Date: Sun, 21 Mar 2021 13:05:21 +0000
+Message-ID: <117038.c803575846@nixpkgs.nixlore.dev>
+In-Reply-To: <117038@nixpkgs.nixlore.dev>
+References: <117038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117040#pullrequestreview-617017071
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117038#issuecomment-803575846
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+This also breaks blender
