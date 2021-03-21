@@ -1,40 +1,56 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] GNOME 40 fixups
-Date: Sun, 21 Mar 2021 10:27:57 +0000
-Message-ID: <117111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] vala_0_52: init at 0.52.0, make default
+Date: Sun, 21 Mar 2021 10:27:58 +0000
+Message-ID: <117111.patch.753b26045a73@nixpkgs.nixlore.dev>
+In-Reply-To: <117111@nixpkgs.nixlore.dev>
+References: <117111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117111/commits/753b26045a73fa47ac99b3b71fda2936206954cb
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adds vala 0.52 and bumps it as default.
-Fixes building at-spi2-core.
-Bumps glib.
-Reverts glibmm back to 2.66.0 (most recent release, indicated by gnome as the intended release for 40, https://gitlab.gnome.org/GNOME/gnome-build-meta/-/blob/40.rc/elements/core-deps/glibmm-2.4.bst). Potentially the correct thing would be renaming this package to glibmm-2.4, as by next release I would assume they'll be aiming for both to be used in parallel.
-Reverts pangomm back to 2.46.0 (see previous comment and https://gitlab.gnome.org/GNOME/gnome-build-meta/-/blob/40.rc/elements/core-deps/pangomm-1.4.bst). Potentially the better option would be renaming this package to pangomm-1.4
-
-@jtojnar I was unclear on how fixup commits should be marked in this case, so if there's something to reword, please let me know.
-
-Relevant to #117081
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117111
-base-commit: e24c84f8b87e8ee8eb49c8a36b8a46aa506e5f79
+ pkgs/development/compilers/vala/default.nix | 9 ++++++++-
+ pkgs/top-level/all-packages.nix             | 1 +
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
+index b56f509b31aa..82264511e9dd 100644
+--- a/pkgs/development/compilers/vala/default.nix
++++ b/pkgs/development/compilers/vala/default.nix
+@@ -40,6 +40,8 @@ let
+ 
+         "0.50" = ./disable-graphviz-0.46.1.patch;
+ 
++        "0.52" = ./disable-graphviz-0.46.1.patch;
++
+       }.${lib.versions.majorMinor version} or (throw "no graphviz patch for this version of vala");
+ 
+     disableGraphviz = lib.versionAtLeast version "0.38" && !withGraphviz;
+@@ -134,5 +136,10 @@ in rec {
+     sha256 = "1353j852h04d1x6b4n6lbg3ay40ph0adb9yi25dh74pligx33z2q";
+   };
+ 
+-  vala = vala_0_48;
++  vala_0_52 = generic {
++    version = "0.52.0";
++    sha256 = "12y6p8wdjp01vmfhxg2cgh32xnyqq6ivblvrar9clnj6vc867qhx";
++  };
++
++  vala = vala_0_52;
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d9964e961c12..04b743ce6f7f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11253,6 +11253,7 @@ in
+     vala_0_46
+     vala_0_48
+     vala_0_50
++    vala_0_52
+     vala;
+ 
+   vyper = with python3Packages; toPythonApplication vyper;
