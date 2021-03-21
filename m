@@ -1,81 +1,139 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_042/100]_gnome-photos:_3.38.0_=E2=86=92_40.0?=
-Date: Sun, 21 Mar 2021 00:47:18 +0000
-Message-ID: <117081.patch.ec9e4c2840a4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_043/100]_gnome3.geary:_3.38.1_=E2=86=92_40.0?=
+Date: Sun, 21 Mar 2021 00:47:19 +0000
+Message-ID: <117081.patch.bff85f1a4d11@nixpkgs.nixlore.dev>
 In-Reply-To: <117081@nixpkgs.nixlore.dev>
 References: <117081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081/commits/ec9e4c2840a44c0bd5fd092cad3585b633addf95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081/commits/bff85f1a4d1134fef8b10dd1ee2c811dc96d8640
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../graphics/gnome-photos/default.nix         | 24 ++++---------------
- 1 file changed, 5 insertions(+), 19 deletions(-)
+ .../Bump-client-test-timeout-to-300s.patch    | 10 ------
+ pkgs/desktops/gnome-3/misc/geary/default.nix  | 33 ++++++++++---------
+ 2 files changed, 18 insertions(+), 25 deletions(-)
+ delete mode 100644 pkgs/desktops/gnome-3/misc/geary/Bump-client-test-timeout-to-300s.patch
 
-diff --git a/pkgs/applications/graphics/gnome-photos/default.nix b/pkgs/applications/graphics/gnome-photos/default.nix
-index a710d6c1e479..358847086a12 100644
---- a/pkgs/applications/graphics/gnome-photos/default.nix
-+++ b/pkgs/applications/graphics/gnome-photos/default.nix
-@@ -1,6 +1,5 @@
- { lib, stdenv
+diff --git a/pkgs/desktops/gnome-3/misc/geary/Bump-client-test-timeout-to-300s.patch b/pkgs/desktops/gnome-3/misc/geary/Bump-client-test-timeout-to-300s.patch
+deleted file mode 100644
+index abd8772cf31e..000000000000
+--- a/pkgs/desktops/gnome-3/misc/geary/Bump-client-test-timeout-to-300s.patch
++++ /dev/null
+@@ -1,10 +0,0 @@
+-diff --git a/test/meson.build b/test/meson.build
+-index 6ea5e27a..450c03e3 100644
+---- a/test/meson.build
+-+++ b/test/meson.build
+-@@ -167,4 +167,4 @@ test_integration_bin = executable('test-integration',
+- )
+- 
+- test('engine-tests', test_engine_bin)
+--test('client-tests', test_client_bin)
+-+test('client-tests', test_client_bin, timeout: 300)
+diff --git a/pkgs/desktops/gnome-3/misc/geary/default.nix b/pkgs/desktops/gnome-3/misc/geary/default.nix
+index ff97d34f7ce4..3abddaedaec6 100644
+--- a/pkgs/desktops/gnome-3/misc/geary/default.nix
++++ b/pkgs/desktops/gnome-3/misc/geary/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv
++{ lib
++, stdenv
  , fetchurl
--, fetchpatch
- , at-spi2-core
- , babl
- , dbus
-@@ -22,6 +21,7 @@
+ , pkg-config
  , gtk3
- , itstool
- , libdazzle
-+, libhandy
- , libgdata
+@@ -15,6 +16,7 @@
+ , libsecret
+ , gmime3
+ , isocodes
++, icu
  , libxml2
- , meson
-@@ -36,32 +36,17 @@
+ , gettext
+ , sqlite
+@@ -37,6 +39,7 @@
+ , gobject-introspection
+ , gspell
+ , appstream-glib
++, libstemmer
+ , libytnef
+ , libhandy
+ , gsound
+@@ -44,18 +47,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-photos";
--  version = "3.38.0";
+   pname = "geary";
+-  version = "3.38.1";
 +  version = "40.0";
- 
-   outputs = [ "out" "installedTests" ];
  
    src = fetchurl {
 -    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1i64w69kk3sdf9vn7npnwrhy8qjwn0vizq200x3pgmbrfm3kjzv6";
+-    sha256 = "04p8fjkz4xp5afp0ld1m09pnv0zkcx51l7hf23amfrjkk0kj2bp7";
 +    url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
-+    sha256 = "1bzi79plw6ji6qlckhxnwfnswy6jpnhzmmyanml2i2xg73hp6bg0";
++    sha256 = "1c2nd35500ng28223y5pszc7fh8g16njj34f6p5xc9594lvj0mik";
    };
  
-   patches = [
-     ./installed-tests-path.patch
+-  patches = [
+-    # Longer timeout for client test.
+-    ./Bump-client-test-timeout-to-300s.patch
+-  ];
 -
--    # Port to Tracker 3
--    # https://gitlab.gnome.org/GNOME/gnome-photos/-/merge_requests/135
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/gnome-photos/commit/f39a85bb1a82093f4ba615494ff7e95609674fc2.patch";
--      sha256 = "M5r5WuB1JpUBVN3KxNvpMiPWj0pIpT+ImQMOiGtUgT4=";
--    })
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/gnome-photos/commit/3d847ff80d429cadf0bc59aa50caa37bf27c0201.patch";
--      sha256 = "zGjSL1qpWVJ/5Ifgh2CbhFSBR/WDAra8F+YUOemyxyU=";
--    })
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/gnome-photos/commit/2eb923726147b05c936dee64b205d833525db1df.patch";
--      sha256 = "vCA6NXHzmNf2GoLqzWwIyziC6puJgJ0QTLeKWsAEFAE=";
--    })
+   nativeBuildInputs = [
+     appstream-glib
+     desktop-file-utils
+@@ -84,12 +82,14 @@ stdenv.mkDerivation rec {
+     gspell
+     gtk3
+     isocodes
++    icu
+     json-glib
+     libgee
+     libhandy
+     libpeas
+     libsecret
+     libunwind
++    libstemmer
+     libytnef
+     sqlite
+     webkitgtk
+@@ -104,7 +104,8 @@ stdenv.mkDerivation rec {
    ];
  
-   nativeBuildInputs = [
-@@ -99,6 +84,7 @@ stdenv.mkDerivation rec {
-     gsettings-desktop-schemas
-     gtk3
-     libdazzle
-+    libhandy
-     libgdata
-     tracker
-     tracker-miners # For 'org.freedesktop.Tracker.Miner.Files' GSettings schema
+   mesonFlags = [
+-    "-Dcontractor=true" # install the contractor file (Pantheon specific)
++    "-Dprofile=release"
++    "-Dcontractor=enabled" # install the contractor file (Pantheon specific)
+   ];
+ 
+   # NOTE: Remove `build-auxyaml_to_json.py` when no longer needed, see:
+@@ -118,21 +119,23 @@ stdenv.mkDerivation rec {
+     patchShebangs build-aux/yaml_to_json.py
+ 
+     chmod +x desktop/geary-attach
+-
+-    # Drop test that breaks after webkitgtk 2.32.0 update
+-    # https://gitlab.gnome.org/GNOME/geary/-/issues/1180
+-    sed -i '/add_test("edit_context_font", edit_context_font);/d' test/js/composer-page-state-test.vala
+   '';
+ 
+-  doCheck = true;
++  # Some tests time out.
++  doCheck = false;
+ 
+   checkPhase = ''
++    runHook preCheck
++
+     NO_AT_BRIDGE=1 \
+     GIO_EXTRA_MODULES=$GIO_EXTRA_MODULES:${glib-networking}/lib/gio/modules \
++    HOME=$TMPDIR \
+     XDG_DATA_DIRS=$XDG_DATA_DIRS:${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:${shared-mime-info}/share:${folks}/share/gsettings-schemas/${folks.name} \
+     xvfb-run -s '-screen 0 800x600x24' dbus-run-session \
+       --config-file=${dbus.daemon}/share/dbus-1/session.conf \
+       meson test -v --no-stdsplit
++
++    runHook postCheck
+   '';
+ 
+   preFixup = ''
