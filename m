@@ -1,36 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.aioresponses: 0.7.1 -> 0.7.2, python3Packages.asdf: 2.7.1 -> 2.7.3
-Date: Sun, 21 Mar 2021 09:21:11 +0000
-Message-ID: <117108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.aioresponses: 0.7.1 -> 0.7.2
+Date: Sun, 21 Mar 2021 09:21:12 +0000
+Message-ID: <117108.patch.b8a4d564f0c9@nixpkgs.nixlore.dev>
+In-Reply-To: <117108@nixpkgs.nixlore.dev>
+References: <117108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117108/commits/b8a4d564f0c9b5f7cefd3287c01f2c4a6b191da9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.7.2. This fixes the version parsing issue.
-
-Change log: https://github.com/pnuckowski/aioresponses/releases/tag/0.7.2
-
-Attached is also an update of `asdf` to 2.7.3 (https://github.com/asdf-format/asdf/releases/tag/2.7.3) to make `sunpy` build again.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117108
-base-commit: c430ccbb77a263866d2b68e65a74ead595f55a76
+ pkgs/development/python-modules/aioresponses/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioresponses/default.nix b/pkgs/development/python-modules/aioresponses/default.nix
+index 6a0d69371a8e..b1fbb79b26f3 100644
+--- a/pkgs/development/python-modules/aioresponses/default.nix
++++ b/pkgs/development/python-modules/aioresponses/default.nix
+@@ -11,12 +11,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "aioresponses";
+-  version = "0.7.1";
++  version = "0.7.2";
+   disabled = pythonOlder "3.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "f65bba2be1e9a4997ee166bc0161a50be0fef7350ad09e6afdb2adccf74dfefe";
++    sha256 = "sha256-guSV0Ri3SJaqW01H4X7/teLMeD5RCuOVzq3l6Hyr6Jo=";
+   };
+ 
+   nativeBuildInputs = [
