@@ -1,32 +1,22 @@
-From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fractal: don't mark as broken
-Date: Sun, 21 Mar 2021 05:14:27 +0000
-Message-ID: <117098.patch.bbecd2a7a166@nixpkgs.nixlore.dev>
-In-Reply-To: <117098@nixpkgs.nixlore.dev>
-References: <117098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gi-gtk-declarative: unbreak
+Date: Sun, 21 Mar 2021 05:19:12 +0000
+Message-ID: <117093.c803515150@nixpkgs.nixlore.dev>
+In-Reply-To: <117093@nixpkgs.nixlore.dev>
+References: <117093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117098/commits/bbecd2a7a1660e28ef98f4b1d73df3013a809871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117093#issuecomment-803515150
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/116324
----
- .../networking/instant-messengers/fractal/default.nix           | 2 --
- 1 file changed, 2 deletions(-)
+Hi @LuisChDev, changes to haskell need to be delivered to `haskell-updates`. It seems you've submitted this PR off the master branch, so the bot wasn't allowed to rebase master to `haskell-updates` in your fork. I think the best solution here would be to locally do
+```
+git checkout haskell-updates
+git checkout -b $unique-branch-name
+git cherry-pick $hash_of_the_commit_in_this_pr
+```
 
-diff --git a/pkgs/applications/networking/instant-messengers/fractal/default.nix b/pkgs/applications/networking/instant-messengers/fractal/default.nix
-index ca6537fdfb53..23a4aebb0265 100644
---- a/pkgs/applications/networking/instant-messengers/fractal/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/fractal/default.nix
-@@ -88,8 +88,6 @@ stdenv.mkDerivation rec {
-     description = "Matrix group messaging app";
-     homepage = "https://gitlab.gnome.org/GNOME/fractal";
-     license = licenses.gpl3;
--    # couldn't read /build/source/build/podcasts-gtk/resources/resources.gresource: No such file or directory (os error 2)
--    broken = true;
-     maintainers = with maintainers; [ dtzWill worldofpeace ];
-   };
- }
+And then open another pull request to merge into `haskell-updates`. I hope that makes sense.
