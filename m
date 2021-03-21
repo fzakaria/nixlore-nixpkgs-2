@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "holymonson" <holymonson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcode-install: init at 2.6.8
-Date: Sun, 21 Mar 2021 04:17:30 +0000
-Message-ID: <110923.merged.1616300250@nixpkgs.nixlore.dev>
-In-Reply-To: <110923@nixpkgs.nixlore.dev>
-References: <110923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darwin.xnu: update and restructure
+Date: Sun, 21 Mar 2021 07:12:02 +0000
+Message-ID: <110840.c803524096@nixpkgs.nixlore.dev>
+In-Reply-To: <110840@nixpkgs.nixlore.dev>
+References: <110840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110923
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110840#issuecomment-803524096
+X-GitHub-Login: holymonson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5400fa5461cd5f9c9aca48810575672019374e21.
+All my work on updating darwin has paused because of #111988, we may extract headers directly from sdk itself instead of assembled from different libs. I'm not sure if core maintainers still want moving on this way.
