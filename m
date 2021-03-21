@@ -1,39 +1,88 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] cypari2, cysignals: updates
-Date: Sun, 21 Mar 2021 14:27:54 +0000
-Message-ID: <117123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] cypari2: 2.1.1 -> 2.1.2
+Date: Sun, 21 Mar 2021 14:27:55 +0000
+Message-ID: <117123.patch.15fd117e71bf@nixpkgs.nixlore.dev>
+In-Reply-To: <117123@nixpkgs.nixlore.dev>
+References: <117123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117123/commits/15fd117e71bfd809e3cd413abd4198874460d4b2
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+* cypari2: 2.1.1 -> 2.1.2, patch to fix segfault
 
-Some Sage-related package updates that didn't make it into #114881. For future PRs, the following still needs to be done (after Sage 9.3, probably):
-
-- The `eclib` update requires Sage patches that change the public API (https://trac.sagemath.org/ticket/31443), so I think we should just wait until Sage 9.3 to upgrade it.
-- The `pari` update is still not ready upstream (https://trac.sagemath.org/ticket/30801).
-- `gap` needs to be updated to 4.11.1.
-
-Closes #103810.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+* sage: update test expectations
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117123
-base-commit: 06ee8e7580b23e268ad1d3cc89954279fc9afb1d
+ .../applications/science/math/sage/sage-src.nix |  8 ++++++++
+ .../python-modules/cypari2/default.nix          | 17 ++++++++++++++---
+ 2 files changed, 22 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/math/sage/sage-src.nix b/pkgs/applications/science/math/sage/sage-src.nix
+index 3e4ed900a925..bf31164417cb 100644
+--- a/pkgs/applications/science/math/sage/sage-src.nix
++++ b/pkgs/applications/science/math/sage/sage-src.nix
+@@ -153,6 +153,14 @@ stdenv.mkDerivation rec {
+       rev = "75c1516f0abb9e6f8c335e38e4031f6ef674ed30";
+       sha256 = "sha256-RukkieIZcXNrju904H2oyGKdtpdE+9vNzvyjN2IBNg0=";
+     })
++
++    # cypari 2.1.2 update (https://trac.sagemath.org/ticket/31029)
++    (fetchSageDiff {
++      base = "9.3.beta3";
++      name = "cypari-2.1.2-update.patch";
++      rev = "b9aadfd08e81d74ca7c229bb80eb853b592887d0";
++      sha256 = "sha256-eKaMy7kpu+YKdL8bPStgocxBCTfc2Z/10RrGy2LENFw=";
++    })
+   ];
+ 
+   patches = nixPatches ++ bugfixPatches ++ packageUpgradePatches;
+diff --git a/pkgs/development/python-modules/cypari2/default.nix b/pkgs/development/python-modules/cypari2/default.nix
+index a7115d1e940d..a553aeab65c0 100644
+--- a/pkgs/development/python-modules/cypari2/default.nix
++++ b/pkgs/development/python-modules/cypari2/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , python
++, fetchpatch
+ , fetchPypi
+ , pari
+ , gmp
+@@ -11,13 +12,23 @@
+ buildPythonPackage rec {
+   pname = "cypari2";
+   # upgrade may break sage, please test the sage build or ping @timokau on upgrade
+-  version = "2.1.1";
++  version = "2.1.2";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "df1ef62e771ec36e5a456f5fc8b51bc6745b70f0efdd0c7a30c3f0b5f1fb93db";
++    sha256 = "03cd45edab8716ebbfdb754e65fea72e873c73dc91aec098fe4a01e35324ac7a";
+   };
+ 
++  patches = [
++    # patch to avoid some segfaults in sage's totallyreal.pyx test.
++    # (https://trac.sagemath.org/ticket/27267). depends on Cython patch.
++    (fetchpatch {
++      name = "use-trashcan-for-gen.patch";
++      url = "https://git.sagemath.org/sage.git/plain/build/pkgs/cypari/patches/trashcan.patch?id=b6ea17ef8e4d652de0a85047bac8d41e90b25555";
++      sha256 = "sha256-w4kktWb9/aR9z4CjrUvAMOxEwRN2WkubaKzQttN8rU8=";
++    })
++  ];
++
+   # This differs slightly from the default python installPhase in that it pip-installs
+   # "." instead of "*.whl".
+   # That is because while the default install phase succeeds to build the package,
+@@ -48,7 +59,7 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Cython bindings for PARI";
+-    license = licenses.gpl2;
++    license = licenses.gpl2Plus;
+     maintainers = teams.sage.members;
+     homepage = "https://github.com/defeo/cypari2";
+   };
