@@ -1,92 +1,36 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] libhandy: build glade catalog separately
-Date: Sun, 21 Mar 2021 00:46:49 +0000
-Message-ID: <117081.patch.adedc49f60b8@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_014/100]_gjs:_1.66.2_=E2=86=92_1.68.0?=
+Date: Sun, 21 Mar 2021 00:46:50 +0000
+Message-ID: <117081.patch.5259071cd8ca@nixpkgs.nixlore.dev>
 In-Reply-To: <117081@nixpkgs.nixlore.dev>
 References: <117081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081/commits/adedc49f60b87cedb5ccc0f9ff2264684074e199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081/commits/5259071cd8cab63dcfb5b7590a1fa696c4cd0191
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So that libhandy itself does not have webkitgtk in build time closure through glade.
 ---
- .../libraries/libhandy/default.nix            | 26 +++++++++++++++++--
- 1 file changed, 24 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gjs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libhandy/default.nix b/pkgs/development/libraries/libhandy/default.nix
-index 73393411cc6a..1e0a4990b019 100644
---- a/pkgs/development/libraries/libhandy/default.nix
-+++ b/pkgs/development/libraries/libhandy/default.nix
-@@ -10,6 +10,7 @@
- , docbook-xsl-nons
- , docbook_xml_dtd_43
- , gtk3
-+, enableGlade ? false
- , glade
- , dbus
- , xvfb_run
-@@ -20,13 +21,21 @@
- , at-spi2-atk
- , at-spi2-core
- , gnome3
-+, libhandy
-+, replaceDependency
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "libhandy";
-   version = "1.2.2";
- 
--  outputs = [ "out" "dev" "devdoc" "glade" ];
-+  outputs = [
-+    "out"
-+    "dev"
-+    "devdoc"
-+  ] ++ lib.optionals enableGlade [
-+    "glade"
-+  ];
-   outputBin = "dev";
+diff --git a/pkgs/development/libraries/gjs/default.nix b/pkgs/development/libraries/gjs/default.nix
+index 52b53a15b410..f80796402449 100644
+--- a/pkgs/development/libraries/gjs/default.nix
++++ b/pkgs/development/libraries/gjs/default.nix
+@@ -29,11 +29,11 @@ let
+   ];
+ in stdenv.mkDerivation rec {
+   pname = "gjs";
+-  version = "1.66.2";
++  version = "1.68.0";
  
    src = fetchurl {
-@@ -48,9 +57,10 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     gdk-pixbuf
--    glade
-     gtk3
-     libxml2
-+  ] ++ lib.optionals enableGlade [
-+    glade
-   ];
- 
-   checkInputs = [
-@@ -64,6 +74,7 @@ stdenv.mkDerivation rec {
- 
-   mesonFlags = [
-     "-Dgtk_doc=true"
-+    "-Dglade_catalog=${if enableGlade then "enabled" else "disabled"}"
-   ];
- 
-   # Uses define_variable in pkg-config, but we still need it to use the glade output
-@@ -85,6 +96,17 @@ stdenv.mkDerivation rec {
-     updateScript = gnome3.updateScript {
-       packageName = pname;
-     };
-+  } // lib.optionalAttrs (!enableGlade) {
-+    glade =
-+      let
-+        libhandyWithGlade = libhandy.override {
-+          enableGlade = true;
-+        };
-+      in (replaceDependency {
-+        drv = libhandyWithGlade.glade;
-+        oldDependency = libhandyWithGlade.out;
-+        newDependency = libhandy.out;
-+      });
+     url = "mirror://gnome/sources/gjs/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "vX9fixcSd8wLue4XVLAkC2Lwana4sYyWjPRxs0qzTlk=";
++    sha256 = "1vqsmzy2wmyhmq37y2c6jl0wq4xnicf0z7k6jaxn3aw11sh783ph";
    };
  
-   meta = with lib; {
+   outputs = [ "out" "dev" "installedTests" ];
