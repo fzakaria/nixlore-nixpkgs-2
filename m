@@ -1,28 +1,28 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_pythonPackages:_Add_aliases_=F0=9F=8E=89?=
-Date: Sun, 21 Mar 2021 23:09:38 +0000
-Message-ID: <116367.rc598353602@nixpkgs.nixlore.dev>
-In-Reply-To: <116367.rc598252253@nixpkgs.nixlore.dev>
-References: <116367@nixpkgs.nixlore.dev> <116367.rc598252253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mupdf: fixing x11 and gl disabling
+Date: Sun, 21 Mar 2021 23:29:08 +0000
+Message-ID: <116295.rc598356140@nixpkgs.nixlore.dev>
+In-Reply-To: <116295.patch.14d0f16fde95@nixpkgs.nixlore.dev>
+References: <116295@nixpkgs.nixlore.dev> <116295.patch.14d0f16fde95@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116367#discussion_r598353602
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116295#discussion_r598356140
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -0,0 +1,36 @@
-> +lib: self: super:
-> +
-> +with self;
-> +
-> +let
-> +  # Removing recurseForDerivation prevents derivations of aliased attribute
-> +  # set to appear while listing all the packages available.
-> +  removeRecurseForDerivations = alias: removeAttrs alias [ "recurseForDerivations" ];
+> diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
+> @@ -48,9 +48,12 @@ in stdenv.mkDerivation rec {
+>    # Use shared libraries to decrease size
+>    buildFlags = [ "shared" ];
+>  
+> -  makeFlags = [ "prefix=$(out) USE_SYSTEM_LIBS=yes" ];
+> +  makeFlags = [ "prefix=$(out)" "USE_SYSTEM_LIBS=yes" ]
+> +              ++ lib.optionals (!enableX11) [ "HAVE_X11=no" ]
+> +              ++ lib.optionals (!enableGL) [ "HAVE_GLUT=no" ];
 
-The code from top level removes the attribute `recurseForDerivations` from an attribute set if it exists and is true. My code tries to always remove the `recurseForDerivations` attribute if it encounters an attribute set.
-
-Shouldn't make a derifference in the grand scheme of things and only matters if we have sub attribute sets in pythonPackages anyways.
+```suggestion
+    ++ lib.optionals (!enableX11) [ "HAVE_X11=no" ]
+    ++ lib.optionals (!enableGL) [ "HAVE_GLUT=no" ];
+```
