@@ -1,35 +1,93 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] maintainers/scripts/update.nix: Ensure the worktree is clean
-Date: Sun, 21 Mar 2021 00:47:34 +0000
-Message-ID: <117081.patch.416cd66e296d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_059/100]_baobab:_3.38.0_=E2=86=92_40.0?=
+Date: Sun, 21 Mar 2021 00:47:35 +0000
+Message-ID: <117081.patch.619102f411b4@nixpkgs.nixlore.dev>
 In-Reply-To: <117081@nixpkgs.nixlore.dev>
 References: <117081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081/commits/416cd66e296d9bd726fc5fe426bcd2bdf7922117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081/commits/619102f411b4631de0d44bd8cf21b925c15dda5a
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When an update script fails, it might still modify the source tree.
-These changes would then be committed in the next update attempt.
-Let’s make sure the worktree is clean before updating to avoid that.
 ---
- maintainers/scripts/update.py | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/desktops/gnome-3/core/baobab/default.nix | 54 ++++++++++++++-----
+ 1 file changed, 42 insertions(+), 12 deletions(-)
 
-diff --git a/maintainers/scripts/update.py b/maintainers/scripts/update.py
-index 8cc2bcbd67c9..eb26a472e926 100644
---- a/maintainers/scripts/update.py
-+++ b/maintainers/scripts/update.py
-@@ -39,6 +39,9 @@ async def run_update_script(nixpkgs_root: str, merge_lock: asyncio.Lock, temp_di
-     if temp_dir is not None:
-         worktree, _branch = temp_dir
+diff --git a/pkgs/desktops/gnome-3/core/baobab/default.nix b/pkgs/desktops/gnome-3/core/baobab/default.nix
+index 81faf79cbb69..386502a854b8 100644
+--- a/pkgs/desktops/gnome-3/core/baobab/default.nix
++++ b/pkgs/desktops/gnome-3/core/baobab/default.nix
+@@ -1,20 +1,50 @@
+-{ lib, stdenv, gettext, fetchurl, vala, desktop-file-utils
+-, meson, ninja, pkg-config, python3, gtk3, glib, libxml2
+-, wrapGAppsHook, itstool, gnome3 }:
++{ stdenv
++, lib
++, gettext
++, fetchurl
++, vala
++, desktop-file-utils
++, meson
++, ninja
++, pkg-config
++, python3
++, gtk3
++, libhandy
++, glib
++, libxml2
++, wrapGAppsHook
++, itstool
++, gnome3
++}:
  
-+        # Ensure the worktree is clean before update.
-+        await check_subprocess('git', 'reset', '--hard', '--quiet', 'HEAD', cwd=worktree)
+-let
++stdenv.mkDerivation rec {
+   pname = "baobab";
+-  version = "3.38.0";
+-in stdenv.mkDerivation rec {
+-  name = "${pname}-${version}";
++  version = "40.0";
+ 
+   src = fetchurl {
+-    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "0ac3fbl15l836yvgw724q4whbkws9v4b6l2xy6bnp0b0g0a6i104";
++    url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
++    sha256 = "19yii3bdgivxrcka1c4g6dpbmql5nyawwhzlsph7z6bs68nambm6";
+   };
+ 
+-  nativeBuildInputs = [ meson ninja pkg-config vala gettext itstool libxml2 desktop-file-utils wrapGAppsHook python3 ];
+-  buildInputs = [ gtk3 glib gnome3.adwaita-icon-theme ];
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    vala
++    gettext
++    itstool
++    libxml2
++    desktop-file-utils
++    wrapGAppsHook
++    python3
++  ];
 +
-         # Update scripts can use $(dirname $0) to get their location but we want to run
-         # their clones in the git worktree, not in the main nixpkgs repo.
-         update_script_command = map(lambda arg: re.sub(r'^{0}'.format(re.escape(nixpkgs_root)), worktree, arg), update_script_command)
++  buildInputs = [
++    gtk3
++    libhandy
++    glib
++    gnome3.adwaita-icon-theme
++  ];
+ 
+   doCheck = true;
+ 
+@@ -27,7 +57,7 @@ in stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Graphical application to analyse disk usage in any GNOME environment";
+     homepage = "https://wiki.gnome.org/Apps/DiskUsageAnalyzer";
+-    license = licenses.gpl2;
++    license = licenses.gpl2Plus;
+     maintainers = teams.gnome.members;
+     platforms = platforms.linux;
+   };
