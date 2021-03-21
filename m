@@ -1,22 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Sun, 21 Mar 2021 14:54:30 +0000
-Message-ID: <117015.c803596911@nixpkgs.nixlore.dev>
-In-Reply-To: <117015@nixpkgs.nixlore.dev>
-References: <117015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kodi.packages.jellyfin: init at 0.7.1, a few fixups
+Date: Sun, 21 Mar 2021 14:58:12 +0000
+Message-ID: <117034.c803597630@nixpkgs.nixlore.dev>
+In-Reply-To: <117034@nixpkgs.nixlore.dev>
+References: <117034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117015#issuecomment-803596911
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117034#issuecomment-803597630
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tarball job fails like this:
-
-```
-error: while evaluating anonymous function at /build/source/maintainers/scripts/find-tarballs.nix:6:1, called from undefined position:
-cannot compare a string with a list
-```
-
-https://hydra.nixos.org/build/139534344
+Thanks for the testing! And yes, this add-on is awesome! Totally replaced my `mysql` setup for managing multiple `kodi` machines.
