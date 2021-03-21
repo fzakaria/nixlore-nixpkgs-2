@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocenaudio: 3.9.6 -> 3.10.2
-Date: Sun, 21 Mar 2021 04:09:46 +0000
-Message-ID: <110119.merged.1616299786@nixpkgs.nixlore.dev>
-In-Reply-To: <110119@nixpkgs.nixlore.dev>
-References: <110119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] munin: 2.0.65 -> 2.0.66
+Date: Sun, 21 Mar 2021 08:26:26 +0000
+Message-ID: <110144.merged.1616315186@nixpkgs.nixlore.dev>
+In-Reply-To: <110144@nixpkgs.nixlore.dev>
+References: <110144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110119
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110144
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81ac9e022fea21b33a936559fdaa9bfe1f84bc16.
+Merged into master as fc345a51dd818e06cafe7f265976b83ff2a61142.
