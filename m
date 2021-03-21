@@ -1,54 +1,35 @@
-From: "ilkecan" <ilkecan@protonmail.com>
+From: "dduan" <dduan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.rspec-vim: init at 2020-08-20
-Date: Sun, 21 Mar 2021 19:53:48 +0000
-Message-ID: <117140.patch.fac96abe50c7@nixpkgs.nixlore.dev>
-In-Reply-To: <117140@nixpkgs.nixlore.dev>
-References: <117140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tre-command: 0.3.4 -> 0.3.5
+Date: Sun, 21 Mar 2021 20:02:06 +0000
+Message-ID: <117141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117140/commits/fac96abe50c7a115f1a43c6752f1ad752f784d2d
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117141
+X-GitHub-Login: dduan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 1428a47f9b17..96d70f2ff39e 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -3779,6 +3779,18 @@ let
-     meta.homepage = "https://github.com/mfukar/robotframework-vim/";
-   };
- 
-+  rspec-vim = buildVimPluginFrom2Nix {
-+    pname = "rspec-vim";
-+    version = "2020-08-20";
-+    src = fetchFromGitHub {
-+      owner = "keith";
-+      repo = "rspec.vim";
-+      rev = "e49d306de952c2195233b83f9ca9fa94e19affe4";
-+      sha256 = "0445abk039qlhk5s9jm5hawfksds5dgshb1lspvfkz8slk6m076z";
-+    };
-+    meta.homepage = "https://github.com/keith/rspec.vim/";
-+  };
-+
-   rtorrent-syntax-file = buildVimPluginFrom2Nix {
-     pname = "rtorrent-syntax-file";
-     version = "2016-03-19";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 02de4eb8f1d4..af90bbee409b 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -264,6 +264,7 @@ kbenzie/vim-spirv
- kchmck/vim-coffee-script
- KeitaNakamura/neodark.vim
- keith/investigate.vim
-+keith/rspec.vim
- keith/swift.vim
- kevinhwang91/nvim-bqf@main
- kevinhwang91/nvim-hlslens@main
+0.3.5 is a minor release with a bug fix for tre-command.
+
+[Release notes](https://github.com/dduan/tre/releases/tag/v0.3.5)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117141
+base-commit: 82c5dac6d1850a297d3cb598fd9d2b20c9398729
