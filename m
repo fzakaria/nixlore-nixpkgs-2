@@ -1,31 +1,33 @@
-From: "Alexander V. Nikolaev" <avn@avnik.info>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wineUnstable: enable cross building for unstable/staging by default
-Date: Sun, 21 Mar 2021 14:14:02 +0000
-Message-ID: <117120.patch.b24374423083@nixpkgs.nixlore.dev>
-In-Reply-To: <117120@nixpkgs.nixlore.dev>
-References: <117120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.dwdwfsapi: init at 1.0.3
+Date: Sun, 21 Mar 2021 14:17:54 +0000
+Message-ID: <117121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117120/commits/b243744230831961baba0f97125820c8e5a0e4a4
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117121
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/wine/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Package required for home-assistant dwd plugin.
 
-diff --git a/pkgs/misc/emulators/wine/default.nix b/pkgs/misc/emulators/wine/default.nix
-index 24f827b25ffe..6def48b4f596 100644
---- a/pkgs/misc/emulators/wine/default.nix
-+++ b/pkgs/misc/emulators/wine/default.nix
-@@ -44,7 +44,7 @@
-   sdlSupport ? false,
-   faudioSupport ? false,
-   vkd3dSupport ? false,
--  mingwSupport ? false,
-+  mingwSupport ? wineRelease != "stable",
- }:
- 
- let wine-build = build: release:
+###### Things done
+Added package, regenerated the component-packages of home-assistant.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117121
+base-commit: 347976d980bfc21be444d46ca3c18fa4214d373a
