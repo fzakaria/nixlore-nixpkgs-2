@@ -1,15 +1,23 @@
-From: "natto1784" <natto1784@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: .pad folder when making torrents in qbittorrent-4.3.3 (unstable)
-Date: Sun, 21 Mar 2021 21:10:08 +0000
-Message-ID: <117130.closed.1616361008@nixpkgs.nixlore.dev>
-In-Reply-To: <117130@nixpkgs.nixlore.dev>
-References: <117130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Wine update: 6.3 -> 6.4
+Date: Sun, 21 Mar 2021 21:14:24 +0000
+Message-ID: <117120.rc598338829@nixpkgs.nixlore.dev>
+In-Reply-To: <117120.rc598310079@nixpkgs.nixlore.dev>
+References: <117120@nixpkgs.nixlore.dev> <117120.rc598310079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117130
-X-GitHub-Login: natto1784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117120#discussion_r598338829
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/misc/emulators/wine/default.nix b/pkgs/misc/emulators/wine/default.nix
+> @@ -44,7 +44,7 @@
+>    sdlSupport ? false,
+>    faudioSupport ? false,
+>    vkd3dSupport ? false,
+> -  mingwSupport ? false,
+> +  mingwSupport ? wineRelease != "stable",
+
+Could we clarify why only to enable this on staging/unstable but not stable?
