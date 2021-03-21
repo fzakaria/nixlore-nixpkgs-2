@@ -1,102 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.asdf: switch to pytestCheckHook
-Date: Sun, 21 Mar 2021 09:21:15 +0000
-Message-ID: <117108.patch.1519f8f976f3@nixpkgs.nixlore.dev>
-In-Reply-To: <117108@nixpkgs.nixlore.dev>
-References: <117108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.PyChromecast: 8.1.0 -> 9.1.1
+Date: Sun, 21 Mar 2021 09:22:33 +0000
+Message-ID: <117106.c803540051@nixpkgs.nixlore.dev>
+In-Reply-To: <117106@nixpkgs.nixlore.dev>
+References: <117106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117108/commits/1519f8f976f39b4527d81ba9edc26ae31550498f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117106#issuecomment-803540051
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/asdf/default.nix           | 49 ++++++++++---------
- 1 file changed, 25 insertions(+), 24 deletions(-)
+Result of `nixpkgs-review pr 117106` at 9a00d766 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/asdf/default.nix b/pkgs/development/python-modules/asdf/default.nix
-index b9010b8b4440..33513b2289c5 100644
---- a/pkgs/development/python-modules/asdf/default.nix
-+++ b/pkgs/development/python-modules/asdf/default.nix
-@@ -1,54 +1,55 @@
- { lib
-+, astropy
- , buildPythonPackage
- , fetchPypi
--, pytest-astropy
--, semantic-version
--, pyyaml
- , jsonschema
--, six
- , numpy
--, isPy27
--, astropy
--, setuptools_scm
--, setuptools
-+, packaging
-+, pytest-astropy
-+, pytestCheckHook
-+, pythonOlder
-+, pyyaml
-+, semantic-version
-+, setuptools-scm
- }:
- 
- buildPythonPackage rec {
-   pname = "asdf";
--  version = "2.7.2";
--  disabled = isPy27;
-+  version = "2.7.3";
-+  disabled = pythonOlder "3.6";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "4ba2e31cb24b974a11dfae3edee23db2e6bea2d00608604d062366aa3af6e81a";
-+    sha256 = "11dyr295wn5m2pcynlwj7kgw9xr66msfvwn1m6a5vv13vzj19spp";
-   };
- 
--  checkInputs = [
--    pytest-astropy
--    astropy
--  ];
-+  nativeBuildInputs = [ setuptools-scm ];
- 
-   propagatedBuildInputs = [
--    semantic-version
--    pyyaml
-     jsonschema
--    six
-     numpy
--    setuptools_scm
--    setuptools
-+    packaging
-+    pyyaml
-+    semantic-version
-   ];
- 
--  checkPhase = ''
--    PY_IGNORE_IMPORTMISMATCH=1 pytest
-+  checkInputs = [
-+    pytest-astropy
-+    astropy
-+    pytestCheckHook
-+  ];
-+
-+  preCheck = ''
-+    export PY_IGNORE_IMPORTMISMATCH=1
-   '';
- 
-+  pythonImportsCheck = [ "asdf" ];
-+
-   meta = with lib; {
-     description = "Python tools to handle ASDF files";
-     homepage = "https://github.com/spacetelescope/asdf";
-     license = licenses.bsd3;
-     maintainers = [ maintainers.costrouc ];
--    # many ValueError in tests
--    broken = true;
-   };
- }
+  5 packages built successfully:
+
+- catt <https://gist.github.com/942c7ff6da9eccc40f0099e5b2e3472a>
+- gnomecast <https://gist.github.com/e29511a412788b46f746b956e222bcba>
+- mkchromecast <https://gist.github.com/a0ec8cb5b38d74b91e5f9176bab7b148>
+- python38Packages.PyChromecast <https://gist.github.com/200aa93e1923af770c1dc8271ad2134a>
+- python39Packages.PyChromecast <https://gist.github.com/61dfaff9a719a444994898bc6fcaec77>
