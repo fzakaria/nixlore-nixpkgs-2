@@ -1,30 +1,17 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add maxeaubrey to the gnome team
-Date: Sun, 21 Mar 2021 10:30:36 +0000
-Message-ID: <117112.patch.4660c8c15311@nixpkgs.nixlore.dev>
-In-Reply-To: <117112@nixpkgs.nixlore.dev>
-References: <117112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] GNOME 40 fixups
+Date: Sun, 21 Mar 2021 10:42:42 +0000
+Message-ID: <117111.c803552267@nixpkgs.nixlore.dev>
+In-Reply-To: <117111@nixpkgs.nixlore.dev>
+References: <117111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117112/commits/4660c8c1531106f3dd5f46565e3014038c457f8e
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117111#issuecomment-803552267
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/team-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+We will probably need the same for `libsigcxx`.
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 0575b87b7472..691c8581d6f9 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -82,6 +82,7 @@ with lib.maintainers; {
-       jtojnar
-       worldofpeace
-       dasj19
-+      maxeaubrey
-     ];
-     scope = "Maintain GNOME desktop environment and platform.";
-   };
+Reverts renamed to fixups are fine, they will result in empty commits, which then can be filtered out.
