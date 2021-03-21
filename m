@@ -1,20 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.avro-python3: 1.10.1 -> 1.10.2
-Date: Sun, 21 Mar 2021 01:44:34 +0000
-Message-ID: <117085.c803497750@nixpkgs.nixlore.dev>
-In-Reply-To: <117085@nixpkgs.nixlore.dev>
-References: <117085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spidermonkey_60: drop
+Date: Sun, 21 Mar 2021 01:50:59 +0000
+Message-ID: <117089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117085#issuecomment-803497750
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117089
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117085` at fd05a713 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+It was based on a firefox release that last received an update in September 2019.
 
-  2 packages built successfully:
+That and nothing in nixpkgs depends on it anymore.
 
-- python38Packages.avro-python3 <https://gist.github.com/e4d8ef9dcc898d43267a2db70098d3e8>
-- python39Packages.avro-python3 <https://gist.github.com/63660c053475976b2eff94d7f75d78df>
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117089
+base-commit: bc09fd8797323fdb7bc284db28a2765f38fa8d30
