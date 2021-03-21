@@ -1,27 +1,28 @@
-From: "mredaelli" <mredaelli@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handlr: init at 0.5.0
-Date: Sun, 21 Mar 2021 16:59:21 +0000
-Message-ID: <116790.rc598308050@nixpkgs.nixlore.dev>
-In-Reply-To: <116790.rc597289496@nixpkgs.nixlore.dev>
-References: <116790@nixpkgs.nixlore.dev> <116790.rc597289496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.09] traefik: 2.2.8 -> 2.4.6
+Date: Sun, 21 Mar 2021 17:40:26 +0000
+Message-ID: <116942.c803629948@nixpkgs.nixlore.dev>
+In-Reply-To: <116942@nixpkgs.nixlore.dev>
+References: <116942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116790#discussion_r598308050
-X-GitHub-Login: mredaelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116942#issuecomment-803629948
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/handlr/default.nix b/pkgs/tools/misc/handlr/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "1f4gmlqzgw1r8n0w9dr9lpsn94f2hlnak9bbq5xgf6jwgc9mwqzg";
-> +  };
-> +
-> +  cargoSha256 = "16d4dywwkgvvxw6ninrx87rqhx0whdq3yy01m27qjy4gz6z6ad8p";
-> +
-> +  doCheck = false;
+I think it's possible to get away with applying the patch:
 
-Done
+```
+
+  patches = [
+    (fetchpatch {
+      name = "CVE-2021-27375.patch";
+      url = "https://github.com/traefik/traefik/commit/bae28c5f5717ea3a80423f107fefe6948c14b7cd.patch";
+      sha256 = "0gbygblzc6l0rywznbl6in2h5mjk5d0x0aq6pqgag2vrjbyk9kfi";
+    })
+  ];
+```
+
+builds for me, even if I enable the tests (unsure why they're disabled). And I'm fairly confident the fix is applied because the patch includes a test for the issue.
