@@ -1,37 +1,20 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.azure-mgmt-marketplaceordering: 1.0.0 -> 1.1.0
-Date: Sun, 21 Mar 2021 02:02:47 +0000
-Message-ID: <117090.patch.749d90615b9e@nixpkgs.nixlore.dev>
-In-Reply-To: <117090@nixpkgs.nixlore.dev>
-References: <117090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.casbin: 0.18.4 -> 0.19.1
+Date: Sun, 21 Mar 2021 02:03:21 +0000
+Message-ID: <117088.c803499253@nixpkgs.nixlore.dev>
+In-Reply-To: <117088@nixpkgs.nixlore.dev>
+References: <117088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117090/commits/749d90615b9e6964566f2bed63c1cc6a5efa9270
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117088#issuecomment-803499253
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/azure-mgmt-marketplaceordering/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 117088` at 3c1a355c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-marketplaceordering/default.nix b/pkgs/development/python-modules/azure-mgmt-marketplaceordering/default.nix
-index 9538ed2a2345..628d0bbcac03 100644
---- a/pkgs/development/python-modules/azure-mgmt-marketplaceordering/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-marketplaceordering/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-marketplaceordering";
--  version = "1.0.0";
-+  version = "1.1.0";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "85103080f9e59215036bdfb8f806d91ea182d72c46a13f55c3acc479849351e3";
-+    sha256 = "68b381f52a4df4435dacad5a97e1c59ac4c981f667dcca8f9d04453417d60ad8";
-   };
- 
-   propagatedBuildInputs = [
+  2 packages built successfully:
+
+- python38Packages.casbin <https://gist.github.com/be0f9581098e7bd466bfeab0c06bdfb3>
+- python39Packages.casbin <https://gist.github.com/8900159375f05092a6e529369adb07c5>
