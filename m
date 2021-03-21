@@ -1,96 +1,67 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] discover: add missing dependencies
-Date: Sun, 21 Mar 2021 01:27:20 +0000
-Message-ID: <117086.patch.a1515fd46d06@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sddm-kcm: add missing dependencies
+Date: Sun, 21 Mar 2021 01:27:21 +0000
+Message-ID: <117086.patch.ada84e8ba823@nixpkgs.nixlore.dev>
 In-Reply-To: <117086@nixpkgs.nixlore.dev>
 References: <117086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117086/commits/a1515fd46d06c62835047b4d5dcb0a5905555ae3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117086/commits/ada84e8ba823896b4ebdc995d2350f7bface5561
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5/discover.nix | 62 ++++++++++++++++++++++++-----
- 1 file changed, 53 insertions(+), 9 deletions(-)
+ pkgs/desktops/plasma-5/sddm-kcm.nix | 35 ++++++++++++++++++++++-------
+ 1 file changed, 27 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/desktops/plasma-5/discover.nix b/pkgs/desktops/plasma-5/discover.nix
-index 37632ab2f76d..cf815b808243 100644
---- a/pkgs/desktops/plasma-5/discover.nix
-+++ b/pkgs/desktops/plasma-5/discover.nix
-@@ -1,10 +1,34 @@
+diff --git a/pkgs/desktops/plasma-5/sddm-kcm.nix b/pkgs/desktops/plasma-5/sddm-kcm.nix
+index a9f51e50a268..9e3776e8e291 100644
+--- a/pkgs/desktops/plasma-5/sddm-kcm.nix
++++ b/pkgs/desktops/plasma-5/sddm-kcm.nix
+@@ -1,8 +1,19 @@
 -{
--  mkDerivation, lib,
--  extra-cmake-modules, gettext, kdoctools, python,
--  appstream-qt, discount, flatpak, fwupd, ostree, packagekit-qt, pcre, util-linux,
--  qtbase, qtquickcontrols2,
--  karchive, kconfig, kcrash, kdbusaddons, kdeclarative, kio, kirigami2, kitemmodels,
--  knewstuff, kwindowsystem, kxmlgui, plasma-framework
+-  mkDerivation, lib, extra-cmake-modules, shared-mime-info,
+-  libpthreadstubs, libXcursor, libXdmcp,
+-  qtbase, qtquickcontrols2, qtx11extras,
+-  karchive, ki18n, kio, knewstuff
 +{ mkDerivation
 +, lib
 +, extra-cmake-modules
-+, gettext
-+, kdoctools
-+, python
-+, appstream-qt
-+, discount
-+, flatpak
-+, fwupd
-+, ostree
-+, packagekit-qt
-+, pcre
-+, util-linux
++, shared-mime-info
++, libpthreadstubs
++, libXcursor
++, libXdmcp
 +, qtbase
 +, qtquickcontrols2
 +, qtx11extras
 +, karchive
 +, kcmutils
-+, kconfig
-+, kcrash
-+, kdbusaddons
 +, kdeclarative
-+, kidletime
++, ki18n
 +, kio
-+, kirigami2
-+, kitemmodels
 +, knewstuff
-+, kwindowsystem
-+, kxmlgui
-+, plasma-framework
  }:
  
  mkDerivation {
-@@ -13,9 +37,29 @@ mkDerivation {
-   nativeBuildInputs = [ extra-cmake-modules gettext kdoctools python ];
+@@ -10,8 +21,16 @@ mkDerivation {
+   meta.broken = lib.versionOlder qtbase.version "5.15.0";
+   nativeBuildInputs = [ extra-cmake-modules shared-mime-info ];
    buildInputs = [
-     # discount is needed for libmarkdown
--    appstream-qt discount flatpak fwupd ostree packagekit-qt pcre util-linux
-+    appstream-qt
-+    discount
-+    flatpak
-+    fwupd
-+    ostree
-+    packagekit-qt
-+    pcre
-+    util-linux
-     qtquickcontrols2
--    karchive kconfig kcrash kdbusaddons kdeclarative kio kirigami2 kitemmodels knewstuff kwindowsystem kxmlgui
+-    libpthreadstubs libXcursor libXdmcp
+-    qtquickcontrols2 qtx11extras
+-    karchive ki18n kio knewstuff
++    libpthreadstubs
++    libXcursor
++    libXdmcp
++    qtquickcontrols2
 +    qtx11extras
 +    karchive
 +    kcmutils
-+    kconfig
-+    kcrash
-+    kdbusaddons
 +    kdeclarative
-+    kidletime
++    ki18n
 +    kio
-+    kirigami2
-+    kitemmodels
 +    knewstuff
-+    kwindowsystem
-+    kxmlgui
-     plasma-framework
    ];
  }
