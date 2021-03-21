@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add iim
-Date: Sun, 21 Mar 2021 20:11:48 +0000
-Message-ID: <91657.rc598331020@nixpkgs.nixlore.dev>
+Date: Sun, 21 Mar 2021 20:12:00 +0000
+Message-ID: <91657.rc598331056@nixpkgs.nixlore.dev>
 In-Reply-To: <91657.patch.bfc46fec84c7@nixpkgs.nixlore.dev>
 References: <91657@nixpkgs.nixlore.dev> <91657.patch.bfc46fec84c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91657#discussion_r598331020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91657#discussion_r598331056
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,9 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,20 @@
 > +{ lib, stdenv }:
 > +stdenv.mkDerivation {
+> +  name = "iim";
 
 ```suggestion
-{ lib, stdenv, fetchFromGitHub }:
-
-stdenv.mkDerivation {
+  pname = "iim";
+  version ="?";
 ```
-
-.. would be added here.
