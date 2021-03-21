@@ -1,160 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "tyrion" <tyrion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] GNOME 40: gtksourceview4 and yelp-tools fixups
-Date: Sun, 21 Mar 2021 20:37:32 +0000
-Message-ID: <117138.c803655934@nixpkgs.nixlore.dev>
-In-Reply-To: <117138@nixpkgs.nixlore.dev>
-References: <117138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dart: 2.10.5 -> 2.12.2
+Date: Sun, 21 Mar 2021 20:48:18 +0000
+Message-ID: <117142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117138#issuecomment-803655934
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117142
+X-GitHub-Login: tyrion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117138` at 805a947d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I updated dart to the latest stable release. This is especially important because it is required to be able to have null safety ( https://medium.com/dartlang/announcing-dart-2-12-499a6e689c87 ).
 
-  5 packages marked as broken and skipped:
-
-- gnome3.gnome-books
-- gnome3.gnome-documents
-- gtkd
-- spotifywm
-- tilix
-
-  1 package failed to build (new failures):
-
-- gtksourceview4 <https://gist.github.com/0a255dc63b45d94430d65cdd8ac1d4ce> (gnome3.gtksourceview4)
-
-  107 packages skipped due to time constraints:
-
-- adapta-gtk-theme
-- ajour
-- bluefish
-- chrome-gnome-shell
-- cinnamon.cinnamon-common
-- cinnamon.cinnamon-screensaver
-- cinnamon.muffin
-- cinnamon.xviewer
-- denemo
-- empathy (gnome3.empathy)
-- ...
-
-  1 package built successfully:
-
-- yelp-tools <https://gist.github.com/0bbc02ef1b06f24bb81ad58ff5125cb8> (gnome3.yelp-tools)
-
-  4 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/development/libraries/gtksourceview/4.x.nix:29:15:
+I just changed the version number and updated the sha256, using `nix-prefetch-url`.
+You can test this pull request with:
 ```
-   |
-29 |   patches = [ ./4.x-nix_share_path.patch ];
-   |               ^
+nix -L build github:tyrion/nixpkgs/dart#legacyPackages.x86_64-linux.dart
 ```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+###### Things done
 
-`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Near pkgs/development/libraries/gtksourceview/4.x.nix:34:3:
-```
-   |
-34 |   checkPhase = ''
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`lgpl21` is a deprecated license, check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
-
-Near pkgs/development/libraries/gtksourceview/4.x.nix:52:5:
-```
-   |
-52 |     license = licenses.lgpl21;
-   |     ^
-```
-- warning: unnecessary-parallel-building <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unnecessary-parallel-building.md>
-
-Meson, CMake and qmake already set `enableParallelBuilding = true` by default so it is not necessary.
-
-Near pkgs/development/libraries/gtksourceview/4.x.nix:31:3:
-```
-   |
-31 |   enableParallelBuilding = true;
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 117138` at 805a947d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages marked as broken and skipped:
-
-- fractal
-- gnome3.gnome-books
-- gnome3.gnome-documents
-
-  1 package failed to build (new failures):
-
-- gtksourceview4 <https://gist.github.com/e00e73a502cc636f3ab81e14acb0dfb3> (gnome3.gtksourceview4)
-
-  162 packages skipped due to time constraints:
-
-- Sylk
-- adapta-gtk-theme
-- ajour
-- anki-bin
-- appimage-run
-- apple-music-electron
-- bitwig-studio1
-- bitwig-studio2
-- bluefish
-- chrome-gnome-shell
-- ...
-
-  1 package built successfully:
-
-- yelp-tools <https://gist.github.com/e72b4dc4ca0071a8e44630d703d62d85> (gnome3.yelp-tools)
-
-  4 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/development/libraries/gtksourceview/4.x.nix:29:15:
-```
-   |
-29 |   patches = [ ./4.x-nix_share_path.patch ];
-   |               ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
-
-Near pkgs/development/libraries/gtksourceview/4.x.nix:34:3:
-```
-   |
-34 |   checkPhase = ''
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`lgpl21` is a deprecated license, check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
-
-Near pkgs/development/libraries/gtksourceview/4.x.nix:52:5:
-```
-   |
-52 |     license = licenses.lgpl21;
-   |     ^
-```
-- warning: unnecessary-parallel-building <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unnecessary-parallel-building.md>
-
-Meson, CMake and qmake already set `enableParallelBuilding = true` by default so it is not necessary.
-
-Near pkgs/development/libraries/gtksourceview/4.x.nix:31:3:
-```
-   |
-31 |   enableParallelBuilding = true;
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117142
+base-commit: 7a6d0468bfe2210113636be6f9ce62ed9b9656c5
