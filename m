@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unciv: 3.13.7-patch2 -> 3.13.8
-Date: Sun, 21 Mar 2021 00:26:31 +0000
-Message-ID: <116661.merged.1616286391@nixpkgs.nixlore.dev>
-In-Reply-To: <116661@nixpkgs.nixlore.dev>
-References: <116661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mplfinance: init at 0.12.7a7
+Date: Sun, 21 Mar 2021 00:31:30 +0000
+Message-ID: <116728.merged.1616286690@nixpkgs.nixlore.dev>
+In-Reply-To: <116728@nixpkgs.nixlore.dev>
+References: <116728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116661
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116728
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e979d9f55dc5c03b64374490267699dd15ce3223.
+Merged into master as 2720de622b88ef06f1c26dd9cc0b30f2a5d82462.
