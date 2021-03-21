@@ -1,15 +1,24 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.git: 3.3.2 -> 3.3.3
-Date: Sun, 21 Mar 2021 18:28:55 +0000
-Message-ID: <117135.c803637414@nixpkgs.nixlore.dev>
-In-Reply-To: <117135@nixpkgs.nixlore.dev>
-References: <117135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Wine update: 6.3 -> 6.4
+Date: Sun, 21 Mar 2021 18:34:48 +0000
+Message-ID: <117120.rc598319612@nixpkgs.nixlore.dev>
+In-Reply-To: <117120.rc598310079@nixpkgs.nixlore.dev>
+References: <117120@nixpkgs.nixlore.dev> <117120.rc598310079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117135#issuecomment-803637414
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117120#discussion_r598319612
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build ocamlPackages.irmin-unix
+> diff --git a/pkgs/misc/emulators/wine/default.nix b/pkgs/misc/emulators/wine/default.nix
+> @@ -44,7 +44,7 @@
+>    sdlSupport ? false,
+>    faudioSupport ? false,
+>    vkd3dSupport ? false,
+> -  mingwSupport ? false,
+> +  mingwSupport ? wineRelease != "stable",
+
+Ah, thanks. And I think indeed you are right, I've seen mingw things pop up in my recent builds.
+In that case I don't think anything actually changes compared to my earlier attempt, so LGTM then.
