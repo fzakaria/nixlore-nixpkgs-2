@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyflunearyou: switch to disabledTestPaths
-Date: Sun, 21 Mar 2021 00:30:40 +0000
-Message-ID: <117075.c803490756@nixpkgs.nixlore.dev>
-In-Reply-To: <117075@nixpkgs.nixlore.dev>
-References: <117075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] past-time: init at 0.2.1
+Date: Sun, 21 Mar 2021 00:32:07 +0000
+Message-ID: <117078.merged.1616286727@nixpkgs.nixlore.dev>
+In-Reply-To: <117078@nixpkgs.nixlore.dev>
+References: <117078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117075#issuecomment-803490756
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117078
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Home-Assistant pins `pyflunearyou==1.0.7`, so we likely need an override inside home-assistant, if feasible.
+Merged into master as b17eb69cace03aa497d6691515843d4748893f7d.
