@@ -1,12 +1,12 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bearssl: init at 0.6 & s6-networking bearssl backend
-Date: Sun, 21 Mar 2021 21:51:19 +0000
-Message-ID: <117136.rc598343447@nixpkgs.nixlore.dev>
-In-Reply-To: <117136.rc598328080@nixpkgs.nixlore.dev>
-References: <117136@nixpkgs.nixlore.dev> <117136.rc598328080@nixpkgs.nixlore.dev>
+Date: Sun, 21 Mar 2021 21:52:16 +0000
+Message-ID: <117136.rc598343550@nixpkgs.nixlore.dev>
+In-Reply-To: <117136.rc598327141@nixpkgs.nixlore.dev>
+References: <117136@nixpkgs.nixlore.dev> <117136.rc598327141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117136#discussion_r598343447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117136#discussion_r598343550
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/libraries/bearssl/default.nix b/pkgs/development/libraries/bearssl/default.nix
 > @@ -0,0 +1,59 @@
 > [...]
-> +        possibly from third parties.
-> +    '';
-> +    license = lib.licenses.mit;
-> +    platforms = lib.platforms.all;
-> +    maintainers = [ lib.maintainers.Profpatsch ];
-> +  };
-> +
-> +}
+> +  installPhase = ''
+> +    install -D build/brssl $bin/brssl
+> +    install -D build/testcrypto $bin/testcrypto
+> +    install -Dm644 build/libbearssl.so $lib/lib/libbearssl.so
+> +    install -Dm644 build/libbearssl.a $lib/lib/libbearssl.a
+> +    install -Dm644 -t $dev/include inc/*.h
+> +    touch $out
+> +  '';
 
-Sorry not doing whitespace changes
+done
