@@ -1,95 +1,107 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_055/100]_python38Packages.pygobject3:_3.38.0_=E2=86=92_3?= =?utf-8?q?.40.1?=
-Date: Sun, 21 Mar 2021 00:47:31 +0000
-Message-ID: <117081.patch.74b5d01fe0c6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_056/100]_sound-juicer:_3.24.0_=E2=86=92_3.38.0?=
+Date: Sun, 21 Mar 2021 00:47:32 +0000
+Message-ID: <117081.patch.7c3520cc84e3@nixpkgs.nixlore.dev>
 In-Reply-To: <117081@nixpkgs.nixlore.dev>
 References: <117081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081/commits/74b5d01fe0c62056d870f50e6f89dbc51170142f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081/commits/7c3520cc84e37f72d4face64d1921a071dc99b86
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pygobject/3.nix            | 50 +++++++++++++++----
- 1 file changed, 39 insertions(+), 11 deletions(-)
+ .../audio/sound-juicer/default.nix            | 64 ++++++++++++++-----
+ 1 file changed, 47 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygobject/3.nix b/pkgs/development/python-modules/pygobject/3.nix
-index 3aa75cb7e97d..641a30b16277 100644
---- a/pkgs/development/python-modules/pygobject/3.nix
-+++ b/pkgs/development/python-modules/pygobject/3.nix
-@@ -1,25 +1,53 @@
--{ lib, stdenv, fetchurl, buildPythonPackage, pkg-config, glib, gobject-introspection,
--pycairo, cairo, which, ncurses, meson, ninja, isPy3k, gnome3 }:
+diff --git a/pkgs/applications/audio/sound-juicer/default.nix b/pkgs/applications/audio/sound-juicer/default.nix
+index 740757a639e3..ba51fc1af564 100644
+--- a/pkgs/applications/audio/sound-juicer/default.nix
++++ b/pkgs/applications/audio/sound-juicer/default.nix
+@@ -1,29 +1,59 @@
+-{ lib, stdenv, fetchurl, pkg-config, glib, gtk3, intltool, itstool, libxml2, brasero
+-, libcanberra-gtk3, gnome3, gst_all_1, libmusicbrainz5, libdiscid, isocodes
+-, gsettings-desktop-schemas, wrapGAppsHook }:
 +{ lib
 +, stdenv
 +, fetchurl
-+, buildPythonPackage
-+, pkg-config
-+, glib
-+, gobject-introspection
-+, pycairo
-+, cairo
-+, which
-+, ncurses
 +, meson
 +, ninja
-+, isPy3k
++, pkg-config
++, glib
++, gtk3
++, itstool
++, libxml2
++, brasero
++, libcanberra-gtk3
 +, gnome3
++, gst_all_1
++, libmusicbrainz5
++, libdiscid
++, isocodes
++, gsettings-desktop-schemas
++, wrapGAppsHook
 +}:
  
- buildPythonPackage rec {
-   pname = "pygobject";
--  version = "3.38.0";
-+  version = "3.40.1";
- 
--  disabled = ! isPy3k;
-+  outputs = [ "out" "dev" ];
-+
-+  disabled = !isPy3k;
- 
-   format = "other";
+-let
++stdenv.mkDerivation rec {
+   pname = "sound-juicer";
+-  version = "3.24.0";
+-in stdenv.mkDerivation rec {
+-  name = "${pname}-${version}";
++  version = "3.38.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "A3LRu5Ei/Bn1AKJJsfOMK7Z0hQAPWIdJe0sgWz5whNU=";
-+    sha256 = "0d80g5kgf2i9cginyhalvb7ibfk9g30yilqzmcsw6h6byj8xbih0";
+-    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "19qg4xv0f9rkq34lragkmhii1llxsa87llbl28i759b0ks4f6sny";
++    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    sha256 = "08d5d81rz9sj3m5paw8fwbgxmhlbr7bcjdzpmzj832qvg8smydxf";
    };
  
--  outputs = [ "out" "dev" ];
+-  nativeBuildInputs = [ pkg-config intltool itstool libxml2 wrapGAppsHook ];
 +  nativeBuildInputs = [
-+    pkg-config
 +    meson
 +    ninja
-+    gobject-introspection
++    pkg-config
++    itstool
++    libxml2
++    wrapGAppsHook
 +  ];
 +
-+  buildInputs = [
+   buildInputs = [
+-    glib gtk3 brasero libcanberra-gtk3 gnome3.adwaita-icon-theme
+-    gsettings-desktop-schemas libmusicbrainz5 libdiscid isocodes
+-    gst_all_1.gstreamer gst_all_1.gst-plugins-base
+-    gst_all_1.gst-plugins-good gst_all_1.gst-plugins-bad
 +    glib
-+    gobject-introspection
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    ncurses
-+  ];
++    gtk3
++    brasero
++    libcanberra-gtk3
++    gnome3.adwaita-icon-theme
++    gsettings-desktop-schemas
++    libmusicbrainz5
++    libdiscid
++    isocodes
++    gst_all_1.gstreamer
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-good
++    gst_all_1.gst-plugins-bad
+     gst_all_1.gst-libav
+   ];
  
--  nativeBuildInputs = [ pkg-config meson ninja gobject-introspection ];
--  buildInputs = [ glib gobject-introspection ]
--                 ++ lib.optionals stdenv.isDarwin [ which ncurses ];
--  propagatedBuildInputs = [ pycairo cairo ];
-+  propagatedBuildInputs = [
-+    pycairo
-+    cairo
-+  ];
- 
+-  NIX_CFLAGS_COMPILE="-Wno-error=format-nonliteral";
+-
    passthru = {
      updateScript = gnome3.updateScript {
-@@ -32,7 +60,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     homepage = "https://pygobject.readthedocs.io/";
-     description = "Python bindings for Glib";
+       packageName = pname;
+@@ -34,7 +64,7 @@ in stdenv.mkDerivation rec {
+     description = "A Gnome CD Ripper";
+     homepage = "https://wiki.gnome.org/Apps/SoundJuicer";
+     maintainers = [ maintainers.bdimcheff ];
 -    license = licenses.gpl2;
-+    license = licenses.lgpl21Plus;
-     maintainers = with maintainers; [ jtojnar ];
-     platforms = platforms.unix;
++    license = licenses.gpl2Plus;
+     platforms = platforms.linux;
    };
+ }
