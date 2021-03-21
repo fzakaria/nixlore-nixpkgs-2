@@ -1,31 +1,27 @@
-From: "Antonio Nuno Monteiro" <anmonteiro@gmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bs-platform: remove myself from maintainers
-Date: Sun, 21 Mar 2021 18:22:03 +0000
-Message-ID: <117134.patch.7a0533d43802@nixpkgs.nixlore.dev>
-In-Reply-To: <117134@nixpkgs.nixlore.dev>
-References: <117134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml-lsp, lsp, jsonrpc: allow overriding the source globally
+Date: Sun, 21 Mar 2021 18:23:26 +0000
+Message-ID: <117133.rc598318334@nixpkgs.nixlore.dev>
+In-Reply-To: <117133.patch.669cfc195fe4@nixpkgs.nixlore.dev>
+References: <117133@nixpkgs.nixlore.dev> <117133.patch.669cfc195fe4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117134/commits/7a0533d43802698f69547a68358b41a4bfc79941
-X-GitHub-Login: anmonteiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117133#discussion_r598318334
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/bs-platform/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/ocaml-modules/ocaml-lsp/lsp.nix b/pkgs/development/ocaml-modules/ocaml-lsp/lsp.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +, octavius
+> +, dune-build-info
+> +, uutf
+> +, csexp
+> +, cmdliner
+> +}:
+> +
+> +buildDunePackage {
 
-diff --git a/pkgs/development/compilers/bs-platform/default.nix b/pkgs/development/compilers/bs-platform/default.nix
-index 50274c9eca67..ea56b85dec9e 100644
---- a/pkgs/development/compilers/bs-platform/default.nix
-+++ b/pkgs/development/compilers/bs-platform/default.nix
-@@ -21,7 +21,7 @@ in
-     description = "A JavaScript backend for OCaml focused on smooth integration and clean generated code";
-     homepage = "https://bucklescript.github.io";
-     license = licenses.lgpl3;
--    maintainers = with maintainers; [ turbomack gamb anmonteiro ];
-+    maintainers = with maintainers; [ turbomack gamb ];
-     platforms = platforms.all;
-   };
- })
+Missing a meta set.
