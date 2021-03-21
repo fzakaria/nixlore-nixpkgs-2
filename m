@@ -1,12 +1,12 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] doc: improve documentation for specialised fetchers
-Date: Sun, 21 Mar 2021 03:45:55 +0000
-Message-ID: <112425.rc598215523@nixpkgs.nixlore.dev>
+Date: Sun, 21 Mar 2021 03:46:02 +0000
+Message-ID: <112425.rc598215528@nixpkgs.nixlore.dev>
 In-Reply-To: <112425.patch.400b4084343e@nixpkgs.nixlore.dev>
 References: <112425@nixpkgs.nixlore.dev> <112425.patch.400b4084343e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112425#discussion_r598215523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112425#discussion_r598215528
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
