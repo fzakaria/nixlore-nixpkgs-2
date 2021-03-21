@@ -1,36 +1,61 @@
-From: "tyrion" <tyrion@users.noreply.github.com>
+From: "Germano Gabbianelli" <git@germano.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dart: 2.10.5 -> 2.12.2
-Date: Sun, 21 Mar 2021 20:48:18 +0000
-Message-ID: <117142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dart: 2.10.5 -> 2.12.2
+Date: Sun, 21 Mar 2021 20:48:19 +0000
+Message-ID: <117142.patch.8e15417d0a08@nixpkgs.nixlore.dev>
+In-Reply-To: <117142@nixpkgs.nixlore.dev>
+References: <117142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117142/commits/8e15417d0a08a6453abeac3a377a276376e7b23f
 X-GitHub-Login: tyrion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated dart to the latest stable release. This is especially important because it is required to be able to have null safety ( https://medium.com/dartlang/announcing-dart-2-12-499a6e689c87 ).
-
-I just changed the version number and updated the sha256, using `nix-prefetch-url`.
-You can test this pull request with:
-```
-nix -L build github:tyrion/nixpkgs/dart#legacyPackages.x86_64-linux.dart
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117142
-base-commit: 7a6d0468bfe2210113636be6f9ce62ed9b9656c5
+ pkgs/development/interpreters/dart/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/interpreters/dart/default.nix b/pkgs/development/interpreters/dart/default.nix
+index 5fb180201b96..685d58f11027 100644
+--- a/pkgs/development/interpreters/dart/default.nix
++++ b/pkgs/development/interpreters/dart/default.nix
+@@ -2,7 +2,7 @@
+ , lib
+ , fetchurl
+ , unzip
+-, version ? "2.10.5"
++, version ? "2.12.2"
+ , sources ?
+   let
+     base = "https://storage.googleapis.com/dart-archive/channels";
+@@ -11,24 +11,24 @@
+     aarch64 = "arm64";
+     # Make sure that if the user overrides version parameter they're
+     # also need to override sources, to avoid mistakes
+-    version = "2.10.5";
++    version = "2.12.2";
+   in
+   {
+     "${version}-x86_64-darwin" = fetchurl {
+       url = "${base}/stable/release/${version}/sdk/dartsdk-macos-${x86_64}-release.zip";
+-      sha256 = "1vb2m25w6v901id9syan9q69fa60sxxd7qpyzq21fn5dpah0g99i";
++      sha256 = "0h6mpy0kfc842vhg053fyxbjnd8lw1d1shdcsj800048260lxhyd";
+     };
+     "${version}-x86_64-linux" = fetchurl {
+       url = "${base}/stable/release/${version}/sdk/dartsdk-linux-${x86_64}-release.zip";
+-      sha256 = "1mb6m3vxjya1dz47mdna23c2015n3bz8dvz8fwggq6k3zp0a4dsh";
++      sha256 = "1gg210gf4yif3bl9k19znkndc4c1cd529xwxpi20ykaw3zfxxz2z";
+     };
+     "${version}-i686-linux" = fetchurl {
+       url = "${base}/stable/release/${version}/sdk/dartsdk-linux-${i686}-release.zip";
+-      sha256 = "10g4qrwvmabrdg4i8y0wq9g7whqcpkdfp05yilflg70ybplrscf7";
++      sha256 = "1wngxba71j20gq9vy7n8q0m9rnqs047xm5b03bxk3hhaq6dyzkwn";
+     };
+     "${version}-aarch64-linux" = fetchurl {
+       url = "${base}/stable/release/${version}/sdk/dartsdk-linux-${aarch64}-release.zip";
+-      sha256 = "0js83wy496swcwia144fhxk872irb5nr6i8558hxabkdrpv1bky5";
++      sha256 = "0rqsmzl5g5kgk54qb03kamjm5n5g5pqfl79np37xdzwqbv0zx22b";
+     };
+   }
+ }:
