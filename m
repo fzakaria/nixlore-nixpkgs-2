@@ -1,39 +1,38 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_049/100]_libdazzle:_3.38.0_=E2=86=92_3.40.0?=
-Date: Sun, 21 Mar 2021 00:47:25 +0000
-Message-ID: <117081.patch.39189fdfd956@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_050/100]_libgee:_0.20.3_=E2=86=92_0.20.4?=
+Date: Sun, 21 Mar 2021 00:47:26 +0000
+Message-ID: <117081.patch.abe959db74a1@nixpkgs.nixlore.dev>
 In-Reply-To: <117081@nixpkgs.nixlore.dev>
 References: <117081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081/commits/39189fdfd95691fb4bed3f359c80740ce7fee482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081/commits/abe959db74a149a1803e15312f52b5aa4b971fd4
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libdazzle/default.nix | 4 ++--
+ pkgs/development/libraries/libgee/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libdazzle/default.nix b/pkgs/development/libraries/libdazzle/default.nix
-index d6ecb6e9747e..d929af5d47f1 100644
---- a/pkgs/development/libraries/libdazzle/default.nix
-+++ b/pkgs/development/libraries/libdazzle/default.nix
-@@ -3,14 +3,14 @@
+diff --git a/pkgs/development/libraries/libgee/default.nix b/pkgs/development/libraries/libgee/default.nix
+index 12adf5c50996..aefb0be84afe 100644
+--- a/pkgs/development/libraries/libgee/default.nix
++++ b/pkgs/development/libraries/libgee/default.nix
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "libdazzle";
--  version = "3.38.0";
-+  version = "3.40.0";
+   pname = "libgee";
+-  version = "0.20.3";
++  version = "0.20.4";
  
-   outputs = [ "out" "dev" "devdoc" ];
-   outputBin = "dev";
+   outputs = [ "out" "dev" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/libdazzle/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "13v7s46cgw135ycx0byn7am4inn33slrhljq0v0wwfwl2y1g52p1";
-+    sha256 = "19abrrjsyjhhl1xflnb0likb9wwzz78fa1mk2b064rpscmz9mafv";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1pm525wm11dhwz24m8bpcln9547lmrigl6cxf3qsbg4cr3pyvdfh";
++    sha256 = "03nyf8n7i7f67fsh220g52slmihdk1lv4iwspm7xmkgrj3rink2j";
    };
  
-   nativeBuildInputs = [ ninja meson pkg-config vala gobject-introspection libxml2 gtk-doc docbook_xsl docbook_xml_dtd_43 dbus xvfb_run glib ];
+   doCheck = true;
