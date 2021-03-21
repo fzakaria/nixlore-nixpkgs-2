@@ -1,15 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openblas: apply patch to prevent SIGILL on aarch64
-Date: Sun, 21 Mar 2021 20:12:13 +0000
-Message-ID: <117004.merged.1616357533@nixpkgs.nixlore.dev>
-In-Reply-To: <117004@nixpkgs.nixlore.dev>
-References: <117004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mapbox-gl-native: use upstream version plus patch
+Date: Sun, 21 Mar 2021 21:24:30 +0000
+Message-ID: <117052.r617063293@nixpkgs.nixlore.dev>
+In-Reply-To: <117052@nixpkgs.nixlore.dev>
+References: <117052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117004
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117052#pullrequestreview-617063293
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as de2c3e08c090907b555a8e26f4af73cebf800d71.
+Approved.
+
+Looks good to me! Thanks!
+
+Reviewed-by: Thra11 <Thra11@users.noreply.github.com>
