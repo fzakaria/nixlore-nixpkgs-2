@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] play-with-mpv: init at 2020-05-18
-Date: Sun, 21 Mar 2021 02:52:59 +0000
-Message-ID: <93473.r616977979@nixpkgs.nixlore.dev>
-In-Reply-To: <93473@nixpkgs.nixlore.dev>
-References: <93473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mod_cspnonce: init at 1.3
+Date: Sun, 21 Mar 2021 03:07:27 +0000
+Message-ID: <93527.rc598212541@nixpkgs.nixlore.dev>
+In-Reply-To: <93527.patch.25edd522e69f@nixpkgs.nixlore.dev>
+References: <93527@nixpkgs.nixlore.dev> <93527.patch.25edd522e69f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93473#pullrequestreview-616977979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93527#discussion_r598212541
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/servers/http/apache-modules/mod_cspnonce/default.nix b/pkgs/servers/http/apache-modules/mod_cspnonce/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +    mkdir -p $out/modules
+> +    cp .libs/mod_cspnonce.so $out/modules
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+
+```suggestion
+  meta = with lib; {
+```
