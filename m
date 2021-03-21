@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.autobahn: 20.12.3 -> 21.3.1
-Date: Sun, 21 Mar 2021 22:29:56 +0000
-Message-ID: <112318.rc598348327@nixpkgs.nixlore.dev>
-In-Reply-To: <112318.rc597984690@nixpkgs.nixlore.dev>
-References: <112318@nixpkgs.nixlore.dev> <112318.rc597984690@nixpkgs.nixlore.dev>
+Date: Sun, 21 Mar 2021 22:43:01 +0000
+Message-ID: <112318.rc598350064@nixpkgs.nixlore.dev>
+In-Reply-To: <112318.rc597984523@nixpkgs.nixlore.dev>
+References: <112318@nixpkgs.nixlore.dev> <112318.rc597984523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112318#discussion_r598348327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112318#discussion_r598350064
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/autobahn/default.nix b/pkgs/development/python-modules/autobahn/default.nix
 > @@ -1,34 +1,80 @@
 > [...]
-> +    cbor2
-> +    cffi
-> +    cryptography
-> +    flatbuffers
-> +    msgpack
-> +    passlib
-> +    pynacl
-> +    six
+> +, buildPythonPackage
+> +, cbor
+> +, cbor2
+> +, cffi
+> +, cryptography
+> +, fetchPypi
+> +, flatbuffers
+> +, futures
 
 Remove, thanks.
