@@ -1,19 +1,17 @@
-From: "GTrunSec" <GTrunSec@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Julia 1.6.0
-Date: Sun, 21 Mar 2021 21:44:45 +0000
-Message-ID: <116697.c803665065@nixpkgs.nixlore.dev>
-In-Reply-To: <116697@nixpkgs.nixlore.dev>
-References: <116697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qt5.qtwebengine: 5.15.2 -> 5.15.3
+Date: Sun, 21 Mar 2021 22:40:59 +0000
+Message-ID: <116724.c803672820@nixpkgs.nixlore.dev>
+In-Reply-To: <116724@nixpkgs.nixlore.dev>
+References: <116724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116697#issuecomment-803665065
-X-GitHub-Login: GTrunSec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116724#issuecomment-803672820
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Edit: ah, I see [JuliaLang/julia#37340](https://github.com/JuliaLang/julia/pull/37340)
+> I have no idea why this could have anything to do with the missing header.
 
-I guess using replace string to https://github.com/JuliaLang/julia/blob/7d117dceb0f791e9ab9a7d5864e32809c3ce16c0/stdlib/LibCURL_jll/src/LibCURL_jll.jl#L26 path of ${curl.out}/lib will be fine.
-
-Can you try it?
+Is there a script that runs early that calls git in order to create a header file which now fails without a proper repository?
