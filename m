@@ -1,25 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] GNOME 40 fixups
-Date: Sun, 21 Mar 2021 10:45:29 +0000
-Message-ID: <117111.rc598258592@nixpkgs.nixlore.dev>
-In-Reply-To: <117111.patch.917ee31e8e7d@nixpkgs.nixlore.dev>
-References: <117111@nixpkgs.nixlore.dev> <117111.patch.917ee31e8e7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imagemagick: 7.0.11-3 -> 7.0.11-4
+Date: Sun, 21 Mar 2021 11:43:31 +0000
+Message-ID: <117114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117111#discussion_r598258592
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117114
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/at-spi2-core/default.nix b/pkgs/development/libraries/at-spi2-core/default.nix
-> @@ -30,7 +31,7 @@ stdenv.mkDerivation rec {
->    outputs = [ "out" "dev" ];
->  
->    nativeBuildInputs = [ meson ninja pkg-config gobject-introspection makeWrapper ];
-> -  buildInputs = [ libX11 libXtst libXi ];
-> +  buildInputs = [ libX11 libXtst libXi libXext ];
+[Changelog](https://github.com/ImageMagick/ImageMagick/blob/7.0.11-4/ChangeLog)
 
-I wonder if this should instead go to `propagatedBuildInputs` of `libXi`. But weirdly, I do not see any propagation in the file: https://github.com/NixOS/nixpkgs/blob/c430ccbb77a263866d2b68e65a74ead595f55a76/pkgs/servers/x11/xorg/default.nix#L909
+###### Motivation for this change
 
-Maybe add a comment that it is required transitively by `libXi` for now.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117114
+base-commit: 2c40ff9620a80ac42e7ea15e167ebe4d51a10f34
