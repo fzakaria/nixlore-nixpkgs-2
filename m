@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] debBuild: Assorted fixes
-Date: Sun, 21 Mar 2021 04:35:45 +0000
-Message-ID: <112073.merged.1616301345@nixpkgs.nixlore.dev>
-In-Reply-To: <112073@nixpkgs.nixlore.dev>
-References: <112073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.autobahn: 20.12.3 -> 21.3.1
+Date: Sun, 21 Mar 2021 22:29:46 +0000
+Message-ID: <112318.rc598348304@nixpkgs.nixlore.dev>
+In-Reply-To: <112318.rc597984373@nixpkgs.nixlore.dev>
+References: <112318@nixpkgs.nixlore.dev> <112318.rc597984373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112073
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112318#discussion_r598348304
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6cecff003af06c15f73b2e2ac03d16c3c03542bc.
+> diff --git a/pkgs/development/python-modules/autobahn/default.nix b/pkgs/development/python-modules/autobahn/default.nix
+> @@ -1,34 +1,80 @@
+> [...]
+> +, msgpack
+> +, passlib
+> +, pynacl
+> +, pytest-asyncio
+> +, pytestCheckHook
+> +, pythonOlder
+> +, six
+> +, trollius
+
+Remove, thanks.
