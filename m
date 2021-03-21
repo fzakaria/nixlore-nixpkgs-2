@@ -1,27 +1,38 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] gnome3: Package all the Gnome extensions
-Date: Sun, 21 Mar 2021 17:50:19 +0000
-Message-ID: <108414.rc598314287@nixpkgs.nixlore.dev>
-In-Reply-To: <108414.rc598309401@nixpkgs.nixlore.dev>
-References: <108414@nixpkgs.nixlore.dev> <108414.rc598309401@nixpkgs.nixlore.dev>
+Date: Sun, 21 Mar 2021 23:36:56 +0000
+Message-ID: <108414.rc598357209@nixpkgs.nixlore.dev>
+In-Reply-To: <108414.patch.838a6ea496d2@nixpkgs.nixlore.dev>
+References: <108414@nixpkgs.nixlore.dev> <108414.patch.838a6ea496d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108414#discussion_r598314287
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108414#discussion_r598357209
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/extensions/update-extensions.py b/pkgs/desktops/gnome-3/extensions/update-extensions.py
-> @@ -0,0 +1,251 @@
+> diff --git a/pkgs/desktops/gnome-3/extensions/buildGnomeExtension.nix b/pkgs/desktops/gnome-3/extensions/buildGnomeExtension.nix
+> @@ -0,0 +1,42 @@
 > [...]
-> +
-> +                # If our page isn't "full", it must have been the last one
-> +                if responseLength < 25:
-> +                    logging.debug(
-> +                        f"\tThis page only has {responseLength} entries, so it must be the last one."
-> +                    )
-> +                    break
-> +        except urllib.error.HTTPError:
+> +    uuid,
+> +    name,
+> +    pname,
+> +    description,
+> +    # extensions.gnome.org extension URL
+> +    link,
+> +    version,
+> +    sha256,
 
-Thank you
+```suggestion
+    , uuid
+    , name
+    , pname
+    , description
+    # extensions.gnome.org extension URL
+    , link
+    , version
+    , sha256
+```
+
+normally it is done like this.
