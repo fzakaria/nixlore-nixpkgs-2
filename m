@@ -1,33 +1,34 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imagemagick: 7.0.11-3 -> 7.0.11-4
-Date: Sun, 21 Mar 2021 11:43:31 +0000
-Message-ID: <117114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imagemagick: 7.0.11.3 -> 7.0.11-4
+Date: Sun, 21 Mar 2021 11:43:32 +0000
+Message-ID: <117114.patch.2a85dbda12cd@nixpkgs.nixlore.dev>
+In-Reply-To: <117114@nixpkgs.nixlore.dev>
+References: <117114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117114/commits/2a85dbda12cd9b3f9c035198002ab517894ff24e
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changelog](https://github.com/ImageMagick/ImageMagick/blob/7.0.11-4/ChangeLog)
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Changelog: https://github.com/ImageMagick/ImageMagick/blob/7.0.11-4/ChangeLog
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117114
-base-commit: 2c40ff9620a80ac42e7ea15e167ebe4d51a10f34
+ pkgs/applications/graphics/ImageMagick/7.0.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
+index 49021f5e3c39..29da4547250b 100644
+--- a/pkgs/applications/graphics/ImageMagick/7.0.nix
++++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
+@@ -14,8 +14,8 @@ let
+     else throw "ImageMagick is not supported on this platform.";
+ 
+   cfg = {
+-    version = "7.0.11-3";
+-    sha256 = "sha256-y937OxAHNTbWa96oQmTpp/ivxtPVL16hr4SvzZWugQo=";
++    version = "7.0.11-4";
++    sha256 = "sha256-Dwlt3EdDoRkJKm1gepDC+0QdKEkMVsacZQ7khnxmWto=";
+     patches = [];
+   };
+ in
