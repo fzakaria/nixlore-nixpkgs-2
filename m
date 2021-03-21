@@ -1,33 +1,96 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] plasma_5_21: add missing dependencies
-Date: Sun, 21 Mar 2021 01:27:19 +0000
-Message-ID: <117086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] discover: add missing dependencies
+Date: Sun, 21 Mar 2021 01:27:20 +0000
+Message-ID: <117086.patch.a1515fd46d06@nixpkgs.nixlore.dev>
+In-Reply-To: <117086@nixpkgs.nixlore.dev>
+References: <117086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117086/commits/a1515fd46d06c62835047b4d5dcb0a5905555ae3
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Latest update to 5.21 broke a few packages.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117086
-base-commit: 13e762e940885436a750cff0975fdea045442c9c
+ pkgs/desktops/plasma-5/discover.nix | 62 ++++++++++++++++++++++++-----
+ 1 file changed, 53 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/desktops/plasma-5/discover.nix b/pkgs/desktops/plasma-5/discover.nix
+index 37632ab2f76d..cf815b808243 100644
+--- a/pkgs/desktops/plasma-5/discover.nix
++++ b/pkgs/desktops/plasma-5/discover.nix
+@@ -1,10 +1,34 @@
+-{
+-  mkDerivation, lib,
+-  extra-cmake-modules, gettext, kdoctools, python,
+-  appstream-qt, discount, flatpak, fwupd, ostree, packagekit-qt, pcre, util-linux,
+-  qtbase, qtquickcontrols2,
+-  karchive, kconfig, kcrash, kdbusaddons, kdeclarative, kio, kirigami2, kitemmodels,
+-  knewstuff, kwindowsystem, kxmlgui, plasma-framework
++{ mkDerivation
++, lib
++, extra-cmake-modules
++, gettext
++, kdoctools
++, python
++, appstream-qt
++, discount
++, flatpak
++, fwupd
++, ostree
++, packagekit-qt
++, pcre
++, util-linux
++, qtbase
++, qtquickcontrols2
++, qtx11extras
++, karchive
++, kcmutils
++, kconfig
++, kcrash
++, kdbusaddons
++, kdeclarative
++, kidletime
++, kio
++, kirigami2
++, kitemmodels
++, knewstuff
++, kwindowsystem
++, kxmlgui
++, plasma-framework
+ }:
+ 
+ mkDerivation {
+@@ -13,9 +37,29 @@ mkDerivation {
+   nativeBuildInputs = [ extra-cmake-modules gettext kdoctools python ];
+   buildInputs = [
+     # discount is needed for libmarkdown
+-    appstream-qt discount flatpak fwupd ostree packagekit-qt pcre util-linux
++    appstream-qt
++    discount
++    flatpak
++    fwupd
++    ostree
++    packagekit-qt
++    pcre
++    util-linux
+     qtquickcontrols2
+-    karchive kconfig kcrash kdbusaddons kdeclarative kio kirigami2 kitemmodels knewstuff kwindowsystem kxmlgui
++    qtx11extras
++    karchive
++    kcmutils
++    kconfig
++    kcrash
++    kdbusaddons
++    kdeclarative
++    kidletime
++    kio
++    kirigami2
++    kitemmodels
++    knewstuff
++    kwindowsystem
++    kxmlgui
+     plasma-framework
+   ];
+ }
