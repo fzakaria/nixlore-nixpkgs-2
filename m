@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] nixos/shells-pkgs: added environment.shellPkgs option
-Date: Sat, 20 Mar 2021 23:30:01 +0000
-Message-ID: <110762.c803478265@nixpkgs.nixlore.dev>
-In-Reply-To: <110762@nixpkgs.nixlore.dev>
-References: <110762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcode-install: init at 2.6.8
+Date: Sun, 21 Mar 2021 04:17:30 +0000
+Message-ID: <110923.merged.1616300250@nixpkgs.nixlore.dev>
+In-Reply-To: <110923@nixpkgs.nixlore.dev>
+References: <110923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110762#issuecomment-803478265
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110923
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/485
+Merged into master as 5400fa5461cd5f9c9aca48810575672019374e21.
