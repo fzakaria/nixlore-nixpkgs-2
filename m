@@ -1,27 +1,59 @@
-From: "khumba" <khumba@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bzflag: install desktop file and icon; enable parallel building
-Date: Sun, 21 Mar 2021 05:19:00 +0000
-Message-ID: <112719.rc598223137@nixpkgs.nixlore.dev>
-In-Reply-To: <112719.rc575308005@nixpkgs.nixlore.dev>
-References: <112719@nixpkgs.nixlore.dev> <112719.rc575308005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosquitto: 1.6.12 -> 2.0.7
+Date: Sun, 21 Mar 2021 05:19:22 +0000
+Message-ID: <112672.c803515163@nixpkgs.nixlore.dev>
+In-Reply-To: <112672@nixpkgs.nixlore.dev>
+References: <112672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112719#discussion_r598223137
-X-GitHub-Login: khumba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112672#issuecomment-803515163
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/bzflag/default.nix b/pkgs/games/bzflag/default.nix
-> @@ -15,6 +15,17 @@ stdenv.mkDerivation rec {
->    buildInputs = [ curl SDL2 libGLU libGL glew ncurses c-ares ]
->      ++ lib.optionals stdenv.isDarwin [ Carbon CoreServices ];
->  
-> +  enableParallelBuilding = true;
-> +
-> +  postBuild = ''
-> +    make -C misc bzflag.desktop
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Yes, I got how `installTargets` works, but after reading the Makefiles, I didn't see a way to build or install it.
+Result of `nixpkgs-review pr 112672` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Anyway, after coming back to this and looking at the two desktop files again, the `data/` one is actually better, plus it's automatically installed by the Makefile -- just into the wrong place.  PR updated to use that one instead.
+4 packages built:
+
+- collectd
+- collectd-data
+- domoticz
+- mosquitto
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+collectd:
+
+warning: unclear-gpl
+`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/system/collectd/default.nix:47:5:
+```
+   |
+47 |     license = licenses.gpl2;
+   |     ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
+warning: build-tools-in-build-inputs
+libtool is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/tools/system/collectd/default.nix:20:3:
+```
+   |
+20 |   buildInputs = [
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md
+warning: unused-argument
+Unused argument: `fetchpatch`.
+Near pkgs/tools/system/collectd/default.nix:1:26:
+```
+  |
+1 | { lib, stdenv, fetchurl, fetchpatch, darwin, callPackage
+  |                          ^
+```
