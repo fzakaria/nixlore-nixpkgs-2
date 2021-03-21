@@ -1,27 +1,27 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] digitemp: init at 3.7.2
-Date: Sun, 21 Mar 2021 23:26:30 +0000
-Message-ID: <117151.rc598355685@nixpkgs.nixlore.dev>
-In-Reply-To: <117151.rc598354915@nixpkgs.nixlore.dev>
-References: <117151@nixpkgs.nixlore.dev> <117151.rc598354915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bearssl: init at 0.6 & s6-networking bearssl backend
+Date: Sun, 21 Mar 2021 23:36:20 +0000
+Message-ID: <117136.rc598357090@nixpkgs.nixlore.dev>
+In-Reply-To: <117136.rc598323307@nixpkgs.nixlore.dev>
+References: <117136@nixpkgs.nixlore.dev> <117136.rc598323307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117151#discussion_r598355685
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117136#discussion_r598357090
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/digitemp/default.nix b/pkgs/tools/misc/digitemp/default.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/pkgs/development/libraries/bearssl/default.nix b/pkgs/development/libraries/bearssl/default.nix
+> @@ -0,0 +1,59 @@
 > [...]
+> +  inherit version;
 > +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -D -t $out/bin digitemp_*
-> +  '' + (lib.optionalString (defaultAdapter != "") ''
-> +    pushd $out/bin
-> +    ln -s "digitemp_${defaultAdapter}" digitemp
-> +    popd
+> +  src = fetchurl {
+> +    url = "https://www.bearssl.org/bearssl-${version}.tar.gz";
+> +    inherit sha256;
+> +  };
+> +
+> +  outputs = [ "bin" "lib" "dev" "out" ];
 
-I got rid of it. I probably won't add it back, as it is almost trivial to create a symlink derivation.
+Fair enough :)
