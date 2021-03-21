@@ -1,60 +1,29 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mobile-broadband-provider-info: fix build
-Date: Sun, 21 Mar 2021 14:34:04 +0000
-Message-ID: <117122.c803592868@nixpkgs.nixlore.dev>
-In-Reply-To: <117122@nixpkgs.nixlore.dev>
-References: <117122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.dwdwfsapi: init at 1.0.3
+Date: Sun, 21 Mar 2021 14:34:39 +0000
+Message-ID: <117121.c803593013@nixpkgs.nixlore.dev>
+In-Reply-To: <117121@nixpkgs.nixlore.dev>
+References: <117121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117122#issuecomment-803592868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117121#issuecomment-803593013
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117122` at 4e459e1c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 117121` at cbafa8cc run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  127 packages marked as broken and skipped:
+  2 packages built successfully:
 
-- gimpPlugins.exposureBlend
-- gimpPlugins.texturize
-- glimpsePlugins.exposureBlend
-- glimpsePlugins.texturize
-- gnome3.gnome-books
-- gnome3.gnome-documents
-- gnunet-gtk
-- libsForQt512.akonadi-calendar
-- libsForQt512.akonadiconsole
-- libsForQt512.alkimia
-- ...
+- python38Packages.dwdwfsapi <https://gist.github.com/88e6de555c7623ffd5f24cb796c6cfcc>
+- python39Packages.dwdwfsapi <https://gist.github.com/51cfe9eefd99f5dadcb91002ef8a3dfa>
 
-  531 packages skipped due to time constraints:
+--------
 
-- adapta-gtk-theme
-- almanah
-- apostrophe
-- appgate-sdp
-- arc-theme
-- areca
-- arx-libertatis
-- asciidoc-full
-- asciidoc-full-with-plugins
-- astroid
-- ...
+Result of `nixpkgs-review pr 117121` at cbafa8cc run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  2 packages built successfully:
 
-- mobile-broadband-provider-info <https://gist.github.com/e873bbd3d56853fcd8f9543bdec5af7d>
-
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/data/misc/mobile-broadband-provider-info/default.nix:24:5:
-```
-   |
-24 |     maintainers = [ ];
-   |     ^
-```
+- python38Packages.dwdwfsapi <https://gist.github.com/64240d98d5f67a138a8b96148614af70>
+- python39Packages.dwdwfsapi <https://gist.github.com/350d4e26d713b3d8a429b90267b61c5b>
