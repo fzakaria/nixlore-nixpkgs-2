@@ -1,35 +1,40 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mobile-broadband-provider-info: fix build
-Date: Sun, 21 Mar 2021 14:18:55 +0000
-Message-ID: <117122@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_fixup!_mobile-broadband-provider-info:_20190116_?= =?utf-8?q?=E2=86=92_20201225?=
+Date: Sun, 21 Mar 2021 14:18:56 +0000
+Message-ID: <117122.patch.ae69d80842bc@nixpkgs.nixlore.dev>
+In-Reply-To: <117122@nixpkgs.nixlore.dev>
+References: <117122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117122/commits/ae69d80842bc335cdc1fc2f4bc75a7ef696672fd
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I'm trying to change evolutionWithPlugins to use https://gitlab.gnome.org/GNOME/evolution/-/merge_requests/77#note_1044591
-
-only build tested
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117122
-base-commit: 29bd9e674db09417efab78e850a79e05cd5d0d5f
+ pkgs/data/misc/mobile-broadband-provider-info/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/data/misc/mobile-broadband-provider-info/default.nix b/pkgs/data/misc/mobile-broadband-provider-info/default.nix
+index 90967615f4fc..fba9580107ae 100644
+--- a/pkgs/data/misc/mobile-broadband-provider-info/default.nix
++++ b/pkgs/data/misc/mobile-broadband-provider-info/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, gnome3 }:
++{ lib, stdenv, fetchurl, gnome3, libxslt }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "mobile-broadband-provider-info";
+@@ -9,6 +9,11 @@ stdenv.mkDerivation rec {
+     sha256 = "1g9x2i4xjm2sagaha07n9psacbylrwfrmfqkp17gjwhpyi6w0zqd";
+   };
+ 
++  nativeBuildInputs = [
++    # fixes configure: error: xsltproc not found
++    libxslt
++  ];
++
+   passthru = {
+     updateScript = gnome3.updateScript {
+       packageName = pname;
