@@ -1,36 +1,37 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] GNOME 40: gtksourceview4 and yelp-tools fixups
-Date: Sun, 21 Mar 2021 19:33:50 +0000
-Message-ID: <117138@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_fixup!_gtksourceview4:_4.8.1_=E2=86=92_5.0.0?=
+Date: Sun, 21 Mar 2021 19:33:51 +0000
+Message-ID: <117138.patch.1b803a4e5b40@nixpkgs.nixlore.dev>
+In-Reply-To: <117138@nixpkgs.nixlore.dev>
+References: <117138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117138/commits/1b803a4e5b40986a86453518642de3fcfaff2a1c
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Reverts gtksourceview and fixes building yelp-tools.
-
-I'll try fixing tracker tomorrow.
-
-For #117081
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This reverts commit 351b815ae9dd43085e1630f9182f7cfd6fe0836c.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117138
-base-commit: b8777f1c1fd1fc78398582752a1e5b6d30911280
+ pkgs/development/libraries/gtksourceview/4.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gtksourceview/4.x.nix b/pkgs/development/libraries/gtksourceview/4.x.nix
+index 949386245e4b..a91c10049a33 100644
+--- a/pkgs/development/libraries/gtksourceview/4.x.nix
++++ b/pkgs/development/libraries/gtksourceview/4.x.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gtksourceview";
+-  version = "5.0.0";
++  version = "4.8.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1hyrmh9r1zd5kjh5ch9d7bhk2kphbqhm7ijfxfkcdln8q0rnd0k4";
++    sha256 = "0WPXG1/K+8Wx7sbdhB7b283dOnURzV/c/9hri7/mmsE=";
+   };
+ 
+   propagatedBuildInputs = [
