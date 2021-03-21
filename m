@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mathpix-snipping-tool: init at 02.04.0002
-Date: Sun, 21 Mar 2021 02:53:34 +0000
-Message-ID: <93582.rc598211438@nixpkgs.nixlore.dev>
-In-Reply-To: <93582.patch.f782214869f2@nixpkgs.nixlore.dev>
-References: <93582@nixpkgs.nixlore.dev> <93582.patch.f782214869f2@nixpkgs.nixlore.dev>
+Date: Sun, 21 Mar 2021 02:53:40 +0000
+Message-ID: <93582.r616977995@nixpkgs.nixlore.dev>
+In-Reply-To: <93582@nixpkgs.nixlore.dev>
+References: <93582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93582#discussion_r598211438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93582#pullrequestreview-616977995
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/mathpix-snipping-tool/default.nix b/pkgs/applications/science/math/mathpix-snipping-tool/default.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +  src = fetchurl {
-> +    url = "https://api.snapcraft.io/api/v1/snaps/download/jnlZEYdmdXGhh6oJTtMsawNGZzEWmMhk_${rev}.snap";
-> +    sha256 = "rUfjMRc4DZa3FTtAb2H9qAasTeKU4c6R8EWsg8gcUS4=";
-> +  };
-> +
-> +  buildInputs = [ squashfsTools makeWrapper ];
-> +
-> +  dontStrip = true;
-
-Why should we not strip?
+Changes requested.
