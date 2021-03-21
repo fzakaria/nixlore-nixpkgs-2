@@ -1,36 +1,56 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_022/100]_grilo-plugins:_0.3.12_=E2=86=92_0.3.13?=
-Date: Sun, 21 Mar 2021 00:46:58 +0000
-Message-ID: <117081.patch.4dc2c63e1393@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] vala_0_52: init at 0.52.2, make default
+Date: Sun, 21 Mar 2021 00:46:59 +0000
+Message-ID: <117081.patch.3411c7ee1a4c@nixpkgs.nixlore.dev>
 In-Reply-To: <117081@nixpkgs.nixlore.dev>
 References: <117081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081/commits/4dc2c63e139309ffea369ad5d97bcb8003e0d621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081/commits/3411c7ee1a4c48c533441c0415e8310353b4b8ec
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/grilo-plugins/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/vala/default.nix | 9 ++++++++-
+ pkgs/top-level/all-packages.nix             | 1 +
+ 2 files changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/grilo-plugins/default.nix b/pkgs/development/libraries/grilo-plugins/default.nix
-index b80e6256e467..d1c00d588223 100644
---- a/pkgs/development/libraries/grilo-plugins/default.nix
-+++ b/pkgs/development/libraries/grilo-plugins/default.nix
-@@ -31,11 +31,11 @@
+diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
+index b56f509b31aa..dee64b92445a 100644
+--- a/pkgs/development/compilers/vala/default.nix
++++ b/pkgs/development/compilers/vala/default.nix
+@@ -40,6 +40,8 @@ let
  
- stdenv.mkDerivation rec {
-   pname = "grilo-plugins";
--  version = "0.3.12";
-+  version = "0.3.13";
+         "0.50" = ./disable-graphviz-0.46.1.patch;
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0xr59gzb8gw2bgj14mjllgn8y7srh373j0fp0v16ak8nd84dzdn6";
-+    sha256 = "HEMF1nNkqTBUODbMGYLzDpRpc7j/avPv4x2HcJq1IPg=";
++        "0.52" = ./disable-graphviz-0.46.1.patch;
++
+       }.${lib.versions.majorMinor version} or (throw "no graphviz patch for this version of vala");
+ 
+     disableGraphviz = lib.versionAtLeast version "0.38" && !withGraphviz;
+@@ -134,5 +136,10 @@ in rec {
+     sha256 = "1353j852h04d1x6b4n6lbg3ay40ph0adb9yi25dh74pligx33z2q";
    };
  
-   patches = [
+-  vala = vala_0_48;
++  vala_0_52 = generic {
++    version = "0.52.2";
++    sha256 = "sha256-OjxGCAO6Zh5RO+PQmEtYPgVHP2AsdfqY6RdVUDcUqXs=";
++  };
++
++  vala = vala_0_52;
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bc0c07e102b6..d7cbb3068bf1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11678,6 +11678,7 @@ in
+     vala_0_46
+     vala_0_48
+     vala_0_50
++    vala_0_52
+     vala;
+ 
+   vyper = with python3Packages; toPythonApplication vyper;
