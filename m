@@ -1,27 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xh: 0.7.0 -> 0.9.1
-Date: Sun, 21 Mar 2021 04:24:43 +0000
-Message-ID: <117097.rc598218569@nixpkgs.nixlore.dev>
-In-Reply-To: <117097.patch.e46f1a6f6566@nixpkgs.nixlore.dev>
-References: <117097@nixpkgs.nixlore.dev> <117097.patch.e46f1a6f6566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vollkorn: init at 4.105
+Date: Sun, 21 Mar 2021 04:25:14 +0000
+Message-ID: <117096.rc598218623@nixpkgs.nixlore.dev>
+In-Reply-To: <117096.patch.fc841ef77343@nixpkgs.nixlore.dev>
+References: <117096@nixpkgs.nixlore.dev> <117096.patch.fc841ef77343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117097#discussion_r598218569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117096#discussion_r598218623
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/xh/default.nix b/pkgs/tools/networking/xh/default.nix
-> @@ -1,22 +1,30 @@
-> [...]
->  
-> -  cargoSha256 = "02fgqys9qf0jzs2n230pyj151v6xbm6wm2rd9qm5gsib6zaq7gfa";
-> +  cargoSha256 = "dXo1+QvCW3CWN2OhsqGh2Q1xet6cmi2xVy1Xk7s1YR8=";
->  
-> -  buildInputs = lib.optional stdenv.isDarwin Security;
-> +  nativeBuildInputs = [ pkg-config ];
+> diff --git a/pkgs/data/fonts/vollkorn/default.nix b/pkgs/data/fonts/vollkorn/default.nix
+> @@ -0,0 +1,31 @@
+> +{ lib, stdenv, fetchzip }:
 > +
-> +  buildInputs = [ openssl ] ++ lib.optional stdenv.isDarwin Security;
+> +stdenv.mkDerivation rec {
 
-Is openssl required for darwin?
+fonts usually only use fetchurl/fetchzip and postFetch.
