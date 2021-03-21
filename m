@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_3.38_=E2=86=92_40?=
-Date: Sun, 21 Mar 2021 00:48:55 +0000
-Message-ID: <117081.rc598201130@nixpkgs.nixlore.dev>
-In-Reply-To: <117081.patch.42ec0544982e@nixpkgs.nixlore.dev>
-References: <117081@nixpkgs.nixlore.dev> <117081.patch.42ec0544982e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpg_query: init at 13-2.0.4
+Date: Sun, 21 Mar 2021 00:50:04 +0000
+Message-ID: <117080.rc598201230@nixpkgs.nixlore.dev>
+In-Reply-To: <117080.patch.8c75d49d43fc@nixpkgs.nixlore.dev>
+References: <117080@nixpkgs.nixlore.dev> <117080.patch.8c75d49d43fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081#discussion_r598201130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117080#discussion_r598201230
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/documentation/gnome-user-docs/default.nix b/pkgs/data/documentation/gnome-user-docs/default.nix
-> @@ -9,11 +9,11 @@
+> diff --git a/pkgs/development/libraries/libpg_query/default.nix b/pkgs/development/libraries/libpg_query/default.nix
+> @@ -0,0 +1,31 @@
 > [...]
->    pname = "gnome-user-docs";
-> -  version = "3.38.2";
-> +  version = "40.0";
->  
->    src = fetchurl {
->      url = "mirror://gnome/sources/gnome-user-docs/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-> -    sha256 = "1h9lyn80zccmgi6gpymabgrcj7km0sb1axll5z490qnx74xbn37m";
-> +    sha256 = "0000000000000000000000000000000000000000000000000000000000000000";
+> +    repo = "libpg_query";
+> +    rev = version;
+> +    sha256 = "1wv5ga7pzq8y8ra1q01ndcizslcccx1rv57s3plj64qqb35rix4d";
+> +  };
+> +
+> +  nativeBuildInputs = [ which ];
+> +
+> +  makeFlags = "build";
 
-And you missed that hash.
+```suggestion
+  makeFlags = [ "build" ];
+```
