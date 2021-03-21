@@ -1,17 +1,22 @@
-From: "mschwaig" <mschwaig@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openblas: apply patch to prevent SIGILL on aarch64
-Date: Sun, 21 Mar 2021 14:38:35 +0000
-Message-ID: <117004.c803593779@nixpkgs.nixlore.dev>
-In-Reply-To: <117004@nixpkgs.nixlore.dev>
-References: <117004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Sun, 21 Mar 2021 14:54:30 +0000
+Message-ID: <117015.c803596911@nixpkgs.nixlore.dev>
+In-Reply-To: <117015@nixpkgs.nixlore.dev>
+References: <117015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117004#issuecomment-803593779
-X-GitHub-Login: mschwaig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117015#issuecomment-803596911
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just curious: why does the output contain an empty bin directory?
+The tarball job fails like this:
 
-I don't know. It's there on both `x86_64-linux` and `aarch64-linux` but I did not figure out how it is created.
+```
+error: while evaluating anonymous function at /build/source/maintainers/scripts/find-tarballs.nix:6:1, called from undefined position:
+cannot compare a string with a list
+```
+
+https://hydra.nixos.org/build/139534344
