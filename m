@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacs.pkgs: 2021-03-21
-Date: Sun, 21 Mar 2021 00:17:39 +0000
-Message-ID: <117074.merged.1616285859@nixpkgs.nixlore.dev>
-In-Reply-To: <117074@nixpkgs.nixlore.dev>
-References: <117074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpd: fix build on darwin
+Date: Sun, 21 Mar 2021 00:24:28 +0000
+Message-ID: <117076.r616972033@nixpkgs.nixlore.dev>
+In-Reply-To: <117076@nixpkgs.nixlore.dev>
+References: <117076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117074
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117076#pullrequestreview-616972033
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e295138fdf92e4ffa1dd8940f027904cdbf7c955.
+builds fine on darwin
