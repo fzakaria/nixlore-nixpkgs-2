@@ -1,19 +1,19 @@
-From: "Parasrah" <Parasrah@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-task: 3.2.2 -> 3.3.0
-Date: Mon, 22 Mar 2021 15:07:09 +0000
-Message-ID: <117187.r617637392@nixpkgs.nixlore.dev>
-In-Reply-To: <117187@nixpkgs.nixlore.dev>
-References: <117187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sccache: remove platforms and fix darwin build
+Date: Mon, 22 Mar 2021 15:10:42 +0000
+Message-ID: <117237.c804138764@nixpkgs.nixlore.dev>
+In-Reply-To: <117237@nixpkgs.nixlore.dev>
+References: <117237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117187#pullrequestreview-617637392
-X-GitHub-Login: Parasrah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117237#issuecomment-804138764
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 117237` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-tested this, builds and works properly
+  1 package built:
 
-Reviewed-by: Parasrah <Parasrah@users.noreply.github.com>
+- sccache
