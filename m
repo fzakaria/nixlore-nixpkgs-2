@@ -1,31 +1,30 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] gopro: expand platforms to unix
-Date: Mon, 22 Mar 2021 08:48:08 +0000
-Message-ID: <117190.patch.d3c2b7f2768e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] urn: all platforms
+Date: Mon, 22 Mar 2021 08:48:09 +0000
+Message-ID: <117190.patch.1a12ffa3b320@nixpkgs.nixlore.dev>
 In-Reply-To: <117190@nixpkgs.nixlore.dev>
 References: <117190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117190/commits/d3c2b7f2768eaf0b3c08704efa4bd3b649aedc98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117190/commits/1a12ffa3b320b60dfc69a59ed53514936a665823
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/video/gopro/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/compilers/urn/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/video/gopro/default.nix b/pkgs/tools/video/gopro/default.nix
-index ff2889b9b91e..71b85b845ebf 100644
---- a/pkgs/tools/video/gopro/default.nix
-+++ b/pkgs/tools/video/gopro/default.nix
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Command line interface for processing media filmed on GoPro HERO 3, 4, 5, 6, and 7 cameras";
-     homepage = "https://github.com/KonradIT/gopro-linux";
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-     license = licenses.gpl3;
-     maintainers = with maintainers; [ jonringer ];
+diff --git a/pkgs/development/compilers/urn/default.nix b/pkgs/development/compilers/urn/default.nix
+index 8b74f46fd040..7381e7c89fec 100644
+--- a/pkgs/development/compilers/urn/default.nix
++++ b/pkgs/development/compilers/urn/default.nix
+@@ -53,6 +53,7 @@ stdenv.mkDerivation {
+     description = "Yet another Lisp variant which compiles to Lua";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ CrazedProgrammer ];
++    platforms = platforms.all;
    };
+ 
+   passthru = {
