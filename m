@@ -1,27 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-lambda-rie: init at 1.0
-Date: Mon, 22 Mar 2021 21:41:38 +0000
-Message-ID: <117259.rc599094359@nixpkgs.nixlore.dev>
-In-Reply-To: <117259.rc599032499@nixpkgs.nixlore.dev>
-References: <117259@nixpkgs.nixlore.dev> <117259.rc599032499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dasel: 1.13.4 -> 1.13.5
+Date: Mon, 22 Mar 2021 21:43:34 +0000
+Message-ID: <117250.rc599095313@nixpkgs.nixlore.dev>
+In-Reply-To: <117250.rc599030985@nixpkgs.nixlore.dev>
+References: <117250@nixpkgs.nixlore.dev> <117250.rc599030985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117259#discussion_r599094359
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117250#discussion_r599095313
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/aws-lambda-runtime-interface-emulator/default.nix b/pkgs/tools/admin/aws-lambda-runtime-interface-emulator/default.nix
-> @@ -0,0 +1,24 @@
+> diff --git a/pkgs/applications/misc/dasel/default.nix b/pkgs/applications/misc/dasel/default.nix
+> @@ -5,13 +5,13 @@
 > [...]
-> +    repo = "aws-lambda-runtime-interface-emulator";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-vbVygZzLlJlxaRF/LIqSJP0gZGyu1wSSdeVjILl/OJE=";
-> +  };
-> +
-> +  vendorSha256 = "sha256-WcvYPGgkrK7Zs5IplAoUTay5ys9LrDJHpRN3ywEdWRM=";
-> +
-> +  doCheck = false;
+>      owner = "TomWright";
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "sha256-4/67GwNIRcbC6qYe5s8DD16b2uVcG0DI1ScQk31Ffk0=";
+> +    sha256 = "sha256-Fy202w1lUrymnpnCmWwnbpMsda7JrZ3B0c+a9UtKsSA=";
+>    };
+>  
+>    vendorSha256 = "sha256-BdX4DO77mIf/+aBdkNVFUzClsIml1UMcgvikDbbdgcY=";
 
-done.
+Yes, there are no modifications to go.mod since last release.
