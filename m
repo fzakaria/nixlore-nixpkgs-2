@@ -1,12 +1,12 @@
 From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zsteg: init at 0.2.2
-Date: Mon, 22 Mar 2021 06:58:05 +0000
-Message-ID: <107190.rc598463139@nixpkgs.nixlore.dev>
+Date: Mon, 22 Mar 2021 12:18:53 +0000
+Message-ID: <107190.rc598664711@nixpkgs.nixlore.dev>
 In-Reply-To: <107190.rc598361877@nixpkgs.nixlore.dev>
 References: <107190@nixpkgs.nixlore.dev> <107190.rc598361877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107190#discussion_r598463139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107190#discussion_r598664711
 X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +}
 
-This file is what I mentioned above. This is generad by running ```$(nix-build '<nixpkgs>' -A bundix --no-out-link)/bin/bundix --magic``` which is stated by [Ruby section of Nixpkgs manual](https://nixos.org/manual/nixpkgs/stable/#sec-language-ruby). To me, changing machine generated files is a hack.
+OK now I see trailing newline issue on [nix-community/bundix](https://github.com/nix-community/bundix) repo, so will soon be fixed, for this time I added manually.
