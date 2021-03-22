@@ -1,49 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Openimageio, Blender: fix failing builds
-Date: Mon, 22 Mar 2021 00:44:06 +0000
-Message-ID: <117128.c803693936@nixpkgs.nixlore.dev>
-In-Reply-To: <117128@nixpkgs.nixlore.dev>
-References: <117128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grpc: 1.36.1 -> 1.36.4
+Date: Mon, 22 Mar 2021 00:44:49 +0000
+Message-ID: <117155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117128#issuecomment-803693936
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117155
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+###### Motivation for this change
 
-Result of `nixpkgs-review pr 117128` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
 
-  1 package failed to build and already failed to build on hydra master:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- appleseed: log was empty
-
-8 packages built:
-
-- blender
-- embree
-- embree2
-- luxcorerender
-- natron
-- openimageio
-- openimageio2
-- osl
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-blender:
-
-warning: build-tools-in-build-inputs
-makeWrapper is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/applications/misc/blender/default.nix:37:3:
-```
-   |
-37 |   buildInputs =
-   |   ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117155
+base-commit: 0263b16742a0580423b1dc4073db5fe08d2cc177
