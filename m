@@ -1,22 +1,30 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixUnstable: add util-linuxMinimal to nativeBuildInputs; skip flakey test
-Date: Mon, 22 Mar 2021 23:21:17 +0000
-Message-ID: <117295.rc599139076@nixpkgs.nixlore.dev>
-In-Reply-To: <117295.patch.d8f34457643b@nixpkgs.nixlore.dev>
-References: <117295@nixpkgs.nixlore.dev> <117295.patch.d8f34457643b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.LaTeXML: enable ImageMagick
+Date: Mon, 22 Mar 2021 23:27:20 +0000
+Message-ID: <117161.rc599141598@nixpkgs.nixlore.dev>
+In-Reply-To: <117161.rc598396027@nixpkgs.nixlore.dev>
+References: <117161@nixpkgs.nixlore.dev> <117161.rc598396027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117295#discussion_r599139076
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117161#discussion_r599141598
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-> @@ -57,6 +57,7 @@ common =
->          ++ lib.optional (stdenv.isLinux || stdenv.isDarwin) libsodium
->          ++ lib.optionals is24 [ libarchive gmock lowdown ]
->          ++ lib.optional (is24 && stdenv.isx86_64) libcpuid
-> +        ++ lib.optionals (is24 && stdenv.isLinux) [ util-linuxMinimal ]
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -10968,6 +10969,11 @@ let
+>          shortenPerlShebang "$file"
+>        done
+>      '';
+> +    postInstall = ''
+> +      for file in latexmlc latexmlmath latexmlpost ; do
+> +        wrapProgram $out/bin/$file --prefix PATH : ${lib.makeBinPath [ pkgs.ghostscript pkgs.potrace ]}
 
-If you feel like rebasing again, that would be a case for `lib.optional` :)
+> assuming that this is mostly an application, not a library.
+
+Yeah, the [documentation](https://dlmf.nist.gov/LaTeXML/manual/usage/) doesn't really suggest you should be using it as a library. The few projects I am aware of use the binaries, I think, not the modules.
+
+> (perhaps might want to toss `texlive.bin.dvipng` in to the PATH as well).
+
+That's a very good idea, I'll do some tests and report back or update the PR. And I'll try again with `texlive.bin.dvisvgm`, I was too busy figuring out ImageMagick to make that work.
