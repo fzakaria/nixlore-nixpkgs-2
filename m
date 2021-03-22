@@ -1,27 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-valgrind: upgrade to 2.0.0; shellhub-agent: upgrade to 0.6.0
-Date: Mon, 22 Mar 2021 21:50:28 +0000
-Message-ID: <117249.rc599099043@nixpkgs.nixlore.dev>
-In-Reply-To: <117249.rc599094106@nixpkgs.nixlore.dev>
-References: <117249@nixpkgs.nixlore.dev> <117249.rc599094106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk/darwin: move version out of name
+Date: Mon, 22 Mar 2021 21:51:20 +0000
+Message-ID: <117214.c804419757@nixpkgs.nixlore.dev>
+In-Reply-To: <117214@nixpkgs.nixlore.dev>
+References: <117214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117249#discussion_r599099043
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117214#issuecomment-804419757
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cargo-valgrind/default.nix b/pkgs/development/tools/rust/cargo-valgrind/default.nix
-> @@ -8,18 +8,16 @@
-> [...]
->    src = fetchFromGitHub {
->      owner = "jfrimmel";
->      repo = "cargo-valgrind";
-> -    # repo lacks the 1.3.0 tag
-> -    # https://github.com/jfrimmel/cargo-valgrind/issues/33
-> -    rev = "d47dd810e3971d676cde5757df8b2e05ed563e41";
-> +    rev = version;
->      sha256 = "163ch5bpwny1di758rpfib1ddqclxm48j0lmmv741ji3l4nqid32";
-
-I just built it here again. I am confused why it didn't fail here.
+Verified that openjdk and vscode-extensions.redhat.java now build locally and the hash of zulu openjdk is still the same after invalidation.
