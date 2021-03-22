@@ -1,25 +1,15 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add new Google Cloud image for the current release
-Date: Mon, 22 Mar 2021 19:34:22 +0000
-Message-ID: <117021.rc599017823@nixpkgs.nixlore.dev>
-In-Reply-To: <117021.patch.606b49721f3b@nixpkgs.nixlore.dev>
-References: <117021@nixpkgs.nixlore.dev> <117021.patch.606b49721f3b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonlight-qt: init at 3.1.0
+Date: Mon, 22 Mar 2021 19:45:45 +0000
+Message-ID: <117049.merged.1616442345@nixpkgs.nixlore.dev>
+In-Reply-To: <117049@nixpkgs.nixlore.dev>
+References: <117049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117021#discussion_r599017823
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117049
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/gce-images.nix b/nixos/modules/virtualisation/gce-images.nix
-> @@ -5,5 +5,13 @@ let self = {
->    "17.03" = "gs://nixos-cloud-images/nixos-image-17.03.1082.4aab5c5798-x86_64-linux.raw.tar.gz";
->    "18.03" = "gs://nixos-cloud-images/nixos-image-18.03.132536.fdb5ba4cdf9-x86_64-linux.raw.tar.gz";
->    "18.09" = "gs://nixos-cloud-images/nixos-image-18.09.1228.a4c4cbb613c-x86_64-linux.raw.tar.gz";
-> -  latest = self."18.09";
-> +
-> +  # This format will be handled by the upcoming NixOPS 2.0 release.
-> +  # The old images based on a GS object are deprecated.
-
-@AmineChikhaoui does this mean one has to use NixOps to use these images? Or can one derive the GS path somehow?
+Merged into master as 57c2d4f2994c20e364d961ffadc554d7f657e2e1.
