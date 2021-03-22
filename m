@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapid-photo-downloader: specify license
-Date: Mon, 22 Mar 2021 18:30:25 +0000
-Message-ID: <117263.c804295612@nixpkgs.nixlore.dev>
-In-Reply-To: <117263@nixpkgs.nixlore.dev>
-References: <117263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] mupdf: fix CVE-2021-3407
+Date: Mon, 22 Mar 2021 18:30:27 +0000
+Message-ID: <117199.c804295629@nixpkgs.nixlore.dev>
+In-Reply-To: <117199@nixpkgs.nixlore.dev>
+References: <117199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117263#issuecomment-804295612
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117199#issuecomment-804295629
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on #117220
+WFM linux x86_64, marked as broken on darwin in stable it seems.
