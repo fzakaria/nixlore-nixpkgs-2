@@ -1,19 +1,27 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.{hedgehog-classes, hgeometry, hgeometry-combinatorial}: unbreak
-Date: Mon, 22 Mar 2021 00:21:56 +0000
-Message-ID: <116931.c803689140@nixpkgs.nixlore.dev>
-In-Reply-To: <116931@nixpkgs.nixlore.dev>
-References: <116931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-valgrind: 1.3.0 -> 2.0.0
+Date: Mon, 22 Mar 2021 00:22:03 +0000
+Message-ID: <116839.rc598363620@nixpkgs.nixlore.dev>
+In-Reply-To: <116839.rc597642049@nixpkgs.nixlore.dev>
+References: <116839@nixpkgs.nixlore.dev> <116839.rc597642049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116931#issuecomment-803689140
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116839#discussion_r598363620
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann In my experience, plain `doctest` is pretty unreliable, which is why most libraries have switched to using `cabal-doctest`.
+> diff --git a/pkgs/development/tools/rust/cargo-valgrind/default.nix b/pkgs/development/tools/rust/cargo-valgrind/default.nix
+> @@ -8,18 +8,18 @@
+> [...]
+> +  version = "2.0.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "jfrimmel";
+>      repo = "cargo-valgrind";
+> -    # repo lacks the 1.3.0 tag
+> +    # repo lacks the 2.0.0 tag
+>      # https://github.com/jfrimmel/cargo-valgrind/issues/33
 
-However, I don't know what could be causing the error you're seeing in noinia/hgeometry#132.
-
-My only guess is that https://github.com/noinia/hgeometry/blob/1aa137819b8b959f842adf7cd7172bbf5ec20adf/hgeometry-combinatorial/doctests.hs doesn't specify anything about `c-sources`, while the `.cabal` file does: https://github.com/noinia/hgeometry/blob/1aa137819b8b959f842adf7cd7172bbf5ec20adf/hgeometry-combinatorial/hgeometry-combinatorial.cabal#L198-L199.  I imagine that GHC (well, `doctest`) doesn't have any way of figuring this out for itself, while `cabal` does.
+Please open a PR with this update and the fix.
