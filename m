@@ -1,33 +1,44 @@
-From: "pmeiyu" <pmeiyu@users.noreply.github.com>
+From: "Peng Mei Yu" <pengmyu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lm-sensors: Read system configuration files from /etc directory
-Date: Mon, 22 Mar 2021 04:22:47 +0000
-Message-ID: <117168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lm-sensors: Read system configuration files from /etc directory
+Date: Mon, 22 Mar 2021 04:22:48 +0000
+Message-ID: <117168.patch.99c7befb5c6e@nixpkgs.nixlore.dev>
+In-Reply-To: <117168@nixpkgs.nixlore.dev>
+References: <117168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117168/commits/99c7befb5c6eae00efae908838bb559e28a3aea2
 X-GitHub-Login: pmeiyu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Let `sensors` read system configuration files from /etc directory.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117168
-base-commit: d20e0209610476c0c3f7b485b3b0dc4e73c40ea8
+ pkgs/os-specific/linux/lm-sensors/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/lm-sensors/default.nix b/pkgs/os-specific/linux/lm-sensors/default.nix
+index 915609e88686..34ad80a6c005 100644
+--- a/pkgs/os-specific/linux/lm-sensors/default.nix
++++ b/pkgs/os-specific/linux/lm-sensors/default.nix
+@@ -20,16 +20,20 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [
+     "PREFIX=${placeholder "out"}"
+-    "ETCDIR=${placeholder "out"}/etc"
+     "CC=${stdenv.cc.targetPrefix}cc"
+     "AR=${stdenv.cc.targetPrefix}ar"
+   ] ++ lib.optional sensord "PROG_EXTRA=sensord";
+ 
++  installFlags = [
++    "ETCDIR=${placeholder "out"}/etc"
++  ];
++
+   meta = with lib; {
+     homepage = "https://hwmon.wiki.kernel.org/lm_sensors";
+     changelog = "https://raw.githubusercontent.com/lm-sensors/lm-sensors/V${dashedVersion}/CHANGES";
+     description = "Tools for reading hardware sensors";
+     license = with licenses; [ lgpl21Plus gpl2Plus ];
++    maintainers = with maintainers; [ pengmeiyu ];
+     platforms = platforms.linux;
+   };
+ }
