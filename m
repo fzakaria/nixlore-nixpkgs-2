@@ -1,33 +1,33 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.redhat.java: fix versionAtLeast invocation
-Date: Mon, 22 Mar 2021 22:13:51 +0000
-Message-ID: <117291.patch.f162e621b0d0@nixpkgs.nixlore.dev>
-In-Reply-To: <117291@nixpkgs.nixlore.dev>
-References: <117291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.unite: 45 -> 47
+Date: Mon, 22 Mar 2021 22:15:59 +0000
+Message-ID: <117292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117291/commits/f162e621b0d0038d860e37b3c2983e6fdaba51a8
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117292
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lib.versionAtLeast a b ~=~ a >= b, not the other way round.
-https://github.com/NixOS/nixpkgs/pull/116941#discussion_r599107310
----
- pkgs/misc/vscode-extensions/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index a8a9f8bf1c42..095db2d31cc6 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -604,7 +604,7 @@ let
-         buildInputs = [ jdk ];
-         meta = {
-           license = lib.licenses.epl20;
--          broken = lib.versionAtLeast "11" jdk.version;
-+          broken = lib.versionAtLeast jdk.version "11";
-         };
-       };
- 
+Add support for GOME version 40. #117081
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117292
+base-commit: 7865db274bffa497feef0c07aa7d7ace86734561
