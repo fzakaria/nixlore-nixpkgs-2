@@ -1,42 +1,37 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] python3Packages.django_2: 2.2.18 -> 2.2.19
-Date: Mon, 22 Mar 2021 09:14:11 +0000
-Message-ID: <117191.patch.1e16bda5ec74@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] popt: 1.16 -> 1.18
+Date: Mon, 22 Mar 2021 09:14:12 +0000
+Message-ID: <117191.patch.bf59c472412c@nixpkgs.nixlore.dev>
 In-Reply-To: <117191@nixpkgs.nixlore.dev>
 References: <117191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117191/commits/1e16bda5ec74552a5a18a40eeeb3ea53855c13eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117191/commits/bf59c472412cc562b0b7de7cd7c5fcf6d5d728ea
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes CVE-2021-23336:
-https://www.djangoproject.com/weblog/2021/feb/19/security-releases/
-
-(cherry picked from commit c63208e5e4211a1da9eb7815228ea0e857a9e02d)
+(cherry picked from commit 2e4e20f4f69fd08c81dc7d3ed4186ce91fa26b42)
 ---
- pkgs/development/python-modules/django/2_2.nix | 4 ++--
+ pkgs/development/libraries/popt/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django/2_2.nix b/pkgs/development/python-modules/django/2_2.nix
-index e0b21bfe3872..f5e15a2b1769 100644
---- a/pkgs/development/python-modules/django/2_2.nix
-+++ b/pkgs/development/python-modules/django/2_2.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/development/libraries/popt/default.nix b/pkgs/development/libraries/popt/default.nix
+index b04a2242ab7a..1c6fdb6da7c7 100644
+--- a/pkgs/development/libraries/popt/default.nix
++++ b/pkgs/development/libraries/popt/default.nix
+@@ -2,11 +2,11 @@
  
- buildPythonPackage rec {
-   pname = "Django";
--  version = "2.2.18";
-+  version = "2.2.19";
+ stdenv.mkDerivation rec {
+   pname = "popt";
+-  version = "1.16";
++  version = "1.18";
  
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1d0b91343i9n0qz8xia1fbm4s3q8wi98nyc9a3acncm0w3sr9jf9";
-+    sha256 = "0hysjf8bz4g8xrn2cdx6pmawimpyr6ag2fg3jxsnc1byr3g3bhih";
+   src = fetchurl {
+     url = "mirror://debian/pool/main/p/popt/popt_${version}.orig.tar.gz";
+-    sha256 = "1j2c61nn2n351nhj4d25mnf3vpiddcykq005w2h6kw79dwlysa77";
++    sha256 = "1lf5zlj5rbg6s4bww7hbhpca97prgprnarx978vcwa0bl81vqnai";
    };
  
-   patches = stdenv.lib.optional withGdal
+   patches = stdenv.lib.optionals stdenv.isCygwin [
