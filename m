@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 100: steghide-0.5.1: 1 advisory [7.5]
-Date: Mon, 22 Mar 2021 18:53:41 +0000
-Message-ID: <116923.closed.1616439221@nixpkgs.nixlore.dev>
-In-Reply-To: <116923@nixpkgs.nixlore.dev>
-References: <116923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chezmoi: 1.8.11 -> 2.0.0
+Date: Mon, 22 Mar 2021 19:55:28 +0000
+Message-ID: <116601.closed.1616442928@nixpkgs.nixlore.dev>
+In-Reply-To: <116601@nixpkgs.nixlore.dev>
+References: <116601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116923
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116601
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
