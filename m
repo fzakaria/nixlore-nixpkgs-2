@@ -1,34 +1,15 @@
-From: "loewenheim" <loewenheim@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kakoune.cr: init at unstable-2021-04-30
-Date: Mon, 22 Mar 2021 16:09:32 +0000
-Message-ID: <115011.c804192815@nixpkgs.nixlore.dev>
-In-Reply-To: <115011@nixpkgs.nixlore.dev>
-References: <115011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.cypari2: 2.1.1 -> 2.1.2
+Date: Mon, 22 Mar 2021 16:16:34 +0000
+Message-ID: <114815.c804198369@nixpkgs.nixlore.dev>
+In-Reply-To: <114815@nixpkgs.nixlore.dev>
+References: <114815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115011#issuecomment-804192815
-X-GitHub-Login: loewenheim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114815#issuecomment-804198369
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Instead of doing this:
-> 
-> ```shell
-> mkdir -p $out/share/icons/hicolor/scalable/apps
-> cp $icon $out/share/icons/hicolor/scalable/apps/kakoune.svg
-> 
-> mkdir -p $out/share/applications
-> cp share/kcr/applications/kakoune.desktop $out/share/applications
-> ```
-> 
-> You can do:
-> 
-> ```shell
-> install -Dm444 $icon $out/share/icons/hicolor/scalable/apps/${icon.name}
-> install -Dm444 t $out/share/applications share/kcr/applications/kakoune.desktop 
-> ```
-> 
-> It's just less code and easier to read.
-
-TIL. Thank you very much for the explanation.
+Continued in https://github.com/NixOS/nixpkgs/pull/117123.
