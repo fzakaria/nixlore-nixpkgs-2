@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xh: 0.7.0 -> 0.9.1
-Date: Mon, 22 Mar 2021 15:52:40 +0000
-Message-ID: <117097.c804178238@nixpkgs.nixlore.dev>
-In-Reply-To: <117097@nixpkgs.nixlore.dev>
-References: <117097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] inspircd: init at 3.9.0
+Date: Mon, 22 Mar 2021 16:25:46 +0000
+Message-ID: <117073.c804205202@nixpkgs.nixlore.dev>
+In-Reply-To: <117073@nixpkgs.nixlore.dev>
+References: <117073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117097#issuecomment-804178238
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117073#issuecomment-804205202
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/486
+This looks very good.
