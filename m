@@ -1,27 +1,52 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tatsu: 5.5.0 -> 5.6.0
-Date: Mon, 22 Mar 2021 16:16:43 +0000
-Message-ID: <117223.rc598870441@nixpkgs.nixlore.dev>
-In-Reply-To: <117223.patch.d8646daef12b@nixpkgs.nixlore.dev>
-References: <117223@nixpkgs.nixlore.dev> <117223.patch.d8646daef12b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postsrsd: 1.10 -> 1.11
+Date: Mon, 22 Mar 2021 16:17:41 +0000
+Message-ID: <117235.c804199174@nixpkgs.nixlore.dev>
+In-Reply-To: <117235@nixpkgs.nixlore.dev>
+References: <117235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117223#discussion_r598870441
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117235#issuecomment-804199174
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tatsu/default.nix b/pkgs/development/python-modules/tatsu/default.nix
-> @@ -1,31 +1,26 @@
-> [...]
-> +, colorama, regex
-> +, pytestrunner, pytestCheckHook, pytest-mypy
->  }:
->  
->  buildPythonPackage rec {
-> -  pname = "TatSu";
-> -  version = "5.5.0";
-> +  pname = "tatsu";
+Result of `nixpkgs-review pr 117235` at 6c81f568 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Out of curiosity: Should one always use lowercase / the module name here? (https://github.com/neogeny/TatSu/blob/aec01f6478a37c69612d09050d7228ca3c7141bd/setup.py#L5 and https://github.com/neogeny/TatSu/blob/aec01f6478a37c69612d09050d7228ca3c7141bd/setup.py#L19)
+  1 package built successfully:
+
+- postsrsd
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/servers/mail/postsrsd/default.nix:25:5:
+```
+   |
+25 |     license = licenses.gpl2;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 117235` at 6c81f568 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- postsrsd
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/servers/mail/postsrsd/default.nix:25:5:
+```
+   |
+25 |     license = licenses.gpl2;
+   |     ^
+```
