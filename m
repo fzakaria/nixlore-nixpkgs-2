@@ -1,29 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "pmeiyu" <pmeiyu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.icmplib: 2.0.2 -> 2.1.1
-Date: Mon, 22 Mar 2021 04:19:37 +0000
-Message-ID: <117167.c803748974@nixpkgs.nixlore.dev>
-In-Reply-To: <117167@nixpkgs.nixlore.dev>
-References: <117167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lm-sensors: Read system configuration files from /etc directory
+Date: Mon, 22 Mar 2021 04:22:47 +0000
+Message-ID: <117168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117167#issuecomment-803748974
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117168
+X-GitHub-Login: pmeiyu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117167` at eb858570 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages built successfully:
+Let `sensors` read system configuration files from /etc directory.
 
-- python38Packages.icmplib
-- python39Packages.icmplib
+###### Things done
 
---------
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Result of `nixpkgs-review pr 117167` at eb858570 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.icmplib
-- python39Packages.icmplib
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117168
+base-commit: d20e0209610476c0c3f7b485b3b0dc4e73c40ea8
