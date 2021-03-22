@@ -1,30 +1,17 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.LaTeXML: enable ImageMagick
+Subject: Re: [PATCH 0/2] cargo-valgrind: upgrade to 2.0.0; shellhub-agent: upgrade to 0.6.0
 Date: Mon, 22 Mar 2021 23:27:20 +0000
-Message-ID: <117161.rc599141598@nixpkgs.nixlore.dev>
-In-Reply-To: <117161.rc598396027@nixpkgs.nixlore.dev>
-References: <117161@nixpkgs.nixlore.dev> <117161.rc598396027@nixpkgs.nixlore.dev>
+Message-ID: <117249.c804461666@nixpkgs.nixlore.dev>
+In-Reply-To: <117249@nixpkgs.nixlore.dev>
+References: <117249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117161#discussion_r599141598
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117249#issuecomment-804461666
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -10968,6 +10969,11 @@ let
->          shortenPerlShebang "$file"
->        done
->      '';
-> +    postInstall = ''
-> +      for file in latexmlc latexmlmath latexmlpost ; do
-> +        wrapProgram $out/bin/$file --prefix PATH : ${lib.makeBinPath [ pkgs.ghostscript pkgs.potrace ]}
+> The test failure might be fixable by patching the vendored `assert_cmd` sources. https://docs.rs/assert_cmd/1.0.3/src/assert_cmd/cargo.rs.html#198-200
 
-> assuming that this is mostly an application, not a library.
-
-Yeah, the [documentation](https://dlmf.nist.gov/LaTeXML/manual/usage/) doesn't really suggest you should be using it as a library. The few projects I am aware of use the binaries, I think, not the modules.
-
-> (perhaps might want to toss `texlive.bin.dvipng` in to the PATH as well).
-
-That's a very good idea, I'll do some tests and report back or update the PR. And I'll try again with `texlive.bin.dvisvgm`, I was too busy figuring out ImageMagick to make that work.
+Not really; I checked with `nix-shell` and it needs to have the `valgrind` as input. I just don't know how to add it to the tests phase.
