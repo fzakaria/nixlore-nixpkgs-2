@@ -1,31 +1,30 @@
-From: "Matthieu Coudron" <mcoudron@hotmail.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fix
-Date: Mon, 22 Mar 2021 21:40:51 +0000
-Message-ID: <117285.patch.2509e18580b7@nixpkgs.nixlore.dev>
-In-Reply-To: <117285@nixpkgs.nixlore.dev>
-References: <117285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-valgrind: upgrade to 2.0.0; shellhub-agent: upgrade to 0.6.0
+Date: Mon, 22 Mar 2021 21:41:09 +0000
+Message-ID: <117249.rc599094106@nixpkgs.nixlore.dev>
+In-Reply-To: <117249.patch.e6bab7c0dc8a@nixpkgs.nixlore.dev>
+References: <117249@nixpkgs.nixlore.dev> <117249.patch.e6bab7c0dc8a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117285/commits/2509e18580b728a58214941676c5b0bda6a45d75
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117249#discussion_r599094106
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/overrides.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/rust/cargo-valgrind/default.nix b/pkgs/development/tools/rust/cargo-valgrind/default.nix
+> @@ -8,18 +8,16 @@
+> [...]
+>    src = fetchFromGitHub {
+>      owner = "jfrimmel";
+>      repo = "cargo-valgrind";
+> -    # repo lacks the 1.3.0 tag
+> -    # https://github.com/jfrimmel/cargo-valgrind/issues/33
+> -    rev = "d47dd810e3971d676cde5757df8b2e05ed563e41";
+> +    rev = version;
+>      sha256 = "163ch5bpwny1di758rpfib1ddqclxm48j0lmmv741ji3l4nqid32";
 
-diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-index 955af42d56df..a7e59710d90d 100644
---- a/pkgs/misc/vim-plugins/overrides.nix
-+++ b/pkgs/misc/vim-plugins/overrides.nix
-@@ -402,7 +402,7 @@ self: super: {
-       export HOME=$TMPDIR
-       echo $HOME
-       set -x
--      ${neovim}/bin/nvim -n -u NONE -i NONE -V1 -E --cmd "set rtp+=$out/share/vim-plugins/minimap-vim" --cmd "set loadplugins" -c "MinimapToggle"  +quit!
-+      ${neovim}/bin/nvim -n -u NONE -i NONE -V1 --cmd "set rtp+=$out/share/vim-plugins/minimap-vim" --cmd "runtime! plugin/*.vim" -c "MinimapToggle"  +quit!
-     '';
-   });
- 
+The sha hash is outdated, the correct one is:
+```suggestion
+    sha256 = "0knsq6n3wrsd3ir2r1wpxm6ks7rgkw33bk008s8fq33m3bq2yvm7";
+```
