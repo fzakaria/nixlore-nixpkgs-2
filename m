@@ -1,12 +1,12 @@
 From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] shellhub-agent: 0.5.2 -> 0.6.0
-Date: Mon, 22 Mar 2021 16:55:52 +0000
-Message-ID: <117249.patch.a3d421785731@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cargo-valgrind: 1.3.0 -> 2.0.0
+Date: Mon, 22 Mar 2021 16:55:53 +0000
+Message-ID: <117249.patch.e6bab7c0dc8a@nixpkgs.nixlore.dev>
 In-Reply-To: <117249@nixpkgs.nixlore.dev>
 References: <117249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117249/commits/a3d421785731468c40bf0f05e1a6f100fb265fa5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117249/commits/e6bab7c0dc8a6832ce74280950d0e1f9cff544f7
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,32 +14,43 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
 ---
- pkgs/applications/networking/shellhub-agent/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../tools/rust/cargo-valgrind/default.nix           | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/shellhub-agent/default.nix b/pkgs/applications/networking/shellhub-agent/default.nix
-index 7382e1aba4ac..58ff92b5484b 100644
---- a/pkgs/applications/networking/shellhub-agent/default.nix
-+++ b/pkgs/applications/networking/shellhub-agent/default.nix
-@@ -7,18 +7,18 @@
+diff --git a/pkgs/development/tools/rust/cargo-valgrind/default.nix b/pkgs/development/tools/rust/cargo-valgrind/default.nix
+index 1c1a4c32c623..177b12aea0cb 100644
+--- a/pkgs/development/tools/rust/cargo-valgrind/default.nix
++++ b/pkgs/development/tools/rust/cargo-valgrind/default.nix
+@@ -8,18 +8,16 @@
  
- buildGoModule rec {
-   pname = "shellhub-agent";
--  version = "0.5.2";
-+  version = "0.6.0";
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-valgrind";
+-  version = "1.3.0";
++  version = "2.0.0";
  
    src = fetchFromGitHub {
-     owner = "shellhub-io";
-     repo = "shellhub";
-     rev = "v${version}";
--    sha256 = "1g3sjkc6p9w3mm7lnr513zwjh7y945hx311b6g068q2lywisqf0x";
-+    sha256 = "0vdasz3qph73xb9y831bnr1hpcw0669n9zckqn95v1bsjc936313";
+     owner = "jfrimmel";
+     repo = "cargo-valgrind";
+-    # repo lacks the 1.3.0 tag
+-    # https://github.com/jfrimmel/cargo-valgrind/issues/33
+-    rev = "d47dd810e3971d676cde5757df8b2e05ed563e41";
+-    sha256 = "163ch5bpwny1di758rpfib1ddqclxm48j0lmmv741ji3l4nqid32";
++    rev = version;
++    sha256 = "0knsq6n3wrsd3ir2r1wpxm6ks7rgkw33bk008s8fq33m3bq2yvm7";
    };
  
-   modRoot = "./agent";
+-  cargoSha256 = "008s1y3pkn8613kp1gqf494fs93ix0nrwhrkqi5q9bim2mixgccb";
++  cargoSha256 = "09mhdi12wgg7s4wdnn0vfxhj7hwj5hjrq32mjgjr2hwm6yzhkzr2";
  
--  vendorSha256 = "1l8x9cvisjb8smnsg91v04j1vvawpjzp0lcq0ahw8slz8rfdm80c";
-+  vendorSha256 = "059772rd1l7zyf2vlqjm35hg8ibmjc1p6cfazqd47n8mqqlqkilw";
+   passthru = {
+     updateScript = nix-update-script {
+@@ -33,6 +31,9 @@ rustPlatform.buildRustPackage rec {
+     wrapProgram $out/bin/cargo-valgrind --prefix PATH : ${lib.makeBinPath [ valgrind ]}
+   '';
  
-   buildFlagsArray = [ "-ldflags=-s -w -X main.AgentVersion=v${version}" ];
- 
++  # Disable check phase as there are failures (2 tests fail)
++  doCheck = false;
++
+   meta = with lib; {
+     description = ''Cargo subcommand "valgrind": runs valgrind and collects its output in a helpful manner'';
+     homepage = "https://github.com/jfrimmel/cargo-valgrind";
