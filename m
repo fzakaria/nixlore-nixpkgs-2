@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symengine: 0.6.0 -> 0.7.0
-Date: Mon, 22 Mar 2021 00:11:45 +0000
-Message-ID: <116205.c803687011@nixpkgs.nixlore.dev>
-In-Reply-To: <116205@nixpkgs.nixlore.dev>
-References: <116205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gptfdisk: 1.0.6 -> 1.0.7
+Date: Mon, 22 Mar 2021 00:13:30 +0000
+Message-ID: <116278.c803687373@nixpkgs.nixlore.dev>
+In-Reply-To: <116278@nixpkgs.nixlore.dev>
+References: <116278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116205#issuecomment-803687011
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116278#issuecomment-803687373
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-WFM macos 10.14
+/rebase master
