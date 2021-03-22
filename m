@@ -1,25 +1,15 @@
-From: "kubek2k" <kubek2k@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mupdf: fixing x11 and gl disabling
-Date: Mon, 22 Mar 2021 07:30:37 +0000
-Message-ID: <116295.rc598476986@nixpkgs.nixlore.dev>
-In-Reply-To: <116295.rc598356140@nixpkgs.nixlore.dev>
-References: <116295@nixpkgs.nixlore.dev> <116295.rc598356140@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_systemd:_allow_custom_unit_folders_to_be_config?= =?utf-8?q?ured_with_SYSTEMD=5FUNIT=E2=80=A6?=
+Date: Mon, 22 Mar 2021 08:52:52 +0000
+Message-ID: <116455.c803883406@nixpkgs.nixlore.dev>
+In-Reply-To: <116455@nixpkgs.nixlore.dev>
+References: <116455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116295#discussion_r598476986
-X-GitHub-Login: kubek2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116455#issuecomment-803883406
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
-> @@ -48,9 +48,12 @@ in stdenv.mkDerivation rec {
->    # Use shared libraries to decrease size
->    buildFlags = [ "shared" ];
->  
-> -  makeFlags = [ "prefix=$(out) USE_SYSTEM_LIBS=yes" ];
-> +  makeFlags = [ "prefix=$(out)" "USE_SYSTEM_LIBS=yes" ]
-> +              ++ lib.optionals (!enableX11) [ "HAVE_X11=no" ]
-> +              ++ lib.optionals (!enableGL) [ "HAVE_GLUT=no" ];
-
-@SuperSandro2000 I applied `nixpkgs-fmt` on the whole file.
+If nobody has any objections, then I'll merge it tonight (CET timezone)
