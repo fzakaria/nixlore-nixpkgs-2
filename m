@@ -1,38 +1,72 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matterircd: 0.23.1 -> 0.24.0
-Date: Mon, 22 Mar 2021 11:49:11 +0000
-Message-ID: <117213.patch.9d7d9bfee308@nixpkgs.nixlore.dev>
-In-Reply-To: <117213@nixpkgs.nixlore.dev>
-References: <117213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash_5: don't rely on patch timestamps in build
+Date: Mon, 22 Mar 2021 11:49:22 +0000
+Message-ID: <117210.c804002261@nixpkgs.nixlore.dev>
+In-Reply-To: <117210@nixpkgs.nixlore.dev>
+References: <117210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117213/commits/9d7d9bfee308583feb408d9ca4a3d3f42b970fbe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117210#issuecomment-804002261
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mattermost/matterircd.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 117210` at 078c2a73 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/mattermost/matterircd.nix b/pkgs/servers/mattermost/matterircd.nix
-index af2f9e6af104..9270304c73ff 100644
---- a/pkgs/servers/mattermost/matterircd.nix
-+++ b/pkgs/servers/mattermost/matterircd.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "matterircd";
--  version = "0.23.1";
-+  version = "0.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "42wim";
-     repo = "matterircd";
-     rev = "v${version}";
--    sha256 = "sha256-1oItl0mLyAFah9qaaYl+IAT/H4X+GW82GBHYuLWacVI=";
-+    sha256 = "sha256-8tTkSEv7WGygx/d3z3RX6oDZk/JekJT/rViKco6rIRs=";
-   };
- 
-   goPackagePath = "github.com/42wim/matterircd";
+  2 packages built successfully:
+
+- bashInteractive_5
+- bash_5
+
+  2 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/shells/bash/5.1.nix:51:10:
+```
+   |
+51 |     ++ [ ./pgrp-pipe-5.1.patch ];
+   |          ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '/nix/store/zb8qc1b38rh2krkq6v0bnmpwsj4g21l3-bash-4.4-p23/bin/bash' doesn't match anything in file '/nix/store/25sngxlgf8dc2agg615ikczqmp2qi5zl-bash-interactive-5.1-p4/bin/bashbug'
+Near pkgs/shells/bash/5.1.nix:107:0:
+```
+    |
+107 |     description =
+    | ^
+```
+--------
+
+Result of `nixpkgs-review pr 117210` at 078c2a73 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- bashInteractive_5
+- bash_5
+
+  2 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/shells/bash/5.1.nix:51:10:
+```
+   |
+51 |     ++ [ ./pgrp-pipe-5.1.patch ];
+   |          ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '/nix/store/w65ydq10abi813fi7d5j7afdcrxj3aqq-bash-4.4-p23/bin/bash' doesn't match anything in file '/nix/store/wrvffm72j8psynb0vrhn9zqv1l882i98-bash-interactive-5.1-p4/bin/bashbug'
+Near pkgs/shells/bash/5.1.nix:107:0:
+```
+    |
+107 |     description =
+    | ^
+```
