@@ -1,30 +1,49 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] gnome-user-docs: expand platforms to all
-Date: Mon, 22 Mar 2021 08:48:11 +0000
-Message-ID: <117190.patch.ea39c3ddaba7@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] rmtrash: use stdenvNoCC
+Date: Mon, 22 Mar 2021 08:48:12 +0000
+Message-ID: <117190.patch.55ce4c9b039b@nixpkgs.nixlore.dev>
 In-Reply-To: <117190@nixpkgs.nixlore.dev>
 References: <117190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117190/commits/ea39c3ddaba7e2d27df720eb8b4decbcd9c97e0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117190/commits/55ce4c9b039b2e13ca3aede82e17667b9a6e9b71
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/documentation/gnome-user-docs/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/misc/rmtrash/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/data/documentation/gnome-user-docs/default.nix b/pkgs/data/documentation/gnome-user-docs/default.nix
-index ebd171c65455..6e2122091872 100644
---- a/pkgs/data/documentation/gnome-user-docs/default.nix
-+++ b/pkgs/data/documentation/gnome-user-docs/default.nix
-@@ -36,6 +36,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://help.gnome.org/users/gnome-help/";
-     license = licenses.cc-by-30;
-     maintainers = teams.gnome.members;
--    platforms = platforms.linux;
+diff --git a/pkgs/tools/misc/rmtrash/default.nix b/pkgs/tools/misc/rmtrash/default.nix
+index d50079f82c26..61b8ead738cf 100644
+--- a/pkgs/tools/misc/rmtrash/default.nix
++++ b/pkgs/tools/misc/rmtrash/default.nix
+@@ -1,7 +1,7 @@
+-{ lib, stdenv, fetchFromGitHub, makeWrapper
++{ lib, stdenvNoCC, fetchFromGitHub, makeWrapper
+ , trash-cli, coreutils, which, getopt }:
+ 
+-stdenv.mkDerivation rec {
++stdenvNoCC.mkDerivation rec {
+   pname = "rmtrash";
+   version = "1.14";
+ 
+@@ -12,9 +12,6 @@ stdenv.mkDerivation rec {
+     sha256 = "0wfb2ykzlsxyqn9krfsis9jxhaxy3pxl71a4f15an1ngfndai694";
+   };
+ 
+-  dontConfigure = true;
+-  dontBuild = true;
+-
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   installPhase = ''
+@@ -35,5 +32,6 @@ stdenv.mkDerivation rec {
+     '';
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ peelz ];
 +    platforms = platforms.all;
    };
  }
