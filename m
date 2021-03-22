@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bdf2psf: 1.201 -> 1.202
-Date: Mon, 22 Mar 2021 19:12:04 +0000
-Message-ID: <117267.patch.96b7afb496d4@nixpkgs.nixlore.dev>
-In-Reply-To: <117267@nixpkgs.nixlore.dev>
-References: <117267@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lndmanage: init at 0.11.0
+Date: Mon, 22 Mar 2021 19:16:34 +0000
+Message-ID: <117268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117267/commits/96b7afb496d4a4bb65e54ee0c12b315906d2b620
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117268
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/bdf2psf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/bdf2psf/default.nix b/pkgs/tools/misc/bdf2psf/default.nix
-index 1a782661466a..1297b61e7f8c 100644
---- a/pkgs/tools/misc/bdf2psf/default.nix
-+++ b/pkgs/tools/misc/bdf2psf/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bdf2psf";
--  version = "1.201";
-+  version = "1.202";
- 
-   src = fetchurl {
-     url = "mirror://debian/pool/main/c/console-setup/bdf2psf_${version}_all.deb";
--    sha256 = "sha256-XVaROIxyNBBFoXf+K1mv4mW8wWozqMcs1cgaWj8L8Q0=";
-+    sha256 = "sha256-QXjORfwPxNF9iWF29YcVyT2EAwcR4UQjF4Zv7dPMC9c=";
-   };
- 
-   nativeBuildInputs = [ dpkg ];
+Utility useful for operators of lnd which is packaged in nixpkgs.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117268
+base-commit: b930639c9020b004e43eb3f462459926bace319a
