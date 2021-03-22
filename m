@@ -1,30 +1,30 @@
-From: "Ricardo G" <fuzztkd@gmail.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] velero: add darwin as supported platform
-Date: Mon, 22 Mar 2021 20:48:14 +0000
-Message-ID: <117278.patch.c444a4a3ed29@nixpkgs.nixlore.dev>
-In-Reply-To: <117278@nixpkgs.nixlore.dev>
-References: <117278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-valgrind: upgrade to 2.0.0; shellhub-agent: upgrade to 0.6.0
+Date: Mon, 22 Mar 2021 20:49:44 +0000
+Message-ID: <117249.rc599064760@nixpkgs.nixlore.dev>
+In-Reply-To: <117249.patch.e6bab7c0dc8a@nixpkgs.nixlore.dev>
+References: <117249@nixpkgs.nixlore.dev> <117249.patch.e6bab7c0dc8a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117278/commits/c444a4a3ed29725b440f2d8f1aa0d3613fbb6cf2
-X-GitHub-Login: rguevara84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117249#discussion_r599064760
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/velero/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/rust/cargo-valgrind/default.nix b/pkgs/development/tools/rust/cargo-valgrind/default.nix
+> @@ -8,18 +8,16 @@
+> [...]
+> +  version = "2.0.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "jfrimmel";
+>      repo = "cargo-valgrind";
+> -    # repo lacks the 1.3.0 tag
+> -    # https://github.com/jfrimmel/cargo-valgrind/issues/33
+>      rev = "d47dd810e3971d676cde5757df8b2e05ed563e41";
 
-diff --git a/pkgs/applications/networking/cluster/velero/default.nix b/pkgs/applications/networking/cluster/velero/default.nix
-index 6b878cec9279..daa9f486bf7d 100644
---- a/pkgs/applications/networking/cluster/velero/default.nix
-+++ b/pkgs/applications/networking/cluster/velero/default.nix
-@@ -40,6 +40,6 @@ buildGoModule rec {
-       "https://github.com/vmware-tanzu/velero/releases/tag/v${version}";
-     license = licenses.asl20;
-     maintainers = [ maintainers.mbode maintainers.bryanasdev000 ];
--    platforms = platforms.linux;
-+    platforms = platforms.linux ++ platforms.darwin;
-   };
- }
+The tag should be used instead, e.g.
+```suggestion
+    rev = version;
+```
