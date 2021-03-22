@@ -1,30 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sc-im: 0.7.0 -> 0.8.0
-Date: Mon, 22 Mar 2021 00:29:44 +0000
-Message-ID: <116975.rc598364835@nixpkgs.nixlore.dev>
-In-Reply-To: <116975.patch.4e9627f8b13f@nixpkgs.nixlore.dev>
-References: <116975@nixpkgs.nixlore.dev> <116975.patch.4e9627f8b13f@nixpkgs.nixlore.dev>
+Subject: Re: libgccjit: libatomic.a(init.o) has no symbols on macOS Big Sur
+Date: Mon, 22 Mar 2021 00:31:03 +0000
+Message-ID: <117010.c803691018@nixpkgs.nixlore.dev>
+In-Reply-To: <117010@nixpkgs.nixlore.dev>
+References: <117010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116975#discussion_r598364835
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117010#issuecomment-803691018
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/sc-im/default.nix b/pkgs/applications/misc/sc-im/default.nix
-> @@ -1,43 +1,71 @@
-> [...]
-> +, libzip
-> +, ncurses
-> +}:
->  
->  stdenv.mkDerivation rec {
-> -  version = "0.7.0";
-> +  version = "0.8.0";
->    pname = "sc-im";
-
-```suggestion
-  pname = "sc-im";
-  version = "0.8.0";
+Your actual error is
 ```
+ranlib: file: /nix/store/35kaf2m5k5ncfqk7kw3dj1s89avbn1k6-libgccjit-10.2.0/lib/libatomic.a(init.o) has no symbols
+```
+The errors about Mach-O dylib binary stub are safely ignored:
+https://github.com/NixOS/nixpkgs/blob/70b3fa8c121de7be9f96bb7a991e4e9744fbec04/pkgs/development/compilers/gcc/builder.sh#L266-L274
+
+Builds on the Hydra https://hydra.nixos.org/job/nixpkgs/trunk/libgccjit.x86_64-darwin
