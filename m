@@ -1,38 +1,23 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] logrotate: compile with acl support
-Date: Mon, 22 Mar 2021 19:59:21 +0000
-Message-ID: <117271.patch.32b9f73065dd@nixpkgs.nixlore.dev>
-In-Reply-To: <117271@nixpkgs.nixlore.dev>
-References: <117271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kconf: init at 1.10.1
+Date: Mon, 22 Mar 2021 19:59:22 +0000
+Message-ID: <117265.rc599033887@nixpkgs.nixlore.dev>
+In-Reply-To: <117265.patch.c0fd5125c19f@nixpkgs.nixlore.dev>
+References: <117265@nixpkgs.nixlore.dev> <117265.patch.c0fd5125c19f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117271/commits/32b9f73065ddf24d296059858447dfb73b8aa347
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117265#discussion_r599033887
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/logrotate/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -30461,4 +30461,6 @@ in
+>    lc3tools = callPackage ../development/tools/lc3tools {};
+>  
+>    zktree = callPackage ../applications/misc/zktree {};
+> +
+> +  kconf = callPackage ../applications/networking/cluster/kconf { };
 
-diff --git a/pkgs/tools/system/logrotate/default.nix b/pkgs/tools/system/logrotate/default.nix
-index f8f3cabdb9c0..b764202a58a6 100644
---- a/pkgs/tools/system/logrotate/default.nix
-+++ b/pkgs/tools/system/logrotate/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv, fetchFromGitHub, gzip, popt, autoreconfHook
- , mailutils ? null
-+, aclSupport ? true, acl
- }:
- 
- stdenv.mkDerivation rec {
-@@ -22,7 +23,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   nativeBuildInputs = [ autoreconfHook ];
--  buildInputs = [ popt ];
-+  buildInputs = [ popt ] ++ lib.optionals aclSupport [ acl ];
- 
-   meta = with lib; {
-     homepage = "https://fedorahosted.org/releases/l/o/logrotate/";
+Please sort this entry into a category and there alphabetically.
