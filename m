@@ -1,48 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apacheHttpdPackages: drop mod_evasive, use recurseIntoAttrs for apacheHttpdPackages
-Date: Mon, 22 Mar 2021 21:49:42 +0000
-Message-ID: <117269.c804418853@nixpkgs.nixlore.dev>
-In-Reply-To: <117269@nixpkgs.nixlore.dev>
-References: <117269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.redhat.java: fix eval
+Date: Mon, 22 Mar 2021 21:49:50 +0000
+Message-ID: <117289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117269#issuecomment-804418853
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117289
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+Darwin's jdk has no version attribute currently, holding back
+nixos-unstable-small.
 
-Result of `nixpkgs-review pr 117269` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  4 packages failed to build and already failed to build on hydra master:
+###### Things done
 
-- apacheHttpdPackages.mod_python: log was empty
-- (apacheHttpdPackages_2_4.mod_python): log was empty
-- apacheHttpdPackages.php: log was empty
-- (apacheHttpdPackages_2_4.php): log was empty
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-12 packages built:
-
-- apacheHttpdPackages.apacheHttpd (apacheHttpdPackages_2_4.apacheHttpd)
-- apacheHttpdPackages.mod_ca (apacheHttpdPackages_2_4.mod_ca)
-- apacheHttpdPackages.mod_crl (apacheHttpdPackages_2_4.mod_crl)
-- apacheHttpdPackages.mod_csr (apacheHttpdPackages_2_4.mod_csr)
-- apacheHttpdPackages.mod_ocsp (apacheHttpdPackages_2_4.mod_ocsp)
-- apacheHttpdPackages.mod_pkcs12 (apacheHttpdPackages_2_4.mod_pkcs12)
-- apacheHttpdPackages.mod_scep (apacheHttpdPackages_2_4.mod_scep)
-- apacheHttpdPackages.mod_spkac (apacheHttpdPackages_2_4.mod_spkac)
-- apacheHttpdPackages.mod_timestamp (apacheHttpdPackages_2_4.mod_timestamp)
-- apacheHttpdPackages.subversion (apacheHttpdPackages_2_4.subversion)
-- perl530Packages.libapreq2
-- perl532Packages.libapreq2
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-apacheHttpdPackages.apacheHttpd:
-
-warning: EvalError
-Cannot evaluate attribute ‘apacheHttpdPackages.apacheHttpd’ in ‘/nix/store/37m29yhgyh3jdsvyz0a13x4hvhmb435y-nixpkgs’.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117289
+base-commit: fdb83b81b2e6c0a413619431863e7163977e835d
