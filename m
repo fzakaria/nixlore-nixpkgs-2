@@ -1,49 +1,30 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] rmtrash: use stdenvNoCC
-Date: Mon, 22 Mar 2021 08:48:12 +0000
-Message-ID: <117190.patch.55ce4c9b039b@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] pdf-parser: expand platforms to all
+Date: Mon, 22 Mar 2021 08:48:13 +0000
+Message-ID: <117190.patch.8e86eec6de99@nixpkgs.nixlore.dev>
 In-Reply-To: <117190@nixpkgs.nixlore.dev>
 References: <117190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117190/commits/55ce4c9b039b2e13ca3aede82e17667b9a6e9b71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117190/commits/8e86eec6de99d8b7b49044a40f7ddaf3d3ff494a
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/rmtrash/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/tools/misc/pdf-parser/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/rmtrash/default.nix b/pkgs/tools/misc/rmtrash/default.nix
-index d50079f82c26..61b8ead738cf 100644
---- a/pkgs/tools/misc/rmtrash/default.nix
-+++ b/pkgs/tools/misc/rmtrash/default.nix
-@@ -1,7 +1,7 @@
--{ lib, stdenv, fetchFromGitHub, makeWrapper
-+{ lib, stdenvNoCC, fetchFromGitHub, makeWrapper
- , trash-cli, coreutils, which, getopt }:
- 
--stdenv.mkDerivation rec {
-+stdenvNoCC.mkDerivation rec {
-   pname = "rmtrash";
-   version = "1.14";
- 
-@@ -12,9 +12,6 @@ stdenv.mkDerivation rec {
-     sha256 = "0wfb2ykzlsxyqn9krfsis9jxhaxy3pxl71a4f15an1ngfndai694";
-   };
- 
--  dontConfigure = true;
--  dontBuild = true;
--
-   nativeBuildInputs = [ makeWrapper ];
- 
-   installPhase = ''
-@@ -35,5 +32,6 @@ stdenv.mkDerivation rec {
-     '';
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ peelz ];
+diff --git a/pkgs/tools/misc/pdf-parser/default.nix b/pkgs/tools/misc/pdf-parser/default.nix
+index f4572d0e5bcc..90c128f8ac35 100644
+--- a/pkgs/tools/misc/pdf-parser/default.nix
++++ b/pkgs/tools/misc/pdf-parser/default.nix
+@@ -29,6 +29,6 @@ python3Packages.buildPythonApplication {
+     homepage = "https://blog.didierstevens.com/programs/pdf-tools/";
+     license = licenses.publicDomain;
+     maintainers = [ maintainers.lightdiscord ];
+-    platforms = platforms.linux;
 +    platforms = platforms.all;
    };
  }
