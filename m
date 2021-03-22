@@ -1,19 +1,19 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lib/testing-python: disable line length check
-Date: Mon, 22 Mar 2021 12:27:26 +0000
-Message-ID: <117219.r617462414@nixpkgs.nixlore.dev>
-In-Reply-To: <117219@nixpkgs.nixlore.dev>
-References: <117219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshfs: add darwin build
+Date: Mon, 22 Mar 2021 12:30:32 +0000
+Message-ID: <117217.c804025881@nixpkgs.nixlore.dev>
+In-Reply-To: <117217@nixpkgs.nixlore.dev>
+References: <117217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117219#pullrequestreview-617462414
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117217#issuecomment-804025881
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 117217` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-:-1: having black be strict about formatting means the tests are more uniformly formatted and pleasant to work with. I don't want to see Nixpkgs have even _fewer_ consistently formatted files.
+  1 package built:
 
-For cases of generated python scripts, consider running black as part of the generation.
+- sshfs (sshfsFuse)
