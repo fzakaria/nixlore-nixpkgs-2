@@ -1,47 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.easygui: fix build
-Date: Mon, 22 Mar 2021 12:39:07 +0000
-Message-ID: <117220.patch.db2ca9b10c14@nixpkgs.nixlore.dev>
-In-Reply-To: <117220@nixpkgs.nixlore.dev>
-References: <117220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.sound-output-device-chooser: 32 -> 35
+Date: Mon, 22 Mar 2021 12:40:27 +0000
+Message-ID: <117207.c804030323@nixpkgs.nixlore.dev>
+In-Reply-To: <117207@nixpkgs.nixlore.dev>
+References: <117207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117220/commits/db2ca9b10c1438b8dd9afe23648ee382eb3e584c
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117207#issuecomment-804030323
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/easygui/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 117207` at e2cda297 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/easygui/default.nix b/pkgs/development/python-modules/easygui/default.nix
-index 4a85e5b88366..108c5287eb6e 100644
---- a/pkgs/development/python-modules/easygui/default.nix
-+++ b/pkgs/development/python-modules/easygui/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchPypi, buildPythonPackage }:
-+{ lib, fetchPypi, buildPythonPackage, tkinter }:
- 
- buildPythonPackage rec {
-   pname = "easygui";
-@@ -9,8 +9,18 @@ buildPythonPackage rec {
-     sha256 = "073f728ca88a77b74f404446fb8ec3004945427677c5618bd00f70c1b999fef2";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace setup.py --replace README.md README.txt
-+  '';
-+
-+  propagatedBuildInputs = [
-+    tkinter
-+  ];
-+
-   doCheck = false; # No tests available
- 
-+  pythonImportsCheck = [ "easygui" ];
-+
-   meta = with lib; {
-     description = "Very simple, very easy GUI programming in Python";
-     homepage = "https://github.com/robertlugg/easygui";
+  1 package built successfully:
+
+- gnomeExtensions.sound-output-device-chooser
+
+  2 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/desktops/gnome-3/extensions/sound-output-device-chooser/default.nix:20:5:
+```
+   |
+20 |     (substituteAll {
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/desktops/gnome-3/extensions/sound-output-device-chooser/default.nix:39:5:
+```
+   |
+39 |     license = licenses.gpl3;
+   |     ^
+```
