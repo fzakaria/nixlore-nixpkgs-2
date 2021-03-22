@@ -1,47 +1,19 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/lib/testing-python: effectively disable line length check
-Date: Mon, 22 Mar 2021 12:24:02 +0000
-Message-ID: <117219.patch.34aa83b29200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/testing-python: disable line length check
+Date: Mon, 22 Mar 2021 12:27:26 +0000
+Message-ID: <117219.r617462414@nixpkgs.nixlore.dev>
 In-Reply-To: <117219@nixpkgs.nixlore.dev>
 References: <117219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117219/commits/34aa83b29200a086d9278422a7ed1d7af634cac2
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117219#pullrequestreview-617462414
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-black imposes a very strict line length limit of 88 characters by
-default and requires to break any lines longer than that. Since this
-check is done on the output of code generation this has no real merit
-over the actual source as the source is not a python file, but usually a
-nix string in a nix expression.
+Changes requested.
 
-Additionally we have a pretty powerful programming language to
-_generate_ a test script by using string interpolation and other
-capabilities we often utilize in the module system. With linting enabled
-this becomes a chore since you have to e. g. worry about your lines not
-getting too long without knowing in advance how long they are going to
-be.
----
- nixos/lib/testing-python.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+:-1: having black be strict about formatting means the tests are more uniformly formatted and pleasant to work with. I don't want to see Nixpkgs have even _fewer_ consistently formatted files.
 
-diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
-index 6192be1cd053..d21ff1746de8 100644
---- a/nixos/lib/testing-python.nix
-+++ b/nixos/lib/testing-python.nix
-@@ -149,7 +149,11 @@ rec {
- 
-             echo -n "$testScript" > $out/test-script
-             ${lib.optionalString (!skipLint) ''
--              ${python3Packages.black}/bin/black --check --diff $out/test-script
-+              # set some large line length limit so we aren't
-+              # hindered in string interpolation.
-+              ${python3Packages.black}/bin/black \
-+                --line-length 2147483647 \
-+                --check --diff $out/test-script
-             ''}
- 
-             ln -s ${testDriver}/bin/nixos-test-driver $out/bin/
+For cases of generated python scripts, consider running black as part of the generation.
