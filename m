@@ -1,27 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-valgrind: 1.3.0 -> 2.0.0
-Date: Mon, 22 Mar 2021 04:35:09 +0000
-Message-ID: <116839.rc598419219@nixpkgs.nixlore.dev>
-In-Reply-To: <116839.rc597642049@nixpkgs.nixlore.dev>
-References: <116839@nixpkgs.nixlore.dev> <116839.rc597642049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.setuptools-rust: 0.11.6 -> 0.12.1
+Date: Mon, 22 Mar 2021 07:15:30 +0000
+Message-ID: <116954.c803822619@nixpkgs.nixlore.dev>
+In-Reply-To: <116954@nixpkgs.nixlore.dev>
+References: <116954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116839#discussion_r598419219
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116954#issuecomment-803822619
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cargo-valgrind/default.nix b/pkgs/development/tools/rust/cargo-valgrind/default.nix
-> @@ -8,18 +8,18 @@
-> [...]
-> +  version = "2.0.0";
->  
->    src = fetchFromGitHub {
->      owner = "jfrimmel";
->      repo = "cargo-valgrind";
-> -    # repo lacks the 1.3.0 tag
-> +    # repo lacks the 2.0.0 tag
->      # https://github.com/jfrimmel/cargo-valgrind/issues/33
-
-@otavio r-ryantm is a bot that automatically makes PRs
+@ofborg build python37Packages.setuptools-rust python38Packages.setuptools-rust python39Packages.setuptools-rust
