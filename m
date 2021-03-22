@@ -1,17 +1,17 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: remove breaking quotes in configure
-Date: Mon, 22 Mar 2021 19:34:48 +0000
-Message-ID: <117158.c804339352@nixpkgs.nixlore.dev>
-In-Reply-To: <117158@nixpkgs.nixlore.dev>
-References: <117158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kconf: init at 1.10.1
+Date: Mon, 22 Mar 2021 19:39:31 +0000
+Message-ID: <117265.c804342232@nixpkgs.nixlore.dev>
+In-Reply-To: <117265@nixpkgs.nixlore.dev>
+References: <117265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117158#issuecomment-804339352
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117265#issuecomment-804342232
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Was this reported upstream? Can you, please, put the link to a bug in a comment?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Ok, I think the PR now looks like it should (separate patch, upstream issue referenced in a comment).
+https://discourse.nixos.org/t/prs-ready-for-review/3032/487
