@@ -1,31 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.easygui: fix build
-Date: Mon, 22 Mar 2021 13:04:08 +0000
-Message-ID: <117220.c804044566@nixpkgs.nixlore.dev>
-In-Reply-To: <117220@nixpkgs.nixlore.dev>
-References: <117220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tatsu: 5.5.0 -> 5.6.0
+Date: Mon, 22 Mar 2021 13:06:03 +0000
+Message-ID: <117223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117220#issuecomment-804044566
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117223
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117220` at db2ca9b1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+build is broken on staging-next
 
-  3 packages built successfully:
+###### Things done
 
-- python38Packages.easygui
-- python39Packages.easygui
-- rapid-photo-downloader
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
---------
-
-Result of `nixpkgs-review pr 117220` at db2ca9b1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- python38Packages.easygui
-- python39Packages.easygui
-- rapid-photo-downloader
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117223
+base-commit: 0fb737d19b5c13794a54b91d6774517994ceeb72
