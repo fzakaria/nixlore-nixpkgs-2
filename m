@@ -1,33 +1,38 @@
-From: "eraserhd" <eraserhd@users.noreply.github.com>
+From: "Jason Felice" <jason.m.felice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kakounePlugins.kak-ansi: 0.2.1 -> 0.2.3
-Date: Mon, 22 Mar 2021 16:27:11 +0000
-Message-ID: <117247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kakounePlugins.kak-ansi: 0.2.1 -> 0.2.3
+Date: Mon, 22 Mar 2021 16:27:12 +0000
+Message-ID: <117247.patch.321318e51a06@nixpkgs.nixlore.dev>
+In-Reply-To: <117247@nixpkgs.nixlore.dev>
+References: <117247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117247/commits/321318e51a06faeaf7fedb612b7ace51c4410512
 X-GitHub-Login: eraserhd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Big performance fixes in kak-ansi, and handling of `:` as an ansi-code separator.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117247
-base-commit: 5a059bdf624cb15f70e9c178d96402345cc9d995
+ pkgs/applications/editors/kakoune/plugins/overrides.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/kakoune/plugins/overrides.nix b/pkgs/applications/editors/kakoune/plugins/overrides.nix
+index d75dcc9ac909..2ca24cf661a0 100644
+--- a/pkgs/applications/editors/kakoune/plugins/overrides.nix
++++ b/pkgs/applications/editors/kakoune/plugins/overrides.nix
+@@ -34,13 +34,13 @@ self: super: {
+ 
+   kak-ansi = stdenv.mkDerivation rec {
+     pname = "kak-ansi";
+-    version = "0.2.1";
++    version = "0.2.3";
+ 
+     src = fetchFromGitHub {
+       owner = "eraserhd";
+       repo = "kak-ansi";
+       rev = "v${version}";
+-      sha256 = "0ddjih8hfyf6s4g7y46p1355kklaw1ydzzh61141i0r45wyb2d0d";
++      sha256 = "pO7M3MjKMJQew9O20KALEvsXLuCKPYGGTtuN/q/kj8Q=";
+     };
+ 
+     installPhase = ''
