@@ -1,49 +1,33 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] grpc: do not use vendored abseil
-Date: Mon, 22 Mar 2021 01:27:00 +0000
-Message-ID: <117160.patch.eff48104db0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] or-tools: use abseil static
+Date: Mon, 22 Mar 2021 01:27:01 +0000
+Message-ID: <117160.patch.21f865da07c6@nixpkgs.nixlore.dev>
 In-Reply-To: <117160@nixpkgs.nixlore.dev>
 References: <117160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117160/commits/eff48104db0b30168e1be952ca68128652860594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117160/commits/21f865da07c6459d80cfd1928bd8d84180a74d5c
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/grpc/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
-index 780f8c5f0b5a..937f73e95fc5 100644
---- a/pkgs/development/libraries/grpc/default.nix
-+++ b/pkgs/development/libraries/grpc/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchFromGitHub, fetchpatch, cmake, zlib, c-ares, pkg-config, re2, openssl, protobuf
--, gflags, libnsl
-+, gflags, abseil-cpp, libnsl
- }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dfc782542c6b..6a4dc1a1fa22 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28339,7 +28339,9 @@ in
  
- stdenv.mkDerivation rec {
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-   ];
+   osi = callPackage ../development/libraries/science/math/osi { };
  
-   nativeBuildInputs = [ cmake pkg-config ];
--  propagatedBuildInputs = [ c-ares re2 zlib ];
-+  propagatedBuildInputs = [ c-ares re2 zlib abseil-cpp ];
-   buildInputs = [ c-ares.cmake-config openssl protobuf gflags ]
-     ++ lib.optionals stdenv.isLinux [ libnsl ];
+-  or-tools = callPackage ../development/libraries/science/math/or-tools { };
++  or-tools = callPackage ../development/libraries/science/math/or-tools {
++    abseil-cpp = abseil-cpp.override { static = true; };
++  };
  
-@@ -32,8 +32,10 @@ stdenv.mkDerivation rec {
-       "-DgRPC_SSL_PROVIDER=package"
-       "-DgRPC_PROTOBUF_PROVIDER=package"
-       "-DgRPC_GFLAGS_PROVIDER=package"
-+      "-DgRPC_ABSL_PROVIDER=package"
-       "-DBUILD_SHARED_LIBS=ON"
-       "-DCMAKE_SKIP_BUILD_RPATH=OFF"
-+      "-DCMAKE_CXX_STANDARD=17"
-     ];
+   rubiks = callPackage ../development/libraries/science/math/rubiks { };
  
-   # CMake creates a build directory by default, this conflicts with the
