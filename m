@@ -1,42 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-task: 3.2.2 -> 3.3.0
-Date: Mon, 22 Mar 2021 08:42:05 +0000
-Message-ID: <117187.patch.30806da83e54@nixpkgs.nixlore.dev>
-In-Reply-To: <117187@nixpkgs.nixlore.dev>
-References: <117187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdctl: 0.7.1 -> 0.7.2
+Date: Mon, 22 Mar 2021 08:43:34 +0000
+Message-ID: <117186.c803876971@nixpkgs.nixlore.dev>
+In-Reply-To: <117186@nixpkgs.nixlore.dev>
+References: <117186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117187/commits/30806da83e54e9a15a84cd5e9123ce97aecc6601
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117186#issuecomment-803876971
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/go-task/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 117186` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/go-task/default.nix b/pkgs/development/tools/go-task/default.nix
-index e6d34ba41392..b9241174eadc 100644
---- a/pkgs/development/tools/go-task/default.nix
-+++ b/pkgs/development/tools/go-task/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "go-task";
--  version = "3.2.2";
-+  version = "3.3.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = "task";
-     rev = "v${version}";
--    sha256 = "0x94z023rsl7h9prw0i4zkwb5xf2frjz8f15mmcknw48r9ymw598";
-+    sha256 = "sha256-+JhU0DXSUbpaHWJYEgiUwsR8DucGRwkiNiKDyhJroqk=";
-   };
- 
--  vendorSha256 = "05sh4jbva23ggg2viknl49bwgkhf8dfvsv3rqkl4wwi9ag64qgha";
-+  vendorSha256 = "sha256-pNKzqUtEIQs0TP387ACHfCv1RsMjZi7O8P1A8df+QtI=";
- 
-   doCheck = false;
- 
+  1 package built:
+
+- nerdctl
