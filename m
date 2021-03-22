@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] catatonit: init at 0.1.5, fix podman --init
-Date: Sun, 21 Mar 2021 23:26:27 +0000
-Message-ID: <114821.c803679482@nixpkgs.nixlore.dev>
-In-Reply-To: <114821@nixpkgs.nixlore.dev>
-References: <114821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conky: 1.11.6 -> 1.12.1
+Date: Mon, 22 Mar 2021 00:00:07 +0000
+Message-ID: <114885.merged.1616371207@nixpkgs.nixlore.dev>
+In-Reply-To: <114885@nixpkgs.nixlore.dev>
+References: <114885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114821#issuecomment-803679482
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114885
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably want to add passthru.tests to catatonic and also add it to the podman team as it's included in the module by default. I can do both in a few hours.
+Merged into master as 9a778bb2fbacb731468bd0984966b818611f62d8.
