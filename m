@@ -1,17 +1,29 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zen-kernels: 5.11.5 -> 5.11.8
-Date: Mon, 22 Mar 2021 11:23:08 +0000
-Message-ID: <117107.c803987436@nixpkgs.nixlore.dev>
-In-Reply-To: <117107@nixpkgs.nixlore.dev>
-References: <117107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/plasma5: make it run using systemd and wayland
+Date: Mon, 22 Mar 2021 12:52:01 +0000
+Message-ID: <117102.c804036862@nixpkgs.nixlore.dev>
+In-Reply-To: <117102@nixpkgs.nixlore.dev>
+References: <117102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117107#issuecomment-803987436
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117102#issuecomment-804036862
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can test it by setting `boot.kernelPackages` to `pkgs.linuxPackges_zen`.  
+I haven't tried without using systemd to manage the session, but with this PR and a single line of config, you can run a KDE wayland session:
 
-If you only want to test whether it works at all, build-vm would suffice.
+```
+services.xserver.displayManager.sddm.settings.Wayland.SessionDir =
+  "${pkgs.plasma5Packages.plasma-workspace}/share/wayland-sessions";
+ ```
+
+I haven't looked at the proper way to add the session file so this is the quick and dirty. But it works.
+
+Couple of things that don't:
+1. the pager is blank
+2. notifications steal focus (which is a pain...)
+3. and of course, I need to find alternatives to `xmodmap` and `xcape` 
+
+Otherwise it looks pretty solid.
