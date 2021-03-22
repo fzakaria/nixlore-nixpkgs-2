@@ -1,24 +1,32 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.LaTeXML: enable ImageMagick
-Date: Mon, 22 Mar 2021 23:55:20 +0000
-Message-ID: <117161.rc599151693@nixpkgs.nixlore.dev>
-In-Reply-To: <117161.rc598396027@nixpkgs.nixlore.dev>
-References: <117161@nixpkgs.nixlore.dev> <117161.rc598396027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pysma: 0.3.5 -> 0.4
+Date: Mon, 22 Mar 2021 23:58:12 +0000
+Message-ID: <117300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117161#discussion_r599151693
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117300
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -10968,6 +10969,11 @@ let
->          shortenPerlShebang "$file"
->        done
->      '';
-> +    postInstall = ''
-> +      for file in latexmlc latexmlmath latexmlpost ; do
-> +        wrapProgram $out/bin/$file --prefix PATH : ${lib.makeBinPath [ pkgs.ghostscript pkgs.potrace ]}
+###### Motivation for this change
+Update to latest upstream release 0.4
 
-By the way, my test was quick and unsuccessful – `dvipng` fails just like `dvisvgm`. They both require pieces of TeX Live (fonts!) which I don't think should be hard coded in LaTeXML. Better to let LaTeXML work with the user's TeX Live installation, and leave the PR at the very minimum.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117300
+base-commit: a344386cc4ca8af81c7af04f494c3aaf8afe03f9
