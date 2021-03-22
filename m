@@ -1,34 +1,74 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] apacheHttpdPackages: drop mod_evasive, use recurseIntoAttrs for apacheHttpdPackages
-Date: Mon, 22 Mar 2021 19:19:34 +0000
-Message-ID: <117269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] apacheHttpdPackages.mod_evasive: drop package
+Date: Mon, 22 Mar 2021 19:19:35 +0000
+Message-ID: <117269.patch.524330039c33@nixpkgs.nixlore.dev>
+In-Reply-To: <117269@nixpkgs.nixlore.dev>
+References: <117269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117269/commits/524330039c3319d7dacfff5e1d910174accc1774
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- ~~version bump for `mod_perl`~~ (see #117420)
-- drop `mod_evasive`... looks this was missed a few years back when we dropped support for `apacheHttpd-2.2`
-- include `apacheHttpdPackages` in the binary cache, though I'm not sure about this one given the `mod_evasive` attribute `throw`s now ... anyone know about that? :man_shrugging:
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117269
-base-commit: 39cd45c6086007b9a733819d719ccb85fda80afb
+ .../apache-modules/mod_evasive/default.nix    | 35 -------------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 1 insertion(+), 36 deletions(-)
+ delete mode 100644 pkgs/servers/http/apache-modules/mod_evasive/default.nix
+
+diff --git a/pkgs/servers/http/apache-modules/mod_evasive/default.nix b/pkgs/servers/http/apache-modules/mod_evasive/default.nix
+deleted file mode 100644
+index daac48398538..000000000000
+--- a/pkgs/servers/http/apache-modules/mod_evasive/default.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{ lib, stdenv, fetchurl, apacheHttpd }:
+-
+-if lib.versionAtLeast (lib.getVersion apacheHttpd) "2.4" then
+-
+-  throw "mod_evasive is not supported on Apache httpd 2.4"
+-
+-else
+-
+-stdenv.mkDerivation {
+-  name = "mod_evasive-1.10.1";
+-
+-  src = fetchurl {
+-    url = "http://www.zdziarski.com/blog/wp-content/uploads/2010/02/mod_evasive_1.10.1.tar.gz";
+-    sha256 = "0rsnx50rjv6xygbp9r0gyss7xqdkcb0hy3wh9949jf1im8wm3i07";
+-  };
+-
+-  buildInputs = [ apacheHttpd ];
+-
+-  buildPhase = ''
+-    export APACHE_LIBEXECDIR=$out/modules
+-    export makeFlagsArray=(APACHE_LIBEXECDIR=$out/modules)
+-    apxs -ca mod_evasive20.c
+-  '';
+-
+-  installPhase = ''
+-    mkdir -p $out/modules
+-    cp .libs/mod_evasive20.so $out/modules
+-  '';
+-
+-  meta = {
+-    homepage = "http://www.zdziarski.com/blog/?page_id=442";
+-    description = "Evasive maneuvers module for Apache to provide evasive action in the event of an HTTP DoS or DDoS attack or brute force attack";
+-    platforms = lib.platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dfc782542c6b..ef6138d73e3e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17990,7 +17990,7 @@ in
+ 
+     mod_dnssd = callPackage ../servers/http/apache-modules/mod_dnssd { };
+ 
+-    mod_evasive = callPackage ../servers/http/apache-modules/mod_evasive { };
++    mod_evasive = throw "mod_evasive is not supported on Apache httpd 2.4";
+ 
+     mod_perl = callPackage ../servers/http/apache-modules/mod_perl { };
+ 
