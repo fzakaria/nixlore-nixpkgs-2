@@ -1,30 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.dwdwfsapi: init at 1.0.3
-Date: Mon, 22 Mar 2021 23:46:23 +0000
-Message-ID: <117121.rc599148572@nixpkgs.nixlore.dev>
-In-Reply-To: <117121.rc598305431@nixpkgs.nixlore.dev>
-References: <117121@nixpkgs.nixlore.dev> <117121.rc598305431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaycwd: init at 0.0.1
+Date: Mon, 22 Mar 2021 23:51:21 +0000
+Message-ID: <117176.rc599150410@nixpkgs.nixlore.dev>
+In-Reply-To: <117176.rc599033135@nixpkgs.nixlore.dev>
+References: <117176@nixpkgs.nixlore.dev> <117176.rc599033135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117121#discussion_r599148572
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117176#discussion_r599150410
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dwdwfsapi/default.nix b/pkgs/development/python-modules/dwdwfsapi/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/tools/wayland/swaycwd/default.nix b/pkgs/tools/wayland/swaycwd/default.nix
+> @@ -0,0 +1,45 @@
 > [...]
-> +    inherit pname version;
-> +    sha256 = "sha256-PX1b1msaZH8HKVBo3GU7TOr8Lo7INLjjJBkDHHs6mzk=";
-> +  };
+> +      hash = "sha256-MkyY3wWByQo0l0J28xKDfGtxfazVPRyZHCObl9Fszh4=";
+> +    };
 > +
-> +  propagatedBuildInputs = [ requests ciso8601 ];
-> +
-> +  # no tests
-> +  doCheck = false;
+> +    configurePhase = ''
+> +        {
+> +        echo 'let enabledShells: seq[string] = @${builtins.toJSON enableShells}'
+> +        echo 'export enabledShells'
+> +        } | tee shells.nim
 
-```diff
-+   # All tests require network access
-+   doCheck = false;
-```
+Nope, don't really remember why tee.
