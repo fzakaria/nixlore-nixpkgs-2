@@ -1,33 +1,32 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [master] haskellPackages.darcs: unbreak
-Date: Mon, 22 Mar 2021 23:07:19 +0000
-Message-ID: <117297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.darcs: unbreak
+Date: Mon, 22 Mar 2021 23:07:20 +0000
+Message-ID: <117297.patch.05565f8680e6@nixpkgs.nixlore.dev>
+In-Reply-To: <117297@nixpkgs.nixlore.dev>
+References: <117297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117297/commits/05565f8680e68f2b7cf6bf85ab8ee3cb6782d082
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit 305433cb2c369dcb17e8373aaa7c533b39b6e025)
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117297
-base-commit: 5faa02940a9cdd002f7bcf1ab85f7e4cba1077ba
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 18d85c5775ed..a374229e53da 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1675,4 +1675,8 @@ self: super: {
+   # https://github.com/jgm/pandoc/issues/7163
+   pandoc = dontCheck super.pandoc;
+ 
++  # Too strict version bounds on cryptonite.
++  # Issue reported upstream, no bug tracker url yet.
++  darcs = doJailbreak super.darcs;
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
