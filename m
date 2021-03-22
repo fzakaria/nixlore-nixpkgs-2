@@ -1,23 +1,45 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: remove breaking quotes in configure
-Date: Mon, 22 Mar 2021 10:47:34 +0000
-Message-ID: <117158.rc598606681@nixpkgs.nixlore.dev>
-In-Reply-To: <117158.rc598534742@nixpkgs.nixlore.dev>
-References: <117158@nixpkgs.nixlore.dev> <117158.rc598534742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] mupdf: fix CVE-2021-3407
+Date: Mon, 22 Mar 2021 10:51:35 +0000
+Message-ID: <117199.c803967945@nixpkgs.nixlore.dev>
+In-Reply-To: <117199@nixpkgs.nixlore.dev>
+References: <117199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117158#discussion_r598606681
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117199#issuecomment-803967945
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
-> @@ -38,6 +38,10 @@ stdenv.mkDerivation {
->  
->    enableParallelBuilding = true;
->  
-> +  preConfigure = ''
-> +    sed -i -e 's/\(ac_cv_path_[a-zA-Z]*="\) "\(\$[a-zA-Z]*"\)"/\1\2/' configure # remove breaking quotes
+Result of `nixpkgs-review pr 117199` at e934c5dc run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I have moved this into a much more readable patch and rebased into a single commit.
+  10 packages built successfully:
+
+- cups-filters
+- llpp
+- mupdf
+- python27Packages.pymupdf
+- python37Packages.pymupdf
+- python38Packages.pymupdf
+- splix
+- system-config-printer
+- termpdfpy
+- zathura
+
+--------
+
+Result of `nixpkgs-review pr 117199` at e934c5dc run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages built successfully:
+
+- cups-filters
+- llpp
+- mupdf
+- python27Packages.pymupdf
+- python37Packages.pymupdf
+- python38Packages.pymupdf
+- splix
+- system-config-printer
+- termpdfpy
+- zathura
