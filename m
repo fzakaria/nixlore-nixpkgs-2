@@ -1,36 +1,33 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.colorlog: 4.7.2 -> 4.8.0
-Date: Mon, 22 Mar 2021 13:28:38 +0000
-Message-ID: <117226.patch.4e51f855e5dd@nixpkgs.nixlore.dev>
-In-Reply-To: <117226@nixpkgs.nixlore.dev>
-References: <117226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tatsu: 5.5.0 -> 5.6.0
+Date: Mon, 22 Mar 2021 13:28:45 +0000
+Message-ID: <117223.c804061224@nixpkgs.nixlore.dev>
+In-Reply-To: <117223@nixpkgs.nixlore.dev>
+References: <117223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117226/commits/4e51f855e5ddbc7b8c428b645e79c3e2ea1f99e8
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117223#issuecomment-804061224
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/colorlog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 117223` at d8646dae run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/colorlog/default.nix b/pkgs/development/python-modules/colorlog/default.nix
-index 0740ee33b5f1..daff7bc76d38 100644
---- a/pkgs/development/python-modules/colorlog/default.nix
-+++ b/pkgs/development/python-modules/colorlog/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "colorlog";
--  version = "4.7.2";
-+  version = "4.8.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0lc2r105hxbyh29dsgczdi379lh57gnbj56jsxi5g9rqcihmpl0q";
-+    sha256 = "sha256-WbUxYMYJAsQFzewo04NW4J1AaGZZBIiT4CbsvViVFrE=";
-   };
- 
-   checkInputs = [ pytestCheckHook ];
+  4 packages built successfully:
+
+- python38Packages.ics
+- python38Packages.tatsu
+- python39Packages.ics
+- python39Packages.tatsu
+
+--------
+
+Result of `nixpkgs-review pr 117223` at d8646dae run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built successfully:
+
+- python38Packages.ics
+- python38Packages.tatsu
+- python39Packages.ics
+- python39Packages.tatsu
