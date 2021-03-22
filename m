@@ -1,15 +1,16 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] watson: 1.10.0 -> 2.0.0
-Date: Mon, 22 Mar 2021 13:31:37 +0000
-Message-ID: <116831.c804063328@nixpkgs.nixlore.dev>
-In-Reply-To: <116831@nixpkgs.nixlore.dev>
-References: <116831@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 100: thrift-0.10.0: 1 advisory [7.5]
+Date: Mon, 22 Mar 2021 14:06:54 +0000
+Message-ID: <116926.c804089923@nixpkgs.nixlore.dev>
+In-Reply-To: <116926@nixpkgs.nixlore.dev>
+References: <116926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116831#issuecomment-804063328
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116926#issuecomment-804089923
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000: Thanks for your review. I have altered the PR to contain an extra arrow package for major version one. Additionally, I will create an issue regarding arrow and notify its maintainer.
+@ckauhaus
+I think the issue was rightfully created: it says `0.13` **INCLUDED**!
