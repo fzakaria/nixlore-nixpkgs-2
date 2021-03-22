@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victoriametrics: 1.52.0 -> 1.54.1
-Date: Mon, 22 Mar 2021 00:19:09 +0000
-Message-ID: <115714.merged.1616372349@nixpkgs.nixlore.dev>
-In-Reply-To: <115714@nixpkgs.nixlore.dev>
-References: <115714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-audit: 0.13.1 -> 0.14.0
+Date: Mon, 22 Mar 2021 00:26:57 +0000
+Message-ID: <115905.merged.1616372817@nixpkgs.nixlore.dev>
+In-Reply-To: <115905@nixpkgs.nixlore.dev>
+References: <115905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115714
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115905
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 019c8115cc10ce15f9e057f00df22f0e00a8c9f8.
+Merged into master as 70b3fa8c121de7be9f96bb7a991e4e9744fbec04.
