@@ -1,135 +1,534 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/packagekit: RFC42 support and drop pointless setting
-Date: Mon, 22 Mar 2021 02:27:09 +0000
-Message-ID: <117164.patch.5381a5e05ba8@nixpkgs.nixlore.dev>
-In-Reply-To: <117164@nixpkgs.nixlore.dev>
-References: <117164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages: fix nix-shell development environments
+Date: Mon, 22 Mar 2021 02:28:34 +0000
+Message-ID: <117157.c803720141@nixpkgs.nixlore.dev>
+In-Reply-To: <117157@nixpkgs.nixlore.dev>
+References: <117157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117164/commits/5381a5e05ba81b6d7d012e55201c93693fb1bff2
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117157#issuecomment-803720141
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/packagekit.nix | 91 ++++++++++++----------
- 1 file changed, 49 insertions(+), 42 deletions(-)
+Result of `nixpkgs-review pr 117157` at bb560f83 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/services/misc/packagekit.nix b/nixos/modules/services/misc/packagekit.nix
-index 325c4e84e0d8..93bd206bd983 100644
---- a/nixos/modules/services/misc/packagekit.nix
-+++ b/nixos/modules/services/misc/packagekit.nix
-@@ -1,55 +1,60 @@
- { config, lib, pkgs, ... }:
- 
--with lib;
--
- let
--
-   cfg = config.services.packagekit;
- 
--  packagekitConf = ''
--    [Daemon]
--    DefaultBackend=${cfg.backend}
--    KeepCache=false
--  '';
-+  inherit (lib)
-+    mkEnableOption mkOption mkIf mkRemovedOptionModule types
-+    listToAttrs recursiveUpdate;
- 
--  vendorConf = ''
--    [PackagesNotFound]
--    DefaultUrl=https://github.com/NixOS/nixpkgs
--    CodecUrl=https://github.com/NixOS/nixpkgs
--    HardwareUrl=https://github.com/NixOS/nixpkgs
--    FontUrl=https://github.com/NixOS/nixpkgs
--    MimeUrl=https://github.com/NixOS/nixpkgs
--  '';
-+  iniFmt = pkgs.formats.ini { };
- 
--in
-+  confFiles = [
-+    (iniFmt.generate "PackageKit.conf" (recursiveUpdate
-+      {
-+        Daemon = {
-+          DefaultBackend = "test_nop";
-+          KeepCache = false;
-+        };
-+      }
-+      cfg.settings))
- 
-+    (iniFmt.generate "Vendor.conf" (recursiveUpdate
-+      {
-+        PackagesNotFound = rec {
-+          DefaultUrl = "https://github.com/NixOS/nixpkgs";
-+          CodecUrl = DefaultUrl;
-+          HardwareUrl = DefaultUrl;
-+          FontUrl = DefaultUrl;
-+          MimeUrl = DefaultUrl;
-+        };
-+      }
-+      cfg.vendorSettings))
-+  ];
-+
-+in
- {
-+  imports = [
-+    (mkRemovedOptionModule [ "services" "packagekit" "backend" ] "The only backend that doesn't blow up is `test_nop`.")
-+  ];
- 
--  options = {
-+  options.services.packagekit = {
-+    enable = mkEnableOption ''
-+      PackageKit provides a cross-platform D-Bus abstraction layer for
-+      installing software. Software utilizing PackageKit can install
-+      software regardless of the package manager.
-+    '';
- 
--    services.packagekit = {
--      enable = mkEnableOption
--        ''
--          PackageKit provides a cross-platform D-Bus abstraction layer for
--          installing software. Software utilizing PackageKit can install
--          software regardless of the package manager.
--        '';
-+    settings = mkOption {
-+      type = iniFmt.type;
-+      default = { };
-+      description = "Additional settings passed straight through to PackageKit.conf";
-+    };
- 
--      # TODO: integrate with PolicyKit if the nix backend matures to the point
--      # where it will require elevated permissions
--      backend = mkOption {
--        type = types.enum [ "test_nop" ];
--        default = "test_nop";
--        description = ''
--          PackageKit supports multiple different backends and <literal>auto</literal> which
--          should do the right thing.
--          </para>
--          <para>
--          On NixOS however, we do not have a backend compatible with nix 2.0
--          (refer to <link xlink:href="https://github.com/NixOS/nix/issues/233">this issue</link> so we have to force
--          it to <literal>test_nop</literal> for now.
--        '';
--      };
-+    vendorSettings = mkOption {
-+      type = iniFmt.type;
-+      default = { };
-+      description = "Additional settings passed straight through to Vendor.conf";
-     };
-   };
- 
-@@ -59,7 +64,9 @@ in
- 
-     systemd.packages = with pkgs; [ packagekit ];
- 
--    environment.etc."PackageKit/PackageKit.conf".text = packagekitConf;
--    environment.etc."PackageKit/Vendor.conf".text = vendorConf;
-+    environment.etc = listToAttrs (map
-+      (e:
-+        lib.nameValuePair "PackageKit/${e.name}" { source = e; })
-+      confFiles);
-   };
- }
+  919 packages marked as broken and skipped:
+
+- Literate
+- OVMF-CSM
+- acl2
+- adoptopenjdk-hotspot-bin-13
+- adoptopenjdk-hotspot-bin-14
+- adoptopenjdk-jre-hotspot-bin-13
+- adoptopenjdk-jre-hotspot-bin-14
+- agdaPackages.iowa-stdlib
+- aldor
+- alliance
+- ...
+
+  1 package failed to build:
+
+- ophis <https://gist.github.com/12f4f1d809898429d47fa4c066c0e4e4>
+
+  21919 packages skipped due to time constraints:
+
+- AusweisApp2
+- EBTKS
+- EmptyEpsilon
+- Fabric
+- MIDIVisualizer
+- MMA
+- OVMF
+- OVMF-secureBoot
+- R
+- SDL
+- ...
+
+  235 packages built successfully:
+
+- fontconfig
+- fribidi
+- gd
+- glib (gnome2.glib ,gnome3.glib)
+- gtk-doc (gnome2.gtkdoc)
+- gts
+- hidapi
+- libdrm
+- libfido2
+- libglvnd
+- libmicrodns
+- libsysprof-capture
+- libusb1
+- libvdpau
+- libxkbcommon (libxkbcommon_8)
+- meson
+- openssh
+- python38Packages.Babel
+- python38Packages.Mako
+- python38Packages.PyStemmer
+- python38Packages.alabaster
+- python38Packages.apipkg
+- python38Packages.appdirs
+- python38Packages.astor
+- python38Packages.async-timeout
+- python38Packages.async_generator
+- python38Packages.atomicwrites
+- python38Packages.attrs
+- python38Packages.automat
+- python38Packages.backcall
+- python38Packages.blinker
+- python38Packages.certifi
+- python38Packages.click
+- python38Packages.colorama
+- python38Packages.constantly
+- python38Packages.cookies
+- python38Packages.coverage
+- python38Packages.cppy
+- python38Packages.crashtest
+- python38Packages.cryptography_vectors
+- python38Packages.cycler
+- python38Packages.cython
+- python38Packages.decorator
+- python38Packages.distlib
+- python38Packages.docutils
+- python38Packages.ecdsa
+- python38Packages.entrypoints
+- python38Packages.eradicate
+- python38Packages.execnet
+- python38Packages.extras
+- python38Packages.filelock
+- python38Packages.flake8
+- python38Packages.flaky
+- python38Packages.flit-core
+- python38Packages.fontforge
+- python38Packages.freezegun
+- python38Packages.gunicorn
+- python38Packages.gyp
+- python38Packages.hyperlink
+- python38Packages.idna
+- python38Packages.imagesize
+- python38Packages.importlib-metadata
+- python38Packages.incremental
+- python38Packages.iniconfig
+- python38Packages.intreehooks
+- python38Packages.ipython_genutils
+- python38Packages.iso8601
+- python38Packages.itsdangerous
+- python38Packages.jdatetime
+- python38Packages.jinja2
+- python38Packages.jpylyzer
+- python38Packages.jupyterlab-pygments
+- python38Packages.lazy-object-proxy
+- python38Packages.libevdev
+- python38Packages.linecache2
+- python38Packages.lxml
+- python38Packages.m2r
+- python38Packages.markupsafe
+- python38Packages.mccabe
+- python38Packages.mistune
+- python38Packages.mock
+- python38Packages.mongoengine
+- python38Packages.more-itertools
+- python38Packages.nest-asyncio
+- python38Packages.nose
+- python38Packages.nose-exclude
+- python38Packages.nose_warnings_filters
+- python38Packages.olefile
+- python38Packages.outcome
+- python38Packages.packaging
+- python38Packages.pandocfilters
+- python38Packages.pastel
+- python38Packages.pbr
+- python38Packages.pep517
+- python38Packages.pexpect
+- python38Packages.pip
+- python38Packages.pkginfo
+- python38Packages.pluggy
+- python38Packages.pretend
+- python38Packages.prometheus_client
+- python38Packages.psutil
+- python38Packages.ptyprocess
+- python38Packages.py
+- python38Packages.pyasn1
+- python38Packages.pyasn1-modules
+- python38Packages.pycodestyle
+- python38Packages.pycparser
+- python38Packages.pydocstyle
+- python38Packages.pyext
+- python38Packages.pyflakes
+- python38Packages.pygments
+- python38Packages.pyhamcrest
+- python38Packages.pylama
+- python38Packages.pymongo
+- python38Packages.pyparsing
+- python38Packages.pyperf
+- python38Packages.pysocks
+- python38Packages.pytest (python38Packages.pytest_6)
+- python38Packages.pytest-asyncio
+- python38Packages.pytestcov (python38Packages.pytest-cov)
+- python38Packages.pytest-expect
+- python38Packages.pytest-flake8
+- python38Packages.pytest-forked
+- python38Packages.pytest-freezegun
+- python38Packages.pytest-mock
+- python38Packages.pytestrunner (python38Packages.pytest-runner)
+- python38Packages.pytest-subtests
+- python38Packages.pytest-xdist (python38Packages.pytest_xdist)
+- python38Packages.python-dateutil
+- python38Packages.python_mimeparse
+- python38Packages.pytoml
+- python38Packages.pytz
+- python38Packages.pyyaml
+- python38Packages.redis
+- python38Packages.rednose
+- python38Packages.ruamel_base
+- python38Packages.ruamel_yaml
+- python38Packages.ruamel_yaml_clib
+- python38Packages.semantic-version
+- python38Packages.send2trash
+- python38Packages.setuptools
+- python38Packages.setuptools-rust
+- python38Packages.setuptools-scm (python38Packages.setuptools_scm)
+- python38Packages.simplejson
+- python38Packages.six
+- python38Packages.snowballstemmer
+- python38Packages.sortedcontainers
+- python38Packages.soupsieve
+- python38Packages.sphinxcontrib-applehelp
+- python38Packages.sphinxcontrib-devhelp
+- python38Packages.sphinxcontrib-htmlhelp
+- python38Packages.sphinxcontrib-jsmath
+- python38Packages.sphinxcontrib-qthelp
+- python38Packages.sphinxcontrib-serializinghtml
+- python38Packages.sphinxcontrib-websupport
+- python38Packages.sqlparse
+- python38Packages.termstyle
+- python38Packages.testpath
+- python38Packages.text-unidecode
+- python38Packages.toml
+- python38Packages.tomlkit
+- python38Packages.tornado
+- python38Packages.traceback2
+- python38Packages.typing-extensions
+- python38Packages.tzlocal
+- python38Packages.u-msgpack-python
+- python38Packages.ukpostcodeparser
+- python38Packages.umalqurra
+- python38Packages.unittest2
+- python38Packages.vcversioner
+- python38Packages.wcwidth
+- python38Packages.webencodings
+- python38Packages.wheel
+- python38Packages.whoosh
+- python38Packages.wrapt
+- python38Packages.zipp
+- python38Packages.zope_event
+- python38Packages.zope_interface
+- python39Packages.atomicwrites
+- python39Packages.attrs
+- python39Packages.coverage
+- python39Packages.docutils
+- python39Packages.flit-core
+- python39Packages.importlib-metadata
+- python39Packages.iniconfig
+- python39Packages.more-itertools
+- python39Packages.nose
+- python39Packages.packaging
+- python39Packages.pip
+- python39Packages.pluggy
+- python39Packages.py
+- python39Packages.pygments
+- python39Packages.pyparsing
+- python39Packages.setuptools
+- python39Packages.setuptools-scm (python39Packages.setuptools_scm)
+- python39Packages.six
+- python39Packages.sortedcontainers
+- python39Packages.toml
+- python39Packages.wcwidth
+- python39Packages.wheel
+- python39Packages.zipp
+- shared-mime-info
+- systemdMinimal
+- uddup
+- volk
+- xkeyboard_config (xorg.xkeyboardconfig)
+- xlibsWrapper (xorg.xlibsWrapper)
+- xorg.libICE
+- xorg.libSM
+- xorg.libX11
+- xorg.libXau
+- xorg.libXcomposite
+- xorg.libXcursor
+- xorg.libXdamage
+- xorg.libXdmcp
+- xorg.libXext
+- xorg.libXfixes
+- xorg.libXft
+- xorg.libXi
+- xorg.libXinerama
+- xorg.libXrandr
+- xorg.libXrender
+- xorg.libXt
+- xorg.libXtst
+- xorg.libXv
+- xorg.libXvMC
+- xorg.libXxf86vm
+- xorg.libxcb
+- xorg.libxshmfence
+- xorg.xcbutil
+- xorg.xcbutilimage
+- xorg.xcbutilkeysyms
+- xorg.xcbutilrenderutil
+- xorg.xcbutilwm
+- xorg.xorgproto
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
+
+--------
+
+Result of `nixpkgs-review pr 117157` at bb560f83 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  825 packages marked as broken and skipped:
+
+- adobe-reader
+- adoptopenjdk-hotspot-bin-13
+- adoptopenjdk-hotspot-bin-14
+- adoptopenjdk-jre-hotspot-bin-13
+- adoptopenjdk-jre-hotspot-bin-14
+- adoptopenjdk-jre-openj9-bin-13
+- adoptopenjdk-jre-openj9-bin-14
+- adoptopenjdk-openj9-bin-13
+- adoptopenjdk-openj9-bin-14
+- agdaPackages.iowa-stdlib
+- ...
+
+  1 package failed to build:
+
+- ophis <https://gist.github.com/ed7c64e6ef38f6455cf73414d6c3f235>
+
+  24172 packages skipped due to time constraints:
+
+- AusweisApp2
+- EBTKS
+- EmptyEpsilon
+- Fabric
+- Literate
+- MIDIVisualizer
+- MMA
+- OSCAR
+- OVMF
+- OVMF-CSM
+- ...
+
+  204 packages built successfully:
+
+- fontconfig
+- fribidi
+- gd
+- glib (gnome2.glib ,gnome3.glib)
+- gtk-doc (gnome2.gtkdoc)
+- gts
+- hidapi
+- libdrm
+- libfido2
+- libglvnd
+- libmicrodns
+- libsysprof-capture
+- libusb1
+- libvdpau
+- libxkbcommon (libxkbcommon_8)
+- meson
+- python38Packages.Babel
+- python38Packages.Mako
+- python38Packages.PyStemmer
+- python38Packages.alabaster
+- python38Packages.apipkg
+- python38Packages.appdirs
+- python38Packages.async-timeout
+- python38Packages.async_generator
+- python38Packages.atomicwrites
+- python38Packages.attrs
+- python38Packages.automat
+- python38Packages.bootstrapped-pip
+- python38Packages.certifi
+- python38Packages.click
+- python38Packages.colorama
+- python38Packages.constantly
+- python38Packages.cookies
+- python38Packages.coverage
+- python38Packages.cppy
+- python38Packages.cryptography_vectors
+- python38Packages.cycler
+- python38Packages.cython
+- python38Packages.dateutil (python38Packages.python-dateutil)
+- python38Packages.decorator
+- python38Packages.distlib
+- python38Packages.docutils
+- python38Packages.ecdsa
+- python38Packages.eggInstallHook
+- python38Packages.eradicate
+- python38Packages.execnet
+- python38Packages.extras
+- python38Packages.filelock
+- python38Packages.flake8
+- python38Packages.flaky
+- python38Packages.flit-core
+- python38Packages.fontforge
+- python38Packages.freezegun
+- python38Packages.gunicorn
+- python38Packages.gyp
+- python38Packages.hyperlink
+- python38Packages.idna
+- python38Packages.imagesize
+- python38Packages.importlib-metadata
+- python38Packages.incremental
+- python38Packages.iniconfig
+- python38Packages.intreehooks
+- python38Packages.iso8601
+- python38Packages.itsdangerous
+- python38Packages.jdatetime
+- python38Packages.jinja2
+- python38Packages.jpylyzer
+- python38Packages.jupyterlab-pygments
+- python38Packages.lazy-object-proxy
+- python38Packages.libevdev
+- python38Packages.linecache2
+- python38Packages.lxml
+- python38Packages.m2r
+- python38Packages.markupsafe
+- python38Packages.mccabe
+- python38Packages.mistune
+- python38Packages.mock
+- python38Packages.mongoengine
+- python38Packages.more-itertools
+- python38Packages.nest-asyncio
+- python38Packages.nose
+- python38Packages.nose-exclude
+- python38Packages.nose_warnings_filters
+- python38Packages.olefile
+- python38Packages.outcome
+- python38Packages.packaging
+- python38Packages.pandocfilters
+- python38Packages.pbr
+- python38Packages.pep517
+- python38Packages.pexpect
+- python38Packages.pip
+- python38Packages.pipBuildHook
+- python38Packages.pipInstallHook
+- python38Packages.pluggy
+- python38Packages.pretend
+- python38Packages.prometheus_client
+- python38Packages.psutil
+- python38Packages.ptyprocess
+- python38Packages.py
+- python38Packages.pyasn1
+- python38Packages.pycodestyle
+- python38Packages.pycparser
+- python38Packages.pydocstyle
+- python38Packages.pyflakes
+- python38Packages.pygments
+- python38Packages.pyhamcrest
+- python38Packages.pylama
+- python38Packages.pymongo
+- python38Packages.pyparsing
+- python38Packages.pyperf
+- python38Packages.pysocks
+- python38Packages.pytest (python38Packages.pytest_6)
+- python38Packages.pytest-asyncio
+- python38Packages.pytestcov (python38Packages.pytest-cov)
+- python38Packages.pytest-expect
+- python38Packages.pytest-forked
+- python38Packages.pytest-freezegun
+- python38Packages.pytest-mock
+- python38Packages.pytestrunner (python38Packages.pytest-runner)
+- python38Packages.pytest-subtests
+- python38Packages.pytestCheckHook
+- python38Packages.pythonCatchConflictsHook
+- python38Packages.python_mimeparse
+- python38Packages.pytoml
+- python38Packages.pytz
+- python38Packages.pyyaml
+- python38Packages.rednose
+- python38Packages.ruamel_base
+- python38Packages.semantic-version
+- python38Packages.send2trash
+- python38Packages.setuptools
+- python38Packages.setuptools-rust
+- python38Packages.setuptools-scm (python38Packages.setuptools_scm)
+- python38Packages.setuptoolsBuildHook
+- python38Packages.setuptoolsCheckHook
+- python38Packages.simplejson
+- python38Packages.six
+- python38Packages.snowballstemmer
+- python38Packages.sortedcontainers
+- python38Packages.soupsieve
+- python38Packages.sphinxcontrib-applehelp
+- python38Packages.sphinxcontrib-devhelp
+- python38Packages.sphinxcontrib-htmlhelp
+- python38Packages.sphinxcontrib-jsmath
+- python38Packages.sphinxcontrib-qthelp
+- python38Packages.sphinxcontrib-serializinghtml
+- python38Packages.sphinxcontrib-websupport
+- python38Packages.sqlparse
+- python38Packages.termstyle
+- python38Packages.testpath
+- python38Packages.text-unidecode
+- python38Packages.toml
+- python38Packages.tomlkit
+- python38Packages.tornado
+- python38Packages.traceback2
+- python38Packages.typing-extensions
+- python38Packages.tzlocal
+- python38Packages.u-msgpack-python
+- python38Packages.ukpostcodeparser
+- python38Packages.umalqurra
+- python38Packages.unittest2
+- python38Packages.vcversioner
+- python38Packages.wcwidth
+- python38Packages.webencodings
+- python38Packages.wheel
+- python38Packages.wheelUnpackHook
+- python38Packages.whoosh
+- python38Packages.wrapt
+- python38Packages.zipp
+- python38Packages.zope_event
+- python38Packages.zope_interface
+- shared-mime-info
+- systemdMinimal
+- xkeyboard_config (xorg.xkeyboardconfig)
+- xlibsWrapper (xorg.xlibsWrapper)
+- xorg.libICE
+- xorg.libSM
+- xorg.libX11
+- xorg.libXScrnSaver
+- xorg.libXau
+- xorg.libXcomposite
+- xorg.libXcursor
+- xorg.libXdamage
+- xorg.libXdmcp
+- xorg.libXext
+- xorg.libXfixes
+- xorg.libXft
+- xorg.libXi
+- xorg.libXinerama
+- xorg.libXrandr
+- xorg.libXrender
+- xorg.libXt
+- xorg.libXtst
+- xorg.libXv
+- xorg.libXvMC
+- xorg.libXxf86vm
+- xorg.libxcb
+- xorg.libxshmfence
+- xorg.xcbutil
+- xorg.xcbutilimage
+- xorg.xcbutilkeysyms
+- xorg.xcbutilrenderutil
+- xorg.xcbutilwm
+- xorg.xorgproto
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
