@@ -1,30 +1,37 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "eraserhd" <eraserhd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Update pkgs/development/tools/continuous-integration/drone-runner-docker/default.nix
-Date: Mon, 22 Mar 2021 15:15:39 +0000
-Message-ID: <117239.patch.75e0db58fc31@nixpkgs.nixlore.dev>
-In-Reply-To: <117239@nixpkgs.nixlore.dev>
-References: <117239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gambit: fix compiler paths
+Date: Mon, 22 Mar 2021 15:18:06 +0000
+Message-ID: <117240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117239/commits/75e0db58fc31477d9f414cff3013de79a8b526a6
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117240
+X-GitHub-Login: eraserhd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/drone-runner-docker/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/continuous-integration/drone-runner-docker/default.nix b/pkgs/development/tools/continuous-integration/drone-runner-docker/default.nix
-index 829908326c1a..a2e7b739718b 100644
---- a/pkgs/development/tools/continuous-integration/drone-runner-docker/default.nix
-+++ b/pkgs/development/tools/continuous-integration/drone-runner-docker/default.nix
-@@ -10,6 +10,7 @@ buildGoModule rec {
-     rev = "v${version}";
-     sha256 = "sha256-WI3pr0t6EevIBOQwCAI+CY2O8Q7+W/CLDT/5Y0+tduQ=";
-   };
-+
-   vendorSha256 = "15lpdliqz129yq5zgzjvndwdxngxa96g0ska4zkny7ycb3vwq0xm";
- 
-   meta = with lib; {
+Prior to the recent merge, the full paths were specified here, so gambit would get the full paths and not need to propagate the compiler inputs.  This restores that behavior while keeping the architecture prefixes.
+
+This allows packages (transitively) depending on gambit to work again. Specifically, I have a number of local gerbil packages that stopped building, and this fixes them.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @fare @7c6f434c
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117240
+base-commit: bef62e8c81db43973597a62f8b35896ea80ece0a
