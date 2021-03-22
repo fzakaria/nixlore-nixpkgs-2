@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.cypari2: 2.1.1 -> 2.1.2
-Date: Mon, 22 Mar 2021 16:16:34 +0000
-Message-ID: <114815.c804198369@nixpkgs.nixlore.dev>
-In-Reply-To: <114815@nixpkgs.nixlore.dev>
-References: <114815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cemu: fix build
+Date: Mon, 22 Mar 2021 19:41:17 +0000
+Message-ID: <114577.c804343307@nixpkgs.nixlore.dev>
+In-Reply-To: <114577@nixpkgs.nixlore.dev>
+References: <114577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114815#issuecomment-804198369
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114577#issuecomment-804343307
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Continued in https://github.com/NixOS/nixpkgs/pull/117123.
+Same failure, macos 10.14
