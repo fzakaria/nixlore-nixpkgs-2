@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akvcam: 1.1.1 -> 1.2.0
-Date: Sun, 21 Mar 2021 22:39:52 +0000
-Message-ID: <110741.merged.1616366392@nixpkgs.nixlore.dev>
-In-Reply-To: <110741@nixpkgs.nixlore.dev>
-References: <110741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] nixos/shells-pkgs: added environment.shellPkgs option
+Date: Mon, 22 Mar 2021 14:58:46 +0000
+Message-ID: <110762.c804129331@nixpkgs.nixlore.dev>
+In-Reply-To: <110762@nixpkgs.nixlore.dev>
+References: <110762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110741
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110762#issuecomment-804129331
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c537eda195002c820bae4726f201d04bb7ddea6f.
+@sternenseemann Added documentation ,`programs.${sh}.shellPkgs` options and clarified the code as you requested.
