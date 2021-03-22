@@ -1,28 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Bump (lib)sidplayfp
-Date: Mon, 22 Mar 2021 15:15:35 +0000
-Message-ID: <116826.c804142512@nixpkgs.nixlore.dev>
-In-Reply-To: <116826@nixpkgs.nixlore.dev>
-References: <116826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbfd: Patch CVE-2020-35448
+Date: Mon, 22 Mar 2021 15:48:55 +0000
+Message-ID: <116757.c804175051@nixpkgs.nixlore.dev>
+In-Reply-To: <116757@nixpkgs.nixlore.dev>
+References: <116757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116826#issuecomment-804142512
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116757#issuecomment-804175051
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've dropped the libftdi1 refactoring & bump, didn't expect it to cause so many rebuilds. I'll move it to a separate PR where it can be reviewed on its own.
-
-Edit: Result of `nixpkgs-review pr 116826` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- audacious
-- gjay
-- libexsid
-- libsidplayfp
-- qmplay2
-- sidplayfp
-
-Looks much better :sweat_smile:.
+@Pamplemousse it's just a race condition between the rebasing and retargetting, no matter what order you do it in. Don't worry about it :).
