@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 100: steghide-0.5.1: 1 advisory [7.5]
-Date: Mon, 22 Mar 2021 09:56:16 +0000
-Message-ID: <116923.c803930897@nixpkgs.nixlore.dev>
-In-Reply-To: <116923@nixpkgs.nixlore.dev>
-References: <116923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] agda nixos test: fix hello world program
+Date: Mon, 22 Mar 2021 10:19:33 +0000
+Message-ID: <116677.c803948011@nixpkgs.nixlore.dev>
+In-Reply-To: <116677@nixpkgs.nixlore.dev>
+References: <116677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116923#issuecomment-803930897
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116677#issuecomment-803948011
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/removal-of-insecure-steghide-package/12071/1
+@ofborg test agda
