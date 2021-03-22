@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Overriding user-agent used by fetchurl
-Date: Sun, 21 Mar 2021 22:35:14 +0000
-Message-ID: <90034.c803672050@nixpkgs.nixlore.dev>
-In-Reply-To: <90034@nixpkgs.nixlore.dev>
-References: <90034@nixpkgs.nixlore.dev>
+Subject: Re: Tensorflow v2 fails to build
+Date: Mon, 22 Mar 2021 17:52:00 +0000
+Message-ID: <90025.c804269133@nixpkgs.nixlore.dev>
+In-Reply-To: <90025@nixpkgs.nixlore.dev>
+References: <90025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90034#issuecomment-803672050
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90025#issuecomment-804269133
+X-GitHub-Login: alexvorobiev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still important.
+This is still important to me.
