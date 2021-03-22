@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi.packages.a4ksubtitles: init at 2.3.0
-Date: Mon, 22 Mar 2021 09:11:38 +0000
-Message-ID: <117163.rc598536533@nixpkgs.nixlore.dev>
-In-Reply-To: <117163.rc598400111@nixpkgs.nixlore.dev>
-References: <117163@nixpkgs.nixlore.dev> <117163.rc598400111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passExtensions.pass-import: fix, convert to buildPythonApplication
+Date: Mon, 22 Mar 2021 09:12:31 +0000
+Message-ID: <117165.rc598537085@nixpkgs.nixlore.dev>
+In-Reply-To: <117165.patch.40b9f4ef8777@nixpkgs.nixlore.dev>
+References: <117165@nixpkgs.nixlore.dev> <117165.patch.40b9f4ef8777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117163#discussion_r598536533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117165#discussion_r598537085
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi-packages/a4ksubtitles/default.nix b/pkgs/applications/video/kodi-packages/a4ksubtitles/default.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/pkgs/tools/security/pass/extensions/import.nix b/pkgs/tools/security/pass/extensions/import.nix
+> @@ -22,26 +16,39 @@ in stdenv.mkDerivation rec {
 > [...]
-> +    requests
-> +    vfs-libarchive
-> +  ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://a4k-openproject.github.io/a4kSubtitles/";
-> +    description = "Multi-Source Subtitles Addon";
-> +    license = licenses.mit;
+> +  postCheck = ''
+> +    $out/bin/pimport --list-exporters --list-importers
+>    '';
+>  
+>    meta = with lib; {
+>      description = "Pass extension for importing data from existing password managers";
+>      homepage = "https://github.com/roddhjav/pass-import";
+> +    changelog = "https://github.com/roddhjav/pass-import/blob/master/CHANGELOG.rst";
 
-The changelog should probably point to the tagged file.
+```suggestion
+    changelog = "https://github.com/roddhjav/pass-import/blob/v${version}/CHANGELOG.rst";
+```
