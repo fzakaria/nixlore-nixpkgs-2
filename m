@@ -1,32 +1,63 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tatsu: 5.5.0 -> 5.6.0
-Date: Mon, 22 Mar 2021 13:06:03 +0000
-Message-ID: <117223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tatsu: 5.5.0 -> 5.6.0
+Date: Mon, 22 Mar 2021 13:06:04 +0000
+Message-ID: <117223.patch.d8646daef12b@nixpkgs.nixlore.dev>
+In-Reply-To: <117223@nixpkgs.nixlore.dev>
+References: <117223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117223/commits/d8646daef12badd9696c757307eddb4979e7967b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-build is broken on staging-next
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117223
-base-commit: 0fb737d19b5c13794a54b91d6774517994ceeb72
+ .../python-modules/tatsu/default.nix          | 23 ++++++++-----------
+ 1 file changed, 9 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tatsu/default.nix b/pkgs/development/python-modules/tatsu/default.nix
+index 3a72b5c31021..a663b6e21dd4 100644
+--- a/pkgs/development/python-modules/tatsu/default.nix
++++ b/pkgs/development/python-modules/tatsu/default.nix
+@@ -1,31 +1,26 @@
+ { lib, buildPythonPackage, fetchFromGitHub, pythonOlder
+-, colorama, mypy, pyyaml, regex
+-, dataclasses, typing
+-, pytestrunner, pytest-mypy
++, colorama, regex
++, pytestrunner, pytestCheckHook, pytest-mypy
+ }:
+ 
+ buildPythonPackage rec {
+-  pname = "TatSu";
+-  version = "5.5.0";
++  pname = "tatsu";
++  version = "5.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "neogeny";
+-    repo = pname;
++    repo = "TatSu";
+     rev = "v${version}";
+-    sha256 = "07bmdnwh99p60cgzhlb8s5vwi5v4r5zi8shymxnnarannkc66hzn";
++    sha256 = "sha256-kC2MxMebS4TQEZBgTmYRBWaWSF36rVS3bXIsQgRrF0Y=";
+   };
+ 
+   disabled = pythonOlder "3.8";
+ 
+   nativeBuildInputs = [ pytestrunner ];
+-  propagatedBuildInputs = [ colorama mypy pyyaml regex ]
+-    ++ lib.optionals (pythonOlder "3.7") [ dataclasses ]
+-    ++ lib.optionals (pythonOlder "3.5") [ typing ];
+-  checkInputs = [ pytest-mypy ];
++  propagatedBuildInputs = [ colorama regex ];
++  checkInputs = [ pytestCheckHook pytest-mypy ];
+ 
+-  checkPhase = ''
+-    pytest test/
+-  '';
++  pythonImportsCheck = [ "tatsu" ];
+ 
+   meta = with lib; {
+     description = "Generates Python parsers from grammars in a variation of EBNF";
