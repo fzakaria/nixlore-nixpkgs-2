@@ -1,30 +1,33 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lib/testing-python: disable line length check
-Date: Mon, 22 Mar 2021 14:01:18 +0000
-Message-ID: <117219.c804085857@nixpkgs.nixlore.dev>
-In-Reply-To: <117219@nixpkgs.nixlore.dev>
-References: <117219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python39Packages.rope: fix tests
+Date: Mon, 22 Mar 2021 14:01:50 +0000
+Message-ID: <117231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117219#issuecomment-804085857
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117231
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't want to see Nixpkgs have even fewer consistently formatted files.
+###### Motivation for this change
 
-Then we should establish universally accepted and enforced formatting rules for nix source code. The problem with running black is that what is linted is only indirectly linked with the actual source code:
-```nix
-{
-  testScript = ''
-    start_all()
-    machine.succeed("touch ${myVar}")
-  '';
-}
-```
-Is perfectly acceptable, but if you change `${myVar}` to something long enough `black` will force you to insert a line break and extra indentation which actually hinders consistent formatting in the real source file.
+###### Things done
 
-> When does the linter fail? It should fail at script generation time, not at test execution time.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Well script generation is the same as test execution for the most part. The check is performed here: <https://github.com/NixOS/nixpkgs/blob/2af47fc86ac2f57bb3a8ac40ee374fcc3a3bcd4a/nixos/lib/testing-python.nix#L150-L153>
+One test of `python39.pkgs.python-languageserver` fails.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117231
+base-commit: 9007023a70039eab3bb1b47a507c9129a455f680
