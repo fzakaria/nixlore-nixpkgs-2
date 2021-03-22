@@ -1,27 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-lambda-rie: init at 1.0
-Date: Mon, 22 Mar 2021 19:57:22 +0000
-Message-ID: <117259.rc599032499@nixpkgs.nixlore.dev>
-In-Reply-To: <117259.patch.11779b6bb100@nixpkgs.nixlore.dev>
-References: <117259@nixpkgs.nixlore.dev> <117259.patch.11779b6bb100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaycwd: init at 0.0.1
+Date: Mon, 22 Mar 2021 19:57:57 +0000
+Message-ID: <117176.rc599032955@nixpkgs.nixlore.dev>
+In-Reply-To: <117176.patch.ed94d899672e@nixpkgs.nixlore.dev>
+References: <117176@nixpkgs.nixlore.dev> <117176.patch.ed94d899672e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117259#discussion_r599032499
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117176#discussion_r599032955
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/aws-lambda-runtime-interface-emulator/default.nix b/pkgs/tools/admin/aws-lambda-runtime-interface-emulator/default.nix
-> @@ -0,0 +1,24 @@
+> diff --git a/pkgs/tools/wayland/swaycwd/default.nix b/pkgs/tools/wayland/swaycwd/default.nix
+> @@ -0,0 +1,45 @@
 > [...]
-> +    repo = "aws-lambda-runtime-interface-emulator";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-vbVygZzLlJlxaRF/LIqSJP0gZGyu1wSSdeVjILl/OJE=";
-> +  };
+> +      owner = "cab404";
+> +      repo = "swaycwd";
+> +      rev = "aca81695ec2102b9bca6f5bae364f69a8b9d399f";
+> +      hash = "sha256-MkyY3wWByQo0l0J28xKDfGtxfazVPRyZHCObl9Fszh4=";
+> +    };
 > +
-> +  vendorSha256 = "sha256-WcvYPGgkrK7Zs5IplAoUTay5ys9LrDJHpRN3ywEdWRM=";
-> +
-> +  doCheck = false;
+> +    configurePhase = ''
+> +        {
 
-Please add a comment why tests are disabled.
+```suggestion
+        runHook preConfigure
+        {
+```
