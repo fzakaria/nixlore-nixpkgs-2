@@ -1,42 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kpt: 0.38.0 -> 0.38.1
-Date: Mon, 22 Mar 2021 10:28:03 +0000
-Message-ID: <117201.patch.3b215e7a2fe5@nixpkgs.nixlore.dev>
-In-Reply-To: <117201@nixpkgs.nixlore.dev>
-References: <117201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] adoptopenjdk-{13,14}: mark insecure
+Date: Mon, 22 Mar 2021 10:37:29 +0000
+Message-ID: <117202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117201/commits/3b215e7a2fe55711518f2c00231504943d5d0f91
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117202
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kpt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+(cherry picked from commit 641aa9e27db6ac58c5693324d3f2693c8b3f83ce)
 
-diff --git a/pkgs/applications/networking/cluster/kpt/default.nix b/pkgs/applications/networking/cluster/kpt/default.nix
-index 577e52ed49d6..be91a64b74f9 100644
---- a/pkgs/applications/networking/cluster/kpt/default.nix
-+++ b/pkgs/applications/networking/cluster/kpt/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kpt";
--  version = "0.38.0";
-+  version = "0.38.1";
- 
-   src = fetchFromGitHub {
-     owner = "GoogleContainerTools";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-MBZa4LdpCZnVVbjzkYpPi9/CYGqVLeYy2N/AS1PSYBE=";
-+    sha256 = "sha256-gJAdxg/evsQ+mKsNx/migDMK5lCZ2qSrksbsGDr4fmU=";
-   };
- 
--  vendorSha256 = "sha256-P0cN8aw62nPD1OlUAw1E36YxptxtPqqruZfDDG4Ag2w=";
-+  vendorSha256 = "sha256-GvkT51JudEdPz6zbqyf5qY6P2AbsaSMbirnxXmza5aI=";
- 
-   subPackages = [ "." ];
- 
+###### Motivation for this change
+
+Backport #116935
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117202
+base-commit: f8929dce13e729357f31d5b2950cbb097744bed7
