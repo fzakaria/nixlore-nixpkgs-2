@@ -1,24 +1,26 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xandikos: 0.2.5 -> 0.2.6
-Date: Mon, 22 Mar 2021 21:35:57 +0000
-Message-ID: <117252.rc599091443@nixpkgs.nixlore.dev>
-In-Reply-To: <117252.rc599031561@nixpkgs.nixlore.dev>
-References: <117252@nixpkgs.nixlore.dev> <117252.rc599031561@nixpkgs.nixlore.dev>
+Subject: Podgrab self-hosted podcast manager package & module
+Date: Mon, 22 Mar 2021 21:38:40 +0000
+Message-ID: <117284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117252#discussion_r599091443
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117284
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/xandikos/default.nix b/pkgs/servers/xandikos/default.nix
-> @@ -27,10 +27,6 @@ python3Packages.buildPythonApplication rec {
->  
->    nativeBuildInputs = [ installShellFiles ];
->  
-> -  postInstall = ''
-> -    installManPage xandikos.1
-> -  '';
+**Project description**
+Podgrab is a is a self-hosted podcast manager which automatically downloads latest podcast episodes. It is a light-weight application built using GO.
 
-Removed due to https://github.com/jelmer/xandikos/commit/1fc7e78af7ccf17d3b542833ccfea8074b509355
+It works best if you already know which podcasts you want to monitor. However there is a podcast search system powered by iTunes built into Podgrab
+
+**Metadata**
+
+* homepage URL: https://github.com/akhilrex/podgrab/
+* source URL: https://github.com/akhilrex/podgrab/
+* license: gpl3 (I think, see [here](https://github.com/akhilrex/podgrab/issues/68) about a typo)
+* platforms: unix, I think, it's a Go package
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/117284
