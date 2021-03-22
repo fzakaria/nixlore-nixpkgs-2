@@ -1,23 +1,32 @@
-From: "thmzlt" <thmzlt@users.noreply.github.com>
+From: "rguevara84" <rguevara84@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kconf: init at 1.10.1
-Date: Mon, 22 Mar 2021 20:47:16 +0000
-Message-ID: <117265.rc599063174@nixpkgs.nixlore.dev>
-In-Reply-To: <117265.rc599033887@nixpkgs.nixlore.dev>
-References: <117265@nixpkgs.nixlore.dev> <117265.rc599033887@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] velero: add darwin as supported platform
+Date: Mon, 22 Mar 2021 20:48:13 +0000
+Message-ID: <117278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117265#discussion_r599063174
-X-GitHub-Login: thmzlt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117278
+X-GitHub-Login: rguevara84
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -30461,4 +30461,6 @@ in
->    lc3tools = callPackage ../development/tools/lc3tools {};
->  
->    zktree = callPackage ../applications/misc/zktree {};
-> +
-> +  kconf = callPackage ../applications/networking/cluster/kconf { };
+###### Motivation for this change
+Velero supports Linux and darwin
 
-I tried to find a pattern, but there are networking/cluster packages spread across the entire file. Can you point to where this entry should go?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117278
+base-commit: fdb83b81b2e6c0a413619431863e7163977e835d
