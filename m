@@ -1,61 +1,52 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] treewide (darwin): fix or enable darwin build for many packages (8)
-Date: Mon, 22 Mar 2021 09:43:19 +0000
-Message-ID: <117190.c803920414@nixpkgs.nixlore.dev>
-In-Reply-To: <117190@nixpkgs.nixlore.dev>
-References: <117190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calamares: 3.2.36 -> 3.2.39
+Date: Mon, 22 Mar 2021 09:49:30 +0000
+Message-ID: <117169.c803925426@nixpkgs.nixlore.dev>
+In-Reply-To: <117169@nixpkgs.nixlore.dev>
+References: <117169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117190#issuecomment-803920414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117169#issuecomment-803925426
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117190` at 9398fc3c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 117169` at 8671b73a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages built successfully:
+  1 package built successfully:
 
-- clooj
-- rmtrash
-- urn
+- calamares
 
-  3 suggestions:
+  1 suggestion:
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
 
-Package does not have a maintainer. Consider adding yourself?
+util-linux is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
 
-Near pkgs/development/interpreters/clojure/clooj.nix:25:3:
+Near pkgs/tools/misc/calamares/default.nix:18:3:
 ```
    |
-25 |   meta = {
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/compilers/urn/default.nix:40:3:
-```
-   |
-40 |   installPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/interpreters/clojure/clooj.nix:19:3:
-```
-   |
-19 |   installPhase = ''
+18 |   buildInputs = [
    |   ^
 ```
 --------
 
-Result of `nixpkgs-review pr 117190` at 9398fc3c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 117169` at 8671b73a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built successfully:
 
-- rmtrash
+- calamares
+
+  1 suggestion:
+
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+util-linux is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/tools/misc/calamares/default.nix:18:3:
+```
+   |
+18 |   buildInputs = [
+   |   ^
+```
