@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symengine: 0.6.0 -> 0.7.0
-Date: Mon, 22 Mar 2021 21:30:46 +0000
-Message-ID: <116205.merged.1616448646@nixpkgs.nixlore.dev>
-In-Reply-To: <116205@nixpkgs.nixlore.dev>
-References: <116205@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_systemd:_allow_custom_unit_folders_to_be_config?= =?utf-8?q?ured_with_SYSTEMD=5FUNIT=E2=80=A6?=
+Date: Mon, 22 Mar 2021 21:58:49 +0000
+Message-ID: <116455.merged.1616450329@nixpkgs.nixlore.dev>
+In-Reply-To: <116455@nixpkgs.nixlore.dev>
+References: <116455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116205
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116455
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fdb83b81b2e6c0a413619431863e7163977e835d.
+Merged into master as 8fc942356501c14fc3e632c7c41ad3c26ac57a3d.
