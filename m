@@ -1,27 +1,34 @@
-From: "timor" <timor@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gatotray: init at 3.3
-Date: Mon, 22 Mar 2021 14:11:20 +0000
-Message-ID: <117224.rc598749789@nixpkgs.nixlore.dev>
-In-Reply-To: <117224.rc598721522@nixpkgs.nixlore.dev>
-References: <117224@nixpkgs.nixlore.dev> <117224.rc598721522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] one-password-cli: init at 1.8.0
+Date: Mon, 22 Mar 2021 14:16:05 +0000
+Message-ID: <117234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117224#discussion_r598749789
-X-GitHub-Login: timor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117234
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/gatotray/default.nix b/pkgs/tools/system/gatotray/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +         gchar* value = g_key_file_get_string(pref_file, "Options", s->description, &gerror);
-> +-        if(!gerror) *s->value = value;
-> ++        if (!gerror) *s->value = value;
-> ++        else *s->value = g_strdup(s->default_value);
-> +     }
-> +     preferences_changed();
-> + }
-> +EOF
+###### Motivation for this change
 
-Done.
+This adds the `one-password-cli` package, containing the `op` binary for
+command line usage of the 1Password secret manager product.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117234
+base-commit: 04a37553f2fcd6f2f513b8e81b7e8e20ebf62d2b
