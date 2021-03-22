@@ -1,19 +1,15 @@
-From: "storvik" <storvik@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libplctag: 2.3.5 -> 2.3.6
-Date: Mon, 22 Mar 2021 14:04:55 +0000
-Message-ID: <117211.r617560380@nixpkgs.nixlore.dev>
-In-Reply-To: <117211@nixpkgs.nixlore.dev>
-References: <117211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] abseil-cpp: build shared
+Date: Mon, 22 Mar 2021 14:07:19 +0000
+Message-ID: <117160.c804090225@nixpkgs.nixlore.dev>
+In-Reply-To: <117160@nixpkgs.nixlore.dev>
+References: <117160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117211#pullrequestreview-617560380
-X-GitHub-Login: storvik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117160#issuecomment-804090225
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: storvik <storvik@users.noreply.github.com>
+The `murmur` failure looks like it might be real. Was it fixed by the force push?
