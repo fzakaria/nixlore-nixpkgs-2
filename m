@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Submit/3dslicer binary
-Date: Sun, 21 Mar 2021 03:35:11 +0000
-Message-ID: <95514.closed.1616297711@nixpkgs.nixlore.dev>
-In-Reply-To: <95514@nixpkgs.nixlore.dev>
-References: <95514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-subtitles: init at 1.7.2
+Date: Mon, 22 Mar 2021 01:31:38 +0000
+Message-ID: <95098.rc598376062@nixpkgs.nixlore.dev>
+In-Reply-To: <95098.patch.6d693982a76d@nixpkgs.nixlore.dev>
+References: <95098@nixpkgs.nixlore.dev> <95098.patch.6d693982a76d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95514
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95098#discussion_r598376062
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/video/gnome-subtitles/default.nix b/pkgs/applications/video/gnome-subtitles/default.nix
+> @@ -0,0 +1,90 @@
+> +{ stdenv
+> +, fetchFromGitLab
+> +, autoreconfHook
+> +, pkgconfig
+
+```suggestion
+, pkg-config
+```
