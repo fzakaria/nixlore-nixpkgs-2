@@ -1,13 +1,13 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] inspircd: init at 3.9.0
-Date: Mon, 22 Mar 2021 09:30:51 +0000
-Message-ID: <117073.rc598550152@nixpkgs.nixlore.dev>
+Date: Mon, 22 Mar 2021 09:44:42 +0000
+Message-ID: <117073.rc598560136@nixpkgs.nixlore.dev>
 In-Reply-To: <117073.rc598281090@nixpkgs.nixlore.dev>
 References: <117073@nixpkgs.nixlore.dev> <117073.rc598281090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117073#discussion_r598550152
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117073#discussion_r598560136
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  ];
 > +  outputs = [ "bin" "lib" "man" "doc" "out" ];
 
-I never saw that attr before, usually the default is to put `bin` first and then it Just Works.
+I've seen that pattern sometimes of naming the default output `out` regardless of what is is and then doing some renaming, but it hardly matters. (I think in this case it'd even be `bin = "out"` bossibly?)
