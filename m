@@ -1,31 +1,33 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] apacheHttpdPackages: compile packages
-Date: Mon, 22 Mar 2021 19:19:36 +0000
-Message-ID: <117269.patch.6178d37883c2@nixpkgs.nixlore.dev>
-In-Reply-To: <117269@nixpkgs.nixlore.dev>
-References: <117269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.libapreq2: 2.13 -> 2.16
+Date: Mon, 22 Mar 2021 19:26:56 +0000
+Message-ID: <117270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117269/commits/6178d37883c267aafd0afe2da221a38e22957b4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117270
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+- version bump
+- CVE resolved, no need for patch anymore: https://nvd.nist.gov/vuln/detail/CVE-2019-12412
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ef6138d73e3e..e816757b7b26 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18009,7 +18009,7 @@ in
-     subversion = pkgs.subversion.override { httpServer = true; inherit apacheHttpd; };
-   };
- 
--  apacheHttpdPackages_2_4 = dontRecurseIntoAttrs (apacheHttpdPackagesFor pkgs.apacheHttpd_2_4 pkgs.apacheHttpdPackages_2_4);
-+  apacheHttpdPackages_2_4 = recurseIntoAttrs (apacheHttpdPackagesFor pkgs.apacheHttpd_2_4 pkgs.apacheHttpdPackages_2_4);
-   apacheHttpdPackages = apacheHttpdPackages_2_4;
- 
-   appdaemon = callPackage ../servers/home-assistant/appdaemon.nix { };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117270
+base-commit: d70781f1039a539599a63204787a9a67f8c01990
