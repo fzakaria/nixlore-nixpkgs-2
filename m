@@ -1,31 +1,62 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.09] mupdf: fix CVE-2021-3407
-Date: Mon, 22 Mar 2021 10:03:00 +0000
-Message-ID: <117199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mupdf: format expression
+Date: Mon, 22 Mar 2021 10:03:01 +0000
+Message-ID: <117199.patch.d06b79757bd6@nixpkgs.nixlore.dev>
+In-Reply-To: <117199@nixpkgs.nixlore.dev>
+References: <117199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117199/commits/d06b79757bd6ab73792e026810a422d9f3904f81
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit bb0a63e7e0b97bde5f652c44bd498669399ff6fe)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117199
-base-commit: f8929dce13e729357f31d5b2950cbb097744bed7
+ pkgs/applications/misc/mupdf/default.nix | 29 ++++++++++++------------
+ 1 file changed, 14 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
+index 836d970a2b55..f3d5719c3804 100644
+--- a/pkgs/applications/misc/mupdf/default.nix
++++ b/pkgs/applications/misc/mupdf/default.nix
+@@ -22,24 +22,23 @@ in stdenv.mkDerivation rec {
+     sha256 = "0rljl44y8p8hgaqializlyrgpij1wbnrzyp0ll5kcg7w05nylq48";
+   };
+ 
+-  patches =
+-    stdenv.lib.optional stdenv.isDarwin ./darwin.patch ++ [
++  patches = stdenv.lib.optional stdenv.isDarwin ./darwin.patch ++ [
+     (fetchpatch {
+-        name = "pdfocr.patch";
+-        url = "http://git.ghostscript.com/?p=mupdf.git;a=patch;h=a507b139adf37d2c742e039815601cdc2aa00a84";
+-        sha256 = "1fx6pdgwrbk3bqsx53764d61llfj9s5q8lxqkna7mjnp7mg4krj3";
+-      })
++      name = "pdfocr.patch";
++      url = "http://git.ghostscript.com/?p=mupdf.git;a=patch;h=a507b139adf37d2c742e039815601cdc2aa00a84";
++      sha256 = "1fx6pdgwrbk3bqsx53764d61llfj9s5q8lxqkna7mjnp7mg4krj3";
++    })
+     (fetchpatch {
+-        name = "pdf-layer.patch";
+-        url = "http://git.ghostscript.com/?p=mupdf.git;a=patch;h=b82e9b6d6b46877e5c3763cc3bc641c66fa7eb54";
+-        sha256 = "0ma8jq8d9a0mf26qjklgi4gdaflpjik1br1nhafzvjz7ccl56ksm";
+-      })
++      name = "pdf-layer.patch";
++      url = "http://git.ghostscript.com/?p=mupdf.git;a=patch;h=b82e9b6d6b46877e5c3763cc3bc641c66fa7eb54";
++      sha256 = "0ma8jq8d9a0mf26qjklgi4gdaflpjik1br1nhafzvjz7ccl56ksm";
++    })
+     (fetchpatch {
+-        name = "pixmap.patch";
+-        url = "http://git.ghostscript.com/?p=mupdf.git;a=patch;h=32e4e8b4bcbacbf92af7c88337efae21986d9603";
+-        sha256 = "1zqkxgwrhcwsdya98pcmpq2815jjmv3fwsp0sba9f5nq5xi6whbj";
+-      })
+-    ];
++      name = "pixmap.patch";
++      url = "http://git.ghostscript.com/?p=mupdf.git;a=patch;h=32e4e8b4bcbacbf92af7c88337efae21986d9603";
++      sha256 = "1zqkxgwrhcwsdya98pcmpq2815jjmv3fwsp0sba9f5nq5xi6whbj";
++    })
++  ];
+ 
+   postPatch = ''
+     sed -i "s/__OPENJPEG__VERSION__/${openJpegVersion}/" source/fitz/load-jpx.c
