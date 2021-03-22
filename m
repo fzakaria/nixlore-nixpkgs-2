@@ -1,27 +1,53 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swaycwd: init at 0.0.1
-Date: Mon, 22 Mar 2021 20:04:09 +0000
-Message-ID: <117176.rc599036896@nixpkgs.nixlore.dev>
-In-Reply-To: <117176.rc599033135@nixpkgs.nixlore.dev>
-References: <117176@nixpkgs.nixlore.dev> <117176.rc599033135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e2fsprogs: fix darwin build
+Date: Mon, 22 Mar 2021 20:05:48 +0000
+Message-ID: <117266.c804358076@nixpkgs.nixlore.dev>
+In-Reply-To: <117266@nixpkgs.nixlore.dev>
+References: <117266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117176#discussion_r599036896
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117266#issuecomment-804358076
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/wayland/swaycwd/default.nix b/pkgs/tools/wayland/swaycwd/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +      hash = "sha256-MkyY3wWByQo0l0J28xKDfGtxfazVPRyZHCObl9Fszh4=";
-> +    };
-> +
-> +    configurePhase = ''
-> +        {
-> +        echo 'let enabledShells: seq[string] = @${builtins.toJSON enableShells}'
-> +        echo 'export enabledShells'
-> +        } | tee shells.nim
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-is it really necessary to have the additionally debug output from `tee`?
+Result of `nixpkgs-review pr 117266` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+19 packages marked as broken and skipped:
+
+- almanah
+- alpine-make-vm-image
+- bedup
+- btrbk
+- cloud-init
+- cloud-utils
+- dockle
+- fwanalyzer
+- gnome-recipes
+- gnome3.nautilus-python
+- malcontent-ui
+- mate.mate-utils
+- multibootusb
+- passExtensions.pass-tomb
+- python38Packages.bedup
+- python39Packages.bedup
+- qemu_xen
+- qemu_xen_4_10
+- udiskie
+
+  2 packages failed to build and already failed to build on hydra master:
+
+- diffoscope: log was empty
+- e2fsprogs: plain log <https://termbin.com/yyd5>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/a60188c430dd968dba74b6367d591013/raw/index.html>
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+e2fsprogs:
+
+warning: EvalError
+Cannot evaluate attribute ‘e2fsprogs’ in ‘/nix/store/0shm63vnr42khjk1ghp0g80m4aa3bhl6-nixpkgs’.
