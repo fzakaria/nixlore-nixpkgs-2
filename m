@@ -1,18 +1,15 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 100: openssl-1.1.1j: 2 advisories [9.8]
-Date: Mon, 22 Mar 2021 22:02:19 +0000
-Message-ID: <116905.c804425076@nixpkgs.nixlore.dev>
-In-Reply-To: <116905@nixpkgs.nixlore.dev>
-References: <116905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.findlib: 1.8.1 -> 1.9.1
+Date: Mon, 22 Mar 2021 22:04:39 +0000
+Message-ID: <116770.c804426136@nixpkgs.nixlore.dev>
+In-Reply-To: <116770@nixpkgs.nixlore.dev>
+References: <116770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116905#issuecomment-804425076
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116770#issuecomment-804426136
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-another one (upcoming, currently undisclosed): https://mta.openssl.org/pipermail/openssl-announce/2021-March/000196.html
-Gentoo Bug entry for reference: https://bugs.gentoo.org/777681
-
-**edit**: sorry, didn't noticed this was only about ruby.
+/rebase staging
