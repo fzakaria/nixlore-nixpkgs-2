@@ -1,16 +1,19 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gnustep-base pulls in clang, llvm-lib and a bunch of -dev deps
-Date: Mon, 22 Mar 2021 11:14:50 +0000
-Message-ID: <117208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] abseil-cpp: build shared
+Date: Mon, 22 Mar 2021 11:15:07 +0000
+Message-ID: <117160.r617402911@nixpkgs.nixlore.dev>
+In-Reply-To: <117160@nixpkgs.nixlore.dev>
+References: <117160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117208
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117160#pullrequestreview-617402911
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As the subject says on latest unstable.
+Approved.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/117208
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
