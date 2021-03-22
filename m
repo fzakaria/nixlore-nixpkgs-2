@@ -1,32 +1,30 @@
-From: "rguevara84" <rguevara84@users.noreply.github.com>
+From: "Ricardo G" <fuzztkd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] velero: add darwin as supported platform
-Date: Mon, 22 Mar 2021 20:48:13 +0000
-Message-ID: <117278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] velero: add darwin as supported platform
+Date: Mon, 22 Mar 2021 20:48:14 +0000
+Message-ID: <117278.patch.c444a4a3ed29@nixpkgs.nixlore.dev>
+In-Reply-To: <117278@nixpkgs.nixlore.dev>
+References: <117278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117278/commits/c444a4a3ed29725b440f2d8f1aa0d3613fbb6cf2
 X-GitHub-Login: rguevara84
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Velero supports Linux and darwin
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117278
-base-commit: fdb83b81b2e6c0a413619431863e7163977e835d
+ pkgs/applications/networking/cluster/velero/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/cluster/velero/default.nix b/pkgs/applications/networking/cluster/velero/default.nix
+index 6b878cec9279..daa9f486bf7d 100644
+--- a/pkgs/applications/networking/cluster/velero/default.nix
++++ b/pkgs/applications/networking/cluster/velero/default.nix
+@@ -40,6 +40,6 @@ buildGoModule rec {
+       "https://github.com/vmware-tanzu/velero/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = [ maintainers.mbode maintainers.bryanasdev000 ];
+-    platforms = platforms.linux;
++    platforms = platforms.linux ++ platforms.darwin;
+   };
+ }
