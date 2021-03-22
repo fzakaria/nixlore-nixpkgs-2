@@ -1,47 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gleam: 0.14.2 -> 0.14.3
-Date: Mon, 22 Mar 2021 08:29:54 +0000
-Message-ID: <117185.patch.8a55c90c165a@nixpkgs.nixlore.dev>
-In-Reply-To: <117185@nixpkgs.nixlore.dev>
-References: <117185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fet-sh: 1.8 -> 1.9
+Date: Mon, 22 Mar 2021 08:32:39 +0000
+Message-ID: <117184.c803870052@nixpkgs.nixlore.dev>
+In-Reply-To: <117184@nixpkgs.nixlore.dev>
+References: <117184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117185/commits/8a55c90c165ab23ff5f8b85fbd7dabdcfafadd9b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117184#issuecomment-803870052
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/gleam/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 117184` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/compilers/gleam/default.nix b/pkgs/development/compilers/gleam/default.nix
-index b371cadb1dbf..50031f5acdc6 100644
---- a/pkgs/development/compilers/gleam/default.nix
-+++ b/pkgs/development/compilers/gleam/default.nix
-@@ -2,13 +2,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gleam";
--  version = "0.14.2";
-+  version = "0.14.3";
- 
-   src = fetchFromGitHub {
-     owner = "gleam-lang";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-C56aM3FFnjtTQawQOnITVGXK5XSA/Pk7surt8MJHZK0=";
-+    sha256 = "sha256-NCLPatJWpvYKM+QdJB/Gfldlz5MQynWZB8o4x4cf5cA=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [ openssl ] ++
-     lib.optionals stdenv.isDarwin [ Security ];
- 
--  cargoSha256 = "sha256-AkkXV1cOM5YFvG5dUt7VarSzWyBZmvFMW08n1KqSAxY=";
-+  cargoSha256 = "sha256-Tvb6QJubV8FS8UER++bEhst7Z0hVw42TCl+wOzZzi8Y=";
- 
-   meta = with lib; {
-     description = "A statically typed language for the Erlang VM";
+  1 package built:
+
+- fet-sh
