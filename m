@@ -1,22 +1,27 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "arapov" <arapov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghdl: fix llvm backend, add passthru.tests
-Date: Mon, 22 Mar 2021 06:52:02 +0000
-Message-ID: <101423.rc598460797@nixpkgs.nixlore.dev>
-In-Reply-To: <101423.rc598352360@nixpkgs.nixlore.dev>
-References: <101423@nixpkgs.nixlore.dev> <101423.rc598352360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] uboot: init (firmwareOdroidC2/C4, ubootOdroidC4) Hardkernel's Odroid C4 and Odroid C2 board support, drop Armbian dependency
+Date: Mon, 22 Mar 2021 08:06:29 +0000
+Message-ID: <101454.rc598494793@nixpkgs.nixlore.dev>
+In-Reply-To: <101454.rc598365024@nixpkgs.nixlore.dev>
+References: <101454@nixpkgs.nixlore.dev> <101454.rc598365024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101423#discussion_r598460797
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101454#discussion_r598494793
+X-GitHub-Login: arapov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghdl/default.nix b/pkgs/development/compilers/ghdl/default.nix
-> @@ -17,6 +17,7 @@ stdenv.mkDerivation rec {
->    LIBRARY_PATH = "${stdenv.cc.libc}/lib";
->  
->    buildInputs = [ gnat zlib ] ++ lib.optional (backend == "llvm") [ llvm ];
-> +  propagatedBuildInputs = [] ++ lib.optional (backend == "llvm") [ zlib ];
+> diff --git a/pkgs/misc/meson64-tools/default.nix b/pkgs/misc/meson64-tools/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  '';
+> +
+> +  makeFlags = [ "PREFIX=$(out)/bin" ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/angerman/meson64-tools";
+> +    description = "Tools for Amlogic Meson ARM64 platforms";
+> +    maintainers = with maintainers; [ aarapov ];
 
-Done.
+There is no license specified. Relevant [issue](https://github.com/angerman/meson64-tools/issues/2) in meson64-tools repository is opened. As long as we don't know - it is **unfree**.
