@@ -1,93 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libftdi1: 1.4 -> 1.5
-Date: Mon, 22 Mar 2021 19:16:36 +0000
-Message-ID: <117242.c804328371@nixpkgs.nixlore.dev>
-In-Reply-To: <117242@nixpkgs.nixlore.dev>
-References: <117242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] apacheHttpdPackages: drop mod_evasive, use recurseIntoAttrs for apacheHttpdPackages
+Date: Mon, 22 Mar 2021 19:19:34 +0000
+Message-ID: <117269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117242#issuecomment-804328371
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117269
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117242` at a877d65d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+- ~~version bump for `mod_perl`~~ (see #117420)
+- drop `mod_evasive`... looks this was missed a few years back when we dropped support for `apacheHttpd-2.2`
+- include `apacheHttpdPackages` in the binary cache, though I'm not sure about this one given the `mod_evasive` attribute `throw`s now ... anyone know about that? :man_shrugging:
 
-  23 packages skipped due to time constraints:
+###### Things done
 
-- dvdstyler
-- glasgow (python38Packages.glasgow)
-- kodi (kodiPackages.kodi)
-- kodi-gbm
-- kodi-wayland
-- kodiPackages.inputstream-adaptive
-- kodiPackages.joystick
-- kodiPackages.kodi-platform
-- kodiPackages.netflix
-- kodiPackages.pvr-hdhomerun
-- ...
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  38 packages built successfully:
-
-- arachne-pnr
-- audacious (audaciousQt5)
-- avrdude
-- avrdudess
-- blackmagic
-- cadence
-- collectd
-- collectd-data
-- fbida
-- fgallery
-- flashrom
-- fujprog
-- geeqie
-- gjay
-- icestorm
-- indi-3rdparty
-- indi-full
-- ino
-- libftdi1
-- libsigrok
-- libsigrok-0-3-0
-- libsigrokdecode
-- lirc (python38Packages.lirc)
-- openfpgaloader
-- openocd
-- paprefs
-- phd2
-- pulseaudio-hsphfpd
-- pulseaudio-modules-bt
-- pulseaudioFull
-- pulseview
-- python38Packages.pylibftdi
-- python39Packages.lirc
-- python39Packages.pylibftdi
-- sd-mux-ctrl
-- sigrok-cli
-- urjtag
-- xineUI
-
-  2 suggestions:
-
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-swig is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/development/libraries/libftdi/1.x.nix:35:3:
-```
-   |
-35 |   buildInputs = [ libconfuse ]
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/development/tools/misc/blackmagic/default.nix:52:3:
-```
-   |
-52 |   buildPhase = "${stdenv.shell} ${./helper.sh}";
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117269
+base-commit: 39cd45c6086007b9a733819d719ccb85fda80afb
