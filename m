@@ -1,30 +1,30 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] manuskript: expand platforms to unix
-Date: Mon, 22 Mar 2021 08:48:06 +0000
-Message-ID: <117190.patch.d830ceb9675e@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] bento4: expand platforms to unix
+Date: Mon, 22 Mar 2021 08:48:07 +0000
+Message-ID: <117190.patch.062e1ffa1ba9@nixpkgs.nixlore.dev>
 In-Reply-To: <117190@nixpkgs.nixlore.dev>
 References: <117190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117190/commits/d830ceb9675e6c8dee968b95000ee7329cdc2130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117190/commits/062e1ffa1ba918c2c94a5988c60765247c0aa95c
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/manuskript/default.nix | 2 +-
+ pkgs/tools/video/bento4/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/manuskript/default.nix b/pkgs/applications/editors/manuskript/default.nix
-index 49dafe8fc1a3..3d3fa196117f 100644
---- a/pkgs/applications/editors/manuskript/default.nix
-+++ b/pkgs/applications/editors/manuskript/default.nix
-@@ -57,6 +57,6 @@ python3Packages.buildPythonApplication rec {
-     '';
-     license = lib.licenses.gpl3;
-     maintainers = [ lib.maintainers.steveej ];
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.unix;
+diff --git a/pkgs/tools/video/bento4/default.nix b/pkgs/tools/video/bento4/default.nix
+index d096f834ba1b..6ee7c844994e 100644
+--- a/pkgs/tools/video/bento4/default.nix
++++ b/pkgs/tools/video/bento4/default.nix
+@@ -30,6 +30,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ makefu ];
+     broken = stdenv.isAarch64;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
    };
  }
