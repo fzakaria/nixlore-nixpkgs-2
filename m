@@ -1,17 +1,27 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-valgrind: upgrade to 2.0.0; shellhub-agent: upgrade to 0.6.0
-Date: Mon, 22 Mar 2021 23:27:20 +0000
-Message-ID: <117249.c804461666@nixpkgs.nixlore.dev>
-In-Reply-To: <117249@nixpkgs.nixlore.dev>
-References: <117249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] digitemp: init at 3.7.2
+Date: Mon, 22 Mar 2021 23:29:24 +0000
+Message-ID: <117151.rc599142420@nixpkgs.nixlore.dev>
+In-Reply-To: <117151.patch.0806919713a6@nixpkgs.nixlore.dev>
+References: <117151@nixpkgs.nixlore.dev> <117151.patch.0806919713a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117249#issuecomment-804461666
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117151#discussion_r599142420
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The test failure might be fixable by patching the vendored `assert_cmd` sources. https://docs.rs/assert_cmd/1.0.3/src/assert_cmd/cargo.rs.html#198-200
+> diff --git a/pkgs/tools/misc/digitemp/default.nix b/pkgs/tools/misc/digitemp/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    repo = "digitemp";
+> +    rev = "v${version}";
+> +    sha256 = "19zka5fcdxhhginaspak76l984iqq9v2j6qrwvi5mvca7bcj8f72";
+> +  };
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  preBuild = ''
 
-Not really; I checked with `nix-shell` and it needs to have the `valgrind` as input. I just don't know how to add it to the tests phase.
+you don't need this. when building in a sandbox you can get a clean environment.
