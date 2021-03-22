@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] maintainers/teams: add kodi team
-Date: Mon, 22 Mar 2021 01:39:49 +0000
-Message-ID: <116806.merged.1616377189@nixpkgs.nixlore.dev>
-In-Reply-To: <116806@nixpkgs.nixlore.dev>
-References: <116806@nixpkgs.nixlore.dev>
+Subject: Re: Julia 1.6.0
+Date: Mon, 22 Mar 2021 01:41:49 +0000
+Message-ID: <116697.c803707669@nixpkgs.nixlore.dev>
+In-Reply-To: <116697@nixpkgs.nixlore.dev>
+References: <116697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116806
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116697#issuecomment-803707669
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74ade33ccc2d3ad8b6662451ff498665bed41f6f.
+Ooh, good catch. I'll give that a try and report back before going to bed tonight :-)
