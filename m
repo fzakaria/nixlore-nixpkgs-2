@@ -1,22 +1,31 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshfs: add darwin build
-Date: Mon, 22 Mar 2021 12:36:02 +0000
-Message-ID: <117217.c804027604@nixpkgs.nixlore.dev>
-In-Reply-To: <117217@nixpkgs.nixlore.dev>
-References: <117217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.easygui: fix build
+Date: Mon, 22 Mar 2021 12:39:06 +0000
+Message-ID: <117220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117217#issuecomment-804027604
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117220
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds but errors when run:
-```ShellSession
-$ ./result/bin/sshfs 
-dyld: Library not loaded: /usr/local/lib/libfuse.2.dylib
-  Referenced from: /Users/siraben/Git/forks/nixpkgs/./result/bin/sshfs
-  Reason: image not found
-[1]    92299 abort      ./result/bin/sshfs
-```
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117220
+base-commit: f2b936edf58e999637927994244d3cad5aef84d9
