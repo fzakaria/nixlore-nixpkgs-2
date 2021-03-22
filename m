@@ -1,27 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dasel: 1.13.4 -> 1.13.5
-Date: Mon, 22 Mar 2021 19:55:15 +0000
-Message-ID: <117250.rc599030985@nixpkgs.nixlore.dev>
-In-Reply-To: <117250.patch.57ca40976cce@nixpkgs.nixlore.dev>
-References: <117250@nixpkgs.nixlore.dev> <117250.patch.57ca40976cce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xandikos: 0.2.5 -> 0.2.6
+Date: Mon, 22 Mar 2021 19:56:04 +0000
+Message-ID: <117252.rc599031561@nixpkgs.nixlore.dev>
+In-Reply-To: <117252.patch.1ed8af4b9928@nixpkgs.nixlore.dev>
+References: <117252@nixpkgs.nixlore.dev> <117252.patch.1ed8af4b9928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117250#discussion_r599030985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117252#discussion_r599031561
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/dasel/default.nix b/pkgs/applications/misc/dasel/default.nix
-> @@ -5,13 +5,13 @@
-> [...]
->      owner = "TomWright";
->      repo = pname;
->      rev = "v${version}";
-> -    sha256 = "sha256-4/67GwNIRcbC6qYe5s8DD16b2uVcG0DI1ScQk31Ffk0=";
-> +    sha256 = "sha256-Fy202w1lUrymnpnCmWwnbpMsda7JrZ3B0c+a9UtKsSA=";
->    };
+> diff --git a/pkgs/servers/xandikos/default.nix b/pkgs/servers/xandikos/default.nix
+> @@ -27,10 +27,6 @@ python3Packages.buildPythonApplication rec {
 >  
->    vendorSha256 = "sha256-BdX4DO77mIf/+aBdkNVFUzClsIml1UMcgvikDbbdgcY=";
+>    nativeBuildInputs = [ installShellFiles ];
+>  
+> -  postInstall = ''
+> -    installManPage xandikos.1
+> -  '';
 
-Is this hash still correct?
+Why was this removed? If it is no longer requires also remove the nativeBuildInput.
