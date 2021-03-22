@@ -1,40 +1,22 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codeowners: add sternenseemann for haskell
-Date: Mon, 22 Mar 2021 21:10:08 +0000
-Message-ID: <117281.patch.15af1182d24e@nixpkgs.nixlore.dev>
-In-Reply-To: <117281@nixpkgs.nixlore.dev>
-References: <117281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-rust-crate: disable incremental build
+Date: Mon, 22 Mar 2021 21:10:34 +0000
+Message-ID: <117277.c804397410@nixpkgs.nixlore.dev>
+In-Reply-To: <117277@nixpkgs.nixlore.dev>
+References: <117277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117281/commits/15af1182d24e10745ab321e532ff1867cb2863e6
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117277#issuecomment-804397410
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I want to get notified about haskell PRs.
----
- .github/CODEOWNERS | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 117277` at b3a33403 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 048218a6d49b..1d3d51cda713 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -79,11 +79,11 @@
- /pkgs/development/tools/poetry2nix @adisbladis
- 
- # Haskell
--/pkgs/development/compilers/ghc                       @cdepillabout
--/pkgs/development/haskell-modules		      @cdepillabout
--/pkgs/development/haskell-modules/default.nix	      @cdepillabout
--/pkgs/development/haskell-modules/generic-builder.nix @cdepillabout
--/pkgs/development/haskell-modules/hoogle.nix	      @cdepillabout
-+/pkgs/development/compilers/ghc                       @cdepillabout @sternenseemann
-+/pkgs/development/haskell-modules		      @cdepillabout @sternenseemann
-+/pkgs/development/haskell-modules/default.nix	      @cdepillabout @sternenseemann
-+/pkgs/development/haskell-modules/generic-builder.nix @cdepillabout @sternenseemann
-+/pkgs/development/haskell-modules/hoogle.nix	      @cdepillabout @sternenseemann
- 
- # Perl
- /pkgs/development/interpreters/perl @volth @stigtsp
+  4 packages built successfully:
+
+- cargo-download
+- carnix
+- systemfd
+- toml2nix
