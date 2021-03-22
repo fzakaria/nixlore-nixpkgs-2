@@ -1,15 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab: Always restart gitlab.service
-Date: Mon, 22 Mar 2021 18:30:44 +0000
-Message-ID: <117261.c804295812@nixpkgs.nixlore.dev>
-In-Reply-To: <117261@nixpkgs.nixlore.dev>
-References: <117261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.easygui: fix build
+Date: Mon, 22 Mar 2021 18:31:06 +0000
+Message-ID: <117220.c804296046@nixpkgs.nixlore.dev>
+In-Reply-To: <117220@nixpkgs.nixlore.dev>
+References: <117220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117261#issuecomment-804295812
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117220#issuecomment-804296046
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm I'm not sure about this. I have an instance running for >24h with puma and the service is still (or rather again) running. I would assume the worker processes are restarted by the main process when they are killed and systemd isn't involved in this, since the killed worker processes are not at the top of the process hierarchy of the service.
+Result of `nixpkgs-review pr 117220` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- python38Packages.easygui
+- python39Packages.easygui
+- rapid-photo-downloader
