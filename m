@@ -1,17 +1,19 @@
-From: "q60" <q60@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] disfetch: 1.20 -> 1.21
-Date: Mon, 22 Mar 2021 10:58:42 +0000
-Message-ID: <117173.r617389109@nixpkgs.nixlore.dev>
-In-Reply-To: <117173@nixpkgs.nixlore.dev>
-References: <117173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gleam: 0.14.2 -> 0.14.3
+Date: Mon, 22 Mar 2021 11:01:26 +0000
+Message-ID: <117185.c803973889@nixpkgs.nixlore.dev>
+In-Reply-To: <117185@nixpkgs.nixlore.dev>
+References: <117185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117173#pullrequestreview-617389109
-X-GitHub-Login: q60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117185#issuecomment-803973889
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 117185` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: q60 <q60@users.noreply.github.com>
+  1 package built:
+
+- gleam
