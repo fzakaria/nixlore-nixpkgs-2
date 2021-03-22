@@ -1,13 +1,13 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.redhat.java: init at 0.76.0
-Date: Mon, 22 Mar 2021 22:14:06 +0000
-Message-ID: <116941.rc599110860@nixpkgs.nixlore.dev>
+Date: Mon, 22 Mar 2021 22:18:13 +0000
+Message-ID: <116941.rc599112789@nixpkgs.nixlore.dev>
 In-Reply-To: <116941.rc599097521@nixpkgs.nixlore.dev>
 References: <116941@nixpkgs.nixlore.dev> <116941.rc599097521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116941#discussion_r599110860
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116941#discussion_r599112789
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          license = lib.licenses.epl20;
 > +          broken = lib.versionAtLeast "11" jdk.version;
 
-#117291
+Thank you
