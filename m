@@ -1,27 +1,210 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add pname into python-modules/mxnet
-Date: Sun, 21 Mar 2021 23:25:54 +0000
-Message-ID: <117101.rc598355625@nixpkgs.nixlore.dev>
-In-Reply-To: <117101.patch.c797e205b325@nixpkgs.nixlore.dev>
-References: <117101@nixpkgs.nixlore.dev> <117101.patch.c797e205b325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zen-kernels: 5.11.5 -> 5.11.8
+Date: Mon, 22 Mar 2021 00:43:41 +0000
+Message-ID: <117107.c803693840@nixpkgs.nixlore.dev>
+In-Reply-To: <117107@nixpkgs.nixlore.dev>
+References: <117107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117101#discussion_r598355625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117107#issuecomment-803693840
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mxnet/default.nix b/pkgs/development/python-modules/mxnet/default.nix
-> @@ -9,7 +9,7 @@
->  }:
->  
->  buildPythonPackage {
-> -  inherit (pkgs.mxnet) name version src meta;
-> +  inherit (pkgs.mxnet) name pname version src meta;
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-```suggestion
-  inherit (pkgs.mxnet) pname version src meta;
+Result of `nixpkgs-review pr 117107` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+18 packages marked as broken and skipped:
+
+- linuxPackages_lqx.ixgbevf
+- linuxPackages_lqx.lttng-modules
+- linuxPackages_lqx.ndiswrapper
+- linuxPackages_lqx.nvidia_x11_legacy304
+- linuxPackages_lqx.phc-intel
+- linuxPackages_lqx.r8125
+- linuxPackages_lqx.rtl8723bs
+- linuxPackages_lqx.sch_cake
+- linuxPackages_lqx.tbs
+- linuxPackages_zen.ixgbevf
+- linuxPackages_zen.lttng-modules
+- linuxPackages_zen.ndiswrapper
+- linuxPackages_zen.nvidia_x11_legacy304
+- linuxPackages_zen.phc-intel
+- linuxPackages_zen.r8125
+- linuxPackages_zen.rtl8723bs
+- linuxPackages_zen.sch_cake
+- linuxPackages_zen.tbs
+
+  34 packages failed to build and already failed to build on hydra master:
+
+- linuxPackages_lqx.anbox: log was empty
+- linuxPackages_lqx.chipsec: log was empty
+- linuxPackages_lqx.cryptodev: log was empty
+- linuxPackages_lqx.dpdk: log was empty
+- linuxPackages_lqx.ena: log was empty
+- linuxPackages_lqx.evdi: log was empty
+- linuxPackages_lqx.mbp2018-bridge-drv: log was empty
+- linuxPackages_lqx.mxu11x0: log was empty
+- linuxPackages_lqx.openafs_1_9: log was empty
+- linuxPackages_lqx.rtl8192eu: log was empty
+- linuxPackages_lqx.rtl8812au: log was empty
+- linuxPackages_lqx.rtl8814au: log was empty
+- linuxPackages_lqx.rtl8821au: log was empty
+- linuxPackages_lqx.rtl88x2bu: log was empty
+- linuxPackages_lqx.rtl88xxau-aircrack: log was empty
+- linuxPackages_lqx.rtlwifi_new: log was empty
+- linuxPackages_lqx.virtualboxGuestAdditions: log was empty
+- linuxPackages_zen.anbox: log was empty
+- linuxPackages_zen.chipsec: log was empty
+- linuxPackages_zen.cryptodev: log was empty
+- linuxPackages_zen.dpdk: log was empty
+- linuxPackages_zen.ena: log was empty
+- linuxPackages_zen.evdi: log was empty
+- linuxPackages_zen.mbp2018-bridge-drv: log was empty
+- linuxPackages_zen.mxu11x0: log was empty
+- linuxPackages_zen.openafs_1_9: log was empty
+- linuxPackages_zen.rtl8192eu: log was empty
+- linuxPackages_zen.rtl8812au: log was empty
+- linuxPackages_zen.rtl8814au: log was empty
+- linuxPackages_zen.rtl8821au: log was empty
+- linuxPackages_zen.rtl88x2bu: log was empty
+- linuxPackages_zen.rtl88xxau-aircrack: log was empty
+- linuxPackages_zen.rtlwifi_new: log was empty
+- linuxPackages_zen.virtualboxGuestAdditions: log was empty
+
+  12 packages failed to build and are new build failures:
+
+- linuxPackages_lqx.amdgpu-pro: log was empty
+- linuxPackages_lqx.mwprocapture: log was empty
+- linuxPackages_lqx.nvidia_x11_beta: log was empty
+- linuxPackages_lqx.nvidia_x11_legacy340: log was empty
+- linuxPackages_lqx.nvidia_x11_legacy390: log was empty
+- linuxPackages_lqx.nvidia_x11_vulkan_beta: log was empty
+- linuxPackages_zen.amdgpu-pro: log was empty
+- linuxPackages_zen.mwprocapture: log was empty
+- linuxPackages_zen.nvidia_x11_beta: log was empty
+- linuxPackages_zen.nvidia_x11_legacy340: log was empty
+- linuxPackages_zen.nvidia_x11_legacy390: log was empty
+- linuxPackages_zen.nvidia_x11_vulkan_beta: log was empty
+
+100 packages built:
+
+- linuxPackages_lqx.acpi_call
+- linuxPackages_lqx.akvcam
+- linuxPackages_lqx.asus-wmi-sensors
+- linuxPackages_lqx.batman_adv
+- linuxPackages_lqx.bbswitch
+- linuxPackages_lqx.bcc
+- linuxPackages_lqx.bpftrace
+- linuxPackages_lqx.broadcom_sta
+- linuxPackages_lqx.can-isotp
+- linuxPackages_lqx.cpupower
+- linuxPackages_lqx.ddcci-driver
+- linuxPackages_lqx.digimend
+- linuxPackages_lqx.facetimehd
+- linuxPackages_lqx.fwts-efi-runtime
+- linuxPackages_lqx.gcadapter-oc-kmod
+- linuxPackages_lqx.hyperv-daemons
+- linuxPackages_lqx.intel-speed-select
+- linuxPackages_lqx.it87
+- linuxPackages_lqx.jool
+- linux_lqx (linuxPackages_lqx.kernel)
+- linuxPackages_lqx.mba6x_bl
+- linuxPackages_lqx.netatop
+- linuxPackages_lqx.nvidia_x11
+- linuxPackages_lqx.nvidiabl
+- linuxPackages_lqx.oci-seccomp-bpf-hook
+- linuxPackages_lqx.openafs (linuxPackages_lqx.openafs_1_8)
+- linuxPackages_lqx.openrazer
+- linuxPackages_lqx.perf
+- linuxPackages_lqx.ply
+- linuxPackages_lqx.r8168
+- linuxPackages_lqx.rtl8821ce
+- linuxPackages_lqx.rtl8821cu
+- linuxPackages_lqx.sysdig
+- linuxPackages_lqx.system76
+- linuxPackages_lqx.system76-acpi
+- linuxPackages_lqx.system76-io
+- linuxPackages_lqx.systemtap
+- linuxPackages_lqx.tmon
+- linuxPackages_lqx.tp_smapi
+- linuxPackages_lqx.turbostat
+- linuxPackages_lqx.tuxedo-keyboard
+- linuxPackages_lqx.usbip
+- linuxPackages_lqx.v4l2loopback
+- linuxPackages_lqx.v86d
+- linuxPackages_lqx.vhba
+- linuxPackages_lqx.virtualbox
+- linuxPackages_lqx.x86_energy_perf_policy
+- linuxPackages_lqx.xpadneo
+- linuxPackages_lqx.zenpower
+- linuxPackages_lqx.zfs (linuxPackages_lqx.zfsStable ,linuxPackages_lqx.zfsUnstable)
+- linuxPackages_zen.acpi_call
+- linuxPackages_zen.akvcam
+- linuxPackages_zen.asus-wmi-sensors
+- linuxPackages_zen.batman_adv
+- linuxPackages_zen.bbswitch
+- linuxPackages_zen.bcc
+- linuxPackages_zen.bpftrace
+- linuxPackages_zen.broadcom_sta
+- linuxPackages_zen.can-isotp
+- linuxPackages_zen.cpupower
+- linuxPackages_zen.ddcci-driver
+- linuxPackages_zen.digimend
+- linuxPackages_zen.facetimehd
+- linuxPackages_zen.fwts-efi-runtime
+- linuxPackages_zen.gcadapter-oc-kmod
+- linuxPackages_zen.hyperv-daemons
+- linuxPackages_zen.intel-speed-select
+- linuxPackages_zen.it87
+- linuxPackages_zen.jool
+- linux_zen (linuxPackages_zen.kernel)
+- linuxPackages_zen.mba6x_bl
+- linuxPackages_zen.netatop
+- linuxPackages_zen.nvidia_x11
+- linuxPackages_zen.nvidiabl
+- linuxPackages_zen.oci-seccomp-bpf-hook
+- linuxPackages_zen.openafs (linuxPackages_zen.openafs_1_8)
+- linuxPackages_zen.openrazer
+- linuxPackages_zen.perf
+- linuxPackages_zen.ply
+- linuxPackages_zen.r8168
+- linuxPackages_zen.rtl8821ce
+- linuxPackages_zen.rtl8821cu
+- linuxPackages_zen.sysdig
+- linuxPackages_zen.system76
+- linuxPackages_zen.system76-acpi
+- linuxPackages_zen.system76-io
+- linuxPackages_zen.systemtap
+- linuxPackages_zen.tmon
+- linuxPackages_zen.tp_smapi
+- linuxPackages_zen.turbostat
+- linuxPackages_zen.tuxedo-keyboard
+- linuxPackages_zen.usbip
+- linuxPackages_zen.v4l2loopback
+- linuxPackages_zen.v86d
+- linuxPackages_zen.vhba
+- linuxPackages_zen.virtualbox
+- linuxPackages_zen.x86_energy_perf_policy
+- linuxPackages_zen.xpadneo
+- linuxPackages_zen.zenpower
+- linuxPackages_zen.zfs (linuxPackages_zen.zfsStable ,linuxPackages_zen.zfsUnstable)
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+linuxPackages_lqx.acpi_call:
+
+warning: license-missing
+Package is missing a license
+
+Near pkgs/os-specific/linux/acpi-call/default.nix:27:3:
 ```
-
-otherwise we overwrite name possible with unexpected results if we have change the version to something else.
+   |
+27 |   meta = with lib; {
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md
