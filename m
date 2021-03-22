@@ -1,37 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmake: 3.19.6 -> 3.19.7
-Date: Mon, 22 Mar 2021 21:07:16 +0000
-Message-ID: <117280.patch.7eac4524846b@nixpkgs.nixlore.dev>
-In-Reply-To: <117280@nixpkgs.nixlore.dev>
-References: <117280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] codeowners: add sternenseemann for haskell
+Date: Mon, 22 Mar 2021 21:10:07 +0000
+Message-ID: <117281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117280/commits/7eac4524846b8efbe93d0cc48b2713b3fbf4565d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117281
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/cmake/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I want to get notified about haskell PRs.
 
-diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
-index 65e1b553875b..d14605074660 100644
---- a/pkgs/development/tools/build-managers/cmake/default.nix
-+++ b/pkgs/development/tools/build-managers/cmake/default.nix
-@@ -20,12 +20,12 @@ stdenv.mkDerivation (rec {
-           + lib.optionalString useNcurses "-cursesUI"
-           + lib.optionalString withQt5 "-qt5UI"
-           + lib.optionalString useQt4 "-qt4UI";
--  version = "3.19.6";
-+  version = "3.19.7";
- 
-   src = fetchurl {
-     url = "${meta.homepage}files/v${lib.versions.majorMinor version}/cmake-${version}.tar.gz";
-     # compare with https://cmake.org/files/v${lib.versions.majorMinor version}/cmake-${version}-SHA-256.txt
--    sha256 = "sha256-7IerZ8RfR8QoXyBCgMXN5I4ckgz8/tFVWyf7OxodILo=";
-+    sha256 = "sha256-WKFfDVagr8zDzFNxI0/Oc/zGyPnb13XYmOUQuDF1WI4=";
-   };
- 
-   patches = [
+cc fyi @cdepillabout
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117281
+base-commit: 7ccfe2be6ad9a5202e62cfba6b1c50601010bbad
