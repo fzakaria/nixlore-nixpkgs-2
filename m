@@ -1,52 +1,24 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kakounePlugins.kak-ansi: 0.2.1 -> 0.2.3
-Date: Mon, 22 Mar 2021 18:41:40 +0000
-Message-ID: <117247.c804302892@nixpkgs.nixlore.dev>
-In-Reply-To: <117247@nixpkgs.nixlore.dev>
-References: <117247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitlab: Always restart gitlab.service
+Date: Mon, 22 Mar 2021 18:42:14 +0000
+Message-ID: <117261.c804303916@nixpkgs.nixlore.dev>
+In-Reply-To: <117261@nixpkgs.nixlore.dev>
+References: <117261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117247#issuecomment-804302892
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117261#issuecomment-804303916
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117247` at 321318e5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- kakounePlugins.kak-ansi
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/editors/kakoune/plugins/overrides.nix:46:5:
+@petabyteboy I am fairly confident in my diagnosis of the issue. Every 12 hours I see something like:
 ```
-   |
-46 |     installPhase = ''
-   |     ^
+Mar 22 13:05:13 gitlab puma[9879]: {"timestamp":"2021-03-22T17:05:13.856Z","pid":9879,"message":"- Gracefully shutting down workers..."}
+Mar 22 13:05:14 gitlab puma[9879]: {"timestamp":"2021-03-22T17:05:14.056Z","pid":9879,"message":"=== puma shutdown: 2021-03-22 13:05:14 -0400 ==="}
+Mar 22 13:05:14 gitlab puma[9879]: {"timestamp":"2021-03-22T17:05:14.056Z","pid":9879,"message":"- Goodbye!"}
+Mar 22 13:05:14 gitlab systemd[1]: gitlab.service: Succeeded.
 ```
---------
+`systemd` makes no further attempt to restart the service.
 
-Result of `nixpkgs-review pr 117247` at 321318e5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- kakounePlugins.kak-ansi
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/editors/kakoune/plugins/overrides.nix:46:5:
-```
-   |
-46 |     installPhase = ''
-   |     ^
-```
+I am trying this patch in production. We'll see whether the service dies again tonight.
