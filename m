@@ -1,17 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simgear: 2020.3.4 -> 2020.3.6
-Date: Mon, 22 Mar 2021 08:51:01 +0000
-Message-ID: <115594.c803882152@nixpkgs.nixlore.dev>
-In-Reply-To: <115594@nixpkgs.nixlore.dev>
-References: <115594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools.buildLayeredImage: support fromImage
+Date: Mon, 22 Mar 2021 09:59:04 +0000
+Message-ID: <115857.rc598570943@nixpkgs.nixlore.dev>
+In-Reply-To: <115857.patch.aae858818291@nixpkgs.nixlore.dev>
+References: <115857@nixpkgs.nixlore.dev> <115857.patch.aae858818291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115594#issuecomment-803882152
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115857#discussion_r598570943
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-***@***.*** does this mean we can merge this PR?
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -821,6 +823,27 @@ rec {
+> [...]
+> +
+> +        if ! (( $usedLayers < $maxLayers )); then
+> +          echo >&2 "Error: usedLayers $usedLayers layers to store 'fromImage' and" \
+> +                    "'extraCommands', but only maxLayers=$maxLayers were" \
+> +                    "allowed. At least 1 layer is required to store contents."
+> +          exit 1
+> +        fi
+> +        availableLayers=$(( maxLayers - usedLayers ))
 
-Typically FG+SG seem to be bumped together, but sure, FG builds here, so should not be a problem
+Could you add a test case that uses the maximum number of layers (ie it has too many store paths for the given `maxLayers` value) and make sure that the resulting image has `maxLayers` layers?
