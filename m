@@ -1,127 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zziplib: 0.13.71 -> 0.13.72
-Date: Tue, 23 Mar 2021 19:26:21 +0000
-Message-ID: <117387.c805171620@nixpkgs.nixlore.dev>
-In-Reply-To: <117387@nixpkgs.nixlore.dev>
-References: <117387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zchunk: 1.1.8 -> 1.1.9
+Date: Tue, 23 Mar 2021 19:27:50 +0000
+Message-ID: <117396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117387#issuecomment-805171620
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117396
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117387` at 3f368a8d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  5 packages marked as broken and skipped:
+###### Things done
 
-- gnome3.gnome-books
-- gnome3.gnome-documents
-- spark
-- spring
-- springLobby
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  121 packages skipped due to time constraints:
-
-- R
-- adapta-gtk-theme
-- apostrophe
-- asciidoc-full
-- asciidoc-full-with-plugins
-- asymptote
-- auctex
-- autofs5
-- btrbk
-- ccache
-- ...
-
-  20 packages built successfully:
-
-- alephone
-- alephone-durandal
-- alephone-eternal
-- alephone-evil
-- alephone-infinity
-- alephone-marathon
-- alephone-pathways-into-darkness
-- alephone-pheonix
-- alephone-red
-- alephone-rubicon-x
-- evince (gnome3.evince)
-- gummi
-- lua51Packages.luazip
-- luaPackages.luazip (lua52Packages.luazip)
-- lua53Packages.luazip
-- luajitPackages.luazip
-- mate.atril
-- milkytracker
-- texlive.combined.scheme-infraonly
-- zziplib
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `fetchpatch`.
-Near pkgs/development/libraries/zziplib/default.nix:4:3:
-```
-  |
-4 | , fetchpatch
-  |   ^
-```
---------
-
-Result of `nixpkgs-review pr 117387` at 3f368a8d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  10 packages marked as broken and skipped:
-
-- asymptote
-- gnome3.gnome-books
-- gnome3.gnome-documents
-- herwig
-- polymake
-- python38Packages.cnvkit
-- python39Packages.cnvkit
-- spark
-- spring
-- springLobby
-
-  100 packages skipped due to time constraints:
-
-- R
-- adapta-gtk-theme
-- alephone
-- apostrophe
-- asciidoc-full
-- asciidoc-full-with-plugins
-- auctex
-- autofs5
-- btrbk
-- ccache
-- ...
-
-  10 packages built successfully:
-
-- desmume
-- evince (gnome3.evince)
-- gummi
-- lua51Packages.luazip
-- luaPackages.luazip (lua52Packages.luazip)
-- lua53Packages.luazip
-- luajitPackages.luazip
-- mate.atril
-- texlive.combined.scheme-infraonly
-- zziplib
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `fetchpatch`.
-Near pkgs/development/libraries/zziplib/default.nix:4:3:
-```
-  |
-4 | , fetchpatch
-  |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117396
+base-commit: d3f7e969b9860fb80750147aeb56dab1c730e756
