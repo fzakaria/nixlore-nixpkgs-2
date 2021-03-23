@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bazel: add execlog parser
-Date: Mon, 22 Mar 2021 09:43:18 +0000
-Message-ID: <111975.merged.1616406198@nixpkgs.nixlore.dev>
-In-Reply-To: <111975@nixpkgs.nixlore.dev>
-References: <111975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musl: 1.2.1 -> 1.2.2
+Date: Tue, 23 Mar 2021 16:27:06 +0000
+Message-ID: <111610.c805044767@nixpkgs.nixlore.dev>
+In-Reply-To: <111610@nixpkgs.nixlore.dev>
+References: <111610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111975
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111610#issuecomment-805044767
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 810d22fb35287e14125470e3b917b90488ae5ed5.
+https://github.com/NixOS/nixpkgs/pull/117375
