@@ -1,17 +1,31 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitea: 1.13.5 -> 1.13.6 + reformatting
-Date: Tue, 23 Mar 2021 22:37:43 +0000
-Message-ID: <117405.c805313680@nixpkgs.nixlore.dev>
-In-Reply-To: <117405@nixpkgs.nixlore.dev>
-References: <117405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] udunits: 2.2.27.6 -> unstable-2021-03-17
+Date: Tue, 23 Mar 2021 22:42:39 +0000
+Message-ID: <117411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117405#issuecomment-805313680
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117411
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Huh, any idea why nixpkgs-review didn't give me these suggestions?
+###### Motivation for this change
 
-The "suggestions" are part of my fork of nixpkgs-review that the bot runs. They come from nixpkgs-hammering.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117411
+base-commit: 0df63c954347ba5f85be869b5957587cccc2b4e7
