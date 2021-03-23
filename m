@@ -1,33 +1,36 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] poke: 1.0 -> 1.1
-Date: Tue, 23 Mar 2021 13:03:18 +0000
-Message-ID: <117349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] poke: 1.0 -> 1.1
+Date: Tue, 23 Mar 2021 13:03:19 +0000
+Message-ID: <117349.patch.d8aeaadb3b15@nixpkgs.nixlore.dev>
+In-Reply-To: <117349@nixpkgs.nixlore.dev>
+References: <117349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117349/commits/d8aeaadb3b15e5475bb2e85758f200a7b90a17c2
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upgrade to the latest version: https://savannah.gnu.org/forum/forum.php?forum_id=9957
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-@AndersonTorres
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117349
-base-commit: 3d546fab4ea62f021976ef0a9991bb7ad9f35d33
+ pkgs/applications/editors/poke/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/poke/default.nix b/pkgs/applications/editors/poke/default.nix
+index e65d210b5bf0..22e6185b22f1 100644
+--- a/pkgs/applications/editors/poke/default.nix
++++ b/pkgs/applications/editors/poke/default.nix
+@@ -19,11 +19,11 @@ let
+   isCross = stdenv.hostPlatform != stdenv.buildPlatform;
+ in stdenv.mkDerivation rec {
+   pname = "poke";
+-  version = "1.0";
++  version = "1.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/${pname}/${pname}-${version}.tar.gz";
+-    hash = "sha256-3pMLhwDAdys8LNDQyjX1D9PXe9+CxiUetRa0noyiWwo=";
++    hash = "sha256-zWjfY8dBtBYLEsvqAvJ8RxWCeUZuNEOTDSU1pFLAatY=";
+   };
+ 
+   postPatch = ''
