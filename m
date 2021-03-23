@@ -1,15 +1,29 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.hop-nvim: init at 2021-03-18
-Date: Tue, 23 Mar 2021 14:30:16 +0000
-Message-ID: <117358.closed.1616509816@nixpkgs.nixlore.dev>
-In-Reply-To: <117358@nixpkgs.nixlore.dev>
-References: <117358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waffle: 1.6.1 -> 1.7.0
+Date: Tue, 23 Mar 2021 14:34:45 +0000
+Message-ID: <117346.rc599626373@nixpkgs.nixlore.dev>
+In-Reply-To: <117346.patch.659c7dce1711@nixpkgs.nixlore.dev>
+References: <117346@nixpkgs.nixlore.dev> <117346.patch.659c7dce1711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117358
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117346#discussion_r599626373
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/libraries/waffle/default.nix b/pkgs/development/libraries/waffle/default.nix
+> @@ -1,36 +1,39 @@
+> [...]
+>  , libGL
+>  , libglvnd ? null
+>  , makeWrapper
+>  , pkg-config
+>  , python3
+>  , x11Support ? true, libxcb ? null, libX11 ? null
+> -, waylandSupport ? true, wayland ? null
+> +, waylandSupport ? true, wayland ? null, wayland-protocols ? null
+
+```suggestion
+, waylandSupport ? true, wayland, wayland-protocols
+```
