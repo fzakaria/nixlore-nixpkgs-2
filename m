@@ -1,36 +1,20 @@
-From: "Dylan Baker" <dylan@pnwbakers.com>
+From: "seb314" <seb314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt5: Include the "out" derivation as well as the "dev" in qt5.full
-Date: Tue, 23 Mar 2021 20:38:58 +0000
-Message-ID: <117403.patch.5cd983f6d316@nixpkgs.nixlore.dev>
-In-Reply-To: <117403@nixpkgs.nixlore.dev>
-References: <117403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jamulus: 3.6.2 -> 3.7.0
+Date: Tue, 23 Mar 2021 20:42:31 +0000
+Message-ID: <117337.r619056233@nixpkgs.nixlore.dev>
+In-Reply-To: <117337@nixpkgs.nixlore.dev>
+References: <117337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117403/commits/5cd983f6d31643d5494aec9be04d352e056c50c3
-X-GitHub-Login: dcbaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117337#pullrequestreview-619056233
+X-GitHub-Login: seb314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without a number of important Qt libraries (all of those with a "dev"
-derivation) are not included in the bundled package, and qmake can't
-find them.
+Approved.
 
-Fixes #110199
----
- pkgs/development/libraries/qt-5/qt-env.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+works on my laptop!
+see my other comments re optional cleanups (license, unused argument)
 
-diff --git a/pkgs/development/libraries/qt-5/qt-env.nix b/pkgs/development/libraries/qt-5/qt-env.nix
-index da56c07779b9..b4a201c08cc4 100644
---- a/pkgs/development/libraries/qt-5/qt-env.nix
-+++ b/pkgs/development/libraries/qt-5/qt-env.nix
-@@ -5,7 +5,7 @@ buildEnv {
-   paths = [ qtbase ] ++ paths;
- 
-   pathsToLink = [ "/bin" "/mkspecs" "/include" "/lib" "/share" ];
--  extraOutputsToInstall = [ "dev" ];
-+  extraOutputsToInstall = [ "out" "dev" ];
- 
-   postBuild = ''
-     rm "$out/bin/qmake"
+Reviewed-by: seb314 <seb314@users.noreply.github.com>
