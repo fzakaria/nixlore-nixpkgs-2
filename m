@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chrootenv: ignore SIGINT while waiting for child
-Date: Tue, 23 Mar 2021 15:19:33 +0000
-Message-ID: <95360.rc599669731@nixpkgs.nixlore.dev>
+Date: Tue, 23 Mar 2021 15:37:08 +0000
+Message-ID: <95360.rc599686099@nixpkgs.nixlore.dev>
 In-Reply-To: <95360.rc559617087@nixpkgs.nixlore.dev>
 References: <95360@nixpkgs.nixlore.dev> <95360.rc559617087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95360#discussion_r599669731
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95360#discussion_r599686099
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    fail_if(signal(SIGINT, SIG_IGN) == SIG_ERR);
 
-Did `^Z` work before?
+It seems to work for me, with or without this PR, under zsh.
