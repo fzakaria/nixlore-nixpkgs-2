@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeowners: add sternenseemann for haskell
-Date: Tue, 23 Mar 2021 01:34:13 +0000
-Message-ID: <117281.rc599184024@nixpkgs.nixlore.dev>
-In-Reply-To: <117281.patch.15af1182d24e@nixpkgs.nixlore.dev>
-References: <117281@nixpkgs.nixlore.dev> <117281.patch.15af1182d24e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: add tests
+Date: Tue, 23 Mar 2021 01:36:53 +0000
+Message-ID: <117285.rc599184955@nixpkgs.nixlore.dev>
+In-Reply-To: <117285.patch.2509e18580b7@nixpkgs.nixlore.dev>
+References: <117285@nixpkgs.nixlore.dev> <117285.patch.2509e18580b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117281#discussion_r599184024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117285#discussion_r599184955
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-> @@ -79,11 +79,11 @@
+> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+> @@ -299,6 +300,16 @@ self: super: {
 > [...]
->  # Haskell
-> -/pkgs/development/compilers/ghc                       @cdepillabout
-> -/pkgs/development/haskell-modules		      @cdepillabout
-> -/pkgs/development/haskell-modules/default.nix	      @cdepillabout
-> -/pkgs/development/haskell-modules/generic-builder.nix @cdepillabout
-> -/pkgs/development/haskell-modules/hoogle.nix	      @cdepillabout
-> +/pkgs/development/compilers/ghc                       @cdepillabout @sternenseemann
-> +/pkgs/development/haskell-modules		      @cdepillabout @sternenseemann
+> +
+> +    doInstallCheck = true;
+> +    installCheckPhase = ''
+> +      echo "Hello world"
+> +      export HOME=$TMPDIR
+> +      echo $HOME
+> +      set -x
+> +      ${neovim}/bin/nvim -n -u NONE -i NONE -V1 -E --cmd "set rtp+=$out/share/vim-plugins/minimap-vim" --cmd "set loadplugins" -c "MinimapToggle"  +quit!
 
-Tabs and spaces are totally mixed here...
+Why are we using neovim to test?
