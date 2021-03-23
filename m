@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build conferer from github
-Date: Mon, 22 Mar 2021 23:10:34 +0000
-Message-ID: <116456.c804455171@nixpkgs.nixlore.dev>
-In-Reply-To: <116456@nixpkgs.nixlore.dev>
-References: <116456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pywemo: init at 0.6.4
+Date: Tue, 23 Mar 2021 01:10:23 +0000
+Message-ID: <116256.c804508855@nixpkgs.nixlore.dev>
+In-Reply-To: <116256@nixpkgs.nixlore.dev>
+References: <116256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116456#issuecomment-804455171
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116256#issuecomment-804508855
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a workaround, try `callCabal2NixWithOptions name path "--no-hpack" {}`.
+Can't repro on rpi4 nor any x86_64 box I have here. Maybe time for an upstream report?
