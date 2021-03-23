@@ -1,80 +1,68 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: palemoon: possible improvement
-Date: Tue, 23 Mar 2021 15:28:08 +0000
-Message-ID: <117369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.xdis: 5.0.5 -> 5.0.8
+Date: Tue, 23 Mar 2021 15:30:23 +0000
+Message-ID: <117364.c804999649@nixpkgs.nixlore.dev>
+In-Reply-To: <117364@nixpkgs.nixlore.dev>
+References: <117364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117369
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117364#issuecomment-804999649
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking things I've noticed that can/should be improved about the Pale Moon package, because I keep forgetting about them otherwise. May add more things as I remember/notice them. Feel free to chime in if you have opinions about anything here, unlike FF the PM packaging is a solo task done by me :sweat_smile:.
+Result of `nixpkgs-review pr 117364` at 10cd7342 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
+  4 packages built successfully:
 
----
+- python38Packages.uncompyle6
+- unrpa (python38Packages.unrpa)
+- python38Packages.xdis
+- python39Packages.xdis
 
-#### ~~Fix WebGL (broken for me)~~ Done?
+  2 suggestions:
 
-It *used* to work on my previous system (Nvidia GPU & `nvidia`), it's been broken ever since I switched to my new system (AMD GPU & `amdgpu`) & updated my system. This is specific to PM, FF still works.
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
-The problem appears to be that the OpenGL driver is linked against GCC9 while PM is pinned to a GCC8 stdenv.
+Package does not have a maintainer. Consider adding yourself?
 
-```nix
-  palemoon = callPackage ../applications/networking/browsers/palemoon {
-    # https://developer.palemoon.org/build/linux/
-    stdenv = gcc8Stdenv;
-  };
+Near pkgs/development/python-modules/xdis/default.nix:27:3:
 ```
-
-Trying to load the driver's library through PM causes an error with mesa. Looks \~ like this when launching `palemoon` from the terminal:
-
+   |
+27 |   meta = with lib; {
+   |   ^
 ```
-libGL error: MESA-LOADER: failed to open radeonsi […]
-libGL error: failed to load driver: radeonsi
-libGL error: MESA-LOADER: failed to open radeonsi […]
-libGL error: failed to load driver: radeonsi
-libGL error: MESA-LOADER: failed to open swrast […]
-libGL error: failed to load driver: swrast
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/python-modules/xdis/default.nix:30:5:
 ```
+   |
+30 |     license = licenses.gpl2;
+   |     ^
+```
+--------
 
-Dropping the `stdenv` override fixes WebGL support for me. Upstream would most likely prefer a compiler they've tested more thoroughly, but GCC9 will work too.
+Result of `nixpkgs-review pr 117364` at c0a37317 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> - GCC versions 4.9, 5.x, 7.x, 8.x, 9.x or 10.x
->   - GCC 6.x is not at all recommended and has been known to produce unstable binaries. It has been reported that Debian-based GCC 6.x seems to produce stable enough binaries. Your mileage will vary, of course.
->   - GCC 9.x and 10.x are still considered experimental at this time, however, they have thus far produced stable binaries.
+  4 packages built successfully:
 
+- python38Packages.uncompyle6
+- unrpa (python38Packages.unrpa)
+- python38Packages.xdis
+- python39Packages.xdis
 
----
+  1 suggestion:
 
-#### ~~Reduce package size~~ Done-ish
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
-The current install process seems to install alot of SDK-related stuff, as mentioned in https://github.com/NixOS/nixpkgs/pull/115352#issuecomment-792350155. I think we can get rid of that, similar to how the FF derivation gets rid of it for now. I have doubts that anyone is using these SDK files but I can try moving them to a `dev` output without breaking the package. (Emphasis on *try* though)
+Package does not have a maintainer. Consider adding yourself?
 
-https://github.com/NixOS/nixpkgs/blob/1c7f02b0b9f115ccbc122ce39ae99debc1af857a/pkgs/applications/networking/browsers/firefox/common.nix#L294-L296
-
-
----
-
-#### Add branding & custom config option
-
-The current hardcoded configuration should be fine for official branding. I asked the devs on their forum awhile ago and they said it looks fine to them. (I'll try to find that thread / response again and link it in a derivation comment for clarity on that matter, similar to FF does it)
-
-That said, options to disable the official branding (maybe with user-supplied branding?) and use a custom `.mozconfig` build configuration could be useful for users interested in personal modifications. I was abit wary about this idea so far & considering to implement some logic to automatically disable the branding, but I think it wouldn't be our responsibility to enforce the branding's license anymore when the user themselves willingly changes the default build configuration we implement?
-
-Plus, disabling the official branding would let us link against our system libraries instead of upstream's vendored ones, at our own responsibility. I seem to remember that even the de-branded icons etc are supplied with the expectation that we replace them? Definitely gonna look more into that before trying to add any `--with-system-*` options though :sweat_smile:!
-
-I think all of that would be best implement by having a generic build expression, with `palemoon` (official branding) and `newmoon` (without) extending them with their package name, `.mozconfig` file, (custom branding?) etc.
-
-
----
-
-#### Add binary package variant
-
-Similar to FF. Add a `palemoon-bin` package - upstream's binary release patched & wrapped for Nixpkgs users. I had a private version of this at some point to debug something and I believe the required changes were limited to `patchelf`ing the ELF interpreter to our non-FHS location and wrapping the binary so all of the required libraries are in its `LD_LIBRARY_PATH` / rpath. That should be fairly uncontroversial IMO, but I still want to ask upstream if that's fine to avoid any redistribution problems post-merge.
-
-A `-bin` package could really help me with debugging a problem our from-source `palemoon` *may* be having. I'm unsure if it's anything specific to my package or something else yet, so having upstream's proved-good version for comparison would be a great help.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/117369
+Near pkgs/development/python-modules/xdis/default.nix:27:3:
+```
+   |
+27 |   meta = with lib; {
+   |   ^
+```
