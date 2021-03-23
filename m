@@ -1,40 +1,92 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nss_latest: 3.61 -> 3.62
-Date: Tue, 23 Mar 2021 15:07:55 +0000
-Message-ID: <117363.patch.2c63c50541fa@nixpkgs.nixlore.dev>
-In-Reply-To: <117363@nixpkgs.nixlore.dev>
-References: <117363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kid3: 3.8.5 -> 3.8.6
+Date: Tue, 23 Mar 2021 15:08:07 +0000
+Message-ID: <117356.c804981261@nixpkgs.nixlore.dev>
+In-Reply-To: <117356@nixpkgs.nixlore.dev>
+References: <117356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117363/commits/2c63c50541faed61a59789c31f033c8d78750ab2
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117356#issuecomment-804981261
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nss/latest.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 117356` at 360578d4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
-index 0cf254178cd4..4a3532426cf5 100644
---- a/pkgs/development/libraries/nss/latest.nix
-+++ b/pkgs/development/libraries/nss/latest.nix
-@@ -5,7 +5,7 @@ let
-     url = "http://dev.gentoo.org/~polynomial-c/mozilla/nss-3.15.4-pem-support-20140109.patch.xz";
-     sha256 = "10ibz6y0hknac15zr6dw4gv9nb5r5z9ym6gq18j3xqx7v7n3vpdw";
-   };
--  version = "3.61";
-+  version = "3.62";
-   underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
- 
- in stdenv.mkDerivation rec {
-@@ -14,7 +14,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${pname}-${version}.tar.gz";
--    sha256 = "0w0k1v6pn2mv1vim7pv0xn63z1dcss6cymqbqzzg1k1l9f02sbii";
-+    sha256 = "0y2ld90bncjjggrn64c7g7mq9i03z6dc3r2kz978snz2xiydzml6";
-   };
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+  1 package built successfully:
+
+- kid3
+
+  3 suggestions:
+
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+automoc4 is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/applications/audio/kid3/default.nix:19:3:
+```
+   |
+19 |   buildInputs = [ python3 ffmpeg_3 phonon automoc4 chromaprint
+   |   ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+docbook-xsl-nons is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/applications/audio/kid3/default.nix:19:3:
+```
+   |
+19 |   buildInputs = [ python3 ffmpeg_3 phonon automoc4 chromaprint
+   |   ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+docbook_xml_dtd_45 is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/applications/audio/kid3/default.nix:19:3:
+```
+   |
+19 |   buildInputs = [ python3 ffmpeg_3 phonon automoc4 chromaprint
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 117356` at 360578d4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- kid3
+
+  3 suggestions:
+
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+automoc4 is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/applications/audio/kid3/default.nix:19:3:
+```
+   |
+19 |   buildInputs = [ python3 ffmpeg_3 phonon automoc4 chromaprint
+   |   ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+docbook-xsl-nons is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/applications/audio/kid3/default.nix:19:3:
+```
+   |
+19 |   buildInputs = [ python3 ffmpeg_3 phonon automoc4 chromaprint
+   |   ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+docbook_xml_dtd_45 is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/applications/audio/kid3/default.nix:19:3:
+```
+   |
+19 |   buildInputs = [ python3 ffmpeg_3 phonon automoc4 chromaprint
+   |   ^
+```
