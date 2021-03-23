@@ -1,33 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amdvlk: 2021.Q1.5 -> 2020.Q1.6
-Date: Tue, 23 Mar 2021 11:57:13 +0000
-Message-ID: <117334.rc599502258@nixpkgs.nixlore.dev>
-In-Reply-To: <117334.rc599420465@nixpkgs.nixlore.dev>
-References: <117334@nixpkgs.nixlore.dev> <117334.rc599420465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-valgrind: upgrade to 2.0.0; shellhub-agent: upgrade to 0.6.0
+Date: Tue, 23 Mar 2021 11:59:24 +0000
+Message-ID: <117249.c804844138@nixpkgs.nixlore.dev>
+In-Reply-To: <117249@nixpkgs.nixlore.dev>
+References: <117249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117334#discussion_r599502258
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117249#issuecomment-804844138
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/amdvlk/default.nix b/pkgs/development/libraries/amdvlk/default.nix
-> @@ -21,13 +21,13 @@ let
-> [...]
->    pname = "amdvlk";
-> -  version = "2021.Q1.5";
-> +  version = "2021.Q1.6";
->  
->    src = fetchRepoProject {
->      name = "${pname}-src";
->      manifest = "https://github.com/GPUOpen-Drivers/AMDVLK.git";
->      rev = "refs/tags/v-${version}";
-
-Changing it to `"v-${version}"` fails:
-```
-Downloading manifest from https://github.com/GPUOpen-Drivers/AMDVLK.git
-fatal: couldn't find remote ref refs/heads/v-2021.Q1.6
-```
-
-(note that this is `fetchRepoProject`, not `fetchFromGitHub` or something similar)
+ok, I'm just confused because I tried the same thing with shell scripts (e.g. omitting from `buildInput`), and they didn't work...
