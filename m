@@ -1,32 +1,48 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "Bruno Bzeznik" <Bruno.Bzeznik@imag.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] SPAdes: 3.15.1 -> 3.15.2 + fix license and platform
-Date: Tue, 23 Mar 2021 09:58:01 +0000
-Message-ID: <117335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] SPAdes: 3.15.1 -> 3.15.2 + fix license and platform
+Date: Tue, 23 Mar 2021 09:58:02 +0000
+Message-ID: <117335.patch.f0eef16f9c21@nixpkgs.nixlore.dev>
+In-Reply-To: <117335@nixpkgs.nixlore.dev>
+References: <117335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117335/commits/f0eef16f9c21c7444d240a3bdbe4805f698b3524
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upgrade and minor fixes
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117335
-base-commit: 7ecdc01b39bb151e73dbeb734c52f2503ea7fdd7
+ pkgs/applications/science/biology/spades/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/spades/default.nix b/pkgs/applications/science/biology/spades/default.nix
+index 9fd3510dc9a9..e6f33d6cde90 100644
+--- a/pkgs/applications/science/biology/spades/default.nix
++++ b/pkgs/applications/science/biology/spades/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "SPAdes";
+-  version = "3.15.1";
++  version = "3.15.2";
+ 
+   src = fetchurl {
+     url = "http://cab.spbu.ru/files/release${version}/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-2wZzdFRZ7zyhWwYL+c/5qhKDgj+LPtnge3UNHWJ9Ykk=";
++    sha256 = "03cxz4m1n4rc81lqb4p1pz2ammms7f31wvi4daywfkc13aal6fz9";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -19,9 +19,9 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "St. Petersburg genome assembler: assembly toolkit containing various assembly pipelines";
+-    license = licenses.gpl2;
++    license = licenses.gpl2Only;
+     homepage = "http://cab.spbu.ru/software/spades/";
+-    platforms = platforms.unix;
++    platforms = with platforms; [ "x86_64-linux" "x86_64-darwin"];
+     maintainers = [ maintainers.bzizou ];
+   };
+ }
