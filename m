@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openimageio fails to build on unstable and latest master
-Date: Tue, 23 Mar 2021 02:56:17 +0000
-Message-ID: <117038.closed.1616468177@nixpkgs.nixlore.dev>
-In-Reply-To: <117038@nixpkgs.nixlore.dev>
-References: <117038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonobuoy: 0.20.0 -> 0.50.0
+Date: Tue, 23 Mar 2021 04:14:46 +0000
+Message-ID: <116982.merged.1616472886@nixpkgs.nixlore.dev>
+In-Reply-To: <116982@nixpkgs.nixlore.dev>
+References: <116982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117038
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116982
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as cee29bf85d8cbe8e7753969a61374c1a021ccede.
