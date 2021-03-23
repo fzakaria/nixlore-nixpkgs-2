@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vanbeast" <vanbeast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Convert Ibus from Docbook to CommonMark
-Date: Sun, 21 Mar 2021 04:35:04 +0000
-Message-ID: <105255.closed.1616301304@nixpkgs.nixlore.dev>
-In-Reply-To: <105255@nixpkgs.nixlore.dev>
-References: <105255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eddie-ui: init at 2.20.0
+Date: Tue, 23 Mar 2021 06:30:47 +0000
+Message-ID: <105195.rc599301687@nixpkgs.nixlore.dev>
+In-Reply-To: <105195.rc597910029@nixpkgs.nixlore.dev>
+References: <105195@nixpkgs.nixlore.dev> <105195.rc597910029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105255
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105195#discussion_r599301687
+X-GitHub-Login: vanbeast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -10924,4 +10924,10 @@
+>      github = "zupo";
+>      githubId = 311580;
+>    };
+> +  vanbeast = {
+
+Do you mean separate PR or just separate commit in this PR?
