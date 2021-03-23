@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mu: Fix included scripts not finding their dependencies
-Date: Tue, 23 Mar 2021 01:27:42 +0000
-Message-ID: <117031.merged.1616462862@nixpkgs.nixlore.dev>
-In-Reply-To: <117031@nixpkgs.nixlore.dev>
-References: <117031@nixpkgs.nixlore.dev>
+Subject: Re: openimageio fails to build on unstable and latest master
+Date: Tue, 23 Mar 2021 02:56:17 +0000
+Message-ID: <117038.closed.1616468177@nixpkgs.nixlore.dev>
+In-Reply-To: <117038@nixpkgs.nixlore.dev>
+References: <117038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117031
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117038
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 447fb4c9045862f74ef7348742a8c09328a923fb.
+Closed.
