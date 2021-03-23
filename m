@@ -1,23 +1,27 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trilium: 0.45.10 -> 0.46.5
-Date: Tue, 23 Mar 2021 05:31:26 +0000
-Message-ID: <117256.c804629066@nixpkgs.nixlore.dev>
-In-Reply-To: <117256@nixpkgs.nixlore.dev>
-References: <117256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cupy: 8.40 -> 8.5.0
+Date: Tue, 23 Mar 2021 05:31:52 +0000
+Message-ID: <117318.rc599280923@nixpkgs.nixlore.dev>
+In-Reply-To: <117318.rc599263241@nixpkgs.nixlore.dev>
+References: <117318@nixpkgs.nixlore.dev> <117318.rc599263241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117256#issuecomment-804629066
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117318#discussion_r599280923
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/development/python-modules/cupy/default.nix b/pkgs/development/python-modules/cupy/default.nix
+> @@ -1,33 +1,35 @@
+> [...]
+>    preConfigure = ''
+> -      export CUDA_PATH=${cudatoolkit}
+> +    export CUDA_PATH=${cudatoolkit}
+>    '';
+>  
+> +  nativeBuildInputs = [
+> +    addOpenGLRunpath
+> +    cython
 
-Result of `nixpkgs-review pr 117256` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-2 packages built:
-
-- trilium-desktop
-- trilium-server
+oh cython isn't an alt intepreter like pypy. I guess so.
