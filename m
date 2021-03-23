@@ -1,97 +1,54 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jmol: 14.31.34 -> 14.31.35
-Date: Tue, 23 Mar 2021 12:34:10 +0000
-Message-ID: <117345.c804866240@nixpkgs.nixlore.dev>
-In-Reply-To: <117345@nixpkgs.nixlore.dev>
-References: <117345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waffle: 1.6.1 -> 1.7.0
+Date: Tue, 23 Mar 2021 12:48:08 +0000
+Message-ID: <117346.c804875019@nixpkgs.nixlore.dev>
+In-Reply-To: <117346@nixpkgs.nixlore.dev>
+References: <117346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117345#issuecomment-804866240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117346#issuecomment-804875019
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117345` at 8ab68936 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 117346` at 30c15a7d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages skipped due to time constraints:
+  2 packages built successfully:
 
-- sage
-- sageWithDoc
+- piglit
+- waffle
 
-  1 package built successfully:
+  1 suggestion:
 
-- jmol
+- warning: meson-cmake <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/meson-cmake.md>
 
-  3 suggestions:
+Meson uses CMake as a fallback dependency resolution method and it likely is not necessary here. The message about cmake not being found is purely informational.
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/science/chemistry/jmol/default.nix:34:3:
+Near pkgs/development/libraries/waffle/default.nix:53:3:
 ```
    |
-34 |   installPhase = ''
+53 |   nativeBuildInputs = [
    |   ^
-```
-- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
-
-`patchPhase` should not be overridden, use `postPatch` instead.
-
-Near pkgs/applications/science/chemistry/jmol/default.nix:30:3:
-```
-   |
-30 |   patchPhase = ''
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`lgpl2` is a deprecated license, please check if project uses `lgpl2Plus` or `lgpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/science/chemistry/jmol/default.nix:49:6:
-```
-   |
-49 |      license = licenses.lgpl2;
-   |      ^
 ```
 --------
 
-Result of `nixpkgs-review pr 117345` at 8ab68936 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 117346` at 30c15a7d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  2 packages built successfully:
 
-- jmol
+- piglit
+- waffle
 
-  3 suggestions:
+  1 suggestion:
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- warning: meson-cmake <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/meson-cmake.md>
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+Meson uses CMake as a fallback dependency resolution method and it likely is not necessary here. The message about cmake not being found is purely informational.
 
-Near pkgs/applications/science/chemistry/jmol/default.nix:34:3:
+Near pkgs/development/libraries/waffle/default.nix:53:3:
 ```
    |
-34 |   installPhase = ''
+53 |   nativeBuildInputs = [
    |   ^
-```
-- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
-
-`patchPhase` should not be overridden, use `postPatch` instead.
-
-Near pkgs/applications/science/chemistry/jmol/default.nix:30:3:
-```
-   |
-30 |   patchPhase = ''
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`lgpl2` is a deprecated license, please check if project uses `lgpl2Plus` or `lgpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/science/chemistry/jmol/default.nix:49:6:
-```
-   |
-49 |      license = licenses.lgpl2;
-   |      ^
 ```
