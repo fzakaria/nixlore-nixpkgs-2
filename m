@@ -1,30 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: enable subaru tests
-Date: Tue, 23 Mar 2021 00:14:17 +0000
-Message-ID: <117302.patch.99235e5560db@nixpkgs.nixlore.dev>
-In-Reply-To: <117302@nixpkgs.nixlore.dev>
-References: <117302@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] bird2: 2.0.7 -> 2.0.8
+Date: Tue, 23 Mar 2021 00:15:03 +0000
+Message-ID: <117303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117302/commits/99235e5560dbb555d7a61dd2d8c3256b6bf2a58f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117303
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 5ec7155d185a..51190a33aae4 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -299,6 +299,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "sql"
-     "ssdp"
-     "stream"
-+    "subaru"
-     "sun"
-     "switch"
-     "system_health"
+https://bird.network.cz/pipermail/bird-users/2021-March/015281.html
+(cherry picked from commit 55be1128e9a5f3c1ca0def56b505204368fce84e)
+
+backports #117152
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117303
+base-commit: b87a4966fd578eb01df0e9963e753af6e49d295f
