@@ -1,10 +1,12 @@
-From: "dcbaker" <dcbaker@users.noreply.github.com>
+From: "Dylan Baker" <dylan@pnwbakers.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt5: Include the "out" derivation as well as the "dev" in qt5.full
-Date: Tue, 23 Mar 2021 20:38:57 +0000
-Message-ID: <117403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt5: Include the "out" derivation as well as the "dev" in qt5.full
+Date: Tue, 23 Mar 2021 20:38:58 +0000
+Message-ID: <117403.patch.5cd983f6d316@nixpkgs.nixlore.dev>
+In-Reply-To: <117403@nixpkgs.nixlore.dev>
+References: <117403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117403/commits/5cd983f6d31643d5494aec9be04d352e056c50c3
 X-GitHub-Login: dcbaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,21 +17,20 @@ derivation) are not included in the bundled package, and qmake can't
 find them.
 
 Fixes #110199
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117403
-base-commit: e0e241c2199b4e536ea5450f3b0bf9285cc087a2
+ pkgs/development/libraries/qt-5/qt-env.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/qt-5/qt-env.nix b/pkgs/development/libraries/qt-5/qt-env.nix
+index da56c07779b9..b4a201c08cc4 100644
+--- a/pkgs/development/libraries/qt-5/qt-env.nix
++++ b/pkgs/development/libraries/qt-5/qt-env.nix
+@@ -5,7 +5,7 @@ buildEnv {
+   paths = [ qtbase ] ++ paths;
+ 
+   pathsToLink = [ "/bin" "/mkspecs" "/include" "/lib" "/share" ];
+-  extraOutputsToInstall = [ "dev" ];
++  extraOutputsToInstall = [ "out" "dev" ];
+ 
+   postBuild = ''
+     rm "$out/bin/qmake"
