@@ -1,28 +1,31 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Don't format XML of the NixOS manual
-Date: Tue, 23 Mar 2021 01:06:41 +0000
-Message-ID: <117273.c804507586@nixpkgs.nixlore.dev>
-In-Reply-To: <117273@nixpkgs.nixlore.dev>
-References: <117273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] zabbix: 3.0.31 -> 3.0.32, 4.0.26 -> 4.0.29, 5.0.5 -> 5.0.9
+Date: Tue, 23 Mar 2021 01:07:01 +0000
+Message-ID: <117304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117273#issuecomment-804507586
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117304
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, sure. I guess we probably won’t need this like this for markdown. 
+###### Motivation for this change
 
-On March 22, 2021, GitHub ***@***.***> wrote:
-> @roberth <https://github.com/roberth> requested your review on:
-> #117273 <https://github.com/NixOS/nixpkgs/pull/117273> Nixos dont
-> format.
->
+###### Things done
 
-—
-You are receiving this because your review was requested.
-Reply to this email directly, view it on GitHub
-<https://github.com/NixOS/nixpkgs/pull/117273#event-4492368138>, or
-unsubscribe <https://github.com/notifications/unsubscribe-
-auth/AAASXLAP4NB545BPAEGLC33TE6ROLANCNFSM4ZT2KOLQ>.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117304
+base-commit: 1b879f9cfdccc14e1885ebc7eec4ddcde557d35f
