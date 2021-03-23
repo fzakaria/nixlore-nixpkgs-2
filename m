@@ -1,31 +1,28 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] (my packages) don't put runtime deps into buildInputs
-Date: Tue, 23 Mar 2021 12:48:45 +0000
-Message-ID: <117348.c804875414@nixpkgs.nixlore.dev>
-In-Reply-To: <117348@nixpkgs.nixlore.dev>
-References: <117348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin: 10.7.0 -> 10.7.1
+Date: Tue, 23 Mar 2021 12:49:38 +0000
+Message-ID: <117344.r618546177@nixpkgs.nixlore.dev>
+In-Reply-To: <117344@nixpkgs.nixlore.dev>
+References: <117344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117348#issuecomment-804875414
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117344#pullrequestreview-618546177
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117348` at bfa344e2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built successfully:
+LGTM :+1:
 
-- rpm2targz
-- zs-wait4host
-- zstxtns-utils
+Did a quick test that a newly created Jellyfin instance can be configured.
 
---------
+---
 
-Result of `nixpkgs-review pr 117348` at bfa344e2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nix-review pr 117344` [1](https://github.com/Mic92/nix-review)
 
-  3 packages built successfully:
+  1 package were built:
+- jellyfin
 
-- rpm2targz
-- zs-wait4host
-- zstxtns-utils
+Reviewed-by: minijackson <minijackson@users.noreply.github.com>
