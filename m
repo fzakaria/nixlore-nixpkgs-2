@@ -1,45 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zchunk: 1.1.8 -> 1.1.9
-Date: Tue, 23 Mar 2021 19:53:20 +0000
-Message-ID: <117396.c805191939@nixpkgs.nixlore.dev>
-In-Reply-To: <117396@nixpkgs.nixlore.dev>
-References: <117396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.forbiddenfruit: unbreak
+Date: Tue, 23 Mar 2021 19:53:44 +0000
+Message-ID: <117400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117396#issuecomment-805191939
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117400
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117396` at ad8aaa1e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Fixes https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.python38Packages.forbiddenfruit.x86_64-linux
 
-  1 package skipped due to time constraints:
+###### Things done
 
-- librepo
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  6 packages built successfully:
-
-- libdnf
-- microdnf
-- python38Packages.librepo
-- python39Packages.librepo
-- rpm-ostree
-- zchunk
-
---------
-
-Result of `nixpkgs-review pr 117396` at ad8aaa1e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package skipped due to time constraints:
-
-- librepo
-
-  6 packages built successfully:
-
-- libdnf
-- microdnf
-- python38Packages.librepo
-- python39Packages.librepo
-- rpm-ostree
-- zchunk
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117400
+base-commit: 0df63c954347ba5f85be869b5957587cccc2b4e7
