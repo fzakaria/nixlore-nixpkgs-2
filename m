@@ -1,29 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amdvlk: 2021.Q1.5 -> 2020.Q1.6
-Date: Tue, 23 Mar 2021 09:54:15 +0000
-Message-ID: <117334.rc599420465@nixpkgs.nixlore.dev>
-In-Reply-To: <117334.patch.7afa8dca4e52@nixpkgs.nixlore.dev>
-References: <117334@nixpkgs.nixlore.dev> <117334.patch.7afa8dca4e52@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openwrt-luci-rpc: 1.1.8 -> 1.1.11
+Date: Tue, 23 Mar 2021 09:54:40 +0000
+Message-ID: <117325.c804768823@nixpkgs.nixlore.dev>
+In-Reply-To: <117325@nixpkgs.nixlore.dev>
+References: <117325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117334#discussion_r599420465
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117325#issuecomment-804768823
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/amdvlk/default.nix b/pkgs/development/libraries/amdvlk/default.nix
-> @@ -21,13 +21,13 @@ let
-> [...]
->    pname = "amdvlk";
-> -  version = "2021.Q1.5";
-> +  version = "2021.Q1.6";
->  
->    src = fetchRepoProject {
->      name = "${pname}-src";
->      manifest = "https://github.com/GPUOpen-Drivers/AMDVLK.git";
->      rev = "refs/tags/v-${version}";
+Result of `nixpkgs-review pr 117325` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    rev = "v-${version}";
-```
+  2 packages built:
+
+- python38Packages.openwrt-luci-rpc
+- python39Packages.openwrt-luci-rpc
