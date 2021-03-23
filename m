@@ -1,19 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin: 86.0.1 -> 87.0
-Date: Tue, 23 Mar 2021 10:50:37 +0000
-Message-ID: <117343.r618446439@nixpkgs.nixlore.dev>
-In-Reply-To: <117343@nixpkgs.nixlore.dev>
-References: <117343@nixpkgs.nixlore.dev>
+Subject: Re: Can't install elm-format
+Date: Tue, 23 Mar 2021 10:51:39 +0000
+Message-ID: <117336.c804805023@nixpkgs.nixlore.dev>
+In-Reply-To: <117336@nixpkgs.nixlore.dev>
+References: <117336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117343#pullrequestreview-618446439
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117336#issuecomment-804805023
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, Tested OK on linux x64
-
-Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
+ah thanks for letting me know. Yes these meta were added relatively recently.
