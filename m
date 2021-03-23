@@ -1,29 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.81.0 -> 0.82.0
-Date: Tue, 23 Mar 2021 21:34:34 +0000
-Message-ID: <117194.r619103038@nixpkgs.nixlore.dev>
-In-Reply-To: <117194@nixpkgs.nixlore.dev>
-References: <117194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitea: 1.13.5 -> 1.13.6 + reformatting
+Date: Tue, 23 Mar 2021 21:34:51 +0000
+Message-ID: <117405.c805278711@nixpkgs.nixlore.dev>
+In-Reply-To: <117405@nixpkgs.nixlore.dev>
+References: <117405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117194#pullrequestreview-619103038
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117405#issuecomment-805278711
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@GrahamcOfBorg test gitea
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/117194#issuecomment-805276932)
-- [ ] all depending packages build
-- [x] tested on x86_64
+> thus switch to the more compact fetchFromGithub helper
 
-```bash
-...ew/pr-117194]$ ./results/hugo/bin/hugo new site test
-Congratulations! Your new Hugo site is created in /home/nix-pkgs/.cache/nixpkgs-review/pr-117194/test.
-[...]
-```
+This doesn't seem to contain e.g. `node_modules`. Have you checked whether the UI is working fine with this change? (The test doesn't cover that IIRC).
 
-Update looks good to me.
+> But as this is the defacto standard-formatter AFAIK, this needed to be done anyways at some point
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+However it's not mentioned anywhere in the contribution guidelines since we don't have a common coding standard.
+
+I'm generally not a big fan of auto-formatters anymore since those make reviewing diffs (and also `git blame`) less useful IMHO. So if we change that, I'd prefer to have this in its own commit, then it's also immediately clear that you didn't have to touch e.g. the build script here and that it's only a purely cosmetic change :)
