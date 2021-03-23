@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kmod: fix depmod crash on darwin
-Date: Sun, 21 Mar 2021 22:04:46 +0000
-Message-ID: <107824.merged.1616364286@nixpkgs.nixlore.dev>
-In-Reply-To: <107824@nixpkgs.nixlore.dev>
-References: <107824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] msbuild / omnisharp-roslyn updates
+Date: Tue, 23 Mar 2021 14:21:23 +0000
+Message-ID: <107977.c804942858@nixpkgs.nixlore.dev>
+In-Reply-To: <107977@nixpkgs.nixlore.dev>
+References: <107977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107824
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107977#issuecomment-804942858
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1526be944b20e4aac52096ddbc60bdeeb55ce83.
+@SuperSandro2000 All the lints appear to be in fsharp, which isn't touched directly by this PR.
