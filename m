@@ -1,36 +1,74 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "zseri" <zseri.devel@ytrizja.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] (my packages) don't put runtime deps into buildInputs
-Date: Tue, 23 Mar 2021 12:24:21 +0000
-Message-ID: <117348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] rpm2targz: don't put runtime deps into buildInputs
+Date: Tue, 23 Mar 2021 12:24:22 +0000
+Message-ID: <117348.patch.75499c628bf0@nixpkgs.nixlore.dev>
+In-Reply-To: <117348@nixpkgs.nixlore.dev>
+References: <117348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117348/commits/75499c628bf055c903db7fdde43718587272fa7c
 X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-getting rid of unnecessary dependencies. https://github.com/NixOS/nixpkgs/pull/117249#issuecomment-804827933
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-  - [ ] `rpm2targz`
-  - [X] `zs-wait4host`
-  - [ ] `zstxtns-utils`
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117348
-base-commit: 2a2a06cc096f2fb318802badb934ab0587f7a85f
+ pkgs/tools/archivers/rpm2targz/default.nix | 31 +++++++++-------------
+ 1 file changed, 13 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/tools/archivers/rpm2targz/default.nix b/pkgs/tools/archivers/rpm2targz/default.nix
+index ac5b132d7ab4..1c4730c8de64 100644
+--- a/pkgs/tools/archivers/rpm2targz/default.nix
++++ b/pkgs/tools/archivers/rpm2targz/default.nix
+@@ -10,18 +10,7 @@
+ , zstd
+ }:
+ 
+-let
+-  shdeps = [
+-    bzip2
+-    coreutils
+-    cpio
+-    gnutar
+-    gzip
+-    xz
+-    zstd
+-  ];
+-
+-in stdenv.mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "rpm2targz";
+   version = "2021.03.16";
+ 
+@@ -31,9 +20,17 @@ in stdenv.mkDerivation rec {
+     hash = "sha256-rcV+o9V2wWKznqSW2rA8xgnpQ02kpK4te6mYvLRC5vQ=";
+   };
+ 
+-  buildInputs = shdeps;
+-
+-  postPatch = ''
++  postPatch = let
++    shdeps = [
++      bzip2
++      coreutils
++      cpio
++      gnutar
++      gzip
++      xz
++      zstd
++    ];
++  in ''
+     substituteInPlace rpm2targz --replace "=\"rpmoffset\"" "=\"$out/bin/rpmoffset\""
+     # rpm2targz relies on the executable name
+     # to guess what compressor it should use
+@@ -41,9 +38,7 @@ in stdenv.mkDerivation rec {
+     sed -i -e '2iexport PATH="${lib.makeBinPath shdeps}"' rpm2targz
+   '';
+ 
+-  preBuild = ''
+-    makeFlagsArray+=(prefix=$out)
+-  '';
++  installFlags = [ "prefix=$(out)" ];
+ 
+   meta = with lib; {
+     description = "Convert a .rpm file to a .tar.gz archive";
