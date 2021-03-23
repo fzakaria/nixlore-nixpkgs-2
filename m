@@ -1,15 +1,33 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swaycwd: init at 0.0.1
-Date: Tue, 23 Mar 2021 09:48:49 +0000
-Message-ID: <117176.c804765185@nixpkgs.nixlore.dev>
-In-Reply-To: <117176@nixpkgs.nixlore.dev>
-References: <117176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amdvlk: 2021.Q1.5 -> 2020.Q1.6
+Date: Tue, 23 Mar 2021 09:50:34 +0000
+Message-ID: <117334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117176#issuecomment-804765185
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117334
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should apply the suggestions of SuperSandro and then squash all the commits in this PR.
+###### Motivation for this change
+2020.Q1.6 was published: https://github.com/GPUOpen-Drivers/AMDVLK/releases/tag/v-2021.Q1.6
+
+###### Things done
+
+- [x] Tested vkcube and Dota 2
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117334
+base-commit: 474664683c8a6f9e896b182d432d1f748866b9a2
