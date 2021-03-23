@@ -1,19 +1,20 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.redhat.java: mark as broken, not available
-Date: Tue, 23 Mar 2021 11:34:23 +0000
-Message-ID: <117331.r618482993@nixpkgs.nixlore.dev>
-In-Reply-To: <117331@nixpkgs.nixlore.dev>
-References: <117331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supercollider: fix Qt wrapping
+Date: Tue, 23 Mar 2021 11:34:39 +0000
+Message-ID: <117333.rc599488676@nixpkgs.nixlore.dev>
+In-Reply-To: <117333.rc599451009@nixpkgs.nixlore.dev>
+References: <117333@nixpkgs.nixlore.dev> <117333.rc599451009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117331#pullrequestreview-618482993
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117333#discussion_r599488676
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/interpreters/supercollider/default.nix b/pkgs/development/interpreters/supercollider/default.nix
+> @@ -33,11 +33,17 @@ stdenv.mkDerivation rec {
+>  
+>    dontWrapQtApps = true;
 
-Looks good!
-
-Reviewed-by: collares <collares@users.noreply.github.com>
+That'll work too, whoops. Only difference is that it'll wrap some binaries that don't use Qt in any capacity, not that it really matter I guess.
