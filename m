@@ -1,36 +1,59 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] supercollider: fix Qt wrapping
-Date: Tue, 23 Mar 2021 09:48:37 +0000
-Message-ID: <117333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] supercollider: fix Qt wrapping
+Date: Tue, 23 Mar 2021 09:48:38 +0000
+Message-ID: <117333.patch.06353a235faa@nixpkgs.nixlore.dev>
+In-Reply-To: <117333@nixpkgs.nixlore.dev>
+References: <117333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117333/commits/06353a235faa6a7565b45e7cbcfdbafb384be482
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't know how to use this package, but it launches. I've only wrapped the binaries that depend on Qt.
-
-![grafik](https://user-images.githubusercontent.com/23431373/112126621-ec586900-8bc4-11eb-8092-d3f5f0397c05.png)
-
-###### Motivation for this change
-#116548, cc @turion
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117333
-base-commit: eebfc250dd65b283200a6ab96bd6db9016e4b6b4
+ .../interpreters/supercollider/default.nix          | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/interpreters/supercollider/default.nix b/pkgs/development/interpreters/supercollider/default.nix
+index a1612680b256..b7efc37ae044 100644
+--- a/pkgs/development/interpreters/supercollider/default.nix
++++ b/pkgs/development/interpreters/supercollider/default.nix
+@@ -1,17 +1,16 @@
+-{ lib, stdenv, fetchurl, cmake, pkg-config, alsaLib
++{ lib, stdenv, mkDerivation, fetchurl, cmake, pkg-config, alsaLib
+ , libjack2, libsndfile, fftw, curl, gcc
+ , libXt, qtbase, qttools, qtwebengine
+ , readline, qtwebsockets, useSCEL ? false, emacs
+ }:
+ 
+-let optional = lib.optional;
++let
++  inherit (lib) optional;
+ in
+-
+-stdenv.mkDerivation rec {
++mkDerivation rec {
+   pname = "supercollider";
+   version = "3.11.2";
+ 
+-
+   src = fetchurl {
+     url = "https://github.com/supercollider/supercollider/releases/download/Version-${version}/SuperCollider-${version}-Source.tar.bz2";
+     sha256 = "wiwyxrxIJnHU+49RZy33Etl6amJ3I1xNojEpEDA6BQY=";
+@@ -31,13 +30,11 @@ stdenv.mkDerivation rec {
+       ++ optional (!stdenv.isDarwin) alsaLib
+       ++ optional useSCEL emacs;
+ 
+-  dontWrapQtApps = true;
+-
+   meta = with lib; {
+     description = "Programming language for real time audio synthesis";
+     homepage = "https://supercollider.github.io";
+     maintainers = with maintainers; [ mrmebelman ];
+-    license = licenses.gpl3;
++    license = licenses.gpl3Plus;
+     platforms = [ "x686-linux" "x86_64-linux" ];
+   };
+ }
