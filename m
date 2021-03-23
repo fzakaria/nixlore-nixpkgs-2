@@ -1,38 +1,25 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.cypari2: 2.1.1 -> 2.1.2
-Date: Tue, 23 Mar 2021 20:49:28 +0000
-Message-ID: <117401.c805244500@nixpkgs.nixlore.dev>
-In-Reply-To: <117401@nixpkgs.nixlore.dev>
-References: <117401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5: Include the "out" derivation as well as the "dev" in qt5.full
+Date: Tue, 23 Mar 2021 20:54:19 +0000
+Message-ID: <117403.c805247809@nixpkgs.nixlore.dev>
+In-Reply-To: <117403@nixpkgs.nixlore.dev>
+References: <117403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117401#issuecomment-805244500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117403#issuecomment-805247809
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117401` at 7baac43e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 117403` at 5cd983f6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages skipped due to time constraints:
+  1 package marked as broken and skipped:
 
-- sage
-- sageWithDoc
+- multibootusb
 
-  2 packages built successfully:
+  3 packages built successfully:
 
-- python38Packages.cypari2
-- python39Packages.cypari2
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/development/python-modules/cypari2/default.nix:51:5:
-```
-   |
-51 |     license = licenses.gpl2;
-   |     ^
-```
+- qt5Full (qt5.full)
+- qt512.full (libsForQt512.full)
+- qt514.full (libsForQt514.full)
