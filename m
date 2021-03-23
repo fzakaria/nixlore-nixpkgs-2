@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.setuptools: bootstrapping changed
-Date: Tue, 23 Mar 2021 13:32:31 +0000
-Message-ID: <117014.closed.1616506351@nixpkgs.nixlore.dev>
-In-Reply-To: <117014@nixpkgs.nixlore.dev>
-References: <117014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qownnotes: 20.2.5 -> 21.3.2
+Date: Tue, 23 Mar 2021 17:54:54 +0000
+Message-ID: <116983.c805108697@nixpkgs.nixlore.dev>
+In-Reply-To: <116983@nixpkgs.nixlore.dev>
+References: <116983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117014
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116983#issuecomment-805108697
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+As @dtzWill didn't respond, I went ahead and added myself as a maintainer. Hope that is fine by you, @SuperSandro2000
