@@ -1,26 +1,17 @@
-From: "cyntheticfox" <cyntheticfox@users.noreply.github.com>
+From: "moaxcp" <moaxcp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bashate
-Date: Tue, 23 Mar 2021 16:05:50 +0000
-Message-ID: <117373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jbang: 0.67.3 -> 0.68.0
+Date: Tue, 23 Mar 2021 16:06:11 +0000
+Message-ID: <117198.r618783291@nixpkgs.nixlore.dev>
+In-Reply-To: <117198@nixpkgs.nixlore.dev>
+References: <117198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117373
-X-GitHub-Login: cyntheticfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117198#pullrequestreview-618783291
+X-GitHub-Login: moaxcp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-A pep8 equivalent for bash scripts
+Approved.
 
-This program attempts to be an automated style checker for bash scripts to fill the same part of code review that pep8 does in most OpenStack projects. It started from humble beginnings in the DevStack project, and will continue to evolve over time.
-
-**Metadata**
-
-* homepage URL: https://github.com/openstack/bashate
-* source URL: https://github.com/openstack/bashate
-* license: Apache2.0
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/117373
+Reviewed-by: moaxcp <moaxcp@users.noreply.github.com>
