@@ -1,38 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "LuisChDev" <LuisChDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcitx5-table-extra: 5.0.2 -> 5.0.3
-Date: Tue, 23 Mar 2021 03:06:58 +0000
-Message-ID: <117313.patch.32437f67509b@nixpkgs.nixlore.dev>
-In-Reply-To: <117313@nixpkgs.nixlore.dev>
-References: <117313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gi-gtk-declarative: unbreak
+Date: Tue, 23 Mar 2021 03:20:35 +0000
+Message-ID: <117314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117313/commits/32437f67509b42323b28df0d09ac164cdcceb393
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117314
+X-GitHub-Login: LuisChDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/fcitx5/fcitx5-table-extra.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Both gi-gtk-declarative and gi-gtk-declarative-app-simple build just fine.
+But the test suites attempt to connect to the display.
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-table-extra.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-table-extra.nix
-index 355ac97d8a15..85b0d21ded3e 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-table-extra.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-table-extra.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fcitx5-table-extra";
--  version = "5.0.2";
-+  version = "5.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "fcitx";
-     repo = "fcitx5-table-extra";
-     rev = version;
--    sha256 = "sha256-Bqxdi/rjiTKqHLvVFVcQMjz/I0xxTiBgUIRkZjLuK+M=";
-+    sha256 = "sha256-tGA3TiK67XI7lfYyK2X6KUnOggk1dS1QKsUpUjoLurs=";
-   };
- 
-   nativeBuildInputs = [
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117314
+base-commit: cf991521dcd8dfac87ad531ef13cecf7b26470ca
