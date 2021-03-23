@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gjs: 1.66.2 -> 1.68.0
-Date: Tue, 23 Mar 2021 09:07:13 +0000
-Message-ID: <117323.c804739097@nixpkgs.nixlore.dev>
-In-Reply-To: <117323@nixpkgs.nixlore.dev>
-References: <117323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gvfs: 1.46.2 -> 1.48.0
+Date: Tue, 23 Mar 2021 09:07:17 +0000
+Message-ID: <117328.c804739150@nixpkgs.nixlore.dev>
+In-Reply-To: <117328@nixpkgs.nixlore.dev>
+References: <117328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117323#issuecomment-804739097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117328#issuecomment-804739150
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
