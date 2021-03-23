@@ -1,33 +1,38 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] multimc: unstable -> 0.6.12
-Date: Tue, 23 Mar 2021 16:28:21 +0000
-Message-ID: <117376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] multimc: unstable -> 0.6.12
+Date: Tue, 23 Mar 2021 16:28:22 +0000
+Message-ID: <117376.patch.d0163f2af09b@nixpkgs.nixlore.dev>
+In-Reply-To: <117376@nixpkgs.nixlore.dev>
+References: <117376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117376/commits/d0163f2af09b008bc583bc1688c09e560ee745c3
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-upstream release
-[Changelog](https://multimc.org/posts/0-6-12-update.html)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117376
-base-commit: db21819e91aee7d2bc2edb5845bdad65cddb5cee
+ pkgs/games/multimc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/games/multimc/default.nix b/pkgs/games/multimc/default.nix
+index 5a1f42ee130b..bedf78102b66 100644
+--- a/pkgs/games/multimc/default.nix
++++ b/pkgs/games/multimc/default.nix
+@@ -5,12 +5,12 @@ let
+   libpath = with xorg; lib.makeLibraryPath [ libX11 libXext libXcursor libXrandr libXxf86vm libpulseaudio libGL ];
+ in mkDerivation rec {
+   pname = "multimc";
+-  version = "unstable-2021-01-17";
++  version = "0.6.12";
+   src = fetchFromGitHub {
+     owner = "MultiMC";
+     repo = "MultiMC5";
+-    rev = "02887536f773643313f15442fc82cebf616da54a";
+-    sha256 = "1aykvavcv415lq488hx4ig2a79g5a561jg92gw14fb964r43782i";
++    rev = version;
++    sha256 = "h2T023vrqemWhHiA2/gFleuUhIOucjwTgoExliFiYig=";
+     fetchSubmodules = true;
+   };
+   nativeBuildInputs = [ cmake file makeWrapper ];
