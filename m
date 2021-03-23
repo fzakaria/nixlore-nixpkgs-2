@@ -1,36 +1,20 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.cypari2: 2.1.1 -> 2.1.2
-Date: Tue, 23 Mar 2021 20:02:23 +0000
-Message-ID: <117401.patch.7baac43e2973@nixpkgs.nixlore.dev>
-In-Reply-To: <117401@nixpkgs.nixlore.dev>
-References: <117401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.databricks-connect: 7.3.10 -> 8.1.0
+Date: Tue, 23 Mar 2021 20:05:52 +0000
+Message-ID: <117395.c805201461@nixpkgs.nixlore.dev>
+In-Reply-To: <117395@nixpkgs.nixlore.dev>
+References: <117395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117401/commits/7baac43e29731ada56c579e80cd69e3c4cac7174
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117395#issuecomment-805201461
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cypari2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 117395` at 8b428b81 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/cypari2/default.nix b/pkgs/development/python-modules/cypari2/default.nix
-index a7115d1e940d..8c189848fc3b 100644
---- a/pkgs/development/python-modules/cypari2/default.nix
-+++ b/pkgs/development/python-modules/cypari2/default.nix
-@@ -11,11 +11,11 @@
- buildPythonPackage rec {
-   pname = "cypari2";
-   # upgrade may break sage, please test the sage build or ping @timokau on upgrade
--  version = "2.1.1";
-+  version = "2.1.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "df1ef62e771ec36e5a456f5fc8b51bc6745b70f0efdd0c7a30c3f0b5f1fb93db";
-+    sha256 = "03cd45edab8716ebbfdb754e65fea72e873c73dc91aec098fe4a01e35324ac7a";
-   };
- 
-   # This differs slightly from the default python installPhase in that it pip-installs
+  2 packages built successfully:
+
+- python38Packages.databricks-connect
+- python39Packages.databricks-connect
