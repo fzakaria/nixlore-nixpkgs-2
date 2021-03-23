@@ -1,46 +1,27 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] network-interfaces: set hostname from sysctl if defined
-Date: Tue, 23 Mar 2021 15:46:21 +0000
-Message-ID: <117371.patch.857c6490832f@nixpkgs.nixlore.dev>
-In-Reply-To: <117371@nixpkgs.nixlore.dev>
-References: <117371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkl: 2020.3.304 -> 2021.1.1.52
+Date: Tue, 23 Mar 2021 15:49:37 +0000
+Message-ID: <117354.rc599697516@nixpkgs.nixlore.dev>
+In-Reply-To: <117354.patch.6556beb77968@nixpkgs.nixlore.dev>
+References: <117354@nixpkgs.nixlore.dev> <117354.patch.6556beb77968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117371/commits/857c6490832fb5dccbac6ca7a679496e85a85e21
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117354#discussion_r599697516
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `networking.hostname` option was changed to not permit periods
-in names, due to a strict reading of RFC 1123. For users who need
-the hostname to be fully qualified, the networking.hostName option
-suggests using boot.kernel.sysctl."kernel.hostname" as a workaround.
+> diff --git a/pkgs/development/libraries/science/math/mkl/default.nix b/pkgs/development/libraries/science/math/mkl/default.nix
+> @@ -17,40 +17,57 @@
+> [...]
+> +    url = "https://yum.repos.intel.com/oneapi/intel-oneapi-openmp-${mklVersion}-${mklVersion}-${openmpRel}.x86_64.rpm";
+> +    hash = "sha256-yP2c4aQAFNRffjLoIZgWXLcNXbiez8smsgu2wXitefU=";
+> +  };
+> +
+> +  oneapi-tbb = fetchurl {
+> +    url = "https://yum.repos.intel.com/oneapi/intel-oneapi-tbb-${mklVersion}-${mklVersion}-${tbbRel}.x86_64.rpm";
+> +    hash = "sha256-K1BvhGoGVU2Zwy5vg2ZvJWBrSdh5uQwo0znt5039X0A=";
+> +  };
 
-This option works correctly at boot time, but every "nixos-rebuild
-switch" will change the hostname back to the unqualified version.
-
-This commit brings the activation script in line with the
-documentation's recommendation.
----
- nixos/modules/tasks/network-interfaces.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-index f730ec82bdf5..a3929428f694 100644
---- a/nixos/modules/tasks/network-interfaces.nix
-+++ b/nixos/modules/tasks/network-interfaces.nix
-@@ -1115,9 +1115,10 @@ in
-     # Set the host and domain names in the activation script.  Don't
-     # clear it if it's not configured in the NixOS configuration,
-     # since it may have been set by dhcpcd in the meantime.
--    system.activationScripts.hostname =
--      optionalString (cfg.hostName != "") ''
--        hostname "${cfg.hostName}"
-+    system.activationScripts.hostname = let
-+        effectiveHostname = config.boot.kernel.sysctl."kernel.hostname" or cfg.hostName;
-+      in optionalString (effectiveHostname != "") ''
-+        hostname "${effectiveHostname}"
-       '';
-     system.activationScripts.domain =
-       optionalString (cfg.domain != null) ''
+How should we reconcile this with https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/tbb/default.nix?
