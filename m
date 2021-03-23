@@ -1,36 +1,50 @@
 From: "lasers" <lasers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cen64: unstable-2020-02-20 -> unstable-2021-03-12
-Date: Tue, 23 Mar 2021 17:19:38 +0000
-Message-ID: <117384@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cen64: unstable-2020-02-20 -> unstable-2021-03-12
+Date: Tue, 23 Mar 2021 17:19:39 +0000
+Message-ID: <117384.patch.e264b3cb14b0@nixpkgs.nixlore.dev>
+In-Reply-To: <117384@nixpkgs.nixlore.dev>
+References: <117384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117384/commits/e264b3cb14b08d05daac145eceb23f6dda1bb9b1
 X-GitHub-Login: lasers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Yearly version bump.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Note
-I wanted to add `cmakeFlags=[-DCEN64_ARCH_SUPPORT=AVX]`, but running `nix repl`, `:l`, `stdenv.hostPlatform` gave me several false supports comparing to `lscpu` supports.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117384
-base-commit: 6b74bbfb9603418fac02cda0352b70661eab2aa6
+ pkgs/misc/emulators/cen64/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/misc/emulators/cen64/default.nix b/pkgs/misc/emulators/cen64/default.nix
+index 0153ed11cd2d..ddf455473378 100644
+--- a/pkgs/misc/emulators/cen64/default.nix
++++ b/pkgs/misc/emulators/cen64/default.nix
+@@ -2,21 +2,22 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cen64";
+-  version = "unstable-2020-02-20";
++  version = "unstable-2021-03-12";
+ 
+   src = fetchFromGitHub {
+     owner = "n64dev";
+     repo = "cen64";
+-    rev = "6f9f5784bf0a720522c4ecb0915e20229c126aed";
+-    sha256 = "08q0a3b2ilb95zlz4cw681gwz45n2wrb2gp2z414cf0bhn90vz0s";
++    rev = "1b31ca9b3c3bb783391ab9773bd26c50db2056a8";
++    sha256 = "0x1fz3z4ffl5xssiyxnmbhpjlf0k0fxsqn4f2ikrn17742dx4c0z";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ libGL libiconv openal libX11 ];
+ 
+   installPhase = ''
+-    mkdir -p $out/bin
+-    mv cen64 $out/bin
++    runHook preInstall
++    install -D {,$out/bin/}${pname}
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
