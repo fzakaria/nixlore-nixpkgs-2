@@ -1,36 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.bitarray: 1.7.1 -> 1.8.0
-Date: Tue, 23 Mar 2021 18:35:04 +0000
-Message-ID: <117391.patch.1176f7068f29@nixpkgs.nixlore.dev>
-In-Reply-To: <117391@nixpkgs.nixlore.dev>
-References: <117391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.loguru: unbreak
+Date: Tue, 23 Mar 2021 18:35:20 +0000
+Message-ID: <117381.rc599835556@nixpkgs.nixlore.dev>
+In-Reply-To: <117381.patch.24947ba96c28@nixpkgs.nixlore.dev>
+References: <117381@nixpkgs.nixlore.dev> <117381.patch.24947ba96c28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117391/commits/1176f7068f29509b7f6d095c822174790f7f6065
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117381#discussion_r599835556
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bitarray/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/loguru/default.nix b/pkgs/development/python-modules/loguru/default.nix
+> @@ -10,6 +18,14 @@ buildPythonPackage rec {
+> [...]
+> +      url = "https://github.com/Delgan/loguru/commit/31cf758ee9d22dbfa125f38153782fe20ac9dce5.patch";
+> +      sha256 = "1lzbs8akg1s7s6xjl3samf4c4bpssqvwg5fn3mwlm4ysr7jd5y67";
+> +    })
+> +  ];
+> +
+>    checkInputs = [ pytestCheckHook colorama ];
+>  
+>    pytestFlagsArray = lib.optionals stdenv.isDarwin [ "--ignore=tests/test_multiprocessing.py" ];
 
-diff --git a/pkgs/development/python-modules/bitarray/default.nix b/pkgs/development/python-modules/bitarray/default.nix
-index b287e7be98e8..64bfdb89efb8 100644
---- a/pkgs/development/python-modules/bitarray/default.nix
-+++ b/pkgs/development/python-modules/bitarray/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "bitarray";
--  version = "1.7.1";
-+  version = "1.8.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "e4de977d708b7024760266d827b8285e4405dce4293f25508c4556970139018a";
-+    sha256 = "fe4444d92b17073bf1f9f24e3015a0e5bb70a645c47df93ef8a9ce8be33fcbad";
-   };
- 
-   pythonImportsCheck = [ "bitarray" ];
+```suggestion
+  disabledTestPaths = lib.optionals stdenv.isDarwin [ "tests/test_multiprocessing.py" ];
+```
