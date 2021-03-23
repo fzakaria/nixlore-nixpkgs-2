@@ -1,27 +1,17 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkl: 2020.3.304 -> 2021.1.1.52
-Date: Tue, 23 Mar 2021 15:49:37 +0000
-Message-ID: <117354.rc599697516@nixpkgs.nixlore.dev>
-In-Reply-To: <117354.patch.6556beb77968@nixpkgs.nixlore.dev>
-References: <117354@nixpkgs.nixlore.dev> <117354.patch.6556beb77968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] (my packages) don't put runtime deps into buildInputs
+Date: Tue, 23 Mar 2021 15:57:54 +0000
+Message-ID: <117348.r618773282@nixpkgs.nixlore.dev>
+In-Reply-To: <117348@nixpkgs.nixlore.dev>
+References: <117348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117354#discussion_r599697516
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117348#pullrequestreview-618773282
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/mkl/default.nix b/pkgs/development/libraries/science/math/mkl/default.nix
-> @@ -17,40 +17,57 @@
-> [...]
-> +    url = "https://yum.repos.intel.com/oneapi/intel-oneapi-openmp-${mklVersion}-${mklVersion}-${openmpRel}.x86_64.rpm";
-> +    hash = "sha256-yP2c4aQAFNRffjLoIZgWXLcNXbiez8smsgu2wXitefU=";
-> +  };
-> +
-> +  oneapi-tbb = fetchurl {
-> +    url = "https://yum.repos.intel.com/oneapi/intel-oneapi-tbb-${mklVersion}-${mklVersion}-${tbbRel}.x86_64.rpm";
-> +    hash = "sha256-K1BvhGoGVU2Zwy5vg2ZvJWBrSdh5uQwo0znt5039X0A=";
-> +  };
+Approved.
 
-How should we reconcile this with https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/tbb/default.nix?
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
