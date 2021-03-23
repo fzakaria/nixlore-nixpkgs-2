@@ -1,30 +1,32 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "phfroidmont" <phfroidmont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] i3wsr: init at 1.3.1
-Date: Tue, 23 Mar 2021 17:45:27 +0000
-Message-ID: <117377.rc599798357@nixpkgs.nixlore.dev>
-In-Reply-To: <117377.patch.21eeb98d1f10@nixpkgs.nixlore.dev>
-References: <117377@nixpkgs.nixlore.dev> <117377.patch.21eeb98d1f10@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mill: 0.9.3 -> 0.9.5
+Date: Tue, 23 Mar 2021 17:47:21 +0000
+Message-ID: <117386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117377#discussion_r599798357
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117386
+X-GitHub-Login: phfroidmont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/i3/wsr.nix b/pkgs/applications/window-managers/i3/wsr.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "1zpyncg29y8cv5nw0vgd69nywbj1ppxf6qfm4zc6zz0gk0vxy4pn";
-> +  };
-> +
-> +  cargoSha256 = "0snys419d32anf73jcvrq8h9kp1fq0maqcxz6ww04yg2jv6j47nc";
-> +
-> +  nativeBuildInputs = [ libxcb python3 ];
+###### Motivation for this change
+Update mill to version 0.9.5
 
-Are you sure something from libxcb is executed at build-time?
-```suggestion
-  nativeBuildInputs = [ python3 ];
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117386
+base-commit: 43b02818f6291776749e1cc7750fa69a72c3af4d
