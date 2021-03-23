@@ -1,38 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcitx5-lua: 5.0.3 -> 5.0.4
-Date: Tue, 23 Mar 2021 02:08:06 +0000
-Message-ID: <117308.patch.cf3aac47330b@nixpkgs.nixlore.dev>
-In-Reply-To: <117308@nixpkgs.nixlore.dev>
-References: <117308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libftdi1: 1.4 -> 1.5
+Date: Tue, 23 Mar 2021 02:09:29 +0000
+Message-ID: <117242.r618126252@nixpkgs.nixlore.dev>
+In-Reply-To: <117242@nixpkgs.nixlore.dev>
+References: <117242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117308/commits/cf3aac47330bc7f9faca7cefe5555519154c8ee0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117242#pullrequestreview-618126252
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/fcitx5/fcitx5-lua.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-lua.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-lua.nix
-index 560393b31939..f4df324fa058 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-lua.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-lua.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fcitx5-lua";
--  version = "5.0.3";
-+  version = "5.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "fcitx";
-     repo = "fcitx5-lua";
-     rev = version;
--    sha256 = "sha256-46s3F3NHGuef0wPhYiPocms0jv5Vo+cVRd5FzlfjMZY=";
-+    sha256 = "sha256-1gKfFq+x/tCOYqESO49Qddp5z6zXO7ULjTJgDEl8BqI=";
-   };
- 
-   nativeBuildInputs = [
+diff LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
