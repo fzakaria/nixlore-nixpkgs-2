@@ -1,17 +1,17 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-valgrind: upgrade to 2.0.0; shellhub-agent: upgrade to 0.6.0
-Date: Tue, 23 Mar 2021 00:54:59 +0000
-Message-ID: <117249.c804503470@nixpkgs.nixlore.dev>
-In-Reply-To: <117249@nixpkgs.nixlore.dev>
-References: <117249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pysma: 0.3.5 -> 0.4
+Date: Tue, 23 Mar 2021 01:01:55 +0000
+Message-ID: <117300.r618096053@nixpkgs.nixlore.dev>
+In-Reply-To: <117300@nixpkgs.nixlore.dev>
+References: <117300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117249#issuecomment-804503470
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117300#pullrequestreview-618096053
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zseri the tests are more complicated. It seems to call itself internally and it for any reason fails.
+Approved.
 
-Inside `nix-shell` I succeed in running it by just adding `valgrind` but during the build, it fails. I couldn't figure why so I disabled it for now.
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
