@@ -1,17 +1,23 @@
-From: "alarsyo" <alarsyo@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nextcloud fresh install - Error: Command "upgrade" is not defined.
-Date: Tue, 23 Mar 2021 21:43:56 +0000
-Message-ID: <111175.c805286170@nixpkgs.nixlore.dev>
-In-Reply-To: <111175@nixpkgs.nixlore.dev>
-References: <111175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] test-driver: Run ptpython REPL at global scope
+Date: Tue, 23 Mar 2021 21:50:44 +0000
+Message-ID: <111486.rc599981385@nixpkgs.nixlore.dev>
+In-Reply-To: <111486.rc599927532@nixpkgs.nixlore.dev>
+References: <111486@nixpkgs.nixlore.dev> <111486.rc599927532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111175#issuecomment-805286170
-X-GitHub-Login: alarsyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111486#discussion_r599981385
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hit this too:
+> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+> @@ -900,7 +900,7 @@ def run_tests() -> None:
+>                  traceback.print_exc()
+>                  sys.exit(1)
+>      else:
+> -        ptpython.repl.embed(locals(), globals())
+> +        ptpython.repl.embed(globals())
 
-I'd misconfigured the postgres database (the nextcloud module doesn't setup a nextcloud user and role on the db, which I'm used to for other modules), so the `nextcloud-setup` service errored out with a database "role doesn't exist" issue. Once I fixed this, I hit this problem, which went away with a good old `rm -rf /var/lib/nextcloud`.
+If you expand a bit more of the diff context, you’ll see we already do `exec(tests, globals())` 6 lines above this; `exec` has [clearer documentation](https://docs.python.org/3/library/functions.html#exec) but works exactly the same way. I don’t see any other way a reader might think it would work? What comment do you suggest?
