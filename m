@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitea: 1.13.5 -> 1.13.6 + reformatting
-Date: Tue, 23 Mar 2021 21:37:09 +0000
-Message-ID: <117405.c805280206@nixpkgs.nixlore.dev>
-In-Reply-To: <117405@nixpkgs.nixlore.dev>
-References: <117405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.loguru: unbreak
+Date: Tue, 23 Mar 2021 21:41:57 +0000
+Message-ID: <117381.c805285139@nixpkgs.nixlore.dev>
+In-Reply-To: <117381@nixpkgs.nixlore.dev>
+References: <117381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117405#issuecomment-805280206
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117381#issuecomment-805285139
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Huh, any idea why nixpkgs-review didn't give me these suggestions?
-
-Those are part of https://github.com/jtojnar/nixpkgs-hammering IIRC.
+We should set `disable = isPy27 || pythonAtLeast "3.9"`.
