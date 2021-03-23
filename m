@@ -1,24 +1,33 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.LaTeXML: enable ImageMagick
-Date: Tue, 23 Mar 2021 09:18:39 +0000
-Message-ID: <117161.rc599394094@nixpkgs.nixlore.dev>
-In-Reply-To: <117161.rc598396027@nixpkgs.nixlore.dev>
-References: <117161@nixpkgs.nixlore.dev> <117161.rc598396027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-manager: 2021-01-16 -> 2021-03-21
+Date: Tue, 23 Mar 2021 09:23:53 +0000
+Message-ID: <117330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117161#discussion_r599394094
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117330
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -10968,6 +10969,11 @@ let
->          shortenPerlShebang "$file"
->        done
->      '';
-> +    postInstall = ''
-> +      for file in latexmlc latexmlmath latexmlpost ; do
-> +        wrapProgram $out/bin/$file --prefix PATH : ${lib.makeBinPath [ pkgs.ghostscript pkgs.potrace ]}
+###### Motivation for this change
 
-Yes, pls squash it.
+Otherwise fails to evaluate a configuration due to changes in unstable.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117330
+base-commit: 90a9906637c834ef5d8ed31889b03c94e5653a54
