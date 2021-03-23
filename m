@@ -1,18 +1,18 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] salt: 3001.6 -> 3001.7
-Date: Tue, 23 Mar 2021 19:35:52 +0000
-Message-ID: <117393.c805178263@nixpkgs.nixlore.dev>
-In-Reply-To: <117393@nixpkgs.nixlore.dev>
-References: <117393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] salt: 3002.5 -> 3002.6
+Date: Tue, 23 Mar 2021 19:37:18 +0000
+Message-ID: <117392.c805179143@nixpkgs.nixlore.dev>
+In-Reply-To: <117392@nixpkgs.nixlore.dev>
+References: <117392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117393#issuecomment-805178263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117392#issuecomment-805179143
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117393` at 79d0fa49 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 117392` at 2ce3eff4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package marked as broken and skipped:
 
@@ -35,7 +35,7 @@ Near pkgs/tools/admin/salt/default.nix:29:15:
 ```
 --------
 
-Result of `nixpkgs-review pr 117393` at 79d0fa49 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 117392` at 2ce3eff4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package marked as broken and skipped:
 
