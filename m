@@ -1,27 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.LaTeXML: enable ImageMagick
-Date: Tue, 23 Mar 2021 15:39:30 +0000
-Message-ID: <117161.rc599688270@nixpkgs.nixlore.dev>
-In-Reply-To: <117161.rc599684016@nixpkgs.nixlore.dev>
-References: <117161@nixpkgs.nixlore.dev> <117161.rc599684016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supercollider: fix Qt wrapping
+Date: Tue, 23 Mar 2021 15:43:55 +0000
+Message-ID: <117333.c805010227@nixpkgs.nixlore.dev>
+In-Reply-To: <117333@nixpkgs.nixlore.dev>
+References: <117333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117161#discussion_r599688270
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117333#issuecomment-805010227
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -10955,11 +10955,12 @@ let
-> [...]
->      };
-> -    propagatedBuildInputs = [ ArchiveZip DBFile FileWhich IOString ImageSize JSONXS LWP ParseRecDescent PodParser TextUnidecode XMLLibXSLT ];
-> +    propagatedBuildInputs = [ ArchiveZip DBFile FileWhich IOString ImageSize JSONXS LWP ParseRecDescent PerlMagick PodParser TextUnidecode XMLLibXSLT ];
->      preCheck = ''
->        rm t/931_epub.t # epub test fails
->      '';
->      nativeBuildInputs = lib.optional stdenv.isDarwin shortenPerlShebang;
-> +    buildInputs = [ pkgs.makeWrapper ];
+> > 1. In `all-packages.nix`, it should say `libsForQt5` instead of `libsForQt514` I think.
+> 
+> That's in the `release-20.09` branch, this PR is against `master` which has `libsForQt5`.
 
-b38923b70add6c571942ee37da37ce5f7e1c4f16
+Ah my bad, I was looking at an outdated branch from last year that still had `libsForQt514`. Then everything is looking great!
