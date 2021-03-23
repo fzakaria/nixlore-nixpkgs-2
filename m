@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.loguru: unbreak
-Date: Tue, 23 Mar 2021 22:49:02 +0000
-Message-ID: <117381.merged.1616539742@nixpkgs.nixlore.dev>
-In-Reply-To: <117381@nixpkgs.nixlore.dev>
-References: <117381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] josm: 17560 -> 17580
+Date: Tue, 23 Mar 2021 22:51:57 +0000
+Message-ID: <117398.r619151175@nixpkgs.nixlore.dev>
+In-Reply-To: <117398@nixpkgs.nixlore.dev>
+References: <117398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117381
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117398#pullrequestreview-619151175
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0df63c954347ba5f85be869b5957587cccc2b4e7.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
