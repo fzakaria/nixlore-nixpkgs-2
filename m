@@ -1,33 +1,31 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.co-log: unbreak
-Date: Tue, 23 Mar 2021 10:30:34 +0000
-Message-ID: <117339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.co-log: unbreak
+Date: Tue, 23 Mar 2021 10:30:35 +0000
+Message-ID: <117339.patch.3948081c719b@nixpkgs.nixlore.dev>
+In-Reply-To: <117339@nixpkgs.nixlore.dev>
+References: <117339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117339/commits/3948081c719bc6a46263a2a8f1f2fea35a2de406
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Jailbreak `co-log` until a release with @sorki's patch is published.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117339
-base-commit: b3218a81c0fbcbcf45f7061f42e7495be52aac12
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index c50f91833430..de9be8605950 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1679,4 +1679,8 @@ self: super: {
+   # https://github.com/noinia/hgeometry/issues/132
+   hgeometry-combinatorial = dontCheck super.hgeometry-combinatorial;
+ 
++  # Too strict version bounds on ansi-terminal
++  # https://github.com/kowainik/co-log/pull/218
++  co-log = doJailbreak super.co-log;
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
