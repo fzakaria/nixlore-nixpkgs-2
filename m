@@ -1,17 +1,19 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitea: 1.13.5 -> 1.13.6 + reformatting
-Date: Tue, 23 Mar 2021 22:11:03 +0000
-Message-ID: <117405.c805300141@nixpkgs.nixlore.dev>
-In-Reply-To: <117405@nixpkgs.nixlore.dev>
-References: <117405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.bitarray: 1.7.1 -> 1.8.0
+Date: Tue, 23 Mar 2021 22:12:45 +0000
+Message-ID: <117391.r619128985@nixpkgs.nixlore.dev>
+In-Reply-To: <117391@nixpkgs.nixlore.dev>
+References: <117391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117405#issuecomment-805300141
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117391#pullrequestreview-619128985
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welp, @Ma27 was correct, just taking the repo breaks the webUI. Someone :tm: should probably add that as a test case.
+Approved.
 
-Changed back to fetchurl-ing the release archive and added a comment for clarification.
+Same, x86_64 linux.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
