@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mroi" <mroi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetube: init at 0.12.0
-Date: Mon, 22 Mar 2021 00:42:27 +0000
-Message-ID: <109036.merged.1616373747@nixpkgs.nixlore.dev>
-In-Reply-To: <109036@nixpkgs.nixlore.dev>
-References: <109036@nixpkgs.nixlore.dev>
+Subject: Re: Allowing NixOS VM's to be run on macOS
+Date: Tue, 23 Mar 2021 08:51:34 +0000
+Message-ID: <108984.c804728415@nixpkgs.nixlore.dev>
+In-Reply-To: <108984@nixpkgs.nixlore.dev>
+References: <108984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109036
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108984#issuecomment-804728415
+X-GitHub-Login: mroi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0263b16742a0580423b1dc4073db5fe08d2cc177.
+I ported [the original 9p patchset](https://patchew.org/QEMU/cover.1529196703.git.keno@juliacomputing.com/) (mentioned earlier in this thread) to QEMU 5.2.0. In initial tests, 9p support on Darwin appears to be working.
+
+But this is a large change that should probably go to upstream and not to Nixpkgs. If you want to try anyways: https://github.com/mroi/nixpkgs/commit/839559b486d4c4dbd911a0f13a3b2d319b942cd5
