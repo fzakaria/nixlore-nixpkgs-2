@@ -1,27 +1,24 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "pmeiyu" <pmeiyu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cupy: 8.40 -> 8.5.0
-Date: Tue, 23 Mar 2021 04:33:26 +0000
-Message-ID: <117318.rc599263241@nixpkgs.nixlore.dev>
-In-Reply-To: <117318.patch.f67ff2c2ff3e@nixpkgs.nixlore.dev>
-References: <117318@nixpkgs.nixlore.dev> <117318.patch.f67ff2c2ff3e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lm-sensors: Read system configuration files from /etc directory
+Date: Tue, 23 Mar 2021 04:48:43 +0000
+Message-ID: <117168.rc599267848@nixpkgs.nixlore.dev>
+In-Reply-To: <117168.rc598718059@nixpkgs.nixlore.dev>
+References: <117168@nixpkgs.nixlore.dev> <117168.rc598718059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117318#discussion_r599263241
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117168#discussion_r599267848
+X-GitHub-Login: pmeiyu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cupy/default.nix b/pkgs/development/python-modules/cupy/default.nix
-> @@ -1,33 +1,35 @@
-> [...]
->    preConfigure = ''
-> -      export CUDA_PATH=${cudatoolkit}
-> +    export CUDA_PATH=${cudatoolkit}
->    '';
+> diff --git a/pkgs/os-specific/linux/lm-sensors/default.nix b/pkgs/os-specific/linux/lm-sensors/default.nix
+> @@ -19,8 +19,8 @@ stdenv.mkDerivation rec {
+>     ++ lib.optional sensord rrdtool;
 >  
-> +  nativeBuildInputs = [
-> +    addOpenGLRunpath
-> +    cython
+>    makeFlags = [
+> -    "PREFIX=${placeholder "out"}"
+> -    "ETCDIR=${placeholder "out"}/etc"
+> +    "DESTDIR=${placeholder "out"}"
 
-is including cython here the right thing to do?
+@jtojnar Thank you for your suggestion. I have removed `DESTDIR` from `makeFlags` and moved ETCDIR into `installFlags`.
