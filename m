@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.53.2 -> 1.54.3
-Date: Mon, 22 Mar 2021 00:21:26 +0000
-Message-ID: <116513.merged.1616372486@nixpkgs.nixlore.dev>
-In-Reply-To: <116513@nixpkgs.nixlore.dev>
-References: <116513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kwin: Unwrap executable name for desktop file search
+Date: Tue, 23 Mar 2021 00:32:35 +0000
+Message-ID: <116549.c804495788@nixpkgs.nixlore.dev>
+In-Reply-To: <116549@nixpkgs.nixlore.dev>
+References: <116549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116513
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116549#issuecomment-804495788
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ec380f7add9eecbb36cfa7782bfe1384ad0b9bd.
+What processes are going to call the patched function?
+
+I think this is likely the only approach that will work, but path trickey usually ends, so I have to make sure there's no other way. 😅
