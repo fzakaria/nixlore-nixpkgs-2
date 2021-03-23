@@ -1,58 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] salt: 3002.5 -> 3002.6
-Date: Tue, 23 Mar 2021 19:37:18 +0000
-Message-ID: <117392.c805179143@nixpkgs.nixlore.dev>
-In-Reply-To: <117392@nixpkgs.nixlore.dev>
-References: <117392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] josm: 17560 -> 17580
+Date: Tue, 23 Mar 2021 19:39:28 +0000
+Message-ID: <117398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117392#issuecomment-805179143
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117398
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117392` at 2ce3eff4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package marked as broken and skipped:
+https://josm.openstreetmap.de/wiki/Changelog#stable-release-21.02
+> First version 17560 was released as stable version and **due to major bug version 17580 was released as hotfix**.
 
-- pepper
+~~Note that the macosx download url was apparently changed to no longer include a version..~~ (resolved, see review)
 
-  1 package built successfully:
+###### Things done
 
-- salt
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/tools/admin/salt/default.nix:29:15:
-```
-   |
-29 |   patches = [ ./fix-libcrypto-loading.patch ];
-   |               ^
-```
---------
-
-Result of `nixpkgs-review pr 117392` at 2ce3eff4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- pepper
-
-  1 package built successfully:
-
-- salt
-
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/tools/admin/salt/default.nix:29:15:
-```
-   |
-29 |   patches = [ ./fix-libcrypto-loading.patch ];
-   |               ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117398
+base-commit: f1ad232f808aeae582312d6236448778de23dae9
