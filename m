@@ -1,39 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdazzle: 3.38.0 -> 3.40.0
-Date: Tue, 23 Mar 2021 15:12:56 +0000
-Message-ID: <117366.patch.4dd862ae3432@nixpkgs.nixlore.dev>
-In-Reply-To: <117366@nixpkgs.nixlore.dev>
-References: <117366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] drone-runner-docker: init at 1.6.3
+Date: Tue, 23 Mar 2021 15:14:03 +0000
+Message-ID: <117239.r618718424@nixpkgs.nixlore.dev>
+In-Reply-To: <117239@nixpkgs.nixlore.dev>
+References: <117239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117366/commits/4dd862ae34325a031a842e7cfe84d4d8ffe69035
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117239#pullrequestreview-618718424
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libdazzle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/libdazzle/default.nix b/pkgs/development/libraries/libdazzle/default.nix
-index d6ecb6e9747e..00baed727ff0 100644
---- a/pkgs/development/libraries/libdazzle/default.nix
-+++ b/pkgs/development/libraries/libdazzle/default.nix
-@@ -3,14 +3,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libdazzle";
--  version = "3.38.0";
-+  version = "3.40.0";
- 
-   outputs = [ "out" "dev" "devdoc" ];
-   outputBin = "dev";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/libdazzle/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "13v7s46cgw135ycx0byn7am4inn33slrhljq0v0wwfwl2y1g52p1";
-+    sha256 = "26mafmX6ZmLAErMG5dD5n/O0ZqRgWep6oBBKr2XOS6U=";
-   };
- 
-   nativeBuildInputs = [ ninja meson pkg-config vala gobject-introspection libxml2 gtk-doc docbook_xsl docbook_xml_dtd_43 dbus xvfb_run glib ];
+Reviewed-by: hmenke <hmenke@users.noreply.github.com>
