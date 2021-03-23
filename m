@@ -1,32 +1,36 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Flakebi" <flakebi@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] salt: 3002.5 -> 3002.6
-Date: Tue, 23 Mar 2021 18:39:37 +0000
-Message-ID: <117392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] salt: 3002.5 -> 3002.6
+Date: Tue, 23 Mar 2021 18:39:38 +0000
+Message-ID: <117392.patch.2ce3eff49073@nixpkgs.nixlore.dev>
+In-Reply-To: <117392@nixpkgs.nixlore.dev>
+References: <117392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117392/commits/2ce3eff490737e1fe24a30f26464875267140098
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Salt 3002.6 was published: https://docs.saltproject.io/en/latest/topics/releases/3002.6.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117392
-base-commit: 3102a54e171f88c7dce3aabcfc66dd5e0def4c0c
+ pkgs/tools/admin/salt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/admin/salt/default.nix b/pkgs/tools/admin/salt/default.nix
+index 9a2d8e52fd96..7df6e94e46bd 100644
+--- a/pkgs/tools/admin/salt/default.nix
++++ b/pkgs/tools/admin/salt/default.nix
+@@ -7,11 +7,11 @@
+ }:
+ python3.pkgs.buildPythonApplication rec {
+   pname = "salt";
+-  version = "3002.5";
++  version = "3002.6";
+ 
+   src = python3.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "1bqranhanxcxjc1qcc6cm95f4xxag0ic9g61dq352hqh6m1l1ay8";
++    sha256 = "/8R4VpNj4dF7ajoMQh6q6cB5u+q8THcloiLQ+/kDoKU=";
+   };
+ 
+   propagatedBuildInputs = with python3.pkgs; [
