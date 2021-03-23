@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cyntheticfox" <cyntheticfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinx-navtree: mark as broken
-Date: Tue, 23 Mar 2021 17:11:03 +0000
-Message-ID: <117365.merged.1616519463@nixpkgs.nixlore.dev>
-In-Reply-To: <117365@nixpkgs.nixlore.dev>
-References: <117365@nixpkgs.nixlore.dev>
+Subject: flawfinder
+Date: Tue, 23 Mar 2021 17:12:01 +0000
+Message-ID: <117382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117365
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117382
+X-GitHub-Login: cyntheticfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee286b264a7ae9bc559f404066a838bc52564b5d.
+**Project description**
+Flawfinder is a simple program that scans C/C++ source code and reports potential security flaws. It can be a useful tool for examining software for vulnerabilities, and it can also serve as a simple introduction to static source code analysis tools more generally. It is designed to be easy to install and use. Flawfinder supports the Common Weakness Enumeration (CWE) and is officially CWE-Compatible.
+
+**Metadata**
+
+* homepage URL: http://dwheeler.com/flawfinder/
+* source URL: https://github.com/david-a-wheeler/flawfinder
+* license: gpl2
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/117382
