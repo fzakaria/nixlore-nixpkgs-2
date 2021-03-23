@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.azure-multiapi-storage: 0.6.0 -> 0.6.2
-Date: Tue, 23 Mar 2021 18:02:52 +0000
-Message-ID: <117390.patch.246d0418d661@nixpkgs.nixlore.dev>
-In-Reply-To: <117390@nixpkgs.nixlore.dev>
-References: <117390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkl: 2020.3.304 -> 2021.1.1.52
+Date: Tue, 23 Mar 2021 18:05:59 +0000
+Message-ID: <117354.rc599814808@nixpkgs.nixlore.dev>
+In-Reply-To: <117354.rc599697516@nixpkgs.nixlore.dev>
+References: <117354@nixpkgs.nixlore.dev> <117354.rc599697516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117390/commits/246d0418d661f2740aab7b3793eeebd61a6e54ce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117354#discussion_r599814808
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/azure-multiapi-storage/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/science/math/mkl/default.nix b/pkgs/development/libraries/science/math/mkl/default.nix
+> @@ -17,40 +17,57 @@
+> [...]
+> +    url = "https://yum.repos.intel.com/oneapi/intel-oneapi-openmp-${mklVersion}-${mklVersion}-${openmpRel}.x86_64.rpm";
+> +    hash = "sha256-yP2c4aQAFNRffjLoIZgWXLcNXbiez8smsgu2wXitefU=";
+> +  };
+> +
+> +  oneapi-tbb = fetchurl {
+> +    url = "https://yum.repos.intel.com/oneapi/intel-oneapi-tbb-${mklVersion}-${mklVersion}-${tbbRel}.x86_64.rpm";
+> +    hash = "sha256-K1BvhGoGVU2Zwy5vg2ZvJWBrSdh5uQwo0znt5039X0A=";
+> +  };
 
-diff --git a/pkgs/development/python-modules/azure-multiapi-storage/default.nix b/pkgs/development/python-modules/azure-multiapi-storage/default.nix
-index c277122755f6..be011a1ed002 100644
---- a/pkgs/development/python-modules/azure-multiapi-storage/default.nix
-+++ b/pkgs/development/python-modules/azure-multiapi-storage/default.nix
-@@ -7,13 +7,13 @@
- }:
- 
- buildPythonPackage rec {
--  version = "0.6.0";
-+  version = "0.6.2";
-   pname = "azure-multiapi-storage";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "d805a91b295edf52057ffab26b714160905406bdd5d7a1a3f93f6cdc3ede8412";
-+    sha256 = "74061f99730fa82c54d9b8ab3c7d6e219da3f30912740ecf0456b20cb3555ebc";
-   };
- 
-   propagatedBuildInputs = [
+That's a good question. We should verify if it is ABI compatible with the version that MKL is compiled with. The other issue is that we'd have to set `RUNPATH` to actually resolve that dependency in the library, which requires modification (patchelf).
