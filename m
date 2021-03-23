@@ -1,21 +1,36 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: Fix regression on ARM+static when enabling hardening
-Date: Tue, 23 Mar 2021 02:13:37 +0000
-Message-ID: <115363.r618135428@nixpkgs.nixlore.dev>
-In-Reply-To: <115363@nixpkgs.nixlore.dev>
-References: <115363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub: 2.0.4 -> 2.0.6-rc1
+Date: Tue, 23 Mar 2021 02:34:10 +0000
+Message-ID: <115310.c804537141@nixpkgs.nixlore.dev>
+In-Reply-To: <115310@nixpkgs.nixlore.dev>
+References: <115310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115363#pullrequestreview-618135428
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115310#issuecomment-804537141
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+vs. master:
 
-This looks good to me still.
+```
+Executing 'boot' on matched hosts:
 
-The only comment that I have is that if static+pie doesn't work on arm, we might as well mark it as broken on anything that is not x86_64.
+** awsserver
+updating GRUB 2 menu...
+1 block
+installing the GRUB 2 boot loader on /dev/xvda...
+Installing for i386-pc platform.
+Installation finished. No error reported.
 
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+Asking host to reboot ... Remote host disconnected.
+OK
+Waiting for host to come online ..ssh: connect to host 54.146.222.60 port 22: Connection refused
+.. OK
+Running healthchecks on awsserver (54.146.222.60):
+Health checks OK
+Done: awsserver
+```
+
+maybe we can fix the locale issue? I'm merging, though, hopefully someone fixes the locale error up.
