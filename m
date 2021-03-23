@@ -1,15 +1,21 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.{hedgehog-classes, hgeometry, hgeometry-combinatorial}: unbreak
-Date: Tue, 23 Mar 2021 19:49:53 +0000
-Message-ID: <116931.c805188224@nixpkgs.nixlore.dev>
-In-Reply-To: <116931@nixpkgs.nixlore.dev>
-References: <116931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qt5.qtwebengine: 5.15.2 -> 5.15.3
+Date: Tue, 23 Mar 2021 20:44:16 +0000
+Message-ID: <116724.c805239453@nixpkgs.nixlore.dev>
+In-Reply-To: <116724@nixpkgs.nixlore.dev>
+References: <116724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116931#issuecomment-805188224
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116724#issuecomment-805239453
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe, I'll investigate again, when I feel like it; adding c-sources for the tests doesn't help which is what I tried so far. Losing the test suite is not too bad I guess.
+> Is there a script that runs early that calls git in order to create a header file which now fails without a proper repository?
+
+I spent some time trying to test this theory. It seems git is indeed needed (ie. build fails if git is replaced by a stub command), but I couldn't figure how or where is used.
+
+> @rnhmjoj Since you're bumping qutebrowser version, could you add a pynacl dependency for the new qute-keepassxc userscript?
+
+Done. I tried running the script and it seems to work.
