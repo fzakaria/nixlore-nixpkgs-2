@@ -1,71 +1,32 @@
-From: "SEbbaDK" <sebbadk@gmail.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] swaywsr: init at 1.1.0
-Date: Tue, 23 Mar 2021 16:32:46 +0000
-Message-ID: <117377.patch.0b5a056d820e@nixpkgs.nixlore.dev>
-In-Reply-To: <117377@nixpkgs.nixlore.dev>
-References: <117377@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.rabbitpy: mark as broken
+Date: Tue, 23 Mar 2021 16:36:36 +0000
+Message-ID: <117378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117377/commits/0b5a056d820e65bde1a8c8e4fa8f8120582a1d4e
-X-GitHub-Login: SEbbaDK
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117378
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/window-managers/sway/wsr.nix | 33 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/applications/window-managers/sway/wsr.nix
+###### Motivation for this change
+Broken by upgrade of dependent package (pamqp): https://hydra.nixos.org/job/nixpkgs/trunk/python38Packages.rabbitpy.x86_64-linux/all. Upstream issue to add support has not had movement in 6 months.
 
-diff --git a/pkgs/applications/window-managers/sway/wsr.nix b/pkgs/applications/window-managers/sway/wsr.nix
-new file mode 100644
-index 000000000000..15bf977f8fd9
---- /dev/null
-+++ b/pkgs/applications/window-managers/sway/wsr.nix
-@@ -0,0 +1,33 @@
-+{ lib, fetchFromGitHub, rustPlatform, libxcb, python3 }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "swaywsr";
-+  version = "1.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "pedroscaff";
-+    repo = pname;
-+    rev = "6c4671c702f647395d983aaf607286db1c692db6";
-+    sha256 = "0bmpbhyvgnbi5baj6v0wdxpdh9cnlzvcc44vh3vihmzsp6i5q05a";
-+  };
-+
-+  cargoSha256 = "15wa03279lflr16a6kw7zcn3nvalnjydk9g6nj7xqxmc7zkpf0rm";
-+
-+  nativeBuildInputs = [ python3 ];
-+  buildInputs = [ libxcb ];
-+
-+  # has not tests
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Automatically change sway workspace names based on their contents";
-+    longDescription = ''
-+      Automatically sets the workspace names to match the windows on the workspace.
-+      The chosen name for a workspace is a composite of the app_id or WM_CLASS X11
-+      window property for each window in a workspace.
-+    '';
-+    homepage = "https://github.com/pedroscaff/swaywsr";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.sebbadk ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 76b6dd15294d..887e506a248c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23436,6 +23436,7 @@ in
-   swaybg = callPackage ../applications/window-managers/sway/bg.nix { };
-   swayidle = callPackage ../applications/window-managers/sway/idle.nix { };
-   swaylock = callPackage ../applications/window-managers/sway/lock.nix { };
-+  swaywsr = callPackage ../applications/window-managers/sway/wsr.nix { };
-   sway-contrib = recurseIntoAttrs (callPackages ../applications/window-managers/sway/contrib.nix { });
- 
-   swaylock-fancy = callPackage ../applications/window-managers/sway/lock-fancy.nix { };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117378
+base-commit: db21819e91aee7d2bc2edb5845bdad65cddb5cee
