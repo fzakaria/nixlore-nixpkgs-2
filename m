@@ -1,27 +1,29 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] digitemp: init at 3.7.2
-Date: Tue, 23 Mar 2021 09:53:01 +0000
-Message-ID: <117151.rc599419595@nixpkgs.nixlore.dev>
-In-Reply-To: <117151.rc599142420@nixpkgs.nixlore.dev>
-References: <117151@nixpkgs.nixlore.dev> <117151.rc599142420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdvlk: 2021.Q1.5 -> 2020.Q1.6
+Date: Tue, 23 Mar 2021 09:54:15 +0000
+Message-ID: <117334.rc599420465@nixpkgs.nixlore.dev>
+In-Reply-To: <117334.patch.7afa8dca4e52@nixpkgs.nixlore.dev>
+References: <117334@nixpkgs.nixlore.dev> <117334.patch.7afa8dca4e52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117151#discussion_r599419595
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117334#discussion_r599420465
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/digitemp/default.nix b/pkgs/tools/misc/digitemp/default.nix
-> @@ -0,0 +1,57 @@
+> diff --git a/pkgs/development/libraries/amdvlk/default.nix b/pkgs/development/libraries/amdvlk/default.nix
+> @@ -21,13 +21,13 @@ let
 > [...]
-> +    repo = "digitemp";
-> +    rev = "v${version}";
-> +    sha256 = "19zka5fcdxhhginaspak76l984iqq9v2j6qrwvi5mvca7bcj8f72";
-> +  };
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  preBuild = ''
+>    pname = "amdvlk";
+> -  version = "2021.Q1.5";
+> +  version = "2021.Q1.6";
+>  
+>    src = fetchRepoProject {
+>      name = "${pname}-src";
+>      manifest = "https://github.com/GPUOpen-Drivers/AMDVLK.git";
+>      rev = "refs/tags/v-${version}";
 
-I originally just copied that from the gentoo ebuild... But I think the only reason it was there was the conditional linking against libusb (the part which is broken), and I omitted that adapter interface completely from this derivation... It might be added later, but I think if it gets added later, it should be added as a separate derivation, because it doesn't share compilation artifacts with the other adapter targets. (because of different `CFLAGS` and `LIBS`)
+```suggestion
+    rev = "v-${version}";
+```
