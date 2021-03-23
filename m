@@ -1,25 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tex" <tex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] echidna: init at 1.7.2
-Date: Mon, 22 Mar 2021 00:09:22 +0000
-Message-ID: <106919.rc598361754@nixpkgs.nixlore.dev>
-In-Reply-To: <106919.patch.af3e9c79eb9e@nixpkgs.nixlore.dev>
-References: <106919@nixpkgs.nixlore.dev> <106919.patch.af3e9c79eb9e@nixpkgs.nixlore.dev>
+Subject: Re: cups crashing
+Date: Tue, 23 Mar 2021 21:00:06 +0000
+Message-ID: <107011.c805256270@nixpkgs.nixlore.dev>
+In-Reply-To: <107011@nixpkgs.nixlore.dev>
+References: <107011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106919#discussion_r598361754
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107011#issuecomment-805256270
+X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1161,6 +1161,9 @@ in
->  
->    sedutil = callPackage ../tools/security/sedutil { };
->  
-> +  echidna = haskell.lib.justStaticExecutables
-> +    (haskellPackages.callPackage ../tools/security/echidna { });
-
-```suggestion
-  echidna = haskell.lib.justStaticExecutables (haskellPackages.callPackage ../tools/security/echidna { });
+```
+Mar 23 21:55:41 nixos cupsd[884]: (monitor) job-state = processing
+Mar 23 21:55:41 nixos cupsd[884]: (monitor) job-state = processing
+Mar 23 21:55:42 nixos cupsd[884]: Expiring subscriptions...
+Mar 23 21:55:48 nixos cupsd[884]: double free or corruption (out)
+Mar 23 21:55:48 nixos cupsd[884]: Expiring subscriptions...
+Mar 23 21:55:48 nixos cupsd[884]: PID 8968 (/nix/store/2i3rw5darnwyhk1qpichb9rbm1hikmvw-cups-progs/lib/cups/filter/imagetoraster) crash>
+Mar 23 21:55:48 nixos systemd-coredump[8981]: Process 8968 (.imagetoraster-) of user 36 dumped core.
 ```
