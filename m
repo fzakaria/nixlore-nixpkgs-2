@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/71] Native support for Apple Silicon
-Date: Mon, 22 Mar 2021 08:21:54 +0000
-Message-ID: <105026.c803863455@nixpkgs.nixlore.dev>
-In-Reply-To: <105026@nixpkgs.nixlore.dev>
-References: <105026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {fprintd,libfprint}-tod: init, plus libfprint-2-tod1-goodix: init at 0.0.6
+Date: Tue, 23 Mar 2021 09:09:16 +0000
+Message-ID: <104915.c804740399@nixpkgs.nixlore.dev>
+In-Reply-To: <104915@nixpkgs.nixlore.dev>
+References: <104915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026#issuecomment-803863455
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104915#issuecomment-804740399
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pandoc`: well, almost every time this dependency is only about generating docs and easily avoided, so in the most important cases you could just conditionally disable the docs on aarch64-darwin (until pandoc works there).
+I'm using this for 2 weeks straight and there is no issues at all. I think it's pretty safe to merge this one. Thanks.
