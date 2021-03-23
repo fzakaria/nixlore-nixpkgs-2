@@ -1,37 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] links2: 2.21 -> 2.22
-Date: Tue, 23 Mar 2021 14:56:37 +0000
-Message-ID: <117361.patch.7582aa259b23@nixpkgs.nixlore.dev>
-In-Reply-To: <117361@nixpkgs.nixlore.dev>
-References: <117361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust-analyzer: 2021-03-15 -> 2021-03-22
+Date: Tue, 23 Mar 2021 14:59:04 +0000
+Message-ID: <117362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117361/commits/7582aa259b237fe48746c914091cb7c28d95bf87
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117362
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/links2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Bump version.
 
-diff --git a/pkgs/applications/networking/browsers/links2/default.nix b/pkgs/applications/networking/browsers/links2/default.nix
-index ec57bcfae184..a6cf5ad531e5 100644
---- a/pkgs/applications/networking/browsers/links2/default.nix
-+++ b/pkgs/applications/networking/browsers/links2/default.nix
-@@ -8,12 +8,12 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "2.21";
-+  version = "2.22";
-   pname = "links2";
- 
-   src = fetchurl {
-     url = "${meta.homepage}/download/links-${version}.tar.bz2";
--    sha256 = "0qqdcghsdqm7l6kyi0k752ws3ak5crw85pqkcb11wy67j62yspi8";
-+    sha256 = "sha256-A2SYazp/Ho4xcb6jYrU/ceHdM2CohC1m/cZVgOvCCE0=";
-   };
- 
-   buildInputs = with lib;
+Tested vscode extension with new `rust-analyzer` and it works well.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117362
+base-commit: b9d92a1329baefe5f6cb2caadf3b8b40a124e7a0
