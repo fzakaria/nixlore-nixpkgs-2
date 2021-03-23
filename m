@@ -1,35 +1,36 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_ocamlPackages.ppxlib:_0.15.0_=E2=86=92_0.22.0?=
-Date: Tue, 23 Mar 2021 19:51:58 +0000
-Message-ID: <117399@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_ocamlPackages.ppxlib:_disable_versions_0.15_and_0.1?= =?utf-8?q?8_for_OCaml_=E2=89=A5_4.12?=
+Date: Tue, 23 Mar 2021 19:51:59 +0000
+Message-ID: <117399.patch.e681cf921cf0@nixpkgs.nixlore.dev>
+In-Reply-To: <117399@nixpkgs.nixlore.dev>
+References: <117399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117399/commits/e681cf921cf0d06820a233969b9d34af6778de74
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support for OCaml 4.12
-
-cc @sternenseemann
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117399
-base-commit: e597aee0c8f4e77fb28cd9e68b2cc578f1fa5bfc
+ pkgs/development/ocaml-modules/ppxlib/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/ocaml-modules/ppxlib/default.nix b/pkgs/development/ocaml-modules/ppxlib/default.nix
+index 11b608e6ef5c..84e4eb0c5401 100644
+--- a/pkgs/development/ocaml-modules/ppxlib/default.nix
++++ b/pkgs/development/ocaml-modules/ppxlib/default.nix
+@@ -19,11 +19,13 @@ let param = {
+   "0.15.0" = {
+     sha256 = "1p037kqj5858xrhh0dps6vbf4fnijla6z9fjz5zigvnqp4i2xkrn";
+     min_version = "4.07";
++    max_version = "4.12";
+     useOMP2 = false;
+   };
+   "0.18.0" = {
+     sha256 = "1ciy6va2gjrpjs02kha83pzh0x1gkmfsfsdgabbs1v14a8qgfibm";
+     min_version = "4.07";
++    max_version = "4.12";
+   };
+   "0.22.0" = {
+     sha256 = "0kf7lgcwygf6zlx7rwddqpqvasa6v7xiq0bqal8vxlib6lpg074q";
