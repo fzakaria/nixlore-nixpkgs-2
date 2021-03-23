@@ -1,16 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv/setup.sh: make sure $sourceRoot has +x before cd-ing
-Date: Tue, 23 Mar 2021 14:21:39 +0000
-Message-ID: <117357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv/setup.sh: make sure $sourceRoot has +x before cd-ing
+Date: Tue, 23 Mar 2021 14:21:40 +0000
+Message-ID: <117357.patch.021f46fd04b5@nixpkgs.nixlore.dev>
+In-Reply-To: <117357@nixpkgs.nixlore.dev>
+References: <117357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117357/commits/021f46fd04b525f8072e53f56e309a7516a284e2
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This change is prompted by the following, admittedly cursed tarball:
+
 ```
 > curl https://registry.npmjs.org/char-regex/-/char-regex-1.0.2.tgz 2>/dev/null \
   | tar -ztv
@@ -21,8 +24,10 @@ drw-rw-rw- 0/0               0 2020-02-18 10:50 package
 -rw-rw-rw- 0/0             937 2020-02-18 10:51 package/package.json
 -rw-rw-rw- 0/0             713 2020-02-18 10:50 package/README.md
 ```
+
 The minimal reproducer for the issue is the following derivation trying
 to work around the uid 0 issue with `dontMakeSourcesWritable = true`:
+
 ```nix
 { stdenv, fetchurl }:
 
@@ -41,7 +46,9 @@ stdenv.mkDerivation {
   '';
 }
 ```
+
 This currently fails in the following way:
+
 ```
 these derivations will be built:
   /nix/store/pc3jbydl0xcc8nrndf5xkf7hdhpgpb41-test.drv
@@ -58,6 +65,7 @@ find: 'package/README.md': Permission denied
 builder for '/nix/store/pc3jbydl0xcc8nrndf5xkf7hdhpgpb41-test.drv' failed with exit code 1
 error: build of '/nix/store/pc3jbydl0xcc8nrndf5xkf7hdhpgpb41-test.drv' failed
 ```
+
 As you can see, the issue is that `$sourceRoot` isn't executable,
 prohibiting the call to `cd`. This can be fixed by running
 `chmod +x "${sourceRoot}"` before `cd` regardless of
@@ -69,23 +77,21 @@ Verified that the workaround works locally.
 Another thing to investigate is investigating if we should use
 `--no-same-owner` for `tar` and if it helps in this case as well.
 See also <https://github.com/Profpatsch/yarn2nix/issues/56>.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117357
-base-commit: 780fa5556a686076196e66aea0df62be0254f44d
+ pkgs/stdenv/generic/setup.sh | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index a73474c952e5..8ad34af343bc 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -1296,6 +1296,9 @@ genericBuild() {
+         eval "${!curPhase:-$curPhase}"
+ 
+         if [ "$curPhase" = unpackPhase ]; then
++            # make sure we can cd into the directory
++            [ -z "${sourceRoot}" ] || chmod +x "${sourceRoot}"
++
+             cd "${sourceRoot:-.}"
+         fi
+     done
