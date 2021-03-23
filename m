@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmedcon: init at 0.21.0
-Date: Tue, 23 Mar 2021 20:42:53 +0000
-Message-ID: <115820.c805238546@nixpkgs.nixlore.dev>
-In-Reply-To: <115820@nixpkgs.nixlore.dev>
-References: <115820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools.buildLayeredImage: support fromImage
+Date: Tue, 23 Mar 2021 20:55:15 +0000
+Message-ID: <115857.c805248917@nixpkgs.nixlore.dev>
+In-Reply-To: <115857@nixpkgs.nixlore.dev>
+References: <115857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115820#issuecomment-805238546
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115857#issuecomment-805248917
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @SuperSandro2000
+> unless @utdemir wants to have a final look?
+
+I don't have much time these days, and I think @roberth 's review should be sufficient :). So, don't wait for me.
