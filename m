@@ -1,25 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.azure-multiapi-storage: 0.6.0 -> 0.6.2
-Date: Tue, 23 Mar 2021 18:18:55 +0000
-Message-ID: <117390.r618927418@nixpkgs.nixlore.dev>
-In-Reply-To: <117390@nixpkgs.nixlore.dev>
-References: <117390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/metricbeat: init
+Date: Tue, 23 Mar 2021 18:19:18 +0000
+Message-ID: <117379.rc599824475@nixpkgs.nixlore.dev>
+In-Reply-To: <117379.rc599803486@nixpkgs.nixlore.dev>
+References: <117379@nixpkgs.nixlore.dev> <117379.rc599803486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117390#pullrequestreview-618927418
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117379#discussion_r599824475
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/tests/elk.nix b/nixos/tests/elk.nix
+> @@ -203,11 +241,13 @@ in pkgs.lib.mapAttrs mkElkTest {
+> [...]
+>      else {
+>        elasticsearch = pkgs.elasticsearch7-oss;
+>        logstash      = pkgs.logstash7-oss;
+>        kibana        = pkgs.kibana7-oss;
+>        journalbeat   = pkgs.journalbeat7;
+> -    };
+> +      metricbeat    = pkgs.metricbeat7;
+> +  };
 
-LGTM
-
-Result of nixpkgs-review pr 117390 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- azure-cli
-- python38Packages.azure-multiapi-storage
-- python39Packages.azure-multiapi-storage
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Fixed. Thanks.
