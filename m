@@ -1,15 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seaweedfs: 2.32 -> 2.34
-Date: Tue, 23 Mar 2021 15:01:25 +0000
-Message-ID: <117243.merged.1616511685@nixpkgs.nixlore.dev>
-In-Reply-To: <117243@nixpkgs.nixlore.dev>
-References: <117243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.dwdwfsapi: init at 1.0.3
+Date: Tue, 23 Mar 2021 15:02:32 +0000
+Message-ID: <117121.r618704039@nixpkgs.nixlore.dev>
+In-Reply-To: <117121@nixpkgs.nixlore.dev>
+References: <117121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117243
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117121#pullrequestreview-618704039
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8c989a482c8f33cfcae1ad7abd978bfa7a62807.
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
