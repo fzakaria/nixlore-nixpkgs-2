@@ -1,47 +1,40 @@
-From: "Henri Menke" <henri@henrimenke.de>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] zfs: 2.0.3 -> 2.0.4
-Date: Tue, 23 Mar 2021 13:28:42 +0000
-Message-ID: <117350.patch.0311c1368f49@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] linux-hardened: Fix page poisoning for 5.11
+Date: Tue, 23 Mar 2021 13:28:43 +0000
+Message-ID: <117350.patch.f101148b1c1d@nixpkgs.nixlore.dev>
 In-Reply-To: <117350@nixpkgs.nixlore.dev>
 References: <117350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117350/commits/0311c1368f49a6e188e58d9d20dccc289da9c9ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117350/commits/f101148b1c1d16939750c38629cfd2d8a924e0aa
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fea3cb98e1c86ae92c74d2f705642581b622215d)
----
- pkgs/os-specific/linux/zfs/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+`PAGE_POISONING_NO_SANITY` was removed in
+https://git.kernel.org/linus/8f424750baaafcef229791882e879da01c9473b5
 
-diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-index 38d86876c90c..f9f7882b121e 100644
---- a/pkgs/os-specific/linux/zfs/default.nix
-+++ b/pkgs/os-specific/linux/zfs/default.nix
-@@ -186,9 +186,9 @@ in {
-     kernelCompatible = kernel.kernelAtLeast "3.10" && kernel.kernelOlder "5.12";
+`PAGE_POISONING_ZERO` was removed in
+https://git.kernel.org/linus/f289041ed4cf9a3f6e8a32068fef9ffb2acc5662
+
+(cherry picked from commit 10aec22d936bba1974a3bafb46e0d2cbb235e315)
+---
+ pkgs/os-specific/linux/kernel/hardened/config.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/hardened/config.nix b/pkgs/os-specific/linux/kernel/hardened/config.nix
+index c817f1044271..6d054be8999d 100644
+--- a/pkgs/os-specific/linux/kernel/hardened/config.nix
++++ b/pkgs/os-specific/linux/kernel/hardened/config.nix
+@@ -55,8 +55,8 @@ assert (versionAtLeast version "4.9");
  
-     # this package should point to the latest release.
--    version = "2.0.3";
-+    version = "2.0.4";
+   # Wipe higher-level memory allocations on free() with page_poison=1
+   PAGE_POISONING           = yes;
+-  PAGE_POISONING_NO_SANITY = yes;
+-  PAGE_POISONING_ZERO      = yes;
++  PAGE_POISONING_NO_SANITY = whenOlder "5.11" yes;
++  PAGE_POISONING_ZERO      = whenOlder "5.11" yes;
  
--    sha256 = "sha256-bai7SwJNOsrACcrUxZ4339REhbBPOWyYikHzgHfbONs=";
-+    sha256 = "sha256-ySTt0K3Lc0Le35XTwjiM5l+nIf9co7wBn+Oma1r8YHo=";
-   };
- 
-   zfsUnstable = common {
-@@ -196,9 +196,9 @@ in {
-     kernelCompatible = kernel.kernelAtLeast "3.10" && kernel.kernelOlder "5.12";
- 
-     # this package should point to a version / git revision compatible with the latest kernel release
--    version = "2.0.3";
-+    version = "2.0.4";
- 
--    sha256 = "sha256-bai7SwJNOsrACcrUxZ4339REhbBPOWyYikHzgHfbONs=";
-+    sha256 = "sha256-ySTt0K3Lc0Le35XTwjiM5l+nIf9co7wBn+Oma1r8YHo=";
- 
-     isUnstable = true;
-   };
+   # Enable the SafeSetId LSM
+   SECURITY_SAFESETID = whenAtLeast "5.1" yes;
