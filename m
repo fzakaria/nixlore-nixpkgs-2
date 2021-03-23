@@ -1,45 +1,30 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.arabic-reshaper: 2.1.1 -> 2.1.3
-Date: Tue, 23 Mar 2021 17:35:23 +0000
-Message-ID: <117385.patch.d58e9b32da94@nixpkgs.nixlore.dev>
-In-Reply-To: <117385@nixpkgs.nixlore.dev>
-References: <117385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] i3wsr: init at 1.3.1
+Date: Tue, 23 Mar 2021 17:45:27 +0000
+Message-ID: <117377.rc599798357@nixpkgs.nixlore.dev>
+In-Reply-To: <117377.patch.21eeb98d1f10@nixpkgs.nixlore.dev>
+References: <117377@nixpkgs.nixlore.dev> <117377.patch.21eeb98d1f10@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117385/commits/d58e9b32da94dde934ffec83584eb5b7fa494552
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117377#discussion_r599798357
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/arabic-reshaper/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/window-managers/i3/wsr.nix b/pkgs/applications/window-managers/i3/wsr.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "1zpyncg29y8cv5nw0vgd69nywbj1ppxf6qfm4zc6zz0gk0vxy4pn";
+> +  };
+> +
+> +  cargoSha256 = "0snys419d32anf73jcvrq8h9kp1fq0maqcxz6ww04yg2jv6j47nc";
+> +
+> +  nativeBuildInputs = [ libxcb python3 ];
 
-diff --git a/pkgs/development/python-modules/arabic-reshaper/default.nix b/pkgs/development/python-modules/arabic-reshaper/default.nix
-index ad5f64146a69..7ee17cc3cf22 100644
---- a/pkgs/development/python-modules/arabic-reshaper/default.nix
-+++ b/pkgs/development/python-modules/arabic-reshaper/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "arabic_reshaper";
--  version = "2.1.1";
-+  version = "2.1.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "zzGPpdUdLSJPpJv2vbu0aE9r0sBot1z84OYH+JrBmdw=";
-+    sha256 = "a236fc6e9dde2a61cc6a5ca962b522e42694e1bb2a2d86894ed7a4eba4ce1890";
-   };
- 
-   propagatedBuildInputs = [ future ]
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     homepage = "https://github.com/mpcabd/python-arabic-reshaper";
-     description = "Reconstruct Arabic sentences to be used in applications that don't support Arabic";
--    platforms = platforms.unix;
-+    license = licenses.mit;
-     maintainers = with maintainers; [ freezeboy ];
-   };
- }
+Are you sure something from libxcb is executed at build-time?
+```suggestion
+  nativeBuildInputs = [ python3 ];
+```
