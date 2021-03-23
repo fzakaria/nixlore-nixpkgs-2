@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] test-driver: Run ptpython REPL at global scope
-Date: Tue, 23 Mar 2021 21:26:55 +0000
-Message-ID: <111486.rc599965397@nixpkgs.nixlore.dev>
+Date: Tue, 23 Mar 2021 21:29:34 +0000
+Message-ID: <111486.rc599966958@nixpkgs.nixlore.dev>
 In-Reply-To: <111486.rc599927532@nixpkgs.nixlore.dev>
 References: <111486@nixpkgs.nixlore.dev> <111486.rc599927532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111486#discussion_r599965397
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111486#discussion_r599966958
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -        ptpython.repl.embed(locals(), globals())
 > +        ptpython.repl.embed(globals())
 
-I just meant explicitly setting `globals` by kwarg makes this a bit less error-prone.
+I understand, but when passing one argument, there’s no error to be prone to; the same argument is [used](https://github.com/prompt-toolkit/ptpython/blob/3.0.16/ptpython/repl.py#L664) as both `globals` and `locals`.
