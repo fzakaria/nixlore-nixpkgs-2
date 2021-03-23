@@ -1,23 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kconf: init at 1.10.1
-Date: Tue, 23 Mar 2021 02:02:17 +0000
-Message-ID: <117265.rc599193458@nixpkgs.nixlore.dev>
-In-Reply-To: <117265.rc599033887@nixpkgs.nixlore.dev>
-References: <117265@nixpkgs.nixlore.dev> <117265.rc599033887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] drone-runner-docker: init at 1.6.3
+Date: Tue, 23 Mar 2021 02:05:05 +0000
+Message-ID: <117239.rc599194277@nixpkgs.nixlore.dev>
+In-Reply-To: <117239.patch.75e0db58fc31@nixpkgs.nixlore.dev>
+References: <117239@nixpkgs.nixlore.dev> <117239.patch.75e0db58fc31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117265#discussion_r599193458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117239#discussion_r599194277
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -30461,4 +30461,6 @@ in
->    lc3tools = callPackage ../development/tools/lc3tools {};
->  
->    zktree = callPackage ../applications/misc/zktree {};
+> diff --git a/pkgs/development/tools/continuous-integration/drone-runner-docker/default.nix b/pkgs/development/tools/continuous-integration/drone-runner-docker/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
 > +
-> +  kconf = callPackage ../applications/networking/cluster/kconf { };
+> +  src = fetchFromGitHub {
+> +    owner = "drone-runners";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-WI3pr0t6EevIBOQwCAI+CY2O8Q7+W/CLDT/5Y0+tduQ=";
+> +  };
+> +  vendorSha256 = "15lpdliqz129yq5zgzjvndwdxngxa96g0ska4zkny7ycb3vwq0xm";
 
-There should be a headline like ```### NETWORK`` and yeah we need to programmatically sort this.
+```suggestion
+  };
+
+  vendorSha256 = "15lpdliqz129yq5zgzjvndwdxngxa96g0ska4zkny7ycb3vwq0xm";
+```
