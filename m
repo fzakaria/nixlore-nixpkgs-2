@@ -1,29 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.openwrt-luci-rpc: 1.1.8 -> 1.1.11
-Date: Tue, 23 Mar 2021 08:44:43 +0000
-Message-ID: <117325.c804724572@nixpkgs.nixlore.dev>
-In-Reply-To: <117325@nixpkgs.nixlore.dev>
-References: <117325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.dwdwfsapi: init at 1.0.3
+Date: Tue, 23 Mar 2021 08:46:08 +0000
+Message-ID: <117121.rc599370969@nixpkgs.nixlore.dev>
+In-Reply-To: <117121.rc598305431@nixpkgs.nixlore.dev>
+References: <117121@nixpkgs.nixlore.dev> <117121.rc598305431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117325#issuecomment-804724572
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117121#discussion_r599370969
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117325` at be4a9f22 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/dwdwfsapi/default.nix b/pkgs/development/python-modules/dwdwfsapi/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "sha256-PX1b1msaZH8HKVBo3GU7TOr8Lo7INLjjJBkDHHs6mzk=";
+> +  };
+> +
+> +  propagatedBuildInputs = [ requests ciso8601 ];
+> +
+> +  # no tests
+> +  doCheck = false;
 
-  2 packages built successfully:
-
-- python38Packages.openwrt-luci-rpc
-- python39Packages.openwrt-luci-rpc
-
---------
-
-Result of `nixpkgs-review pr 117325` at be4a9f22 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.openwrt-luci-rpc
-- python39Packages.openwrt-luci-rpc
+Done, thanks.
