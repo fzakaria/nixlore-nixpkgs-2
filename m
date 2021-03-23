@@ -1,27 +1,32 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.LaTeXML: enable ImageMagick
-Date: Tue, 23 Mar 2021 15:34:51 +0000
-Message-ID: <117161.rc599684016@nixpkgs.nixlore.dev>
-In-Reply-To: <117161.patch.003af12c96f3@nixpkgs.nixlore.dev>
-References: <117161@nixpkgs.nixlore.dev> <117161.patch.003af12c96f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python38Packages.sasmodels: 1.0.2 -> 1.0.4
+Date: Tue, 23 Mar 2021 15:37:32 +0000
+Message-ID: <117370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117161#discussion_r599684016
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117370
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -10955,11 +10955,12 @@ let
-> [...]
->      };
-> -    propagatedBuildInputs = [ ArchiveZip DBFile FileWhich IOString ImageSize JSONXS LWP ParseRecDescent PodParser TextUnidecode XMLLibXSLT ];
-> +    propagatedBuildInputs = [ ArchiveZip DBFile FileWhich IOString ImageSize JSONXS LWP ParseRecDescent PerlMagick PodParser TextUnidecode XMLLibXSLT ];
->      preCheck = ''
->        rm t/931_epub.t # epub test fails
->      '';
->      nativeBuildInputs = lib.optional stdenv.isDarwin shortenPerlShebang;
-> +    buildInputs = [ pkgs.makeWrapper ];
+###### Motivation for this change
+Fixes [hydra failure](https://hydra.nixos.org/build/139374311) by using older pytest.
 
-This should have gone to `nativeBuildInputs` as well.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117370
+base-commit: c622182b3894e1133c89ba351171611802968944
