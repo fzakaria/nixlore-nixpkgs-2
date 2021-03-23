@@ -1,23 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-valgrind: upgrade to 2.0.0; shellhub-agent: upgrade to 0.6.0
-Date: Tue, 23 Mar 2021 01:41:26 +0000
-Message-ID: <117249.c804519684@nixpkgs.nixlore.dev>
-In-Reply-To: <117249@nixpkgs.nixlore.dev>
-References: <117249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dasel: 1.13.4 -> 1.13.5
+Date: Tue, 23 Mar 2021 01:41:41 +0000
+Message-ID: <117250.merged.1616463701@nixpkgs.nixlore.dev>
+In-Reply-To: <117250@nixpkgs.nixlore.dev>
+References: <117250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117249#issuecomment-804519684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117250
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 117249` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-2 packages built:
-
-- cargo-valgrind
-- shellhub-agent
+Merged into master as dc4e5654b4d89477ab4e108d3bc46d1549f7627e.
