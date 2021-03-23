@@ -1,20 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.databricks-connect: 7.3.10 -> 8.1.0
-Date: Tue, 23 Mar 2021 20:05:52 +0000
-Message-ID: <117395.c805201461@nixpkgs.nixlore.dev>
-In-Reply-To: <117395@nixpkgs.nixlore.dev>
-References: <117395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.cypari2: 2.1.1 -> 2.1.2
+Date: Tue, 23 Mar 2021 20:21:51 +0000
+Message-ID: <117401.c805221272@nixpkgs.nixlore.dev>
+In-Reply-To: <117401@nixpkgs.nixlore.dev>
+References: <117401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117395#issuecomment-805201461
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117401#issuecomment-805221272
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117395` at 8b428b81 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.databricks-connect
-- python39Packages.databricks-connect
+Please don't merge this, I am doing the update in #117123. It will be ready very soon (probably today).
