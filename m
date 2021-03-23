@@ -1,34 +1,36 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Flakebi" <flakebi@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] salt: 3001.6 -> 3001.7
-Date: Tue, 23 Mar 2021 18:48:23 +0000
-Message-ID: <117393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] salt: 3001.6 -> 3001.7
+Date: Tue, 23 Mar 2021 18:48:24 +0000
+Message-ID: <117393.patch.79d0fa496784@nixpkgs.nixlore.dev>
+In-Reply-To: <117393@nixpkgs.nixlore.dev>
+References: <117393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117393/commits/79d0fa4967847cda6809faa35c0435a92fcc8b0c
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-3001.7 was released: https://docs.saltproject.io/en/latest/topics/releases/3001.7.html
-No new CVE this time, but “hardens the fix for CVE-2020-28243”.
-Backport of #117392.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117393
-base-commit: e2c12dfac7d7d9373152767f040da368f3e2ab54
+ pkgs/tools/admin/salt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/admin/salt/default.nix b/pkgs/tools/admin/salt/default.nix
+index 881afb8bce65..684b4b7a9c52 100644
+--- a/pkgs/tools/admin/salt/default.nix
++++ b/pkgs/tools/admin/salt/default.nix
+@@ -7,11 +7,11 @@
+ }:
+ python3.pkgs.buildPythonApplication rec {
+   pname = "salt";
+-  version = "3001.6";
++  version = "3001.7";
+ 
+   src = python3.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "Eyl8A80WEYRRpUCpAXyG57FamQzeXed8rVrF+gpaZgw=";
++    sha256 = "TtXK3xlNV9igs3EcaLr0RNjXOYUEB3UOWLxkTYyZSZU=";
+   };
+ 
+   propagatedBuildInputs = with python3.pkgs; [
