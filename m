@@ -1,38 +1,32 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apacheHttpdPackages.mod_perl: 2.0.10 -> 2.0.11
-Date: Tue, 23 Mar 2021 23:56:55 +0000
-Message-ID: <117420.patch.2edd97625004@nixpkgs.nixlore.dev>
-In-Reply-To: <117420@nixpkgs.nixlore.dev>
-References: <117420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.nvim-colorizer-lua: init at 2020-06-11
+Date: Tue, 23 Mar 2021 23:57:35 +0000
+Message-ID: <117421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117420/commits/2edd97625004c0eb677ff3f639f817b6bc700fab
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117421
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/apache-modules/mod_perl/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Motivation for this change
+nvim-colorizer.lua is a high-performance color highlighter for Neovim
 
-diff --git a/pkgs/servers/http/apache-modules/mod_perl/default.nix b/pkgs/servers/http/apache-modules/mod_perl/default.nix
-index 04746d678c52..2762f636f592 100644
---- a/pkgs/servers/http/apache-modules/mod_perl/default.nix
-+++ b/pkgs/servers/http/apache-modules/mod_perl/default.nix
-@@ -1,11 +1,12 @@
- { stdenv, fetchurl, apacheHttpd, perl }:
- 
- stdenv.mkDerivation rec {
--  name = "mod_perl-2.0.10";
-+  pname = "mod_perl";
-+  version = "2.0.11";
- 
-   src = fetchurl {
--    url = "mirror://apache/perl/${name}.tar.gz";
--    sha256 = "0r1bhzwl5gr0202r6448943hjxsickzn55kdmb7dzad39vnq7kyi";
-+    url = "mirror://apache/perl/${pname}-${version}.tar.gz";
-+    sha256 = "0x3gq4nz96y202cymgrf56n8spm7bffkd1p74dh9q3zrrlc9wana";
-   };
- 
-   buildInputs = [ apacheHttpd perl ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117421
+base-commit: 39cd45c6086007b9a733819d719ccb85fda80afb
