@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocaml_extlib: 1.7.7 -> 1.7.8
-Date: Tue, 23 Mar 2021 07:36:25 +0000
-Message-ID: <117113.merged.1616484985@nixpkgs.nixlore.dev>
-In-Reply-To: <117113@nixpkgs.nixlore.dev>
-References: <117113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] inspircd: init at 3.9.0
+Date: Tue, 23 Mar 2021 10:25:58 +0000
+Message-ID: <117073.merged.1616495158@nixpkgs.nixlore.dev>
+In-Reply-To: <117073@nixpkgs.nixlore.dev>
+References: <117073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117113
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117073
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70c22f694b78925facd5874153f9db50df171e08.
+Merged into master as c25ffa8b76a471cf823786b27f13ee01d4b8803f.
