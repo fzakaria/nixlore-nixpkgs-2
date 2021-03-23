@@ -1,33 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages: fix nix-shell development environments
-Date: Tue, 23 Mar 2021 09:55:56 +0000
-Message-ID: <117157.rc599421686@nixpkgs.nixlore.dev>
-In-Reply-To: <117157.patch.53737f79cf1e@nixpkgs.nixlore.dev>
-References: <117157@nixpkgs.nixlore.dev> <117157.patch.53737f79cf1e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cupy: 8.40 -> 8.5.0
+Date: Tue, 23 Mar 2021 09:56:02 +0000
+Message-ID: <117318.rc599421764@nixpkgs.nixlore.dev>
+In-Reply-To: <117318.rc599263241@nixpkgs.nixlore.dev>
+References: <117318@nixpkgs.nixlore.dev> <117318.rc599263241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117157#discussion_r599421686
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117318#discussion_r599421764
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh b/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh
-> @@ -31,6 +31,17 @@ setuptoolsShellHook() {
+> diff --git a/pkgs/development/python-modules/cupy/default.nix b/pkgs/development/python-modules/cupy/default.nix
+> @@ -1,33 +1,35 @@
 > [...]
->          eval "@pythonInterpreter@ -m pip install -e . --prefix $tmp_path \
->            --no-build-isolation >&2"
-> +
-> +        # setuptools no longer installs a site.py file since version 49. Using
-> +        # a sitecustomize.py file is a workaround for making nix-shell
-> +        # environments work again.
-> +        # See https://github.com/pypa/setuptools/issues/2612
-> +        cat >"$tmp_path/@pythonSitePackages@/sitecustomize.py" <<EOF
+>    preConfigure = ''
+> -      export CUDA_PATH=${cudatoolkit}
+> +    export CUDA_PATH=${cudatoolkit}
+>    '';
+>  
+> +  nativeBuildInputs = [
+> +    addOpenGLRunpath
+> +    cython
 
-Our interpreter comes with a `sitecustomize.py`. I suppose this one could take precedence and so it works. This may stop working if we put more logic in the main one though.
-
-I think we could use the existing `sitecustomize.py` for this by just exporting
-
-```
-NIX_PYTHONPATH="$tmp_path/@pythonSitePackages@"
-```
+Yeah, you can do that.
