@@ -1,19 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slowhttptest: init at 1.8.2
-Date: Tue, 23 Mar 2021 21:55:06 +0000
-Message-ID: <117407.c805292235@nixpkgs.nixlore.dev>
-In-Reply-To: <117407@nixpkgs.nixlore.dev>
-References: <117407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitea: 1.13.5 -> 1.13.6 + reformatting
+Date: Tue, 23 Mar 2021 21:56:50 +0000
+Message-ID: <117405.c805293131@nixpkgs.nixlore.dev>
+In-Reply-To: <117405@nixpkgs.nixlore.dev>
+References: <117405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117407#issuecomment-805292235
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117405#issuecomment-805293131
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117407` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+> > thus switch to the more compact fetchFromGithub helper
+> 
+> This doesn't seem to contain e.g. `node_modules`. Have you checked whether the UI is working fine with this change? (The test doesn't cover that IIRC).
 
-- slowhttptest
+Oh yeah, now that you mention it I remember such a thing.
+No, I haven't checked that. I'm currently deploying my PR to my gitea instance, so let's wait and see.
+
+Regarding nixpkgs-fmt it is up to you whether I split that into a separate commit or completely leave it out. But after done once, it might help keeping the diffs easier to review – until the next formatter comes up ;)
