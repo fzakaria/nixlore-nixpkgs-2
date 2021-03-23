@@ -1,17 +1,32 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waffle: 1.6.1 -> 1.7.0
-Date: Tue, 23 Mar 2021 13:40:22 +0000
-Message-ID: <117346.c804911428@nixpkgs.nixlore.dev>
-In-Reply-To: <117346@nixpkgs.nixlore.dev>
-References: <117346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] awscli: 1.19.33 -> 1.19.34
+Date: Tue, 23 Mar 2021 13:46:41 +0000
+Message-ID: <117352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117346#issuecomment-804911428
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117352
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Meson uses CMake as a fallback dependency resolution method and it likely is not necessary here. The message about cmake not being found is purely informational.
+###### Motivation for this change
+Update
 
-I think it’s needed in this case. 1.6.1 compiled fine without cmake but 1.7.0 fails to compile without it :)
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117352
+base-commit: 4787a38c707c36fd74e92abd6ad8ce0979f4a4f2
