@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vimPlugins.hop-nvim: init at 2021-03-18
-Date: Tue, 23 Mar 2021 14:27:13 +0000
-Message-ID: <117358.rc599618869@nixpkgs.nixlore.dev>
-In-Reply-To: <117358.patch.3e8ac07a43f7@nixpkgs.nixlore.dev>
-References: <117358@nixpkgs.nixlore.dev> <117358.patch.3e8ac07a43f7@nixpkgs.nixlore.dev>
+Date: Tue, 23 Mar 2021 14:30:07 +0000
+Message-ID: <117358.rc599621809@nixpkgs.nixlore.dev>
+In-Reply-To: <117358.rc599618869@nixpkgs.nixlore.dev>
+References: <117358@nixpkgs.nixlore.dev> <117358.rc599618869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117358#discussion_r599618869
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117358#discussion_r599621809
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  phaazon/hop.nvim
 > +phaazon/hop.nvim
 
-This plugin already is in nix the line above.
+my bad, I should have checked here instead of searching on search.nixos.org
