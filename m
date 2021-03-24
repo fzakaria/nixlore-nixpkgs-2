@@ -1,38 +1,34 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: =?utf-8?q?Anders_Christiansen_S=C3=B8rby?= <anders@sorby.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] gitea: 1.13.3 -> 1.13.4
-Date: Wed, 24 Mar 2021 17:49:44 +0000
-Message-ID: <117496.patch.dcd0a22137d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] nixos/minetest-server: Fix port coercion
+Date: Wed, 24 Mar 2021 17:49:45 +0000
+Message-ID: <117496.patch.c59f9fc199c8@nixpkgs.nixlore.dev>
 In-Reply-To: <117496@nixpkgs.nixlore.dev>
 References: <117496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117496/commits/dcd0a22137d90cd5065d6290c534c2766587862f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117496/commits/c59f9fc199c8a2ac2eb470934bca3712059d0bc8
 X-GitHub-Login: periodic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/go-gitea/gitea/releases/tag/v1.13.4
-(cherry picked from commit 49777a74308e79f8cdaab3b44613023dc2c52739)
----
- pkgs/applications/version-management/gitea/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fix coercion of minetest-server port.
 
-diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
-index a0410c629148..c66a058d4da1 100644
---- a/pkgs/applications/version-management/gitea/default.nix
-+++ b/pkgs/applications/version-management/gitea/default.nix
-@@ -8,11 +8,11 @@ with stdenv.lib;
+(cherry picked from commit a4cbbc027f557596f9c80f0fca001d468d4e547e)
+---
+ nixos/modules/services/games/minetest-server.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/games/minetest-server.nix b/nixos/modules/services/games/minetest-server.nix
+index f52079fc1ef6..2111c970d4f2 100644
+--- a/nixos/modules/services/games/minetest-server.nix
++++ b/nixos/modules/services/games/minetest-server.nix
+@@ -4,7 +4,7 @@ with lib;
  
- buildGoPackage rec {
-   pname = "gitea";
--  version = "1.13.3";
-+  version = "1.13.4";
- 
-   src = fetchurl {
-     url = "https://github.com/go-gitea/gitea/releases/download/v${version}/gitea-src-${version}.tar.gz";
--    sha256 = "sha256-+uuadtpDC4br+DUHpoY2aOwklpD9LxvkSqcBMC0+UHE=";
-+    sha256 = "sha256-Q9wM+TGgE9oFFzg6516bG7iFNjhxOxPMLKtTHghA/OU=";
-   };
- 
-   unpackPhase = ''
+ let
+   cfg   = config.services.minetest-server;
+-  flag  = val: name: if val != null then "--${name} ${val} " else "";
++  flag  = val: name: if val != null then "--${name} ${toString val} " else "";
+   flags = [
+     (flag cfg.gameId "gameid")
+     (flag cfg.world "world")
