@@ -1,38 +1,36 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Python packages set: major upgrades
-Date: Wed, 24 Mar 2021 09:42:09 +0000
-Message-ID: <117452@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3Packages.pynamodb: 4.3.3 -> 5.0.3
+Date: Wed, 24 Mar 2021 09:42:10 +0000
+Message-ID: <117452.patch.9512cbf2b272@nixpkgs.nixlore.dev>
+In-Reply-To: <117452@nixpkgs.nixlore.dev>
+References: <117452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452/commits/9512cbf2b272b047e16f0641174a711698342f88
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://hydra.nixos.org/jobset/nixpkgs/python-unstable
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-## TODO
-
-- [ ] check nixops
-- [ ] keep old arrow around? https://github.com/NixOS/nixpkgs/issues/117227
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117452
-base-commit: 397730e0f4b387a0faf4c62e08b9d09853b395f8
+ pkgs/development/python-modules/pynamodb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pynamodb/default.nix b/pkgs/development/python-modules/pynamodb/default.nix
+index 53df38b5836b..5237ce99557d 100644
+--- a/pkgs/development/python-modules/pynamodb/default.nix
++++ b/pkgs/development/python-modules/pynamodb/default.nix
+@@ -11,11 +11,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "pynamodb";
+-  version = "4.3.3";
++  version = "5.0.3";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "ced47c200073dbbfafb10b26931b9c9bf3c6b898f41dffa3676f5c2e2eddc2f0";
++    sha256 = "01741df673abb518d5cf9f00223a227f5d0ab9e0a6b19e444ceb38d497019f31";
+   };
+ 
+   propagatedBuildInputs = [ python-dateutil botocore ];
