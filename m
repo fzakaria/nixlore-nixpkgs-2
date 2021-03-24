@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixops-encrypted-links: 2021-01-18 -> 2021-02-16
-Date: Wed, 24 Mar 2021 12:12:29 +0000
-Message-ID: <117394.closed.1616587949@nixpkgs.nixlore.dev>
-In-Reply-To: <117394@nixpkgs.nixlore.dev>
-References: <117394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldeep: 1.0.9 -> 1.0.10
+Date: Wed, 24 Mar 2021 12:12:39 +0000
+Message-ID: <117402.merged.1616587959@nixpkgs.nixlore.dev>
+In-Reply-To: <117402@nixpkgs.nixlore.dev>
+References: <117402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117394
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117402
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 06ee8e7580b23e268ad1d3cc89954279fc9afb1d.
