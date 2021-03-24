@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python3Packages.python-utils: 2.4.0 -> 2.5.6
-Date: Wed, 24 Mar 2021 19:10:09 +0000
-Message-ID: <117506.patch.b443dd6d68e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python3Packages.pytools: 2020.4.4 -> 2021.2.1
+Date: Wed, 24 Mar 2021 19:10:10 +0000
+Message-ID: <117506.patch.75961c005a03@nixpkgs.nixlore.dev>
 In-Reply-To: <117506@nixpkgs.nixlore.dev>
 References: <117506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/b443dd6d68e6ae20c129c8744d3b8fc0aef52ad0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/75961c005a033af6b1520c3461b99f374c36358c
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-utils/default.nix | 4 ++--
+ pkgs/development/python-modules/pytools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-utils/default.nix b/pkgs/development/python-modules/python-utils/default.nix
-index 60160d270b75..637c25cc5aab 100644
---- a/pkgs/development/python-modules/python-utils/default.nix
-+++ b/pkgs/development/python-modules/python-utils/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/pytools/default.nix b/pkgs/development/python-modules/pytools/default.nix
+index 5c7faf50cea6..83de3cb459aa 100644
+--- a/pkgs/development/python-modules/pytools/default.nix
++++ b/pkgs/development/python-modules/pytools/default.nix
+@@ -11,12 +11,12 @@
  
  buildPythonPackage rec {
-   pname = "python-utils";
--  version = "2.4.0";
-+  version = "2.5.6";
+   pname = "pytools";
+-  version = "2020.4.4";
++  version = "2021.2.1";
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "12c0glzkm81ljgf6pwh0d4rmdm1r7vvgg3ifzp8yp9cfyngw07zj";
-+    sha256 = "352d5b1febeebf9b3cdb9f3c87a3b26ef22d3c9e274a8ec1e7048ecd2fac4349";
+-    sha256 = "3645ed839cf4d79cb4bf030f37ddaeecd7fe5e2d6698438cc36c24a1d5168809";
++    sha256 = "ebbcc38c7a30b1a0ce1a74816c85db9f2556bb4d5b9a71f85f5d88f69ddcb96b";
    };
  
-   postPatch = ''
+   checkInputs = [ pytest ];
