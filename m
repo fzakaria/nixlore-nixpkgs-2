@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libpst: build as shared library, evolution: enable importing Outlook .pst data files
-Date: Wed, 24 Mar 2021 04:03:54 +0000
-Message-ID: <117424.rc600148126@nixpkgs.nixlore.dev>
-In-Reply-To: <117424.rc600134590@nixpkgs.nixlore.dev>
-References: <117424@nixpkgs.nixlore.dev> <117424.rc600134590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recursive: 1.071 -> 1.077
+Date: Wed, 24 Mar 2021 04:10:31 +0000
+Message-ID: <117315.merged.1616559031@nixpkgs.nixlore.dev>
+In-Reply-To: <117315@nixpkgs.nixlore.dev>
+References: <117315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117424#discussion_r600148126
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117315
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libpst/default.nix b/pkgs/development/libraries/libpst/default.nix
-> @@ -9,14 +19,24 @@ stdenv.mkDerivation rec {
-> [...]
-> +    pkg-config
-> +  ];
-> +
->    buildInputs = [
-> -    boost libgsf bzip2
-> -    xmlto gettext imagemagick doxygen
-> +    bzip2
-> +    doxygen
-
-I think `imagemagick` can stay in `buildInputs` since it will be hardcoded.
+Merged into master as b59d0646b24cc42c227c64e89a751a1fb3cab3fa.
