@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.portalocker: 1.7.0 -> 2.2.1
-Date: Wed, 24 Mar 2021 08:38:19 +0000
-Message-ID: <117444.r619446339@nixpkgs.nixlore.dev>
-In-Reply-To: <117444@nixpkgs.nixlore.dev>
-References: <117444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chore: Use python with dbus in pidgin
+Date: Wed, 24 Mar 2021 08:43:11 +0000
+Message-ID: <117408.r619451245@nixpkgs.nixlore.dev>
+In-Reply-To: <117408@nixpkgs.nixlore.dev>
+References: <117408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117444#pullrequestreview-619446339
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117408#pullrequestreview-619451245
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Remove `fetchpatch`.
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
