@@ -1,23 +1,31 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] [20.09] Staging
-Date: Wed, 24 Mar 2021 17:17:10 +0000
-Message-ID: <117191.c806009321@nixpkgs.nixlore.dev>
-In-Reply-To: <117191@nixpkgs.nixlore.dev>
-References: <117191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zstd: 1.4.8 -> 1.4.9
+Date: Wed, 24 Mar 2021 17:17:11 +0000
+Message-ID: <117491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117191#issuecomment-806009321
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117491
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-[16:14] <hexa-> https://support2.windriver.com/index.php?page=security-notices&on=view&id=7055
-[16:14] <hexa-> Openssl will release new update on 2021/03/25, it will fix two "High" severity issues. These issues does not affect OpenSSL versions before 1.1.1:
-[16:14] <hexa-> CVE-2021-3449: NULL pointer deref in signature_algorithms processing
-[16:14] <hexa-> CVE-2021-3450: CA certificate check bypass with X509_V_FLAG_X509_STRICT
-...
-[18:10] <FRidh> staging-20.09 is almost finished, just in time for another round tomorrow with those fixes...
-[18:10] <gchristensen> please don't merge staging until after openssl is released in to channels
-```
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117491
+base-commit: ef4884853588d307a84010f520962b596fdebbe1
