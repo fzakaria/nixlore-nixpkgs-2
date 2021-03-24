@@ -1,37 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python3Packages.stevedore: 3.2.2 -> 3.3.0
-Date: Wed, 24 Mar 2021 19:10:59 +0000
-Message-ID: <117506.patch.cca3d6433472@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python3Packages.stripe: 2.55.2 -> 2.56.0
+Date: Wed, 24 Mar 2021 19:11:00 +0000
+Message-ID: <117506.patch.f55080e085c6@nixpkgs.nixlore.dev>
 In-Reply-To: <117506@nixpkgs.nixlore.dev>
 References: <117506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/cca3d64334726f69e01ab22c8b6da82ceba2e0fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/f55080e085c6bb62385743ab9aa9424be317184a
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/stevedore/default.nix | 4 ++--
+ pkgs/development/python-modules/stripe/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/stevedore/default.nix b/pkgs/development/python-modules/stevedore/default.nix
-index 06d614feaacf..c9ea20440482 100644
---- a/pkgs/development/python-modules/stevedore/default.nix
-+++ b/pkgs/development/python-modules/stevedore/default.nix
-@@ -10,12 +10,12 @@
+diff --git a/pkgs/development/python-modules/stripe/default.nix b/pkgs/development/python-modules/stripe/default.nix
+index 96ac2d208b3d..4be51c488d42 100644
+--- a/pkgs/development/python-modules/stripe/default.nix
++++ b/pkgs/development/python-modules/stripe/default.nix
+@@ -2,7 +2,7 @@
  
  buildPythonPackage rec {
-   pname = "stevedore";
--  version = "3.2.2";
-+  version = "3.3.0";
-   disabled = pythonOlder "3.6";
+   pname = "stripe";
+-  version = "2.55.2";
++  version = "2.56.0";
+ 
+   # Tests require network connectivity and there's no easy way to disable
+   # them. ~ C.
+@@ -10,7 +10,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f845868b3a3a77a2489d226568abe7328b5c2d4f6a011cc759dfa99144a521f0";
-+    sha256 = "3a5bbd0652bf552748871eaa73a4a8dc2899786bc497a2aa1fcb4dcdb0debeee";
+-    sha256 = "e32c68194a47522a10945eb893218e5cb5ee65e3a3c2c4df7efca117a6bf1902";
++    sha256 = "2ff904fb8dee0d25f135059468a876852d24dc8cbe0b45d7aff56a028045777c";
    };
  
-   propagatedBuildInputs = [ pbr setuptools six ]
+   propagatedBuildInputs = [ requests ];
