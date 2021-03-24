@@ -1,39 +1,37 @@
-From: "Sascha Grunert" <sgrunert@redhat.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cri-o: 1.20.1 -> 1.21.0
-Date: Wed, 24 Mar 2021 13:31:21 +0000
-Message-ID: <117468.patch.d5480eacfbe8@nixpkgs.nixlore.dev>
-In-Reply-To: <117468@nixpkgs.nixlore.dev>
-References: <117468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pypykatz: 0.4.3 -> 0.4.7
+Date: Wed, 24 Mar 2021 13:50:33 +0000
+Message-ID: <117467.c805838485@nixpkgs.nixlore.dev>
+In-Reply-To: <117467@nixpkgs.nixlore.dev>
+References: <117467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117468/commits/d5480eacfbe8f5e5ce04387c51355c029dc88929
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117467#issuecomment-805838485
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sascha Grunert <sgrunert@redhat.com>
----
- pkgs/applications/virtualization/cri-o/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 117467` at daa21e09 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/virtualization/cri-o/default.nix b/pkgs/applications/virtualization/cri-o/default.nix
-index 8a7399cf66c0..d12d0bc19fd8 100644
---- a/pkgs/applications/virtualization/cri-o/default.nix
-+++ b/pkgs/applications/virtualization/cri-o/default.nix
-@@ -15,13 +15,13 @@
- 
- buildGoModule rec {
-   pname = "cri-o";
--  version = "1.20.1";
-+  version = "1.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "cri-o";
-     repo = "cri-o";
-     rev = "v${version}";
--    sha256 = "sha256-cli/ipWxZgAeDMBUMuOU3l2mKv4POvOhi7ctbVdU6jc=";
-+    sha256 = "sha256-qhS1RLkM7xDsH3qDVL+ORXmwULYz8UK1oJM29oRqJ0M=";
-   };
-   vendorSha256 = null;
- 
+  6 packages built successfully:
+
+- python38Packages.aiosmb
+- python38Packages.lsassy
+- python38Packages.pypykatz
+- python39Packages.aiosmb
+- python39Packages.lsassy
+- python39Packages.pypykatz
+
+--------
+
+Result of `nixpkgs-review pr 117467` at daa21e09 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built successfully:
+
+- python38Packages.aiosmb
+- python38Packages.lsassy
+- python38Packages.pypykatz
+- python39Packages.aiosmb
+- python39Packages.lsassy
+- python39Packages.pypykatz
