@@ -1,29 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "kittywitch" <kittywitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.plexapi: 4.4.1 -> 4.5.0
-Date: Wed, 24 Mar 2021 00:34:17 +0000
-Message-ID: <117425.c805379717@nixpkgs.nixlore.dev>
-In-Reply-To: <117425@nixpkgs.nixlore.dev>
-References: <117425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weechat-notify-send: fixed meta.homepage mispelling
+Date: Wed, 24 Mar 2021 00:44:27 +0000
+Message-ID: <117428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117425#issuecomment-805379717
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117428
+X-GitHub-Login: kittywitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117425` at b7eaec9c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+weechat-notify-srnd is not the name of the repository. It's weechat-notify-send.
 
-  2 packages built successfully:
+###### Things done
 
-- python38Packages.plexapi
-- python39Packages.plexapi
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
---------
-
-Result of `nixpkgs-review pr 117425` at b7eaec9c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.plexapi
-- python39Packages.plexapi
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117428
+base-commit: 9677d30d773021b9237e8130f5ba2879bf954354
