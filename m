@@ -1,34 +1,39 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "Sascha Grunert" <sgrunert@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cri-o: 1.20.1 -> 1.21.0
-Date: Wed, 24 Mar 2021 13:31:20 +0000
-Message-ID: <117468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cri-o: 1.20.1 -> 1.21.0
+Date: Wed, 24 Mar 2021 13:31:21 +0000
+Message-ID: <117468.patch.d5480eacfbe8@nixpkgs.nixlore.dev>
+In-Reply-To: <117468@nixpkgs.nixlore.dev>
+References: <117468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117468/commits/d5480eacfbe8f5e5ce04387c51355c029dc88929
 X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to the latest release.
-
-cc @NixOS/podman
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Sascha Grunert <sgrunert@redhat.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117468
-base-commit: ccabc238a8bd142e58c2cd8db8ebd78ab38555d9
+ pkgs/applications/virtualization/cri-o/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/cri-o/default.nix b/pkgs/applications/virtualization/cri-o/default.nix
+index 8a7399cf66c0..d12d0bc19fd8 100644
+--- a/pkgs/applications/virtualization/cri-o/default.nix
++++ b/pkgs/applications/virtualization/cri-o/default.nix
+@@ -15,13 +15,13 @@
+ 
+ buildGoModule rec {
+   pname = "cri-o";
+-  version = "1.20.1";
++  version = "1.21.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cri-o";
+     repo = "cri-o";
+     rev = "v${version}";
+-    sha256 = "sha256-cli/ipWxZgAeDMBUMuOU3l2mKv4POvOhi7ctbVdU6jc=";
++    sha256 = "sha256-qhS1RLkM7xDsH3qDVL+ORXmwULYz8UK1oJM29oRqJ0M=";
+   };
+   vendorSha256 = null;
+ 
