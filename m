@@ -1,40 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python3Packages.pyopencl: 2020.3.1 -> 2021.1.4
-Date: Wed, 24 Mar 2021 09:42:14 +0000
-Message-ID: <117452.patch.97065363ba3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python3Packages.pyperclip: 1.8.1 -> 1.8.2
+Date: Wed, 24 Mar 2021 09:42:15 +0000
+Message-ID: <117452.patch.5c4c5e519296@nixpkgs.nixlore.dev>
 In-Reply-To: <117452@nixpkgs.nixlore.dev>
 References: <117452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452/commits/97065363ba3de27b20877d6ac3a5f1b9f0ac1600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452/commits/5c4c5e5192965ab17fc7fc08a7381b8194dec657
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyopencl/default.nix | 4 ++--
+ pkgs/development/python-modules/pyperclip/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyopencl/default.nix b/pkgs/development/python-modules/pyopencl/default.nix
-index cf881a580482..b1e81140a906 100644
---- a/pkgs/development/python-modules/pyopencl/default.nix
-+++ b/pkgs/development/python-modules/pyopencl/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/pyperclip/default.nix b/pkgs/development/python-modules/pyperclip/default.nix
+index 0df0da0cc5ed..c04cc9eec346 100644
+--- a/pkgs/development/python-modules/pyperclip/default.nix
++++ b/pkgs/development/python-modules/pyperclip/default.nix
+@@ -1,12 +1,12 @@
+ { lib, buildPythonPackage, fetchPypi }:
  
  buildPythonPackage rec {
-   pname = "pyopencl";
--  version = "2020.3.1";
-+  version = "2021.1.4";
- 
-   checkInputs = [ pytest ];
-   buildInputs = [ opencl-headers ocl-icd pybind11 ];
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
+-  version = "1.8.1";
++  version = "1.8.2";
+   pname = "pyperclip";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "abc689307cf34d3dcc94d43815f64e2265469b50ecce6c903a3180589666fb36";
-+    sha256 = "6a9665e89c15e1c684789263bd3a632567e7c7bd25a657092df4b185b3468971";
+-    sha256 = "9abef1e79ce635eb62309ecae02dfb5a3eb952fa7d6dce09c1aef063f81424d3";
++    sha256 = "105254a8b04934f0bc84e9c24eb360a591aaf6535c9def5f29d92af107a9bf57";
    };
  
-   # py.test is not needed during runtime, so remove it from `install_requires`
+   doCheck = false;
