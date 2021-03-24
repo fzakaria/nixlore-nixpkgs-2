@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python3Packages.radio_beam: 0.3.2 -> 0.3.3
-Date: Wed, 24 Mar 2021 19:10:17 +0000
-Message-ID: <117506.patch.fa7f39172e83@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python3Packages.readthedocs-sphinx-ext: 2.1.3 -> 2.1.4
+Date: Wed, 24 Mar 2021 19:10:18 +0000
+Message-ID: <117506.patch.4254465b6834@nixpkgs.nixlore.dev>
 In-Reply-To: <117506@nixpkgs.nixlore.dev>
 References: <117506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/fa7f39172e832bf474c5130434eada67e78e4cd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/4254465b6834938c2d0640a055a2aefb83097d7c
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/radio_beam/default.nix | 4 ++--
+ .../python-modules/readthedocs-sphinx-ext/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/radio_beam/default.nix b/pkgs/development/python-modules/radio_beam/default.nix
-index 8ed5c720ef31..f1f3200bb7b0 100644
---- a/pkgs/development/python-modules/radio_beam/default.nix
-+++ b/pkgs/development/python-modules/radio_beam/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/readthedocs-sphinx-ext/default.nix b/pkgs/development/python-modules/readthedocs-sphinx-ext/default.nix
+index ef6975b29df7..74f1c05a2010 100644
+--- a/pkgs/development/python-modules/readthedocs-sphinx-ext/default.nix
++++ b/pkgs/development/python-modules/readthedocs-sphinx-ext/default.nix
+@@ -9,11 +9,11 @@
  
  buildPythonPackage rec {
-   pname = "radio_beam";
--  version = "0.3.2";
-+  version = "0.3.3";
+   pname = "readthedocs-sphinx-ext";
+-  version = "2.1.3";
++  version = "2.1.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0g1nqiikv023ab60gfqrvc13kfjv8m70bpfk264vlliaq6mvxdf2";
-+    sha256 = "e34902d91713ccab9f450b9d3e82317e292cf46a30bd42f9ad3c9a0519fcddcd";
+-    sha256 = "209c4b5ecf233b8bb44fcb8b4548460b0806e347ce50fd8172adcb7d23969a4a";
++    sha256 = "2ba023376057c6ba5d07b4fd016ec1d526f1b4fc5ad7a7ce7f0ed8a91dc54bbe";
    };
  
-   propagatedBuildInputs = [ astropy ];
+   propagatedBuildInputs = [ requests ];
