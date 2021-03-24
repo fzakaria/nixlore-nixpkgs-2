@@ -1,10 +1,12 @@
-From: "git-machete-bot" <git-machete-bot@users.noreply.github.com>
+From: "Git Machete Release Bot" <gitmachete@virtuslab.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitAndTools.git-machete: 3.0.0 -> 3.1.0
-Date: Wed, 24 Mar 2021 14:50:22 +0000
-Message-ID: <117475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitAndTools.git-machete: 3.0.0 -> 3.1.0
+Date: Wed, 24 Mar 2021 14:50:23 +0000
+Message-ID: <117475.patch.e485ab8ce517@nixpkgs.nixlore.dev>
+In-Reply-To: <117475@nixpkgs.nixlore.dev>
+References: <117475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117475/commits/e485ab8ce5176727cb6277616a1a7d249a69506e
 X-GitHub-Login: git-machete-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,7 +31,25 @@ Update to latest upstream version
 
 ###### Notify maintainers
 cc @blitz @Ma27 @tfc @worldofpeace
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117475
-base-commit: 7865db274bffa497feef0c07aa7d7ace86734561
+ .../version-management/git-and-tools/git-machete/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git-machete/default.nix b/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
+index 9933535475a3..99772f60bc50 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
+@@ -4,11 +4,11 @@
+ 
+ buildPythonApplication rec {
+   pname = "git-machete";
+-  version = "3.0.0";
++  version = "3.1.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "077xs3grjidahxz1gc93565b25blf97lwsljmkmr0yapps8z630d";
++    sha256 = "0bb6ap8sdp4ad0xkh3y8vj46a363g5gdw0dzf9ycw0z9ah8ispfx";
+   };
+ 
+   nativeBuildInputs = [ installShellFiles pbr ];
