@@ -1,40 +1,31 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "luke-clifton" <luke-clifton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/geoclue2: do not start geoclue agent for system users
-Date: Wed, 24 Mar 2021 03:25:58 +0000
-Message-ID: <117439.patch.bb64c0939af7@nixpkgs.nixlore.dev>
-In-Reply-To: <117439@nixpkgs.nixlore.dev>
-References: <117439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.json-directory: mark not broken
+Date: Wed, 24 Mar 2021 03:26:21 +0000
+Message-ID: <117440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117439/commits/bb64c0939af7ec12578f53dd5d3d66247740e7d6
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117440
+X-GitHub-Login: luke-clifton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/desktops/geoclue2.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
-index 6702bd395a03..0dc0643afbc9 100644
---- a/nixos/modules/services/desktops/geoclue2.nix
-+++ b/nixos/modules/services/desktops/geoclue2.nix
-@@ -188,7 +188,8 @@ in
- 
-     systemd.packages = [ package ];
- 
--    # we cannot use DynamicUser as we need the the geoclue user to exist for the dbus policy to work
-+    # we cannot use DynamicUser as we need the the geoclue user to exist for the
-+    # dbus policy to work
-     users = {
-       users.geoclue = {
-         isSystemUser = true;
-@@ -217,6 +218,7 @@ in
-         # we can't be part of a system service, and the agent should
-         # be okay with the main service coming and going
-         wantedBy = [ "default.target" ];
-+        unitConfig.ConditionUser = "!@system";
-         serviceConfig = {
-           Type = "exec";
-           ExecStart = "${package}/libexec/geoclue-2.0/demos/agent";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117440
+base-commit: ed8e6a5f28542c9f3ea5451abfbcc115fb786248
