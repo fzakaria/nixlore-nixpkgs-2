@@ -1,15 +1,37 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knockpy: init at 5.0.0
-Date: Wed, 24 Mar 2021 11:18:51 +0000
-Message-ID: <117406.r619598340@nixpkgs.nixlore.dev>
-In-Reply-To: <117406@nixpkgs.nixlore.dev>
-References: <117406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sfizz: 0.4.0 -> 0.5.1
+Date: Wed, 24 Mar 2021 11:19:42 +0000
+Message-ID: <117460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117406#pullrequestreview-619598340
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117460
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
+
+The new version has new features, like a UI and tuning support.
+
+This PR is a draft because currently the plugin is unable to open a file dialog. It seems like it tries to run `zenity` but can not find it. I don't know how to fix this issue.
+
+cast @magnetophon
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117460
+base-commit: 41b1ad4dad8fc093e32060771f768cb84e970d9f
