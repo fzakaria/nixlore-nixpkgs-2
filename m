@@ -1,36 +1,17 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] python3Packages.responses: 0.12.1 -> 0.13.1
-Date: Wed, 24 Mar 2021 19:10:22 +0000
-Message-ID: <117506.patch.182d6ebb78b9@nixpkgs.nixlore.dev>
-In-Reply-To: <117506@nixpkgs.nixlore.dev>
-References: <117506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python packages set: major upgrades
+Date: Wed, 24 Mar 2021 19:10:23 +0000
+Message-ID: <117452.c806084064@nixpkgs.nixlore.dev>
+In-Reply-To: <117452@nixpkgs.nixlore.dev>
+References: <117452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/182d6ebb78b9c94525c9cbd77b0b47589ed70747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452#issuecomment-806084064
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/responses/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+was trying to fix the jupyter packages, turned into a major PITA, current progress is captured: https://github.com/NixOS/nixpkgs/pull/117506
 
-diff --git a/pkgs/development/python-modules/responses/default.nix b/pkgs/development/python-modules/responses/default.nix
-index 624094e581e9..6b2bd4ac1978 100644
---- a/pkgs/development/python-modules/responses/default.nix
-+++ b/pkgs/development/python-modules/responses/default.nix
-@@ -3,11 +3,11 @@
- 
- buildPythonPackage rec {
-   pname = "responses";
--  version = "0.12.1";
-+  version = "0.13.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "2e5764325c6b624e42b428688f2111fea166af46623cb0127c05f6afb14d3457";
-+    sha256 = "cf62ab0f4119b81d485521b2c950d8aa55a885c90126488450b7acb8ee3f77ac";
-   };
- 
-   propagatedBuildInputs = [ cookies mock requests six ];
+May just revert jupyter bumps for this update set, unless someone else wants to try their hand.
