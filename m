@@ -1,20 +1,15 @@
-From: "hugolgst" <hugolgst@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: luksroot: blockers for 21.05
-Date: Wed, 24 Mar 2021 08:16:09 +0000
-Message-ID: <117449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.xdis: 5.0.5 -> 5.0.8
+Date: Wed, 24 Mar 2021 08:30:39 +0000
+Message-ID: <117364.merged.1616574639@nixpkgs.nixlore.dev>
+In-Reply-To: <117364@nixpkgs.nixlore.dev>
+References: <117364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117449
-X-GitHub-Login: hugolgst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117364
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [ ] https://github.com/NixOS/nixpkgs/pull/107038 (Most important)
-
-The other two are in addition to the first one
-- [ ] https://github.com/NixOS/nixpkgs/pull/115832
-- [ ] https://github.com/NixOS/nixpkgs/pull/115451
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/117449
+Merged into master as 070bfc96b7446e7d2653a1913b9bc4082d529638.
