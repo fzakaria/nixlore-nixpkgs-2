@@ -1,31 +1,40 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koka: init at 2.1.1
-Date: Wed, 24 Mar 2021 18:52:39 +0000
-Message-ID: <117447.rc600778734@nixpkgs.nixlore.dev>
-In-Reply-To: <117447.patch.87070c714369@nixpkgs.nixlore.dev>
-References: <117447@nixpkgs.nixlore.dev> <117447.patch.87070c714369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/mastodon: use unix socket for redis
+Date: Wed, 24 Mar 2021 18:53:48 +0000
+Message-ID: <117501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117447#discussion_r600778734
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117501
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/koka/default.nix b/pkgs/development/compilers/koka/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  ];
-> +  executableToolDepends = [ alex makeWrapper ];
-> +  postInstall = ''
-> +    mkdir -p $out/share/koka/v${version}
-> +    cp -a lib $out/share/koka/v${version}
-> +    cp -a contrib $out/share/koka/v${version}
-> +    cp -a kklib $out/share/koka/v${version}
-> +    wrapProgram "$out/bin/koka" \
+- nixos/mastodon: redis now uses unix socket by default
+- ~~nixos/mastodon: add option redis.nameSpace~~
 
-Okay, so `stdenv.cc` is wrong, since it isn't suitable for cross, my bad. We want a C compiler for the buildPlatform and not take the C compiler of the hostPlatform.
+###### Motivation for this change
+Redis now uses unix socket by default.
+~~Added option to change redis namespace.~~
 
-Also for koka to properly pick up on the C compiler, we need to `--set CC` in `wrapProgram` which is actually kind of neat.
+Needed this PR - https://github.com/NixOS/nixpkgs/pull/117456
 
-OTOH statically setting a C compiler may not the best idea since users may want to choose different ones, for example by setting `CC`?? Easiest would probably to statically take `gcc` as an input, I'm not sure.
+cc @erictapen
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117501
+base-commit: 610303fd14aabf41573f64807ecc09619c2aa1e1
