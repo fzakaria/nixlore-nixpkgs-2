@@ -1,40 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tegola: 0.12.1 -> 0.13.0
-Date: Wed, 24 Mar 2021 21:49:20 +0000
-Message-ID: <117523.patch.6d67d9c22e6e@nixpkgs.nixlore.dev>
-In-Reply-To: <117523@nixpkgs.nixlore.dev>
-References: <117523@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python38Packages.pyxnat: unbreak
+Date: Wed, 24 Mar 2021 21:54:35 +0000
+Message-ID: <117524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117523/commits/6d67d9c22e6e1146e33cf83dc50d3f6077def0a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117524
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/tegola/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.python38Packages.pyxnat.x86_64-linux
 
-diff --git a/pkgs/servers/tegola/default.nix b/pkgs/servers/tegola/default.nix
-index f2161d5d47ea..5e3aa2d0ef67 100644
---- a/pkgs/servers/tegola/default.nix
-+++ b/pkgs/servers/tegola/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   pname = "tegola";
--  version = "0.12.1";
-+  version = "0.13.0";
- 
-   goPackagePath = "github.com/go-spatial/tegola";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     owner = "go-spatial";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0x8wv9xx0dafn55y0i7x43plg1blnslzj0l5047laipw7gnmfwad";
-+    sha256 = "sha256-NA2KwyhLLIusf6a6v+OcmHz91kPcIhvG9PRmRk8h+fQ=";
-   };
- 
-   buildFlagsArray = [ "-ldflags=-s -w -X ${goPackagePath}/cmd/tegola/cmd.Version=${version}" ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117524
+base-commit: 366ad2f4d801e22a0f1ff50178fa4f078af706da
