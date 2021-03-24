@@ -1,31 +1,74 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zstd: 1.4.8 -> 1.4.9
-Date: Wed, 24 Mar 2021 17:17:11 +0000
-Message-ID: <117491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zstd: 1.4.8 -> 1.4.9
+Date: Wed, 24 Mar 2021 17:17:12 +0000
+Message-ID: <117491.patch.d4fda42a845b@nixpkgs.nixlore.dev>
+In-Reply-To: <117491@nixpkgs.nixlore.dev>
+References: <117491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117491/commits/d4fda42a845bcda970646afae66f4425b8cd6be7
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117491
-base-commit: ef4884853588d307a84010f520962b596fdebbe1
+ pkgs/tools/compression/zstd/default.nix        |  8 ++------
+ .../compression/zstd/playtests-darwin.patch    | 18 ------------------
+ 2 files changed, 2 insertions(+), 24 deletions(-)
+ delete mode 100644 pkgs/tools/compression/zstd/playtests-darwin.patch
+
+diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
+index 2da5a725e71c..4c4df6bd4c58 100644
+--- a/pkgs/tools/compression/zstd/default.nix
++++ b/pkgs/tools/compression/zstd/default.nix
+@@ -7,23 +7,19 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "zstd";
+-  version = "1.4.8";
++  version = "1.4.9";
+ 
+   src = fetchFromGitHub {
+     owner = "facebook";
+     repo = "zstd";
+     rev = "v${version}";
+-    sha256 = "018zgigp5xlrb4mgshgrvns0cfbhhcg89cifbjj4rv6s3n9riphw";
++    sha256 = "ZIzT951WTC3W9BJ0r793BYdJsEAql6yr5vqRUr3tVKE=";
+   };
+ 
+   nativeBuildInputs = [ cmake ]
+    ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
+   buildInputs = lib.optional stdenv.hostPlatform.isUnix bash;
+ 
+-  patches = [
+-    ./playtests-darwin.patch
+-  ];
+-
+   postPatch = lib.optionalString (!static) ''
+     substituteInPlace build/cmake/CMakeLists.txt \
+       --replace 'message(SEND_ERROR "You need to build static library to build tests")' ""
+diff --git a/pkgs/tools/compression/zstd/playtests-darwin.patch b/pkgs/tools/compression/zstd/playtests-darwin.patch
+deleted file mode 100644
+index a98365eec33a..000000000000
+--- a/pkgs/tools/compression/zstd/playtests-darwin.patch
++++ /dev/null
+@@ -1,18 +0,0 @@
+---- a/tests/playTests.sh
+-+++ b/tests/playTests.sh
+-@@ -109,5 +109,2 @@ esac
+- case "$UNAME" in
+--  Darwin) MD5SUM="md5 -r" ;;
+--  FreeBSD) MD5SUM="gmd5sum" ;;
+--  OpenBSD) MD5SUM="md5" ;;
+-   *) MD5SUM="md5sum" ;;
+-@@ -116,5 +113,2 @@ esac
+- MTIME="stat -c %Y"
+--case "$UNAME" in
+--    Darwin | FreeBSD | OpenBSD) MTIME="stat -f %m" ;;
+--esac
+- 
+-@@ -752,3 +746,2 @@ zstd -d --rm dirTestDict/*.zst -D tmpDictC  # note : use internal checksum by de
+- case "$UNAME" in
+--  Darwin) println "md5sum -c not supported on OS-X : test skipped" ;;  # not compatible with OS-X's md5
+-   *) $MD5SUM -c tmph1 ;;
