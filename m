@@ -1,34 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.plexapi: 4.4.1 -> 4.5.0
-Date: Wed, 24 Mar 2021 00:17:16 +0000
-Message-ID: <117425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.plexapi: 4.4.1 -> 4.5.0
+Date: Wed, 24 Mar 2021 00:17:17 +0000
+Message-ID: <117425.patch.b7eaec9c0141@nixpkgs.nixlore.dev>
+In-Reply-To: <117425@nixpkgs.nixlore.dev>
+References: <117425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117425/commits/b7eaec9c01412828eafd22c7daf4b840dd908827
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 4.5.0
-
-The `plex` tests of Home Assistant fail if enabled with this update.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117425
-base-commit: 9677d30d773021b9237e8130f5ba2879bf954354
+ pkgs/development/python-modules/plexapi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/plexapi/default.nix b/pkgs/development/python-modules/plexapi/default.nix
+index 1686887a1518..1fbdd6773e67 100644
+--- a/pkgs/development/python-modules/plexapi/default.nix
++++ b/pkgs/development/python-modules/plexapi/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "PlexAPI";
+-  version = "4.4.1";
++  version = "4.5.0";
+   disabled = isPy27;
+ 
+   src = fetchFromGitHub {
+     owner = "pkkid";
+     repo = "python-plexapi";
+     rev = version;
+-    sha256 = "11zarqnrpis6xpsjdvfl3pczv1l9rzbgkawkv2lhfvzlnc00d7df";
++    sha256 = "sha256-MjV1JUHrIHTu3UHy4HnMtTEjSCx3U9kMgUkbCJOAZr0=";
+   };
+ 
+   propagatedBuildInputs = [
