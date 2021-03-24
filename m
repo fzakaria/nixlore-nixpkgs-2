@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python3Packages.pyro-ppl: 1.5.2 -> 1.6.0
-Date: Wed, 24 Mar 2021 09:42:20 +0000
-Message-ID: <117452.patch.447329f848b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python3Packages.pyspark: 3.0.2 -> 3.1.1
+Date: Wed, 24 Mar 2021 09:42:21 +0000
+Message-ID: <117452.patch.45c400f86f26@nixpkgs.nixlore.dev>
 In-Reply-To: <117452@nixpkgs.nixlore.dev>
 References: <117452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452/commits/447329f848b2ee586e52334d0090cfddf7a082f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452/commits/45c400f86f26796e57ab1b7fd9c48789c0d2047a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyro-ppl/default.nix | 4 ++--
+ pkgs/development/python-modules/pyspark/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyro-ppl/default.nix b/pkgs/development/python-modules/pyro-ppl/default.nix
-index 1d5608ec777a..96f0ba057f65 100644
---- a/pkgs/development/python-modules/pyro-ppl/default.nix
-+++ b/pkgs/development/python-modules/pyro-ppl/default.nix
-@@ -2,12 +2,12 @@
- , graphviz, networkx, six, opt-einsum, tqdm, pyro-api }:
+diff --git a/pkgs/development/python-modules/pyspark/default.nix b/pkgs/development/python-modules/pyspark/default.nix
+index 2d09a0a0c3b0..064a8db88e2d 100644
+--- a/pkgs/development/python-modules/pyspark/default.nix
++++ b/pkgs/development/python-modules/pyspark/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
--  version = "1.5.2";
-+  version = "1.6.0";
-   pname = "pyro-ppl";
+   pname = "pyspark";
+-  version = "3.0.2";
++  version = "3.1.1";
  
    src = fetchPypi {
-     inherit version pname;
--    sha256 = "8a93af3a007ac507a8b50fd1165dbb355182d17df29d3b5bc498b02b479fdb27";
-+    sha256 = "ee181852713058f59d600dfa2e05bbc6f7f9b88fcdb4d2f1ccf61b0bf4794088";
+     inherit pname version;
+-    sha256 = "d4f2ced43394ad773f7b516a4bbcb5821a940462a17b1a25f175c83771b62ebc";
++    sha256 = "104abc146d4ffb72d4c683d25d7af5a6bf955d94590a76f542ee23185670aa7e";
    };
  
-   propagatedBuildInputs = [
+   # pypandoc is broken with pandoc2, so we just lose docs.
