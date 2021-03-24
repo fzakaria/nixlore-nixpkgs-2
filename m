@@ -1,49 +1,67 @@
 From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/5]_fixup!_cantarell-fonts:_0.111_=E2=86=92_0.301?=
-Date: Wed, 24 Mar 2021 23:08:55 +0000
-Message-ID: <117535.patch.ffbb024022cc@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/5]_fixup!_gnome3.gnome-calendar:_40.rc_=E2=86=92_40.0?=
+Date: Wed, 24 Mar 2021 23:08:56 +0000
+Message-ID: <117535.patch.8c9e14f05444@nixpkgs.nixlore.dev>
 In-Reply-To: <117535@nixpkgs.nixlore.dev>
 References: <117535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117535/commits/ffbb024022cc5d5df6ebaf9556dcd781e9d61e2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117535/commits/8c9e14f054443032db534b8ad11ce2bc72d7c0e0
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/cantarell-fonts/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ .../gnome-3/apps/gnome-calendar/default.nix     |  7 ++-----
+ .../gnome-calendar/gtk_image_reset_crash.patch  | 17 +++++++++++++++++
+ 2 files changed, 19 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/desktops/gnome-3/apps/gnome-calendar/gtk_image_reset_crash.patch
 
-diff --git a/pkgs/data/fonts/cantarell-fonts/default.nix b/pkgs/data/fonts/cantarell-fonts/default.nix
-index 891eb249de21..dc0b8cc23eb6 100644
---- a/pkgs/data/fonts/cantarell-fonts/default.nix
-+++ b/pkgs/data/fonts/cantarell-fonts/default.nix
-@@ -1,14 +1,12 @@
- { lib, stdenv, fetchurl, meson, ninja, gettext, appstream-glib, gnome3 }:
+diff --git a/pkgs/desktops/gnome-3/apps/gnome-calendar/default.nix b/pkgs/desktops/gnome-3/apps/gnome-calendar/default.nix
+index 33ab0620e3c9..fae4149a1310 100644
+--- a/pkgs/desktops/gnome-3/apps/gnome-calendar/default.nix
++++ b/pkgs/desktops/gnome-3/apps/gnome-calendar/default.nix
+@@ -1,6 +1,5 @@
+ { lib, stdenv
+ , fetchurl
+-, fetchpatch
+ , meson
+ , ninja
+ , pkg-config
+@@ -34,10 +33,8 @@ stdenv.mkDerivation rec {
  
--let
-+stdenv.mkDerivation rec {
-   pname = "cantarell-fonts";
-   version = "0.301";
--in stdenv.mkDerivation rec {
--  name = "${pname}-${version}";
- 
-   src = fetchurl {
--    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "10sycxscs9kzl451mhygyj2qj8qlny8pamskb86np7izq05dnd9x";
-+    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    sha256 = "3d35db0ac03f9e6b0d5a53577591b714238985f4cfc31a0aa17f26cd74675e83";
-   };
- 
-   nativeBuildInputs = [ meson ninja gettext appstream-glib ];
-@@ -21,7 +19,7 @@ in stdenv.mkDerivation rec {
- 
-   outputHashAlgo = "sha256";
-   outputHashMode = "recursive";
--  outputHash = "12ps2gjv1lmzbmkv16vgjmaahl3ayadpniyrx0z31sqn443r57hq";
-+  outputHash = "1sczskw2kv3qy39i9mzw2lkl94a90bjgv5ln9acy5kh4gb2zmy7z";
+   patches = [
+     # https://gitlab.gnome.org/GNOME/gnome-calendar/-/merge_requests/84
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/gnome-calendar/-/merge_requests/84.patch";
+-      sha256 = "czG3uIHl3tBnjDUvCOPm8IRp2o7yZYCb0/jWtv3uzIY=";
+-    })
++    # A refactor has caused the PR patch to drift enough to need rebasing
++    ./gtk_image_reset_crash.patch
+   ];
  
    passthru = {
-     updateScript = gnome3.updateScript {
+diff --git a/pkgs/desktops/gnome-3/apps/gnome-calendar/gtk_image_reset_crash.patch b/pkgs/desktops/gnome-3/apps/gnome-calendar/gtk_image_reset_crash.patch
+new file mode 100644
+index 000000000000..5065295b57b7
+--- /dev/null
++++ b/pkgs/desktops/gnome-3/apps/gnome-calendar/gtk_image_reset_crash.patch
+@@ -0,0 +1,17 @@
++diff --git a/src/gui/views/gcal-year-view.c b/src/gui/views/gcal-year-view.c
++index ac32a8f9..532425c1 100644
++--- a/src/gui/views/gcal-year-view.c
+++++ b/src/gui/views/gcal-year-view.c
++@@ -2158,7 +2158,11 @@ update_weather (GcalYearView *self)
++   if (!updated)
++     {
++       gtk_label_set_text (self->temp_label, "");
++-      gtk_image_clear (self->weather_icon);
+++      /* FIXME: This should never be NULL, but it somehow is.
+++       * https://gitlab.gnome.org/GNOME/gnome-calendar/issues/299
+++       */
+++      if (self->weather_icon != NULL)
+++        gtk_image_clear (self->weather_icon);
++     }
++ }
++ 
