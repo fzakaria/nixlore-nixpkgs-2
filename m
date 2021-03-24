@@ -1,68 +1,41 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leveldb: fix static build and cleanup
-Date: Wed, 24 Mar 2021 18:29:35 +0000
-Message-ID: <117499.patch.882dac865faf@nixpkgs.nixlore.dev>
-In-Reply-To: <117499@nixpkgs.nixlore.dev>
-References: <117499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei: 2.3.1 -> 2.3.2
+Date: Wed, 24 Mar 2021 18:31:02 +0000
+Message-ID: <117494.r620107870@nixpkgs.nixlore.dev>
+In-Reply-To: <117494@nixpkgs.nixlore.dev>
+References: <117494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117499/commits/882dac865faf5279242e66329d52b1317700535e
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117494#pullrequestreview-620107870
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- fix build of pkgsStatic.leveldb
-- use runHook to start pre/post install phases
-- run tests
-- install the db_bench tool
----
- .../development/libraries/leveldb/default.nix | 29 ++++++++++---------
- 1 file changed, 16 insertions(+), 13 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/leveldb/default.nix b/pkgs/development/libraries/leveldb/default.nix
-index 0a1dabef328c..2a7fb196ea68 100644
---- a/pkgs/development/libraries/leveldb/default.nix
-+++ b/pkgs/development/libraries/leveldb/default.nix
-@@ -13,25 +13,28 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ snappy ];
- 
--  nativeBuildInputs = []
--    ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
-+  nativeBuildInputs = lib.optional stdenv.isDarwin fixDarwinDylibNames;
- 
--  buildPhase = ''
--    make all
-+  doCheck = true;
-+
-+  buildFlags = [ "all" ];
-+
-+  postPatch = lib.optionalString stdenv.hostPlatform.isStatic ''
-+    # remove shared objects from "all" target
-+    sed -i '/^all:/ s/$(SHARED_LIBS) $(SHARED_PROGRAMS)//' Makefile
-   '';
- 
--  installPhase = "
--    mkdir -p $out/{bin,lib,include}
-+  installPhase = ''
-+    runHook preInstall
- 
--    cp -r include $out
--    mkdir -p $out/include/leveldb/helpers
--    cp helpers/memenv/memenv.h $out/include/leveldb/helpers
-+    install -D -t $out/include/leveldb include/leveldb/*
-+    install -D helpers/memenv/memenv.h $out/include/leveldb/helpers
- 
--    cp out-shared/lib* $out/lib
--    cp out-static/lib* $out/lib
-+    install -D -t $out/lib out-{static,shared}/lib*
-+    install -D -t $out/bin out-static/{leveldbutil,db_bench}
- 
--    cp out-static/leveldbutil $out/bin
--  ";
-+    runHook postInstall
-+  '';
- 
-   meta = with lib; {
-     homepage = "https://github.com/google/leveldb";
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/117494#issuecomment-806031617)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+```bash
+...ew/pr-117494]$ echo http://192.168.1.20:8123 | ./results/nuclei/bin/nuclei -t /home/fab/nixpkgs/home-assistant.yaml
+
+                       __     _
+     ____  __  _______/ /__  (_)
+    / __ \/ / / / ___/ / _ \/ /
+   / / / / /_/ / /__/ /  __/ /
+  /_/ /_/\__,_/\___/_/\___/_/   v2.3.2
+
+                projectdiscovery.io
+
+[INF] Loading templates...
+[INF] [home-assistant] Detect Home Assistant (@fabaff) [info]
+[INF] Loading workflows...
+[INF] Using 1 rules (1 templates, 0 workflows)
+[2021-03-24 19:30:18] [home-assistant] [http] [info] http://192.168.1.20:8123
+```
+
+Update looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
