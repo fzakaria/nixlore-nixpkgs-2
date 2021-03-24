@@ -1,15 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python packages set: major upgrades
-Date: Wed, 24 Mar 2021 17:46:40 +0000
-Message-ID: <117452.c806031308@nixpkgs.nixlore.dev>
-In-Reply-To: <117452@nixpkgs.nixlore.dev>
-References: <117452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei: 2.3.1 -> 2.3.2
+Date: Wed, 24 Mar 2021 17:47:07 +0000
+Message-ID: <117494.c806031617@nixpkgs.nixlore.dev>
+In-Reply-To: <117494@nixpkgs.nixlore.dev>
+References: <117494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452#issuecomment-806031308
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117494#issuecomment-806031617
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-did an update on github packages as well, I dropped the `hypothesis` and `pyproj` bumps because I feel like that would cause too much effort to stabilize
+Result of `nixpkgs-review pr 117494` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- nuclei
