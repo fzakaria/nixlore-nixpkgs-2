@@ -1,40 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] python3Packages.python-igraph: 0.8.3 -> 0.9.0
-Date: Wed, 24 Mar 2021 19:10:04 +0000
-Message-ID: <117506.patch.fa7de8feb8cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] python3Packages.python-periphery: 2.1.1 -> 2.3.0
+Date: Wed, 24 Mar 2021 19:10:05 +0000
+Message-ID: <117506.patch.c2fa3502b286@nixpkgs.nixlore.dev>
 In-Reply-To: <117506@nixpkgs.nixlore.dev>
 References: <117506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/fa7de8feb8cf2b18432eafe7e232e8d1e060b0c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/c2fa3502b286c256e96fd692b3897bab59703bb0
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-igraph/default.nix | 4 ++--
+ pkgs/development/python-modules/python-periphery/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-igraph/default.nix b/pkgs/development/python-modules/python-igraph/default.nix
-index 728d47b1f967..fea325f691f6 100644
---- a/pkgs/development/python-modules/python-igraph/default.nix
-+++ b/pkgs/development/python-modules/python-igraph/default.nix
-@@ -4,7 +4,7 @@
+diff --git a/pkgs/development/python-modules/python-periphery/default.nix b/pkgs/development/python-modules/python-periphery/default.nix
+index e0461dd1efe6..b52ad018d577 100644
+--- a/pkgs/development/python-modules/python-periphery/default.nix
++++ b/pkgs/development/python-modules/python-periphery/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "python-igraph";
--  version = "0.8.3";
-+  version = "0.9.0";
-   disabled = !isPy3k; # fails to build
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -13,7 +13,7 @@ buildPythonPackage rec {
+   pname = "python-periphery";
+-  version = "2.1.1";
++  version = "2.3.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "e1f27622eddeb2bd5fdcbadb41ef048e884790bb050f9627c086dc609d0f1236";
-+    sha256 = "7aa1d77fa02e27475eb4f14503f3cb342c3ed8990d9224640fd29c70797f2dd6";
+-    sha256 = "ed07adc27c8b4df9cd40b2d935f86400a7b495b311df5bfaf9ecaeafc5413fd5";
++    sha256 = "8a8ec019d9b330a6a6f69a7de61d14b4c98b102d76359047c5ce0263e12246a6";
    };
  
-   # NB: We want to use our igraph, not vendored igraph, but even with
+   # Some tests require physical probing and additional physical setup
