@@ -1,43 +1,27 @@
-From: "Luke Clifton" <luke-clifton@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.json-directory is not broken
-Date: Wed, 24 Mar 2021 03:26:22 +0000
-Message-ID: <117440.patch.3549a15b0b20@nixpkgs.nixlore.dev>
-In-Reply-To: <117440@nixpkgs.nixlore.dev>
-References: <117440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libpst: build as shared library, evolution: enable importing Outlook .pst data files
+Date: Wed, 24 Mar 2021 03:28:49 +0000
+Message-ID: <117424.rc600134590@nixpkgs.nixlore.dev>
+In-Reply-To: <117424.patch.59540af4ba26@nixpkgs.nixlore.dev>
+References: <117424@nixpkgs.nixlore.dev> <117424.patch.59540af4ba26@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117440/commits/3549a15b0b20a28607c5ae1cef15e465e0aebf2e
-X-GitHub-Login: luke-clifton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117424#discussion_r600134590
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix           | 1 -
- 2 files changed, 2 deletions(-)
+> diff --git a/pkgs/development/libraries/libpst/default.nix b/pkgs/development/libraries/libpst/default.nix
+> @@ -9,14 +19,24 @@ stdenv.mkDerivation rec {
+> [...]
+> +    pkg-config
+> +  ];
+> +
+>    buildInputs = [
+> -    boost libgsf bzip2
+> -    xmlto gettext imagemagick doxygen
+> +    bzip2
+> +    doxygen
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 08fb8aa88f75..3f2154143652 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -7291,7 +7291,6 @@ broken-packages:
-   - json-builder
-   - JSON-Combinator
-   - JSON-Combinator-Examples
--  - json-directory
-   - json-encoder
-   - json-enumerator
-   - json-extra
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 345632ddd8b4..29d1af3b38e8 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -152411,7 +152411,6 @@ self: {
-        description = "Load JSON from files in a directory structure";
-        license = lib.licenses.bsd3;
-        hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "json-encoder" = callPackage
+`doxygen` and `xmlto` are likely used for building docs so they should go to `nativeBuildInputs`. And I would expect the same for gettext. And imagick, but that one is actually used at runtime: http://hg.five-ten-sg.com/libpst/file/tip/src/pst2dii.cpp.in#l36
