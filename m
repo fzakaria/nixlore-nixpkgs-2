@@ -1,19 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koka: init at 2.1.1
-Date: Wed, 24 Mar 2021 12:50:21 +0000
-Message-ID: <117447.c805793611@nixpkgs.nixlore.dev>
-In-Reply-To: <117447@nixpkgs.nixlore.dev>
-References: <117447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mill: 0.9.3 -> 0.9.5
+Date: Wed, 24 Mar 2021 12:50:24 +0000
+Message-ID: <117386.merged.1616590224@nixpkgs.nixlore.dev>
+In-Reply-To: <117386@nixpkgs.nixlore.dev>
+References: <117386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117447#issuecomment-805793611
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117386
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117447` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- koka
+Merged into master as c4582a8388077250d85e5e0f0e03633450416846.
