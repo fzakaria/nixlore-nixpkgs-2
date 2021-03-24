@@ -1,48 +1,123 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/amdgpu: remove
-Date: Wed, 24 Mar 2021 21:12:43 +0000
-Message-ID: <117519.patch.08b21db9c9d7@nixpkgs.nixlore.dev>
-In-Reply-To: <117519@nixpkgs.nixlore.dev>
-References: <117519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-dl: 2021.03.14 -> 2021.03.25
+Date: Wed, 24 Mar 2021 21:13:23 +0000
+Message-ID: <117515.c806189933@nixpkgs.nixlore.dev>
+In-Reply-To: <117515@nixpkgs.nixlore.dev>
+References: <117515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117519/commits/08b21db9c9d7594a0fe8c207be7e782a8757182b
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117515#issuecomment-806189933
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/111551#issuecomment-802082766
----
- nixos/modules/hardware/video/amdgpu.nix | 9 ---------
- nixos/modules/module-list.nix           | 1 -
- 2 files changed, 10 deletions(-)
- delete mode 100644 nixos/modules/hardware/video/amdgpu.nix
+Result of `nixpkgs-review pr 117515` at 2226668e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/hardware/video/amdgpu.nix b/nixos/modules/hardware/video/amdgpu.nix
-deleted file mode 100644
-index 42fc8fa362de..000000000000
---- a/nixos/modules/hardware/video/amdgpu.nix
-+++ /dev/null
-@@ -1,9 +0,0 @@
--{ config, lib, ... }:
--
--with lib;
--{
--  config = mkIf (elem "amdgpu" config.services.xserver.videoDrivers) {
--    boot.blacklistedKernelModules = [ "radeon" ];
--  };
--}
--
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 4a63a09ab846..3ab1a89e6d3e 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -72,7 +72,6 @@
-   ./hardware/opentabletdriver.nix
-   ./hardware/wooting.nix
-   ./hardware/uinput.nix
--  ./hardware/video/amdgpu.nix
-   ./hardware/video/amdgpu-pro.nix
-   ./hardware/video/ati.nix
-   ./hardware/video/capture/mwprocapture.nix
+  1 package skipped due to time constraints:
+
+- plex-mpv-shim
+
+  31 packages built successfully:
+
+- botamusique
+- catt
+- celluloid
+- curseradio
+- haskellPackages.cut-the-crap
+- hydrus
+- jellyfin-mpv-shim
+- jftui
+- kodi-cli
+- lollypop
+- minitube
+- mkchromecast
+- mopidy-youtube
+- mpc-qt
+- mps-youtube
+- persepolis
+- python38Packages.mpv
+- python38Packages.pafy
+- python38Packages.tubeup
+- youtube-dl (python38Packages.youtube-dl)
+- youtube-dl-light (python38Packages.youtube-dl-light)
+- python39Packages.mpv
+- python39Packages.pafy
+- python39Packages.tubeup
+- python39Packages.youtube-dl
+- python39Packages.youtube-dl-light
+- qimgv
+- somafm-cli
+- sublime-music
+- tartube
+- ytcc
+
+  1 suggestion:
+
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/tools/misc/youtube-dl/default.nix:57:0:
+```
+   |
+57 |     description = "Command-line tool to download videos from YouTube.com and other sites";
+   | ^
+```
+--------
+
+Result of `nixpkgs-review pr 117515` at 2226668e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages skipped due to time constraints:
+
+- plex-media-player
+- plex-mpv-shim
+
+  33 packages built successfully:
+
+- botamusique
+- catt
+- celluloid
+- curseradio
+- haskellPackages.cut-the-crap
+- hydrus
+- jellyfin-mpv-shim
+- jftui
+- kodi-cli
+- lollypop
+- minitube
+- mkchromecast
+- mopidy-youtube
+- mpc-qt
+- mps-youtube
+- mpv
+- persepolis
+- python38Packages.mpv
+- python38Packages.pafy
+- python38Packages.tubeup
+- youtube-dl (python38Packages.youtube-dl)
+- youtube-dl-light (python38Packages.youtube-dl-light)
+- python39Packages.mpv
+- python39Packages.pafy
+- python39Packages.tubeup
+- python39Packages.youtube-dl
+- python39Packages.youtube-dl-light
+- qimgv
+- somafm-cli
+- sublime-music
+- tartube
+- ytcc
+- ytfzf
+
+  1 suggestion:
+
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/tools/misc/youtube-dl/default.nix:57:0:
+```
+   |
+57 |     description = "Command-line tool to download videos from YouTube.com and other sites";
+   | ^
+```
