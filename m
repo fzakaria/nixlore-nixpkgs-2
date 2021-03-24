@@ -1,17 +1,15 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] Backport #117473 (vscode: fix download link)
-Date: Wed, 24 Mar 2021 15:33:57 +0000
-Message-ID: <117479.c805926461@nixpkgs.nixlore.dev>
-In-Reply-To: <117479@nixpkgs.nixlore.dev>
-References: <117479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.git-machete: 3.0.0 -> 3.1.0
+Date: Wed, 24 Mar 2021 15:38:02 +0000
+Message-ID: <117475.merged.1616600282@nixpkgs.nixlore.dev>
+In-Reply-To: <117475@nixpkgs.nixlore.dev>
+References: <117475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117479#issuecomment-805926461
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117475
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No, please see https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#backporting-changes for details how to do it.
-
-Okay, I think it's correct now
+Merged into master as be70c9c9fe1a0083b7957b0045b4d4386b8dc78b.
