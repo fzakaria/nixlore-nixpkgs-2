@@ -1,110 +1,49 @@
 From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/5]_fixup!_orca:_3.38.2_=E2=86=92_40.0?=
-Date: Wed, 24 Mar 2021 23:08:54 +0000
-Message-ID: <117535.patch.64f5ca309a47@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/5]_fixup!_cantarell-fonts:_0.111_=E2=86=92_0.301?=
+Date: Wed, 24 Mar 2021 23:08:55 +0000
+Message-ID: <117535.patch.ffbb024022cc@nixpkgs.nixlore.dev>
 In-Reply-To: <117535@nixpkgs.nixlore.dev>
 References: <117535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117535/commits/64f5ca309a47210bd41db33fbbf87293216e9da6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117535/commits/ffbb024022cc5d5df6ebaf9556dcd781e9d61e2c
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/orca/fix-paths.patch | 26 +++++++++++++--------
- 1 file changed, 16 insertions(+), 10 deletions(-)
+ pkgs/data/fonts/cantarell-fonts/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/misc/orca/fix-paths.patch b/pkgs/applications/misc/orca/fix-paths.patch
-index ffb56dbe239c..037b323c8cb1 100644
---- a/pkgs/applications/misc/orca/fix-paths.patch
-+++ b/pkgs/applications/misc/orca/fix-paths.patch
-@@ -1,6 +1,8 @@
-+diff --git a/src/orca/debug.py b/src/orca/debug.py
-+index e79482ed4..cbf3a24ec 100644
- --- a/src/orca/debug.py
- +++ b/src/orca/debug.py
--@@ -474,7 +474,7 @@
-+@@ -502,7 +502,7 @@ def traceit(frame, event, arg):
-      return traceit
-  
-  def getOpenFDCount(pid):
-@@ -9,7 +11,7 @@
-      procs = procs.decode('UTF-8').split('\n')
-      files = list(filter(lambda s: s and s[0] == 'f' and s[1:].isdigit(), procs))
-  
--@@ -482,7 +482,7 @@
-+@@ -510,7 +510,7 @@ def getOpenFDCount(pid):
-  
-  def getCmdline(pid):
-      try:
-@@ -18,7 +20,7 @@
-          cmdline = openFile.read()
-          openFile.close()
-      except:
--@@ -492,7 +492,7 @@
-+@@ -520,7 +520,7 @@ def getCmdline(pid):
-      return cmdline
-  
-  def pidOf(procName):
-@@ -27,9 +29,11 @@
-                                  shell=True,
-                                  stdout=subprocess.PIPE).stdout
-      pids = openFile.read()
-+diff --git a/src/orca/orca.py b/src/orca/orca.py
-+index 2fe0a0bf2..087526556 100644
- --- a/src/orca/orca.py
- +++ b/src/orca/orca.py
--@@ -239,7 +239,7 @@
-+@@ -285,7 +285,7 @@ def updateKeyMap(keyboardEvent):
-  
-  def _setXmodmap(xkbmap):
-      """Set the keyboard map using xkbcomp."""
-@@ -38,7 +42,7 @@
-          stdin=subprocess.PIPE, stdout=None, stderr=None)
-      p.communicate(xkbmap)
-  
--@@ -297,7 +297,7 @@
-+@@ -363,7 +363,7 @@ def _storeXmodmap(keyList):
-      """
-  
-      global _originalXmodmap
-@@ -47,7 +51,7 @@
-  
-  def _restoreXmodmap(keyList=[]):
-      """Restore the original xmodmap values for the keys in keyList.
--@@ -309,7 +309,7 @@
-+@@ -375,7 +375,7 @@ def _restoreXmodmap(keyList=[]):
-  
-      global _capsLockCleared
-      _capsLockCleared = False
-@@ -56,9 +60,11 @@
-          stdin=subprocess.PIPE, stdout=None, stderr=None)
-      p.communicate(_originalXmodmap)
-  
-+diff --git a/src/orca/orca_bin.py.in b/src/orca/orca_bin.py.in
-+index 8c9d40153..eec0d5437 100644
- --- a/src/orca/orca_bin.py.in
- +++ b/src/orca/orca_bin.py.in
--@@ -59,7 +59,7 @@
-+@@ -62,7 +62,7 @@ class ListApps(argparse.Action):
-                  name = "[DEAD]"
-  
-              try:
-@@ -67,12 +73,12 @@
-              except:
-                  cmdline = '(exception encountered)'
-              else:
--@@ -192,7 +192,7 @@
-+@@ -197,7 +197,7 @@ def inGraphicalDesktop():
-  def otherOrcas():
-      """Returns the pid of any other instances of Orca owned by this user."""
-  
---    openFile = subprocess.Popen('pgrep -u %s orca' % os.getuid(),
--+    openFile = subprocess.Popen('@pgrep@ -u %s orca' % os.getuid(),
-+-    openFile = subprocess.Popen('pgrep -u %s -x orca' % os.getuid(),
-++    openFile = subprocess.Popen('@pgrep@ -u %s -x orca' % os.getuid(),
-                                  shell=True,
-                                  stdout=subprocess.PIPE).stdout
-      pids = openFile.read()
+diff --git a/pkgs/data/fonts/cantarell-fonts/default.nix b/pkgs/data/fonts/cantarell-fonts/default.nix
+index 891eb249de21..dc0b8cc23eb6 100644
+--- a/pkgs/data/fonts/cantarell-fonts/default.nix
++++ b/pkgs/data/fonts/cantarell-fonts/default.nix
+@@ -1,14 +1,12 @@
+ { lib, stdenv, fetchurl, meson, ninja, gettext, appstream-glib, gnome3 }:
+ 
+-let
++stdenv.mkDerivation rec {
+   pname = "cantarell-fonts";
+   version = "0.301";
+-in stdenv.mkDerivation rec {
+-  name = "${pname}-${version}";
+ 
+   src = fetchurl {
+-    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "10sycxscs9kzl451mhygyj2qj8qlny8pamskb86np7izq05dnd9x";
++    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    sha256 = "3d35db0ac03f9e6b0d5a53577591b714238985f4cfc31a0aa17f26cd74675e83";
+   };
+ 
+   nativeBuildInputs = [ meson ninja gettext appstream-glib ];
+@@ -21,7 +19,7 @@ in stdenv.mkDerivation rec {
+ 
+   outputHashAlgo = "sha256";
+   outputHashMode = "recursive";
+-  outputHash = "12ps2gjv1lmzbmkv16vgjmaahl3ayadpniyrx0z31sqn443r57hq";
++  outputHash = "1sczskw2kv3qy39i9mzw2lkl94a90bjgv5ln9acy5kh4gb2zmy7z";
+ 
+   passthru = {
+     updateScript = gnome3.updateScript {
