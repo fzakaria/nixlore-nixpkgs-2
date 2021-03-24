@@ -1,46 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "periodic" <periodic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] nixos/nextcloud: review fixes
-Date: Wed, 24 Mar 2021 17:49:25 +0000
-Message-ID: <117496.patch.da0234e2c602@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] Merge pull request #115142 from Ma27/nextcloud21-20.09
+Date: Wed, 24 Mar 2021 17:49:26 +0000
+Message-ID: <117496.patch.1ac507ba9819@nixpkgs.nixlore.dev>
 In-Reply-To: <117496@nixpkgs.nixlore.dev>
 References: <117496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117496/commits/da0234e2c602aeec0b308d5beaa38362eb2e68d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117496/commits/1ac507ba981970c8e864624542e31eb1f4049751
 X-GitHub-Login: periodic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/nextcloud.nix | 2 +-
- nixos/modules/services/web-apps/nextcloud.xml | 3 ++-
- 2 files changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index 29fa373044ce..cd825ee70287 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -387,7 +387,7 @@ in {
-           possible, but an upgrade from 18 to 19).
-         '')
-         ++ (optional (versionOlder cfg.package.version "21") ''
--          The latest Nextcloud release is v20 which can be installed by setting
-+          The latest Nextcloud release is v21 which can be installed by setting
-           `services.nextcloud.package` to `pkgs.nextcloud21`. Please note that if you're
-           on `pkgs.nextcloud19`, you'll have to install `pkgs.nextcloud20` first.
-         '');
-diff --git a/nixos/modules/services/web-apps/nextcloud.xml b/nixos/modules/services/web-apps/nextcloud.xml
-index e1a53f629196..45f34073fc0a 100644
---- a/nixos/modules/services/web-apps/nextcloud.xml
-+++ b/nixos/modules/services/web-apps/nextcloud.xml
-@@ -12,7 +12,8 @@
-  </para>
-  <para>
-   The current default by NixOS is <package>nextcloud19</package> though it's recommended
--  to upgrade to the latest version, <package>nextcloud21</package>.
-+  to upgrade to the latest version, <package>nextcloud21</package>. Please note that it's necessary
-+  to install <package>nextcloud20</package> first!
-  </para>
-  <section xml:id="module-services-nextcloud-basic-usage">
-   <title>Basic usage</title>
+[nixlore: commit 1ac507ba981970c8e864624542e31eb1f4049751 is a merge and has no patch of its own.]
