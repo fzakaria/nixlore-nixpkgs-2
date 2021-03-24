@@ -1,36 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] python3Packages.pynvim: 0.4.2 -> 0.4.3
-Date: Wed, 24 Mar 2021 19:09:42 +0000
-Message-ID: <117506.patch.54c7af21a7c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python3Packages.pyobjc: 7.0.1 -> 7.1
+Date: Wed, 24 Mar 2021 19:09:43 +0000
+Message-ID: <117506.patch.1806f3b3c4ea@nixpkgs.nixlore.dev>
 In-Reply-To: <117506@nixpkgs.nixlore.dev>
 References: <117506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/54c7af21a7c72180dca41c5b4fca77c866775a6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/1806f3b3c4eaebd937be1c798c0a02eba09663a3
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pynvim/default.nix | 4 ++--
+ pkgs/development/python-modules/pyobjc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pynvim/default.nix b/pkgs/development/python-modules/pynvim/default.nix
-index 53bb06b13dd0..379edc7bd45f 100644
---- a/pkgs/development/python-modules/pynvim/default.nix
-+++ b/pkgs/development/python-modules/pynvim/default.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/development/python-modules/pyobjc/default.nix b/pkgs/development/python-modules/pyobjc/default.nix
+index 541a733b3f80..cd100d005dbb 100644
+--- a/pkgs/development/python-modules/pyobjc/default.nix
++++ b/pkgs/development/python-modules/pyobjc/default.nix
+@@ -2,7 +2,7 @@
  
  buildPythonPackage rec {
-   pname = "pynvim";
--  version = "0.4.2";
-+  version = "0.4.3";
+   pname = "pyobjc";
+-  version = "7.0.1";
++  version = "7.1";
+ 
+   # Gives "No matching distribution found for
+   # pyobjc-framework-Collaboration==4.0b1 (from pyobjc==4.0b1)"
+@@ -10,7 +10,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "6bc6204d465de5888a0c5e3e783fe01988b032e22ae87875912280bef0e40f8f";
-+    sha256 = "3a795378bde5e8092fbeb3a1a99be9c613d2685542f1db0e5c6fd467eed56dff";
+-    sha256 = "f4fd120683b19a2abeac351784204e6b092cf1fb94f597b6eb22f30c117b2ef0";
++    sha256 = "1dfce78545df1af25d1dcd710309dd243083d90c977a8c84c483f8254967417b";
    };
  
-   nativeBuildInputs = [
+   meta = with lib; {
