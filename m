@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] python3Packages.PyJWT: 1.7.1 -> 2.0.1
-Date: Wed, 24 Mar 2021 19:09:27 +0000
-Message-ID: <117506.patch.fcfe27f1dad4@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python3Packages.pykeepass: 3.2.1 -> 4.0.0
+Date: Wed, 24 Mar 2021 19:09:28 +0000
+Message-ID: <117506.patch.40b14c638eb9@nixpkgs.nixlore.dev>
 In-Reply-To: <117506@nixpkgs.nixlore.dev>
 References: <117506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/fcfe27f1dad4cb4505c150fac238c5b3b351cf99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/40b14c638eb984e6c3b3ae2c5862e5d0a29a663f
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyjwt/default.nix | 4 ++--
+ pkgs/development/python-modules/pykeepass/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyjwt/default.nix b/pkgs/development/python-modules/pyjwt/default.nix
-index 9255c02ac2ee..c33f2b068087 100644
---- a/pkgs/development/python-modules/pyjwt/default.nix
-+++ b/pkgs/development/python-modules/pyjwt/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/python-modules/pykeepass/default.nix b/pkgs/development/python-modules/pykeepass/default.nix
+index 584c98f6cb09..294e47872fc1 100644
+--- a/pkgs/development/python-modules/pykeepass/default.nix
++++ b/pkgs/development/python-modules/pykeepass/default.nix
+@@ -5,11 +5,11 @@
  
  buildPythonPackage rec {
-   pname = "PyJWT";
--  version = "1.7.1";
-+  version = "2.0.1";
+   pname   = "pykeepass";
+-  version = "3.2.1";
++  version = "4.0.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "8d59a976fb773f3e6a39c85636357c4f0e242707394cadadd9814f5cbaa20e96";
-+    sha256 = "a5c70a06e1f33d81ef25eecd50d50bd30e34de1ca8b2b9fa3fe0daaabcf69bf7";
+-    sha256 = "b3e07eb2dd3aeb1dfa1a2d2d17be77066ee560c1e770f1c72d7ea5608117d284";
++    sha256 = "1b41b3277ea4e044556e1c5a21866ea4dfd36e69a4c0f14272488f098063178f";
    };
  
-   propagatedBuildInputs = [ cryptography ecdsa ];
+   postPatch = ''
