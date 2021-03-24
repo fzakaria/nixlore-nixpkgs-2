@@ -1,39 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] python3Packages.sphinxcontrib-bibtex: 2.1.4 -> 2.2.0
-Date: Wed, 24 Mar 2021 09:43:18 +0000
-Message-ID: <117452.patch.73b279da3a68@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] python3Packages.sphinxcontrib-plantuml: 0.19 -> 0.20
+Date: Wed, 24 Mar 2021 09:43:19 +0000
+Message-ID: <117452.patch.f918aa480a03@nixpkgs.nixlore.dev>
 In-Reply-To: <117452@nixpkgs.nixlore.dev>
 References: <117452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452/commits/73b279da3a6861122d8cc5b2c200166ff132f7e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452/commits/f918aa480a037063150980ce9e078395cdd3e7fa
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sphinxcontrib-bibtex/default.nix           | 4 ++--
+ .../python-modules/sphinxcontrib_plantuml/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-bibtex/default.nix b/pkgs/development/python-modules/sphinxcontrib-bibtex/default.nix
-index 931af4b4dde2..b31c79c3f75f 100644
---- a/pkgs/development/python-modules/sphinxcontrib-bibtex/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-bibtex/default.nix
-@@ -9,14 +9,14 @@
- }:
+diff --git a/pkgs/development/python-modules/sphinxcontrib_plantuml/default.nix b/pkgs/development/python-modules/sphinxcontrib_plantuml/default.nix
+index e028b6eea80e..51fd34803dff 100644
+--- a/pkgs/development/python-modules/sphinxcontrib_plantuml/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib_plantuml/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
--  version = "2.1.4";
-+  version = "2.2.0";
-   pname = "sphinxcontrib-bibtex";
- 
-   disabled = !isPy3k;
+   pname = "sphinxcontrib-plantuml";
+-  version = "0.19";
++  version = "0.20";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f53ec0cd534d2c8f0a51b4b3473ced46e9cb0dd99a7c5019249fe0ef9cbef18e";
-+    sha256 = "7500843e154d76983c23bca5ca7380965e0725c46b8f484c1322d0b58a6ce3b2";
+-    sha256 = "98b9f02282907b0c5b7a93a446c4649909aaf5785d2da0dd263c8ad68e00e288";
++    sha256 = "041d8f79599522949eda129146a60955d0b7544963790411106fff6f9f3daab4";
    };
  
-   propagatedBuildInputs = [ oset pybtex pybtex-docutils sphinx ];
+   # No tests included.
