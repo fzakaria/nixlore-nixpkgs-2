@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bashate: init at 2.0.0
-Date: Wed, 24 Mar 2021 20:30:19 +0000
-Message-ID: <117469.rc600852048@nixpkgs.nixlore.dev>
-In-Reply-To: <117469.rc600552311@nixpkgs.nixlore.dev>
-References: <117469@nixpkgs.nixlore.dev> <117469.rc600552311@nixpkgs.nixlore.dev>
+Subject: Re: zziplib: -lzzip doesn't work on darwin
+Date: Wed, 24 Mar 2021 20:30:28 +0000
+Message-ID: <117485.c806166531@nixpkgs.nixlore.dev>
+In-Reply-To: <117485@nixpkgs.nixlore.dev>
+References: <117485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117469#discussion_r600852048
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117485#issuecomment-806166531
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/bashate/default.nix b/pkgs/development/tools/bashate/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    inherit pname version;
-> +    sha256 = "05qsaaqfpvr6h4g19prbkpznwb9a4dwzyzivdzh9x80cgkq0r6gb";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    Babel
-> +    pbr
-> +    setuptools
-
-It's a run-time requirement. `pbr` requires `pkg_resources` which is provided by `setuptools`.
+Upstream fix gdraheim/zziplib#113
