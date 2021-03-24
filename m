@@ -1,36 +1,32 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python3Packages.svg.path: 4.0.2 -> 4.1
-Date: Wed, 24 Mar 2021 19:11:04 +0000
-Message-ID: <117506.patch.1c1d25c9941e@nixpkgs.nixlore.dev>
-In-Reply-To: <117506@nixpkgs.nixlore.dev>
-References: <117506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers.yandex: 0.40.0 -> 0.54.0
+Date: Wed, 24 Mar 2021 19:13:18 +0000
+Message-ID: <117507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/1c1d25c9941e90d9c66b027da3182d7358a50a00
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117507
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/svg-path/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This terraform module has been moved to the yandex-cloud organization
+and the old one archived, thus not receiving any updates.
 
-diff --git a/pkgs/development/python-modules/svg-path/default.nix b/pkgs/development/python-modules/svg-path/default.nix
-index 820d4121633b..e01909fc93a8 100644
---- a/pkgs/development/python-modules/svg-path/default.nix
-+++ b/pkgs/development/python-modules/svg-path/default.nix
-@@ -1,11 +1,11 @@
- { lib, buildPythonPackage, fetchPypi }:
- buildPythonPackage rec {
-   pname = "svg.path";
--  version = "4.0.2";
-+  version = "4.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "4bd627ec6526cd5da14f3c6a51205d930187db2d8992aed626825492c033b195";
-+    sha256 = "7e6847ba690ff620e20f152818d52e1685b993aacbc41b321f8fee3d1cb427db";
-   };
- 
-   meta = with lib; {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117507
+base-commit: 489ca6979e7be9bd09ae12fc895628e13ba046f2
