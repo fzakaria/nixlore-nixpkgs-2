@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python3Packages.soupsieve: 2.0.1 -> 2.2.1
-Date: Wed, 24 Mar 2021 19:10:46 +0000
-Message-ID: <117506.patch.c24fa51c2a4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python3Packages.spacy: 2.3.5 -> 3.0.5
+Date: Wed, 24 Mar 2021 19:10:47 +0000
+Message-ID: <117506.patch.ec5d47221625@nixpkgs.nixlore.dev>
 In-Reply-To: <117506@nixpkgs.nixlore.dev>
 References: <117506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/c24fa51c2a4c1c1f9fee8e403cace12331fde2c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/ec5d47221625d277660018bd1a59a5b53468e1d2
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/soupsieve/default.nix | 4 ++--
+ pkgs/development/python-modules/spacy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/soupsieve/default.nix b/pkgs/development/python-modules/soupsieve/default.nix
-index 22d1926d8bb4..954599ffefaa 100644
---- a/pkgs/development/python-modules/soupsieve/default.nix
-+++ b/pkgs/development/python-modules/soupsieve/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
+index eef7b116b894..077ac0e6a3bc 100644
+--- a/pkgs/development/python-modules/spacy/default.nix
++++ b/pkgs/development/python-modules/spacy/default.nix
+@@ -22,11 +22,11 @@
  
  buildPythonPackage rec {
-   pname = "soupsieve";
--  version = "2.0.1";
-+  version = "2.2.1";
+   pname = "spacy";
+-  version = "2.3.5";
++  version = "3.0.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "a59dc181727e95d25f781f0eb4fd1825ff45590ec8ff49eadfd7f1a537cc0232";
-+    sha256 = "052774848f448cf19c7e959adf5566904d525f33a3f8b6ba6f6f8f26ec7de0cc";
+-    sha256 = "315278ab60094643baecd866017c7d4cbd966efd2d517ad0e6c888edf7fa5aef";
++    sha256 = "9f7a09fbad53aac2a3cb7696a902de62b94575a15d249dd5e26a98049328060e";
    };
  
-   checkPhase = ''
+   propagatedBuildInputs = [
