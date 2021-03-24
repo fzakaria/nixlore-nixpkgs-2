@@ -1,148 +1,92 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] igraph: 0.8.5 -> 0.9.1
-Date: Wed, 24 Mar 2021 20:10:57 +0000
-Message-ID: <117512.patch.1ab59fc71641@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.python-igraph: 0.8.3 -> 0.9.1
+Date: Wed, 24 Mar 2021 20:10:58 +0000
+Message-ID: <117512.patch.5c3da3f7add7@nixpkgs.nixlore.dev>
 In-Reply-To: <117512@nixpkgs.nixlore.dev>
 References: <117512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117512/commits/1ab59fc7164179306b508c7669d9899180cfa62d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117512/commits/5c3da3f7add7454b3ec06976f9e42cbe633f6477
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/igraph/default.nix | 100 +++++++++++++++---
- 1 file changed, 88 insertions(+), 12 deletions(-)
+ .../python-modules/python-igraph/default.nix  | 52 +++++++++++++------
+ 1 file changed, 37 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/libraries/igraph/default.nix b/pkgs/development/libraries/igraph/default.nix
-index b98588eb410f..bcd0fcee92c3 100644
---- a/pkgs/development/libraries/igraph/default.nix
-+++ b/pkgs/development/libraries/igraph/default.nix
-@@ -1,20 +1,43 @@
--{ stdenv, lib, fetchFromGitHub,
--  pkg-config, autoreconfHook,
--  flex, yacc, zlib, libxml2 }:
-+{ stdenv
-+, lib
+diff --git a/pkgs/development/python-modules/python-igraph/default.nix b/pkgs/development/python-modules/python-igraph/default.nix
+index 728d47b1f967..8e90ce5190f6 100644
+--- a/pkgs/development/python-modules/python-igraph/default.nix
++++ b/pkgs/development/python-modules/python-igraph/default.nix
+@@ -1,32 +1,54 @@
+-{ buildPythonPackage, fetchPypi, lib, isPy3k
+-, pkg-config, igraph
+-, texttable }:
++{ lib
++, buildPythonPackage
++, pythonOlder
 +, fetchFromGitHub
-+, fetchpatch
-+, arpack
-+, bison
-+, blas
-+, cmake
-+, flex
-+, fop
-+, glpk
-+, gmp
-+, lapack
-+, libxml2
-+, libxslt
 +, pkg-config
-+, python3
-+, sourceHighlight
-+, suitesparse
-+, xmlto
++, igraph
++, texttable
++, python
 +}:
  
- stdenv.mkDerivation rec {
-   pname = "igraph";
--  version = "0.8.5";
+ buildPythonPackage rec {
+   pname = "python-igraph";
+-  version = "0.8.3";
+-  disabled = !isPy3k; # fails to build
 +  version = "0.9.1";
  
-   src = fetchFromGitHub {
-     owner = "igraph";
-     repo = pname;
-     rev = version;
--    sha256 = "0cb0kp6mpmgz74kbymqw4xxads8ff7jh0n59dsm76xy6nn8hpqcz";
-+    sha256 = "sha256-i6Zg6bfHZ9NHwqCouX9m9YqD0VtiWW8DEkxS0hdUyIE=";
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ igraph ];
+-  propagatedBuildInputs = [ texttable ];
++  disabled = pythonOlder "3.6";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "e1f27622eddeb2bd5fdcbadb41ef048e884790bb050f9627c086dc609d0f1236";
++  src = fetchFromGitHub {
++    owner = "igraph";
++    repo = "python-igraph";
++    rev = version;
++    sha256 = "1ldyzza25zvwh144lw8x856z76s8gfvnbdm56fcmwkvm7aj81npw";
    };
  
--  nativeBuildInputs = [ pkg-config autoreconfHook ];
--  buildInputs = [ flex yacc zlib libxml2 ];
-+  patches = [
-+    (fetchpatch {
-+      name = "pkg-config-paths.patch";
-+      url = "https://github.com/igraph/igraph/commit/980521cc948777df471893f7b6de8f3e3916a3c0.patch";
-+      sha256 = "0mbq8v5h90c3dhgmyjazjvva3rn57qhnv7pkc9hlbqdln9gpqg0g";
-+    })
-+  ];
- 
-   # Normally, igraph wants us to call bootstrap.sh, which will call
-   # tools/getversion.sh. Instead, we're going to put the version directly
-@@ -22,16 +45,69 @@ stdenv.mkDerivation rec {
-   # bootstrap. ~ C.
-   postPatch = ''
-     echo "${version}" > IGRAPH_VERSION
-+  '' + lib.optionalString stdenv.isAarch64 ''
-+    # https://github.com/igraph/igraph/issues/1694
-+    substituteInPlace tests/CMakeLists.txt \
-+      --replace "igraph_scg_grouping3" "" \
-+      --replace "igraph_scg_semiprojectors2" ""
-   '';
- 
-+  outputs = [ "out" "dev" "doc" ];
-+
 +  nativeBuildInputs = [
-+    cmake
-+    fop
-+    libxml2
-+    libxslt
 +    pkg-config
-+    python3
-+    sourceHighlight
-+    xmlto
 +  ];
 +
 +  buildInputs = [
-+    arpack
-+    bison
-+    blas
-+    flex
-+    glpk
-+    gmp
-+    lapack
-+    libxml2
-+    suitesparse
++    igraph
++    igraph.dev
 +  ];
 +
-+  cmakeFlags = [
-+    "-DIGRAPH_USE_INTERNAL_BLAS=OFF"
-+    "-DIGRAPH_USE_INTERNAL_LAPACK=OFF"
-+    "-DIGRAPH_USE_INTERNAL_ARPACK=OFF"
-+    "-DIGRAPH_USE_INTERNAL_GLPK=OFF"
-+    "-DIGRAPH_USE_INTERNAL_CXSPARSE=OFF"
-+    "-DIGRAPH_USE_INTERNAL_GMP=OFF"
-+    "-DIGRAPH_GLPK_SUPPORT=ON"
-+    "-DIGRAPH_GRAPHML_SUPPORT=ON"
-+    "-DIGRAPH_ENABLE_LTO=ON"
-+    "-DIGRAPH_ENABLE_TLS=ON"
-+    "-DBUILD_SHARED_LIBS=ON"
++  propagatedBuildInputs = [
++    texttable
 +  ];
 +
-   doCheck = true;
+   # NB: We want to use our igraph, not vendored igraph, but even with
+   # pkg-config on the PATH, their custom setup.py still needs to be explicitly
+   # told to do it. ~ C.
+   setupPyGlobalFlags = [ "--use-pkg-config" ];
+ 
+-  doCheck = !isPy3k;
++  checkPhase = ''
++    ${python.interpreter} -m unittest
++  '';
++
++  pythonImportsCheck = [ "igraph" ];
  
 -  meta = {
-+  preCheck = ''
-+    # needed to find libigraph.so
-+    export LD_LIBRARY_PATH="$PWD/src"
-+  '';
-+
-+  postInstall = ''
-+    mkdir -p "$out/share"
-+    cp -r doc "$out/share"
-+  '';
-+
 +  meta = with lib; {
-     description = "The network analysis package";
-     homepage = "https://igraph.org/";
+     description = "High performance graph data structures and algorithms";
+     homepage = "https://igraph.org/python/";
 -    license = lib.licenses.gpl2;
--    # NB: Known to fail tests on aarch64.
--    platforms = [ "x86_64-linux" ] ++ lib.platforms.darwin;
 -    maintainers = [ lib.maintainers.MostAwesomeDude ];
 +    license = licenses.gpl2Plus;
-+    platforms = platforms.all;
 +    maintainers = with maintainers; [ MostAwesomeDude dotlambda ];
    };
  }
