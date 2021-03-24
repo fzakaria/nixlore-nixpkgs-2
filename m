@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python3Packages.python-stdnum: 1.14 -> 1.16
-Date: Wed, 24 Mar 2021 09:42:37 +0000
-Message-ID: <117452.patch.6513dcd26315@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python3Packages.python-utils: 2.4.0 -> 2.5.6
+Date: Wed, 24 Mar 2021 09:42:38 +0000
+Message-ID: <117452.patch.9c742ad5d894@nixpkgs.nixlore.dev>
 In-Reply-To: <117452@nixpkgs.nixlore.dev>
 References: <117452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452/commits/6513dcd26315012904f1129075747108e25a50b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452/commits/9c742ad5d894394bf1afb073986b7e9f7e15c841
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-stdnum/default.nix | 4 ++--
+ pkgs/development/python-modules/python-utils/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-stdnum/default.nix b/pkgs/development/python-modules/python-stdnum/default.nix
-index eb912b2bc593..581813fac4d9 100644
---- a/pkgs/development/python-modules/python-stdnum/default.nix
-+++ b/pkgs/development/python-modules/python-stdnum/default.nix
-@@ -1,11 +1,11 @@
- { lib, fetchPypi, buildPythonPackage, nose }:
+diff --git a/pkgs/development/python-modules/python-utils/default.nix b/pkgs/development/python-modules/python-utils/default.nix
+index 60160d270b75..637c25cc5aab 100644
+--- a/pkgs/development/python-modules/python-utils/default.nix
++++ b/pkgs/development/python-modules/python-utils/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
--  version = "1.14";
-+  version = "1.16";
-   pname = "python-stdnum";
+   pname = "python-utils";
+-  version = "2.4.0";
++  version = "2.5.6";
+ 
    src = fetchPypi {
      inherit pname version;
--    sha256 = "fd3a92b8ec82a159c41dbaa3c5397934d090090c92b04e346412e0fd7e6a1b1c";
-+    sha256 = "4248d898042a801fc4eff96fbfe4bf63a43324854efe3b5534718c1c195c6f43";
+-    sha256 = "12c0glzkm81ljgf6pwh0d4rmdm1r7vvgg3ifzp8yp9cfyngw07zj";
++    sha256 = "352d5b1febeebf9b3cdb9f3c87a3b26ef22d3c9e274a8ec1e7048ecd2fac4349";
    };
  
-   checkInputs = [ nose ];
+   postPatch = ''
