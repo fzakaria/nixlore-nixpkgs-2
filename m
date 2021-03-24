@@ -1,44 +1,34 @@
-From: "Flakebi" <flakebi@t-online.de>
+From: "Travis Athougies" <travis@athougies.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] salt: 3001.3 -> 3001.6
-Date: Wed, 24 Mar 2021 17:48:37 +0000
-Message-ID: <117496.patch.6b653ceae0f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] [nixos/prometheus] promTypes.filter.value -> promTypes.filter.values
+Date: Wed, 24 Mar 2021 17:48:38 +0000
+Message-ID: <117496.patch.3130543238ae@nixpkgs.nixlore.dev>
 In-Reply-To: <117496@nixpkgs.nixlore.dev>
 References: <117496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117496/commits/6b653ceae0f6d9d6f4296fd0af0d7a6c56e9169a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117496/commits/3130543238aed25989010d6dab09244616214a0f
 X-GitHub-Login: periodic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of 3389b87674917f4a5b69e34f013da887b45c0e07 (sticking to the
-3001 releases).
+The new configuration name for this is plural. Currently, attempting to enable ec2 SD results in a `promtool check config` error
 
-https://saltproject.io/security_announcements/active-saltstack-cve-release-2021-feb-25/
-
-Fixes: CVE-2021-3197, CVE-2021-25281, CVE-2021-25282, CVE-2021-25283,
-CVE-2021-25284, CVE-2021-3148, CVE-2020-35662, CVE-2021-3144,
-CVE-2020-28972, CVE-2020-28243
+(cherry picked from commit 8389fb8f169bf770cdadf856030bf698ff0baeec)
 ---
- pkgs/tools/admin/salt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/monitoring/prometheus/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/admin/salt/default.nix b/pkgs/tools/admin/salt/default.nix
-index b7bcc5f01cf7..881afb8bce65 100644
---- a/pkgs/tools/admin/salt/default.nix
-+++ b/pkgs/tools/admin/salt/default.nix
-@@ -7,11 +7,11 @@
- }:
- python3.pkgs.buildPythonApplication rec {
-   pname = "salt";
--  version = "3001.3";
-+  version = "3001.6";
+diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
+index 0c6e05307f63..dd14191f94ed 100644
+--- a/nixos/modules/services/monitoring/prometheus/default.nix
++++ b/nixos/modules/services/monitoring/prometheus/default.nix
+@@ -429,7 +429,7 @@ let
+         '';
+       };
  
-   src = python3.pkgs.fetchPypi {
-     inherit pname version;
--    sha256 = "05lqgwp087dm3hvhdr8b6rfbd0ww8f4fw44k3svgzy089g0xklcf";
-+    sha256 = "Eyl8A80WEYRRpUCpAXyG57FamQzeXed8rVrF+gpaZgw=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+-      value = mkOption {
++      values = mkOption {
+         type = types.listOf types.str;
+         default = [];
+         description = ''
