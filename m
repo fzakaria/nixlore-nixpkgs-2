@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python3Packages.structlog: 20.1.0 -> 21.1.0
-Date: Wed, 24 Mar 2021 19:11:01 +0000
-Message-ID: <117506.patch.cc79f5db1500@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] python3Packages.sunpy: 2.0.7 -> 2.1.2
+Date: Wed, 24 Mar 2021 19:11:02 +0000
+Message-ID: <117506.patch.8d71221b1895@nixpkgs.nixlore.dev>
 In-Reply-To: <117506@nixpkgs.nixlore.dev>
 References: <117506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/cc79f5db150039b418999d82a6d85bc5b7b64beb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/8d71221b1895ed25bc3c27228cb4832c62e3c27c
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/structlog/default.nix | 4 ++--
+ pkgs/development/python-modules/sunpy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/structlog/default.nix b/pkgs/development/python-modules/structlog/default.nix
-index 8f7e73a454a4..dc7aea0c3bf9 100644
---- a/pkgs/development/python-modules/structlog/default.nix
-+++ b/pkgs/development/python-modules/structlog/default.nix
-@@ -14,11 +14,11 @@
+diff --git a/pkgs/development/python-modules/sunpy/default.nix b/pkgs/development/python-modules/sunpy/default.nix
+index 3ad8b6fea1d7..dfa612a64943 100644
+--- a/pkgs/development/python-modules/sunpy/default.nix
++++ b/pkgs/development/python-modules/sunpy/default.nix
+@@ -29,12 +29,12 @@
  
  buildPythonPackage rec {
-   pname = "structlog";
--  version = "20.1.0";
-+  version = "21.1.0";
+   pname = "sunpy";
+-  version = "2.0.7";
++  version = "2.1.2";
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "7a48375db6274ed1d0ae6123c486472aa1d0890b08d314d2b016f3aa7f35990b";
-+    sha256 = "d9d2d890532e8db83c6977a2a676fb1889922ff0c26ad4dc0ecac26f9fafbc57";
+-    sha256 = "d13ac67c14ea825652dc3e12c4c627e782e8e843e96a1d54440d39dd2ceb6a5c";
++    sha256 = "8bbc440e606a4f3fcbd1441150d81da6f0208adace9dc06f6afd2c9cb7c08908";
    };
  
-   checkInputs = [ pytest pytest-asyncio pretend freezegun simplejson twisted ]
+   nativeBuildInputs = [
