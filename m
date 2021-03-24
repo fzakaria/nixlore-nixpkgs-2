@@ -1,23 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkite-agent: 3.27.0 -> 3.28.1
-Date: Wed, 24 Mar 2021 06:24:58 +0000
-Message-ID: <116834.r619361945@nixpkgs.nixlore.dev>
-In-Reply-To: <116834@nixpkgs.nixlore.dev>
-References: <116834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qt5.qtwebengine: 5.15.2 -> 5.15.3
+Date: Wed, 24 Mar 2021 11:05:43 +0000
+Message-ID: <116724.c805730480@nixpkgs.nixlore.dev>
+In-Reply-To: <116724@nixpkgs.nixlore.dev>
+References: <116724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116834#pullrequestreview-619361945
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116724#issuecomment-805730480
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 116834 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- buildkite-agent (buildkite-agent3)
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@SuperSandro2000  branchName sets the name of checked out branch, otherwise fetchgit will
+rename it to "fetchgit". I think the build system may access it to get
+the version/branch info, so it's better to keep the real name.
