@@ -1,19 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cyntheticfox" <cyntheticfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] bit: init at 1.05
-Date: Wed, 24 Mar 2021 00:13:58 +0000
-Message-ID: <117422.c805366101@nixpkgs.nixlore.dev>
-In-Reply-To: <117422@nixpkgs.nixlore.dev>
-References: <117422@nixpkgs.nixlore.dev>
+Subject: Re: flawfinder
+Date: Wed, 24 Mar 2021 00:14:30 +0000
+Message-ID: <117382.c805366287@nixpkgs.nixlore.dev>
+In-Reply-To: <117382@nixpkgs.nixlore.dev>
+References: <117382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117422#issuecomment-805366101
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117382#issuecomment-805366287
+X-GitHub-Login: cyntheticfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117422` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Works for me on NixOS. I wrote a simple c program that it found the vuln in:
+```c
+#include <stdio.h>
 
-  1 package built:
+int main() {
+  char *buffer;
 
-- bit
+  gets("%s", &buffer);
+  printf("%s", buffer);
+
+  return 0;
+}
+```
+where it gave:
+```text
+main.c:6:  [5] (buffer) gets:
+  Does not check for buffer overflows (CWE-120, CWE-20). Use fgets() instead.
+```
