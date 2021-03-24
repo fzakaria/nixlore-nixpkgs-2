@@ -1,24 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chore: Use python with dbus in pidgin
-Date: Wed, 24 Mar 2021 12:27:14 +0000
-Message-ID: <117408.rc600430271@nixpkgs.nixlore.dev>
-In-Reply-To: <117408.rc600417956@nixpkgs.nixlore.dev>
-References: <117408@nixpkgs.nixlore.dev> <117408.rc600417956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use stdenvNoCC when not building
+Date: Wed, 24 Mar 2021 12:29:40 +0000
+Message-ID: <117451.c805781412@nixpkgs.nixlore.dev>
+In-Reply-To: <117451@nixpkgs.nixlore.dev>
+References: <117451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117408#discussion_r600430271
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117451#issuecomment-805781412
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/pidgin/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/default.nix
-> @@ -29,11 +29,13 @@ let unwrapped = stdenv.mkDerivation rec {
->  
->    NIX_CFLAGS_COMPILE = "-I${gst_all_1.gst-plugins-base.dev}/include/gstreamer-1.0";
->  
-> -  buildInputs = [
-> +  buildInputs = let
-> +    python-with-dbus = python.withPackages (pp: with pp; [ dbus-python ]);
-
-It's used just once, so we wouldn't even need to name it, i.e. we could just put it there directly without a let-binding.  EDIT: but I don't really care how exactly we do these details.
+off-topic
+Is it just me or is `stdenvNoCC` an ugly name? It contradicts itself. The _standard_ environment has a C compiler, so `stdenvNoCC` is _not_ standard. If we're going to use this more, what about `smallenv`?
+Sorry if off-topic. Vote for `smallenv` with :+1: or :-1: reactions.
