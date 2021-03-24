@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python3Packages.pytest-cov: 2.10.1 -> 2.11.1
-Date: Wed, 24 Mar 2021 19:09:52 +0000
-Message-ID: <117506.patch.38330be92aff@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python3Packages.pytest-doctestplus: 0.8.0 -> 0.9.0
+Date: Wed, 24 Mar 2021 19:09:53 +0000
+Message-ID: <117506.patch.63085027f62e@nixpkgs.nixlore.dev>
 In-Reply-To: <117506@nixpkgs.nixlore.dev>
 References: <117506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/38330be92affefb52f72056bcd5583f7357feea6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/63085027f62ea94796ffeb3b7bd0652af219932f
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest-cov/default.nix | 4 ++--
+ .../development/python-modules/pytest-doctestplus/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-cov/default.nix b/pkgs/development/python-modules/pytest-cov/default.nix
-index 003d7e14ab59..a41c26b753b7 100644
---- a/pkgs/development/python-modules/pytest-cov/default.nix
-+++ b/pkgs/development/python-modules/pytest-cov/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/python-modules/pytest-doctestplus/default.nix b/pkgs/development/python-modules/pytest-doctestplus/default.nix
+index bf8dc9f8dfce..335846fc3425 100644
+--- a/pkgs/development/python-modules/pytest-doctestplus/default.nix
++++ b/pkgs/development/python-modules/pytest-doctestplus/default.nix
+@@ -9,12 +9,12 @@
  
  buildPythonPackage rec {
-   pname = "pytest-cov";
--  version = "2.10.1";
-+  version = "2.11.1";
+   pname = "pytest-doctestplus";
+-  version = "0.8.0";
++  version = "0.9.0";
+   disabled = isPy27; # abandoned upstream
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "47bd0ce14056fdd79f93e1713f88fad7bdcc583dcd7783da86ef2f085a0bb88e";
-+    sha256 = "359952d9d39b9f822d9d29324483e7ba04a3a17dd7d05aa6beb7ea01e359e5f7";
+-    sha256 = "fb083925a17ce636f33997c275f61123e63372c1db11fefac1e991ed25a4ca37";
++    sha256 = "6fe747418461d7b202824a3486ba8f4fa17a9bd0b1eddc743ba1d6d87f03391a";
    };
  
    buildInputs = [ pytest ];
