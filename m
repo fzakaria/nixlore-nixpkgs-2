@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python packages set: major upgrades
-Date: Wed, 24 Mar 2021 20:11:29 +0000
-Message-ID: <117452.c806155481@nixpkgs.nixlore.dev>
-In-Reply-To: <117452@nixpkgs.nixlore.dev>
-References: <117452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libupnp: 1.14.1 -> 1.14.2
+Date: Wed, 24 Mar 2021 20:15:42 +0000
+Message-ID: <117484.c806157935@nixpkgs.nixlore.dev>
+In-Reply-To: <117484@nixpkgs.nixlore.dev>
+References: <117484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452#issuecomment-806155481
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117484#issuecomment-806157935
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's move the `python-igraph` bump to https://github.com/NixOS/nixpkgs/pull/117512.
+Builds, macos 10.14.
