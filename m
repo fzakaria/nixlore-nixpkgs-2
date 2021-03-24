@@ -1,29 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.yandex: 0.40.0 -> 0.54.0
-Date: Wed, 24 Mar 2021 19:36:30 +0000
-Message-ID: <117507.c806108263@nixpkgs.nixlore.dev>
-In-Reply-To: <117507@nixpkgs.nixlore.dev>
-References: <117507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pytrainer: 2.0.1 -> 2.0.2
+Date: Wed, 24 Mar 2021 19:36:56 +0000
+Message-ID: <117500.rc600819574@nixpkgs.nixlore.dev>
+In-Reply-To: <117500.patch.e4e566907f78@nixpkgs.nixlore.dev>
+References: <117500@nixpkgs.nixlore.dev> <117500.patch.e4e566907f78@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117507#issuecomment-806108263
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117500#discussion_r600819574
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117507` at 27ac5016 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/misc/pytrainer/default.nix b/pkgs/applications/misc/pytrainer/default.nix
+> @@ -1,81 +1,76 @@
+> [...]
+>      setuptools
+> +    requests
+> +    gdal
+>    ];
+>  
+>    nativeBuildInputs = [
+>      gobject-introspection
+>      wrapGAppsHook
 
-  2 packages built successfully:
-
-- terraform-full
-- terraform-providers.yandex
-
---------
-
-Result of `nixpkgs-review pr 117507` at 27ac5016 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- terraform-full
-- terraform-providers.yandex
+Suprised this works without `strictDeps = false`
