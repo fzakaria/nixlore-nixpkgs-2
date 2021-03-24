@@ -1,15 +1,15 @@
 From: "periodic" <periodic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] Merge pull request #114576 from dotlambda/wolfssl-4.7.0
-Date: Wed, 24 Mar 2021 17:49:02 +0000
-Message-ID: <117496.patch.70646d6578be@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] Merge #114560: firefox: 85.0.1 -> 86.0 + dependencies
+Date: Wed, 24 Mar 2021 17:49:03 +0000
+Message-ID: <117496.patch.df8e3bd11092@nixpkgs.nixlore.dev>
 In-Reply-To: <117496@nixpkgs.nixlore.dev>
 References: <117496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117496/commits/70646d6578be464fe81c3fbc891baa7066a43ad1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117496/commits/df8e3bd110921621d175fad88c9e67909b7cb3d3
 X-GitHub-Login: periodic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 70646d6578be464fe81c3fbc891baa7066a43ad1 is a merge and has no patch of its own.]
+[nixlore: commit df8e3bd110921621d175fad88c9e67909b7cb3d3 is a merge and has no patch of its own.]
