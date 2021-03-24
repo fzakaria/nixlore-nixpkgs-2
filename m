@@ -1,21 +1,18 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixUnstable: pre20210317_8a5203d -> pre20210324_d1cb956
-Date: Wed, 24 Mar 2021 18:07:28 +0000
-Message-ID: <117471.c806045198@nixpkgs.nixlore.dev>
-In-Reply-To: <117471@nixpkgs.nixlore.dev>
-References: <117471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pounce: 2.1p1 -> 2.3
+Date: Wed, 24 Mar 2021 18:08:09 +0000
+Message-ID: <117487.rc600736326@nixpkgs.nixlore.dev>
+In-Reply-To: <117487.patch.ec3d91d775f3@nixpkgs.nixlore.dev>
+References: <117487@nixpkgs.nixlore.dev> <117487.patch.ec3d91d775f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117471#issuecomment-806045198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117487#discussion_r600736326
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Warnings by @r-rmcgibbo are unrelated.
+> diff --git a/pkgs/servers/pounce/default.nix b/pkgs/servers/pounce/default.nix
+> @@ -2,11 +2,11 @@
 
-Even if they are unrelated they should be addressed. In this case it is just the patch comment warning which can be ignored at times.
-
----
-
-Please wait until the openssl update is merged to merge this.
+Please remove fetchpatch from inputs.
