@@ -1,35 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] python3Packages.skein: 0.8.0 -> 0.8.1
-Date: Wed, 24 Mar 2021 19:10:39 +0000
-Message-ID: <117506.patch.35c585f2f8fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] python3Packages.skorch: 0.9.0 -> 0.10.0
+Date: Wed, 24 Mar 2021 19:10:40 +0000
+Message-ID: <117506.patch.57c30258cde1@nixpkgs.nixlore.dev>
 In-Reply-To: <117506@nixpkgs.nixlore.dev>
 References: <117506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/35c585f2f8fc5405b8286a84f2f6bca1fe331ed3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/57c30258cde1c6f44bfb906390db79c91e0933eb
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/skein/default.nix | 4 ++--
+ pkgs/development/python-modules/skorch/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/skein/default.nix b/pkgs/development/python-modules/skein/default.nix
-index ad7cc0214393..56e853f73e2e 100644
---- a/pkgs/development/python-modules/skein/default.nix
-+++ b/pkgs/development/python-modules/skein/default.nix
-@@ -10,10 +10,10 @@
+diff --git a/pkgs/development/python-modules/skorch/default.nix b/pkgs/development/python-modules/skorch/default.nix
+index fd161ecd7531..3504557b5027 100644
+--- a/pkgs/development/python-modules/skorch/default.nix
++++ b/pkgs/development/python-modules/skorch/default.nix
+@@ -16,11 +16,11 @@
  
- let
-   pname = "skein";
--  version = "0.8.0";
-+  version = "0.8.1";
+ buildPythonPackage rec {
+   pname = "skorch";
+-  version = "0.9.0";
++  version = "0.10.0";
+ 
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0nb64p1hzshgi1kfc2jx1v9vn8b0wzs50460wfra3fsxh0ap66ab";
-+    sha256 = "04208b4be9df2dc68ac5b3e3ae51fd9b589add95ea1b67222a8de754d17b1efa";
+-    sha256 = "bdce9370153fd80c5c4ec499a639f55eef0620e45d4b15fbf7d7ff2a225a3d40";
++    sha256 = "9910f97339e654c8d38e0075d87b735e69e5eb11db59c527fb36705b30c8d0a4";
    };
-   skeinJar = callPackage ./skeinjar.nix { inherit src version; };
- in
+ 
+   propagatedBuildInputs = [ numpy pytorch scikitlearn scipy tabulate tqdm ];
