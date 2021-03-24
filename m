@@ -2,14 +2,14 @@ From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kodiPackages.pvr-iptvsimple: 7.4.2 -> 7.5.0
 Date: Wed, 24 Mar 2021 01:18:15 +0000
-Message-ID: <117355.c805398300@nixpkgs.nixlore.dev>
+Message-ID: <117355.closed.1616548695@nixpkgs.nixlore.dev>
 In-Reply-To: <117355@nixpkgs.nixlore.dev>
 References: <117355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117355#issuecomment-805398300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117355
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see #117430 instead
+Closed without merging.
