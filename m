@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python3Packages.sagemaker: 2.31.0 -> 2.31.1
-Date: Wed, 24 Mar 2021 19:10:31 +0000
-Message-ID: <117506.patch.c9eecdef3daf@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python3Packages.sanic: 20.9.1 -> 21.3.2
+Date: Wed, 24 Mar 2021 19:10:32 +0000
+Message-ID: <117506.patch.5e45d49b5625@nixpkgs.nixlore.dev>
 In-Reply-To: <117506@nixpkgs.nixlore.dev>
 References: <117506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/c9eecdef3dafcee533d8427dc2c74df54e0ea869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/5e45d49b562521cc80ae50b668a3807da3219043
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sagemaker/default.nix | 4 ++--
+ pkgs/development/python-modules/sanic/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sagemaker/default.nix b/pkgs/development/python-modules/sagemaker/default.nix
-index 8476701d47a6..06afd28183b9 100644
---- a/pkgs/development/python-modules/sagemaker/default.nix
-+++ b/pkgs/development/python-modules/sagemaker/default.nix
-@@ -14,11 +14,11 @@
+diff --git a/pkgs/development/python-modules/sanic/default.nix b/pkgs/development/python-modules/sanic/default.nix
+index e5faa440ad8d..bd9e91837465 100644
+--- a/pkgs/development/python-modules/sanic/default.nix
++++ b/pkgs/development/python-modules/sanic/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "sagemaker";
--  version = "2.31.0";
-+  version = "2.31.1";
+   pname = "sanic";
+-  version = "20.9.1";
++  version = "21.3.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-RMw7l3s0QBzB+exiZg2aBQYeprHUJM+f0Rf+N8ywaBU=";
-+    sha256 = "9f366a1aa04fa332506487215031432a27c0afa879b2d8d3d0b979046a6c8376";
+-    sha256 = "06p0lsxqbfbka2yaqlpp0bg5pf7ma44zi6kq7qbb6hhry48dp1w6";
++    sha256 = "84a04c5f12bf321bed3942597787f1854d15c18f157aebd7ced8c851ccc49e08";
    };
  
-   pythonImportsCheck = [
+   postPatch = ''
