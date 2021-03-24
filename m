@@ -1,38 +1,49 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: =?utf-8?q?Nicol=C3=A1s_Kennedy?= <nicolas@nicbk.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] matrix-synapse: 1.27.0 -> 1.28.0
-Date: Wed, 24 Mar 2021 17:49:05 +0000
-Message-ID: <117496.patch.8d82c865b416@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] tor-browser-bundle-bin: 10.0.9 -> 10.0.12
+Date: Wed, 24 Mar 2021 17:49:06 +0000
+Message-ID: <117496.patch.b84d86117f7e@nixpkgs.nixlore.dev>
 In-Reply-To: <117496@nixpkgs.nixlore.dev>
 References: <117496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117496/commits/8d82c865b416354a43cb30bd1945c3bbda27850d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117496/commits/b84d86117f7e491ab3a04d898c66d73256ac6f18
 X-GitHub-Login: periodic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/matrix-org/synapse/releases/tag/v1.28.0
-(cherry picked from commit 6a043cfa92452f5efcc3bccd113a69690f299805)
----
- pkgs/servers/matrix-synapse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update to latest release
+https://blog.torproject.org/new-release-tor-browser-10012
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index f61e88494871..80575c5b56db 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -10,11 +10,11 @@ let
- in
- buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.27.0";
-+  version = "1.28.0";
+(cherry picked from commit b0202dd63f1e3fdc61670a1403a01508258c6d59)
+---
+ .../networking/browsers/tor-browser-bundle-bin/default.nix  | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+index fdaf2250ddb5..b50b5ca6b237 100644
+--- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
++++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+@@ -91,19 +91,19 @@ let
+   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1kpkxgyzz35ga4ld7cbjr0pfbhrcbrfmp9msnwjqllmsmy0g5bas";
-+    sha256 = "sha256-KWEpgizOdil7dXIxug7xT3dEYEHi/IEPX/6aT7qW6C8=";
+   # Upstream source
+-  version = "10.0.9";
++  version = "10.0.12";
+ 
+   lang = "en-US";
+ 
+   srcs = {
+     x86_64-linux = fetchurl {
+       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz";
+-      sha256 = "Dtlfm/memHSxir5XkUGkJICGEM+tPs//ET4PdVM1HPM=";
++      sha256 = "0i5g997kgn7n6ji7pxbyvkx33nqfi2s1val680fp5hh1zz31yvfv";
+     };
+ 
+     i686-linux = fetchurl {
+       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz";
+-      sha256 = "GZywFEX/5Br+Zu1w6pegoNOTrSIVQNE2LINsa3Vdlxs=";
++      sha256 = "16915fvvq3d16v1bzclnb52sa6yyaalihk3gv93jcnph9vsz8ags";
+     };
    };
- 
-   patches = [
+ in
