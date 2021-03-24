@@ -1,37 +1,35 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python3Packages.smart_open: 4.1.2 -> 4.2.0
-Date: Wed, 24 Mar 2021 09:43:09 +0000
-Message-ID: <117452.patch.7f35f9516f2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python3Packages.smmap: 3.0.5 -> 4.0.0
+Date: Wed, 24 Mar 2021 09:43:10 +0000
+Message-ID: <117452.patch.2daa0177bcb1@nixpkgs.nixlore.dev>
 In-Reply-To: <117452@nixpkgs.nixlore.dev>
 References: <117452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452/commits/7f35f9516f2a4b3b3cd49808e7d9cb77c0edb1f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452/commits/2daa0177bcb1fc295a8cb0b7fd5bcae948754950
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/smart_open/default.nix | 4 ++--
+ pkgs/development/python-modules/smmap/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/smart_open/default.nix b/pkgs/development/python-modules/smart_open/default.nix
-index 99c9c28a16a8..4f3423b7df32 100644
---- a/pkgs/development/python-modules/smart_open/default.nix
-+++ b/pkgs/development/python-modules/smart_open/default.nix
-@@ -13,12 +13,12 @@
+diff --git a/pkgs/development/python-modules/smmap/default.nix b/pkgs/development/python-modules/smmap/default.nix
+index 1b0f310f4251..800cf0842582 100644
+--- a/pkgs/development/python-modules/smmap/default.nix
++++ b/pkgs/development/python-modules/smmap/default.nix
+@@ -2,10 +2,10 @@
  
  buildPythonPackage rec {
-   pname = "smart_open";
--  version = "4.1.2";
-+  version = "4.2.0";
-   disabled = pythonOlder "3.5";
- 
+   pname = "smmap";
+-  version = "3.0.5";
++  version = "4.0.0";
    src = fetchPypi {
      inherit pname version;
--    sha256 = "4bbb6233364fc1173cc0af6b7a56ed76fce32509514f1978a995a5835f3177f1";
-+    sha256 = "d9f5a0f173ccb9bbae528db5a3804f57145815774f77ef755b9b0f3b4b2a9dcb";
+-    sha256 = "84c2751ef3072d4f6b2785ec7ee40244c6f45eb934d9e543e2c51f1bd3d54c50";
++    sha256 = "7e65386bd122d45405ddf795637b7f7d2b532e7e401d46bbe3fb49b9986d5182";
    };
  
-   # moto>=1.0.0 is backwards-incompatible and some tests fail with it,
+   checkInputs = [ nosexcover ];
