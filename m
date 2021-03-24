@@ -1,32 +1,29 @@
-From: "cyntheticfox" <cyntheticfox@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flawfinder
-Date: Wed, 24 Mar 2021 00:14:30 +0000
-Message-ID: <117382.c805366287@nixpkgs.nixlore.dev>
-In-Reply-To: <117382@nixpkgs.nixlore.dev>
-References: <117382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apacheHttpdPackages.mod_perl: 2.0.10 -> 2.0.11
+Date: Wed, 24 Mar 2021 00:16:31 +0000
+Message-ID: <117420.c805367608@nixpkgs.nixlore.dev>
+In-Reply-To: <117420@nixpkgs.nixlore.dev>
+References: <117420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117382#issuecomment-805366287
-X-GitHub-Login: cyntheticfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117420#issuecomment-805367608
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for me on NixOS. I wrote a simple c program that it found the vuln in:
-```c
-#include <stdio.h>
+Result of `nixpkgs-review pr 117420` at 2edd9762 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-int main() {
-  char *buffer;
+  2 packages built successfully:
 
-  gets("%s", &buffer);
-  printf("%s", buffer);
+- perl530Packages.libapreq2
+- perl532Packages.libapreq2
 
-  return 0;
-}
-```
-where it gave:
-```text
-main.c:6:  [5] (buffer) gets:
-  Does not check for buffer overflows (CWE-120, CWE-20). Use fgets() instead.
-```
+--------
+
+Result of `nixpkgs-review pr 117420` at 2edd9762 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- perl530Packages.libapreq2
+- perl532Packages.libapreq2
