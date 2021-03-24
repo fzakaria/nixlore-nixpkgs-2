@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sphinx-autobuild: Use correct package
-Date: Wed, 24 Mar 2021 17:26:55 +0000
-Message-ID: <116624.merged.1616606815@nixpkgs.nixlore.dev>
-In-Reply-To: <116624@nixpkgs.nixlore.dev>
-References: <116624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfk8s: 0.1.0 -> 0.1.2
+Date: Wed, 24 Mar 2021 18:13:55 +0000
+Message-ID: <116765.c806049344@nixpkgs.nixlore.dev>
+In-Reply-To: <116765@nixpkgs.nixlore.dev>
+References: <116765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116624
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116765#issuecomment-806049344
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a62e67c09eb7e1e8035816effe61f56b02d13dd7.
+@ofborg build tfk8s
