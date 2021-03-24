@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python3Packages.sysv_ipc: 1.0.1 -> 1.1.0
-Date: Wed, 24 Mar 2021 09:43:31 +0000
-Message-ID: <117452.patch.75c772a07bcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python3Packages.tablib: 2.0.0 -> 3.0.0
+Date: Wed, 24 Mar 2021 09:43:32 +0000
+Message-ID: <117452.patch.6319cb3a8b1c@nixpkgs.nixlore.dev>
 In-Reply-To: <117452@nixpkgs.nixlore.dev>
 References: <117452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452/commits/75c772a07bcbbcb9c9867a5d50c783e6cafa97a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452/commits/6319cb3a8b1cc3058801bf206d8be2fb655f4ed9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sysv_ipc/default.nix | 4 ++--
+ pkgs/development/python-modules/tablib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sysv_ipc/default.nix b/pkgs/development/python-modules/sysv_ipc/default.nix
-index 5d9b5a034c2b..a58b714a4ac8 100644
---- a/pkgs/development/python-modules/sysv_ipc/default.nix
-+++ b/pkgs/development/python-modules/sysv_ipc/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/tablib/default.nix b/pkgs/development/python-modules/tablib/default.nix
+index b1427a813312..5216fc7d0d92 100644
+--- a/pkgs/development/python-modules/tablib/default.nix
++++ b/pkgs/development/python-modules/tablib/default.nix
+@@ -12,12 +12,12 @@
  
  buildPythonPackage rec {
-   pname = "sysv_ipc";
--  version = "1.0.1";
-+  version = "1.1.0";
+   pname = "tablib";
+-  version = "2.0.0";
++  version = "3.0.0";
+   disabled = isPy27;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1p5lx3yz4p40rfb453m80a4hh8341yp4dki2nhhxz7bq2zfi1zwf";
-+    sha256 = "0f063cbd36ec232032e425769ebc871f195a7d183b9af32f9901589ea7129ac3";
+-    sha256 = "1rvvdchdva7j9b29ay0sg8y33pjhpmzynl38wz2rl89pph8gmhlc";
++    sha256 = "f83cac08454f225a34a305daa20e2110d5e6335135d505f93bc66583a5f9c10d";
    };
  
-   meta = with lib; {
+   propagatedBuildInputs = [ xlwt openpyxl pyyaml xlrd odfpy ];
