@@ -1,32 +1,27 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Update pkgs/development/tools/rust/sqlx-cli/default.nix
-Date: Wed, 24 Mar 2021 05:18:52 +0000
-Message-ID: <117443.patch.c187d3f0540f@nixpkgs.nixlore.dev>
-In-Reply-To: <117443@nixpkgs.nixlore.dev>
-References: <117443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compsize: use upstream's installer
+Date: Wed, 24 Mar 2021 05:19:11 +0000
+Message-ID: <117438.rc600181625@nixpkgs.nixlore.dev>
+In-Reply-To: <117438.patch.d32901c0fcc7@nixpkgs.nixlore.dev>
+References: <117438@nixpkgs.nixlore.dev> <117438.patch.d32901c0fcc7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117443/commits/c187d3f0540f599fef47f7f83804f289928b02f1
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117438#discussion_r600181625
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/sqlx-cli/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/os-specific/linux/compsize/default.nix b/pkgs/os-specific/linux/compsize/default.nix
+> @@ -13,18 +13,17 @@ stdenv.mkDerivation rec {
+> [...]
+> -    install -m 0444 compsize.8 $out/share/man/man8
+>    '';
+>  
+>    meta = with lib; {
+>      description = "btrfs: Find compression type/ratio on a file or set of files";
+> -    homepage    = "https://github.com/kilobyte/compsize";
+> -    license     = licenses.gpl2Plus;
+> +    homepage = "https://github.com/kilobyte/compsize";
 
-diff --git a/pkgs/development/tools/rust/sqlx-cli/default.nix b/pkgs/development/tools/rust/sqlx-cli/default.nix
-index c97baa4ac6be..5c4f40bbd094 100644
---- a/pkgs/development/tools/rust/sqlx-cli/default.nix
-+++ b/pkgs/development/tools/rust/sqlx-cli/default.nix
-@@ -17,7 +17,8 @@ rustPlatform.buildRustPackage rec {
-   cargoBuildFlags = [ "-p sqlx-cli" ];
- 
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = (lib.optional stdenv.isLinux openssl) ++ lib.optionals stdenv.isDarwin [ SystemConfiguration CoreFoundation Security ];
-+  buildInputs = lib.optionals stdenv.isLinux [ openssl ]
-+    ++ lib.optionals stdenv.isDarwin [ SystemConfiguration CoreFoundation Security ];
- 
-   meta = with lib; {
-     description =
+This is a good cleanup, but perhaps we should eliminate the formatting with a force push since eliminating format related merge conflicts is an explicite goal of nixpkgs-fmt.
