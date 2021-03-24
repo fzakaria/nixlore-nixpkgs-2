@@ -1,44 +1,79 @@
-From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
+From: "Matt Votava" <mvnetbiz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libpst: build as shared library, evolution: enable importing Outlook .pst data files
-Date: Wed, 24 Mar 2021 00:08:24 +0000
-Message-ID: <117424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libpst: build as shared library
+Date: Wed, 24 Mar 2021 00:08:25 +0000
+Message-ID: <117424.patch.59540af4ba26@nixpkgs.nixlore.dev>
+In-Reply-To: <117424@nixpkgs.nixlore.dev>
+References: <117424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117424/commits/59540af4ba264a2cf45b67b85fb2bb81b75c6ebf
 X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I wanted to import outlook email .pst files into evolution mail.
-
-###### Things done
-Build libpst shared, add it to evolution buildInputs
-```term
-$ nix path-info -S evolution-old/
-/nix/store/8p3ii0dwbsrx6dxrba1zzkh6mp1mi9gl-evolution-3.38.4	 1199130256
-$ nix path-info -S evolution-new/
-/nix/store/f11sln8v1zgc5z79f5mbj4wg3ksjxfp4-evolution-3.38.4	 1202443944
-```
-```term
-$ nix path-info -S libpst-old/
-/nix/store/1krnd7jmj84cyzcvb3wkncss1hiwn1j8-libpst-0.6.75	   67126848
-$ nix path-info -S libpst-new/
-/nix/store/ynvizdy0r3f3b1q1j33mmcfkk2l0vv51-libpst-0.6.75	   66852816
-```
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117424
-base-commit: 4d260497c64cfa8463fb21ffaec46b89f114e89c
+ pkgs/development/libraries/libpst/default.nix | 34 +++++++++++++++----
+ 1 file changed, 27 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/libpst/default.nix b/pkgs/development/libraries/libpst/default.nix
+index 40f6b3b1aee1..f27b58a02bb6 100644
+--- a/pkgs/development/libraries/libpst/default.nix
++++ b/pkgs/development/libraries/libpst/default.nix
+@@ -1,5 +1,15 @@
+-{ lib, stdenv, fetchurl, autoreconfHook, boost, libgsf,
+-  pkg-config, bzip2, xmlto, gettext, imagemagick, doxygen }:
++{ lib
++, stdenv
++, fetchurl
++, autoreconfHook
++, pkg-config
++, bzip2
++, doxygen
++, gettext
++, imagemagick
++, libgsf
++, xmlto
++}:
+ 
+ stdenv.mkDerivation rec {
+   name = "libpst-0.6.75";
+@@ -9,14 +19,24 @@ stdenv.mkDerivation rec {
+     sha256 = "11wrf47i3brlxg25wsfz17373q7m5fpjxn2lr41dj252ignqzaac";
+   };
+ 
+-  nativeBuildInputs = [ autoreconfHook pkg-config ];
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++    doxygen
++    gettext
++    xmlto
++  ];
++
+   buildInputs = [
+-    boost libgsf bzip2
+-    xmlto gettext imagemagick doxygen
++    bzip2
++    imagemagick
++    libgsf
+   ];
+ 
+   configureFlags = [
+     "--enable-python=no"
++    "--disable-static"
++    "--enable-libpst-shared"
+   ];
+ 
+   doCheck = true;
+@@ -24,8 +44,8 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     homepage = "https://www.five-ten-sg.com/libpst/";
+     description = "A library to read PST (MS Outlook Personal Folders) files";
+-    license = licenses.gpl2;
+-    maintainers = [maintainers.tohl];
++    license = licenses.gpl2Plus;
++    maintainers = [ maintainers.tohl ];
+     platforms = platforms.unix;
+   };
+ }
