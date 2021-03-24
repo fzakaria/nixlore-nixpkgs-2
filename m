@@ -1,29 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpdPackages.mod_perl: 2.0.10 -> 2.0.11
-Date: Wed, 24 Mar 2021 00:16:31 +0000
-Message-ID: <117420.c805367608@nixpkgs.nixlore.dev>
-In-Reply-To: <117420@nixpkgs.nixlore.dev>
-References: <117420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.plexapi: 4.4.1 -> 4.5.0
+Date: Wed, 24 Mar 2021 00:17:16 +0000
+Message-ID: <117425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117420#issuecomment-805367608
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117425
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117420` at 2edd9762 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 4.5.0
 
-  2 packages built successfully:
+The `plex` tests of Home Assistant fail if enabled with this update.
 
-- perl530Packages.libapreq2
-- perl532Packages.libapreq2
+###### Things done
 
---------
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Result of `nixpkgs-review pr 117420` at 2edd9762 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- perl530Packages.libapreq2
-- perl532Packages.libapreq2
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117425
+base-commit: 9677d30d773021b9237e8130f5ba2879bf954354
