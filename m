@@ -1,31 +1,39 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.xmlschema: 1.4.1 -> 1.5.3
-Date: Wed, 24 Mar 2021 05:33:13 +0000
-Message-ID: <117445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.xmlschema: 1.4.1 -> 1.5.3
+Date: Wed, 24 Mar 2021 05:33:14 +0000
+Message-ID: <117445.patch.ee41f0e0e5f8@nixpkgs.nixlore.dev>
+In-Reply-To: <117445@nixpkgs.nixlore.dev>
+References: <117445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117445/commits/ee41f0e0e5f86262bf03358f390e5f4c69eb342a
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117445
-base-commit: 48f244a518ddc0d7f7e297d9361f7e9599164415
+ pkgs/development/python-modules/xmlschema/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/xmlschema/default.nix b/pkgs/development/python-modules/xmlschema/default.nix
+index e31054e74c13..17b6f63c548f 100644
+--- a/pkgs/development/python-modules/xmlschema/default.nix
++++ b/pkgs/development/python-modules/xmlschema/default.nix
+@@ -5,14 +5,14 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "1.4.1";
++  version = "1.5.3";
+   pname = "xmlschema";
+ 
+   src = fetchFromGitHub {
+     owner = "sissaschool";
+     repo = "xmlschema";
+     rev = "v${version}";
+-    sha256 = "1yd7whf74z8bw99gldxlnrs8bjnjzald29b5cf2ka0i144sxbvad";
++    sha256 = "sha256-pMzmTQ4RF0N5549HAEOB/8Bk8GC3ZPkyl1byAX77aF8=";
+   };
+ 
+   propagatedBuildInputs = [ elementpath ];
