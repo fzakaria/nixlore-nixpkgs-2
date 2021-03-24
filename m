@@ -1,22 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hydra.nixos.org nixpkgs/nixos jobs coordination
-Date: Wed, 24 Mar 2021 17:42:23 +0000
-Message-ID: <117495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python packages set: major upgrades
+Date: Wed, 24 Mar 2021 17:46:40 +0000
+Message-ID: <117452.c806031308@nixpkgs.nixlore.dev>
+In-Reply-To: <117452@nixpkgs.nixlore.dev>
+References: <117452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117495
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452#issuecomment-806031308
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Purpose
-
-Inform one another about Hydra jobs that need to be (re)started, aborted or otherwise adjusted. Note often these kind of things go via IRC as well. This is just another channel. Also, if one needs a jobset they could request here as well.
-
-Added the channel-blocker label so it will show up on status.nixos.org.
-
-cc @roberth @vcunat @mweinelt
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/117495
+did an update on github packages as well, I dropped the `hypothesis` and `pyproj` bumps because I feel like that would cause too much effort to stabilize
