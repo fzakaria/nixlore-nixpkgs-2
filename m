@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "loewenheim" <loewenheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kwin: allow using wrapper for qpa
-Date: Wed, 24 Mar 2021 21:15:25 +0000
-Message-ID: <107476.c806191089@nixpkgs.nixlore.dev>
-In-Reply-To: <107476@nixpkgs.nixlore.dev>
-References: <107476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kakoune: add kakboard plugin
+Date: Wed, 24 Mar 2021 22:06:25 +0000
+Message-ID: <107283.c806216118@nixpkgs.nixlore.dev>
+In-Reply-To: <107283@nixpkgs.nixlore.dev>
+References: <107283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107476#issuecomment-806191089
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107283#issuecomment-806216118
+X-GitHub-Login: loewenheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! :+1:
+I updated my branch to depend on that PR, how should I proceed?
