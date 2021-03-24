@@ -1,37 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python3Packages.pykwalify: 1.7.0 -> 1.8.0
-Date: Wed, 24 Mar 2021 19:09:30 +0000
-Message-ID: <117506.patch.bd760fcb8249@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python3Packages.pylint: 2.7.1 -> 2.7.2
+Date: Wed, 24 Mar 2021 19:09:31 +0000
+Message-ID: <117506.patch.c055fde5be38@nixpkgs.nixlore.dev>
 In-Reply-To: <117506@nixpkgs.nixlore.dev>
 References: <117506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/bd760fcb82496dd9988f7c68d0a18710b99af976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/c055fde5be385d566e4afaed6bfde722c73ae006
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pykwalify/default.nix | 4 ++--
+ pkgs/development/python-modules/pylint/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pykwalify/default.nix b/pkgs/development/python-modules/pykwalify/default.nix
-index d2b31ebbf4cd..ee5347d77a32 100644
---- a/pkgs/development/python-modules/pykwalify/default.nix
-+++ b/pkgs/development/python-modules/pykwalify/default.nix
-@@ -4,12 +4,12 @@
- }:
+diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
+index 43183482eceb..10935d2d8880 100644
+--- a/pkgs/development/python-modules/pylint/default.nix
++++ b/pkgs/development/python-modules/pylint/default.nix
+@@ -15,13 +15,13 @@
  
  buildPythonPackage rec {
--  version = "1.7.0";
-+  version = "1.8.0";
-   pname = "pykwalify";
+   pname = "pylint";
+-  version = "2.7.1";
++  version = "2.7.2";
+ 
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1cnfzkg1b01f825ikpw2fhjclf9c8akxjfrbd1vc22x1lg2kk2vy";
-+    sha256 = "796b2ad3ed4cb99b88308b533fb2f559c30fa6efb4fa9fda11347f483d245884";
+-    sha256 = "10nrvzk1naf5ryawmi59wp99k31053sz37q3x9li2hj2cf7i1kl1";
++    sha256 = "0e21d3b80b96740909d77206d741aa3ce0b06b41be375d92e1f3244a274c1f8a";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
