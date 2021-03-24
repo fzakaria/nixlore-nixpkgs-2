@@ -1,64 +1,50 @@
-From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.PyICU: 2.3.1 -> 2.6
-Date: Wed, 24 Mar 2021 19:47:24 +0000
-Message-ID: <117508.patch.fb668e1df1b7@nixpkgs.nixlore.dev>
-In-Reply-To: <117508@nixpkgs.nixlore.dev>
-References: <117508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer: 2021.320.0 -> 2021.323.0
+Date: Wed, 24 Mar 2021 19:54:41 +0000
+Message-ID: <117504.c806138759@nixpkgs.nixlore.dev>
+In-Reply-To: <117504@nixpkgs.nixlore.dev>
+References: <117504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117508/commits/fb668e1df1b71e61ae8696640bd9085200c10fb0
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117504#issuecomment-806138759
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyicu/default.nix          | 20 +++++--------------
- 1 file changed, 5 insertions(+), 15 deletions(-)
+Result of `nixpkgs-review pr 117504` at b3a96425 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pyicu/default.nix b/pkgs/development/python-modules/pyicu/default.nix
-index e152002cdd15..75bbcde09cd2 100644
---- a/pkgs/development/python-modules/pyicu/default.nix
-+++ b/pkgs/development/python-modules/pyicu/default.nix
-@@ -1,36 +1,26 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, pytest
-+, pytestCheckHook
- , six
--, fetchpatch
- , icu
- }:
- 
- buildPythonPackage rec {
-   pname = "PyICU";
--  version = "2.3.1";
-+  version = "2.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "ddb2b453853b4c25db382bc5e8c4cde09b3f4696ef1e1494f8294e174f459cf4";
-+    sha256 = "0wb3v421i2fnnxdywam4ay8hqvnxlz0r2nrpx5lqy3rn6dlbz9d9";
-   };
- 
--  patches = [
--    (fetchpatch {
--      url = "https://salsa.debian.org/python-team/modules/pyicu/raw/debian/2.2-2/"
--            + "debian/patches/icu_test.patch";
--      sha256 = "1iavdkyqixm9i753svl17barla93b7jzgkw09dn3hnggamx7zwx9";
--    })
--  ];
--
-   nativeBuildInputs = [ icu ]; # for icu-config
-   buildInputs = [ icu ];
--  checkInputs = [ pytest ];
--  propagatedBuildInputs = [ six ];
-+  checkInputs = [ pytestCheckHook six ];
- 
-   meta = with lib; {
--    homepage = "https://pypi.python.org/pypi/PyICU/";
-+    homepage = "https://github.com/ovalhub/pyicu/";
-     description = "Python extension wrapping the ICU C++ API";
-     license = licenses.mit;
-     platforms = platforms.unix;
+  1 package built successfully:
+
+- osu-lazer
+
+  3 suggestions:
+
+- warning: fixup-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/fixup-phase.md>
+
+`fixupPhase` should not be overridden, use `postFixup` instead.
+
+Near pkgs/games/osu-lazer/default.nix:103:3:
+```
+    |
+103 |   fixupPhase = ''
+    |   ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/games/osu-lazer/default.nix:28:15:
+```
+   |
+28 |   patches = [ ./bypass-tamper-detection.patch ];
+   |               ^
+```
+- warning: unused-argument
+
+Unused argument: `alsaPlugins`.
+Near pkgs/games/osu-lazer/default.nix:3:48:
+```
+  |
+3 | , ffmpeg_4, alsaLib, SDL2, lttng-ust, numactl, alsaPlugins
+  |                                                ^
+```
