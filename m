@@ -1,15 +1,19 @@
-From: "attila-lendvai" <attila-lendvai@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bee: 0.5.0 -> 0.5.3
-Date: Wed, 24 Mar 2021 14:00:40 +0000
-Message-ID: <117457.c805846410@nixpkgs.nixlore.dev>
-In-Reply-To: <117457@nixpkgs.nixlore.dev>
-References: <117457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bashate: init at 2.0.0
+Date: Wed, 24 Mar 2021 14:00:50 +0000
+Message-ID: <117469.c805846566@nixpkgs.nixlore.dev>
+In-Reply-To: <117469@nixpkgs.nixlore.dev>
+References: <117469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117457#issuecomment-805846410
-X-GitHub-Login: attila-lendvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117469#issuecomment-805846566
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-err, i closed one of these already... a new one? this time i will only point to the open PR that contains this and a lot more: https://github.com/NixOS/nixpkgs/pull/113940
+Result of `nixpkgs-review pr 117469` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- bashate
