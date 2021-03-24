@@ -1,27 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koka: init at 2.1.1
-Date: Wed, 24 Mar 2021 13:05:31 +0000
-Message-ID: <117447.rc600457631@nixpkgs.nixlore.dev>
-In-Reply-To: <117447.rc600454505@nixpkgs.nixlore.dev>
-References: <117447@nixpkgs.nixlore.dev> <117447.rc600454505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixopsUnstable: 2.0.0-pre (2021-02-03) -> 2.0.0-pre (2021-03-24)
+Date: Wed, 24 Mar 2021 13:15:00 +0000
+Message-ID: <117464.c805810432@nixpkgs.nixlore.dev>
+In-Reply-To: <117464@nixpkgs.nixlore.dev>
+References: <117464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117447#discussion_r600457631
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117464#issuecomment-805810432
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/koka/default.nix b/pkgs/development/compilers/koka/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  };
-> +  kklib = stdenv.mkDerivation {
-> +    pname = "kklib";
-> +    inherit version;
-> +    src = "${src}/kklib";
-> +    nativeBuildInputs = [ cmake ];
-> +  };
-> +  runtimeDeps = [ cmake gcc ];
+What is the plan regarding nixops and 21.05? Will unstable be the new main version or still not?
 
-Yeah, works here since on macOS it uses clangStdenv.
+https://github.com/NixOS/nixops/issues/1242
