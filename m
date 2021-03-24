@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "djwf" <djwf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joker: 0.15.7 -> 0.16.0
-Date: Wed, 24 Mar 2021 06:21:40 +0000
-Message-ID: <116503.r619360519@nixpkgs.nixlore.dev>
-In-Reply-To: <116503@nixpkgs.nixlore.dev>
-References: <116503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] empty: init at 0.6.21b
+Date: Wed, 24 Mar 2021 10:24:19 +0000
+Message-ID: <116067.c805690223@nixpkgs.nixlore.dev>
+In-Reply-To: <116067@nixpkgs.nixlore.dev>
+References: <116067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116503#pullrequestreview-619360519
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116067#issuecomment-805690223
+X-GitHub-Login: djwf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 116503 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- joker
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Is there anything else that I need to do?
