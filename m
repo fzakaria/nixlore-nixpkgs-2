@@ -1,27 +1,17 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.forbiddenfruit: unbreak
-Date: Wed, 24 Mar 2021 08:31:59 +0000
-Message-ID: <117400.rc600267224@nixpkgs.nixlore.dev>
-In-Reply-To: <117400.patch.af52343ae931@nixpkgs.nixlore.dev>
-References: <117400@nixpkgs.nixlore.dev> <117400.patch.af52343ae931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xmlschema: 1.4.1 -> 1.5.3
+Date: Wed, 24 Mar 2021 08:36:59 +0000
+Message-ID: <117445.r619445745@nixpkgs.nixlore.dev>
+In-Reply-To: <117445@nixpkgs.nixlore.dev>
+References: <117445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117400#discussion_r600267224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117445#pullrequestreview-619445745
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/forbiddenfruit/default.nix b/pkgs/development/python-modules/forbiddenfruit/default.nix
-> @@ -1,28 +1,35 @@
-> [...]
-> +    rev = version;
-> +    sha256 = "16chhrxbbmg6lfbzm532fq0v00z8qihcsj0kg2b5jlgnb6qijwn8";
->    };
->  
->    checkInputs = [ nose ];
->  
-> +  preBuild = ''
-> +    export FFRUIT_EXTENSION="true";
+Changes requested.
 
-Didn't think of this before: Is adding `FRUTIT_EXTENSION = "true";` to the expression preferred to this?
+You should remove `postPatch` and switch to `pytestCheckHook`.
