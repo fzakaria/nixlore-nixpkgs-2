@@ -1,36 +1,34 @@
 From: "endorama" <endorama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] go-task: remove postInstall hook
-Date: Wed, 24 Mar 2021 10:49:36 +0000
-Message-ID: <117455.patch.a77a27495411@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] go-task: create symlink to previous executable path
+Date: Wed, 24 Mar 2021 10:49:37 +0000
+Message-ID: <117455.patch.e246ba3fe95d@nixpkgs.nixlore.dev>
 In-Reply-To: <117455@nixpkgs.nixlore.dev>
 References: <117455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117455/commits/a77a274954112da1e11d585d3ed4b35bb7d0651c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117455/commits/e246ba3fe95d93de55f9e51c4fcbd11202f02a1e
 X-GitHub-Login: endorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As discussed in #116555 the `postInstall` hook renaming the executable to `go-task` is not needed anymore and can be safely removed.
-
-After this commit the `go-task` executable will be available as `task`.
+In order to maintain backward compatibility symlink the `task` executable to `go-task`
 ---
- pkgs/development/tools/go-task/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/development/tools/go-task/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/tools/go-task/default.nix b/pkgs/development/tools/go-task/default.nix
-index b9241174eadc..22c9a052b705 100644
+index 22c9a052b705..bf29df8292de 100644
 --- a/pkgs/development/tools/go-task/default.nix
 +++ b/pkgs/development/tools/go-task/default.nix
-@@ -21,10 +21,6 @@ buildGoModule rec {
+@@ -20,6 +20,10 @@ buildGoModule rec {
+   buildFlagsArray = [
      "-ldflags=-s -w -X main.version=${version}"
    ];
++  
++  postInstall = ''
++    ln -s $out/bin/task $out/bin/go-task
++  '';  
  
--  postInstall = ''
--    mv $out/bin/task $out/bin/go-task
--  '';
--
    meta = with lib; {
      homepage = "https://taskfile.dev/";
-     description = "A task runner / simpler Make alternative written in Go";
