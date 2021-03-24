@@ -1,38 +1,52 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frp: 0.36.1 -> 0.36.2
-Date: Wed, 24 Mar 2021 02:04:04 +0000
-Message-ID: <117436.patch.0915a7d04482@nixpkgs.nixlore.dev>
-In-Reply-To: <117436@nixpkgs.nixlore.dev>
-References: <117436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] epubcheck: 4.2.4 -> 4.2.5
+Date: Wed, 24 Mar 2021 02:23:51 +0000
+Message-ID: <117432.c805431285@nixpkgs.nixlore.dev>
+In-Reply-To: <117432@nixpkgs.nixlore.dev>
+References: <117432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117436/commits/0915a7d044825b2b1aa9977f5412cc47d2e551fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117432#issuecomment-805431285
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/frp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 117432` at a3c35acb run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/frp/default.nix b/pkgs/tools/networking/frp/default.nix
-index 871dd5ee5bd9..3228527916cd 100644
---- a/pkgs/tools/networking/frp/default.nix
-+++ b/pkgs/tools/networking/frp/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "frp";
--  version = "0.36.1";
-+  version = "0.36.2";
- 
-   src = fetchFromGitHub {
-     owner = "fatedier";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-oOq5Y/6n7VHU9WPjnt+moVWZgo8mQl6Jd8daLJ2/pSQ=";
-+    sha256 = "sha256-L9hZrC0xzrxkZUl9oc8WAPYq0z2Fj6v6SGMVYOD9c0s=";
-   };
- 
-   vendorSha256 = "sha256-Q4ZwCH/RTa8cLtSg06s1S790MdZLgfWOvaD+WAt/RBM=";
+  1 package built successfully:
+
+- epubcheck
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/text/epubcheck/default.nix:17:3:
+```
+   |
+17 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 117432` at a3c35acb run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- epubcheck
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/text/epubcheck/default.nix:17:3:
+```
+   |
+17 |   installPhase = ''
+   |   ^
+```
