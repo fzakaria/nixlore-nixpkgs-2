@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cherrypy: unbreak
-Date: Wed, 24 Mar 2021 19:30:33 +0000
-Message-ID: <117498.merged.1616614233@nixpkgs.nixlore.dev>
-In-Reply-To: <117498@nixpkgs.nixlore.dev>
-References: <117498@nixpkgs.nixlore.dev>
+Subject: Re: hydra.nixos.org nixpkgs/nixos jobs coordination
+Date: Wed, 24 Mar 2021 19:30:55 +0000
+Message-ID: <117495.c806098915@nixpkgs.nixlore.dev>
+In-Reply-To: <117495@nixpkgs.nixlore.dev>
+References: <117495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117498
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117495#issuecomment-806098915
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1cd574165cf254cc230d703802bafe7eb22d727.
+Maybe we could've done this on the discourse forum :-)  [GH discussions](https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions/about-discussions) sound like a replacement for that, though I don't have any experience with them yet.
