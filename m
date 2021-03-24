@@ -1,35 +1,51 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] rocm: 4.0.1 -> 4.1.0
-Date: Wed, 24 Mar 2021 09:07:16 +0000
-Message-ID: <117450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] llvmPackages_rocm: 4.0.1 -> 4.1.0
+Date: Wed, 24 Mar 2021 09:07:17 +0000
+Message-ID: <117450.patch.84023d85cb12@nixpkgs.nixlore.dev>
+In-Reply-To: <117450@nixpkgs.nixlore.dev>
+References: <117450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117450/commits/84023d85cb12c214d309bc939cde206b2ffabcb0
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to ROCm 4.1.0. I cannot test this since my Radeon card is on a shelf :wink: .
-
-Do **not** merge this PR unless it is approved by both @acowley and @Flakebi .
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117450
-base-commit: e13c5e711a7c069ef10c914858f6d0ad6fc6822b
+ pkgs/development/compilers/llvm/rocm/default.nix | 4 ++--
+ pkgs/development/compilers/llvm/rocm/lld.nix     | 2 ++
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/rocm/default.nix b/pkgs/development/compilers/llvm/rocm/default.nix
+index 5f9dba0fc3cc..135fcd2d25ae 100644
+--- a/pkgs/development/compilers/llvm/rocm/default.nix
++++ b/pkgs/development/compilers/llvm/rocm/default.nix
+@@ -1,12 +1,12 @@
+ { lib, fetchFromGitHub, callPackage, wrapCCWith }:
+ 
+ let
+-  version = "4.0.1";
++  version = "4.1.0";
+   src = fetchFromGitHub {
+     owner = "RadeonOpenCompute";
+     repo = "llvm-project";
+     rev = "rocm-${version}";
+-    hash = "sha256-5mQ8tN7A045JCF7tHKgAZAbyVmXOd6Wf0CVUiPA80YM=";
++    hash = "sha256-DlId/dF5r0ULl2omYPCyu1Ic3XKlLL7ndiCA0RaF264=";
+   };
+ in rec {
+   clang = wrapCCWith rec {
+diff --git a/pkgs/development/compilers/llvm/rocm/lld.nix b/pkgs/development/compilers/llvm/rocm/lld.nix
+index 2a05331f7a0f..a6e993bb203f 100644
+--- a/pkgs/development/compilers/llvm/rocm/lld.nix
++++ b/pkgs/development/compilers/llvm/rocm/lld.nix
+@@ -18,6 +18,8 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" "dev" ];
+ 
++  cmakeFlags = [ "-DLLVM_MAIN_SRC_DIR=${llvm.src}" ];
++
+   postInstall = ''
+     moveToOutput include "$dev"
+     moveToOutput lib "$dev"
