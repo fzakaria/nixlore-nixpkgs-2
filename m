@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python3Packages.python-gnupg: 0.4.6 -> 0.4.7
-Date: Wed, 24 Mar 2021 09:42:33 +0000
-Message-ID: <117452.patch.9bd3ae042af3@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python3Packages.python-periphery: 2.1.1 -> 2.3.0
+Date: Wed, 24 Mar 2021 09:42:34 +0000
+Message-ID: <117452.patch.f65ce1c8049c@nixpkgs.nixlore.dev>
 In-Reply-To: <117452@nixpkgs.nixlore.dev>
 References: <117452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452/commits/9bd3ae042af3139a1dc8006455e5519eaec5b090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452/commits/f65ce1c8049cc07d3f490a19149513dd5426f43e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-gnupg/default.nix | 4 ++--
+ pkgs/development/python-modules/python-periphery/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-gnupg/default.nix b/pkgs/development/python-modules/python-gnupg/default.nix
-index fe6867611070..7189a235deda 100644
---- a/pkgs/development/python-modules/python-gnupg/default.nix
-+++ b/pkgs/development/python-modules/python-gnupg/default.nix
+diff --git a/pkgs/development/python-modules/python-periphery/default.nix b/pkgs/development/python-modules/python-periphery/default.nix
+index e0461dd1efe6..b52ad018d577 100644
+--- a/pkgs/development/python-modules/python-periphery/default.nix
++++ b/pkgs/development/python-modules/python-periphery/default.nix
 @@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname   = "python-gnupg";
--  version = "0.4.6";
-+  version = "0.4.7";
+   pname = "python-periphery";
+-  version = "2.1.1";
++  version = "2.3.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "3aa0884b3bd414652c2385b9df39e7b87272c2eca1b8fcc3089bc9e58652019a";
-+    sha256 = "2061f56b1942c29b92727bf9aecbd3cea3893acc9cccbdc7eb4604285efe4ac7";
+-    sha256 = "ed07adc27c8b4df9cd40b2d935f86400a7b495b311df5bfaf9ecaeafc5413fd5";
++    sha256 = "8a8ec019d9b330a6a6f69a7de61d14b4c98b102d76359047c5ce0263e12246a6";
    };
  
-   # Let's make the library default to our gpg binary
+   # Some tests require physical probing and additional physical setup
