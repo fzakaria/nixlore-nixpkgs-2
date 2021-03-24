@@ -1,31 +1,30 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] kodi.packages.pvr-iptvsimple: 7.4.2 -> 7.5.1
-Date: Wed, 24 Mar 2021 01:17:44 +0000
-Message-ID: <117430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] kodi: expose internal ffmpeg derivation
+Date: Wed, 24 Mar 2021 01:17:45 +0000
+Message-ID: <117430.patch.932e9807fefb@nixpkgs.nixlore.dev>
+In-Reply-To: <117430@nixpkgs.nixlore.dev>
+References: <117430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117430/commits/932e9807fefba25ade0bc57cab7405aaa1ff1e99
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117430
-base-commit: 0864004f247d6b25643639b303059722dfed6999
+ pkgs/applications/video/kodi/unwrapped.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
+index 1b665418f3f9..6f926176eaf8 100644
+--- a/pkgs/applications/video/kodi/unwrapped.nix
++++ b/pkgs/applications/video/kodi/unwrapped.nix
+@@ -230,6 +230,7 @@ in stdenv.mkDerivation {
+ 
+     passthru = {
+       pythonPackages = python3Packages;
++      ffmpeg = ffmpeg;
+     };
+ 
+     meta = with lib; {
