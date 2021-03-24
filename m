@@ -1,27 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arduino-cli: 0.12.1 -> 0.17.0
-Date: Wed, 24 Mar 2021 17:25:27 +0000
-Message-ID: <117492.rc600703730@nixpkgs.nixlore.dev>
-In-Reply-To: <117492.patch.aec7d6444e77@nixpkgs.nixlore.dev>
-References: <117492@nixpkgs.nixlore.dev> <117492.patch.aec7d6444e77@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python packages set: major upgrades
+Date: Wed, 24 Mar 2021 17:26:19 +0000
+Message-ID: <117452.c806017325@nixpkgs.nixlore.dev>
+In-Reply-To: <117452@nixpkgs.nixlore.dev>
+References: <117452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117492#discussion_r600703730
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452#issuecomment-806017325
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/arduino/arduino-cli/default.nix b/pkgs/development/arduino/arduino-cli/default.nix
-> @@ -4,18 +4,18 @@ let
-> [...]
->      };
->  
->      subPackages = [ "." ];
->  
-> -    vendorSha256 = "03yj2iar63qm10fw3jh9fvz57c2sqcmngb0mj5jkhbnwf8nl7mhc";
-> +    vendorSha256 = "kPIhG6lsH+0IrYfdlzdv/X/cUQb22Xza9Q6ywjKae/4=";
->  
->      doCheck = false;
+> PyPI updates are included here, but we now have a significant portion of packages that we fetch from GitHub. Should run `nix-update` over it once as well.
 
-Can you look if we could enable tests?
+The default update script for buildPythonPackage is able to query github as well.
+
+if you did `./maintainers/scripts/update-python-libraries`, then we should be fine.
+
+EDIT: However, I don't see any github updates
