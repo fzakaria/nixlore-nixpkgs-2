@@ -1,82 +1,46 @@
-From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] gnome3.gnome-control-center: fix search locations dialog
-Date: Wed, 24 Mar 2021 17:48:26 +0000
-Message-ID: <117496.patch.8c9563b2997f@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] wpa_supplicant: fix for security advisory 2021-1
+Date: Wed, 24 Mar 2021 17:48:27 +0000
+Message-ID: <117496.patch.88e6ba659cfe@nixpkgs.nixlore.dev>
 In-Reply-To: <117496@nixpkgs.nixlore.dev>
 References: <117496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117496/commits/8c9563b2997ffc0c7ea0d68d1d0568df99a68dd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117496/commits/88e6ba659cfe4442113930a3995af8bbf3300566
 X-GitHub-Login: periodic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e9439e2ef3347dca51d094fc10acedbd5a638d2d)
----
- .../gnome-3/core/gnome-control-center/default.nix   | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+A vulnerability was discovered in how wpa_supplicant processes P2P
+(Wi-Fi Direct) provision discovery requests. Under a corner case
+condition, an invalid Provision Discovery Request frame could end up
+reaching a state where the oldest peer entry needs to be removed. With
+a suitably constructed invalid frame, this could result in use
+(read+write) of freed memory. This can result in an attacker within
+radio range of the device running P2P discovery being able to cause
+unexpected behavior, including termination of the wpa_supplicant process
+and potentially code execution.
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix b/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
-index ea28d651eba9..46ea2beac265 100644
---- a/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
-@@ -1,5 +1,6 @@
- { fetchurl
- , stdenv
-+, fetchpatch
- , substituteAll
- , accountsservice
- , adwaita-icon-theme
-@@ -57,6 +58,7 @@
- , shared-mime-info
- , sound-theme-freedesktop
- , tracker
-+, tracker-miners
- , tzdata
- , udisks2
- , upower
-@@ -95,6 +97,7 @@ stdenv.mkDerivation rec {
-     clutter-gtk
-     colord
-     colord-gtk
-+    epoxy
-     fontconfig
-     gdk-pixbuf
-     glib
-@@ -116,6 +119,7 @@ stdenv.mkDerivation rec {
-     libgudev
-     libhandy
-     libkrb5
-+    libnma
-     libpulseaudio
-     libpwquality
-     librsvg
-@@ -126,13 +130,12 @@ stdenv.mkDerivation rec {
-     modemmanager
-     mutter # schemas for the keybindings
-     networkmanager
--    libnma
-     polkit
-     samba
-     tracker
-+    tracker-miners # for search locations dialog
-     udisks2
-     upower
--    epoxy
-   ];
- 
-   patches = [
-@@ -143,6 +146,12 @@ stdenv.mkDerivation rec {
-       inherit glibc libgnomekbd tzdata;
-       inherit cups networkmanagerapplet;
+https://w1.fi/security/2021-1/
+(cherry picked from commit 0dd3c094ee472cd9cd7074045fdd8752ad77eb0d)
+---
+ pkgs/os-specific/linux/wpa_supplicant/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/wpa_supplicant/default.nix b/pkgs/os-specific/linux/wpa_supplicant/default.nix
+index 06f144e9570c..e058f5ede45d 100644
+--- a/pkgs/os-specific/linux/wpa_supplicant/default.nix
++++ b/pkgs/os-specific/linux/wpa_supplicant/default.nix
+@@ -25,6 +25,11 @@ stdenv.mkDerivation rec {
+       url = "https://w1.fi/security/2020-2/0001-P2P-Fix-copying-of-secondary-device-types-for-P2P-gr.patch";
+       sha256 = "19f4hx0p547mdx8y8arb3vclwyy4w9c8a6a40ryj7q33730mrmn4";
      })
-+
-+    # https://gitlab.gnome.org/GNOME/gnome-control-center/-/issues/1173
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/gnome-control-center/-/commit/27e1140c9d4ad852b4dc6a132a14cd5532d52997.patch";
-+      sha256 = "nU3szjKfXpRek8hhsxiCJNgMeDeIRK3QVo82D9R+kL4=";
++    # P2P: Fix a corner case in peer addition based on PD Request (https://w1.fi/security/2021-1/)
++    (fetchurl {
++      url = "https://w1.fi/security/2021-1/0001-P2P-Fix-a-corner-case-in-peer-addition-based-on-PD-R.patch";
++      sha256 = "04cnds7hmbqc44jasabjvrdnh66i5hwvk2h2m5z94pmgbzncyh3z";
 +    })
    ];
  
-   postPatch = ''
+   # TODO: Patch epoll so that the dbus actually responds
