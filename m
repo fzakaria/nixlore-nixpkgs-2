@@ -1,28 +1,17 @@
-From: "rolfschr" <rolfschr@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix shebangs in auto-generated android toolchain scripts.
-Date: Wed, 24 Mar 2021 11:41:46 +0000
-Message-ID: <115229.rc600400991@nixpkgs.nixlore.dev>
-In-Reply-To: <115229.rc588911420@nixpkgs.nixlore.dev>
-References: <115229@nixpkgs.nixlore.dev> <115229.rc588911420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub: 2.0.4 -> 2.0.6-rc1
+Date: Wed, 24 Mar 2021 13:53:21 +0000
+Message-ID: <115310.c805840600@nixpkgs.nixlore.dev>
+In-Reply-To: <115310@nixpkgs.nixlore.dev>
+References: <115310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115229#discussion_r600400991
-X-GitHub-Login: rolfschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115310#issuecomment-805840600
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/androidenv/ndk-bundle/default.nix b/pkgs/development/mobile/androidenv/ndk-bundle/default.nix
-> @@ -14,6 +14,9 @@ deployAndroidPackage {
->    patchInstructions = lib.optionalString (os == "linux") (''
->      patchShebangs .
->  
-> +    # Fix the shebangs of the auto-generated scripts.
-> +    sed -i 's|#!/bin/bash|#!${pkgs.bash}/bin/bash|' $(pwd)/build/tools/make_standalone_toolchain.py
+I *think* this broke the bootloader for me. I got `error: symbol 'grub_calloc' not found. Entering rescue mode...`. I won't try again but I think the issue is between master and nixos-unstable - probably between f5e8bdd07d1afaabf6b37afc5497b1e498b8046f...4787a38c707c36fd74e92abd6ad8ce0979f4a4f2
 
-Exactly. Someone else put it [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/mobile/androidenv/ndk-bundle/default.nix#L20) and I like consistency as I said above. I can
-* leave it as is
-* remove only "my" ``$(pwd)``
-* remove both occurences of ``$(pwd)``
-
-Whatever you feel is best. I'd be happy to get the PR merged.
+Edit: To clarify this meant I had to recover using a live system obviously - so I don't want to try this again if that's really the cause. But I think the error message strongly points at this grub update.
