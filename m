@@ -1,52 +1,70 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio-client: 2021-03-12T03-36-59Z -> 2021-03-23T05-46-11Z
-Date: Wed, 24 Mar 2021 17:19:39 +0000
-Message-ID: <117489.c806010925@nixpkgs.nixlore.dev>
-In-Reply-To: <117489@nixpkgs.nixlore.dev>
-References: <117489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pounce: 2.1p1 -> 2.3
+Date: Wed, 24 Mar 2021 17:20:04 +0000
+Message-ID: <117487.c806011219@nixpkgs.nixlore.dev>
+In-Reply-To: <117487@nixpkgs.nixlore.dev>
+References: <117487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117489#issuecomment-806010925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117487#issuecomment-806011219
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117489` at 1cb4599c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 117487` at 4620bdd5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built successfully:
 
-- minio-client
+- pounce
 
-  1 suggestion:
+  2 suggestions:
 
-- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-`patchPhase` should not be overridden, use `postPatch` instead.
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
 
-Near pkgs/tools/networking/minio-client/default.nix:20:3:
+Near pkgs/servers/pounce/default.nix:25:5:
 ```
    |
-20 |   patchPhase = ''
-   |   ^
+25 |     license = licenses.gpl3;
+   |     ^
+```
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/servers/pounce/default.nix:1:36:
+```
+  |
+1 | { lib, stdenv, libressl, fetchzip, fetchpatch, pkg-config }:
+  |                                    ^
 ```
 --------
 
-Result of `nixpkgs-review pr 117489` at 1cb4599c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 117487` at 4620bdd5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built successfully:
 
-- minio-client
+- pounce
 
-  1 suggestion:
+  2 suggestions:
 
-- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-`patchPhase` should not be overridden, use `postPatch` instead.
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
 
-Near pkgs/tools/networking/minio-client/default.nix:20:3:
+Near pkgs/servers/pounce/default.nix:25:5:
 ```
    |
-20 |   patchPhase = ''
-   |   ^
+25 |     license = licenses.gpl3;
+   |     ^
+```
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/servers/pounce/default.nix:1:36:
+```
+  |
+1 | { lib, stdenv, libressl, fetchzip, fetchpatch, pkg-config }:
+  |                                    ^
 ```
