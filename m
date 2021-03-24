@@ -1,38 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghostwriter: 2.0.0-rc4 -> 2.0.0-rc5
-Date: Wed, 24 Mar 2021 11:06:12 +0000
-Message-ID: <117458.patch.09dce4c495e3@nixpkgs.nixlore.dev>
-In-Reply-To: <117458@nixpkgs.nixlore.dev>
-References: <117458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pika-backup: 0.2.1 -> 0.2.2
+Date: Wed, 24 Mar 2021 11:07:22 +0000
+Message-ID: <117459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117458/commits/09dce4c495e3fbb0e44e90d03be8e73b5c5fbf7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117459
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/ghostwriter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/ghostwriter/default.nix b/pkgs/applications/editors/ghostwriter/default.nix
-index 23a81c9cb00a..2249009af777 100644
---- a/pkgs/applications/editors/ghostwriter/default.nix
-+++ b/pkgs/applications/editors/ghostwriter/default.nix
-@@ -2,13 +2,13 @@
- 
- mkDerivation rec {
-   pname = "ghostwriter";
--  version = "2.0.0-rc4";
-+  version = "2.0.0-rc5";
- 
-   src = fetchFromGitHub {
-     owner = "wereturtle";
-     repo = pname;
-     rev = version;
--    sha256 = "07547503a209hc0fcg902w3x0s1m899c10nj3gqz3hak0cmrasi3";
-+    sha256 = "sha256-Gc0/AHxxJd5Cq3dBQ0Xy2TF78CBmQFYUzm4s7q1aHEE=";
-   };
- 
-   nativeBuildInputs = [ qmake pkg-config qttools ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117459
+base-commit: dd14ecf90e80d2f2e84cb58dbec4c63cdb54bc21
