@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python3Packages.qtconsole: 5.0.2 -> 5.0.3
-Date: Wed, 24 Mar 2021 09:42:45 +0000
-Message-ID: <117452.patch.b57ae774d04d@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python3Packages.radio_beam: 0.3.2 -> 0.3.3
+Date: Wed, 24 Mar 2021 09:42:46 +0000
+Message-ID: <117452.patch.5446c0cc1cf5@nixpkgs.nixlore.dev>
 In-Reply-To: <117452@nixpkgs.nixlore.dev>
 References: <117452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452/commits/b57ae774d04dac36b7445c2083e871bc7a60188a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452/commits/5446c0cc1cf5173ca73d068af7663c6a4b188977
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/qtconsole/default.nix | 4 ++--
+ pkgs/development/python-modules/radio_beam/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qtconsole/default.nix b/pkgs/development/python-modules/qtconsole/default.nix
-index da45b37bee95..47c36fcc126d 100644
---- a/pkgs/development/python-modules/qtconsole/default.nix
-+++ b/pkgs/development/python-modules/qtconsole/default.nix
-@@ -15,11 +15,11 @@
+diff --git a/pkgs/development/python-modules/radio_beam/default.nix b/pkgs/development/python-modules/radio_beam/default.nix
+index 8ed5c720ef31..f1f3200bb7b0 100644
+--- a/pkgs/development/python-modules/radio_beam/default.nix
++++ b/pkgs/development/python-modules/radio_beam/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "qtconsole";
--  version = "5.0.2";
-+  version = "5.0.3";
+   pname = "radio_beam";
+-  version = "0.3.2";
++  version = "0.3.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "404994edfe33c201d6bd0c4bd501b00c16125071573c938533224992bea0b30f";
-+    sha256 = "c091a35607d2a2432e004c4a112d241ce908086570cf68594176dd52ccaa212d";
+-    sha256 = "0g1nqiikv023ab60gfqrvc13kfjv8m70bpfk264vlliaq6mvxdf2";
++    sha256 = "e34902d91713ccab9f450b9d3e82317e292cf46a30bd42f9ad3c9a0519fcddcd";
    };
  
-   checkInputs = [ nose ] ++ lib.optionals isPy27 [mock];
+   propagatedBuildInputs = [ astropy ];
