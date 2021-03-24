@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] python3Packages.terminado: 0.9.2 -> 0.9.3
-Date: Wed, 24 Mar 2021 09:43:36 +0000
-Message-ID: <117452.patch.936dc86f1217@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] python3Packages.testfixtures: 6.15.0 -> 6.17.1
+Date: Wed, 24 Mar 2021 09:43:37 +0000
+Message-ID: <117452.patch.12b477798466@nixpkgs.nixlore.dev>
 In-Reply-To: <117452@nixpkgs.nixlore.dev>
 References: <117452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452/commits/936dc86f121770fd92e99a53650d3d3d4bfc87b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452/commits/12b477798466ec154c1bf0234765dba624ca2619
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/terminado/default.nix | 4 ++--
+ pkgs/development/python-modules/testfixtures/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/terminado/default.nix b/pkgs/development/python-modules/terminado/default.nix
-index 0f02da4866f2..846c8157b75f 100644
---- a/pkgs/development/python-modules/terminado/default.nix
-+++ b/pkgs/development/python-modules/terminado/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/testfixtures/default.nix b/pkgs/development/python-modules/testfixtures/default.nix
+index b9803b115083..cd08fe58dcab 100644
+--- a/pkgs/development/python-modules/testfixtures/default.nix
++++ b/pkgs/development/python-modules/testfixtures/default.nix
+@@ -3,11 +3,11 @@
  
  buildPythonPackage rec {
-   pname = "terminado";
--  version = "0.9.2";
-+  version = "0.9.3";
+   pname = "testfixtures";
+-  version = "6.15.0";
++  version = "6.17.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "89e6d94b19e4bc9dce0ffd908dfaf55cc78a9bf735934e915a4a96f65ac9704c";
-+    sha256 = "261c0b7825fecf629666e1820b484a5380f7e54d6b8bd889fa482e99dcf9bde4";
+-    sha256 = "409f77cfbdad822d12a8ce5c4aa8fb4d0bb38073f4a5444fede3702716a2cec2";
++    sha256 = "5ec3a0dd6f71cc4c304fbc024a10cc293d3e0b852c868014b9f233203e149bda";
    };
  
-   propagatedBuildInputs = [ ptyprocess tornado ];
+   checkInputs = [ pytest mock sybil zope_component twisted ];
