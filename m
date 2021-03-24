@@ -1,15 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wordpress: 5.5.3 -> 5.6.2
-Date: Wed, 24 Mar 2021 23:09:28 +0000
-Message-ID: <115682.merged.1616627368@nixpkgs.nixlore.dev>
-In-Reply-To: <115682@nixpkgs.nixlore.dev>
-References: <115682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sonarr: 2.0.0.5344 -> 3.0.5.1144
+Date: Wed, 24 Mar 2021 23:57:15 +0000
+Message-ID: <115944.c806258564@nixpkgs.nixlore.dev>
+In-Reply-To: <115944@nixpkgs.nixlore.dev>
+References: <115944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115682
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115944#issuecomment-806258564
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d1d8561a77e9b892360992be32605e425f57185.
+> So I created an update script and I think it will be more reliable than getting the version from https://repology.org/metapackage/sonarr/versions. What do you think?
+
+I guess one comment about grabbing the latest-versioned tag from github is that it might include pre-releases, which presumably we would not want. (I don't know how the bot works, or if it handles this.)
