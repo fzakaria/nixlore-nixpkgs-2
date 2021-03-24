@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.azure-eventgrid: 4.0.0 -> 4.1.0
-Date: Wed, 24 Mar 2021 06:18:59 +0000
-Message-ID: <117446.r619359353@nixpkgs.nixlore.dev>
-In-Reply-To: <117446@nixpkgs.nixlore.dev>
-References: <117446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.mautrix: 0.8.16 -> 0.8.17
+Date: Wed, 24 Mar 2021 06:19:12 +0000
+Message-ID: <117404.r619359439@nixpkgs.nixlore.dev>
+In-Reply-To: <117404@nixpkgs.nixlore.dev>
+References: <117404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117446#pullrequestreview-619359353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117404#pullrequestreview-619359439
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,9 +16,10 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 117446 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+Result of nixpkgs-review pr 117404 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
 
-- python38Packages.azure-eventgrid
-- python39Packages.azure-eventgrid
+- mautrix-telegram
+- python38Packages.mautrix (python38Packages.mautrix-appservice)
+- python39Packages.mautrix (python39Packages.mautrix-appservice)
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
