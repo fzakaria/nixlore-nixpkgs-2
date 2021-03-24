@@ -1,34 +1,36 @@
-From: "Travis Athougies" <travis@athougies.net>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] [nixos/prometheus] promTypes.filter.value -> promTypes.filter.values
-Date: Wed, 24 Mar 2021 17:48:38 +0000
-Message-ID: <117496.patch.3130543238ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python39: 3.9.1 -> 3.9.2
+Date: Wed, 24 Mar 2021 17:48:39 +0000
+Message-ID: <117496.patch.fa724853dcc4@nixpkgs.nixlore.dev>
 In-Reply-To: <117496@nixpkgs.nixlore.dev>
 References: <117496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117496/commits/3130543238aed25989010d6dab09244616214a0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117496/commits/fa724853dcc4c718089eaf8a57a42237d3b885fc
 X-GitHub-Login: periodic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new configuration name for this is plural. Currently, attempting to enable ec2 SD results in a `promtool check config` error
-
-(cherry picked from commit 8389fb8f169bf770cdadf856030bf698ff0baeec)
+(cherry picked from commit a39b5b5c949db43ec7cf1cdf0b175ac3d7571b8d)
 ---
- nixos/modules/services/monitoring/prometheus/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/interpreters/python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
-index 0c6e05307f63..dd14191f94ed 100644
---- a/nixos/modules/services/monitoring/prometheus/default.nix
-+++ b/nixos/modules/services/monitoring/prometheus/default.nix
-@@ -429,7 +429,7 @@ let
-         '';
-       };
- 
--      value = mkOption {
-+      values = mkOption {
-         type = types.listOf types.str;
-         default = [];
-         description = ''
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index e93a1911f40b..641437536122 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -107,10 +107,10 @@ in {
+     sourceVersion = {
+       major = "3";
+       minor = "9";
+-      patch = "1";
++      patch = "2";
+       suffix = "";
+     };
+-    sha256 = "1zq3k4ymify5ig739zyvx9s2ainvchxb1zpy139z74krr653y74r";
++    sha256 = "PCA0xU+BFEj1FmaNzgnSQAigcWw6eU3YY5tTiMveJH0=";
+     inherit (darwin) configd;
+     inherit passthruFun;
+   };
