@@ -1,17 +1,19 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "jbgi" <jbgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.unite: 45 -> 47
-Date: Wed, 24 Mar 2021 14:54:47 +0000
-Message-ID: <117292.c805888185@nixpkgs.nixlore.dev>
-In-Reply-To: <117292@nixpkgs.nixlore.dev>
-References: <117292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd: add namespaced (templated) journald sockets and service
+Date: Wed, 24 Mar 2021 14:55:00 +0000
+Message-ID: <117476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117292#issuecomment-805888185
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117476
+X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like there has been a new release again.
+cf. https://www.freedesktop.org/software/systemd/man/systemd-journald.service.html#Journal%20Namespaces
 
-done
+they could be included by users through `systemd.additionalUpstreamSystemUnits` but I don't see any reason not to include them be default.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117476
+base-commit: be70c9c9fe1a0083b7957b0045b4d4386b8dc78b
