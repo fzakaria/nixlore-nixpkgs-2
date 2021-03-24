@@ -1,18 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upgrade perforce packages: p4, p4v
-Date: Tue, 23 Mar 2021 14:37:05 +0000
-Message-ID: <110168.c804955515@nixpkgs.nixlore.dev>
-In-Reply-To: <110168@nixpkgs.nixlore.dev>
-References: <110168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nosqli: init at 0.5.2
+Date: Wed, 24 Mar 2021 08:41:05 +0000
+Message-ID: <110176.c805612766@nixpkgs.nixlore.dev>
+In-Reply-To: <110176@nixpkgs.nixlore.dev>
+References: <110176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110168#issuecomment-804955515
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110176#issuecomment-805612766
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, looks like they mysteriously recalled 20.2:
-
-https://www.perforce.com/support/software-release-index#tab-panel-6208
-> Release 2020.2 *Temporarily Unavailable for Download
+@GrahamcOfBorg build nosqli
