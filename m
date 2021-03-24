@@ -1,30 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: enable solaredge tests
-Date: Wed, 24 Mar 2021 23:08:38 +0000
-Message-ID: <117534.patch.70cb86a61826@nixpkgs.nixlore.dev>
-In-Reply-To: <117534@nixpkgs.nixlore.dev>
-References: <117534@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] GNOME 40 fixups
+Date: Wed, 24 Mar 2021 23:08:52 +0000
+Message-ID: <117535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117534/commits/70cb86a618268cdbf5cb16384fbe84a76cbe9dc8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117535
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
+For #117081
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index a5949e738b1c..6260906e0c25 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -298,6 +298,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "sensor"
-     "smarttub"
-     "smtp"
-+    "solaredge"
-     "sql"
-     "ssdp"
-     "stream"
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117535
+base-commit: db4b9d8b96dda50254085b0289b1cc182cee790f
