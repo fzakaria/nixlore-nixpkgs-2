@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] python3Packages.supervisor: 4.2.1 -> 4.2.2
-Date: Wed, 24 Mar 2021 19:11:03 +0000
-Message-ID: <117506.patch.22ebfb52f3b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] python3Packages.svg.path: 4.0.2 -> 4.1
+Date: Wed, 24 Mar 2021 19:11:04 +0000
+Message-ID: <117506.patch.1c1d25c9941e@nixpkgs.nixlore.dev>
 In-Reply-To: <117506@nixpkgs.nixlore.dev>
 References: <117506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/22ebfb52f3b653f5d07133962f6d7cdf5d91187a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/1c1d25c9941e90d9c66b027da3182d7358a50a00
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/supervisor/default.nix | 4 ++--
+ pkgs/development/python-modules/svg-path/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/supervisor/default.nix b/pkgs/development/python-modules/supervisor/default.nix
-index 10c8f28e4463..9e98f74c33ae 100644
---- a/pkgs/development/python-modules/supervisor/default.nix
-+++ b/pkgs/development/python-modules/supervisor/default.nix
-@@ -7,11 +7,11 @@
- 
+diff --git a/pkgs/development/python-modules/svg-path/default.nix b/pkgs/development/python-modules/svg-path/default.nix
+index 820d4121633b..e01909fc93a8 100644
+--- a/pkgs/development/python-modules/svg-path/default.nix
++++ b/pkgs/development/python-modules/svg-path/default.nix
+@@ -1,11 +1,11 @@
+ { lib, buildPythonPackage, fetchPypi }:
  buildPythonPackage rec {
-   pname = "supervisor";
--  version = "4.2.1";
-+  version = "4.2.2";
+   pname = "svg.path";
+-  version = "4.0.2";
++  version = "4.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "c479c875853e9c013d1fa73e529fd2165ff1ecaecc7e82810ba57e7362ae984d";
-+    sha256 = "5b2b8882ec8a3c3733cce6965cc098b6d80b417f21229ab90b18fe551d619f90";
+-    sha256 = "4bd627ec6526cd5da14f3c6a51205d930187db2d8992aed626825492c033b195";
++    sha256 = "7e6847ba690ff620e20f152818d52e1685b993aacbc41b321f8fee3d1cb427db";
    };
  
-   # wants to write to /tmp/foo which is likely already owned by another
+   meta = with lib; {
