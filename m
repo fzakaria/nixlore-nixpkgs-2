@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pure-maps: fix
-Date: Wed, 24 Mar 2021 13:59:25 +0000
-Message-ID: <117045.c805845423@nixpkgs.nixlore.dev>
-In-Reply-To: <117045@nixpkgs.nixlore.dev>
-References: <117045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.onnx: fix build
+Date: Wed, 24 Mar 2021 17:25:39 +0000
+Message-ID: <116959.merged.1616606739@nixpkgs.nixlore.dev>
+In-Reply-To: <116959@nixpkgs.nixlore.dev>
+References: <116959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117045#issuecomment-805845423
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116959
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, agreed.
+Merged into master as ac977c317deead4950483d61d365546c1b5afa91.
