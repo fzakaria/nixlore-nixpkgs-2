@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] python3Packages.SQLObject: 3.8.1 -> 3.9.1
-Date: Wed, 24 Mar 2021 09:43:24 +0000
-Message-ID: <117452.patch.cff4dba1eddb@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] python3Packages.stevedore: 3.2.2 -> 3.3.0
+Date: Wed, 24 Mar 2021 09:43:25 +0000
+Message-ID: <117452.patch.817bfe712994@nixpkgs.nixlore.dev>
 In-Reply-To: <117452@nixpkgs.nixlore.dev>
 References: <117452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452/commits/cff4dba1eddb6ed1276d58983c7cb13cdb33f548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452/commits/817bfe712994f9839d15def89dee20dbd72c1caf
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sqlobject/default.nix | 4 ++--
+ pkgs/development/python-modules/stevedore/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlobject/default.nix b/pkgs/development/python-modules/sqlobject/default.nix
-index f3c438342bce..2335a0204e48 100644
---- a/pkgs/development/python-modules/sqlobject/default.nix
-+++ b/pkgs/development/python-modules/sqlobject/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/stevedore/default.nix b/pkgs/development/python-modules/stevedore/default.nix
+index 06d614feaacf..c9ea20440482 100644
+--- a/pkgs/development/python-modules/stevedore/default.nix
++++ b/pkgs/development/python-modules/stevedore/default.nix
+@@ -10,12 +10,12 @@
  
  buildPythonPackage rec {
-   pname = "SQLObject";
--  version = "3.8.1";
-+  version = "3.9.1";
+   pname = "stevedore";
+-  version = "3.2.2";
++  version = "3.3.0";
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "620657105ab5720658222d10ad13c52281fe524137b59ab166eee4427ee2f548";
-+    sha256 = "45064184decf7f42d386704e5f47a70dee517d3e449b610506e174025f84d921";
+-    sha256 = "f845868b3a3a77a2489d226568abe7328b5c2d4f6a011cc759dfa99144a521f0";
++    sha256 = "3a5bbd0652bf552748871eaa73a4a8dc2899786bc497a2aa1fcb4dcdb0debeee";
    };
  
-   checkInputs = [ pytest ];
+   propagatedBuildInputs = [ pbr setuptools six ]
