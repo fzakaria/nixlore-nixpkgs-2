@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Develop local Python package not working since setuptools upgrade
-Date: Tue, 23 Mar 2021 10:28:37 +0000
-Message-ID: <108525.closed.1616495317@nixpkgs.nixlore.dev>
-In-Reply-To: <108525@nixpkgs.nixlore.dev>
-References: <108525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use cargoHash in buildRustPackage crates with SRI hashes
+Date: Wed, 24 Mar 2021 19:39:54 +0000
+Message-ID: <108121.closed.1616614794@nixpkgs.nixlore.dev>
+In-Reply-To: <108121@nixpkgs.nixlore.dev>
+References: <108121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108525
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108121
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
