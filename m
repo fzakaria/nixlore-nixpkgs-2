@@ -1,36 +1,36 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.piep: disable
-Date: Wed, 24 Mar 2021 18:54:02 +0000
-Message-ID: <117502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.piep: disable
+Date: Wed, 24 Mar 2021 18:54:03 +0000
+Message-ID: <117502.patch.f63b63b62192@nixpkgs.nixlore.dev>
+In-Reply-To: <117502@nixpkgs.nixlore.dev>
+References: <117502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117502/commits/f63b63b621921aff2513abed4d2e84a936811885
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Mark as disabled on python3.
-Package has never worked on python3: https://hydra.nixos.org/job/nixpkgs/trunk/python38Packages.piep.x86_64-linux/all?page=1
-Upstream does not have python3 support https://github.com/timbertson/piep/issues/13
-
-It may also be reasonable to simply remove this package. I believe it has no downstream dependencies.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117502
-base-commit: 6cfb9c85e3bf3cfb87bc9309402d685a62aa171b
+ pkgs/development/python-modules/piep/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/piep/default.nix b/pkgs/development/python-modules/piep/default.nix
+index aacd9e314cb3..c99f408db62f 100644
+--- a/pkgs/development/python-modules/piep/default.nix
++++ b/pkgs/development/python-modules/piep/default.nix
+@@ -3,11 +3,13 @@
+ , fetchPypi
+ , nose
+ , pygments
++, isPy3k
+ }:
+ 
+ buildPythonPackage rec {
+   version = "0.9.2";
+   pname = "piep";
++  disabled = isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
