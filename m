@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python3Packages.rpy2: 3.4.2 -> 3.4.3
-Date: Wed, 24 Mar 2021 19:10:26 +0000
-Message-ID: <117506.patch.5c8bce58f433@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] python3Packages.rsa: 4.6 -> 4.7.2
+Date: Wed, 24 Mar 2021 19:10:27 +0000
+Message-ID: <117506.patch.2f6d60ca40d9@nixpkgs.nixlore.dev>
 In-Reply-To: <117506@nixpkgs.nixlore.dev>
 References: <117506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/5c8bce58f43331abf0f28e299241d745c8c1e775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/2f6d60ca40d9a885259536eb94fd9761cd602065
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rpy2/default.nix | 4 ++--
+ pkgs/development/python-modules/rsa/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rpy2/default.nix b/pkgs/development/python-modules/rpy2/default.nix
-index c913ab53b286..0a5dbb8c60db 100644
---- a/pkgs/development/python-modules/rpy2/default.nix
-+++ b/pkgs/development/python-modules/rpy2/default.nix
-@@ -24,13 +24,13 @@
- }:
+diff --git a/pkgs/development/python-modules/rsa/default.nix b/pkgs/development/python-modules/rsa/default.nix
+index 7a990061e00e..247fd2a2a7f8 100644
+--- a/pkgs/development/python-modules/rsa/default.nix
++++ b/pkgs/development/python-modules/rsa/default.nix
+@@ -11,11 +11,11 @@
  
  buildPythonPackage rec {
--    version = "3.4.2";
-+    version = "3.4.3";
-     pname = "rpy2";
+   pname = "rsa";
+-  version = "4.6";
++  version = "4.7.2";
  
-     disabled = isPyPy;
-     src = fetchPypi {
-       inherit version pname;
--      sha256 = "8f7d1348b77bc45425b846a0d625f24a51a1c4f32ef2cd1c07a24222aa64e2e0";
-+      sha256 = "a39f2d75c24c688d5f48dfb2ef82efc006f2a51591941743026e1182353bf558";
-     };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "109ea5a66744dd859bf16fe904b8d8b627adafb9408753161e766a92e7d681fa";
++    sha256 = "9d689e6ca1b3038bc82bf8d23e944b6b6037bc02301a574935b2dd946e0353b9";
+   };
  
-     patches = [
+   checkInputs = [ unittest2 mock ];
