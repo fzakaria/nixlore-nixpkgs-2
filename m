@@ -1,38 +1,32 @@
-From: "Thomas Marchand" <thomas.marchand@tuta.io>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] crypto-org-wallet 0.1.0 -> 0.1.1
-Date: Wed, 24 Mar 2021 18:00:45 +0000
-Message-ID: <117497.patch.c0819c14cd3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Update pkgs/applications/blockchains/crypto-org-wallet.nix
+Date: Wed, 24 Mar 2021 18:00:46 +0000
+Message-ID: <117497.patch.e59ca2a6bbd6@nixpkgs.nixlore.dev>
 In-Reply-To: <117497@nixpkgs.nixlore.dev>
 References: <117497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117497/commits/c0819c14cd3b66e704847b458dde37105af9034a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117497/commits/e59ca2a6bbd6e02294b1f5732474eca702702056
 X-GitHub-Login: Th0rgal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/blockchains/crypto-org-wallet.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/blockchains/crypto-org-wallet.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/blockchains/crypto-org-wallet.nix b/pkgs/applications/blockchains/crypto-org-wallet.nix
-index f24bf9f0db01..688698bd31b1 100644
+index 688698bd31b1..be45967018d0 100644
 --- a/pkgs/applications/blockchains/crypto-org-wallet.nix
 +++ b/pkgs/applications/blockchains/crypto-org-wallet.nix
-@@ -2,13 +2,13 @@
- 
- let
-   pname = "chain-desktop-wallet";
--  version = "0.0.24";
-+  version = "0.1.1";
+@@ -6,8 +6,7 @@ let
    name = "${pname}-${version}";
  
    src = fetchurl {
-     url =
-       "https://github.com/crypto-com/${pname}/releases/download/v${version}/${name}-x86_64.AppImage";
--    sha256 = "1v66hzikpww5mw563i16v9hp6320cxpyydigm6div7jbmw6n326h";
-+    sha256 = "12076hf8dlz0hg1pb2ixwlslrh8gi6s1iawnvhnn6vz4jmjvq356";
+-    url =
+-      "https://github.com/crypto-com/${pname}/releases/download/v${version}/${name}-x86_64.AppImage";
++    url = "https://github.com/crypto-com/${pname}/releases/download/v${version}/${name}-x86_64.AppImage";
+     sha256 = "12076hf8dlz0hg1pb2ixwlslrh8gi6s1iawnvhnn6vz4jmjvq356";
    };
  
-   appimageContents = appimageTools.extractType2 { inherit name src; };
