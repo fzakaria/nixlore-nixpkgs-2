@@ -1,38 +1,38 @@
 From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] rocm-cmake: 4.0.0 -> 4.1.0
-Date: Wed, 24 Mar 2021 09:07:22 +0000
-Message-ID: <117450.patch.ec21ab9e0c4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] rocclr: 4.0.0 -> 4.1.0
+Date: Wed, 24 Mar 2021 09:07:23 +0000
+Message-ID: <117450.patch.a517ae90cf68@nixpkgs.nixlore.dev>
 In-Reply-To: <117450@nixpkgs.nixlore.dev>
 References: <117450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117450/commits/ec21ab9e0c4baa88c6d427fd746ef3399b7dba8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117450/commits/a517ae90cf680bd2bf15d4f4b53aa9580cc8078f
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/build-managers/rocm-cmake/default.nix | 4 ++--
+ pkgs/development/libraries/rocclr/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/rocm-cmake/default.nix b/pkgs/development/tools/build-managers/rocm-cmake/default.nix
-index 9ef0cfe10e7a..16ea0dc28318 100644
---- a/pkgs/development/tools/build-managers/rocm-cmake/default.nix
-+++ b/pkgs/development/tools/build-managers/rocm-cmake/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/libraries/rocclr/default.nix b/pkgs/development/libraries/rocclr/default.nix
+index 278fdecc1a67..c93ea5ba78ba 100644
+--- a/pkgs/development/libraries/rocclr/default.nix
++++ b/pkgs/development/libraries/rocclr/default.nix
+@@ -15,13 +15,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "rocm-cmake";
+   pname = "rocclr";
 -  version = "4.0.0";
 +  version = "4.1.0";
  
    src = fetchFromGitHub {
-     owner = "RadeonOpenCompute";
-     repo = "rocm-cmake";
+     owner = "ROCm-Developer-Tools";
+     repo = "ROCclr";
      rev = "rocm-${version}";
--    hash = "sha256-1T0S2GWA/ojRZMRyWgtFQ2rzmIqvMvaa19jI4Fl9R44=";
-+    hash = "sha256-uK060F7d7/pTCNbGqdKCzxgPrPPbGjNwuUOt176z7EM=";
+-    hash = "sha256-B27ff1b9JRhxFUsBt7CGuYaR87hvKbVSCERWD45d8tM=";
++    hash = "sha256-2DI/PL29aiZcxOrGZBzXwAnNgZQpSDjyyGKgl+vDErk=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   nativeBuildInputs = [ cmake rocm-cmake ];
