@@ -1,99 +1,146 @@
-From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
+From: =?utf-8?q?Manuel_B=C3=A4renz?= <programming@manuelbaerenz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] vscodium: add arm64-linux & armv7l-linux builds
-Date: Wed, 24 Mar 2021 05:04:32 +0000
-Message-ID: <117442.patch.5a4526308d71@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] vscode/vscodium: Add integration test
+Date: Wed, 24 Mar 2021 05:04:33 +0000
+Message-ID: <117442.patch.39d3592fc6ff@nixpkgs.nixlore.dev>
 In-Reply-To: <117442@nixpkgs.nixlore.dev>
 References: <117442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117442/commits/5a4526308d717a1f0a201207b3060190b65c836f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117442/commits/39d3592fc6ff55812f5d8a2a22f336a72cb741a5
 X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vscode/update-vscodium.sh         | 36 +++++++++++++++++++
- pkgs/applications/editors/vscode/vscodium.nix |  8 ++++-
- 2 files changed, 43 insertions(+), 1 deletion(-)
- create mode 100755 pkgs/applications/editors/vscode/update-vscodium.sh
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/vscodium.nix                      | 62 +++++++++++++++++++
+ pkgs/applications/editors/vscode/generic.nix  |  5 +-
+ pkgs/applications/editors/vscode/vscodium.nix |  6 +-
+ 4 files changed, 71 insertions(+), 3 deletions(-)
+ create mode 100644 nixos/tests/vscodium.nix
 
-diff --git a/pkgs/applications/editors/vscode/update-vscodium.sh b/pkgs/applications/editors/vscode/update-vscodium.sh
-new file mode 100755
-index 000000000000..79c6b497ecc6
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index c80aeef26bb6..843fe52a753b 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -369,6 +369,7 @@ in
+   vault = handleTest ./vault.nix {};
+   victoriametrics = handleTest ./victoriametrics.nix {};
+   virtualbox = handleTestOn ["x86_64-linux"] ./virtualbox.nix {};
++  vscodium = handleTest ./vscodium.nix {};
+   wasabibackend = handleTest ./wasabibackend.nix {};
+   wireguard = handleTest ./wireguard {};
+   wordpress = handleTest ./wordpress.nix {};
+diff --git a/nixos/tests/vscodium.nix b/nixos/tests/vscodium.nix
+new file mode 100644
+index 000000000000..398896540ee8
 --- /dev/null
-+++ b/pkgs/applications/editors/vscode/update-vscodium.sh
-@@ -0,0 +1,36 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p curl gnugrep gnused gawk
++++ b/nixos/tests/vscodium.nix
+@@ -0,0 +1,62 @@
++import ./make-test-python.nix ({ pkgs, ...} :
 +
-+# Update script for the vscode versions and hashes.
-+# Usually doesn't need to be called by hand,
-+# but is called by a bot: https://github.com/samuela/nixpkgs-upkeep/actions
-+# Call it by hand if the bot fails to automatically update the versions.
++{
++  name = "vscodium";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ turion ];
++  };
 +
-+set -eou pipefail
++  machine = { ... }:
 +
-+ROOT="$(dirname "$(readlink -f "$0")")"
-+if [ ! -f "$ROOT/vscodium.nix" ]; then
-+  echo "ERROR: cannot find vscodium.nix in $ROOT"
-+  exit 1
-+fi
++  {
++    imports = [
++      ./common/user-account.nix
++      ./common/x11.nix
++    ];
 +
-+# VSCodium
++    virtualisation.memorySize = 2047;
++    services.xserver.enable = true;
++    test-support.displayManager.auto.user = "alice";
++    environment.systemPackages = with pkgs; [
++      vscodium
++    ];
++  };
 +
-+VSCODIUM_VER=$(curl -Ls -w %{url_effective} -o /dev/null https://github.com/VSCodium/vscodium/releases/latest | awk -F'/' '{print $NF}')
-+sed -i "s/version = \".*\"/version = \"${VSCODIUM_VER}\"/" "$ROOT/vscodium.nix"
++  enableOCR = true;
 +
-+VSCODIUM_LINUX_X64_URL="https://github.com/VSCodium/vscodium/releases/download/${VSCODIUM_VER}/VSCodium-linux-x64-${VSCODIUM_VER}.tar.gz"
-+VSCODIUM_LINUX_X64_SHA256=$(nix-prefetch-url ${VSCODIUM_LINUX_X64_URL})
-+sed -i "s/x86_64-linux = \".\{52\}\"/x86_64-linux = \"${VSCODIUM_LINUX_X64_SHA256}\"/" "$ROOT/vscodium.nix"
++  testScript = { nodes, ... }: ''
++    # Start up X
++    start_all()
++    machine.wait_for_x()
 +
-+VSCODIUM_DARWIN_X64_URL="https://github.com/VSCodium/vscodium/releases/download/${VSCODIUM_VER}/VSCodium-darwin-x64-${VSCODIUM_VER}.zip"
-+VSCODIUM_DARWIN_X64_SHA256=$(nix-prefetch-url ${VSCODIUM_DARWIN_X64_URL})
-+sed -i "s/x86_64-darwin = \".\{52\}\"/x86_64-darwin = \"${VSCODIUM_DARWIN_X64_SHA256}\"/" "$ROOT/vscodium.nix"
++    # Create a file that we'll open
++    machine.succeed("su - alice -c 'echo \"   Hello World\" > foo.txt'")
 +
-+VSCODIUM_LINUX_AARCH64_URL="https://github.com/VSCodium/vscodium/releases/download/${VSCODIUM_VER}/VSCodium-linux-arm64-${VSCODIUM_VER}.tar.gz"
-+VSCODIUM_LINUX_AARCH64_SHA256=$(nix-prefetch-url ${VSCODIUM_LINUX_AARCH64_URL})
-+sed -i "s/aarch64-linux = \".\{52\}\"/aarch64-linux = \"${VSCODIUM_LINUX_AARCH64_SHA256}\"/" "$ROOT/vscodium.nix"
++    # It's one line long
++    assert "1 foo.txt" in machine.succeed(
++        "su - alice -c 'wc foo.txt -l'"
++    ), "File has wrong length"
 +
-+VSCODIUM_LINUX_ARMV7L_URL="https://github.com/VSCodium/vscodium/releases/download/${VSCODIUM_VER}/VSCodium-linux-armhf-${VSCODIUM_VER}.tar.gz"
-+VSCODIUM_LINUX_ARMV7L_SHA256=$(nix-prefetch-url ${VSCODIUM_LINUX_ARMV7L_URL})
-+sed -i "s/armv7l-linux = \".\{52\}\"/armv7l-linux = \"${VSCODIUM_LINUX_ARMV7L_SHA256}\"/" "$ROOT/vscodium.nix"
++    # Start VSCodium with that file
++    machine.succeed("su - alice -c 'codium foo.txt' &")
++
++    # Wait for the window to appear
++    machine.wait_for_text("VSCodium")
++
++    # Add a line
++    machine.send_key("ret")
++
++    # Save file
++    machine.send_key("ctrl-s")
++
++    # Wait until the file has been saved
++    machine.sleep(1)
++
++    # Now the file is 2 lines long
++    assert "2 foo.txt" in machine.succeed(
++        "su - alice -c 'wc foo.txt -l'"
++    ), "File has wrong length"
++
++    machine.screenshot("VSCodium")
++  '';
++})
+diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+index 57bd73d60192..3a12238824b8 100644
+--- a/pkgs/applications/editors/vscode/generic.nix
++++ b/pkgs/applications/editors/vscode/generic.nix
+@@ -3,6 +3,9 @@
+ , gtk2, atomEnv, at-spi2-atk, autoPatchelfHook
+ , systemd, fontconfig
+ 
++# Populate passthru.tests
++, tests
++
+ # Attributes inherit from specific versions
+ , version, src, meta, sourceRoot
+ , executableName, longName, shortName, pname
+@@ -16,7 +19,7 @@ in
+     inherit pname version src sourceRoot;
+ 
+     passthru = {
+-      inherit executableName;
++      inherit executableName tests;
+     };
+ 
+     desktopItem = makeDesktopItem {
 diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-index 68cfce912aa8..018cd710753c 100644
+index 018cd710753c..972e96d81283 100644
 --- a/pkgs/applications/editors/vscode/vscodium.nix
 +++ b/pkgs/applications/editors/vscode/vscodium.nix
-@@ -6,6 +6,8 @@ let
-   plat = {
-     x86_64-linux = "linux-x64";
-     x86_64-darwin = "darwin";
-+    aarch64-linux = "linux-arm64";
-+    armv7l-linux = "linux-armhf";
-   }.${system};
+@@ -1,4 +1,4 @@
+-{ stdenv, callPackage, fetchurl }:
++{ lib, stdenv, callPackage, fetchurl, nixosTests }:
  
-   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
-@@ -13,11 +15,15 @@ let
-   sha256 = {
-     x86_64-linux = "1ckg279vvg8h1n8ippa9vlyw4vk3frinb6fvvi47zggs31168m7b";
-     x86_64-darwin = "168g34v2b8r1pdbnqrs0c0k9aa60n5rspixziywnq7m61i23nlgd";
-+    aarch64-linux = "1cd4sg6k7sqmj3yzmprq1rz928bvc3zrch8agfd8zfap1d6nfaal";
-+    armv7l-linux = "0f8z4lws027dyqhcrkzm9rvifwid5m0icprg0xk01l7y18n3q923";
-   }.${system};
- 
-   sourceRoot = {
-     x86_64-linux = ".";
-     x86_64-darwin = "";
-+    aarch64-linux = ".";
-+    armv7l-linux = ".";
-   }.${system};
- in
-   callPackage ./generic.nix rec {
-@@ -55,6 +61,6 @@ in
-       downloadPage = "https://github.com/VSCodium/vscodium/releases";
-       license = licenses.mit;
-       maintainers = with maintainers; [ synthetica turion ];
--      platforms = [ "x86_64-linux" "x86_64-darwin" ];
-+      platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "armv7l-linux" ];
+ let
+   inherit (stdenv.hostPlatform) system;
+@@ -45,7 +45,9 @@ in
+       inherit sha256;
      };
-   }
+ 
+-    meta = with stdenv.lib; {
++    tests = nixosTests.vscodium;
++
++    meta = with lib; {
+       description = ''
+         Open source source code editor developed by Microsoft for Windows,
+         Linux and macOS (VS Code without MS branding/telemetry/licensing)
