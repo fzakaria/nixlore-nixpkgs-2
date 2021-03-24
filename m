@@ -1,35 +1,38 @@
-From: "endorama" <endorama@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] go-task: fix some whitespaces
-Date: Wed, 24 Mar 2021 10:49:38 +0000
-Message-ID: <117455.patch.54996dfdc9c4@nixpkgs.nixlore.dev>
-In-Reply-To: <117455@nixpkgs.nixlore.dev>
-References: <117455@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/redis: add option and change access to directories
+Date: Wed, 24 Mar 2021 10:52:10 +0000
+Message-ID: <117456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117455/commits/54996dfdc9c454931bb625e846e553642c0247f7
-X-GitHub-Login: endorama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117456
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/go-task/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- nixos/redis: add option unixSocketPerm
+- nixos/redis: allow access to runtime and state directories to only redis group
 
-diff --git a/pkgs/development/tools/go-task/default.nix b/pkgs/development/tools/go-task/default.nix
-index bf29df8292de..d2ea8a4f6bd5 100644
---- a/pkgs/development/tools/go-task/default.nix
-+++ b/pkgs/development/tools/go-task/default.nix
-@@ -20,10 +20,10 @@ buildGoModule rec {
-   buildFlagsArray = [
-     "-ldflags=-s -w -X main.version=${version}"
-   ];
--  
-+
-   postInstall = ''
-     ln -s $out/bin/task $out/bin/go-task
--  '';  
-+  '';
- 
-   meta = with lib; {
-     homepage = "https://taskfile.dev/";
+###### Motivation for this change
+Added option unixSocketPerm.
+Allow access to runtime and state directories to only redis group.
+
+cc @aanderse @Mic92 @dasJ
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117456
+base-commit: 94fa194b9fb77ab953805e83ba80b5837499b96f
