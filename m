@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] python3Packages.sunpy: 2.0.7 -> 2.1.2
-Date: Wed, 24 Mar 2021 19:11:02 +0000
-Message-ID: <117506.patch.8d71221b1895@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] python3Packages.supervisor: 4.2.1 -> 4.2.2
+Date: Wed, 24 Mar 2021 19:11:03 +0000
+Message-ID: <117506.patch.22ebfb52f3b6@nixpkgs.nixlore.dev>
 In-Reply-To: <117506@nixpkgs.nixlore.dev>
 References: <117506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/8d71221b1895ed25bc3c27228cb4832c62e3c27c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/22ebfb52f3b653f5d07133962f6d7cdf5d91187a
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sunpy/default.nix | 4 ++--
+ pkgs/development/python-modules/supervisor/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sunpy/default.nix b/pkgs/development/python-modules/sunpy/default.nix
-index 3ad8b6fea1d7..dfa612a64943 100644
---- a/pkgs/development/python-modules/sunpy/default.nix
-+++ b/pkgs/development/python-modules/sunpy/default.nix
-@@ -29,12 +29,12 @@
+diff --git a/pkgs/development/python-modules/supervisor/default.nix b/pkgs/development/python-modules/supervisor/default.nix
+index 10c8f28e4463..9e98f74c33ae 100644
+--- a/pkgs/development/python-modules/supervisor/default.nix
++++ b/pkgs/development/python-modules/supervisor/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "sunpy";
--  version = "2.0.7";
-+  version = "2.1.2";
-   disabled = pythonOlder "3.6";
+   pname = "supervisor";
+-  version = "4.2.1";
++  version = "4.2.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "d13ac67c14ea825652dc3e12c4c627e782e8e843e96a1d54440d39dd2ceb6a5c";
-+    sha256 = "8bbc440e606a4f3fcbd1441150d81da6f0208adace9dc06f6afd2c9cb7c08908";
+-    sha256 = "c479c875853e9c013d1fa73e529fd2165ff1ecaecc7e82810ba57e7362ae984d";
++    sha256 = "5b2b8882ec8a3c3733cce6965cc098b6d80b417f21229ab90b18fe551d619f90";
    };
  
-   nativeBuildInputs = [
+   # wants to write to /tmp/foo which is likely already owned by another
