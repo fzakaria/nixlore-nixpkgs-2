@@ -1,12 +1,12 @@
 From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/hledger-web: add stateDir, use own user, fix ExecStart
-Date: Wed, 24 Mar 2021 14:58:55 +0000
-Message-ID: <116107.rc600562721@nixpkgs.nixlore.dev>
-In-Reply-To: <116107.rc597254210@nixpkgs.nixlore.dev>
-References: <116107@nixpkgs.nixlore.dev> <116107.rc597254210@nixpkgs.nixlore.dev>
+Date: Wed, 24 Mar 2021 14:59:07 +0000
+Message-ID: <116107.rc600562994@nixpkgs.nixlore.dev>
+In-Reply-To: <116107.rc597254337@nixpkgs.nixlore.dev>
+References: <116107@nixpkgs.nixlore.dev> <116107.rc597254337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116107#discussion_r600562721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116107#discussion_r600562994
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/hledger-web.nix b/nixos/modules/services/web-apps/hledger-web.nix
 > @@ -50,28 +74,60 @@ in {
 > [...]
->    config = mkIf cfg.enable {
-> -    systemd.services.hledger-web = {
-> +
 > +    users.extraUsers.hledger = {
 > +      name = "hledger";
 > +      group = "hledger";
 > +      home = cfg.stateDir;
 > +      createHome = true;
+> +    };
+> +
+> +    users.extraGroups.hledger = {};
 
-Thanks, I used your suggestion.
+Done :+1:
