@@ -1,32 +1,35 @@
-From: "karthikiyengar" <karthikiyengar@users.noreply.github.com>
+From: "Karthik Iyengar" <hello@kiyengar.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] unipicker: init at 767571c
-Date: Wed, 24 Mar 2021 20:07:44 +0000
-Message-ID: <117511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add kiyengar
+Date: Wed, 24 Mar 2021 20:07:45 +0000
+Message-ID: <117511.patch.c17c39cc611c@nixpkgs.nixlore.dev>
+In-Reply-To: <117511@nixpkgs.nixlore.dev>
+References: <117511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117511/commits/c17c39cc611cfd0058417cc6a3431ead85ad3c1a
 X-GitHub-Login: karthikiyengar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Introduces a new package for unipicker: https://github.com/jeremija/unipicker
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117511
-base-commit: 9031057b0e6642e61c74b3e3c97b4e80a8db1dd6
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6270ac778aea..97d8f6c1a230 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5038,6 +5038,12 @@
+       fingerprint = "8992 44FC D291 5CA2 0A97  802C 156C 88A5 B0A0 4B2A";
+     }];
+   };
++  kiyengar = {
++    email = "hello@kiyengar.net";
++    github = "karthikiyengar";
++    githubId = 8260207;
++    name = "Karthik Iyengar";
++  };
+   kkallio = {
+     email = "tierpluspluslists@gmail.com";
+     name = "Karn Kallio";
