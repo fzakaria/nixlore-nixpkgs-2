@@ -1,91 +1,57 @@
 From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tachyon: 0.99b2 -> 0.99b6
-Date: Wed, 24 Mar 2021 12:45:18 +0000
-Message-ID: <117465.patch.ef4b0a00dc84@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tachyon: disable threading on aarch64 to avoid sage test hangs
+Date: Wed, 24 Mar 2021 12:45:19 +0000
+Message-ID: <117465.patch.7389afce90b3@nixpkgs.nixlore.dev>
 In-Reply-To: <117465@nixpkgs.nixlore.dev>
 References: <117465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117465/commits/ef4b0a00dc84f619ab1afe5567d211e16686cea9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117465/commits/7389afce90b3b1b8ffa0701b46cd58a5a0e47faa
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/tachyon/default.nix |  4 ++--
- .../libraries/tachyon/no-absolute-paths.patch | 21 +++++++++++--------
- 2 files changed, 14 insertions(+), 11 deletions(-)
+ pkgs/development/libraries/tachyon/default.nix      | 7 +++++--
+ pkgs/development/libraries/tachyon/make-archs.patch | 8 ++++----
+ 2 files changed, 9 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/libraries/tachyon/default.nix b/pkgs/development/libraries/tachyon/default.nix
-index f536442295ef..10b12c5b5583 100644
+index 10b12c5b5583..47cebd62df65 100644
 --- a/pkgs/development/libraries/tachyon/default.nix
 +++ b/pkgs/development/libraries/tachyon/default.nix
-@@ -13,10 +13,10 @@ assert stdenv.isDarwin -> Carbon != null;
- 
- stdenv.mkDerivation rec {
-   pname = "tachyon";
--  version = "0.99b2";
-+  version = "0.99b6";
-   src = fetchurl {
-     url = "http://jedi.ks.uiuc.edu/~johns/tachyon/files/${version}/${pname}-${version}.tar.gz";
--    sha256 = "04m0bniszyg7ryknj8laj3rl5sspacw5nr45x59j2swcsxmdvn1v";
-+    sha256 = "15wv2748ngk2iid798a774sjxhhijq7kjm32yl897x54fsfazp7l";
-   };
-   buildInputs = lib.optionals stdenv.isDarwin [
-     Carbon
-diff --git a/pkgs/development/libraries/tachyon/no-absolute-paths.patch b/pkgs/development/libraries/tachyon/no-absolute-paths.patch
-index faa3810fb5c6..8ebc6560405b 100644
---- a/pkgs/development/libraries/tachyon/no-absolute-paths.patch
-+++ b/pkgs/development/libraries/tachyon/no-absolute-paths.patch
-@@ -1,5 +1,4 @@
- diff --git a/unix/Make-config b/unix/Make-config
--index ee4f388..c1d51d4 100644
- --- a/unix/Make-config
- +++ b/unix/Make-config
- @@ -18,7 +18,7 @@
-@@ -11,7 +10,7 @@ index ee4f388..c1d51d4 100644
+@@ -36,8 +36,11 @@ stdenv.mkDerivation rec {
+   '';
+   arch = if stdenv.hostPlatform.system == "x86_64-linux"   then "linux-64-thr"  else
+          if stdenv.hostPlatform.system == "i686-linux"     then "linux-thr"     else
+-         if stdenv.hostPlatform.system == "aarch64-linux"  then "linux-arm-thr" else
+-         if stdenv.hostPlatform.system == "armv7l-linux"   then "linux-arm-thr" else
++         # 2021-03-29: multithread (-DTHR -D_REENTRANT) was disabled on linux-arm
++         # because it caused Sage's 3D plotting tests to hang indefinitely.
++         # see https://github.com/NixOS/nixpkgs/pull/117465
++         if stdenv.hostPlatform.system == "aarch64-linux"  then "linux-arm"     else
++         if stdenv.hostPlatform.system == "armv7l-linux"   then "linux-arm"     else
+          if stdenv.hostPlatform.system == "x86_64-darwin"  then "macosx-thr"    else
+          if stdenv.hostPlatform.system == "i686-darwin"    then "macosx-64-thr" else
+          if stdenv.hostPlatform.system == "i686-cygwin"    then "win32"         else
+diff --git a/pkgs/development/libraries/tachyon/make-archs.patch b/pkgs/development/libraries/tachyon/make-archs.patch
+index cf83f8c8c31c..ee81681e101f 100644
+--- a/pkgs/development/libraries/tachyon/make-archs.patch
++++ b/pkgs/development/libraries/tachyon/make-archs.patch
+@@ -22,11 +22,11 @@ index 08afb85..dbeb691 100644
+  	"RANLIB = ranlib" \
+  	"LIBS = -L. -ltachyon $(MISCLIB) -lm -lpthread"
   
-  
-  
--@@ -30,7 +30,7 @@ SHELL=/bin/sh
-+@@ -30,7 +30,7 @@
-  
-  # The following line should be set to -Ixxx where xxx is your X11 include path
-  # Sun puts X11 in /usr/openwin/xxx
-@@ -20,16 +19,20 @@ index ee4f388..c1d51d4 100644
-  
-  # Others typically use /usr/X11 or /usr/X11R6
-  #X11INC= -I/usr/X11
--@@ -57,7 +57,7 @@ X11LIB= -lX11
-+@@ -105,9 +105,9 @@
-  ##########################################################################
-- 
-- # Standard MPICH installation location
-+ # Customize MPI directories and includes as-needed.
-+ # A typical MPICH installation location:
- -MPIDIR=/usr/local/mpi
-+-MPIINC=$(MPIDIR)/include
-+-MPILIB=$(MPIDIR)/lib
- +# MPIDIR=/usr/local/mpi
-++# MPIINC=$(MPIDIR)/include
-++# MPILIB=$(MPIDIR)/lib
-  
-- # UMR CS Dept
-- #MPIDIR=/software/all/mpi
--@@ -108,9 +108,9 @@ MBOX=
-+ # MPI defines and any flags needed by the local installation.
-+ # Always list -DMPI at a minimum.  
-+@@ -166,9 +166,9 @@
-  #   http://www.ijg.org/files/
-  ##########################################################################
-  # Uncomment the following lines to disable JPEG support
-@@ -42,7 +45,7 @@ index ee4f388..c1d51d4 100644
-  
-  # Uncomment the following lines to enable JPEG support
-  #USEJPEG= -DUSEJPEG
--@@ -128,9 +128,9 @@ JPEGLIB=
-+@@ -186,9 +186,9 @@
-  #   http://www.libpng.org/
-  ##########################################################################
-  # Uncomment the following lines to disable PNG support
+-+# Linux Arm using gcc, with threads
+-+linux-arm-thr:
+++# Linux Arm using gcc
+++linux-arm:
+ +	$(MAKE) all \
+-+	"ARCH = linux-arm-thr" \
+-+	"CFLAGS = -Wall -O3 -fomit-frame-pointer -ffast-math -DLinux -DTHR -D_REENTRANT $(MISCFLAGS)" \
+++	"ARCH = linux-arm" \
+++	"CFLAGS = -Wall -O3 -fomit-frame-pointer -ffast-math -DLinux $(MISCFLAGS)" \
+ +	"ARFLAGS = r" \
+ +	"STRIP = strip" \
+ +	"RANLIB = ranlib" \
