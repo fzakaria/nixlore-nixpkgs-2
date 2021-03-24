@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mksh: fix license
-Date: Tue, 23 Mar 2021 19:07:03 +0000
-Message-ID: <117048.merged.1616526423@nixpkgs.nixlore.dev>
-In-Reply-To: <117048@nixpkgs.nixlore.dev>
-References: <117048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-backup: init at 0.39.0
+Date: Wed, 24 Mar 2021 12:02:12 +0000
+Message-ID: <116976.merged.1616587332@nixpkgs.nixlore.dev>
+In-Reply-To: <116976@nixpkgs.nixlore.dev>
+References: <116976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117048
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116976
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d709f381abaefa1cc5616164b1b72178c2d1a69.
+Merged into master as a710de5592ebfa0b0b1bef0b0b3feb9174303ac7.
