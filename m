@@ -1,31 +1,19 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "kfollesdal" <kfollesdal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/wireguard: don't use alias
-Date: Wed, 24 Mar 2021 10:28:22 +0000
-Message-ID: <117454.patch.683f374529e4@nixpkgs.nixlore.dev>
-In-Reply-To: <117454@nixpkgs.nixlore.dev>
-References: <117454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.databricks-connect: 7.3.10 -> 8.1.0
+Date: Wed, 24 Mar 2021 10:34:12 +0000
+Message-ID: <117395.c805698796@nixpkgs.nixlore.dev>
+In-Reply-To: <117395@nixpkgs.nixlore.dev>
+References: <117395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117454/commits/683f374529e48b0a271c27813720ed208c55d0ee
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117395#issuecomment-805698796
+X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/wireguard.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@jonringer I did not have time to test before the PR got merged. But have now tested databricks-connect, works fine. 
 
-diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
-index e07020349cf4..9f76f7f7cd0a 100644
---- a/nixos/modules/services/networking/wireguard.nix
-+++ b/nixos/modules/services/networking/wireguard.nix
-@@ -238,7 +238,7 @@ let
-         wantedBy = [ "wireguard-${name}.service" ];
-         requiredBy = [ "wireguard-${name}.service" ];
-         before = [ "wireguard-${name}.service" ];
--        path = with pkgs; [ wireguard ];
-+        path = with pkgs; [ wireguard-tools ];
- 
-         serviceConfig = {
-           Type = "oneshot";
+But this is bump from 7.3 that is LTS for Databricks Runtime to new runtime version 8.1. databricks-connect 8.1 do not work on Databricks Runtime 7.3, when I tested. 7.3 is probably what most people use at the moment.
+
+Maybe split in two packages? For example databricks-connect_7 and databricks-connect_8? Or should we just let it be as it is and people just pinn right version of nixpkgs? What are the practice for this with other packages in nixpkgs?
