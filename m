@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] python3Packages.pynamodb: 4.3.3 -> 5.0.3
-Date: Wed, 24 Mar 2021 09:42:10 +0000
-Message-ID: <117452.patch.9512cbf2b272@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] python3Packages.pynisher: 0.6.3 -> 0.6.4
+Date: Wed, 24 Mar 2021 09:42:11 +0000
+Message-ID: <117452.patch.1000eff51087@nixpkgs.nixlore.dev>
 In-Reply-To: <117452@nixpkgs.nixlore.dev>
 References: <117452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452/commits/9512cbf2b272b047e16f0641174a711698342f88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452/commits/1000eff51087e81579201d3f65bd5df1f03b0219
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pynamodb/default.nix | 4 ++--
+ pkgs/development/python-modules/pynisher/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pynamodb/default.nix b/pkgs/development/python-modules/pynamodb/default.nix
-index 53df38b5836b..5237ce99557d 100644
---- a/pkgs/development/python-modules/pynamodb/default.nix
-+++ b/pkgs/development/python-modules/pynamodb/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/pynisher/default.nix b/pkgs/development/python-modules/pynisher/default.nix
+index 28e9922e1720..a908945fad5d 100644
+--- a/pkgs/development/python-modules/pynisher/default.nix
++++ b/pkgs/development/python-modules/pynisher/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "pynamodb";
--  version = "4.3.3";
-+  version = "5.0.3";
+   pname = "pynisher";
+-  version = "0.6.3";
++  version = "0.6.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "ced47c200073dbbfafb10b26931b9c9bf3c6b898f41dffa3676f5c2e2eddc2f0";
-+    sha256 = "01741df673abb518d5cf9f00223a227f5d0ab9e0a6b19e444ceb38d497019f31";
+-    sha256 = "e4e1d9366fc4ca60b4b2354b6d12e65600600a8c7bf4392c84f2f4ff4abc85ff";
++    sha256 = "111d91aad471375c0509a912415ff90053ef909100facf412511383af107c124";
    };
  
-   propagatedBuildInputs = [ python-dateutil botocore ];
+   propagatedBuildInputs = [ psutil docutils ];
