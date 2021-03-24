@@ -1,42 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wtf: 0.35.0 -> 0.36.0
-Date: Wed, 24 Mar 2021 23:05:07 +0000
-Message-ID: <117533.patch.d15809f5a6ca@nixpkgs.nixlore.dev>
-In-Reply-To: <117533@nixpkgs.nixlore.dev>
-References: <117533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.solaredge: init at 0.0.4
+Date: Wed, 24 Mar 2021 23:08:35 +0000
+Message-ID: <117534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117533/commits/d15809f5a6ca8ba95683d6b859182d508234a65e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117534
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/wtf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Python wrapper for Solaredge monitoring service
 
-diff --git a/pkgs/applications/misc/wtf/default.nix b/pkgs/applications/misc/wtf/default.nix
-index 4a7b7ad63b75..962059600a4c 100644
---- a/pkgs/applications/misc/wtf/default.nix
-+++ b/pkgs/applications/misc/wtf/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "wtf";
--  version = "0.35.0";
-+  version = "0.36.0";
- 
-   src = fetchFromGitHub {
-     owner = "wtfutil";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-xzMXbF0M7asZtyo8DmM5yyNoHKy0H6amRDhu6hjHgq4=";
-+    sha256 = "sha256-JVHcunpS+2/0d7XaUZ95m9QpVHCG1Tq8LJ9KNURSRy8=";
-    };
- 
--  vendorSha256 = "sha256-6ij0NQMjDnZJhuqkUR7MdBLAMS5Xa2HKIgQjegKJyvc=";
-+  vendorSha256 = "sha256-4uRhbRPfCRYwFlfucXOYhLruj7hkV4G9Sxjh9yQkDEQ=";
- 
-   doCheck = false;
- 
+https://github.com/bertouttier/solaredge
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117534
+base-commit: 366ad2f4d801e22a0f1ff50178fa4f078af706da
