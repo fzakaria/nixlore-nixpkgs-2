@@ -1,35 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python3Packages.smmap: 3.0.5 -> 4.0.0
-Date: Wed, 24 Mar 2021 09:43:10 +0000
-Message-ID: <117452.patch.2daa0177bcb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python3Packages.snowballstemmer: 2.0.0 -> 2.1.0
+Date: Wed, 24 Mar 2021 09:43:11 +0000
+Message-ID: <117452.patch.94039ffdce93@nixpkgs.nixlore.dev>
 In-Reply-To: <117452@nixpkgs.nixlore.dev>
 References: <117452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452/commits/2daa0177bcb1fc295a8cb0b7fd5bcae948754950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452/commits/94039ffdce936582cb12a07485d8d5851c69c193
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/smmap/default.nix | 4 ++--
+ pkgs/development/python-modules/snowballstemmer/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/smmap/default.nix b/pkgs/development/python-modules/smmap/default.nix
-index 1b0f310f4251..800cf0842582 100644
---- a/pkgs/development/python-modules/smmap/default.nix
-+++ b/pkgs/development/python-modules/smmap/default.nix
-@@ -2,10 +2,10 @@
+diff --git a/pkgs/development/python-modules/snowballstemmer/default.nix b/pkgs/development/python-modules/snowballstemmer/default.nix
+index 84b2bb2e1435..5f3029de2a70 100644
+--- a/pkgs/development/python-modules/snowballstemmer/default.nix
++++ b/pkgs/development/python-modules/snowballstemmer/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "smmap";
--  version = "3.0.5";
-+  version = "4.0.0";
+   pname = "snowballstemmer";
+-  version = "2.0.0";
++  version = "2.1.0";
+ 
    src = fetchPypi {
      inherit pname version;
--    sha256 = "84c2751ef3072d4f6b2785ec7ee40244c6f45eb934d9e543e2c51f1bd3d54c50";
-+    sha256 = "7e65386bd122d45405ddf795637b7f7d2b532e7e401d46bbe3fb49b9986d5182";
+-    sha256 = "df3bac3df4c2c01363f3dd2cfa78cce2840a79b9f1c2d2de9ce8d31683992f52";
++    sha256 = "e997baa4f2e9139951b6f4c631bad912dfd3c792467e2f03d7239464af90e914";
    };
  
-   checkInputs = [ nosexcover ];
+   # No tests included
