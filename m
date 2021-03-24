@@ -1,32 +1,44 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] GNOME 40 fixups
-Date: Wed, 24 Mar 2021 23:08:52 +0000
-Message-ID: <117535@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/5]_fixup!_gnome3.gnome-session:_3.38.0_=E2=86=92_40.be?= =?utf-8?q?ta?=
+Date: Wed, 24 Mar 2021 23:08:53 +0000
+Message-ID: <117535.patch.4232944c9a2c@nixpkgs.nixlore.dev>
+In-Reply-To: <117535@nixpkgs.nixlore.dev>
+References: <117535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117535/commits/4232944c9a2c3a482aa8039cb6c94ebebbcc814e
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-For #117081
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117535
-base-commit: db4b9d8b96dda50254085b0289b1cc182cee790f
+ pkgs/desktops/gnome-3/core/gnome-session/default.nix | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/core/gnome-session/default.nix b/pkgs/desktops/gnome-3/core/gnome-session/default.nix
+index 0b06a516acaa..607f9410b934 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-session/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-session/default.nix
+@@ -1,7 +1,6 @@
+ { fetchurl, lib, stdenv, substituteAll, meson, ninja, pkg-config, gnome3, glib, gtk3, gsettings-desktop-schemas
+ , gnome-desktop, dbus, json-glib, libICE, xmlto, docbook_xsl, docbook_xml_dtd_412, python3
+-, libxslt, gettext, makeWrapper, systemd, xorg, epoxy, gnugrep, bash, gnome-session-ctl
+-, fetchpatch }:
++, libxslt, gettext, makeWrapper, systemd, xorg, epoxy, gnugrep, bash, gnome-session-ctl }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-session";
+@@ -22,12 +21,6 @@ stdenv.mkDerivation rec {
+       grep = "${gnugrep}/bin/grep";
+       bash = "${bash}/bin/bash";
+     })
+-    # Fixes 2 minute delay at poweroff.
+-    # https://gitlab.gnome.org/GNOME/gnome-session/issues/74
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/gnome-session/-/commit/9de6e40f12e8878f524f8d429d85724c156a0517.diff";
+-      sha256 = "19vrjdf7d6dfl7sqxvbc5h5lcgk1krgzg5rkssrdzd1h4ma6y8fz";
+-    })
+   ];
+ 
+   mesonFlags = [ "-Dsystemd=true" "-Dsystemd_session=default" ];
