@@ -1,33 +1,42 @@
-From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
+From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [20.09] vscodium: 1.51.1 -> 1.54.3
-Date: Wed, 24 Mar 2021 05:04:30 +0000
-Message-ID: <117442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] vscodium: 1.51.1 -> 1.52.1
+Date: Wed, 24 Mar 2021 05:04:31 +0000
+Message-ID: <117442.patch.5930a89db970@nixpkgs.nixlore.dev>
+In-Reply-To: <117442@nixpkgs.nixlore.dev>
+References: <117442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117442/commits/5930a89db970db2f0eb3b54db345b3733d682164
 X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrade vscodium to latest stable release 1.54.3
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117442
-base-commit: 0120f5e5b58e88b783b8149ed271a002e19babd3
+ pkgs/applications/editors/vscode/vscodium.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
+index b8ca7e3f262e..68cfce912aa8 100644
+--- a/pkgs/applications/editors/vscode/vscodium.nix
++++ b/pkgs/applications/editors/vscode/vscodium.nix
+@@ -11,8 +11,8 @@ let
+   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
+ 
+   sha256 = {
+-    x86_64-linux = "0hn4pqmabz3qf3bbqnn1fz7fcgzdkp2lwr2yzgmx8hhh3cff8bnb";
+-    x86_64-darwin = "1x3wx0d99ihyya0n89qclc3jlhh0m72hs8hj7l0h3z6zmh6q2vzv";
++    x86_64-linux = "1ckg279vvg8h1n8ippa9vlyw4vk3frinb6fvvi47zggs31168m7b";
++    x86_64-darwin = "168g34v2b8r1pdbnqrs0c0k9aa60n5rspixziywnq7m61i23nlgd";
+   }.${system};
+ 
+   sourceRoot = {
+@@ -27,7 +27,7 @@ in
+ 
+     # Please backport all compatible updates to the stable release.
+     # This is important for the extension ecosystem.
+-    version = "1.51.1";
++    version = "1.52.1";
+     pname = "vscodium";
+ 
+     executableName = "codium";
