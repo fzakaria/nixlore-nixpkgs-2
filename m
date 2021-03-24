@@ -1,20 +1,24 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xmlschema: 1.4.1 -> 1.5.3
-Date: Wed, 24 Mar 2021 06:17:51 +0000
-Message-ID: <117445.c805533922@nixpkgs.nixlore.dev>
-In-Reply-To: <117445@nixpkgs.nixlore.dev>
-References: <117445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.azure-eventgrid: 4.0.0 -> 4.1.0
+Date: Wed, 24 Mar 2021 06:18:59 +0000
+Message-ID: <117446.r619359353@nixpkgs.nixlore.dev>
+In-Reply-To: <117446@nixpkgs.nixlore.dev>
+References: <117446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117445#issuecomment-805533922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117446#pullrequestreview-619359353
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-https://github.com/NixOS/nixpkgs/pull/117445
+Approved.
 
-9 packages built:
-matrix-synapse python38Packages.fints python38Packages.pysaml2 python38Packages.sepaxml python38Packages.xmlschema python39Packages.fints python39Packages.pysaml2 python39Packages.sepaxml python39Packages.xmlschema
-```
+LGTM
+
+Result of nixpkgs-review pr 117446 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python38Packages.azure-eventgrid
+- python39Packages.azure-eventgrid
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
