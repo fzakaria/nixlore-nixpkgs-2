@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python3Packages.pymetar: 1.1 -> 1.2
-Date: Wed, 24 Mar 2021 19:09:36 +0000
-Message-ID: <117506.patch.44a2f6ad0053@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python3Packages.PyMySQL: 0.10.1 -> 1.0.2
+Date: Wed, 24 Mar 2021 19:09:37 +0000
+Message-ID: <117506.patch.521f96d82d85@nixpkgs.nixlore.dev>
 In-Reply-To: <117506@nixpkgs.nixlore.dev>
 References: <117506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/44a2f6ad0053f826f430265691930947fc406b06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506/commits/521f96d82d85627e4ac258759cf95afcee8e22ac
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pymetar/default.nix | 4 ++--
+ pkgs/development/python-modules/pymysql/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymetar/default.nix b/pkgs/development/python-modules/pymetar/default.nix
-index 72a17f27dca9..ef5273936cf4 100644
---- a/pkgs/development/python-modules/pymetar/default.nix
-+++ b/pkgs/development/python-modules/pymetar/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/pymysql/default.nix b/pkgs/development/python-modules/pymysql/default.nix
+index c243bf8f9540..888b5b9d309c 100644
+--- a/pkgs/development/python-modules/pymysql/default.nix
++++ b/pkgs/development/python-modules/pymysql/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "pymetar";
--  version = "1.1";
-+  version = "1.2";
- 
-   disabled = !isPy3k;
+   pname = "PyMySQL";
+-  version = "0.10.1";
++  version = "1.0.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0y42l7mmp7jn4pzg66x3k57c6hqpxc22mgzgaqqpblkx2kzh42n9";
-+    sha256 = "f9a8caa21eff5367427da55a469ef396293ae4cc93797ab2f1a66a2924fbdc68";
+-    sha256 = "263040d2779a3b84930f7ac9da5132be0fefcd6f453a885756656103f8ee1fdd";
++    sha256 = "816927a350f38d56072aeca5dfb10221fe1dc653745853d30a216637f5d7ad36";
    };
  
-   checkPhase = ''
+   propagatedBuildInputs = [ cryptography ];
