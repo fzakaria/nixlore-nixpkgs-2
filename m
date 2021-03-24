@@ -1,32 +1,38 @@
-From: "xfnw" <xfnw@users.noreply.github.com>
+From: "xfnw" <xfnw@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pounce: 2.1p1 -> 2.3
-Date: Wed, 24 Mar 2021 16:32:42 +0000
-Message-ID: <117487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pounce: 2.1p1 -> 2.3
+Date: Wed, 24 Mar 2021 16:32:43 +0000
+Message-ID: <117487.patch.ec3d91d775f3@nixpkgs.nixlore.dev>
+In-Reply-To: <117487@nixpkgs.nixlore.dev>
+References: <117487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117487/commits/ec3d91d775f32f2eb0b30183b7897b13a8aa51bb
 X-GitHub-Login: xfnw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updates
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117487
-base-commit: 8139750f2b03ee32cef8b43e421e002e8d1ed6c3
+ pkgs/servers/pounce/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/pounce/default.nix b/pkgs/servers/pounce/default.nix
+index 65b1cbc7ddfc..3ff6b112a978 100644
+--- a/pkgs/servers/pounce/default.nix
++++ b/pkgs/servers/pounce/default.nix
+@@ -1,12 +1,12 @@
+-{ lib, stdenv, libressl, fetchzip, fetchpatch, pkg-config }:
++{ lib, stdenv, libressl, fetchzip, pkg-config }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "pounce";
+-  version = "2.1p1";
++  version = "2.3";
+ 
+   src = fetchzip {
+     url = "https://git.causal.agency/pounce/snapshot/pounce-${version}.tar.gz";
+-    sha256 = "1gphia45swj4ws6nrklqg1hvjrc6yw921v0pf29cvjhwrfl6dl0h";
++    sha256 = "0pk3kwr6k6dz2vdx1kyv7mhj756j4bwsmdlmjzhh8ghczjqp2s2x";
+   };
+ 
+   buildInputs = [ libressl ];
