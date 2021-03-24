@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] system76-firmware: remove aarch64-linux support
-Date: Wed, 24 Mar 2021 17:45:44 +0000
-Message-ID: <116108.rc600719290@nixpkgs.nixlore.dev>
+Date: Wed, 24 Mar 2021 18:13:29 +0000
+Message-ID: <116108.rc600740014@nixpkgs.nixlore.dev>
 In-Reply-To: <116108.rc593508828@nixpkgs.nixlore.dev>
 References: <116108@nixpkgs.nixlore.dev> <116108.rc593508828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116108#discussion_r600719290
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116108#discussion_r600740014
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    platforms = lib.platforms.linux;
 > +    license = licenses.gpl3;
 
-It does not mention later anywhere so it is gpl3Only.
+I have changed license to gpl3Only.
