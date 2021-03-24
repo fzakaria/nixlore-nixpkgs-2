@@ -1,79 +1,46 @@
 From: "Matt Votava" <mvnetbiz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libpst: build as shared library
-Date: Wed, 24 Mar 2021 00:08:25 +0000
-Message-ID: <117424.patch.59540af4ba26@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] evolution: enable importing Outlook .pst data files
+Date: Wed, 24 Mar 2021 00:08:26 +0000
+Message-ID: <117424.patch.bb60fd8592c9@nixpkgs.nixlore.dev>
 In-Reply-To: <117424@nixpkgs.nixlore.dev>
 References: <117424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117424/commits/59540af4ba264a2cf45b67b85fb2bb81b75c6ebf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117424/commits/bb60fd8592c954ae0cbb114d62f6049c6b0b5f31
 X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libpst/default.nix | 34 +++++++++++++++----
- 1 file changed, 27 insertions(+), 7 deletions(-)
+ .../networking/mailreaders/evolution/evolution/default.nix     | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libpst/default.nix b/pkgs/development/libraries/libpst/default.nix
-index 40f6b3b1aee1..f27b58a02bb6 100644
---- a/pkgs/development/libraries/libpst/default.nix
-+++ b/pkgs/development/libraries/libpst/default.nix
-@@ -1,5 +1,15 @@
--{ lib, stdenv, fetchurl, autoreconfHook, boost, libgsf,
--  pkg-config, bzip2, xmlto, gettext, imagemagick, doxygen }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, autoreconfHook
-+, pkg-config
-+, bzip2
-+, doxygen
-+, gettext
-+, imagemagick
-+, libgsf
-+, xmlto
-+}:
- 
- stdenv.mkDerivation rec {
-   name = "libpst-0.6.75";
-@@ -9,14 +19,24 @@ stdenv.mkDerivation rec {
-     sha256 = "11wrf47i3brlxg25wsfz17373q7m5fpjxn2lr41dj252ignqzaac";
-   };
- 
--  nativeBuildInputs = [ autoreconfHook pkg-config ];
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-+    doxygen
-+    gettext
-+    xmlto
-+  ];
-+
-   buildInputs = [
--    boost libgsf bzip2
--    xmlto gettext imagemagick doxygen
-+    bzip2
-+    imagemagick
-+    libgsf
-   ];
- 
-   configureFlags = [
-     "--enable-python=no"
-+    "--disable-static"
-+    "--enable-libpst-shared"
-   ];
- 
-   doCheck = true;
-@@ -24,8 +44,8 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     homepage = "https://www.five-ten-sg.com/libpst/";
-     description = "A library to read PST (MS Outlook Personal Folders) files";
--    license = licenses.gpl2;
--    maintainers = [maintainers.tohl];
-+    license = licenses.gpl2Plus;
-+    maintainers = [ maintainers.tohl ];
-     platforms = platforms.unix;
-   };
- }
+diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
+index f6bea3c83574..e17507366ffa 100644
+--- a/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
++++ b/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
+@@ -10,6 +10,7 @@
+ , gtk3
+ , glib
+ , libnotify
++, libpst
+ , gspell
+ , evolution-data-server
+ , libgdata
+@@ -80,6 +81,7 @@ stdenv.mkDerivation rec {
+     libgweather
+     libical
+     libnotify
++    libpst
+     librsvg
+     libsecret
+     nspr
+@@ -99,7 +101,6 @@ stdenv.mkDerivation rec {
+   cmakeFlags = [
+     "-DENABLE_AUTOAR=OFF"
+     "-DENABLE_LIBCRYPTUI=OFF"
+-    "-DENABLE_PST_IMPORT=OFF"
+     "-DENABLE_YTNEF=OFF"
+     "-DWITH_SPAMASSASSIN=${spamassassin}/bin/spamassassin"
+     "-DWITH_SA_LEARN=${spamassassin}/bin/sa-learn"
