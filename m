@@ -1,24 +1,32 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.plexapi: 4.4.1 -> 4.5.0
-Date: Wed, 24 Mar 2021 05:25:00 +0000
-Message-ID: <117425.r619337669@nixpkgs.nixlore.dev>
-In-Reply-To: <117425@nixpkgs.nixlore.dev>
-References: <117425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.portalocker: 1.7.0 -> 2.2.1
+Date: Wed, 24 Mar 2021 05:29:57 +0000
+Message-ID: <117444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117425#pullrequestreview-619337669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117444
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+routine bump
 
-LGTM
+###### Things done
 
-Result of nixpkgs-review pr 117425 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- python38Packages.plexapi
-- python39Packages.plexapi
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117444
+base-commit: 48f244a518ddc0d7f7e297d9361f7e9599164415
