@@ -1,37 +1,76 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: =?utf-8?q?=D0=A1=D1=83=D1=85=D0=B0=D1=80=D0=B8=D0=BA?= <65870+suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sfizz: 0.4.0 -> 0.5.1
-Date: Wed, 24 Mar 2021 11:19:42 +0000
-Message-ID: <117460@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sfizz: 0.4.0 -> 0.5.1
+Date: Wed, 24 Mar 2021 11:19:43 +0000
+Message-ID: <117460.patch.347a704bf0fd@nixpkgs.nixlore.dev>
+In-Reply-To: <117460@nixpkgs.nixlore.dev>
+References: <117460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117460/commits/347a704bf0fd205af732394a9ae3f724082f5bb1
 X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The new version has new features, like a UI and tuning support.
-
-This PR is a draft because currently the plugin is unable to open a file dialog. It seems like it tries to run `zenity` but can not find it. I don't know how to fix this issue.
-
-cast @magnetophon
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117460
-base-commit: 41b1ad4dad8fc093e32060771f768cb84e970d9f
+ pkgs/applications/audio/sfizz/default.nix | 37 ++++++++++++++++++++---
+ 1 file changed, 33 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/audio/sfizz/default.nix b/pkgs/applications/audio/sfizz/default.nix
+index 85bc9e3542c6..153e52c82e17 100644
+--- a/pkgs/applications/audio/sfizz/default.nix
++++ b/pkgs/applications/audio/sfizz/default.nix
+@@ -1,20 +1,49 @@
+-{ lib, stdenv, fetchFromGitHub , cmake, libjack2, libsndfile, pkg-config }:
++{ lib, stdenv, fetchFromGitHub
++, libjack2, libsndfile, xorg, freetype, libxkbcommon
++, cairo, glib, gnome3, flac, libogg, libvorbis, libopus
++, cmake, pkg-config
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "sfizz";
+-  version = "0.4.0";
++  version = "0.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "sfztools";
+     repo = pname;
+     rev = version;
+-    sha256 = "0zpmvmh7n0064rxfqxb7z9rnz493k7yq7nl0vxppqnasg97jn5f3";
++    sha256 = "sha256-3RdY5+BPsdk6vctDy24w5aJsVOV9qzSgXs62Pm5UEKs=";
+     fetchSubmodules = true;
+   };
+ 
++  buildInputs = [
++    libjack2
++    libsndfile
++    flac
++    libogg
++    libvorbis
++    libopus
++    xorg.libX11
++    xorg.libxcb
++    xorg.libXau
++    xorg.libXdmcp
++    xorg.xcbutil
++    xorg.xcbutilcursor
++    xorg.xcbutilrenderutil
++    xorg.xcbutilkeysyms
++    xorg.xcbutilimage
++    libxkbcommon
++    cairo
++    glib
++    gnome3.zenity
++    freetype
++  ];
+   nativeBuildInputs = [ cmake pkg-config ];
+ 
+-  buildInputs = [ libjack2 libsndfile ];
++  postPatch = ''
++  substituteInPlace editor/external/vstgui4/vstgui/lib/platform/linux/x11fileselector.cpp \
++    --replace '"/usr/bin/zenity' '"${gnome3.zenity}/bin/zenity'
++  '';
+ 
+   cmakeFlags = [
+     "-DCMAKE_BUILD_TYPE=Release"
