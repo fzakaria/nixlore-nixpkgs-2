@@ -1,27 +1,45 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "miniBill" <miniBill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kodi.packages.pvr-iptvsimple: 7.4.2 -> 7.5.1
-Date: Wed, 24 Mar 2021 12:00:03 +0000
-Message-ID: <117430.rc600412671@nixpkgs.nixlore.dev>
-In-Reply-To: <117430.patch.af6275a05b25@nixpkgs.nixlore.dev>
-References: <117430@nixpkgs.nixlore.dev> <117430.patch.af6275a05b25@nixpkgs.nixlore.dev>
+Subject: Vscode fails to install
+Date: Wed, 24 Mar 2021 12:03:00 +0000
+Message-ID: <117463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117430#discussion_r600412671
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117463
+X-GitHub-Login: miniBill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi-packages/inputstream-ffmpegdirect/default.nix b/pkgs/applications/video/kodi-packages/inputstream-ffmpegdirect/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "xbmc";
-> +    repo = "inputstream.ffmpegdirect";
-> +    rev = "${version}-${rel}";
-> +    sha256 = "1ppvs6zybbi73zq1qh8klyhj99byh61c6nijmb1gd5yhg7cywf72";
-> +  };
-> +
-> +  extraBuildInputs = [ bzip2 zlib kodi.ffmpeg ];
+**Describe the bug**
+Vscode fails to install because `vscode-update.azurewebsites.net` no longer exists.
 
-This is that all packages use the same ffmpeg?
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix-shell -p vscode`
+
+**Expected behavior**
+Vscode gets downloaded
+
+**Notify maintainers**
+@Synthetica9 @eadwu 
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.99, NixOS, 20.09.3398.f26c6ddc472 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(minibill): `"home-manager-20.09, unstable-21.05pre277486.f5e8bdd07d1"`
+ - channels(root): `"nixos-20.09.3554.f8929dce13e, nixos-hardware"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/117463
