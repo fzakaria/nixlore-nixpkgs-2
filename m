@@ -1,18 +1,20 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compsize: use upstream's installer
-Date: Wed, 24 Mar 2021 08:00:22 +0000
-Message-ID: <117438.c805589391@nixpkgs.nixlore.dev>
-In-Reply-To: <117438@nixpkgs.nixlore.dev>
-References: <117438@nixpkgs.nixlore.dev>
+Subject: luksroot: blockers for 21.05
+Date: Wed, 24 Mar 2021 08:16:09 +0000
+Message-ID: <117449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117438#issuecomment-805589391
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117449
+X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->   with a force push since eliminating format related merge conflicts is an
->   explicite goal of nixpkgs-fmt.
+- [ ] https://github.com/NixOS/nixpkgs/pull/107038 (Most important)
 
-One of the benefits of using a common formatter is that since everybody's code is formatted the same way, you're getting fewer conflicts. That's correct. However, all the code needs to be formatted by the tool in order for that to apply which it currently isn't.
+The other two are in addition to the first one
+- [ ] https://github.com/NixOS/nixpkgs/pull/115832
+- [ ] https://github.com/NixOS/nixpkgs/pull/115451
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/117449
