@@ -1,36 +1,15 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "periodic" <periodic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] ffmpeg: 4.3.1 -> 4.3.2
-Date: Wed, 24 Mar 2021 17:49:29 +0000
-Message-ID: <117496.patch.3e7183b22ddd@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] Merge pull request #114998 from primeos/chromium-backport
+Date: Wed, 24 Mar 2021 17:49:30 +0000
+Message-ID: <117496.patch.37b47da04ca5@nixpkgs.nixlore.dev>
 In-Reply-To: <117496@nixpkgs.nixlore.dev>
 References: <117496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117496/commits/3e7183b22dddfea0a6864a1190ce2e54947c23dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117496/commits/37b47da04ca50d17934881192e65ad2df83704b5
 X-GitHub-Login: periodic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nvd.nist.gov/vuln/detail/CVE-2020-35964
-https://nvd.nist.gov/vuln/detail/CVE-2020-35965
-(cherry picked from commit f94e21c4e8783c3f5cd1a3edfc0acca79bd4179f)
----
- pkgs/development/libraries/ffmpeg/4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/ffmpeg/4.nix b/pkgs/development/libraries/ffmpeg/4.nix
-index 7e3941d3f378..ee5ae72174a0 100644
---- a/pkgs/development/libraries/ffmpeg/4.nix
-+++ b/pkgs/development/libraries/ffmpeg/4.nix
-@@ -5,8 +5,8 @@
- }@args:
- 
- callPackage ./generic.nix (rec {
--  version = "4.3.1";
-+  version = "4.3.2";
-   branch = "4.3";
--  sha256 = "1nghcpm2r9ir2h6xpqfn9381jq6aiwlkwlnyplxywvkbjiisr97l";
-+  sha256 = "0flik4y7c5kchj65p3p908mk1dsncqgzjdvzysjs12rmf1m6sfmb";
-   darwinFrameworks = [ Cocoa CoreMedia VideoToolbox ];
- } // args)
+[nixlore: commit 37b47da04ca50d17934881192e65ad2df83704b5 is a merge and has no patch of its own.]
