@@ -1,27 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-unstable] WIP: python3Packages.jupyterlab-widgets: init
-Date: Thu, 25 Mar 2021 06:42:27 +0000
-Message-ID: <117506.rc601104893@nixpkgs.nixlore.dev>
-In-Reply-To: <117506.rc600964427@nixpkgs.nixlore.dev>
-References: <117506@nixpkgs.nixlore.dev> <117506.rc600964427@nixpkgs.nixlore.dev>
+Subject: Re: kdeApplications was removed without release notes (for the 21.05 release)
+Date: Thu, 25 Mar 2021 06:44:02 +0000
+Message-ID: <117542.c806405312@nixpkgs.nixlore.dev>
+In-Reply-To: <117542@nixpkgs.nixlore.dev>
+References: <117542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117506#discussion_r601104893
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117542#issuecomment-806405312
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jupyterlab-widgets/default.nix b/pkgs/development/python-modules/jupyterlab-widgets/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    jupyter-packaging
-> +  ];
-> +
-> +  setupPyBuildFlags = "--skip-npm ";
-> +
-> +  propagatedBuildInputs = [ ];
+Yes, good that you mention this. There were a bunch of Qt5/KDE changes before this one, and we never really finished it either.
 
-I fully expect to add some dependencies, just could never get to the point where it tries to do it.
+To reduce the mixing of Qt versions a separate extension was created, `qt5-packages.nix`, that should contain Qt packages. In the top-level, one should inherit then the version of the package one wants. It is my understanding that not all KDE applications build with a certain Qt version, and hence it was removed. We should revisit this, and the creation of a lot of Qt/KDE aliases before branch-off.
