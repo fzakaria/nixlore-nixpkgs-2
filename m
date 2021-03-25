@@ -1,49 +1,50 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/72] blackmagic: use python3
-Date: Thu, 25 Mar 2021 09:48:27 +0000
-Message-ID: <117570.patch.2b0f34bcb559@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/72] blink: use python2
+Date: Thu, 25 Mar 2021 09:48:28 +0000
+Message-ID: <117570.patch.69f354b89b19@nixpkgs.nixlore.dev>
 In-Reply-To: <117570@nixpkgs.nixlore.dev>
 References: <117570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117570/commits/2b0f34bcb5594760eedc2feaa50375fa066f9593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117570/commits/69f354b89b19f9950bcbdbc1a904bdb320038725
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/blackmagic/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../networking/instant-messengers/blink/default.nix       | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/blackmagic/default.nix b/pkgs/development/tools/misc/blackmagic/default.nix
-index fc1af1a4d684..080bc7a7f740 100644
---- a/pkgs/development/tools/misc/blackmagic/default.nix
-+++ b/pkgs/development/tools/misc/blackmagic/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, lib, fetchFromGitHub
- , gcc-arm-embedded, libftdi1, libusb-compat-0_1, pkg-config
--, python, pythonPackages
-+, python3
- }:
+diff --git a/pkgs/applications/networking/instant-messengers/blink/default.nix b/pkgs/applications/networking/instant-messengers/blink/default.nix
+index 3ee835610f79..805278b4e456 100644
+--- a/pkgs/applications/networking/instant-messengers/blink/default.nix
++++ b/pkgs/applications/networking/instant-messengers/blink/default.nix
+@@ -1,7 +1,7 @@
+-{ lib, fetchdarcs, pythonPackages, libvncserver, zlib
++{ lib, fetchdarcs, python2Packages, libvncserver, zlib
+ , gnutls, libvpx, makeDesktopItem, mkDerivationWith }:
  
- with lib;
-@@ -21,15 +21,16 @@ stdenv.mkDerivation rec {
+-mkDerivationWith pythonPackages.buildPythonApplication rec {
++mkDerivationWith python2Packages.buildPythonApplication rec {
  
-   nativeBuildInputs = [
-     gcc-arm-embedded pkg-config
-+    python3
+   pname = "blink";
+   version = "3.2.0";
+@@ -17,7 +17,7 @@ mkDerivationWith pythonPackages.buildPythonApplication rec {
+     sed -i 's|@out@|'"''${out}"'|g' blink/resources.py
+   '';
+ 
+-  propagatedBuildInputs = with pythonPackages; [
++  propagatedBuildInputs = with python2Packages; [
+     pyqt5_with_qtwebkit
+     cjson
+     sipsimple
+@@ -26,7 +26,7 @@ mkDerivationWith pythonPackages.buildPythonApplication rec {
    ];
  
    buildInputs = [
-     libftdi1
-     libusb-compat-0_1
--    python
--    pythonPackages.intelhex
-   ];
- 
-+  strictDeps = true;
-+
-   postPatch = ''
-     # Prevent calling out to `git' to generate a version number:
-     substituteInPlace src/Makefile \
+-    pythonPackages.cython
++    python2Packages.cython
+     zlib
+     libvncserver
+     libvpx
