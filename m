@@ -1,28 +1,24 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asmfmt: 1.2.1 -> 1.2.3
-Date: Thu, 25 Mar 2021 22:33:05 +0000
-Message-ID: <117619.c807631526@nixpkgs.nixlore.dev>
-In-Reply-To: <117619@nixpkgs.nixlore.dev>
-References: <117619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ytmusicapi: 0.14.3 -> 0.15.0
+Date: Thu, 25 Mar 2021 22:35:15 +0000
+Message-ID: <117613.r621633084@nixpkgs.nixlore.dev>
+In-Reply-To: <117613@nixpkgs.nixlore.dev>
+References: <117613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117619#issuecomment-807631526
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117613#pullrequestreview-621633084
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117619` at b59e0191 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built successfully:
+LGTM
 
-- asmfmt
-- vimPlugins.vim-go
+Result of nixpkgs-review pr 117613 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
 
---------
+- python38Packages.ytmusicapi
+- python39Packages.ytmusicapi
 
-Result of `nixpkgs-review pr 117619` at b59e0191 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- asmfmt
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
