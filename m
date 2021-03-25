@@ -1,20 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] igraph: 0.8.5 -> 0.9.1
-Date: Thu, 25 Mar 2021 15:21:55 +0000
-Message-ID: <117512.c806940107@nixpkgs.nixlore.dev>
-In-Reply-To: <117512@nixpkgs.nixlore.dev>
-References: <117512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sd-local: 1.0.26 -> 1.0.27
+Date: Thu, 25 Mar 2021 15:23:22 +0000
+Message-ID: <117516.r621251752@nixpkgs.nixlore.dev>
+In-Reply-To: <117516@nixpkgs.nixlore.dev>
+References: <117516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117512#issuecomment-806940107
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117516#pullrequestreview-621251752
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I included a patch to fix the paths in `igraph.pc`.
+Approved.
 
-`python-igraph`'s tests fail with
-```
-Fatal error at src/core/error.c:252 : Corrupt finally stack: trying to pop 1 element(s) when only 0 left.
-```
+Reviewed-by: midchildan <midchildan@users.noreply.github.com>
