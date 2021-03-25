@@ -1,32 +1,36 @@
-From: "Arthur Gautier" <baloo@superbaloo.net>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] elfutils: optionals is to be used when a list is provided
-Date: Thu, 25 Mar 2021 16:48:31 +0000
-Message-ID: <117599.patch.aab419f21911@nixpkgs.nixlore.dev>
-In-Reply-To: <117599@nixpkgs.nixlore.dev>
-References: <117599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytorch: 1.8.0 -> 1.8.1
+Date: Thu, 25 Mar 2021 16:58:46 +0000
+Message-ID: <117600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117599/commits/aab419f21911cda045dfc22b0e716bbb04b5885d
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117600
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
----
- pkgs/development/tools/misc/elfutils/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/misc/elfutils/default.nix b/pkgs/development/tools/misc/elfutils/default.nix
-index 3319965b363c..c1227775785a 100644
---- a/pkgs/development/tools/misc/elfutils/default.nix
-+++ b/pkgs/development/tools/misc/elfutils/default.nix
-@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
-     ++ lib.optional stdenv.hostPlatform.isMusl autoreconfHook
-     ++ lib.optional (enableDebuginfod || stdenv.hostPlatform.isMusl) pkg-config;
-   buildInputs = [ zlib bzip2 xz ]
--    ++ lib.optional stdenv.hostPlatform.isMusl [
-+    ++ lib.optionals stdenv.hostPlatform.isMusl [
-     argp-standalone
-     musl-fts
-     musl-obstack
+Changelog:
+https://github.com/pytorch/pytorch/releases/tag/v1.8.1
+
+Checked CPU build, still have to do a CUDA build.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117600
+base-commit: 92a1b57bb14d48311df9c1b98a60cd4e0b8408dc
