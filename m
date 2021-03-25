@@ -1,40 +1,39 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/72] dockbarx: stay with python2
-Date: Thu, 25 Mar 2021 09:49:01 +0000
-Message-ID: <117570.patch.cf76b070440d@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/72] doclifter: use python3
+Date: Thu, 25 Mar 2021 09:49:02 +0000
+Message-ID: <117570.patch.49b68c592455@nixpkgs.nixlore.dev>
 In-Reply-To: <117570@nixpkgs.nixlore.dev>
 References: <117570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117570/commits/cf76b070440d66e9c9f7fb1993dbc94227bbf1f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117570/commits/49b68c592455db548d942593bfb3fd87a3d2b51a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/dockbarx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/misc/doclifter/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/dockbarx/default.nix b/pkgs/applications/misc/dockbarx/default.nix
-index b31c17cc319a..5bc8de522dec 100644
---- a/pkgs/applications/misc/dockbarx/default.nix
-+++ b/pkgs/applications/misc/dockbarx/default.nix
-@@ -1,6 +1,6 @@
--{ lib, fetchFromGitHub, pythonPackages, gnome2, keybinder }:
-+{ lib, fetchFromGitHub, python2Packages, gnome2, keybinder }:
+diff --git a/pkgs/development/tools/misc/doclifter/default.nix b/pkgs/development/tools/misc/doclifter/default.nix
+index 8b7717881119..0692d84b4544 100644
+--- a/pkgs/development/tools/misc/doclifter/default.nix
++++ b/pkgs/development/tools/misc/doclifter/default.nix
+@@ -1,4 +1,4 @@
+-{lib, stdenv, fetchurl, python}:
++{lib, stdenv, fetchurl, python3}:
  
--pythonPackages.buildPythonApplication rec {
-+python2Packages.buildPythonApplication rec {
-   ver = "0.93";
-   name = "dockbarx-${ver}";
+ stdenv.mkDerivation {
+   name = "doclifter-2.19";
+@@ -6,7 +6,9 @@ stdenv.mkDerivation {
+     url = "http://www.catb.org/~esr/doclifter/doclifter-2.19.tar.gz";
+     sha256 = "1as6z7mdjrrkw2kism41q5ybvyzvwcmj9qzla2fz98v9f4jbj2s2";
+   };
+-  buildInputs = [ python ];
++  buildInputs = [ python3 ];
++
++  strictDeps = true;
  
-@@ -24,7 +24,7 @@ pythonPackages.buildPythonApplication rec {
-     substituteInPlace dockx_applets/volume-control.py         --replace /usr/share/             $out/share/
-   '';
- 
--  propagatedBuildInputs = (with pythonPackages; [ pygtk pyxdg dbus-python pillow xlib ])
-+  propagatedBuildInputs = (with python2Packages; [ pygtk pyxdg dbus-python pillow xlib ])
-     ++ (with gnome2; [ gnome_python gnome_python_desktop ])
-     ++ [ keybinder ];
+   makeFlags = [ "PREFIX=$(out)" ];
  
