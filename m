@@ -1,25 +1,31 @@
-From: "lbpdt" <lbpdt@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools.streamLayeredImage: resolve duplicate env vars
-Date: Thu, 25 Mar 2021 20:36:28 +0000
-Message-ID: <117603.c807440143@nixpkgs.nixlore.dev>
-In-Reply-To: <117603@nixpkgs.nixlore.dev>
-References: <117603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: fix ethancedwards8 email
+Date: Thu, 25 Mar 2021 20:38:13 +0000
+Message-ID: <117617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117603#issuecomment-807440143
-X-GitHub-Login: lbpdt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117617
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I briefly touched upon that in the PR description, but I don't think a test case is doable here. This behavior is only triggered when running images on Kubernetes and not Docker, so I don't see how the NixOS Docker-based tests can help here. 
+###### Motivation for this change
 
-Here's what happens when you load an image with duplicate `config.Env` variables:
-- On Docker, the last value will always be selected when duplicate variable names are listed in `config.Env`.
-- On Kubernetes, the image config is loaded and Kubernetes computes the full set of environment variables it wants to inject in the running container. When duplicate variable names appear in `config.Env`, it selected the first occurrence in my tests. So even if you run on top of Docker, Kubernetes overrides the default environment variables that Docker would have computed.
+###### Things done
 
-I don't know if the OCI image spec is clear on how duplicate `config.Env` keys should be handled, but I wouldn't be surprised if it was left as undefined behavior. This patch resolves the ambiguity in the image config directly, preserving the intended outcome where the last value wins if there are duplicates (i.e. you override an env var from base image).
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-As we [already have tests](https://github.com/NixOS/nixpkgs/blob/aae8588182913549435332d0ac120e18d7afdab5/pkgs/build-support/docker/examples.nix#L283-L294) checking that env var inheritance works as intended, I think it is enough to confirm that this patch did not break them.
-
-What do you think?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117617
+base-commit: bf5c995ad2a36073f94e4cd61bff05c6e04f8b3b
