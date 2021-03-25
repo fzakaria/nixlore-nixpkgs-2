@@ -1,36 +1,43 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lbpdt" <lbpdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lombok: 1.18.16 -> 1.18.18
-Date: Thu, 25 Mar 2021 17:42:53 +0000
-Message-ID: <117602.patch.e7b0799e4d49@nixpkgs.nixlore.dev>
-In-Reply-To: <117602@nixpkgs.nixlore.dev>
-References: <117602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dockerTools.streamLayeredImage: resolve duplicate env vars
+Date: Thu, 25 Mar 2021 17:59:13 +0000
+Message-ID: <117603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117602/commits/e7b0799e4d491ce34b1d047c0feb8473f6008383
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117603
+X-GitHub-Login: lbpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/java/lombok/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/java/lombok/default.nix b/pkgs/development/libraries/java/lombok/default.nix
-index 5519a1fb7665..bf1a43cb594c 100644
---- a/pkgs/development/libraries/java/lombok/default.nix
-+++ b/pkgs/development/libraries/java/lombok/default.nix
-@@ -1,11 +1,11 @@
- { lib, stdenv, fetchurl, makeWrapper, jdk }:
- 
- stdenv.mkDerivation rec {
--  name = "lombok-1.18.16";
-+  name = "lombok-1.18.18";
- 
-   src = fetchurl {
-     url = "https://projectlombok.org/downloads/${name}.jar";
--    sha256 = "1msys7xkaj0d7fi112fmb2z50mk46db58agzrrdyimggsszwn1kj";
-+    sha256 = "sha256-YB7EYgbg+crCwFg7M1DnnwlUGcOV6ZHHYWQPkpA46cw=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+For images running on Kubernetes, there is no guarantee on how duplicate
+environment variables in the image config will be handled. This seems
+to be different from Docker, where the last environment variable value
+is consistently selected.
+
+The current code for `streamLayeredImage` was exploiting that assumption
+to easily propagate environment variables from the base image, leaving
+duplicates unchecked. It should rather resolve these duplicates to
+ensure consistent behavior on Docker and Kubernetes.
+
+Current tests for base image environment propagation should keep passing.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117603
+base-commit: 8bf1bf3a3ae308e5c29ddfc6520a59e92830dd80
