@@ -1,38 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crispyDoom: 5.10.0 -> 5.10.1
-Date: Thu, 25 Mar 2021 03:49:23 +0000
-Message-ID: <117556.patch.0514c9a3668c@nixpkgs.nixlore.dev>
-In-Reply-To: <117556@nixpkgs.nixlore.dev>
-References: <117556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wrangler: fix darwin build
+Date: Thu, 25 Mar 2021 06:39:47 +0000
+Message-ID: <117557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117556/commits/0514c9a3668c05dd6d254281f02c98ef15709309
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117557
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/crispy-doom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/crispy-doom/default.nix b/pkgs/games/crispy-doom/default.nix
-index 432600e879f4..f85c7bf15fa5 100644
---- a/pkgs/games/crispy-doom/default.nix
-+++ b/pkgs/games/crispy-doom/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "crispy-doom";
--  version = "5.10.0";
-+  version = "5.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "fabiangreffrath";
-     repo = pname;
-     rev = "${pname}-${version}";
--    sha256 = "sha256-hRdd5ZrcVBU7tn1juvrLdbenULzu6OsXefG0oLjjFIg=";
-+    sha256 = "sha256-5doytVxemqaXWXiqDSQUEAe71xmY0pOLASj/NJNyM5g=";
-   };
- 
-   postPatch = ''
+###### Motivation for this change
+
+build broken on darwin
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117557
+base-commit: 77cf1c3445481e1563b9da5498356dcf7d8bf1cf
