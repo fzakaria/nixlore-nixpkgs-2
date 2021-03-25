@@ -1,35 +1,29 @@
-From: "NomisIV" <simon@nomisiv.com>
+From: "sephalon" <sephalon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord: 0.0.13 -> 0.0.14
-Date: Thu, 25 Mar 2021 20:25:50 +0000
-Message-ID: <117615.patch.088a22dbafe8@nixpkgs.nixlore.dev>
-In-Reply-To: <117615@nixpkgs.nixlore.dev>
-References: <117615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pykodi: init at 0.2.3
+Date: Thu, 25 Mar 2021 20:32:34 +0000
+Message-ID: <117616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117615/commits/088a22dbafe8ecb1496744c8730cbef62018addd
-X-GitHub-Login: NomisIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117616
+X-GitHub-Login: sephalon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Things done
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index c7ddc495546d..fe75418ebe33 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -7,10 +7,10 @@ in {
-     pname = "discord";
-     binaryName = "Discord";
-     desktopName = "Discord";
--    version = "0.0.13";
-+    version = "0.0.14";
-     src = fetchurl {
-       url = "https://dl.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
--      sha256 = "0d5z6cbj9dg3hjw84pyg75f8dwdvi2mqxb9ic8dfqzk064ssiv7y";
-+      sha256 = "1rq490fdl5pinhxk8lkfcfmfq7apj79jzf3m14yql1rc9gpilrf2";
-     };
-   };
-   ptb = callPackage ./base.nix rec {
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117616
+base-commit: bf5c995ad2a36073f94e4cd61bff05c6e04f8b3b
