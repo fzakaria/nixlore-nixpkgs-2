@@ -1,27 +1,19 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compsize: use upstream's installer
-Date: Thu, 25 Mar 2021 03:44:29 +0000
-Message-ID: <117438.rc601020559@nixpkgs.nixlore.dev>
-In-Reply-To: <117438.rc600722775@nixpkgs.nixlore.dev>
-References: <117438@nixpkgs.nixlore.dev> <117438.rc600722775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: Re-enable database encryption, fixes SQLCipher
+Date: Thu, 25 Mar 2021 03:51:39 +0000
+Message-ID: <117555.c806343635@nixpkgs.nixlore.dev>
+In-Reply-To: <117555@nixpkgs.nixlore.dev>
+References: <117555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117438#discussion_r601020559
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117555#issuecomment-806343635
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/compsize/default.nix b/pkgs/os-specific/linux/compsize/default.nix
-> @@ -13,18 +13,17 @@ stdenv.mkDerivation rec {
-> [...]
->    buildInputs = [ btrfs-progs ];
->  
-> -  installPhase = ''
-> -    mkdir -p $out/bin
-> +  PREFIX = placeholder "out";
-> +
-> +  preInstall = ''
->      mkdir -p $out/share/man/man8
+Result of `nixpkgs-review pr 117555` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Why?
+  1 package built:
+
+- signal-desktop
