@@ -1,41 +1,31 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 71/72] ganv: use python3
-Date: Thu, 25 Mar 2021 09:49:18 +0000
-Message-ID: <117570.patch.786e4b6b6ac2@nixpkgs.nixlore.dev>
+Subject: [PATCH 72/72] foundationdb: use python2 and python3
+Date: Thu, 25 Mar 2021 09:49:19 +0000
+Message-ID: <117570.patch.f0754b8ab8b4@nixpkgs.nixlore.dev>
 In-Reply-To: <117570@nixpkgs.nixlore.dev>
 References: <117570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117570/commits/786e4b6b6ac2739d11c47dec267a962d94d31f93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117570/commits/f0754b8ab8b4969ff49e2436c6c8f12120c13ad8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ganv/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/servers/foundationdb/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/ganv/default.nix b/pkgs/development/libraries/ganv/default.nix
-index bf6c030589b9..d53206ca667b 100644
---- a/pkgs/development/libraries/ganv/default.nix
-+++ b/pkgs/development/libraries/ganv/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchgit, graphviz, gtk2, gtkmm2, pkg-config, python, wafHook }:
-+{ lib, stdenv, fetchgit, graphviz, gtk2, gtkmm2, pkg-config, python3, wafHook }:
+diff --git a/pkgs/servers/foundationdb/default.nix b/pkgs/servers/foundationdb/default.nix
+index 78addfc4aa2f..b3a876546e78 100644
+--- a/pkgs/servers/foundationdb/default.nix
++++ b/pkgs/servers/foundationdb/default.nix
+@@ -2,7 +2,7 @@
+ , lib, fetchurl, fetchpatch, fetchFromGitHub
  
- stdenv.mkDerivation rec {
-   pname = "ganv";
-@@ -11,8 +11,10 @@ stdenv.mkDerivation rec {
-     sha256 = "01znnalirbqxpz62fbw2c14c8xn117jc92xv6dhb3hln92k9x37f";
-   };
+ , cmake, ninja, which, findutils, m4, gawk
+-, python, python3, openjdk, mono, libressl, boost
++, python2, python3, openjdk, mono, libressl, boost
+ }@args:
  
--  nativeBuildInputs = [ pkg-config wafHook ];
--  buildInputs = [ graphviz gtk2 gtkmm2 python ];
-+  nativeBuildInputs = [ pkg-config wafHook python3 gtk2 ];
-+  buildInputs = [ graphviz gtkmm2 ];
-+
-+  strictDeps = true;
- 
-   meta = with lib; {
-     description = "An interactive Gtk canvas widget for graph-based interfaces";
+ let
