@@ -1,15 +1,21 @@
-From: "rb2k" <rb2k@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] microdnf: init at 3.6.0, libdnf: init at 0.55.2
-Date: Wed, 24 Mar 2021 22:42:41 +0000
-Message-ID: <107348.c806231505@nixpkgs.nixlore.dev>
-In-Reply-To: <107348@nixpkgs.nixlore.dev>
-References: <107348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdt-ls: init at 0.67.0
+Date: Thu, 25 Mar 2021 20:36:32 +0000
+Message-ID: <107424.c807440243@nixpkgs.nixlore.dev>
+In-Reply-To: <107424@nixpkgs.nixlore.dev>
+References: <107424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107348#issuecomment-806231505
-X-GitHub-Login: rb2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107424#issuecomment-807440243
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As promised, here is the attempt at upstreaming the patch https://github.com/rpm-software-management/libdnf/pull/1178
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
