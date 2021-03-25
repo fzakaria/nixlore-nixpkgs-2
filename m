@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sniffglue: 0.11.1 -> 0.12.0
-Date: Thu, 25 Mar 2021 07:31:46 +0000
-Message-ID: <117521.merged.1616657506@nixpkgs.nixlore.dev>
-In-Reply-To: <117521@nixpkgs.nixlore.dev>
-References: <117521@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.ppxlib:_0.15.0_=E2=86=92_0.22.0?=
+Date: Thu, 25 Mar 2021 07:36:41 +0000
+Message-ID: <117399.rc601150450@nixpkgs.nixlore.dev>
+In-Reply-To: <117399.rc600594729@nixpkgs.nixlore.dev>
+References: <117399@nixpkgs.nixlore.dev> <117399.rc600594729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117521
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117399#discussion_r601150450
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e597aee0c8f4e77fb28cd9e68b2cc578f1fa5bfc.
+> diff --git a/pkgs/development/ocaml-modules/ppx_import/default.nix b/pkgs/development/ocaml-modules/ppx_import/default.nix
+> @@ -21,9 +20,6 @@ buildDunePackage rec {
+>      ppx_tools_versioned ocaml-migrate-parsetree
+>    ];
+>  
+> -  doCheck = true;
+
+Fixed the tests for all versions by overriding `ppx_deriving` (as for `elpi`).
