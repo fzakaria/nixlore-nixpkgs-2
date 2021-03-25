@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gnome-autoar: 0.3.0 -> 0.3.1
-Date: Thu, 25 Mar 2021 19:43:05 +0000
-Message-ID: <117580.merged.1616701385@nixpkgs.nixlore.dev>
-In-Reply-To: <117580@nixpkgs.nixlore.dev>
-References: <117580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vistafonts: fix build
+Date: Thu, 25 Mar 2021 19:46:11 +0000
+Message-ID: <117604.rc601792317@nixpkgs.nixlore.dev>
+In-Reply-To: <117604.rc601772296@nixpkgs.nixlore.dev>
+References: <117604@nixpkgs.nixlore.dev> <117604.rc601772296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117580
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117604#discussion_r601792317
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8f68e43a1e1febed17a98a1d08421e55a67baaf.
+> diff --git a/pkgs/data/fonts/vista-fonts/default.nix b/pkgs/data/fonts/vista-fonts/default.nix
+> @@ -21,7 +29,9 @@ fetchzip {
+>      done
+>    '';
+>  
+> -  sha256 = "sha256-x7JSXS9Q1fzlJTVR+MAS3f2+cmo/H0s1qkY9FPjx2zI=";
+> +  outputHashAlgo = "sha256";
+> +  outputHashMode = "recursive";
+> +  outputHash = "0cnvy7w18ga6m8sln7rzd9rbxzfx2b0ghl9m4pjzrmah5xfm5cn7";
+
+It makes the hash depend only on the result, so it avoids unnecessary rebuilds. The package contains font files that won't change if the environment is updated. Other font packages, such as corefonts or cantarell-fonts also do this.
