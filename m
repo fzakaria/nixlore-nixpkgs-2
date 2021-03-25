@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.importlib-metadata: 1.7.0 -> 3.4.0
-Date: Wed, 24 Mar 2021 13:26:52 +0000
-Message-ID: <113028.closed.1616592412@nixpkgs.nixlore.dev>
-In-Reply-To: <113028@nixpkgs.nixlore.dev>
-References: <113028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: set localstatedir
+Date: Thu, 25 Mar 2021 18:05:32 +0000
+Message-ID: <112886.c807202470@nixpkgs.nixlore.dev>
+In-Reply-To: <112886@nixpkgs.nixlore.dev>
+References: <112886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113028
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112886#issuecomment-807202470
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Still important to me. Let me know if I can take over and shepherd the PR so that it can get merged.
