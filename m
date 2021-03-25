@@ -1,40 +1,39 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/64] git-crecord: stay with python2
-Date: Thu, 25 Mar 2021 15:21:01 +0000
-Message-ID: <117593.patch.ea7d049f51da@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/64] ginac: use python3
+Date: Thu, 25 Mar 2021 15:21:02 +0000
+Message-ID: <117593.patch.ee258981bff4@nixpkgs.nixlore.dev>
 In-Reply-To: <117593@nixpkgs.nixlore.dev>
 References: <117593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117593/commits/ea7d049f51dab6f001bbd887c4a9f65ed36e5107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117593/commits/ee258981bff4542f1a5b916dc0f36a0616ccf9ad
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/version-management/git-crecord/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/science/math/ginac/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-crecord/default.nix b/pkgs/applications/version-management/git-crecord/default.nix
-index 5dc75ce4d702..006809db6226 100644
---- a/pkgs/applications/version-management/git-crecord/default.nix
-+++ b/pkgs/applications/version-management/git-crecord/default.nix
-@@ -1,6 +1,6 @@
--{ lib, fetchFromGitHub, pythonPackages }:
-+{ lib, fetchFromGitHub, python2Packages }:
+diff --git a/pkgs/applications/science/math/ginac/default.nix b/pkgs/applications/science/math/ginac/default.nix
+index 6a38670adccf..901b9a340fea 100644
+--- a/pkgs/applications/science/math/ginac/default.nix
++++ b/pkgs/applications/science/math/ginac/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, cln, pkg-config, readline, gmp, python }:
++{ lib, stdenv, fetchurl, cln, pkg-config, readline, gmp, python3 }:
  
--pythonPackages.buildPythonApplication rec {
-+python2Packages.buildPythonApplication rec {
-   pname = "git-crecord";
-   version = "20161216.0";
+ stdenv.mkDerivation rec {
+   name = "ginac-1.8.0";
+@@ -12,7 +12,9 @@ stdenv.mkDerivation rec {
  
-@@ -11,7 +11,7 @@ pythonPackages.buildPythonApplication rec {
-     sha256 = "0v3y90zi43myyi4k7q3892dcrbyi9dn2q6xgk12nw9db9zil269i";
-   };
+   buildInputs = [ readline ] ++ lib.optional stdenv.isDarwin gmp;
  
--  propagatedBuildInputs = with pythonPackages; [ docutils ];
-+  propagatedBuildInputs = with python2Packages; [ docutils ];
+-  nativeBuildInputs = [ pkg-config python ];
++  nativeBuildInputs = [ pkg-config python3 ];
++
++  strictDeps = true;
  
-   meta = {
-     homepage = "https://github.com/andrewshadura/git-crecord";
+   preConfigure = "patchShebangs ginsh";
+ 
