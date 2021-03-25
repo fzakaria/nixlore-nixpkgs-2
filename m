@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zettlr: remove pandoc-citeproc from dependencies
-Date: Thu, 25 Mar 2021 20:45:09 +0000
-Message-ID: <117611.c807454033@nixpkgs.nixlore.dev>
-In-Reply-To: <117611@nixpkgs.nixlore.dev>
-References: <117611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools.streamLayeredImage: resolve duplicate env vars
+Date: Thu, 25 Mar 2021 20:50:05 +0000
+Message-ID: <117603.c807462097@nixpkgs.nixlore.dev>
+In-Reply-To: <117603@nixpkgs.nixlore.dev>
+References: <117603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117611#issuecomment-807454033
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117603#issuecomment-807462097
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you sure that `zettlr` doesn't attempt to call `pandoc-citeproc` anymore?
+You could untar the image and look at the config json, to confirm that it only has the expected entries, so no duplicates.
+
+> I think it is enough to confirm that this patch did not break them.
+
+Which is exactly why we need to grow the test suite when we discover new requirements like this.
