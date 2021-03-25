@@ -1,31 +1,42 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] release notes: typo fixes
-Date: Thu, 25 Mar 2021 00:08:20 +0000
-Message-ID: <117539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] release notes: typo fixes
+Date: Thu, 25 Mar 2021 00:08:21 +0000
+Message-ID: <117539.patch.8595a4f3a96d@nixpkgs.nixlore.dev>
+In-Reply-To: <117539@nixpkgs.nixlore.dev>
+References: <117539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117539/commits/8595a4f3a96d6c00d9594c2869c2e1cb71df3ed9
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117539
-base-commit: c397ae18558c039413b8656e51ec81bd3598205b
+ nixos/doc/manual/release-notes/rl-2105.xml | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
+index 218bb3ae309d..b7947293c012 100644
+--- a/nixos/doc/manual/release-notes/rl-2105.xml
++++ b/nixos/doc/manual/release-notes/rl-2105.xml
+@@ -720,8 +720,8 @@ environment.systemPackages = [
+     </para>
+ 
+     <para>
+-     Aditionally to the much stricter runtime environmet the
+-     <literal>/dev/urandom</literal> mount lines we previously had in the code (that would
++     Additionally to the much stricter runtime environment the
++     <literal>/dev/urandom</literal> mount lines we previously had in the code (that
+      randomly failed during the stop-phase) have been removed as systemd will take care of those for us.
+     </para>
+ 
+@@ -809,7 +809,7 @@ environment.systemPackages = [
+    <listitem>
+     <para>
+      Platforms, like <varname>stdenv.hostPlatform</varname>, no longer have a <varname>platform</varname> attribute.
+-     It has been (mostly) flattoned away:
++     It has been (mostly) flattened away:
+     </para>
+     <itemizedlist>
+      <listitem><para><varname>platform.gcc</varname> is now <varname>gcc</varname></para></listitem>
