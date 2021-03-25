@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apacheHttpdPackages: drop mod_evasive, use recurseIntoAttrs for apacheHttpdPackages
-Date: Thu, 25 Mar 2021 11:14:42 +0000
-Message-ID: <117269.c806566977@nixpkgs.nixlore.dev>
-In-Reply-To: <117269@nixpkgs.nixlore.dev>
-References: <117269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.PyICU: 2.3.1 -> 2.6
+Date: Thu, 25 Mar 2021 11:14:47 +0000
+Message-ID: <117508.merged.1616670887@nixpkgs.nixlore.dev>
+In-Reply-To: <117508@nixpkgs.nixlore.dev>
+References: <117508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117269#issuecomment-806566977
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117508
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @SuperSandro2000 :sparkles:
+Merged into master as c0e881852006b132236cbf0301bd1939bb50867e.
