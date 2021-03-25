@@ -1,27 +1,15 @@
-From: "tmward" <tmward@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failed build when installing Nix package manager from source
-Date: Thu, 25 Mar 2021 20:22:49 +0000
-Message-ID: <117389.c807418156@nixpkgs.nixlore.dev>
-In-Reply-To: <117389@nixpkgs.nixlore.dev>
-References: <117389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tex-match: init at 1.2.0
+Date: Thu, 25 Mar 2021 20:32:02 +0000
+Message-ID: <117545.c807432911@nixpkgs.nixlore.dev>
+In-Reply-To: <117545@nixpkgs.nixlore.dev>
+References: <117545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117389#issuecomment-807418156
-X-GitHub-Login: tmward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117545#issuecomment-807432911
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl of course, feel free to use the changes!
-
-So I tried both your options with no success. I then did the nuclear option and hard-coded the configuration flag in `pkgs/tools/package-management/nix/default.nix`. Maddeningly, none of the above worked. It still kept on doing the install tests which required having user namespaces.
-
-As a work-around, I added `doInstallCheck = false;` to my nixpkgs/config.nix to override attributes which allowed it to install.
-
-Unfortunately, after installation, I get this running any of the nix commands (after exporting NIX_PATH and sourcing nix.sh):
-
-```
-nix: error while loading shared libraries: libz.so.1: cannot open shared object file: No such file or directory
-```
-
-Anything immediately obvious where I messed up?
+What you'll want to do is squash the first and last commit you made. So instead of having a separate commit for adding `GithubId`, you'll have both hunks in `c11c0dd`.
