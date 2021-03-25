@@ -1,35 +1,35 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "bootstrap-prime" <bootstrap-prime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swagger-codegen: 2.4.17 -> 2.4.19
-Date: Thu, 25 Mar 2021 00:31:04 +0000
-Message-ID: <117544.c806271394@nixpkgs.nixlore.dev>
-In-Reply-To: <117544@nixpkgs.nixlore.dev>
-References: <117544@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tex-match: init at 1.2.0
+Date: Thu, 25 Mar 2021 00:33:49 +0000
+Message-ID: <117545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117544#issuecomment-806271394
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117545
+X-GitHub-Login: bootstrap-prime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested that main binary can at least print some help:
-```bash
-$ swagger-codegen help
-usage: swagger-codegen-cli <command> [<args>]
+###### Motivation for this change
+I made packages for a thing I use frequently (tex-match) and a fun meme.
 
-The most commonly used swagger-codegen-cli commands are:
-    config-help   Config help for chosen lang
-    generate      Generate code with chosen lang
-    help          Display help information
-    langs         Shows available langs
-    meta          MetaGenerator. Generator for creating a new template set and configuration for Codegen.  The output will be based on the language you specify, and includes default templates to include.
-    validate      Validate specification
-    version       Show version information
+###### Things done
+- added self to maintainers
+- added "uwuify" package to tools/text
+- added tex-match package to tools/typesetting/tex
 
-See 'swagger-codegen-cli help <command>' for more information on a specific
-command.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-
-$ swagger-codegen langs
-Available languages: [ada, ada-server, akka-scala, android, apache2, apex, aspnetcore, bash, csharp, clojure, cwiki, cpprest, csharp-dotnet2, dart, dart-jaguar, elixir, elm, eiffel, erlang-client, erlang-server, finch, flash, python-flask, go, go-server, groovy, haskell-http-client, haskell, jmeter, jaxrs-cxf-client, jaxrs-cxf, java, inflector, jaxrs-cxf-cdi, jaxrs-spec, jaxrs, msf4j, java-pkmst, java-play-framework, jaxrs-resteasy-eap, jaxrs-resteasy, javascript, javascript-closure-angular, java-vertx, kotlin, lua, lumen, nancyfx, nodejs-server, objc, perl, php, powershell, pistache-server, python, qt5cpp, r, rails5, restbed, ruby, rust, rust-server, scala, scala-gatling, scala-lagom-server, scalatra, scalaz, php-silex, sinatra, slim, spring, dynamic-html, html2, html, swagger, swagger-yaml, swift5, swift4, swift3, swift, php-symfony, tizen, typescript-aurelia, typescript-angular, typescript-inversify, typescript-angularjs, typescript-fetch, typescript-jquery, typescript-node, ue4cpp, undertow, ze-ph, kotlin-server]
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117545
+base-commit: e4598c9f6b42218ed755b4f7761f8f1c179b5f67
