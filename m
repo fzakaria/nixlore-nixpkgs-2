@@ -1,17 +1,15 @@
-From: "higebu" <higebu@users.noreply.github.com>
+From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gobgp: 2.23.0 -> 2.24.0
-Date: Thu, 25 Mar 2021 00:28:21 +0000
-Message-ID: <111761.r620333544@nixpkgs.nixlore.dev>
-In-Reply-To: <111761@nixpkgs.nixlore.dev>
-References: <111761@nixpkgs.nixlore.dev>
+Subject: Re: Launching either Brave, Chromium, or Kitty freezes the system with loud CPU fan on latest unstable
+Date: Thu, 25 Mar 2021 08:29:37 +0000
+Message-ID: <111657.c806462964@nixpkgs.nixlore.dev>
+In-Reply-To: <111657@nixpkgs.nixlore.dev>
+References: <111657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111761#pullrequestreview-620333544
-X-GitHub-Login: higebu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111657#issuecomment-806462964
+X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: higebu <higebu@users.noreply.github.com>
+More info: I downgraded to 5.4 and encountered no problem at all. So it is a kernel problem, not some xorg video driver. I can only wait to test 5.12 later on, for now.
