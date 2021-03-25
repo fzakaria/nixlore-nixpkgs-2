@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpg123: 1.26.4 -> 1.26.5
-Date: Thu, 25 Mar 2021 23:49:30 +0000
-Message-ID: <117629.patch.d0cf10a7e124@nixpkgs.nixlore.dev>
-In-Reply-To: <117629@nixpkgs.nixlore.dev>
-References: <117629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python39Packages.pyregion: unbreak
+Date: Thu, 25 Mar 2021 23:55:30 +0000
+Message-ID: <117630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117629/commits/d0cf10a7e1242487b4fbccaaced8034929c83ed7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117630
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mpg123/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://hydra.nixos.org/job/nixpkgs/trunk/python39Packages.pyregion.x86_64-linux
 
-diff --git a/pkgs/applications/audio/mpg123/default.nix b/pkgs/applications/audio/mpg123/default.nix
-index 5c7eb6b88cf1..a3e5b3e50ebd 100644
---- a/pkgs/applications/audio/mpg123/default.nix
-+++ b/pkgs/applications/audio/mpg123/default.nix
-@@ -7,11 +7,11 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "mpg123-1.26.4";
-+  name = "mpg123-1.26.5";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/mpg123/${name}.tar.bz2";
--    sha256 = "sha256-CBmRVA33pmaykEmthw8pPPoohjs2SIq01Yzqp7WEZFQ=";
-+    sha256 = "sha256-UCqX4Nk1vn432YczgCHY8wG641wohPKoPVnEtSRm7wY=";
-   };
- 
-   outputs = [ "out" "conplay" ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117630
+base-commit: 0e5e1f0610dcc66dd2e6e3b7f7f71871c4eb6236
