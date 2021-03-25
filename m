@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] funkin: init at unstable-2021-04-02
-Date: Wed, 24 Mar 2021 22:53:02 +0000
-Message-ID: <116800.c806235523@nixpkgs.nixlore.dev>
-In-Reply-To: <116800@nixpkgs.nixlore.dev>
-References: <116800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spotify-unwrapped: 1.1.46.916.g416cacf1 -> 1.1.55.494.gca75f788
+Date: Thu, 25 Mar 2021 05:50:32 +0000
+Message-ID: <116805.c806383252@nixpkgs.nixlore.dev>
+In-Reply-To: <116805@nixpkgs.nixlore.dev>
+References: <116805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116800#issuecomment-806235523
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116805#issuecomment-806383252
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can still do haxe 4.1, but I'd prefer to do it in a separate PR. Any chance you could help me with testing haxe 4.2? Like anything to try and build. I want to rule out any hard coded paths left over or similar before merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/360
