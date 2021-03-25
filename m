@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [20.09] firefox-bin: 86.0.1 -> 87.0 [High security fixes]
-Date: Thu, 25 Mar 2021 21:04:03 +0000
-Message-ID: <117574.c807484042@nixpkgs.nixlore.dev>
+Date: Thu, 25 Mar 2021 21:04:20 +0000
+Message-ID: <117574.c807484524@nixpkgs.nixlore.dev>
 In-Reply-To: <117574@nixpkgs.nixlore.dev>
 References: <117574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117574#issuecomment-807484042
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117574#issuecomment-807484524
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/rebase release-20.09
+[Failed to rebase](https://github.com/NixOS/nixpkgs/actions/runs/687916532)
