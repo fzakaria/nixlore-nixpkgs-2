@@ -1,27 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: use unix socket for redis
-Date: Thu, 25 Mar 2021 07:57:38 +0000
-Message-ID: <117501.rc601166447@nixpkgs.nixlore.dev>
-In-Reply-To: <117501.rc600943628@nixpkgs.nixlore.dev>
-References: <117501@nixpkgs.nixlore.dev> <117501.rc600943628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python packages set: major upgrades
+Date: Thu, 25 Mar 2021 08:00:22 +0000
+Message-ID: <117452.c806446673@nixpkgs.nixlore.dev>
+In-Reply-To: <117452@nixpkgs.nixlore.dev>
+References: <117452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117501#discussion_r601166447
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117452#issuecomment-806446673
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -531,9 +549,15 @@ in {
-> [...]
-> -    };
-> +    services.redis = lib.mkMerge [
-> +      (lib.mkIf (cfg.redis.createLocally && cfg.redis.host == "127.0.0.1") {
-> +        enable = true;
-> +      })
-> +      (lib.mkIf cfg.redis.enableUnixSocket {
-> +        unixSocket = "/run/redis/redis.sock";
-> +        unixSocketPerm = 770;
-
-This option is added to PR - https://github.com/NixOS/nixpkgs/pull/117456
+There are quite some evaluation errors because Python 2 was no longer evaluated...
