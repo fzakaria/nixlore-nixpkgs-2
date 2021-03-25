@@ -1,40 +1,50 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/64] hexio: stay with python2
-Date: Thu, 25 Mar 2021 15:21:17 +0000
-Message-ID: <117593.patch.ae202269faf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/64] honcho: use python3
+Date: Thu, 25 Mar 2021 15:21:18 +0000
+Message-ID: <117593.patch.28647e4ff211@nixpkgs.nixlore.dev>
 In-Reply-To: <117593@nixpkgs.nixlore.dev>
 References: <117593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117593/commits/ae202269faf37871b7a80abd1f238d0e5dcdaf25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117593/commits/28647e4ff2115478dc7c7a2dfd82bd502bb865fb
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/hexio/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/tools/system/honcho/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/hexio/default.nix b/pkgs/development/tools/hexio/default.nix
-index 5b3fca815e6a..0b4e474515ab 100644
---- a/pkgs/development/tools/hexio/default.nix
-+++ b/pkgs/development/tools/hexio/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, python, pcsclite, pth }:
-+{ lib, stdenv, fetchFromGitHub, pcsclite, pth, python2 }:
+diff --git a/pkgs/tools/system/honcho/default.nix b/pkgs/tools/system/honcho/default.nix
+index b653f2407244..17fa94893336 100644
+--- a/pkgs/tools/system/honcho/default.nix
++++ b/pkgs/tools/system/honcho/default.nix
+@@ -1,15 +1,14 @@
+-{ lib, fetchFromGitHub, pythonPackages }:
++{ lib, fetchFromGitHub, python3Packages }:
  
- stdenv.mkDerivation rec {
-   pname = "hexio";
-@@ -11,8 +11,9 @@ stdenv.mkDerivation rec {
-     repo = "hexio";
+ let
+-  inherit (pythonPackages) python;
++  inherit (python3Packages) python;
+   pname = "honcho";
+ 
+ in
+ 
+-pythonPackages.buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   name = "${pname}-${version}";
+   version = "1.0.1";
+-  namePrefix = "";
+ 
+   src = fetchFromGitHub {
+     owner = "nickstenning";
+@@ -18,7 +17,7 @@ pythonPackages.buildPythonApplication rec {
+     sha256 = "11bd87474qpif20xdcn0ra1idj5k16ka51i658wfpxwc6nzsn92b";
    };
  
--  propagatedBuildInputs = [ python ];
--  buildInputs = [ pcsclite pth ];
-+  strictDeps = true;
-+
-+  buildInputs = [ pcsclite pth python2 ];
+-  checkInputs = with pythonPackages; [ jinja2 pytest mock coverage ];
++  checkInputs = with python3Packages; [ jinja2 pytest mock coverage ];
  
-   patchPhase = ''
-     substituteInPlace Makefile \
+   buildPhase = ''
+     ${python.interpreter} setup.py build
