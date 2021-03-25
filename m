@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] julia: add update script, and 1.5.3 -> 1.5.4
-Date: Thu, 25 Mar 2021 08:30:39 +0000
-Message-ID: <116466.c806463602@nixpkgs.nixlore.dev>
-In-Reply-To: <116466@nixpkgs.nixlore.dev>
-References: <116466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.54.2 -> 1.54.3
+Date: Thu, 25 Mar 2021 08:36:09 +0000
+Message-ID: <116481.merged.1616661369@nixpkgs.nixlore.dev>
+In-Reply-To: <116481@nixpkgs.nixlore.dev>
+References: <116481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116466#issuecomment-806463602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116481
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The builds time out on ofborg... Going to build it locally.
+Merged into master as b4cceda454c03df109caef75bd816971076dcd5f.
