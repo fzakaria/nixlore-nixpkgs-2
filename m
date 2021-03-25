@@ -1,17 +1,15 @@
-From: "arapov" <arapov@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] uboot: init (firmwareOdroidC2/C4, ubootOdroidC4) Hardkernel's Odroid C4 and Odroid C2 board support, drop Armbian dependency
-Date: Mon, 22 Mar 2021 20:11:36 +0000
-Message-ID: <101454.c804361580@nixpkgs.nixlore.dev>
-In-Reply-To: <101454@nixpkgs.nixlore.dev>
-References: <101454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghdl: fix llvm backend, add passthru.tests
+Date: Thu, 25 Mar 2021 22:50:56 +0000
+Message-ID: <101423.c807661571@nixpkgs.nixlore.dev>
+In-Reply-To: <101423@nixpkgs.nixlore.dev>
+References: <101423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101454#issuecomment-804361580
-X-GitHub-Login: arapov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101423#issuecomment-807661571
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don’t know enough to review the code, but the current version builds successfully and boots without problems on my Odroid HC4.
-
-Thanks, good to know. I don't have any HC4 around. :)
+ping @SuperSandro2000
