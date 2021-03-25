@@ -1,27 +1,50 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.solaredge: init at 0.0.4
-Date: Thu, 25 Mar 2021 00:04:10 +0000
-Message-ID: <117534.rc600952959@nixpkgs.nixlore.dev>
-In-Reply-To: <117534.patch.7a09d09030c1@nixpkgs.nixlore.dev>
-References: <117534@nixpkgs.nixlore.dev> <117534.patch.7a09d09030c1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] traefik: add patch for CVE-2021-27375
+Date: Thu, 25 Mar 2021 00:07:23 +0000
+Message-ID: <117536.c806262341@nixpkgs.nixlore.dev>
+In-Reply-To: <117536@nixpkgs.nixlore.dev>
+References: <117536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117534#discussion_r600952959
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117536#issuecomment-806262341
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/solaredge/default.nix b/pkgs/development/python-modules/solaredge/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0q4gib0l3qnlpncg84ki027vr1apjlr47vd6845rpk7zkm8lqgfz";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    python-dateutil
+Result of `nixpkgs-review pr 117536` at 3e38babb run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Where did you find this dependency? I can't find it in the *only* commit in this repo: https://github.com/bertouttier/solaredge/commit/2c94b38527374b0abd088e2819455b332bc5153a.patch.
+  1 package built successfully:
+
+- traefik
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/servers/traefik/default.nix:17:5:
+```
+   |
+17 |     (fetchpatch {
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 117536` at 3e38babb run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- traefik
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/servers/traefik/default.nix:17:5:
+```
+   |
+17 |     (fetchpatch {
+   |     ^
+```
