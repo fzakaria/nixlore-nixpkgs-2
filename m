@@ -1,15 +1,32 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use cargoHash in buildRustPackage crates with SRI hashes
-Date: Wed, 24 Mar 2021 19:39:54 +0000
-Message-ID: <108121.closed.1616614794@nixpkgs.nixlore.dev>
-In-Reply-To: <108121@nixpkgs.nixlore.dev>
-References: <108121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caprine-bin: init at 2.55.2
+Date: Thu, 25 Mar 2021 13:37:01 +0000
+Message-ID: <108400.rc601491417@nixpkgs.nixlore.dev>
+In-Reply-To: <108400.rc597207041@nixpkgs.nixlore.dev>
+References: <108400@nixpkgs.nixlore.dev> <108400.rc597207041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108121
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108400#discussion_r601491417
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/networking/instant-messengers/caprine-bin/appimage.nix b/pkgs/applications/networking/instant-messengers/caprine-bin/appimage.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    substituteInPlace $out/share/applications/${nameExecutable}.desktop \
+> +        --replace AppRun ${nameExecutable}
+> +  '';
+> +
+> +  meta.platforms = with lib.platforms;
+> +    (lib.lists.intersectLists x86_64 (
+> +      linux ++ freebsd ++ netbsd ++ openbsd
+> +    ));
+
+It should be
+```Nix
+  meta.platforms = with lib.platforms; [ "x86_64-linux" ];
+```
+
+Thank you for the suggestions!
