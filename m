@@ -1,42 +1,149 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trilium: 0.46.5 -> 0.46.6
-Date: Thu, 25 Mar 2021 15:50:50 +0000
-Message-ID: <117597.patch.721b90716147@nixpkgs.nixlore.dev>
-In-Reply-To: <117597@nixpkgs.nixlore.dev>
-References: <117597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/64] Python: be explicit on whether it is python2 or python3 that is used
+Date: Thu, 25 Mar 2021 15:56:08 +0000
+Message-ID: <117593.c806994605@nixpkgs.nixlore.dev>
+In-Reply-To: <117593@nixpkgs.nixlore.dev>
+References: <117593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117597/commits/721b907161476d79964e55f56935768810183611
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117593#issuecomment-806994605
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/trilium/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 117593` at 538d09b1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/office/trilium/default.nix b/pkgs/applications/office/trilium/default.nix
-index 4692828601bf..2680a9a6a536 100644
---- a/pkgs/applications/office/trilium/default.nix
-+++ b/pkgs/applications/office/trilium/default.nix
-@@ -19,16 +19,16 @@ let
-     maintainers = with maintainers; [ fliegendewurst ];
-   };
- 
--  version = "0.46.5";
-+  version = "0.46.6";
- 
-   desktopSource = {
-     url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-${version}.tar.xz";
--    sha256 = "157yp8375aviy77i42s7wdzc5igs7ll3v6vjzy30l8i5zis7hry2";
-+    sha256 = "0nxlph23gkxrn10gnm0ncsy54fzcmbqcrrk492ygfgw8a8pl4ah1";
-   };
- 
-   serverSource = {
-     url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-server-${version}.tar.xz";
--    sha256 = "0bc1p99hr12pj94z48wwdbiw4cwpq3sanxaadbc8vxiyb4mcv706";
-+    sha256 = "0z9wg84sdbpk8zhljydm05z7cqqv2ly9s921cli7rs8hcpl175cz";
-   };
- 
- in {
+  10 packages skipped due to time constraints:
+
+- gede
+- gen-oath-safe
+- gitstats
+- gnss-sdr
+- gnubg
+- gnuradio3_8Packages.limesdr
+- gnuradio3_8Packages.osmosdr
+- gnuradio3_8Packages.rds
+- gtimelog
+- qradiolink
+
+  6 packages built successfully:
+
+- ginac
+- global
+- gnuradio3_7Packages.python
+- gnuradioPackages.python (gnuradio3_8Packages.python)
+- grabserial
+- gup
+
+  3 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/development/tools/build-managers/gup/default.nix:16:3:
+```
+   |
+16 |   buildPhase = "make python";
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/tools/build-managers/gup/default.nix:17:3:
+```
+   |
+17 |   installPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/science/math/ginac/default.nix:27:5:
+```
+   |
+27 |     license = licenses.gpl2;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 117593` at 538d09b1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages skipped due to time constraints:
+
+- gede
+- gen-oath-safe
+- gitstats
+- gnss-sdr
+- gnubg
+- gnuradio3_8Packages.limesdr
+- gnuradio3_8Packages.osmosdr
+- gnuradio3_8Packages.rds
+- gtimelog
+- qradiolink
+
+  7 packages built successfully:
+
+- ginac
+- global
+- gnuradio3_7Packages.python
+- gnuradioPackages.python (gnuradio3_8Packages.python)
+- grabserial
+- gup
+- gurobi
+
+  5 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/applications/science/math/gurobi/default.nix:21:3:
+```
+   |
+21 |   buildPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/development/tools/build-managers/gup/default.nix:16:3:
+```
+   |
+16 |   buildPhase = "make python";
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/science/math/gurobi/default.nix:27:3:
+```
+   |
+27 |   installPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/tools/build-managers/gup/default.nix:17:3:
+```
+   |
+17 |   installPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/science/math/ginac/default.nix:27:5:
+```
+   |
+27 |     license = licenses.gpl2;
+   |     ^
+```
