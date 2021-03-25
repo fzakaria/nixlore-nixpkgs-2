@@ -1,23 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.pyxnat: unbreak
-Date: Wed, 24 Mar 2021 23:57:24 +0000
-Message-ID: <117524.rc600950603@nixpkgs.nixlore.dev>
-In-Reply-To: <117524.rc600921219@nixpkgs.nixlore.dev>
-References: <117524@nixpkgs.nixlore.dev> <117524.rc600921219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.solaredge: init at 0.0.4
+Date: Thu, 25 Mar 2021 00:00:26 +0000
+Message-ID: <117534.c806259624@nixpkgs.nixlore.dev>
+In-Reply-To: <117534@nixpkgs.nixlore.dev>
+References: <117534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117524#discussion_r600950603
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117534#issuecomment-806259624
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyxnat/default.nix b/pkgs/development/python-modules/pyxnat/default.nix
-> @@ -10,7 +10,7 @@
->  buildPythonPackage rec {
->    pname = "pyxnat";
->    version = "1.4";
-> -  disabled = isPy27;
-> +  disabled = ! (pythonAtLeast "3.7");
+Result of `nixpkgs-review pr 117534` at 70cb86a6 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-We still have `python36` but I guess most packages are not tested on it.
+  3 packages built successfully:
+
+- home-assistant
+- python38Packages.solaredge
+- python39Packages.solaredge
+
+--------
+
+Result of `nixpkgs-review pr 117534` at 70cb86a6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- home-assistant
+- python38Packages.solaredge
+- python39Packages.solaredge
