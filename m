@@ -1,21 +1,17 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-rust-crate: disable incremental build
-Date: Thu, 25 Mar 2021 07:43:21 +0000
-Message-ID: <117277.c806437599@nixpkgs.nixlore.dev>
-In-Reply-To: <117277@nixpkgs.nixlore.dev>
-References: <117277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.js_of_ocaml: 3.8.0 -> 3.9.1
+Date: Thu, 25 Mar 2021 07:45:38 +0000
+Message-ID: <117482.r620803544@nixpkgs.nixlore.dev>
+In-Reply-To: <117482@nixpkgs.nixlore.dev>
+References: <117482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117277#issuecomment-806437599
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117482#pullrequestreview-620803544
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Setting `codegen-units` to `1` causes the rust compiler to run whole-program optimizations more aggressively, as the whole code is in the same codegen unit, and thus optimized all at once.
-> 
-> Incremental builds don't make sense for builds using Nix.
+Changes requested.
 
-Incremental builds: agree.
-
-codegen-units: have you timed the build time difference and the performance difference for some large projects? Changing the default has an impact on every user of `buildRustCrate` and some may prefer more parallelism. So, it would be nice to see a convincing argument why the default should be changed as opposed to using `extraRustcOpts` for people who prefer to use fewer codegen units.
+I don’t adhere to the reasoning behind this PR. IMHO it is less complex and more useful to fix #114263 and update jsoo for all versions of OCaml.
