@@ -1,10 +1,12 @@
-From: "seb314" <seb314@users.noreply.github.com>
+From: "seb314" <sebastian.bachem@tum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jamulus: clarify gpl2Plus; update github owner
-Date: Thu, 25 Mar 2021 06:48:11 +0000
-Message-ID: <117558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jamulus: clarify gpl2Plus; update github owner
+Date: Thu, 25 Mar 2021 06:48:12 +0000
+Message-ID: <117558.patch.af7247a79c14@nixpkgs.nixlore.dev>
+In-Reply-To: <117558@nixpkgs.nixlore.dev>
+References: <117558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117558/commits/af7247a79c140903aa604d27742142e4ccde37f2
 X-GitHub-Login: seb314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +17,7 @@ https://github.com/jamulussoftware/jamulus/issues/1330#issuecomment-805271880
 as suggested by
 https://github.com/NixOS/nixpkgs#issuecomment-804793871
 
-the github owner of jamulus was apparently changed:
+the github owner was apparently changed:
 https://github.com/corrados/jamulus
 redirects to
 https://github.com/jamulussoftware/jamulus
@@ -24,23 +26,34 @@ I assume that creating this redirect requires control
 of the original account; so that we can infer that the
 transfer is intentional and "authorized" (and the new
 repo is not some malicious malware fork or something)
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117558
-base-commit: 77cf1c3445481e1563b9da5498356dcf7d8bf1cf
+ pkgs/applications/audio/jamulus/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/audio/jamulus/default.nix b/pkgs/applications/audio/jamulus/default.nix
+index 23f532c9a272..4c7e2ccecd8a 100644
+--- a/pkgs/applications/audio/jamulus/default.nix
++++ b/pkgs/applications/audio/jamulus/default.nix
+@@ -1,11 +1,11 @@
+-{ mkDerivation, lib, fetchFromGitHub, fetchpatch, pkg-config, qtscript, qmake, libjack2
++{ mkDerivation, lib, fetchFromGitHub, pkg-config, qtscript, qmake, libjack2
+ }:
+ 
+ mkDerivation rec {
+   pname = "jamulus";
+   version = "3.7.0";
+   src = fetchFromGitHub {
+-    owner = "corrados";
++    owner = "jamulussoftware";
+     repo = "jamulus";
+     rev = "r${lib.replaceStrings [ "." ] [ "_" ] version}";
+     sha256 = "sha256-8zCPT0jo4ExgmZWxGinumv3JauH4csM9DtuHmOiJQAM=";
+@@ -20,7 +20,7 @@ mkDerivation rec {
+     description = "Enables musicians to perform real-time jam sessions over the internet";
+     longDescription = "You also need to enable JACK and should enable several real-time optimizations. See project website for details";
+     homepage = "https://github.com/corrados/jamulus/wiki";
+-    license = lib.licenses.gpl2; # linked in git repo, at least
++    license = lib.licenses.gpl2Plus; # readme says gpl2; .cpp and .h source files also say "... or (at your option) any later"
+     platforms = lib.platforms.linux;
+     maintainers = [ lib.maintainers.seb314 ];
+   };
