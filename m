@@ -1,19 +1,23 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: Re-enable database encryption, fixes SQLCipher
-Date: Thu, 25 Mar 2021 03:51:39 +0000
-Message-ID: <117555.c806343635@nixpkgs.nixlore.dev>
-In-Reply-To: <117555@nixpkgs.nixlore.dev>
-References: <117555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sqlx-cli: fix darwin build
+Date: Thu, 25 Mar 2021 04:49:29 +0000
+Message-ID: <117443.rc601038875@nixpkgs.nixlore.dev>
+In-Reply-To: <117443.rc600450612@nixpkgs.nixlore.dev>
+References: <117443@nixpkgs.nixlore.dev> <117443.rc600450612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117555#issuecomment-806343635
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117443#discussion_r601038875
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117555` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/rust/sqlx-cli/default.nix b/pkgs/development/tools/rust/sqlx-cli/default.nix
+> @@ -17,7 +17,8 @@ rustPlatform.buildRustPackage rec {
+>    cargoBuildFlags = [ "-p sqlx-cli" ];
+>  
+>    nativeBuildInputs = [ pkg-config ];
+> -  buildInputs = [ openssl ];
+> +  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks;
 
-  1 package built:
-
-- signal-desktop
+Nice catch! I don't know how you had the intuition, but you were right.
