@@ -1,50 +1,43 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/72] clearsilver: use python2
-Date: Thu, 25 Mar 2021 09:48:42 +0000
-Message-ID: <117570.patch.34c8e735aaa2@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/72] clerk: use python3
+Date: Thu, 25 Mar 2021 09:48:43 +0000
+Message-ID: <117570.patch.b101b2efcd48@nixpkgs.nixlore.dev>
 In-Reply-To: <117570@nixpkgs.nixlore.dev>
 References: <117570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117570/commits/34c8e735aaa29f8943c717ff84f897ec5e1f8e6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117570/commits/b101b2efcd48f50a2b5146898b28ba49e19d3e25
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/clearsilver/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/audio/clerk/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/clearsilver/default.nix b/pkgs/development/libraries/clearsilver/default.nix
-index 74d167144a9f..73ffd6c12b23 100644
---- a/pkgs/development/libraries/clearsilver/default.nix
-+++ b/pkgs/development/libraries/clearsilver/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, fetchpatch, python }:
-+{ lib, stdenv, fetchurl, fetchpatch, python2 }:
+diff --git a/pkgs/applications/audio/clerk/default.nix b/pkgs/applications/audio/clerk/default.nix
+index a2e71b955ec4..ebcd09ca6adf 100644
+--- a/pkgs/applications/audio/clerk/default.nix
++++ b/pkgs/applications/audio/clerk/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, makeWrapper, rofi, mpc_cli, perl,
+-util-linux, pythonPackages, libnotify }:
++util-linux, python3Packages, libnotify }:
  
- stdenv.mkDerivation rec {
-   name = "clearsilver-0.10.5";
-@@ -8,10 +8,10 @@ stdenv.mkDerivation rec {
-     sha256 = "1046m1dpq3nkgxbis2dr2x7hynmy51n64465q78d7pdgvqwa178y";
+ stdenv.mkDerivation {
+   name = "clerk-2016-10-14";
+@@ -12,10 +12,12 @@ stdenv.mkDerivation {
    };
  
--  PYTHON_SITE = "$(out)/site-packages";
-+  PYTHON_SITE = "${placeholder "out"}/${python2.sitePackages}";
+   nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ pythonPackages.mpd2 ];
++  buildInputs = [ python3Packages.mpd2 ];
  
-   configureFlags = [
--    "--with-python=${python}/bin/python"
-+    "--with-python=${python2.interpreter}"
-     "--disable-apache"
-     "--disable-perl"
-     "--disable-ruby"
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+   dontBuild = true;
  
-   preInstall = ''
-     mkdir -p $out
--    mkdir -p $out/site-packages
-+    mkdir -p $out/${python2.sitePackages}
-   '';
- 
-   patches = [
++  strictDeps = true;
++
+   installPhase = ''
+     DESTDIR=$out PREFIX=/ make install
+     wrapProgram $out/bin/clerk \
