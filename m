@@ -1,40 +1,39 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/64] gtklick: stay with python2
-Date: Thu, 25 Mar 2021 15:21:12 +0000
-Message-ID: <117593.patch.34adf2b617ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/64] gup: use python3
+Date: Thu, 25 Mar 2021 15:21:13 +0000
+Message-ID: <117593.patch.d8ed6258b463@nixpkgs.nixlore.dev>
 In-Reply-To: <117593@nixpkgs.nixlore.dev>
 References: <117593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117593/commits/34adf2b617ecf92234363567ad7575588a55ebcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117593/commits/d8ed6258b46399d41f0877fa16f9740e43ea53a0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/gtklick/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/build-managers/gup/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/gtklick/default.nix b/pkgs/applications/audio/gtklick/default.nix
-index b3b95ca057e5..6b7f4e4d7b22 100644
---- a/pkgs/applications/audio/gtklick/default.nix
-+++ b/pkgs/applications/audio/gtklick/default.nix
-@@ -1,6 +1,6 @@
--{ lib, fetchurl, pythonPackages, gettext, klick}:
-+{ lib, fetchurl, python2Packages, gettext, klick}:
- 
--pythonPackages.buildPythonApplication rec {
-+python2Packages.buildPythonApplication rec {
-   pname = "gtklick";
-   version = "0.6.4";
- 
-@@ -9,7 +9,7 @@ pythonPackages.buildPythonApplication rec {
-     sha256 = "7799d884126ccc818678aed79d58057f8cf3528e9f1be771c3fa5b694d9d0137";
+diff --git a/pkgs/development/tools/build-managers/gup/default.nix b/pkgs/development/tools/build-managers/gup/default.nix
+index dcc0c3aef90c..dfa65736f99f 100644
+--- a/pkgs/development/tools/build-managers/gup/default.nix
++++ b/pkgs/development/tools/build-managers/gup/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, nix-update-source, lib, python
++{ stdenv, fetchFromGitHub, nix-update-source, lib, python3
+ , which, runtimeShell, pychecker ? null }:
+ stdenv.mkDerivation rec {
+   version = "0.7.0";
+@@ -9,7 +9,9 @@ stdenv.mkDerivation rec {
+     sha256 = "1pwnmlq2pgkkln9sgz4wlb9dqlqw83bkf105qljnlvggc21zm3pv";
    };
- 
--  pythonPath = with pythonPackages; [
-+  pythonPath = with python2Packages; [
-     pyliblo
-     pyGtkGlade
-   ];
+   pname = "gup";
+-  buildInputs = lib.remove null [ python which pychecker ];
++  nativeBuildInputs = [ python3 which pychecker ];
++  buildInputs = [ python3 ];
++  strictDeps = true;
+   SKIP_PYCHECKER = pychecker == null;
+   buildPhase = "make python";
+   installPhase = ''
