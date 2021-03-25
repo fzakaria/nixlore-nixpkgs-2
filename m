@@ -1,27 +1,24 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koka: init at 2.1.1
-Date: Thu, 25 Mar 2021 13:42:26 +0000
-Message-ID: <117447.rc601496112@nixpkgs.nixlore.dev>
-In-Reply-To: <117447.rc600778734@nixpkgs.nixlore.dev>
-References: <117447@nixpkgs.nixlore.dev> <117447.rc600778734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cypari2, cysignals: updates
+Date: Thu, 25 Mar 2021 13:50:55 +0000
+Message-ID: <117123.rc601503537@nixpkgs.nixlore.dev>
+In-Reply-To: <117123.rc600891196@nixpkgs.nixlore.dev>
+References: <117123@nixpkgs.nixlore.dev> <117123.rc600891196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117447#discussion_r601496112
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117123#discussion_r601503537
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/koka/default.nix b/pkgs/development/compilers/koka/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  ];
-> +  executableToolDepends = [ alex makeWrapper ];
-> +  postInstall = ''
-> +    mkdir -p $out/share/koka/v${version}
-> +    cp -a lib $out/share/koka/v${version}
-> +    cp -a contrib $out/share/koka/v${version}
-> +    cp -a kklib $out/share/koka/v${version}
-> +    wrapProgram "$out/bin/koka" \
+> diff --git a/pkgs/applications/science/math/gap/default.nix b/pkgs/applications/science/math/gap/default.nix
+> @@ -101,6 +101,9 @@ stdenv.mkDerivation rec {
+>        excludes = ["tst/testinstall/stringobj.tst"];
+>        sha256 = "1mz5b4mbw2jdd1ypp5s0dy6pp0jsvwsxr2dm4kbkls20r1r192sc";
+>      })
+> +
+> +    # fixes aarch64 gc crashes: https://github.com/gap-system/gap/pull/3965
+> +    ./mark-genstackfuncbags-as-noinline.patch
 
-Seems overrideable enough, would be especially neat if we had `pkgsClang` :|
+Ah, you are right. I missed the `static` keyword. Good work :)
