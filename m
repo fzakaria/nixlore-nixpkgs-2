@@ -1,27 +1,23 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.ldap: unbreak
-Date: Thu, 25 Mar 2021 21:13:47 +0000
-Message-ID: <117614.rc601843597@nixpkgs.nixlore.dev>
-In-Reply-To: <117614.patch.24aec905fbc7@nixpkgs.nixlore.dev>
-References: <117614@nixpkgs.nixlore.dev> <117614.patch.24aec905fbc7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: make geoip dependency optional
+Date: Thu, 25 Mar 2021 21:26:58 +0000
+Message-ID: <117585.rc601850665@nixpkgs.nixlore.dev>
+In-Reply-To: <117585.rc601769902@nixpkgs.nixlore.dev>
+References: <117585@nixpkgs.nixlore.dev> <117585.rc601769902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117614#discussion_r601843597
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117585#discussion_r601850665
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ldap/default.nix b/pkgs/development/python-modules/ldap/default.nix
-> @@ -13,19 +13,20 @@ buildPythonPackage rec {
-> [...]
->    propagatedBuildInputs = [ pyasn1 pyasn1-modules ];
->  
-> +  checkInputs = lib.optional isPy27 pytest;
->    buildInputs = [ openldap cyrus_sasl ];
->  
-> -  checkInputs = [ pytest ];
-> -
->    checkPhase = ''
+> diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
+> @@ -94,6 +93,8 @@ stdenv.mkDerivation {
+>      "--with-perl_modules_path=lib/perl5"
+>    ]
+>      ++ optional (gd != null) "--with-http_image_filter_module"
+> +    ++ optional (geoip != null) "--with-http_geoip_module"
+> +    ++ optional (withStream && geoip != null) "--with-stream_geoip_module"
 
-Could add pre/post check hooks if it's not too much trouble :)
+Why? The gd dependency doesn't have a boolean flag either. I'd rather keep it consistent.
