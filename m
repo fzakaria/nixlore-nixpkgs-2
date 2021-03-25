@@ -1,43 +1,42 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/72] cryfs: use python3
-Date: Thu, 25 Mar 2021 09:48:53 +0000
-Message-ID: <117570.patch.11cbfae15a21@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/72] crispyDoom: stay with python2
+Date: Thu, 25 Mar 2021 09:48:54 +0000
+Message-ID: <117570.patch.842f0b4f658e@nixpkgs.nixlore.dev>
 In-Reply-To: <117570@nixpkgs.nixlore.dev>
 References: <117570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117570/commits/11cbfae15a2164ffca34cd5145928c8e4045c291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117570/commits/842f0b4f658ecd08e0e1be2b7db1f06750d8b041
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/cryfs/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/games/crispy-doom/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/cryfs/default.nix b/pkgs/tools/filesystems/cryfs/default.nix
-index 3777c4e7cb16..eec257c44b73 100644
---- a/pkgs/tools/filesystems/cryfs/default.nix
-+++ b/pkgs/tools/filesystems/cryfs/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchFromGitHub, fetchpatch
--, cmake, pkg-config, python, gtest
-+, cmake, pkg-config, python3, gtest
- , boost, cryptopp, curl, fuse, openssl
- }:
+diff --git a/pkgs/games/crispy-doom/default.nix b/pkgs/games/crispy-doom/default.nix
+index 432600e879f4..3d46de725c76 100644
+--- a/pkgs/games/crispy-doom/default.nix
++++ b/pkgs/games/crispy-doom/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, autoreconfHook, pkg-config, SDL2, SDL2_mixer, SDL2_net, fetchFromGitHub, python }:
++{ lib, stdenv, autoreconfHook, pkg-config, SDL2, SDL2_mixer, SDL2_net, fetchFromGitHub, python2 }:
  
-@@ -44,9 +44,11 @@ stdenv.mkDerivation rec {
-       --replace "(4.5L*1024*1024*1024)" "(0.5L*1024*1024*1024)"
+ stdenv.mkDerivation rec {
+   pname = "crispy-doom";
+@@ -16,10 +16,12 @@ stdenv.mkDerivation rec {
+     for script in $(grep -lr '^#!/usr/bin/env python$'); do patchShebangs $script; done
    '';
  
--  nativeBuildInputs = [ cmake gtest pkg-config python ];
-+  nativeBuildInputs = [ cmake pkg-config python3 ];
+-  nativeBuildInputs = [ autoreconfHook pkg-config python ];
++  nativeBuildInputs = [ autoreconfHook pkg-config python2 ];
+   buildInputs = [ SDL2 SDL2_mixer SDL2_net ];
+   enableParallelBuilding = true;
  
--  buildInputs = [ boost cryptopp curl fuse openssl ];
 +  strictDeps = true;
 +
-+  buildInputs = [ boost cryptopp curl fuse openssl gtest ];
- 
-   cmakeFlags = [
-     "-DCRYFS_UPDATE_CHECKS:BOOL=FALSE"
+   meta = {
+     homepage = "http://fabiangreffrath.github.io/crispy-doom";
+     description = "A limit-removing enhanced-resolution Doom source port based on Chocolate Doom";
