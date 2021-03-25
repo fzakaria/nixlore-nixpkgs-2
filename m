@@ -1,40 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/72] cli11: use python3
-Date: Thu, 25 Mar 2021 09:48:44 +0000
-Message-ID: <117570.patch.8456df5d37f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/72] conway_polynomials: use python2
+Date: Thu, 25 Mar 2021 09:48:45 +0000
+Message-ID: <117570.patch.3e9d81498bdf@nixpkgs.nixlore.dev>
 In-Reply-To: <117570@nixpkgs.nixlore.dev>
 References: <117570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117570/commits/8456df5d37f13cda9ad2b485c732bb64f84abc01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117570/commits/3e9d81498bdf6bc483a850748f25979dfffc5a4f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/cli11/default.nix | 4 ++--
+ pkgs/data/misc/conway_polynomials/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/cli11/default.nix b/pkgs/development/tools/misc/cli11/default.nix
-index 03c3e51cb89b..d62ad413e1ac 100644
---- a/pkgs/development/tools/misc/cli11/default.nix
-+++ b/pkgs/development/tools/misc/cli11/default.nix
-@@ -3,7 +3,7 @@
-   fetchFromGitHub,
-   cmake,
-   gtest,
--  python,
-+  python3,
-   boost
+diff --git a/pkgs/data/misc/conway_polynomials/default.nix b/pkgs/data/misc/conway_polynomials/default.nix
+index f7da9381e610..cabc28a89ce9 100644
+--- a/pkgs/data/misc/conway_polynomials/default.nix
++++ b/pkgs/data/misc/conway_polynomials/default.nix
+@@ -1,13 +1,13 @@
+ { lib, stdenv
+ , fetchurl
+-, python
++, python2
  }:
  
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
+   pname = "conway_polynomials";
+   version = "0.5";
  
-   nativeBuildInputs = [ cmake ];
+-  pythonEnv = python.withPackages (ps: with ps; [ six ]);
++  pythonEnv = python2.withPackages (ps: with ps; [ six ]);
  
--  checkInputs = [ boost python ];
-+  checkInputs = [ boost python3 ];
- 
-   doCheck = true;
- 
+   src = fetchurl {
+     url = "mirror://sageupstream/conway_polynomials/conway_polynomials-${version}.tar.bz2";
