@@ -1,27 +1,34 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: smartmontools requires insecure version of openssl on darwin
-Date: Thu, 25 Mar 2021 12:04:26 +0000
-Message-ID: <117583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hdf5: 1.10.7 -> 1.12.0
+Date: Thu, 25 Mar 2021 12:08:23 +0000
+Message-ID: <117584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117583
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117584
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Installing smartmontools on darwin requires
-```
-    permittedInsecurePackages = [ "openssl-1.0.2u" ];
-```
+###### Motivation for this change
 
-I have traced it to requiring `network_cmds`. @matthewbauer sorry to bother you with this, but is there a chance that openssl version can be updated there? Just wondering
+Fixes CVE-2020-10809, CVE-2020-10810, CVE-2020-10811 and CVE-2020-10812.
+Changes: https://github.com/HDFGroup/hdf5/blob/hdf5-1_12_0/release_docs/RELEASE.txt
 
-maintainers:
+###### Things done
 
-###### Note for maintainers
-
-Please tag this issue in your PR.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/117583
+GitHub: https://github.com/NixOS/nixpkgs/pull/117584
+base-commit: 84cf39d9cc9be8a0ae7c05e6f4fe9230b8618c69
