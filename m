@@ -1,50 +1,46 @@
-From: "happysalada" <raphael@megzari.com>
+From: "seb314" <seb314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wrangler: fix darwin build
-Date: Thu, 25 Mar 2021 06:39:48 +0000
-Message-ID: <117557.patch.326445a4d66a@nixpkgs.nixlore.dev>
-In-Reply-To: <117557@nixpkgs.nixlore.dev>
-References: <117557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jamulus: clarify gpl2Plus; update github owner
+Date: Thu, 25 Mar 2021 06:48:11 +0000
+Message-ID: <117558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117557/commits/326445a4d66aeb20d0222bbab21d84da5c6aa432
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117558
+X-GitHub-Login: seb314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/wrangler/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix             | 1 +
- 2 files changed, 3 insertions(+), 2 deletions(-)
+license clarified according to e.g.
+https://github.com/jamulussoftware/jamulus/issues/1330#issuecomment-805271880
+as suggested by
+https://github.com/NixOS/nixpkgs#issuecomment-804793871
 
-diff --git a/pkgs/development/tools/wrangler/default.nix b/pkgs/development/tools/wrangler/default.nix
-index 0458f63fddb1..5fc7b6a18071 100644
---- a/pkgs/development/tools/wrangler/default.nix
-+++ b/pkgs/development/tools/wrangler/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, rustPlatform, pkg-config, openssl, curl, Security, CoreServices, CoreFoundation }:
-+{ lib, stdenv, fetchFromGitHub, rustPlatform, pkg-config, openssl, curl, Security, CoreServices, CoreFoundation, libiconv }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wrangler";
-@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [ openssl ]
--    ++ lib.optionals stdenv.isDarwin [ curl CoreFoundation CoreServices Security ];
-+    ++ lib.optionals stdenv.isDarwin [ curl CoreFoundation CoreServices Security libiconv ];
- 
-   OPENSSL_NO_VENDOR = 1;
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d53d3750606e..2ceab4a85dec 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4035,6 +4035,7 @@ in
- 
-   wrangler = callPackage ../development/tools/wrangler {
-    inherit (darwin.apple_sdk.frameworks) CoreFoundation CoreServices Security;
-+   inherit (darwin) libiconv;
-   };
- 
-   wsl-open = callPackage ../tools/misc/wsl-open { };
+the github owner of jamulus was apparently changed:
+https://github.com/corrados/jamulus
+redirects to
+https://github.com/jamulussoftware/jamulus
+now.
+I assume that creating this redirect requires control
+of the original account; so that we can infer that the
+transfer is intentional and "authorized" (and the new
+repo is not some malicious malware fork or something)
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117558
+base-commit: 77cf1c3445481e1563b9da5498356dcf7d8bf1cf
