@@ -1,18 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failed build when installing Nix package manager from source
-Date: Thu, 25 Mar 2021 18:51:05 +0000
-Message-ID: <117389.c807276658@nixpkgs.nixlore.dev>
-In-Reply-To: <117389@nixpkgs.nixlore.dev>
-References: <117389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xandikos: 0.2.5 -> 0.2.6
+Date: Thu, 25 Mar 2021 19:01:34 +0000
+Message-ID: <117252.c807291905@nixpkgs.nixlore.dev>
+In-Reply-To: <117252@nixpkgs.nixlore.dev>
+References: <117252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117389#issuecomment-807276658
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117252#issuecomment-807291905
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tmward 
-Script is a bit outdated, indeed, but I'm still glad you could make use of it. Your changes look really great, I'd like to incorporate them into my distribution if you don't mind.
-
-Regarding the linking with seccomp, I think you have two options: add an override `withLibseccomp = false;` to the nixpkgs/config.nix, or (what I do) is to have `filter-syscalls = false` in your nix.conf.
+@ofborg test xandikos
