@@ -1,17 +1,27 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python39Packages.ldap: unbreak
-Date: Thu, 25 Mar 2021 21:13:09 +0000
-Message-ID: <117614.c807498155@nixpkgs.nixlore.dev>
-In-Reply-To: <117614@nixpkgs.nixlore.dev>
-References: <117614@nixpkgs.nixlore.dev>
+Date: Thu, 25 Mar 2021 21:13:47 +0000
+Message-ID: <117614.rc601843597@nixpkgs.nixlore.dev>
+In-Reply-To: <117614.patch.24aec905fbc7@nixpkgs.nixlore.dev>
+References: <117614@nixpkgs.nixlore.dev> <117614.patch.24aec905fbc7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117614#issuecomment-807498155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117614#discussion_r601843597
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I looked at the way that upstream runs their tests, and they do not use pytest. They use this line: https://github.com/python-ldap/python-ldap/blob/master/tox.ini#L16-L17.
+> diff --git a/pkgs/development/python-modules/ldap/default.nix b/pkgs/development/python-modules/ldap/default.nix
+> @@ -13,19 +13,20 @@ buildPythonPackage rec {
+> [...]
+>    propagatedBuildInputs = [ pyasn1 pyasn1-modules ];
+>  
+> +  checkInputs = lib.optional isPy27 pytest;
+>    buildInputs = [ openldap cyrus_sasl ];
+>  
+> -  checkInputs = [ pytest ];
+> -
+>    checkPhase = ''
 
-but they do have this as well: <https://github.com/python-ldap/python-ldap/blob/2fb97af1e025a95d1ea86b9aeac6235358e52278/tox.ini#L66-L69>
+Could add pre/post check hooks if it's not too much trouble :)
