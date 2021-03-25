@@ -1,17 +1,15 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] rocm: 4.0.1 -> 4.1.0
-Date: Thu, 25 Mar 2021 16:20:11 +0000
-Message-ID: <117450.c807036033@nixpkgs.nixlore.dev>
-In-Reply-To: <117450@nixpkgs.nixlore.dev>
-References: <117450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitlab: Always restart gitlab.service
+Date: Thu, 25 Mar 2021 16:26:15 +0000
+Message-ID: <117261.c807045965@nixpkgs.nixlore.dev>
+In-Reply-To: <117261@nixpkgs.nixlore.dev>
+References: <117261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117450#issuecomment-807036033
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117261#issuecomment-807045965
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just as a heads up, there [may be issues on Vega 20 hardware](https://www.phoronix.com/forums/forum/phoronix/latest-phoronix-articles/1246716-radeon-rocm-4-1-released-still-without-rdna-gpu-support/page5#post1246937). I only have an RX580, so I don't know if we're hitting this.
-
-ETA: Right, so there are patches that are yet to make it into a kernel that are needed for ROCm 4.1 on Radeon VII hardware. Users must either stay on ROCm 4.0, or use an older kernel that works with the 4.1 rock-dkms. We do not have updated packaging for the dkms route, but I think the overlay used to support that. It could be revived if there is a need and the kernel patch upstreaming takes much longer.
+@petabyteboy, any further thoughts on this? I think it would be a good idea to merge this lest users be faced with outages after upgrading.
