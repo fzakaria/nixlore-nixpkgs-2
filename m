@@ -1,41 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/64] gnubg: use python3
-Date: Thu, 25 Mar 2021 15:21:05 +0000
-Message-ID: <117593.patch.c85a64002c62@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/64] gnuk: stay with python2
+Date: Thu, 25 Mar 2021 15:21:06 +0000
+Message-ID: <117593.patch.c817f6442f12@nixpkgs.nixlore.dev>
 In-Reply-To: <117593@nixpkgs.nixlore.dev>
 References: <117593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117593/commits/c85a64002c62623c41886964182d4f71d1a009f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117593/commits/c817f6442f1266c015be30a58791671a7f8c449a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/gnubg/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/misc/gnuk/generic.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/gnubg/default.nix b/pkgs/games/gnubg/default.nix
-index feff18e9bb6f..7402049a9d82 100644
---- a/pkgs/games/gnubg/default.nix
-+++ b/pkgs/games/gnubg/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, pkg-config, glib, python, gtk2, readline }:
-+{ lib, stdenv, fetchurl, pkg-config, glib, python3, gtk2, readline }:
+diff --git a/pkgs/misc/gnuk/generic.nix b/pkgs/misc/gnuk/generic.nix
+index 8ed186e1ed61..b614dd52a378 100644
+--- a/pkgs/misc/gnuk/generic.nix
++++ b/pkgs/misc/gnuk/generic.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, gcc-arm-embedded, binutils-arm-embedded, makeWrapper
+-, python, pythonPackages
++, python2Packages
  
- let version = "1.06.002"; in
- stdenv.mkDerivation {
-@@ -9,8 +9,10 @@ stdenv.mkDerivation {
-     sha256 = "11xwhcli1h12k6rnhhyq4jphzrhfik7i8ah3k32pqw803460n6yf";
-   };
+ # Extra options
+ , device ? "fsij", vid ? "234b", pid ? "0000"
+@@ -15,7 +15,7 @@ stdenv.mkDerivation {
+   inherit src;
  
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ python glib gtk2 readline ];
-+  nativeBuildInputs = [ pkg-config python3 glib ];
-+  buildInputs = [  gtk2 readline ];
-+
-+  strictDeps = true;
+   nativeBuildInputs = [ gcc-arm-embedded binutils-arm-embedded makeWrapper ];
+-  buildInputs = [ python ] ++ (with pythonPackages; [ pyusb colorama ]);
++  buildInputs = with python2Packages; [ python pyusb colorama ];
  
-   configureFlags = [ "--with-gtk" "--with--board3d" ];
- 
+   configurePhase = ''
+     cd src
