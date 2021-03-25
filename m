@@ -1,32 +1,22 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_Snapcast:_0.23.0_=E2=86=92_0.24.0;_add_a_missin?= =?utf-8?q?g_enum_value?=
-Date: Thu, 25 Mar 2021 08:37:14 +0000
-Message-ID: <117554.c806467211@nixpkgs.nixlore.dev>
-In-Reply-To: <117554@nixpkgs.nixlore.dev>
-References: <117554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knockpy: init at 5.0.0
+Date: Thu, 25 Mar 2021 08:42:11 +0000
+Message-ID: <117406.rc601205718@nixpkgs.nixlore.dev>
+In-Reply-To: <117406.rc600386287@nixpkgs.nixlore.dev>
+References: <117406@nixpkgs.nixlore.dev> <117406.rc600386287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117554#issuecomment-806467211
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117406#discussion_r601205718
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117554` at 599e1450 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -5717,6 +5717,8 @@ in
+>  
+>    knockknock = callPackage ../tools/security/knockknock { };
+>  
+> +  knockpy = python3Packages.callPackage ../tools/security/knockpy { };
 
-  1 package built successfully:
-
-- snapcast
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/audio/snapcast/default.nix:67:5:
-```
-   |
-67 |     license = licenses.gpl3;
-   |     ^
-```
+It doesn't allow overriding Python packages the right way.
