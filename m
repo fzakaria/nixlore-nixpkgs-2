@@ -1,22 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] [20.09] Staging
-Date: Thu, 25 Mar 2021 14:34:18 +0000
-Message-ID: <117191.c806861471@nixpkgs.nixlore.dev>
-In-Reply-To: <117191@nixpkgs.nixlore.dev>
-References: <117191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leveldb: fix static build and cleanup
+Date: Thu, 25 Mar 2021 14:35:01 +0000
+Message-ID: <117499.merged.1616682901@nixpkgs.nixlore.dev>
+In-Reply-To: <117499@nixpkgs.nixlore.dev>
+References: <117499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117191#issuecomment-806861471
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117499
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> eval error
-> 
-> ```
-> $ nix-build -A adoptopenjdk-hotspot-bin-14 
-> ```
-
-I don't think this attribute was ever part of 20.09.
-It is certainly not part of this staging iteration.
+Merged into master as f19e82d1ad1e391424c0f5ab0792583356414f39.
