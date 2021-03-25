@@ -1,40 +1,35 @@
-From: "Raymond Gauthier" <jraygauthier@gmail.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swagger-codegen: 2.4.17 -> 2.4.19
-Date: Thu, 25 Mar 2021 00:30:29 +0000
-Message-ID: <117544.patch.e84ca7d8523d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swagger-codegen: 2.4.17 -> 2.4.19
+Date: Thu, 25 Mar 2021 00:31:04 +0000
+Message-ID: <117544.c806271394@nixpkgs.nixlore.dev>
 In-Reply-To: <117544@nixpkgs.nixlore.dev>
 References: <117544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117544/commits/e84ca7d8523d989c3925651aae0012e828000774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117544#issuecomment-806271394
 X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/swagger-codegen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Tested that main binary can at least print some help:
+```bash
+$ swagger-codegen help
+usage: swagger-codegen-cli <command> [<args>]
 
-diff --git a/pkgs/tools/networking/swagger-codegen/default.nix b/pkgs/tools/networking/swagger-codegen/default.nix
-index e93435515b2b..93fb6e1e3580 100644
---- a/pkgs/tools/networking/swagger-codegen/default.nix
-+++ b/pkgs/tools/networking/swagger-codegen/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchurl, jre, makeWrapper }:
- 
- stdenv.mkDerivation rec {
--  version = "2.4.17";
-+  version = "2.4.19";
-   pname = "swagger-codegen";
- 
-   jarfilename = "${pname}-cli-${version}.jar";
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://repo1.maven.org/maven2/io/swagger/${pname}-cli/${version}/${jarfilename}";
--    sha256 = "06xx42ayh4xqpr71lq1hj7kv1v6m9ld9jm1d15fhs935zqckv32a";
-+    sha256 = "04wl5k8k1ziqz7k5w0g7i6zdfn41pbh3k0m8vq434k1886inf8yn";
-   };
- 
-   phases = [ "installPhase" ];
+The most commonly used swagger-codegen-cli commands are:
+    config-help   Config help for chosen lang
+    generate      Generate code with chosen lang
+    help          Display help information
+    langs         Shows available langs
+    meta          MetaGenerator. Generator for creating a new template set and configuration for Codegen.  The output will be based on the language you specify, and includes default templates to include.
+    validate      Validate specification
+    version       Show version information
+
+See 'swagger-codegen-cli help <command>' for more information on a specific
+command.
+
+
+$ swagger-codegen langs
+Available languages: [ada, ada-server, akka-scala, android, apache2, apex, aspnetcore, bash, csharp, clojure, cwiki, cpprest, csharp-dotnet2, dart, dart-jaguar, elixir, elm, eiffel, erlang-client, erlang-server, finch, flash, python-flask, go, go-server, groovy, haskell-http-client, haskell, jmeter, jaxrs-cxf-client, jaxrs-cxf, java, inflector, jaxrs-cxf-cdi, jaxrs-spec, jaxrs, msf4j, java-pkmst, java-play-framework, jaxrs-resteasy-eap, jaxrs-resteasy, javascript, javascript-closure-angular, java-vertx, kotlin, lua, lumen, nancyfx, nodejs-server, objc, perl, php, powershell, pistache-server, python, qt5cpp, r, rails5, restbed, ruby, rust, rust-server, scala, scala-gatling, scala-lagom-server, scalatra, scalaz, php-silex, sinatra, slim, spring, dynamic-html, html2, html, swagger, swagger-yaml, swift5, swift4, swift3, swift, php-symfony, tizen, typescript-aurelia, typescript-angular, typescript-inversify, typescript-angularjs, typescript-fetch, typescript-jquery, typescript-node, ue4cpp, undertow, ze-ph, kotlin-server]
+```
