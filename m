@@ -1,24 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cypari2, cysignals: updates
-Date: Thu, 25 Mar 2021 13:50:55 +0000
-Message-ID: <117123.rc601503537@nixpkgs.nixlore.dev>
-In-Reply-To: <117123.rc600891196@nixpkgs.nixlore.dev>
-References: <117123@nixpkgs.nixlore.dev> <117123.rc600891196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 20.3.4 -> 20.3.5
+Date: Thu, 25 Mar 2021 13:54:04 +0000
+Message-ID: <117513.merged.1616680444@nixpkgs.nixlore.dev>
+In-Reply-To: <117513@nixpkgs.nixlore.dev>
+References: <117513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117123#discussion_r601503537
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117513
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/gap/default.nix b/pkgs/applications/science/math/gap/default.nix
-> @@ -101,6 +101,9 @@ stdenv.mkDerivation rec {
->        excludes = ["tst/testinstall/stringobj.tst"];
->        sha256 = "1mz5b4mbw2jdd1ypp5s0dy6pp0jsvwsxr2dm4kbkls20r1r192sc";
->      })
-> +
-> +    # fixes aarch64 gc crashes: https://github.com/gap-system/gap/pull/3965
-> +    ./mark-genstackfuncbags-as-noinline.patch
-
-Ah, you are right. I missed the `static` keyword. Good work :)
+Merged into staging as f6e726a3db7d2e4eae9d4618313b936edf526c5f.
