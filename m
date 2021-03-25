@@ -1,50 +1,33 @@
-From: "happysalada" <raphael@megzari.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] procs: fix darwin build
-Date: Thu, 25 Mar 2021 07:00:46 +0000
-Message-ID: <117559.patch.39379f075426@nixpkgs.nixlore.dev>
-In-Reply-To: <117559@nixpkgs.nixlore.dev>
-References: <117559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crate2nix: use sourceRoot, so that src is a proper derivation
+Date: Thu, 25 Mar 2021 07:21:38 +0000
+Message-ID: <117560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117559/commits/39379f07542637bc8eab7c256e3fd1cdeb03686d
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117560
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/procs/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix    | 1 +
- 2 files changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/admin/procs/default.nix b/pkgs/tools/admin/procs/default.nix
-index 022496cbd58a..1f86affa8c3b 100644
---- a/pkgs/tools/admin/procs/default.nix
-+++ b/pkgs/tools/admin/procs/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, rustPlatform, installShellFiles, Security }:
-+{ lib, stdenv, fetchFromGitHub, rustPlatform, installShellFiles, Security, libiconv }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "procs";
-@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage rec {
-     done
-   '';
- 
--  buildInputs = lib.optional stdenv.isDarwin Security;
-+  buildInputs = lib.optionals stdenv.isDarwin [ Security libiconv ];
- 
-   meta = with lib; {
-     description = "A modern replacement for ps written in Rust";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d53d3750606e..c2bf01d4f818 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2836,6 +2836,7 @@ in
- 
-   procs = callPackage ../tools/admin/procs {
-     inherit (darwin.apple_sdk.frameworks) Security;
-+    inherit (darwin) libiconv;
-   };
- 
-   psrecord = python3Packages.callPackage ../tools/misc/psrecord {};
+Makes it possible to get the top-level source path as `crate2nix.src` for e.g. using `tools.nix` for IFD.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117560
+base-commit: e597aee0c8f4e77fb28cd9e68b2cc578f1fa5bfc
