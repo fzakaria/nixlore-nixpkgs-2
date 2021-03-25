@@ -1,15 +1,60 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_stagit:_0.9.4_=E2=86=92_0.9.5?=
-Date: Thu, 25 Mar 2021 10:52:21 +0000
-Message-ID: <117573.merged.1616669541@nixpkgs.nixlore.dev>
-In-Reply-To: <117573@nixpkgs.nixlore.dev>
-References: <117573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome3.gnome-autoar: 0.3.0 -> 0.3.1
+Date: Thu, 25 Mar 2021 10:56:37 +0000
+Message-ID: <117580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117573
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117580
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1bb08589ffb95eaf5b00eb51ea744d28c98726e.
+###### Motivation for this change
+
+Fixes CVE-2021-28650.
+Changes: https://gitlab.gnome.org/GNOME/gnome-autoar/-/blob/0.3.1/NEWS
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  21 packages built:
+
+- adapta-gtk-theme
+- chrome-gnome-shell
+- dropbox-cli
+- gnome-recipes
+- gnome3.file-roller
+- gnome3.gnome-autoar
+- gnome3.gnome-control-center
+- gnome3.gnome-session
+- gnome3.gnome-shell
+- gnome3.gnome-terminal
+- gnome3.gnome-tweak-tool
+- gnome3.gnome-user-share
+- gnome3.nautilus
+- gnome3.nautilus-python
+- gnome3.pomodoro
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.night-theme-switcher
+- kgx
+- pantheon.elementary-session-settings
+- pantheon.extra-elementary-contracts
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117580
+base-commit: c0e881852006b132236cbf0301bd1939bb50867e
