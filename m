@@ -1,100 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] GNOME 40 fixups
-Date: Thu, 25 Mar 2021 00:02:54 +0000
-Message-ID: <117535.c806260650@nixpkgs.nixlore.dev>
-In-Reply-To: <117535@nixpkgs.nixlore.dev>
-References: <117535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zabbix.agent2: init at 5.0.5
+Date: Thu, 25 Mar 2021 00:03:11 +0000
+Message-ID: <117538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117535#issuecomment-806260650
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117538
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117535` at a275df65 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+There is a drop in replacement for `zabbix.agent`: `zabbix.agent2`. While `zabbix.agent` was written in `c`, `zabbix.agent2` is mostly written in `go` with a bit of `c` glue.
 
-  3 packages skipped due to time constraints:
+A **massive** thank you to @tomberek who packaged this with me. I was really lost on how to package this and he led me through the whole process. What a champion! :rocket:
 
-- gnome3.gnome-calendar
-- gnome3.gnome-session (gnome3.gnome_session)
-- pantheon.elementary-session-settings
+I ran a full set of tests on this today on a server that was running `zabbix.agent`, so testing was thorough :+1:
 
-  2 packages built successfully:
+###### Things done
 
-- cantarell-fonts
-- orca (gnome3.orca)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/data/fonts/cantarell-fonts/default.nix:34:5:
-```
-   |
-34 |     maintainers = with lib.maintainers; [ ];
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 117535` at a275df65 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built successfully:
-
-- cantarell-fonts
-- gnome3.gnome-calendar
-- gnome3.gnome-session (gnome3.gnome_session)
-- orca (gnome3.orca)
-- pantheon.elementary-session-settings
-
-  5 suggestions:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/data/fonts/cantarell-fonts/default.nix:34:5:
-```
-   |
-34 |     maintainers = with lib.maintainers; [ ];
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/desktops/gnome-3/core/gnome-session/default.nix:18:5:
-```
-   |
-18 |     (substituteAll {
-   |     ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/desktops/gnome-3/apps/gnome-calendar/default.nix:82:5:
-```
-   |
-82 |     license = licenses.gpl3;
-   |     ^
-```
-- warning: unused-argument
-
-Unused argument: `fetchpatch`.
-Near pkgs/desktops/gnome-3/apps/gnome-calendar/default.nix:3:3:
-```
-  |
-3 | , fetchpatch
-  |   ^
-```
-- warning: unused-argument
-
-Unused argument: `fetchpatch`.
-Near pkgs/desktops/gnome-3/core/gnome-session/default.nix:4:3:
-```
-  |
-4 | , fetchpatch }:
-  |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117538
+base-commit: 10836fa0fbce024ff06000c62c5611c53592c1da
