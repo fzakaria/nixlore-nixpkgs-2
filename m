@@ -1,98 +1,60 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "nesnera" <nesnera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buf: init at 0.40.0
-Date: Thu, 25 Mar 2021 10:42:17 +0000
-Message-ID: <117575.patch.675d5ba700f3@nixpkgs.nixlore.dev>
-In-Reply-To: <117575@nixpkgs.nixlore.dev>
-References: <117575@nixpkgs.nixlore.dev>
+Subject: Kodi plugin inputstream-adaptive - cannot be found by Search
+Date: Thu, 25 Mar 2021 10:42:32 +0000
+Message-ID: <117576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117575/commits/675d5ba700f39b411619fae59f766571b440ae0a
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117576
+X-GitHub-Login: nesnera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/buf/default.nix        | 36 +++++++++++++++++++
- .../buf/skip_test_requiring_network.patch     | 15 ++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 3 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/tools/buf/default.nix
- create mode 100644 pkgs/development/tools/buf/skip_test_requiring_network.patch
+**Describe the bug**
+Inputstream-adaptive cannot be found using Add-ons > Add-ons browser > Search
+\+ I believe it [should be displayed](https://www.kodi-guide.com/how-to-enable-inputstream-adaptive-in-kodi/) below Add-ons > Add-ons browser > Install from repository > Kodi Addon Repository > VideoPlayer InputStream. Currently I can only find it under the Add-ons > Add-ons browser > My add-ons > VideoPlayer InputStream
 
-diff --git a/pkgs/development/tools/buf/default.nix b/pkgs/development/tools/buf/default.nix
-new file mode 100644
-index 000000000000..fc232d55da6d
---- /dev/null
-+++ b/pkgs/development/tools/buf/default.nix
-@@ -0,0 +1,36 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, protobuf
-+}:
-+
-+buildGoModule rec {
-+  pname = "buf";
-+  version = "0.40.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "bufbuild";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-N6o+1cfer8rgKJ3+CL25axJSjGV/YSG1sLIHXJzsC6o=";
-+  };
-+
-+  patches = [
-+    ./skip_test_requiring_network.patch
-+  ];
-+
-+  preCheck = ''
-+    export PATH=$PATH:$GOPATH/bin
-+  '';
-+
-+  nativeBuildInputs = [ protobuf ];
-+
-+  vendorSha256 = "sha256-vl+WqtpegoAvylx/lcyfJk8DAOub8U4Lx3Pe3eW4M/E=";
-+
-+  meta = with lib; {
-+    description = "Create consistent Protobuf APIs that preserve compatibility and comply with design best-practices";
-+    homepage = "https://buf.build";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ raboof ];
-+  };
-+}
-diff --git a/pkgs/development/tools/buf/skip_test_requiring_network.patch b/pkgs/development/tools/buf/skip_test_requiring_network.patch
-new file mode 100644
-index 000000000000..8d3e15c17ffb
---- /dev/null
-+++ b/pkgs/development/tools/buf/skip_test_requiring_network.patch
-@@ -0,0 +1,15 @@
-+diff --git a/internal/buf/internal/buftesting/buftesting.go b/internal/buf/internal/buftesting/buftesting.go
-+index dc8da0c..70ad299 100644
-+--- a/internal/buf/internal/buftesting/buftesting.go
-++++ b/internal/buf/internal/buftesting/buftesting.go
-+@@ -100,6 +100,10 @@ func RunActualProtoc(
-+ 
-+ // GetGoogleapisDirPath gets the path to a clone of googleapis.
-+ func GetGoogleapisDirPath(t *testing.T, buftestingDirPath string) string {
-++	// Requires network access, which is not available during
-++	// the nixpkgs sandboxed build
-++	t.Skip()
-++
-+ 	googleapisDirPath := filepath.Join(buftestingDirPath, testGoogleapisDirPath)
-+ 	require.NoError(
-+ 		t,
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3b7831d87960..0378c6bc9d7a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -166,6 +166,8 @@ in
- 
-   breakpad = callPackage ../development/misc/breakpad { };
- 
-+  buf = callPackage ../development/tools/buf { };
-+
-   # Zip file format only allows times after year 1980, which makes e.g. Python wheel building fail with:
-   # ValueError: ZIP does not support timestamps before 1980
-   ensureNewerSourcesForZipFilesHook = ensureNewerSourcesHook { year = "1980"; };
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install plugin by `nixpkgs.config.kodi.enableInputStreamAdaptive = true;`
+2. Restart Kodi and try to find the string "Input" among add-ons.
+
+**Expected behavior**
+The add-on will be found
+\+ will be displayed under the community repository 
+
+**Additional context**
+The same goes for the `nixpkgs.config.kodi.enablePVRIPTVSimple = true;`
+log file:
+```
+..
+2021-03-25 10:07:41.921 T:139863748228032  NOTICE: ADDON: inputstream.adaptive v2.3.12 installed
+..
+2021-03-25 10:07:41.922 T:139863748228032  NOTICE: ADDON: pvr.iptvsimple v3.5.7 installed
+..
+```
+
+**Notify maintainers**
+@sephalon 
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.96, NixOS, 20.09.3072.d4c29df154d (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(ln): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/117576
