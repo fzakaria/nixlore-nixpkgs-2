@@ -1,25 +1,32 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vistafonts: fix build
-Date: Thu, 25 Mar 2021 19:46:11 +0000
-Message-ID: <117604.rc601792317@nixpkgs.nixlore.dev>
-In-Reply-To: <117604.rc601772296@nixpkgs.nixlore.dev>
-References: <117604@nixpkgs.nixlore.dev> <117604.rc601772296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python39Packages.asttokens: unbreak
+Date: Thu, 25 Mar 2021 19:49:38 +0000
+Message-ID: <117609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117604#discussion_r601792317
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117609
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/vista-fonts/default.nix b/pkgs/data/fonts/vista-fonts/default.nix
-> @@ -21,7 +29,9 @@ fetchzip {
->      done
->    '';
->  
-> -  sha256 = "sha256-x7JSXS9Q1fzlJTVR+MAS3f2+cmo/H0s1qkY9FPjx2zI=";
-> +  outputHashAlgo = "sha256";
-> +  outputHashMode = "recursive";
-> +  outputHash = "0cnvy7w18ga6m8sln7rzd9rbxzfx2b0ghl9m4pjzrmah5xfm5cn7";
+###### Motivation for this change
+Fixes https://hydra.nixos.org/build/139259720
 
-It makes the hash depend only on the result, so it avoids unnecessary rebuilds. The package contains font files that won't change if the environment is updated. Other font packages, such as corefonts or cantarell-fonts also do this.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117609
+base-commit: c8f68e43a1e1febed17a98a1d08421e55a67baaf
