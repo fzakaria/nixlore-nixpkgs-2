@@ -1,33 +1,46 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/72] Python: be explicit on whether it is python2 or python3 that is used
-Date: Thu, 25 Mar 2021 09:48:07 +0000
-Message-ID: <117570@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/72] partio: python is not used in the build
+Date: Thu, 25 Mar 2021 09:48:08 +0000
+Message-ID: <117570.patch.8a94b356dbd2@nixpkgs.nixlore.dev>
+In-Reply-To: <117570@nixpkgs.nixlore.dev>
+References: <117570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117570/commits/8a94b356dbd2223d445068cb3e882b48c7f6fbf3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/issues/101964#issuecomment-806495167
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117570
-base-commit: 2e38cbe8584e37dedcd1aebdd7859139be963091
+ pkgs/development/libraries/partio/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/partio/default.nix b/pkgs/development/libraries/partio/default.nix
+index 0247d12715f6..d4af69532b39 100644
+--- a/pkgs/development/libraries/partio/default.nix
++++ b/pkgs/development/libraries/partio/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, unzip, cmake, freeglut, libGLU, libGL, zlib, swig, python, doxygen, xorg }:
++{ lib, stdenv, fetchFromGitHub, unzip, cmake, freeglut, libGLU, libGL, zlib, swig, doxygen, xorg }:
+ 
+ stdenv.mkDerivation {
+   pname = "partio";
+@@ -14,7 +14,7 @@ stdenv.mkDerivation {
+   outputs = [ "dev" "out" "lib" ];
+ 
+   nativeBuildInputs = [ unzip cmake doxygen ];
+-  buildInputs = [ freeglut libGLU libGL zlib swig python xorg.libXi xorg.libXmu ];
++  buildInputs = [ freeglut libGLU libGL zlib swig xorg.libXi xorg.libXmu ];
+ 
+   buildPhase = ''
+     make partio
+@@ -32,6 +32,8 @@ stdenv.mkDerivation {
+     mv $dev/include/*.h $dev/include/partio
+   '';
+ 
++  strictDeps = true;
++
+   meta = with lib; {
+     description = "C++ (with python bindings) library for easily reading/writing/manipulating common animation particle formats such as PDB, BGEO, PTC";
+     homepage = "https://www.disneyanimation.com/technology/partio.html";
