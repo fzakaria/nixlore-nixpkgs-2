@@ -1,33 +1,27 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: fix SQLCipher which re-enable encrypted databases
-Date: Thu, 25 Mar 2021 03:41:58 +0000
-Message-ID: <117555.patch.003ab57fcec4@nixpkgs.nixlore.dev>
-In-Reply-To: <117555@nixpkgs.nixlore.dev>
-References: <117555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compsize: use upstream's installer
+Date: Thu, 25 Mar 2021 03:44:29 +0000
+Message-ID: <117438.rc601020559@nixpkgs.nixlore.dev>
+In-Reply-To: <117438.rc600722775@nixpkgs.nixlore.dev>
+References: <117438@nixpkgs.nixlore.dev> <117438.rc600722775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117555/commits/003ab57fcec405433bb6a78e3706c56373ae5a03
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117438#discussion_r601020559
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/os-specific/linux/compsize/default.nix b/pkgs/os-specific/linux/compsize/default.nix
+> @@ -13,18 +13,17 @@ stdenv.mkDerivation rec {
+> [...]
+>    buildInputs = [ btrfs-progs ];
+>  
+> -  installPhase = ''
+> -    mkdir -p $out/bin
+> +  PREFIX = placeholder "out";
+> +
+> +  preInstall = ''
+>      mkdir -p $out/share/man/man8
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index e821e182cd40..0503da5c60a2 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -58,7 +58,9 @@ in stdenv.mkDerivation rec {
-     gdk-pixbuf
-     glib
-     gnome2.GConf
--    gtk3
-+    # Tracker3 breaks SQLCipher in signal-desktop, turning encrypted DB into plaintext ones.
-+    # See https://github.com/NixOS/nixpkgs/issues/108772#issuecomment-806337688
-+    (gtk3.override { trackerSupport = false; })
-     libX11
-     libXScrnSaver
-     libXcomposite
+Why?
