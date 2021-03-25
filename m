@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compsize: use upstream's installer
-Date: Thu, 25 Mar 2021 10:24:34 +0000
-Message-ID: <117438.rc601320237@nixpkgs.nixlore.dev>
-In-Reply-To: <117438.rc600722775@nixpkgs.nixlore.dev>
-References: <117438@nixpkgs.nixlore.dev> <117438.rc600722775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.js_of_ocaml: 3.8.0 -> 3.9.1
+Date: Thu, 25 Mar 2021 10:25:58 +0000
+Message-ID: <117482.c806534677@nixpkgs.nixlore.dev>
+In-Reply-To: <117482@nixpkgs.nixlore.dev>
+References: <117482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117438#discussion_r601320237
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117482#issuecomment-806534677
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/compsize/default.nix b/pkgs/os-specific/linux/compsize/default.nix
-> @@ -13,18 +13,17 @@ stdenv.mkDerivation rec {
-> [...]
->    buildInputs = [ btrfs-progs ];
->  
-> -  installPhase = ''
-> -    mkdir -p $out/bin
-> +  PREFIX = placeholder "out";
-> +
-> +  preInstall = ''
->      mkdir -p $out/share/man/man8
+> I don’t adhere to the reasoning behind this PR. IMHO it is less complex and more useful to fix #114263 and update jsoo for all versions of OCaml.
 
-Defining ENVs directly does not make it clear in which phase it is needed and also can cause all sorts of escaping and formatting issues.
+Fair enough. I just noticed that upstream has a patch for eliom already, just no new release. Until that happens we can just fetchpatch it and update js_of_ocaml for all versions.
