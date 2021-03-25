@@ -1,58 +1,33 @@
-From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
+From: "NomisIV" <NomisIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.ldap: unbreak
-Date: Thu, 25 Mar 2021 20:24:12 +0000
-Message-ID: <117614.patch.24aec905fbc7@nixpkgs.nixlore.dev>
-In-Reply-To: <117614@nixpkgs.nixlore.dev>
-References: <117614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update discord 0.0.14
+Date: Thu, 25 Mar 2021 20:25:49 +0000
+Message-ID: <117615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117614/commits/24aec905fbc7a59eedf548513cf20a19373e32f6
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117615
+X-GitHub-Login: NomisIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ldap/default.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+###### Motivation for this change
+Discord won't start at the moment, because of an update. https://github.com/NixOS/nixpkgs/issues/97828
 
-diff --git a/pkgs/development/python-modules/ldap/default.nix b/pkgs/development/python-modules/ldap/default.nix
-index e5cd3d3828e1..1b1aea2ab114 100644
---- a/pkgs/development/python-modules/ldap/default.nix
-+++ b/pkgs/development/python-modules/ldap/default.nix
-@@ -1,5 +1,6 @@
- { buildPythonPackage, fetchPypi
--, pyasn1, pyasn1-modules, pytest
-+, pyasn1, pyasn1-modules
-+, pythonAtLeast, pytestCheckHook
- , openldap, cyrus_sasl, lib, stdenv }:
- 
- buildPythonPackage rec {
-@@ -13,20 +14,22 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [ pyasn1 pyasn1-modules ];
- 
-+  checkInputs = [ pytestCheckHook ];
-   buildInputs = [ openldap cyrus_sasl ];
- 
--  checkInputs = [ pytest ];
--
--  checkPhase = ''
-+  preCheck = ''
-     # Needed by tests to setup a mockup ldap server.
-     export BIN="${openldap}/bin"
-     export SBIN="${openldap}/bin"
-     export SLAPD="${openldap}/libexec/slapd"
-     export SCHEMA="${openldap}/etc/schema"
--
--    py.test
-   '';
- 
-+  disabledTests = lib.optionals (pythonAtLeast "3.9") [
-+    # See https://github.com/python-ldap/python-ldap/issues/407
-+    "test_simple_bind_noarg"
-+  ];
-+
-   doCheck = !stdenv.isDarwin;
- 
-   meta = with lib; {
+###### Things done
+I updated the version number and the hash for the derivation. I have tested it and can confirm it works on my machine
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117615
+base-commit: bf5c995ad2a36073f94e4cd61bff05c6e04f8b3b
