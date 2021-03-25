@@ -1,42 +1,40 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "Raymond Gauthier" <jraygauthier@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swagger-codegen: 2.4.17 -> 2.4.19
-Date: Thu, 25 Mar 2021 00:30:28 +0000
-Message-ID: <117544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swagger-codegen: 2.4.17 -> 2.4.19
+Date: Thu, 25 Mar 2021 00:30:29 +0000
+Message-ID: <117544.patch.e84ca7d8523d@nixpkgs.nixlore.dev>
+In-Reply-To: <117544@nixpkgs.nixlore.dev>
+References: <117544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117544/commits/e84ca7d8523d989c3925651aae0012e828000774
 X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix  CVE-2021-21363 :
-
-https://github.com/NixOS/nixpkgs/issues/116925
-
-Update unstable to same version as 20.09 (CVE fix).
-
-See:
-
-https://github.com/NixOS/nixpkgs/pull/117540
-https://github.com/NixOS/nixpkgs/issues/116924
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117544
-base-commit: 219ee8d09178cc4f4d63f58ecad539f09b4f61e8
+ pkgs/tools/networking/swagger-codegen/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/swagger-codegen/default.nix b/pkgs/tools/networking/swagger-codegen/default.nix
+index e93435515b2b..93fb6e1e3580 100644
+--- a/pkgs/tools/networking/swagger-codegen/default.nix
++++ b/pkgs/tools/networking/swagger-codegen/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchurl, jre, makeWrapper }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.4.17";
++  version = "2.4.19";
+   pname = "swagger-codegen";
+ 
+   jarfilename = "${pname}-cli-${version}.jar";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://repo1.maven.org/maven2/io/swagger/${pname}-cli/${version}/${jarfilename}";
+-    sha256 = "06xx42ayh4xqpr71lq1hj7kv1v6m9ld9jm1d15fhs935zqckv32a";
++    sha256 = "04wl5k8k1ziqz7k5w0g7i6zdfn41pbh3k0m8vq434k1886inf8yn";
+   };
+ 
+   phases = [ "installPhase" ];
