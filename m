@@ -1,38 +1,30 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/64] gnuk: stay with python2
-Date: Thu, 25 Mar 2021 15:21:06 +0000
-Message-ID: <117593.patch.c817f6442f12@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/64] gnuradioPackages: use same python for all packages
+Date: Thu, 25 Mar 2021 15:21:07 +0000
+Message-ID: <117593.patch.233f08a87cb8@nixpkgs.nixlore.dev>
 In-Reply-To: <117593@nixpkgs.nixlore.dev>
 References: <117593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117593/commits/c817f6442f1266c015be30a58791671a7f8c449a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117593/commits/233f08a87cb884023324779667b6687a4159db2a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/gnuk/generic.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/gnuradio-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/misc/gnuk/generic.nix b/pkgs/misc/gnuk/generic.nix
-index 8ed186e1ed61..b614dd52a378 100644
---- a/pkgs/misc/gnuk/generic.nix
-+++ b/pkgs/misc/gnuk/generic.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, gcc-arm-embedded, binutils-arm-embedded, makeWrapper
--, python, pythonPackages
-+, python2Packages
+diff --git a/pkgs/top-level/gnuradio-packages.nix b/pkgs/top-level/gnuradio-packages.nix
+index e5c2c8be3131..eaffce4c6e2c 100644
+--- a/pkgs/top-level/gnuradio-packages.nix
++++ b/pkgs/top-level/gnuradio-packages.nix
+@@ -31,6 +31,7 @@ in {
+   ### Packages
  
- # Extra options
- , device ? "fsij", vid ? "234b", pid ? "0000"
-@@ -15,7 +15,7 @@ stdenv.mkDerivation {
-   inherit src;
+   inherit gnuradio;
++  inherit (gnuradio) python;
  
-   nativeBuildInputs = [ gcc-arm-embedded binutils-arm-embedded makeWrapper ];
--  buildInputs = [ python ] ++ (with pythonPackages; [ pyusb colorama ]);
-+  buildInputs = with python2Packages; [ python pyusb colorama ];
+   osmosdr = callPackage ../development/gnuradio-modules/osmosdr/default.nix { };
  
-   configurePhase = ''
-     cd src
