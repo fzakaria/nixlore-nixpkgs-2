@@ -1,31 +1,39 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 69/72] galario: does not require python
-Date: Thu, 25 Mar 2021 09:49:16 +0000
-Message-ID: <117570.patch.c7c38df130aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 70/72] gammu: does not use python
+Date: Thu, 25 Mar 2021 09:49:17 +0000
+Message-ID: <117570.patch.4ef474e72875@nixpkgs.nixlore.dev>
 In-Reply-To: <117570@nixpkgs.nixlore.dev>
 References: <117570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117570/commits/c7c38df130aaa9c40b29f540296b863f9bb21486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117570/commits/4ef474e7287577608b0c795aa22a44d1e8b4c0b9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/galario/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/misc/gammu/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/galario/default.nix b/pkgs/development/libraries/galario/default.nix
-index 888f26f2da7d..4e28f84bacdb 100644
---- a/pkgs/development/libraries/galario/default.nix
-+++ b/pkgs/development/libraries/galario/default.nix
-@@ -5,7 +5,7 @@
- , fftw
- , fftwFloat
- , enablePython ? false
--, pythonPackages
-+, pythonPackages ? null
- , llvmPackages
- }:
- let
+diff --git a/pkgs/applications/misc/gammu/default.nix b/pkgs/applications/misc/gammu/default.nix
+index 0a6796a9b077..736685f5eb1f 100644
+--- a/pkgs/applications/misc/gammu/default.nix
++++ b/pkgs/applications/misc/gammu/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, python, pkg-config, cmake, bluez, libusb1, curl
++{ lib, stdenv, fetchFromGitHub, pkg-config, cmake, bluez, libusb1, curl
+ , libiconv, gettext, sqlite
+ , dbiSupport ? false, libdbi ? null, libdbiDrivers ? null
+ , postgresSupport ? false, postgresql ? null
+@@ -21,7 +21,9 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ pkg-config cmake ];
+ 
+-  buildInputs = [ python bluez libusb1 curl gettext sqlite libiconv ]
++  strictDeps = true;
++
++  buildInputs = [ bluez libusb1 curl gettext sqlite libiconv ]
+   ++ optionals dbiSupport [ libdbi libdbiDrivers ]
+   ++ optionals postgresSupport [ postgresql ];
+ 
