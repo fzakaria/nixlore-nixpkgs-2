@@ -1,26 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/factorio: update admin setting
-Date: Thu, 25 Mar 2021 17:12:28 +0000
-Message-ID: <117044.rc601686197@nixpkgs.nixlore.dev>
-In-Reply-To: <117044.rc598146760@nixpkgs.nixlore.dev>
-References: <117044@nixpkgs.nixlore.dev> <117044.rc598146760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haxe: add 4.2.1 and update default version
+Date: Thu, 25 Mar 2021 17:47:00 +0000
+Message-ID: <116953.rc601713153@nixpkgs.nixlore.dev>
+In-Reply-To: <116953.rc597955705@nixpkgs.nixlore.dev>
+References: <116953@nixpkgs.nixlore.dev> <116953.rc597955705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117044#discussion_r601686197
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116953#discussion_r601713153
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/games/factorio.nix b/nixos/modules/services/games/factorio.nix
-> @@ -35,10 +35,10 @@ let
->      auto_pause = true;
->      only_admins_can_pause_the_game = true;
->      autosave_only_on_server = true;
-> -    admins = [];
->      non_blocking_saving = cfg.nonBlockingSaving;
->    } // cfg.extraSettings;
->    serverSettingsFile = pkgs.writeText "server-settings.json" (builtins.toJSON (filterAttrsRecursive (n: v: v != null) serverSettings));
-> +  serverAdminsFile = pkgs.writeText "server-admins.json" (builtins.toJSON cfg.admins);
+> diff --git a/pkgs/development/compilers/haxe/default.nix b/pkgs/development/compilers/haxe/default.nix
+> @@ -78,7 +105,7 @@ let
+>          description = "Programming language targeting JavaScript, Flash, NekoVM, PHP, C++";
+>          homepage = "https://haxe.org";
+>          license = with licenses; [ gpl2 bsd2 /*?*/ ];  # -> docs/license.txt
+> -        maintainers = [ maintainers.marcweber ];
+> +        maintainers = [ maintainers.marcweber maintainers.locallycompact ];
 
-I would prefer the canonical name because otherwise guides may no longer apply and make it harder to convert your server to nixos or setup a new one.
+This `with` bindings are a matter of taste, really, and change nothing semantically. Also not changing this keeps the diff more readable and saves me the trouble of rebasing again.
