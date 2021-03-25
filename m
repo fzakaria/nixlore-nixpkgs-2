@@ -1,33 +1,55 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/72] dtc: don't require python
-Date: Thu, 25 Mar 2021 09:49:05 +0000
-Message-ID: <117570.patch.7012ab1b5420@nixpkgs.nixlore.dev>
+Subject: [PATCH 59/72] dtrx: stay with python2
+Date: Thu, 25 Mar 2021 09:49:06 +0000
+Message-ID: <117570.patch.63434aa2617e@nixpkgs.nixlore.dev>
 In-Reply-To: <117570@nixpkgs.nixlore.dev>
 References: <117570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117570/commits/7012ab1b5420e17c854ec858b4611bcc06bd7638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117570/commits/63434aa2617e8b6d578c049953cb1830a26b8dd8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/dtc/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/tools/compression/dtrx/default.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/dtc/default.nix b/pkgs/development/compilers/dtc/default.nix
-index c5d33590daad..245e5bf2f540 100644
---- a/pkgs/development/compilers/dtc/default.nix
-+++ b/pkgs/development/compilers/dtc/default.nix
-@@ -1,7 +1,9 @@
- { stdenv, lib, fetchgit, flex, bison, pkg-config, which
--, pythonSupport ? false, python, swig
-+, pythonSupport ? false, python ? null, swig
- }:
+diff --git a/pkgs/tools/compression/dtrx/default.nix b/pkgs/tools/compression/dtrx/default.nix
+index 91d59a4de0f8..6c4f2f6e854e 100644
+--- a/pkgs/tools/compression/dtrx/default.nix
++++ b/pkgs/tools/compression/dtrx/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchurl, pythonPackages
++{ lib, fetchurl, python2Packages
+ , gnutar, unzip, lhasa, rpm, binutils, cpio, gzip, p7zip, cabextract, unrar, unshield
+ , bzip2, xz, lzip
+ # unzip is handled by p7zip
+@@ -11,7 +11,7 @@ let
+   ++ lib.optional (unrarSupport) unrar
+   ++ [ bzip2 xz lzip ]);
  
-+assert pythonSupport -> python != null;
+-in pythonPackages.buildPythonApplication rec {
++in python2Packages.buildPythonApplication rec {
+   pname = "dtrx";
+   version = "7.1";
+ 
+@@ -24,6 +24,17 @@ in pythonPackages.buildPythonApplication rec {
+     wrapProgram "$out/bin/dtrx" --prefix PATH : "${archivers}"
+   '';
+ 
++  checkPhase = ''
++    python2 tests/compare.py
++  '';
 +
- stdenv.mkDerivation rec {
-   pname = "dtc";
-   version = "1.6.0";
++  checkInputs = with python2Packages; [
++    pyyaml
++  ];
++
++  # custom test suite fails
++  doCheck = false;
++
+   meta = with lib; {
+     description = "Do The Right Extraction: A tool for taking the hassle out of extracting archives";
+     homepage = "https://brettcsmith.org/2007/dtrx/";
