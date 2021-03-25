@@ -1,60 +1,40 @@
-From: "nesnera" <nesnera@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kodi plugin inputstream-adaptive - cannot be found by Search
-Date: Thu, 25 Mar 2021 10:42:32 +0000
-Message-ID: <117576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] thunderbird, thunderbird-bin: 78.8.1 -> 78.9.0 [High security fixes]
+Date: Thu, 25 Mar 2021 10:45:48 +0000
+Message-ID: <117577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117576
-X-GitHub-Login: nesnera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117577
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Inputstream-adaptive cannot be found using Add-ons > Add-ons browser > Search
-\+ I believe it [should be displayed](https://www.kodi-guide.com/how-to-enable-inputstream-adaptive-in-kodi/) below Add-ons > Add-ons browser > Install from repository > Kodi Addon Repository > VideoPlayer InputStream. Currently I can only find it under the Add-ons > Add-ons browser > My add-ons > VideoPlayer InputStream
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install plugin by `nixpkgs.config.kodi.enableInputStreamAdaptive = true;`
-2. Restart Kodi and try to find the string "Input" among add-ons.
+- High security fixes
+- Other fixes
 
-**Expected behavior**
-The add-on will be found
-\+ will be displayed under the community repository 
+https://www.mozilla.org/en-US/security/advisories/mfsa2021-12/
+https://www.thunderbird.net/en-US/thunderbird/78.9.0/releasenotes/
 
-**Additional context**
-The same goes for the `nixpkgs.config.kodi.enablePVRIPTVSimple = true;`
-log file:
-```
-..
-2021-03-25 10:07:41.921 T:139863748228032  NOTICE: ADDON: inputstream.adaptive v2.3.12 installed
-..
-2021-03-25 10:07:41.922 T:139863748228032  NOTICE: ADDON: pvr.iptvsimple v3.5.7 installed
-..
-```
+###### Things done
 
-**Notify maintainers**
-@sephalon 
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.96, NixOS, 20.09.3072.d4c29df154d (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(ln): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+Tested only `thunderbird-bin`.
+Compiling `thunderbird` now.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/117576
+GitHub: https://github.com/NixOS/nixpkgs/pull/117577
+base-commit: 9ce0619e2487c3451fff63d29b68deb5792416a5
