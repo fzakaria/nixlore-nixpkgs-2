@@ -1,33 +1,35 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssl: 1.1.1j -> 1.1.1k
-Date: Thu, 25 Mar 2021 13:47:55 +0000
-Message-ID: <117588.patch.f69bf8fd28f6@nixpkgs.nixlore.dev>
-In-Reply-To: <117588@nixpkgs.nixlore.dev>
-References: <117588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] openssl: 1.1.1j -> 1.1.1k
+Date: Thu, 25 Mar 2021 13:49:33 +0000
+Message-ID: <117589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117588/commits/f69bf8fd28f621672f4235f1945790d2788b2497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117589
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openssl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+(cherry picked from commit f69bf8fd28f621672f4235f1945790d2788b2497)
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 2edf02e738f3..49ac7954169f 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -160,8 +160,8 @@ in {
-   };
- 
-   openssl_1_1 = common {
--    version = "1.1.1j";
--    sha256 = "1gw17520vh13izy1xf5q0a2fqgcayymjjj5bk0dlkxndfnszrwma";
-+    version = "1.1.1k";
-+    sha256 = "1rdfzcrxy9y38wqdw5942vmdax9hjhgrprzxm42csal7p5shhal9";
-     patches = [
-       ./1.1/nix-ssl-cert-file.patch
- 
+###### Motivation for this change
+
+Backports #117588
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117589
+base-commit: 71394689602c3c38e4a51160a89ce8175e8da3d3
