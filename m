@@ -1,17 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdeApplications was removed without release notes (for the 21.05 release)
-Date: Thu, 25 Mar 2021 06:44:02 +0000
-Message-ID: <117542.c806405312@nixpkgs.nixlore.dev>
-In-Reply-To: <117542@nixpkgs.nixlore.dev>
-References: <117542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: 8.0.28 -> 8.0.30
+Date: Thu, 25 Mar 2021 06:48:53 +0000
+Message-ID: <117541.r620771088@nixpkgs.nixlore.dev>
+In-Reply-To: <117541@nixpkgs.nixlore.dev>
+References: <117541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117542#issuecomment-806405312
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117541#pullrequestreview-620771088
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, good that you mention this. There were a bunch of Qt5/KDE changes before this one, and we never really finished it either.
+Approved.
 
-To reduce the mixing of Qt versions a separate extension was created, `qt5-packages.nix`, that should contain Qt packages. In the top-level, one should inherit then the version of the package one wants. It is my understanding that not all KDE applications build with a certain Qt version, and hence it was removed. We should revisit this, and the creation of a lot of Qt/KDE aliases before branch-off.
+LGTM, works as expected.
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
