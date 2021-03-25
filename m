@@ -1,17 +1,19 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "fusion809" <fusion809@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphia: init at 2.2
-Date: Thu, 25 Mar 2021 19:25:07 +0000
-Message-ID: <117606.c807328923@nixpkgs.nixlore.dev>
-In-Reply-To: <117606@nixpkgs.nixlore.dev>
-References: <117606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marvin: 21.2.0 -> 21.3.0
+Date: Thu, 25 Mar 2021 19:27:30 +0000
+Message-ID: <117607.r621503216@nixpkgs.nixlore.dev>
+In-Reply-To: <117607@nixpkgs.nixlore.dev>
+References: <117607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117606#issuecomment-807328923
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117607#pullrequestreview-621503216
+X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review @SuperSandro2000!
+Approved.
 
-I'll address this shortly. I also think I might have missed a dependency on `qtquickcontrols` (which bizarrely only manifested as missing UI elements).
+Looks fine to me.
+
+Reviewed-by: fusion809 <fusion809@users.noreply.github.com>
