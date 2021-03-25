@@ -1,38 +1,52 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.asttokens: unbreak
-Date: Thu, 25 Mar 2021 20:42:21 +0000
-Message-ID: <117609.c807449577@nixpkgs.nixlore.dev>
-In-Reply-To: <117609@nixpkgs.nixlore.dev>
-References: <117609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] man-pages: 5.10 -> 5.11
+Date: Thu, 25 Mar 2021 20:43:22 +0000
+Message-ID: <117612.c807451282@nixpkgs.nixlore.dev>
+In-Reply-To: <117612@nixpkgs.nixlore.dev>
+References: <117612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117609#issuecomment-807449577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117612#issuecomment-807451282
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117609` at b618d8da run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 117612` at 95e01742 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages failed to build:
+  1 package built successfully:
 
-- python39Packages.executing <https://gist.github.com/d82cdfadfc917445562620bb993dab30>
-- python39Packages.icecream <https://gist.github.com/8d42a11a323db168139b5594e998435c>
-- python39Packages.stack-data <https://gist.github.com/2afbba25d63aa4e424135de2d9384456>
+- man-pages
 
-  3 packages skipped due to time constraints:
+  1 suggestion:
 
-- vyper (python38Packages.vyper)
-- python39Packages.vyper
-- thonny
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
-  5 packages built successfully:
+Package does not have a maintainer. Consider adding yourself?
 
-- python38Packages.asttokens
-- python38Packages.executing
-- python38Packages.icecream
-- python38Packages.stack-data
-- python39Packages.asttokens
+Near pkgs/data/documentation/man-pages/default.nix:24:3:
+```
+   |
+24 |   meta = with lib; {
+   |   ^
+```
+--------
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
+Result of `nixpkgs-review pr 117612` at 95e01742 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- man-pages
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/data/documentation/man-pages/default.nix:24:3:
+```
+   |
+24 |   meta = with lib; {
+   |   ^
+```
