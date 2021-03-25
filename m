@@ -1,21 +1,29 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] traefik: add patch for CVE-2021-27375
-Date: Thu, 25 Mar 2021 22:48:02 +0000
-Message-ID: <117536.c807656811@nixpkgs.nixlore.dev>
-In-Reply-To: <117536@nixpkgs.nixlore.dev>
-References: <117536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pull request template: cleanup
+Date: Thu, 25 Mar 2021 22:54:18 +0000
+Message-ID: <117537.c807667071@nixpkgs.nixlore.dev>
+In-Reply-To: <117537@nixpkgs.nixlore.dev>
+References: <117537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117536#issuecomment-807656811
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117537#issuecomment-807667071
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This can be a dangerous practice if patches depend on other commits to fully fix a security issue and the patch was not fully validated.
+CCing @edolstra who IIRC added the closure-size note to the template.
 
-If you're uncomfortable with that you shouldn't run Debian or Ubuntu.
+-----
 
-I don't tend to blindly apply patches without a good attempt to understand them, and in ideal cases like this one, the patch itself includes tests which would fail if the issue were not fixed. In many cases, the CVE description links to the patch for the fix, with this being the presumed intention. And of course, packages with tests enabled (that pass) go to increase my confidence further. Without sufficient confidence, I won't propose a backport.
+Also, I'd like to note that IMHO there's a reason why `Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers` is in a comment above the checklist. And with that reasoning we could also get rid of the "did you run the VM tests"-note since the vast majority of packages here doesn't have VM tests.
 
-As for openssl, it's merely an example from today where an issue was _introduced_ quite recently. Someone upgrading from the `g` release to `h` back in October with the idea that it would be more secure would have actually opened themselves up to a new flaw.
+Even with ignoring the platform-specific bullet points I can't remember a single PR I filed where I could checked all items.
+
+> Not perfect, but I do think it's still important. Perhaps just add some text to made it less vague. Like as I mentioned, if applicable, or leave empty if you don't know if it exits
+
+I fully agree with that. Happened to me a few times that someone (well mostly me in the cases I noticed :D) forgot to update a thing, so I actually like this note even though it could be made clearer for beginners. I'm wondering if we want to make the release-notes thing (yet) another item on the list to encourage people to write release notes *if* it makes sense.
+
+Regarding the closure-size note: it's IMHO good that showing how to measure the impact is shown at such a prominent position and also helpful as a reminder to check it in some cases, especially for very low-level things where a blown-up closure is rather bad.
+
+If people are actually having a bad time working with this list, we could also add more detailed explanations to our contribution guidelines for instance.
