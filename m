@@ -1,31 +1,39 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/64] mediastreamer: use python3
-Date: Thu, 25 Mar 2021 15:21:50 +0000
-Message-ID: <117593.patch.24d008a9f476@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/64] libpoly: use python3
+Date: Thu, 25 Mar 2021 15:21:51 +0000
+Message-ID: <117593.patch.d20a05e9630b@nixpkgs.nixlore.dev>
 In-Reply-To: <117593@nixpkgs.nixlore.dev>
 References: <117593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117593/commits/24d008a9f4764c99699cd26744c2ada3212bdc51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117593/commits/d20a05e9630bce28b77d8f6733ef9b78c00c85d8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mediastreamer/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/science/logic/poly/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/mediastreamer/default.nix b/pkgs/development/libraries/mediastreamer/default.nix
-index 4a8bc710c8e5..aaa31b29e9ea 100644
---- a/pkgs/development/libraries/mediastreamer/default.nix
-+++ b/pkgs/development/libraries/mediastreamer/default.nix
-@@ -87,6 +87,8 @@ stdenv.mkDerivation rec {
-     srtp
-   ];
+diff --git a/pkgs/applications/science/logic/poly/default.nix b/pkgs/applications/science/logic/poly/default.nix
+index db124c379cad..15e89138c6b3 100644
+--- a/pkgs/applications/science/logic/poly/default.nix
++++ b/pkgs/applications/science/logic/poly/default.nix
+@@ -1,4 +1,4 @@
+-{lib, stdenv, fetchFromGitHub, gmp, cmake, python}:
++{lib, stdenv, fetchFromGitHub, gmp, cmake, python3}:
  
-+  strictDeps = true;
+ stdenv.mkDerivation rec {
+   pname = "libpoly";
+@@ -14,7 +14,9 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  buildInputs = [ gmp python ];
++  buildInputs = [ gmp python3 ];
 +
-   # Do not build static libraries
-   cmakeFlags = [ "-DENABLE_STATIC=NO" ];
++  strictDeps = true;
  
+   meta = with lib; {
+     homepage = "https://github.com/SRI-CSL/libpoly";
