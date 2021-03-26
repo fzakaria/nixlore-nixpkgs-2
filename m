@@ -1,27 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Bump (lib)sidplayfp
-Date: Fri, 26 Mar 2021 12:57:42 +0000
-Message-ID: <116826.rc602264765@nixpkgs.nixlore.dev>
-In-Reply-To: <116826.rc597545781@nixpkgs.nixlore.dev>
-References: <116826@nixpkgs.nixlore.dev> <116826.rc597545781@nixpkgs.nixlore.dev>
+Date: Fri, 26 Mar 2021 13:35:41 +0000
+Message-ID: <116826.rc602298307@nixpkgs.nixlore.dev>
+In-Reply-To: <116826.rc597544937@nixpkgs.nixlore.dev>
+References: <116826@nixpkgs.nixlore.dev> <116826.rc597544937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116826#discussion_r602264765
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116826#discussion_r602298307
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libftdi/1.x.nix b/pkgs/development/libraries/libftdi/1.x.nix
-> @@ -1,47 +1,71 @@
+> diff --git a/pkgs/development/libraries/libexsid/default.nix b/pkgs/development/libraries/libexsid/default.nix
+> @@ -0,0 +1,47 @@
 > [...]
->  
->  assert cppSupport -> boost != null;
->  assert pythonSupport -> python3 != null && swig != null;
->  assert docSupport -> doxygen != null;
-> -
+> +, pkg-config
+> +, docSupport ? true
+> +, doxygen
+> +, libftdi1
+> +}:
 > +let
-> +  inherit (lib) optionals;
-> +  onOff = a: if a then "ON" else "OFF";
+> +  inherit (lib) optional optionalString;
+> +in
 
-I'll mark this as resolved, unless you have a more specific suggestion for a library function.
+it makes it clear that the lib function is used and not some local variable which is by chance named optional.
