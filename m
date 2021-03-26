@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: problems install joplin on macos
-Date: Fri, 26 Mar 2021 11:28:03 +0000
-Message-ID: <98539.c808139055@nixpkgs.nixlore.dev>
-In-Reply-To: <98539@nixpkgs.nixlore.dev>
-References: <98539@nixpkgs.nixlore.dev>
+Subject: Re: Missing last type in type signature
+Date: Fri, 26 Mar 2021 11:28:05 +0000
+Message-ID: <98531.c808139069@nixpkgs.nixlore.dev>
+In-Reply-To: <98531@nixpkgs.nixlore.dev>
+References: <98531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98539#issuecomment-808139055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98531#issuecomment-808139069
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
