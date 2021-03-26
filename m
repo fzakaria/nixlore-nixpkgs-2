@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: New wxwidgets/wxGTK for KiCad? Alternative to overlay for master?
-Date: Fri, 26 Mar 2021 12:27:24 +0000
-Message-ID: <98450.c808176948@nixpkgs.nixlore.dev>
-In-Reply-To: <98450@nixpkgs.nixlore.dev>
-References: <98450@nixpkgs.nixlore.dev>
+Subject: Re: Some cursor themes contain empty cursor files (numix-cursor-theme, capitaine-cursors)
+Date: Fri, 26 Mar 2021 12:27:25 +0000
+Message-ID: <98481.c808176955@nixpkgs.nixlore.dev>
+In-Reply-To: <98481@nixpkgs.nixlore.dev>
+References: <98481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98450#issuecomment-808176948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98481#issuecomment-808176955
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
