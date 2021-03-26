@@ -1,37 +1,68 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.fakeredis: 1.4.5 -> 1.5.0
-Date: Fri, 26 Mar 2021 07:01:22 +0000
-Message-ID: <117664.patch.b29a23634a2d@nixpkgs.nixlore.dev>
-In-Reply-To: <117664@nixpkgs.nixlore.dev>
-References: <117664@nixpkgs.nixlore.dev>
+Subject: python3Packages.llfuse fails to build on Darwin
+Date: Fri, 26 Mar 2021 07:08:13 +0000
+Message-ID: <117665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117664/commits/b29a23634a2d81238fb1e0c47de02519067e5593
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117665
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fakeredis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+borgbackup fails to build on unstable.
+I've included the stacktrace.
+It looks related to llfuse.
+I'm on darwin but I'm not sure it's related.
+I'm currently trying to build llfuse on nixpkgs master to verify the problem.
 
-diff --git a/pkgs/development/python-modules/fakeredis/default.nix b/pkgs/development/python-modules/fakeredis/default.nix
-index 8513c168cfd6..b0cf3b546fd7 100644
---- a/pkgs/development/python-modules/fakeredis/default.nix
-+++ b/pkgs/development/python-modules/fakeredis/default.nix
-@@ -16,12 +16,12 @@
- 
- buildPythonPackage rec {
-   pname = "fakeredis";
--  version = "1.4.5";
-+  version = "1.5.0";
-   disabled = pythonOlder "3.5";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0slb23zxn47a4z8b7jq7gq40g4zsn52y9h29zdqs29b85394gjq1";
-+    sha256 = "1ac0cef767c37f51718874a33afb5413e69d132988cb6a80c6e6dbeddf8c7623";
-   };
- 
-   propagatedBuildInputs = [
+**To Reproduce**
+Steps to reproduce the behavior:
+1. ...
+2. ...
+3. ...
+
+**Additional context**
+stacktrace
+```
+warning: Git tree '/Users/raphael/.dotfiles' is dirty
+error: --- Error --- nix-daemon
+builder for '/nix/store/naxs86vlf9jjc703q29n8adzfv4rwhz8-python3.8-llfuse-1.3.8.drv' failed with exit code 2; last 10 log lines:
+  test/util.py:36
+    /private/tmp/nix-build-python3.8-llfuse-1.3.8.drv-0/llfuse-1.3.8/test/util.py:36: PytestUnknownMarkWarning: Unknown pytest.mark.uses_fuse - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/mark.html
+      return pytest.mark.uses_fuse()
+
+  -- Docs: https://docs.pytest.org/en/stable/warnings.html
+  =========================== short test summary info ============================
+  ERROR test/test_api.py
+  ERROR test/test_fs.py
+  !!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+  ================== 3 deselected, 1 warning, 2 errors in 2.29s ==================
+error: --- Error --- nix-daemon
+1 dependencies of derivation '/nix/store/lqlaf9yczs3mx1bjlh8r15ccrcdkzkj6-borgbackup-1.1.16.drv' failed to build
+error: --- Error --- nix-daemon
+1 dependencies of derivation '/nix/store/1aw5nhd0kmz5qyb2nh1y9mv1wlgy23d0-system-applications.drv' failed to build
+error: --- Error ------------------------------------------------------------------------------------- nix
+1 dependencies of derivation '/nix/store/ghdm3zi57s56b25mqiac1p2fk8mski21-darwin-system-21.05.20210325.c0e8818+darwin4.1a76093.drv' failed to build
+```
+
+**Notify maintainers**
+@flokli @dotlambda @globin 
+@bjornfor 
+
+Sorry if I'm pinging too many people.
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/117665
