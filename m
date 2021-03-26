@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/64] Python: be explicit on whether it is python2 or python3 that is used
-Date: Fri, 26 Mar 2021 16:55:22 +0000
-Message-ID: <117593.rc602449740@nixpkgs.nixlore.dev>
-In-Reply-To: <117593.patch.90198ed989b2@nixpkgs.nixlore.dev>
-References: <117593@nixpkgs.nixlore.dev> <117593.patch.90198ed989b2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos-rebuild: Added a version check
+Date: Fri, 26 Mar 2021 16:56:01 +0000
+Message-ID: <117707.c808370870@nixpkgs.nixlore.dev>
+In-Reply-To: <117707@nixpkgs.nixlore.dev>
+References: <117707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117593#discussion_r602449740
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117707#issuecomment-808370870
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/kmsxx/default.nix b/pkgs/development/libraries/kmsxx/default.nix
-> @@ -16,13 +16,14 @@ stdenv.mkDerivation {
-> [...]
->  
->    meta = with lib; {
->      description = "C++11 library, utilities and python bindings for Linux kernel mode setting";
->      homepage = "https://github.com/tomba/kmsxx";
->      license = licenses.mpl20;
->      maintainers = with maintainers; [ gnidorah ];
->      platforms = platforms.linux;
-> +    broken = true; # marked broken 2021-03-26
+Result of `nixpkgs-review pr 117707` at 1594d240 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Why got it marked broken?
+  1 package built successfully:
+
+- nixos-rebuild
