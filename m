@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.lightgbm: 3.1.1 -> 3.2.0
-Date: Fri, 26 Mar 2021 13:00:29 +0000
-Message-ID: <117689.patch.dea14fafdbe9@nixpkgs.nixlore.dev>
-In-Reply-To: <117689@nixpkgs.nixlore.dev>
-References: <117689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vollkorn: include variable version into fetch URI
+Date: Fri, 26 Mar 2021 13:03:29 +0000
+Message-ID: <117679.rc602270204@nixpkgs.nixlore.dev>
+In-Reply-To: <117679.rc602242333@nixpkgs.nixlore.dev>
+References: <117679@nixpkgs.nixlore.dev> <117679.rc602242333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117689/commits/dea14fafdbe9560a1b468ade743703c07c61a185
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117679#discussion_r602270204
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/lightgbm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/data/fonts/vollkorn/default.nix b/pkgs/data/fonts/vollkorn/default.nix
+> @@ -1,18 +1,20 @@
+> [...]
+> +  minorVersion = "105";
+> +  fullVersion = "${majorVersion}.${minorVersion}";
+>  in
+>  fetchzip {
+> -  name = "${pname}-${version}";
+> -  url = "http://vollkorn-typeface.com/download/vollkorn-4-105.zip";
+> +  name = "${pname}-${fullVersion}";
+> +  url = "http://vollkorn-typeface.com/download/vollkorn-${majorVersion}-${minorVersion}.zip";
 
-diff --git a/pkgs/development/python-modules/lightgbm/default.nix b/pkgs/development/python-modules/lightgbm/default.nix
-index 62686234b6e9..1018ceaec4b2 100644
---- a/pkgs/development/python-modules/lightgbm/default.nix
-+++ b/pkgs/development/python-modules/lightgbm/default.nix
-@@ -10,11 +10,11 @@
- 
- buildPythonPackage rec {
-   pname = "lightgbm";
--  version = "3.1.1";
-+  version = "3.2.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "babece2e3613e97748a67ed45387bb0e984bdb1f4126e39f010fbfe7503c7b20";
-+    sha256 = "000c6e0e225834a8a94a84571cf41e4b7c7b97a0db6d286c1237de8ba6066726";
-   };
- 
-   nativeBuildInputs = [
+changed
