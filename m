@@ -1,35 +1,41 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.google-cloud-speech: 2.1.0 -> 2.2.0
-Date: Fri, 26 Mar 2021 07:32:13 +0000
-Message-ID: <117666.c808004462@nixpkgs.nixlore.dev>
-In-Reply-To: <117666@nixpkgs.nixlore.dev>
-References: <117666@nixpkgs.nixlore.dev>
+Subject: Re: PAM authentication for nginx not working on NixOS
+Date: Fri, 26 Mar 2021 07:39:17 +0000
+Message-ID: <117578.c808008136@nixpkgs.nixlore.dev>
+In-Reply-To: <117578@nixpkgs.nixlore.dev>
+References: <117578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117666#issuecomment-808004462
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117578#issuecomment-808008136
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117666` at d4eb741a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Interestingly, if I run nginx from the terminal without systemd, then it works:
 
-  1 package marked as broken and skipped:
+```
+$ sudo mkdir /run/nginx
+$ sudo chown nginx /run/nginx
+$ sudo -u nginx /nix/store/yjqmikwbd06b0yqi11yf9zv4p3jhz61h-nginx-1.18.0/bin/nginx -c /nix/store/1r51wckcm33lwznycmfxb1z8m1faf3va-nginx.conf
+```
 
-- python39Packages.google-cloud-speech
+Just replace the nix store paths (those can be checked from the output of `systemctl status nginx`). Also, I needed to set the port to 8000 so I can run it like this.
 
-  1 package built successfully:
+```
+    ...
+    virtualHosts.foo = {
+      ...
+      listen = [
+        {
+          addr = "127.0.0.1";
+          port = 8000;
+          ssl = false;
+        }
+      ];
+     ...
+    };
+    ...
+```
 
-- python38Packages.google-cloud-speech
-
---------
-
-Result of `nixpkgs-review pr 117666` at d4eb741a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- python39Packages.google-cloud-speech
-
-  1 package built successfully:
-
-- python38Packages.google-cloud-speech
+So, I suppose it has something to do with systemd then? Any ideas how to debug further?
