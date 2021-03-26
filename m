@@ -1,16 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdupes: 1.19.1 -> 1.19.2
-Date: Fri, 26 Mar 2021 14:45:09 +0000
-Message-ID: <117572.c808275625@nixpkgs.nixlore.dev>
-In-Reply-To: <117572@nixpkgs.nixlore.dev>
-References: <117572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uwuify: init at 0.2.1
+Date: Fri, 26 Mar 2021 14:48:07 +0000
+Message-ID: <117659.c808277830@nixpkgs.nixlore.dev>
+In-Reply-To: <117659@nixpkgs.nixlore.dev>
+References: <117659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117572#issuecomment-808275625
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117659#issuecomment-808277830
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not interested in maintaining this package anymore.
-@asdf8dfafjk would you like to become a maintainer for it?
+The new version is not even a day old…
