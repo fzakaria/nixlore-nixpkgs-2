@@ -1,17 +1,15 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cri-o: 1.20.1 -> 1.21.0
-Date: Fri, 26 Mar 2021 11:05:24 +0000
-Message-ID: <117468.c808125054@nixpkgs.nixlore.dev>
-In-Reply-To: <117468@nixpkgs.nixlore.dev>
-References: <117468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gambit: fix compiler paths
+Date: Fri, 26 Mar 2021 12:04:04 +0000
+Message-ID: <117240.merged.1616760244@nixpkgs.nixlore.dev>
+In-Reply-To: <117240@nixpkgs.nixlore.dev>
+References: <117240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117468#issuecomment-808125054
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117240
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do we need to fetch different sources for different arches?
-
-No, usually not. How are those hashes being calculated?
+Merged into master as 36f2c10ca51ebb44d7494ee20c73648c644859c7.
