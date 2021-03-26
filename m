@@ -1,15 +1,26 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Linux kernel 5.11 hardened: error build
-Date: Fri, 26 Mar 2021 17:32:05 +0000
-Message-ID: <117571.closed.1616779925@nixpkgs.nixlore.dev>
-In-Reply-To: <117571@nixpkgs.nixlore.dev>
-References: <117571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llfuse: disable tests on Darwin
+Date: Fri, 26 Mar 2021 17:33:46 +0000
+Message-ID: <117695.rc602475568@nixpkgs.nixlore.dev>
+In-Reply-To: <117695.rc602458455@nixpkgs.nixlore.dev>
+References: <117695@nixpkgs.nixlore.dev> <117695.rc602458455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117571
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117695#discussion_r602475568
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/llfuse/default.nix b/pkgs/development/python-modules/llfuse/default.nix
+> @@ -26,21 +26,19 @@ buildPythonPackage rec {
+>    };
+>  
+>    nativeBuildInputs = [ cython pkg-config ];
+> -
+>    buildInputs = [ fuse ];
+> -
+>    propagatedBuildInputs = [ contextlib2 ];
+> +  checkInputs = [ pytestCheckHook which ];
+
+Fixed.
