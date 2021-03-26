@@ -1,19 +1,19 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: patch `bluez` to fix device disconnecting issues.
-Date: Fri, 26 Mar 2021 10:44:04 +0000
-Message-ID: <117663.c808112599@nixpkgs.nixlore.dev>
-In-Reply-To: <117663@nixpkgs.nixlore.dev>
-References: <117663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] octant-desktop: init at 0.18.0
+Date: Fri, 26 Mar 2021 10:45:35 +0000
+Message-ID: <117677.c808113464@nixpkgs.nixlore.dev>
+In-Reply-To: <117677@nixpkgs.nixlore.dev>
+References: <117677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117663#issuecomment-808112599
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117677#issuecomment-808113464
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GTrunSec I wouldn't dare 🙂 I would expect that `bluez` guys will release a hotfix release ASAP if this is very critical and affects lots of people. Otherwise I don't see the reason of submitting this patch into master as it might impact other people's experience.
+Result of `nixpkgs-review pr 117677` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-In my particular case the fix was:
-* downgrade firmware
-* install `pipewire` (`0.3.24`) and `bluez` (`5.56`) from `nixos-unstable`
+  1 package built:
+
+- octant-desktop
