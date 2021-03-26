@@ -1,27 +1,22 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.ldap: unbreak
-Date: Fri, 26 Mar 2021 18:58:54 +0000
-Message-ID: <117614.rc602525665@nixpkgs.nixlore.dev>
-In-Reply-To: <117614.rc602523952@nixpkgs.nixlore.dev>
-References: <117614@nixpkgs.nixlore.dev> <117614.rc602523952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.envisage: 4.9.2 -> 5.0.0
+Date: Fri, 26 Mar 2021 19:04:23 +0000
+Message-ID: <117719.rc602528437@nixpkgs.nixlore.dev>
+In-Reply-To: <117719.rc602519146@nixpkgs.nixlore.dev>
+References: <117719@nixpkgs.nixlore.dev> <117719.rc602519146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117614#discussion_r602525665
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117719#discussion_r602528437
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ldap/default.nix b/pkgs/development/python-modules/ldap/default.nix
-> @@ -13,20 +14,22 @@ buildPythonPackage rec {
-> [...]
->      export SLAPD="${openldap}/libexec/slapd"
->      export SCHEMA="${openldap}/etc/schema"
-> -
-> -    py.test
->    '';
->  
-> +  # See https://github.com/python-ldap/python-ldap/issues/407
-> +  disabledTests = lib.optionals (isPy39) [
+> diff --git a/pkgs/development/python-modules/apptools/default.nix b/pkgs/development/python-modules/apptools/default.nix
+> @@ -17,7 +17,6 @@ buildPythonPackage rec {
+>      configobj
+>      six
+>      traitsui
+> -  ] ++ lib.optionals (pythonOlder "3.9") [
 
-Well, hopefully they'll have a new release that fixes it :P
+importlib_resources is the backport of importlib.resources. If importlib.resources fails to import you should try to import the backport importlib_resources.
