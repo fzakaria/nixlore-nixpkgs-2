@@ -1,19 +1,31 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl: only build kubectl and kubeadm
-Date: Fri, 26 Mar 2021 13:08:16 +0000
-Message-ID: <117675.rc602274916@nixpkgs.nixlore.dev>
-In-Reply-To: <117675.patch.5dc036c2fd76@nixpkgs.nixlore.dev>
-References: <117675@nixpkgs.nixlore.dev> <117675.patch.5dc036c2fd76@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] banking: init at 0.3.0
+Date: Fri, 26 Mar 2021 13:09:14 +0000
+Message-ID: <117691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117675#discussion_r602274916
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117691
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/kubectl/default.nix b/pkgs/applications/networking/cluster/kubectl/default.nix
-> @@ -1,7 +1,9 @@
->  { stdenv, kubernetes, installShellFiles }:
+###### Motivation for this change
 
-might be best to override kubernetes in the callPackage call so that one can pass the full kubernetes if he wants.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117691
+base-commit: d69c3d1e48a8343cdab65fcac31e4326c0c0f4fb
