@@ -1,17 +1,15 @@
-From: "twhitehead" <twhitehead@users.noreply.github.com>
+From: "higebu" <higebu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] curl: update CVE patch hashes for extra digits added to index line
-Date: Thu, 25 Mar 2021 20:33:42 +0000
-Message-ID: <111206.c807435688@nixpkgs.nixlore.dev>
-In-Reply-To: <111206@nixpkgs.nixlore.dev>
-References: <111206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gobgpd: init at 2.26.0
+Date: Fri, 26 Mar 2021 00:40:04 +0000
+Message-ID: <111316.c807832225@nixpkgs.nixlore.dev>
+In-Reply-To: <111316@nixpkgs.nixlore.dev>
+References: <111316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111206#issuecomment-807435688
-X-GitHub-Login: twhitehead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111316#issuecomment-807832225
+X-GitHub-Login: higebu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> no guarantees about security fixes being backported.
-
-Got it. Thanks! :+1:
+@SuperSandro2000 Thank you for your approval.
