@@ -1,15 +1,27 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: patch `bluez` to fix device disconnecting issues.
-Date: Fri, 26 Mar 2021 11:08:49 +0000
-Message-ID: <117663.c808127185@nixpkgs.nixlore.dev>
-In-Reply-To: <117663@nixpkgs.nixlore.dev>
-References: <117663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python38Packages.adafruit-platformdetect: 3.4.0 -> 3.4.1
+Date: Fri, 26 Mar 2021 11:08:56 +0000
+Message-ID: <117653.rc602195853@nixpkgs.nixlore.dev>
+In-Reply-To: <117653.rc602195125@nixpkgs.nixlore.dev>
+References: <117653@nixpkgs.nixlore.dev> <117653.rc602195125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117663#issuecomment-808127185
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117653#discussion_r602195853
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-☝🏻 submitted the patch
+> diff --git a/pkgs/development/python-modules/adafruit-platformdetect/default.nix b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
+> @@ -5,12 +5,13 @@
+> [...]
+> -  version = "3.4.0";
+> +  pname = "adafruit-platformdetect";
+> +  version = "3.4.1";
+>  
+>    src = fetchPypi {
+> -    inherit pname version;
+> -    sha256 = "sha256-+rZUIZA2P7NZ4jbJsenGlD0OZi5fXFQ/Y5vJo4bmvMo=";
+> +    pname = "Adafruit-PlatformDetect"
+
+Yupp, that went wrong with the GitHub editing feature.
