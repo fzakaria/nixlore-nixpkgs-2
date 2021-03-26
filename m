@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Issues with GRUB 0.97 on a VPS
-Date: Fri, 26 Mar 2021 09:02:34 +0000
-Message-ID: <117669.c808053550@nixpkgs.nixlore.dev>
-In-Reply-To: <117669@nixpkgs.nixlore.dev>
-References: <117669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.executing: 0.4.3 -> 0.5.4
+Date: Fri, 26 Mar 2021 09:03:10 +0000
+Message-ID: <117627.merged.1616749390@nixpkgs.nixlore.dev>
+In-Reply-To: <117627@nixpkgs.nixlore.dev>
+References: <117627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117669#issuecomment-808053550
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117627
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe @elitak has some experience with this (this issue happens in nixpkgs but really it's closer related to nixos-infect).
+Merged into master as ddee833e59777543ca6acaf9bd99b275e3e7dceb.
