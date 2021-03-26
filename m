@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Autorandr service config does not specify the correct kill mode
-Date: Fri, 26 Mar 2021 11:28:03 +0000
-Message-ID: <98592.c808139057@nixpkgs.nixlore.dev>
-In-Reply-To: <98592@nixpkgs.nixlore.dev>
-References: <98592@nixpkgs.nixlore.dev>
+Subject: Re: r-modules/generic-builder.nix does not run tests, contrary to code comment
+Date: Fri, 26 Mar 2021 11:28:04 +0000
+Message-ID: <98575.c808139065@nixpkgs.nixlore.dev>
+In-Reply-To: <98575@nixpkgs.nixlore.dev>
+References: <98575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98592#issuecomment-808139057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98575#issuecomment-808139065
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
