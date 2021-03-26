@@ -1,17 +1,19 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PAM authentication for nginx not working on NixOS
-Date: Fri, 26 Mar 2021 10:39:03 +0000
-Message-ID: <117578.c808109674@nixpkgs.nixlore.dev>
-In-Reply-To: <117578@nixpkgs.nixlore.dev>
-References: <117578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxkbcommon: build with wayland support tools
+Date: Fri, 26 Mar 2021 10:41:34 +0000
+Message-ID: <117656.r621990502@nixpkgs.nixlore.dev>
+In-Reply-To: <117656@nixpkgs.nixlore.dev>
+References: <117656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117578#issuecomment-808109674
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117656#pullrequestreview-621990502
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, it's probably just about `NoNewPrivileges` basically. Those other settings just override it to `true` even if not set (or set to `false`): https://www.freedesktop.org/software/systemd/man/systemd.exec.html#NoNewPrivileges=
+Changes requested.
 
-Is it possible to do PAM authentication without new privileges? :thinking:
+> As wayland is the future anyway, it really doesn't make sense to not have the wayland support tools built with libxkbcommon.
+
+Could you go a bit more into why this is required? See https://github.com/NixOS/nixpkgs/pull/110693#issuecomment-766355465. The `withWaylandSupport` "flag" might have a bad name, this is only required for that debugging subcommmand. I'm already happily using `libxkbcommon` on Wayland.
