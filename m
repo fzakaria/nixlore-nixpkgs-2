@@ -1,19 +1,17 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildah: 1.19.8 -> 1.20.0
-Date: Fri, 26 Mar 2021 08:33:19 +0000
-Message-ID: <117638.r621885880@nixpkgs.nixlore.dev>
-In-Reply-To: <117638@nixpkgs.nixlore.dev>
-References: <117638@nixpkgs.nixlore.dev>
+Subject: Re: Issues with GRUB 0.97 on a VPS
+Date: Fri, 26 Mar 2021 08:33:29 +0000
+Message-ID: <117669.c808037310@nixpkgs.nixlore.dev>
+In-Reply-To: <117669@nixpkgs.nixlore.dev>
+References: <117669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117638#pullrequestreview-621885880
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117669#issuecomment-808037310
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+According to https://www.linuxquestions.org/questions/linux-software-2/solved-grub-install-dev-hdx-does-not-have-any-corresponding-bios-drive-error-401582/ you might try passing `--recheck` to when grub is invoked. EDIT: it seems like NixOS already does that.
 
-LGTM
-
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+See also `/boot/grub/device.map` how your devices are mapped.
