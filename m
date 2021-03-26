@@ -1,39 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php73Packages.php-cs-fixer: 2.18.3 -> 2.18.4
-Date: Fri, 26 Mar 2021 03:43:25 +0000
-Message-ID: <117652.patch.7f416fcc4c25@nixpkgs.nixlore.dev>
-In-Reply-To: <117652@nixpkgs.nixlore.dev>
-References: <117652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ly: 0.2.1 -> 0.5.2.1-1
+Date: Fri, 26 Mar 2021 03:44:52 +0000
+Message-ID: <117646.rc601997297@nixpkgs.nixlore.dev>
+In-Reply-To: <117646.rc601995813@nixpkgs.nixlore.dev>
+References: <117646@nixpkgs.nixlore.dev> <117646.rc601995813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117652/commits/7f416fcc4c25b20060715751ba7f93479e23ad01
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117646#discussion_r601997297
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/php-cs-fixer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/display-managers/ly/default.nix b/pkgs/applications/display-managers/ly/default.nix
+> @@ -1,20 +1,25 @@
+> [...]
+> +# This package is intended to be reworked, it is temporarily using a fork since
+> +# the original developer used a non-standard method of specifying .gitmodules.
+> +# https://github.com/nullgemm/ly/pull/279
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "ly";
+> -  version = "0.2.1";
+> +  version = "master";
 
-diff --git a/pkgs/development/php-packages/php-cs-fixer/default.nix b/pkgs/development/php-packages/php-cs-fixer/default.nix
-index 9f1ce65db0ae..c2e6a1292c7b 100644
---- a/pkgs/development/php-packages/php-cs-fixer/default.nix
-+++ b/pkgs/development/php-packages/php-cs-fixer/default.nix
-@@ -1,14 +1,14 @@
- { mkDerivation, fetchurl, makeWrapper, lib, php }:
- let
-   pname = "php-cs-fixer";
--  version = "2.18.3";
-+  version = "2.18.4";
- in
- mkDerivation {
-   inherit pname version;
- 
-   src = fetchurl {
-     url = "https://github.com/FriendsOfPHP/PHP-CS-Fixer/releases/download/v${version}/php-cs-fixer.phar";
--    sha256 = "sha256-Bdk1+X+SKcVS/zxEqlgnR3zjq/l0ht7icE4sQ1hjn8g=";
-+    sha256 = "sha256-ZgnWv7Xd+0XgZ/IPdjVpAEraNNJq2KHB3aUUIG1SirU=";
-   };
- 
-   phases = [ "installPhase" ];
+This is not utilized, see the comment at the top of the file.
