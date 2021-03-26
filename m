@@ -1,15 +1,23 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uwuify: init at 0.2.1
-Date: Fri, 26 Mar 2021 11:58:46 +0000
-Message-ID: <117659.c808160310@nixpkgs.nixlore.dev>
-In-Reply-To: <117659@nixpkgs.nixlore.dev>
-References: <117659@nixpkgs.nixlore.dev>
+Subject: Plasma System Monitor
+Date: Fri, 26 Mar 2021 12:07:01 +0000
+Message-ID: <117686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117659#issuecomment-808160310
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117686
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wooks good to me i-if you fix the things a-addwessed by the othew weviewews. (U ᵕ U❁)
+### Plasma System Monitor
+
+It's a new system monitor, replacement for KSysGuard.
+
+* homepage URL: https://apps.kde.org/en/plasma-systemmonitor
+* source URL: https://github.com/KDE/plasma-systemmonitor
+* license: LGPL-3.0-or-later
+* platforms: Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/117686
