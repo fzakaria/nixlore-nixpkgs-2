@@ -1,29 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python38Packages.adafruit-platformdetect: 3.4.0 -> 3.4.1
-Date: Fri, 26 Mar 2021 11:26:18 +0000
-Message-ID: <117682.c808138012@nixpkgs.nixlore.dev>
-In-Reply-To: <117682@nixpkgs.nixlore.dev>
-References: <117682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/generators: add toDhall
+Date: Fri, 26 Mar 2021 11:27:39 +0000
+Message-ID: <117672.r622029446@nixpkgs.nixlore.dev>
+In-Reply-To: <117672@nixpkgs.nixlore.dev>
+References: <117672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117682#issuecomment-808138012
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117672#pullrequestreview-622029446
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117682` at b73d6a07 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built successfully:
+Looks good. If we notice a bug, we can iterate later
 
-- python38Packages.adafruit-platformdetect
-- python39Packages.adafruit-platformdetect
-
---------
-
-Result of `nixpkgs-review pr 117682` at b73d6a07 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.adafruit-platformdetect
-- python39Packages.adafruit-platformdetect
+Reviewed-by: Profpatsch <Profpatsch@users.noreply.github.com>
