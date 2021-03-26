@@ -1,15 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] losslesscut-bin: init at 3.33.1
-Date: Thu, 25 Mar 2021 14:46:19 +0000
-Message-ID: <108512.c806881328@nixpkgs.nixlore.dev>
+Date: Fri, 26 Mar 2021 17:03:55 +0000
+Message-ID: <108512.c808375668@nixpkgs.nixlore.dev>
 In-Reply-To: <108512@nixpkgs.nixlore.dev>
 References: <108512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108512#issuecomment-806881328
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108512#issuecomment-808375668
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebase onto recent Nixpkgs master and upgrade to 3.33.1
+No idea if this is a bit overengineered.
