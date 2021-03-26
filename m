@@ -1,19 +1,29 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] octant-desktop: init at 0.18.0
-Date: Fri, 26 Mar 2021 10:45:35 +0000
-Message-ID: <117677.c808113464@nixpkgs.nixlore.dev>
-In-Reply-To: <117677@nixpkgs.nixlore.dev>
-References: <117677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.elementpath: 2.2.0 -> 2.2.1
+Date: Fri, 26 Mar 2021 10:46:50 +0000
+Message-ID: <117673.c808114173@nixpkgs.nixlore.dev>
+In-Reply-To: <117673@nixpkgs.nixlore.dev>
+References: <117673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117677#issuecomment-808113464
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117673#issuecomment-808114173
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117677` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 117673` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  11 packages built:
 
-- octant-desktop
+- matrix-synapse
+- python38Packages.elementpath
+- python38Packages.fints
+- python38Packages.pysaml2
+- python38Packages.sepaxml
+- python38Packages.xmlschema
+- python39Packages.elementpath
+- python39Packages.fints
+- python39Packages.pysaml2
+- python39Packages.sepaxml
+- python39Packages.xmlschema
