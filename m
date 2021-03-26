@@ -1,18 +1,29 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lldb: Switch from llvmPackages_latest to llvmPackages
-Date: Fri, 26 Mar 2021 13:38:17 +0000
-Message-ID: <116736.c808227014@nixpkgs.nixlore.dev>
-In-Reply-To: <116736@nixpkgs.nixlore.dev>
-References: <116736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Bump (lib)sidplayfp
+Date: Fri, 26 Mar 2021 13:39:55 +0000
+Message-ID: <116826.rc602301369@nixpkgs.nixlore.dev>
+In-Reply-To: <116826.patch.b85a2687bf58@nixpkgs.nixlore.dev>
+References: <116826@nixpkgs.nixlore.dev> <116826.patch.b85a2687bf58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116736#issuecomment-808227014
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116826#discussion_r602301369
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So basically the question is do we point the aliases for the individual LLVM packages to `llvmPackages` or `llvmPackages_latest`?
-I guess `llvmPackages_latest` would make more sense (i.e. I'd need to change this PR) but I'm fine with both as long as it isn't a mix of both (which IMO only causes unnecessary problems and confusion).
+> diff --git a/pkgs/applications/audio/sidplayfp/default.nix b/pkgs/applications/audio/sidplayfp/default.nix
+> @@ -9,32 +11,33 @@
+> [...]
+>      description = "A SID player using libsidplayfp";
+> -    homepage = "https://sourceforge.net/projects/sidplay-residfp/";
+> +    homepage = "https://github.com/libsidplayfp/sidplayfp";
+>      license = with licenses; [ gpl2Plus ];
+> -    maintainers = with maintainers; [ dezgeg ];
+> -    platforms = with platforms; linux;
+> +    maintainers = with maintainers; [ dezgeg OPNA2608 ];
+> +    platforms = with platforms; linux ++ windows;
 
-I'd also like to move them to `pkgs/top-level/aliases.nix` to ensure they aren't used in Nixpkgs (they're convenient for users but IMO packages in Nixpkgs should use (mainly) `llvmPackages.stdenv`). Any objections?
+```suggestion
+    platforms = platforms.all;
+```
