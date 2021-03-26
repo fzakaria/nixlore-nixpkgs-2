@@ -1,15 +1,26 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "j0hax" <j0hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.ldap: unbreak
-Date: Fri, 26 Mar 2021 17:57:25 +0000
-Message-ID: <117614.c808412701@nixpkgs.nixlore.dev>
-In-Reply-To: <117614@nixpkgs.nixlore.dev>
-References: <117614@nixpkgs.nixlore.dev>
+Subject: MotionEye
+Date: Fri, 26 Mar 2021 17:58:00 +0000
+Message-ID: <117713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117614#issuecomment-808412701
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117713
+X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How about we just use `pytestCheckHook` but disable the specific test on Python 3.9?
+**Project description**
+_A web frontend for the motion daemon._
+
+**Metadata**
+
+* source URL: [ccrisan/motioneye](https://github.com/ccrisan/motioneye)
+* license: gpl3
+* platforms: linux
+
+**Additional Comments**
+In case this gets packaged, it would be nice to also have a built-in NixOS Option for it (as well as its already packaged back-end, [motion](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/video/motion/default.nix))
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/117713
