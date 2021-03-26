@@ -1,41 +1,36 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PAM authentication for nginx not working on NixOS
-Date: Fri, 26 Mar 2021 07:39:17 +0000
-Message-ID: <117578.c808008136@nixpkgs.nixlore.dev>
-In-Reply-To: <117578@nixpkgs.nixlore.dev>
-References: <117578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jellyfin-mpv-shim: 1.10.1 -> 1.10.2
+Date: Fri, 26 Mar 2021 07:53:00 +0000
+Message-ID: <117667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117578#issuecomment-808008136
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117667
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interestingly, if I run nginx from the terminal without systemd, then it works:
+###### Motivation for this change
+Update to latest release https://github.com/jellyfin/jellyfin-desktop/releases/tag/v1.10.2
 
-```
-$ sudo mkdir /run/nginx
-$ sudo chown nginx /run/nginx
-$ sudo -u nginx /nix/store/yjqmikwbd06b0yqi11yf9zv4p3jhz61h-nginx-1.18.0/bin/nginx -c /nix/store/1r51wckcm33lwznycmfxb1z8m1faf3va-nginx.conf
-```
+###### Things done
 
-Just replace the nix store paths (those can be checked from the output of `systemctl status nginx`). Also, I needed to set the port to 8000 so I can run it like this.
-
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
 ```
-    ...
-    virtualHosts.foo = {
-      ...
-      listen = [
-        {
-          addr = "127.0.0.1";
-          port = 8000;
-          ssl = false;
-        }
-      ];
-     ...
-    };
-    ...
+/nix/store/yd99w2lcpvd6xlgxky31wabs72vgaf82-jellyfin-mpv-shim-1.10.1	  965160800
+/nix/store/b5pwpj0g9s9c8aavk4ra8bj8nagjw000-jellyfin-mpv-shim-1.10.2	  965161976
 ```
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-So, I suppose it has something to do with systemd then? Any ideas how to debug further?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117667
+base-commit: cf830992252ea9105a2e2911e7b82220cf53be65
