@@ -1,83 +1,89 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arpack: 3.7.0 -> 3.8.0
-Date: Fri, 26 Mar 2021 12:41:11 +0000
-Message-ID: <117685.c808184875@nixpkgs.nixlore.dev>
-In-Reply-To: <117685@nixpkgs.nixlore.dev>
-References: <117685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmspack: 0.7.1alpha -> 0.10.1alpha
+Date: Fri, 26 Mar 2021 12:43:49 +0000
+Message-ID: <117687.c808186412@nixpkgs.nixlore.dev>
+In-Reply-To: <117687@nixpkgs.nixlore.dev>
+References: <117687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117685#issuecomment-808184875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117687#issuecomment-808186412
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117685` at 3bb50d3f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 117687` at 7ce0286d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  8 packages marked as broken and skipped:
+  8 packages skipped due to time constraints:
 
-- julia_1
-- julia_10
-- octave-jit
-- openems
-- python38Packages.python-csxcad
-- python38Packages.python-openems
-- python39Packages.python-csxcad
-- python39Packages.python-openems
-
-  6 packages skipped due to time constraints:
-
-- gama
-- julia (julia_15)
-- librsb
-- minc_widgets
-- octave
-- octavePackages.audio
+- evolution-ews
+- libreoffice (libreoffice-still)
+- libreoffice-fresh
+- libreoffice-fresh-unwrapped
+- libreoffice-qt
+- libreoffice-unwrapped (libreoffice-still-unwrapped)
+- odpdown
+- unoconv
 
   2 packages built successfully:
 
-- arpack
-- calculix
+- clamav
+- libmspack
 
-  1 suggestion:
+  2 suggestions:
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/development/libraries/science/math/arpack/default.nix:16:5:
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/libraries/libmspack/default.nix:12:3:
 ```
    |
-16 |     (fetchpatch {
+12 |   meta = {
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl2` is a deprecated license, please check if project uses `lgpl2Plus` or `lgpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/libraries/libmspack/default.nix:15:5:
+```
+   |
+15 |     license = lib.licenses.lgpl2;
    |     ^
 ```
 --------
 
-Result of `nixpkgs-review pr 117685` at 447fa514 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 117687` at d945ac03 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages marked as broken and skipped:
+  9 packages skipped due to time constraints:
 
-- julia_1
-- julia_10
-- octave-jit
-- octavePackages.fem-fenics
-- octavePackages.vibes
-- octavePackages.vrml
+- evolution-ews
+- evolutionWithPlugins
+- libreoffice (libreoffice-still)
+- libreoffice-fresh
+- libreoffice-fresh-unwrapped
+- libreoffice-qt
+- libreoffice-unwrapped (libreoffice-still-unwrapped)
+- odpdown
+- unoconv
 
-  77 packages skipped due to time constraints:
+  4 packages built successfully:
 
-- gama
-- julia (julia_15)
-- julia_13
-- librsb
-- minc_widgets
-- octave
-- octaveFull
-- octavePackages.arduino
-- octavePackages.audio
-- octavePackages.bim
-- ...
+- clamav
+- libmspack
+- open-vm-tools
+- open-vm-tools-headless
 
-  2 packages built successfully:
+  1 suggestion:
 
-- arpack
-- calculix
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/libraries/libmspack/default.nix:12:3:
+```
+   |
+12 |   meta = {
+   |   ^
+```
