@@ -1,22 +1,17 @@
-From: "xfnw" <xfnw@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catgirl: init at 1.6
-Date: Fri, 26 Mar 2021 21:08:30 +0000
-Message-ID: <115159.rc602586858@nixpkgs.nixlore.dev>
-In-Reply-To: <115159.rc602465598@nixpkgs.nixlore.dev>
-References: <115159@nixpkgs.nixlore.dev> <115159.rc602465598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Make versionned llvm packages discoverable
+Date: Fri, 26 Mar 2021 21:09:01 +0000
+Message-ID: <115288.r622535365@nixpkgs.nixlore.dev>
+In-Reply-To: <115288@nixpkgs.nixlore.dev>
+References: <115288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115159#discussion_r602586858
-X-GitHub-Login: xfnw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115288#pullrequestreview-622535365
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -10268,6 +10268,12 @@
->      githubId = 36407913;
->      name = "Uli Baum";
->    };
-> +  xfnw = {
+Approved.
 
-done
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
