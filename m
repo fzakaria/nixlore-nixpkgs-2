@@ -1,26 +1,29 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llfuse: disable tests on Darwin
-Date: Fri, 26 Mar 2021 17:30:58 +0000
-Message-ID: <117695.rc602473889@nixpkgs.nixlore.dev>
-In-Reply-To: <117695.rc602458455@nixpkgs.nixlore.dev>
-References: <117695@nixpkgs.nixlore.dev> <117695.rc602458455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.managesieve: 0.7 -> 0.7.1
+Date: Fri, 26 Mar 2021 17:31:12 +0000
+Message-ID: <117709.c808397363@nixpkgs.nixlore.dev>
+In-Reply-To: <117709@nixpkgs.nixlore.dev>
+References: <117709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117695#discussion_r602473889
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117709#issuecomment-808397363
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/llfuse/default.nix b/pkgs/development/python-modules/llfuse/default.nix
-> @@ -26,21 +26,19 @@ buildPythonPackage rec {
->    };
->  
->    nativeBuildInputs = [ cython pkg-config ];
-> -
->    buildInputs = [ fuse ];
-> -
->    propagatedBuildInputs = [ contextlib2 ];
-> +  checkInputs = [ pytestCheckHook which ];
+Result of `nixpkgs-review pr 117709` at 8d9bf86f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This was the precise location of the merge conflict. I should've checked the resulting diff more closely.
+  2 packages built successfully:
+
+- sieveshell (python38Packages.managesieve)
+- python39Packages.managesieve
+
+--------
+
+Result of `nixpkgs-review pr 117709` at 8d9bf86f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- sieveshell (python38Packages.managesieve)
+- python39Packages.managesieve
