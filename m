@@ -1,17 +1,19 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: Enable SRv6 options
-Date: Fri, 26 Mar 2021 17:47:43 +0000
-Message-ID: <117645.r622400667@nixpkgs.nixlore.dev>
-In-Reply-To: <117645@nixpkgs.nixlore.dev>
-References: <117645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Gnome 40: use the new EDS_EXTRA_PREFIXES for evolutionWithPlugins
+Date: Fri, 26 Mar 2021 17:49:01 +0000
+Message-ID: <117711.r622401701@nixpkgs.nixlore.dev>
+In-Reply-To: <117711@nixpkgs.nixlore.dev>
+References: <117711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117645#pullrequestreview-622400667
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117711#pullrequestreview-622401701
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: lheckemann <lheckemann@users.noreply.github.com>
+LGTM
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
