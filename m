@@ -1,15 +1,25 @@
-From: "ntamas" <ntamas@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] igraph: 0.8.5 -> 0.9.1
-Date: Fri, 26 Mar 2021 08:51:22 +0000
-Message-ID: <117512.c808046979@nixpkgs.nixlore.dev>
-In-Reply-To: <117512@nixpkgs.nixlore.dev>
-References: <117512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sleuthkit: 4.10.1 -> 4.10.2
+Date: Fri, 26 Mar 2021 08:59:44 +0000
+Message-ID: <117520.r621906243@nixpkgs.nixlore.dev>
+In-Reply-To: <117520@nixpkgs.nixlore.dev>
+References: <117520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117512#issuecomment-808046979
-X-GitHub-Login: ntamas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117520#pullrequestreview-621906243
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In particular, these variables are supposed to be populated by the [GNUInstallDirs](https://cmake.org/cmake/help/latest/module/GNUInstallDirs.html) CMake module, and it seems to provide two variants for each variable, one with a relative path and one with an absolute path (see [here](https://cmake.org/cmake/help/latest/module/GNUInstallDirs.html#result-variables)). The one with the absolute path should have `_FULL_` in its name.
+Approved.
+
+Did some tests, everything looks good.
+
+Result of `nixpkgs-review pr 117520` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- sleuthkit
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
