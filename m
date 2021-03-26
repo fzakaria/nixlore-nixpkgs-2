@@ -1,31 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uwuify: init at 0.2.1
-Date: Fri, 26 Mar 2021 08:57:45 +0000
-Message-ID: <117659.rc602113132@nixpkgs.nixlore.dev>
-In-Reply-To: <117659.patch.b287d4d591f9@nixpkgs.nixlore.dev>
-References: <117659@nixpkgs.nixlore.dev> <117659.patch.b287d4d591f9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflared: 2021.2.1 -> 2021.3.3
+Date: Fri, 26 Mar 2021 08:58:24 +0000
+Message-ID: <117640.c808051036@nixpkgs.nixlore.dev>
+In-Reply-To: <117640@nixpkgs.nixlore.dev>
+References: <117640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117659#discussion_r602113132
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117640#issuecomment-808051036
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/uwuify/default.nix b/pkgs/tools/misc/uwuify/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +    sha256 = "sha256-tPmLqgrWi7wDoMjMrxodKp4S0ICwV9Kp7Pa151rHho0=";
-> +  };
-> +
-> +  cargoSha256 = "sha256-HUP6OEvoGJ/BtAl+yuGzqEp1bsxfGAh0UJtXz9/ZiK8=";
-> +  buildInputs = [ libiconv ];
-> +
-> +  meta = with lib; {
-> +    description = "Fastest text uwuifier in the West";
-
-This is an opinionated suggestion. 
-
-```suggestion
-    description = "Fast text uwuifier";
-```
+@ofborg eval
