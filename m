@@ -1,16 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Make versionned llvm packages discoverable
-Date: Fri, 26 Mar 2021 20:28:24 +0000
-Message-ID: <115288.c808490935@nixpkgs.nixlore.dev>
-In-Reply-To: <115288@nixpkgs.nixlore.dev>
-References: <115288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub: 2.0.4 -> 2.0.6-rc1
+Date: Fri, 26 Mar 2021 20:34:28 +0000
+Message-ID: <115310.c808493945@nixpkgs.nixlore.dev>
+In-Reply-To: <115310@nixpkgs.nixlore.dev>
+References: <115310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115288#issuecomment-808490935
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115310#issuecomment-808493945
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I almost did that: all *newly introduced* clang${n}Stdenv aliases were moved to aliases.nix. I haven't touched `clangStdenv` because it is used in the static adapter, and I don't understand enough of it to dare change it.
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/static.nix#L93
+> @Izorkin x86_64? UEFI or BIOS (looks like bios)? And do you have other operating systems installed?
+
+System - x86_64. Booting from gpt disks. Not using UEFI.
