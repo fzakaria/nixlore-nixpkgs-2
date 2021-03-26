@@ -1,32 +1,46 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pynetdicom: 1.5.5 -> 1.5.6
-Date: Fri, 26 Mar 2021 23:12:58 +0000
-Message-ID: <117732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pynetdicom: 1.5.5 -> 1.5.6
+Date: Fri, 26 Mar 2021 23:12:59 +0000
+Message-ID: <117732.patch.46927b3541a7@nixpkgs.nixlore.dev>
+In-Reply-To: <117732@nixpkgs.nixlore.dev>
+References: <117732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117732/commits/46927b3541a711f692aebbe5cc2abe35115d6033
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.5.6
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117732
-base-commit: 6042f10cbe046197b14ad8db99ebe2f0277ad4a8
+ pkgs/development/python-modules/pynetdicom/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pynetdicom/default.nix b/pkgs/development/python-modules/pynetdicom/default.nix
+index 77308a1966be..280694fdda6d 100644
+--- a/pkgs/development/python-modules/pynetdicom/default.nix
++++ b/pkgs/development/python-modules/pynetdicom/default.nix
+@@ -10,13 +10,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "pynetdicom";
+-  version = "1.5.5";
++  version = "1.5.6";
+ 
+   src = fetchFromGitHub {
+     owner = "pydicom";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0zjpscxdhlcv99py7jx5r6dw32nzbcr49isrzkdr6g3zwyxwzbfm";
++    sha256 = "sha256-xYwnv30I0+CAx4QODSeMNhdlM2NuM8v4J3rx99NdYCc=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -32,6 +32,7 @@ buildPythonPackage rec {
+   disabledTests = [
+     # Some tests needs network capabilities
+     "test_str_types_empty"
++    "test_associate_reject"
+     "TestEchoSCP"
+     "TestEchoSCPCLI"
+     "TestStoreSCP"
