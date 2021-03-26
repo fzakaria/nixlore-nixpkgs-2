@@ -1,17 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python38Packages.adafruit-platformdetect: 3.4.0 -> 3.4.1
-Date: Fri, 26 Mar 2021 09:28:25 +0000
-Message-ID: <117653.r621930750@nixpkgs.nixlore.dev>
-In-Reply-To: <117653@nixpkgs.nixlore.dev>
-References: <117653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/generators: add toDhall
+Date: Fri, 26 Mar 2021 09:31:06 +0000
+Message-ID: <117672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117653#pullrequestreview-621930750
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117672
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-`pname` should be `adafruit-platformdetect`
+Add a generator for translating Nix values to Dhall values. Not used within this repository, but useful within some user nixos-modules.
+
+###### Things done
+
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117672
+base-commit: 97b9e30339142d2a3cf20772d467c0d3c71fec9e
