@@ -1,31 +1,32 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] simp_le: add mock to checkInputs
-Date: Fri, 26 Mar 2021 23:15:24 +0000
-Message-ID: <117734.patch.b9c178aa6d89@nixpkgs.nixlore.dev>
-In-Reply-To: <117734@nixpkgs.nixlore.dev>
-References: <117734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] GNOME 40 fixups
+Date: Fri, 26 Mar 2021 23:24:33 +0000
+Message-ID: <117735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117734/commits/b9c178aa6d899eaa35b919295816d7d5b3c6cdc2
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117735
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/simp_le/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
+Once again for #117081. Thanks @jtojnar for pointing me towards this.
 
-diff --git a/pkgs/tools/admin/simp_le/default.nix b/pkgs/tools/admin/simp_le/default.nix
-index 5bfc00ac0001..393d9d145c2e 100644
---- a/pkgs/tools/admin/simp_le/default.nix
-+++ b/pkgs/tools/admin/simp_le/default.nix
-@@ -22,6 +22,8 @@ python3Packages.buildPythonApplication rec {
- 
-   propagatedBuildInputs = with python3Packages; [ acme setuptools_scm josepy idna ];
- 
-+  checkInputs = with python3Packages; [ mock ];
-+
-   meta = with lib; {
-     homepage = "https://github.com/zenhack/simp_le";
-     description = "Simple Let's Encrypt client";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117735
+base-commit: 2c0203af779cd986cc10d8db861a8b913ef3c115
