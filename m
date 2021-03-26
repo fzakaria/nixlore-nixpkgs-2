@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.js_of_ocaml: 3.8.0 -> 3.9.1
-Date: Fri, 26 Mar 2021 07:43:55 +0000
-Message-ID: <117482.c808010458@nixpkgs.nixlore.dev>
-In-Reply-To: <117482@nixpkgs.nixlore.dev>
-References: <117482@nixpkgs.nixlore.dev>
+Subject: Re: hydra.nixos.org nixpkgs/nixos jobs coordination
+Date: Fri, 26 Mar 2021 07:53:41 +0000
+Message-ID: <117495.c808015648@nixpkgs.nixlore.dev>
+In-Reply-To: <117495@nixpkgs.nixlore.dev>
+References: <117495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117482#issuecomment-808010458
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117495#issuecomment-808015648
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much!
+Occasional timeouts like that do happen.  It works locally so I restarted it.
