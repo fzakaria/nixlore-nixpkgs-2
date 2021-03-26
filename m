@@ -1,15 +1,18 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hydra.nixos.org nixpkgs/nixos jobs coordination
-Date: Fri, 26 Mar 2021 02:10:23 +0000
-Message-ID: <117495.c807878886@nixpkgs.nixlore.dev>
-In-Reply-To: <117495@nixpkgs.nixlore.dev>
-References: <117495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-o: 1.20.1 -> 1.21.0
+Date: Fri, 26 Mar 2021 06:12:06 +0000
+Message-ID: <117468.c807965147@nixpkgs.nixlore.dev>
+In-Reply-To: <117468@nixpkgs.nixlore.dev>
+References: <117468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117495#issuecomment-807878886
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117468#issuecomment-807965147
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've just bumped the 20.09 jobs to the front of the queue, restarted hydra-queue-runner, and started hydra-evaluator. Hopefully hydra keeps churning on 20.09 as the priority overnight. With that, I'm heading to bed.
+`sha256-QTsn3r9AYTJahzJ7vR33wNSrzE3qo0keG6Utrs8F2P8=` for `x86_64-linux`
+`sha256-Su5FrtQqMenozwbxAmaSFe8hjCEmfv0UR41thh24Y8M=` for `aarch64-linux`
+
+Weird.
