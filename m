@@ -1,33 +1,69 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.certbot: 1.12.0 -> 1.13.0
-Date: Fri, 26 Mar 2021 23:15:21 +0000
-Message-ID: <117734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.certbot: 1.12.0 -> 1.13.0
+Date: Fri, 26 Mar 2021 23:15:22 +0000
+Message-ID: <117734.patch.594399e51a94@nixpkgs.nixlore.dev>
+In-Reply-To: <117734@nixpkgs.nixlore.dev>
+References: <117734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117734/commits/594399e51a94884a82f3c482c9ab7a044d956c3f
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-unbreak on hydra: https://hydra.nixos.org/job/nixpkgs/trunk/python38Packages.certbot.x86_64-linux
-issue filed upstream: https://github.com/certbot/certbot/issues/8746
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117734
-base-commit: efef5af8134e1c07040c20881c3a644526c7cc61
+ .../python-modules/certbot/default.nix          | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/certbot/default.nix b/pkgs/development/python-modules/certbot/default.nix
+index 129ef932bdc5..7ae6a3fa0b8f 100644
+--- a/pkgs/development/python-modules/certbot/default.nix
++++ b/pkgs/development/python-modules/certbot/default.nix
+@@ -3,19 +3,19 @@
+ , python, runCommand
+ , fetchFromGitHub
+ , ConfigArgParse, acme, configobj, cryptography, distro, josepy, parsedatetime, pyRFC3339, pyopenssl, pytz, requests, six, zope_component, zope_interface
+-, dialog, mock, gnureadline
+-, pytest_xdist, pytest, pytestCheckHook, dateutil
++, dialog, gnureadline
++, pytest_xdist, pytestCheckHook, dateutil
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "certbot";
+-  version = "1.12.0";
++  version = "1.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-lMQkVc2UzC5GqEy88rcaJ74CaT3+YWveNDCXql/McRM=";
++    sha256 = "1cwhhybj2fjalhhyd184ndn3bid3qib1yy5a93m146cqqgwpw4j6";
+   };
+ 
+   sourceRoot = "source/${pname}";
+@@ -37,16 +37,19 @@ buildPythonPackage rec {
+     zope_interface
+   ];
+ 
+-  buildInputs = [ dialog mock gnureadline ];
++  buildInputs = [ dialog gnureadline ];
+ 
+   checkInputs = [
+     dateutil
+-    pytest
+     pytestCheckHook
+     pytest_xdist
+   ];
+ 
+-  pytestFlagsArray = [ "-o cache_dir=$(mktemp -d)" ];
++  pytestFlagsArray = [
++    "-o cache_dir=$(mktemp -d)"
++    # See https://github.com/certbot/certbot/issues/8746
++    "-W ignore::ResourceWarning"
++  ];
+ 
+   doCheck = true;
+ 
