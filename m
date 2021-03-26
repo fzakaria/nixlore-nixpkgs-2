@@ -1,60 +1,29 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PAM authentication for nginx not working on NixOS
-Date: Fri, 26 Mar 2021 10:24:48 +0000
-Message-ID: <117578.c808101344@nixpkgs.nixlore.dev>
-In-Reply-To: <117578@nixpkgs.nixlore.dev>
-References: <117578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.elementpath: 2.2.0 -> 2.2.1
+Date: Fri, 26 Mar 2021 10:29:20 +0000
+Message-ID: <117673.c808103981@nixpkgs.nixlore.dev>
+In-Reply-To: <117673@nixpkgs.nixlore.dev>
+References: <117673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117578#issuecomment-808101344
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117673#issuecomment-808103981
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested disabling those systemd config options one-by-one. This the "maximal" configuration that didn't have the issue:
+Result of `nixpkgs-review pr 117673` at 2725f3f0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-serviceConfig = {
-  ExecStart = execCommand;
-  ExecReload = [
-    "${execCommand} -t"
-    "${pkgs.coreutils}/bin/kill -HUP $MAINPID"
-  ];
-  Restart = "always";
-  RestartSec = "10s";
-  User = cfg.user;
-  Group = cfg.group;
-  RuntimeDirectory = "nginx";
-  RuntimeDirectoryMode = "0750";
-  CacheDirectory = "nginx";
-  CacheDirectoryMode = "0750";
-  LogsDirectory = "nginx";
-  LogsDirectoryMode = "0750";
-  AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ];
-  CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ];
-  ProtectSystem = "strict";  # OK
-  ProtectHome = mkDefault true;  # OK
-  PrivateTmp = true;  # OK
-  ProtectControlGroups = true;  # OK
-  PrivateMounts = true; # OK
-};
-```
+  11 packages built successfully:
 
-Enabling any *single* one of the following triggered the original issue:
-
-```
-NoNewPrivileges = true; 
-PrivateDevices = true;
-ProtectHostname = true;
-ProtectKernelTunables = true;
-ProtectKernelModules = true;
-RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" ];
-LockPersonality = true; 
-MemoryDenyWriteExecute = !(builtins.any (mod: (mod.allowMemoryWriteExecute or false)) (optionals (cfg.package ? modules) cfg.package.modules));
-RestrictRealtime = true; 
-RestrictSUIDSGID = true;
-SystemCallArchitectures = "native";
-```
-
-So, quite a lot of options that would need to be disabled..
+- matrix-synapse
+- python38Packages.elementpath
+- python38Packages.fints
+- python38Packages.pysaml2
+- python38Packages.sepaxml
+- python38Packages.xmlschema
+- python39Packages.elementpath
+- python39Packages.fints
+- python39Packages.pysaml2
+- python39Packages.sepaxml
+- python39Packages.xmlschema
