@@ -1,34 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfce.parole: 1.0.5 -> 4.16.0
-Date: Fri, 26 Mar 2021 00:31:36 +0000
-Message-ID: <117639.patch.79ec699a133a@nixpkgs.nixlore.dev>
-In-Reply-To: <117639@nixpkgs.nixlore.dev>
-References: <117639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cloudflared: 2021.2.1 -> 2021.3.3
+Date: Fri, 26 Mar 2021 00:33:33 +0000
+Message-ID: <117640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117639/commits/79ec699a133a4aff342aefbacddae44520f64028
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117640
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/xfce/applications/parole/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/xfce/applications/parole/default.nix b/pkgs/desktops/xfce/applications/parole/default.nix
-index bfb865184487..6775a08f66a9 100644
---- a/pkgs/desktops/xfce/applications/parole/default.nix
-+++ b/pkgs/desktops/xfce/applications/parole/default.nix
-@@ -7,9 +7,9 @@
- mkXfceDerivation {
-   category = "apps";
-   pname = "parole";
--  version = "1.0.5";
-+  version = "4.16.0";
- 
--  sha256 = "0qgis2gnkcvg7xwp76cbi0ihqdjprvvw2d66hk7klhrafp7c0v13";
-+  sha256 = "9Rvhc8asFEb/+OU6uhuHKPl7w5mWBfzGP5ia0tiyDB4=";
- 
-   postPatch = ''
-     substituteInPlace src/plugins/mpris2/Makefile.am \
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117640
+base-commit: b33c36e5eae5537415d6384856a59ef82d68f1b0
