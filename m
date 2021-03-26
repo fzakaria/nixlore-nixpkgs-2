@@ -1,36 +1,61 @@
-From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jellyfin-mpv-shim: 1.10.1 -> 1.10.2
-Date: Fri, 26 Mar 2021 07:53:01 +0000
-Message-ID: <117667.patch.da341d25c3be@nixpkgs.nixlore.dev>
-In-Reply-To: <117667@nixpkgs.nixlore.dev>
-References: <117667@nixpkgs.nixlore.dev>
+Subject: Re: PAM authentication for nginx not working on NixOS
+Date: Fri, 26 Mar 2021 07:55:58 +0000
+Message-ID: <117578.c808016794@nixpkgs.nixlore.dev>
+In-Reply-To: <117578@nixpkgs.nixlore.dev>
+References: <117578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117667/commits/da341d25c3bedeaba942bd5e57e5055605b4431c
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117578#issuecomment-808016794
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/jellyfin-mpv-shim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'm now guessing it's related to the security configuration of nginx systemd service: https://github.com/NixOS/nixpkgs/blob/d3f7e969b9860fb80750147aeb56dab1c730e756/nixos/modules/services/web-servers/nginx/default.nix#L771
 
-diff --git a/pkgs/applications/video/jellyfin-mpv-shim/default.nix b/pkgs/applications/video/jellyfin-mpv-shim/default.nix
-index f90421cab914..3d080c00555b 100644
---- a/pkgs/applications/video/jellyfin-mpv-shim/default.nix
-+++ b/pkgs/applications/video/jellyfin-mpv-shim/default.nix
-@@ -20,11 +20,11 @@
- 
- buildPythonApplication rec {
-   pname = "jellyfin-mpv-shim";
--  version = "1.10.1";
-+  version = "1.10.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-bcTCp2K1zRgobBAi7A62VPogM6km+DixRERWEOm9Yu4=";
-+    sha256 = "sha256-ivNkVpC+uQfbcAyQZ0xIG1k1MLIgpkiqTMVnkoYlJyY=";
-   };
- 
-   propagatedBuildInputs = [
+```
+      serviceConfig = {
+        ExecStart = execCommand;
+        ExecReload = [
+          "${execCommand} -t"
+          "${pkgs.coreutils}/bin/kill -HUP $MAINPID"
+        ];
+        Restart = "always";
+        RestartSec = "10s";
+        # User and group
+        User = cfg.user;
+        Group = cfg.group;
+        # Runtime directory and mode
+        RuntimeDirectory = "nginx";
+        RuntimeDirectoryMode = "0750";
+        # Cache directory and mode
+        CacheDirectory = "nginx";
+        CacheDirectoryMode = "0750";
+        # Logs directory and mode
+        LogsDirectory = "nginx";
+        LogsDirectoryMode = "0750";
+        # Capabilities
+        AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ];
+        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ];
+        # Security
+        NoNewPrivileges = true;
+        # Sandboxing
+        ProtectSystem = "strict";
+        ProtectHome = mkDefault true;
+        PrivateTmp = true;
+        PrivateDevices = true;
+        ProtectHostname = true;
+        ProtectKernelTunables = true;
+        ProtectKernelModules = true;
+        ProtectControlGroups = true;
+        RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" ];
+        LockPersonality = true;
+        MemoryDenyWriteExecute = !(builtins.any (mod: (mod.allowMemoryWriteExecute or false)) (optionals (cfg.package ? modules) cfg.package.modules));
+        RestrictRealtime = true;
+        RestrictSUIDSGID = true;
+        PrivateMounts = true;
+        # System Call Filtering
+        SystemCallArchitectures = "native";
+      };
+```
