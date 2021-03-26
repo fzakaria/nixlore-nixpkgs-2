@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: 1.19.4+k3s2 -> 1.20.4+k3s1
-Date: Fri, 26 Mar 2021 09:10:25 +0000
-Message-ID: <114215.merged.1616749825@nixpkgs.nixlore.dev>
-In-Reply-To: <114215@nixpkgs.nixlore.dev>
-References: <114215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] Update Gambit, Gerbil, Glow
+Date: Fri, 26 Mar 2021 15:53:24 +0000
+Message-ID: <114449.c808327515@nixpkgs.nixlore.dev>
+In-Reply-To: <114449@nixpkgs.nixlore.dev>
+References: <114449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114215
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114449#issuecomment-808327515
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a726c366e7b130e08eb25c1e90dc0ab3ae8b64a6.
+@SuperSandro2000 should `git-version` be reported as possible typo when `version` is also there?
