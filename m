@@ -1,56 +1,58 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.pynetdicom: 1.5.5 -> 1.5.6
-Date: Fri, 26 Mar 2021 23:14:38 +0000
-Message-ID: <117733.patch.de5d734e0cde@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.httpsig: fix build
+Date: Fri, 26 Mar 2021 23:14:39 +0000
+Message-ID: <117733.patch.5a28fc174a00@nixpkgs.nixlore.dev>
 In-Reply-To: <117733@nixpkgs.nixlore.dev>
 References: <117733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117733/commits/de5d734e0cdefc9241f9c687538e5bdeda0e52d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117733/commits/5a28fc174a00b8c21eb70700cd3561eb6cafb50d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pynetdicom/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ .../python-modules/httpsig/default.nix        | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pynetdicom/default.nix b/pkgs/development/python-modules/pynetdicom/default.nix
-index 77308a1966be..fe8c7d73bc9b 100644
---- a/pkgs/development/python-modules/pynetdicom/default.nix
-+++ b/pkgs/development/python-modules/pynetdicom/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/development/python-modules/httpsig/default.nix b/pkgs/development/python-modules/httpsig/default.nix
+index 30c918d86feb..accc731eeadf 100644
+--- a/pkgs/development/python-modules/httpsig/default.nix
++++ b/pkgs/development/python-modules/httpsig/default.nix
+@@ -1,9 +1,10 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, setuptools_scm
++, setuptools-scm
+ , pycryptodome
+ , requests
++, six
+ }:
  
  buildPythonPackage rec {
-   pname = "pynetdicom";
--  version = "1.5.5";
-+  version = "1.5.6";
- 
-   src = fetchFromGitHub {
-     owner = "pydicom";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0zjpscxdhlcv99py7jx5r6dw32nzbcr49isrzkdr6g3zwyxwzbfm";
-+    sha256 = "sha256-xYwnv30I0+CAx4QODSeMNhdlM2NuM8v4J3rx99NdYCc=";
+@@ -15,13 +16,17 @@ buildPythonPackage rec {
+     sha256 = "1rkc3zwsq53rjsmc47335m4viljiwdbmw3y2zry4z70j8q1dbmki";
    };
  
-   propagatedBuildInputs = [
-@@ -32,6 +32,7 @@ buildPythonPackage rec {
-   disabledTests = [
-     # Some tests needs network capabilities
-     "test_str_types_empty"
-+    "test_associate_reject"
-     "TestEchoSCP"
-     "TestEchoSCPCLI"
-     "TestStoreSCP"
-@@ -49,7 +50,7 @@ buildPythonPackage rec {
-     homepage = "https://github.com/pydicom/pynetdicom";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
--    # Tests are not passing on Darwin, thus it's assumed that it doesn't work
--    broken = stdenv.isDarwin;
-+    # Tests are not passing on Darwin/Aarch64, thus it's assumed that it doesn't work
-+    broken = stdenv.isDarwin || stdenv.isAarch64;
-   };
- }
+-  buildInputs = [ setuptools_scm ];
+-  propagatedBuildInputs = [ pycryptodome requests ];
++  buildInputs = [
++    setuptools-scm
++  ];
+ 
+-  # Jailbreak pycryptodome
+-  preBuild = ''
+-    substituteInPlace setup.py --replace "==3.4.7" ""
+-  '';
++  propagatedBuildInputs = [
++    pycryptodome
++    requests
++    six
++  ];
++
++  pythonImportsCheck = [ "httpsig" ];
+ 
+   meta = with lib; {
+     description = "Sign HTTP requests with secure signatures";
