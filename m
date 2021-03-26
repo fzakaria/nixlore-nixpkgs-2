@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab: Always restart gitlab.service
-Date: Fri, 26 Mar 2021 14:07:38 +0000
-Message-ID: <117261.c808248462@nixpkgs.nixlore.dev>
-In-Reply-To: <117261@nixpkgs.nixlore.dev>
-References: <117261@nixpkgs.nixlore.dev>
+Subject: Re: hydra.nixos.org nixpkgs/nixos jobs coordination
+Date: Fri, 26 Mar 2021 14:31:42 +0000
+Message-ID: <117495.c808265931@nixpkgs.nixlore.dev>
+In-Reply-To: <117495@nixpkgs.nixlore.dev>
+References: <117495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117261#issuecomment-808248462
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117495#issuecomment-808265931
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to upstream the change you mentioned can't be the culprit, since it only changes a wrapper script that we don't use.
+I've aborted the haskell-updates jobs since the mass rebuild after the openssl update is still ongoing cc @peti
