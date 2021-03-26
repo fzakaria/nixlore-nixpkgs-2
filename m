@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.keyring: 21.5.0 -> 23.0.0
-Date: Fri, 26 Mar 2021 08:38:26 +0000
-Message-ID: <115778.closed.1616747906@nixpkgs.nixlore.dev>
-In-Reply-To: <115778@nixpkgs.nixlore.dev>
-References: <115778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rivet: apply patches to fix several issues with make-plot
+Date: Fri, 26 Mar 2021 09:09:44 +0000
+Message-ID: <116016.c808057750@nixpkgs.nixlore.dev>
+In-Reply-To: <116016@nixpkgs.nixlore.dev>
+References: <116016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115778
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116016#issuecomment-808057750
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@veprbl fails to build on ofborg
