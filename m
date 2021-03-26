@@ -1,26 +1,15 @@
-From: "hennersz" <hennersz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl: only build kubectl and kubeadm
-Date: Fri, 26 Mar 2021 14:12:53 +0000
-Message-ID: <117675.rc602326498@nixpkgs.nixlore.dev>
-In-Reply-To: <117675.rc602271682@nixpkgs.nixlore.dev>
-References: <117675@nixpkgs.nixlore.dev> <117675.rc602271682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] banking: init at 0.3.0
+Date: Fri, 26 Mar 2021 14:15:50 +0000
+Message-ID: <117691.merged.1616768150@nixpkgs.nixlore.dev>
+In-Reply-To: <117691@nixpkgs.nixlore.dev>
+References: <117691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117675#discussion_r602326498
-X-GitHub-Login: hennersz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117691
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/kubectl/default.nix b/pkgs/applications/networking/cluster/kubectl/default.nix
-> @@ -1,7 +1,9 @@
->  { stdenv, kubernetes, installShellFiles }:
-> -
-> +let
-> +  kubernetesKubectlOnly = kubernetes.override { components = []; };
-> +in
->  stdenv.mkDerivation {
-> -  name = "kubectl-${kubernetes.version}";
-> +  name = "kubectl-${kubernetesKubectlOnly.version}";
-
-do you mean change this to `name = "kubectl-${kubernetesKubectlOnly.pname}/${kubernetesKubectlOnly.version}";`?
+Merged into master as bce101b54455c02d12756a7251e93e76d82eeda0.
