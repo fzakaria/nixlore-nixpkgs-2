@@ -1,21 +1,30 @@
-From: "hennersz" <hennersz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl: only build kubectl and kubeadm
-Date: Fri, 26 Mar 2021 14:16:13 +0000
-Message-ID: <117675.rc602329006@nixpkgs.nixlore.dev>
-In-Reply-To: <117675.rc602274916@nixpkgs.nixlore.dev>
-References: <117675@nixpkgs.nixlore.dev> <117675.rc602274916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llfuse: 1.3.8 -> 1.4.1
+Date: Fri, 26 Mar 2021 14:16:16 +0000
+Message-ID: <117684.c808254649@nixpkgs.nixlore.dev>
+In-Reply-To: <117684@nixpkgs.nixlore.dev>
+References: <117684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117675#discussion_r602329006
-X-GitHub-Login: hennersz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117684#issuecomment-808254649
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/kubectl/default.nix b/pkgs/applications/networking/cluster/kubectl/default.nix
-> @@ -1,7 +1,9 @@
->  { stdenv, kubernetes, installShellFiles }:
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Hi, I'm  still quite new to nix so I'm not quite sure how to do this. I think I understand the problem in that no matter if a user overrides kubernetes themselves, this code will always override it again. 
+Result of `nixpkgs-review pr 117684` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-My instinct is to change it to `{ stdenv, pkgs, kubernetes ? pkgs.kubernetes.override { components = []; }, installShellFiles }:` but this doesn't do what I want where all the binaries get built rather than just kubectl and kubeadm
+  1 package failed to build and already failed to build on hydra master:
+
+- s3ql: log was empty
+
+5 packages built:
+
+- borgbackup
+- borgmatic
+- pika-backup
+- python38Packages.llfuse
+- python39Packages.llfuse
