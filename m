@@ -1,32 +1,35 @@
-From: "Zhaofeng Li" <hello@zhaofeng.li>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: Enable SRv6 options
-Date: Fri, 26 Mar 2021 02:39:17 +0000
-Message-ID: <117645.patch.6981b50e9ded@nixpkgs.nixlore.dev>
-In-Reply-To: <117645@nixpkgs.nixlore.dev>
-References: <117645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ly: 0.2.1 -> 0.5.2.1-1
+Date: Fri, 26 Mar 2021 03:11:07 +0000
+Message-ID: <117646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117645/commits/6981b50e9ded3d7917cba126b21eb9346f4252e8
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117646
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/common-config.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 4fef56077c01..0bd2d31b6d9e 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -142,6 +142,9 @@ let
-       IPV6_MROUTE_MULTIPLE_TABLES = yes;
-       IPV6_PIMSM_V2               = yes;
-       IPV6_FOU_TUNNEL             = whenAtLeast "4.7" module;
-+      IPV6_SEG6_LWTUNNEL          = whenAtLeast "4.10" yes;
-+      IPV6_SEG6_HMAC              = whenAtLeast "4.10" yes;
-+      IPV6_SEG6_BPF               = whenAtLeast "4.18" yes;
-       NET_CLS_BPF                 = whenAtLeast "4.4" module;
-       NET_ACT_BPF                 = whenAtLeast "4.4" module;
-       NET_SCHED                   = yes;
+Updates `ly` to the latest version from the developer. The `-1` is due to my fork, which actually allows this package to be compiled, since the developer used a non standard method of managing their .gitmodules which `fetchFromGitHub` can't reconcile. https://github.com/nullgemm/ly/pull/279
+
+Currently, this package seems to be unable to read the `.desktop` files for `wayland-sessions` from the `/nix/store` as noted in https://github.com/nullgemm/ly/issues/193. The intent is to have @darthpjb patch/rewrite `ly` to work with NixOS, whilst fixing the code that requires hardening to be disabled.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117646
+base-commit: 4dfe61d246ba50f576ae81f66d20ac186bbd3aa2
