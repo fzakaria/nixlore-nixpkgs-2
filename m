@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash_5: don't rely on patch timestamps in build
-Date: Fri, 26 Mar 2021 17:22:20 +0000
-Message-ID: <117210.merged.1616779340@nixpkgs.nixlore.dev>
-In-Reply-To: <117210@nixpkgs.nixlore.dev>
-References: <117210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koka: init at 2.1.1
+Date: Fri, 26 Mar 2021 18:27:08 +0000
+Message-ID: <117447.c808430087@nixpkgs.nixlore.dev>
+In-Reply-To: <117447@nixpkgs.nixlore.dev>
+References: <117447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117210
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117447#issuecomment-808430087
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad47284f8b01f587e24a4f14e0f93126d8ebecda.
+and after almost an hour it build.
