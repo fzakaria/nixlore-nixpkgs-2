@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Gnome 40: use the new EDS_EXTRA_PREFIXES for evolutionWithPlugins
-Date: Fri, 26 Mar 2021 18:14:51 +0000
-Message-ID: <117711.merged.1616782491@nixpkgs.nixlore.dev>
-In-Reply-To: <117711@nixpkgs.nixlore.dev>
-References: <117711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.pyregion: unbreak
+Date: Fri, 26 Mar 2021 18:15:42 +0000
+Message-ID: <117630.merged.1616782542@nixpkgs.nixlore.dev>
+In-Reply-To: <117630@nixpkgs.nixlore.dev>
+References: <117630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117711
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117630
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into gnome-40 as 6d6a8289834bfc725ce76aec373a4e150f698d8f.
+Merged into master as 29d3a57806b9aff4dcff258fff9a156fd880b30c.
