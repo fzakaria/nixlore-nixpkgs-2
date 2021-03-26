@@ -1,24 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim_configurable: Make disabling guiSupport easier
-Date: Fri, 26 Mar 2021 17:17:31 +0000
-Message-ID: <117022.rc602464644@nixpkgs.nixlore.dev>
-In-Reply-To: <117022.rc598119800@nixpkgs.nixlore.dev>
-References: <117022@nixpkgs.nixlore.dev> <117022.rc598119800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/60] Update Haskell package set to Stackage Nightly 2021-03-21 (plus other fixes)
+Date: Fri, 26 Mar 2021 19:15:37 +0000
+Message-ID: <116965.c808455790@nixpkgs.nixlore.dev>
+In-Reply-To: <116965@nixpkgs.nixlore.dev>
+References: <116965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117022#discussion_r602464644
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116965#issuecomment-808455790
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/configurable.nix b/pkgs/applications/editors/vim/configurable.nix
-> @@ -95,6 +94,7 @@ in stdenv.mkDerivation rec {
->      "--disable-carbon_check"
->      "--disable-gtktest"
->    ]
-> +    ++ lib.optional (guiSupport == "gtk2" || guiSupport == "gtk3") "--enable-gui=${guiSupport}"
-
-> Do you mean indentation? 
-
-yes
+So, do we do a blind merge today because we don‘t have hydra or do we postpone until next week?
