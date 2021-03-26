@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "babbaj" <babbaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.auth0-python: 3.14.0 -> 3.15.0
-Date: Fri, 26 Mar 2021 23:43:44 +0000
-Message-ID: <117736.patch.4ba7acc6f009@nixpkgs.nixlore.dev>
-In-Reply-To: <117736@nixpkgs.nixlore.dev>
-References: <117736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gb-backup: init at 2021-03-06
+Date: Fri, 26 Mar 2021 23:51:48 +0000
+Message-ID: <117737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117736/commits/4ba7acc6f009a7eed9cd072693e5679435bea782
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117737
+X-GitHub-Login: babbaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/auth0-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+gb (short for gamer backup) is a tool for compressed and encrypted backups to S3 and Google Cloud.
 
-diff --git a/pkgs/development/python-modules/auth0-python/default.nix b/pkgs/development/python-modules/auth0-python/default.nix
-index 79844afe318e..db5fdf3976e5 100644
---- a/pkgs/development/python-modules/auth0-python/default.nix
-+++ b/pkgs/development/python-modules/auth0-python/default.nix
-@@ -8,11 +8,11 @@
- 
- buildPythonPackage rec {
-   pname = "auth0-python";
--  version = "3.14.0";
-+  version = "3.15.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "ac7808d00676c5e7ffa9eaa228807ca1f8db7a0f4dc115337c80fb6d7eb2b50a";
-+    sha256 = "2ad17af5f0099f687cc6707ef2049364b5058c18db14e2a0a85a0eedf83ea627";
-   };
- 
-   propagatedBuildInputs = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117737
+base-commit: 15656a7b79c16db275347ecb90ee76b6a8a0b872
