@@ -1,17 +1,24 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koka: init at 2.1.1
-Date: Fri, 26 Mar 2021 18:30:44 +0000
-Message-ID: <117447.c808432130@nixpkgs.nixlore.dev>
-In-Reply-To: <117447@nixpkgs.nixlore.dev>
-References: <117447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.LaTeXML: enable ImageMagick
+Date: Fri, 26 Mar 2021 20:27:37 +0000
+Message-ID: <117161.rc602568924@nixpkgs.nixlore.dev>
+In-Reply-To: <117161.rc598396027@nixpkgs.nixlore.dev>
+References: <117161@nixpkgs.nixlore.dev> <117161.rc598396027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117447#issuecomment-808432130
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117161#discussion_r602568924
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> and after almost an hour it build.
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -10968,6 +10969,11 @@ let
+>          shortenPerlShebang "$file"
+>        done
+>      '';
+> +    postInstall = ''
+> +      for file in latexmlc latexmlmath latexmlpost ; do
+> +        wrapProgram $out/bin/$file --prefix PATH : ${lib.makeBinPath [ pkgs.ghostscript pkgs.potrace ]}
 
-Can you try starting it and typing something like `1 + 1` and pressing enter? That should invoke the C compiler and produce a result (yes koka is at that stage where the REPL generates C, compiles and executes it…).
+@veprbl thanks! So a `latexml` package seems sensible. I'll run some experiments to see if I can get `latexml-0.8.5` but also keep the current perl-packages.nix arrangement (there are users already after all), and come back with an issue or a tentative PR.
