@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-mpv-shim: 1.10.1 -> 1.10.2
-Date: Fri, 26 Mar 2021 08:53:29 +0000
-Message-ID: <117667.merged.1616748809@nixpkgs.nixlore.dev>
-In-Reply-To: <117667@nixpkgs.nixlore.dev>
-References: <117667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poppler: 21.02.0 -> 21.05.0
+Date: Fri, 26 Mar 2021 08:54:00 +0000
+Message-ID: <117658.c808048434@nixpkgs.nixlore.dev>
+In-Reply-To: <117658@nixpkgs.nixlore.dev>
+References: <117658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117667
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117658#issuecomment-808048434
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 970bee3856f5982fb25f7e8149664487bbd9a3b6.
+@GrahamcOfBorg build inkscape cups-filters texlive scribusUnstable
