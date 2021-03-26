@@ -1,27 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Bump (lib)sidplayfp
-Date: Fri, 26 Mar 2021 13:35:41 +0000
-Message-ID: <116826.rc602298307@nixpkgs.nixlore.dev>
-In-Reply-To: <116826.rc597544937@nixpkgs.nixlore.dev>
-References: <116826@nixpkgs.nixlore.dev> <116826.rc597544937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lldb: Switch from llvmPackages_latest to llvmPackages
+Date: Fri, 26 Mar 2021 13:38:17 +0000
+Message-ID: <116736.c808227014@nixpkgs.nixlore.dev>
+In-Reply-To: <116736@nixpkgs.nixlore.dev>
+References: <116736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116826#discussion_r602298307
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116736#issuecomment-808227014
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libexsid/default.nix b/pkgs/development/libraries/libexsid/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +, pkg-config
-> +, docSupport ? true
-> +, doxygen
-> +, libftdi1
-> +}:
-> +let
-> +  inherit (lib) optional optionalString;
-> +in
+So basically the question is do we point the aliases for the individual LLVM packages to `llvmPackages` or `llvmPackages_latest`?
+I guess `llvmPackages_latest` would make more sense (i.e. I'd need to change this PR) but I'm fine with both as long as it isn't a mix of both (which IMO only causes unnecessary problems and confusion).
 
-it makes it clear that the lib function is used and not some local variable which is by chance named optional.
+I'd also like to move them to `pkgs/top-level/aliases.nix` to ensure they aren't used in Nixpkgs (they're convenient for users but IMO packages in Nixpkgs should use (mainly) `llvmPackages.stdenv`). Any objections?
