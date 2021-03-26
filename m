@@ -1,41 +1,36 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Update pkgs/os-specific/linux/bluez/default.nix
+Subject: [PATCH 1/1] python38Packages.django_treebeard: 4.4 -> 4.5.1
 Date: Fri, 26 Mar 2021 11:08:07 +0000
-Message-ID: <117680.patch.6cf4171427f6@nixpkgs.nixlore.dev>
-In-Reply-To: <117680@nixpkgs.nixlore.dev>
-References: <117680@nixpkgs.nixlore.dev>
+Message-ID: <117681.patch.538a05f83acf@nixpkgs.nixlore.dev>
+In-Reply-To: <117681@nixpkgs.nixlore.dev>
+References: <117681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117680/commits/6cf4171427f6d512d3fea5218513c74c5573afaf
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117681/commits/538a05f83acfcf243d6abc37f04725e571a5a7b9
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/bluez/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/django_treebeard/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/bluez/default.nix b/pkgs/os-specific/linux/bluez/default.nix
-index 4d47e85c2b91..d4f5a1287b3a 100644
---- a/pkgs/os-specific/linux/bluez/default.nix
-+++ b/pkgs/os-specific/linux/bluez/default.nix
-@@ -45,11 +45,13 @@ in stdenv.mkDerivation rec {
+diff --git a/pkgs/development/python-modules/django_treebeard/default.nix b/pkgs/development/python-modules/django_treebeard/default.nix
+index 88536b210d2a..be63c1e9e3c9 100644
+--- a/pkgs/development/python-modules/django_treebeard/default.nix
++++ b/pkgs/development/python-modules/django_treebeard/default.nix
+@@ -7,11 +7,11 @@
  
-   outputs = [ "out" "dev" ] ++ lib.optional doCheck "test";
+ buildPythonPackage rec {
+   pname = "django-treebeard";
+-  version = "4.4";
++  version = "4.5.1";
  
--  patches = [(fetchpatch {
--    name = "disconnect-fix.patch";
--    url = "https://github.com/bluez/bluez/commit/28ddec8d6b829e002fa268c07b71e4c564ba9e16.patch";
--    sha256 = "sha256-vzMf1i44e4JrpL7cXbn9oDr+3B+Glf7dPW3QDstEnEM=";
--  })];
-+  patches = [
-+    (fetchpatch {
-+      name = "disconnect-fix.patch";
-+      url = "https://github.com/bluez/bluez/commit/28ddec8d6b829e002fa268c07b71e4c564ba9e16.patch";
-+      sha256 = "sha256-vzMf1i44e4JrpL7cXbn9oDr+3B+Glf7dPW3QDstEnEM=";
-+    })
-+  ];
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "f50e4eea146f7af6702decf7ef198ac1eee1fb9bb4af2c5dba276c3c48f76623";
++    sha256 = "80150017725239702054e5fa64dc66e383dc13ac262c8d47ee5a82cb005969da";
+   };
  
-   postPatch = ''
-     substituteInPlace tools/hid2hci.rules \
+   buildInputs = [ pytest ];
