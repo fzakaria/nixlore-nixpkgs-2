@@ -1,30 +1,56 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.ldap: unbreak
-Date: Fri, 26 Mar 2021 18:56:11 +0000
-Message-ID: <117614.rc602523952@nixpkgs.nixlore.dev>
-In-Reply-To: <117614.patch.24aec905fbc7@nixpkgs.nixlore.dev>
-References: <117614@nixpkgs.nixlore.dev> <117614.patch.24aec905fbc7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.envisage: 4.9.2 -> 5.0.0
+Date: Fri, 26 Mar 2021 18:57:51 +0000
+Message-ID: <117719.c808446561@nixpkgs.nixlore.dev>
+In-Reply-To: <117719@nixpkgs.nixlore.dev>
+References: <117719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117614#discussion_r602523952
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117719#issuecomment-808446561
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ldap/default.nix b/pkgs/development/python-modules/ldap/default.nix
-> @@ -13,20 +14,22 @@ buildPythonPackage rec {
-> [...]
->      export SLAPD="${openldap}/libexec/slapd"
->      export SCHEMA="${openldap}/etc/schema"
-> -
-> -    py.test
->    '';
->  
-> +  # See https://github.com/python-ldap/python-ldap/issues/407
-> +  disabledTests = lib.optionals (isPy39) [
+Result of `nixpkgs-review pr 117719` at 54831621 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  disabledTests = lib.optionals (pythonAtLeast "3.9") [
+  2 packages skipped due to time constraints:
+
+- python38Packages.mayavi
+- python39Packages.mayavi
+
+  3 packages built successfully:
+
+- python38Packages.envisage
+- python39Packages.apptools
+- python39Packages.envisage
+
+  3 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/development/python-modules/envisage/default.nix:1:19:
 ```
-It will probably also break with 3.10
+  |
+1 | { lib, fetchPypi, fetchpatch, isPy27
+  |                   ^
+```
+- warning: unused-argument
+
+Unused argument: `pythonOlder`.
+Near pkgs/development/python-modules/apptools/default.nix:4:3:
+```
+  |
+4 | , pythonOlder, importlib-resources
+  |   ^
+```
+- warning: unused-argument
+
+Unused argument: `python`.
+Near pkgs/development/python-modules/envisage/default.nix:4:3:
+```
+  |
+4 | , python, ipykernel, ipython
+  |   ^
+```
