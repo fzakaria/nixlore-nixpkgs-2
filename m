@@ -1,48 +1,52 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parallel: 20210222 -> 20210322
-Date: Fri, 26 Mar 2021 00:48:15 +0000
-Message-ID: <117637.c807844533@nixpkgs.nixlore.dev>
-In-Reply-To: <117637@nixpkgs.nixlore.dev>
-References: <117637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pax-utils: 1.2.8 -> 1.2.9
+Date: Fri, 26 Mar 2021 00:49:51 +0000
+Message-ID: <117636.c807845130@nixpkgs.nixlore.dev>
+In-Reply-To: <117636@nixpkgs.nixlore.dev>
+References: <117636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117637#issuecomment-807844533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117636#issuecomment-807845130
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117637` at 6496ed84 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 117636` at 5e8d7a98 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package marked as broken and skipped:
+  1 package built successfully:
 
-- image_optim
+- pax-utils
 
-  2 packages skipped due to time constraints:
+  1 suggestion:
 
-- adapta-gtk-theme
-- plata-theme
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-  6 packages built successfully:
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
 
-- jpeg-archive
-- last
-- parallel
-- parallel-full
-- profile-cleaner
-- tebreak
-
+Near pkgs/os-specific/linux/pax-utils/default.nix:23:5:
+```
+   |
+23 |     license = licenses.gpl2;
+   |     ^
+```
 --------
 
-Result of `nixpkgs-review pr 117637` at 6496ed84 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 117636` at 5e8d7a98 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages skipped due to time constraints:
+  1 package built successfully:
 
-- adapta-gtk-theme
-- plata-theme
+- pax-utils
 
-  3 packages built successfully:
+  1 suggestion:
 
-- jpeg-archive
-- parallel
-- profile-cleaner
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/os-specific/linux/pax-utils/default.nix:23:5:
+```
+   |
+23 |     license = licenses.gpl2;
+   |     ^
+```
