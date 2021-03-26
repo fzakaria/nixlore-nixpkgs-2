@@ -1,15 +1,16 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/hledger-web: add stateDir, use own user, fix ExecStart
-Date: Fri, 26 Mar 2021 12:45:13 +0000
-Message-ID: <116107.merged.1616762713@nixpkgs.nixlore.dev>
-In-Reply-To: <116107@nixpkgs.nixlore.dev>
-References: <116107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtlwifi_new: fix build & rename to rtw88
+Date: Fri, 26 Mar 2021 15:17:46 +0000
+Message-ID: <116292.c808300060@nixpkgs.nixlore.dev>
+In-Reply-To: <116292@nixpkgs.nixlore.dev>
+References: <116292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116107
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116292#issuecomment-808300060
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 347a9168aee712703b6add4933164f2a0d8b41f8.
+The last force-push updates the package to the most recent revision.
+Built and tested to be working with the RTL8821CE BT/WLAN chip.
