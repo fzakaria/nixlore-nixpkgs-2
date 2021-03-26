@@ -1,27 +1,34 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ly: 0.2.1 -> 0.5.2.1-1
-Date: Fri, 26 Mar 2021 03:45:26 +0000
-Message-ID: <117646.rc601997467@nixpkgs.nixlore.dev>
-In-Reply-To: <117646.rc601995813@nixpkgs.nixlore.dev>
-References: <117646@nixpkgs.nixlore.dev> <117646.rc601995813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php73Extensions.pcov: 1.0.6 -> 1.0.8
+Date: Fri, 26 Mar 2021 03:51:28 +0000
+Message-ID: <117651.c807916160@nixpkgs.nixlore.dev>
+In-Reply-To: <117651@nixpkgs.nixlore.dev>
+References: <117651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117646#discussion_r601997467
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117651#issuecomment-807916160
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/display-managers/ly/default.nix b/pkgs/applications/display-managers/ly/default.nix
-> @@ -1,20 +1,25 @@
-> [...]
-> +# This package is intended to be reworked, it is temporarily using a fork since
-> +# the original developer used a non-standard method of specifying .gitmodules.
-> +# https://github.com/nullgemm/ly/pull/279
->  
->  stdenv.mkDerivation rec {
->    pname = "ly";
-> -  version = "0.2.1";
-> +  version = "master";
+Result of `nixpkgs-review pr 117651` at 7d8b4f8b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I have removed it, I forgot to do so :smile:
+  3 packages built successfully:
+
+- php73Extensions.pcov
+- php74Extensions.pcov
+- php80Extensions.pcov
+
+  1 suggestion:
+
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near pkgs/development/php-packages/pcov/default.nix:11:3:
+```
+   |
+11 |   meta.maintainers = lib.teams.php.members;
+   |   ^
+```
