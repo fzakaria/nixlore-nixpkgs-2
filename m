@@ -1,33 +1,39 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.envisage: 4.9.2 -> 5.0.0
-Date: Fri, 26 Mar 2021 18:43:47 +0000
-Message-ID: <117719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python39Packages.apptools: add prerequisite
+Date: Fri, 26 Mar 2021 18:43:48 +0000
+Message-ID: <117719.patch.cfd96284abf6@nixpkgs.nixlore.dev>
+In-Reply-To: <117719@nixpkgs.nixlore.dev>
+References: <117719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117719/commits/cfd96284abf6ea3fabf4c25bda82dd25a4019507
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/pull/117696#issuecomment-808424432
-https://github.com/NixOS/nixpkgs/pull/117696#discussion_r602415984
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117719
-base-commit: 1433dad051b601261d39de1bbb63dc030018efd7
+ pkgs/development/python-modules/apptools/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/apptools/default.nix b/pkgs/development/python-modules/apptools/default.nix
+index a6bb05840183..d44a3c5fd425 100644
+--- a/pkgs/development/python-modules/apptools/default.nix
++++ b/pkgs/development/python-modules/apptools/default.nix
+@@ -1,7 +1,7 @@
+ { lib, fetchPypi, buildPythonPackage
+ , configobj, six, traitsui
+ , pytestCheckHook, tables, pandas
+-, pythonOlder, importlib-resources
++, importlib-resources
+ }:
+ 
+ buildPythonPackage rec {
+@@ -17,7 +17,6 @@ buildPythonPackage rec {
+     configobj
+     six
+     traitsui
+-  ] ++ lib.optionals (pythonOlder "3.9") [
+     importlib-resources
+   ];
+ 
