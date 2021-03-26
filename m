@@ -1,26 +1,24 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/generators: add toDhall
-Date: Fri, 26 Mar 2021 11:29:50 +0000
-Message-ID: <117672.rc602207268@nixpkgs.nixlore.dev>
-In-Reply-To: <117672.rc602206498@nixpkgs.nixlore.dev>
-References: <117672@nixpkgs.nixlore.dev> <117672.rc602206498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.minidump: 0.0.15 -> 0.0.16
+Date: Fri, 26 Mar 2021 11:35:05 +0000
+Message-ID: <117683.c808143291@nixpkgs.nixlore.dev>
+In-Reply-To: <117683@nixpkgs.nixlore.dev>
+References: <117683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117672#discussion_r602207268
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117683#issuecomment-808143291
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/generators.nix b/lib/generators.nix
-> @@ -307,4 +307,30 @@ rec {
->  ${expr "" v}
->  </plist>'';
-> 
-> +  /* Translate a simple Nix expression to Dhall notation.
-> +   * Note that integers are translated to Integer and never
-> +   * the Natural type.
-> +  */
-> +  toDhall = x:
+Result of `nixpkgs-review pr 117683` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This also makes it a backwards-compatible change to introduce options later.
+  6 packages built:
+
+- python38Packages.lsassy
+- python38Packages.minidump
+- python38Packages.pypykatz
+- python39Packages.lsassy
+- python39Packages.minidump
+- python39Packages.pypykatz
