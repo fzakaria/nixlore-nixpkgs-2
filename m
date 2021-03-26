@@ -1,23 +1,31 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: make geoip dependency optional
-Date: Fri, 26 Mar 2021 12:12:45 +0000
-Message-ID: <117585.rc602232576@nixpkgs.nixlore.dev>
-In-Reply-To: <117585.rc601769902@nixpkgs.nixlore.dev>
-References: <117585@nixpkgs.nixlore.dev> <117585.rc601769902@nixpkgs.nixlore.dev>
+Subject: Re: Kodi plugin inputstream-adaptive - cannot be found by Search
+Date: Fri, 26 Mar 2021 12:23:25 +0000
+Message-ID: <117576.c808174805@nixpkgs.nixlore.dev>
+In-Reply-To: <117576@nixpkgs.nixlore.dev>
+References: <117576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117585#discussion_r602232576
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117576#issuecomment-808174805
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-> @@ -94,6 +93,8 @@ stdenv.mkDerivation {
->      "--with-perl_modules_path=lib/perl5"
->    ]
->      ++ optional (gd != null) "--with-http_image_filter_module"
-> +    ++ optional (geoip != null) "--with-http_geoip_module"
-> +    ++ optional (withStream && geoip != null) "--with-stream_geoip_module"
+@nesnera I'm sorry but I'm not a `home-manager` user so I don't understand the what channel you are on from the output you provided. Are you installing `kodi` from the `20.09` stable branch, or from unstable? Which version of `kodi` are you running?
 
-(asking to switch the conventions in an unrelated patch makes sense for coding style rules written down in «Coding conventions» in the manual, and null-overriding will go nowhere without an actual written down decision)
+The `kodi` package and package set was recently rewritten for the release of `kodi 19.x` so on unstable you can do this now:
+```
+# install inputstream-adaptive plugin
+environment.systemPackages = with pkgs; [
+  (kodi.withPackages (p: with p; [ inputstream-adaptive ]))
+];
+```
+
+Or maybe you just want the `netflix` plugin:
+```
+# install netflix plugin, as well as inputstream-adaptive which is a dependency
+environment.systemPackages = with pkgs; [
+  (kodi.withPackages (p: with p; [ netflix ]))
+];
+```
