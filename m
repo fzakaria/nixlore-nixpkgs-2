@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unipicker: init at 767571c
-Date: Fri, 26 Mar 2021 16:25:29 +0000
-Message-ID: <117511.c808350668@nixpkgs.nixlore.dev>
-In-Reply-To: <117511@nixpkgs.nixlore.dev>
-References: <117511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiled: 1.4.3 -> 1.5.0
+Date: Fri, 26 Mar 2021 16:33:21 +0000
+Message-ID: <117527.merged.1616776401@nixpkgs.nixlore.dev>
+In-Reply-To: <117527@nixpkgs.nixlore.dev>
+References: <117527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117511#issuecomment-808350668
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117527
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@karthikiyengar please take a look at the failing test https://logs.nix.ci/?key=nixos/nixpkgs.117511&attempt_id=63a17b30-0957-4365-b326-252a808635c2 and maybe disable if it does not work in the nix sandbox.
+Merged into master as a64d2e3babeb0c247fcd8b211be26914622b543c.
