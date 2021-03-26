@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bluez: add disconnects hotfix
-Date: Fri, 26 Mar 2021 12:26:51 +0000
-Message-ID: <117680.rc602241161@nixpkgs.nixlore.dev>
+Date: Fri, 26 Mar 2021 12:27:03 +0000
+Message-ID: <117680.rc602241285@nixpkgs.nixlore.dev>
 In-Reply-To: <117680.patch.29e8f21dc736@nixpkgs.nixlore.dev>
 References: <117680@nixpkgs.nixlore.dev> <117680.patch.29e8f21dc736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117680#discussion_r602241161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117680#discussion_r602241285
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,6 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  patches = [
 > +    # disconnect fix -> https://github.com/bluez/bluez/commit/28ddec8d6
+> +    ./28ddec8d6.patch
 
-```suggestion
-    # disconnect fix -> https://github.com/bluez/bluez/commit/28ddec8d6b829e002fa268c07b71e4c564ba9e16
-```
+Can we fetch https://github.com/bluez/bluez/commit/28ddec8d6b829e002fa268c07b71e4c564ba9e16.patch instead?
