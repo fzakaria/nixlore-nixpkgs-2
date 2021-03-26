@@ -1,61 +1,34 @@
-From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
+From: "edude03" <edude03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Overlays do not work with pkgsCross
-Date: Fri, 26 Mar 2021 21:01:44 +0000
-Message-ID: <117726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Use minimal git for fetching gems
+Date: Fri, 26 Mar 2021 21:06:45 +0000
+Message-ID: <117727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117726
-X-GitHub-Login: TravisWhitaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117727
+X-GitHub-Login: edude03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With this overlay:
-```nix
-self: super:
-{
-    thing = self.stdenv.mkDerivation
-    {
-        name = "thing";
-        phases = [ "buildPhase" "installPhase" "fixupPhase" ];
-        buildPhase = ''
-            echo 'int main(){return 0;}' > main.c
-            cc -o thing main.c
-        '';
-        installPhase = ''
-            mkdir -p $out/bin
-            cp thing $out/bin/
-        '';
-    };
-}
-```
-I'm able to build `thing` for the buildPlatform:
-```
-$ nix-build -E 'with (import ./default.nix {}).extend (import ./overlay.nix); thing'
-these derivations will be built:
-  /nix/store/shh03gv6jdw3kj0cmh4s31xyjs89sa9q-thing.drv
-these paths will be fetched (0.01 MiB download, 0.04 MiB unpacked):
-  /nix/store/6c47azxacncswc1pllzj28zfzqw40d7c-stdenv-linux
-copying path '/nix/store/6c47azxacncswc1pllzj28zfzqw40d7c-stdenv-linux' from 'https://cache.nixos.org'...
-building '/nix/store/shh03gv6jdw3kj0cmh4s31xyjs89sa9q-thing.drv'...
-building
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/5acq7bj7dfmqk43va43120s8s7r5abs8-thing
-shrinking /nix/store/5acq7bj7dfmqk43va43120s8s7r5abs8-thing/bin/thing
-strip is /nix/store/xdii8qvch5h8chyp0z2is2qzky565w68-binutils-2.35.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5acq7bj7dfmqk43va43120s8s7r5abs8-thing/bin
-patching script interpreter paths in /nix/store/5acq7bj7dfmqk43va43120s8s7r5abs8-thing
-checking for references to /build/ in /nix/store/5acq7bj7dfmqk43va43120s8s7r5abs8-thing...
-/nix/store/5acq7bj7dfmqk43va43120s8s7r5abs8-thing
-```
-However, `thing` is missing from `pkgsCross.aarch64-multiplatform`:
-```
-$ nix-build -E 'with (import ./default.nix {}).extend (import ./overlay.nix); pkgs.pkgsCross.aarch64-multiplatform.thing'
-error: attribute 'thing' missing, at (string):1:63
-(use '--show-trace' to show detailed location information)
-```
-Does `pkgsCross` not work with overlays or am I doing something wrong?
+###### Motivation for this change
+Noticed that using `buildRubyGem` would pull in a second ruby interpreter due to using "full fat" git, which includes asciidoctor (which brings it's own ruby interpreter)
+
+I patched this locally to see if it would fix the issue and at least in my testing it works just the same, with the benefit of smaller closure size (and faster builds if you don't have that git/asciidoc/ruby combo built already)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/117726
+GitHub: https://github.com/NixOS/nixpkgs/pull/117727
+base-commit: 109d6b3bdbac150c23ac134682c591c679e20a5b
