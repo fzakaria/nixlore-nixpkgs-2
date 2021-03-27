@@ -1,38 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-extras: 6.1.0 -> 6.2.0
-Date: Sat, 27 Mar 2021 11:11:01 +0000
-Message-ID: <117773.patch.415788b8d33a@nixpkgs.nixlore.dev>
-In-Reply-To: <117773@nixpkgs.nixlore.dev>
-References: <117773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] golangci-lint: 1.38.0 -> 1.39.0
+Date: Sat, 27 Mar 2021 11:12:00 +0000
+Message-ID: <117774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117773/commits/415788b8d33a8f4e08ee951fb955aba2a0b377c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117774
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/git-extras/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-extras/default.nix b/pkgs/applications/version-management/git-and-tools/git-extras/default.nix
-index f2291882b2b8..387a1cb59c58 100644
---- a/pkgs/applications/version-management/git-and-tools/git-extras/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-extras/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "git-extras";
--  version = "6.1.0";
-+  version = "6.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "tj";
-     repo = "git-extras";
-     rev = version;
--    sha256 = "12ff9rhgqd71xm72r385hx0h8g75hz0ag0adzqcwfa54k0lhrrrz";
-+    sha256 = "sha256-ACuTb1DGft2/32Ezg23jhpl9yua5kUTZ2kKL8KHU+BU=";
-   };
- 
-   nativeBuildInputs = [ unixtools.column which ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117774
+base-commit: 20826f07101bd29dc14e77a030fd3099993ecb0f
