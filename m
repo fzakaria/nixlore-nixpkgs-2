@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox (and maybe other GTK applications) file dialog does not correctly conform to DPI scaling
-Date: Sat, 27 Mar 2021 14:22:10 +0000
-Message-ID: <115144.c808740700@nixpkgs.nixlore.dev>
-In-Reply-To: <115144@nixpkgs.nixlore.dev>
-References: <115144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] angelfish: init at 1.8.0
+Date: Sat, 27 Mar 2021 15:06:15 +0000
+Message-ID: <115368.c808746647@nixpkgs.nixlore.dev>
+In-Reply-To: <115368@nixpkgs.nixlore.dev>
+References: <115368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115144#issuecomment-808740700
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115368#issuecomment-808746647
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As I noted in the issue description, every application renders completely fine *except* for the file picker dialog used in GTK applications. Literally everything else! Which is why this is so confusing...
+I don't see icons. Maybe that's because I'm not running KDE? cc @NixOS/qt-kde
