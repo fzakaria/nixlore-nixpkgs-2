@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosign: init at 0.1.0
-Date: Sat, 27 Mar 2021 22:29:34 +0000
-Message-ID: <117812.merged.1616884174@nixpkgs.nixlore.dev>
-In-Reply-To: <117812@nixpkgs.nixlore.dev>
-References: <117812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.lxml: 4.6.2 -> 4.6.3, addressing CVE-2021-28957
+Date: Sat, 27 Mar 2021 22:31:02 +0000
+Message-ID: <117788.merged.1616884262@nixpkgs.nixlore.dev>
+In-Reply-To: <117788@nixpkgs.nixlore.dev>
+References: <117788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117812
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117788
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4c397a4ea01f675aaf3e0bb128847745584af80.
+Merged into staging as 1b44e72fec364d6ae2c234ca16aafe24f63adca6.
