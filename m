@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "skykanin" <skykanin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_vk-messenger:_5.0.1_=E2=86=92_5.2.3,_enable_on_?= =?utf-8?q?darwin?=
-Date: Fri, 19 Mar 2021 00:53:05 +0000
-Message-ID: <102927.merged.1616115185@nixpkgs.nixlore.dev>
-In-Reply-To: <102927@nixpkgs.nixlore.dev>
-References: <102927@nixpkgs.nixlore.dev>
+Subject: Re: undocumented: Mailspring requires `gnome-keyring.enable = true;`
+Date: Sat, 27 Mar 2021 23:50:34 +0000
+Message-ID: <102637.c808819040@nixpkgs.nixlore.dev>
+In-Reply-To: <102637@nixpkgs.nixlore.dev>
+References: <102637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102927
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102637#issuecomment-808819040
+X-GitHub-Login: skykanin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ee1fb4f094db89cc40d78505b8d5d1eabf161d3.
+I had this same issue and the solution was to enable a keyring service like `services.gnome3.gnome-keyring.enable = true;` **and** restart my computer. Where would be the appropriate place to write some docs that inform users they need a keyring service enabled for Mailspring to work?
