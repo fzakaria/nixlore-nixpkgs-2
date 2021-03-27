@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "loops" <loops@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] msbuild / omnisharp-roslyn updates
-Date: Thu, 25 Mar 2021 18:56:55 +0000
-Message-ID: <107977.r621475880@nixpkgs.nixlore.dev>
-In-Reply-To: <107977@nixpkgs.nixlore.dev>
-References: <107977@nixpkgs.nixlore.dev>
+Subject: Re: Qt Creator profiling tools missing `perfparser`
+Date: Sat, 27 Mar 2021 20:04:18 +0000
+Message-ID: <107585.c808794942@nixpkgs.nixlore.dev>
+In-Reply-To: <107585@nixpkgs.nixlore.dev>
+References: <107585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107977#pullrequestreview-621475880
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107585#issuecomment-808794942
+X-GitHub-Login: loops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+For what it's worth, on a different distro I had this same problem which was resolved by installing elfutils-devel and then recompiling qt-creator.  The build silently skips building this tool if this dependency is absent.
