@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xonsh: 0.9.24 -> 0.9.27
-Date: Sat, 27 Mar 2021 10:48:50 +0000
-Message-ID: <117549.merged.1616842130@nixpkgs.nixlore.dev>
-In-Reply-To: <117549@nixpkgs.nixlore.dev>
-References: <117549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koka: init at 2.1.1
+Date: Sat, 27 Mar 2021 12:13:01 +0000
+Message-ID: <117447.c808723262@nixpkgs.nixlore.dev>
+In-Reply-To: <117447@nixpkgs.nixlore.dev>
+References: <117447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117549
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117447#issuecomment-808723262
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0001e5c8dd1116601ea70071ceb83cf14c1c8845.
+> The resulting binaries in $PWD/out are x86-out though
+
+Might be that koka only targets `x86` and always defaults to `x86_64`, but would have dig to the code a bit more to confirm. <https://github.com/koka-lang/koka/blob/e330ca7c835f9f899134451e5d710420f7572362/src/Compiler/Options.hs#L259>
+
+Maybe it's easiest to open an upstream issue about it and ask for clarification iirc the maintainer is responsive these days.
