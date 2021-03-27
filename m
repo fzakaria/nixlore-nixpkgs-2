@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tanka: 0.14.0 -> 0.15.0
-Date: Sat, 27 Mar 2021 16:37:41 +0000
-Message-ID: <117434.c808759290@nixpkgs.nixlore.dev>
-In-Reply-To: <117434@nixpkgs.nixlore.dev>
-References: <117434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] bird2: 2.0.7 -> 2.0.8
+Date: Sat, 27 Mar 2021 16:40:17 +0000
+Message-ID: <117303.merged.1616863217@nixpkgs.nixlore.dev>
+In-Reply-To: <117303@nixpkgs.nixlore.dev>
+References: <117303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117434#issuecomment-808759290
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117303
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117434` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- tanka
+Merged into release-20.09 as dc2870a606a7a5a6aeb387ddab78e02cbe41924b.
