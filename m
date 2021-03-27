@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Wine update: 6.3 -> 6.4
-Date: Sat, 27 Mar 2021 16:15:12 +0000
-Message-ID: <117120.c808756260@nixpkgs.nixlore.dev>
-In-Reply-To: <117120@nixpkgs.nixlore.dev>
-References: <117120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emplace: 1.4.0 -> 1.4.1
+Date: Sat, 27 Mar 2021 16:28:09 +0000
+Message-ID: <117431.merged.1616862489@nixpkgs.nixlore.dev>
+In-Reply-To: <117431@nixpkgs.nixlore.dev>
+References: <117431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117120#issuecomment-808756260
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117431
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that unstable 6.5 / stable 5.0.4 have been released, so when this PR moves forward it could probably include another version bump.
+Merged into master as 56976f31e345dd350cb6aeb6081481cf1e318089.
