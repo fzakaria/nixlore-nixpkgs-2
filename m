@@ -1,86 +1,86 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.rapidfuzz: init at 1.3.3
-Date: Sat, 27 Mar 2021 12:33:03 +0000
-Message-ID: <117782.patch.57497a9a41d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] spotdl: init at 3.5.0
+Date: Sat, 27 Mar 2021 12:33:04 +0000
+Message-ID: <117782.patch.59c1caf6d5da@nixpkgs.nixlore.dev>
 In-Reply-To: <117782@nixpkgs.nixlore.dev>
 References: <117782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117782/commits/57497a9a41d778f636c58cf42ccfad7bb886bfee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117782/commits/59c1caf6d5dab7a5979976a43f56ce9c74124503
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rapidfuzz/default.nix      | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
+ pkgs/tools/audio/spotdl/default.nix | 47 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
  2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/rapidfuzz/default.nix
+ create mode 100644 pkgs/tools/audio/spotdl/default.nix
 
-diff --git a/pkgs/development/python-modules/rapidfuzz/default.nix b/pkgs/development/python-modules/rapidfuzz/default.nix
+diff --git a/pkgs/tools/audio/spotdl/default.nix b/pkgs/tools/audio/spotdl/default.nix
 new file mode 100644
-index 000000000000..225f743904d5
+index 000000000000..520af8404aeb
 --- /dev/null
-+++ b/pkgs/development/python-modules/rapidfuzz/default.nix
++++ b/pkgs/tools/audio/spotdl/default.nix
 @@ -0,0 +1,47 @@
 +{ lib
-+, buildPythonPackage
-+, pythonOlder
++, python3
 +, fetchFromGitHub
-+, pytestCheckHook
-+, hypothesis
-+, pandas
++, ffmpeg
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "rapidfuzz";
-+  version = "1.3.3";
-+
-+  disabled = pythonOlder "3.5";
++python3.pkgs.buildPythonApplication rec {
++  pname = "spotdl";
++  version = "3.5.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "maxbachmann";
-+    repo = "RapidFuzz";
++    owner = "spotDL";
++    repo = "spotify-downloader";
 +    rev = "v${version}";
-+    fetchSubmodules = true;
-+    sha256 = "1k28mycf945zp5kkdm4anjqac8ysmp0pabyjg96xww8hnlwmqcnf";
++    sha256 = "1nxf911hi578jw24hlcvyy33z1pkvr41pfrywbs3157rj1fj2vfi";
 +  };
 +
-+  checkInputs = [
++  propagatedBuildInputs = with python3.pkgs; [
++    spotipy
++    pytube
++    rich
++    rapidfuzz
++    mutagen
++    ytmusicapi
++    tqdm
++    beautifulsoup4
++    requests
++  ];
++
++  checkInputs = with python3.pkgs; [
 +    pytestCheckHook
-+    hypothesis
-+    pandas
++    pytest-mock
++    pytest-vcr
++    pyfakefs
 +  ];
 +
-+  disabledTests = [
-+    "test_levenshtein_block" # hypothesis data generation too slow
-+  ];
-+
-+  pythonImportsCheck = [
-+    "rapidfuzz.fuzz"
-+    "rapidfuzz.string_metric"
-+    "rapidfuzz.process"
-+    "rapidfuzz.utils"
++  makeWrapperArgs = [
++    "--prefix" "PATH" ":" (lib.makeBinPath [ ffmpeg ])
 +  ];
 +
 +  meta = with lib; {
-+    description = "Rapid fuzzy string matching";
-+    homepage = "https://github.com/maxbachmann/rapidfuzz";
++    description = "Download your Spotify playlists and songs along with album art and metadata";
++    homepage = "https://github.com/spotDL/spotify-downloader";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ dotlambda ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6e4ad2a6a7da..f5419f536ad1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7100,6 +7100,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eb4adf5b0858..9f33d609b239 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8269,6 +8269,8 @@ in
  
-   random2 = callPackage ../development/python-modules/random2 { };
+   splot = haskell.lib.justStaticExecutables haskellPackages.splot;
  
-+  rapidfuzz = callPackage ../development/python-modules/rapidfuzz { };
++  spotdl = callPackage ../tools/audio/spotdl { };
 +
-   rarfile = callPackage ../development/python-modules/rarfile {
-     inherit (pkgs) libarchive;
-   };
+   squashfsTools = callPackage ../tools/filesystems/squashfs { };
+ 
+   squashfs-tools-ng = callPackage ../tools/filesystems/squashfs-tools-ng { };
