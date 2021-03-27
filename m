@@ -1,38 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "flungo" <flungo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sipvicious: 0.3.2 -> 0.3.3
-Date: Sat, 27 Mar 2021 21:37:44 +0000
-Message-ID: <117837.patch.3a2b68fd5faf@nixpkgs.nixlore.dev>
-In-Reply-To: <117837@nixpkgs.nixlore.dev>
-References: <117837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tor-browser-bundle-bin: 10.0.13 -> 10.0.14
+Date: Sat, 27 Mar 2021 21:40:27 +0000
+Message-ID: <117838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117837/commits/3a2b68fd5faf7b25a604eeabe17e339d3d92c47e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117838
+X-GitHub-Login: flungo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/sipvicious/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update to latest release.
 
-diff --git a/pkgs/tools/security/sipvicious/default.nix b/pkgs/tools/security/sipvicious/default.nix
-index 36b619da433e..8403019a341e 100644
---- a/pkgs/tools/security/sipvicious/default.nix
-+++ b/pkgs/tools/security/sipvicious/default.nix
-@@ -5,13 +5,13 @@
- 
- buildPythonApplication rec {
-   pname = "sipvicious";
--  version = "0.3.2";
-+  version = "0.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "EnableSecurity";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0hna4xyjhdwi6z2aqqp25ydkb1qznlil95w2iqrr576wcrciznd5";
-+    sha256 = "17f6w7qh33zvlhqwf22y9y7skha0xjs46yk66q8xm4brsv4lfxxa";
-   };
- 
-   # Project has no tests
+<https://blog.torproject.org/new-release-tor-browser-10014>
+
+###### Motivation for this change
+The version reference in the repo is out of date (10.0.14 was release on March 24) and since the tor project don't keep old versions nixos-rebuilds will fail until updated.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117838
+base-commit: ae73ec2b68cb37166254570ba7fbb352abab2d66
