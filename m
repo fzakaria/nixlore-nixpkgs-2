@@ -1,39 +1,35 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.lxml: 4.6.2 -> 4.6.3
-Date: Sat, 27 Mar 2021 13:42:02 +0000
-Message-ID: <117788.patch.c1360ac05f7d@nixpkgs.nixlore.dev>
-In-Reply-To: <117788@nixpkgs.nixlore.dev>
-References: <117788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.managesieve: 0.7 -> 0.7.1
+Date: Sat, 27 Mar 2021 13:45:57 +0000
+Message-ID: <117709.r622650968@nixpkgs.nixlore.dev>
+In-Reply-To: <117709@nixpkgs.nixlore.dev>
+References: <117709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117788/commits/c1360ac05f7d34232b7febcda7dd2d0a9146f3fe
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117709#pullrequestreview-622650968
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-addressing CVE-2021-28957
----
- pkgs/development/python-modules/lxml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/lxml/default.nix b/pkgs/development/python-modules/lxml/default.nix
-index 36b1539834d6..984219b802b7 100644
---- a/pkgs/development/python-modules/lxml/default.nix
-+++ b/pkgs/development/python-modules/lxml/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "lxml";
--  version = "4.6.2";
-+  version = "4.6.3";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "${pname}-${version}";
--    sha256 = "1zidx62sxh2r4fmjfjzd4f6i4yxgzkpd20nafbyr0i0wnw9da3fd";
-+    sha256 = "1rhkv75qr4ij3653l97sy752gyp6f20sxfpiqp1vp08fpy47q8qn";
-   };
- 
-   # setuptoolsBuildPhase needs dependencies to be passed through nativeBuildInputs
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/117709#issuecomment-808734568)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+```bash
+...ew/pr-117709]$ ./results/sieveshell/bin/sieveshell -h
+usage: sieveshell [-h] [--authname AUTHNAME] [--user USERNAME] [--passwd PASSWD] [--realm REALM] [--auth-mech AUTH_MECH] [--script SCRIPT] [--use-tls] [--insecure-transport] [--port PORT] [-v] server
+
+positional arguments:
+  server
+
+optional arguments:
+  -h, --help            show this help message and exit
+[...]
+```
+
+Update looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
