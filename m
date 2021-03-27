@@ -1,15 +1,32 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.vector broken
-Date: Sat, 27 Mar 2021 23:27:11 +0000
-Message-ID: <117792.c808816849@nixpkgs.nixlore.dev>
-In-Reply-To: <117792@nixpkgs.nixlore.dev>
-References: <117792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] kiwix: fix and update
+Date: Sat, 27 Mar 2021 23:32:11 +0000
+Message-ID: <117851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117792#issuecomment-808816849
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117851
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`vector` builds on `haskell-updates` again, so this should be fixed whenever #116965 is merged. We are currently waiting on hydra finishing the channel bumps for the OpenSSL security update.
+###### Motivation for this change
+Closes #93447, see also #117593
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117851
+base-commit: d07b2182c39babbecfaa73b2f24531581fa48a7f
