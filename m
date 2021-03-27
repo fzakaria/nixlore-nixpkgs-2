@@ -1,42 +1,32 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] webkitgtk: 2.30.5 -> 2.30.6
-Date: Sat, 27 Mar 2021 13:27:39 +0000
-Message-ID: <117786.patch.0cc8fa6b0f83@nixpkgs.nixlore.dev>
-In-Reply-To: <117786@nixpkgs.nixlore.dev>
-References: <117786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tldextract: enable tests
+Date: Sat, 27 Mar 2021 13:28:52 +0000
+Message-ID: <117787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117786/commits/0cc8fa6b0f83820fee4f399397f87ccdec14db1f
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117787
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://webkitgtk.org/security/WSA-2021-0002.html
-(cherry picked from commit 75f531b3fc6f902c6b60c70405a1102a635760b3)
----
- pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Enable tests
 
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index dcd854f40249..c2d2d0d81780 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -59,7 +59,7 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "webkitgtk";
--  version = "2.30.5";
-+  version = "2.30.6";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://webkitgtk.org/releases/${pname}-${version}.tar.xz";
--    sha256 = "07vzbbnvz69rn9pciji4axfpclp98bpj4a0br2z0gbn5wc4an3bx";
-+    sha256 = "07kwkn7gnlfw4idl5vyyzhzbj2bjzvjrclbikn9vaw0pm73nwwsh";
-   };
- 
-   patches = optionals stdenv.isLinux [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117787
+base-commit: 477812e18e01cd5b9a7bc8121b2029af24a1afb4
