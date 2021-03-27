@@ -1,30 +1,33 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/graphics/monado/default.nix
-Date: Sat, 27 Mar 2021 17:19:19 +0000
-Message-ID: <117811.patch.681eed8bc9af@nixpkgs.nixlore.dev>
-In-Reply-To: <117811@nixpkgs.nixlore.dev>
-References: <117811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cosign: init at 0.1.0
+Date: Sat, 27 Mar 2021 17:22:44 +0000
+Message-ID: <117812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117811/commits/681eed8bc9afba0d47279ec2a622db3a63f3caa5
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117812
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/monado/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/graphics/monado/default.nix b/pkgs/applications/graphics/monado/default.nix
-index 7daed61f4041..fe5f99de121f 100644
---- a/pkgs/applications/graphics/monado/default.nix
-+++ b/pkgs/applications/graphics/monado/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchFromGitLab
--, fetchpatch
- , writeText
- , cmake
- , doxygen
+Introduce [cosign](https://github.com/sigstore/cosign) at the latest version. cosign is part of the [sigstore project](https://sigstore.dev/).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117812
+base-commit: f615c23325e13a54ba18cdfabd1eaf7ace0b0741
