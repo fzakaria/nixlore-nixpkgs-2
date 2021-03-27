@@ -1,15 +1,15 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: fixed building with cliSupport = false
-Date: Sat, 27 Mar 2021 08:24:14 +0000
-Message-ID: <114173.c808689532@nixpkgs.nixlore.dev>
-In-Reply-To: <114173@nixpkgs.nixlore.dev>
-References: <114173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] guile-1.8: fix CVE-2016-8605
+Date: Sat, 27 Mar 2021 12:31:17 +0000
+Message-ID: <114153.merged.1616848277@nixpkgs.nixlore.dev>
+In-Reply-To: <114153@nixpkgs.nixlore.dev>
+References: <114153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114173#issuecomment-808689532
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114153
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything that needs doing, for this to be merged? It can't see why builds should be failing w/ this.
+Merged into release-20.09 as e5c41cb0feb1a89ea209a5d910957f4b701f7a03.
