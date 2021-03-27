@@ -1,22 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dduan" <dduan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bitflowers: init at 2.0
+Subject: [PATCH 0/1] tre-command: 0.3.5 -> 0.3.6
 Date: Sat, 27 Mar 2021 23:05:28 +0000
-Message-ID: <117846.rc602802873@nixpkgs.nixlore.dev>
-In-Reply-To: <117846.patch.f6ecdb77cb5d@nixpkgs.nixlore.dev>
-References: <117846@nixpkgs.nixlore.dev> <117846.patch.f6ecdb77cb5d@nixpkgs.nixlore.dev>
+Message-ID: <117849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117846#discussion_r602802873
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117849
+X-GitHub-Login: dduan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/bitflowers/default.nix b/pkgs/applications/blockchains/bitflowers/default.nix
-> @@ -0,0 +1,88 @@
-> +{ lib, stdenv
+###### Motivation for this change
 
-```suggestion
-{ lib
-, stdenv
-```
+[bug fix](https://github.com/dduan/tre/releases/tag/v0.3.6) release
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117849
+base-commit: fa0b7ed232ca130d25218f242f6acc09c195f64f
