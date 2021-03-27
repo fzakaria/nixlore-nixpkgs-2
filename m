@@ -1,31 +1,50 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Update emacs modes
-Date: Sat, 27 Mar 2021 08:10:43 +0000
-Message-ID: <117764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Update Org Mode Emacs packages
+Date: Sat, 27 Mar 2021 08:10:44 +0000
+Message-ID: <117764.patch.d63909f04581@nixpkgs.nixlore.dev>
+In-Reply-To: <117764@nixpkgs.nixlore.dev>
+References: <117764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117764/commits/d63909f04581849863f04217882296764fae2caf
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117764
-base-commit: cadb3d9e19c8c2feae9f0bc6dab9e931299c3f42
+ .../editors/emacs-modes/org-generated.nix            | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs-modes/org-generated.nix b/pkgs/applications/editors/emacs-modes/org-generated.nix
+index 7ed43a82cc36..01ad01f90495 100644
+--- a/pkgs/applications/editors/emacs-modes/org-generated.nix
++++ b/pkgs/applications/editors/emacs-modes/org-generated.nix
+@@ -4,10 +4,10 @@
+       elpaBuild {
+         pname = "org";
+         ename = "org";
+-        version = "20210315";
++        version = "20210322";
+         src = fetchurl {
+-          url = "https://orgmode.org/elpa/org-20210315.tar";
+-          sha256 = "128agds82kfmvxshzrs61802vgwlf2dsm79hq9x2bljrnvf8p14l";
++          url = "https://orgmode.org/elpa/org-20210322.tar";
++          sha256 = "0iv54rhwa0972yr1wqzmlkggs5vc6qajz8mmyfhynp65ap088g6v";
+         };
+         packageRequires = [];
+         meta = {
+@@ -19,10 +19,10 @@
+       elpaBuild {
+         pname = "org-plus-contrib";
+         ename = "org-plus-contrib";
+-        version = "20210315";
++        version = "20210322";
+         src = fetchurl {
+-          url = "https://orgmode.org/elpa/org-plus-contrib-20210315.tar";
+-          sha256 = "0dih4690pbbnwlphjnv1kgvsw43pkcgk41xjjiphy9sf7w9gr11j";
++          url = "https://orgmode.org/elpa/org-plus-contrib-20210322.tar";
++          sha256 = "0riswc3ira8hsawm37yypji55z47bw2477kaw3qx7ghz3n62r9nf";
+         };
+         packageRequires = [];
+         meta = {
