@@ -1,36 +1,69 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zgrab2: init at 20210327-17a5257
-Date: Sat, 27 Mar 2021 00:12:37 +0000
-Message-ID: <117739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zgrab2: init at 20210327-17a5257
+Date: Sat, 27 Mar 2021 00:12:38 +0000
+Message-ID: <117739.patch.4f173f616d3e@nixpkgs.nixlore.dev>
+In-Reply-To: <117739@nixpkgs.nixlore.dev>
+References: <117739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117739/commits/4f173f616d3e8900a711f33dd62a8290791da8f8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Web application scanner
-
-https://github.com/zmap/zgrab2
-
-Related to #81418
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117739
-base-commit: a3dda724d3b1aff56baec1521641e29a07c5a926
+ pkgs/tools/security/zgrab2/default.nix | 28 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  4 +++-
+ 2 files changed, 31 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/tools/security/zgrab2/default.nix
+
+diff --git a/pkgs/tools/security/zgrab2/default.nix b/pkgs/tools/security/zgrab2/default.nix
+new file mode 100644
+index 000000000000..b8863a6a94e4
+--- /dev/null
++++ b/pkgs/tools/security/zgrab2/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "zgrab2";
++  version = "20210327-${lib.strings.substring 0 7 rev}";
++  rev = "17a5257565c758e2b817511d15476d330be0a17a";
++
++  src = fetchFromGitHub {
++    owner = "zmap";
++    repo = pname;
++    inherit rev;
++    sha256 = "1hxk2jggj8lww97lwmks46i001p5ycnxnck8yya6d0fd3ayxvw2w";
++  };
++
++  vendorSha256 = "1s0azy5b5hi5h24vs6a9f1n70l980vkid28ihqh10zq6ajmds2z3";
++
++  subPackages = [ "cmd/zgrab2" ];
++
++  meta = with lib; {
++    description = "Web application scanner";
++    homepage = "https://github.com/zmap/zgrab2";
++    license = with licenses; [ asl20 isc ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d53d3750606e..f43920301c7c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26692,7 +26692,9 @@ in
+     autoconf = buildPackages.autoconf269;
+   };
+ 
+-  zgrviewer = callPackage ../applications/graphics/zgrviewer {};
++  zgrab2 = callPackage ../tools/security/zgrab2 { };
++
++  zgrviewer = callPackage ../applications/graphics/zgrviewer { };
+ 
+   zgv = callPackage ../applications/graphics/zgv {
+    # Enable the below line for terminal display. Note
