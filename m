@@ -1,103 +1,28 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] factorio: 1.1.27 -> 1.1.30
-Date: Sat, 27 Mar 2021 22:37:05 +0000
-Message-ID: <117848.patch.f94168c983a1@nixpkgs.nixlore.dev>
-In-Reply-To: <117848@nixpkgs.nixlore.dev>
-References: <117848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graylog: improve JRE handling
+Date: Sat, 27 Mar 2021 22:46:31 +0000
+Message-ID: <117809.c808813018@nixpkgs.nixlore.dev>
+In-Reply-To: <117809@nixpkgs.nixlore.dev>
+References: <117809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117848/commits/f94168c983a19956bc76eb0ccaa618a36f476761
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117809#issuecomment-808813018
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/factorio/versions.json | 48 +++++++++++++++----------------
- 1 file changed, 24 insertions(+), 24 deletions(-)
+And it's not transient:
 
-diff --git a/pkgs/games/factorio/versions.json b/pkgs/games/factorio/versions.json
-index 1f8b20102261..6460e262d0d2 100644
---- a/pkgs/games/factorio/versions.json
-+++ b/pkgs/games/factorio/versions.json
-@@ -2,56 +2,56 @@
-   "x86_64-linux": {
-     "alpha": {
-       "experimental": {
--        "name": "factorio_alpha_x64-1.1.27.tar.xz",
-+        "name": "factorio_alpha_x64-1.1.30.tar.xz",
-         "needsAuth": true,
--        "sha256": "0s8qnr2p819r4pjby71jp5in679yvsz235iy1csmjjm2d2q6igln",
-+        "sha256": "14mcf9pj6s5ms2hl68n3r5jk1q5y2qzw88wiahsb5plkv9qyqyp6",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.27/alpha/linux64",
--        "version": "1.1.27"
-+        "url": "https://factorio.com/get-download/1.1.30/alpha/linux64",
-+        "version": "1.1.30"
-       },
-       "stable": {
--        "name": "factorio_alpha_x64-1.1.27.tar.xz",
-+        "name": "factorio_alpha_x64-1.1.30.tar.xz",
-         "needsAuth": true,
--        "sha256": "0s8qnr2p819r4pjby71jp5in679yvsz235iy1csmjjm2d2q6igln",
-+        "sha256": "14mcf9pj6s5ms2hl68n3r5jk1q5y2qzw88wiahsb5plkv9qyqyp6",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.27/alpha/linux64",
--        "version": "1.1.27"
-+        "url": "https://factorio.com/get-download/1.1.30/alpha/linux64",
-+        "version": "1.1.30"
-       }
-     },
-     "demo": {
-       "experimental": {
--        "name": "factorio_demo_x64-1.1.27.tar.xz",
-+        "name": "factorio_demo_x64-1.1.30.tar.xz",
-         "needsAuth": false,
--        "sha256": "0cgnv6w8bxxskf0gxqcg9hq0zl4idnwh5d61b0510axah1m6i57z",
-+        "sha256": "1b3na8xn9lhlvrsd6hxr130nf9p81s26n25a4qdgkczz6waysgjv",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.27/demo/linux64",
--        "version": "1.1.27"
-+        "url": "https://factorio.com/get-download/1.1.30/demo/linux64",
-+        "version": "1.1.30"
-       },
-       "stable": {
--        "name": "factorio_demo_x64-1.1.27.tar.xz",
-+        "name": "factorio_demo_x64-1.1.30.tar.xz",
-         "needsAuth": false,
--        "sha256": "0cgnv6w8bxxskf0gxqcg9hq0zl4idnwh5d61b0510axah1m6i57z",
-+        "sha256": "1b3na8xn9lhlvrsd6hxr130nf9p81s26n25a4qdgkczz6waysgjv",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.27/demo/linux64",
--        "version": "1.1.27"
-+        "url": "https://factorio.com/get-download/1.1.30/demo/linux64",
-+        "version": "1.1.30"
-       }
-     },
-     "headless": {
-       "experimental": {
--        "name": "factorio_headless_x64-1.1.27.tar.xz",
-+        "name": "factorio_headless_x64-1.1.30.tar.xz",
-         "needsAuth": false,
--        "sha256": "08bny927jiph0zj101yx2wirm16194sap3ifk9rs582s506i1p2w",
-+        "sha256": "1rac6d8v8swiw1nn2hl53rhjfhsyv98qg8hfnwhfqn76jgspspdl",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.27/headless/linux64",
--        "version": "1.1.27"
-+        "url": "https://factorio.com/get-download/1.1.30/headless/linux64",
-+        "version": "1.1.30"
-       },
-       "stable": {
--        "name": "factorio_headless_x64-1.1.27.tar.xz",
-+        "name": "factorio_headless_x64-1.1.30.tar.xz",
-         "needsAuth": false,
--        "sha256": "08bny927jiph0zj101yx2wirm16194sap3ifk9rs582s506i1p2w",
-+        "sha256": "1rac6d8v8swiw1nn2hl53rhjfhsyv98qg8hfnwhfqn76jgspspdl",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.27/headless/linux64",
--        "version": "1.1.27"
-+        "url": "https://factorio.com/get-download/1.1.30/headless/linux64",
-+        "version": "1.1.30"
-       }
-     }
-   }
+```
+machine # [   21.094467] graylogctl[999]: which: no java in (/nix/store/b86fbamwswj596c1md5f0sh0a5wsbz8x-which-2.21/bin:/nix/store/yyw2db5czblg7k86py43x0628w157p8x-procps-3.3.16/bin:/nix/store/15gmaah0dihis48xpr4nlm50giwlv403-libressl-3.2.5-nc/bin:/nix/store/9fkdn82nzxgkxyax3m9qdh2knj7apaa5-coreutils-8.32/bin:/nix/store/7nx8fqzpi5nsbi07md1qb1gbf9fscf9i-findutils-4.7.0/bin:/nix/store/ia1dn8zyi07phxkx02c0wwqc7v7c54nl-gnugrep-3.6/bin:/nix/store/ij7k48dhdrda13gcp3lbpi507b2awnmr-gnused-4.8/bin:/nix/store/caz5k18ar764161b0amywc002cp39lgx-systemd-247.3/bin:/nix/store/b86fbamwswj596c1md5f0sh0a5wsbz8x-which-2.21/sbin:/nix/store/yyw2db5czblg7k86py43x0628w157p8x-procps-3.3.16/sbin:/nix/store/15gmaah0dihis48xpr4nlm50giwlv403-libressl-3.2.5-nc/sbin:/nix/store/9fkdn82nzxgkxyax3m9qdh2knj7apaa5-coreutils-8.32/sbin:/nix/store/7nx8fqzpi5nsbi07md1qb1gbf9fscf9i-findutils-4.7.0/sbin:/nix/store/ia1dn8zyi07phxkx02c0wwqc7v7c54nl-gnugrep-3.6/sbin:/nix/store/ij7k48dhdrda13gcp3lbpi507b2awnmr-gnused-4.8/sbin:/nix/store/caz5k18ar764161b0amywc002cp39lgx-systemd-247.3/sbin)
+machine: waiting for TCP port 9000
+machine # [   21.532366] graylogctl[995]: Running graylog-server ...
+machine # [   21.540196] graylogctl[995]: Unrecognized VM option 'UseConcMarkSweepGC'
+machine # [   21.541386] graylogctl[995]: Error: Could not create the Java Virtual Machine.
+machine # [   21.542246] graylogctl[995]: Error: A fatal exception has occurred. Program will exit.
+machine # [   21.545431] systemd[1]: graylog.service: Main process exited, code=exited, status=1/FAILURE
+machine # [   21.546462] systemd[1]: graylog.service: Failed with result 'exit-code'.
+machine # [   21.547379] systemd[1]: graylog.service: Consumed 222ms CPU time, no IO, received 1.0K IP traffic, sent 1.4K IP traffic.
+
+```
