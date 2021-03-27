@@ -1,31 +1,56 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "Andrey Kuznetsov" <fear@loathing.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tabnine: 3.2.64 -> 3.3.101
-Date: Sat, 27 Mar 2021 19:35:30 +0000
-Message-ID: <117831@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tabnine: 3.2.64 -> 3.3.101
+Date: Sat, 27 Mar 2021 19:35:31 +0000
+Message-ID: <117831.patch.0c39926e7ee5@nixpkgs.nixlore.dev>
+In-Reply-To: <117831@nixpkgs.nixlore.dev>
+References: <117831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117831/commits/0c39926e7ee56c1da33e70e0be156cc739881bf3
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117831
-base-commit: 693a938bef1447c7ef3f988b5b5b7363018db862
+ pkgs/development/tools/tabnine/default.nix | 23 ++++++++++++----------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/tools/tabnine/default.nix b/pkgs/development/tools/tabnine/default.nix
+index f18be619f267..49265d22f8dd 100644
+--- a/pkgs/development/tools/tabnine/default.nix
++++ b/pkgs/development/tools/tabnine/default.nix
+@@ -1,20 +1,23 @@
+ { stdenv, lib, fetchurl, unzip }:
+ 
+ let
+-  version = "3.2.63";
++  version = "3.3.101";
+   src =
+     if stdenv.hostPlatform.system == "x86_64-darwin" then
+-      fetchurl {
+-        url = "https://update.tabnine.com/bundles/${version}/x86_64-apple-darwin/TabNine.zip";
+-        sha256 = "0y0wb3jdr2qk4k21c11w8c9a5fl0h2rm1wm7m8hqdywy4lz9ppgy";
+-      }
++      fetchurl
++        {
++          url = "https://update.tabnine.com/bundles/${version}/x86_64-apple-darwin/TabNine.zip";
++          sha256 = "KrFDQSs7hMCioeqPKTNODe3RKnwNV8XafdYDUaxou/Y=";
++        }
+     else if stdenv.hostPlatform.system == "x86_64-linux" then
+-      fetchurl {
+-        url = "https://update.tabnine.com/bundles/${version}/x86_64-unknown-linux-musl/TabNine.zip";
+-        sha256 = "0zzk2w5azk5f0svjxlj2774x01xdflb767xxvbglj4223dgyx2x5";
+-      }
++      fetchurl
++        {
++          url = "https://update.tabnine.com/bundles/${version}/x86_64-unknown-linux-musl/TabNine.zip";
++          sha256 = "vbeuZf/phOj83xTha+AzpKIvvrjwMar7q2teAmr5ESQ=";
++        }
+     else throw "Not supported on ${stdenv.hostPlatform.system}";
+-in stdenv.mkDerivation rec {
++in
++stdenv.mkDerivation rec {
+   pname = "tabnine";
+ 
+   inherit version src;
