@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "hennersz" <hennersz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeql: 2.4.6 -> 2.5.0
-Date: Sat, 27 Mar 2021 08:54:05 +0000
-Message-ID: <117763.c808694580@nixpkgs.nixlore.dev>
-In-Reply-To: <117763@nixpkgs.nixlore.dev>
-References: <117763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl: only build kubectl and kubeadm
+Date: Sat, 27 Mar 2021 08:56:14 +0000
+Message-ID: <117675.rc602692637@nixpkgs.nixlore.dev>
+In-Reply-To: <117675.rc602274916@nixpkgs.nixlore.dev>
+References: <117675@nixpkgs.nixlore.dev> <117675.rc602274916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117763#issuecomment-808694580
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117675#discussion_r602692637
+X-GitHub-Login: hennersz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117763` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/networking/cluster/kubectl/default.nix b/pkgs/applications/networking/cluster/kubectl/default.nix
+> @@ -1,7 +1,9 @@
+>  { stdenv, kubernetes, installShellFiles }:
 
-  1 package built:
-
-- codeql
+doesn't affect the closure size so I'm gonna close the PR
