@@ -1,240 +1,90 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] kiwix: 0.9 -> 2.0.5
-Date: Sat, 27 Mar 2021 23:32:14 +0000
-Message-ID: <117851.patch.cbac34be889e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] zimreader: drop
+Date: Sat, 27 Mar 2021 23:32:15 +0000
+Message-ID: <117851.patch.a260f0ede2ed@nixpkgs.nixlore.dev>
 In-Reply-To: <117851@nixpkgs.nixlore.dev>
 References: <117851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117851/commits/cbac34be889e35db4f4c95c3312064865d8b828c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117851/commits/a260f0ede2ed7d71473a0d2609437b3264434ae5
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/kiwix/default.nix | 123 ++++++-----------------
- pkgs/applications/misc/kiwix/lib.nix     |  55 ++++++++++
- pkgs/top-level/all-packages.nix          |   2 +-
- 3 files changed, 87 insertions(+), 93 deletions(-)
- create mode 100644 pkgs/applications/misc/kiwix/lib.nix
+ pkgs/tools/text/zimreader/default.nix | 38 ---------------------------
+ pkgs/top-level/aliases.nix            |  1 +
+ pkgs/top-level/all-packages.nix       |  2 --
+ 3 files changed, 1 insertion(+), 40 deletions(-)
+ delete mode 100644 pkgs/tools/text/zimreader/default.nix
 
-diff --git a/pkgs/applications/misc/kiwix/default.nix b/pkgs/applications/misc/kiwix/default.nix
-index dff50bafaf80..f3406d4159b8 100644
---- a/pkgs/applications/misc/kiwix/default.nix
-+++ b/pkgs/applications/misc/kiwix/default.nix
-@@ -1,109 +1,48 @@
--{ lib, stdenv, fetchurl, makeWrapper, pkg-config
--, zip, python, zlib, which, icu, libmicrohttpd, lzma, aria2, wget, bc
--, libuuid, libX11, libXext, libXt, libXrender, glib, dbus, dbus-glib
--, gtk2, gdk-pixbuf, pango, cairo, freetype, fontconfig, alsaLib, atk, cmake
--, xapian, ctpp2, zimlib
-+{ lib, mkDerivation, fetchFromGitHub
-+, callPackage
-+, pkg-config
-+, makeWrapper
-+, qmake
-+, qtbase
-+, qtwebengine
-+, qtsvg
-+, qtimageformats
-+, aria2
- }:
- 
--with lib;
+diff --git a/pkgs/tools/text/zimreader/default.nix b/pkgs/tools/text/zimreader/default.nix
+deleted file mode 100644
+index 64e6bf60e35d..000000000000
+--- a/pkgs/tools/text/zimreader/default.nix
++++ /dev/null
+@@ -1,38 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, automake, autoconf, libtool
+-, zimlib, cxxtools, tntnet
+-}:
 -
--let
--  xulrunner64_tar = fetchurl {
--    url = "http://download.kiwix.org/dev/xulrunner-29.0.en-US.linux-x86_64.tar.bz2";
--    sha256 = "0i3m30gm5z7qmas14id6ypvbmnb2k7jhz8aby2wz5vvv49zqmx3s";
--  };
--  xulrunnersdk64_tar = fetchurl {
--    url = "http://download.kiwix.org/dev/xulrunner-29.0.en-US.linux-x86_64.sdk.tar.bz2";
--    sha256 = "0z90v7c4mq15g5klmsj8vs2r10fbygj3qzynx4952hkv8ihw8n3a";
--  };
--  xulrunner32_tar = fetchurl {
--    url = "http://download.kiwix.org/dev/xulrunner-29.0.en-US.linux-i686.tar.bz2";
--    sha256 = "0yln6pxz8f6b9wm9124sx049z8mgi17lgd63rcv2hnix825y8gjb";
--  };
--  xulrunnersdk32_tar = fetchurl {
--    url = "http://download.kiwix.org/dev/xulrunner-29.0.en-US.linux-i686.sdk.tar.bz2";
--    sha256 = "1h9vcbvf8wgds6i2z20y7krpys0mqsqhv1ijyfljanp6vyll9fvi";
+-stdenv.mkDerivation {
+-  name = "zimreader-0.92";
+-
+-  src = fetchFromGitHub {
+-    owner = "wikimedia";
+-    repo = "openzim";
+-    rev = "r1.3"; # there multiple tools with different version in the repo
+-    sha256 = "0x529137rxy6ld64xqa6xmn93121ripxvkf3sc7hv3wg6km182sw";
 -  };
 -
--  xulrunner = if stdenv.hostPlatform.system == "x86_64-linux"
--              then { tar = xulrunner64_tar; sdk = xulrunnersdk64_tar; }
--              else { tar = xulrunner32_tar; sdk = xulrunnersdk32_tar; };
+-  patchFlags = [ "-p2" ];
+-  patches = [
+-    (fetchpatch {
+-      name = "zimreader_tntnet221.patch";
+-      url = "https://github.com/wikimedia/openzim/compare/r1.3...juliendehos:3ee5f11eaa811284d340451e6f466529c00f6ef2.patch";
+-      sha256 = "0rc5n20svyyndqh7hsynjyblfraphgi0f6khw6f5jq89w9i1j1hd";
+-    })
+-  ];
 -
--  pugixml = stdenv.mkDerivation rec {
--    version = "1.2";
--    pname = "pugixml";
--
--    src = fetchurl {
--      url = "http://download.kiwix.org/dev/${pname}-${version}.tar.gz";
--      sha256 = "0sqk0vdwjq44jxbbkj1cy8qykrmafs1sickzldb2w2nshsnjshhg";
--    };
--
--    nativeBuildInputs = [ cmake ];
--
--    unpackPhase = ''
--      # not a nice src archive: all the files are in the root :(
--      mkdir ${pname}-${version}
--      cd ${pname}-${version}
--      tar -xf ${src}
--
--      # and the build scripts are in there :'(
--      cd scripts
--    '';
--  };
--
--in
--
--stdenv.mkDerivation rec {
-+mkDerivation rec {
-   pname = "kiwix";
--  version = "0.9";
-+  version = "2.0.5";
- 
--  src = fetchurl {
--    url = "http://download.kiwix.org/src/kiwix-${version}-src.tar.xz";
--    sha256 = "0577phhy2na59cpcqjgldvksp0jwczyg0l6c9ghnr19i375l7yqc";
-+  src = fetchFromGitHub {
-+    owner = pname;
-+    repo = "${pname}-desktop";
-+    rev = version;
-+    sha256 = "12v43bcg4g8fcp02y2srsfdvcb7dpl4pxb9z7a235006s0kfv8yn";
-   };
- 
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [
--    zip python zlib xapian which icu libmicrohttpd
--    lzma zimlib ctpp2 aria2 wget bc libuuid makeWrapper pugixml
-+  nativeBuildInputs = [
-+    qmake
-+    pkg-config
-   ];
- 
--  postUnpack = ''
--    cd kiwix*
--    mkdir static
--    cp Makefile.in static/
--
--    cd src/dependencies
--
--    tar -xf ${xulrunner.tar}
--    tar -xf ${xulrunner.sdk}
--
--    cd ../../..
+-  enableParallelBuilding = true;
+-  buildInputs = [ automake autoconf libtool zimlib cxxtools tntnet ];
+-  setSourceRoot = ''
+-    sourceRoot=$(echo */zimreader)
 -  '';
+-  preConfigure = "./autogen.sh";
 -
--  configureFlags = [
--    "--disable-staticbins"
-+  buildInputs = [
-+    qtbase
-+    qtwebengine
-+    qtsvg
-+    qtimageformats
-+    (callPackage ./lib.nix {})
-   ];
- 
--  postInstall = ''
--    cp -r src/dependencies/xulrunner $out/lib/kiwix
--
--    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/lib/kiwix/xulrunner/xulrunner
--
--    rm $out/bin/kiwix
--    makeWrapper $out/lib/kiwix/kiwix-launcher $out/bin/kiwix \
--      --suffix LD_LIBRARY_PATH : ${makeLibraryPath [stdenv.cc.cc libX11 libXext libXt libXrender glib dbus dbus-glib gtk2 gdk-pixbuf pango cairo freetype fontconfig alsaLib atk]} \
--      --suffix PATH : ${aria2}/bin
--  '';
-+  qtWrapperArgs = [
-+    "--prefix PATH : ${lib.makeBinPath [ aria2 ]}"
-+  ];
- 
 -  meta = {
-+  meta = with lib; {
-     description = "An offline reader for Web content";
-     homepage = "https://kiwix.org";
-     license = licenses.gpl3;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ robbinch ];
--    knownVulnerabilities = [
--      "CVE-2015-1032"
--    ];
-+    maintainers = with maintainers; [ ajs124 ];
-   };
- }
-diff --git a/pkgs/applications/misc/kiwix/lib.nix b/pkgs/applications/misc/kiwix/lib.nix
-new file mode 100644
-index 000000000000..dcde5c390a47
---- /dev/null
-+++ b/pkgs/applications/misc/kiwix/lib.nix
-@@ -0,0 +1,55 @@
-+{ stdenv, lib, fetchFromGitHub
-+, meson, ninja, pkg-config
-+, python3
-+, curl
-+, icu
-+, pugixml
-+, zimlib
-+, zlib
-+, libmicrohttpd
-+, mustache-hpp
-+, gtest
-+}:
-+
-+
-+stdenv.mkDerivation rec {
-+  pname = "kiwix-lib";
-+  version = "9.4.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "kiwix";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "034nk6l623v78clrs2d0k1vg69sbzrd8c0q79qiqmlkinck1nkxw";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    python3
-+  ];
-+
-+  buildInputs = [
-+    icu
-+    zlib
-+    mustache-hpp
-+  ];
-+
-+  propagatedBuildInputs = [
-+    curl
-+    libmicrohttpd
-+    pugixml
-+    zimlib
-+  ];
-+
-+  checkInputs = [
-+    gtest
-+  ];
-+
-+  doCheck = true;
-+
-+  postPatch = ''
-+    patchShebangs scripts
-+  '';
-+}
+-    description = "A tool to serve ZIM files using HTTP";
+-    homepage = "http://git.wikimedia.org/log/openzim";
+-    license = lib.licenses.gpl2;
+-    maintainers = with lib.maintainers; [ robbinch juliendehos ];
+-    platforms = [ "x86_64-linux" ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 040914662996..afdad2c4649a 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -822,6 +822,7 @@ mapAliases ({
+   ytop = throw "ytop has been abandoned by upstream. Consider switching to bottom instead";
+   yubikey-neo-manager = throw "yubikey-neo-manager has been removed because it was broken. Use yubikey-manager-qt instead."; # added 2021-03-08
+   yuzu = yuzu-mainline; # added 2021-01-25
++  zimreader = throw "zimreader has been removed from nixpkgs as it has been replaced by kiwix-serve and stopped working with modern zimlib versions."; # added 2021-03-28
+   zdfmediathk = mediathekview; # added 2019-01-19
+   gnome_user_docs = gnome-user-docs; # added 2019-11-20
+   # spidermonkey is not ABI upwards-ompatible, so only allow this for nix-shell
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cc888c8e2ae6..599f806f13e5 100644
+index 599f806f13e5..8027f5bfa3e9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -23683,7 +23683,7 @@ in
-     ffmpeg = ffmpeg_2;
-   };
+@@ -9542,8 +9542,6 @@ in
+   zinnia = callPackage ../tools/inputmethods/zinnia { };
+   tegaki-zinnia-japanese = callPackage ../tools/inputmethods/tegaki-zinnia-japanese { };
  
--  kiwix = callPackage ../applications/misc/kiwix { };
-+  kiwix = libsForQt5.callPackage ../applications/misc/kiwix { };
+-  zimreader = callPackage ../tools/text/zimreader { };
+-
+   zimwriterfs = callPackage ../tools/text/zimwriterfs { };
  
-   klayout = libsForQt5.callPackage ../applications/misc/klayout { };
- 
+   par = callPackage ../tools/text/par { };
