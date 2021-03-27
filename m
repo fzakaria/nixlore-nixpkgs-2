@@ -1,175 +1,81 @@
-From: "ajs124" <git@ajs124.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] attr: 2.4.48 -> 2.5.1
-Date: Sat, 27 Mar 2021 01:36:04 +0000
-Message-ID: <117745.patch.d115f2a269ce@nixpkgs.nixlore.dev>
-In-Reply-To: <117745@nixpkgs.nixlore.dev>
-References: <117745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: set localstatedir
+Date: Sat, 27 Mar 2021 01:43:31 +0000
+Message-ID: <117717.c808617992@nixpkgs.nixlore.dev>
+In-Reply-To: <117717@nixpkgs.nixlore.dev>
+References: <117717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117745/commits/d115f2a269ced4b53c277933a8d7a4d43a3426c7
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117717#issuecomment-808617992
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/attr/default.nix   |   9 +-
- pkgs/development/libraries/attr/syscall.patch | 120 ------------------
- 2 files changed, 2 insertions(+), 127 deletions(-)
- delete mode 100644 pkgs/development/libraries/attr/syscall.patch
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/development/libraries/attr/default.nix b/pkgs/development/libraries/attr/default.nix
-index 3ff021222faa..4ad1525c2e09 100644
---- a/pkgs/development/libraries/attr/default.nix
-+++ b/pkgs/development/libraries/attr/default.nix
-@@ -7,22 +7,17 @@
- 
- stdenv.mkDerivation rec {
-   pname = "attr";
--  version = "2.4.48";
-+  version = "2.5.1";
- 
-   src = fetchurl {
-     url = "mirror://savannah/attr/${pname}-${version}.tar.gz";
--    sha256 = "1rr4adzwax4bzr2c00f06zcsljv5y6p9wymz1g89ww7cb2rp5bay";
-+    sha256 = "1y6sibbkrcjygv8naadnsg6xmsqwfh6cwrqk01l0v2i5kfacdqds";
-   };
- 
-   outputs = [ "bin" "dev" "out" "man" "doc" ];
- 
-   nativeBuildInputs = [ gettext ];
- 
--  patches = [
--    # fix fakechroot: https://github.com/dex4er/fakechroot/issues/57
--    ./syscall.patch
--  ];
--
-   postPatch = ''
-     for script in install-sh include/install-sh; do
-       patchShebangs $script
-diff --git a/pkgs/development/libraries/attr/syscall.patch b/pkgs/development/libraries/attr/syscall.patch
-deleted file mode 100644
-index be2cfb3928b4..000000000000
---- a/pkgs/development/libraries/attr/syscall.patch
-+++ /dev/null
-@@ -1,120 +0,0 @@
--From 14adc898a36948267bfe5c63b399996879e94c98 Mon Sep 17 00:00:00 2001
--From: Andreas Gruenbacher <agruenba@redhat.com>
--Date: Fri, 17 Aug 2018 14:07:31 +0200
--Subject: Switch back to syscall()
--
--Switch back to syscall() for the *xattr system calls.  The current
--mechanism of forwarding those calls to glibc breaks libraries like
--libfakeroot (fakeroot) and libasan (the gcc address sanitizer; gcc
---fsanitize=address).
--
--Those libraries provide wrappers for functions defined in other shared
--libraries, usually glibc, do their own processing, and forward calls to
--the original symbols looke dup via dlsym(RTLD_NEXT, "symbol_name").  In
--our case, dlsym returns the libattr_*xattr wrappers.  However, when our
--wrappers try calling glibc, they end up calling the libfakeroot /
--libasan wrappers instead because those override the original symbols =>
--recursion.
--
--The libattr_*xattr wrappers will only be used when symbols are looked up
--at runtime (dlopen / dlsym).  Programs linking against libattr will
--directly use the glibc provided symbols.  Therefore, the slightly worse
--performance of syscall() won't affect any of the "normal" users of
--libattr.
-----
-- libattr/syscalls.c | 26 ++++++++++++++------------
-- 1 file changed, 14 insertions(+), 12 deletions(-)
--
--diff --git a/libattr/syscalls.c b/libattr/syscalls.c
--index 3013aa0..721ad7f 100644
----- a/libattr/syscalls.c
--+++ b/libattr/syscalls.c
--@@ -22,6 +22,8 @@
-- 
-- #include "config.h"
-- 
--+#include <unistd.h>
--+#include <sys/syscall.h>
-- #include <sys/xattr.h>
-- 
-- #ifdef HAVE_VISIBILITY_ATTRIBUTE
--@@ -31,67 +33,67 @@
-- int libattr_setxattr(const char *path, const char *name,
-- 		     void *value, size_t size, int flags)
-- {
---	return setxattr(path, name, value, size, flags);
--+	return syscall(__NR_setxattr, path, name, value, size, flags);
-- }
-- 
-- int libattr_lsetxattr(const char *path, const char *name,
-- 		      void *value, size_t size, int flags)
-- {
---	return lsetxattr(path, name, value, size, flags);
--+	return syscall(__NR_lsetxattr, path, name, value, size, flags);
-- }
-- 
-- int libattr_fsetxattr(int filedes, const char *name,
-- 		      void *value, size_t size, int flags)
-- {
---	return fsetxattr(filedes, name, value, size, flags);
--+	return syscall(__NR_fsetxattr, filedes, name, value, size, flags);
-- }
-- 
-- ssize_t libattr_getxattr(const char *path, const char *name,
-- 			 void *value, size_t size)
-- {
---	return getxattr(path, name, value, size);
--+	return syscall(__NR_getxattr, path, name, value, size);
-- }
-- 
-- ssize_t libattr_lgetxattr(const char *path, const char *name,
-- 			  void *value, size_t size)
-- {
---	return lgetxattr(path, name, value, size);
--+	return syscall(__NR_lgetxattr, path, name, value, size);
-- }
-- 
-- ssize_t libattr_fgetxattr(int filedes, const char *name,
-- 			  void *value, size_t size)
-- {
---	return fgetxattr(filedes, name, value, size);
--+	return syscall(__NR_fgetxattr, filedes, name, value, size);
-- }
-- 
-- ssize_t libattr_listxattr(const char *path, char *list, size_t size)
-- {
---	return listxattr(path, list, size);
--+	return syscall(__NR_listxattr, path, list, size);
-- }
-- 
-- ssize_t libattr_llistxattr(const char *path, char *list, size_t size)
-- {
---	return llistxattr(path, list, size);
--+	return syscall(__NR_llistxattr, path, list, size);
-- }
-- 
-- ssize_t libattr_flistxattr(int filedes, char *list, size_t size)
-- {
---	return flistxattr(filedes, list, size);
--+	return syscall(__NR_flistxattr, filedes, list, size);
-- }
-- 
-- int libattr_removexattr(const char *path, const char *name)
-- {
---	return removexattr(path, name);
--+	return syscall(__NR_removexattr, path, name);
-- }
-- 
-- int libattr_lremovexattr(const char *path, const char *name)
-- {
---	return lremovexattr(path, name);
--+	return syscall(__NR_lremovexattr, path, name);
-- }
-- 
-- int libattr_fremovexattr(int filedes, const char *name)
-- {
---	return fremovexattr(filedes, name);
--+	return syscall(__NR_fremovexattr, filedes, name);
-- }
-- 
-- #ifdef HAVE_VISIBILITY_ATTRIBUTE
+Result of `nixpkgs-review pr 117717` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+6 packages marked as broken and skipped:
+
+- aqemu
+- linuxPackages-libre.virtualbox
+- linuxPackages_hardkernel_4_14.virtualbox
+- linuxPackages_hardkernel_latest.virtualbox
+- linuxPackages_latest-libre.virtualbox
+- multibootusb
+
+1 package blacklisted:
+
+- tests.nixos-functions.nixosTest-test
+
+  36 packages failed to build and already failed to build on hydra master:
+
+- alpine-make-vm-image: log was empty
+- cloud-init: log was empty
+- cloud-utils: log was empty
+- cot: log was empty
+- libguestfs: log was empty
+- linuxPackages.virtualbox: log was empty
+- linuxPackages_4_14.virtualbox: log was empty
+- linuxPackages_4_19.virtualbox: log was empty
+- linuxPackages_4_4.virtualbox: log was empty
+- linuxPackages_4_9.virtualbox: log was empty
+- linuxPackages_5_10.virtualbox: log was empty
+- linuxPackages_5_11.virtualbox: log was empty
+- linuxPackages_hardened.virtualbox: log was empty
+- linuxPackages_latest_hardened.virtualbox: log was empty
+- linuxPackages_latest_xen_dom0.virtualbox: log was empty
+- linuxPackages_latest_xen_dom0_hardened.virtualbox: log was empty
+- linuxPackages_lqx.virtualbox: log was empty
+- linuxPackages_testing_bcachefs.virtualbox: log was empty
+- linuxPackages_xen_dom0.virtualbox: log was empty
+- linuxPackages_xen_dom0_hardened.virtualbox: log was empty
+- linuxPackages_zen.virtualbox: log was empty
+- open-watcom-bin: log was empty
+- out-of-tree: log was empty
+- python38Packages.guestfs: log was empty
+- python39Packages.cot: log was empty
+- python39Packages.guestfs: log was empty
+- qemu: plain log <https://termbin.com/bgq0>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/5c80a0ec79836de1b4c3a2334ac2b236/raw/index.html>
+- qemu-utils: log was empty
+- qemu_xen: log was empty
+- qemu_xen-light: log was empty
+- qtemu: log was empty
+- solo5: log was empty
+- vagrant: log was empty
+- virtualbox: log was empty
+- virtualboxHardened: log was empty
+- virtualboxHeadless: log was empty
+
+  8 packages failed to build and are new build failures:
+
+- (python38Packages.cot): log was empty
+- (linuxPackages_5_4.virtualbox): log was empty
+- (linuxPackages_latest.virtualbox): log was empty
+- qemu_kvm: log was empty
+- qemu_test: log was empty
+- (qemu_xen_4_10): log was empty
+- (qemu_xen_4_10-light): log was empty
+- virtualboxWithExtpack: log was empty
