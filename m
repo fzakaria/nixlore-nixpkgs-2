@@ -1,47 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oil: 0.8.7 -> 0.8.8
-Date: Sat, 27 Mar 2021 17:32:00 +0000
-Message-ID: <117634.r622688266@nixpkgs.nixlore.dev>
-In-Reply-To: <117634@nixpkgs.nixlore.dev>
-References: <117634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosign: init at 0.1.0
+Date: Sat, 27 Mar 2021 17:32:23 +0000
+Message-ID: <117812.c808766649@nixpkgs.nixlore.dev>
+In-Reply-To: <117812@nixpkgs.nixlore.dev>
+References: <117812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117634#pullrequestreview-622688266
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117812#issuecomment-808766649
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> You forgot to add the derivation, pkgs/tools/security/cosign does not exist in your commit or on master. nixpkgs-review fails spectacularly.
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/117634#issuecomment-808765569)
-- [ ] all depending packages build
-- [x] tested on x86_64
-
-```bash
-...ew/pr-117634]$ ./results/oil/bin/oil
-oil$ help
- help 
-
-help oil             # list Oil language help topics
-help osh             # list OSH language help topics
-
-help TOPIC           # show help on a given topic
-
-help osh-usage       # same as osh --help
-help oil-usage       # same as oil --help
-
-View on the web:
-https://www.oilshell.org/release/$VERSION/doc/
-
-oil$ help oil
- Overview 
-
-  [Usage]         bundle-usage   oil-usage
-  [Oil Lexing]    docstring ###    X single-command ...
-[...]
-```
-
-Update looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Thanks, a `git add` later here we go again :smile:
