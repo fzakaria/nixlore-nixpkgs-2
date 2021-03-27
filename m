@@ -1,28 +1,31 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] protonmail-bridge: 1.5.0 -> 1.6.9
-Date: Sat, 27 Mar 2021 17:52:31 +0000
-Message-ID: <117814.c808769401@nixpkgs.nixlore.dev>
-In-Reply-To: <117814@nixpkgs.nixlore.dev>
-References: <117814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deltachat-electron: 1.15.3 -> 1.15.5
+Date: Sat, 27 Mar 2021 17:53:22 +0000
+Message-ID: <117816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117814#issuecomment-808769401
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117816
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->     * warning: [unclear-gpl](https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md)
->       `gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
->       Near pkgs/applications/networking/protonmail-bridge/default.nix:33:5:
->       ```
->          |
->       33 |     license = licenses.gpl3;
->          |     ^
->       ```
+###### Motivation for this change
 
-Seems like they use **gpl3Plus**. @thyol mind fixing that in a separate commit (same PR just another commit).
+###### Things done
 
-Excerpt from https://github.com/ProtonMail/proton-bridge/blob/master/COPYING_NOTES.md
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> ProtonMail Bridge is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117816
+base-commit: 1433dad051b601261d39de1bbb63dc030018efd7
