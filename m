@@ -1,29 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chezmoi: 2.0.3 -> 2.0.4
-Date: Sat, 27 Mar 2021 15:12:27 +0000
-Message-ID: <117762.r622657344@nixpkgs.nixlore.dev>
-In-Reply-To: <117762@nixpkgs.nixlore.dev>
-References: <117762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazydocker: 0.10 -> 0.12
+Date: Sat, 27 Mar 2021 15:12:30 +0000
+Message-ID: <117797.r622657353@nixpkgs.nixlore.dev>
+In-Reply-To: <117797@nixpkgs.nixlore.dev>
+References: <117797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117762#pullrequestreview-622657344
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117797#pullrequestreview-622657353
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/117762#issuecomment-808746966)
-- [ ] all depending packages build
-- [x] tested on x86_64
+:+1: diff LGTM
+:+1: commit LGTM
 
-```bash
-...ew/pr-117762]$ ./results/chezmoi/bin/chezmoi init
-Initialized empty Git repository in /home/nix-pkgs/.local/share/chezmoi/.git/
-[...]
-```
+:heavy_check_mark: smoke-tested (application seems to work)
 
-Update looks good to me.
+:shipit: Ship it!
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: das-g <das-g@users.noreply.github.com>
