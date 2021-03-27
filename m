@@ -1,33 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calc: 2.12.9.0 -> 2.12.9.1
-Date: Sat, 27 Mar 2021 08:32:46 +0000
-Message-ID: <117760.r622632116@nixpkgs.nixlore.dev>
-In-Reply-To: <117760@nixpkgs.nixlore.dev>
-References: <117760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeql: 2.4.6 -> 2.5.0
+Date: Sat, 27 Mar 2021 08:41:24 +0000
+Message-ID: <117763.c808692506@nixpkgs.nixlore.dev>
+In-Reply-To: <117763@nixpkgs.nixlore.dev>
+References: <117763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117760#pullrequestreview-622632116
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117763#issuecomment-808692506
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 117763` at 4d1b488f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/117760#issuecomment-808690329)
-- [ ] all depending packages build
-- [x] tested on x86_64
+  1 package built successfully:
 
-```bash
-...ew/pr-117760]$ ./results/calc/bin/calc 
-C-style arbitrary precision calculator (version 2.12.9.1)
-Calc is open software. For license details type:  help copyright
-[Type "exit" to exit, or "help" for help.]
+- codeql
 
-; 4*4+4
-        20
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/tools/analysis/codeql/default.nix:42:3:
 ```
-
-Update looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+   |
+42 |   installPhase = ''
+   |   ^
+```
