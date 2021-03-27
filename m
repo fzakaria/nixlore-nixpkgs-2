@@ -1,22 +1,17 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.envisage: 4.9.2 -> 5.0.0
-Date: Sat, 27 Mar 2021 00:36:19 +0000
-Message-ID: <117719.rc602643305@nixpkgs.nixlore.dev>
-In-Reply-To: <117719.rc602519146@nixpkgs.nixlore.dev>
-References: <117719@nixpkgs.nixlore.dev> <117719.rc602519146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] isso: 0.12.4 -> 0.12.5
+Date: Sat, 27 Mar 2021 00:49:35 +0000
+Message-ID: <117582.c808607097@nixpkgs.nixlore.dev>
+In-Reply-To: <117582@nixpkgs.nixlore.dev>
+References: <117582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117719#discussion_r602643305
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117582#issuecomment-808607097
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/apptools/default.nix b/pkgs/development/python-modules/apptools/default.nix
-> @@ -17,7 +17,6 @@ buildPythonPackage rec {
->      configobj
->      six
->      traitsui
-> -  ] ++ lib.optionals (pythonOlder "3.9") [
+> @dotlambda right, buildInputs is the wrong place, it should be in _native_BuildInputs (setup_requires). Fixed.
 
-https://github.com/enthought/apptools/pull/284
+Wouldn't that cause cross compile issues?
