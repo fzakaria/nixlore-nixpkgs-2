@@ -1,36 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.croniter: 1.0.9 -> 1.0.10
-Date: Sat, 27 Mar 2021 01:02:14 +0000
-Message-ID: <117742.patch.40eafca64ba2@nixpkgs.nixlore.dev>
-In-Reply-To: <117742@nixpkgs.nixlore.dev>
-References: <117742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.ldap: unbreak
+Date: Sat, 27 Mar 2021 01:06:57 +0000
+Message-ID: <117614.rc602647438@nixpkgs.nixlore.dev>
+In-Reply-To: <117614.rc602109514@nixpkgs.nixlore.dev>
+References: <117614@nixpkgs.nixlore.dev> <117614.rc602109514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117742/commits/40eafca64ba22e69f4377fcc1bcdce41d9015402
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117614#discussion_r602647438
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/croniter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/ldap/default.nix b/pkgs/development/python-modules/ldap/default.nix
+> @@ -13,18 +13,23 @@ buildPythonPackage rec {
+> [...]
+> +    ${pytest}/bin/py.test
+> +  '' else ''
+> +    python -bb -Werror -m unittest discover -v -s Tests -p 't_*'
+> +  '') + ''
+> +    runHook postCheck
+>    '';
+>  
+>    doCheck = !stdenv.isDarwin;
 
-diff --git a/pkgs/development/python-modules/croniter/default.nix b/pkgs/development/python-modules/croniter/default.nix
-index 577fef8d79d9..bd70112b390f 100644
---- a/pkgs/development/python-modules/croniter/default.nix
-+++ b/pkgs/development/python-modules/croniter/default.nix
-@@ -10,11 +10,11 @@
- 
- buildPythonPackage rec {
-   pname = "croniter";
--  version = "1.0.9";
-+  version = "1.0.10";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "708532f70584207e23ef2989ca40f367e6238bfe050133a1aff43e1e0e6f6092";
-+    sha256 = "364c48e393060295c3161588a6556d5c890b5c34299973c393adbe4488ca1ecb";
-   };
- 
-   propagatedBuildInputs = [
+```
+======= 2 failed, 98 passed, 6 skipped, 1 xfailed, 185 errors in 38.98s ========
+```
+
+Basically all failing tests fail with ``RuntimeError: slapd exited before opening port``.
