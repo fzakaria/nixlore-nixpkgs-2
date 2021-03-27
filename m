@@ -1,39 +1,34 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thyol" <thyol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dulwich: 0.20.20 -> 0.20.21
-Date: Sat, 27 Mar 2021 20:41:12 +0000
-Message-ID: <117834.c808799609@nixpkgs.nixlore.dev>
-In-Reply-To: <117834@nixpkgs.nixlore.dev>
-References: <117834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tor-browser-bundle-bin: 10.0.13 -> 10.0.14
+Date: Sat, 27 Mar 2021 21:00:45 +0000
+Message-ID: <117836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117834#issuecomment-808799609
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117836
+X-GitHub-Login: thyol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117834` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+https://blog.torproject.org/new-release-tor-browser-10014
 
-  21 packages built:
+###### Things done
 
-- breezy (python38Packages.breezy)
-- cabal2nix
-- dep2nix
-- devpi-client
-- errbot
-- flatpak-builder
-- hydra-unstable
-- klaus (python38Packages.klaus)
-- nix-prefetch-bzr
-- nix-prefetch-scripts
-- nix-update-source
-- python38Packages.check-manifest
-- python38Packages.dulwich
-- python39Packages.breezy
-- python39Packages.check-manifest
-- python39Packages.dulwich
-- python39Packages.klaus
-- rabbitvcs
-- reno
-- vcstool
-- xandikos
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+    - `./result/bin/` works
+    - `./results/share/tor-browser/` contains executable files which do not work. For example `start-tor-browser` or `updater`.
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117836
+base-commit: 144a997c8e58c996330c1bf4cb78430f3e18a498
