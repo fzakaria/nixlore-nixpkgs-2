@@ -1,13 +1,13 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/netdata: add config option for disabling analytics
-Date: Sat, 27 Mar 2021 16:23:59 +0000
-Message-ID: <97361.rc602738531@nixpkgs.nixlore.dev>
-In-Reply-To: <97361.patch.28ed298dcdaf@nixpkgs.nixlore.dev>
-References: <97361@nixpkgs.nixlore.dev> <97361.patch.28ed298dcdaf@nixpkgs.nixlore.dev>
+Date: Sat, 27 Mar 2021 16:40:08 +0000
+Message-ID: <97361.rc602743869@nixpkgs.nixlore.dev>
+In-Reply-To: <97361.rc602738531@nixpkgs.nixlore.dev>
+References: <97361@nixpkgs.nixlore.dev> <97361.rc602738531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97361#discussion_r602738531
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97361#discussion_r602743869
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        type = types.bool;
 > +        default = true;
 
-I think we should default to `false` regardless of what upstream's default behavior is.
+I'd tend to agree, but I didn't really want to introduce an opinionated choice like that in absence of existing policy (unless that exists and I missed it).
 
-This tracking may be anonymous to Netdata Inc., but Google Analytics (or whatever service they'll use) still needs to collect user related data which may even be a legal issue in the EU.
-
-IMO we shouldn't have services in nixpkgs which track users for the benefit of some third party.
+People in the #nixos IRC channel also seemed to be of the opinion it should default to false, too, so I'll change it unless there's some objection.
