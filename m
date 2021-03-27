@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] miller: 5.10.1 -> 5.10.2
-Date: Sat, 27 Mar 2021 16:19:24 +0000
-Message-ID: <117804.patch.18e1c89455b9@nixpkgs.nixlore.dev>
-In-Reply-To: <117804@nixpkgs.nixlore.dev>
-References: <117804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rekor-cli, rekor-server: init at 0.1.1
+Date: Sat, 27 Mar 2021 16:24:17 +0000
+Message-ID: <117805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117804/commits/18e1c89455b90e6f629d95c3fd0bfd6543ae7b78
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117805
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/miller/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/text/miller/default.nix b/pkgs/tools/text/miller/default.nix
-index 383c3603bc89..670c0612b391 100644
---- a/pkgs/tools/text/miller/default.nix
-+++ b/pkgs/tools/text/miller/default.nix
-@@ -3,13 +3,13 @@
- stdenv.mkDerivation rec {
-   pname = "miller";
- 
--  version = "5.10.1";
-+  version = "5.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "johnkerl";
-     repo = "miller";
-     rev = "v${version}";
--    sha256 = "sha256-S3OGc7rirNkP5aSnaASP6n7b7zYHSaDDWRVRWWTM2hc=";
-+    sha256 = "sha256-NI57U3FpUfQ6ouBEYrzzG+9kpL58BD4HoAuRAFJMO9k=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook flex libtool ];
+Introduce [Rekor CLI and server](https://github.com/sigstore/rekor) at their latest version. Rekor is part of the [sigstore project](https://sigstore.dev/).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117805
+base-commit: d4c397a4ea01f675aaf3e0bb128847745584af80
