@@ -1,22 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.envisage: 4.9.2 -> 5.0.0
-Date: Sat, 27 Mar 2021 00:00:35 +0000
-Message-ID: <117719.rc602637221@nixpkgs.nixlore.dev>
-In-Reply-To: <117719.rc602519146@nixpkgs.nixlore.dev>
-References: <117719@nixpkgs.nixlore.dev> <117719.rc602519146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.zeroconf: 0.28.8 -> 0.29.0
+Date: Sat, 27 Mar 2021 00:01:37 +0000
+Message-ID: <117733.c808596114@nixpkgs.nixlore.dev>
+In-Reply-To: <117733@nixpkgs.nixlore.dev>
+References: <117733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117719#discussion_r602637221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117733#issuecomment-808596114
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/apptools/default.nix b/pkgs/development/python-modules/apptools/default.nix
-> @@ -17,7 +17,6 @@ buildPythonPackage rec {
->      configobj
->      six
->      traitsui
-> -  ] ++ lib.optionals (pythonOlder "3.9") [
-
-Patching here would be the clean solution. Maybe there is already an upstream pr we can fetch? If not I think adding a comment with an upstream issue would be ideal.
+@fabaff Can you take a look at the failing test?
