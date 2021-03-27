@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calc: 2.12.9.0 -> 2.12.9.1
-Date: Sat, 27 Mar 2021 08:29:00 +0000
-Message-ID: <117760.c808690329@nixpkgs.nixlore.dev>
-In-Reply-To: <117760@nixpkgs.nixlore.dev>
-References: <117760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update emacs modes
+Date: Sat, 27 Mar 2021 08:29:58 +0000
+Message-ID: <117764.merged.1616833798@nixpkgs.nixlore.dev>
+In-Reply-To: <117764@nixpkgs.nixlore.dev>
+References: <117764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117760#issuecomment-808690329
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117764
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117760` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- calc
+Merged into master as acda0e451c9f9bd12d455a84e6d8b0e1fe7b1c34.
