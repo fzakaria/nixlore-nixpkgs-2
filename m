@@ -1,28 +1,36 @@
-From: "bfortz" <bfortz@users.noreply.github.com>
+From: "Bernard Fortz" <bernard.fortz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitwig-studio: 3.3.3 -> 3.3.6
-Date: Sat, 27 Mar 2021 14:52:52 +0000
-Message-ID: <117795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitwig-studio: 3.3.3 -> 3.3.6
+Date: Sat, 27 Mar 2021 14:52:53 +0000
+Message-ID: <117795.patch.d1599260b358@nixpkgs.nixlore.dev>
+In-Reply-To: <117795@nixpkgs.nixlore.dev>
+References: <117795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117795/commits/d1599260b358d75b2c999bb368208c561bbe5c2d
 X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117795
-base-commit: 9c76cd2045daf01bd06b3143fd5c57024f85b73b
+ pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
+index 87638ebbe6c4..4e9762b3e703 100644
+--- a/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
++++ b/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bitwig-studio";
+-  version = "3.3.3";
++  version = "3.3.6";
+ 
+   src = fetchurl {
+     url = "https://downloads.bitwig.com/stable/${version}/${pname}-${version}.deb";
+-    sha256 = "sha256-NDkGHJDr6TCHEhgSKK7jLYk5RjGEj8+lDYZ4ywvG20g=";
++    sha256 = "10nf29zr0xg9mxmknkc39jh3y9kpxzy5wg1v0s3kkd180lja9zpn";
+   };
+ 
+   nativeBuildInputs = [ dpkg makeWrapper wrapGAppsHook ];
