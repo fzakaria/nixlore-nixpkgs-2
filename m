@@ -1,25 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Bump (lib)sidplayfp
-Date: Sat, 27 Mar 2021 00:32:01 +0000
-Message-ID: <116826.rc602642639@nixpkgs.nixlore.dev>
-In-Reply-To: <116826@nixpkgs.nixlore.dev>
-References: <116826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] logstash: Use jre11 instead of unsupported jre15 default
+Date: Sat, 27 Mar 2021 01:16:56 +0000
+Message-ID: <116936.rc602648675@nixpkgs.nixlore.dev>
+In-Reply-To: <116936.patch.9011d5975855@nixpkgs.nixlore.dev>
+References: <116936@nixpkgs.nixlore.dev> <116936.patch.9011d5975855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116826#discussion_r602642639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116936#discussion_r602648675
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/mpg123/default.nix b/pkgs/applications/audio/mpg123/default.nix
-> @@ -18,7 +21,8 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/tools/misc/logstash/7.x.nix b/pkgs/tools/misc/logstash/7.x.nix
+> @@ -3,12 +3,13 @@
+> [...]
+> +, nixosTests
+>  , jre
+>  }:
 >  
->    nativeBuildInputs = [ makeWrapper ];
+>  with lib;
 >  
-> -  buildInputs = [ perl ] ++ lib.optional (!stdenv.isDarwin) alsaLib;
-> +  buildInputs = [ perl ] ++ lib.optional (!stdenv.isDarwin) alsaLib
+> -stdenv.mkDerivation rec {
+> +let this = stdenv.mkDerivation rec {
 
-```suggestion
-  buildInputs = [ perl ] ++ lib.optionals !stdenv.isDarwin [ alsaLib ]
-```
+I am not sure why we need the let in here. Do I miss something?
