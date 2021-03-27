@@ -1,74 +1,37 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graylog: improve JRE handling
-Date: Sat, 27 Mar 2021 17:10:55 +0000
-Message-ID: <117809.patch.22de3c19e765@nixpkgs.nixlore.dev>
-In-Reply-To: <117809@nixpkgs.nixlore.dev>
-References: <117809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] python3Packages.pygments: add patch for CVE-2021-27291
+Date: Sat, 27 Mar 2021 17:14:24 +0000
+Message-ID: <117810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117809/commits/22de3c19e765088f8dfd243e9bbd95330d7d8a10
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117810
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the upstream graylogctl script will prefer finding its java
-executable based on JAVA_HOME, we now set this instead of PATH in
-order to allow it to find the JRE. By setting it conditionally on it
-not already being set, we allow selecting a different JRE at runtime.
+###### Motivation for this change
+https://nvd.nist.gov/vuln/detail/CVE-2021-27291
 
-We also explicitly use openjdk11, which supports the
-UseConcMarkSweepGC option which graylog insists on using.
+I'm quite confident in patching this:
+
+ - the changes are entirely changes to regexes, in files which have largely been untouched in 4 years and likely have a fairly stable internal interface.
+ - I've built it successfully with the tests enabled on linux x86_64 and macos 10.14 (I'll do another PR with some hackery to allow us to enable the pygments tests permanently)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/logging/graylog.nix | 6 ++----
- pkgs/tools/misc/graylog/default.nix        | 4 ++--
- 2 files changed, 4 insertions(+), 6 deletions(-)
-
-diff --git a/nixos/modules/services/logging/graylog.nix b/nixos/modules/services/logging/graylog.nix
-index a889a44d4b2b..af70d27fcf99 100644
---- a/nixos/modules/services/logging/graylog.nix
-+++ b/nixos/modules/services/logging/graylog.nix
-@@ -39,7 +39,6 @@ in
-         type = types.package;
-         default = pkgs.graylog;
-         defaultText = "pkgs.graylog";
--        example = literalExample "pkgs.graylog";
-         description = "Graylog package to use.";
-       };
- 
-@@ -138,14 +137,13 @@ in
-       "d '${cfg.messageJournalDir}' - ${cfg.user} - - -"
-     ];
- 
--    systemd.services.graylog = with pkgs; {
-+    systemd.services.graylog = {
-       description = "Graylog Server";
-       wantedBy = [ "multi-user.target" ];
-       environment = {
--        JAVA_HOME = jre;
-         GRAYLOG_CONF = "${confFile}";
-       };
--      path = [ pkgs.jre_headless pkgs.which pkgs.procps ];
-+      path = [ pkgs.which pkgs.procps ];
-       preStart = ''
-         rm -rf /var/lib/graylog/plugins || true
-         mkdir -p /var/lib/graylog/plugins -m 755
-diff --git a/pkgs/tools/misc/graylog/default.nix b/pkgs/tools/misc/graylog/default.nix
-index 8ebb2924b036..b41cc9cb0699 100644
---- a/pkgs/tools/misc/graylog/default.nix
-+++ b/pkgs/tools/misc/graylog/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, makeWrapper, jre_headless, nixosTests }:
-+{ lib, stdenv, fetchurl, makeWrapper, openjdk11_headless, nixosTests }:
- 
- stdenv.mkDerivation rec {
-   pname = "graylog";
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-   dontStrip = true;
- 
-   nativeBuildInputs = [ makeWrapper ];
--  makeWrapperArgs = [ "--prefix" "PATH" ":" "${jre_headless}/bin" ];
-+  makeWrapperArgs = [ "--set-default" "JAVA_HOME" "${openjdk11_headless}" ];
- 
-   passthru.tests = { inherit (nixosTests) graylog; };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/117810
+base-commit: 3deaa4b1b12eb1575abfeec8e0bd06a85d50ccfb
