@@ -1,13 +1,13 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] buildMix: fix: initial try
-Date: Sat, 27 Mar 2021 09:47:37 +0000
-Message-ID: <112477.rc602697672@nixpkgs.nixlore.dev>
+Date: Sat, 27 Mar 2021 09:47:59 +0000
+Message-ID: <112477.rc602697704@nixpkgs.nixlore.dev>
 In-Reply-To: <112477.rc602145574@nixpkgs.nixlore.dev>
 References: <112477@nixpkgs.nixlore.dev> <112477.rc602145574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477#discussion_r602697672
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477#discussion_r602697704
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,23 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +stdenv.mkDerivation (overridable // {
 > +  dontStrip = true;
 
-Here are my results, without stripping here is 
-```
-❯ nix path-info -S ./result
-/nix/store/fxzn5apn67lzd9gld9sgz82r3nmlk4n1-union-0.0.1   395793768
-```
-removing the `dontStrip = true`, here is what I get
-```
-/nix/store/qngs2vdzzj3claxbji2w96prrhgpjh1n-union-0.0.1   395791768
-```
-I can confirm the stripping ran since I have the additional line
-```
-strip is /nix/store/vvqjg5dk383chp7bsyhkkvxyv45yipfh-cctools-binutils-darwin-949.0.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/qngs2vdzzj3claxbji2w96prrhgpjh1n-union-0.0.1/lib  /nix/store/qngs2vdzzj3claxbji2w96prrhgpjh1n-union-0.0.1/bin
-```
+In any BEAM related release form, there is no need to do stripping.
 
-I have to say i don't understand why the stripping didn't work. Perhaps it's to do with the fact that the default stripper doesn't know how to strip a release binary.
+BEAM modules can't/shouldn't be stripped after the fact, as that would invalidate their checksum if not done correctly, instead they should be compiled with appropriate settings before hand. At least `mix` would not include debug symbols by default in a production release.
 
-I'm open if you have other suggestions, but otherwise I would say that we should leave it.
+Also the only ELF binaries and libraries that would get included and that could regular `strip` handle are exactly those from the buildtime (they are *copied*).
 
-@SuperSandro2000 let me know.
+Either these are already stripped or they are passed in in their unstripped version on the packagers behalf. We should not override the packagers decission with an explicit flag that the packager needs to override to keep the explicitely activated debug symbols of the runtime.
