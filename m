@@ -1,19 +1,22 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.zeroconf: 0.28.8 -> 0.29.0
-Date: Sat, 27 Mar 2021 00:14:51 +0000
-Message-ID: <117733.c808600301@nixpkgs.nixlore.dev>
-In-Reply-To: <117733@nixpkgs.nixlore.dev>
-References: <117733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zgrab2: init at 20210327-17a5257
+Date: Sat, 27 Mar 2021 00:18:19 +0000
+Message-ID: <117739.rc602640438@nixpkgs.nixlore.dev>
+In-Reply-To: <117739.rc602639633@nixpkgs.nixlore.dev>
+References: <117739@nixpkgs.nixlore.dev> <117739.rc602639633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117733#issuecomment-808600301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117739#discussion_r602640438
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @fabaff Can you take a look at the failing test?
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -26692,6 +26692,8 @@ in
+>      autoconf = buildPackages.autoconf269;
+>    };
+>  
+> +  zgrab2 = callPackage ../tools/security/zgrab2 {};
 
-<s>Should be fixed with #117732</s>
-
-`pynetdicom` update included here.
+Update, thanks.
