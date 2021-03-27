@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] kodi.packages.pvr-iptvsimple: 7.4.2 -> 7.5.1
-Date: Sat, 27 Mar 2021 01:17:19 +0000
-Message-ID: <117430.rc602648730@nixpkgs.nixlore.dev>
+Date: Sat, 27 Mar 2021 01:19:14 +0000
+Message-ID: <117430.rc602649011@nixpkgs.nixlore.dev>
 In-Reply-To: <117430.rc600412671@nixpkgs.nixlore.dev>
 References: <117430@nixpkgs.nixlore.dev> <117430.rc600412671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117430#discussion_r602648730
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117430#discussion_r602649011
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  extraBuildInputs = [ bzip2 zlib kodi.ffmpeg ];
 
-Why do we use kodi.ffmpeg instead of pkgs.ffmpeg?
+`kodi` has its own fork of `ffmpeg` which diverges from upstream in significant ways.
