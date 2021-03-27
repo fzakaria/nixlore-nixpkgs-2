@@ -1,34 +1,34 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] util-linux: 2.36.1 -> 2.36.2
-Date: Sat, 27 Mar 2021 00:32:20 +0000
-Message-ID: <117741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] lib.licenses: add bsdOriginalUC (BSD 4-Clause University of California-Specific)
+Date: Sat, 27 Mar 2021 00:32:21 +0000
+Message-ID: <117741.patch.60119f9af51b@nixpkgs.nixlore.dev>
+In-Reply-To: <117741@nixpkgs.nixlore.dev>
+References: <117741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117741/commits/60119f9af51b64eb4e6ac7b7867fdd90f2522124
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream release.
-
-Includes #97952 (cc @uosis)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117741
-base-commit: 83eb697a30e1bc5f5380114d2439b31031fb3e9d
+ lib/licenses.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index 46ac0443a03f..88d598d92079 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -125,6 +125,11 @@ lib.mapAttrs (n: v: v // { shortName = n; }) ({
+     fullName = ''BSD 4-clause "Original" or "Old" License'';
+   };
+ 
++  bsdOriginalUC = spdx {
++    spdxId = "BSD-4-Clause-UC";
++    fullName = "BSD 4-Clause University of California-Specific";
++  };
++
+   bsdProtection = spdx {
+     spdxId = "BSD-Protection";
+     fullName = "BSD Protection License";
