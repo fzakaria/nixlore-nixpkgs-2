@@ -1,48 +1,35 @@
-From: "Fabrizio Lungo" <git@flungo.me>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser-bundle-bin: 10.0.13 -> 10.0.14
-Date: Sat, 27 Mar 2021 21:40:28 +0000
-Message-ID: <117838.patch.1281cec4b7ca@nixpkgs.nixlore.dev>
-In-Reply-To: <117838@nixpkgs.nixlore.dev>
-References: <117838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages_6.llvm-manpages: unbreak
+Date: Sat, 27 Mar 2021 21:41:57 +0000
+Message-ID: <117839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117838/commits/1281cec4b7cab4f838fc2fedaacf261225986d0a
-X-GitHub-Login: flungo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117839
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to latest release.
+enableSharedLibraries defaulted to true which caused a phase to
+try to use the $lib output which doesn't exist for the llvm-manpages
+derivation.
 
-<https://blog.torproject.org/new-release-tor-browser-10014>
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../networking/browsers/tor-browser-bundle-bin/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index 9264bbb15607..20d2c11190ae 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -88,19 +88,19 @@ let
-   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
- 
-   # Upstream source
--  version = "10.0.13";
-+  version = "10.0.14";
- 
-   lang = "en-US";
- 
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz";
--      sha256 = "sha256-KxJKS/ymbkAg8LjMFz3BDSupPk5cNB1pFz9fFyRTndk=";
-+      sha256 = "1c89d2d1081be88903369821c369fbd2d19a4e9c95acab389eaff4b89bfbfce1";
-     };
- 
-     i686-linux = fetchurl {
-       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz";
--      sha256 = "sha256-4glc2qP6AdHtWc8zW+varG30rlAXpeFyKjqDPsmiVfI=";
-+      sha256 = "a668de3c7b28b94c64172965421d3dd8214bad9b80644e601167a189a69623b8";
-     };
-   };
- in
+GitHub: https://github.com/NixOS/nixpkgs/pull/117839
+base-commit: ae73ec2b68cb37166254570ba7fbb352abab2d66
