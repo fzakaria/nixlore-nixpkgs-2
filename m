@@ -1,42 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] agate: 2.5.3 -> 3.0.0
-Date: Sat, 27 Mar 2021 06:24:55 +0000
-Message-ID: <117757.patch.e157c846ce22@nixpkgs.nixlore.dev>
-In-Reply-To: <117757@nixpkgs.nixlore.dev>
-References: <117757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixUnstable: pre20210317_8a5203d -> pre20210326_dd77f71
+Date: Sat, 27 Mar 2021 06:43:11 +0000
+Message-ID: <117758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117757/commits/e157c846ce22bed9daf4b3ce6a35794f344a6053
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117758
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/gemini/agate/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The flakey test was fixed.
 
-diff --git a/pkgs/servers/gemini/agate/default.nix b/pkgs/servers/gemini/agate/default.nix
-index a5028159b04f..48f0b8b75be0 100644
---- a/pkgs/servers/gemini/agate/default.nix
-+++ b/pkgs/servers/gemini/agate/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "agate";
--  version = "2.5.3";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "mbrubeck";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-EhIBkAPy+sZ629yxJ8GCVhEQx7gQypMFYquGpQJkke0=";
-+    sha256 = "sha256-2gtiULRnur8OPjX1/Xp1LTiL8owXt/sQgSGjoS7F9NU=";
-   };
- 
--  cargoSha256 = "sha256-nRrFC/6CgXZR78aJQVw2y2sKUmRpz8Rofo0N4vgeekg=";
-+  cargoSha256 = "sha256-MrUmqawXl3kQKFgJ9bWRHIgvit/fQCLMqoL6kXEF9+k=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ Security ];
- 
+###### Motivation for this change
+
+Supercedes https://github.com/NixOS/nixpkgs/pull/117471.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117758
+base-commit: cadb3d9e19c8c2feae9f0bc6dab9e931299c3f42
