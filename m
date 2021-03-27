@@ -1,21 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Update Gambit, Gerbil, Glow
-Date: Fri, 26 Mar 2021 16:37:09 +0000
-Message-ID: <114449.c808359762@nixpkgs.nixlore.dev>
-In-Reply-To: <114449@nixpkgs.nixlore.dev>
-References: <114449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: fixed building with cliSupport = false
+Date: Sat, 27 Mar 2021 01:37:38 +0000
+Message-ID: <114173.rc602651165@nixpkgs.nixlore.dev>
+In-Reply-To: <114173.patch.a2ed10401b58@nixpkgs.nixlore.dev>
+References: <114173@nixpkgs.nixlore.dev> <114173.patch.a2ed10401b58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114449#issuecomment-808359762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114173#discussion_r602651165
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can I insert a comment to disable the `attribute-typo` warning on line 25 of `.../gambit/build.nix` ? Other warnings were useful, and fixed.
+> diff --git a/pkgs/development/interpreters/php/generic.nix b/pkgs/development/interpreters/php/generic.nix
+> @@ -123,7 +123,9 @@ let
+>                  postBuild = ''
+>                    cp ${extraInit} $out/lib/php.ini
+>  
+> -                  wrapProgram $out/bin/php --set PHP_INI_SCAN_DIR $out/lib
+> +                  if test -e $out/bin/php; then
 
-No, nixpkgs-hammering does not have such a feature right now.
-
-> @SuperSandro2000 should git-version be reported as possible typo when version is also there?
-
-probably not.
+```suggestion
+                  if [[ -e $out/bin/php ]]; then
+```
