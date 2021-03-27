@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.lxml: 4.6.2 -> 4.6.3, addressing CVE-2021-28957
-Date: Sat, 27 Mar 2021 22:31:02 +0000
-Message-ID: <117788.merged.1616884262@nixpkgs.nixlore.dev>
-In-Reply-To: <117788@nixpkgs.nixlore.dev>
-References: <117788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doxygen: 1.8.20 -> 1.9.1
+Date: Sat, 27 Mar 2021 22:31:47 +0000
+Message-ID: <117725.c808811629@nixpkgs.nixlore.dev>
+In-Reply-To: <117725@nixpkgs.nixlore.dev>
+References: <117725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117788
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117725#issuecomment-808811629
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1b44e72fec364d6ae2c234ca16aafe24f63adca6.
+Assuming there are no conflicts you can also rebase onto the merge-base of master and staging, force push that and retarget afterwards. That also shouldn't cause any pings.
