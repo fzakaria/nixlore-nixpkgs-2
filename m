@@ -1,19 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkl: 2020.3.304 -> 2021.1.1.52
-Date: Sat, 27 Mar 2021 20:38:39 +0000
-Message-ID: <117354.r622700299@nixpkgs.nixlore.dev>
-In-Reply-To: <117354@nixpkgs.nixlore.dev>
-References: <117354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Wine update: 6.3 -> 6.4
+Date: Sat, 27 Mar 2021 22:10:00 +0000
+Message-ID: <117120.merged.1616883000@nixpkgs.nixlore.dev>
+In-Reply-To: <117120@nixpkgs.nixlore.dev>
+References: <117120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117354#pullrequestreview-622700299
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117120
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I'd prefer if we could resolve the `tbb` duplication, but that seems OK to do in a follow-up.  Not being able to run `patchelf` on the binary RPaths due to licensing restrictions makes this tricky.
-
-Reviewed-by: bhipple <bhipple@users.noreply.github.com>
+Merged into master as 3b90e8f9dee571d586d90aafb7ba82737fac95aa.
