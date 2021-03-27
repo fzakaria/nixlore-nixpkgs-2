@@ -1,16 +1,27 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] apparmor: try again to fix and improve
-Date: Fri, 26 Mar 2021 06:14:06 +0000
-Message-ID: <101071.c807966103@nixpkgs.nixlore.dev>
-In-Reply-To: <101071@nixpkgs.nixlore.dev>
-References: <101071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] unbound refactor the unit & add systemd support
+Date: Sat, 27 Mar 2021 20:16:44 +0000
+Message-ID: <101218.rc602787524@nixpkgs.nixlore.dev>
+In-Reply-To: <101218.patch.5903ea539513@nixpkgs.nixlore.dev>
+References: <101218@nixpkgs.nixlore.dev> <101218.patch.5903ea539513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101071#issuecomment-807966103
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101218#discussion_r602787524
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, is there anything remaining to be discussed, done or tested to get this PR merged? Please tell me if I've missed something.
-@andir, have I addressed your concerns well enough?
+> diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
+> @@ -31,19 +29,25 @@ let
+> [...]
+>        ${access}
+>        ${trustAnchor}
+> +    ${lib.optionalString (cfg.localControlSocketPath != null) ''
+> +      remote-control:
+> +        control-enable: yes
+> +        control-interface: ${cfg.localControlSocketPath}
+> +    ''}
+>      ${cfg.extraConfig}
+
+Introducing `cfg.localControlSocketPath` made impossible to write `do`-options (like `do-ip6: no`) in `cfg.extraConfig`, because those options must be BEFORE `remote-control`
