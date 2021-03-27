@@ -1,37 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jbang: 0.69.1 -> 0.69.2
-Date: Sat, 27 Mar 2021 14:21:21 +0000
-Message-ID: <117791.patch.3a7d4bc2a891@nixpkgs.nixlore.dev>
-In-Reply-To: <117791@nixpkgs.nixlore.dev>
-References: <117791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.lxml: 4.6.2 -> 4.6.3, addressing CVE-2021-28957
+Date: Sat, 27 Mar 2021 14:23:37 +0000
+Message-ID: <117788.c808740884@nixpkgs.nixlore.dev>
+In-Reply-To: <117788@nixpkgs.nixlore.dev>
+References: <117788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117791/commits/3a7d4bc2a891bdfe6cac687b363a3df4d4917d71
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117788#issuecomment-808740884
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/jbang/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Haven't done a full re-eval yet, have a feeling I'm going to have to retarget this at staging..
 
-diff --git a/pkgs/development/tools/jbang/default.nix b/pkgs/development/tools/jbang/default.nix
-index 4c35aaaae05a..de3672df3d9d 100644
---- a/pkgs/development/tools/jbang/default.nix
-+++ b/pkgs/development/tools/jbang/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, lib, fetchzip, jdk, makeWrapper, coreutils, curl }:
- 
- stdenv.mkDerivation rec {
--  version = "0.69.1";
-+  version = "0.69.2";
-   pname = "jbang";
- 
-   src = fetchzip {
-     url = "https://github.com/jbangdev/jbang/releases/download/v${version}/${pname}-${version}.tar";
--    sha256 = "sha256-FuwivcF1SpGbLcoQshVNSWSQ7PgWC0XPCQF+i9zHb/w=";
-+    sha256 = "sha256-MsVmsZOupkJWGyoTxxQavcO78X4MMuIqJXaPSbd/Tgg=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Yep! Looks fine apart from that.
+
+https://github.com/lxml/lxml/compare/lxml-4.6.2...lxml-4.6.3
