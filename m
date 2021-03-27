@@ -1,38 +1,22 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.appindicator: 35 -> 36
-Date: Sat, 27 Mar 2021 19:24:49 +0000
-Message-ID: <117830.patch.426a64fafd81@nixpkgs.nixlore.dev>
-In-Reply-To: <117830@nixpkgs.nixlore.dev>
-References: <117830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vendir: init at 0.17.0
+Date: Sat, 27 Mar 2021 19:28:03 +0000
+Message-ID: <117824.rc602782796@nixpkgs.nixlore.dev>
+In-Reply-To: <117824.patch.ffe0408224d1@nixpkgs.nixlore.dev>
+References: <117824@nixpkgs.nixlore.dev> <117824.patch.ffe0408224d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117830/commits/426a64fafd818eac518a59a2abcb5661b581f170
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117824#discussion_r602782796
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/extensions/appindicator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -8327,6 +8327,12 @@
+>      githubId = 4958190;
+>      name = "Rushmore Mushambi";
+>    };
+> +  russell = {
 
-diff --git a/pkgs/desktops/gnome-3/extensions/appindicator/default.nix b/pkgs/desktops/gnome-3/extensions/appindicator/default.nix
-index 24709d0f2a20..aaf8c92c672d 100644
---- a/pkgs/desktops/gnome-3/extensions/appindicator/default.nix
-+++ b/pkgs/desktops/gnome-3/extensions/appindicator/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-shell-extension-appindicator";
--  version = "35";
-+  version = "36";
- 
-   src = fetchFromGitHub {
-     owner = "Ubuntu";
-     repo = "gnome-shell-extension-appindicator";
-     rev = "v${version}";
--    sha256 = "sha256-xVoXVVEULZZnoYEXl1x96Tjs8hOvs9/sOAUVMj9kKCo=";
-+    sha256 = "1nx1lgrrp3w5z5hymb91frjdvdkk7x677my5v4jjd330ihqa02dq";
-   };
- 
-   # This package has a Makefile, but it's used for building a zip for
+Please put this into a separate commit with the message ``maintainers: add russell``.
