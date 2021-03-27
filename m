@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tabnine: 3.2.64 -> 3.3.101
-Date: Sat, 27 Mar 2021 19:48:57 +0000
-Message-ID: <117831.c808793193@nixpkgs.nixlore.dev>
-In-Reply-To: <117831@nixpkgs.nixlore.dev>
-References: <117831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: 7.5.2 -> 7.5.3
+Date: Sat, 27 Mar 2021 19:49:15 +0000
+Message-ID: <117828.merged.1616874555@nixpkgs.nixlore.dev>
+In-Reply-To: <117828@nixpkgs.nixlore.dev>
+References: <117828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117831#issuecomment-808793193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117828
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Merged into master as 624896444ad58a599e061e3ccb9e2e7ce3d84c32.
