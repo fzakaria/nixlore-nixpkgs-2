@@ -1,79 +1,103 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/jmusicbot: init
+Subject: [PATCH 1/1] factorio: 1.1.27 -> 1.1.30
 Date: Sat, 27 Mar 2021 22:37:05 +0000
-Message-ID: <117847.patch.d8a43688c9de@nixpkgs.nixlore.dev>
-In-Reply-To: <117847@nixpkgs.nixlore.dev>
-References: <117847@nixpkgs.nixlore.dev>
+Message-ID: <117848.patch.f94168c983a1@nixpkgs.nixlore.dev>
+In-Reply-To: <117848@nixpkgs.nixlore.dev>
+References: <117848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117847/commits/d8a43688c9de7056b70e1d543838cb5db4d0e585
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117848/commits/f94168c983a19956bc76eb0ccaa618a36f476761
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix              |  1 +
- nixos/modules/services/audio/jmusicbot.nix | 41 ++++++++++++++++++++++
- 2 files changed, 42 insertions(+)
- create mode 100644 nixos/modules/services/audio/jmusicbot.nix
+ pkgs/games/factorio/versions.json | 48 +++++++++++++++----------------
+ 1 file changed, 24 insertions(+), 24 deletions(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 6524cc62bb75..568a0c51daeb 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -231,6 +231,7 @@
-   ./services/audio/alsa.nix
-   ./services/audio/jack.nix
-   ./services/audio/icecast.nix
-+  ./services/audio/jmusicbot.nix
-   ./services/audio/liquidsoap.nix
-   ./services/audio/mpd.nix
-   ./services/audio/mpdscribble.nix
-diff --git a/nixos/modules/services/audio/jmusicbot.nix b/nixos/modules/services/audio/jmusicbot.nix
-new file mode 100644
-index 000000000000..f573bd2ab8dd
---- /dev/null
-+++ b/nixos/modules/services/audio/jmusicbot.nix
-@@ -0,0 +1,41 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+let
-+  cfg = config.services.jmusicbot;
-+in
-+{
-+  options = {
-+    services.jmusicbot = {
-+      enable = mkEnableOption "jmusicbot, a Discord music bot that's easy to set up and run yourself";
-+
-+      stateDir = mkOption {
-+        type = types.path;
-+        description = ''
-+          The directory where config.txt and serversettings.json is saved.
-+          If left as the default value this directory will automatically be created before JMusicBot starts, otherwise the sysadmin is responsible for ensuring the directory exists with appropriate ownership and permissions.
-+          Untouched by the value of this option config.txt needs to be placed manually into this directory.
-+        '';
-+        default = "/var/lib/jmusicbot/";
-+      };
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    systemd.services.jmusicbot = {
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "network-online.target" ];
-+      description = "Discord music bot that's easy to set up and run yourself!";
-+      serviceConfig = mkMerge [{
-+        ExecStart = "${pkgs.jmusicbot}/bin/JMusicBot";
-+        WorkingDirectory = cfg.stateDir;
-+        Restart = "always";
-+        RestartSec = 20;
-+        DynamicUser = true;
-+      }
-+        (mkIf (cfg.stateDir == "/var/lib/jmusicbot") { StateDirectory = "jmusicbot"; })];
-+    };
-+  };
-+
-+  meta.maintainers = with maintainers; [ SuperSandro2000 ];
-+}
+diff --git a/pkgs/games/factorio/versions.json b/pkgs/games/factorio/versions.json
+index 1f8b20102261..6460e262d0d2 100644
+--- a/pkgs/games/factorio/versions.json
++++ b/pkgs/games/factorio/versions.json
+@@ -2,56 +2,56 @@
+   "x86_64-linux": {
+     "alpha": {
+       "experimental": {
+-        "name": "factorio_alpha_x64-1.1.27.tar.xz",
++        "name": "factorio_alpha_x64-1.1.30.tar.xz",
+         "needsAuth": true,
+-        "sha256": "0s8qnr2p819r4pjby71jp5in679yvsz235iy1csmjjm2d2q6igln",
++        "sha256": "14mcf9pj6s5ms2hl68n3r5jk1q5y2qzw88wiahsb5plkv9qyqyp6",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.27/alpha/linux64",
+-        "version": "1.1.27"
++        "url": "https://factorio.com/get-download/1.1.30/alpha/linux64",
++        "version": "1.1.30"
+       },
+       "stable": {
+-        "name": "factorio_alpha_x64-1.1.27.tar.xz",
++        "name": "factorio_alpha_x64-1.1.30.tar.xz",
+         "needsAuth": true,
+-        "sha256": "0s8qnr2p819r4pjby71jp5in679yvsz235iy1csmjjm2d2q6igln",
++        "sha256": "14mcf9pj6s5ms2hl68n3r5jk1q5y2qzw88wiahsb5plkv9qyqyp6",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.27/alpha/linux64",
+-        "version": "1.1.27"
++        "url": "https://factorio.com/get-download/1.1.30/alpha/linux64",
++        "version": "1.1.30"
+       }
+     },
+     "demo": {
+       "experimental": {
+-        "name": "factorio_demo_x64-1.1.27.tar.xz",
++        "name": "factorio_demo_x64-1.1.30.tar.xz",
+         "needsAuth": false,
+-        "sha256": "0cgnv6w8bxxskf0gxqcg9hq0zl4idnwh5d61b0510axah1m6i57z",
++        "sha256": "1b3na8xn9lhlvrsd6hxr130nf9p81s26n25a4qdgkczz6waysgjv",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.27/demo/linux64",
+-        "version": "1.1.27"
++        "url": "https://factorio.com/get-download/1.1.30/demo/linux64",
++        "version": "1.1.30"
+       },
+       "stable": {
+-        "name": "factorio_demo_x64-1.1.27.tar.xz",
++        "name": "factorio_demo_x64-1.1.30.tar.xz",
+         "needsAuth": false,
+-        "sha256": "0cgnv6w8bxxskf0gxqcg9hq0zl4idnwh5d61b0510axah1m6i57z",
++        "sha256": "1b3na8xn9lhlvrsd6hxr130nf9p81s26n25a4qdgkczz6waysgjv",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.27/demo/linux64",
+-        "version": "1.1.27"
++        "url": "https://factorio.com/get-download/1.1.30/demo/linux64",
++        "version": "1.1.30"
+       }
+     },
+     "headless": {
+       "experimental": {
+-        "name": "factorio_headless_x64-1.1.27.tar.xz",
++        "name": "factorio_headless_x64-1.1.30.tar.xz",
+         "needsAuth": false,
+-        "sha256": "08bny927jiph0zj101yx2wirm16194sap3ifk9rs582s506i1p2w",
++        "sha256": "1rac6d8v8swiw1nn2hl53rhjfhsyv98qg8hfnwhfqn76jgspspdl",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.27/headless/linux64",
+-        "version": "1.1.27"
++        "url": "https://factorio.com/get-download/1.1.30/headless/linux64",
++        "version": "1.1.30"
+       },
+       "stable": {
+-        "name": "factorio_headless_x64-1.1.27.tar.xz",
++        "name": "factorio_headless_x64-1.1.30.tar.xz",
+         "needsAuth": false,
+-        "sha256": "08bny927jiph0zj101yx2wirm16194sap3ifk9rs582s506i1p2w",
++        "sha256": "1rac6d8v8swiw1nn2hl53rhjfhsyv98qg8hfnwhfqn76jgspspdl",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.27/headless/linux64",
+-        "version": "1.1.27"
++        "url": "https://factorio.com/get-download/1.1.30/headless/linux64",
++        "version": "1.1.30"
+       }
+     }
+   }
