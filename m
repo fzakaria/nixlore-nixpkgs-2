@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dulwich: 0.20.20 -> 0.20.21
-Date: Sat, 27 Mar 2021 23:07:55 +0000
-Message-ID: <117834.merged.1616886475@nixpkgs.nixlore.dev>
-In-Reply-To: <117834@nixpkgs.nixlore.dev>
-References: <117834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 10.0.13 -> 10.0.14
+Date: Sat, 27 Mar 2021 23:08:12 +0000
+Message-ID: <117836.merged.1616886492@nixpkgs.nixlore.dev>
+In-Reply-To: <117836@nixpkgs.nixlore.dev>
+References: <117836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117836
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c88ad2d4771b1ef0c9d622f86163a58101908b6e.
+Merged into master as e657f1d2c1c7b8ab33ed7698de764c5b7f60cfbb.
