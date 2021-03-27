@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qt5.qtwebengine: 5.15.2 -> 5.15.3
-Date: Sat, 27 Mar 2021 11:35:06 +0000
-Message-ID: <116724.merged.1616844906@nixpkgs.nixlore.dev>
-In-Reply-To: <116724@nixpkgs.nixlore.dev>
-References: <116724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages_4_{11,12}: merlin: 3.4.2 -> 4.1; dot-merlin-reader: 3.4.2 -> 4.1
+Date: Sat, 27 Mar 2021 16:26:12 +0000
+Message-ID: <116756.merged.1616862372@nixpkgs.nixlore.dev>
+In-Reply-To: <116756@nixpkgs.nixlore.dev>
+References: <116756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116724
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116756
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3ebe834086aeef0d0978177ba6dfbd1e3b4c133.
+Merged into master as ef6450411f1c924463508a6b01e36801784042f3.
