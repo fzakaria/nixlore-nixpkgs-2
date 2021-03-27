@@ -1,36 +1,39 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] chromiumDev: 90.0.4427.5 -> 90.0.4430.11
-Date: Sat, 27 Mar 2021 18:57:36 +0000
-Message-ID: <117827.patch.1b971a020f79@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] stunnel: 5.56 -> 5.58
+Date: Sat, 27 Mar 2021 18:57:37 +0000
+Message-ID: <117827.patch.af53e2c72153@nixpkgs.nixlore.dev>
 In-Reply-To: <117827@nixpkgs.nixlore.dev>
 References: <117827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117827/commits/1b971a020f794f8a830f3748fe1b16f3adaecfef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117827/commits/af53e2c72153012aea8feda27d4c9dbe9981b46e
 X-GitHub-Login: supermarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8671fe7c90efa508bcb47690ead0c45a908458ab)
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fixes CVE-2021-20230.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 7573e08313bc..5a67aed08967 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -31,9 +31,9 @@
-     }
-   },
-   "dev": {
--    "version": "90.0.4427.5",
--    "sha256": "034czg6q84lpycgfqbcg3rrdhja3bp1akvsnyddimwxy83r2cqyg",
--    "sha256bin64": "0ijvsjfwmssvl14wg9cbp4h2rfdack6f89pmx2fggbnfm26m2vap",
-+    "version": "90.0.4430.11",
-+    "sha256": "0rzg1yji1rxddxcy03lwqv9rdqnk3c25v2g57mq9n37c6jqisyq4",
-+    "sha256bin64": "015a1agwwf5g7x70rzfb129h6r7hfd86593853nqgy1m9yprxqab",
-     "deps": {
-       "gn": {
-         "version": "2021-02-09",
+(cherry picked from commit 99f895fa2587727c23cacc6eed17752ea28997e5)
+---
+ pkgs/tools/networking/stunnel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/stunnel/default.nix b/pkgs/tools/networking/stunnel/default.nix
+index eaa05bfdbad6..370d0145f9c2 100644
+--- a/pkgs/tools/networking/stunnel/default.nix
++++ b/pkgs/tools/networking/stunnel/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "stunnel";
+-  version = "5.56";
++  version = "5.58";
+ 
+   src = fetchurl {
+     url    = "https://www.stunnel.org/downloads/${pname}-${version}.tar.gz";
+-    sha256 = "08kb4gi9fzqngrczykvba6xhaxhq9m4wmdbhxvgrva5rasrvz13k";
++    sha256 = "d4c14cc096577edca3f6a2a59c2f51869e35350b3988018ddf808c88e5973b79";
+     # please use the contents of "https://www.stunnel.org/downloads/${name}.tar.gz.sha256",
+     # not the output of `nix-prefetch-url`
+   };
