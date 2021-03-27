@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages_6.llvm-manpages: unbreak
-Date: Sat, 27 Mar 2021 21:41:57 +0000
-Message-ID: <117839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages_6.llvm-manpages: unbreak
+Date: Sat, 27 Mar 2021 21:41:58 +0000
+Message-ID: <117839.patch.a3f74559cf43@nixpkgs.nixlore.dev>
+In-Reply-To: <117839@nixpkgs.nixlore.dev>
+References: <117839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117839/commits/a3f74559cf4307b251ca76649b4f6c4528391bff
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,23 +15,19 @@ Content-Transfer-Encoding: 8bit
 enableSharedLibraries defaulted to true which caused a phase to
 try to use the $lib output which doesn't exist for the llvm-manpages
 derivation.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117839
-base-commit: ae73ec2b68cb37166254570ba7fbb352abab2d66
+ pkgs/development/compilers/llvm/6/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/compilers/llvm/6/default.nix b/pkgs/development/compilers/llvm/6/default.nix
+index a98314d1181f..fe6984ee58bd 100644
+--- a/pkgs/development/compilers/llvm/6/default.nix
++++ b/pkgs/development/compilers/llvm/6/default.nix
+@@ -36,6 +36,7 @@ let
+ 
+     llvm-manpages = lowPrio (tools.llvm.override {
+       enableManpages = true;
++      enableSharedLibraries = false;
+       python3 = pkgs.python3;  # don't use python-boot
+     });
+ 
