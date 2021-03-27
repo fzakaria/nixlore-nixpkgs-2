@@ -1,39 +1,78 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calc: 2.12.9.0 -> 2.12.9.1
-Date: Sat, 27 Mar 2021 07:22:33 +0000
-Message-ID: <117760.patch.190a6f04b6cd@nixpkgs.nixlore.dev>
-In-Reply-To: <117760@nixpkgs.nixlore.dev>
-References: <117760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixUnstable: pre20210317_8a5203d -> pre20210326_dd77f71
+Date: Sat, 27 Mar 2021 07:27:53 +0000
+Message-ID: <117758.c808679094@nixpkgs.nixlore.dev>
+In-Reply-To: <117758@nixpkgs.nixlore.dev>
+References: <117758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117760/commits/190a6f04b6cdf95b50170282e5d1518a1ee883e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117758#issuecomment-808679094
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/calc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 117758` at 30050ab2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/science/math/calc/default.nix b/pkgs/applications/science/math/calc/default.nix
-index 2df68b49e67f..c5a3fd606c00 100644
---- a/pkgs/applications/science/math/calc/default.nix
-+++ b/pkgs/applications/science/math/calc/default.nix
-@@ -3,14 +3,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "calc";
--  version = "2.12.9.0";
-+  version = "2.12.9.1";
- 
-   src = fetchurl {
-     urls = [
-       "https://github.com/lcn2/calc/releases/download/${version}/${pname}-${version}.tar.bz2"
-       "http://www.isthe.com/chongo/src/calc/${pname}-${version}.tar.bz2"
-     ];
--    sha256 = "sha256-334WUhPG30U72hwzpHAZRNdmr/uBleOvEhu3rW9d5dM=";
-+    sha256 = "sha256-B3ko+RNT+LYSJG1P5cujgRMc1OJhDPqm1ONrMh+7fI4=";
-   };
- 
-   postPatch = ''
+  5 packages built successfully:
+
+- hydra-unstable
+- nix-direnv
+- nix-update
+- nixFlakes (nixUnstable)
+- nixpkgs-review
+
+  2 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/tools/package-management/nix/default.nix:205:16:
+```
+    |
+205 |     patches = [(
+    |                ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/tools/package-management/nix/default.nix:68:17:
+```
+   |
+68 |                 ./aws-sdk-cpp-TransferManager-ContentEncoding.patch
+   |                 ^
+```
+--------
+
+Result of `nixpkgs-review pr 117758` at 30050ab2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages failed to build:
+
+- hydra-unstable <https://gist.github.com/ddc85202c187ac7cfb8fc1c0b069cbe1>
+- nix-direnv <https://gist.github.com/cdf45d58124085ba1c99a7003cb08b08>
+- nix-update <https://gist.github.com/0c96e199f2b1e88a773b45208e6a7e80>
+- nixFlakes <https://gist.github.com/e9445c3479ef92bd66aae2074cd28ef5> (nixUnstable)
+- nixpkgs-review <https://gist.github.com/ae9c1db839b4e44a725c802a244c3644>
+
+  2 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/tools/package-management/nix/default.nix:205:16:
+```
+    |
+205 |     patches = [(
+    |                ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/tools/package-management/nix/default.nix:68:17:
+```
+   |
+68 |                 ./aws-sdk-cpp-TransferManager-ContentEncoding.patch
+   |                 ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
