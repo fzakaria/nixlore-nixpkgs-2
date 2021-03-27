@@ -1,34 +1,46 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python2Packages.pygments: add patch for CVE-2021-27291
-Date: Sat, 27 Mar 2021 18:55:08 +0000
-Message-ID: <117826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python2Packages.pygments: add patch for CVE-2021-27291
+Date: Sat, 27 Mar 2021 18:55:09 +0000
+Message-ID: <117826.patch.306c46577303@nixpkgs.nixlore.dev>
+In-Reply-To: <117826@nixpkgs.nixlore.dev>
+References: <117826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117826/commits/306c46577303b1da62dc799a61816c988779e03c
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2021-27291
-
-Akin to #117810, except for pygments 2.5, and `master`. Again I have built successfully with tests temporarily enabled.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117826
-base-commit: 693a938bef1447c7ef3f988b5b5b7363018db862
+ pkgs/development/python-modules/Pygments/2_5.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/python-modules/Pygments/2_5.nix b/pkgs/development/python-modules/Pygments/2_5.nix
+index a0c40550c9a9..aa59c370d2e7 100644
+--- a/pkgs/development/python-modules/Pygments/2_5.nix
++++ b/pkgs/development/python-modules/Pygments/2_5.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, fetchpatch
+ , docutils
+ }:
+ 
+@@ -13,6 +14,15 @@ buildPythonPackage rec {
+     sha256 = "98c8aa5a9f778fcd1026a17361ddaf7330d1b7c62ae97c3bb0ae73e0b9b6b0fe";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2021-27291.patch";
++      url = "https://github.com/pygments/pygments/commit/2e7e8c4a7b318f4032493773732754e418279a14.patch";
++      sha256 = "0ap7jgkmvkkzijabsgnfrwl376cjsxa4jmzvqysrkwpjq3q4rxpa";
++      excludes = ["CHANGES"];
++    })
++  ];
++
+   propagatedBuildInputs = [ docutils ];
+ 
+   # Circular dependency with sphinx
