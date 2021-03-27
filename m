@@ -1,19 +1,17 @@
-From: "pborzenkov" <pborzenkov@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] calibre-web: init at 0.6.11
-Date: Sat, 27 Mar 2021 11:44:31 +0000
-Message-ID: <113994.c808720016@nixpkgs.nixlore.dev>
-In-Reply-To: <113994@nixpkgs.nixlore.dev>
-References: <113994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] steam: fix proton versions with pressure-vessel
+Date: Sat, 27 Mar 2021 15:20:49 +0000
+Message-ID: <114024.c808748581@nixpkgs.nixlore.dev>
+In-Reply-To: <114024@nixpkgs.nixlore.dev>
+References: <114024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113994#issuecomment-808720016
-X-GitHub-Login: pborzenkov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114024#issuecomment-808748581
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> hum that's nasty -- could we check (for example with calibredb, or simply with `test -d`) in preStart that the declaratively configured database is valid and if it is not make the service fail?
-> something like
-> ` test -d ${calibreLibrary} || { echo "invalid library at ${calibreLibrary}"; exit 1; }`
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Done!
+https://discourse.nixos.org/t/build-a-yocto-rootfs-inside-nix/2643/23
