@@ -1,19 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: use perl.withPackages when possible
-Date: Sat, 27 Mar 2021 15:48:44 +0000
-Message-ID: <114297.c808752189@nixpkgs.nixlore.dev>
-In-Reply-To: <114297@nixpkgs.nixlore.dev>
-References: <114297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: fixed building with cliSupport = false
+Date: Sat, 27 Mar 2021 16:08:43 +0000
+Message-ID: <114173.merged.1616861323@nixpkgs.nixlore.dev>
+In-Reply-To: <114173@nixpkgs.nixlore.dev>
+References: <114173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114297#issuecomment-808752189
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114173
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most of the packeges have been reviewed. I'm running now some basic NixOS tests but the changes should be ok.
-Two questions before merging:
-
-1. what's the EditorConfig check and why is it failing?
-2. considering the numebr of rebuilds, staging or master?
+Merged into master as 2ed44fa49c72f27a27d8ae11fb1c0c5a8c5914dc.
