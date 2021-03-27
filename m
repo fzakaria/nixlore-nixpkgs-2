@@ -1,67 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vips: 8.10.5 -> 8.10.6
-Date: Sat, 27 Mar 2021 23:44:19 +0000
-Message-ID: <117850.c808818480@nixpkgs.nixlore.dev>
-In-Reply-To: <117850@nixpkgs.nixlore.dev>
-References: <117850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.github: Loosen version bounds at 0.26
+Date: Sat, 27 Mar 2021 23:45:55 +0000
+Message-ID: <117853.c808818620@nixpkgs.nixlore.dev>
+In-Reply-To: <117853@nixpkgs.nixlore.dev>
+References: <117853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117850#issuecomment-808818480
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117853#issuecomment-808818620
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117850` at f08d6a33 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Thanks a lot, that fixes the build indeed!
 
-  1 package marked as broken and skipped:
+Could you please rebase against the `haskell-updates` branch and change the target branch of this PR as well? We usually accumulate all Haskell-related changes and fixes into that branch and then stabilize and merge them together into `master`. The next PR to be merged is #116965 (it got delayed due to the OpenSSL update).
 
-- photoflow
-
-  5 packages built successfully:
-
-- imgproxy
-- nip2
-- python38Packages.pyvips
-- python39Packages.pyvips
-- vips
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `fetchpatch`.
-Near pkgs/tools/graphics/vips/default.nix:21:3:
-```
-   |
-21 | , fetchpatch
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 117850` at f08d6a33 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  10 packages built successfully:
-
-- imgproxy
-- joplin
-- nip2
-- photoflow
-- python38Packages.pyvips
-- python39Packages.pyvips
-- rubyPackages.ruby-vips (rubyPackages_2_6.ruby-vips)
-- rubyPackages_2_7.ruby-vips
-- rubyPackages_3_0.ruby-vips
-- vips
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `fetchpatch`.
-Near pkgs/tools/graphics/vips/default.nix:21:3:
-```
-   |
-21 | , fetchpatch
-   |   ^
-```
+@cdepillabout Since you are maintainer for `spago` in `haskellPackages`: Do you think `spago` should get a fix on `master` as well? We did break quite significant packages in the last merge unfortunately — we've already ported fixes for `niv` and `darcs` to `master` in the last week…
