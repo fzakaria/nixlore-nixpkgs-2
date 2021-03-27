@@ -1,92 +1,41 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliza: 1.98.43 -> 1.98.57
-Date: Sat, 27 Mar 2021 16:33:39 +0000
-Message-ID: <117799.c808758735@nixpkgs.nixlore.dev>
-In-Reply-To: <117799@nixpkgs.nixlore.dev>
-References: <117799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightburn: 0.9.21 -> 0.9.22
+Date: Sat, 27 Mar 2021 16:34:29 +0000
+Message-ID: <117801.c808758863@nixpkgs.nixlore.dev>
+In-Reply-To: <117801@nixpkgs.nixlore.dev>
+References: <117801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117799#issuecomment-808758735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117801#issuecomment-808758863
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117799` at 97b9fa4f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 117801` at f4be46f9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built successfully:
 
-- aliza
+- lightburn
 
-  3 suggestions:
+  2 suggestions:
 
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-rpmextract is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/applications/science/medicine/aliza/default.nix:15:3:
-```
-   |
-15 |   buildInputs = [ rpmextract ];
-   |   ^
-```
 - warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-`installPhase` should probably contain `runHook preInstall`.
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-Near pkgs/applications/science/medicine/aliza/default.nix:23:3:
+Near pkgs/applications/graphics/lightburn/default.nix:34:3:
 ```
    |
-23 |   installPhase = ''
+34 |   installPhase = ''
    |   ^
 ```
-- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
+- warning: unused-argument
 
-`patchPhase` should not be overridden, use `postPatch` instead.
-
-Near pkgs/applications/science/medicine/aliza/default.nix:19:3:
+Unused argument: `patchelf`.
+Near pkgs/applications/graphics/lightburn/default.nix:1:16:
 ```
-   |
-19 |   patchPhase = ''
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 117799` at 97b9fa4f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- aliza
-
-  3 suggestions:
-
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-rpmextract is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/applications/science/medicine/aliza/default.nix:15:3:
-```
-   |
-15 |   buildInputs = [ rpmextract ];
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall`.
-
-Near pkgs/applications/science/medicine/aliza/default.nix:23:3:
-```
-   |
-23 |   installPhase = ''
-   |   ^
-```
-- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
-
-`patchPhase` should not be overridden, use `postPatch` instead.
-
-Near pkgs/applications/science/medicine/aliza/default.nix:19:3:
-```
-   |
-19 |   patchPhase = ''
-   |   ^
+  |
+1 | { lib, stdenv, patchelf, fetchurl, p7zip
+  |                ^
 ```
