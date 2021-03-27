@@ -1,24 +1,22 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.github: Loosen version bounds at 0.26
-Date: Sat, 27 Mar 2021 23:50:23 +0000
-Message-ID: <117853.rc602806655@nixpkgs.nixlore.dev>
-In-Reply-To: <117853.patch.d97d5ddd2432@nixpkgs.nixlore.dev>
-References: <117853@nixpkgs.nixlore.dev> <117853.patch.d97d5ddd2432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bitflowers: init at 2.0
+Date: Sat, 27 Mar 2021 23:59:02 +0000
+Message-ID: <117846.rc602807345@nixpkgs.nixlore.dev>
+In-Reply-To: <117846.rc602802954@nixpkgs.nixlore.dev>
+References: <117846@nixpkgs.nixlore.dev> <117846.rc602802954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117853#discussion_r602806655
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117846#discussion_r602807345
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1679,4 +1679,9 @@ self: super: {
->    # Issue reported upstream, no bug tracker url yet.
->    darcs = doJailbreak super.darcs;
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -3120,6 +3120,8 @@ in
+>    birdfont = callPackage ../tools/misc/birdfont { };
+>    xmlbird = callPackage ../tools/misc/birdfont/xmlbird.nix { stdenv = gccStdenv; };
 >  
-> +  github = appendPatch super.github (pkgs.fetchpatch {
+> +  bitflowers = libsForQt5.callPackage ../applications/blockchains/bitflowers/default.nix { };
 
-Could you also add a comment above describing why this patch was added and when it can be removed (presumably at the next release if it was picked from github's master branch).
-
-This helps with cleaning up unnecessary overrides.
+The install instructions have both, so to be honest I'm not really sure.
