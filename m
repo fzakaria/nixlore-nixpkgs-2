@@ -1,27 +1,36 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multimarkdown: 4.7.1 -> 6.6.0
-Date: Sat, 27 Mar 2021 21:59:09 +0000
-Message-ID: <117818.rc602797192@nixpkgs.nixlore.dev>
-In-Reply-To: <117818.patch.2d4ee2d79b5d@nixpkgs.nixlore.dev>
-References: <117818@nixpkgs.nixlore.dev> <117818.patch.2d4ee2d79b5d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] protonmail-bridge: 1.5.0 -> 1.6.9
+Date: Sat, 27 Mar 2021 22:00:32 +0000
+Message-ID: <117814.rc602797309@nixpkgs.nixlore.dev>
+In-Reply-To: <117814.patch.9d32a247060c@nixpkgs.nixlore.dev>
+References: <117814@nixpkgs.nixlore.dev> <117814.patch.9d32a247060c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117818#discussion_r602797192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117814#discussion_r602797309
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/multimarkdown/default.nix b/pkgs/tools/typesetting/multimarkdown/default.nix
-> @@ -1,25 +1,34 @@
+> diff --git a/pkgs/applications/networking/protonmail-bridge/default.nix b/pkgs/applications/networking/protonmail-bridge/default.nix
+> @@ -2,34 +2,43 @@
 > [...]
-> +    hash = "sha256-emJbY0wucoc/GdjlILoeqjwuwuPpTjXTqZN0gUKOyLg=";
->    };
->  
-> -  preBuild = ''
-> -    substituteInPlace enumsToPerl.pl --replace "/usr/bin/perl" "${perl}/bin/perl"
-> +  postPatch = ''
-> +    substituteInPlace tools/enumsToPerl.pl \
-> +      --replace "/usr/bin/perl" "${perl}/bin/perl"
+>    buildPhase = ''
+> +    runHook preBuild
+> +
+> +    patchShebangs ./utils/
+>      make BUILD_TIME= build-nogui
+> +
+> +    runHook postBuild
+>    '';
 
-Please use patch shebangs.
+```suggestion
+  preBuild = ''
+    patchShebangs ./utils/
+  '';
+  
+  makeFlags = [
+    "BUILD_TIME="
+    "build-nogui"
+  ];
+```
