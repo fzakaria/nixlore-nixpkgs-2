@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Kernels 2021-03-24
-Date: Fri, 26 Mar 2021 22:50:13 +0000
-Message-ID: <117483.merged.1616799013@nixpkgs.nixlore.dev>
-In-Reply-To: <117483@nixpkgs.nixlore.dev>
-References: <117483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishnet: 2.2.5 -> 2.2.6
+Date: Sat, 27 Mar 2021 00:06:43 +0000
+Message-ID: <117177.c808597743@nixpkgs.nixlore.dev>
+In-Reply-To: <117177@nixpkgs.nixlore.dev>
+References: <117177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117483
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117177#issuecomment-808597743
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6052a427a1f7ef3c174454fb822f265e03dfc4fe.
+Is there a way to prevent the bot from doing these for a particular package? If I remember correctly this version needs a newer rust version than is available in master. Also the assets have to be updated alongside the package which the bot does not do either.
