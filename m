@@ -1,19 +1,25 @@
-From: "anmonteiro" <anmonteiro@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages_4_{11,12}: merlin: 3.4.2 -> 4.1; dot-merlin-reader: 3.4.2 -> 4.1
-Date: Sat, 27 Mar 2021 00:20:40 +0000
-Message-ID: <116756.r622598234@nixpkgs.nixlore.dev>
-In-Reply-To: <116756@nixpkgs.nixlore.dev>
-References: <116756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Bump (lib)sidplayfp
+Date: Sat, 27 Mar 2021 00:32:01 +0000
+Message-ID: <116826.rc602642639@nixpkgs.nixlore.dev>
+In-Reply-To: <116826@nixpkgs.nixlore.dev>
+References: <116826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116756#pullrequestreview-622598234
-X-GitHub-Login: anmonteiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116826#discussion_r602642639
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/audio/mpg123/default.nix b/pkgs/applications/audio/mpg123/default.nix
+> @@ -18,7 +21,8 @@ stdenv.mkDerivation rec {
+>  
+>    nativeBuildInputs = [ makeWrapper ];
+>  
+> -  buildInputs = [ perl ] ++ lib.optional (!stdenv.isDarwin) alsaLib;
+> +  buildInputs = [ perl ] ++ lib.optional (!stdenv.isDarwin) alsaLib
 
-this is what I've been using in my overlays, so I'm all for it.
-
-Reviewed-by: anmonteiro <anmonteiro@users.noreply.github.com>
+```suggestion
+  buildInputs = [ perl ] ++ lib.optionals !stdenv.isDarwin [ alsaLib ]
+```
