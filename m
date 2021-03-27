@@ -1,42 +1,59 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] croc: 8.6.11 -> 8.6.12
-Date: Sat, 27 Mar 2021 08:24:30 +0000
-Message-ID: <117766.patch.cd7b4b64b189@nixpkgs.nixlore.dev>
-In-Reply-To: <117766@nixpkgs.nixlore.dev>
-References: <117766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.zeroconf: 0.28.8 -> 0.29.0
+Date: Sat, 27 Mar 2021 08:25:22 +0000
+Message-ID: <117733.c808689704@nixpkgs.nixlore.dev>
+In-Reply-To: <117733@nixpkgs.nixlore.dev>
+References: <117733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117766/commits/cd7b4b64b189e218d3abd25aa5f6329f72a2a213
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117733#issuecomment-808689704
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/croc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 117733` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/croc/default.nix b/pkgs/tools/networking/croc/default.nix
-index 8c57d946950e..8e9097f2f998 100644
---- a/pkgs/tools/networking/croc/default.nix
-+++ b/pkgs/tools/networking/croc/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "croc";
--  version = "8.6.11";
-+  version = "8.6.12";
- 
-   src = fetchFromGitHub {
-     owner = "schollz";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-+ej6Q2XczWVcu7lMRjt+Sj2FZxlfFSepE6crCFgPuoc=";
-+    sha256 = "sha256-Oad0JpeeCpIHfH9e1pTKtrnvZ+eFx3dR5GP6g6piFS0=";
-   };
- 
--  vendorSha256 = "sha256-50ESG3GL9BcTaGp1Q5rc1XklF3H7WKcyM1yq7SZa2QE=";
-+  vendorSha256 = "sha256-LYMZFaCNlJg+9Hoh2VbY6tMHv6oT7r+JHBcQYpOceRQ=";
- 
-   doCheck = false;
- 
+  41 packages built:
+
+- calibre
+- catt
+- cinnamon.warpinator
+- cura
+- curaLulzbot
+- dpt-rp1-py
+- expliot
+- gnomecast
+- home-assistant
+- home-assistant-cli
+- mkchromecast
+- octoprint
+- python38Packages.HAP-python
+- python38Packages.PyChromecast
+- python38Packages.aioesphomeapi
+- python38Packages.aiohomekit
+- python38Packages.devolo-home-control-api
+- python38Packages.libpurecool
+- python38Packages.libsoundtouch
+- python38Packages.netdisco
+- python38Packages.openwebifpy
+- python38Packages.pyatv
+- python38Packages.pynetdicom
+- python38Packages.python-miio
+- python38Packages.pyvizio
+- python38Packages.webthing
+- python38Packages.zeroconf
+- python39Packages.HAP-python
+- python39Packages.PyChromecast
+- python39Packages.aioesphomeapi
+- python39Packages.devolo-home-control-api
+- python39Packages.libpurecool
+- python39Packages.libsoundtouch
+- python39Packages.netdisco
+- python39Packages.openwebifpy
+- python39Packages.pyatv
+- python39Packages.pynetdicom
+- python39Packages.python-miio
+- python39Packages.pyvizio
+- python39Packages.webthing
+- python39Packages.zeroconf
