@@ -1,31 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.ldap: unbreak
-Date: Sat, 27 Mar 2021 01:06:57 +0000
-Message-ID: <117614.rc602647438@nixpkgs.nixlore.dev>
-In-Reply-To: <117614.rc602109514@nixpkgs.nixlore.dev>
-References: <117614@nixpkgs.nixlore.dev> <117614.rc602109514@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] audit: 2.8.5 -> 3.0.1
+Date: Sat, 27 Mar 2021 01:24:17 +0000
+Message-ID: <117743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117614#discussion_r602647438
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117743
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ldap/default.nix b/pkgs/development/python-modules/ldap/default.nix
-> @@ -13,18 +13,23 @@ buildPythonPackage rec {
-> [...]
-> +    ${pytest}/bin/py.test
-> +  '' else ''
-> +    python -bb -Werror -m unittest discover -v -s Tests -p 't_*'
-> +  '') + ''
-> +    runHook postCheck
->    '';
->  
->    doCheck = !stdenv.isDarwin;
+###### Motivation for this change
 
-```
-======= 2 failed, 98 passed, 6 skipped, 1 xfailed, 185 errors in 38.98s ========
-```
+###### Things done
 
-Basically all failing tests fail with ``RuntimeError: slapd exited before opening port``.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117743
+base-commit: 6a159d52ac90252449bad8759b762d5a89677db4
