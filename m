@@ -1,33 +1,38 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] spamassassin: 3.4.4 -> 3.4.5
-Date: Sat, 27 Mar 2021 22:20:02 +0000
-Message-ID: <117843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spamassassin: 3.4.4 -> 3.4.5
+Date: Sat, 27 Mar 2021 22:20:03 +0000
+Message-ID: <117843.patch.fb4824563e5b@nixpkgs.nixlore.dev>
+In-Reply-To: <117843@nixpkgs.nixlore.dev>
+References: <117843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117843/commits/fb4824563e5b7fdbb40914d04811e6d74829907c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport #117815
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes: CVE-2020-1946
+(cherry picked from commit 50850a2e3acbb03d48db387c72fb2490d99b5526)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117843
-base-commit: dc2870a606a7a5a6aeb387ddab78e02cbe41924b
+ pkgs/servers/mail/spamassassin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/mail/spamassassin/default.nix b/pkgs/servers/mail/spamassassin/default.nix
+index afdd2ea860d3..b1baaa9d1606 100644
+--- a/pkgs/servers/mail/spamassassin/default.nix
++++ b/pkgs/servers/mail/spamassassin/default.nix
+@@ -2,11 +2,11 @@
+ 
+ perlPackages.buildPerlPackage rec {
+   pname = "SpamAssassin";
+-  version = "3.4.4";
++  version = "3.4.5";
+ 
+   src = fetchurl {
+     url = "mirror://apache/spamassassin/source/Mail-${pname}-${version}.tar.bz2";
+-    sha256 = "0ga5mi2nv2v91kakk9xakkg71rnxnddlzv76ca13vfyd4jgcfasf";
++    sha256 = "0qsl18p2swdbq4zizvs9ahl2bkilpcyzq817lk16jj5g4rqzivb7";
+   };
+ 
+   buildInputs = [ makeWrapper ] ++ (with perlPackages; [
