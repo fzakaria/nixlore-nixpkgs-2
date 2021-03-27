@@ -1,46 +1,20 @@
-From: "Vincenzo Mantova" <xworld21@users.sf.net>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hugo: add man pages and shell completions
-Date: Sat, 27 Mar 2021 11:45:43 +0000
-Message-ID: <117778.patch.414d17a17baf@nixpkgs.nixlore.dev>
-In-Reply-To: <117778@nixpkgs.nixlore.dev>
-References: <117778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint: 1.38.0 -> 1.39.0
+Date: Sat, 27 Mar 2021 11:48:46 +0000
+Message-ID: <117774.c808720426@nixpkgs.nixlore.dev>
+In-Reply-To: <117774@nixpkgs.nixlore.dev>
+References: <117774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117778/commits/414d17a17baf5316622fedafa6aa8694f1d62af8
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117774#issuecomment-808720426
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hugo/default.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 117774` at f5dc5512 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
-index 8f3444d85d80..bb748a1074c3 100644
---- a/pkgs/applications/misc/hugo/default.nix
-+++ b/pkgs/applications/misc/hugo/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
- 
- buildGoModule rec {
-   pname = "hugo";
-@@ -21,6 +21,17 @@ buildGoModule rec {
- 
-   subPackages = [ "." ];
- 
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    $out/bin/hugo gen man
-+    installManPage man/*
-+    installShellCompletion --cmd hugo \
-+      --bash <($out/bin/hugo gen autocomplete --type=bash) \
-+      --fish <($out/bin/hugo gen autocomplete --type=fish) \
-+      --zsh <($out/bin/hugo gen autocomplete --type=zsh)
-+  '';
-+
-   meta = with lib; {
-     description = "A fast and modern static website engine";
-     homepage = "https://gohugo.io";
+  2 packages built successfully:
+
+- golangci-lint
+- vimPlugins.vim-go
