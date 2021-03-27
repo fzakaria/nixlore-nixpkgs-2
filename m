@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "neosimsim" <neosimsim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt5Full package only links some .so files into it's lib dir (notably qtbase is missing)
-Date: Wed, 24 Mar 2021 21:08:50 +0000
-Message-ID: <110199.closed.1616620130@nixpkgs.nixlore.dev>
-In-Reply-To: <110199@nixpkgs.nixlore.dev>
-References: <110199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agda: fix code snippet for installing Agda
+Date: Sat, 27 Mar 2021 17:17:43 +0000
+Message-ID: <110491.c808764620@nixpkgs.nixlore.dev>
+In-Reply-To: <110491@nixpkgs.nixlore.dev>
+References: <110491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110199
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110491#issuecomment-808764620
+X-GitHub-Login: neosimsim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I think I’m happy now.
