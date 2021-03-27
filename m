@@ -1,65 +1,46 @@
 From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] graylog: improve JRE handling
-Date: Sat, 27 Mar 2021 16:57:45 +0000
-Message-ID: <117808.patch.52a82e384318@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] graylog: 3.3.9 -> 4.0.5
+Date: Sat, 27 Mar 2021 16:57:46 +0000
+Message-ID: <117808.patch.65b72562ee47@nixpkgs.nixlore.dev>
 In-Reply-To: <117808@nixpkgs.nixlore.dev>
 References: <117808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117808/commits/52a82e384318d1200040db2cddaada1d99a750a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117808/commits/65b72562ee47c507cfdd185ea22bcac4a5a4a6fb
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the upstream graylogctl script will prefer finding its java
-executable based on JAVA_HOME, we now set this instead of PATH in
-order to allow it to find the JRE. By setting it conditionally on it
-not already being set, we allow selecting a different JRE at runtime.
 ---
- nixos/modules/services/logging/graylog.nix | 6 ++----
- pkgs/tools/misc/graylog/default.nix        | 2 +-
- 2 files changed, 3 insertions(+), 5 deletions(-)
+ pkgs/tools/misc/graylog/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/logging/graylog.nix b/nixos/modules/services/logging/graylog.nix
-index a889a44d4b2b..af70d27fcf99 100644
---- a/nixos/modules/services/logging/graylog.nix
-+++ b/nixos/modules/services/logging/graylog.nix
-@@ -39,7 +39,6 @@ in
-         type = types.package;
-         default = pkgs.graylog;
-         defaultText = "pkgs.graylog";
--        example = literalExample "pkgs.graylog";
-         description = "Graylog package to use.";
-       };
- 
-@@ -138,14 +137,13 @@ in
-       "d '${cfg.messageJournalDir}' - ${cfg.user} - - -"
-     ];
- 
--    systemd.services.graylog = with pkgs; {
-+    systemd.services.graylog = {
-       description = "Graylog Server";
-       wantedBy = [ "multi-user.target" ];
-       environment = {
--        JAVA_HOME = jre;
-         GRAYLOG_CONF = "${confFile}";
-       };
--      path = [ pkgs.jre_headless pkgs.which pkgs.procps ];
-+      path = [ pkgs.which pkgs.procps ];
-       preStart = ''
-         rm -rf /var/lib/graylog/plugins || true
-         mkdir -p /var/lib/graylog/plugins -m 755
 diff --git a/pkgs/tools/misc/graylog/default.nix b/pkgs/tools/misc/graylog/default.nix
-index 8ebb2924b036..c835daeccee0 100644
+index c835daeccee0..48f93f723bff 100644
 --- a/pkgs/tools/misc/graylog/default.nix
 +++ b/pkgs/tools/misc/graylog/default.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+@@ -1,19 +1,19 @@
+-{ lib, stdenv, fetchurl, makeWrapper, jre_headless, nixosTests }:
++{ lib, stdenv, fetchurl, makeWrapper, openjdk11_headless, nixosTests }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "graylog";
+-  version = "3.3.9";
++  version = "4.0.5";
+ 
+   src = fetchurl {
+     url = "https://packages.graylog2.org/releases/graylog/graylog-${version}.tgz";
+-    sha256 = "1wl9j2jgjg5gwcsh92qr5f68wx12nvwadc9xkaa9wwd7x3z825jq";
++    sha256 = "0xbdkgpzx4dx933srl6701lqss3ny9a1ja1lq50bwgccfdc4m8zy";
+   };
+ 
+   dontBuild = true;
    dontStrip = true;
  
    nativeBuildInputs = [ makeWrapper ];
--  makeWrapperArgs = [ "--prefix" "PATH" ":" "${jre_headless}/bin" ];
-+  makeWrapperArgs = [ "--set-default" "JAVA_HOME" "${jre_headless}" ];
+-  makeWrapperArgs = [ "--set-default" "JAVA_HOME" "${jre_headless}" ];
++  makeWrapperArgs = [ "--set-default" "JAVA_HOME" "${openjdk11_headless}" ];
  
    passthru.tests = { inherit (nixosTests) graylog; };
  
