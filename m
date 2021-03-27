@@ -1,97 +1,49 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rpm: 4.16.1.2 -> 4.16.1.3
-Date: Sat, 27 Mar 2021 15:09:07 +0000
-Message-ID: <117798@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rpm: 4.16.1.2 -> 4.16.1.3
+Date: Sat, 27 Mar 2021 15:09:08 +0000
+Message-ID: <117798.patch.46caf2601c81@nixpkgs.nixlore.dev>
+In-Reply-To: <117798@nixpkgs.nixlore.dev>
+References: <117798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117798/commits/46caf2601c813e219119c6d0a67760044741ac03
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Fixes CVE-2021-3421, CVE-2021-20271 and CVE-2021-20266.
 Release notes: https://rpm.org/wiki/Releases/4.16.1.3.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I got two failures while attempting to build all the dependents but none of them are related to this change.
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- gnunet-gtk
-
-  2 packages failed to build:
-
-- aliza
-- lattice-diamond
-
-  48 packages built:
-
-- bluejeans-gui
-- clair
-- clmagma
-- createrepo_c
-- dell-530cdn
-- diffoscope
-- doodle
-- drawio
-- dsseries
-- dtrx
-- ec2-utils
-- epkowa
-- epm
-- epson-201106w
-- epson-workforce-635-nx625-series
-- epson_201207w
-- flatpak-builder
-- gnunet
-- gutenprintBin
-- hpmyroom
-- hydra-unstable
-- intel-ocl
-- libdnf
-- libextractor
-- libmodulemd
-- libsolv
-- megacli
-- microdnf
-- mkl
-- nice-dcv-client
-- nix-template-rpm
-- perl530Packages.RPM2
-- perl532Packages.RPM2
-- postscript-lexmark
-- python38Packages.libmodulemd
-- python38Packages.mkl-service
-- python38Packages.osc
-- rpm (python38Packages.rpm)
-- python39Packages.libmodulemd
-- python39Packages.mkl-service
-- python39Packages.osc
-- python39Packages.rpm
-- rpm-ostree
-- rpmextract
-- scaleft
-- snowsql
-- vk-messenger
-- yandex-disk
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117798
-base-commit: d404ecd99587d8dd5db4ac27e6af4c2c3e404121
+ pkgs/tools/package-management/rpm/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/package-management/rpm/default.nix b/pkgs/tools/package-management/rpm/default.nix
+index 5c72dc071521..f942efe6dd7b 100644
+--- a/pkgs/tools/package-management/rpm/default.nix
++++ b/pkgs/tools/package-management/rpm/default.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "rpm";
+-  version = "4.16.1.2";
++  version = "4.16.1.3";
+ 
+   src = fetchurl {
+     url = "http://ftp.rpm.org/releases/rpm-${lib.versions.majorMinor version}.x/rpm-${version}.tar.bz2";
+-    sha256 = "1k6ank2aad7r503w12m6m494mxr6iccj52wqhwbc94pwxsf34mw3";
++    sha256 = "07g2g0adgjm29wqy94iqhpp5dk0hacfw1yf7kzycrrxnfbwwfgai";
+   };
+ 
+   outputs = [ "out" "dev" "man" ];
+@@ -73,8 +73,8 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    homepage = "http://www.rpm.org/";
+-    license = licenses.gpl2;
++    homepage = "https://www.rpm.org/";
++    license = with licenses; [ gpl2Plus lgpl21Plus ];
+     description = "The RPM Package Manager";
+     maintainers = with maintainers; [ copumpkin ];
+     platforms = platforms.linux ++ platforms.darwin;
