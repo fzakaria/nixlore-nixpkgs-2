@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pytenable: init at 1.2.8
-Date: Sun, 28 Mar 2021 19:07:07 +0000
-Message-ID: <117898.r622773422@nixpkgs.nixlore.dev>
-In-Reply-To: <117898@nixpkgs.nixlore.dev>
-References: <117898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pycoin: expose cli via top-level entry
+Date: Sun, 28 Mar 2021 19:11:09 +0000
+Message-ID: <117883.c808944201@nixpkgs.nixlore.dev>
+In-Reply-To: <117883@nixpkgs.nixlore.dev>
+References: <117883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117898#pullrequestreview-622773422
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117883#issuecomment-808944201
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 117883` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- pycoin
