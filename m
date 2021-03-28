@@ -1,33 +1,37 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dpt-rp1-py: Add setuptools to propagatedBuildInput
-Date: Sun, 28 Mar 2021 22:33:38 +0000
-Message-ID: <117915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dpt-rp1-py: Add setuptools to propagatedBuildInputs
+Date: Sun, 28 Mar 2021 22:33:39 +0000
+Message-ID: <117915.patch.a866a76d42e0@nixpkgs.nixlore.dev>
+In-Reply-To: <117915@nixpkgs.nixlore.dev>
+References: <117915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117915/commits/a866a76d42e0cdaf76ac4280a1bc82aeb705d95d
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Without it the tool will crash with  `No module named 'pkg_resources'`. It worked inside a nix-shell as it had the setuptools hook.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117915
-base-commit: d6bdfa4623f91f5ebe3bcb01ad5c07109f6c52b9
+ pkgs/tools/misc/dpt-rp1-py/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/tools/misc/dpt-rp1-py/default.nix b/pkgs/tools/misc/dpt-rp1-py/default.nix
+index cf3a9a42406a..d4ad2dffd82e 100644
+--- a/pkgs/tools/misc/dpt-rp1-py/default.nix
++++ b/pkgs/tools/misc/dpt-rp1-py/default.nix
+@@ -19,11 +19,14 @@ python3Packages.buildPythonApplication rec {
+     pbkdf2
+     pyyaml
+     requests
++    setuptools
+     tqdm
+     urllib3
+     zeroconf
+   ];
+ 
++  pythonImportsCheck = [ "dptrp1" ];
++
+   meta = with lib; {
+     homepage = "https://github.com/janten/dpt-rp1-py";
+     description = "Python script to manage Sony DPT-RP1 without Digital Paper App";
