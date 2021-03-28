@@ -1,15 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vistafonts-chs: fix build
+Subject: Re: [PATCH 0/2] whatsapp-for-linux: init-at 1.1.5
 Date: Sun, 28 Mar 2021 20:56:05 +0000
-Message-ID: <117823.merged.1616964965@nixpkgs.nixlore.dev>
-In-Reply-To: <117823@nixpkgs.nixlore.dev>
-References: <117823@nixpkgs.nixlore.dev>
+Message-ID: <117908.rc602931331@nixpkgs.nixlore.dev>
+In-Reply-To: <117908.patch.084c3e784431@nixpkgs.nixlore.dev>
+References: <117908@nixpkgs.nixlore.dev> <117908.patch.084c3e784431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117823
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117908#discussion_r602931331
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9503be92c6a362c6a83a2b6f6c5db99119b566f.
+> diff --git a/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix b/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    url = "https://github.com/eneshecan/whatsapp-for-linux/archive/v${version}.tar.gz";
+> +    sha256 = "6e034d9f7d1dca94df943276ce91227088bc986442ee095d0904f68fb7abbf44";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    pkg-config
+> +    gnome3.gtkmm
+
+Most of the deps listed are not native:
+
+```suggestion
+  ];
+  
+  buildInputs = [
+    gnome3.gtkmm
+```
