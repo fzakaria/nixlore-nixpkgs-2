@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] foot: 1.7.0 -> 1.7.1; fix PGO build with clang
-Date: Sun, 28 Mar 2021 11:11:47 +0000
-Message-ID: <117875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] foot: fix PGO build with clang
+Date: Sun, 28 Mar 2021 11:11:48 +0000
+Message-ID: <117875.patch.86fc6106bdbc@nixpkgs.nixlore.dev>
+In-Reply-To: <117875@nixpkgs.nixlore.dev>
+References: <117875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117875/commits/86fc6106bdbc932c541636228e34157b606c37a1
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,22 +21,34 @@ This has been fixed by updating to the new build instructions for both
 gcc and clang when using PGO:
 https://codeberg.org/dnkl/foot/pulls/420
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+foot.override { stdenv = llvmPackages_11.stdenv; } now works as expected.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117875
-base-commit: 89a08da8445a242abc3aec733abcb317966641c8
+ pkgs/applications/terminal-emulators/foot/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/foot/default.nix b/pkgs/applications/terminal-emulators/foot/default.nix
+index 2631bae57e50..d559daa2bf5c 100644
+--- a/pkgs/applications/terminal-emulators/foot/default.nix
++++ b/pkgs/applications/terminal-emulators/foot/default.nix
+@@ -67,8 +67,8 @@ let
+ 
+   # https://codeberg.org/dnkl/foot/src/branch/master/INSTALL.md#performance-optimized-pgo
+   pgoCflags = {
+-    "clang" = "-O3 -Wno-ignored-optimization-argument -Wno-profile-instr-out-of-date -Wno-profile-instr-unprofiled";
+-    "gcc" = "-O3 -Wno-missing-profile";
++    "clang" = "-O3 -Wno-ignored-optimization-argument";
++    "gcc" = "-O3";
+   }."${compilerName}";
+ 
+   # ar with lto support
+@@ -130,6 +130,10 @@ stdenv.mkDerivation rec {
+   preBuild = lib.optionalString doPgo ''
+     meson configure -Db_pgo=generate
+     ninja
++    # make sure there is _some_ profiling data on all binaries
++    ./footclient --version
++    ./foot --version
++    # generate pgo data of wayland independent code
+     ./pgo ${stimuliFile} ${stimuliFile} ${stimuliFile}
+     meson configure -Db_pgo=use
+   '' + lib.optionalString (doPgo && stdenv.cc.cc.pname == "clang") ''
