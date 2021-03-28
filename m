@@ -1,27 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zabbix.agent2: init at 5.0.5
-Date: Sun, 28 Mar 2021 19:56:25 +0000
-Message-ID: <117538.rc602924450@nixpkgs.nixlore.dev>
-In-Reply-To: <117538.rc602923746@nixpkgs.nixlore.dev>
-References: <117538@nixpkgs.nixlore.dev> <117538.rc602923746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] rocm: 4.0.1 -> 4.1.0
+Date: Sun, 28 Mar 2021 20:24:24 +0000
+Message-ID: <117450.c808953984@nixpkgs.nixlore.dev>
+In-Reply-To: <117450@nixpkgs.nixlore.dev>
+References: <117450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117538#discussion_r602924450
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117450#issuecomment-808953984
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/zabbix/agent2.nix b/pkgs/servers/monitoring/zabbix/agent2.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +
-> +    installPhase = ''
-> +      install -Dm0644 src/go/conf/zabbix_agent2.conf $out/etc/zabbix_agent2.conf
-> +      install -Dm0755 src/go/bin/zabbix_agent2 $out/bin/zabbix_agent2
-> +    '';
-> +
-> +    # run `go mod vendor` from the correct directory
-> +    overrideModAttrs = (_oldAttrs : {
+@acowley Please, feel free to ping me whenever - I have certainly done it to you enough! I can try to test this sometime in the next few days, but I am particularly busy right now and likely will end up delaying. Also, I have to figure out how to use this right from nixpkgs - I am still using some rocm-nixos fork or branch at this point... 
 
-Unfortunately not because source code outside of this directory is needed.
+Edit: I have a Radeon VII if anyone ever needs me to test something for nixpkgs - but I can't promise it will happen quickly due to my IRL schedule.
