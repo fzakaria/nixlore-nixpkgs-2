@@ -1,68 +1,185 @@
 From: "Pontus Stenetorp" <pontus@stenetorp.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] julia: remove redundant diagonal test patch
-Date: Sun, 28 Mar 2021 13:05:02 +0000
-Message-ID: <117881.patch.5926635765cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] julia: move patches into separate directories
+Date: Sun, 28 Mar 2021 13:05:03 +0000
+Message-ID: <117881.patch.75a93dfecc6c@nixpkgs.nixlore.dev>
 In-Reply-To: <117881@nixpkgs.nixlore.dev>
 References: <117881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117881/commits/5926635765ccab3c2710ab4df117fce1c1b3d2a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117881/commits/75a93dfecc6c77ed7c35cc7f906175aca93facb4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix merged upstream and backported to Julia 1.0.5:
-
-    https://github.com/JuliaLang/julia/pull/31443
+Makes the top-level directory organisation easier with an increasing
+number of patches.
 ---
- pkgs/development/compilers/julia/1.0.nix      |  1 -
- .../compilers/julia/diagonal-test.patch       | 27 -------------------
- 2 files changed, 28 deletions(-)
- delete mode 100644 pkgs/development/compilers/julia/diagonal-test.patch
+ pkgs/development/compilers/julia/1.0.nix      |  2 +-
+ pkgs/development/compilers/julia/1.5.nix      |  2 +-
+ .../1.0/use-system-utf8proc-julia-1.0.patch   | 29 +++++++++++++++++++
+ .../1.5/use-system-utf8proc-julia-1.3.patch   | 24 +++++++++++++++
+ .../julia/use-system-utf8proc-julia-1.0.patch | 29 -------------------
+ .../julia/use-system-utf8proc-julia-1.3.patch | 24 ---------------
+ 6 files changed, 55 insertions(+), 55 deletions(-)
+ create mode 100644 pkgs/development/compilers/julia/patches/1.0/use-system-utf8proc-julia-1.0.patch
+ create mode 100644 pkgs/development/compilers/julia/patches/1.5/use-system-utf8proc-julia-1.3.patch
+ delete mode 100644 pkgs/development/compilers/julia/use-system-utf8proc-julia-1.0.patch
+ delete mode 100644 pkgs/development/compilers/julia/use-system-utf8proc-julia-1.3.patch
 
 diff --git a/pkgs/development/compilers/julia/1.0.nix b/pkgs/development/compilers/julia/1.0.nix
-index 445e079502ef..a7f6be6a167b 100644
+index a7f6be6a167b..4f05329f595a 100644
 --- a/pkgs/development/compilers/julia/1.0.nix
 +++ b/pkgs/development/compilers/julia/1.0.nix
-@@ -88,7 +88,6 @@ stdenv.mkDerivation rec {
+@@ -88,7 +88,7 @@ stdenv.mkDerivation rec {
    ;
  
    patches = [
--    ./diagonal-test.patch
-     ./use-system-utf8proc-julia-1.0.patch
+-    ./use-system-utf8proc-julia-1.0.patch
++    ./patches/1.0/use-system-utf8proc-julia-1.0.patch
    ];
  
-diff --git a/pkgs/development/compilers/julia/diagonal-test.patch b/pkgs/development/compilers/julia/diagonal-test.patch
+   postPatch = ''
+diff --git a/pkgs/development/compilers/julia/1.5.nix b/pkgs/development/compilers/julia/1.5.nix
+index be8200a0dedf..271ea64a0948 100644
+--- a/pkgs/development/compilers/julia/1.5.nix
++++ b/pkgs/development/compilers/julia/1.5.nix
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   patches = [
+-    ./use-system-utf8proc-julia-1.3.patch
++    ./patches/1.5/use-system-utf8proc-julia-1.3.patch
+   ];
+ 
+   postPatch = ''
+diff --git a/pkgs/development/compilers/julia/patches/1.0/use-system-utf8proc-julia-1.0.patch b/pkgs/development/compilers/julia/patches/1.0/use-system-utf8proc-julia-1.0.patch
+new file mode 100644
+index 000000000000..be4391399f55
+--- /dev/null
++++ b/pkgs/development/compilers/julia/patches/1.0/use-system-utf8proc-julia-1.0.patch
+@@ -0,0 +1,29 @@
++From 54a66b5728ec98f44a1768f064509be4fd3f2ef6 Mon Sep 17 00:00:00 2001
++From: Thomas Tuegel <ttuegel@gmail.com>
++Date: Sat, 10 Oct 2015 13:09:48 -0500
++Subject: [PATCH 1/3] use system utf8proc
++
++---
++ src/flisp/Makefile | 6 +++---
++ 1 file changed, 3 insertions(+), 3 deletions(-)
++
++diff --git a/src/flisp/Makefile b/src/flisp/Makefile
++index bec8624..5437b5c 100644
++--- a/src/flisp/Makefile
+++++ b/src/flisp/Makefile
++@@ -24,9 +24,9 @@ DOBJS = $(SRCS:%.c=$(BUILDDIR)/%.dbg.obj)
++ LLTDIR := ../support
++ LLT_release := $(BUILDDIR)/$(LLTDIR)/libsupport.a
++ LLT_debug := $(BUILDDIR)/$(LLTDIR)/libsupport-debug.a
++-LIBFILES_release := $(LLT_release) $(LIBUV) $(LIBUTF8PROC)
++-LIBFILES_debug := $(LLT_debug) $(LIBUV) $(LIBUTF8PROC)
++-LIBS :=
+++LIBFILES_release := $(LLT_release) $(LIBUV)
+++LIBFILES_debug := $(LLT_debug) $(LIBUV)
+++LIBS := $(LIBUTF8PROC)
++ ifneq ($(OS),WINNT)
++ LIBS += -lpthread
++ endif
++-- 
++2.5.2
++
+diff --git a/pkgs/development/compilers/julia/patches/1.5/use-system-utf8proc-julia-1.3.patch b/pkgs/development/compilers/julia/patches/1.5/use-system-utf8proc-julia-1.3.patch
+new file mode 100644
+index 000000000000..63e0ba9ab057
+--- /dev/null
++++ b/pkgs/development/compilers/julia/patches/1.5/use-system-utf8proc-julia-1.3.patch
+@@ -0,0 +1,24 @@
++---
++ src/flisp/Makefile | 6 +++---
++ 1 file changed, 3 insertions(+), 3 deletions(-)
++
++
++diff --git a/src/flisp/Makefile b/src/flisp/Makefile
++index d97075e..6bebca7 100644
++--- a/src/flisp/Makefile
+++++ b/src/flisp/Makefile
++@@ -32,9 +32,9 @@ OBJS := $(SRCS:%.c=$(BUILDDIR)/%.o)
++ DOBJS := $(SRCS:%.c=$(BUILDDIR)/%.dbg.obj)
++ LLT_release := $(LLT_BUILDDIR)/libsupport.a
++ LLT_debug := $(LLT_BUILDDIR)/libsupport-debug.a
++-LIBFILES_release := $(LLT_release) $(LIBUV) $(LIBUTF8PROC)
++-LIBFILES_debug := $(LLT_debug) $(LIBUV) $(LIBUTF8PROC)
++-LIBS :=
+++LIBFILES_release := $(LLT_release) $(LIBUV)
+++LIBFILES_debug := $(LLT_debug) $(LIBUV)
+++LIBS := $(LIBUTF8PROC)
++ ifneq ($(OS),WINNT)
++ LIBS += -lpthread
++ endif
++
++-- 
+diff --git a/pkgs/development/compilers/julia/use-system-utf8proc-julia-1.0.patch b/pkgs/development/compilers/julia/use-system-utf8proc-julia-1.0.patch
 deleted file mode 100644
-index dd31e67e9d34..000000000000
---- a/pkgs/development/compilers/julia/diagonal-test.patch
+index be4391399f55..000000000000
+--- a/pkgs/development/compilers/julia/use-system-utf8proc-julia-1.0.patch
 +++ /dev/null
-@@ -1,27 +0,0 @@
--From 9eb180c523b877a53b9e1cf53a4d5e6dad3d7bfe Mon Sep 17 00:00:00 2001
--From: Lars Jellema <lars.jellema@gmail.com>
--Date: Sat, 19 Sep 2020 13:52:20 +0200
--Subject: [PATCH] Use approximate comparisons for diagonal tests
+@@ -1,29 +0,0 @@
+-From 54a66b5728ec98f44a1768f064509be4fd3f2ef6 Mon Sep 17 00:00:00 2001
+-From: Thomas Tuegel <ttuegel@gmail.com>
+-Date: Sat, 10 Oct 2015 13:09:48 -0500
+-Subject: [PATCH 1/3] use system utf8proc
 -
 ----
-- stdlib/LinearAlgebra/test/diagonal.jl | 4 ++--
-- 1 file changed, 2 insertions(+), 2 deletions(-)
+- src/flisp/Makefile | 6 +++---
+- 1 file changed, 3 insertions(+), 3 deletions(-)
 -
--diff --git a/stdlib/LinearAlgebra/test/diagonal.jl b/stdlib/LinearAlgebra/test/diagonal.jl
--index e420d5bc6d..7f1b5d0aec 100644
----- a/stdlib/LinearAlgebra/test/diagonal.jl
--+++ b/stdlib/LinearAlgebra/test/diagonal.jl
--@@ -450,8 +450,8 @@ end
--         M = randn(T, 5, 5)
--         MM = [randn(T, 2, 2) for _ in 1:2, _ in 1:2]
--         for transform in (identity, adjoint, transpose, Adjoint, Transpose)
---            @test lmul!(transform(D), copy(M)) == *(transform(Matrix(D)), M)
---            @test rmul!(copy(M), transform(D)) == *(M, transform(Matrix(D)))
--+            @test lmul!(transform(D), copy(M)) ≈ *(transform(Matrix(D)), M)
--+            @test rmul!(copy(M), transform(D)) ≈ *(M, transform(Matrix(D)))
--             @test lmul!(transform(DD), copy(MM)) == *(transform(fullDD), MM)
--             @test rmul!(copy(MM), transform(DD)) == *(MM, transform(fullDD))
--         end
+-diff --git a/src/flisp/Makefile b/src/flisp/Makefile
+-index bec8624..5437b5c 100644
+---- a/src/flisp/Makefile
+-+++ b/src/flisp/Makefile
+-@@ -24,9 +24,9 @@ DOBJS = $(SRCS:%.c=$(BUILDDIR)/%.dbg.obj)
+- LLTDIR := ../support
+- LLT_release := $(BUILDDIR)/$(LLTDIR)/libsupport.a
+- LLT_debug := $(BUILDDIR)/$(LLTDIR)/libsupport-debug.a
+--LIBFILES_release := $(LLT_release) $(LIBUV) $(LIBUTF8PROC)
+--LIBFILES_debug := $(LLT_debug) $(LIBUV) $(LIBUTF8PROC)
+--LIBS :=
+-+LIBFILES_release := $(LLT_release) $(LIBUV)
+-+LIBFILES_debug := $(LLT_debug) $(LIBUV)
+-+LIBS := $(LIBUTF8PROC)
+- ifneq ($(OS),WINNT)
+- LIBS += -lpthread
+- endif
 --- 
--2.28.0
+-2.5.2
 -
+diff --git a/pkgs/development/compilers/julia/use-system-utf8proc-julia-1.3.patch b/pkgs/development/compilers/julia/use-system-utf8proc-julia-1.3.patch
+deleted file mode 100644
+index 63e0ba9ab057..000000000000
+--- a/pkgs/development/compilers/julia/use-system-utf8proc-julia-1.3.patch
++++ /dev/null
+@@ -1,24 +0,0 @@
+----
+- src/flisp/Makefile | 6 +++---
+- 1 file changed, 3 insertions(+), 3 deletions(-)
+-
+-
+-diff --git a/src/flisp/Makefile b/src/flisp/Makefile
+-index d97075e..6bebca7 100644
+---- a/src/flisp/Makefile
+-+++ b/src/flisp/Makefile
+-@@ -32,9 +32,9 @@ OBJS := $(SRCS:%.c=$(BUILDDIR)/%.o)
+- DOBJS := $(SRCS:%.c=$(BUILDDIR)/%.dbg.obj)
+- LLT_release := $(LLT_BUILDDIR)/libsupport.a
+- LLT_debug := $(LLT_BUILDDIR)/libsupport-debug.a
+--LIBFILES_release := $(LLT_release) $(LIBUV) $(LIBUTF8PROC)
+--LIBFILES_debug := $(LLT_debug) $(LIBUV) $(LIBUTF8PROC)
+--LIBS :=
+-+LIBFILES_release := $(LLT_release) $(LIBUV)
+-+LIBFILES_debug := $(LLT_debug) $(LIBUV)
+-+LIBS := $(LIBUTF8PROC)
+- ifneq ($(OS),WINNT)
+- LIBS += -lpthread
+- endif
+-
+--- 
