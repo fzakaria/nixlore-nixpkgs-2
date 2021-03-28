@@ -1,82 +1,68 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.python-box: init at 5.3.0
-Date: Sun, 28 Mar 2021 17:56:19 +0000
-Message-ID: <117898.patch.b6c8b07fb267@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.restfly: init at 1.3.5
+Date: Sun, 28 Mar 2021 17:56:20 +0000
+Message-ID: <117898.patch.ff47b79b8ff4@nixpkgs.nixlore.dev>
 In-Reply-To: <117898@nixpkgs.nixlore.dev>
 References: <117898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117898/commits/b6c8b07fb267a46df98d8483f0c8d3a306f2ce95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117898/commits/ff47b79b8ff4f4a6142db3cad15ea5ea6d5f11aa
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-box/default.nix     | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-box/default.nix
+ .../python-modules/restfly/default.nix        | 43 +++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/restfly/default.nix
 
-diff --git a/pkgs/development/python-modules/python-box/default.nix b/pkgs/development/python-modules/python-box/default.nix
+diff --git a/pkgs/development/python-modules/restfly/default.nix b/pkgs/development/python-modules/restfly/default.nix
 new file mode 100644
-index 000000000000..cb176109fefb
+index 000000000000..b572b0a385d1
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-box/default.nix
++++ b/pkgs/development/python-modules/restfly/default.nix
 @@ -0,0 +1,43 @@
 +{ lib
++, arrow
 +, buildPythonPackage
 +, fetchFromGitHub
-+, msgpack
++, pytest-datafiles
++, pytest-vcr
 +, pytestCheckHook
-+, pythonOlder
-+, pyyaml
-+, ruamel_yaml
-+, toml
++, python-box
++, requests
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "python-box";
-+  version = "5.3.0";
-+  disabled = pythonOlder "3.6";
++  pname = "restfly";
++  version = "1.3.5";
 +
 +  src = fetchFromGitHub {
-+    owner = "cdgriffith";
-+    repo = "Box";
++    owner = "stevemcgrath";
++    repo = pname;
 +    rev = version;
-+    sha256 = "0fhmkjdcacpwyg7fajqfvnv3n9xd9rxjdpvi8z3j73a1gls36gf4";
++    sha256 = "0cq07wj6g3kg7i4qyjp3n3pv13k9p4p43rd6kn139wsn1mh8fr56";
 +  };
 +
 +  propagatedBuildInputs = [
-+    msgpack
-+    pyyaml
-+    ruamel_yaml
-+    toml
++    requests
++    arrow
++    python-box
 +  ];
 +
 +  checkInputs = [
++    pytest-datafiles
++    pytest-vcr
 +    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "box" ];
++  pythonImportsCheck = [ "restfly" ];
 +
 +  meta = with lib; {
-+    description = "Python dictionaries with advanced dot notation access";
-+    homepage = "https://github.com/cdgriffith/Box";
++    description = "Python RESTfly API Library Framework";
++    homepage = "https://github.com/stevemcgrath/restfly";
 +    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5e925957e572..9bb66a32ae6d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6631,6 +6631,8 @@ in {
- 
-   python-binance = callPackage ../development/python-modules/python-binance { };
- 
-+  python-box = callPackage ../development/python-modules/python-box { };
-+
-   python-constraint = callPackage ../development/python-modules/python-constraint { };
- 
-   python-crontab = callPackage ../development/python-modules/python-crontab { };
