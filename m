@@ -1,15 +1,42 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urjtag: 2019.12 -> 2021.03
-Date: Sun, 28 Mar 2021 22:56:47 +0000
-Message-ID: <117912.merged.1616972207@nixpkgs.nixlore.dev>
-In-Reply-To: <117912@nixpkgs.nixlore.dev>
-References: <117912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doxygen: 1.8.20 -> 1.9.1
+Date: Sun, 28 Mar 2021 23:06:14 +0000
+Message-ID: <117725.c808974669@nixpkgs.nixlore.dev>
+In-Reply-To: <117725@nixpkgs.nixlore.dev>
+References: <117725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117912
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117725#issuecomment-808974669
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9753491a3b021f224358069cae46b7df94540e5.
+python3.8-pandas segfaults with this update
+```
+tests/io/pytables/test_store.py .........................Fatal Python error: Segmentation fault
+```
+```
+Current thread 0x00007ffff784af80 (most recent call first):                                                                                                                     File "/nix/store/8ivs7910yn5x5fk5caahfs8yq9vxlisj-python3.8-tables-3.6.1/lib/python3.8/site-packages/tables/leaf.py", line 741 in flush                                       File "/nix/store/8ivs7910yn5x5fk5caahfs8yq9vxlisj-python3.8-tables-3.6.1/lib/python3.8/site-packages/tables/table.py", line 2908 in flush                                     File "/nix/store/fdzyicrh5zczh8axws4svzc2k05ijh9b-python3.8-pandas-1.2.3/lib/python3.8/site-packages/pandas/io/pytables.py", line 4359 in write_data_chunk                    File "/nix/store/fdzyicrh5zczh8axws4svzc2k05ijh9b-python3.8-pandas-1.2.3/lib/python3.8/site-packages/pandas/io/pytables.py", line 4310 in write_data                          File "/nix/store/fdzyicrh5zczh8axws4svzc2k05ijh9b-python3.8-pandas-1.2.3/lib/python3.8/site-packages/pandas/io/pytables.py", line 4256 in write                               File "/nix/store/fdzyicrh5zczh8axws4svzc2k05ijh9b-python3.8-pandas-1.2.3/lib/python3.8/site-packages/pandas/io/pytables.py", line 1742 in _write_to_group                     File "/nix/store/fdzyicrh5zczh8axws4svzc2k05ijh9b-python3.8-pandas-1.2.3/lib/python3.8/site-packages/pandas/io/pytables.py", line 1232 in append                              File "/nix/store/fdzyicrh5zczh8axws4svzc2k05ijh9b-python3.8-pandas-1.2.3/lib/python3.8/site-packages/pandas/tests/io/pytables/test_store.py", line 847 in test_complibs_default_settings                                                                                                                                                                    File "/nix/store/1j0z2dln0i6i64nnz7h01fjyjp4cin4n-python3.8-pytest-6.2.2/lib/python3.8/site-packages/_pytest/python.py", line 183 in pytest_pyfunc_call                       File "/nix/store/16v6g2jlbb46azjlkllaqsmxng9m9gw7-python3.8-pluggy-0.13.1/lib/python3.8/site-packages/pluggy/callers.py", line 187 in _multicall
+  File "/nix/store/16v6g2jlbb46azjlkllaqsmxng9m9gw7-python3.8-pluggy-0.13.1/lib/python3.8/site-packages/pluggy/manager.py", line 84 in <lambda>                                 File "/nix/store/16v6g2jlbb46azjlkllaqsmxng9m9gw7-python3.8-pluggy-0.13.1/lib/python3.8/site-packages/pluggy/manager.py", line 93 in _hookexec                                File "/nix/store/16v6g2jlbb46azjlkllaqsmxng9m9gw7-python3.8-pluggy-0.13.1/lib/python3.8/site-packages/pluggy/hooks.py", line 286 in __call__                                  File "/nix/store/1j0z2dln0i6i64nnz7h01fjyjp4cin4n-python3.8-pytest-6.2.2/lib/python3.8/site-packages/_pytest/python.py", line 1641 in runtest                                 File "/nix/store/1j0z2dln0i6i64nnz7h01fjyjp4cin4n-python3.8-pytest-6.2.2/lib/python3.8/site-packages/_pytest/runner.py", line 162 in pytest_runtest_call                      File "/nix/store/16v6g2jlbb46azjlkllaqsmxng9m9gw7-python3.8-pluggy-0.13.1/lib/python3.8/site-packages/pluggy/callers.py", line 187 in _multicall                              File "/nix/store/16v6g2jlbb46azjlkllaqsmxng9m9gw7-python3.8-pluggy-0.13.1/lib/python3.8/site-packages/pluggy/manager.py", line 84 in <lambda>                                 File "/nix/store/16v6g2jlbb46azjlkllaqsmxng9m9gw7-python3.8-pluggy-0.13.1/lib/python3.8/site-packages/pluggy/manager.py", line 93 in _hookexec                                File "/nix/store/16v6g2jlbb46azjlkllaqsmxng9m9gw7-python3.8-pluggy-0.13.1/lib/python3.8/site-packages/pluggy/hooks.py", line 286 in __call__                                  File "/nix/store/1j0z2dln0i6i64nnz7h01fjyjp4cin4n-python3.8-pytest-6.2.2/lib/python3.8/site-packages/_pytest/runner.py", line 255 in <lambda>                                 File "/nix/store/1j0z2dln0i6i64nnz7h01fjyjp4cin4n-python3.8-pytest-6.2.2/lib/python3.8/site-packages/_pytest/runner.py", line 311 in from_call                                File "/nix/store/1j0z2dln0i6i64nnz7h01fjyjp4cin4n-python3.8-pytest-6.2.2/lib/python3.8/site-packages/_pytest/runner.py", line 254 in call_runtest_hook                        File "/nix/store/1j0z2dln0i6i64nnz7h01fjyjp4cin4n-python3.8-pytest-6.2.2/lib/python3.8/site-packages/_pytest/runner.py", line 215 in call_and_report                          File "/nix/store/1j0z2dln0i6i64nnz7h01fjyjp4cin4n-python3.8-pytest-6.2.2/lib/python3.8/site-packages/_pytest/runner.py", line 126 in runtestprotocol                          File "/nix/store/1j0z2dln0i6i64nnz7h01fjyjp4cin4n-python3.8-pytest-6.2.2/lib/python3.8/site-packages/_pytest/runner.py", line 109 in pytest_runtest_protocol                  File "/nix/store/16v6g2jlbb46azjlkllaqsmxng9m9gw7-python3.8-pluggy-0.13.1/lib/python3.8/site-packages/pluggy/callers.py", line 187 in _multicall                              File "/nix/store/16v6g2jlbb46azjlkllaqsmxng9m9gw7-python3.8-pluggy-0.13.1/lib/python3.8/site-packages/pluggy/manager.py", line 84 in <lambda>
+  File "/nix/store/16v6g2jlbb46azjlkllaqsmxng9m9gw7-python3.8-pluggy-0.13.1/lib/python3.8/site-packages/pluggy/manager.py", line 93 in _hookexec
+  File "/nix/store/16v6g2jlbb46azjlkllaqsmxng9m9gw7-python3.8-pluggy-0.13.1/lib/python3.8/site-packages/pluggy/hooks.py", line 286 in __call__
+  File "/nix/store/1j0z2dln0i6i64nnz7h01fjyjp4cin4n-python3.8-pytest-6.2.2/lib/python3.8/site-packages/_pytest/main.py", line 348 in pytest_runtestloop
+  File "/nix/store/16v6g2jlbb46azjlkllaqsmxng9m9gw7-python3.8-pluggy-0.13.1/lib/python3.8/site-packages/pluggy/callers.py", line 187 in _multicall
+  File "/nix/store/16v6g2jlbb46azjlkllaqsmxng9m9gw7-python3.8-pluggy-0.13.1/lib/python3.8/site-packages/pluggy/manager.py", line 84 in <lambda>
+  File "/nix/store/16v6g2jlbb46azjlkllaqsmxng9m9gw7-python3.8-pluggy-0.13.1/lib/python3.8/site-packages/pluggy/manager.py", line 93 in _hookexec
+  File "/nix/store/16v6g2jlbb46azjlkllaqsmxng9m9gw7-python3.8-pluggy-0.13.1/lib/python3.8/site-packages/pluggy/hooks.py", line 286 in __call__
+  File "/nix/store/1j0z2dln0i6i64nnz7h01fjyjp4cin4n-python3.8-pytest-6.2.2/lib/python3.8/site-packages/_pytest/main.py", line 323 in _main
+  File "/nix/store/1j0z2dln0i6i64nnz7h01fjyjp4cin4n-python3.8-pytest-6.2.2/lib/python3.8/site-packages/_pytest/main.py", line 269 in wrap_session
+  File "/nix/store/1j0z2dln0i6i64nnz7h01fjyjp4cin4n-python3.8-pytest-6.2.2/lib/python3.8/site-packages/_pytest/main.py", line 316 in pytest_cmdline_main
+  File "/nix/store/16v6g2jlbb46azjlkllaqsmxng9m9gw7-python3.8-pluggy-0.13.1/lib/python3.8/site-packages/pluggy/callers.py", line 187 in _multicall
+  File "/nix/store/16v6g2jlbb46azjlkllaqsmxng9m9gw7-python3.8-pluggy-0.13.1/lib/python3.8/site-packages/pluggy/manager.py", line 84 in <lambda>
+  File "/nix/store/16v6g2jlbb46azjlkllaqsmxng9m9gw7-python3.8-pluggy-0.13.1/lib/python3.8/site-packages/pluggy/manager.py", line 93 in _hookexec
+  File "/nix/store/16v6g2jlbb46azjlkllaqsmxng9m9gw7-python3.8-pluggy-0.13.1/lib/python3.8/site-packages/pluggy/hooks.py", line 286 in __call__
+  File "/nix/store/1j0z2dln0i6i64nnz7h01fjyjp4cin4n-python3.8-pytest-6.2.2/lib/python3.8/site-packages/_pytest/config/__init__.py", line 162 in main
+  File "/nix/store/1j0z2dln0i6i64nnz7h01fjyjp4cin4n-python3.8-pytest-6.2.2/lib/python3.8/site-packages/_pytest/config/__init__.py", line 185 in console_main
+  File "/nix/store/1j0z2dln0i6i64nnz7h01fjyjp4cin4n-python3.8-pytest-6.2.2/lib/python3.8/site-packages/pytest/__main__.py", line 5 in <module>
+  File "/nix/store/rli16bym9p6a2km9xj8r15kq3liw1kmp-python3-3.8.8/lib/python3.8/runpy.py", line 87 in _run_code
+  File "/nix/store/rli16bym9p6a2km9xj8r15kq3liw1kmp-python3-3.8.8/lib/python3.8/runpy.py", line 194 in _run_module_as_main
+/nix/store/1izcahqpnjl05nsy3shrkisz880y7znw-pytest-check-hook/nix-support/setup-hook: line 48:  3715 Segmentation fault
+```
