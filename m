@@ -1,22 +1,33 @@
-From: "wandersoncferreira" <wandersoncferreira@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hey-mail: init at 1.1.0
-Date: Sun, 28 Mar 2021 22:32:58 +0000
-Message-ID: <117878.rc602942839@nixpkgs.nixlore.dev>
-In-Reply-To: <117878.rc602937023@nixpkgs.nixlore.dev>
-References: <117878@nixpkgs.nixlore.dev> <117878.rc602937023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dpt-rp1-py: Add setuptools to propagatedBuildInput
+Date: Sun, 28 Mar 2021 22:33:38 +0000
+Message-ID: <117915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117878#discussion_r602942839
-X-GitHub-Login: wandersoncferreira
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117915
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -1036,6 +1036,16 @@
->      githubId = 75235;
->      name = "Michael Walker";
->    };
-> +  bartuka = {
+###### Motivation for this change
 
-Thanks for feedbacks @SuperSandro2000 , I have this other PR opened https://github.com/NixOS/nixpkgs/pull/117908 where I add me as maintainer, would be better to fix this too and solve the conflict later or remove this code and merge this after #117908 ?
+Without it the tool will crash with  `No module named 'pkg_resources'`. It worked inside a nix-shell as it had the setuptools hook.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117915
+base-commit: d6bdfa4623f91f5ebe3bcb01ad5c07109f6c52b9
