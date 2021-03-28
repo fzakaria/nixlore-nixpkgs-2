@@ -1,28 +1,31 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] locate.nix: write /etc/updatedb.conf
-Date: Sun, 28 Mar 2021 20:14:00 +0000
-Message-ID: <117890.c808952699@nixpkgs.nixlore.dev>
-In-Reply-To: <117890@nixpkgs.nixlore.dev>
-References: <117890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyspread: fix build and simplify expression
+Date: Sun, 28 Mar 2021 20:14:51 +0000
+Message-ID: <117906.rc602926584@nixpkgs.nixlore.dev>
+In-Reply-To: <117906.patch.9b5649433786@nixpkgs.nixlore.dev>
+References: <117906@nixpkgs.nixlore.dev> <117906.patch.9b5649433786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117890#issuecomment-808952699
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117906#discussion_r602926584
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > `pkgs.findutils` ignores `/etc/updatedb.conf`
-> 
-> How is this related?
+> diff --git a/pkgs/applications/office/pyspread/default.nix b/pkgs/applications/office/pyspread/default.nix
+> @@ -1,42 +1,46 @@
+> [...]
+> +    wrapQtAppsHook
+> +  ];
+> +
+> +  buildInputs = [
+> +    qtsvg
+> +  ];
+> +
+> +  propagatedBuildInputs = with python3.pkgs; [
 
-`locate.nix` allows both packages to provide `bin/locate` and `bin/updatedb`
+Can someone explain me what is the rationale/standard here? 
 
-```nix
-{
-  services.locate.locate = pkgs.findutils; # use gnu findutils
-  services.locate.locate = pkgs.mlocate; # use mlocate from redhat at https://pagure.io/mlocate
-}
-```
+Is it to use `python3.pkgs` or `python3Packages`?
 
-`pkgs.findutils` ignores `/etc/updatedb.conf` and has less/other CLI options
+It is to declare these packages explicitly at the input parameters, or to expose them via `with`?
