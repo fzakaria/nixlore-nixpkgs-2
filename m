@@ -1,46 +1,74 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libfyaml: 0.6 -> 0.6.3
-Date: Sun, 28 Mar 2021 06:02:53 +0000
-Message-ID: <117864.patch.2785d665cf32@nixpkgs.nixlore.dev>
-In-Reply-To: <117864@nixpkgs.nixlore.dev>
-References: <117864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: 2.32-39 -> 2.32-40
+Date: Sun, 28 Mar 2021 06:06:38 +0000
+Message-ID: <117858.c808853053@nixpkgs.nixlore.dev>
+In-Reply-To: <117858@nixpkgs.nixlore.dev>
+References: <117858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117864/commits/2785d665cf3276ddf8aa4e0c288464dfbae7ac28
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117858#issuecomment-808853053
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libfyaml/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+I recreated the archive and diffed them ``zdiff -u 2.32-master.patch.gz*``:
 
-diff --git a/pkgs/development/libraries/libfyaml/default.nix b/pkgs/development/libraries/libfyaml/default.nix
-index a666a7db5233..233f202c2cd7 100644
---- a/pkgs/development/libraries/libfyaml/default.nix
-+++ b/pkgs/development/libraries/libfyaml/default.nix
-@@ -2,21 +2,17 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libfyaml";
--  version = "0.6";
-+  version = "0.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "pantoniou";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0b1wnalh49rbjykw4bj5k3y1d9yr8k6f0im221bl1gyrwlgw7hp5";
-+    sha256 = "1aw5s0ns79jr3lpcy3hdsrlr79rrv5aqymv4h43axvy2bi90nrr0";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
- 
--  postPatch = ''
--    echo ${version} > .tarball-version
--  '';
--
-   meta = with lib; {
-     homepage = "https://github.com/pantoniou/libfyaml";
-     description = "Fully feature complete YAML parser and emitter, supporting the latest YAML spec and passing the full YAML testsuite";
+Is this expected?
+
+```diff
+--- /dev/fd/5	2021-03-28 08:05:54.136730618 +0200
++++ -	2021-03-28 08:05:54.145194553 +0200
+@@ -255,20 +255,20 @@
+ -      printf ("call 1 returned: %s\n", s);
+ -      result = 1;
+ -    }
+--
+--  bind_textdomain_codeset ("codeset", "UTF-8");
+ +  TEST_COMPARE_STRING (gettext ("cheese"), "K\344se");
+  
+-   /* Here we expect output in UTF-8.  */
+++  /* Here we expect output in UTF-8.  */
++   bind_textdomain_codeset ("codeset", "UTF-8");
+++  TEST_COMPARE_STRING (gettext ("cheese"), "K\303\244se");
++ 
++-  /* Here we expect output in UTF-8.  */
+ -  s = gettext ("cheese");
+ -  if (strcmp (s, "K\303\244se"))
+ -    {
+ -      printf ("call 2 returned: %s\n", s);
+ -      result = 1;
+ -    }
+-+  bind_textdomain_codeset ("codeset", "UTF-8");
+-+  TEST_COMPARE_STRING (gettext ("cheese"), "K\303\244se");
+- 
++-
+ -  return result;
+ +  /* `a with umlaut' is transliterated to `ae'.  */
+ +  bind_textdomain_codeset ("codeset", "ASCII//TRANSLIT");
+@@ -4243,6 +4243,11 @@
+ -  _Unwind_Exception_Cleanup_Fn exception_cleanup;
+ -  _Unwind_Word private_1;
+ -  _Unwind_Word private_2;
++-
++-  /* @@@ The IA-64 ABI says that this structure must be double-word aligned.
++-     Taking that literally does not make much sense generically.  Instead we
++-     provide the maximum alignment required by any type for the machine.  */
++-} __attribute__((__aligned__));
+ +  union
+ +  {
+ +    struct
+@@ -4252,11 +4257,7 @@
+ +      _Unwind_Word private_1;
+ +      _Unwind_Word private_2;
+ +    };
+- 
+--  /* @@@ The IA-64 ABI says that this structure must be double-word aligned.
+--     Taking that literally does not make much sense generically.  Instead we
+--     provide the maximum alignment required by any type for the machine.  */
+--} __attribute__((__aligned__));
+++
+ +    /* The IA-64 ABI says that this structure must be double-word aligned.  */
+ +    _Unwind_Word unwind_exception_align[2]
+ +      __attribute__ ((__aligned__ (2 * sizeof (_Unwind_Word))));
+```
