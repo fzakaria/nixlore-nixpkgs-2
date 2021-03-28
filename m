@@ -1,46 +1,27 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "wandersoncferreira" <wandersoncferreira@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pygments: add patch for CVE-2021-27291
-Date: Sun, 28 Mar 2021 21:03:13 +0000
-Message-ID: <117909.patch.4d12ddff3f9f@nixpkgs.nixlore.dev>
-In-Reply-To: <117909@nixpkgs.nixlore.dev>
-References: <117909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whatsapp-for-linux: init-at 1.1.5
+Date: Sun, 28 Mar 2021 21:03:50 +0000
+Message-ID: <117908.rc602932217@nixpkgs.nixlore.dev>
+In-Reply-To: <117908.rc602931345@nixpkgs.nixlore.dev>
+References: <117908@nixpkgs.nixlore.dev> <117908.rc602931345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117909/commits/4d12ddff3f9f5e5a807f5c13cc8a1cf37c5b7aa0
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117908#discussion_r602932217
+X-GitHub-Login: wandersoncferreira
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/Pygments/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+> diff --git a/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix b/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    gst_all_1.gst-plugins-good
+> +    gst_all_1.gst-plugins-bad
+> +    gst_all_1.gst-libav
+> +    pcre
+> +  ];
+> +
+> +  dontStrip = true;
+> +  dontPatchELF = true;
 
-diff --git a/pkgs/development/python-modules/Pygments/default.nix b/pkgs/development/python-modules/Pygments/default.nix
-index e0c5539299dd..d181abba90d8 100644
---- a/pkgs/development/python-modules/Pygments/default.nix
-+++ b/pkgs/development/python-modules/Pygments/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, fetchpatch
- , docutils
- }:
- 
-@@ -13,6 +14,15 @@ buildPythonPackage rec {
-     sha256 = "647344a061c249a3b74e230c739f434d7ea4d8b1d5f3721bc0f3558049b38f44";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2021-27291.patch";
-+      url = "https://github.com/pygments/pygments/commit/2e7e8c4a7b318f4032493773732754e418279a14.patch";
-+      sha256 = "0ap7jgkmvkkzijabsgnfrwl376cjsxa4jmzvqysrkwpjq3q4rxpa";
-+      excludes = ["CHANGES"];
-+    })
-+  ];
-+
-   propagatedBuildInputs = [ docutils ];
- 
-   # Circular dependency with sphinx
+Will make another test on my side.
