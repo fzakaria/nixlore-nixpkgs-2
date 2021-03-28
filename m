@@ -1,15 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio: 1.1.27 -> 1.1.30
-Date: Sun, 28 Mar 2021 06:11:35 +0000
-Message-ID: <117848.merged.1616911895@nixpkgs.nixlore.dev>
-In-Reply-To: <117848@nixpkgs.nixlore.dev>
-References: <117848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add a fourth hint for `nix run`
+Date: Sun, 28 Mar 2021 06:13:01 +0000
+Message-ID: <117842.rc602837405@nixpkgs.nixlore.dev>
+In-Reply-To: <117842.rc602805607@nixpkgs.nixlore.dev>
+References: <117842@nixpkgs.nixlore.dev> <117842.rc602805607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117842#discussion_r602837405
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4ecc241b8377dd42b78ab58b58b8d057ea6f65f.
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -133,6 +133,9 @@ let
+>        c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+>          { allow${allow_attr} = true; }
+>        to ~/.config/nixpkgs/config.nix.
+> +
+> +      d) If you are using `nix run`, in addition to one of the fixes above, you
+> +      may need to use the `--impure` flag as well.
+
+Is that part of nix-command or flakes experimental feature?
