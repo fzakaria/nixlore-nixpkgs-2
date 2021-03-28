@@ -1,32 +1,30 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/tools/jq/default.nix
-Date: Sun, 28 Mar 2021 16:51:46 +0000
-Message-ID: <117895.patch.f81b3cd9b59a@nixpkgs.nixlore.dev>
-In-Reply-To: <117895@nixpkgs.nixlore.dev>
-References: <117895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.labmath: init at 1.2.0
+Date: Sun, 28 Mar 2021 16:52:01 +0000
+Message-ID: <117882.rc602902648@nixpkgs.nixlore.dev>
+In-Reply-To: <117882.patch.3db86c9aaa0a@nixpkgs.nixlore.dev>
+References: <117882@nixpkgs.nixlore.dev> <117882.patch.3db86c9aaa0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117895/commits/f81b3cd9b59a2fc86515bbc9f1db18539d9f4678
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117882#discussion_r602902648
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/jq/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/labmath/default.nix b/pkgs/development/python-modules/labmath/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  pythonImportsCheck = [ "labmath" ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://pypi.org/project/labmath";
+> +    description = "Module for basic math in the general vicinity of computational number theory";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ siraben ];
+> +    platforms = platforms.all;
 
-diff --git a/pkgs/development/tools/jq/default.nix b/pkgs/development/tools/jq/default.nix
-index ffee67e56dec..39819db47def 100644
---- a/pkgs/development/tools/jq/default.nix
-+++ b/pkgs/development/tools/jq/default.nix
-@@ -15,8 +15,7 @@ stdenv.mkDerivation rec {
-   patches = [
-     (fetchpatch {
-       name = "fix-tests-when-building-without-regex-supports.patch";
--      url =
--        "https://github.com/stedolan/jq/pull/2292/commits/f6a69a6e52b68a92b816a28eb20719a3d0cb51ae.patch";
-+      url = "https://github.com/stedolan/jq/pull/2292/commits/f6a69a6e52b68a92b816a28eb20719a3d0cb51ae.patch";
-       sha256 = "pTM5FZ6hFs5Rdx+W2dICSS2lcoLY1Q//Lan3Hu8Gr58=";
-     })
-   ];
+```suggestion
+```
+
+set by buildPythonPackage to the platforms python supports.
