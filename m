@@ -1,21 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whatsapp-for-linux: init-at 1.1.5
-Date: Sun, 28 Mar 2021 20:57:55 +0000
-Message-ID: <117908.r622782144@nixpkgs.nixlore.dev>
-In-Reply-To: <117908@nixpkgs.nixlore.dev>
-References: <117908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] rpm: 4.15.1 -> 4.15.1.1, addressing CVE-2021-3421, CVE-2021-20271 and CVE-2021-20266
+Date: Sun, 28 Mar 2021 20:59:06 +0000
+Message-ID: <117901.c808958407@nixpkgs.nixlore.dev>
+In-Reply-To: <117901@nixpkgs.nixlore.dev>
+References: <117901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117908#pullrequestreview-622782144
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117901#issuecomment-808958407
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Your PR should have eventually two commits:
-```
-maintainers: add <me>
-<package-name>: init at <version>
-```
+@ofborg eval
