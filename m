@@ -1,33 +1,40 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "Kevin Cox" <kevincox@kevincox.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pulseeffects: 5.0.0 -> 5.0.2
-Date: Sun, 28 Mar 2021 22:01:38 +0000
-Message-ID: <117913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rnnoise: 2020-06-28 -> 2021-01-22
+Date: Sun, 28 Mar 2021 22:01:39 +0000
+Message-ID: <117913.patch.71586f530784@nixpkgs.nixlore.dev>
+In-Reply-To: <117913@nixpkgs.nixlore.dev>
+References: <117913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117913/commits/71586f530784b6088a3e7b960bd1583978f21857
 X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New version new ~~bugs~~features.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This adds the `rnnoise_destroy` symbol which is needed by newer PulseEffects.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117913
-base-commit: 262a728ae57be6e7ed00fc758867b84f03183839
+ pkgs/development/libraries/rnnoise/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/rnnoise/default.nix b/pkgs/development/libraries/rnnoise/default.nix
+index 4dec2f3cfcb7..ad587f0f5839 100644
+--- a/pkgs/development/libraries/rnnoise/default.nix
++++ b/pkgs/development/libraries/rnnoise/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation (rec {
+   pname = "rnnoise";
+-  version = "2020-06-28";
++  version = "2021-01-22";
+ 
+   src = fetchFromGitHub {
+     owner = "xiph";
+     repo = "rnnoise";
+-    rev = "90ec41ef659fd82cfec2103e9bb7fc235e9ea66c";
+-    sha256 = "02z6qzjajhlpsb80lwl7cqqga9hm638psnqnppjkw84w4lrp15ny";
++    rev = "1cbdbcf1283499bbb2230a6b0f126eb9b236defd";
++    sha256 = "1y0rzgmvy8bf9a431garpm2w177s6ajgf79y5ymw4yb0pik57rwb";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
