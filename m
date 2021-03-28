@@ -1,22 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bitflowers: init at 2.0
-Date: Sat, 27 Mar 2021 23:59:02 +0000
-Message-ID: <117846.rc602807345@nixpkgs.nixlore.dev>
-In-Reply-To: <117846.rc602802954@nixpkgs.nixlore.dev>
-References: <117846@nixpkgs.nixlore.dev> <117846.rc602802954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spotdl: init at 3.5.0
+Date: Sun, 28 Mar 2021 00:06:33 +0000
+Message-ID: <117782.rc602807899@nixpkgs.nixlore.dev>
+In-Reply-To: <117782.rc602799059@nixpkgs.nixlore.dev>
+References: <117782@nixpkgs.nixlore.dev> <117782.rc602799059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117846#discussion_r602807345
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117782#discussion_r602807899
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -3120,6 +3120,8 @@ in
->    birdfont = callPackage ../tools/misc/birdfont { };
->    xmlbird = callPackage ../tools/misc/birdfont/xmlbird.nix { stdenv = gccStdenv; };
->  
-> +  bitflowers = libsForQt5.callPackage ../applications/blockchains/bitflowers/default.nix { };
+> diff --git a/pkgs/development/python-modules/pytube/default.nix b/pkgs/development/python-modules/pytube/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    repo = "pytube";
+> +    rev = "v${version}";
+> +    sha256 = "0wjnhzmv1lxs3yb46ywmbqj3j60srsrs02f7c5v4d2zaw1mnc8zh";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    typing-extensions
+> +  ];
 
-The install instructions have both, so to be honest I'm not really sure.
+Weird. I was looking at https://github.com/pytube/pytube/blob/v10.6.0/setup.py#L29.
