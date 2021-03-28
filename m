@@ -1,64 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pytenable: init at 1.2.8
-Date: Sun, 28 Mar 2021 18:35:45 +0000
-Message-ID: <117898.c808939295@nixpkgs.nixlore.dev>
-In-Reply-To: <117898@nixpkgs.nixlore.dev>
-References: <117898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nyxt: 2020-10-23 -> 2021-03-27
+Date: Sun, 28 Mar 2021 18:40:59 +0000
+Message-ID: <117902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117898#issuecomment-808939295
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117902
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117898` at 3cd07b42 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  8 packages built successfully:
+Nyxt was too old, some changes needed to build a newer one
 
-- python38Packages.pytenable
-- python38Packages.python-box
-- python38Packages.requests-pkcs12
-- python38Packages.restfly
-- python39Packages.pytenable
-- python39Packages.python-box
-- python39Packages.requests-pkcs12
-- python39Packages.restfly
+Will eventually self-merge
 
-  1 suggestion:
+@atlas-engineer @nlewo @bqv 
 
-- warning: unused-argument
+###### Things done
 
-Unused argument: `arrow`.
-Near pkgs/development/python-modules/requests-pkcs12/default.nix:2:3:
-```
-  |
-2 | , arrow
-  |   ^
-```
---------
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Result of `nixpkgs-review pr 117898` at 3cd07b42 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built successfully:
-
-- python38Packages.pytenable
-- python38Packages.python-box
-- python38Packages.requests-pkcs12
-- python38Packages.restfly
-- python39Packages.pytenable
-- python39Packages.python-box
-- python39Packages.requests-pkcs12
-- python39Packages.restfly
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `arrow`.
-Near pkgs/development/python-modules/requests-pkcs12/default.nix:2:3:
-```
-  |
-2 | , arrow
-  |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117902
+base-commit: b8779b59d562ccfc286740f2aaefcbbb8611f3da
