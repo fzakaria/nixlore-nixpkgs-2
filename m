@@ -1,43 +1,32 @@
-From: "nek0" <nek0@nek0.eu>
+From: "Mephistophiles" <Mephistophiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matomo: 3.14.1 -> 4.2.1
-Date: Sun, 28 Mar 2021 08:55:00 +0000
-Message-ID: <117869.patch.a04b24323793@nixpkgs.nixlore.dev>
-In-Reply-To: <117869@nixpkgs.nixlore.dev>
-References: <117869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] i3wm.i3-auto-layout: init at 0.2.0
+Date: Sun, 28 Mar 2021 09:01:45 +0000
+Message-ID: <117870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117869/commits/a04b24323793b811ca3128c4a6cde9aa16a1d5da
-X-GitHub-Login: nek0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117870
+X-GitHub-Login: Mephistophiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/matomo/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Adding a new layout helper for i3wm. (https://github.com/chmln/i3-auto-layout)
 
-diff --git a/pkgs/servers/web-apps/matomo/default.nix b/pkgs/servers/web-apps/matomo/default.nix
-index d29893947206..9aa56193c731 100644
---- a/pkgs/servers/web-apps/matomo/default.nix
-+++ b/pkgs/servers/web-apps/matomo/default.nix
-@@ -3,16 +3,16 @@
- let
-   versions = {
-     matomo = {
--      version = "3.14.1";
--      sha256 = "0gp6v797118z703nh0p77zvsizvdg0c2jkn26996d4sqw5pa78v3";
-+      version = "4.2.1";
-+      sha256 = "d3ea7572c5b42f2636da89b9c15dd7ae16da1d06dab0cea2ed93304a960277ac";
-     };
- 
-     matomo-beta = {
--      version = "3.14.1";
-+      version = "4.2.1";
-       # `beta` examples: "b1", "rc1", null
-       # TOOD when updating: use null if stable version is >= latest beta or release candidate
-       beta = null;
--      sha256 = "0gp6v797118z703nh0p77zvsizvdg0c2jkn26996d4sqw5pa78v3";
-+      sha256 = "d3ea7572c5b42f2636da89b9c15dd7ae16da1d06dab0cea2ed93304a960277ac";
-     };
-   };
-   common = pname: { version, sha256, beta ? null }:
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117870
+base-commit: 34bc549bfc31ff64a922af52e8c552aad9c655a4
