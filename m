@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tcsd: several improvements and fixes
-Date: Sat, 27 Mar 2021 15:31:17 +0000
-Message-ID: <114688.merged.1616859077@nixpkgs.nixlore.dev>
-In-Reply-To: <114688@nixpkgs.nixlore.dev>
-References: <114688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vit: 2.0.0 -> 2.1.0
+Date: Sun, 28 Mar 2021 15:06:33 +0000
+Message-ID: <114838.c808909454@nixpkgs.nixlore.dev>
+In-Reply-To: <114838@nixpkgs.nixlore.dev>
+References: <114838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114688
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114838#issuecomment-808909454
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b01e00ba8f8a29c5113a6477b7367db3b4907378.
+> Add runtime requirement for `taskwarrior`?
+
+See https://github.com/r-ryantm/nixpkgs/blob/92fe0d4f61f26a430c703681efadb5541e40b10c/pkgs/applications/misc/vit/default.nix#L28
