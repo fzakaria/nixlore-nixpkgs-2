@@ -1,54 +1,15 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitAndTools.git-bug: 0.7.1 -> 0.7.2
-Date: Sun, 28 Mar 2021 18:45:44 +0000
-Message-ID: <117903.patch.45cea67242b7@nixpkgs.nixlore.dev>
-In-Reply-To: <117903@nixpkgs.nixlore.dev>
-References: <117903@nixpkgs.nixlore.dev>
+Subject: Re: diesel-cli is out-of-date
+Date: Sun, 28 Mar 2021 18:45:49 +0000
+Message-ID: <117899.c808940605@nixpkgs.nixlore.dev>
+In-Reply-To: <117899@nixpkgs.nixlore.dev>
+References: <117899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117903/commits/45cea67242b7cae37afa572fae35db6e12ea6809
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117899#issuecomment-808940605
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2021-28955.
----
- .../git-and-tools/git-bug/default.nix                  | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/version-management/git-and-tools/git-bug/default.nix b/pkgs/applications/version-management/git-and-tools/git-bug/default.nix
-index 7a24fe8e0359..a90390ddd3b3 100644
---- a/pkgs/applications/version-management/git-and-tools/git-bug/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-bug/default.nix
-@@ -2,17 +2,17 @@
- 
- buildGoModule rec {
-   pname = "git-bug";
--  version = "0.7.1"; # the `rev` below pins the version of the source to get
--  rev = "2d64b85db71a17ff3277bbbf7ac9d8e81f8e416c";
-+  version = "0.7.2"; # the `rev` below pins the version of the source to get
-+  rev = "cc4a93c8ce931b1390c61035b888ad17110b7bd6";
- 
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "MichaelMure";
-     repo = "git-bug";
--    sha256 = "01ab3mlwh5g1vr3x85fppflg18gb8ip9mjfsp2b5rfigd9lxyyns";
-+    sha256 = "0r6wh0y1fj3d3fbbrzq5n9k6z94xvwqww3xfbslkgyrin5bmziiq";
-   };
- 
--  vendorSha256 = "0c8b47lj4wl3s21lm0vx4z7hznylm8c4fb8b8gxm278kn3zys607";
-+  vendorSha256 = "15hhsrwwjc4krfc2d0r15lys3vr9rb9xk62pan4jr9ycbv0dny90";
- 
-   doCheck = false;
- 
-@@ -32,7 +32,7 @@ buildGoModule rec {
-   meta = with lib; {
-     description = "Distributed bug tracker embedded in Git";
-     homepage = "https://github.com/MichaelMure/git-bug";
--    license = licenses.gpl3;
-+    license = licenses.gpl3Only;
-     maintainers = with maintainers; [ royneary ];
-   };
- }
+I am not the maintainer of diesel-cli (and do not know much about this package), so I'll unsubscribe from this issue. I have only updated it to fix it with hookification of `buildRustPackage`.
