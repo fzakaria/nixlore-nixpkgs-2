@@ -1,60 +1,43 @@
-From: "milahu" <milahu@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] locate.nix: write /etc/updatedb.conf
-Date: Sun, 28 Mar 2021 15:27:45 +0000
-Message-ID: <117890.patch.fc62de204368@nixpkgs.nixlore.dev>
-In-Reply-To: <117890@nixpkgs.nixlore.dev>
-References: <117890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.urllib3: 1.26.3 -> 1.26.4, python2Packages.urllib3: add patch for CVE-2021-28363
+Date: Sun, 28 Mar 2021 15:32:46 +0000
+Message-ID: <117891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117890/commits/fc62de20436897f38866b5f287c348628fd182a7
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117891
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/misc/locate.nix | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+###### Motivation for this change
+https://nvd.nist.gov/vuln/detail/CVE-2021-28363
 
-diff --git a/nixos/modules/misc/locate.nix b/nixos/modules/misc/locate.nix
-index 1d2bc8c72813..5d2f9a21bc52 100644
---- a/nixos/modules/misc/locate.nix
-+++ b/nixos/modules/misc/locate.nix
-@@ -43,6 +43,9 @@ in {
-         The format is described in
-         <citerefentry><refentrytitle>systemd.time</refentrytitle>
-         <manvolnum>7</manvolnum></citerefentry>.
-+
-+        To disable automatic updates, set to <literal>"never"</literal>
-+        and run <command>updatedb</command> manually.
-       '';
-     };
- 
-@@ -192,6 +195,18 @@ in {
-       { LOCATE_PATH = cfg.output;
-       };
- 
-+    environment.etc = {
-+      # write /etc/updatedb.conf for manual calls to `updatedb`
-+      "updatedb.conf" = {
-+        text = ''
-+          PRUNEFS="${lib.concatStringsSep " " cfg.pruneFS}"
-+          PRUNENAMES="${lib.concatStringsSep " " cfg.pruneNames}"
-+          PRUNEPATHS="${lib.concatStringsSep " " cfg.prunePaths}"
-+          PRUNE_BIND_MOUNTSFR="${lib.boolToString cfg.pruneBindMounts}"
-+        '';
-+      };
-+    };
-+
-     warnings = optional (isMLocate && cfg.localuser != null) "mlocate does not support the services.locate.localuser option; updatedb will run as root. (Silence with services.locate.localuser = null.)"
-             ++ optional (isFindutils && cfg.pruneNames != []) "findutils locate does not support pruning by directory component"
-             ++ optional (isFindutils && cfg.pruneBindMounts) "findutils locate does not support skipping bind mounts";
-@@ -238,7 +253,7 @@ in {
-         serviceConfig.ReadWritePaths = dirOf cfg.output;
-       };
- 
--    systemd.timers.update-locatedb =
-+    systemd.timers.update-locatedb = mkIf (cfg.interval != "never")
-       { description = "Update timer for locate database";
-         partOf      = [ "update-locatedb.service" ];
-         wantedBy    = [ "timers.target" ];
+We keep two `urllib3` s, one for py3, one for py2. Bumped the py3 one, applied the patch for the py2 one.
+
+Temporarily enabling tests gets same ~4 unrelated flaky failures as my machine got before, both for the bump and the patched `urllib3`.
+
+I'm quite confident in the patch because:
+
+ - it's a single line code addition
+ - it includes a test ~which passes when tests are temporarily enabled~ wait, no, it is skipped for py2 - I will try to think if there's anything I can do about it...
+
+(there still exists another `urllib3` for `kodi`, not addressed here, I assume people who have boutique dependencies know what they're getting themselves in for...)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117891
+base-commit: 8f78c203882fe467a6051e5959c64a9c1c45fa13
