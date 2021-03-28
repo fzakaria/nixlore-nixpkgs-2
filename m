@@ -1,25 +1,27 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jq: add configuration option to disable regex support
-Date: Sun, 28 Mar 2021 17:12:35 +0000
-Message-ID: <117895.rc602904941@nixpkgs.nixlore.dev>
-In-Reply-To: <117895.rc602903956@nixpkgs.nixlore.dev>
-References: <117895@nixpkgs.nixlore.dev> <117895.rc602903956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.ronin: init at 1.1.1
+Date: Sun, 28 Mar 2021 17:12:52 +0000
+Message-ID: <117860.rc602904964@nixpkgs.nixlore.dev>
+In-Reply-To: <117860.rc602834874@nixpkgs.nixlore.dev>
+References: <117860@nixpkgs.nixlore.dev> <117860.rc602834874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117895#discussion_r602904941
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117860#discussion_r602904964
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/jq/default.nix b/pkgs/development/tools/jq/default.nix
-> @@ -12,7 +13,17 @@ stdenv.mkDerivation rec {
->  
->    outputs = [ "bin" "doc" "man" "dev" "lib" "out" ];
->  
-> -  buildInputs = [ oniguruma ];
-> +  # inspired by app-misc/jq/jq-1.6-r3.ebuild from Gentoo
-> +  postPatch = ''
-> +    rm -fr ./modules/oniguruma
+> diff --git a/pkgs/development/python-modules/ronin/default.nix b/pkgs/development/python-modules/ronin/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    blessings
+> +    colorama
+> +    glob2
+> +  ];
+> +
 
-Not important, but I prefer it this way. This way I can be sure that build system does not use vendored version of oniguruma.
+There is no testsuite on this package. I will add a typical pythonImportsCheck.
