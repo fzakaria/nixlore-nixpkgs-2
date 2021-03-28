@@ -1,26 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pytenable: init at 1.2.8
-Date: Sun, 28 Mar 2021 17:59:21 +0000
-Message-ID: <117898.c808933016@nixpkgs.nixlore.dev>
-In-Reply-To: <117898@nixpkgs.nixlore.dev>
-References: <117898@nixpkgs.nixlore.dev>
+Subject: diesel-cli is out-of-date
+Date: Sun, 28 Mar 2021 18:02:07 +0000
+Message-ID: <117899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117898#issuecomment-808933016
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117899
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117898` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Checklist
 
-  8 packages built:
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
 
-- python38Packages.pytenable
-- python38Packages.python-box
-- python38Packages.requests-pkcs12
-- python38Packages.restfly
-- python39Packages.pytenable
-- python39Packages.python-box
-- python39Packages.requests-pkcs12
-- python39Packages.restfly
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: `diesel-cli`
+
+current version: `1.4.0`
+desired version: `1.4.6`
+
+###### Notify maintainers
+
+maintainers: @danieldk
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+###### Additional notes
+
+I've tried to update this package myself, but ran into a lot of trouble specifically because I also want to add support for Barrel migrations (see [here](https://github.com/rust-db/barrel/blob/master/guides/diesel-setup.md) for an overview) to the Diesel CLI. If, alongside this package being updated, support was added for this via `override`, it'd be much appreciated (since as far as I can tell the only thing required is specifying a feature, and then another feature per enabled database).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/117899
