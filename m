@@ -1,47 +1,31 @@
-From: "Michael Raskin" <7c6f434c@mail.ru>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] quicklispPackages: give names to all somewhat-working versions
-Date: Sun, 28 Mar 2021 16:22:48 +0000
-Message-ID: <117892.patch.3f6be2ae8f42@nixpkgs.nixlore.dev>
-In-Reply-To: <117892@nixpkgs.nixlore.dev>
-References: <117892@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opensnitch: init at 1.3.6
+Date: Sun, 28 Mar 2021 16:26:16 +0000
+Message-ID: <117893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117892/commits/3f6be2ae8f42a935ddb14fe6d0529fcc0c360826
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117893
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/lisp-modules/quicklisp-to-nix-overrides.nix | 2 +-
- pkgs/top-level/all-packages.nix                              | 4 ++++
- 2 files changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-overrides.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-overrides.nix
-index b13794d69918..628001000e8c 100644
---- a/pkgs/development/lisp-modules/quicklisp-to-nix-overrides.nix
-+++ b/pkgs/development/lisp-modules/quicklisp-to-nix-overrides.nix
-@@ -76,7 +76,7 @@ in
-       preConfigure = ((x.overrides y).preConfigure or "") + ''
-         export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I${pkgs.libmysqlclient}/include/mysql"
-         export NIX_LDFLAGS="$NIX_LDFLAGS -L${pkgs.libmysqlclient}/lib/mysql"
--      '';};}) 
-+      '';};})
-     (ifLispIn ["ecl" "clisp"] (x: {
-        deps = pkgs.lib.filter (x: x.outPath != quicklisp-to-nix-packages.uffi.outPath)
-          (x.deps ++ (with quicklisp-to-nix-packages; [cffi-uffi-compat]));
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8bee41320a16..5611d5c01dc5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17943,6 +17943,10 @@ in
-   };
-   quicklispPackagesClisp = dontRecurseIntoAttrs (quicklispPackagesFor (wrapLisp clisp));
-   quicklispPackagesSBCL = dontRecurseIntoAttrs (quicklispPackagesFor (wrapLisp sbcl));
-+  quicklispPackagesECL = dontRecurseIntoAttrs (quicklispPackagesFor (wrapLisp ecl));
-+  quicklispPackagesCCL = dontRecurseIntoAttrs (quicklispPackagesFor (wrapLisp ccl));
-+  quicklispPackagesABCL = dontRecurseIntoAttrs (quicklispPackagesFor (wrapLisp abcl));
-+  quicklispPackagesGCL = dontRecurseIntoAttrs (quicklispPackagesFor (wrapLisp gcl));
-   quicklispPackages = quicklispPackagesSBCL;
- 
-   ### DEVELOPMENT / PERL MODULES
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117893
+base-commit: c4fbc272a75aa8bc6f7bde911befe0042d5196a4
