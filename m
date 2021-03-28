@@ -1,114 +1,25 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] pythonPackages.lxml: 4.6.2 -> 4.6.3, addressing CVE-2021-28957
-Date: Sun, 28 Mar 2021 14:29:23 +0000
-Message-ID: <117884.c808904598@nixpkgs.nixlore.dev>
-In-Reply-To: <117884@nixpkgs.nixlore.dev>
-References: <117884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] julia: cleanup/reorganisation
+Date: Sun, 28 Mar 2021 14:31:57 +0000
+Message-ID: <117881.c808904982@nixpkgs.nixlore.dev>
+In-Reply-To: <117881@nixpkgs.nixlore.dev>
+References: <117881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117884#issuecomment-808904598
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117881#issuecomment-808904982
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117884` at 6b15b380 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+***@***.*** That is a very fair point and one I had not immediately considered, I guess it is all the more relevant on NixOS as we can not as easily just grab the binary release.
 
-  459 packages marked as broken and skipped:
+It might be not that bad with some amount of `patchelf`, but apparently the issues one would find have some similarities to the issues one needs to figure out to update a source build. Probably simpler/fewer, though.
 
-- Literate
-- adobe-reader
-- agdaPackages.iowa-stdlib
-- aldor
-- aliceml
-- alliance
-- amsn
-- appleseed
-- arora
-- autotrace
-- ...
+>Happy to rework this part as long as we can agree on some sort of policy going forward that I can document in the expressions. How about we continue using numbered releases (but do offer the aliases) and keep around releases not supported upstream for say six months? 
 
-  9968 packages skipped due to time constraints:
+I am in favour of making -stable/-lts the default/recommended/documented/release-notes-mentioned way of doing things, pointing to the best approximation we have (I guess if latest is packaged in a half-broken way, this will continue pointing to the previous version). I, personally, is not even against immediate removal a short period after both conditions «upstream dropped support» and «things work as well as they worked for the previous release» hold. But preferably not before…
 
-- AusweisApp2
-- DisnixWebService
-- EmptyEpsilon
-- MMA
-- OVMF
-- OVMF-CSM
-- OVMF-secureBoot
-- R
-- SDL
-- SDL2
-- ...
+>Is there a good way to signal an upcoming deprecation to the Nixpkg end-user? I feel it is not really responsible on our side not to let them know that security patches etc. will not be coming their way.
 
-  17 packages built successfully:
-
-- dejavu_fonts
-- desktop-file-utils
-- fontconfig
-- gd
-- glib (gnome2.glib ,gnome3.glib)
-- gtk-doc (gnome2.gtkdoc)
-- gnome2.libIDL
-- gts
-- libva-minimal
-- libvisual
-- python38Packages.fontforge
-- python38Packages.lxml
-- shared-mime-info
-- wayland
-- wayland-protocols
-- xlibsWrapper (xorg.xlibsWrapper)
-- xorg.libXft
-
---------
-
-Result of `nixpkgs-review pr 117884` at 6b15b380 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  571 packages marked as broken and skipped:
-
-- Literate
-- OVMF-CSM
-- agdaPackages.iowa-stdlib
-- aldor
-- alliance
-- ams-lv2
-- amsn
-- anki
-- ankisyncd
-- apfelgrid
-- ...
-
-  8423 packages skipped due to time constraints:
-
-- AusweisApp2
-- DisnixWebService
-- EmptyEpsilon
-- MMA
-- OVMF
-- OVMF-secureBoot
-- R
-- SDL
-- SDL2
-- SDL2_gfx
-- ...
-
-  16 packages built successfully:
-
-- desktop-file-utils
-- fontconfig
-- gd
-- glib (gnome2.glib ,gnome3.glib)
-- gtk-doc (gnome2.gtkdoc)
-- gts
-- libva-minimal
-- libvisual
-- python38Packages.et_xmlfile
-- python38Packages.fontforge
-- python38Packages.lxml
-- shared-mime-info
-- wayland
-- wayland-protocols
-- xlibsWrapper (xorg.xlibsWrapper)
-- xorg.libXft
+Good question. I have a feeling that when the latest version is not packaged or not fully usable, the general policy would be against printing any warnings (both in terms of a top-level attribute not evaluating without warnings, which is a mandatory check for Nixpkgs, and in general terms of user having no way to get rid of the warning). We might even have a scheme where picking a numbered version requires going into something more complicated (possibly also not Hydra-built? not sure), so there partial support could even be a part of the attribute path; depends on what is the timeframe we are talking about,
