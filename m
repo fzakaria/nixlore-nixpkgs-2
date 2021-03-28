@@ -1,30 +1,29 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] carla: Fix NSM compatibility
-Date: Sun, 28 Mar 2021 13:12:33 +0000
-Message-ID: <117880.c808895345@nixpkgs.nixlore.dev>
-In-Reply-To: <117880@nixpkgs.nixlore.dev>
-References: <117880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jmusicbot: init at 0.3.3, nixos/jmusicbot: init
+Date: Sun, 28 Mar 2021 13:12:41 +0000
+Message-ID: <117847.rc602877942@nixpkgs.nixlore.dev>
+In-Reply-To: <117847.patch.d8a43688c9de@nixpkgs.nixlore.dev>
+References: <117847@nixpkgs.nixlore.dev> <117847.patch.d8a43688c9de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117880#issuecomment-808895345
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117847#discussion_r602877942
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117880` at 87d158a6 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/audio/jmusicbot.nix b/nixos/modules/services/audio/jmusicbot.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +        '';
+> +        default = "/var/lib/jmusicbot/";
+> +      };
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    system.activationScripts.jmusicbot = ''
 
-  1 package failed to build:
+Ideally you would use `StateDirectory` to provision this. See https://github.com/NixOS/nixpkgs/pull/106697 for an example.
 
-- carla <https://gist.github.com/7905ec8f0e133462de0f8cd8842c27be>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
-
---------
-
-Result of `nixpkgs-review pr 117880` at 87d158a6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- carla
+Alternatively `systemd.tmpfiles.rules`.
