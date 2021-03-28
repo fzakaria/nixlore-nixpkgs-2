@@ -1,27 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/etebase-server: replace customIni with more flexible settings
-Date: Sat, 27 Mar 2021 21:07:49 +0000
-Message-ID: <113918.rc602792370@nixpkgs.nixlore.dev>
-In-Reply-To: <113918.rc602450399@nixpkgs.nixlore.dev>
-References: <113918@nixpkgs.nixlore.dev> <113918.rc602450399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/filesystems: always write mount options for swap devices
+Date: Sun, 28 Mar 2021 11:01:16 +0000
+Message-ID: <114018.c808880380@nixpkgs.nixlore.dev>
+In-Reply-To: <114018@nixpkgs.nixlore.dev>
+References: <114018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113918#discussion_r602792370
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114018#issuecomment-808880380
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/etebase-server.nix b/nixos/modules/services/misc/etebase-server.nix
-> @@ -9,30 +9,38 @@ let
-> [...]
-> +      allowed_host1 = cfg.host;
-> +    };
-> +    database = dbConfig."${cfg.database.type}";
-> +  };
->  
-> -  configIni = if cfg.customIni != null then cfg.customIni else defaultConfigIni;
-> +  configIni = toString (iniFmt.generate "etebase-server.ini"
-> +    (recursiveUpdate defaultConfigIni cfg.extraConfig));
-
-I think that is a quite considerable reduction in top-level options and the ones that remain there are very reasonable to have top-level!
+Please put the PR message into the commit message. (When reading git history I'd like to know the "why" part of a change, not only the "what".)
