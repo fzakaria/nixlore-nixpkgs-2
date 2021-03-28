@@ -1,38 +1,80 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] apkid: init at 2.1.1, python3Packages.yara-python: init at 4.0.5
-Date: Sun, 28 Mar 2021 09:43:54 +0000
-Message-ID: <117873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.yara-python: init at 4.0.5
+Date: Sun, 28 Mar 2021 09:43:55 +0000
+Message-ID: <117873.patch.36d4934c3950@nixpkgs.nixlore.dev>
+In-Reply-To: <117873@nixpkgs.nixlore.dev>
+References: <117873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117873/commits/36d4934c3950b5620df654a7d5731ecb7f7486ce
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Android Application Identifier
-
-https://github.com/rednaga/APKiD
-
-It requires the Python interface for YARA (https://github.com/VirusTotal/yara-python).
-
-Related to #81418
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117873
-base-commit: 2c8e88dabe0f0830d0dcbd94a23b0ad8f1145102
+ .../python-modules/yara-python/default.nix    | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/yara-python/default.nix
+
+diff --git a/pkgs/development/python-modules/yara-python/default.nix b/pkgs/development/python-modules/yara-python/default.nix
+new file mode 100644
+index 000000000000..569bf0ef80df
+--- /dev/null
++++ b/pkgs/development/python-modules/yara-python/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++, yara
++}:
++
++buildPythonPackage rec {
++  pname = "yara-python";
++  version = "4.0.5";
++
++  src = fetchFromGitHub {
++    owner = "VirusTotal";
++    repo = "yara-python";
++    rev = "v${version}";
++    sha256 = "1qd0aw5p48ay77hgj0hgzpvbmq1933mknk134aqdb32036rlc5sq";
++  };
++
++  buildInputs = [
++    yara
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  setupPyBuildFlags = [
++    "--dynamic-linking"
++  ];
++
++  pytestFlagsArray = [ "tests.py" ];
++
++  pythonImportsCheck = [ "yara" ];
++
++  meta = with lib; {
++    description = "Python interface for YARA";
++    homepage = "https://github.com/VirusTotal/yara-python";
++    license = with licenses; [ asl20 ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 68832d87e9bf..ff7099344751 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9107,6 +9107,8 @@ in {
+ 
+   Yapsy = callPackage ../development/python-modules/yapsy { };
+ 
++  yara-python = callPackage ../development/python-modules/yara-python { };
++
+   yarg = callPackage ../development/python-modules/yarg { };
+ 
+   yarl = callPackage ../development/python-modules/yarl { };
