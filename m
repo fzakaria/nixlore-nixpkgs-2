@@ -1,32 +1,39 @@
-From: "wandersoncferreira" <wandersoncferreira@users.noreply.github.com>
+From: "Wanderson Ferreira" <wand@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] whatsapp-for-linux: init-at 1.1.5
-Date: Sun, 28 Mar 2021 20:44:33 +0000
-Message-ID: <117908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add bartuka
+Date: Sun, 28 Mar 2021 20:44:34 +0000
+Message-ID: <117908.patch.2f9d5ad739c5@nixpkgs.nixlore.dev>
+In-Reply-To: <117908@nixpkgs.nixlore.dev>
+References: <117908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117908/commits/2f9d5ad739c541074029e113b12653c431877370
 X-GitHub-Login: wandersoncferreira
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whataspp is widely used in several contries as default messaging
-system. We can rely on browser-based solution but an app is preferred
-method for several users.
-
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117908
-base-commit: 9b343a78e2f1c940f586f5a7c0f864ddb5f76115
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b08dbcd8de9d..1b2b037832df 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1036,6 +1036,16 @@
+     githubId = 75235;
+     name = "Michael Walker";
+   };
++  bartuka = {
++    email = "wand@hey.com";
++    github = "wandersoncferreira";
++    githubId = 17708295;
++    name = "Wanderson Ferreira";
++    keys = [{
++      longkeyid = "rsa4096/0x56840A614DBE37AE";
++      fingerprint = "A3E1 C409 B705 50B3 BF41  492B 5684 0A61 4DBE 37AE";
++    }];
++  };
+   basvandijk = {
+     email = "v.dijk.bas@gmail.com";
+     github = "basvandijk";
