@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calc: 2.12.9.0 -> 2.12.9.1
-Date: Sun, 28 Mar 2021 21:35:50 +0000
-Message-ID: <117760.merged.1616967350@nixpkgs.nixlore.dev>
-In-Reply-To: <117760@nixpkgs.nixlore.dev>
-References: <117760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nyxt: 2020-10-23 -> 2021-03-27
+Date: Sun, 28 Mar 2021 21:38:56 +0000
+Message-ID: <117902.rc602936304@nixpkgs.nixlore.dev>
+In-Reply-To: <117902.rc602933492@nixpkgs.nixlore.dev>
+References: <117902@nixpkgs.nixlore.dev> <117902.rc602933492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117760
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117902#discussion_r602936304
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8779b59d562ccfc286740f2aaefcbbb8611f3da.
+> diff --git a/pkgs/development/lisp-modules/lisp-packages.nix b/pkgs/development/lisp-modules/lisp-packages.nix
+> @@ -143,59 +142,56 @@ let lispPackages = rec {
+> [...]
+> +                    trivial-types
+> +                    unix-opts
+> +                    cl-html-diff
+> +                    hu_dot_dwim_dot_defclass-star
+> +                    cl-custom-hash-table
+> +                    fset
+> +                    cl-cffi-gtk
+> +                    cl-webkit2
+
+Oops, wrong autoindent applied, sorry
