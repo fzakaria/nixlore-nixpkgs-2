@@ -1,31 +1,62 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nodepy-runtime: init at 1.7.3; pythonPackages.localimport: init at 1.7.3
-Date: Sun, 28 Mar 2021 02:32:13 +0000
-Message-ID: <117856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.localimport: init at 1.7.3
+Date: Sun, 28 Mar 2021 02:32:14 +0000
+Message-ID: <117856.patch.1a56d59c6c69@nixpkgs.nixlore.dev>
+In-Reply-To: <117856@nixpkgs.nixlore.dev>
+References: <117856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117856/commits/1a56d59c6c696ee2bf855de2da5180bcf4d11ef2
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117856
-base-commit: 49cfaef0c34007ade99c7a23497bd5993b8152f0
+ .../python-modules/localimport/default.nix    | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/python-modules/localimport/default.nix
+
+diff --git a/pkgs/development/python-modules/localimport/default.nix b/pkgs/development/python-modules/localimport/default.nix
+new file mode 100644
+index 000000000000..3c41618d5b83
+--- /dev/null
++++ b/pkgs/development/python-modules/localimport/default.nix
+@@ -0,0 +1,23 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  pname = "localimport";
++  version = "1.7.3";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-p7ACOzJRwH9hICMcxtVt/r+twEoFsDxPKGuarFnFIbo=";
++  };
++
++  pythonImportsCheck = [ "localimport" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/NiklasRosenstein/py-localimport";
++    description = "Isolated import of Python modules";
++    license = licenses.mit;
++    maintainers = with maintainers; [ AndersonTorres ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2875eca59b3a..5edbc7bbff7a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3990,6 +3990,8 @@ in {
+ 
+   lmtpd = callPackage ../development/python-modules/lmtpd { };
+ 
++  localimport = callPackage ../development/python-modules/localimport { };
++
+   localzone = callPackage ../development/python-modules/localzone { };
+ 
+   locket = callPackage ../development/python-modules/locket { };
