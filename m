@@ -1,79 +1,26 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] json-glib: fix cross-compilation by disabling introspection and docs
-Date: Sun, 28 Mar 2021 22:13:44 +0000
-Message-ID: <117914.patch.8e14bce57181@nixpkgs.nixlore.dev>
-In-Reply-To: <117914@nixpkgs.nixlore.dev>
-References: <117914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] redmine: 4.1.2 -> 4.2.0
+Date: Sun, 28 Mar 2021 22:14:39 +0000
+Message-ID: <117910.c808968007@nixpkgs.nixlore.dev>
+In-Reply-To: <117910@nixpkgs.nixlore.dev>
+References: <117910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117914/commits/8e14bce57181b141d9e83aff64d0814ab4481cb9
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117910#issuecomment-808968007
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/json-glib/default.nix           | 21 ++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/development/libraries/json-glib/default.nix b/pkgs/development/libraries/json-glib/default.nix
-index ed086dac90fb..b879af32bd09 100644
---- a/pkgs/development/libraries/json-glib/default.nix
-+++ b/pkgs/development/libraries/json-glib/default.nix
-@@ -6,6 +6,7 @@
- , ninja
- , pkg-config
- , gettext
-+, withIntrospection ? stdenv.buildPlatform == stdenv.hostPlatform
- , gobject-introspection
- , fixDarwinDylibNames
- , gtk-doc
-@@ -18,31 +19,45 @@ stdenv.mkDerivation rec {
-   pname = "json-glib";
-   version = "1.6.2";
- 
--  outputs = [ "out" "dev" "devdoc" ];
-+  outputs = [ "out" "dev" ]
-+    ++ lib.optional withIntrospection "devdoc";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-     sha256 = "092g2dyy1hhl0ix9kp33wcab0pg1qicnsv0cj5ms9g9qs336cgd3";
-   };
- 
-+  strictDeps = true;
-+
-+  depsBuildBuild = [
-+    pkg-config
-+  ];
-+
-   nativeBuildInputs = [
-     meson
-     ninja
-     pkg-config
-     gettext
--    gobject-introspection
-     glib
--    gtk-doc
-     docbook-xsl-nons
-     docbook_xml_dtd_43
-   ] ++ lib.optional stdenv.hostPlatform.isDarwin [
-     fixDarwinDylibNames
-+  ] ++ lib.optionals withIntrospection [
-+    gobject-introspection
-+    gtk-doc
-   ];
- 
-   propagatedBuildInputs = [
-     glib
-   ];
- 
-+  mesonFlags = lib.optionals (!withIntrospection) [
-+    "-Dintrospection=disabled"
-+    # doc gen uses introspection, doesn't work properly
-+    "-Dgtk_doc=disabled"
-+  ];
-+
-   doCheck = true;
- 
-   passthru = {
+Result of `nixpkgs-review pr 117910` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  1 package failed to build and are new build failure:
+
+- redmine: plain log <https://termbin.com/xa5m>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/846de9090e294c73be9f9776dd1fb806/raw/index.html>
