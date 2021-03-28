@@ -1,39 +1,80 @@
 From: "Wanderson Ferreira" <wand@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add bartuka
-Date: Sun, 28 Mar 2021 20:44:34 +0000
-Message-ID: <117908.patch.2f9d5ad739c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] whatsapp-for-linux: init-at 1.1.5
+Date: Sun, 28 Mar 2021 20:44:35 +0000
+Message-ID: <117908.patch.084c3e784431@nixpkgs.nixlore.dev>
 In-Reply-To: <117908@nixpkgs.nixlore.dev>
 References: <117908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117908/commits/2f9d5ad739c541074029e113b12653c431877370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117908/commits/084c3e7844313f20da6bec7932e60ad314f048c9
 X-GitHub-Login: wandersoncferreira
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Whataspp is widely used in several contries as default messaging
+system. We can rely on browser-based solution but an app is preferred
+method for several users.
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../whatsapp-for-linux/default.nix            | 38 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b08dbcd8de9d..1b2b037832df 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1036,6 +1036,16 @@
-     githubId = 75235;
-     name = "Michael Walker";
-   };
-+  bartuka = {
-+    email = "wand@hey.com";
-+    github = "wandersoncferreira";
-+    githubId = 17708295;
-+    name = "Wanderson Ferreira";
-+    keys = [{
-+      longkeyid = "rsa4096/0x56840A614DBE37AE";
-+      fingerprint = "A3E1 C409 B705 50B3 BF41  492B 5684 0A61 4DBE 37AE";
-+    }];
+diff --git a/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix b/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix
+new file mode 100644
+index 000000000000..7c0f80d22383
+--- /dev/null
++++ b/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix
+@@ -0,0 +1,38 @@
++{ fetchFromGitHub, lib, stdenv, gnome3, cmake, pkg-config,
++  libappindicator-gtk3, gst_all_1, pcre }:
++
++stdenv.mkDerivation rec {
++  pname = "whatsapp-for-linux";
++  version = "1.1.5";
++
++  src = fetchFromGitHub {
++    owner = "eneshecan";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1gzahls4givd2kbjdwx6yb3jv7a3r1krw40qihiz7hkamkrpaiaz";
 +  };
-   basvandijk = {
-     email = "v.dijk.bas@gmail.com";
-     github = "basvandijk";
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    gnome3.gtkmm
++    gnome3.webkitgtk
++    libappindicator-gtk3
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-good
++    gst_all_1.gst-plugins-bad
++    gst_all_1.gst-libav
++    pcre
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/eneshecan/whatsapp-for-linux";
++    description = "Whatsapp desktop messaging app";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ bartuka ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b50351e6e67c..0711febce906 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13340,6 +13340,8 @@ in
+ 
+   vtable-dumper = callPackage ../development/tools/misc/vtable-dumper { };
+ 
++  whatsapp-for-linux = callPackage ../applications/networking/instant-messengers/whatsapp-for-linux { };
++
+   whatstyle = callPackage ../development/tools/misc/whatstyle {
+     inherit (llvmPackages) clang-unwrapped;
+   };
