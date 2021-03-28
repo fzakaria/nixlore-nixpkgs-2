@@ -1,36 +1,82 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.pytenable: init at 1.2.8
-Date: Sun, 28 Mar 2021 17:56:18 +0000
-Message-ID: <117898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.python-box: init at 5.3.0
+Date: Sun, 28 Mar 2021 17:56:19 +0000
+Message-ID: <117898.patch.b6c8b07fb267@nixpkgs.nixlore.dev>
+In-Reply-To: <117898@nixpkgs.nixlore.dev>
+References: <117898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117898/commits/b6c8b07fb267a46df98d8483f0c8d3a306f2ce95
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python library for the Tenable.io and TenableSC API
-
-https://github.com/tenable/pyTenable
-
-Related to #81418
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117898
-base-commit: 9a11dbc4a3b6bf6d372a0ffe32a210b5650f97e0
+ .../python-modules/python-box/default.nix     | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-box/default.nix
+
+diff --git a/pkgs/development/python-modules/python-box/default.nix b/pkgs/development/python-modules/python-box/default.nix
+new file mode 100644
+index 000000000000..cb176109fefb
+--- /dev/null
++++ b/pkgs/development/python-modules/python-box/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, msgpack
++, pytestCheckHook
++, pythonOlder
++, pyyaml
++, ruamel_yaml
++, toml
++}:
++
++buildPythonPackage rec {
++  pname = "python-box";
++  version = "5.3.0";
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "cdgriffith";
++    repo = "Box";
++    rev = version;
++    sha256 = "0fhmkjdcacpwyg7fajqfvnv3n9xd9rxjdpvi8z3j73a1gls36gf4";
++  };
++
++  propagatedBuildInputs = [
++    msgpack
++    pyyaml
++    ruamel_yaml
++    toml
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "box" ];
++
++  meta = with lib; {
++    description = "Python dictionaries with advanced dot notation access";
++    homepage = "https://github.com/cdgriffith/Box";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5e925957e572..9bb66a32ae6d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6631,6 +6631,8 @@ in {
+ 
+   python-binance = callPackage ../development/python-modules/python-binance { };
+ 
++  python-box = callPackage ../development/python-modules/python-box { };
++
+   python-constraint = callPackage ../development/python-modules/python-constraint { };
+ 
+   python-crontab = callPackage ../development/python-modules/python-crontab { };
