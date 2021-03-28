@@ -1,34 +1,38 @@
-From: "andreisergiu98" <andreisergiu98@users.noreply.github.com>
+From: "Andrei Pampu" <pampu.s.andrei@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radarr: change sed separator in update script
-Date: Sun, 28 Mar 2021 11:50:43 +0000
-Message-ID: <117877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radarr: change sed separator in update script
+Date: Sun, 28 Mar 2021 11:50:44 +0000
+Message-ID: <117877.patch.72850d84f874@nixpkgs.nixlore.dev>
+In-Reply-To: <117877@nixpkgs.nixlore.dev>
+References: <117877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117877/commits/72850d84f874968f543614dd23d2b8c11a0d457b
 X-GitHub-Login: andreisergiu98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I just realized that a base64 string can contain `/` characters and if we also use `/` as a separator for `sed` it will most certainly break at some point. So I replaced it with `|` and also added `gnused` package to the script just to be safe.
-
-I am sorry I missed that.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117877
-base-commit: 89a08da8445a242abc3aec733abcb317966641c8
+ pkgs/servers/radarr/update.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/radarr/update.sh b/pkgs/servers/radarr/update.sh
+index ad5364ec7218..240689eb4537 100755
+--- a/pkgs/servers/radarr/update.sh
++++ b/pkgs/servers/radarr/update.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p curl nix-prefetch jq
++#!nix-shell -i bash -p curl gnused nix-prefetch jq
+ 
+ set -e
+ 
+@@ -17,7 +17,7 @@ updateHash()
+     hash=$(nix-prefetch-url --type sha256 $url)
+     sriHash="$(nix to-sri --type sha256 $hash)"
+ 
+-    sed -i "s/$hashKey = \"[a-zA-Z0-9\/+-=]*\";/$hashKey = \"$sriHash\";/g" "$dirname/default.nix"
++    sed -i "s|$hashKey = \"[a-zA-Z0-9\/+-=]*\";|$hashKey = \"$sriHash\";|g" "$dirname/default.nix"
+ }
+ 
+ updateVersion()
