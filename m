@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svtplay-dl: 3.0 -> 3.3
-Date: Sun, 28 Mar 2021 20:27:49 +0000
-Message-ID: <117907.closed.1616963269@nixpkgs.nixlore.dev>
-In-Reply-To: <117907@nixpkgs.nixlore.dev>
-References: <117907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fly: remove writeText
+Date: Sun, 28 Mar 2021 20:42:22 +0000
+Message-ID: <117900.merged.1616964142@nixpkgs.nixlore.dev>
+In-Reply-To: <117900@nixpkgs.nixlore.dev>
+References: <117900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117907
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117900
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as ff0d25b9dc873aa83ccee7034098a6bf47a742c0.
