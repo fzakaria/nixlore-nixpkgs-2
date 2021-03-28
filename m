@@ -1,15 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pycoin: expose cli via top-level entry
-Date: Sun, 28 Mar 2021 19:17:11 +0000
-Message-ID: <117883.merged.1616959031@nixpkgs.nixlore.dev>
-In-Reply-To: <117883@nixpkgs.nixlore.dev>
-References: <117883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] i3wm.i3-auto-layout: init at 0.2.0
+Date: Sun, 28 Mar 2021 19:18:18 +0000
+Message-ID: <117870.rc602920113@nixpkgs.nixlore.dev>
+In-Reply-To: <117870.patch.38a5da70882b@nixpkgs.nixlore.dev>
+References: <117870@nixpkgs.nixlore.dev> <117870.patch.38a5da70882b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117883
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117870#discussion_r602920113
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d87511dd4c28f1c2f062f22e999e868af3ffdfe5.
+> diff --git a/pkgs/applications/window-managers/i3/auto-layout.nix b/pkgs/applications/window-managers/i3/auto-layout.nix
+> @@ -0,0 +1,26 @@
+> +{ lib, rustPlatform, fetchFromGitHub, pkg-config }:
+
+```suggestion
+{ lib, rustPlatform, fetchFromGitHub }:
+```
