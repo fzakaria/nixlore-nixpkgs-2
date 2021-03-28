@@ -1,32 +1,37 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] rpm: 4.15.1 -> 4.15.1.1, addressing CVE-2021-3421, CVE-2021-20271 and CVE-2021-20266
-Date: Sun, 28 Mar 2021 18:29:14 +0000
-Message-ID: <117901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rpm: 4.15.1 -> 4.15.1.1
+Date: Sun, 28 Mar 2021 18:29:15 +0000
+Message-ID: <117901.patch.0a523bc158d2@nixpkgs.nixlore.dev>
+In-Reply-To: <117901@nixpkgs.nixlore.dev>
+References: <117901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117901/commits/0a523bc158d2d0b4a927c2216619bf26dd24faa1
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-See #117798 for `master`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+addressing CVE-2021-3421, CVE-2021-20271 and CVE-2021-20266
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117901
-base-commit: f32d08af802c5bcdef31cdd1ff0deea2be366b41
+ pkgs/tools/package-management/rpm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/package-management/rpm/default.nix b/pkgs/tools/package-management/rpm/default.nix
+index 8acf57570d7c..ddae04fd2636 100644
+--- a/pkgs/tools/package-management/rpm/default.nix
++++ b/pkgs/tools/package-management/rpm/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "rpm";
+-  version = "4.15.1";
++  version = "4.15.1.1";
+ 
+   src = fetchurl {
+     url = "http://ftp.rpm.org/releases/rpm-${lib.versions.majorMinor version}.x/rpm-${version}.tar.bz2";
+-    sha256 = "0c6jwail90fhha3bpx70w4a2i8ycxwvnx6zwxm121l8wc3wlbvyx";
++    sha256 = "0arvzihjhjla25ygj3s0m26kfjm8sdic5k2dx2z1h696l4rjqsil";
+   };
+ 
+   outputs = [ "out" "dev" "man" ];
