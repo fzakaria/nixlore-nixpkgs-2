@@ -1,23 +1,27 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pihole-ftl: init at 5.8.1
-Date: Sun, 28 Mar 2021 02:57:30 +0000
-Message-ID: <108055.rc602821574@nixpkgs.nixlore.dev>
-In-Reply-To: <108055.rc561121017@nixpkgs.nixlore.dev>
-References: <108055@nixpkgs.nixlore.dev> <108055.rc561121017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/spacecookie: convert into settings-style service module
+Date: Sun, 28 Mar 2021 23:52:42 +0000
+Message-ID: <107766.rc602952635@nixpkgs.nixlore.dev>
+In-Reply-To: <107766.patch.01e106aa0178@nixpkgs.nixlore.dev>
+References: <107766@nixpkgs.nixlore.dev> <107766.patch.01e106aa0178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108055#discussion_r602821574
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107766#discussion_r602952635
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/pihole-ftl/default.nix b/pkgs/tools/networking/pihole-ftl/default.nix
-> @@ -0,0 +1,42 @@
-> +{ cmake, gmp, fetchFromGitHub, libidn, nettle, readline, stdenv }:
+> diff --git a/nixos/modules/services/networking/spacecookie.nix b/nixos/modules/services/networking/spacecookie.nix
+> @@ -4,43 +4,182 @@ with lib;
+> [...]
+> +              Files in there need to be world-readable since
+> +              the spacecookie service file sets
+> +              <literal>DynamicUser=true</literal>.
+> +            '';
+> +          };
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "pihole-ftl";
-> +  version = "5.3.4";
+> +          options.log = mkOption {
+> +            type = types.submodule {
 
-Sent out an update to 5.7
+You already applied a `freeformType` so I don't think you need to recursively do that.
