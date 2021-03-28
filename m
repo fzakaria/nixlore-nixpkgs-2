@@ -1,135 +1,32 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jq: add configuration option to disable regex support
-Date: Sun, 28 Mar 2021 21:07:57 +0000
-Message-ID: <117895.c808959593@nixpkgs.nixlore.dev>
-In-Reply-To: <117895@nixpkgs.nixlore.dev>
-References: <117895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whatsapp-for-linux: init-at 1.1.5
+Date: Sun, 28 Mar 2021 21:08:32 +0000
+Message-ID: <117908.c808959663@nixpkgs.nixlore.dev>
+In-Reply-To: <117908@nixpkgs.nixlore.dev>
+References: <117908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117895#issuecomment-808959593
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117908#issuecomment-808959663
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117895` at 406ea2a0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> For the commit message, the appropriate thing to do is to rebase the changes into these 2 commits, right? thanks
 
-  6 packages marked as broken and skipped:
-
-- linuxPackages-libre.sysdig
-- linuxPackages_4_4.sysdig
-- linuxPackages_4_9.sysdig
-- linuxPackages_hardkernel_4_14.sysdig
-- linuxPackages_hardkernel_latest.sysdig
-- linuxPackages_latest-libre.sysdig
-
-  3 packages failed to build:
-
-- oq
-- python38Packages.jq
-- python39Packages.jq
-
-  30 packages skipped due to time constraints:
-
-- anki
-- ankisyncd
-- code-server
-- corectrl
-- hydrus
-- jellyfin-mpv-shim
-- linuxPackages.sysdig (linuxPackages_5_4.sysdig)
-- linuxPackages_4_14.sysdig
-- linuxPackages_4_19.sysdig
-- linuxPackages_5_10.sysdig
-- ...
-
-  76 packages built successfully:
-
-- bash-my-aws
-- cargo-download
-- carnix
-- celluloid
-- chrome-gnome-shell
-- common-updater-scripts
-- curaLulzbot
-- curseradio
-- dune-release
-- element-desktop
-- glslang
-- google-cloud-sdk (google-cloud-sdk-gce)
-- hydra-unstable
-- i3-layout-manager
-- ijq
-- imgur-screenshot
-- jftui
-- jq
-- kodi-cli
-- libplacebo
-- lutris
-- lutris-free
-- lutris-unwrapped
-- memtest86-efi
-- minitube
-- monado
-- mpc-qt
-- mpv
-- mpv-unwrapped
-- mpvScripts.mpris
-- nix-direnv
-- nix-prefetch
-- nix-prefetch-docker
-- nix-update
-- nixFlakes (nixUnstable)
-- nixos-generators
-- nixos-rebuild
-- nixpkgs-review
-- ocamlformat (ocamlformat_0_17_0)
-- ocamlformat_0_11_0
-- ocamlformat_0_12
-- ocamlformat_0_13_0
-- ocamlformat_0_14_0
-- ocamlformat_0_14_1
-- ocamlformat_0_14_2
-- ocamlformat_0_14_3
-- ocamlformat_0_15_0
-- ocamlformat_0_15_1
-- ocamlformat_0_16_0
-- pb_cli
-- playonlinux
-- python38Packages.mpv
-- yq (python38Packages.yq)
-- python39Packages.mpv
-- python39Packages.yq
-- qimgv
-- qmplay2
-- r2mod_cli
-- rmount
-- rofi-systemd
-- slack-cli
-- somafm-cli
-- sublime-music
-- sway-contrib.grimshot
-- systemfd
-- todoman
-- toml2nix
-- twa
-- vscode-extensions.matklad.rust-analyzer
-- vscode-extensions.ms-vscode.cpptools
-- vscode-extensions.ms-vsliveshare.vsliveshare
-- vulkan-extension-layer
-- vulkan-tools
-- vulkan-validation-layers
-- xrgears
-- ytfzf
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `nixosTests`.
-Near pkgs/development/tools/jq/default.nix:1:16:
+Yes, I don't know if there's an easy way in git to split commits, but I would roughly do this, in the current situation:
 ```
-  |
-1 | { lib, stdenv, nixosTests, fetchurl, autoreconfHook
-  |                ^
+git clean # if needed
+git co master
+git co -B whatsapp-for-linux
+curl -L https://github.com/NixOS/nixpkgs/pull/117908.patch | git apply
+git add lib/maintainers.nix # I think this path is correct
+git cmt -m "maintainers: add <me>"
+git add . # add the package
+git cmt -m "whatsapp-for-linux: init at <version>"
+```
+Afterwards, you can edit the expression to actually make it build and run, and everytime you need to change something and you need to commit and push it, do:
+```
+git commit --amend --no-edit
+git push -f # Use the remote name if needed, or use -u to set it once for the remote of your fork
 ```
