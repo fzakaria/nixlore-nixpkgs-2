@@ -1,37 +1,19 @@
-From: "Zhaofeng Li" <hello@zhaofeng.li>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dpt-rp1-py: Add setuptools to propagatedBuildInputs
-Date: Sun, 28 Mar 2021 22:33:39 +0000
-Message-ID: <117915.patch.a866a76d42e0@nixpkgs.nixlore.dev>
-In-Reply-To: <117915@nixpkgs.nixlore.dev>
-References: <117915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chipsec: 1.5.1 -> 1.6.1
+Date: Sun, 28 Mar 2021 22:42:35 +0000
+Message-ID: <117624.c808971575@nixpkgs.nixlore.dev>
+In-Reply-To: <117624@nixpkgs.nixlore.dev>
+References: <117624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117915/commits/a866a76d42e0cdaf76ac4280a1bc82aeb705d95d
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117624#issuecomment-808971575
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/dpt-rp1-py/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> This is the migration to Python3. 1.5.2 was the last release with support for Python 2.
 
-diff --git a/pkgs/tools/misc/dpt-rp1-py/default.nix b/pkgs/tools/misc/dpt-rp1-py/default.nix
-index cf3a9a42406a..d4ad2dffd82e 100644
---- a/pkgs/tools/misc/dpt-rp1-py/default.nix
-+++ b/pkgs/tools/misc/dpt-rp1-py/default.nix
-@@ -19,11 +19,14 @@ python3Packages.buildPythonApplication rec {
-     pbkdf2
-     pyyaml
-     requests
-+    setuptools
-     tqdm
-     urllib3
-     zeroconf
-   ];
- 
-+  pythonImportsCheck = [ "dptrp1" ];
-+
-   meta = with lib; {
-     homepage = "https://github.com/janten/dpt-rp1-py";
-     description = "Python script to manage Sony DPT-RP1 without Digital Paper App";
+Awesome, finally!
+
+How did you test your changes? Did you make sure to see if a command that uses the kernel module works?
