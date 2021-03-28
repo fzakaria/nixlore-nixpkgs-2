@@ -1,31 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopass: 1.12.4 -> 1.12.5
-Date: Sun, 28 Mar 2021 06:08:00 +0000
-Message-ID: <117863.c808853179@nixpkgs.nixlore.dev>
-In-Reply-To: <117863@nixpkgs.nixlore.dev>
-References: <117863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kiwix: fix and update
+Date: Sun, 28 Mar 2021 06:09:37 +0000
+Message-ID: <117851.rc602837150@nixpkgs.nixlore.dev>
+In-Reply-To: <117851.patch.cbac34be889e@nixpkgs.nixlore.dev>
+References: <117851@nixpkgs.nixlore.dev> <117851.patch.cbac34be889e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117863#issuecomment-808853179
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117851#discussion_r602837150
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117863` at 26f1d7a3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/misc/kiwix/default.nix b/pkgs/applications/misc/kiwix/default.nix
+> @@ -1,109 +1,50 @@
+> [...]
+> +      --prefix PATH : ${lib.makeBinPath [ aria2 ]}
+>    '';
+>  
+> -  meta = {
+> +  meta = with lib; {
+>      description = "An offline reader for Web content";
+>      homepage = "https://kiwix.org";
+>      license = licenses.gpl3;
 
-  3 packages built successfully:
-
-- git-credential-gopass
-- gopass
-- gopass-jsonapi
-
---------
-
-Result of `nixpkgs-review pr 117863` at 26f1d7a3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- git-credential-gopass
-- gopass
-- gopass-jsonapi
+gpl3Only or gpl3Plus?
