@@ -1,80 +1,48 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.yara-python: init at 4.0.5
-Date: Sun, 28 Mar 2021 09:43:55 +0000
-Message-ID: <117873.patch.36d4934c3950@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] yara: enable additional features
+Date: Sun, 28 Mar 2021 09:43:56 +0000
+Message-ID: <117873.patch.06514288d613@nixpkgs.nixlore.dev>
 In-Reply-To: <117873@nixpkgs.nixlore.dev>
 References: <117873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117873/commits/36d4934c3950b5620df654a7d5731ecb7f7486ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117873/commits/06514288d613a9f769618b278a811e03a9420997
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/yara-python/default.nix    | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/yara-python/default.nix
+ pkgs/tools/security/yara/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/yara-python/default.nix b/pkgs/development/python-modules/yara-python/default.nix
-new file mode 100644
-index 000000000000..569bf0ef80df
---- /dev/null
-+++ b/pkgs/development/python-modules/yara-python/default.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pytestCheckHook
-+, yara
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "yara-python";
-+  version = "4.0.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "VirusTotal";
-+    repo = "yara-python";
-+    rev = "v${version}";
-+    sha256 = "1qd0aw5p48ay77hgj0hgzpvbmq1933mknk134aqdb32036rlc5sq";
-+  };
-+
-+  buildInputs = [
-+    yara
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  setupPyBuildFlags = [
-+    "--dynamic-linking"
-+  ];
-+
-+  pytestFlagsArray = [ "tests.py" ];
-+
-+  pythonImportsCheck = [ "yara" ];
-+
-+  meta = with lib; {
-+    description = "Python interface for YARA";
-+    homepage = "https://github.com/VirusTotal/yara-python";
-+    license = with licenses; [ asl20 ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 68832d87e9bf..ff7099344751 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9107,6 +9107,8 @@ in {
+diff --git a/pkgs/tools/security/yara/default.nix b/pkgs/tools/security/yara/default.nix
+index 844004c3b9e5..2e34d9b333bc 100644
+--- a/pkgs/tools/security/yara/default.nix
++++ b/pkgs/tools/security/yara/default.nix
+@@ -6,8 +6,11 @@
+ , pkg-config
+ , protobufc
+ , withCrypto ? true, openssl
+-, enableMagic ? true, file
+ , enableCuckoo ? true, jansson
++, enableDex ? true
++, enableDotNet ? true
++, enableMacho ? true
++, enableMagic ? true, file
+ }:
  
-   Yapsy = callPackage ../development/python-modules/yapsy { };
+ stdenv.mkDerivation rec {
+@@ -46,8 +49,11 @@ stdenv.mkDerivation rec {
  
-+  yara-python = callPackage ../development/python-modules/yara-python { };
-+
-   yarg = callPackage ../development/python-modules/yarg { };
+   configureFlags = [
+     (lib.withFeature withCrypto "crypto")
+-    (lib.enableFeature enableMagic "magic")
+     (lib.enableFeature enableCuckoo "cuckoo")
++    (lib.enableFeature enableDex "dex")
++    (lib.enableFeature enableDotNet "dotnet")
++    (lib.enableFeature enableMacho "macho")
++    (lib.enableFeature enableMagic "magic")
+   ];
  
-   yarl = callPackage ../development/python-modules/yarl { };
+   meta = with lib; {
