@@ -1,19 +1,17 @@
-From: "wandersoncferreira" <wandersoncferreira@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hey-mail: init at 1.1.0
-Date: Sun, 28 Mar 2021 13:22:16 +0000
-Message-ID: <117878.c808896532@nixpkgs.nixlore.dev>
-In-Reply-To: <117878@nixpkgs.nixlore.dev>
-References: <117878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.labmath: init at 1.2.0
+Date: Sun, 28 Mar 2021 13:28:37 +0000
+Message-ID: <117882.c808897258@nixpkgs.nixlore.dev>
+In-Reply-To: <117882@nixpkgs.nixlore.dev>
+References: <117882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117878#issuecomment-808896532
-X-GitHub-Login: wandersoncferreira
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117882#issuecomment-808897258
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117878` [1](https://github.com/Mic92/nixpkgs-review)
+I was surprised this kind of package appears to have no tests. Scary. Digging a bit it looks like a lot of the docstrings are written in a form possibly digestible by `doctests`, so as an improvement we could try running `doctests` over it.
 
-  1 package built:
-
-- hey-mail
+But anyway, WFM linux x86_64.
