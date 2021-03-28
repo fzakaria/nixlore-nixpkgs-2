@@ -1,15 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radarr: 0.2.0.1504 -> 3.0.2.4552
-Date: Sat, 27 Mar 2021 00:52:11 +0000
-Message-ID: <115938.merged.1616806331@nixpkgs.nixlore.dev>
-In-Reply-To: <115938@nixpkgs.nixlore.dev>
-References: <115938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Improve zs-apc-spdu-ctl
+Date: Sun, 28 Mar 2021 03:33:46 +0000
+Message-ID: <116015.rc602824539@nixpkgs.nixlore.dev>
+In-Reply-To: <116015.patch.744fd84d7fbb@nixpkgs.nixlore.dev>
+References: <116015@nixpkgs.nixlore.dev> <116015.patch.744fd84d7fbb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116015#discussion_r602824539
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 943df2d2d19a927ee06f78569bf1f9ddf9c974b4.
+> diff --git a/nixos/modules/programs/zs-apc-spdu.nix b/nixos/modules/programs/zs-apc-spdu.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +      # may contain sensitive information
+> +      # the user should set an appropriate group
+> +      mode = mkDefault "0440";
+> +      group = mkDefault "wheel";
+> +    };
+> +  };
+> +
+> +}
+
+```suggestion
+  };
+}
+```
