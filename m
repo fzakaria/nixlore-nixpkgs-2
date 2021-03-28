@@ -1,24 +1,49 @@
-From: "Pacman99" <Pacman99@users.noreply.github.com>
+From: "lokegustafsson" <lokegustafsson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add a fourth hint for `nix run`
-Date: Sun, 28 Mar 2021 17:13:08 +0000
-Message-ID: <117842.rc602904991@nixpkgs.nixlore.dev>
-In-Reply-To: <117842.rc602805607@nixpkgs.nixlore.dev>
-References: <117842@nixpkgs.nixlore.dev> <117842.rc602805607@nixpkgs.nixlore.dev>
+Subject: Pyspread fails to build
+Date: Sun, 28 Mar 2021 17:14:47 +0000
+Message-ID: <117896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117842#discussion_r602904991
-X-GitHub-Login: Pacman99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117896
+X-GitHub-Login: lokegustafsson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -133,6 +133,9 @@ let
->        c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
->          { allow${allow_attr} = true; }
->        to ~/.config/nixpkgs/config.nix.
-> +
-> +      d) If you are using `nix run`, in addition to one of the fixes above, you
-> +      may need to use the `--impure` flag as well.
+Pyspread fails to build with the following log:
+```
+< many successful and irrelevant lines >
+pyspread> adding 'pyspread-1.99.5.dist-info/LICENSE'
+pyspread> adding 'pyspread-1.99.5.dist-info/METADATA'
+pyspread> adding 'pyspread-1.99.5.dist-info/WHEEL'
+pyspread> adding 'pyspread-1.99.5.dist-info/top_level.txt'
+pyspread> adding 'pyspread-1.99.5.dist-info/RECORD'
+pyspread> removing build/bdist.linux-x86_64/wheel
+pyspread> Finished executing setuptoolsBuildPhase
+pyspread> glibPreInstallPhase
+pyspread> glibPreInstallPhase
+pyspread> installing
+pyspread> Executing pipInstallPhase
+pyspread> /build/pyspread-1.99.5/dist /build/pyspread-1.99.5
+pyspread> Processing ./pyspread-1.99.5-py3-none-any.whl
+pyspread> Installing collected packages: pyspread
+pyspread> Successfully installed pyspread-1.99.5
+pyspread> /build/pyspread-1.99.5
+pyspread> install: missing destination file operand after '/nix/store/dqga5kh5jvcli4prkh02nzyxxnb608cs-pyspread-1.99.5/share/applications'
+pyspread> Try 'install --help' for more information.
+```
+ To me, it seems like the postInstall hook of [pyspread/default.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/office/pyspread/default.nix) is broken:
+```
+  postInstall = ''
+    runHook preInstall
+    install -D $out/share/applications
+    install -m 644 $desktopItem/share/applications/* $out/share/applications
+    runHook postInstall
+  '';
+```
+Specifically, the second line should not be a valid use of `install`? I have no idea why this hasn't been a problem earlier.
 
-I'm not sure, one of them makes all evaluation pure by default. I think its flakes experimental feature. But usually you enable both, so I don't know.
+Pyspread packager: @AndersonTorres
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/117896
