@@ -1,27 +1,23 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nyxt: 2020-10-23 -> 2021-03-27
-Date: Sun, 28 Mar 2021 21:38:56 +0000
-Message-ID: <117902.rc602936304@nixpkgs.nixlore.dev>
-In-Reply-To: <117902.rc602933492@nixpkgs.nixlore.dev>
-References: <117902@nixpkgs.nixlore.dev> <117902.rc602933492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: pshendry -> polendri
+Date: Sun, 28 Mar 2021 21:40:15 +0000
+Message-ID: <117911.rc602936467@nixpkgs.nixlore.dev>
+In-Reply-To: <117911.patch.50557c226e6a@nixpkgs.nixlore.dev>
+References: <117911@nixpkgs.nixlore.dev> <117911.patch.50557c226e6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117902#discussion_r602936304
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117911#discussion_r602936467
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lisp-modules/lisp-packages.nix b/pkgs/development/lisp-modules/lisp-packages.nix
-> @@ -143,59 +142,56 @@ let lispPackages = rec {
-> [...]
-> +                    trivial-types
-> +                    unix-opts
-> +                    cl-html-diff
-> +                    hu_dot_dwim_dot_defclass-star
-> +                    cl-custom-hash-table
-> +                    fset
-> +                    cl-cffi-gtk
-> +                    cl-webkit2
+> diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+> @@ -47,7 +47,7 @@ let
+>          description = "Open Source Continuous File Synchronization";
+>          changelog = "https://github.com/syncthing/syncthing/releases/tag/v${version}";
+>          license = licenses.mpl20;
+> -        maintainers = with maintainers; [ pshendry joko peterhoeg andrew-d ];
+> +        maintainers = with maintainers; [ joko peterhoeg andrew-d ];
 
-Oops, wrong autoindent applied, sorry
+You dropped yourself as a maintainer here.
