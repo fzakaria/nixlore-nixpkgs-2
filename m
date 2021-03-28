@@ -1,30 +1,29 @@
-From: "Shannan Lekwati" <shannan@lekwati.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calibre: add cchardet library
-Date: Sun, 28 Mar 2021 19:11:52 +0000
-Message-ID: <117904.patch.78e741c65ffe@nixpkgs.nixlore.dev>
-In-Reply-To: <117904@nixpkgs.nixlore.dev>
-References: <117904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pycoin: expose cli via top-level entry
+Date: Sun, 28 Mar 2021 19:14:40 +0000
+Message-ID: <117883.r622774418@nixpkgs.nixlore.dev>
+In-Reply-To: <117883@nixpkgs.nixlore.dev>
+References: <117883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117904/commits/78e741c65ffe629fab8385558eb6b73d63a3b2f8
-X-GitHub-Login: slekwati
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117883#pullrequestreview-622774418
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/calibre/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-index 5d57ff9a5b69..f7e984620413 100644
---- a/pkgs/applications/misc/calibre/default.nix
-+++ b/pkgs/applications/misc/calibre/default.nix
-@@ -86,6 +86,7 @@ mkDerivation rec {
-     with python3Packages; [
-       apsw
-       beautifulsoup4
-+      cchardet
-       css-parser
-       cssselect
-       dateutil
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/117883#issuecomment-808944201)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+```bash
+...ew/pr-117883]$ ./results/pycoin/bin/
+b58                block              coinc              keychain           ku                 msg                tx                 
+.b58-wrapped       .block-wrapped     .coinc-wrapped     .keychain-wrapped  .ku-wrapped        .msg-wrapped       .tx-wrapped
+```
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
