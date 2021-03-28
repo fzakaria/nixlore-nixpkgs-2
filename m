@@ -1,23 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: pshendry -> polendri
-Date: Sun, 28 Mar 2021 21:40:15 +0000
-Message-ID: <117911.rc602936467@nixpkgs.nixlore.dev>
-In-Reply-To: <117911.patch.50557c226e6a@nixpkgs.nixlore.dev>
-References: <117911@nixpkgs.nixlore.dev> <117911.patch.50557c226e6a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jq: add configuration option to disable regex support
+Date: Sun, 28 Mar 2021 21:41:20 +0000
+Message-ID: <117895.rc602936593@nixpkgs.nixlore.dev>
+In-Reply-To: <117895.rc602903956@nixpkgs.nixlore.dev>
+References: <117895@nixpkgs.nixlore.dev> <117895.rc602903956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117911#discussion_r602936467
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117895#discussion_r602936593
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-> @@ -47,7 +47,7 @@ let
->          description = "Open Source Continuous File Synchronization";
->          changelog = "https://github.com/syncthing/syncthing/releases/tag/v${version}";
->          license = licenses.mpl20;
-> -        maintainers = with maintainers; [ pshendry joko peterhoeg andrew-d ];
-> +        maintainers = with maintainers; [ joko peterhoeg andrew-d ];
+> diff --git a/pkgs/development/tools/jq/default.nix b/pkgs/development/tools/jq/default.nix
+> @@ -12,7 +13,17 @@ stdenv.mkDerivation rec {
+>  
+>    outputs = [ "bin" "doc" "man" "dev" "lib" "out" ];
+>  
+> -  buildInputs = [ oniguruma ];
+> +  # inspired by app-misc/jq/jq-1.6-r3.ebuild from Gentoo
+> +  postPatch = ''
+> +    rm -fr ./modules/oniguruma
 
-You dropped yourself as a maintainer here.
+@SuperSandro2000 applied.
