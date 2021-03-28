@@ -1,32 +1,31 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whatsapp-for-linux: init-at 1.1.5
-Date: Sun, 28 Mar 2021 21:08:32 +0000
-Message-ID: <117908.c808959663@nixpkgs.nixlore.dev>
-In-Reply-To: <117908@nixpkgs.nixlore.dev>
-References: <117908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pytenable: init at 1.2.8
+Date: Sun, 28 Mar 2021 21:10:13 +0000
+Message-ID: <117898.rc602933069@nixpkgs.nixlore.dev>
+In-Reply-To: <117898.patch.b6c8b07fb267@nixpkgs.nixlore.dev>
+References: <117898@nixpkgs.nixlore.dev> <117898.patch.b6c8b07fb267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117908#issuecomment-808959663
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117898#discussion_r602933069
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For the commit message, the appropriate thing to do is to rebase the changes into these 2 commits, right? thanks
+> diff --git a/pkgs/development/python-modules/python-box/default.nix b/pkgs/development/python-modules/python-box/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    rev = version;
+> +    sha256 = "0fhmkjdcacpwyg7fajqfvnv3n9xd9rxjdpvi8z3j73a1gls36gf4";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    msgpack
+> +    pyyaml
+> +    ruamel_yaml
 
-Yes, I don't know if there's an easy way in git to split commits, but I would roughly do this, in the current situation:
+```suggestion
+    ruamel-yaml
 ```
-git clean # if needed
-git co master
-git co -B whatsapp-for-linux
-curl -L https://github.com/NixOS/nixpkgs/pull/117908.patch | git apply
-git add lib/maintainers.nix # I think this path is correct
-git cmt -m "maintainers: add <me>"
-git add . # add the package
-git cmt -m "whatsapp-for-linux: init at <version>"
-```
-Afterwards, you can edit the expression to actually make it build and run, and everytime you need to change something and you need to commit and push it, do:
-```
-git commit --amend --no-edit
-git push -f # Use the remote name if needed, or use -u to set it once for the remote of your fork
-```
+
+that alias should be in master by now.
