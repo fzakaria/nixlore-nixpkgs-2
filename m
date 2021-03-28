@@ -1,30 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Improve zs-apc-spdu-ctl
-Date: Sun, 28 Mar 2021 03:33:46 +0000
-Message-ID: <116015.rc602824539@nixpkgs.nixlore.dev>
-In-Reply-To: <116015.patch.744fd84d7fbb@nixpkgs.nixlore.dev>
-References: <116015@nixpkgs.nixlore.dev> <116015.patch.744fd84d7fbb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stage-1: make cpio quiet
+Date: Sun, 28 Mar 2021 12:38:46 +0000
+Message-ID: <115792.merged.1616935126@nixpkgs.nixlore.dev>
+In-Reply-To: <115792@nixpkgs.nixlore.dev>
+References: <115792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116015#discussion_r602824539
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115792
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/zs-apc-spdu.nix b/nixos/modules/programs/zs-apc-spdu.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +      # may contain sensitive information
-> +      # the user should set an appropriate group
-> +      mode = mkDefault "0440";
-> +      group = mkDefault "wheel";
-> +    };
-> +  };
-> +
-> +}
-
-```suggestion
-  };
-}
-```
+Merged into master as 4aacd02d330582775e6f4564b0ca95b8b02cf407.
