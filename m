@@ -1,30 +1,37 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "Marek Fajkus" <marek.faj@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] carla: Fix NSM compatibility
-Date: Sun, 28 Mar 2021 12:19:10 +0000
-Message-ID: <117880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] carla: Fix NSM compatibility
+Date: Sun, 28 Mar 2021 12:19:11 +0000
+Message-ID: <117880.patch.87d158a62dc0@nixpkgs.nixlore.dev>
+In-Reply-To: <117880@nixpkgs.nixlore.dev>
+References: <117880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117880/commits/87d158a62dc042ce9948f6dea607d224f1e7d05f
 X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/117781
-
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This closes #117781 by patching the result wrapPythonScript.
+It makes NSM support in carla work but might resolve even other
+issues related to the double wrapping and appname missmatches
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117880
-base-commit: 89a08da8445a242abc3aec733abcb317966641c8
+ pkgs/applications/audio/carla/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/applications/audio/carla/default.nix b/pkgs/applications/audio/carla/default.nix
+index 40fb0cfda596..4b2ad33998ba 100644
+--- a/pkgs/applications/audio/carla/default.nix
++++ b/pkgs/applications/audio/carla/default.nix
+@@ -67,6 +67,11 @@ stdenv.mkDerivation rec {
+         --prefix PATH : "$program_PATH:${which}/bin" \
+         --set PYTHONNOUSERSITE true
+     done
++
++    # Hardcode --with-appname argument to `carla` since python wrapper is being wrapped again by QT wrapper.
++    # This resolves issues with NSM
++    # see https://github.com/jackaudio/new-session-manager/issues/73
++    sed -i 's/--with-appname="$0"/--with-appname="carla"/g' $out/bin/.carla-wrapped
+   '';
+ 
+   meta = with lib; {
