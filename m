@@ -1,21 +1,27 @@
-From: "wandersoncferreira" <wandersoncferreira@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whatsapp-for-linux: init-at 1.1.5
-Date: Sun, 28 Mar 2021 21:02:27 +0000
-Message-ID: <117908.c808958858@nixpkgs.nixlore.dev>
-In-Reply-To: <117908@nixpkgs.nixlore.dev>
-References: <117908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pytenable: init at 1.2.8
+Date: Sun, 28 Mar 2021 21:02:53 +0000
+Message-ID: <117898.rc602932121@nixpkgs.nixlore.dev>
+In-Reply-To: <117898.rc602918082@nixpkgs.nixlore.dev>
+References: <117898@nixpkgs.nixlore.dev> <117898.rc602918082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117908#issuecomment-808958858
-X-GitHub-Login: wandersoncferreira
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117898#discussion_r602932121
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Your PR should have eventually two commits:
->
-> ```
-> maintainers: add <me>
-> <package-name>: init at <version>
-> ```
-Thanks for the feedbacks, this is my first contribution. I will test the options mentioned again. For the commit message, the appropriate thing to do is to rebase the changes into these 2 commits, right? thanks
+> diff --git a/pkgs/development/python-modules/pytenable/default.nix b/pkgs/development/python-modules/pytenable/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +    responses
+> +    pytest-datafiles
+> +    pytest-vcr
+> +    pytestCheckHook
+> +  ];
+> +
+> +  disabledTests = [
+> +    # Disable tests that requires a Docker container
+
+Tests are now all listed.
