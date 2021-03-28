@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kresd: Listen on IPv4 wildcard, too
-Date: Sun, 28 Mar 2021 18:55:40 +0000
-Message-ID: <101043.c808941894@nixpkgs.nixlore.dev>
-In-Reply-To: <101043@nixpkgs.nixlore.dev>
-References: <101043@nixpkgs.nixlore.dev>
+Subject: Re: steam: Proton 5.13 does not launch because of steam runtime
+Date: Sun, 28 Mar 2021 22:50:40 +0000
+Message-ID: <100655.c808972644@nixpkgs.nixlore.dev>
+In-Reply-To: <100655@nixpkgs.nixlore.dev>
+References: <100655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101043#issuecomment-808941894
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-808972644
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you.  Unfortunately I haven't noticed this PR until today, but better late than never.  
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-(Still, I assume I won't backport it to 20.09, in case the change could be an unpleasant surprise to someone.)
+https://discourse.nixos.org/t/steam-game-cant-find-libcrypto-so-1-1-even-though-its-in-steam-run/12201/1
