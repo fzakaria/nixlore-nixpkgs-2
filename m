@@ -1,13 +1,13 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zabbix.agent2: init at 5.0.5
-Date: Sun, 28 Mar 2021 19:49:37 +0000
-Message-ID: <117538.rc602923746@nixpkgs.nixlore.dev>
-In-Reply-To: <117538.patch.2d3b983f2e2d@nixpkgs.nixlore.dev>
-References: <117538@nixpkgs.nixlore.dev> <117538.patch.2d3b983f2e2d@nixpkgs.nixlore.dev>
+Date: Sun, 28 Mar 2021 19:56:25 +0000
+Message-ID: <117538.rc602924450@nixpkgs.nixlore.dev>
+In-Reply-To: <117538.rc602923746@nixpkgs.nixlore.dev>
+References: <117538@nixpkgs.nixlore.dev> <117538.rc602923746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117538#discussion_r602923746
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117538#discussion_r602924450
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # run `go mod vendor` from the correct directory
 > +    overrideModAttrs = (_oldAttrs : {
 
-Just setting `modRoot = "src/go"` instead of `overrideModAttrs` should work.
+Unfortunately not because source code outside of this directory is needed.
