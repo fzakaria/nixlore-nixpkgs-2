@@ -1,34 +1,41 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] pythonPackages.lxml: 4.6.2 -> 4.6.3, addressing CVE-2021-28957
-Date: Sun, 28 Mar 2021 13:19:31 +0000
-Message-ID: <117884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.lxml: 4.6.2 -> 4.6.3
+Date: Sun, 28 Mar 2021 13:19:32 +0000
+Message-ID: <117884.patch.6b15b380e5bf@nixpkgs.nixlore.dev>
+In-Reply-To: <117884@nixpkgs.nixlore.dev>
+References: <117884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117884/commits/6b15b380e5bff17c2f0f3064de581abff79812d9
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2021-28957
+addressing CVE-2021-28957
 
-Backport of #117788
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit c1360ac05f7d34232b7febcda7dd2d0a9146f3fe)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117884
-base-commit: 3deaa4b1b12eb1575abfeec8e0bd06a85d50ccfb
+ pkgs/development/python-modules/lxml/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/lxml/default.nix b/pkgs/development/python-modules/lxml/default.nix
+index b58376031039..764a520aaa22 100644
+--- a/pkgs/development/python-modules/lxml/default.nix
++++ b/pkgs/development/python-modules/lxml/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "lxml";
+-  version = "4.6.2";
++  version = "4.6.3";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "${pname}-${version}";
+-    sha256 = "1zidx62sxh2r4fmjfjzd4f6i4yxgzkpd20nafbyr0i0wnw9da3fd";
++    sha256 = "1rhkv75qr4ij3653l97sy752gyp6f20sxfpiqp1vp08fpy47q8qn";
+   };
+ 
+   # setuptoolsBuildPhase needs dependencies to be passed through nativeBuildInputs
