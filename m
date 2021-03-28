@@ -1,17 +1,57 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] rocm: 4.0.1 -> 4.1.0
-Date: Sun, 28 Mar 2021 20:24:24 +0000
-Message-ID: <117450.c808953984@nixpkgs.nixlore.dev>
-In-Reply-To: <117450@nixpkgs.nixlore.dev>
-References: <117450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zabbix.agent2: init at 5.0.5
+Date: Sun, 28 Mar 2021 20:26:30 +0000
+Message-ID: <117538.rc602927936@nixpkgs.nixlore.dev>
+In-Reply-To: <117538.rc602923746@nixpkgs.nixlore.dev>
+References: <117538@nixpkgs.nixlore.dev> <117538.rc602923746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117450#issuecomment-808953984
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117538#discussion_r602927936
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@acowley Please, feel free to ping me whenever - I have certainly done it to you enough! I can try to test this sometime in the next few days, but I am particularly busy right now and likely will end up delaying. Also, I have to figure out how to use this right from nixpkgs - I am still using some rocm-nixos fork or branch at this point... 
+> diff --git a/pkgs/servers/monitoring/zabbix/agent2.nix b/pkgs/servers/monitoring/zabbix/agent2.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +
+> +    installPhase = ''
+> +      install -Dm0644 src/go/conf/zabbix_agent2.conf $out/etc/zabbix_agent2.conf
+> +      install -Dm0755 src/go/bin/zabbix_agent2 $out/bin/zabbix_agent2
+> +    '';
+> +
+> +    # run `go mod vendor` from the correct directory
+> +    overrideModAttrs = (_oldAttrs : {
 
-Edit: I have a Radeon VII if anyone ever needs me to test something for nixpkgs - but I can't promise it will happen quickly due to my IRL schedule.
+This seems to work?
+```diff
+diff --git a/pkgs/servers/monitoring/zabbix/agent2.nix b/pkgs/servers/monitoring/zabbix/agent2.nix
+index f3c1be0f8e2..5f77528f48b 100644
+--- a/pkgs/servers/monitoring/zabbix/agent2.nix
++++ b/pkgs/servers/monitoring/zabbix/agent2.nix
+@@ -40,7 +40,7 @@ import ./versions.nix ({ version, sha256 }:
+     # we need to manipulate a number of things for their build
+     # system to properly work
+     buildPhase = ''
+-      cp -r vendor src/go/vendor
++      cd ../..
+       make
+     '';
+ 
+@@ -49,12 +49,7 @@ import ./versions.nix ({ version, sha256 }:
+       install -Dm0755 src/go/bin/zabbix_agent2 $out/bin/zabbix_agent2
+     '';
+ 
+-    # run `go mod vendor` from the correct directory
+-    overrideModAttrs = (_oldAttrs : {
+-      preConfigure = ''
+-        cd src/go
+-        '';
+-    });
++    modRoot = "src/go";
+ 
+     meta = with lib; {
+       description = "An enterprise-class open source distributed monitoring solution (client-side agent)";
+
+```
