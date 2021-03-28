@@ -1,36 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] abcmidi: 2021.03.10 -> 2021.03.27
-Date: Sun, 28 Mar 2021 09:35:08 +0000
-Message-ID: <117872.patch.96df21a88ebf@nixpkgs.nixlore.dev>
-In-Reply-To: <117872@nixpkgs.nixlore.dev>
-References: <117872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] apkid: init at 2.1.1, python3Packages.yara-python: init at 4.0.5
+Date: Sun, 28 Mar 2021 09:43:54 +0000
+Message-ID: <117873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117872/commits/96df21a88ebf6fa80f2919a3512e08cdd6eb4317
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117873
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/abcmidi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Android Application Identifier
 
-diff --git a/pkgs/tools/audio/abcmidi/default.nix b/pkgs/tools/audio/abcmidi/default.nix
-index 3937a6d65e99..26484b436c95 100644
---- a/pkgs/tools/audio/abcmidi/default.nix
-+++ b/pkgs/tools/audio/abcmidi/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "abcMIDI";
--  version = "2021.03.10";
-+  version = "2021.03.27";
- 
-   src = fetchzip {
-     url = "https://ifdo.ca/~seymour/runabc/${pname}-${version}.zip";
--    sha256 = "1g4a5b17jbra1c59fpsv1d1jrdsjwg5mw54qilrm12nw7yh9lihf";
-+    sha256 = "sha256-dOUdxH1jJUr9MkU6mf0nwbjY5NYUJpHGkjUZWbRSGsw=";
-   };
- 
-   meta = with lib; {
+https://github.com/rednaga/APKiD
+
+It requires the Python interface for YARA (https://github.com/VirusTotal/yara-python).
+
+Related to #81418
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117873
+base-commit: 2c8e88dabe0f0830d0dcbd94a23b0ad8f1145102
