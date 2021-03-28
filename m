@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jq: add configuration option to disable regex support
-Date: Sun, 28 Mar 2021 19:50:13 +0000
-Message-ID: <117895.c808949675@nixpkgs.nixlore.dev>
-In-Reply-To: <117895@nixpkgs.nixlore.dev>
-References: <117895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kiwix: fix and update
+Date: Sun, 28 Mar 2021 19:55:13 +0000
+Message-ID: <117851.c808950291@nixpkgs.nixlore.dev>
+In-Reply-To: <117851@nixpkgs.nixlore.dev>
+References: <117851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117895#issuecomment-808949675
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117851#issuecomment-808950291
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds on macos 10.14.
-
-Pretty much all of its reverse-dependencies are already broken on darwin currently so :shrug:
+@risicle, I'll just drop zimreader.  https://www.openzim.org/wiki/Zimreader
