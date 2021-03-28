@@ -1,38 +1,48 @@
 From: "ppenguin" <hieronymusv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] update strawberry to 0.9.2
-Date: Sun, 28 Mar 2021 14:41:30 +0000
-Message-ID: <117889.patch.6f4a9265ff78@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] Follow suggestions of r-rmcgibbo
+Date: Sun, 28 Mar 2021 14:41:31 +0000
+Message-ID: <117889.patch.87f06fa3f400@nixpkgs.nixlore.dev>
 In-Reply-To: <117889@nixpkgs.nixlore.dev>
 References: <117889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117889/commits/6f4a9265ff78362de79c0a515ab1bfcc8e34280a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117889/commits/87f06fa3f4009d242ad58ce9d8fd1660793ba551
 X-GitHub-Login: ppenguin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/strawberry/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/strawberry/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/audio/strawberry/default.nix b/pkgs/applications/audio/strawberry/default.nix
-index fc13c8862cb3..2109188660d3 100644
+index 2109188660d3..11606c605b5f 100644
 --- a/pkgs/applications/audio/strawberry/default.nix
 +++ b/pkgs/applications/audio/strawberry/default.nix
-@@ -35,13 +35,13 @@
+@@ -67,7 +67,6 @@ mkDerivation rec {
+     libselinux
+     libsepol
+     p11-kit
+-    util-linux
+   ]
+   ++ lib.optionals withGstreamer (with gst_all_1; [
+     gstreamer
+@@ -77,7 +76,7 @@ mkDerivation rec {
+   ])
+   ++ lib.optional withVlc libvlc;
  
- mkDerivation rec {
-   pname = "strawberry";
--  version = "0.9.1";
-+  version = "0.9.2";
+-  nativeBuildInputs = [ cmake ninja pkg-config qttools ];
++  nativeBuildInputs = [ cmake ninja pkg-config qttools util-linux ];
  
-   src = fetchFromGitHub {
-     owner = "jonaski";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-1aXHMvjLK5WiE0mut/a3ynuMfNHgPbUzAZdmaVJBDXQ=";
-+    sha256 = "sha256:0d9asg21j9ai23sb35cimws8bd8fsnpha777rgscraa7i09q0rx2";
-   };
- 
-   buildInputs = [
+   cmakeFlags = [
+     "-DUSE_SYSTEM_TAGLIB=ON"
+@@ -91,7 +90,7 @@ mkDerivation rec {
+     description = "Music player and music collection organizer";
+     homepage = "https://www.strawberrymusicplayer.org/";
+     changelog = "https://raw.githubusercontent.com/jonaski/strawberry/${version}/Changelog";
+-    license = licenses.gpl3;
++    license = licenses.gpl3Only;
+     maintainers = with maintainers; [ peterhoeg ];
+     # upstream says darwin should work but they lack maintainers as of 0.6.6
+     platforms = platforms.linux;
