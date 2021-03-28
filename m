@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] egl-wayland: 1.1.4 -> 1.1.6, fix pkg-config file
-Date: Sun, 28 Mar 2021 04:40:05 +0000
-Message-ID: <111541.merged.1616906405@nixpkgs.nixlore.dev>
-In-Reply-To: <111541@nixpkgs.nixlore.dev>
-References: <111541@nixpkgs.nixlore.dev>
+Subject: Re: Mattermost service fails to build in pure evaluation mode (e.g. with flakes)
+Date: Sun, 28 Mar 2021 12:08:25 +0000
+Message-ID: <111076.c808887993@nixpkgs.nixlore.dev>
+In-Reply-To: <111076@nixpkgs.nixlore.dev>
+References: <111076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111541
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111076#issuecomment-808887993
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1dfe690209af14a91b32dbf2f379ca02d050e1a1.
+Could also create a config by using `pkgs.runCommandNoCC` - copy the config, apply transformations using shell language, output it to $out and use it as a path.
