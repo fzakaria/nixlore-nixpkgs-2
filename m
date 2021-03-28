@@ -1,17 +1,29 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] libmspack: 0.7.1alpha -> 0.10.1alpha
-Date: Sun, 28 Mar 2021 15:37:10 +0000
-Message-ID: <117822.c808913483@nixpkgs.nixlore.dev>
-In-Reply-To: <117822@nixpkgs.nixlore.dev>
-References: <117822@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pyosmium:_3.1.0_=E2=86=92_3.1.3?=
+Date: Sun, 28 Mar 2021 15:43:37 +0000
+Message-ID: <117887.c808914279@nixpkgs.nixlore.dev>
+In-Reply-To: <117887@nixpkgs.nixlore.dev>
+References: <117887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117822#issuecomment-808913483
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117887#issuecomment-808914279
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` happy for me, macos 10.14.
+Result of `nixpkgs-review pr 117887` at 3d574395 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I would probably have tried patching these, but :shrug: this works too.
+  2 packages built successfully:
+
+- python38Packages.pyosmium
+- python39Packages.pyosmium
+
+--------
+
+Result of `nixpkgs-review pr 117887` at 3d574395 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.pyosmium
+- python39Packages.pyosmium
