@@ -1,26 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pulseeffects: 5.0.0 -> 5.0.2
-Date: Sun, 28 Mar 2021 22:17:21 +0000
-Message-ID: <117913.rc602940882@nixpkgs.nixlore.dev>
-In-Reply-To: <117913.patch.c371cdee249a@nixpkgs.nixlore.dev>
-References: <117913@nixpkgs.nixlore.dev> <117913.patch.c371cdee249a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jq: add configuration option to disable regex support
+Date: Sun, 28 Mar 2021 22:20:27 +0000
+Message-ID: <117895.rc602941289@nixpkgs.nixlore.dev>
+In-Reply-To: <117895.rc602910044@nixpkgs.nixlore.dev>
+References: <117895@nixpkgs.nixlore.dev> <117895.rc602910044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117913#discussion_r602940882
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117895#discussion_r602941289
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/pulseeffects/default.nix b/pkgs/applications/audio/pulseeffects/default.nix
-> @@ -45,13 +46,16 @@ let
->    ];
->  in stdenv.mkDerivation rec {
->    pname = "pulseeffects";
-> -  version = "5.0.0";
+> diff --git a/pkgs/development/tools/jq/default.nix b/pkgs/development/tools/jq/default.nix
+> @@ -12,7 +13,17 @@ stdenv.mkDerivation rec {
+> [...]
+> +  '' + lib.optionalString (!onigurumaSupport) ''
+> +    sed -e '/modules\/oniguruma/d' -i Makefile.am
+> +    sed -e 's,tests/onigtest,,' -i Makefile.am
+> +  '';
 > +
-> +  # 5.0.3 crashes. Test carefully before updating.
+> +  buildInputs = [ ]
+> +    ++ lib.optional onigurumaSupport [ oniguruma ]
+> +    ++ lib.optional (!onigurumaSupport) [ autoreconfHook ];
 
-```suggestion
-  # 5.0.3 crashes. Test carefully before updating.
-```
+Here is upstream PR: https://github.com/stedolan/jq/pull/2292
