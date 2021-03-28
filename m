@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wandersoncferreira" <wandersoncferreira@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] rpm: 4.15.1 -> 4.15.1.1, addressing CVE-2021-3421, CVE-2021-20271 and CVE-2021-20266
-Date: Sun, 28 Mar 2021 20:59:06 +0000
-Message-ID: <117901.c808958407@nixpkgs.nixlore.dev>
-In-Reply-To: <117901@nixpkgs.nixlore.dev>
-References: <117901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whatsapp-for-linux: init-at 1.1.5
+Date: Sun, 28 Mar 2021 20:59:07 +0000
+Message-ID: <117908.rc602931724@nixpkgs.nixlore.dev>
+In-Reply-To: <117908.rc602931106@nixpkgs.nixlore.dev>
+References: <117908@nixpkgs.nixlore.dev> <117908.rc602931106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117901#issuecomment-808958407
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117908#discussion_r602931724
+X-GitHub-Login: wandersoncferreira
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix b/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  cmake -DCMAKE_BUILD_TYPE=Release .
+> +  make
+> +  make install
+> +  runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://www.whatsapp.com/";
+
+Thanks for suggestion!
