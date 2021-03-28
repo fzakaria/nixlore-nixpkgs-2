@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Darwin platform versions
-Date: Fri, 26 Mar 2021 15:56:22 +0000
-Message-ID: <111988.c808329481@nixpkgs.nixlore.dev>
-In-Reply-To: <111988@nixpkgs.nixlore.dev>
-References: <111988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobgp: 2.23.0 -> 2.24.0
+Date: Sun, 28 Mar 2021 03:33:04 +0000
+Message-ID: <111761.merged.1616902384@nixpkgs.nixlore.dev>
+In-Reply-To: <111761@nixpkgs.nixlore.dev>
+References: <111761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111988#issuecomment-808329481
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111761
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`null` seems fine to me.
+Merged into master as ea54290c8d2fe3658b11bd6ec20a2be89d6ae63f.
