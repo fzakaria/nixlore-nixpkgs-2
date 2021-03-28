@@ -1,32 +1,642 @@
 From: "Michael Raskin" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] quicklisp-to-nix: ban serapeum/docs due to weird issues
-Date: Sun, 28 Mar 2021 16:22:43 +0000
-Message-ID: <117892.patch.e96cae7e3c20@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] quicklispPackages: regenerate
+Date: Sun, 28 Mar 2021 16:22:44 +0000
+Message-ID: <117892.patch.fad53e29615e@nixpkgs.nixlore.dev>
 In-Reply-To: <117892@nixpkgs.nixlore.dev>
 References: <117892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117892/commits/e96cae7e3c201cb2003a63ef1bd9c1c9fc4093fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117892/commits/fad53e29615e9cac2b00c455a5c21b8efdeaacf7
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/lisp-modules/quicklisp-to-nix/system-info.lisp | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../_3bmd-ext-code-blocks.nix                 |  28 ++--
+ .../quicklisp-to-nix-output/_3bmd.nix         |  27 ++--
+ .../quicklisp-to-nix-output/access.nix        |  16 +-
+ .../quicklisp-to-nix-output/acclimation.nix   |  10 +-
+ .../quicklisp-to-nix-output/alexandria.nix    |  10 +-
+ .../quicklisp-to-nix-output/anaphora.nix      |  18 +--
+ .../quicklisp-to-nix-output/arnesi.nix        |  10 +-
+ .../quicklisp-to-nix-output/array-utils.nix   |  18 +--
+ .../asdf-package-system.nix                   |  10 +-
+ .../asdf-system-connections.nix               |  10 +-
+ .../quicklisp-to-nix-output/babel.nix         |  10 +-
+ .../quicklisp-to-nix-output/blackbird.nix     |  10 +-
+ .../bordeaux-threads.nix                      |  10 +-
+ .../buildnode-xhtml.nix                       |  10 +-
+ .../quicklisp-to-nix-output/buildnode.nix     |  10 +-
+ .../quicklisp-to-nix-output/calispel.nix      |  35 +++++
+ .../quicklisp-to-nix-output/caveman.nix       |  10 +-
+ .../quicklisp-to-nix-output/cffi-grovel.nix   |  10 +-
+ .../cffi-toolchain.nix                        |  10 +-
+ .../quicklisp-to-nix-output/cffi.nix          |  10 +-
+ .../quicklisp-to-nix-output/chanl.nix         |  18 +--
+ .../quicklisp-to-nix-output/chipz.nix         |  10 +-
+ .../quicklisp-to-nix-output/chunga.nix        |  10 +-
+ .../circular-streams.nix                      |  10 +-
+ .../quicklisp-to-nix-output/cl-aa.nix         |  10 +-
+ .../quicklisp-to-nix-output/cl-annot.nix      |  10 +-
+ .../quicklisp-to-nix-output/cl-anonfun.nix    |  10 +-
+ .../quicklisp-to-nix-output/cl-ansi-text.nix  |  18 +--
+ .../quicklisp-to-nix-output/cl-async-repl.nix |  18 +--
+ .../quicklisp-to-nix-output/cl-async-ssl.nix  |  18 +--
+ .../quicklisp-to-nix-output/cl-async.nix      |  18 +--
+ .../quicklisp-to-nix-output/cl-base64.nix     |  10 +-
+ .../cl-cffi-gtk-cairo.nix                     |  18 +--
+ .../cl-cffi-gtk-gdk-pixbuf.nix                |  18 +--
+ .../cl-cffi-gtk-gdk.nix                       |  18 +--
+ .../cl-cffi-gtk-gio.nix                       |  18 +--
+ .../cl-cffi-gtk-glib.nix                      |  18 +--
+ .../cl-cffi-gtk-gobject.nix                   |  18 +--
+ .../cl-cffi-gtk-pango.nix                     |  18 +--
+ .../quicklisp-to-nix-output/cl-cffi-gtk.nix   |  18 +--
+ .../cl-change-case.nix                        |  26 ++--
+ .../quicklisp-to-nix-output/cl-cli.nix        |  10 +-
+ .../quicklisp-to-nix-output/cl-colors.nix     |  10 +-
+ .../quicklisp-to-nix-output/cl-colors2.nix    |  10 +-
+ .../quicklisp-to-nix-output/cl-containers.nix |  10 +-
+ .../quicklisp-to-nix-output/cl-cookie.nix     |  10 +-
+ .../quicklisp-to-nix-output/cl-css.nix        |  10 +-
+ .../quicklisp-to-nix-output/cl-csv.nix        |  10 +-
+ .../quicklisp-to-nix-output/cl-dbi.nix        |  18 +--
+ .../quicklisp-to-nix-output/cl-difflib.nix    |  26 ++++
+ .../quicklisp-to-nix-output/cl-dot.nix        |  10 +-
+ .../quicklisp-to-nix-output/cl-emb.nix        |  10 +-
+ .../quicklisp-to-nix-output/cl-fad.nix        |  18 +--
+ .../cl-fuse-meta-fs.nix                       |  10 +-
+ .../quicklisp-to-nix-output/cl-fuse.nix       |  10 +-
+ .../quicklisp-to-nix-output/cl-hooks.nix      |   8 +-
+ .../quicklisp-to-nix-output/cl-html-diff.nix  |  25 +++
+ .../quicklisp-to-nix-output/cl-html-parse.nix |  10 +-
+ .../cl-html5-parser.nix                       |  10 +-
+ .../quicklisp-to-nix-output/cl-interpol.nix   |  18 +--
+ .../quicklisp-to-nix-output/cl-jpeg.nix       |  10 +-
+ .../quicklisp-to-nix-output/cl-json.nix       |  10 +-
+ .../quicklisp-to-nix-output/cl-l10n-cldr.nix  |  10 +-
+ .../quicklisp-to-nix-output/cl-l10n.nix       |  10 +-
+ .../quicklisp-to-nix-output/cl-libuv.nix      |  10 +-
+ .../quicklisp-to-nix-output/cl-locale.nix     |  10 +-
+ .../quicklisp-to-nix-output/cl-markup.nix     |  10 +-
+ .../quicklisp-to-nix-output/cl-mysql.nix      |  10 +-
+ .../quicklisp-to-nix-output/cl-paths-ttf.nix  |  10 +-
+ .../quicklisp-to-nix-output/cl-paths.nix      |  10 +-
+ .../quicklisp-to-nix-output/cl-pdf.nix        |  18 +--
+ .../quicklisp-to-nix-output/cl-postgres.nix   |  18 +--
+ .../cl-postgres_plus_local-time.nix           |  36 +++++
+ .../cl-ppcre-template.nix                     |   8 +-
+ .../cl-ppcre-unicode.nix                      |  10 +-
+ .../quicklisp-to-nix-output/cl-ppcre.nix      |  10 +-
+ .../quicklisp-to-nix-output/cl-prevalence.nix |  18 +--
+ .../quicklisp-to-nix-output/cl-project.nix    |  10 +-
+ .../quicklisp-to-nix-output/cl-protobufs.nix  |  10 +-
+ .../quicklisp-to-nix-output/cl-qprint.nix     |  10 +-
+ .../quicklisp-to-nix-output/cl-reexport.nix   |  18 +--
+ .../quicklisp-to-nix-output/cl-slice.nix      |  10 +-
+ .../quicklisp-to-nix-output/cl-smtp.nix       |  18 +--
+ .../quicklisp-to-nix-output/cl-store.nix      |  10 +-
+ .../cl-syntax-annot.nix                       |  10 +-
+ .../cl-syntax-anonfun.nix                     |  10 +-
+ .../cl-syntax-markup.nix                      |  10 +-
+ .../quicklisp-to-nix-output/cl-syntax.nix     |  10 +-
+ .../quicklisp-to-nix-output/cl-test-more.nix  |  10 +-
+ .../cl-typesetting.nix                        |  18 +--
+ .../quicklisp-to-nix-output/cl-unicode.nix    |  18 +--
+ .../cl-unification.nix                        |   8 +-
+ .../quicklisp-to-nix-output/cl-utilities.nix  |  10 +-
+ .../quicklisp-to-nix-output/cl-vectors.nix    |  10 +-
+ .../quicklisp-to-nix-output/cl-webkit2.nix    |  18 +--
+ .../quicklisp-to-nix-output/cl-who.nix        |  10 +-
+ .../quicklisp-to-nix-output/cl-xmlspam.nix    |  10 +-
+ .../quicklisp-to-nix-output/cl_plus_ssl.nix   |  27 ++--
+ .../clack-handler-hunchentoot.nix             |  10 +-
+ .../quicklisp-to-nix-output/clack-socket.nix  |  10 +-
+ .../quicklisp-to-nix-output/clack-test.nix    |  10 +-
+ .../clack-v1-compat.nix                       |  10 +-
+ .../quicklisp-to-nix-output/clack.nix         |  10 +-
+ .../quicklisp-to-nix-output/clfswm.nix        |  10 +-
+ .../quicklisp-to-nix-output/closer-mop.nix    |  18 +--
+ .../closure-common.nix                        |  10 +-
+ .../quicklisp-to-nix-output/closure-html.nix  |  10 +-
+ .../clsql-postgresql-socket.nix               |  18 +--
+ .../clsql-postgresql.nix                      |  18 +--
+ .../quicklisp-to-nix-output/clsql-sqlite3.nix |  18 +--
+ .../quicklisp-to-nix-output/clsql-uffi.nix    |  18 +--
+ .../quicklisp-to-nix-output/clsql.nix         |  18 +--
+ .../quicklisp-to-nix-output/clss.nix          |  10 +-
+ .../clump-2-3-tree.nix                        |  10 +-
+ .../clump-binary-tree.nix                     |  10 +-
+ .../quicklisp-to-nix-output/clump.nix         |  10 +-
+ .../quicklisp-to-nix-output/clunit.nix        |  10 +-
+ .../quicklisp-to-nix-output/clunit2.nix       |  10 +-
+ .../quicklisp-to-nix-output/clx.nix           |  10 +-
+ .../quicklisp-to-nix-output/collectors.nix    |   8 +-
+ .../quicklisp-to-nix-output/colorize.nix      |  10 +-
+ .../command-line-arguments.nix                |  10 +-
+ .../quicklisp-to-nix-output/css-lite.nix      |  10 +-
+ .../css-selectors-simple-tree.nix             |  10 +-
+ .../css-selectors-stp.nix                     |  10 +-
+ .../quicklisp-to-nix-output/css-selectors.nix |  10 +-
+ .../quicklisp-to-nix-output/cxml-stp.nix      |  10 +-
+ .../quicklisp-to-nix-output/cxml.nix          |  10 +-
+ .../quicklisp-to-nix-output/dbd-mysql.nix     |  18 +--
+ .../quicklisp-to-nix-output/dbd-postgres.nix  |  18 +--
+ .../quicklisp-to-nix-output/dbd-sqlite3.nix   |  18 +--
+ .../quicklisp-to-nix-output/dbi-test.nix      |  18 +--
+ .../quicklisp-to-nix-output/dbi.nix           |  18 +--
+ .../quicklisp-to-nix-output/dbus.nix          |  10 +-
+ .../quicklisp-to-nix-output/dexador.nix       |  18 +--
+ .../quicklisp-to-nix-output/dissect.nix       |  10 +-
+ .../quicklisp-to-nix-output/djula.nix         |  18 +--
+ .../quicklisp-to-nix-output/do-urlencode.nix  |  10 +-
+ .../documentation-utils.nix                   |  10 +-
+ .../quicklisp-to-nix-output/drakma.nix        |  10 +-
+ .../quicklisp-to-nix-output/eager-future2.nix |  30 ++++
+ .../quicklisp-to-nix-output/enchant.nix       |  10 +-
+ .../quicklisp-to-nix-output/esrap-peg.nix     |  21 +--
+ .../quicklisp-to-nix-output/esrap.nix         |  26 ++--
+ .../external-program.nix                      |  10 +-
+ .../quicklisp-to-nix-output/fare-csv.nix      |  10 +-
+ .../quicklisp-to-nix-output/fare-mop.nix      |  10 +-
+ .../fare-quasiquote-extras.nix                |  10 +-
+ .../fare-quasiquote-optima.nix                |  10 +-
+ .../fare-quasiquote-readtable.nix             |  10 +-
+ .../fare-quasiquote.nix                       |  10 +-
+ .../quicklisp-to-nix-output/fare-utils.nix    |  10 +-
+ .../quicklisp-to-nix-output/fast-http.nix     |  10 +-
+ .../quicklisp-to-nix-output/fast-io.nix       |  10 +-
+ .../quicklisp-to-nix-output/fiasco.nix        |  10 +-
+ .../file-attributes.nix                       |  33 ++++
+ .../quicklisp-to-nix-output/fiveam.nix        |  10 +-
+ .../quicklisp-to-nix-output/flexi-streams.nix |  10 +-
+ .../quicklisp-to-nix-output/form-fiddle.nix   |  10 +-
+ .../quicklisp-to-nix-output/fset.nix          |   8 +-
+ .../quicklisp-to-nix-output/gettext.nix       |  10 +-
+ .../quicklisp-to-nix-output/global-vars.nix   |  10 +-
+ .../quicklisp-to-nix-output/html-encode.nix   |  10 +-
+ .../quicklisp-to-nix-output/http-body.nix     |  10 +-
+ .../hu_dot_dwim_dot_asdf.nix                  |  10 +-
+ .../hu_dot_dwim_dot_defclass-star.nix         |  18 +--
+ .../hu_dot_dwim_dot_stefil.nix                |  10 +-
+ .../quicklisp-to-nix-output/hunchentoot.nix   |  30 ++--
+ .../quicklisp-to-nix-output/idna.nix          |  10 +-
+ .../quicklisp-to-nix-output/ieee-floats.nix   |  10 +-
+ .../inferior-shell.nix                        |  10 +-
+ .../introspect-environment.nix                |  10 +-
+ .../quicklisp-to-nix-output/iolib.nix         |  10 +-
+ .../iolib_dot_asdf.nix                        |  10 +-
+ .../iolib_dot_base.nix                        |  10 +-
+ .../iolib_dot_common-lisp.nix                 |  10 +-
+ .../iolib_dot_conf.nix                        |  10 +-
+ .../iolib_dot_grovel.nix                      |  10 +-
+ .../quicklisp-to-nix-output/ironclad.nix      |  18 +--
+ .../quicklisp-to-nix-output/iterate.nix       |  18 +--
+ .../quicklisp-to-nix-output/jonathan.nix      |  10 +-
+ .../quicklisp-to-nix-output/jpl-queues.nix    |  31 ++++
+ .../quicklisp-to-nix-output/jpl-util.nix      |  24 +++
+ .../quicklisp-to-nix-output/kmrcl.nix         |  10 +-
+ .../lack-component.nix                        |  10 +-
+ .../lack-middleware-backtrace.nix             |  10 +-
+ .../quicklisp-to-nix-output/lack-util.nix     |  10 +-
+ .../quicklisp-to-nix-output/lack.nix          |  10 +-
+ .../quicklisp-to-nix-output/let-plus.nix      |  10 +-
+ .../quicklisp-to-nix-output/lev.nix           |  10 +-
+ .../quicklisp-to-nix-output/lfarm-client.nix  |  10 +-
+ .../quicklisp-to-nix-output/lfarm-common.nix  |   8 +-
+ .../quicklisp-to-nix-output/lfarm-server.nix  |  10 +-
+ .../quicklisp-to-nix-output/lfarm-ssl.nix     |  10 +-
+ .../quicklisp-to-nix-output/lift.nix          |  10 +-
+ .../lisp-namespace.nix                        |  10 +-
+ .../quicklisp-to-nix-output/lisp-unit2.nix    |  10 +-
+ .../quicklisp-to-nix-output/local-time.nix    |  26 ++--
+ .../quicklisp-to-nix-output/log4cl.nix        |  10 +-
+ .../quicklisp-to-nix-output/lparallel.nix     |  10 +-
+ .../quicklisp-to-nix-output/lquery.nix        |  18 +--
+ .../quicklisp-to-nix-output/map-set.nix       |  10 +-
+ .../quicklisp-to-nix-output/marshal.nix       |  10 +-
+ .../quicklisp-to-nix-output/md5.nix           |  10 +-
+ .../quicklisp-to-nix-output/metabang-bind.nix |  10 +-
+ .../metatilities-base.nix                     |  10 +-
+ .../quicklisp-to-nix-output/mgl-pax.nix       |  25 +--
+ .../misc-extensions.nix                       |  10 +-
+ .../mk-string-metrics.nix                     |  10 +-
+ .../quicklisp-to-nix-output/moptilities.nix   |  10 +-
+ .../more-conditions.nix                       |   8 +-
+ .../quicklisp-to-nix-output/mt19937.nix       |  10 +-
+ .../quicklisp-to-nix-output/myway.nix         |  10 +-
+ .../named-readtables.nix                      |  16 +-
+ .../net-telent-date.nix                       |  10 +-
+ .../net_dot_didierverna_dot_asdf-flv.nix      |  10 +-
+ .../quicklisp-to-nix-output/nibbles.nix       |  18 +--
+ .../quicklisp-to-nix-output/optima.nix        |  10 +-
+ .../quicklisp-to-nix-output/osicat.nix        |  18 +--
+ .../quicklisp-to-nix-output/parenscript.nix   |  10 +-
+ .../parse-declarations-1_dot_0.nix            |  10 +-
+ .../quicklisp-to-nix-output/parse-number.nix  |  10 +-
+ .../parser-combinators.nix                    |  10 +-
+ .../parser_dot_common-rules.nix               |  20 ++-
+ .../quicklisp-to-nix-output/pcall-queue.nix   |  10 +-
+ .../quicklisp-to-nix-output/pcall.nix         |  10 +-
+ .../quicklisp-to-nix-output/plump.nix         |  18 +--
+ .../quicklisp-to-nix-output/postmodern.nix    |  33 ++--
+ .../quicklisp-to-nix-output/proc-parse.nix    |  10 +-
+ .../quicklisp-to-nix-output/prove-asdf.nix    |  10 +-
+ .../quicklisp-to-nix-output/prove.nix         |  10 +-
+ .../quicklisp-to-nix-output/ptester.nix       |  10 +-
+ .../quicklisp-to-nix-output/puri.nix          |  10 +-
+ .../pythonic-string-reader.nix                |   8 +-
+ .../quicklisp-to-nix-output/query-fs.nix      |  10 +-
+ .../quicklisp-to-nix-output/quri.nix          |  18 +--
+ .../quicklisp-to-nix-output/rfc2388.nix       |  10 +-
+ .../quicklisp-to-nix-output/rove.nix          |  10 +-
+ .../quicklisp-to-nix-output/rt.nix            |  10 +-
+ .../quicklisp-to-nix-output/s-sql.nix         |  18 +--
+ .../quicklisp-to-nix-output/s-sysdeps.nix     |  18 +--
+ .../quicklisp-to-nix-output/s-xml.nix         |  10 +-
+ .../quicklisp-to-nix-output/salza2.nix        |   8 +-
+ .../quicklisp-to-nix-output/serapeum.nix      |  28 ++--
+ .../simple-date-time.nix                      |  10 +-
+ .../quicklisp-to-nix-output/simple-date.nix   |  18 +--
+ .../quicklisp-to-nix-output/simple-tasks.nix  |  10 +-
+ .../quicklisp-to-nix-output/smart-buffer.nix  |  10 +-
+ .../split-sequence.nix                        |   8 +-
+ .../quicklisp-to-nix-output/sqlite.nix        |  10 +-
+ .../static-vectors.nix                        |  10 +-
+ .../quicklisp-to-nix-output/stefil.nix        |  10 +-
+ .../quicklisp-to-nix-output/str.nix           |  18 +--
+ .../quicklisp-to-nix-output/string-case.nix   |  10 +-
+ .../quicklisp-to-nix-output/stumpwm.nix       |  18 +--
+ .../quicklisp-to-nix-output/swank.nix         |  18 +--
+ .../quicklisp-to-nix-output/swap-bytes.nix    |  10 +-
+ .../quicklisp-to-nix-output/symbol-munger.nix |   8 +-
+ .../quicklisp-to-nix-output/trivia.nix        |  18 +--
+ .../trivia_dot_balland2006.nix                |  18 +--
+ .../trivia_dot_level0.nix                     |  18 +--
+ .../trivia_dot_level1.nix                     |  18 +--
+ .../trivia_dot_level2.nix                     |  18 +--
+ .../trivia_dot_quasiquote.nix                 |  18 +--
+ .../trivia_dot_trivial.nix                    |  16 +-
+ .../trivial-backtrace.nix                     |  10 +-
+ .../trivial-clipboard.nix                     |  18 +--
+ .../quicklisp-to-nix-output/trivial-cltl2.nix |  10 +-
+ .../trivial-features.nix                      |  18 +--
+ .../trivial-file-size.nix                     |  10 +-
+ .../trivial-garbage.nix                       |  10 +-
+ .../trivial-gray-streams.nix                  |  18 +--
+ .../trivial-indent.nix                        |  10 +-
+ .../trivial-macroexpand-all.nix               |  10 +-
+ .../trivial-main-thread.nix                   |  10 +-
+ .../quicklisp-to-nix-output/trivial-mimes.nix |  10 +-
+ .../trivial-package-local-nicknames.nix       |  10 +-
+ .../quicklisp-to-nix-output/trivial-types.nix |  10 +-
+ .../quicklisp-to-nix-output/trivial-utf-8.nix |  10 +-
+ .../trivial-with-current-source-form.nix      |  27 ++++
+ .../quicklisp-to-nix-output/type-i.nix        |  10 +-
+ .../quicklisp-to-nix-output/uax-15.nix        |  18 +--
+ .../quicklisp-to-nix-output/uffi.nix          |  10 +-
+ .../quicklisp-to-nix-output/uiop.nix          |  10 +-
+ .../quicklisp-to-nix-output/unit-test.nix     |  10 +-
+ .../quicklisp-to-nix-output/unix-options.nix  |  10 +-
+ .../quicklisp-to-nix-output/unix-opts.nix     |  18 +--
+ .../usocket-server.nix                        |  10 +-
+ .../quicklisp-to-nix-output/usocket.nix       |  10 +-
+ .../utilities_dot_print-items.nix             |  10 +-
+ .../utilities_dot_print-tree.nix              |  10 +-
+ .../quicklisp-to-nix-output/uuid.nix          |  10 +-
+ .../quicklisp-to-nix-output/vom.nix           |  10 +-
+ .../quicklisp-to-nix-output/woo.nix           |  10 +-
+ .../quicklisp-to-nix-output/wookie.nix        |  10 +-
+ .../quicklisp-to-nix-output/xembed.nix        |  10 +-
+ .../quicklisp-to-nix-output/xkeyboard.nix     |  10 +-
+ .../xml_dot_location.nix                      |   8 +-
+ .../quicklisp-to-nix-output/xmls.nix          |  10 +-
+ .../quicklisp-to-nix-output/xpath.nix         |  10 +-
+ .../quicklisp-to-nix-output/xsubseq.nix       |   8 +-
+ .../quicklisp-to-nix-output/yacc.nix          |  10 +-
+ .../quicklisp-to-nix-output/yason.nix         |  10 +-
+ .../quicklisp-to-nix-output/zpb-ttf.nix       |  18 +--
+ .../lisp-modules/quicklisp-to-nix-systems.txt |   4 +
+ .../lisp-modules/quicklisp-to-nix.nix         | 142 ++++++++++++++++--
+ 306 files changed, 2245 insertions(+), 1827 deletions(-)
+ create mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/calispel.nix
+ create mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-difflib.nix
+ create mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-html-diff.nix
+ create mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-postgres_plus_local-time.nix
+ create mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/eager-future2.nix
+ create mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/file-attributes.nix
+ create mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/jpl-queues.nix
+ create mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/jpl-util.nix
+ create mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-with-current-source-form.nix
 
-diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix/system-info.lisp b/pkgs/development/lisp-modules/quicklisp-to-nix/system-info.lisp
-index fecae710247d..e9df02e010ea 100644
---- a/pkgs/development/lisp-modules/quicklisp-to-nix/system-info.lisp
-+++ b/pkgs/development/lisp-modules/quicklisp-to-nix/system-info.lisp
-@@ -244,7 +244,8 @@ dependencies that are detected during the install."
-     "named-readtables/doc" ;; Dependency cycle between named-readtabes and mgl-pax
-     "symbol-munger-test" ;; Dependency cycle between lisp-unit2 and symbol-munger
-     "cl-postgres-simple-date-tests" ;; Dependency cycle between cl-postgres and simple-date
--    "cl-containers/with-variates") ;; Symbol conflict between cl-variates:next-element, metabang.utilities:next-element
-+    "cl-containers/with-variates" ;; Symbol conflict between cl-variates:next-element, metabang.utilities:next-element
-+    "serapeum/docs") ;; Weird issue with FUN-INFO redefinition
-   "A vector of systems that shouldn't be loaded by `quickload-parasitic-systems'.
- 
- These systems are known to be troublemakers.  In some sense, all
+[nixlore: this patch is 484747 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/_3bmd-ext-code-blocks.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/_3bmd-ext-code-blocks.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/_3bmd.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/_3bmd.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/access.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/access.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/acclimation.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/acclimation.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/alexandria.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/alexandria.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/anaphora.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/anaphora.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/arnesi.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/arnesi.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/array-utils.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/array-utils.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/asdf-package-system.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/asdf-package-system.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/asdf-system-connections.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/asdf-system-connections.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/babel.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/babel.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/blackbird.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/blackbird.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/bordeaux-threads.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/bordeaux-threads.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/buildnode-xhtml.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/buildnode-xhtml.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/buildnode.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/buildnode.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/calispel.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/calispel.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/caveman.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/caveman.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cffi-grovel.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cffi-grovel.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cffi-toolchain.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cffi-toolchain.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cffi.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cffi.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/chanl.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/chanl.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/chipz.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/chipz.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/chunga.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/chunga.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/circular-streams.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/circular-streams.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-aa.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-aa.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-annot.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-annot.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-anonfun.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-anonfun.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-ansi-text.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-ansi-text.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-async-repl.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-async-repl.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-async-ssl.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-async-ssl.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-async.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-async.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-base64.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-base64.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cffi-gtk-cairo.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cffi-gtk-cairo.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cffi-gtk-gdk-pixbuf.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cffi-gtk-gdk-pixbuf.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cffi-gtk-gdk.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cffi-gtk-gdk.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cffi-gtk-gio.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cffi-gtk-gio.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cffi-gtk-glib.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cffi-gtk-glib.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cffi-gtk-gobject.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cffi-gtk-gobject.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cffi-gtk-pango.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cffi-gtk-pango.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cffi-gtk.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cffi-gtk.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-change-case.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-change-case.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cli.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cli.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-colors.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-colors.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-colors2.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-colors2.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-containers.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-containers.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cookie.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cookie.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-css.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-css.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-csv.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-csv.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-dbi.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-dbi.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-difflib.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-difflib.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-dot.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-dot.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-emb.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-emb.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-fad.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-fad.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-fuse-meta-fs.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-fuse-meta-fs.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-fuse.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-fuse.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-hooks.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-hooks.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-html-diff.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-html-diff.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-html-parse.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-html-parse.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-html5-parser.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-html5-parser.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-interpol.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-interpol.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-jpeg.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-jpeg.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-json.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-json.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-l10n-cldr.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-l10n-cldr.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-l10n.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-l10n.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-libuv.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-libuv.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-locale.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-locale.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-markup.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-markup.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-mysql.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-mysql.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-paths-ttf.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-paths-ttf.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-paths.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-paths.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-pdf.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-pdf.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-postgres.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-postgres.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-postgres_plus_local-time.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-postgres_plus_local-time.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-ppcre-template.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-ppcre-template.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-ppcre-unicode.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-ppcre-unicode.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-ppcre.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-ppcre.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-prevalence.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-prevalence.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-project.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-project.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-protobufs.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-protobufs.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-qprint.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-qprint.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-reexport.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-reexport.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-slice.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-slice.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-smtp.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-smtp.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-store.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-store.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-syntax-annot.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-syntax-annot.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-syntax-anonfun.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-syntax-anonfun.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-syntax-markup.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-syntax-markup.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-syntax.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-syntax.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-test-more.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-test-more.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-typesetting.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-typesetting.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-unicode.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-unicode.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-unification.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-unification.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-utilities.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-utilities.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-vectors.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-vectors.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-webkit2.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-webkit2.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-who.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-who.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-xmlspam.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-xmlspam.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl_plus_ssl.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cl_plus_ssl.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/clack-handler-hunchentoot.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/clack-handler-hunchentoot.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/clack-socket.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/clack-socket.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/clack-test.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/clack-test.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/clack-v1-compat.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/clack-v1-compat.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/clack.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/clack.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/clfswm.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/clfswm.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/closer-mop.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/closer-mop.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/closure-common.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/closure-common.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/closure-html.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/closure-html.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/clsql-postgresql-socket.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/clsql-postgresql-socket.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/clsql-postgresql.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/clsql-postgresql.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/clsql-sqlite3.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/clsql-sqlite3.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/clsql-uffi.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/clsql-uffi.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/clsql.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/clsql.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/clss.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/clss.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/clump-2-3-tree.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/clump-2-3-tree.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/clump-binary-tree.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/clump-binary-tree.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/clump.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/clump.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/clunit.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/clunit.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/clunit2.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/clunit2.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/clx.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/clx.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/collectors.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/collectors.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/colorize.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/colorize.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/command-line-arguments.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/command-line-arguments.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/css-lite.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/css-lite.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/css-selectors-simple-tree.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/css-selectors-simple-tree.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/css-selectors-stp.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/css-selectors-stp.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/css-selectors.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/css-selectors.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cxml-stp.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cxml-stp.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/cxml.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/cxml.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/dbd-mysql.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/dbd-mysql.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/dbd-postgres.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/dbd-postgres.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/dbd-sqlite3.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/dbd-sqlite3.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/dbi-test.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/dbi-test.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/dbi.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/dbi.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/dbus.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/dbus.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/dexador.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/dexador.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/dissect.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/dissect.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/djula.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/djula.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/do-urlencode.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/do-urlencode.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/documentation-utils.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/documentation-utils.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/drakma.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/drakma.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/eager-future2.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/eager-future2.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/enchant.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/enchant.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/esrap-peg.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/esrap-peg.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/esrap.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/esrap.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/external-program.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/external-program.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/fare-csv.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/fare-csv.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/fare-mop.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/fare-mop.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/fare-quasiquote-extras.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/fare-quasiquote-extras.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/fare-quasiquote-optima.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/fare-quasiquote-optima.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/fare-quasiquote-readtable.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/fare-quasiquote-readtable.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/fare-quasiquote.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/fare-quasiquote.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/fare-utils.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/fare-utils.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/fast-http.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/fast-http.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/fast-io.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/fast-io.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/fiasco.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/fiasco.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/file-attributes.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/file-attributes.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/fiveam.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/fiveam.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/flexi-streams.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/flexi-streams.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/form-fiddle.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/form-fiddle.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/fset.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/fset.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/gettext.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/gettext.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/global-vars.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/global-vars.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/html-encode.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/html-encode.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/http-body.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/http-body.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/hu_dot_dwim_dot_asdf.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/hu_dot_dwim_dot_asdf.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/hu_dot_dwim_dot_defclass-star.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/hu_dot_dwim_dot_defclass-star.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/hu_dot_dwim_dot_stefil.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/hu_dot_dwim_dot_stefil.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/hunchentoot.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/hunchentoot.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/idna.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/idna.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/ieee-floats.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/ieee-floats.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/inferior-shell.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/inferior-shell.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/introspect-environment.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/introspect-environment.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/iolib.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/iolib.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/iolib_dot_asdf.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/iolib_dot_asdf.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/iolib_dot_base.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/iolib_dot_base.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/iolib_dot_common-lisp.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/iolib_dot_common-lisp.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/iolib_dot_conf.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/iolib_dot_conf.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/iolib_dot_grovel.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/iolib_dot_grovel.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/ironclad.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/ironclad.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/iterate.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/iterate.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/jonathan.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/jonathan.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/jpl-queues.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/jpl-queues.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/jpl-util.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/jpl-util.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/kmrcl.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/kmrcl.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/lack-component.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/lack-component.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/lack-middleware-backtrace.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/lack-middleware-backtrace.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/lack-util.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/lack-util.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/lack.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/lack.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/let-plus.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/let-plus.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/lev.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/lev.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/lfarm-client.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/lfarm-client.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/lfarm-common.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/lfarm-common.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/lfarm-server.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/lfarm-server.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/lfarm-ssl.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/lfarm-ssl.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/lift.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/lift.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/lisp-namespace.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/lisp-namespace.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/lisp-unit2.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/lisp-unit2.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/local-time.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/local-time.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/log4cl.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/log4cl.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/lparallel.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/lparallel.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/lquery.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/lquery.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/map-set.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/map-set.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/marshal.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/marshal.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/md5.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/md5.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/metabang-bind.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/metabang-bind.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/metatilities-base.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/metatilities-base.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/mgl-pax.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/mgl-pax.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/misc-extensions.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/misc-extensions.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/mk-string-metrics.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/mk-string-metrics.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/moptilities.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/moptilities.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/more-conditions.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/more-conditions.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/mt19937.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/mt19937.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/myway.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/myway.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/named-readtables.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/named-readtables.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/net-telent-date.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/net-telent-date.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/net_dot_didierverna_dot_asdf-flv.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/net_dot_didierverna_dot_asdf-flv.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/nibbles.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/nibbles.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/optima.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/optima.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/osicat.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/osicat.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/parenscript.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/parenscript.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/parse-declarations-1_dot_0.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/parse-declarations-1_dot_0.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/parse-number.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/parse-number.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/parser-combinators.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/parser-combinators.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/parser_dot_common-rules.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/parser_dot_common-rules.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/pcall-queue.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/pcall-queue.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/pcall.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/pcall.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/plump.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/plump.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/postmodern.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/postmodern.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/proc-parse.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/proc-parse.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/prove-asdf.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/prove-asdf.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/prove.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/prove.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/ptester.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/ptester.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/puri.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/puri.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/pythonic-string-reader.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/pythonic-string-reader.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/query-fs.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/query-fs.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/quri.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/quri.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/rfc2388.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/rfc2388.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/rove.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/rove.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/rt.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/rt.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/s-sql.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/s-sql.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/s-sysdeps.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/s-sysdeps.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/s-xml.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/s-xml.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/salza2.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/salza2.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/serapeum.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/serapeum.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/simple-date-time.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/simple-date-time.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/simple-date.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/simple-date.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/simple-tasks.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/simple-tasks.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/smart-buffer.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/smart-buffer.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/split-sequence.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/split-sequence.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/sqlite.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/sqlite.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/static-vectors.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/static-vectors.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/stefil.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/stefil.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/str.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/str.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/string-case.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/string-case.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/stumpwm.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/stumpwm.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/swank.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/swank.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/swap-bytes.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/swap-bytes.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/symbol-munger.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/symbol-munger.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivia.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivia.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivia_dot_balland2006.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivia_dot_balland2006.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivia_dot_level0.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivia_dot_level0.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivia_dot_level1.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivia_dot_level1.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivia_dot_level2.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivia_dot_level2.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivia_dot_quasiquote.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivia_dot_quasiquote.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivia_dot_trivial.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivia_dot_trivial.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-backtrace.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-backtrace.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-clipboard.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-clipboard.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-cltl2.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-cltl2.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-features.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-features.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-file-size.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-file-size.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-garbage.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-garbage.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-gray-streams.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-gray-streams.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-indent.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-indent.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-macroexpand-all.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-macroexpand-all.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-main-thread.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-main-thread.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-mimes.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-mimes.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-package-local-nicknames.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-package-local-nicknames.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-types.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-types.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-utf-8.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-utf-8.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-with-current-source-form.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-with-current-source-form.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/type-i.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/type-i.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/uax-15.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/uax-15.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/uffi.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/uffi.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/uiop.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/uiop.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/unit-test.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/unit-test.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/unix-options.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/unix-options.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/unix-opts.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/unix-opts.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/usocket-server.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/usocket-server.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/usocket.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/usocket.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/utilities_dot_print-items.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/utilities_dot_print-items.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/utilities_dot_print-tree.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/utilities_dot_print-tree.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/uuid.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/uuid.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/vom.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/vom.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/woo.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/woo.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/wookie.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/wookie.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/xembed.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/xembed.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/xkeyboard.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/xkeyboard.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/xml_dot_location.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/xml_dot_location.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/xmls.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/xmls.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/xpath.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/xpath.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/xsubseq.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/xsubseq.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/yacc.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/yacc.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/yason.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/yason.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/zpb-ttf.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/zpb-ttf.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-systems.txt b/pkgs/development/lisp-modules/quicklisp-to-nix-systems.txt
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix.nix b/pkgs/development/lisp-modules/quicklisp-to-nix.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/fad53e29615e9cac2b00c455a5c21b8efdeaacf7.patch
