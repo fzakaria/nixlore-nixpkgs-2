@@ -1,24 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "russell" <russell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add a fourth hint for `nix run`
-Date: Sun, 28 Mar 2021 06:13:01 +0000
-Message-ID: <117842.rc602837405@nixpkgs.nixlore.dev>
-In-Reply-To: <117842.rc602805607@nixpkgs.nixlore.dev>
-References: <117842@nixpkgs.nixlore.dev> <117842.rc602805607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vendir: init at 0.17.0
+Date: Sun, 28 Mar 2021 06:20:25 +0000
+Message-ID: <117824.c808854122@nixpkgs.nixlore.dev>
+In-Reply-To: <117824@nixpkgs.nixlore.dev>
+References: <117824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117842#discussion_r602837405
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117824#issuecomment-808854122
+X-GitHub-Login: russell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -133,6 +133,9 @@ let
->        c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
->          { allow${allow_attr} = true; }
->        to ~/.config/nixpkgs/config.nix.
-> +
-> +      d) If you are using `nix run`, in addition to one of the fixes above, you
-> +      may need to use the `--impure` flag as well.
+> > I didn't manage to test via a sandbox, I built the package, then couldn't figure out how to rebuild it, it would always use the version in the cache.
+> 
+> `nix-build -A vendor --check` rebuilds it.
 
-Is that part of nix-command or flakes experimental feature?
+Worked like a charm, thank you
