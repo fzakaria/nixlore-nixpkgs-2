@@ -1,19 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] spamassassin: 3.4.4 -> 3.4.5
-Date: Sun, 28 Mar 2021 13:18:36 +0000
-Message-ID: <117843.r622747967@nixpkgs.nixlore.dev>
-In-Reply-To: <117843@nixpkgs.nixlore.dev>
-References: <117843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jmusicbot: init at 0.3.3, nixos/jmusicbot: init
+Date: Sun, 28 Mar 2021 13:18:46 +0000
+Message-ID: <117847.rc602878690@nixpkgs.nixlore.dev>
+In-Reply-To: <117847.patch.d8a43688c9de@nixpkgs.nixlore.dev>
+References: <117847@nixpkgs.nixlore.dev> <117847.patch.d8a43688c9de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117843#pullrequestreview-622747967
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117847#discussion_r602878690
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/audio/jmusicbot.nix b/nixos/modules/services/audio/jmusicbot.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  options = {
+> +    services.jmusicbot = {
+> +      enable = mkEnableOption "jmusicbot, a Discord music bot that's easy to set up and run yourself!";
+> +
+> +      serversettings = mkOption {
+> +        type = types.path;
+> +        description = ''
+> +          Location where config.txt and serversettings.json is saved.
 
-`nixpkgs-review` happy for me, linux x86_64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+No declarative configuration?
