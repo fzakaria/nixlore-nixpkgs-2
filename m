@@ -1,34 +1,31 @@
-From: "ivanbrennan" <ivan.brennan@gmail.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fly: remove writeText
-Date: Sun, 28 Mar 2021 18:22:39 +0000
-Message-ID: <117900.patch.0be7adbc6c88@nixpkgs.nixlore.dev>
-In-Reply-To: <117900@nixpkgs.nixlore.dev>
-References: <117900@nixpkgs.nixlore.dev>
+Subject: Re: mftrace
+Date: Sun, 28 Mar 2021 18:22:52 +0000
+Message-ID: <117876.c808937035@nixpkgs.nixlore.dev>
+In-Reply-To: <117876@nixpkgs.nixlore.dev>
+References: <117876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117900/commits/0be7adbc6c885a3a63529d75888cfd89d5dae381
-X-GitHub-Login: ivanbrennan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117876#issuecomment-808937035
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The writeText argument is unused. It was originally used to copy a bash
-completion script into the derivation, but a different approach was
-chosen, and I simply forgot to remove the writeText argument.
+> If it only needs a small texlive without many packages, it might be worth adding that to `wrapProgram`.
 
-https://github.com/NixOS/nixpkgs/commit/78013b4ecc420313863b45fc227021a316833a67
-https://github.com/NixOS/nixpkgs/pull/64714#discussion_r303216977
----
- pkgs/development/tools/continuous-integration/fly/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Ok, I know which binaries are needed, I can try. If it doesn't work out, I'll add a comment.
 
-diff --git a/pkgs/development/tools/continuous-integration/fly/default.nix b/pkgs/development/tools/continuous-integration/fly/default.nix
-index 91c494f73123..895d12ecb4d7 100644
---- a/pkgs/development/tools/continuous-integration/fly/default.nix
-+++ b/pkgs/development/tools/continuous-integration/fly/default.nix
-@@ -1,4 +1,4 @@
--{ buildGoModule, fetchFromGitHub, stdenv, lib, writeText }:
-+{ buildGoModule, fetchFromGitHub, stdenv, lib }:
- 
- buildGoModule rec {
-   pname = "fly";
+> Is there a part that's licensed under GPLv2?
+
+All of the python files are GPLv2 without the "any later version" text and COPYING is GPLv2. The C file has a custom free license from `xdvi`. The README claims that `mftrace` is licensed under the GPL (no version) with a generic link, but it's also a 15 years old line... I would err on the side of `gpl2Only free`.
+
+> > I have not added a maintainer!
+> 
+> Besides that, you should use `platforms.all`. Then nothing should stop a pull request from being merged.
+
+Ah, sure!
+
+I suppose I can add myself to the maintainer list if nobody wants it. This should be a very low maintenance package anyway.
+
+I'll send a PR in a few days, after I have time to sort out the runtime binaries issue.
