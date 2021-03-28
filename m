@@ -1,17 +1,23 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: use perl.withPackages when possible
-Date: Sun, 28 Mar 2021 05:15:57 +0000
-Message-ID: <114297.r622722254@nixpkgs.nixlore.dev>
-In-Reply-To: <114297@nixpkgs.nixlore.dev>
-References: <114297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimiv-qt: init at 0.8.0
+Date: Sun, 28 Mar 2021 15:22:34 +0000
+Message-ID: <114507.rc602892320@nixpkgs.nixlore.dev>
+In-Reply-To: <114507.rc591957098@nixpkgs.nixlore.dev>
+References: <114507@nixpkgs.nixlore.dev> <114507.rc591957098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114297#pullrequestreview-622722254
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114507#discussion_r602892320
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/graphics/vimiv-qt/default.nix b/pkgs/applications/graphics/vimiv-qt/default.nix
+> @@ -0,0 +1,48 @@
+> +{ stdenv
+> +, lib
+> +, fetchFromGitHub
+> +, python39Packages
+> +, qt5
 
-Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
+Done with the last commit, sorry forgot to resolve the conversation.
