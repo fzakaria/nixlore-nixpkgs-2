@@ -1,39 +1,27 @@
-From: "Pacman99" <pachum99@gmail.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/modules: don't change disabled store paths Allows for modules in flakes to be disabled
-Date: Sun, 28 Mar 2021 16:46:22 +0000
-Message-ID: <117894.patch.f9d829bdb3c2@nixpkgs.nixlore.dev>
-In-Reply-To: <117894@nixpkgs.nixlore.dev>
-References: <117894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jq: add configuration option to disable regex support
+Date: Sun, 28 Mar 2021 16:51:44 +0000
+Message-ID: <117895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117894/commits/f9d829bdb3c27e069bbf9c019ab215a72daf942d
-X-GitHub-Login: Pacman99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117895
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/modules.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index d3f10944e708..5d03a2ff1d44 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -23,6 +23,7 @@ let
-     isAttrs
-     isBool
-     isFunction
-+    isStorePath
-     isString
-     length
-     mapAttrs
-@@ -238,7 +239,7 @@ rec {
-       # modules recursively. It returns the final list of unique-by-key modules
-       filterModules = modulesPath: { disabled, modules }:
-         let
--          moduleKey = m: if isString m then toString modulesPath + "/" + m else toString m;
-+          moduleKey = m: if isString m && !isStorePath m then toString modulesPath + "/" + m else toString m;
-           disabledKeys = map moduleKey disabled;
-           keyFilter = filter (attrs: ! elem attrs.key disabledKeys);
-         in map (attrs: attrs.module) (builtins.genericClosure {
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117895
+base-commit: 32c2087987ac9d4f13d80780d97ee6038ffacdc9
