@@ -1,36 +1,41 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.pygments: enable tests
-Date: Sun, 28 Mar 2021 13:41:49 +0000
-Message-ID: <117886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python2Packages.pygments: enable tests
+Date: Sun, 28 Mar 2021 13:41:50 +0000
+Message-ID: <117886.patch.e73d77ae5641@nixpkgs.nixlore.dev>
+In-Reply-To: <117886@nixpkgs.nixlore.dev>
+References: <117886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117886/commits/e73d77ae564169cf8428471c69a636d23f812c25
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-In #117810 I was annoyed by tests being disabled for `pygments`, so I implemented the same trick as used for `hypothesis` to allow only `pytest` to be built with an untested `pygments`.
-
-As for the 2.5.x branch, used in `python2Packages`, the advice over circular dependencies appears to be outdated - I didn't have a problem just enabling these.
-
-I've done a full re-eval successfully (obviously not a full rebuild) and built a number of key packages.. is there anything else I've missed?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+advice over circular dependency appears outdated
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117886
-base-commit: 8f78c203882fe467a6051e5959c64a9c1c45fa13
+ pkgs/development/python-modules/Pygments/2_5.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/Pygments/2_5.nix b/pkgs/development/python-modules/Pygments/2_5.nix
+index aa59c370d2e7..965e6f0ec343 100644
+--- a/pkgs/development/python-modules/Pygments/2_5.nix
++++ b/pkgs/development/python-modules/Pygments/2_5.nix
+@@ -3,6 +3,7 @@
+ , fetchPypi
+ , fetchpatch
+ , docutils
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+@@ -25,8 +26,7 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [ docutils ];
+ 
+-  # Circular dependency with sphinx
+-  doCheck = false;
++  checkInputs = [ pytestCheckHook ];
+ 
+   meta = {
+     homepage = "https://pygments.org/";
