@@ -1,27 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kiwix: fix and update
-Date: Sun, 28 Mar 2021 06:10:20 +0000
-Message-ID: <117851.rc602837251@nixpkgs.nixlore.dev>
-In-Reply-To: <117851.patch.9478a316c2fb@nixpkgs.nixlore.dev>
-References: <117851@nixpkgs.nixlore.dev> <117851.patch.9478a316c2fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stix-two: 2.11 -> 2.12
+Date: Sun, 28 Mar 2021 06:10:34 +0000
+Message-ID: <117865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117851#discussion_r602837251
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117865
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mustache-hpp/default.nix b/pkgs/development/libraries/mustache-hpp/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    mkdir -p $out/include
-> +    cp ../mustache.hpp $out/include
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Mustache text templates for modern C++";
-> +    homepage = "https://github.com/kainjow/Mustache";
-> +    license = licenses.boost;
+###### Motivation for this change
 
-Missing maintainer.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117865
+base-commit: c685d6c91b60b0308f85e5d0f623f409070b2424
