@@ -1,19 +1,15 @@
-From: "wandersoncferreira" <wandersoncferreira@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hey-mail: init at 1.1.0
-Date: Sun, 28 Mar 2021 22:53:12 +0000
-Message-ID: <117878.c808972910@nixpkgs.nixlore.dev>
-In-Reply-To: <117878@nixpkgs.nixlore.dev>
-References: <117878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urjtag: 2019.12 -> 2021.03
+Date: Sun, 28 Mar 2021 22:56:47 +0000
+Message-ID: <117912.merged.1616972207@nixpkgs.nixlore.dev>
+In-Reply-To: <117912@nixpkgs.nixlore.dev>
+References: <117912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117878#issuecomment-808972910
-X-GitHub-Login: wandersoncferreira
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117912
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117878` [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- hey-mail
+Merged into master as b9753491a3b021f224358069cae46b7df94540e5.
