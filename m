@@ -1,27 +1,15 @@
-From: "thyol" <thyol@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] protonmail-bridge: 1.5.0 -> 1.6.9
-Date: Sun, 28 Mar 2021 10:49:20 +0000
-Message-ID: <117814.rc602863231@nixpkgs.nixlore.dev>
-In-Reply-To: <117814.rc602797309@nixpkgs.nixlore.dev>
-References: <117814@nixpkgs.nixlore.dev> <117814.rc602797309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] (unbreak) julia: use system blas only when not darwin
+Date: Sun, 28 Mar 2021 11:05:50 +0000
+Message-ID: <117874.merged.1616929550@nixpkgs.nixlore.dev>
+In-Reply-To: <117874@nixpkgs.nixlore.dev>
+References: <117874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117814#discussion_r602863231
-X-GitHub-Login: thyol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117874
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/protonmail-bridge/default.nix b/pkgs/applications/networking/protonmail-bridge/default.nix
-> @@ -2,34 +2,43 @@
-> [...]
->    buildPhase = ''
-> +    runHook preBuild
-> +
-> +    patchShebangs ./utils/
->      make BUILD_TIME= build-nogui
-> +
-> +    runHook postBuild
->    '';
-
-It seems to me that `makeFlags` is ignored by `buildGoModule`.
+Merged into master as 89a08da8445a242abc3aec733abcb317966641c8.
