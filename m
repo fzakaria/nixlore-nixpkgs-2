@@ -1,27 +1,27 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "wandersoncferreira" <wandersoncferreira@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jq: add configuration option to disable regex support
-Date: Sun, 28 Mar 2021 22:20:27 +0000
-Message-ID: <117895.rc602941289@nixpkgs.nixlore.dev>
-In-Reply-To: <117895.rc602910044@nixpkgs.nixlore.dev>
-References: <117895@nixpkgs.nixlore.dev> <117895.rc602910044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whatsapp-for-linux: init-at 1.1.5
+Date: Sun, 28 Mar 2021 22:22:30 +0000
+Message-ID: <117908.rc602941504@nixpkgs.nixlore.dev>
+In-Reply-To: <117908.rc602931395@nixpkgs.nixlore.dev>
+References: <117908@nixpkgs.nixlore.dev> <117908.rc602931395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117895#discussion_r602941289
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117908#discussion_r602941504
+X-GitHub-Login: wandersoncferreira
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/jq/default.nix b/pkgs/development/tools/jq/default.nix
-> @@ -12,7 +13,17 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix b/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix
+> @@ -0,0 +1,45 @@
 > [...]
-> +  '' + lib.optionalString (!onigurumaSupport) ''
-> +    sed -e '/modules\/oniguruma/d' -i Makefile.am
-> +    sed -e 's,tests/onigtest,,' -i Makefile.am
-> +  '';
+> +  installPhase = ''
+> +  runHook preInstall
 > +
-> +  buildInputs = [ ]
-> +    ++ lib.optional onigurumaSupport [ oniguruma ]
-> +    ++ lib.optional (!onigurumaSupport) [ autoreconfHook ];
+> +  cmake -DCMAKE_BUILD_TYPE=Release .
+> +  make
+> +  make install
+> +  runHook postInstall
+> +  '';
 
-Here is upstream PR: https://github.com/stedolan/jq/pull/2292
+It works, I removed the custom installPhase
