@@ -1,38 +1,28 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: diesel-cli is out-of-date
-Date: Sun, 28 Mar 2021 18:02:07 +0000
-Message-ID: <117899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jq: add configuration option to disable regex support
+Date: Sun, 28 Mar 2021 18:02:39 +0000
+Message-ID: <117895.rc602910702@nixpkgs.nixlore.dev>
+In-Reply-To: <117895.rc602910044@nixpkgs.nixlore.dev>
+References: <117895@nixpkgs.nixlore.dev> <117895.rc602910044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117899
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117895#discussion_r602910702
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+> diff --git a/pkgs/development/tools/jq/default.nix b/pkgs/development/tools/jq/default.nix
+> @@ -12,7 +13,17 @@ stdenv.mkDerivation rec {
+> [...]
+> +  '' + lib.optionalString (!onigurumaSupport) ''
+> +    sed -e '/modules\/oniguruma/d' -i Makefile.am
+> +    sed -e 's,tests/onigtest,,' -i Makefile.am
+> +  '';
+> +
+> +  buildInputs = [ ]
+> +    ++ lib.optional onigurumaSupport [ oniguruma ]
+> +    ++ lib.optional (!onigurumaSupport) [ autoreconfHook ];
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: `diesel-cli`
-
-current version: `1.4.0`
-desired version: `1.4.6`
-
-###### Notify maintainers
-
-maintainers: @danieldk
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
-###### Additional notes
-
-I've tried to update this package myself, but ran into a lot of trouble specifically because I also want to add support for Barrel migrations (see [here](https://github.com/rust-db/barrel/blob/master/guides/diesel-setup.md) for an overview) to the Diesel CLI. If, alongside this package being updated, support was added for this via `override`, it'd be much appreciated (since as far as I can tell the only thing required is specifying a feature, and then another feature per enabled database).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/117899
+Well, I can use configure flags on top of this for extra clarity, but this is essential anyway:
+If oniguramaSupport = false, onigurma must not be in builtInputs and autoreconfHooks is needed.
