@@ -1,15 +1,19 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "Valodim" <Valodim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: diesel-cli is out-of-date
-Date: Mon, 29 Mar 2021 16:44:10 +0000
-Message-ID: <117899.c809534794@nixpkgs.nixlore.dev>
-In-Reply-To: <117899@nixpkgs.nixlore.dev>
-References: <117899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] backport python3Packages.furl: fix build
+Date: Mon, 29 Mar 2021 16:45:53 +0000
+Message-ID: <117950.c809535897@nixpkgs.nixlore.dev>
+In-Reply-To: <117950@nixpkgs.nixlore.dev>
+References: <117950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117899#issuecomment-809534794
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117950#issuecomment-809535897
+X-GitHub-Login: Valodim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like building barrel support requires choosing just one backend? "Important: you can only select one (1) backend with diesel. Whichever you select will determine the migration files that are generated later." https://github.com/rust-db/barrel/blob/master/guides/diesel-setup.md
+> Namely, you should be doing git cherry-pick -x <rev> from a commit that has already landed in master. If the branches have diverged, you may alter the commit or add another commit to ensure that the package is able to still evaluate and build
+
+Ah, I didn't do the `-x`. Thanks.
+
+Fixed both points, I believe :)
