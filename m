@@ -1,15 +1,24 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zabbix: 3.0.31 -> 3.0.32, 4.0.26 -> 4.0.29, 5.0.5 -> 5.0.9
-Date: Mon, 29 Mar 2021 21:30:14 +0000
-Message-ID: <117304.merged.1617053414@nixpkgs.nixlore.dev>
-In-Reply-To: <117304@nixpkgs.nixlore.dev>
-References: <117304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knockpy: init at 5.0.0
+Date: Mon, 29 Mar 2021 22:23:45 +0000
+Message-ID: <117406.rc603652515@nixpkgs.nixlore.dev>
+In-Reply-To: <117406.rc600386287@nixpkgs.nixlore.dev>
+References: <117406@nixpkgs.nixlore.dev> <117406.rc600386287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117304
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117406#discussion_r603652515
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f31bc2f21040ee15dca511ed926c89aa0d3732b.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -5717,6 +5717,8 @@ in
+>  
+>    knockknock = callPackage ../tools/security/knockknock { };
+>  
+> +  knockpy = python3Packages.callPackage ../tools/security/knockpy { };
+
+Ah, you were talking about the dependencies and not `knockpy`. 
+
+It looks like that a little over 100 packages are using `python3Packages.callPackage`. It's interesting that this is not causing issues in a larger scale. Could be that all those packages are well-maintained.
