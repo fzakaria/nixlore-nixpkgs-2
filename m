@@ -1,37 +1,29 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxkbcommon: build with wayland support tools
-Date: Mon, 29 Mar 2021 10:43:59 +0000
-Message-ID: <117656.rc603190979@nixpkgs.nixlore.dev>
-In-Reply-To: <117656.rc602177949@nixpkgs.nixlore.dev>
-References: <117656@nixpkgs.nixlore.dev> <117656.rc602177949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/fprintd: add TOD support
+Date: Mon, 29 Mar 2021 10:49:39 +0000
+Message-ID: <117928.rc603194394@nixpkgs.nixlore.dev>
+In-Reply-To: <117928.patch.b29ed560497a@nixpkgs.nixlore.dev>
+References: <117928@nixpkgs.nixlore.dev> <117928.patch.b29ed560497a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117656#discussion_r603190979
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117928#discussion_r603194394
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libxkbcommon/default.nix b/pkgs/development/libraries/libxkbcommon/default.nix
-> @@ -21,17 +20,15 @@ stdenv.mkDerivation rec {
+> diff --git a/nixos/modules/services/security/fprintd.nix b/nixos/modules/services/security/fprintd.nix
+> @@ -27,13 +28,42 @@ in
 > [...]
->    outputs = [ "out" "dev" "doc" ];
->  
-> -  nativeBuildInputs = [ meson ninja pkg-config yacc doxygen ]
-> -    ++ lib.optional withWaylandSupport wayland;
-> -  buildInputs = [ xkeyboard_config libxcb libxml2 ]
-> -    ++ lib.optionals withWaylandSupport [ wayland wayland-protocols ];
-> +  nativeBuildInputs = [ meson ninja pkg-config yacc doxygen ];
-> +  buildInputs = [ xkeyboard_config libxcb libxml2 wayland wayland-protocols ];
+> +              TOD package to use.
+> +            '';
+> +          };
+> +
+> +          path = mkOption {
+> +            type = types.nullOr types.path;
+> +            description = ''
+> +              The path to TOD directory containing the driver
 
-> Everything builds fine here without nativeBuildInputs
-
-That's an unfortunate issue for backward compatibility / legacy reasons (`buildInputs` will be added to `PATH` but that shouldn't be the case). See also https://nixos.org/manual/nixpkgs/unstable/#variables-specifying-dependencies, etc.
-
-> How would you reproduce the problem?
-
-E.g. by building `pkgsCross.aarch64-multiplatform.libxkbcommon`.
-
-> Reason for asking - I"ll add in a comment here to explain the situation and avoid the next person removing it if it is truly needed.
-
-It shouldn't require a comment, this is the case for most(?) packages that depend on Wayland (plus a lot of other packages).
+```suggestion
+              The path to Touch OEM Drivers (TOD) directory containing the driver
+```
