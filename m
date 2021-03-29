@@ -1,31 +1,34 @@
-From: "Ivan Kozik" <ivan@ludios.org>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] znc: enable parallel building
-Date: Mon, 29 Mar 2021 18:41:04 +0000
-Message-ID: <117963.patch.92a71f8d6c9e@nixpkgs.nixlore.dev>
-In-Reply-To: <117963@nixpkgs.nixlore.dev>
-References: <117963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aacgain: build with -Wno-narrowing
+Date: Mon, 29 Mar 2021 18:43:32 +0000
+Message-ID: <117964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117963/commits/92a71f8d6c9ed1c8c5364bb9c0b49fe4293797cf
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117964
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/znc/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+In recent GCC versions, -Wnarrowing is enabled by default, and compilation of
+aacgain fails due to -Werror. This commit disables the warning again.
 
-diff --git a/pkgs/applications/networking/znc/default.nix b/pkgs/applications/networking/znc/default.nix
-index 557c2865fa1f..e5aec9117068 100644
---- a/pkgs/applications/networking/znc/default.nix
-+++ b/pkgs/applications/networking/znc/default.nix
-@@ -39,6 +39,8 @@ stdenv.mkDerivation rec {
-   ] ++ optional (!withIPv6) [ "--disable-ipv6" ]
-     ++ optional withDebug [ "--enable-debug" ];
- 
-+  enableParallelBuilding = true;
-+
-   meta = with lib; {
-     description = "Advanced IRC bouncer";
-     homepage = "https://wiki.znc.in/ZNC";
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117964
+base-commit: 63be3d6498de5106aa88dc4bdb54dd806070d8d9
