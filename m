@@ -1,16 +1,15 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "plabadens" <plabadens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] NixOS/nix.gc: Add optional randomized delay
-Date: Sun, 28 Mar 2021 05:55:59 +0000
-Message-ID: <98192.c808852167@nixpkgs.nixlore.dev>
-In-Reply-To: <98192@nixpkgs.nixlore.dev>
-References: <98192@nixpkgs.nixlore.dev>
+Subject: Re: Hydra: aarch64 builds aborting due to host key errors
+Date: Mon, 29 Mar 2021 01:23:57 +0000
+Message-ID: <98281.c809005150@nixpkgs.nixlore.dev>
+In-Reply-To: <98281@nixpkgs.nixlore.dev>
+References: <98281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98192#issuecomment-808852167
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98281#issuecomment-809005150
+X-GitHub-Login: plabadens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still interested.
-If someone with clout thinks this is a bad idea, feel free to close.
+This hasn't been an issue recently, closing this for now.
