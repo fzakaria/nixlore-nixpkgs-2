@@ -1,60 +1,54 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] backport python3Packages.furl: fix build
-Date: Mon, 29 Mar 2021 18:44:44 +0000
-Message-ID: <117950.c809621723@nixpkgs.nixlore.dev>
-In-Reply-To: <117950@nixpkgs.nixlore.dev>
-References: <117950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: enable AQTION
+Date: Mon, 29 Mar 2021 19:19:15 +0000
+Message-ID: <117959.c809644162@nixpkgs.nixlore.dev>
+In-Reply-To: <117959@nixpkgs.nixlore.dev>
+References: <117959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117950#issuecomment-809621723
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117959#issuecomment-809644162
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117950` at fb46901e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built successfully:
-
-- etesync-dav
-- python27Packages.furl
-- python37Packages.etesync
-- python37Packages.furl
-- python38Packages.etesync
-- python38Packages.furl
-
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/development/python-modules/furl/default.nix:21:5:
+I'm on `linuxPackages_latest` on master and the kmod is just available.
 ```
-   |
-21 |     (fetchpatch {
-   |     ^
+ ❯ modinfo aquantia                                                                                                                                                                                                                                                                                                                                                                                       root@gaia 21:17:54
+filename:       /run/booted-system/kernel-modules/lib/modules/5.11.7/kernel/drivers/net/phy/aquantia.ko.xz
+license:        GPL v2
+author:         Shaohui Xie <Shaohui.Xie@freescale.com>
+description:    Aquantia PHY driver
+alias:          mdio:0000001110100001101101001011????
+alias:          mdio:0000001110100001101101011100????
+alias:          mdio:0000001110100001101101001110????
+alias:          mdio:0000001110100001101101001101????
+alias:          mdio:0000001110100001101101001010????
+alias:          mdio:0000001110100001101101000110????
+alias:          mdio:0000001110100001101101000100????
+depends:        libphy
+retpoline:      Y
+intree:         Y
+name:           aquantia
+vermagic:       5.11.7 SMP mod_unload 
 ```
---------
-
-Result of `nixpkgs-review pr 117950` at fb46901e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built successfully:
-
-- etesync-dav
-- python27Packages.furl
-- python37Packages.etesync
-- python37Packages.furl
-- python38Packages.etesync
-- python38Packages.furl
-
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/development/python-modules/furl/default.nix:21:5:
+It is also available on `linuxPackages` on NixOS 20.09:
 ```
-   |
-21 |     (fetchpatch {
-   |     ^
+# modinfo aquantia
+filename:       /run/current-system/kernel-modules/lib/modules/5.4.107/kernel/drivers/net/phy/aquantia.ko.xz
+license:        GPL v2
+author:         Shaohui Xie <Shaohui.Xie@freescale.com>
+description:    Aquantia PHY driver
+alias:          mdio:0000001110100001101101001011????
+alias:          mdio:0000001110100001101101011100????
+alias:          mdio:0000001110100001101101001110????
+alias:          mdio:0000001110100001101101001101????
+alias:          mdio:0000001110100001101101001010????
+alias:          mdio:0000001110100001101101000110????
+alias:          mdio:0000001110100001101101000100????
+depends:        libphy
+retpoline:      Y
+intree:         Y
+name:           aquantia
+vermagic:       5.4.107 SMP mod_unload 
 ```
