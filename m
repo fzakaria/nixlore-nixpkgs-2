@@ -1,19 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dbeaver: 21.0.0 -> 21.0.1
-Date: Mon, 29 Mar 2021 15:36:37 +0000
-Message-ID: <117145.rc603398889@nixpkgs.nixlore.dev>
-In-Reply-To: <117145.rc598347522@nixpkgs.nixlore.dev>
-References: <117145@nixpkgs.nixlore.dev> <117145.rc598347522@nixpkgs.nixlore.dev>
+Date: Mon, 29 Mar 2021 15:36:59 +0000
+Message-ID: <117145.merged.1617032219@nixpkgs.nixlore.dev>
+In-Reply-To: <117145@nixpkgs.nixlore.dev>
+References: <117145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117145#discussion_r603398889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117145
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
-> @@ -62,6 +53,12 @@ stdenv.mkDerivation rec {
->      outputHash = "sha256-xKlFFQXd2U513KZKQa7ttSFNX2gxVr9hNsvyaoN/rEE=";
-
-Then they did not change deps.
+Merged into master as be5f2ee5c7f6b4f350033b9234dce8e3cdaff5b9.
