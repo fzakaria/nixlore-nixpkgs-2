@@ -1,41 +1,32 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_oh-my-zsh:_2021-03-15_=E2=86=92_2021-03-28?=
-Date: Mon, 29 Mar 2021 13:36:04 +0000
-Message-ID: <117935.patch.15b2ac130c0a@nixpkgs.nixlore.dev>
-In-Reply-To: <117935@nixpkgs.nixlore.dev>
-References: <117935@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sagemaker: 2.31.0 -> 2.32.0
+Date: Mon, 29 Mar 2021 13:36:14 +0000
+Message-ID: <117936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117935/commits/15b2ac130c0a35243e879444efdd1f1c9d7f2531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117936
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/oh-my-zsh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/shells/zsh/oh-my-zsh/default.nix b/pkgs/shells/zsh/oh-my-zsh/default.nix
-index 6d5000e6f69f..19ab0ee44eb5 100644
---- a/pkgs/shells/zsh/oh-my-zsh/default.nix
-+++ b/pkgs/shells/zsh/oh-my-zsh/default.nix
-@@ -5,15 +5,15 @@
- , git, nix, nixfmt, jq, coreutils, gnused, curl, cacert }:
- 
- stdenv.mkDerivation rec {
--  version = "2021-03-15";
-+  version = "2021-03-28";
-   pname = "oh-my-zsh";
--  rev = "95a06f3927a286db257dc99791b02caba757fe33";
-+  rev = "69507c9518f7c7889d8f47ec8e67bfda02405817";
- 
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "ohmyzsh";
-     repo = "ohmyzsh";
--    sha256 = "1w0g68rvw17jg085qj1g264dsii25gph6vpp6gpn8wby0972h7n0";
-+    sha256 = "0p5jjynwnf6yh2n0z46avavy7kb7dlqd145hd1qakig7csaclphd";
-   };
- 
-   installPhase = ''
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117936
+base-commit: 21c89facbcf06a2f1469bdcf6b654edefe697c7b
