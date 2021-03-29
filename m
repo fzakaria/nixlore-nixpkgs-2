@@ -1,16 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages: 5.4 -> 5.10
-Date: Mon, 29 Mar 2021 23:09:38 +0000
-Message-ID: <117961.c809784541@nixpkgs.nixlore.dev>
-In-Reply-To: <117961@nixpkgs.nixlore.dev>
-References: <117961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picard-tools: 2.25.0 -> 2.25.1
+Date: Mon, 29 Mar 2021 23:10:25 +0000
+Message-ID: <117648.merged.1617059425@nixpkgs.nixlore.dev>
+In-Reply-To: <117648@nixpkgs.nixlore.dev>
+References: <117648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117961#issuecomment-809784541
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117648
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed! Thank you :)
-Just kicked off ofborg to double-check the tests.
+Merged into master as f3262c2a3e0862d46f7320f41304eb52511b5942.
