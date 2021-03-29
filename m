@@ -1,22 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.qtwebengine: fix source exceeding output limit
-Date: Mon, 29 Mar 2021 07:33:09 +0000
-Message-ID: <117923.r622934739@nixpkgs.nixlore.dev>
-In-Reply-To: <117923@nixpkgs.nixlore.dev>
-References: <117923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/hydra: gc-check-reachability no longer exists in nix 2.4
+Date: Mon, 29 Mar 2021 07:42:05 +0000
+Message-ID: <117925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117923#pullrequestreview-622934739
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117925
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+nixos/hydra: gc-check-reachability no longer exists in nix 2.4
 
-```
-hash mismatch in fixed-output derivation '/nix/store/ac35g59cncv16lh79dzgkdqpvkz6y011-qtwebengine-a059e74.tar.gz':
-  wanted: sha256:0646fk8gg6lcsp1c50is9jcvr7yifn508709jgds90cnvzzb42mx
-  got:    sha256:1bgymdia4r1rknd92anxsr13d3xkcgq4xr89y6syi9v25f4nb7fb
-```
-Maybe the tar/gz creation isn't deterministic; I don't know.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117925
+base-commit: c4fbc272a75aa8bc6f7bde911befe0042d5196a4
