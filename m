@@ -1,23 +1,35 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages: 5.4 -> 5.10
-Date: Mon, 29 Mar 2021 18:36:47 +0000
-Message-ID: <117961.r623533019@nixpkgs.nixlore.dev>
-In-Reply-To: <117961@nixpkgs.nixlore.dev>
-References: <117961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] znc: enable parallel building
+Date: Mon, 29 Mar 2021 18:41:03 +0000
+Message-ID: <117963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117961#pullrequestreview-623533019
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117963
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Approving *in principle* since it is the convention that *at the time of branching-off*, the default Linux package is the current LTS.
+I have built this a lot of times on a heavily loaded machine with 8 cores, so I do not think the build has concurrency issues.
 
-This is neither too soon or too late to do.
+###### Things done
 
-I haven't *tested* this change against my computers, but some were already running it, and I had been using 5.10 with Mobile NixOS previously, so I can't see it being an issue.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: samueldr <samueldr@users.noreply.github.com>
+cc maintainers @schneefux @lnl7
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117963
+base-commit: 63be3d6498de5106aa88dc4bdb54dd806070d8d9
