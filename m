@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wapiti: init at 3.0.4
-Date: Mon, 29 Mar 2021 22:34:31 +0000
-Message-ID: <117984.c809756976@nixpkgs.nixlore.dev>
-In-Reply-To: <117984@nixpkgs.nixlore.dev>
-References: <117984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-fmt: 1.1.0 -> 1.2.0
+Date: Mon, 29 Mar 2021 22:36:29 +0000
+Message-ID: <117933.c809757819@nixpkgs.nixlore.dev>
+In-Reply-To: <117933@nixpkgs.nixlore.dev>
+References: <117933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117984#issuecomment-809756976
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117933#issuecomment-809757819
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117984` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- python38Packages.yaswfp
-- python39Packages.yaswfp
-- wapiti
+I challenge you! :-)
