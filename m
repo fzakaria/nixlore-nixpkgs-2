@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] funkin: init at unstable-2021-04-02
-Date: Mon, 29 Mar 2021 10:28:48 +0000
-Message-ID: <116800.c809268562@nixpkgs.nixlore.dev>
-In-Reply-To: <116800@nixpkgs.nixlore.dev>
-References: <116800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apostrophe: 2.3 -> 2.4
+Date: Mon, 29 Mar 2021 11:58:11 +0000
+Message-ID: <116635.c809319506@nixpkgs.nixlore.dev>
+In-Reply-To: <116635@nixpkgs.nixlore.dev>
+References: <116635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116800#issuecomment-809268562
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116635#issuecomment-809319506
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-4.2 seems to suffice for building both the latest release & current master. I'll start redoing this PR when I have more time, prolly \~ Easter holidays.
+`pandoc-citeproc` is actually unmaintained these days… I'll see if it apostrophe has already removed it in favor of `pandoc --citeproc` or I'll have to find a way to intermittently unbreak pandoc-citeproc. Thank you for the report.
