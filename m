@@ -1,38 +1,42 @@
-From: "Antoine Eiche" <lewo@abesis.fr>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydra-unstable: 2021-03-10 -> 2021-03-29
-Date: Mon, 29 Mar 2021 21:10:12 +0000
-Message-ID: <117981.patch.e4a1014dd74c@nixpkgs.nixlore.dev>
-In-Reply-To: <117981@nixpkgs.nixlore.dev>
-References: <117981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diesel-cli: 1.4.0 -> 1.4.1
+Date: Mon, 29 Mar 2021 21:10:19 +0000
+Message-ID: <117956.c809716670@nixpkgs.nixlore.dev>
+In-Reply-To: <117956@nixpkgs.nixlore.dev>
+References: <117956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117981/commits/e4a1014dd74ce7bdeb1dd8fe5c581eb0a89fd6c6
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117956#issuecomment-809716670
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/hydra/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 117956` at 44479cef run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/misc/hydra/default.nix b/pkgs/development/tools/misc/hydra/default.nix
-index a49f22313125..40a480a09098 100644
---- a/pkgs/development/tools/misc/hydra/default.nix
-+++ b/pkgs/development/tools/misc/hydra/default.nix
-@@ -2,12 +2,12 @@
- 
- {
-   hydra-unstable = callPackage ./common.nix {
--    version = "2021-03-10";
-+    version = "2021-03-29";
-     src = fetchFromGitHub {
-       owner = "NixOS";
-       repo = "hydra";
--      rev = "930f05c38eeac63ad6c3e3250de2667e2df2e96e";
--      sha256 = "06s2lg119p96i1j4rdbg3z097n25bgvq8ljdn4vcwcw3yz0lnswm";
-+      rev = "9bb04ed97af047968196bad1728f927f7a6d905f";
-+      sha256 = "sha256-gN/zNI2hGDMnYUjeGnU7SAuXP4KCmNqG+AYOVfINaQE=";
-     };
-     nix = nixFlakes;
- 
+  1 package built successfully:
+
+- diesel-cli
+
+  2 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/tools/diesel-cli/default.nix:79:5:
+```
+   |
+79 |     maintainers = with maintainers; [ ];
+   |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
+
+Near pkgs/development/tools/diesel-cli/default.nix:62:3:
+```
+   |
+62 |   checkPhase = optionalString sqliteSupport ''
+   |   ^
+```
