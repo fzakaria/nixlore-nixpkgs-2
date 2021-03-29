@@ -1,67 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zdns: init at 20210327-8c53210
-Date: Mon, 29 Mar 2021 22:52:59 +0000
-Message-ID: <117989.patch.3481b9b17736@nixpkgs.nixlore.dev>
-In-Reply-To: <117989@nixpkgs.nixlore.dev>
-References: <117989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rubyPackages.kramdown: 2.3.0 -> 2.3.1
+Date: Mon, 29 Mar 2021 22:53:04 +0000
+Message-ID: <117990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117989/commits/3481b9b177361019c3ec64bef2199058e44efed8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117990
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/zdns/default.nix | 28 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/tools/security/zdns/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/zdns/default.nix b/pkgs/tools/security/zdns/default.nix
-new file mode 100644
-index 000000000000..913735d4cb9f
---- /dev/null
-+++ b/pkgs/tools/security/zdns/default.nix
-@@ -0,0 +1,28 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
-+
-+buildGoModule rec {
-+  pname = "zdns";
-+  version = "20210327-${lib.strings.substring 0 7 rev}";
-+  rev = "8c53210f0b9a4fe16c70a5d854e9413c3d0c1ba2";
-+
-+  src = fetchFromGitHub {
-+    owner = "zmap";
-+    repo = pname;
-+    inherit rev;
-+    sha256 = "0pdfz1489ynpw72flalnlkwybp683v826icjx7ljys45xvagdvck";
-+  };
-+
-+  vendorSha256 = "0b8h5n01xmhar1a09svb35ah48k9zdy1mn5balq0h2l0jxr05z78";
-+
-+  subPackages = [ "zdns" ];
-+
-+  meta = with lib; {
-+    description = "CLI DNS lookup tool";
-+    homepage = "https://github.com/zmap/zdns";
-+    license = with licenses; [ asl20 ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6b22227ce463..3738b7f5eb1e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -26748,6 +26748,8 @@ in
- 
-   zathura = callPackage ../applications/misc/zathura { };
- 
-+  zdns = callPackage ../tools/security/zdns { };
-+
-   zerobin = callPackage ../applications/networking/zerobin { };
- 
-   zeroc-ice = callPackage ../development/libraries/zeroc-ice {
+This fixes [CVE-2021-28834](https://nvd.nist.gov/vuln/detail/CVE-2021-28834).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  9 packages built:
+
+- rubyPackages.jekyll
+- rubyPackages.kramdown
+- rubyPackages.kramdown-parser-gfm
+- rubyPackages_2_7.jekyll
+- rubyPackages_2_7.kramdown
+- rubyPackages_2_7.kramdown-parser-gfm
+- rubyPackages_3_0.jekyll
+- rubyPackages_3_0.kramdown
+- rubyPackages_3_0.kramdown-parser-gfm
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117990
+base-commit: 299d054a7f5cc3d6d0e6731cea5bc4dc9ec2afdb
