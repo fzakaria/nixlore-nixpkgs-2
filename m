@@ -1,27 +1,27 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gatotray: init at 3.3
-Date: Mon, 29 Mar 2021 00:16:04 +0000
-Message-ID: <117224.rc602955786@nixpkgs.nixlore.dev>
-In-Reply-To: <117224.rc598721885@nixpkgs.nixlore.dev>
-References: <117224@nixpkgs.nixlore.dev> <117224.rc598721885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compsize: use upstream's installer
+Date: Mon, 29 Mar 2021 05:14:49 +0000
+Message-ID: <117438.rc603018227@nixpkgs.nixlore.dev>
+In-Reply-To: <117438.rc600722775@nixpkgs.nixlore.dev>
+References: <117438@nixpkgs.nixlore.dev> <117438.rc600722775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117224#discussion_r602955786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117438#discussion_r603018227
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/gatotray/default.nix b/pkgs/tools/system/gatotray/default.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/pkgs/os-specific/linux/compsize/default.nix b/pkgs/os-specific/linux/compsize/default.nix
+> @@ -13,18 +13,17 @@ stdenv.mkDerivation rec {
 > [...]
-> + }
-> +EOF
-> +  '';
+>    buildInputs = [ btrfs-progs ];
+>  
+> -  installPhase = ''
+> -    mkdir -p $out/bin
+> +  PREFIX = placeholder "out";
 > +
-> +  nativeBuildInputs = [ pkgconfig ];
-> +  buildInputs = [ gdk_pixbuf gtk2 ];
-> +
-> +  dontConfigure = true;
+> +  preInstall = ''
+>      mkdir -p $out/share/man/man8
 
-No
+That's fair enough, however setting the variables your proposed way makes it a bash specific implementation detail which is not nice either. Passing it as an `installFlag` now instead.
