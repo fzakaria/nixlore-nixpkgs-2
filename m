@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vit: 2.0.0 -> 2.1.0
-Date: Sun, 28 Mar 2021 15:07:15 +0000
-Message-ID: <114838.merged.1616944035@nixpkgs.nixlore.dev>
-In-Reply-To: <114838@nixpkgs.nixlore.dev>
-References: <114838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deluge: shut up ngettext error on webui start
+Date: Mon, 29 Mar 2021 10:25:57 +0000
+Message-ID: <115055.merged.1617013557@nixpkgs.nixlore.dev>
+In-Reply-To: <115055@nixpkgs.nixlore.dev>
+References: <115055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114838
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115055
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ac771d917baa4c8cc21c4fcd9814e36a3d7c616.
+Merged into master as 46aff9e1a018e7c46d029b4f3d684ad8f85f5d84.
