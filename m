@@ -1,41 +1,37 @@
-From: "Ivan Kozik" <ivan@ludios.org>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xorg.xf86videovmware: build with llvm instead of llvm_6
-Date: Mon, 29 Mar 2021 17:48:51 +0000
-Message-ID: <117957.patch.ac032f85c637@nixpkgs.nixlore.dev>
-In-Reply-To: <117957@nixpkgs.nixlore.dev>
-References: <117957@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmux: enable parallel building
+Date: Mon, 29 Mar 2021 18:00:52 +0000
+Message-ID: <117958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117957/commits/ac032f85c637379943fcb7b57536458c489b949a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117958
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see issues when it is built with llvm.
----
- pkgs/servers/x11/xorg/overrides.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 54082ce81261..c5b2d400eb4f 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -4,7 +4,7 @@
-   freetype, tradcpp, fontconfig, meson, ninja, ed, fontforge,
-   libGL, spice-protocol, zlib, libGLU, dbus, libunwind, libdrm,
-   mesa, udev, bootstrap_cmds, bison, flex, clangStdenv, autoreconfHook,
--  mcpp, epoxy, openssl, pkg-config, llvm_6, libxslt,
-+  mcpp, epoxy, openssl, pkg-config, llvm, libxslt,
-   ApplicationServices, Carbon, Cocoa, Xplugin
- }:
- 
-@@ -433,7 +433,7 @@ self: super:
-   });
- 
-   xf86videovmware = super.xf86videovmware.overrideAttrs (attrs: {
--    buildInputs =  attrs.buildInputs ++ [ mesa llvm_6 ]; # for libxatracker
-+    buildInputs =  attrs.buildInputs ++ [ mesa llvm ]; # for libxatracker
-     meta = attrs.meta // {
-       platforms = ["i686-linux" "x86_64-linux"];
-     };
+I have built this a lot of times on a heavily loaded machine with 8 cores. I don't think the build has concurrency issues.
+
+My actual personal motivation for this was that I rebuild tmux with LTO (not in this in PR).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc maintainers @fpletz @tobias-hammerschmidt
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117958
+base-commit: 8e71416e5d4306c3800133ca6dc2ad4469480b90
