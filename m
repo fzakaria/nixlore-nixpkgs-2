@@ -1,15 +1,32 @@
-From: "aldebogdanov" <aldebogdanov@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jdk14 fails to build
-Date: Mon, 29 Mar 2021 21:20:19 +0000
-Message-ID: <117897.c809722216@nixpkgs.nixlore.dev>
-In-Reply-To: <117897@nixpkgs.nixlore.dev>
-References: <117897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zabbix.agent2: minor cleanup
+Date: Mon, 29 Mar 2021 21:29:19 +0000
+Message-ID: <117982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117897#issuecomment-809722216
-X-GitHub-Login: aldebogdanov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117982
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same thing last several days.
+###### Motivation for this change
+Apply suggestions @zowoq had in https://github.com/NixOS/nixpkgs/pull/117538#discussion_r602927936.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117982
+base-commit: 9f31bc2f21040ee15dca511ed926c89aa0d3732b
