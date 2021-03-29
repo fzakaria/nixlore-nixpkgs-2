@@ -1,15 +1,21 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwarden_rs: 1.19.0 -> 1.20.0
-Date: Mon, 29 Mar 2021 22:33:00 +0000
-Message-ID: <117931.merged.1617057180@nixpkgs.nixlore.dev>
-In-Reply-To: <117931@nixpkgs.nixlore.dev>
-References: <117931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wapiti: init at 3.0.4
+Date: Mon, 29 Mar 2021 22:34:31 +0000
+Message-ID: <117984.c809756976@nixpkgs.nixlore.dev>
+In-Reply-To: <117984@nixpkgs.nixlore.dev>
+References: <117984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117931
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117984#issuecomment-809756976
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 299d054a7f5cc3d6d0e6731cea5bc4dc9ec2afdb.
+Result of `nixpkgs-review pr 117984` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- python38Packages.yaswfp
+- python39Packages.yaswfp
+- wapiti
