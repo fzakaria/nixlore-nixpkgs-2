@@ -1,21 +1,24 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "pborzenkov" <pborzenkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/etebase-server: replace customIni with more flexible settings
-Date: Sun, 28 Mar 2021 23:50:24 +0000
-Message-ID: <113918.r622798875@nixpkgs.nixlore.dev>
-In-Reply-To: <113918@nixpkgs.nixlore.dev>
-References: <113918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calibre-web: init at 0.6.11
+Date: Mon, 29 Mar 2021 06:53:55 +0000
+Message-ID: <113994.c809120531@nixpkgs.nixlore.dev>
+In-Reply-To: <113994@nixpkgs.nixlore.dev>
+References: <113994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113918#pullrequestreview-622798875
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113994#issuecomment-809120531
+X-GitHub-Login: pborzenkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Nice finding !
+> I was able to go further. Now I get to the login page, but I have no credentials. I see there is an option to authenticate with a reverse proxy, but if it is an option then how do I configure users when it is false?
 
-This is some fantastic work by @felschr based on some fantastic recommendations and review by @sternenseemann :tada: 
+As per https://github.com/janeczku/calibre-web#quick-start the default credentials are:
 
-Everyone gets bonus points today! :sparkles:
+> Default admin login:
+> Username: admin
+> Password: admin123
 
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+Even with reverse auth proxy users still need to be created in the calibre-web itself, it just allows to bypass login screen.
