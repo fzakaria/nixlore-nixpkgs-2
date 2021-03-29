@@ -1,245 +1,56 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pillow: 8.1.1 -> 8.1.2
-Date: Mon, 29 Mar 2021 21:02:02 +0000
-Message-ID: <117962.c809711801@nixpkgs.nixlore.dev>
-In-Reply-To: <117962@nixpkgs.nixlore.dev>
-References: <117962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: mypy-protobuf: 1.23 -> 2.4
+Date: Mon, 29 Mar 2021 21:03:32 +0000
+Message-ID: <117971.c809712667@nixpkgs.nixlore.dev>
+In-Reply-To: <117971@nixpkgs.nixlore.dev>
+References: <117971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117962#issuecomment-809711801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117971#issuecomment-809712667
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117962` at 2a2df528 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 117971` at ab3dd3db run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  11 packages marked as broken and skipped:
+  4 packages built successfully:
 
-- cassandra_2_1
-- cassandra_2_2
-- hadoop
-- hadoop_2_7
-- hadoop_2_8
-- hadoop_2_9
-- invoice2data
-- opentsdb
-- pig
-- spark
-- ...
+- python38Packages.mypy-protobuf
+- python38Packages.ortools
+- python39Packages.mypy-protobuf
+- python39Packages.ortools
 
-  872 packages skipped due to time constraints:
+  1 suggestion:
 
-- DisnixWebService
-- R
-- abcl
-- adapta-gtk-theme
-- adoptopenjdk-icedtea-web
-- alloy (alloy5)
-- alloy4
-- almonds
-- anki
-- ankisyncd
-- ...
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
 
-  25 packages built successfully:
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/mypy-protobuf/default.nix:17:0:
+```
+   |
+17 |     description = "Generate mypy stub files from protobuf specs";
+   | ^
+```
+--------
 
-- actdiag (python38Packages.actdiag)
-- blockdiag (python38Packages.blockdiag)
-- imgp
-- nwdiag (python38Packages.nwdiag)
-- python38Packages.aafigure
-- python38Packages.bokeh
-- python38Packages.clint
-- python38Packages.colorcet
-- python38Packages.fabulous
-- python38Packages.handout
-- python38Packages.imageio
-- python38Packages.matplotlib
-- python38Packages.nose_progressive
-- python38Packages.piexif
-- python38Packages.pilkit
-- python38Packages.pillow
-- python38Packages.pillowfight
-- python38Packages.pyphotonfile
-- python38Packages.pypillowfight
-- python38Packages.pytest-mpl
-- python38Packages.qrcode
-- python38Packages.reportlab
-- seqdiag (python38Packages.seqdiag)
-- python38Packages.willow
-- python38Packages.xpybutil
+Result of `nixpkgs-review pr 117971` at ab3dd3db run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  19 suggestions:
+  4 packages built successfully:
 
-- warning: unused-argument
+- python38Packages.mypy-protobuf
+- python38Packages.ortools
+- python39Packages.mypy-protobuf
+- python39Packages.ortools
 
-Unused argument: `libwebp`.
-Near pkgs/development/python-modules/pillow/default.nix:2:46:
-```
-  |
-2 | , olefile, freetype, libjpeg, zlib, libtiff, libwebp, tcl, lcms2, tk, libX11
-  |                                              ^
-```
-- warning: unused-argument
+  1 suggestion:
 
-Unused argument: `buildPythonPackage`.
-Near pkgs/development/python-modules/pillow/default.nix:1:16:
-```
-  |
-1 | { lib, stdenv, buildPythonPackage, fetchPypi, isPyPy, isPy3k
-  |                ^
-```
-- warning: unused-argument
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
 
-Unused argument: `stdenv`.
-Near pkgs/development/python-modules/pillow/default.nix:1:8:
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/mypy-protobuf/default.nix:17:0:
 ```
-  |
-1 | { lib, stdenv, buildPythonPackage, fetchPypi, isPyPy, isPy3k
-  |        ^
-```
-- warning: unused-argument
-
-Unused argument: `isPyPy`.
-Near pkgs/development/python-modules/pillow/default.nix:1:47:
-```
-  |
-1 | { lib, stdenv, buildPythonPackage, fetchPypi, isPyPy, isPy3k
-  |                                               ^
-```
-- warning: unused-argument
-
-Unused argument: `lcms2`.
-Near pkgs/development/python-modules/pillow/default.nix:2:60:
-```
-  |
-2 | , olefile, freetype, libjpeg, zlib, libtiff, libwebp, tcl, lcms2, tk, libX11
-  |                                                            ^
-```
-- warning: unused-argument
-
-Unused argument: `tk`.
-Near pkgs/development/python-modules/pillow/default.nix:2:67:
-```
-  |
-2 | , olefile, freetype, libjpeg, zlib, libtiff, libwebp, tcl, lcms2, tk, libX11
-  |                                                                   ^
-```
-- warning: unused-argument
-
-Unused argument: `numpy`.
-Near pkgs/development/python-modules/pillow/default.nix:3:44:
-```
-  |
-3 | , libxcb, openjpeg, libimagequant, pyroma, numpy, pytestCheckHook
-  |                                            ^
-```
-- warning: unused-argument
-
-Unused argument: `libX11`.
-Near pkgs/development/python-modules/pillow/default.nix:2:71:
-```
-  |
-2 | , olefile, freetype, libjpeg, zlib, libtiff, libwebp, tcl, lcms2, tk, libX11
-  |                                                                       ^
-```
-- warning: unused-argument
-
-Unused argument: `openjpeg`.
-Near pkgs/development/python-modules/pillow/default.nix:3:11:
-```
-  |
-3 | , libxcb, openjpeg, libimagequant, pyroma, numpy, pytestCheckHook
-  |           ^
-```
-- warning: unused-argument
-
-Unused argument: `pyroma`.
-Near pkgs/development/python-modules/pillow/default.nix:3:36:
-```
-  |
-3 | , libxcb, openjpeg, libimagequant, pyroma, numpy, pytestCheckHook
-  |                                    ^
-```
-- warning: unused-argument
-
-Unused argument: `libtiff`.
-Near pkgs/development/python-modules/pillow/default.nix:2:37:
-```
-  |
-2 | , olefile, freetype, libjpeg, zlib, libtiff, libwebp, tcl, lcms2, tk, libX11
-  |                                     ^
-```
-- warning: unused-argument
-
-Unused argument: `libxcb`.
-Near pkgs/development/python-modules/pillow/default.nix:3:3:
-```
-  |
-3 | , libxcb, openjpeg, libimagequant, pyroma, numpy, pytestCheckHook
-  |   ^
-```
-- warning: unused-argument
-
-Unused argument: `tcl`.
-Near pkgs/development/python-modules/pillow/default.nix:2:55:
-```
-  |
-2 | , olefile, freetype, libjpeg, zlib, libtiff, libwebp, tcl, lcms2, tk, libX11
-  |                                                       ^
-```
-- warning: unused-argument
-
-Unused argument: `pytestCheckHook`.
-Near pkgs/development/python-modules/pillow/default.nix:3:51:
-```
-  |
-3 | , libxcb, openjpeg, libimagequant, pyroma, numpy, pytestCheckHook
-  |                                                   ^
-```
-- warning: unused-argument
-
-Unused argument: `freetype`.
-Near pkgs/development/python-modules/pillow/default.nix:2:12:
-```
-  |
-2 | , olefile, freetype, libjpeg, zlib, libtiff, libwebp, tcl, lcms2, tk, libX11
-  |            ^
-```
-- warning: unused-argument
-
-Unused argument: `zlib`.
-Near pkgs/development/python-modules/pillow/default.nix:2:31:
-```
-  |
-2 | , olefile, freetype, libjpeg, zlib, libtiff, libwebp, tcl, lcms2, tk, libX11
-  |                               ^
-```
-- warning: unused-argument
-
-Unused argument: `olefile`.
-Near pkgs/development/python-modules/pillow/default.nix:2:3:
-```
-  |
-2 | , olefile, freetype, libjpeg, zlib, libtiff, libwebp, tcl, lcms2, tk, libX11
-  |   ^
-```
-- warning: unused-argument
-
-Unused argument: `libimagequant`.
-Near pkgs/development/python-modules/pillow/default.nix:3:21:
-```
-  |
-3 | , libxcb, openjpeg, libimagequant, pyroma, numpy, pytestCheckHook
-  |                     ^
-```
-- warning: unused-argument
-
-Unused argument: `libjpeg`.
-Near pkgs/development/python-modules/pillow/default.nix:2:22:
-```
-  |
-2 | , olefile, freetype, libjpeg, zlib, libtiff, libwebp, tcl, lcms2, tk, libX11
-  |                      ^
+   |
+17 |     description = "Generate mypy stub files from protobuf specs";
+   | ^
 ```
