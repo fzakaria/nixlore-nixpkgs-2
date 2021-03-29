@@ -1,32 +1,39 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_xterm:_366_=E2=86=92_367?=
-Date: Mon, 29 Mar 2021 14:13:46 +0000
-Message-ID: <117943@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_xterm:_366_=E2=86=92_367?=
+Date: Mon, 29 Mar 2021 14:13:47 +0000
+Message-ID: <117943.patch.9f227c8e7dc2@nixpkgs.nixlore.dev>
+In-Reply-To: <117943@nixpkgs.nixlore.dev>
+References: <117943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117943/commits/9f227c8e7dc23c4c4e7fbb8593ccb158a9bc0e95
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117943
-base-commit: 42ed94c543db83113215398477347e93fbe737e3
+ pkgs/applications/terminal-emulators/xterm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/xterm/default.nix b/pkgs/applications/terminal-emulators/xterm/default.nix
+index 8983b3d99043..d5b0a9b3bbde 100644
+--- a/pkgs/applications/terminal-emulators/xterm/default.nix
++++ b/pkgs/applications/terminal-emulators/xterm/default.nix
+@@ -4,14 +4,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xterm";
+-  version = "366";
++  version = "367";
+ 
+   src = fetchurl {
+     urls = [
+       "ftp://ftp.invisible-island.net/xterm/${pname}-${version}.tgz"
+       "https://invisible-mirror.net/archives/xterm/${pname}-${version}.tgz"
+     ];
+-    sha256 = "0vmzffy3hzgcgwx305h07ars5sxsq6nnl1ir4xqpxs9zjs2ji2w5";
++    sha256 = "07y51l06n344pjyxdddq6sdvxw25nl10irl4avynkqjnqyqsiw97";
+   };
+ 
+   buildInputs = [
