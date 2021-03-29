@@ -1,17 +1,42 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pillow: 8.1.1 -> 8.1.2
-Date: Mon, 29 Mar 2021 19:47:50 +0000
-Message-ID: <117962.c809664429@nixpkgs.nixlore.dev>
-In-Reply-To: <117962@nixpkgs.nixlore.dev>
-References: <117962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wine{Unstable,Staging}: 6.4 -> 6.5
+Date: Mon, 29 Mar 2021 19:53:42 +0000
+Message-ID: <117973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117962#issuecomment-809664429
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117973
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There is an exhaustion of memory DOS in the BLP (CVE-2021-27921), ICNS (CVE-2021-27922) and ICO (CVE-2021-27923) container formats where Pillow did not properly check the reported size of the contained image. These images could cause arbitrarily large memory allocations. This was reported by Jiayi Lin, Luke Shaffer, Xinran Xie, and Akshay Ajayan of Arizona State University.
+###### Motivation for this change
 
-https://pillow.readthedocs.io/en/stable/releasenotes/8.1.2.html
+New upstream release.
+
+###### Things done
+
+```
+11 packages updated:
+lutris lutris lutris-original pipelight winePackages.unstable (6.4 → 6.5) wineUnstable (6.4 → 6.5) wine-staging (6.4-staging → 6.5-staging) winePackages.staging (6.4-staging → 6.5-staging) wineStaging (6.4-staging → 6.5-staging) wineWowPackages.unstable (6.4 → 6.5) wineWowPackages.staging (6.4-staging → 6.5-staging)
+[...]
+9 packages built:
+lutris lutris-free lutris-unwrapped pipelight wineStaging winePackages.staging wineUnstable wineWowPackages.staging wineWowPackages.unstable
+```
+
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117973
+base-commit: 63be3d6498de5106aa88dc4bdb54dd806070d8d9
