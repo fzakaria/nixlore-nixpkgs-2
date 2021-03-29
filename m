@@ -1,12 +1,12 @@
 From: "roedals" <roedals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/plasma5: make it run using systemd and wayland
-Date: Mon, 29 Mar 2021 09:49:06 +0000
-Message-ID: <117102.rc603157706@nixpkgs.nixlore.dev>
-In-Reply-To: <117102.patch.d278d8ce829f@nixpkgs.nixlore.dev>
-References: <117102@nixpkgs.nixlore.dev> <117102.patch.d278d8ce829f@nixpkgs.nixlore.dev>
+Date: Mon, 29 Mar 2021 18:34:43 +0000
+Message-ID: <117102.rc603522334@nixpkgs.nixlore.dev>
+In-Reply-To: <117102.rc603157706@nixpkgs.nixlore.dev>
+References: <117102@nixpkgs.nixlore.dev> <117102.rc603157706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117102#discussion_r603157706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117102#discussion_r603522334
 X-GitHub-Login: roedals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          '';
 > +        };
 
-This will delete all other options in startkderc, won't it? Also, setting `runUsingSystemd = false;` won't unset `systemdBoot`.
+It seems you can just call `${pkgs.plasma5Packages.kconfig}/bin/kwriteconfig5` directly in the script.
