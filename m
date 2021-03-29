@@ -1,31 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/containers: update example path to match defaults
-Date: Mon, 29 Mar 2021 01:40:50 +0000
-Message-ID: <117918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/containers: update example path to match defaults
+Date: Mon, 29 Mar 2021 01:40:51 +0000
+Message-ID: <117918.patch.da7bf303729d@nixpkgs.nixlore.dev>
+In-Reply-To: <117918@nixpkgs.nixlore.dev>
+References: <117918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117918/commits/da7bf303729da336fbc6a6280304a87ea133ae44
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117918
-base-commit: b9753491a3b021f224358069cae46b7df94540e5
+ nixos/modules/virtualisation/nixos-containers.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
+index 3754fe6dac6d..a853917a6ded 100644
+--- a/nixos/modules/virtualisation/nixos-containers.nix
++++ b/nixos/modules/virtualisation/nixos-containers.nix
+@@ -504,7 +504,7 @@ in
+ 
+             path = mkOption {
+               type = types.path;
+-              example = "/nix/var/nix/profiles/containers/webserver";
++              example = "/nix/var/nix/profiles/per-container/webserver";
+               description = ''
+                 As an alternative to specifying
+                 <option>config</option>, you can specify the path to
