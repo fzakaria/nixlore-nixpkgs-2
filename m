@@ -1,82 +1,32 @@
-From: "Wanderson Ferreira" <wand@hey.com>
+From: "pmenke-de" <pmenke-de@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] whatsapp-for-linux: init-at 1.1.5
-Date: Mon, 29 Mar 2021 10:40:12 +0000
-Message-ID: <117929.patch.b72b4ecec364@nixpkgs.nixlore.dev>
-In-Reply-To: <117929@nixpkgs.nixlore.dev>
-References: <117929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] citrix-workspace: from 21.1.0 to 21.3.0
+Date: Mon, 29 Mar 2021 10:40:21 +0000
+Message-ID: <117930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117929/commits/b72b4ecec36496a751262f180d9b9c5458696e7e
-X-GitHub-Login: wandersoncferreira
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117930
+X-GitHub-Login: pmenke-de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whataspp is widely used in several contries as default messaging
-system. We can rely on browser-based solution but an app is preferred
-method for several users.
+###### Motivation for this change
+Allow upgrade vom 21.1.0 to 21.3.0
 
-(cherry picked from commit 084c3e7844313f20da6bec7932e60ad314f048c9)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS (64-bit only)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../whatsapp-for-linux/default.nix            | 38 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix
-
-diff --git a/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix b/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix
-new file mode 100644
-index 000000000000..7c0f80d22383
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix
-@@ -0,0 +1,38 @@
-+{ fetchFromGitHub, lib, stdenv, gnome3, cmake, pkg-config,
-+  libappindicator-gtk3, gst_all_1, pcre }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "whatsapp-for-linux";
-+  version = "1.1.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "eneshecan";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1gzahls4givd2kbjdwx6yb3jv7a3r1krw40qihiz7hkamkrpaiaz";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    gnome3.gtkmm
-+    gnome3.webkitgtk
-+    libappindicator-gtk3
-+    gst_all_1.gst-plugins-base
-+    gst_all_1.gst-plugins-good
-+    gst_all_1.gst-plugins-bad
-+    gst_all_1.gst-libav
-+    pcre
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/eneshecan/whatsapp-for-linux";
-+    description = "Whatsapp desktop messaging app";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ bartuka ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 79791d5b0bc5..051f7af38567 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11705,6 +11705,8 @@ in
- 
-   vtable-dumper = callPackage ../development/tools/misc/vtable-dumper { };
- 
-+  whatsapp-for-linux = callPackage ../applications/networking/instant-messengers/whatsapp-for-linux { };
-+
-   whatstyle = callPackage ../development/tools/misc/whatstyle {
-     inherit (llvmPackages) clang-unwrapped;
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/117930
+base-commit: 46aff9e1a018e7c46d029b4f3d684ad8f85f5d84
