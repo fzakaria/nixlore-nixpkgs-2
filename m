@@ -1,29 +1,35 @@
-From: "milahu" <milahu@gmail.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] all-packages: add nullfs
-Date: Mon, 29 Mar 2021 17:04:10 +0000
-Message-ID: <117955.patch.8c7e5e81dfa4@nixpkgs.nixlore.dev>
-In-Reply-To: <117955@nixpkgs.nixlore.dev>
-References: <117955@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diesel-cli: 1.4.0 -> 1.4.1
+Date: Mon, 29 Mar 2021 17:18:46 +0000
+Message-ID: <117956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117955/commits/8c7e5e81dfa49c17c0a60a0a6238158c5fb6fac0
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117956
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 32465fce9af2..eec5cf27e37d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30599,4 +30599,6 @@ in
-   lc3tools = callPackage ../development/tools/lc3tools {};
- 
-   zktree = callPackage ../applications/misc/zktree {};
-+
-+  nullfs = callPackage ../tools/filesystems/nullfs {};
- }
+An update was requested in #117899
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+@winterqt and other diesel-cli users, please test and comment
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117956
+base-commit: c2b66f270221c50d4dfee888ce92ed0e512300a2
