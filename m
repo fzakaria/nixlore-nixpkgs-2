@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.google-cloud-bigquery: 2.12.0 -> 2.13.1
-Date: Mon, 29 Mar 2021 10:16:24 +0000
-Message-ID: <117751.merged.1617012984@nixpkgs.nixlore.dev>
-In-Reply-To: <117751@nixpkgs.nixlore.dev>
-References: <117751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.qtwebengine: fix source exceeding output limit
+Date: Mon, 29 Mar 2021 10:16:27 +0000
+Message-ID: <117923.c809260315@nixpkgs.nixlore.dev>
+In-Reply-To: <117923@nixpkgs.nixlore.dev>
+References: <117923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117751
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117923#issuecomment-809260315
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e83271e11269f7f46ffc2e6ca36f8d660cd6927f.
+@rnhmjoj You never figured out why we need to keep `.git`, did you?
