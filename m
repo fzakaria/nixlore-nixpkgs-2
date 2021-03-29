@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Parasrah" <Parasrah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: supercollider: Another instance of "Could not load the Qt platform plugin"
-Date: Mon, 29 Mar 2021 15:57:39 +0000
-Message-ID: <116548.c809498471@nixpkgs.nixlore.dev>
-In-Reply-To: <116548@nixpkgs.nixlore.dev>
-References: <116548@nixpkgs.nixlore.dev>
+Subject: Re: go-task do not creates expected `task` executable
+Date: Mon, 29 Mar 2021 18:36:33 +0000
+Message-ID: <116555.c809616539@nixpkgs.nixlore.dev>
+In-Reply-To: <116555@nixpkgs.nixlore.dev>
+References: <116555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116548#issuecomment-809498471
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116555#issuecomment-809616539
+X-GitHub-Login: Parasrah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please refer to the Nixpkgs manual [section](https://nixos.org/manual/nixpkgs/stable/#sec-language-qt) about packaging Qt applications, particularly the section labeled "Locating runtime dependencies" regarding `wrapQtAppsHook`.
+@endorama closing this since your PR has gone in and should resolve this
