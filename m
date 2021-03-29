@@ -1,34 +1,38 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Susan Potter" <me@susanpotter.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cosign: 0.1.0 -> 0.2.0
-Date: Mon, 29 Mar 2021 20:47:19 +0000
-Message-ID: <117976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: add modRoot package option for building Go modules
+Date: Mon, 29 Mar 2021 20:47:20 +0000
+Message-ID: <117975.patch.05d52bec3b11@nixpkgs.nixlore.dev>
+In-Reply-To: <117975@nixpkgs.nixlore.dev>
+References: <117975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117976
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117975/commits/05d52bec3b110121cc924fc2852f6195ce15276e
+X-GitHub-Login: mbbx6spp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Release notes:
-https://github.com/sigstore/cosign/releases/tag/v0.2.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117976
-base-commit: 25a75128d3e23ccb1801b542208e15295fa6dedf
+ doc/languages-frameworks/go.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
+index b4228d9d313d..540fb3ab2c86 100644
+--- a/doc/languages-frameworks/go.section.md
++++ b/doc/languages-frameworks/go.section.md
+@@ -11,6 +11,7 @@ The function `buildGoModule` builds Go programs managed with Go modules. It buil
+ 
+ In the following is an example expression using `buildGoModule`, the following arguments are of special significance to the function:
+ 
++- `modRoot` : is the root directory where the `go.mod` and `go.sum` files are located.
+ - `vendorSha256`: is the hash of the output of the intermediate fetcher derivation. `vendorSha256` can also take `null` as an input. When `null` is used as a value, rather than fetching the dependencies and vendoring them, we use the vendoring included within the source repo. If you'd like to not have to update this field on dependency changes, run `go mod vendor` in your source repo and set `vendorSha256 = null;`
+ - `runVend`: runs the vend command to generate the vendor directory. This is useful if your code depends on c code and go mod tidy does not include the needed sources to build.
+ 
+@@ -26,6 +27,7 @@ pet = buildGoModule rec {
+     sha256 = "0m2fzpqxk7hrbxsgqplkg7h2p7gv6s1miymv3gvw0cz039skag0s";
+   };
+ 
++  modRoot = ".";
+   vendorSha256 = "1879j77k96684wi554rkjxydrj8g3hpp0kvxz03sd8dmwr3lh83j";
+ 
+   runVend = true;
