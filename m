@@ -1,44 +1,32 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cosign: 0.1.0 -> 0.2.0
-Date: Mon, 29 Mar 2021 20:47:20 +0000
-Message-ID: <117976.patch.b067647ead2b@nixpkgs.nixlore.dev>
-In-Reply-To: <117976@nixpkgs.nixlore.dev>
-References: <117976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/kodi: add package option
+Date: Mon, 29 Mar 2021 20:50:08 +0000
+Message-ID: <117977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117976/commits/b067647ead2b53de1addba91f808b83875697d3c
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117977
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes:
-https://github.com/sigstore/cosign/releases/tag/v0.2.0
----
- pkgs/tools/security/cosign/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Since #115871 was merged there hasn't been a way to customize `kodi` when used as a desktop manager. Time to fix that :+1:
 
-diff --git a/pkgs/tools/security/cosign/default.nix b/pkgs/tools/security/cosign/default.nix
-index a49123aded27..c0ef3b7400a9 100644
---- a/pkgs/tools/security/cosign/default.nix
-+++ b/pkgs/tools/security/cosign/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "cosign";
--  version = "0.1.0";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "sigstore";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0rgq29vi0h378j0bqs53gjgp246rqxfpk6rwskzrmawgry0zr8pk";
-+    sha256 = "1zwb2q62ngb2zh1hasvq7r7pmrjlpgfhs5raibbhkxbk5kayvmii";
-   };
- 
--  vendorSha256 = "0pcp3wdvwq06ajdfbgadyq0ipfj65n276hj88p5v6wqfn821ahd6";
-+  vendorSha256 = "0nwbjaps4z5fhiknbj9pybxb6kgwb1vf2qhy0mzpycprf04q6g0v";
- 
-   subPackages = [ "cmd/cosign" ];
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117977
+base-commit: 25a75128d3e23ccb1801b542208e15295fa6dedf
