@@ -1,15 +1,25 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Carla: compatibility issues with NSM (because of double wrapping?)
-Date: Mon, 29 Mar 2021 07:48:52 +0000
-Message-ID: <117781.c809154790@nixpkgs.nixlore.dev>
-In-Reply-To: <117781@nixpkgs.nixlore.dev>
-References: <117781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dpt-rp1-py: Add setuptools to propagatedBuildInput
+Date: Mon, 29 Mar 2021 07:55:01 +0000
+Message-ID: <117915.rc603081942@nixpkgs.nixlore.dev>
+In-Reply-To: <117915.patch.a866a76d42e0@nixpkgs.nixlore.dev>
+References: <117915@nixpkgs.nixlore.dev> <117915.patch.a866a76d42e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117781#issuecomment-809154790
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117915#discussion_r603081942
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tobiasBora you're right! Full answer is https://github.com/NixOS/nixpkgs/pull/117880#discussion_r603077706
+> diff --git a/pkgs/tools/misc/dpt-rp1-py/default.nix b/pkgs/tools/misc/dpt-rp1-py/default.nix
+> @@ -19,6 +19,7 @@ python3Packages.buildPythonApplication rec {
+>      pbkdf2
+>      pyyaml
+>      requests
+> +    setuptools
+>      tqdm
+>      urllib3
+>      zeroconf
+
+Can you add a pythonImportsCheck?
