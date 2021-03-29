@@ -1,56 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "mbbx6spp" <mbbx6spp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: mypy-protobuf: 1.23 -> 2.4
-Date: Mon, 29 Mar 2021 21:03:32 +0000
-Message-ID: <117971.c809712667@nixpkgs.nixlore.dev>
-In-Reply-To: <117971@nixpkgs.nixlore.dev>
-References: <117971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nuclei: use declarative Go package attributes
+Date: Mon, 29 Mar 2021 21:04:15 +0000
+Message-ID: <117979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117971#issuecomment-809712667
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117979
+X-GitHub-Login: mbbx6spp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117971` at ab3dd3db run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  4 packages built successfully:
+Migrate `preBuild` usage in of `buildGoModule` to using more declarative `modRoot` and `subPackages` package attributes.
 
-- python38Packages.mypy-protobuf
-- python38Packages.ortools
-- python39Packages.mypy-protobuf
-- python39Packages.ortools
+###### Things done
 
-  1 suggestion:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/mypy-protobuf/default.nix:17:0:
-```
-   |
-17 |     description = "Generate mypy stub files from protobuf specs";
-   | ^
-```
---------
-
-Result of `nixpkgs-review pr 117971` at ab3dd3db run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built successfully:
-
-- python38Packages.mypy-protobuf
-- python38Packages.ortools
-- python39Packages.mypy-protobuf
-- python39Packages.ortools
-
-  1 suggestion:
-
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/mypy-protobuf/default.nix:17:0:
-```
-   |
-17 |     description = "Generate mypy stub files from protobuf specs";
-   | ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117979
+base-commit: 25a75128d3e23ccb1801b542208e15295fa6dedf
