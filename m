@@ -1,56 +1,245 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitAndTools.git-bug: 0.7.1 -> 0.7.2
-Date: Mon, 29 Mar 2021 20:58:23 +0000
-Message-ID: <117978.patch.f8ae3ecd8a4a@nixpkgs.nixlore.dev>
-In-Reply-To: <117978@nixpkgs.nixlore.dev>
-References: <117978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pillow: 8.1.1 -> 8.1.2
+Date: Mon, 29 Mar 2021 21:02:02 +0000
+Message-ID: <117962.c809711801@nixpkgs.nixlore.dev>
+In-Reply-To: <117962@nixpkgs.nixlore.dev>
+References: <117962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117978/commits/f8ae3ecd8a4a5a80b29bd0ad4924627fa012709a
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117962#issuecomment-809711801
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2021-28955.
+Result of `nixpkgs-review pr 117962` at 2a2df528 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(cherry picked from commit 45cea67242b7cae37afa572fae35db6e12ea6809)
----
- .../git-and-tools/git-bug/default.nix                  | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+  11 packages marked as broken and skipped:
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-bug/default.nix b/pkgs/applications/version-management/git-and-tools/git-bug/default.nix
-index 44eba8c4b39c..59983172ee26 100644
---- a/pkgs/applications/version-management/git-and-tools/git-bug/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-bug/default.nix
-@@ -2,17 +2,17 @@
- 
- buildGoModule rec {
-   pname = "git-bug";
--  version = "0.7.1"; # the `rev` below pins the version of the source to get
--  rev = "2d64b85db71a17ff3277bbbf7ac9d8e81f8e416c";
-+  version = "0.7.2"; # the `rev` below pins the version of the source to get
-+  rev = "cc4a93c8ce931b1390c61035b888ad17110b7bd6";
- 
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "MichaelMure";
-     repo = "git-bug";
--    sha256 = "01ab3mlwh5g1vr3x85fppflg18gb8ip9mjfsp2b5rfigd9lxyyns";
-+    sha256 = "0r6wh0y1fj3d3fbbrzq5n9k6z94xvwqww3xfbslkgyrin5bmziiq";
-   };
- 
--  vendorSha256 = "0c8b47lj4wl3s21lm0vx4z7hznylm8c4fb8b8gxm278kn3zys607";
-+  vendorSha256 = "15hhsrwwjc4krfc2d0r15lys3vr9rb9xk62pan4jr9ycbv0dny90";
- 
-   doCheck = false;
- 
-@@ -32,7 +32,7 @@ buildGoModule rec {
-   meta = with stdenv.lib; {
-     description = "Distributed bug tracker embedded in Git";
-     homepage = "https://github.com/MichaelMure/git-bug";
--    license = licenses.gpl3;
-+    license = licenses.gpl3Only;
-     maintainers = with maintainers; [ royneary ];
-   };
- }
+- cassandra_2_1
+- cassandra_2_2
+- hadoop
+- hadoop_2_7
+- hadoop_2_8
+- hadoop_2_9
+- invoice2data
+- opentsdb
+- pig
+- spark
+- ...
+
+  872 packages skipped due to time constraints:
+
+- DisnixWebService
+- R
+- abcl
+- adapta-gtk-theme
+- adoptopenjdk-icedtea-web
+- alloy (alloy5)
+- alloy4
+- almonds
+- anki
+- ankisyncd
+- ...
+
+  25 packages built successfully:
+
+- actdiag (python38Packages.actdiag)
+- blockdiag (python38Packages.blockdiag)
+- imgp
+- nwdiag (python38Packages.nwdiag)
+- python38Packages.aafigure
+- python38Packages.bokeh
+- python38Packages.clint
+- python38Packages.colorcet
+- python38Packages.fabulous
+- python38Packages.handout
+- python38Packages.imageio
+- python38Packages.matplotlib
+- python38Packages.nose_progressive
+- python38Packages.piexif
+- python38Packages.pilkit
+- python38Packages.pillow
+- python38Packages.pillowfight
+- python38Packages.pyphotonfile
+- python38Packages.pypillowfight
+- python38Packages.pytest-mpl
+- python38Packages.qrcode
+- python38Packages.reportlab
+- seqdiag (python38Packages.seqdiag)
+- python38Packages.willow
+- python38Packages.xpybutil
+
+  19 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `libwebp`.
+Near pkgs/development/python-modules/pillow/default.nix:2:46:
+```
+  |
+2 | , olefile, freetype, libjpeg, zlib, libtiff, libwebp, tcl, lcms2, tk, libX11
+  |                                              ^
+```
+- warning: unused-argument
+
+Unused argument: `buildPythonPackage`.
+Near pkgs/development/python-modules/pillow/default.nix:1:16:
+```
+  |
+1 | { lib, stdenv, buildPythonPackage, fetchPypi, isPyPy, isPy3k
+  |                ^
+```
+- warning: unused-argument
+
+Unused argument: `stdenv`.
+Near pkgs/development/python-modules/pillow/default.nix:1:8:
+```
+  |
+1 | { lib, stdenv, buildPythonPackage, fetchPypi, isPyPy, isPy3k
+  |        ^
+```
+- warning: unused-argument
+
+Unused argument: `isPyPy`.
+Near pkgs/development/python-modules/pillow/default.nix:1:47:
+```
+  |
+1 | { lib, stdenv, buildPythonPackage, fetchPypi, isPyPy, isPy3k
+  |                                               ^
+```
+- warning: unused-argument
+
+Unused argument: `lcms2`.
+Near pkgs/development/python-modules/pillow/default.nix:2:60:
+```
+  |
+2 | , olefile, freetype, libjpeg, zlib, libtiff, libwebp, tcl, lcms2, tk, libX11
+  |                                                            ^
+```
+- warning: unused-argument
+
+Unused argument: `tk`.
+Near pkgs/development/python-modules/pillow/default.nix:2:67:
+```
+  |
+2 | , olefile, freetype, libjpeg, zlib, libtiff, libwebp, tcl, lcms2, tk, libX11
+  |                                                                   ^
+```
+- warning: unused-argument
+
+Unused argument: `numpy`.
+Near pkgs/development/python-modules/pillow/default.nix:3:44:
+```
+  |
+3 | , libxcb, openjpeg, libimagequant, pyroma, numpy, pytestCheckHook
+  |                                            ^
+```
+- warning: unused-argument
+
+Unused argument: `libX11`.
+Near pkgs/development/python-modules/pillow/default.nix:2:71:
+```
+  |
+2 | , olefile, freetype, libjpeg, zlib, libtiff, libwebp, tcl, lcms2, tk, libX11
+  |                                                                       ^
+```
+- warning: unused-argument
+
+Unused argument: `openjpeg`.
+Near pkgs/development/python-modules/pillow/default.nix:3:11:
+```
+  |
+3 | , libxcb, openjpeg, libimagequant, pyroma, numpy, pytestCheckHook
+  |           ^
+```
+- warning: unused-argument
+
+Unused argument: `pyroma`.
+Near pkgs/development/python-modules/pillow/default.nix:3:36:
+```
+  |
+3 | , libxcb, openjpeg, libimagequant, pyroma, numpy, pytestCheckHook
+  |                                    ^
+```
+- warning: unused-argument
+
+Unused argument: `libtiff`.
+Near pkgs/development/python-modules/pillow/default.nix:2:37:
+```
+  |
+2 | , olefile, freetype, libjpeg, zlib, libtiff, libwebp, tcl, lcms2, tk, libX11
+  |                                     ^
+```
+- warning: unused-argument
+
+Unused argument: `libxcb`.
+Near pkgs/development/python-modules/pillow/default.nix:3:3:
+```
+  |
+3 | , libxcb, openjpeg, libimagequant, pyroma, numpy, pytestCheckHook
+  |   ^
+```
+- warning: unused-argument
+
+Unused argument: `tcl`.
+Near pkgs/development/python-modules/pillow/default.nix:2:55:
+```
+  |
+2 | , olefile, freetype, libjpeg, zlib, libtiff, libwebp, tcl, lcms2, tk, libX11
+  |                                                       ^
+```
+- warning: unused-argument
+
+Unused argument: `pytestCheckHook`.
+Near pkgs/development/python-modules/pillow/default.nix:3:51:
+```
+  |
+3 | , libxcb, openjpeg, libimagequant, pyroma, numpy, pytestCheckHook
+  |                                                   ^
+```
+- warning: unused-argument
+
+Unused argument: `freetype`.
+Near pkgs/development/python-modules/pillow/default.nix:2:12:
+```
+  |
+2 | , olefile, freetype, libjpeg, zlib, libtiff, libwebp, tcl, lcms2, tk, libX11
+  |            ^
+```
+- warning: unused-argument
+
+Unused argument: `zlib`.
+Near pkgs/development/python-modules/pillow/default.nix:2:31:
+```
+  |
+2 | , olefile, freetype, libjpeg, zlib, libtiff, libwebp, tcl, lcms2, tk, libX11
+  |                               ^
+```
+- warning: unused-argument
+
+Unused argument: `olefile`.
+Near pkgs/development/python-modules/pillow/default.nix:2:3:
+```
+  |
+2 | , olefile, freetype, libjpeg, zlib, libtiff, libwebp, tcl, lcms2, tk, libX11
+  |   ^
+```
+- warning: unused-argument
+
+Unused argument: `libimagequant`.
+Near pkgs/development/python-modules/pillow/default.nix:3:21:
+```
+  |
+3 | , libxcb, openjpeg, libimagequant, pyroma, numpy, pytestCheckHook
+  |                     ^
+```
+- warning: unused-argument
+
+Unused argument: `libjpeg`.
+Near pkgs/development/python-modules/pillow/default.nix:2:22:
+```
+  |
+2 | , olefile, freetype, libjpeg, zlib, libtiff, libwebp, tcl, lcms2, tk, libX11
+  |                      ^
+```
