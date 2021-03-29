@@ -1,24 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] julia: cleanup/reorganisation
-Date: Mon, 29 Mar 2021 12:12:12 +0000
-Message-ID: <117881.rc603240661@nixpkgs.nixlore.dev>
-In-Reply-To: <117881.rc602938319@nixpkgs.nixlore.dev>
-References: <117881@nixpkgs.nixlore.dev> <117881.rc602938319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Support aarch64-android using minimal prebuilt components
+Date: Mon, 29 Mar 2021 12:14:12 +0000
+Message-ID: <117591.rc603241899@nixpkgs.nixlore.dev>
+In-Reply-To: <117591.rc601897982@nixpkgs.nixlore.dev>
+References: <117591@nixpkgs.nixlore.dev> <117591.rc601897982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117881#discussion_r603240661
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117591#discussion_r603241899
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/julia/stable.nix b/pkgs/development/compilers/julia/stable.nix
-> @@ -129,6 +123,8 @@ stdenv.mkDerivation rec {
->      export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}
->    '';
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -19441,6 +19446,8 @@ in
 >  
-> +  enableParallelBuilding = true;
+>    lkl = callPackage ../applications/virtualization/lkl { };
+>  
+> +  inherit (callPackages ../os-specific/linux/kernel-headers { })
+> +    makeLinuxHeaders;
+>    inherit (callPackages ../os-specific/linux/kernel-headers { })
+>      linuxHeaders;
 
-> Despite dontUseCMakeConfigure? 
-
-Apparently not https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/build-managers/cmake/setup-hook.sh#L125
+Done.
