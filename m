@@ -1,21 +1,27 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver: 21.0.0 -> 21.0.1
-Date: Sun, 28 Mar 2021 22:07:35 +0000
-Message-ID: <117145.c808967051@nixpkgs.nixlore.dev>
-In-Reply-To: <117145@nixpkgs.nixlore.dev>
-References: <117145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gatotray: init at 3.3
+Date: Mon, 29 Mar 2021 00:16:04 +0000
+Message-ID: <117224.rc602955786@nixpkgs.nixlore.dev>
+In-Reply-To: <117224.rc598721885@nixpkgs.nixlore.dev>
+References: <117224@nixpkgs.nixlore.dev> <117224.rc598721885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117145#issuecomment-808967051
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117224#discussion_r602955786
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117145` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/system/gatotray/default.nix b/pkgs/tools/system/gatotray/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> + }
+> +EOF
+> +  '';
+> +
+> +  nativeBuildInputs = [ pkgconfig ];
+> +  buildInputs = [ gdk_pixbuf gtk2 ];
+> +
+> +  dontConfigure = true;
 
-  1 package built:
-
-- dbeaver
-
-output works for me
+No
