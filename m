@@ -1,30 +1,23 @@
-From: "Dmitry Bogatov" <git#v1@kaction.cc>
+From: "polendri" <polendri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3.pkgs.mistune: add pythonImportsCheck
-Date: Mon, 29 Mar 2021 00:07:31 +0000
-Message-ID: <117917.patch.403481caf973@nixpkgs.nixlore.dev>
-In-Reply-To: <117917@nixpkgs.nixlore.dev>
-References: <117917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: pshendry -> polendri
+Date: Mon, 29 Mar 2021 00:12:27 +0000
+Message-ID: <117911.rc602955284@nixpkgs.nixlore.dev>
+In-Reply-To: <117911.rc602936467@nixpkgs.nixlore.dev>
+References: <117911@nixpkgs.nixlore.dev> <117911.rc602936467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117917/commits/403481caf97303ed3a0acc5a85983379c22049ed
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117911#discussion_r602955284
+X-GitHub-Login: polendri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mistune/common.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+> @@ -47,7 +47,7 @@ let
+>          description = "Open Source Continuous File Synchronization";
+>          changelog = "https://github.com/syncthing/syncthing/releases/tag/v${version}";
+>          license = licenses.mpl20;
+> -        maintainers = with maintainers; [ pshendry joko peterhoeg andrew-d ];
+> +        maintainers = with maintainers; [ joko peterhoeg andrew-d ];
 
-diff --git a/pkgs/development/python-modules/mistune/common.nix b/pkgs/development/python-modules/mistune/common.nix
-index e7290ebf8227..7aba4ade4141 100644
---- a/pkgs/development/python-modules/mistune/common.nix
-+++ b/pkgs/development/python-modules/mistune/common.nix
-@@ -9,6 +9,7 @@ buildPythonPackage rec {
-   };
- 
-   buildInputs = [ nose ];
-+  pythonImportsCheck = [ "mistune" ];
- 
-   meta = with lib; {
-     description = "The fastest markdown parser in pure Python";
+@cole-h Updated
