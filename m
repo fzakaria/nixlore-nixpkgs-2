@@ -1,47 +1,50 @@
-From: "Millian Poquet" <millian.poquet@inria.fr>
+From: "jack-michaud" <jack-michaud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simgrid: 3.26 -> 3.27
-Date: Mon, 29 Mar 2021 19:41:48 +0000
-Message-ID: <117970.patch.99a5de6ebcee@nixpkgs.nixlore.dev>
-In-Reply-To: <117970@nixpkgs.nixlore.dev>
-References: <117970@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python: mypy-protobuf: 1.23 -> 2.4
+Date: Mon, 29 Mar 2021 19:45:06 +0000
+Message-ID: <117971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117970/commits/99a5de6ebcee000d741174be09ff07c21bb88e61
-X-GitHub-Login: mpoquet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117971
+X-GitHub-Login: jack-michaud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/misc/simgrid/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Updates mypy-protobuf to the latest version.
+Note: The major version change drops compatibility with python <= 3.5
+https://github.com/dropbox/mypy-protobuf/blob/master/CHANGELOG.md
 
-diff --git a/pkgs/applications/science/misc/simgrid/default.nix b/pkgs/applications/science/misc/simgrid/default.nix
-index 771e79311c92..76937d19651b 100644
---- a/pkgs/applications/science/misc/simgrid/default.nix
-+++ b/pkgs/applications/science/misc/simgrid/default.nix
-@@ -18,14 +18,14 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "simgrid";
--  version = "3.26";
-+  version = "3.27";
- 
-   src = fetchFromGitLab {
-     domain = "framagit.org";
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0kwiggdjqjhjvmwb1m7hb9clvm3xz948fy5ia67dif2pakwad754";
-+    sha256 = "13nwsyk030fhl3srhpc28j5s6594z0m38606f4ygc4qhv9wxw011";
-   };
- 
-   nativeBuildInputs = [ cmake perl python3 boost valgrind ]
-@@ -105,6 +105,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://simgrid.org/";
-     license = licenses.lgpl2Plus;
-     maintainers = with maintainers; [ mickours mpoquet ];
--    platforms = ["x86_64-linux"];
-+    platforms = platforms.all;
-   };
- }
+###### Motivation for this change
+There are new features in the 2.4 version of this package (specifically protobuf optional field generation).
+
+###### Things done
+Updates `pkgs/development/python-modules/mypy-protobuf/default.nix`:
+- Increments version number
+- Updates `sha256` hash
+- Disables for python versions below 3.6.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python38Packages.mypy-protobuf
+- python38Packages.ortools
+- python39Packages.mypy-protobuf
+- python39Packages.ortools
+
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117971
+base-commit: 63be3d6498de5106aa88dc4bdb54dd806070d8d9
