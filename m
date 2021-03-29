@@ -1,38 +1,44 @@
-From: "Susan Potter" <me@susanpotter.net>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: add modRoot package option for building Go modules
+Subject: [PATCH 1/1] cosign: 0.1.0 -> 0.2.0
 Date: Mon, 29 Mar 2021 20:47:20 +0000
-Message-ID: <117975.patch.05d52bec3b11@nixpkgs.nixlore.dev>
-In-Reply-To: <117975@nixpkgs.nixlore.dev>
-References: <117975@nixpkgs.nixlore.dev>
+Message-ID: <117976.patch.b067647ead2b@nixpkgs.nixlore.dev>
+In-Reply-To: <117976@nixpkgs.nixlore.dev>
+References: <117976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117975/commits/05d52bec3b110121cc924fc2852f6195ce15276e
-X-GitHub-Login: mbbx6spp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117976/commits/b067647ead2b53de1addba91f808b83875697d3c
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Release notes:
+https://github.com/sigstore/cosign/releases/tag/v0.2.0
 ---
- doc/languages-frameworks/go.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/tools/security/cosign/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
-index b4228d9d313d..540fb3ab2c86 100644
---- a/doc/languages-frameworks/go.section.md
-+++ b/doc/languages-frameworks/go.section.md
-@@ -11,6 +11,7 @@ The function `buildGoModule` builds Go programs managed with Go modules. It buil
+diff --git a/pkgs/tools/security/cosign/default.nix b/pkgs/tools/security/cosign/default.nix
+index a49123aded27..c0ef3b7400a9 100644
+--- a/pkgs/tools/security/cosign/default.nix
++++ b/pkgs/tools/security/cosign/default.nix
+@@ -2,16 +2,16 @@
  
- In the following is an example expression using `buildGoModule`, the following arguments are of special significance to the function:
+ buildGoModule rec {
+   pname = "cosign";
+-  version = "0.1.0";
++  version = "0.2.0";
  
-+- `modRoot` : is the root directory where the `go.mod` and `go.sum` files are located.
- - `vendorSha256`: is the hash of the output of the intermediate fetcher derivation. `vendorSha256` can also take `null` as an input. When `null` is used as a value, rather than fetching the dependencies and vendoring them, we use the vendoring included within the source repo. If you'd like to not have to update this field on dependency changes, run `go mod vendor` in your source repo and set `vendorSha256 = null;`
- - `runVend`: runs the vend command to generate the vendor directory. This is useful if your code depends on c code and go mod tidy does not include the needed sources to build.
- 
-@@ -26,6 +27,7 @@ pet = buildGoModule rec {
-     sha256 = "0m2fzpqxk7hrbxsgqplkg7h2p7gv6s1miymv3gvw0cz039skag0s";
+   src = fetchFromGitHub {
+     owner = "sigstore";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0rgq29vi0h378j0bqs53gjgp246rqxfpk6rwskzrmawgry0zr8pk";
++    sha256 = "1zwb2q62ngb2zh1hasvq7r7pmrjlpgfhs5raibbhkxbk5kayvmii";
    };
  
-+  modRoot = ".";
-   vendorSha256 = "1879j77k96684wi554rkjxydrj8g3hpp0kvxz03sd8dmwr3lh83j";
+-  vendorSha256 = "0pcp3wdvwq06ajdfbgadyq0ipfj65n276hj88p5v6wqfn821ahd6";
++  vendorSha256 = "0nwbjaps4z5fhiknbj9pybxb6kgwb1vf2qhy0mzpycprf04q6g0v";
  
-   runVend = true;
+   subPackages = [ "cmd/cosign" ];
+ 
