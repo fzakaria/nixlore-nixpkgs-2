@@ -1,19 +1,19 @@
-From: "contrun" <contrun@users.noreply.github.com>
+From: "nornagon" <nornagon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pomerium: init at 0.13.3
-Date: Mon, 29 Mar 2021 11:02:50 +0000
-Message-ID: <108745.r623107829@nixpkgs.nixlore.dev>
-In-Reply-To: <108745@nixpkgs.nixlore.dev>
-References: <108745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/miniflux: add database.* options
+Date: Mon, 29 Mar 2021 22:06:39 +0000
+Message-ID: <108906.r623688798@nixpkgs.nixlore.dev>
+In-Reply-To: <108906@nixpkgs.nixlore.dev>
+References: <108906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108745#pullrequestreview-623107829
-X-GitHub-Login: contrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108906#pullrequestreview-623688798
+X-GitHub-Login: nornagon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks
+looks fine to me :)
 
-Reviewed-by: contrun <contrun@users.noreply.github.com>
+Reviewed-by: nornagon <nornagon@users.noreply.github.com>
