@@ -1,27 +1,20 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] nixos/github-runner: init at v2.277.1
-Date: Sun, 28 Mar 2021 22:21:22 +0000
-Message-ID: <116775.rc602941380@nixpkgs.nixlore.dev>
-In-Reply-To: <116775.rc602938989@nixpkgs.nixlore.dev>
-References: <116775@nixpkgs.nixlore.dev> <116775.rc602938989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lldb: Switch from llvmPackages_latest to llvmPackages
+Date: Mon, 29 Mar 2021 08:06:59 +0000
+Message-ID: <116736.c809167235@nixpkgs.nixlore.dev>
+In-Reply-To: <116736@nixpkgs.nixlore.dev>
+References: <116736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116775#discussion_r602941380
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116736#issuecomment-809167235
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/github-runner.nix b/nixos/modules/services/continuous-integration/github-runner.nix
-> @@ -0,0 +1,289 @@
-> [...]
-> +      type = types.nullOr types.str;
-> +      description = ''
-> +        Name of the runner to configure. Defaults to the hostname.
-> +
-> +        Changing this option triggers a new runner registration.
-> +      '';
-> +      example = "nixos";
-> +      default = null;
+> So basically the question is do we point the aliases for the individual LLVM packages to `llvmPackages` or `llvmPackages_latest`?
+> I guess `llvmPackages_latest` would make more sense (i.e. I'd need to change this PR) but I'm fine with both as long as it isn't a mix of both (which IMO only causes unnecessary problems and confusion).
+> 
+> I'd also like to move them to `pkgs/top-level/aliases.nix` to ensure they aren't used in Nixpkgs (they're convenient for users but IMO packages in Nixpkgs should use (mainly) `llvmPackages.stdenv`). Any objections?
 
-Good catch, thanks! Hopefully this is fixed in 9dcd2ec516fcf30f1c34afe4122a82306da5ef62.
+That makes sense to me.
