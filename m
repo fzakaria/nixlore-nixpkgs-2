@@ -1,47 +1,36 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "Masanori Ogino" <167209+omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rubyPackages.kramdown: 2.3.0 -> 2.3.1
-Date: Mon, 29 Mar 2021 22:53:04 +0000
-Message-ID: <117990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rubyPackages.kramdown: 2.3.0 -> 2.3.1
+Date: Mon, 29 Mar 2021 22:53:05 +0000
+Message-ID: <117990.patch.67963889df57@nixpkgs.nixlore.dev>
+In-Reply-To: <117990@nixpkgs.nixlore.dev>
+References: <117990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117990/commits/67963889df57eb92966623de301c6298ee678b46
 X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This fixes [CVE-2021-28834](https://nvd.nist.gov/vuln/detail/CVE-2021-28834).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  9 packages built:
-
-- rubyPackages.jekyll
-- rubyPackages.kramdown
-- rubyPackages.kramdown-parser-gfm
-- rubyPackages_2_7.jekyll
-- rubyPackages_2_7.kramdown
-- rubyPackages_2_7.kramdown-parser-gfm
-- rubyPackages_3_0.jekyll
-- rubyPackages_3_0.kramdown
-- rubyPackages_3_0.kramdown-parser-gfm
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Masanori Ogino <167209+omasanori@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117990
-base-commit: 299d054a7f5cc3d6d0e6731cea5bc4dc9ec2afdb
+ pkgs/top-level/ruby-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
+index 1268c43c0797..13e91d5b0f69 100644
+--- a/pkgs/top-level/ruby-packages.nix
++++ b/pkgs/top-level/ruby-packages.nix
+@@ -1238,10 +1238,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "1vmw752c26ny2jwl0npn0gbyqwgz4hdmlpxnsld9qi9xhk5b1qh7";
++      sha256 = "0jdbcjv4v7sj888bv3vc6d1dg4ackkh7ywlmn9ln2g9alk7kisar";
+       type = "gem";
+     };
+-    version = "2.3.0";
++    version = "2.3.1";
+   };
+   kramdown-parser-gfm = {
+     dependencies = ["kramdown"];
