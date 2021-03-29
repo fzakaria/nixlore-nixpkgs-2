@@ -1,32 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python3Packages.pyxbe: init at 0.0.2, python3Packages.angr: init at 9.0.5739
-Date: Mon, 29 Mar 2021 08:29:16 +0000
-Message-ID: <112434.c809182460@nixpkgs.nixlore.dev>
-In-Reply-To: <112434@nixpkgs.nixlore.dev>
-References: <112434@nixpkgs.nixlore.dev>
+Date: Mon, 29 Mar 2021 12:02:01 +0000
+Message-ID: <112434.rc603234798@nixpkgs.nixlore.dev>
+In-Reply-To: <112434.patch.2515b599ebbb@nixpkgs.nixlore.dev>
+References: <112434@nixpkgs.nixlore.dev> <112434.patch.2515b599ebbb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112434#issuecomment-809182460
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112434#discussion_r603234798
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112434` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
+> @@ -26,6 +26,11 @@ buildPythonPackage rec {
+>      pycparser
+>    ];
+>  
+> +  postPatch = ''
+> +    substituteInPlace pyvex_c/Makefile \
+> +      --replace "CC=${stdenv.cc.targetPrefix}gcc" "CC=${stdenv.cc.targetPrefix}cc"
 
-  14 packages built:
-
-- python38Packages.ailment
-- python38Packages.angr
-- python38Packages.archinfo
-- python38Packages.claripy
-- python38Packages.cle
-- python38Packages.pyvex
-- python38Packages.pyxbe
-- python39Packages.ailment
-- python39Packages.angr
-- python39Packages.archinfo
-- python39Packages.claripy
-- python39Packages.cle
-- python39Packages.pyvex
-- python39Packages.pyxbe
+```suggestion
+      --replace "CC=gcc" "CC=${stdenv.cc.targetPrefix}cc"
+```
+otherwise it will probably not match.
