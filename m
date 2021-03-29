@@ -1,15 +1,28 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.qtwebengine: fix source exceeding output limit
-Date: Mon, 29 Mar 2021 09:06:01 +0000
-Message-ID: <117923.c809208929@nixpkgs.nixlore.dev>
-In-Reply-To: <117923@nixpkgs.nixlore.dev>
-References: <117923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] carla: Fix NSM compatibility
+Date: Mon, 29 Mar 2021 09:07:11 +0000
+Message-ID: <117880.rc603129528@nixpkgs.nixlore.dev>
+In-Reply-To: <117880.rc602938093@nixpkgs.nixlore.dev>
+References: <117880@nixpkgs.nixlore.dev> <117880.rc602938093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117923#issuecomment-809208929
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117880#discussion_r603129528
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also tested for reproducibility a couple times with `nix-build --check` and it seems to be.
+> diff --git a/pkgs/applications/audio/carla/default.nix b/pkgs/applications/audio/carla/default.nix
+> @@ -67,6 +67,11 @@ stdenv.mkDerivation rec {
+>          --prefix PATH : "$program_PATH:${which}/bin" \
+>          --set PYTHONNOUSERSITE true
+>      done
+> +
+> +    # Hardcode --with-appname argument to `carla` since python wrapper is being wrapped again by QT wrapper.
+
+I suggest you use `buildPythonApplication` and set
+```
+preFixup = ''
+  makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+'';
+```
