@@ -1,52 +1,57 @@
-From: "Leo Maroni" <git@em0lar.de>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/grafana: add socket configuration option
-Date: Mon, 29 Mar 2021 14:06:10 +0000
-Message-ID: <117941.patch.c1625974651b@nixpkgs.nixlore.dev>
-In-Reply-To: <117941@nixpkgs.nixlore.dev>
-References: <117941@nixpkgs.nixlore.dev>
+Subject: onboard: No status icon in GNOME3
+Date: Mon, 29 Mar 2021 14:08:13 +0000
+Message-ID: <117942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117941/commits/c1625974651b6516a74152e53932620d494e185d
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117942
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/monitoring/grafana.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+**Describe the bug**
+When using [Onboard][1] onscreen keyboard with GNOME3 on NixOS, no status icon is shown. In particular i see no way to quit the application without killing it in terminal. (Update: after changing some settings, I managed to display the keyboard in a window with a title bar, so now at least I can quit it with the title bar button.)
 
-diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
-index 88727e70ee32..86e306ab404a 100644
---- a/nixos/modules/services/monitoring/grafana.nix
-+++ b/nixos/modules/services/monitoring/grafana.nix
-@@ -15,6 +15,7 @@ let
-     SERVER_PROTOCOL = cfg.protocol;
-     SERVER_HTTP_ADDR = cfg.addr;
-     SERVER_HTTP_PORT = cfg.port;
-+    SERVER_SOCKET = cfg.socket;
-     SERVER_DOMAIN = cfg.domain;
-     SERVER_ROOT_URL = cfg.rootUrl;
-     SERVER_STATIC_ROOT_PATH = cfg.staticRootPath;
-@@ -291,6 +292,12 @@ in {
-       type = types.int;
-     };
- 
-+    socket = mkOption {
-+      description = "Listening socket.";
-+      default = "/run/grafana/grafana.sock";
-+      type = types.str;
-+    };
-+
-     domain = mkOption {
-       description = "The public facing domain name used to access grafana from a browser.";
-       default = "localhost";
-@@ -622,6 +629,8 @@ in {
-       serviceConfig = {
-         WorkingDirectory = cfg.dataDir;
-         User = "grafana";
-+        RuntimeDirectory = "grafana";
-+        RuntimeDirectoryMode = "0755";
-       };
-       preStart = ''
-         ln -fs ${cfg.package}/share/grafana/conf ${cfg.dataDir}
+[1]: https://launchpad.net/onboard
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Start the application and see no icon even after enabling  [AppIndicator Support][2] and trying different settings in Onboard Settings.
+
+**Expected behavior**
+The status icon should appear.
+
+**Additional context**
+1. Under Ubuntu on the same machine, the Onboard's status icon appears next to [Caffeine][3]'s status icon.
+2. VLC and Zoom show status icons under NixOS when [AppIndicator Support][2] GNOME shell extension is enabled, but not Onboard.
+
+[2]: https://extensions.gnome.org/extension/615/appindicator-support/
+[3]: https://extensions.gnome.org/extension/517/caffeine/
+
+**Notify maintainers**
+@johnramsden
+
+**Metadata**
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.107-hardened1, NixOS, 20.09.3613.34f85de51bb (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(alexey): `"unstable-21.05pre278688.c0e88185200"`
+ - channels(root): `"nixos-20.09.3613.34f85de51bb"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+  onboard
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/117942
