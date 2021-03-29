@@ -1,36 +1,38 @@
-From: "titanous" <titanous@users.noreply.github.com>
+From: "Jonathan Rudenberg" <jonathan@titanous.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux: enable AQTION
-Date: Mon, 29 Mar 2021 18:17:51 +0000
-Message-ID: <117959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux: enable AQTION
+Date: Mon, 29 Mar 2021 18:17:52 +0000
+Message-ID: <117959.patch.de22f41a2f2e@nixpkgs.nixlore.dev>
+In-Reply-To: <117959@nixpkgs.nixlore.dev>
+References: <117959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117959/commits/de22f41a2f2ee569638a61a9dfda0fba739ba9b5
 X-GitHub-Login: titanous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This enables the atlantic module that provides the driver for aQuantia
+AQtion AQC107/AQC108 chipset, which is an increasingly common 10G NIC
+embedded in motherboards and available on various PCI cards.
 
-###### Motivation for this change
-
-This enables the `atlantic` module that provides the driver for aQuantia AQtion AQC107/AQC108 chipset, which is an increasingly common 10G NIC embedded in motherboards and available on various PCI cards.
-
-Enabling this driver by default ensures that the installation experience is smooth and doesn't involve building a new kernel on another machine.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Enabling this driver by default ensures that the installation experience
+is smooth and doesn't involve building a new kernel on another machine.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117959
-base-commit: 4344033bacde594f05c076e139dd4b968cd04154
+ pkgs/os-specific/linux/kernel/common-config.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 7ba05d132932..3936ed0751a3 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -204,6 +204,9 @@ let
+       MPTCP           = whenAtLeast "5.6" yes;
+       MPTCP_IPV6      = whenAtLeast "5.6" yes;
+       INET_MPTCP_DIAG = whenAtLeast "5.9" (mkDefault module);
++
++      # enable driver for aQuantia AQC107/AQC108, a common 10G NIC chipset
++      AQTION = whenAtLeast "4.11" module;
+     };
+ 
+     wireless = {
