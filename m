@@ -1,27 +1,37 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxkbcommon: build with wayland support tools
-Date: Mon, 29 Mar 2021 06:09:03 +0000
-Message-ID: <117656.rc603033460@nixpkgs.nixlore.dev>
-In-Reply-To: <117656.rc602177949@nixpkgs.nixlore.dev>
-References: <117656@nixpkgs.nixlore.dev> <117656.rc602177949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt5.qtwebengine: fix source exceeding output limit
+Date: Mon, 29 Mar 2021 06:09:27 +0000
+Message-ID: <117923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117656#discussion_r603033460
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117923
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libxkbcommon/default.nix b/pkgs/development/libraries/libxkbcommon/default.nix
-> @@ -21,17 +20,15 @@ stdenv.mkDerivation rec {
-> [...]
->    outputs = [ "out" "dev" "doc" ];
->  
-> -  nativeBuildInputs = [ meson ninja pkg-config yacc doxygen ]
-> -    ++ lib.optional withWaylandSupport wayland;
-> -  buildInputs = [ xkeyboard_config libxcb libxml2 ]
-> -    ++ lib.optionals withWaylandSupport [ wayland wayland-protocols ];
-> +  nativeBuildInputs = [ meson ninja pkg-config yacc doxygen ];
-> +  buildInputs = [ xkeyboard_config libxcb libxml2 wayland wayland-protocols ];
+###### Motivation for this change
 
-Everything builds fine here without `nativeBuildInputs` - (with and without the `withWaylandSupport` flag). How would you reproduce the problem?
+This hack reduces the source derivation size from 3.7G to 450M by
+removing the src/3rparty submodule .git directory and compressing
+the whole directory. This is needed to avoid the 2G limit on hydra.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc: @vcunat
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117923
+base-commit: 1d177b4536e4cbf7e135e268f0282b359ffaaa22
