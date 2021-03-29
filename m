@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Adding LDCad Package
-Date: Sun, 21 Mar 2021 03:44:13 +0000
-Message-ID: <92293.closed.1616298253@nixpkgs.nixlore.dev>
-In-Reply-To: <92293@nixpkgs.nixlore.dev>
-References: <92293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] g810-led: init at 0.4.2
+Date: Mon, 29 Mar 2021 23:22:40 +0000
+Message-ID: <92119.c809789609@nixpkgs.nixlore.dev>
+In-Reply-To: <92119@nixpkgs.nixlore.dev>
+References: <92119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92293
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92119#issuecomment-809789609
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing because I am not using the package anymore and don't have the time to maintain it.
