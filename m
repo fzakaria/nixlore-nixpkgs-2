@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ombi: init at 4.0.1292
-Date: Mon, 29 Mar 2021 22:43:58 +0000
-Message-ID: <117946.rc603660705@nixpkgs.nixlore.dev>
-In-Reply-To: <117946.patch.a364121ef903@nixpkgs.nixlore.dev>
-References: <117946@nixpkgs.nixlore.dev> <117946.patch.a364121ef903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] KDE Frameworks 5.80 and Applications 20.12.3
+Date: Mon, 29 Mar 2021 22:44:11 +0000
+Message-ID: <117947.c809761896@nixpkgs.nixlore.dev>
+In-Reply-To: <117947@nixpkgs.nixlore.dev>
+References: <117947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117946#discussion_r603660705
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117947#issuecomment-809761896
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ombi.nix b/nixos/modules/services/misc/ombi.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +with lib;
-> +
-> +let cfg = config.services.ombi;
-> +
-> +in {
-> +  options = {
-> +    services.ombi = {
-> +      enable = mkEnableOption "Ombi";
-
-Maybe you want to include a link to https://docs.ombi.app/info/reverse-proxy/ 🤷‍♂️
+Mixed this in with my work-in-progress plasma mobile branch and things still seem to work just as well as they did before hand. For all that's worth.
