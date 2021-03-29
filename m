@@ -1,33 +1,52 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leo Maroni" <git@em0lar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/grafana: add socket configuration option
-Date: Mon, 29 Mar 2021 14:06:09 +0000
-Message-ID: <117941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/grafana: add socket configuration option
+Date: Mon, 29 Mar 2021 14:06:10 +0000
+Message-ID: <117941.patch.c1625974651b@nixpkgs.nixlore.dev>
+In-Reply-To: <117941@nixpkgs.nixlore.dev>
+References: <117941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117941/commits/c1625974651b6516a74152e53932620d494e185d
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Grafana supports unixsockets instead of HTTP listeners. With this PR using them is possible in an easy way with only changing `services.grafana.protocol` to `"socket"`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117941
-base-commit: 42ed94c543db83113215398477347e93fbe737e3
+ nixos/modules/services/monitoring/grafana.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
+index 88727e70ee32..86e306ab404a 100644
+--- a/nixos/modules/services/monitoring/grafana.nix
++++ b/nixos/modules/services/monitoring/grafana.nix
+@@ -15,6 +15,7 @@ let
+     SERVER_PROTOCOL = cfg.protocol;
+     SERVER_HTTP_ADDR = cfg.addr;
+     SERVER_HTTP_PORT = cfg.port;
++    SERVER_SOCKET = cfg.socket;
+     SERVER_DOMAIN = cfg.domain;
+     SERVER_ROOT_URL = cfg.rootUrl;
+     SERVER_STATIC_ROOT_PATH = cfg.staticRootPath;
+@@ -291,6 +292,12 @@ in {
+       type = types.int;
+     };
+ 
++    socket = mkOption {
++      description = "Listening socket.";
++      default = "/run/grafana/grafana.sock";
++      type = types.str;
++    };
++
+     domain = mkOption {
+       description = "The public facing domain name used to access grafana from a browser.";
+       default = "localhost";
+@@ -622,6 +629,8 @@ in {
+       serviceConfig = {
+         WorkingDirectory = cfg.dataDir;
+         User = "grafana";
++        RuntimeDirectory = "grafana";
++        RuntimeDirectoryMode = "0755";
+       };
+       preStart = ''
+         ln -fs ${cfg.package}/share/grafana/conf ${cfg.dataDir}
