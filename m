@@ -1,30 +1,23 @@
-From: "Philip Munksgaard" <philip@munksgaard.me>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bitwarden_rs: Fix failing integration tests
-Date: Mon, 29 Mar 2021 10:53:12 +0000
-Message-ID: <117931.patch.4f4de201612f@nixpkgs.nixlore.dev>
-In-Reply-To: <117931@nixpkgs.nixlore.dev>
-References: <117931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxkbcommon: build with wayland support tools
+Date: Mon, 29 Mar 2021 10:54:24 +0000
+Message-ID: <117656.rc603197148@nixpkgs.nixlore.dev>
+In-Reply-To: <117656.patch.3d3b4e69f103@nixpkgs.nixlore.dev>
+References: <117656@nixpkgs.nixlore.dev> <117656.patch.3d3b4e69f103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117931/commits/4f4de201612f50ea6ed4c8cc8d06ef6d61097a53
-X-GitHub-Login: Munksgaard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117656#discussion_r603197148
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/bitwarden.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/libraries/libxkbcommon/default.nix b/pkgs/development/libraries/libxkbcommon/default.nix
+> @@ -21,8 +31,7 @@ stdenv.mkDerivation rec {
+>  
+>    outputs = [ "out" "dev" "doc" ];
+>  
+> -  nativeBuildInputs = [ meson ninja pkg-config yacc doxygen ]
+> -    ++ lib.optional withWaylandSupport wayland;
 
-diff --git a/nixos/tests/bitwarden.nix b/nixos/tests/bitwarden.nix
-index 5345c7245d00..3813a1f70f96 100644
---- a/nixos/tests/bitwarden.nix
-+++ b/nixos/tests/bitwarden.nix
-@@ -113,6 +113,7 @@ let
-                   driver.find_element_by_css_selector('input#masterPasswordRetype').send_keys(
-                     '${userPassword}'
-                   )
-+                  driver.find_element_by_css_selector('input#acceptPolicies').click()
- 
-                   driver.find_element_by_xpath("//button[contains(., 'Submit')]").click()
- 
+I think we want to keep this.
