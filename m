@@ -1,27 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ombi: init at 4.0.1292
-Date: Mon, 29 Mar 2021 22:49:06 +0000
-Message-ID: <117946.rc603662839@nixpkgs.nixlore.dev>
-In-Reply-To: <117946.patch.a364121ef903@nixpkgs.nixlore.dev>
-References: <117946@nixpkgs.nixlore.dev> <117946.patch.a364121ef903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agate: 3.0.0 -> 3.0.1
+Date: Mon, 29 Mar 2021 22:49:44 +0000
+Message-ID: <117988.c809768372@nixpkgs.nixlore.dev>
+In-Reply-To: <117988@nixpkgs.nixlore.dev>
+References: <117988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117946#discussion_r603662839
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117988#issuecomment-809768372
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ombi.nix b/nixos/modules/services/misc/ombi.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    systemd.tmpfiles.rules = [
-> +      "d '${cfg.dataDir}' 0700 ${cfg.user} ${cfg.group} - -"
-> +    ];
-> +
-> +    systemd.services.ombi = {
+Result of `nixpkgs-review pr 117988` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-What about users interested in [alternate databases](https://docs.ombi.app/info/alternate-databases/)?
+  1 package built:
+
+- agate
