@@ -1,36 +1,38 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pillow: 8.1.1 -> 8.1.2
-Date: Mon, 29 Mar 2021 18:31:10 +0000
-Message-ID: <117962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pillow: 8.1.1 -> 8.1.2
+Date: Mon, 29 Mar 2021 18:31:11 +0000
+Message-ID: <117962.patch.2a2df5288e6b@nixpkgs.nixlore.dev>
+In-Reply-To: <117962@nixpkgs.nixlore.dev>
+References: <117962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117962/commits/2a2df5288e6b34e45fbe668da7f741b56c64a553
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2021-27921
-https://nvd.nist.gov/vuln/detail/CVE-2021-27922
-https://nvd.nist.gov/vuln/detail/CVE-2021-27923
-
-Confusing that the CVE states "Pillow before 8.1.1" is vulnerable, but the pillow release notes themselves say it's fixed by 8.1.2. Probably a miscommunication when filing the CVE.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/117962
-base-commit: 4da7569841a53b444ce43a448db54b946d5b9520
+ pkgs/development/python-modules/pillow/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
+index 02611c5a9255..5fef39ebef07 100644
+--- a/pkgs/development/python-modules/pillow/default.nix
++++ b/pkgs/development/python-modules/pillow/default.nix
+@@ -5,13 +5,13 @@
+ 
+ import ./generic.nix (rec {
+   pname = "Pillow";
+-  version = "8.1.1";
++  version = "8.1.2";
+ 
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "086g7nhv52wclrwnzbzs2x3nvyzs2hfq1bvgivsrp5f7r7wiiz7n";
++    sha256 = "0i7w0fi24za3naz3k3qav6lrhf034nzdy6m9025djlj80476cz5h";
+   };
+ 
+   meta = with lib; {
