@@ -1,19 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SeraphyBR" <SeraphyBR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] backport python3Packages.furl: fix build
-Date: Mon, 29 Mar 2021 16:40:29 +0000
-Message-ID: <117950.r623434646@nixpkgs.nixlore.dev>
-In-Reply-To: <117950@nixpkgs.nixlore.dev>
-References: <117950@nixpkgs.nixlore.dev>
+Subject: Add g810-led
+Date: Mon, 29 Mar 2021 16:42:20 +0000
+Message-ID: <117951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117950#pullrequestreview-623434646
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117951
+X-GitHub-Login: SeraphyBR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When backporting changes, please follow https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#backporting-changes.
+**Project description**
+Linux led controller for Logitech G213, G410, G413, G512, G513, G610, G810, G815, G910 and GPRO Keyboards.
 
-Namely, you should be doing `git cherry-pick -x <rev>` from a commit that has already landed in master. If the branches have diverged, you may alter the commit or add another commit to ensure that the package is able to still evaluate and build
+**Metadata**
 
-Also, the target branch should be `release-20.09`
+* homepage URL: https://github.com/MatMoul/g810-led
+* source URL: https://github.com/MatMoul/g810-led
+* license: gpl3
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/117951
