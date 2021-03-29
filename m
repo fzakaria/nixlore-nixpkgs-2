@@ -1,62 +1,62 @@
 From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] protoc-gen-twirp_swagger: init at unstable-2021-03-29
-Date: Mon, 29 Mar 2021 15:08:06 +0000
-Message-ID: <117944.patch.61457d04ef8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] protoc-gen-twirp_typescript: init at unstable-2021-03-29
+Date: Mon, 29 Mar 2021 15:08:07 +0000
+Message-ID: <117944.patch.71423755c7a0@nixpkgs.nixlore.dev>
 In-Reply-To: <117944@nixpkgs.nixlore.dev>
 References: <117944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117944/commits/61457d04ef8d530c21d4a01b5fda9d13de389253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117944/commits/71423755c7a09a994a1346a68ea7c0195c3e6ed6
 X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../protoc-gen-twirp_swagger/default.nix      | 24 +++++++++++++++++++
+ .../protoc-gen-twirp_typescript/default.nix   | 24 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
  2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/tools/protoc-gen-twirp_swagger/default.nix
+ create mode 100644 pkgs/development/tools/protoc-gen-twirp_typescript/default.nix
 
-diff --git a/pkgs/development/tools/protoc-gen-twirp_swagger/default.nix b/pkgs/development/tools/protoc-gen-twirp_swagger/default.nix
+diff --git a/pkgs/development/tools/protoc-gen-twirp_typescript/default.nix b/pkgs/development/tools/protoc-gen-twirp_typescript/default.nix
 new file mode 100644
-index 000000000000..3348759c0113
+index 000000000000..2aabe3bcce6e
 --- /dev/null
-+++ b/pkgs/development/tools/protoc-gen-twirp_swagger/default.nix
++++ b/pkgs/development/tools/protoc-gen-twirp_typescript/default.nix
 @@ -0,0 +1,24 @@
 +{ lib, buildGoModule, fetchFromGitHub }:
 +
 +buildGoModule {
-+  pname = "protoc-gen-twirp_swagger";
++  pname = "protoc-gen-twirp_typescript";
 +  version = "unstable-2021-03-29";
 +
 +  src = fetchFromGitHub {
-+    owner = "elliots";
-+    repo = "protoc-gen-twirp_swagger";
-+    rev = "f21ef47d69e37c1602a7fb26146de05c092d30b6";
-+    sha256 = "sha256-uHU15NbHK7SYgNS3VK21H/OqDo/JyyTZdXw3i9lsgLY=";
++    owner = "larrymyers";
++    repo = "protoc-gen-twirp_typescript";
++    rev = "97fd63e543beb2d9f6a90ff894981affe0f2faf1";
++    sha256 = "sha256-LfF/n96LwRX8aoPHzCRI/QbDmZR9yMhE5yGhFAqa8nA=";
 +  };
 +
-+  vendorSha256 = "sha256-g0+9l83Fc0XPzsZAKjLBrjD+tv2+Fot57hcilqAhOZk=";
++  vendorSha256 = "sha256-WISWuq1neVX4xQkoamc6FznZahOQHwgkYmERJF40OFQ=";
 +
 +  subPackages = [ "." ];
 +
 +  meta = with lib; {
-+    description = "Swagger generator for twirp";
-+    homepage = "https://github.com/elliots/protoc-gen-twirp_swagger";
-+    license = licenses.bsd3;
++    description = "Protobuf Plugin for Generating a Twirp Typescript Client";
++    homepage = "https://github.com/larrymyers/protoc-gen-twirp_typescript";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ jojosch ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cba1b9ce8fad..886c5463d5d1 100644
+index 886c5463d5d1..73f5dcfd6609 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -263,6 +263,8 @@ in
+@@ -265,6 +265,8 @@ in
  
-   protoc-gen-twirp_php = callPackage ../development/tools/protoc-gen-twirp_php { };
+   protoc-gen-twirp_swagger = callPackage ../development/tools/protoc-gen-twirp_swagger { };
  
-+  protoc-gen-twirp_swagger = callPackage ../development/tools/protoc-gen-twirp_swagger { };
++  protoc-gen-twirp_typescript = callPackage ../development/tools/protoc-gen-twirp_typescript { };
 +
    ptags = callPackage ../development/tools/misc/ptags { };
  
