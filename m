@@ -1,27 +1,22 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensnitch: init at 1.3.6
-Date: Mon, 29 Mar 2021 07:26:50 +0000
-Message-ID: <117893.rc603065812@nixpkgs.nixlore.dev>
-In-Reply-To: <117893.rc603064230@nixpkgs.nixlore.dev>
-References: <117893@nixpkgs.nixlore.dev> <117893.rc603064230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.qtwebengine: fix source exceeding output limit
+Date: Mon, 29 Mar 2021 07:33:09 +0000
+Message-ID: <117923.r622934739@nixpkgs.nixlore.dev>
+In-Reply-To: <117923@nixpkgs.nixlore.dev>
+References: <117923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117893#discussion_r603065812
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117923#pullrequestreview-622934739
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/opensnitch/daemon.nix b/pkgs/tools/networking/opensnitch/daemon.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    (fetchpatch {
-> +      name = "dont-require-config-in-etc.patch";
-> +      url = "https://github.com/evilsocket/opensnitch/commit/8a3f63f36aa92658217bbbf46d39e6d20b2c0791.patch";
-> +      sha256 = "sha256-WkwjKTQZppR0nqvRO4xiQoKZ307NvuUwoRx+boIpuTg=";
-> +    })
-> +  ];
-> +
-> +  sourceRoot = "source/daemon";
+Changes requested.
 
-nice, thanks!
+```
+hash mismatch in fixed-output derivation '/nix/store/ac35g59cncv16lh79dzgkdqpvkz6y011-qtwebengine-a059e74.tar.gz':
+  wanted: sha256:0646fk8gg6lcsp1c50is9jcvr7yifn508709jgds90cnvzzb42mx
+  got:    sha256:1bgymdia4r1rknd92anxsr13d3xkcgq4xr89y6syi9v25f4nb7fb
+```
+Maybe the tar/gz creation isn't deterministic; I don't know.
