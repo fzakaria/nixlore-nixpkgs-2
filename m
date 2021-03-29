@@ -1,21 +1,15 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sway: 1.5 -> 1.6; wlroots: 1.12 -> 1.13
-Date: Sat, 27 Mar 2021 15:25:41 +0000
-Message-ID: <116544.c808749223@nixpkgs.nixlore.dev>
-In-Reply-To: <116544@nixpkgs.nixlore.dev>
-References: <116544@nixpkgs.nixlore.dev>
+Subject: Re: supercollider: Another instance of "Could not load the Qt platform plugin"
+Date: Mon, 29 Mar 2021 15:57:39 +0000
+Message-ID: <116548.c809498471@nixpkgs.nixlore.dev>
+In-Reply-To: <116548@nixpkgs.nixlore.dev>
+References: <116548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116544#issuecomment-808749223
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116548#issuecomment-809498471
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> feel free to already squash\rebase it if you have time.
-
-Okay, I'll see what I can do
-
-> **Edit: Oh, bad bot... :o :D**
-
-🤭
+Please refer to the Nixpkgs manual [section](https://nixos.org/manual/nixpkgs/stable/#sec-language-qt) about packaging Qt applications, particularly the section labeled "Locating runtime dependencies" regarding `wrapQtAppsHook`.
