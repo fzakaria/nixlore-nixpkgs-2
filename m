@@ -1,19 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zdns: init at 20210327-8c53210
-Date: Mon, 29 Mar 2021 22:55:12 +0000
-Message-ID: <117989.c809774740@nixpkgs.nixlore.dev>
-In-Reply-To: <117989@nixpkgs.nixlore.dev>
-References: <117989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] webkitgtk: 2.30.6 -> 2.32.0
+Date: Mon, 29 Mar 2021 23:02:24 +0000
+Message-ID: <117991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117989#issuecomment-809774740
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117991
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117989` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built:
+https://webkitgtk.org/security/WSA-2021-0003.html
 
-- zdns
+https://webkitgtk.org/2021/03/26/webkitgtk2.32.0-released.html
+
+Fixes: CVE-2021-1788, CVE-2021-1844, CVE-2021-1871
+
+Tested epiphany and midori.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117991
+base-commit: 299d054a7f5cc3d6d0e6731cea5bc4dc9ec2afdb
