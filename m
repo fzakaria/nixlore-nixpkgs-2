@@ -1,17 +1,15 @@
-From: "ldesgoui" <ldesgoui@users.noreply.github.com>
+From: "b12f" <b12f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discord requires upgrade to 0.0.12
-Date: Thu, 25 Mar 2021 20:21:11 +0000
-Message-ID: <97828.c807415546@nixpkgs.nixlore.dev>
-In-Reply-To: <97828@nixpkgs.nixlore.dev>
-References: <97828@nixpkgs.nixlore.dev>
+Subject: Re: gpg path of pinentry listed by nixos is not installed ...
+Date: Mon, 29 Mar 2021 12:56:03 +0000
+Message-ID: <97861.c809354390@nixpkgs.nixlore.dev>
+In-Reply-To: <97861@nixpkgs.nixlore.dev>
+References: <97861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97828#issuecomment-807415546
-X-GitHub-Login: ldesgoui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97861#issuecomment-809354390
+X-GitHub-Login: b12f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think there is a good resolution for this problem within the constraints of `nixpkgs` and its infrastructure limitations at the moment, we have discussed this at length at this point, there is no real point to keep this issue open.
-The "easy" solution at the moment is installing from `archive/master.tar.gz` whenever the update PR is merged.
-A potential solution is writing a script that manages a pin locally.
+Has anyone gotten gpg to work? I'm completely blocked, unable to encrypt/decrypt anything. An added problem is mentioned in https://github.com/nix-community/home-manager/pull/887, where even if pinentry would work, the `--homedir` appears to break the existing `gpg-agent` that is found anyway, and it starts a new one in the `--homedir` directory. I can't imagine all of the nix community just working around this, am I doing something wrong?
