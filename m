@@ -1,42 +1,24 @@
-From: "Jack Michaud" <jack@lomz.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python: mypy-protobuf: 1.23 -> 2.4
-Date: Mon, 29 Mar 2021 19:45:07 +0000
-Message-ID: <117971.patch.ab3dd3dbc2c1@nixpkgs.nixlore.dev>
-In-Reply-To: <117971@nixpkgs.nixlore.dev>
-References: <117971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pg8000: 1.18.0 -> 1.19.0
+Date: Mon, 29 Mar 2021 19:46:11 +0000
+Message-ID: <117969.c809663431@nixpkgs.nixlore.dev>
+In-Reply-To: <117969@nixpkgs.nixlore.dev>
+References: <117969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117971/commits/ab3dd3dbc2c1a11f13077d40cc34d38fdae0305e
-X-GitHub-Login: jack-michaud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117969#issuecomment-809663431
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BREAKING CHANGE: Dropping compatibility with python <= 3.5
-https://github.com/dropbox/mypy-protobuf/blob/master/CHANGELOG.md
----
- pkgs/development/python-modules/mypy-protobuf/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 117969` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/mypy-protobuf/default.nix b/pkgs/development/python-modules/mypy-protobuf/default.nix
-index 69178edb6919..6c6ea7b7b1c9 100644
---- a/pkgs/development/python-modules/mypy-protobuf/default.nix
-+++ b/pkgs/development/python-modules/mypy-protobuf/default.nix
-@@ -1,12 +1,14 @@
--{ lib, fetchPypi, buildPythonApplication, protobuf }:
-+{ lib, fetchPypi, buildPythonApplication, protobuf, pythonOlder }:
- 
- buildPythonApplication rec {
-   pname = "mypy-protobuf";
--  version = "1.23";
-+  version = "2.4";
-+
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "cf79c77e828a2de9bdc74b43ad4abd4c2a3a30f0471b46e9b4e01b9877f166fb";
-+    sha256 = "77e10c476cdd3ee14535c2357e64deac6b1a69f33eb500d795b064acda48c66f";
-   };
- 
-   propagatedBuildInputs = [ protobuf ];
+  6 packages built:
+
+- python38Packages.pg8000
+- python38Packages.scramp
+- python38Packages.testing-postgresql
+- python39Packages.pg8000
+- python39Packages.scramp
+- python39Packages.testing-postgresql
