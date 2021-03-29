@@ -1,99 +1,184 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_xterm:_366_=E2=86=92_367?=
-Date: Mon, 29 Mar 2021 14:44:27 +0000
-Message-ID: <117943.c809438557@nixpkgs.nixlore.dev>
-In-Reply-To: <117943@nixpkgs.nixlore.dev>
-References: <117943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pypandoc: vendor patches, test w/o pandoc-citeproc
+Date: Mon, 29 Mar 2021 14:46:10 +0000
+Message-ID: <117938.c809439903@nixpkgs.nixlore.dev>
+In-Reply-To: <117938@nixpkgs.nixlore.dev>
+References: <117938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117943#issuecomment-809438557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117938#issuecomment-809439903
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117943` at 9f227c8e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 117938` at c73d9fb0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  5 packages built successfully:
+  3 packages built successfully:
 
-- crowbar
-- herbstluftwm
-- notion
-- tigervnc
-- xterm
+- apostrophe
+- python38Packages.pypandoc
+- python39Packages.pypandoc
 
-  3 suggestions:
+  8 suggestions:
 
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-makeWrapper is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
 
-Near pkgs/applications/terminal-emulators/xterm/default.nix:17:3:
+Near pkgs/applications/editors/apostrophe/default.nix:48:5:
 ```
    |
-17 |   buildInputs = [
-   |   ^
+48 |     license = licenses.gpl3;
+   |     ^
 ```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+- warning: meson-cmake <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/meson-cmake.md>
 
-pkg-config is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+Meson uses CMake as a fallback dependency resolution method and it likely is not necessary here. The message about cmake not being found is purely informational.
 
-Near pkgs/applications/terminal-emulators/xterm/default.nix:17:3:
+Near pkgs/applications/editors/apostrophe/default.nix:26:3:
 ```
    |
-17 |   buildInputs = [
+26 |   nativeBuildInputs = [ meson ninja cmake pkg-config desktop-file-utils
    |   ^
 ```
 - warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
 
 Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/applications/terminal-emulators/xterm/default.nix:34:15:
+Near pkgs/development/python-modules/pypandoc/default.nix:17:5:
 ```
    |
-34 |   patches = [ ./sixel-256.support.patch ]
-   |               ^
+17 |     (substituteAll {
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/development/python-modules/pypandoc/default.nix:21:5:
+```
+   |
+21 |     ./skip-tests.patch
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/development/python-modules/pypandoc/default.nix:22:5:
+```
+   |
+22 |     ./new-pandoc-headings.patch
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/development/python-modules/pypandoc/default.nix:17:5:
+```
+   |
+17 |     (substituteAll {
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/development/python-modules/pypandoc/default.nix:21:5:
+```
+   |
+21 |     ./skip-tests.patch
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/development/python-modules/pypandoc/default.nix:22:5:
+```
+   |
+22 |     ./new-pandoc-headings.patch
+   |     ^
 ```
 --------
 
-Result of `nixpkgs-review pr 117943` at 9f227c8e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 117938` at c73d9fb0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages built successfully:
+  3 packages built successfully:
 
-- crowbar
-- herbstluftwm
-- notion
-- playonlinux
-- tigervnc
-- xterm
+- apostrophe
+- python38Packages.pypandoc
+- python39Packages.pypandoc
 
-  3 suggestions:
+  8 suggestions:
 
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+- warning: meson-cmake <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/meson-cmake.md>
 
-pkg-config is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+Meson uses CMake as a fallback dependency resolution method and it likely is not necessary here. The message about cmake not being found is purely informational.
 
-Near pkgs/applications/terminal-emulators/xterm/default.nix:17:3:
+Near pkgs/applications/editors/apostrophe/default.nix:26:3:
 ```
    |
-17 |   buildInputs = [
+26 |   nativeBuildInputs = [ meson ninja cmake pkg-config desktop-file-utils
    |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/editors/apostrophe/default.nix:48:5:
+```
+   |
+48 |     license = licenses.gpl3;
+   |     ^
 ```
 - warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
 
 Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/applications/terminal-emulators/xterm/default.nix:34:15:
+Near pkgs/development/python-modules/pypandoc/default.nix:17:5:
 ```
    |
-34 |   patches = [ ./sixel-256.support.patch ]
-   |               ^
+17 |     (substituteAll {
+   |     ^
 ```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
 
-makeWrapper is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/applications/terminal-emulators/xterm/default.nix:17:3:
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/development/python-modules/pypandoc/default.nix:21:5:
 ```
    |
-17 |   buildInputs = [
-   |   ^
+21 |     ./skip-tests.patch
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/development/python-modules/pypandoc/default.nix:22:5:
+```
+   |
+22 |     ./new-pandoc-headings.patch
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/development/python-modules/pypandoc/default.nix:17:5:
+```
+   |
+17 |     (substituteAll {
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/development/python-modules/pypandoc/default.nix:21:5:
+```
+   |
+21 |     ./skip-tests.patch
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/development/python-modules/pypandoc/default.nix:22:5:
+```
+   |
+22 |     ./new-pandoc-headings.patch
+   |     ^
 ```
