@@ -1,15 +1,17 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tachyon: disable threading on aarch64 to avoid sage test hangs
-Date: Mon, 29 Mar 2021 13:50:25 +0000
-Message-ID: <117465.c809393070@nixpkgs.nixlore.dev>
-In-Reply-To: <117465@nixpkgs.nixlore.dev>
-References: <117465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: Add Loop Hero dependencies
+Date: Mon, 29 Mar 2021 14:08:48 +0000
+Message-ID: <117287.c809407088@nixpkgs.nixlore.dev>
+In-Reply-To: <117287@nixpkgs.nixlore.dev>
+References: <117287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117465#issuecomment-809393070
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117287#issuecomment-809407088
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timokau I am not in a hurry at all to get this merged as I don't even have access to an aarch64 system, but I thought I'd send a "this is ready (for feedback, at least)" ping just because you probably got a billion emails from my force pushes while this PR was still a draft. This fixes Sage aarch64 tests on ofBorg.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/steam-game-cant-find-libcrypto-so-1-1-even-though-its-in-steam-run/12201/5
