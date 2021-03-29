@@ -1,21 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Automatically update nodePackages
-Date: Mon, 29 Mar 2021 11:12:42 +0000
-Message-ID: <112831.c809294966@nixpkgs.nixlore.dev>
-In-Reply-To: <112831@nixpkgs.nixlore.dev>
-References: <112831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: provide a deterministically built gcc
+Date: Mon, 29 Mar 2021 12:26:41 +0000
+Message-ID: <112928.c809336063@nixpkgs.nixlore.dev>
+In-Reply-To: <112928@nixpkgs.nixlore.dev>
+References: <112928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112831#issuecomment-809294966
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112928#issuecomment-809336063
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am too in favor of automated updates to all node packages but I never thought it would be acceptable in Nixpkgs, I also don't think this should go through the PR bottle neck as suggested here but I understand why it's a sensitive issue in Nixpkgs. Hence I created:
+> If you look at the `gzip` example linked in https://github.com/bmwiedemann/theunreproduciblepackage/tree/master/pgo you find that there is a way to make Profile-Guided-Optimizations deterministic without shipping pre-recorded profiling data.
+> You 'only' need to ensure that everything that happens in the profiling run is 100% deterministic.
+> gcc's profiling run includes compiling of gcc, so it might be easier to replace that with a carefully crafted script, that covers most relevant code in a fully deterministic way.
 
-https://gitlab.com/doronbehar/nixNodeJSPkgs
-
-Which is a flake that runs automatic updates via GitLab's CI and commits them directly. It's still not ready for an official announcement yet, because it fails to build the only package I'm interested in due to https://github.com/svanderburg/node2nix/issues/233 .
-
-I also want the update to run every day, because the package I wish to build there gets a new release every 1-2 days: https://github.com/balena-io/balena-cli/releases .
+We have something like that in nixpkgs actually: The [foot derivation](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/terminal-emulators/foot/default.nix) supports PGO, but the build is made deterministic by generating the profiling data in the same way each time (by using a fixed seed for the random inputs generated for the profiling information collection). From my testing this makes the build deterministic as PGO doesn't seem to take timing information into account. ~~I'm not sure however if the PGO build can also be reproducible or if the output would (deterministically) differ between different machines.~~
