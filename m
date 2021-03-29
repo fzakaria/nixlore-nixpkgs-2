@@ -1,17 +1,27 @@
-From: "mroi" <mroi@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Allowing NixOS VM's to be run on macOS
-Date: Tue, 23 Mar 2021 08:51:34 +0000
-Message-ID: <108984.c804728415@nixpkgs.nixlore.dev>
-In-Reply-To: <108984@nixpkgs.nixlore.dev>
-References: <108984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koules: init at 1.4
+Date: Mon, 29 Mar 2021 14:46:29 +0000
+Message-ID: <108990.rc603357215@nixpkgs.nixlore.dev>
+In-Reply-To: <108990.patch.03b659b9b25f@nixpkgs.nixlore.dev>
+References: <108990@nixpkgs.nixlore.dev> <108990.patch.03b659b9b25f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108984#issuecomment-804728415
-X-GitHub-Login: mroi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108990#discussion_r603357215
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ported [the original 9p patchset](https://patchew.org/QEMU/cover.1529196703.git.keno@juliacomputing.com/) (mentioned earlier in this thread) to QEMU 5.2.0. In initial tests, 9p support on Darwin appears to be working.
+> diff --git a/pkgs/games/koules/default.nix b/pkgs/games/koules/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +  postPatch = ''
+> +    # We do not want to depend on that particular font to be available in the
+> +    # xserver, hence substitute it by a font which is always available
+> +    sed -ie 's:-schumacher-clean-bold-r-normal--8-80-75-75-c-80-\*iso\*:fixed:' xlib/init.c
+> +  '';
+> +
+> +  preBuild = ''
+> +    cp xkoules.6 xkoules.man
 
-But this is a large change that should probably go to upstream and not to Nixpkgs. If you want to try anyways: https://github.com/mroi/nixpkgs/commit/839559b486d4c4dbd911a0f13a3b2d319b942cd5
+Why is this line needed, if the line on installPhase copies the original one?
