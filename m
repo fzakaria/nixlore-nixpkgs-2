@@ -1,24 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tachyon: disable threading on aarch64 to avoid sage test hangs
-Date: Mon, 29 Mar 2021 19:43:36 +0000
-Message-ID: <117465.rc603564913@nixpkgs.nixlore.dev>
-In-Reply-To: <117465.rc603548540@nixpkgs.nixlore.dev>
-References: <117465@nixpkgs.nixlore.dev> <117465.rc603548540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zabbix: 3.0.31 -> 3.0.32, 4.0.26 -> 4.0.29, 5.0.5 -> 5.0.9
+Date: Mon, 29 Mar 2021 20:45:56 +0000
+Message-ID: <117304.c809701821@nixpkgs.nixlore.dev>
+In-Reply-To: <117304@nixpkgs.nixlore.dev>
+References: <117304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117465#discussion_r603564913
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117304#issuecomment-809701821
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tachyon/default.nix b/pkgs/development/libraries/tachyon/default.nix
-> @@ -36,8 +36,8 @@ stdenv.mkDerivation rec {
->    '';
->    arch = if stdenv.hostPlatform.system == "x86_64-linux"   then "linux-64-thr"  else
->           if stdenv.hostPlatform.system == "i686-linux"     then "linux-thr"     else
-> -         if stdenv.hostPlatform.system == "aarch64-linux"  then "linux-arm-thr" else
-> -         if stdenv.hostPlatform.system == "armv7l-linux"   then "linux-arm-thr" else
-> +         if stdenv.hostPlatform.system == "aarch64-linux"  then "linux-arm"     else
-
-Good idea, I've added a comment. Thanks!
+@GrahamcOfBorg eval
