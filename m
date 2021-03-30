@@ -1,37 +1,19 @@
-From: "Stig Palmquist" <stig@stig.io>
+From: "svrana" <svrana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.NetNetmask: 1.9104 -> 2.0001
-Date: Tue, 30 Mar 2021 18:38:25 +0000
-Message-ID: <118095.patch.53c80b92fec9@nixpkgs.nixlore.dev>
-In-Reply-To: <118095@nixpkgs.nixlore.dev>
-References: <118095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3-ratiosplit: init at 0.1.0
+Date: Tue, 30 Mar 2021 18:50:21 +0000
+Message-ID: <118094.c810495925@nixpkgs.nixlore.dev>
+In-Reply-To: <118094@nixpkgs.nixlore.dev>
+References: <118094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118095/commits/53c80b92fec95420e05ce08b95fff9f15bf49bcb
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118094#issuecomment-810495925
+X-GitHub-Login: svrana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7941adcaf304c46ae2bb52e0f61b4bc96eb015d9)
----
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 118094` [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index e47979590c8d..545939b296c3 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -14539,10 +14539,10 @@ let
- 
-   NetNetmask = buildPerlPackage {
-     pname = "Net-Netmask";
--    version = "1.9104";
-+    version = "2.0001";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/J/JM/JMASLAK/Net-Netmask-1.9104.tar.gz";
--      sha256 = "17li2svymz49az35xl6galp4b9qcnb985gzklhikkvkn9da6rz3y";
-+      url = "mirror://cpan/authors/id/J/JM/JMASLAK/Net-Netmask-2.0001.tar.gz";
-+      sha256 = "0waiix46wv93a5zzjjv7ypdnfdf7lizwrhx12128rcvzcvw6wd8p";
-     };
-     buildInputs = [ Test2Suite TestUseAllModules ];
-     meta = {
+  1 package built:
+
+- i3-ratiosplit
