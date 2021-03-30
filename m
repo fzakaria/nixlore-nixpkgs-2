@@ -1,17 +1,36 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocamlPackages: init a bunch of libraries for the MirageOS xen target
-Date: Tue, 30 Mar 2021 16:31:39 +0000
-Message-ID: <118066.c810405458@nixpkgs.nixlore.dev>
-In-Reply-To: <118066@nixpkgs.nixlore.dev>
-References: <118066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt5.qtwebengine: fix Qt version number in cmake
+Date: Tue, 30 Mar 2021 16:34:52 +0000
+Message-ID: <118084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118066#issuecomment-810405458
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118084
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [mirage/mirage#969](https://github.com/mirage/mirage/issues/969) [mirage/mirage#1195](https://github.com/mirage/mirage/issues/1195) also make me begin to understand the pkg-config might duplicate functionality for the OCaml -> OCaml case (vs OCaml -> C or C -> OCaml case), and why they thus might want to get rid of it.
+###### Motivation for this change
 
-Yep, I talked to them on IRC and basically they want to use `dune` for everything in MirageOS 4 including stub libs for the freestanding stuff. That should be no problem as `dune` is pretty well-behaved in my experience. Apparently the use of `pkg-config` was only introduced because `dune` used to automatically pass some “default” `CFLAGS` including `-fPIC`, so they `pkg-config` was introduced as an alternative way of passing `CFLAGS` around
+This fixes the build failures in packages depending on qtwebengine and
+using cmake to find the Qt dependencies (like libsForQt5.messagelib).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @dotlambda @petabyteboy
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118084
+base-commit: 779ef0a43dca70763e23187b476db5e1c1326c54
