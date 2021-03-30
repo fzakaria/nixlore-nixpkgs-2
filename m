@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "glittershark" <glittershark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jrnl: 2.7.1 -> 2.8
-Date: Tue, 30 Mar 2021 14:27:39 +0000
-Message-ID: <117994.merged.1617114459@nixpkgs.nixlore.dev>
-In-Reply-To: <117994@nixpkgs.nixlore.dev>
-References: <117994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ryujinx & yuzu-{mainline,early-access}: bump
+Date: Tue, 30 Mar 2021 14:27:48 +0000
+Message-ID: <117995.rc604149336@nixpkgs.nixlore.dev>
+In-Reply-To: <117995.patch.3bf401f2482d@nixpkgs.nixlore.dev>
+References: <117995@nixpkgs.nixlore.dev> <117995.patch.3bf401f2482d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117994
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117995#discussion_r604149336
+X-GitHub-Login: glittershark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d895d487f8748278c0dc568d4886431256e41804.
+> diff --git a/pkgs/misc/emulators/ryujinx/updater.sh b/pkgs/misc/emulators/ryujinx/updater.sh
+> @@ -1,10 +1,32 @@
+> [...]
+>  deps_file="$(realpath "./deps.nix")"
+>  
+> +nix-prefetch-git https://github.com/ryujinx/ryujinx --quiet > repo_info
+> +new_hash="$(cat repo_info | jq -r ".sha256")"
+> +new_rev="$(cat repo_info | jq -r ".rev")"
+> +rm repo_info
+> +
+> +new_version="$(curl -s https://ci.appveyor.com/api/projects/gdkchan/ryujinx/branch/master | grep -Po '"version":.*?[^\\]",' | sed  's/"version":"\(.*\)",/\1/')"
+
+breaking this out into multiple lines would be nice
