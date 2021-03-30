@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasabiwallet: 1.1.12.5 -> 1.1.12.6
-Date: Tue, 30 Mar 2021 20:01:28 +0000
-Message-ID: <118107.patch.ad21bad7eeeb@nixpkgs.nixlore.dev>
-In-Reply-To: <118107@nixpkgs.nixlore.dev>
-References: <118107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh: 1.7.0 -> 1.8.0
+Date: Tue, 30 Mar 2021 20:04:56 +0000
+Message-ID: <118104.merged.1617134696@nixpkgs.nixlore.dev>
+In-Reply-To: <118104@nixpkgs.nixlore.dev>
+References: <118104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118107/commits/ad21bad7eeebea547e61aa123d1948cf5c9f203b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118104
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/wasabiwallet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/blockchains/wasabiwallet/default.nix b/pkgs/applications/blockchains/wasabiwallet/default.nix
-index e86d145bdf41..2fa16e3a8993 100644
---- a/pkgs/applications/blockchains/wasabiwallet/default.nix
-+++ b/pkgs/applications/blockchains/wasabiwallet/default.nix
-@@ -24,11 +24,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "wasabiwallet";
--  version = "1.1.12.5";
-+  version = "1.1.12.6";
- 
-   src = fetchurl {
-     url = "https://github.com/zkSNACKs/WalletWasabi/releases/download/v${version}/Wasabi-${version}.tar.gz";
--    sha256 = "sha256-6KIsSsCAyZ6uYSbDBIKdtM4adGOttvJ78obCptcd57s=";
-+    sha256 = "sha256-ZkX77J6wqO1muEKX81KlwIriftjw8oskYUnVYA0WSPI=";
-   };
- 
-   dontBuild = true;
+Merged into master as 7248f89da2dab8bca3a9f4f11d0407d0c8e25e89.
