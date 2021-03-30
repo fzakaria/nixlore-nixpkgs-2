@@ -1,98 +1,131 @@
 From: "stuebinm" <stuebinm@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] nixos/nextcloud: allow more declarative config
-Date: Tue, 30 Mar 2021 18:27:55 +0000
-Message-ID: <118093.patch.4ca2f27a60e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] nixos/nextcloud: add test for declaratively defined redis
+Date: Tue, 30 Mar 2021 18:27:56 +0000
+Message-ID: <118093.patch.fb389cb0dbe9@nixpkgs.nixlore.dev>
 In-Reply-To: <118093@nixpkgs.nixlore.dev>
 References: <118093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118093/commits/4ca2f27a60e28504be679204e672756fa9bd9d82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118093/commits/fb389cb0dbe94b08733d4c875e6c38ae2b25748d
 X-GitHub-Login: stuebinm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds two options to the nextcloud module, with the aim of allowing
-the entirety of `config.php` to be set declaratively:
-1. `services.nextcloud.extraOptions`, which takes free-form options
-   given as an attribute set, and reads them in via json from the php
-   side (which lets us prevent syntax errors in php, if not key errors –
-   given the full length of nextcloud's potential options, I don't think
-   specifying them all via Nix is a viable option)
-2. `services.nextcloud.secretFile`, which takes a path to a json file
-   specifying options which a user may want to keep secret and not add
-   to their nix store; this file is read in the same way on startup by
-   php, and may even overwrite options set in some other way.
+This is based on the test using redis and postgresql, but it does not
+require any imperative configuration after startup; everything is defined
+via Nix instead.
 ---
- nixos/modules/services/web-apps/nextcloud.nix | 44 +++++++++++++++++++
- 1 file changed, 44 insertions(+)
+ .../nextcloud/with-declarative-redis.nix      | 103 ++++++++++++++++++
+ 1 file changed, 103 insertions(+)
+ create mode 100644 nixos/tests/nextcloud/with-declarative-redis.nix
 
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index 9a541aba6e43..0777c4f671d0 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -367,6 +367,32 @@ in {
-         The nextcloud-occ program preconfigured to target this Nextcloud instance.
-       '';
-     };
+diff --git a/nixos/tests/nextcloud/with-declarative-redis.nix b/nixos/tests/nextcloud/with-declarative-redis.nix
+new file mode 100644
+index 000000000000..49df1f6c87c8
+--- /dev/null
++++ b/nixos/tests/nextcloud/with-declarative-redis.nix
+@@ -0,0 +1,103 @@
++import ../make-test-python.nix ({ pkgs, ...}: let
++  adminpass = "hunter2";
++  adminuser = "custom-admin-username";
++in {
++  name = "nextcloud-with-declarative-redis";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ eqyiel ];
++  };
 +
-+    extraOptions = mkOption {
-+      type = with types; attrsOf anything;
-+      default = {};
-+      description = ''
-+        Extra options which should be appended to nextcloud's config.php file.
-+      '';
-+      example = {
-+        redis = {
++  nodes = {
++    # The only thing the client needs to do is download a file.
++    client = { ... }: {};
++
++    nextcloud = { config, pkgs, ... }: {
++      networking.firewall.allowedTCPPorts = [ 80 ];
++
++      services.nextcloud = {
++        enable = true;
++        hostName = "nextcloud";
++        caching = {
++          apcu = false;
++          redis = true;
++          memcached = false;
++        };
++        config = {
++          dbtype = "pgsql";
++          dbname = "nextcloud";
++          dbuser = "nextcloud";
++          dbhost = "/run/postgresql";
++          inherit adminuser;
++          adminpassFile = toString (pkgs.writeText "admin-pass-file" ''
++            ${adminpass}
++          '');
++        };
++
++        extraOptions.redis = {
 +          host = "/run/redis/redis.sock";
 +          port = 0;
 +          dbindex = 0;
 +          password = "secret";
 +          timeout = 1.5;
 +        };
++        extraOptions.memcache = {
++          local = "\OC\Memcache\Redis";
++          locking = "\OC\Memcache\Redis";
++        };
++      };
++
++      services.redis = {
++        enable = true;
++      };
++
++      systemd.services.nextcloud-setup= {
++        requires = ["postgresql.service"];
++        after = [
++          "postgresql.service"
++        ];
++      };
++
++      services.postgresql = {
++        enable = true;
++        ensureDatabases = [ "nextcloud" ];
++        ensureUsers = [
++          { name = "nextcloud";
++            ensurePermissions."DATABASE nextcloud" = "ALL PRIVILEGES";
++          }
++        ];
 +      };
 +    };
++  };
 +
-+    secretFile = mkOption {
-+      type = types.nullOr types.str;
-+      default = null;
-+      description = ''
-+        Secret options which will be appended to nextcloud's config.php file (written as JSON, in the same
-+        form as the `extraOptions` option), for example '{"redis":{"password":"secret","timeout"=2}}'.
-+      '';
-+    };
-   };
- 
-   config = mkIf cfg.enable (mkMerge [
-@@ -457,6 +483,19 @@ in {
-                 return trim(file_get_contents($file));
-               }
-             ''}
-+            ${optionalString (cfg.secretFile != null) ''
-+              function nix_read_secrets() {
-+                $file = "${cfg.secretFile}";
-+                if (!file_exists($file)) {
-+                  throw new \RuntimeException(sprintf(
-+                    "Cannot start Nextcloud, secrets file %s set by NixOS doesn't exist!",
-+                    $file
-+                  ));
-+                }
++  testScript = let
++    withRcloneEnv = pkgs.writeScript "with-rclone-env" ''
++      #!${pkgs.runtimeShell}
++      export RCLONE_CONFIG_NEXTCLOUD_TYPE=webdav
++      export RCLONE_CONFIG_NEXTCLOUD_URL="http://nextcloud/remote.php/webdav/"
++      export RCLONE_CONFIG_NEXTCLOUD_VENDOR="nextcloud"
++      export RCLONE_CONFIG_NEXTCLOUD_USER="${adminuser}"
++      export RCLONE_CONFIG_NEXTCLOUD_PASS="$(${pkgs.rclone}/bin/rclone obscure ${adminpass})"
++      "''${@}"
++    '';
++    copySharedFile = pkgs.writeScript "copy-shared-file" ''
++      #!${pkgs.runtimeShell}
++      echo 'hi' | ${pkgs.rclone}/bin/rclone rcat nextcloud:test-shared-file
++    '';
 +
-+                return json_decode(file_get_contents($file));
-+              }
-+            ''}
-             $CONFIG = [
-               'apps_paths' => [
-                 [ 'path' => '${cfg.home}/apps', 'url' => '/apps', 'writable' => false ],
-@@ -480,6 +519,11 @@ in {
-               'trusted_proxies' => ${writePhpArrary (c.trustedProxies)},
-               ${optionalString (c.defaultPhoneRegion != null) "'default_phone_region' => '${c.defaultPhoneRegion}',"}
-             ];
-+
-+            $EXTRACONFIG = json_decode('${builtins.toJSON cfg.extraOptions}', true);
-+
-+            array_push($CONFIG, $EXTRACONFIG);
-+            ${optionalString (cfg.secretFile != null) "array_push($CONFIG, nix_read_secrets());"}
-           '';
-           occInstallCmd = let
-             dbpass = if c.dbpassFile != null
++    diffSharedFile = pkgs.writeScript "diff-shared-file" ''
++      #!${pkgs.runtimeShell}
++      diff <(echo 'hi') <(${pkgs.rclone}/bin/rclone cat nextcloud:test-shared-file)
++    '';
++  in ''
++    start_all()
++    nextcloud.wait_for_unit("multi-user.target")
++    nextcloud.succeed("curl -sSf http://nextcloud/login")
++    nextcloud.succeed(
++        "${withRcloneEnv} ${copySharedFile}"
++    )
++    client.wait_for_unit("multi-user.target")
++    client.succeed(
++        "${withRcloneEnv} ${diffSharedFile}"
++    )
++  '';
++})
