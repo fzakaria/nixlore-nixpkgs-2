@@ -1,31 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] innernet: init at 1.0.0
-Date: Tue, 30 Mar 2021 07:53:28 +0000
-Message-ID: <118007.rc603864769@nixpkgs.nixlore.dev>
-In-Reply-To: <118007.patch.be13d6aa35c6@nixpkgs.nixlore.dev>
-References: <118007@nixpkgs.nixlore.dev> <118007.patch.be13d6aa35c6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] carla: Fix NSM compatibility
+Date: Tue, 30 Mar 2021 07:54:19 +0000
+Message-ID: <117880.c810001658@nixpkgs.nixlore.dev>
+In-Reply-To: <117880@nixpkgs.nixlore.dev>
+References: <117880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118007#discussion_r603864769
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117880#issuecomment-810001658
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/innernet/default.nix b/pkgs/tools/networking/innernet/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "tonarino";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "sha256-BaOeZ/bliakY7K9qibfaQOw9w1aInn5vfAjW8vLzv9w=";
-> +  };
-> +  LLVM_CONFIG_PATH = "${lib.getBin llvmPackages.llvm}/bin/llvm-config";
-
-```suggestion
-  };
-
-  LLVM_CONFIG_PATH = "${lib.getBin llvmPackages.llvm}/bin/llvm-config";
+Actually, I'm thinking we should apply similar patches to all executables of carla:
+```
+$ grep -ri appname
+.carla-wrapped:exec $PYTHON "$INSTALL_PREFIX"/share/carla/carla --with-appname="$0" --with-libprefix="$INSTALL_PREFIX" "$@"
+.carla-patchbay-wrapped:exec $PYTHON "$INSTALL_PREFIX"/share/carla/carla-patchbay --with-appname="$0" --with-libprefix="$INSTALL_PREFIX" "$@"
+.carla-jack-single-wrapped:exec $PYTHON "$INSTALL_PREFIX"/share/carla/carla-jack-single --with-appname="$0" --with-libprefix="$INSTALL_PREFIX" "$@"
+.carla-jack-multi-wrapped:exec $PYTHON "$INSTALL_PREFIX"/share/carla/carla-jack-multi --with-appname="$0" --with-libprefix="$INSTALL_PREFIX" "$@"
+.carla-control-wrapped:exec $PYTHON "$INSTALL_PREFIX"/share/carla/carla-control --with-appname="$0" --with-libprefix="$INSTALL_PREFIX" "$@"
+.carla-osc-gui-wrapped:INSTALL_ARGS="--with-appname="${0}""
+.carla-rack-wrapped:exec $PYTHON "$INSTALL_PREFIX"/share/carla/carla-rack --with-appname="$0" --with-libprefix="$INSTALL_PREFIX" "$@"
 ```
