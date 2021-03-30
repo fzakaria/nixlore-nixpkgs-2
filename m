@@ -1,34 +1,36 @@
-From: "ilian" <ilian@users.noreply.github.com>
+From: "ilian" <ilian@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] reaper: 6.25 -> 6.28
-Date: Tue, 30 Mar 2021 13:10:51 +0000
-Message-ID: <118061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] reaper: 6.25 -> 6.28
+Date: Tue, 30 Mar 2021 13:10:52 +0000
+Message-ID: <118061.patch.05065605f6f3@nixpkgs.nixlore.dev>
+In-Reply-To: <118061@nixpkgs.nixlore.dev>
+References: <118061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118061/commits/05065605f6f3406bdba7cf15dd380f597ac2a18f
 X-GitHub-Login: ilian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update Reaper to version 6.28.
-
-Changelog: https://www.reaper.fm/whatsnew.txt
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118061
-base-commit: 1b1faeb2dbbfd138bf42a0c64ed7dbbd336a5831
+ pkgs/applications/audio/reaper/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/reaper/default.nix b/pkgs/applications/audio/reaper/default.nix
+index 19def55a15c2..ccf9e15ef201 100644
+--- a/pkgs/applications/audio/reaper/default.nix
++++ b/pkgs/applications/audio/reaper/default.nix
+@@ -15,11 +15,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "reaper";
+-  version = "6.25";
++  version = "6.28";
+ 
+   src = fetchurl {
+     url = "https://www.reaper.fm/files/${lib.versions.major version}.x/reaper${builtins.replaceStrings ["."] [""] version}_linux_x86_64.tar.xz";
+-    sha256 = "0i1idlr4ar28wvwcvwn9hqzb63kki1x1995cr87a9slxfa7zcshb";
++    hash = "sha256-38HSjR+rQWPzMOjq1abLn/MP3DCz5YzBg0v2kBsQmR4=";
+   };
+ 
+   nativeBuildInputs = [ autoPatchelfHook makeWrapper ];
