@@ -1,15 +1,18 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zabbix.agent2: minor cleanup
-Date: Tue, 30 Mar 2021 03:04:06 +0000
-Message-ID: <117982.merged.1617073446@nixpkgs.nixlore.dev>
-In-Reply-To: <117982@nixpkgs.nixlore.dev>
-References: <117982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jq: add configuration option to disable regex support
+Date: Tue, 30 Mar 2021 03:05:30 +0000
+Message-ID: <117895.c809869994@nixpkgs.nixlore.dev>
+In-Reply-To: <117895@nixpkgs.nixlore.dev>
+References: <117895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117982
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117895#issuecomment-809869994
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32c2087987ac9d4f13d80780d97ee6038ffacdc9.
+Okay, looks like I applied all suggestions:
+
+ * patch is downloaded from github
+ * autoreconfHook is run unconditionally
