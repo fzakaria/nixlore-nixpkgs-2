@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pyosmium:_3.1.0_=E2=86=92_3.1.3?=
-Date: Tue, 30 Mar 2021 15:18:40 +0000
-Message-ID: <117887.merged.1617117520@nixpkgs.nixlore.dev>
-In-Reply-To: <117887@nixpkgs.nixlore.dev>
-References: <117887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dasel: 1.13.5 -> 1.13.6
+Date: Tue, 30 Mar 2021 15:19:13 +0000
+Message-ID: <118040.c810348590@nixpkgs.nixlore.dev>
+In-Reply-To: <118040@nixpkgs.nixlore.dev>
+References: <118040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117887
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118040#issuecomment-810348590
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36a4bbd3b981b25bfd3f130ee69f7fc76d4cdfcf.
+Result of `nixpkgs-review pr 118040` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- dasel
