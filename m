@@ -1,21 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gmni{,srv}: init at 2021-03-26
-Date: Tue, 30 Mar 2021 12:31:18 +0000
-Message-ID: <118056.rc604051752@nixpkgs.nixlore.dev>
-In-Reply-To: <118056.patch.b79f866f8831@nixpkgs.nixlore.dev>
-References: <118056@nixpkgs.nixlore.dev> <118056.patch.b79f866f8831@nixpkgs.nixlore.dev>
+Date: Tue, 30 Mar 2021 12:31:20 +0000
+Message-ID: <118056.r624195715@nixpkgs.nixlore.dev>
+In-Reply-To: <118056@nixpkgs.nixlore.dev>
+References: <118056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118056#discussion_r604051752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118056#pullrequestreview-624195715
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/gemini/gmnisrv/default.nix b/pkgs/servers/gemini/gmnisrv/default.nix
-> @@ -0,0 +1,22 @@
-> +{stdenv, lib, fetchFromSourcehut, pkg-config, openssl, mailcap, scdoc}:
+Changes requested.
 
-```suggestion
-{ stdenv, lib, fetchFromSourcehut, pkg-config, openssl, mailcap, scdoc }:
-```
+if you are using mailcap just for mime-types it can be replaced with https://github.com/NixOS/nixpkgs/blob/master/pkgs/data/misc/mime-types/default.nix.
