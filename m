@@ -1,28 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] giph: Init at 1.1.1
-Date: Tue, 30 Mar 2021 06:59:16 +0000
-Message-ID: <117960.rc603831091@nixpkgs.nixlore.dev>
-In-Reply-To: <117960.rc603668847@nixpkgs.nixlore.dev>
-References: <117960@nixpkgs.nixlore.dev> <117960.rc603668847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra-unstable: 2021-03-10 -> 2021-03-29
+Date: Tue, 30 Mar 2021 06:59:18 +0000
+Message-ID: <117981.merged.1617087558@nixpkgs.nixlore.dev>
+In-Reply-To: <117981@nixpkgs.nixlore.dev>
+References: <117981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117960#discussion_r603831091
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117981
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/giph/default.nix b/pkgs/applications/video/giph/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +    withSlop
-> +    slop
-> +  ++ lib.optional
-> +    withNotify
-> +    libnotify
-> +  ++ lib.optional
-> +    withPgrep
-> +    procps;
-
-Baesd on your PR, I just shouldn't specify them at all in the buildInputs?
-Only import them in the first line?
+Merged into master as ac84e1f49c9cf3d2562b714aa4dc1959f57de8a5.
