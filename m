@@ -1,54 +1,33 @@
-From: "ilian" <ilian@tuta.io>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] reaper: fix desktop integration
-Date: Tue, 30 Mar 2021 13:10:53 +0000
-Message-ID: <118061.patch.bafeb2034634@nixpkgs.nixlore.dev>
-In-Reply-To: <118061@nixpkgs.nixlore.dev>
-References: <118061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.mirage-crypto: allow compiling with ocaml-freestanding
+Date: Tue, 30 Mar 2021 13:21:41 +0000
+Message-ID: <118062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118061/commits/bafeb2034634bb434fa6684afea1a86bd893c474
-X-GitHub-Login: ilian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118062
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/reaper/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/reaper/default.nix b/pkgs/applications/audio/reaper/default.nix
-index ccf9e15ef201..48504a312c47 100644
---- a/pkgs/applications/audio/reaper/default.nix
-+++ b/pkgs/applications/audio/reaper/default.nix
-@@ -8,6 +8,8 @@
- , lame
- , ffmpeg
- , vlc
-+, xdg-utils
-+, which
- 
- , jackSupport ? true, libjack2
- , pulseaudioSupport ? config.pulseaudio or true, libpulseaudio
-@@ -22,7 +24,12 @@ stdenv.mkDerivation rec {
-     hash = "sha256-38HSjR+rQWPzMOjq1abLn/MP3DCz5YzBg0v2kBsQmR4=";
-   };
- 
--  nativeBuildInputs = [ autoPatchelfHook makeWrapper ];
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    makeWrapper
-+    xdg-utils # Required for desktop integration
-+    which
-+  ];
- 
-   buildInputs = [
-     alsaLib
-@@ -41,7 +48,7 @@ stdenv.mkDerivation rec {
-   installPhase = ''
-     runHook preInstall
- 
--    XDG_DATA_HOME="$out/share" ./install-reaper.sh \
-+    HOME="$out/share" XDG_DATA_HOME="$out/share" ./install-reaper.sh \
-       --install $out/opt \
-       --integrate-user-desktop
-     rm $out/opt/REAPER/uninstall-reaper.sh
+#23955
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118062
+base-commit: affc6f1de10b058d444ea316c38efef6b6b79d0b
