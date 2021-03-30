@@ -1,45 +1,63 @@
 From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/jupyter: add env kernel option
-Date: Tue, 30 Mar 2021 09:50:45 +0000
-Message-ID: <118036.patch.5b520df32f3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/jupyter: make kernel options freeform JSON
+Date: Tue, 30 Mar 2021 09:50:46 +0000
+Message-ID: <118036.patch.8eafc61e238d@nixpkgs.nixlore.dev>
 In-Reply-To: <118036@nixpkgs.nixlore.dev>
 References: <118036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118036/commits/5b520df32f3da8b2df9e7cb055e6115586955534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118036/commits/8eafc61e238d53da35dad025f2925e50d485606d
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/development/jupyter/kernel-options.nix   | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ nixos/modules/services/development/jupyter/default.nix        | 2 +-
+ nixos/modules/services/development/jupyter/kernel-options.nix | 4 +++-
+ nixos/modules/services/development/jupyterhub/default.nix     | 2 +-
+ 3 files changed, 5 insertions(+), 3 deletions(-)
 
+diff --git a/nixos/modules/services/development/jupyter/default.nix b/nixos/modules/services/development/jupyter/default.nix
+index 9b0178d3ea68..c3ef040ebe65 100644
+--- a/nixos/modules/services/development/jupyter/default.nix
++++ b/nixos/modules/services/development/jupyter/default.nix
+@@ -119,7 +119,7 @@ in {
+ 
+     kernels = mkOption {
+       type = types.nullOr (types.attrsOf(types.submodule (import ./kernel-options.nix {
+-        inherit lib;
++        inherit lib pkgs;
+       })));
+ 
+       default = null;
 diff --git a/nixos/modules/services/development/jupyter/kernel-options.nix b/nixos/modules/services/development/jupyter/kernel-options.nix
-index 42af47aeb3c8..3c91d531b0ef 100644
+index 3c91d531b0ef..6e406152de47 100644
 --- a/nixos/modules/services/development/jupyter/kernel-options.nix
 +++ b/nixos/modules/services/development/jupyter/kernel-options.nix
-@@ -1,5 +1,5 @@
+@@ -1,9 +1,11 @@
  # Options that can be used for creating a jupyter kernel.
--{lib }:
-+{ lib }:
+-{ lib }:
++{ lib, pkgs }:
  
  with lib;
  
-@@ -40,6 +40,15 @@ with lib;
-       '';
-     };
- 
-+    env = mkOption {
-+      type = types.attrsOf types.str;
-+      default = { };
-+      example = { OMP_NUM_THREADS = "1"; };
-+      description = lib.mdDoc ''
-+        Environment variables to set for the kernel.
-+      '';
-+    };
+ {
++  freeformType = (pkgs.formats.json { }).type;
 +
-     logo32 = mkOption {
-       type = types.nullOr types.path;
+   options = {
+ 
+     displayName = mkOption {
+diff --git a/nixos/modules/services/development/jupyterhub/default.nix b/nixos/modules/services/development/jupyterhub/default.nix
+index c0c0734cac09..cebc35a50476 100644
+--- a/nixos/modules/services/development/jupyterhub/default.nix
++++ b/nixos/modules/services/development/jupyterhub/default.nix
+@@ -119,7 +119,7 @@ in {
+ 
+     kernels = mkOption {
+       type = types.nullOr (types.attrsOf(types.submodule (import ../jupyter/kernel-options.nix {
+-        inherit lib;
++        inherit lib pkgs;
+       })));
+ 
        default = null;
