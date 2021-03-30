@@ -1,24 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.NetNetmask: 1.9104 -> 2.0001
-Date: Tue, 30 Mar 2021 11:29:18 +0000
-Message-ID: <118047.c810145551@nixpkgs.nixlore.dev>
-In-Reply-To: <118047@nixpkgs.nixlore.dev>
-References: <118047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spdlog: 1.8.2 -> 1.8.5
+Date: Tue, 30 Mar 2021 11:29:20 +0000
+Message-ID: <117987.c810145569@nixpkgs.nixlore.dev>
+In-Reply-To: <117987@nixpkgs.nixlore.dev>
+References: <117987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118047#issuecomment-810145551
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117987#issuecomment-810145569
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 118047` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-3 packages built:
-
-- dnsenum
-- perl530Packages.NetNetmask
-- perl532Packages.NetNetmask
+Other then that I see no breaking changes in the release notes.
