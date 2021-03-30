@@ -1,16 +1,16 @@
-From: "reyman" <reyman@users.noreply.github.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gpg path of pinentry listed by nixos is not installed ...
-Date: Mon, 29 Mar 2021 14:19:43 +0000
-Message-ID: <97861.c809417970@nixpkgs.nixlore.dev>
-In-Reply-To: <97861@nixpkgs.nixlore.dev>
-References: <97861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/config: move nano to defaultPackages
+Date: Tue, 30 Mar 2021 10:08:53 +0000
+Message-ID: <97565.c810095332@nixpkgs.nixlore.dev>
+In-Reply-To: <97565@nixpkgs.nixlore.dev>
+References: <97565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97861#issuecomment-809417970
-X-GitHub-Login: reyman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97565#issuecomment-810095332
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also have the same problem of gpg-agent duplication, problem of homedir. This happen at initrd stage but this is probably linked : https://github.com/NixOS/nixpkgs/issues/106563#issuecomment-742652587  :/ 
-Seems gpg is sort of personnal nightmare...
+@davidak I've fixed the merge conflict and improved some of the wording, can you take another look and merge if it looks good?
+I want this to get some testing on unstable, as we are getting close to 21.05's release.
