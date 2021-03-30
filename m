@@ -1,28 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pg8000: 1.18.0 -> 1.19.0
-Date: Tue, 30 Mar 2021 05:13:48 +0000
-Message-ID: <117969.r623850277@nixpkgs.nixlore.dev>
-In-Reply-To: <117969@nixpkgs.nixlore.dev>
-References: <117969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pytenable: init at 1.2.8
+Date: Tue, 30 Mar 2021 05:13:53 +0000
+Message-ID: <117898.rc603786920@nixpkgs.nixlore.dev>
+In-Reply-To: <117898.patch.8097935ebdf8@nixpkgs.nixlore.dev>
+References: <117898@nixpkgs.nixlore.dev> <117898.patch.8097935ebdf8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117969#pullrequestreview-623850277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117898#discussion_r603786920
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pytenable/default.nix b/pkgs/development/python-modules/pytenable/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +    defusedxml
+> +    marshmallow
+> +    python-box
+> +    python-dateutil
+> +    requests
+> +    requests-pkcs12
+> +    restfly
+> +    semver
 
-LGTM
-
-Result of nixpkgs-review pr 117969 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
-
-- python38Packages.pg8000
-- python38Packages.scramp
-- python38Packages.testing-postgresql
-- python39Packages.pg8000
-- python39Packages.scramp
-- python39Packages.testing-postgresql
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+the python packages should go into propagatedBuildInputs
