@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pysonos: fix broken checkPhase
-Date: Tue, 30 Mar 2021 09:10:37 +0000
-Message-ID: <118027.r624019601@nixpkgs.nixlore.dev>
-In-Reply-To: <118027@nixpkgs.nixlore.dev>
-References: <118027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcbuild: fix missing library for PlistBuddy
+Date: Tue, 30 Mar 2021 09:14:55 +0000
+Message-ID: <117967.c810058357@nixpkgs.nixlore.dev>
+In-Reply-To: <117967@nixpkgs.nixlore.dev>
+References: <117967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118027#pullrequestreview-624019601
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117967#issuecomment-810058357
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> I am unfamiliar with GitHub actions, so I am not sure how to fix that to cause the bot to succeed. Should I just retarget this PR manually?
 
-Consider enabling the tests for the `sonos` component in `pkgs/server/home-assistant/default.nix` under `componentTests` in a separate commit.
+I think you have disabled that maintainers can push into your branch. You can retarget the branch manually but please be careful to not ping a 100 people.
