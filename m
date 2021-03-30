@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zachcoyle" <zachcoyle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mas: init at 1.8.1
-Date: Tue, 30 Mar 2021 15:29:57 +0000
-Message-ID: <99608.rc604205748@nixpkgs.nixlore.dev>
-In-Reply-To: <99608.patch.c7c2e2f54f8e@nixpkgs.nixlore.dev>
-References: <99608@nixpkgs.nixlore.dev> <99608.patch.c7c2e2f54f8e@nixpkgs.nixlore.dev>
+Date: Tue, 30 Mar 2021 15:30:55 +0000
+Message-ID: <99608.rc604206684@nixpkgs.nixlore.dev>
+In-Reply-To: <99608.rc604205748@nixpkgs.nixlore.dev>
+References: <99608@nixpkgs.nixlore.dev> <99608.rc604205748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99608#discussion_r604205748
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99608#discussion_r604206684
+X-GitHub-Login: zachcoyle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildInputs = [ libarchive p7zip ];
 
-```suggestion
-  nativeBuildInputs = [ libarchive p7zip ];
-```
+thanks!
