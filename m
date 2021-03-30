@@ -1,15 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] amarok,borg: split doc into separate output
-Date: Tue, 30 Mar 2021 10:21:30 +0000
-Message-ID: <117945.c810104130@nixpkgs.nixlore.dev>
-In-Reply-To: <117945@nixpkgs.nixlore.dev>
-References: <117945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins: removed phony dependencies attribute
+Date: Tue, 30 Mar 2021 10:22:07 +0000
+Message-ID: <118034.rc603971390@nixpkgs.nixlore.dev>
+In-Reply-To: <118034.patch.74407651cfdd@nixpkgs.nixlore.dev>
+References: <118034@nixpkgs.nixlore.dev> <118034.patch.74407651cfdd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117945#issuecomment-810104130
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118034#discussion_r603971390
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, can we fixup the directory name as well then?
+> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+> @@ -156,7 +152,15 @@ in rec {
+>        sha256 = "0gp37m3d0irrsih96qv2yalvr1wmf1n64589d4qzyzq16lzyjcr0";
+>        fetchSubmodules = true;
+>      };
+> -    dependencies = [ pkgs.gawk ];
+> +    nativeBuildInputs = [pkgs.makeWrapper];
+
+```suggestion
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+```
