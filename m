@@ -1,31 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdu: 4.9.0 -> 4.9.1
-Date: Tue, 30 Mar 2021 14:58:58 +0000
-Message-ID: <118052.r624371420@nixpkgs.nixlore.dev>
-In-Reply-To: <118052@nixpkgs.nixlore.dev>
-References: <118052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nyxt: 2020-10-23 -> 2021-03-27
+Date: Tue, 30 Mar 2021 15:07:49 +0000
+Message-ID: <117902.c810339797@nixpkgs.nixlore.dev>
+In-Reply-To: <117902@nixpkgs.nixlore.dev>
+References: <117902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118052#pullrequestreview-624371420
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117902#issuecomment-810339797
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+>Thanks a lot, it's fantastic to see Nyxt in Nix again! :D
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/118052#issuecomment-810327486)
-- [ ] all depending packages build
-- [x] tested on x86_64
+Well, Nyxt _was_ there, just too out of date (although still less out of date than the upstream release, so yeah)
 
-```bash
-...
-ew/pr-118052]$ ./results/gdu/bin/gdu -v
-Version:         4.9.1
-Built time:      
-Built user: 
-```
+>Note: Osicat should no longer be necessary if you build Nyxt with SBCL.
 
-Change looks good to me. TUI works.
+I noticed that #- but decided to just keep it in (maybe it even works with CCL? I haven't tried)
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Given the huge WebKit FFI-dependency, minor stuff like osicat does not look like worth optimising, especially with subsystem dependency lists hidden deeper inside etc.
