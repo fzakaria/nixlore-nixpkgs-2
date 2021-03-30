@@ -1,15 +1,19 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "hjones2199" <hjones2199@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-dynamodb-lock: init at 0.9.3
-Date: Tue, 30 Mar 2021 01:50:55 +0000
-Message-ID: <117862.c809844436@nixpkgs.nixlore.dev>
-In-Reply-To: <117862@nixpkgs.nixlore.dev>
-References: <117862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] celestia: 1.6.1 -> 1.6.2.2
+Date: Tue, 30 Mar 2021 01:51:37 +0000
+Message-ID: <117999.c809844705@nixpkgs.nixlore.dev>
+In-Reply-To: <117999@nixpkgs.nixlore.dev>
+References: <117999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117862#issuecomment-809844436
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117999#issuecomment-809844705
+X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have begun using this PR in the `r-rmcgibbo` bot, so if I notice any problems with this code in production I will mention it and modify the PR if necessary.
+Result of `nixpkgs-review pr 117999` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- celestia
