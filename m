@@ -1,65 +1,45 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/jupyter: add env kernel option
-Date: Tue, 30 Mar 2021 09:50:44 +0000
-Message-ID: <118036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/jupyter: add env kernel option
+Date: Tue, 30 Mar 2021 09:50:45 +0000
+Message-ID: <118036.patch.5b520df32f3d@nixpkgs.nixlore.dev>
+In-Reply-To: <118036@nixpkgs.nixlore.dev>
+References: <118036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118036/commits/5b520df32f3da8b2df9e7cb055e6115586955534
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Jupyter kernels support `env` option in order to define environment variables for kernels: https://jupyter-client.readthedocs.io/en/stable/kernels.html
-
-This PR adds support for it in NixOS, so that, for instance, in JupyterHub one can define multiple kernels with different environment variables. Below is a minimal example:
-```
-jupyterhub = {
-  enable = true;
-  kernels = {
-    python3 = let
-      env = pkgs.python3.withPackages (ps: with ps; [
-        ipykernel
-        numpy
-      ]);
-    in {
-      displayName = "Python with NumPy";
-      argv = [
-        "${env.interpreter}"
-        "-m"
-        "ipykernel_launcher"
-        "-f"
-        "{connection_file}"
-      ];
-      # This PR adds support for this option:
-      env = {
-        OMP_NUM_THREADS = "1";
-      };
-      language = "python";
-      logo32 = "${env}/${env.sitePackages}/ipykernel/resources/logo-32x32.png";
-      logo64 = "${env}/${env.sitePackages}/ipykernel/resources/logo-64x64.png";
-    };
-  };
-};
-```
-I tested this on my machine and it worked.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118036
-base-commit: 7d682ef84f2cf07f53fac2adacf8a1388d3337c4
+ .../services/development/jupyter/kernel-options.nix   | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/development/jupyter/kernel-options.nix b/nixos/modules/services/development/jupyter/kernel-options.nix
+index 42af47aeb3c8..3c91d531b0ef 100644
+--- a/nixos/modules/services/development/jupyter/kernel-options.nix
++++ b/nixos/modules/services/development/jupyter/kernel-options.nix
+@@ -1,5 +1,5 @@
+ # Options that can be used for creating a jupyter kernel.
+-{lib }:
++{ lib }:
+ 
+ with lib;
+ 
+@@ -40,6 +40,15 @@ with lib;
+       '';
+     };
+ 
++    env = mkOption {
++      type = types.attrsOf types.str;
++      default = { };
++      example = { OMP_NUM_THREADS = "1"; };
++      description = lib.mdDoc ''
++        Environment variables to set for the kernel.
++      '';
++    };
++
+     logo32 = mkOption {
+       type = types.nullOr types.path;
+       default = null;
