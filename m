@@ -1,27 +1,15 @@
-From: "andreisergiu98" <andreisergiu98@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ombi: init at 4.0.1292
-Date: Tue, 30 Mar 2021 08:43:34 +0000
-Message-ID: <117946.rc603900527@nixpkgs.nixlore.dev>
-In-Reply-To: <117946.rc603892669@nixpkgs.nixlore.dev>
-References: <117946@nixpkgs.nixlore.dev> <117946.rc603892669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei: use declarative Go package attributes
+Date: Tue, 30 Mar 2021 08:44:50 +0000
+Message-ID: <117979.merged.1617093890@nixpkgs.nixlore.dev>
+In-Reply-To: <117979@nixpkgs.nixlore.dev>
+References: <117979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117946#discussion_r603900527
-X-GitHub-Login: andreisergiu98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117979
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/ombi/default.nix b/pkgs/servers/ombi/default.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +
-> +  dynamicLinker = stdenv.cc.bintools.dynamicLinker;
-> +
-> +in stdenv.mkDerivation rec {
-> +  pname = "ombi";
-> +  version = "4.0.1292";
-> +
-> +  sourceRoot = ".";
-
-If I don't do that it complains that there are multiple directories unpacked and exits. I think by default it tries to switch to the parent directory from the archive, but since Ombi releases don't have one it can't find it.
+Merged into master as 209f782600b1b9e79ad9a6a3b9118befd7633c9a.
