@@ -1,36 +1,92 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cutter: 1.12.0 -> 2.0.0
-Date: Tue, 30 Mar 2021 10:22:16 +0000
-Message-ID: <118041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tcp-cutter: rename from cutter
+Date: Tue, 30 Mar 2021 10:22:17 +0000
+Message-ID: <118041.patch.77ca695ff9a7@nixpkgs.nixlore.dev>
+In-Reply-To: <118041@nixpkgs.nixlore.dev>
+References: <118041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118041/commits/77ca695ff9a78cbf40a334e4d601e5ac318b275f
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-@offlinehacker I propose renaming cutter to tcp-cutter. It is less popular than this https://github.com/rizinorg/cutter,
-which was originally named radare2-cutter. Since they no longer part of the radare2 project and now named their own
-fork rizin, this no longer holds true.
-Having it named `tcp-cutter` also has the advantage that the package name matches the binary so that `nix run` just works.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118041
-base-commit: 903437721fdaeb77d4dac6b599b6a53ca6538c52
+ pkgs/tools/networking/cutter/default.nix     | 22 -------------------
+ pkgs/tools/networking/tcp-cutter/default.nix | 23 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +-
+ 3 files changed, 24 insertions(+), 23 deletions(-)
+ delete mode 100644 pkgs/tools/networking/cutter/default.nix
+ create mode 100644 pkgs/tools/networking/tcp-cutter/default.nix
+
+diff --git a/pkgs/tools/networking/cutter/default.nix b/pkgs/tools/networking/cutter/default.nix
+deleted file mode 100644
+index 8d94da7737b8..000000000000
+--- a/pkgs/tools/networking/cutter/default.nix
++++ /dev/null
+@@ -1,22 +0,0 @@
+-{ lib, stdenv, fetchurl }:
+-
+-stdenv.mkDerivation rec {
+-  name = "cutter-1.04";
+-
+-  src = fetchurl {
+-    url = "http://www.digitage.co.uk/digitage/files/cutter/${name}.tgz";
+-    sha256 = "100iy31a3njif6vh9gfsqrm14hac05rrflla275gd4rkxdlnqcqv";
+-  };
+-
+-  installPhase = ''
+-    install -D -m 0755 cutter $out/bin/tcp-cutter
+-  '';
+-
+-  meta = with lib; {
+-    description = "TCP/IP Connection cutting on Linux Firewalls and Routers";
+-    homepage = "http://www.digitage.co.uk/digitage/software/linux-security/cutter";
+-    license = licenses.gpl2;
+-    platforms = platforms.linux;
+-    maintainers = [ maintainers.offline ];
+-  };
+-}
+diff --git a/pkgs/tools/networking/tcp-cutter/default.nix b/pkgs/tools/networking/tcp-cutter/default.nix
+new file mode 100644
+index 000000000000..ade825dbe103
+--- /dev/null
++++ b/pkgs/tools/networking/tcp-cutter/default.nix
+@@ -0,0 +1,23 @@
++{ lib, stdenv, fetchurl }:
++
++stdenv.mkDerivation rec {
++  pname = "tcp-cutter";
++  version = "1.04";
++
++  src = fetchurl {
++    url = "http://www.digitage.co.uk/digitage/files/cutter/${pname}-${version}.tgz";
++    sha256 = "100iy31a3njif6vh9gfsqrm14hac05rrflla275gd4rkxdlnqcqv";
++  };
++
++  installPhase = ''
++    install -D -m 0755 cutter $out/bin/tcp-cutter
++  '';
++
++  meta = with lib; {
++    description = "TCP/IP Connection cutting on Linux Firewalls and Routers";
++    homepage = "http://www.digitage.co.uk/digitage/software/linux-security/cutter";
++    license = licenses.gpl2;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.offline ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3738b7f5eb1e..e6620c0f162f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3624,7 +3624,7 @@ in
+ 
+   curlftpfs = callPackage ../tools/filesystems/curlftpfs { };
+ 
+-  cutter = callPackage ../tools/networking/cutter { };
++  tcp-cutter = callPackage ../tools/networking/tcp-cutter { };
+ 
+   cwebbin = callPackage ../development/tools/misc/cwebbin { };
+ 
