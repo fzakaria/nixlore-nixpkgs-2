@@ -1,23 +1,32 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "hjones2199" <hjones2199@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxkbcommon: build with wayland support tools
-Date: Tue, 30 Mar 2021 01:21:36 +0000
-Message-ID: <117656.rc603715675@nixpkgs.nixlore.dev>
-In-Reply-To: <117656.rc603197148@nixpkgs.nixlore.dev>
-References: <117656@nixpkgs.nixlore.dev> <117656.rc603197148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] celestia: 1.6.1 -> 1.6.2.2
+Date: Tue, 30 Mar 2021 01:46:27 +0000
+Message-ID: <117999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117656#discussion_r603715675
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117999
+X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libxkbcommon/default.nix b/pkgs/development/libraries/libxkbcommon/default.nix
-> @@ -21,8 +31,7 @@ stdenv.mkDerivation rec {
->  
->    outputs = [ "out" "dev" "doc" ];
->  
-> -  nativeBuildInputs = [ meson ninja pkg-config yacc doxygen ]
-> -    ++ lib.optional withWaylandSupport wayland;
+###### Motivation for this change
+Update Celestia to version 1.6.2.2 and cleanup the derivation.
 
-I undid the wrong change - good catch, thanks.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117999
+base-commit: b044cc3833b228eacbe4e64299856aa37893168e
