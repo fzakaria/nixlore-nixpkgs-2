@@ -1,35 +1,56 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kube3d: 4.3.0 -> 4.4.0
-Date: Tue, 30 Mar 2021 11:20:53 +0000
-Message-ID: <118050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kube3d: 4.3.0 -> 4.4.0
+Date: Tue, 30 Mar 2021 11:20:54 +0000
+Message-ID: <118050.patch.b27e590f7fd8@nixpkgs.nixlore.dev>
+In-Reply-To: <118050@nixpkgs.nixlore.dev>
+References: <118050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118050/commits/b27e590f7fd878a0abce642898a7341d277b64d8
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump kube3d (k3d) to `4.4.0`
-
-add `installCheckPhase`
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+add installCheckPhase
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118050
-base-commit: 8bc58b6a9a12d32fe9107af4bc86cca890892beb
+ .../networking/cluster/kube3d/default.nix            | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/kube3d/default.nix b/pkgs/applications/networking/cluster/kube3d/default.nix
+index 8f4453151606..5cb52c47173e 100644
+--- a/pkgs/applications/networking/cluster/kube3d/default.nix
++++ b/pkgs/applications/networking/cluster/kube3d/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoModule rec {
+   pname = "kube3d";
+-  version = "4.3.0";
++  version = "4.4.0";
+ 
+   excludedPackages = "tools";
+ 
+@@ -10,7 +10,7 @@ buildGoModule rec {
+     owner = "rancher";
+     repo = "k3d";
+     rev = "v${version}";
+-    sha256 = "sha256-ybEYKr0rQY8Qg74V1mXqShq5Z2d/Adf0bSSbEMIyo3I=";
++    sha256 = "sha256-+9VtFHZ4ZZiX04u5YvPoQaelH9Q9oKMrbFHFFiNUxBA=";
+   };
+ 
+   vendorSha256 = null;
+@@ -31,6 +31,14 @@ buildGoModule rec {
+       --zsh <($out/bin/k3d completion zsh)
+   '';
+ 
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++    $out/bin/k3d --help
++    $out/bin/k3d version | grep "k3d version v${version}"
++    runHook postInstallCheck
++  '';
++
+   meta = with lib; {
+     homepage = "https://github.com/rancher/k3d";
+     changelog = "https://github.com/rancher/k3d/blob/v${version}/CHANGELOG.md";
