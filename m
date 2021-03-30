@@ -1,31 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gmni{,srv}: init at 2021-03-26
-Date: Tue, 30 Mar 2021 12:30:11 +0000
-Message-ID: <118056.rc604050932@nixpkgs.nixlore.dev>
-In-Reply-To: <118056.patch.b79f866f8831@nixpkgs.nixlore.dev>
-References: <118056@nixpkgs.nixlore.dev> <118056.patch.b79f866f8831@nixpkgs.nixlore.dev>
+Date: Tue, 30 Mar 2021 12:30:48 +0000
+Message-ID: <118056.rc604051426@nixpkgs.nixlore.dev>
+In-Reply-To: <118056.patch.4b8f14d9cb35@nixpkgs.nixlore.dev>
+References: <118056@nixpkgs.nixlore.dev> <118056.patch.4b8f14d9cb35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118056#discussion_r604050932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118056#discussion_r604051426
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/gemini/gmnisrv/default.nix b/pkgs/servers/gemini/gmnisrv/default.nix
-> @@ -0,0 +1,22 @@
+> diff --git a/pkgs/applications/networking/browsers/gmni/default.nix b/pkgs/applications/networking/browsers/gmni/default.nix
+> @@ -0,0 +1,21 @@
 > [...]
-> +  version = "2021-03-26";
-> +  src = fetchFromSourcehut {
-> +    owner = "~sircmpwn";
-> +    repo = "gmnisrv";
-> +    rev = "f23ec10a6d66c574bbf718c4b10f2cf91ea8daef";
-> +    sha256 = "1n0iiz6gd3dmv1r7i6437zmrv0vim69fc0haqfvagd4y20hy5s8z";
+> +    sha256 = "1wvnzyv7vyddcd39y6q5aflpnnsdl4k4y5aj5ssb7vgkld0h1b7r";
 > +  };
-> +  MIMEDB = "${mailcap}/etc/mime.types";
+> +  nativeBuildInputs = [ pkg-config ];
+> +  buildInputs = [ bearssl scdoc ];
+> +  meta = with lib; {
+> +    description = "A Gemini client";
+> +    homepage = "https://git.sr.ht/~sircmpwn/gmni";
+> +    license = licenses.gpl3;
 
-```suggestion
-  };
-
-  MIMEDB = "${mailcap}/etc/mime.types";
-```
+gpl3Only or gpl3Plus?
