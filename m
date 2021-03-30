@@ -1,38 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpu-x: 4.0.1 -> 4.2.0
-Date: Tue, 30 Mar 2021 10:06:24 +0000
-Message-ID: <118039.patch.0414c39fc7b1@nixpkgs.nixlore.dev>
-In-Reply-To: <118039@nixpkgs.nixlore.dev>
-References: <118039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] amarok,borg: split doc into separate output
+Date: Tue, 30 Mar 2021 10:10:33 +0000
+Message-ID: <117945.r624080991@nixpkgs.nixlore.dev>
+In-Reply-To: <117945@nixpkgs.nixlore.dev>
+References: <117945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118039/commits/0414c39fc7b146643fadaec4611c49b3120e6d14
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117945#pullrequestreview-624080991
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/cpu-x/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/misc/cpu-x/default.nix b/pkgs/applications/misc/cpu-x/default.nix
-index d0ef6f05aebd..2de06f8c0315 100644
---- a/pkgs/applications/misc/cpu-x/default.nix
-+++ b/pkgs/applications/misc/cpu-x/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cpu-x";
--  version = "4.0.1";
-+  version = "4.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "X0rg";
-     repo = "CPU-X";
-     rev = "v${version}";
--    sha256 = "191zkkswlbbsw492yygc3idf7wh3bxs97drrqvqqw0mqvrzykxm3";
-+    sha256 = "sha256-LWIcE86o+uU8G9DtumiH6iTqHhvq4y/QyQX7J3FhKEc=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config wrapGAppsHook nasm makeWrapper ];
+LGTM.
+
+Failures on aarch64 unrelated, looks like qtwebengine issue.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
