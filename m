@@ -1,12 +1,12 @@
 From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/19] kakounePlugins.kakoune-colors: init at 2020-09-03
-Date: Tue, 30 Mar 2021 20:28:26 +0000
-Message-ID: <118109.patch.64e8228924b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/19] kakounePlugins.kakoune-surround: init at 2018-09-17
+Date: Tue, 30 Mar 2021 20:28:27 +0000
+Message-ID: <118109.patch.7702f9c3ff86@nixpkgs.nixlore.dev>
 In-Reply-To: <118109@nixpkgs.nixlore.dev>
 References: <118109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118109/commits/64e8228924b4cbe5831afd56fb79c0ede56b60b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118109/commits/7702f9c3ff86f4bc9aa37e7ddb2b1da8f172af1a
 X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/applications/editors/kakoune/plugins/generated.nix b/pkgs/applications/editors/kakoune/plugins/generated.nix
-index 641a476948e2..e18039e2e9ef 100644
+index e18039e2e9ef..c1e923556c5f 100644
 --- a/pkgs/applications/editors/kakoune/plugins/generated.nix
 +++ b/pkgs/applications/editors/kakoune/plugins/generated.nix
-@@ -75,6 +75,18 @@ let
-     meta.homepage = "https://github.com/Delapouite/kakoune-buffers/";
+@@ -147,6 +147,18 @@ let
+     meta.homepage = "https://github.com/Delapouite/kakoune-registers/";
    };
  
-+  kakoune-colors = buildKakounePluginFrom2Nix {
-+    pname = "kakoune-colors";
-+    version = "2020-09-03";
++  kakoune-surround = buildKakounePluginFrom2Nix {
++    pname = "kakoune-surround";
++    version = "2018-09-17";
 +    src = fetchFromGitHub {
-+      owner = "Delapouite";
-+      repo = "kakoune-colors";
-+      rev = "f506944c9d0149cec59582ad048ce08f8e965ac2";
-+      sha256 = "1vrzm2klbrdhxv4q5lx8xjzw2xbnyfr0gkqzfz65qplycm2j37kp";
++      owner = "h-youhei";
++      repo = "kakoune-surround";
++      rev = "efe74c6f434d1e30eff70d4b0d737f55bf6c5022";
++      sha256 = "09fd7qhlsazf4bcl3z7xh9z0fklw69c5j32hminphihq74qrry6h";
 +    };
-+    meta.homepage = "https://github.com/Delapouite/kakoune-colors/";
++    meta.homepage = "https://github.com/h-youhei/kakoune-surround/";
 +  };
 +
-   kakoune-easymotion = buildKakounePluginFrom2Nix {
-     pname = "kakoune-easymotion";
-     version = "2020-03-09";
+   kakoune-vertical-selection = buildKakounePluginFrom2Nix {
+     pname = "kakoune-vertical-selection";
+     version = "2019-04-11";
 diff --git a/pkgs/applications/editors/kakoune/plugins/kakoune-plugin-names b/pkgs/applications/editors/kakoune/plugins/kakoune-plugin-names
-index 5e55620c11cc..8612d8e8e03a 100644
+index 8612d8e8e03a..081d6b05fa1b 100644
 --- a/pkgs/applications/editors/kakoune/plugins/kakoune-plugin-names
 +++ b/pkgs/applications/editors/kakoune/plugins/kakoune-plugin-names
-@@ -6,6 +6,7 @@ andreyorst/powerline.kak
- andreyorst/smarttab.kak
- danr/kakoune-easymotion
- Delapouite/kakoune-buffers
-+Delapouite/kakoune-colors
+@@ -10,6 +10,7 @@ Delapouite/kakoune-colors
  Delapouite/kakoune-registers
  enricozb/tabs.kak@main
  greenfork/active-window.kak
++h-youhei/kakoune-surround
+ kakoune-editor/kakoune-extra-filetypes
+ kakounedotcom/connect.kak
+ kakounedotcom/prelude.kak
