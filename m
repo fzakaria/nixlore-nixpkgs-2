@@ -1,37 +1,37 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] perlPackages.NetNetmask: 1.9104 -> 2.0001
-Date: Tue, 30 Mar 2021 18:38:24 +0000
-Message-ID: <118095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.NetNetmask: 1.9104 -> 2.0001
+Date: Tue, 30 Mar 2021 18:38:25 +0000
+Message-ID: <118095.patch.53c80b92fec9@nixpkgs.nixlore.dev>
+In-Reply-To: <118095@nixpkgs.nixlore.dev>
+References: <118095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118095/commits/53c80b92fec95420e05ce08b95fff9f15bf49bcb
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of #118047
-
-Fixes CVE-2021-29424
-
 (cherry picked from commit 7941adcaf304c46ae2bb52e0f61b4bc96eb015d9)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118095
-base-commit: 3e0a085d07f6a84fd5f35ce188f84ca50d224849
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index e47979590c8d..545939b296c3 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -14539,10 +14539,10 @@ let
+ 
+   NetNetmask = buildPerlPackage {
+     pname = "Net-Netmask";
+-    version = "1.9104";
++    version = "2.0001";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/J/JM/JMASLAK/Net-Netmask-1.9104.tar.gz";
+-      sha256 = "17li2svymz49az35xl6galp4b9qcnb985gzklhikkvkn9da6rz3y";
++      url = "mirror://cpan/authors/id/J/JM/JMASLAK/Net-Netmask-2.0001.tar.gz";
++      sha256 = "0waiix46wv93a5zzjjv7ypdnfdf7lizwrhx12128rcvzcvw6wd8p";
+     };
+     buildInputs = [ Test2Suite TestUseAllModules ];
+     meta = {
