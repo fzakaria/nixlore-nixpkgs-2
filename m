@@ -1,31 +1,33 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/tools/networking/innernet/default.nix
-Date: Tue, 30 Mar 2021 03:14:30 +0000
-Message-ID: <118007.patch.be13d6aa35c6@nixpkgs.nixlore.dev>
-In-Reply-To: <118007@nixpkgs.nixlore.dev>
-References: <118007@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slack: 4.13.0 -> 4.14.0
+Date: Tue, 30 Mar 2021 03:21:07 +0000
+Message-ID: <118008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118007/commits/be13d6aa35c65b791eb7654359f82c224d61700d
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118008
+X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/innernet/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/innernet/default.nix b/pkgs/tools/networking/innernet/default.nix
-index 3c62d3a88458..a195841ab575 100644
---- a/pkgs/tools/networking/innernet/default.nix
-+++ b/pkgs/tools/networking/innernet/default.nix
-@@ -14,7 +14,7 @@ rustPlatform.buildRustPackage rec {
- 
-   nativeBuildInputs = with llvmPackages; [ llvm clang ];
-   buildInputs = [ sqlite ] ++ lib.optionals stdenv.isDarwin [ Security ];
--  cargoSha256 = "sha256-xNw3IMnWKMlOijohurLoaYmSnqY/+doTm9wDIl5AMxc=";
-+  cargoSha256 = "sha256-GYNk3j8fjKSo3Qk6Qy0l6kNINK3FxlSYoEkJSx7kVpk=";
- 
-   meta = with lib; {
-     description = "A private network system that uses WireGuard under the hood";
+Upgrade to lastest Slack release
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118008
+base-commit: 32c2087987ac9d4f13d80780d97ee6038ffacdc9
