@@ -1,17 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jq: add configuration option to disable regex support
-Date: Tue, 30 Mar 2021 14:29:41 +0000
-Message-ID: <117895.r624334986@nixpkgs.nixlore.dev>
-In-Reply-To: <117895@nixpkgs.nixlore.dev>
-References: <117895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitjacker: 0.0.3 -> 0.1.0
+Date: Tue, 30 Mar 2021 14:30:03 +0000
+Message-ID: <118053.c810309395@nixpkgs.nixlore.dev>
+In-Reply-To: <118053@nixpkgs.nixlore.dev>
+References: <118053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117895#pullrequestreview-624334986
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118053#issuecomment-810309395
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 118053` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+  1 package built:
+
+- gitjacker
