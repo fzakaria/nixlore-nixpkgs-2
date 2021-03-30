@@ -1,31 +1,57 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] awscli: 1.19.39 -> 1.19.40
-Date: Tue, 30 Mar 2021 16:08:31 +0000
-Message-ID: <118082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.botocore: 1.20.39 -> 1.20.40
+Date: Tue, 30 Mar 2021 16:08:32 +0000
+Message-ID: <118082.patch.9fde53509720@nixpkgs.nixlore.dev>
+In-Reply-To: <118082@nixpkgs.nixlore.dev>
+References: <118082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118082/commits/9fde5350972041f606791373f3c91f7718170cac
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118082
-base-commit: 24466250ecbfa5ce0f0753324b16f5f221876f85
+ .../development/python-modules/botocore/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
+index 3fb30ba8a73b..039d52baa9fd 100644
+--- a/pkgs/development/python-modules/botocore/default.nix
++++ b/pkgs/development/python-modules/botocore/default.nix
+@@ -1,4 +1,5 @@
+-{ buildPythonPackage
++{ lib
++, buildPythonPackage
+ , fetchPypi
+ , dateutil
+ , jmespath
+@@ -12,11 +13,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "botocore";
+-  version = "1.20.39"; # N.B: if you change this, change boto3 and awscli to a matching version
++  version = "1.20.40"; # N.B: if you change this, change boto3 and awscli to a matching version
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-KFBtI/+pq/VmbCyQnH7cg6ERLNRP506xpJYN9WFTHpg=";
++    sha256 = "sha256-ajWpl3zb16g52UjdX549JgwZt93nTgqETJcgaITTu6A=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -37,9 +38,11 @@ buildPythonPackage rec {
+   # Network access
+   doCheck = false;
+ 
+-  meta = {
++  pythonImportsCheck = [ "botocore" ];
++
++  meta = with lib; {
+     homepage = "https://github.com/boto/botocore";
+-    license = "bsd";
++    license = licenses.asl20;
+     description = "A low-level interface to a growing number of Amazon Web Services";
+   };
+ }
