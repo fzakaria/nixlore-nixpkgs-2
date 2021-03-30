@@ -1,24 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] giph: Init at 1.1.1
-Date: Tue, 30 Mar 2021 07:47:44 +0000
-Message-ID: <117960.rc603861003@nixpkgs.nixlore.dev>
-In-Reply-To: <117960.patch.72597be75156@nixpkgs.nixlore.dev>
-References: <117960@nixpkgs.nixlore.dev> <117960.patch.72597be75156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "pyre: remove"
+Date: Tue, 30 Mar 2021 07:48:03 +0000
+Message-ID: <118014.rc603861217@nixpkgs.nixlore.dev>
+In-Reply-To: <118014.patch.1f6e8c6a72d3@nixpkgs.nixlore.dev>
+References: <118014@nixpkgs.nixlore.dev> <118014.patch.1f6e8c6a72d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117960#discussion_r603861003
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118014#discussion_r603861217
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2471,6 +2471,8 @@ in
+> @@ -10462,6 +10462,8 @@ in
+>      ocamlPackages = ocaml-ng.ocamlPackages_4_07;
+>    };
 >  
->    genromfs = callPackage ../tools/filesystems/genromfs { };
->  
-> +  giph = callPackage ../applications/video/giph/default.nix {};
+> +  pyre = callPackage ../development/tools/pyre { };
 
-```suggestion
-  giph = callPackage ../applications/video/giph/default.nix { };
-```
+This looks like an odd place to insert it back in.
