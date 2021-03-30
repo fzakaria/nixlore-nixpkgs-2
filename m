@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mbbx6spp" <mbbx6spp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_sbt-extras:_2021-03-13_=E2=86=92_2021-03-29?=
-Date: Tue, 30 Mar 2021 08:16:36 +0000
-Message-ID: <117934.merged.1617092196@nixpkgs.nixlore.dev>
-In-Reply-To: <117934@nixpkgs.nixlore.dev>
-References: <117934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add modRoot package option for building Go modules
+Date: Tue, 30 Mar 2021 08:17:02 +0000
+Message-ID: <117975.rc603880826@nixpkgs.nixlore.dev>
+In-Reply-To: <117975.rc603862127@nixpkgs.nixlore.dev>
+References: <117975@nixpkgs.nixlore.dev> <117975.rc603862127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117934
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117975#discussion_r603880826
+X-GitHub-Login: mbbx6spp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4efff6d22757c4d161d3a15de30916ab6ee2b2f3.
+> diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
+> @@ -26,6 +27,7 @@ pet = buildGoModule rec {
+>      sha256 = "0m2fzpqxk7hrbxsgqplkg7h2p7gv6s1miymv3gvw0cz039skag0s";
+>    };
+>  
+> +  modRoot = ".";
+
+This specific doc example it is "." but it is common to need to override with Go modules so it should be in the documentation.
