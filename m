@@ -1,38 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gobgp: 2.24.0 -> 2.25.0
-Date: Tue, 30 Mar 2021 12:26:16 +0000
-Message-ID: <118058.patch.df740331cd58@nixpkgs.nixlore.dev>
-In-Reply-To: <118058@nixpkgs.nixlore.dev>
-References: <118058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gmni{,srv}: init at 2021-03-26
+Date: Tue, 30 Mar 2021 12:29:48 +0000
+Message-ID: <118056.rc604050626@nixpkgs.nixlore.dev>
+In-Reply-To: <118056.patch.b79f866f8831@nixpkgs.nixlore.dev>
+References: <118056@nixpkgs.nixlore.dev> <118056.patch.b79f866f8831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118058/commits/df740331cd58bb0ef964d228d0cb9f107384d110
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118056#discussion_r604050626
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/gobgp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/gemini/gmnisrv/default.nix b/pkgs/servers/gemini/gmnisrv/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    repo = "gmnisrv";
+> +    rev = "f23ec10a6d66c574bbf718c4b10f2cf91ea8daef";
+> +    sha256 = "1n0iiz6gd3dmv1r7i6437zmrv0vim69fc0haqfvagd4y20hy5s8z";
+> +  };
+> +  MIMEDB = "${mailcap}/etc/mime.types";
+> +  nativeBuildInputs = [ pkg-config ];
+> +  buildInputs = [ openssl mailcap scdoc ];
+> +  meta = with lib; {
 
-diff --git a/pkgs/tools/networking/gobgp/default.nix b/pkgs/tools/networking/gobgp/default.nix
-index 318a56df6f59..8a124c978f0f 100644
---- a/pkgs/tools/networking/gobgp/default.nix
-+++ b/pkgs/tools/networking/gobgp/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "gobgp";
--  version = "2.24.0";
-+  version = "2.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "osrg";
-     repo = "gobgp";
-     rev = "v${version}";
--    sha256 = "sha256-1IG1AKMz6WzDDbdZnSaAS4HHlPApCG1qND7xJcQ97Hk=";
-+    sha256 = "sha256-/aezkwg/BVyNZQ9Vb6rz0OcD9kzjGRMxFvDeFtwr71Y=";
-   };
- 
-   vendorSha256 = "sha256-PWm7XnO6LPaU8g8ymmqRkQv2KSX9kLv9RVaa000mrTY=";
+```suggestion
+  buildInputs = [ openssl mailcap scdoc ];
+
+  meta = with lib; {
+```
