@@ -1,15 +1,27 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccache: 4.2 -> 4.2.1
-Date: Tue, 30 Mar 2021 20:58:49 +0000
-Message-ID: <118032.c810573535@nixpkgs.nixlore.dev>
-In-Reply-To: <118032@nixpkgs.nixlore.dev>
-References: <118032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pytenable: init at 1.2.8
+Date: Tue, 30 Mar 2021 21:04:39 +0000
+Message-ID: <117898.rc604430820@nixpkgs.nixlore.dev>
+In-Reply-To: <117898.rc603786920@nixpkgs.nixlore.dev>
+References: <117898@nixpkgs.nixlore.dev> <117898.rc603786920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118032#issuecomment-810573535
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117898#discussion_r604430820
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One of the tests fail on Mac with this upgrade: https://github.com/NixOS/nixpkgs/issues/108594#issuecomment-808918654. I'm looking into it right now.
+> diff --git a/pkgs/development/python-modules/pytenable/default.nix b/pkgs/development/python-modules/pytenable/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +    defusedxml
+> +    marshmallow
+> +    python-box
+> +    python-dateutil
+> +    requests
+> +    requests-pkcs12
+> +    restfly
+> +    semver
+
+Thanks, changed.
