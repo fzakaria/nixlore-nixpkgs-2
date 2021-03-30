@@ -1,22 +1,15 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nullfs: init at 0.3
-Date: Tue, 30 Mar 2021 16:55:26 +0000
-Message-ID: <117955.rc604272191@nixpkgs.nixlore.dev>
-In-Reply-To: <117955.rc603895202@nixpkgs.nixlore.dev>
-References: <117955@nixpkgs.nixlore.dev> <117955.rc603895202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraforming: init at 0.18.0
+Date: Tue, 30 Mar 2021 16:57:45 +0000
+Message-ID: <117731.merged.1617123465@nixpkgs.nixlore.dev>
+In-Reply-To: <117731@nixpkgs.nixlore.dev>
+References: <117731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117955#discussion_r604272191
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117731
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/nullfs/default.nix b/pkgs/tools/filesystems/nullfs/default.nix
-> @@ -0,0 +1,49 @@
-> +{ lib, stdenv, fetchFromGitHub, kernel }:
-> +stdenv.mkDerivation rec {
-> +  pname = "nullfs";
-> +  version = "0.3-git";
-
-using v3.0 - new commits only change readme
+Merged into master as 273010f6a2a7e611ebd4facf460d230d1d2f296c.
