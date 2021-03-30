@@ -1,58 +1,56 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ocamlPackages.ocaml_extlib-1-7-7: init at 1.7.7
-Date: Tue, 30 Mar 2021 22:17:50 +0000
-Message-ID: <118112.patch.1d3136053168@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] haxe_4_1: init at 4.1.5
+Date: Tue, 30 Mar 2021 22:17:51 +0000
+Message-ID: <118112.patch.b0c7da654bac@nixpkgs.nixlore.dev>
 In-Reply-To: <118112@nixpkgs.nixlore.dev>
 References: <118112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118112/commits/1d31360531687b2b38cd47cfbf81d8278687518c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118112/commits/b0c7da654bac024598890c561316139ec610b11f
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately there's no way to get Haxe 4.0 and 4.1 to work with extlib
-1.7.8 (not even without the minimal install), so we need to package
-1.7.7 again, at least until 1.7.9 (?) brings backwards compatibility
-packages, hopefully.
 ---
- pkgs/development/ocaml-modules/extlib/1.7.7.nix | 11 +++++++++++
- pkgs/top-level/ocaml-packages.nix               |  6 +++++-
- 2 files changed, 16 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/ocaml-modules/extlib/1.7.7.nix
+ pkgs/development/compilers/haxe/default.nix | 7 ++++++-
+ pkgs/top-level/all-packages.nix             | 1 +
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/ocaml-modules/extlib/1.7.7.nix b/pkgs/development/ocaml-modules/extlib/1.7.7.nix
-new file mode 100644
-index 000000000000..3314ebcb9b5d
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/extlib/1.7.7.nix
-@@ -0,0 +1,11 @@
-+# Older version of extlib for Haxe 4.0 and 4.1.
-+# May be replaceable by the next extlib + extlib-base64 release.
-+{ fetchurl, ocaml_extlib }:
-+
-+ocaml_extlib.overrideAttrs (_: rec {
-+  version = "1.7.7";
-+  src = fetchurl {
-+    url = "https://github.com/ygrek/ocaml-extlib/releases/download/${version}/extlib-${version}.tar.gz";
-+    sha256 = "1sxmzc1mx3kg62j8kbk0dxkx8mkf1rn70h542cjzrziflznap0s1";
+diff --git a/pkgs/development/compilers/haxe/default.nix b/pkgs/development/compilers/haxe/default.nix
+index 73b82ff48dbf..8d3e034182b8 100644
+--- a/pkgs/development/compilers/haxe/default.nix
++++ b/pkgs/development/compilers/haxe/default.nix
+@@ -13,7 +13,8 @@ let
+       sha
+       dune_2
+       luv
+-      ocaml_extlib
++      (if lib.versionAtLeast version "4.2"
++      then ocaml_extlib else ocaml_extlib-1-7-7)
+     ] else with ocaml-ng.ocamlPackages_4_05; [
+       ocaml
+       camlp4
+@@ -125,6 +126,10 @@ in {
+       sed -i -re 's!(let +prefix_path += +).*( +in)!\1"'"$out/"'"\2!' src/main.ml
+     '';
+   };
++  haxe_4_1 = generic {
++    version = "4.1.5";
++    sha256 = "0rns6d28qzkbai6yyws08yzbyvxfn848nj0fsji7chdi0y7pzzj0";
 +  };
-+})
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index b8c8b0a9d93c..c5328f378b64 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1018,7 +1018,11 @@ let
+   haxe_4_2 = generic {
+     version = "4.2.1";
+     sha256 = "sha256-0j6M21dh8DB1gC/bPYNJrVuDbJyqQbP+61ItO5RBUcA=";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 46b33f6ab7f9..60254c39216b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10605,6 +10605,7 @@ in
  
-     ocaml-protoc = callPackage ../development/ocaml-modules/ocaml-protoc { };
- 
--    ocaml_extlib = callPackage ../development/ocaml-modules/extlib { };
-+    ocaml_extlib = ocaml_extlib-1-7-8;
-+
-+    ocaml_extlib-1-7-8 = callPackage ../development/ocaml-modules/extlib { };
-+
-+    ocaml_extlib-1-7-7 = callPackage ../development/ocaml-modules/extlib/1.7.7.nix { };
- 
-     ocb-stubblr = callPackage ../development/ocaml-modules/ocb-stubblr { };
- 
+   inherit (callPackage ../development/compilers/haxe { })
+     haxe_4_2
++    haxe_4_1
+     haxe_3_4
+     haxe_3_2
+     ;
