@@ -1,64 +1,53 @@
-From: "Thomas Bereknyei" <tomberek@gmail.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] innernet: init at 1.1.0
-Date: Tue, 30 Mar 2021 03:14:28 +0000
-Message-ID: <118007.patch.8f4ab6562517@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Apply suggestions from code review
+Date: Tue, 30 Mar 2021 03:14:29 +0000
+Message-ID: <118007.patch.ddde2068a5f9@nixpkgs.nixlore.dev>
 In-Reply-To: <118007@nixpkgs.nixlore.dev>
 References: <118007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118007/commits/8f4ab6562517ebe15dda512e89e89eef7d503bfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118007/commits/ddde2068a5f901cb8b53d5254fe930ba81052eb6
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/innernet/default.nix | 25 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/tools/networking/innernet/default.nix
+ pkgs/tools/networking/innernet/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix            | 4 +++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/networking/innernet/default.nix b/pkgs/tools/networking/innernet/default.nix
-new file mode 100644
-index 000000000000..af573aa54aa2
---- /dev/null
+index af573aa54aa2..3c62d3a88458 100644
+--- a/pkgs/tools/networking/innernet/default.nix
 +++ b/pkgs/tools/networking/innernet/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, stdenv, rustPlatform, fetchFromGitHub, llvmPackages, linuxHeaders, sqlite, darwin ? null }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "innernet";
-+  version = "1.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "tonarino";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-OomCSA02ypFVzkYMcmkFREWB6x7oxgpt7x2zRANIDMw=";
-+  };
-+  LIBCLANG_PATH = "${llvmPackages.libclang}/lib";
-+
-+  nativeBuildInputs = with llvmPackages; [ llvm clang ];
-+  buildInputs = [ sqlite ] ++ lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
-+  cargoSha256 = "sha256-xNw3IMnWKMlOijohurLoaYmSnqY/+doTm9wDIl5AMxc=";
-+
-+  meta = with lib; {
-+    description = "A private network system that uses WireGuard under the hood";
-+    homepage = "https://github.com/tonarino/innernet";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ tomberek _0x4A6F ];
-+  };
-+}
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, rustPlatform, fetchFromGitHub, llvmPackages, linuxHeaders, sqlite, darwin ? null }:
++{ lib, stdenv, rustPlatform, fetchFromGitHub, llvmPackages, linuxHeaders, sqlite, Security }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "innernet";
+@@ -13,7 +13,7 @@ rustPlatform.buildRustPackage rec {
+   LIBCLANG_PATH = "${llvmPackages.libclang}/lib";
+ 
+   nativeBuildInputs = with llvmPackages; [ llvm clang ];
+-  buildInputs = [ sqlite ] ++ lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
++  buildInputs = [ sqlite ] ++ lib.optionals stdenv.isDarwin [ Security ];
+   cargoSha256 = "sha256-xNw3IMnWKMlOijohurLoaYmSnqY/+doTm9wDIl5AMxc=";
+ 
+   meta = with lib; {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b45dc24aa0cb..fd439a966935 100644
+index fd439a966935..0090812305dc 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5460,6 +5460,8 @@ in
+@@ -5460,7 +5460,9 @@ in
  
    infamousPlugins = callPackage ../applications/audio/infamousPlugins { };
  
-+  innernet = callPackage ../tools/networking/innernet { };
-+
+-  innernet = callPackage ../tools/networking/innernet { };
++  innernet = callPackage ../tools/networking/innernet {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
+ 
    innoextract = callPackage ../tools/archivers/innoextract { };
  
-   input-utils = callPackage ../os-specific/linux/input-utils { };
