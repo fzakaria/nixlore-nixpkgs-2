@@ -1,57 +1,45 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.botocore: 1.20.39 -> 1.20.40
-Date: Tue, 30 Mar 2021 16:08:32 +0000
-Message-ID: <118082.patch.9fde53509720@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.boto3: 1.17.39 -> 1.17.40
+Date: Tue, 30 Mar 2021 16:08:33 +0000
+Message-ID: <118082.patch.fae197a991e2@nixpkgs.nixlore.dev>
 In-Reply-To: <118082@nixpkgs.nixlore.dev>
 References: <118082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118082/commits/9fde5350972041f606791373f3c91f7718170cac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118082/commits/fae197a991e2895aadedec37d9e98cb0e0e3cf05
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/botocore/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/boto3/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
-index 3fb30ba8a73b..039d52baa9fd 100644
---- a/pkgs/development/python-modules/botocore/default.nix
-+++ b/pkgs/development/python-modules/botocore/default.nix
-@@ -1,4 +1,5 @@
--{ buildPythonPackage
-+{ lib
-+, buildPythonPackage
- , fetchPypi
- , dateutil
- , jmespath
-@@ -12,11 +13,11 @@
+diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
+index e1733116dda7..c287295b61d0 100644
+--- a/pkgs/development/python-modules/boto3/default.nix
++++ b/pkgs/development/python-modules/boto3/default.nix
+@@ -13,11 +13,11 @@
  
  buildPythonPackage rec {
-   pname = "botocore";
--  version = "1.20.39"; # N.B: if you change this, change boto3 and awscli to a matching version
-+  version = "1.20.40"; # N.B: if you change this, change boto3 and awscli to a matching version
+   pname = "boto3";
+-  version = "1.17.39"; # N.B: if you change this, change botocore and awscli to a matching version
++  version = "1.17.40"; # N.B: if you change this, change botocore and awscli to a matching version
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-KFBtI/+pq/VmbCyQnH7cg6ERLNRP506xpJYN9WFTHpg=";
-+    sha256 = "sha256-ajWpl3zb16g52UjdX549JgwZt93nTgqETJcgaITTu6A=";
+-    sha256 = "sha256-tYFP9ztbj8hgHBtztwZ1gH+c5kcTVi4YOghBWiUW7tQ=";
++    sha256 = "sha256-7pmbRrLGMOUOewUtbf4iQgOjSNg7AOFoylAAmvDydsE=";
    };
  
-   propagatedBuildInputs = [
-@@ -37,9 +38,11 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [ botocore jmespath s3transfer ] ++ lib.optionals (!isPy3k) [ futures ];
+@@ -35,6 +35,8 @@ buildPythonPackage rec {
    # Network access
    doCheck = false;
  
--  meta = {
-+  pythonImportsCheck = [ "botocore" ];
++  pythonImportsCheck = [ "boto3" ];
 +
-+  meta = with lib; {
-     homepage = "https://github.com/boto/botocore";
--    license = "bsd";
-+    license = licenses.asl20;
-     description = "A low-level interface to a growing number of Amazon Web Services";
-   };
- }
+   meta = {
+     homepage = "https://github.com/boto/boto3";
+     license = lib.licenses.asl20;
