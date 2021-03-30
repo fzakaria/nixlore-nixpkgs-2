@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Remove myself from maintainers for packages I don't use anymore
-Date: Tue, 30 Mar 2021 07:32:42 +0000
-Message-ID: <117998.merged.1617089562@nixpkgs.nixlore.dev>
-In-Reply-To: <117998@nixpkgs.nixlore.dev>
-References: <117998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] crystal: init at 1.0.0
+Date: Tue, 30 Mar 2021 07:33:04 +0000
+Message-ID: <118019.c809986997@nixpkgs.nixlore.dev>
+In-Reply-To: <118019@nixpkgs.nixlore.dev>
+References: <118019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117998
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118019#issuecomment-809986997
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 820ab62e345d092bfcc968cbfe5308e72d8bfb24.
+`scry` is left out for now due to https://github.com/NixOS/nixpkgs/issues/118017
