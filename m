@@ -1,15 +1,15 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages.kramdown: 2.3.0 -> 2.3.1
-Date: Tue, 30 Mar 2021 01:46:46 +0000
-Message-ID: <117990.c809842952@nixpkgs.nixlore.dev>
-In-Reply-To: <117990@nixpkgs.nixlore.dev>
-References: <117990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-dynamodb-lock: init at 0.9.3
+Date: Tue, 30 Mar 2021 01:50:55 +0000
+Message-ID: <117862.c809844436@nixpkgs.nixlore.dev>
+In-Reply-To: <117862@nixpkgs.nixlore.dev>
+References: <117862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117990#issuecomment-809842952
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117862#issuecomment-809844436
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt Thank you for merging! Unfortunately, I have never do such thing too...
+I have begun using this PR in the `r-rmcgibbo` bot, so if I notice any problems with this code in production I will mention it and modify the PR if necessary.
