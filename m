@@ -1,17 +1,27 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages: 5.4 -> 5.10
-Date: Tue, 30 Mar 2021 19:21:27 +0000
-Message-ID: <117961.r624623670@nixpkgs.nixlore.dev>
-In-Reply-To: <117961@nixpkgs.nixlore.dev>
-References: <117961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.certbot: 1.12.0 -> 1.13.0
+Date: Tue, 30 Mar 2021 19:26:06 +0000
+Message-ID: <117734.rc604372952@nixpkgs.nixlore.dev>
+In-Reply-To: <117734.patch.594399e51a94@nixpkgs.nixlore.dev>
+References: <117734@nixpkgs.nixlore.dev> <117734.patch.594399e51a94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117961#pullrequestreview-624623670
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117734#discussion_r604372952
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/certbot/default.nix b/pkgs/development/python-modules/certbot/default.nix
+> @@ -37,16 +37,19 @@ buildPythonPackage rec {
+> [...]
+> -    pytest
+>      pytestCheckHook
+>      pytest_xdist
+>    ];
+>  
+> -  pytestFlagsArray = [ "-o cache_dir=$(mktemp -d)" ];
+> +  pytestFlagsArray = [
+> +    "-o cache_dir=$(mktemp -d)"
 
-The 21.05 release notes are missing! Oh my, I missed that in my first review!
+Would this make sense as a general thing for `pytestCheckHook`?
