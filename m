@@ -1,17 +1,37 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jq: add configuration option to disable regex support
-Date: Tue, 30 Mar 2021 08:18:28 +0000
-Message-ID: <117895.r623972020@nixpkgs.nixlore.dev>
-In-Reply-To: <117895@nixpkgs.nixlore.dev>
-References: <117895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] add protoc-gen-* for https://github.com/twitchtv/twirp
+Date: Tue, 30 Mar 2021 08:18:47 +0000
+Message-ID: <117944.rc603882137@nixpkgs.nixlore.dev>
+In-Reply-To: <117944.patch.9583ac8d84ba@nixpkgs.nixlore.dev>
+References: <117944@nixpkgs.nixlore.dev> <117944.patch.9583ac8d84ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117895#pullrequestreview-623972020
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117944#discussion_r603882137
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -259,6 +259,16 @@ in
+> [...]
+> +
+> +  protoc-gen-twirp = callPackage ../development/tools/protoc-gen-twirp {};
+> +
+> +  protoc-gen-twirp_php = callPackage ../development/tools/protoc-gen-twirp_php {};
+> +
+> +  protoc-gen-twirp_swagger = callPackage ../development/tools/protoc-gen-twirp_swagger {};
+> +
+> +  protoc-gen-twirp_typescript = callPackage ../development/tools/protoc-gen-twirp_typescript {};
 
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+```suggestion
+  protoc-gen-go = callPackage ../development/tools/protoc-gen-go { };
+
+  protoc-gen-twirp = callPackage ../development/tools/protoc-gen-twirp { };
+
+  protoc-gen-twirp_php = callPackage ../development/tools/protoc-gen-twirp_php { };
+
+  protoc-gen-twirp_swagger = callPackage ../development/tools/protoc-gen-twirp_swagger { };
+
+  protoc-gen-twirp_typescript = callPackage ../development/tools/protoc-gen-twirp_typescript { };
+```
