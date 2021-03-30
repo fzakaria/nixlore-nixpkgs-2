@@ -1,42 +1,63 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotestsum: 1.6.2 -> 1.6.3
-Date: Tue, 30 Mar 2021 12:35:23 +0000
-Message-ID: <118059.patch.8eb2dad84562@nixpkgs.nixlore.dev>
-In-Reply-To: <118059@nixpkgs.nixlore.dev>
-References: <118059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gmni{,srv}: init at 2021-03-26
+Date: Tue, 30 Mar 2021 12:38:31 +0000
+Message-ID: <118056.c810190877@nixpkgs.nixlore.dev>
+In-Reply-To: <118056@nixpkgs.nixlore.dev>
+References: <118056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118059/commits/8eb2dad84562eae38592cd4e00d9c6a953b608ba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118056#issuecomment-810190877
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gotestsum/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 118056` at 43956f38 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/gotestsum/default.nix b/pkgs/development/tools/gotestsum/default.nix
-index d75dae12bcb3..6c6d6343d437 100644
---- a/pkgs/development/tools/gotestsum/default.nix
-+++ b/pkgs/development/tools/gotestsum/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "gotestsum";
--  version = "1.6.2";
-+  version = "1.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "gotestyourself";
-     repo = "gotestsum";
-     rev = "v${version}";
--    sha256 = "sha256-/DpsB3MS0iPYFSug3RTWOprB8tclVP6v3dbS3mC3S+g=";
-+    sha256 = "sha256-xUDhJLTO3JZ7rlUUzcypUev60qmRK9zOlO2VYeXqT4o=";
-   };
- 
--  vendorSha256 = "sha256-AOdWv0PkDi8o5V71DVzAd/sRibbMf3CkqmJGmuxHtuc=";
-+  vendorSha256 = "sha256-sHi8iW+ZV/coeAwDUYnSH039UNtUO9HK0Bhz9Gmtv8k=";
- 
-   doCheck = false;
- 
+  1 package failed to build:
+
+- gmnisrv <https://gist.github.com/48f42016ba01d162075c79e2b8795c52>
+
+  1 package built successfully:
+
+- gmni
+
+  2 suggestions:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/servers/gemini/gmnisrv/default.nix:18:5:
+```
+   |
+18 |     license = licenses.gpl3;
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/networking/browsers/gmni/default.nix:17:5:
+```
+   |
+17 |     license = licenses.gpl3;
+   |     ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
+
+--------
+
+Result of `nixpkgs-review pr 118056` at 43956f38 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- gmnisrv <https://gist.github.com/eee0d9eb60ba9342e64041e1a8e92623>
+
+  1 package built successfully:
+
+- gmni
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
