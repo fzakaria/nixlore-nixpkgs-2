@@ -1,19 +1,18 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden_rs: remove failing integration test
-Date: Tue, 30 Mar 2021 17:03:27 +0000
-Message-ID: <118072.c810426506@nixpkgs.nixlore.dev>
-In-Reply-To: <118072@nixpkgs.nixlore.dev>
-References: <118072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.qtwebengine: fix Qt version number in cmake
+Date: Tue, 30 Mar 2021 17:09:22 +0000
+Message-ID: <118084.c810430490@nixpkgs.nixlore.dev>
+In-Reply-To: <118084@nixpkgs.nixlore.dev>
+References: <118084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118072#issuecomment-810426506
-X-GitHub-Login: Munksgaard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118084#issuecomment-810430490
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting, I didn't know about that.
+> We should somehow pass the version to the module's expression.
 
-Then why is bitwarden_rs still in version v1.17.0 on unstable?
-
-https://search.nixos.org/packages?channel=unstable&show=bitwarden_rs&from=0&size=50&sort=relevance&query=bitwarden
+I may have found a workaround: this picks up the version from
+the sources in 5.15/default.nix and shouldn't break older Qt releases.
