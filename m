@@ -1,30 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] julia: init julia_16
-Date: Tue, 30 Mar 2021 07:52:33 +0000
-Message-ID: <118000.rc603864170@nixpkgs.nixlore.dev>
-In-Reply-To: <118000.patch.155f9f8e0a51@nixpkgs.nixlore.dev>
-References: <118000@nixpkgs.nixlore.dev> <118000.patch.155f9f8e0a51@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_cron: 1.3.0 -> 1.3.1
+Date: Tue, 30 Mar 2021 07:53:13 +0000
+Message-ID: <118006.rc603864622@nixpkgs.nixlore.dev>
+In-Reply-To: <118006.patch.e69d0caf7c0b@nixpkgs.nixlore.dev>
+References: <118006@nixpkgs.nixlore.dev> <118006.patch.e69d0caf7c0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118000#discussion_r603864170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118006#discussion_r603864622
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/julia/1.6.nix b/pkgs/development/compilers/julia/1.6.nix
-> @@ -0,0 +1,164 @@
+> diff --git a/pkgs/servers/sql/postgresql/ext/pg_cron.nix b/pkgs/servers/sql/postgresql/ext/pg_cron.nix
+> @@ -2,15 +2,15 @@
 > [...]
-> +    site = "share/julia/site/v${majorVersion}.${minorVersion}";
-> +  };
-> +
-> +  meta = {
-> +    description = "High-level performance-oriented dynamical language for technical computing";
-> +    homepage = "https://julialang.org/";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ raskin rob garrison ];
+> +  version = "1.3.1";
+>  
+>    buildInputs = [ postgresql ];
+>  
+>    src = fetchFromGitHub {
+>      owner  = "citusdata";
+>      repo   = pname;
+>      rev    = "refs/tags/v${version}";
 
 ```suggestion
-    license = licenses.mit;
-    maintainers = with maintainers; [ raskin rob garrison ];
+    rev    = "v${version}";
 ```
