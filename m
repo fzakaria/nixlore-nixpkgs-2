@@ -1,16 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutar: 1.32 -> 1.34
-Date: Mon, 29 Mar 2021 23:55:57 +0000
-Message-ID: <115647.c809801780@nixpkgs.nixlore.dev>
-In-Reply-To: <115647@nixpkgs.nixlore.dev>
-References: <115647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlcipher: 4.4.2 -> 4.4.3
+Date: Tue, 30 Mar 2021 18:09:56 +0000
+Message-ID: <115568.c810469770@nixpkgs.nixlore.dev>
+In-Reply-To: <115568@nixpkgs.nixlore.dev>
+References: <115568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115647#issuecomment-809801780
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115568#issuecomment-810469770
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://savannah.gnu.org/bugs/?59897
-https://nvd.nist.gov/vuln/detail/CVE-2021-20193
+Flagging as security, this upgrade contains the fix for CVE-2021-3119.
