@@ -1,24 +1,17 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] LLVM: Move aliases to aliases.nix and switch to llvmPackages_latest
-Date: Tue, 30 Mar 2021 15:13:28 +0000
-Message-ID: <118076.rc604191465@nixpkgs.nixlore.dev>
-In-Reply-To: <118076.rc604175210@nixpkgs.nixlore.dev>
-References: <118076@nixpkgs.nixlore.dev> <118076.rc604175210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gmni{,srv}: init at 2021-03-26
+Date: Tue, 30 Mar 2021 15:15:44 +0000
+Message-ID: <118056.c810345921@nixpkgs.nixlore.dev>
+In-Reply-To: <118056@nixpkgs.nixlore.dev>
+References: <118056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118076#discussion_r604191465
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118056#issuecomment-810345921
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2536,7 +2538,9 @@ in
->  
->    grim = callPackage ../tools/graphics/grim { };
->  
-> -  gringo = callPackage ../tools/misc/gringo { };
-> +  gringo = callPackage ../tools/misc/gringo {
-> +    inherit (pkgs.llvmPackages) libcxx;
+> Both of these sha's work for me... I seem to recall that there are some weird bugs with the nix tarball cache, and maybe this is an instance of such?
 
-Yes, I considered that but I'm not sure if it's worth it as `discord/base.nix` is called indirectly through `discord/default.nix` (and that way it's implemented might make this a bit tricky but it should be doable if necessary).
+This is not a bug but a feature. You have locally cached both tarballs but others cannot reproduce them.
