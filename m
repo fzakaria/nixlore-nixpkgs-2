@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] crypto-org-wallet: init at version 0.1.1
-Date: Tue, 30 Mar 2021 15:14:41 +0000
-Message-ID: <117497.rc604192580@nixpkgs.nixlore.dev>
-In-Reply-To: <117497.patch.e59ca2a6bbd6@nixpkgs.nixlore.dev>
-References: <117497@nixpkgs.nixlore.dev> <117497.patch.e59ca2a6bbd6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitlab: Always restart gitlab.service
+Date: Tue, 30 Mar 2021 15:42:20 +0000
+Message-ID: <117261.c810369711@nixpkgs.nixlore.dev>
+In-Reply-To: <117261@nixpkgs.nixlore.dev>
+References: <117261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117497#discussion_r604192580
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117261#issuecomment-810369711
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/crypto-org-wallet.nix b/pkgs/applications/blockchains/crypto-org-wallet.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +let
-> +  pname = "chain-desktop-wallet";
-> +  version = "0.1.1";
-> +  name = "${pname}-${version}";
-> +
-> +  src = fetchurl {
-> +    url =
-> +      "https://github.com/crypto-com/${pname}/releases/download/v${version}/${name}-x86_64.AppImage";
-
-```suggestion
-    url = "https://github.com/crypto-com/${pname}/releases/download/v${version}/${name}-x86_64.AppImage";
-```
+@bgamari Could you try disabling the puma worker killer by setting `systemd.services.gitlab.environment.DISABLE_PUMA_WORKER_KILLER = "1"`? That should at least tell us if this is caused by the worker killer. The worker killer shouldn't kill the master process, though, so if this solves your issue, that's pretty strange.
