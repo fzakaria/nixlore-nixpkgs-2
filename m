@@ -1,40 +1,31 @@
 From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] julia_16: Apply @SuperSandro2000's suggestions from code review
-Date: Tue, 30 Mar 2021 02:04:00 +0000
-Message-ID: <118000.patch.005fbecbe6c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] julia_16: do not USE_SYSTEM_BLAS=1 on darwin per 6a2a2d65
+Date: Tue, 30 Mar 2021 02:04:01 +0000
+Message-ID: <118000.patch.155f9f8e0a51@nixpkgs.nixlore.dev>
 In-Reply-To: <118000@nixpkgs.nixlore.dev>
 References: <118000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118000/commits/005fbecbe6c706fa78d49daf0ee246254bf6ca9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118000/commits/155f9f8e0a51ada2adbce1c2bbcf9abb4eb2969d
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/development/compilers/julia/1.6.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/compilers/julia/1.6.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/compilers/julia/1.6.nix b/pkgs/development/compilers/julia/1.6.nix
-index a3663cec1d78..ccb571fe9dd8 100644
+index ccb571fe9dd8..e5f55a1bd390 100644
 --- a/pkgs/development/compilers/julia/1.6.nix
 +++ b/pkgs/development/compilers/julia/1.6.nix
-@@ -19,7 +19,6 @@ let
-   majorVersion = "1";
-   minorVersion = "6";
-   maintenanceVersion = "0";
--  src_sha256 = "14qhd0vp2y9c6126niz37vkz3n7skd6h565fai3khhd0li63vka6";
-   version = "${majorVersion}.${minorVersion}.${maintenanceVersion}";
- in
+@@ -83,7 +83,7 @@ stdenv.mkDerivation rec {
+       "prefix=$(out)"
+       "SHELL=${stdenv.shell}"
  
-@@ -29,7 +28,7 @@ stdenv.mkDerivation rec {
+-      "USE_SYSTEM_BLAS=1"
++      (lib.optionalString (!stdenv.isDarwin) "USE_SYSTEM_BLAS=1")
+       "USE_BLAS64=${if blas.isILP64 then "1" else "0"}"
  
-   src = fetchzip {
-     url = "https://github.com/JuliaLang/julia/releases/download/v${version}/julia-${version}-full.tar.gz";
--    sha256 = src_sha256;
-+    sha256 = "14qhd0vp2y9c6126niz37vkz3n7skd6h565fai3khhd0li63vka6";
-   };
- 
-   patches = [
+       "USE_SYSTEM_LAPACK=1"
