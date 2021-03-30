@@ -1,43 +1,33 @@
-From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Backport Darwin TBD Fixes to 20.09
-Date: Tue, 30 Mar 2021 19:41:29 +0000
-Message-ID: <118103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3-ratiosplit: init at 0.1.0
+Date: Tue, 30 Mar 2021 19:41:30 +0000
+Message-ID: <118094.c810528449@nixpkgs.nixlore.dev>
+In-Reply-To: <118094@nixpkgs.nixlore.dev>
+References: <118094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118103
-X-GitHub-Login: TravisWhitaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118094#issuecomment-810528449
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tip of `nixos-20.09` isn't usable on MacOS Big Sur because it's missing the new TBD-oriented stdenv:
+Result of `nixpkgs-review pr 118094` at 18afe4ca run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-$ nix-build -A hello --check
-checking outputs of '/nix/store/19nkhsryfvzp66fkl1mf5026xj7gxdqm-hello-2.10.drv'...
-unpacking sources
-unpacking source archive /nix/store/3x7dwzq014bblazs7kq20p9hyzz0qh8g-hello-2.10.tar.gz
-source root is hello-2.10
-setting SOURCE_DATE_EPOCH to timestamp 1416139241 of file hello-2.10/ChangeLog
-patching sources
-configuring
-configure flags: --disable-dependency-tracking --prefix=/nix/store/180066650sp74bhy3fxl4234z8vdnhnz-hello-2.10
-checking for a BSD-compatible install... /nix/store/l5y1dp8cbsjysvzvivrac5jrk2bpdh4s-coreutils-8.31/bin/install -c
-checking whether build environment is sane... yes
-checking for a thread-safe mkdir -p... /nix/store/l5y1dp8cbsjysvzvivrac5jrk2bpdh4s-coreutils-8.31/bin/mkdir -p
-checking for gawk... gawk
-checking whether make sets $(MAKE)... yes
-checking whether make supports nested variables... yes
-checking for gcc... clang
-checking whether the C compiler works... no
-configure: error: in `/private/tmp/nix-build-hello-2.10.drv-0/hello-2.10':
-configure: error: C compiler cannot create executables
-See `config.log' for more details
-builder for '/nix/store/19nkhsryfvzp66fkl1mf5026xj7gxdqm-hello-2.10.drv' failed with exit code 77
-error: build of '/nix/store/19nkhsryfvzp66fkl1mf5026xj7gxdqm-hello-2.10.drv' failed
-```
+  1 package failed to build:
 
-Is there any interest in backporting the TBD stdenv to the 20.09 branch?
+- i3-ratiosplit <https://gist.github.com/96e694af4c094bfded650235cbac4481>
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/118103
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
+
+--------
+
+Result of `nixpkgs-review pr 118094` at 18afe4ca run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- i3-ratiosplit <https://gist.github.com/fe93d59a64d384f2f811ed89a26947a0>
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
