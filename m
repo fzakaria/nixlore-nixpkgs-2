@@ -1,24 +1,27 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sane: added lp and avahi group
-Date: Tue, 30 Mar 2021 20:03:27 +0000
-Message-ID: <117952.rc604394771@nixpkgs.nixlore.dev>
-In-Reply-To: <117952.rc603673869@nixpkgs.nixlore.dev>
-References: <117952@nixpkgs.nixlore.dev> <117952.rc603673869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] julia: init julia_16
+Date: Tue, 30 Mar 2021 20:05:43 +0000
+Message-ID: <118000.rc604396100@nixpkgs.nixlore.dev>
+In-Reply-To: <118000.patch.155f9f8e0a51@nixpkgs.nixlore.dev>
+References: <118000@nixpkgs.nixlore.dev> <118000.patch.155f9f8e0a51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117952#discussion_r604394771
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118000#discussion_r604396100
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/sane.nix b/nixos/modules/services/hardware/sane.nix
-> @@ -153,6 +153,7 @@ in
->        users.users.scanner = {
->          uid = config.ids.uids.scanner;
->          group = "scanner";
-> +        extraGroups = [ "lp" ] ++ (optionals config.services.avahi.enable [ "avahi" ]);
+> diff --git a/pkgs/development/compilers/julia/1.6.nix b/pkgs/development/compilers/julia/1.6.nix
+> @@ -0,0 +1,164 @@
+> [...]
+> +      "ARCH=${arch}"
+> +      "MARCH=${march}"
+> +      "JULIA_CPU_TARGET=${cpuTarget}"
+> +      "PREFIX=$(out)"
+> +      "prefix=$(out)"
+> +      "SHELL=${stdenv.shell}"
+> +
+> +      "USE_SYSTEM_BLAS=1"
 
-> optionals is preferred because it does better type checking. optional gladly accepts anything.
-
-ah ok, didn't know this.
+Any Darwin users willing to check this? I think this was made conditional on «not Darwin» for 1.5
