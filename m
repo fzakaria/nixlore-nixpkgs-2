@@ -1,27 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wapiti: init at 3.0.4
-Date: Tue, 30 Mar 2021 08:47:38 +0000
-Message-ID: <117984.rc603903581@nixpkgs.nixlore.dev>
-In-Reply-To: <117984.patch.be91fea7b7fa@nixpkgs.nixlore.dev>
-References: <117984@nixpkgs.nixlore.dev> <117984.patch.be91fea7b7fa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] crystal: init at 1.0.0
+Date: Tue, 30 Mar 2021 08:49:21 +0000
+Message-ID: <118019.rc603905059@nixpkgs.nixlore.dev>
+In-Reply-To: <118019.patch.fd7817d64b01@nixpkgs.nixlore.dev>
+References: <118019@nixpkgs.nixlore.dev> <118019.patch.fd7817d64b01@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117984#discussion_r603903581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118019#discussion_r603905059
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/wapiti/default.nix b/pkgs/tools/security/wapiti/default.nix
-> @@ -0,0 +1,107 @@
-> [...]
-> +    beautifulsoup4
-> +    tld
-> +    yaswfp
-> +    Mako
-> +    pysocks
-> +    markupsafe
-> +    six
-> +    importlib-metadata
+> diff --git a/pkgs/development/compilers/mint/default.nix b/pkgs/development/compilers/mint/default.nix
+> @@ -1,15 +1,18 @@
+> -{ lib, fetchFromGitHub, crystal_0_33, openssl }:
+> +{ lib, fetchFromGitHub, crystal_0_36, openssl }:
+>  
+> -let crystal = crystal_0_33;
+> -in crystal.buildCrystalPackage rec {
+> -  version = "0.9.0";
+> +let
+> +  crystal = crystal_0_36;
 
-This shouldn't be required in 3.9 anymore.
+crystal should be overwritten in top-level.
