@@ -1,27 +1,17 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pysonos: fix broken checkPhase
-Date: Tue, 30 Mar 2021 18:00:42 +0000
-Message-ID: <118027.rc604318331@nixpkgs.nixlore.dev>
-In-Reply-To: <118027.rc604054249@nixpkgs.nixlore.dev>
-References: <118027@nixpkgs.nixlore.dev> <118027.rc604054249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] innernet: init at 1.0.0
+Date: Tue, 30 Mar 2021 18:18:59 +0000
+Message-ID: <118007.r624535662@nixpkgs.nixlore.dev>
+In-Reply-To: <118007@nixpkgs.nixlore.dev>
+References: <118007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118027#discussion_r604318331
-X-GitHub-Login: elohmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118007#pullrequestreview-624535662
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysonos/default.nix b/pkgs/development/python-modules/pysonos/default.nix
-> @@ -26,17 +26,17 @@ buildPythonPackage rec {
-> [...]
->      requests-mock
->    ];
->  
-> -  checkPhase = ''
-> -    pytest --deselect=tests/test_discovery.py::TestDiscover::test_discover
-> -  '';
-> +  disabledTests = [
-> +    "test_desc_from_uri" # disabled broken test
+Thanks for your effort!
 
-I'm not sure what's interfering with the test here. There is no existing upstream issue. The failing test should have nothing to do with network access, as it seems to only test a URI parsing code there.
+I've come up with a [similar derivation](https://github.com/0x4A6F/nixpkgs/tree/master-innernet) this morning, because I've forgotten to search for open issues first.
