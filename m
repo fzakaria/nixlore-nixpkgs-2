@@ -1,23 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.odd-order: init at 1.12.0
-Date: Tue, 30 Mar 2021 17:43:53 +0000
-Message-ID: <118028.rc604306087@nixpkgs.nixlore.dev>
-In-Reply-To: <118028.patch.751155a2a95d@nixpkgs.nixlore.dev>
-References: <118028@nixpkgs.nixlore.dev> <118028.patch.751155a2a95d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] innernet: init at 1.0.0
+Date: Tue, 30 Mar 2021 17:56:30 +0000
+Message-ID: <118007.rc604315172@nixpkgs.nixlore.dev>
+In-Reply-To: <118007.patch.be13d6aa35c6@nixpkgs.nixlore.dev>
+References: <118007@nixpkgs.nixlore.dev> <118007.patch.be13d6aa35c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118028#discussion_r604306087
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118007#discussion_r604315172
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/odd-order/default.nix b/pkgs/development/coq-modules/odd-order/default.nix
-> @@ -0,0 +1,24 @@
-> +{ lib, mkCoqDerivation, coq, mathcomp, version ? null }:
+> diff --git a/pkgs/tools/networking/innernet/default.nix b/pkgs/tools/networking/innernet/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "sha256-BaOeZ/bliakY7K9qibfaQOw9w1aInn5vfAjW8vLzv9w=";
+> +  };
+> +  LLVM_CONFIG_PATH = "${lib.getBin llvmPackages.llvm}/bin/llvm-config";
+> +  LIBCLANG_PATH = "${llvmPackages.libclang}/lib";
+> +
+> +  nativeBuildInputs = with llvmPackages; [ llvm clang linuxHeaders ];
+> +  buildInputs = [ sqlite ];
 
-```suggestion
-{ lib, mkCoqDerivation, mathcomp, version ? null }:
-```
-
-The `coq` parameter is not used.
+@SuperSandro2000  should we include `++ lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ]` in buildInputs?
