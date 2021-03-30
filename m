@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clightd: 5.2 -> 5.3
-Date: Tue, 30 Mar 2021 19:12:29 +0000
-Message-ID: <118038.merged.1617131549@nixpkgs.nixlore.dev>
-In-Reply-To: <118038@nixpkgs.nixlore.dev>
-References: <118038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pysonos: fix broken checkPhase
+Date: Tue, 30 Mar 2021 19:12:33 +0000
+Message-ID: <118027.rc604364765@nixpkgs.nixlore.dev>
+In-Reply-To: <118027.rc604054249@nixpkgs.nixlore.dev>
+References: <118027@nixpkgs.nixlore.dev> <118027.rc604054249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118038
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118027#discussion_r604364765
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1b538addd6bf52cb8ebb4c62f038e6810ff8075.
+> diff --git a/pkgs/development/python-modules/pysonos/default.nix b/pkgs/development/python-modules/pysonos/default.nix
+> @@ -26,17 +26,17 @@ buildPythonPackage rec {
+> [...]
+>      requests-mock
+>    ];
+>  
+> -  checkPhase = ''
+> -    pytest --deselect=tests/test_discovery.py::TestDiscover::test_discover
+> -  '';
+> +  disabledTests = [
+> +    "test_desc_from_uri" # disabled broken test
+
+Thanks, updated the comment.
