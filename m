@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.certbot: 1.12.0 -> 1.13.0
-Date: Tue, 30 Mar 2021 19:28:55 +0000
-Message-ID: <117734.c810520940@nixpkgs.nixlore.dev>
-In-Reply-To: <117734@nixpkgs.nixlore.dev>
-References: <117734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] julia: init julia_16
+Date: Tue, 30 Mar 2021 19:31:05 +0000
+Message-ID: <118000.rc604375854@nixpkgs.nixlore.dev>
+In-Reply-To: <118000.rc603864078@nixpkgs.nixlore.dev>
+References: <118000@nixpkgs.nixlore.dev> <118000.rc603864078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117734#issuecomment-810520940
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118000#discussion_r604375854
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw, I don't see `dialog` being used anywhere in certbot's code base.
+> diff --git a/pkgs/development/compilers/julia/1.6.nix b/pkgs/development/compilers/julia/1.6.nix
+> @@ -0,0 +1,164 @@
+> [...]
+> +  '';
+> +
+> +  passthru = {
+> +    inherit majorVersion minorVersion maintenanceVersion;
+> +    site = "share/julia/site/v${majorVersion}.${minorVersion}";
+> +  };
+> +
+> +  meta = {
+
+Should be addressed in abab198.
