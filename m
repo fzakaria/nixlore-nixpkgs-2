@@ -1,28 +1,30 @@
-From: "Ambrevar" <Ambrevar@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nyxt: 2020-10-23 -> 2021-03-27
-Date: Tue, 30 Mar 2021 15:36:25 +0000
-Message-ID: <117902.c810361824@nixpkgs.nixlore.dev>
-In-Reply-To: <117902@nixpkgs.nixlore.dev>
-References: <117902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Support aarch64-android using minimal prebuilt components
+Date: Tue, 30 Mar 2021 15:38:13 +0000
+Message-ID: <117591.rc604212560@nixpkgs.nixlore.dev>
+In-Reply-To: <117591@nixpkgs.nixlore.dev>
+References: <117591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117902#issuecomment-810361824
-X-GitHub-Login: Ambrevar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117591#discussion_r604212560
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/development/compilers/llvm/11/compiler-rt/default.nix b/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
+> @@ -1,15 +1,17 @@
+> [...]
+> +, needBareMetal ? true
+> +}:
+>  
+>  let
+>  
+>    useLLVM = stdenv.hostPlatform.useLLVM or false;
+> -  bareMetal = stdenv.hostPlatform.parsed.kernel.name == "none";
+> +  bareMetal = needBareMetal || (stdenv.hostPlatform.parsed.kernel.name == "none");
 
-> I noticed that #- but decided to just keep it in (maybe it even works with CCL? I haven't tried)
-
-It works with CCL indeed, but there are issues when dumping the image.
-I need to work it out.
-
-> Given the huge WebKit FFI-dependency, minor stuff like osicat does not look like worth optimising, especially with subsystem dependency lists hidden deeper inside etc.
-
-It's not just for size optimization but rather because osicat is a
-tricky dependency to work with because it tries to compile files to its
-directory when it's loaded.
-This can be avoided if the package is carefully built.  Just so you
-know: if you run into issues with Osicat, feel free to remove it from
-the Nyxt deps.
+```suggestion
+  bareMetal = stdenv.hostPlatform.parsed.kernel.name == "none";
+  haveLibc = stdenv.cc.libc != null;
+```
