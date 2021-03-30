@@ -1,21 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] KDE Frameworks 5.80 and Applications 20.12.3
-Date: Tue, 30 Mar 2021 02:37:55 +0000
-Message-ID: <117947.c809860482@nixpkgs.nixlore.dev>
-In-Reply-To: <117947@nixpkgs.nixlore.dev>
-References: <117947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdupes: 1.19.1 -> 1.19.2
+Date: Tue, 30 Mar 2021 02:41:35 +0000
+Message-ID: <117572.merged.1617072095@nixpkgs.nixlore.dev>
+In-Reply-To: <117572@nixpkgs.nixlore.dev>
+References: <117572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117947#issuecomment-809860482
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117572
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There was already @NixOS/qt-kde 
-
-*Super* strange. I searched for kde in the teams list before creating it and it didn't show. GNOME did though. Very odd.
-> 
-> I think this will break some packages, but it would be worth a try to see how many.
-
-Cool, I'll add that to the list.
+Merged into master as 5f4a67abb10c3cdcf65bdf9191c71a354a0ec2f2.
