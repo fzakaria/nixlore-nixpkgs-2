@@ -1,25 +1,35 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] kakoune: find plugins with GitHub's search API
-Date: Tue, 30 Mar 2021 22:08:29 +0000
-Message-ID: <118109.c810610837@nixpkgs.nixlore.dev>
-In-Reply-To: <118109@nixpkgs.nixlore.dev>
-References: <118109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] haxe: add 4.1 and 4.0 compiler versions
+Date: Tue, 30 Mar 2021 22:17:49 +0000
+Message-ID: <118112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118109#issuecomment-810610837
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118112
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 1. Can the blocklist use `owner/repo`? There are some repos using the same name, e.g. `kakoune-rainbow` exists 3x on GitHub, which is already a problem for package names.
+###### Motivation for this change
 
-I actually was using `owner/repo` for the blocklist originally, but since the script currently errors on name collisions, I figured it was better to avoid them. Wouldn't be too hard to add them back though, as I see your point.
+Fixes #95638. cc @OPNA2608
 
-> 2. `parinfer-rust` is already a standalone package like `kak-lsp`, so it should be on the blocklist.
+Arguably the extlib 1.7.7 override is not ideal, but I don't really want to be stuck with it in `ocamlPackages` as long as we don't need it for anything else. The compatibility patch from 4.2 unfortunately doesn't even apply on 4.1.
 
-Good catch, I'll add it to the list and rebase.
+###### Things done
 
-> I’ll take a deeper look in the next days.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Sounds great! Thanks.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118112
+base-commit: 50d091cc6536eb5c740e1764ea9f204a6ecce004
