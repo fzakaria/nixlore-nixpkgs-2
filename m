@@ -1,37 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "larsr" <larsr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] koreader: 2021.02 -> 2021.03
-Date: Tue, 30 Mar 2021 13:51:09 +0000
-Message-ID: <118068.patch.7c0fd4b7ab29@nixpkgs.nixlore.dev>
-In-Reply-To: <118068@nixpkgs.nixlore.dev>
-References: <118068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] update coqPackages.equations
+Date: Tue, 30 Mar 2021 14:01:23 +0000
+Message-ID: <118069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118068/commits/7c0fd4b7ab29c8c0cf38dbe7d337b66750f68f15
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118069
+X-GitHub-Login: larsr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/koreader/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+This library can be used with the new version of Coq that was released a couple of weeks ago.  I just added the new version numbers and checksums.
 
-diff --git a/pkgs/applications/misc/koreader/default.nix b/pkgs/applications/misc/koreader/default.nix
-index d41565770665..eadd5cae50d5 100644
---- a/pkgs/applications/misc/koreader/default.nix
-+++ b/pkgs/applications/misc/koreader/default.nix
-@@ -11,12 +11,12 @@
- let font-droid = nerdfonts.override { fonts = [ "DroidSansMono" ]; };
- in stdenv.mkDerivation rec {
-   pname = "koreader";
--  version = "2021.02";
-+  version = "2021.03";
- 
-   src = fetchurl {
-     url =
-       "https://github.com/koreader/koreader/releases/download/v${version}/koreader-${version}-amd64.deb";
--    sha256 = "0v7jx4a2kz1i1k9jqwcxbgdikflk28cnnp69sbhha8pkkbk8c5wh";
-+    sha256 = "sha256-XdCyx+SdcV1QitDVkOl9EZCHpU8Qiwu0qhcXkU6b+9o=";
-   };
- 
-   sourceRoot = ".";
+###### Things done
+
+I have made sure it compiles and can be loaded into Coq with
+```
+NIX_PATH=~/HACK nix-shell --packages coqPackages_8_13.{coq,equations)
+coqtop
+From Equations Require Import Equations.
+```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118069
+base-commit: c0e881852006b132236cbf0301bd1939bb50867e
