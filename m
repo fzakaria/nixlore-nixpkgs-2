@@ -1,33 +1,73 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mirage-bootvar-xen: init at 0.8.0
-Date: Tue, 30 Mar 2021 13:23:17 +0000
-Message-ID: <118063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.mirage-bootvar-xen: init at 0.8.0
+Date: Tue, 30 Mar 2021 13:23:18 +0000
+Message-ID: <118063.patch.36f896eefbbd@nixpkgs.nixlore.dev>
+In-Reply-To: <118063@nixpkgs.nixlore.dev>
+References: <118063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118063/commits/36f896eefbbd3fdb6404cc02e5bbc2a54cc7fc11
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#23955
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118063
-base-commit: affc6f1de10b058d444ea316c38efef6b6b79d0b
+ .../mirage-bootvar-xen/default.nix            | 34 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/mirage-bootvar-xen/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/mirage-bootvar-xen/default.nix b/pkgs/development/ocaml-modules/mirage-bootvar-xen/default.nix
+new file mode 100644
+index 000000000000..c280853488de
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/mirage-bootvar-xen/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, buildDunePackage
++, fetchurl
++, mirage-xen
++, parse-argv
++, lwt
++}:
++
++buildDunePackage rec {
++  pname = "mirage-bootvar-xen";
++  version = "0.8.0";
++
++  minimumOCamlVersion = "4.08";
++
++  useDune2 = true;
++
++  src = fetchurl {
++    url = "https://github.com/mirage/mirage-bootvar-xen/releases/download/v${version}/mirage-bootvar-xen-v${version}.tbz";
++    sha256 = "0nk80giq9ng3svbnm68fjby2f1dnarddm3lk7mw7w59av71q0rcv";
++  };
++
++  propagatedBuildInputs = [
++    mirage-xen
++    lwt
++    parse-argv
++  ];
++
++  meta = with lib; {
++    description = "Handle boot-time arguments for Xen platform";
++    license = licenses.isc;
++    maintainers = [ maintainers.sternenseemann ];
++    homepage = "https://github.com/mirage/mirage-bootvar-xen";
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 61728d14095e..33f75a02c0eb 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -677,6 +677,8 @@ let
+ 
+     mirage-bootvar-unix = callPackage ../development/ocaml-modules/mirage-bootvar-unix { };
+ 
++    mirage-bootvar-xen = callPackage ../development/ocaml-modules/mirage-bootvar-xen { };
++
+     mirage-channel = callPackage ../development/ocaml-modules/mirage-channel { };
+ 
+     mirage-clock = callPackage ../development/ocaml-modules/mirage-clock { };
