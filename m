@@ -1,52 +1,54 @@
 From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/19] kakounePlugins.kak-tree: init at 2021-01-24
-Date: Tue, 30 Mar 2021 20:28:33 +0000
-Message-ID: <118109.patch.c0804721e82a@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/19] kakounePlugins.kakoune-phantom-selection: init at 2021-03-30
+Date: Tue, 30 Mar 2021 20:28:34 +0000
+Message-ID: <118109.patch.faaa77f6457e@nixpkgs.nixlore.dev>
 In-Reply-To: <118109@nixpkgs.nixlore.dev>
 References: <118109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118109/commits/c0804721e82afee0611707f353416c6801723673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118109/commits/faaa77f6457e29f4bdd015ec14f4ccd061fecea8
 X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/kakoune/plugins/generated.nix           | 13 +++++++++++++
- .../editors/kakoune/plugins/kakoune-plugin-names    |  1 +
- 2 files changed, 14 insertions(+)
+ .../editors/kakoune/plugins/generated.nix            | 12 ++++++++++++
+ .../editors/kakoune/plugins/kakoune-plugin-names     |  1 +
+ 2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/applications/editors/kakoune/plugins/generated.nix b/pkgs/applications/editors/kakoune/plugins/generated.nix
-index 278ab3bfcef8..574c58c54506 100644
+index 574c58c54506..660e2995c621 100644
 --- a/pkgs/applications/editors/kakoune/plugins/generated.nix
 +++ b/pkgs/applications/editors/kakoune/plugins/generated.nix
-@@ -51,6 +51,19 @@ let
-     meta.homepage = "https://github.com/andreyorst/fzf.kak/";
+@@ -148,6 +148,18 @@ let
+     meta.homepage = "https://github.com/Delapouite/kakoune-palette/";
    };
  
-+  kak-tree = buildKakounePluginFrom2Nix {
-+    pname = "kak-tree";
-+    version = "2021-01-24";
++  kakoune-phantom-selection = buildKakounePluginFrom2Nix {
++    pname = "kakoune-phantom-selection";
++    version = "2021-03-30";
 +    src = fetchFromGitHub {
-+      owner = "ul";
-+      repo = "kak-tree";
-+      rev = "863924d21c7bba970b33faab84ff12136ff4ad1a";
-+      sha256 = "0nsq2qnli8zsvqxgwwrlizcdk9i2013cxc11xssakrvqylx4wbi2";
-+      fetchSubmodules = true;
++      owner = "occivink";
++      repo = "kakoune-phantom-selection";
++      rev = "034d7a79f7f07e659e632468ef64c48ae82730f2";
++      sha256 = "0bwa6r7nqysjchsfjpj6jbxwvqb3dflh1ygij3pnyn29jplc8068";
 +    };
-+    meta.homepage = "https://github.com/ul/kak-tree/";
++    meta.homepage = "https://github.com/occivink/kakoune-phantom-selection/";
 +  };
 +
-   kakoune-buffer-switcher = buildKakounePluginFrom2Nix {
-     pname = "kakoune-buffer-switcher";
-     version = "2020-12-27";
+   kakoune-rainbow = buildKakounePluginFrom2Nix {
+     pname = "kakoune-rainbow";
+     version = "2020-09-01";
 diff --git a/pkgs/applications/editors/kakoune/plugins/kakoune-plugin-names b/pkgs/applications/editors/kakoune/plugins/kakoune-plugin-names
-index b37b00069bf7..3038a08c3180 100644
+index 3038a08c3180..7e60460925d9 100644
 --- a/pkgs/applications/editors/kakoune/plugins/kakoune-plugin-names
 +++ b/pkgs/applications/editors/kakoune/plugins/kakoune-plugin-names
-@@ -24,3 +24,4 @@ occivink/kakoune-buffer-switcher
+@@ -22,6 +22,7 @@ listentolist/kakoune-rainbow
+ mayjs/openscad.kak
+ occivink/kakoune-buffer-switcher
  occivink/kakoune-gdb
++occivink/kakoune-phantom-selection
  occivink/kakoune-snippets
  occivink/kakoune-vertical-selection
-+ul/kak-tree
+ ul/kak-tree
