@@ -1,29 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jq: add configuration option to disable regex support
-Date: Tue, 30 Mar 2021 15:08:39 +0000
-Message-ID: <117895.rc604187334@nixpkgs.nixlore.dev>
-In-Reply-To: <117895.patch.f81b3cd9b59a@nixpkgs.nixlore.dev>
-References: <117895@nixpkgs.nixlore.dev> <117895.patch.f81b3cd9b59a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Support aarch64-android using minimal prebuilt components
+Date: Tue, 30 Mar 2021 15:11:44 +0000
+Message-ID: <117591.rc604189952@nixpkgs.nixlore.dev>
+In-Reply-To: <117591@nixpkgs.nixlore.dev>
+References: <117591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117895#discussion_r604187334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117591#discussion_r604189952
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/jq/default.nix b/pkgs/development/tools/jq/default.nix
-> @@ -1,26 +1,53 @@
+> diff --git a/pkgs/development/compilers/llvm/11/compiler-rt/default.nix b/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
+> @@ -33,20 +35,22 @@ stdenv.mkDerivation rec {
 > [...]
-> +    hash = "sha256-CIE8vumQPGK+TFAncmpBijANpFALLTadOvkob0gVzro";
->    };
+> -    "-DCMAKE_C_FLAGS=-nodefaultlibs"
+>      #https://stackoverflow.com/questions/53633705/cmake-the-c-compiler-is-not-able-to-compile-a-simple-test-program
+>      "-DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY"
+>    ] ++ lib.optionals (bareMetal) [
+>      "-DCOMPILER_RT_OS_DIR=baremetal"
+>    ];
 >  
-> +  patches = [
-> +    (fetchpatch {
-> +      name = "fix-tests-when-building-without-regex-supports.patch";
-> +      url =
-> +        "https://github.com/stedolan/jq/pull/2292/commits/f6a69a6e52b68a92b816a28eb20719a3d0cb51ae.patch";
+> +  CFLAGS = (if !bareMetal then "-I${stdenv.cc.libc.dev}/include" else null);
 
 ```suggestion
-      url = "https://github.com/stedolan/jq/pull/2292/commits/f6a69a6e52b68a92b816a28eb20719a3d0cb51ae.patch";
+  CFLAGS = (if bareMetal then null else "-I${stdenv.cc.libc.dev}/include");
 ```
