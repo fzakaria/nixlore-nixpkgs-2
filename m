@@ -1,41 +1,32 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "DiegoLelis" <DiegoLelis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] perlPackages.NetCIDRLite: add patch to prevent leading zeroes in ipv4 octets
-Date: Tue, 30 Mar 2021 22:37:26 +0000
-Message-ID: <118099.rc604476016@nixpkgs.nixlore.dev>
-In-Reply-To: <118099.patch.353daf408154@nixpkgs.nixlore.dev>
-References: <118099@nixpkgs.nixlore.dev> <118099.patch.353daf408154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kuttl: init at version 0.9.0
+Date: Tue, 30 Mar 2021 22:58:07 +0000
+Message-ID: <118113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118099#discussion_r604476016
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118113
+X-GitHub-Login: DiegoLelis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/perl-modules/Net-CIDR-Lite-prevent-leading-zeroes-ipv4.patch b/pkgs/development/perl-modules/Net-CIDR-Lite-prevent-leading-zeroes-ipv4.patch
-> @@ -0,0 +1,53 @@
-> [...]
-> ++ok($@=~/Can't determine ip format/);
-> ++
-> ++my $err_octal = Net::CIDR::Lite->new;
-> ++eval { $err_octal->add("010.0.0.0/8") };
-> ++ok($@=~/Can't determine ip format/);
-> ++
-> ++eval { $err_octal->add("10.01.0.0/8") };
-> ++ok($@=~/Can't determine ip format/);
+###### Motivation for this change
+Tool to test k8s clusters declaratively
 
-When are these tests executed? I tried to add some more tests to confirm a hypothesis and the number of tests doesn't change at all.
+###### Things done
 
-```patch
-diff --git a/pkgs/development/perl-modules/Net-CIDR-Lite-prevent-leading-zeroes-ipv4.patch b/pkgs/development/perl-modules/Net-CIDR-Lite-prevent-leading-zeroes-ipv4.patch
-index 337111b6c04..36cf253af40 100644
---- a/pkgs/development/perl-modules/Net-CIDR-Lite-prevent-leading-zeroes-ipv4.patch
-+++ b/pkgs/development/perl-modules/Net-CIDR-Lite-prevent-leading-zeroes-ipv4.patch
-@@ -51,3 +51,6 @@ index cf32c5e..292456d 100644
- +
- +eval { $err_octal->add("10.01.0.0/8") };
- +ok($@=~/Can't determine ip format/);
-++
-++eval { $err_octal->add("0100.0.0.0/8") };
-++ok($@=~/Can't determine ip format/);
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118113
+base-commit: 6ccc27d216a827ef6f4a4c928fad4f5605fe041f
