@@ -1,27 +1,43 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sqlitecpp: init 3.1.1
-Date: Mon, 29 Mar 2021 22:47:35 +0000
-Message-ID: <99063.rc603662190@nixpkgs.nixlore.dev>
-In-Reply-To: <99063.rc602925087@nixpkgs.nixlore.dev>
-References: <99063@nixpkgs.nixlore.dev> <99063.rc602925087@nixpkgs.nixlore.dev>
+Date: Tue, 30 Mar 2021 17:24:13 +0000
+Message-ID: <99063.rc604292245@nixpkgs.nixlore.dev>
+In-Reply-To: <99063.patch.c1290daeaa29@nixpkgs.nixlore.dev>
+References: <99063@nixpkgs.nixlore.dev> <99063.patch.c1290daeaa29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99063#discussion_r603662190
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99063#discussion_r604292245
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/genomicsqlite/default.nix b/pkgs/development/libraries/genomicsqlite/default.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/pkgs/development/libraries/sqlitecpp/default.nix b/pkgs/development/libraries/sqlitecpp/default.nix
+> @@ -0,0 +1,23 @@
 > [...]
-> +    repo = "sqlite_zstd_vfs";
-> +    rev = "dadf93e";
-> +    sha256 = "1aj2g52dy5j9wbmb2flcms36bsb1z3rjvva8f9dfdr5yg1hfvcx0";
+> +  src = fetchFromGitHub {
+> +    owner = "SRombauts";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "1c2yyipiqswi5sf9xmpsgw6l1illzmcpkjm56agk6kl2hay23lgr";
 > +  };
 > +
-> +in stdenv.mkDerivation rec {
-> +  pname = "GenomicSQLite";
-> +  version = "0.4.0";
+> +  nativeBuildInputs = [ cmake ];
 
-I've updated to v0.8.0, but things are more complicated now. There's an additional dependency on sqlite_web_vfs (unknown which specific revision, if any, is required), which itself has an undocumented dependency on readerwriterqueue. Readerwriterqueue at least could be a separate package. I'll try contacting the author to see if zstd (and web) can be built separately.
+I have just built sqlitecpp in a branch of mine for testing something, and I did:
+
+```suggestion
+  nativeBuildInputs = [ cmake python3 ];
+  checkInputs = [ cppcheck gtest ];
+  buildInputs = [
+    sqlite
+  ];
+  doCheck = true;
+
+  cmakeFlags = [
+    "-DSQLITECPP_INTERNAL_SQLITE=OFF"
+    "-DSQLITECPP_BUILD_TESTS=ON"
+  ];
+```
+
+This uses our version of sqlite, and not the bundled one, and it builds tests and runs them. I did noticed that using sqlitecpp as a dependency requires sqlite to be propagated, perhaps we should add it to `propagatedBuildInputs` but not doing that won't be too bad.
