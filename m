@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nullfs: init at 0.3
-Date: Tue, 30 Mar 2021 14:25:19 +0000
-Message-ID: <117955.rc604146529@nixpkgs.nixlore.dev>
-In-Reply-To: <117955.rc603896211@nixpkgs.nixlore.dev>
-References: <117955@nixpkgs.nixlore.dev> <117955.rc603896211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkstyle: 8.41 -> 8.41.1
+Date: Tue, 30 Mar 2021 14:25:28 +0000
+Message-ID: <118033.merged.1617114328@nixpkgs.nixlore.dev>
+In-Reply-To: <118033@nixpkgs.nixlore.dev>
+References: <118033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117955#discussion_r604146529
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118033
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/nullfs/default.nix b/pkgs/tools/filesystems/nullfs/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  nativeBuildInputs = kernel.moduleBuildDependencies;
-> +  buildPhase = ''
-> +    # workaround for 'permission denied' with M="$src"
-> +    mkdir "$out"
-> +    cp -r "$src" "$out/build"
-> +    chmod +w "$out/build"
-> +    make -C "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build" M="$out/build" modules
-> +  '';
-
-If we overwrite it we need to pass at least -j$NIX_BUILD_CORES.
+Merged into master as 0378d398baf24a07020a17c7e54c78d667cb93a0.
