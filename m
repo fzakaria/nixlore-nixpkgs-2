@@ -1,19 +1,17 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "starcraft66" <starcraft66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] spacebar: fix builds on macOS Big Sur
-Date: Tue, 30 Mar 2021 04:31:24 +0000
-Message-ID: <117780.r623834078@nixpkgs.nixlore.dev>
-In-Reply-To: <117780@nixpkgs.nixlore.dev>
-References: <117780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kustomize-sops: 2.5.0 -> 2.5.1
+Date: Tue, 30 Mar 2021 04:42:50 +0000
+Message-ID: <117796.r623838521@nixpkgs.nixlore.dev>
+In-Reply-To: <117796@nixpkgs.nixlore.dev>
+References: <117796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117780#pullrequestreview-623834078
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117796#pullrequestreview-623838521
+X-GitHub-Login: starcraft66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Frameworks change LGTM. Built spacebar ok on Big Sur.
-
-Reviewed-by: thefloweringash <thefloweringash@users.noreply.github.com>
+Reviewed-by: starcraft66 <starcraft66@users.noreply.github.com>
