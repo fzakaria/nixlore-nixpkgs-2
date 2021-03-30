@@ -1,21 +1,27 @@
-From: "mroi" <mroi@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcbuild: fix missing library for PlistBuddy
-Date: Tue, 30 Mar 2021 18:23:30 +0000
-Message-ID: <117967.c810478774@nixpkgs.nixlore.dev>
-In-Reply-To: <117967@nixpkgs.nixlore.dev>
-References: <117967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pysonos: fix broken checkPhase
+Date: Tue, 30 Mar 2021 18:29:05 +0000
+Message-ID: <118027.rc604337193@nixpkgs.nixlore.dev>
+In-Reply-To: <118027.rc604054249@nixpkgs.nixlore.dev>
+References: <118027@nixpkgs.nixlore.dev> <118027.rc604054249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117967#issuecomment-810478774
-X-GitHub-Login: mroi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118027#discussion_r604337193
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get these symlink loops with current Nixpkgs master as well. It seems to be independent of my patch.
+> diff --git a/pkgs/development/python-modules/pysonos/default.nix b/pkgs/development/python-modules/pysonos/default.nix
+> @@ -26,17 +26,17 @@ buildPythonPackage rec {
+> [...]
+>      requests-mock
+>    ];
+>  
+> -  checkPhase = ''
+> -    pytest --deselect=tests/test_discovery.py::TestDiscover::test_discover
+> -  '';
+> +  disabledTests = [
+> +    "test_desc_from_uri" # disabled broken test
 
-The symlinks are explicitly created here ([commit](https://github.com/NixOS/nixpkgs/commit/b5d529d52f956a9830d2aa3b1042071216c30d86)):
-https://github.com/NixOS/nixpkgs/blob/776241d186de9aed6465882f9f2c6102709569ee/pkgs/development/tools/xcbuild/platforms.nix#L297
-https://github.com/NixOS/nixpkgs/blob/776241d186de9aed6465882f9f2c6102709569ee/pkgs/development/tools/xcbuild/toolchains.nix#L29
-https://github.com/NixOS/nixpkgs/blob/776241d186de9aed6465882f9f2c6102709569ee/pkgs/development/tools/xcbuild/wrapper.nix#L102
-I would say they are there on purpose for tools expecting `/usr` in the path.
+Then its best to file an upstream issue and discuss with the maintainer.
