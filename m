@@ -1,223 +1,421 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: follow profile updates when searching apps
-Date: Tue, 30 Mar 2021 21:02:07 +0000
-Message-ID: <118100.c810575401@nixpkgs.nixlore.dev>
-In-Reply-To: <118100@nixpkgs.nixlore.dev>
-References: <118100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] kakoune: find plugins with GitHub's search API
+Date: Tue, 30 Mar 2021 21:02:35 +0000
+Message-ID: <118109.c810575670@nixpkgs.nixlore.dev>
+In-Reply-To: <118109@nixpkgs.nixlore.dev>
+References: <118109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118100#issuecomment-810575401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118109#issuecomment-810575670
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118100` at 5fa00518 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 118109` at 59c5e6a3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  830 packages marked as broken and skipped:
+  20 packages built successfully:
 
-- OVMF-CSM
-- adoptopenjdk-hotspot-bin-13
-- adoptopenjdk-hotspot-bin-14
-- adoptopenjdk-jre-hotspot-bin-13
-- adoptopenjdk-jre-hotspot-bin-14
-- agdaPackages.iowa-stdlib
-- aldor
-- alliance
-- ams-lv2
-- amule
-- ...
+- kakounePlugins.auto-pairs-kak
+- kakounePlugins.fzf-kak
+- kakounePlugins.kak-tree
+- kakounePlugins.kakboard
+- kakounePlugins.kakoune-colors
+- kakounePlugins.kakoune-find
+- kakounePlugins.kakoune-gdb
+- kakounePlugins.kakoune-palette
+- kakounePlugins.kakoune-phantom-selection
+- kakounePlugins.kakoune-snippets
+- kakounePlugins.kakoune-sudo-write
+- kakounePlugins.kakoune-surround
+- kakounePlugins.kakoune-text-objects
+- kakounePlugins.kakoune-wiki
+- kakounePlugins.kaktree
+- kakounePlugins.luar
+- kakounePlugins.plug-kak
+- kakounePlugins.smarttab-kak
+- kakounePlugins.snippets-kak
+- spacevim
 
-  16218 packages skipped due to time constraints:
+  38 suggestions:
 
-- AusweisApp2
-- DisnixWebService
-- EBTKS
-- EmptyEpsilon
-- Fabric (python38Packages.Fabric)
-- MIDIVisualizer
-- MMA
-- OVMF
-- OVMF-secureBoot
-- R
-- ...
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
-  31 packages built successfully:
+Package does not have a maintainer. Consider adding yourself?
 
-- asciidoctor
-- atk (gnome2.atk ,gnome3.atk)
-- cairo (gnome2.cairo)
-- dejavu_fonts
-- desktop-file-utils
-- epoxy
-- fontconfig
-- fontforge (fontforge-fonttools ,python38Packages.fontforge)
-- gd
-- gdk-pixbuf
-- glib (gnome2.glib ,gnome3.glib)
-- libsoup (gnome2.libsoup)
-- pango (gnome2.pango)
-- gobject-introspection (gnome3.gobject-introspection)
-- vala (gnome3.vala ,vala_0_48)
-- gts
-- harfbuzz
-- json-glib
-- libnotify
-- libqrtr-glib
-- libva
-- libva-minimal
-- mesa
-- python38Packages.pycairo
-- python38Packages.pygobject3
-- shared-mime-info
-- spideroak
-- wayland
-- wayland-protocols
-- xlibsWrapper (xorg.xlibsWrapper)
-- xorg.libXft
-
---------
-
-Result of `nixpkgs-review pr 118100` at 5fa00518 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  735 packages marked as broken and skipped:
-
-- adobe-reader
-- adoptopenjdk-hotspot-bin-13
-- adoptopenjdk-hotspot-bin-14
-- adoptopenjdk-jre-hotspot-bin-13
-- adoptopenjdk-jre-hotspot-bin-14
-- adoptopenjdk-jre-openj9-bin-13
-- adoptopenjdk-jre-openj9-bin-14
-- adoptopenjdk-openj9-bin-13
-- adoptopenjdk-openj9-bin-14
-- agdaPackages.iowa-stdlib
-- ...
-
-  18126 packages skipped due to time constraints:
-
-- AusweisApp2
-- DisnixWebService
-- EBTKS
-- EmptyEpsilon
-- Fabric (python38Packages.Fabric)
-- MIDIVisualizer
-- MMA
-- OSCAR
-- OVMF
-- OVMF-CSM
-- ...
-
-  34 packages built successfully:
-
-- asciidoctor
-- atk (gnome2.atk ,gnome3.atk)
-- cairo (gnome2.cairo)
-- dejavu_fonts
-- desktop-file-utils
-- epoxy
-- fontconfig
-- fontforge (fontforge-fonttools ,python38Packages.fontforge)
-- gd
-- gdk-pixbuf
-- glib (gnome2.glib ,gnome3.glib)
-- gnome2.libIDL
-- libsoup (gnome2.libsoup)
-- pango (gnome2.pango)
-- gobject-introspection (gnome3.gobject-introspection)
-- gsettings-desktop-schemas (gnome3.gsettings-desktop-schemas)
-- vala (gnome3.vala ,vala_0_48)
-- gnomeExtensions.dynamic-panel-transparency
-- gts
-- harfbuzz
-- json-glib
-- libGL
-- libqrtr-glib
-- libva
-- libva-minimal
-- mesa
-- perl532Packages.X11Protocol
-- python38Packages.pycairo
-- python38Packages.pygobject3
-- shared-mime-info
-- wayland
-- wayland-protocols
-- xlibsWrapper (xorg.xlibsWrapper)
-- xorg.libXft
-
-  8 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/development/libraries/glib/default.nix:56:5:
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:64:5:
 ```
    |
-56 |     ./darwin-compilation.patch
+64 |     meta.homepage = "https://github.com/ul/kak-tree/";
    |     ^
 ```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
-gnum4 is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+Package does not have a maintainer. Consider adding yourself?
 
-Near pkgs/development/libraries/glib/default.nix:93:3:
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:184:5:
+```
+    |
+184 |     meta.homepage = "https://github.com/occivink/kakoune-phantom-selection/";
+    |     ^
+```
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:340:5:
+```
+    |
+340 |     meta.homepage = "https://github.com/andreyorst/plug.kak/";
+    |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:400:5:
+```
+    |
+400 |     meta.homepage = "https://github.com/andreyorst/smarttab.kak/";
+    |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:27:5:
 ```
    |
-93 |   buildInputs = [
-   |   ^
-```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-gtk-doc is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/development/libraries/glib/default.nix:93:3:
-```
-   |
-93 |   buildInputs = [
-   |   ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/development/libraries/glib/default.nix:59:5:
-```
-   |
-59 |     ./gobject_init_on_demand.patch
+27 |     meta.homepage = "https://github.com/alexherbo2/auto-pairs.kak/";
    |     ^
 ```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
 
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/development/libraries/glib/default.nix:58:5:
+Package is missing a license.
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:172:5:
+```
+    |
+172 |     meta.homepage = "https://github.com/Delapouite/kakoune-palette/";
+    |     ^
+```
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:27:5:
 ```
    |
-58 |     ./quark_init_on_demand.patch
+27 |     meta.homepage = "https://github.com/alexherbo2/auto-pairs.kak/";
    |     ^
 ```
-- warning: unused-argument
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
 
-Unused argument: `fetchpatch`.
-Near pkgs/development/libraries/glib/default.nix:11:11:
+Package is missing a license.
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:76:5:
 ```
    |
-11 | , darwin, fetchpatch
-   |           ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/development/libraries/glib/default.nix:62:5:
-```
-   |
-62 |     ./schema-override-variable.patch
+76 |     meta.homepage = "https://github.com/lePerdu/kakboard/";
    |     ^
 ```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/development/libraries/glib/default.nix:61:5:
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:256:5:
+```
+    |
+256 |     meta.homepage = "https://github.com/Delapouite/kakoune-text-objects/";
+    |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:112:5:
+```
+    |
+112 |     meta.homepage = "https://github.com/Delapouite/kakoune-colors/";
+    |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:220:5:
+```
+    |
+220 |     meta.homepage = "https://github.com/occivink/kakoune-snippets/";
+    |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/applications/editors/kakoune/plugins/build-kakoune-plugin.nix:30:5:
 ```
    |
-61 |     ./glib-appinfo-watch.patch
+30 |     buildPhase = ":";
    |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:244:5:
+```
+    |
+244 |     meta.homepage = "https://github.com/h-youhei/kakoune-surround/";
+    |     ^
+```
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:112:5:
+```
+    |
+112 |     meta.homepage = "https://github.com/Delapouite/kakoune-colors/";
+    |     ^
+```
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:160:5:
+```
+    |
+160 |     meta.homepage = "https://github.com/occivink/kakoune-gdb/";
+    |     ^
+```
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:232:5:
+```
+    |
+232 |     meta.homepage = "https://github.com/occivink/kakoune-sudo-write/";
+    |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:148:5:
+```
+    |
+148 |     meta.homepage = "https://github.com/occivink/kakoune-find/";
+    |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:292:5:
+```
+    |
+292 |     meta.homepage = "https://github.com/andreyorst/kaktree/";
+    |     ^
+```
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:256:5:
+```
+    |
+256 |     meta.homepage = "https://github.com/Delapouite/kakoune-text-objects/";
+    |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:340:5:
+```
+    |
+340 |     meta.homepage = "https://github.com/andreyorst/plug.kak/";
+    |     ^
+```
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:412:5:
+```
+    |
+412 |     meta.homepage = "https://github.com/alexherbo2/snippets.kak/";
+    |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:232:5:
+```
+    |
+232 |     meta.homepage = "https://github.com/occivink/kakoune-sudo-write/";
+    |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:280:5:
+```
+    |
+280 |     meta.homepage = "https://github.com/TeddyDD/kakoune-wiki/";
+    |     ^
+```
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:304:5:
+```
+    |
+304 |     meta.homepage = "https://github.com/gustavo-hms/luar/";
+    |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:172:5:
+```
+    |
+172 |     meta.homepage = "https://github.com/Delapouite/kakoune-palette/";
+    |     ^
+```
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:64:5:
+```
+   |
+64 |     meta.homepage = "https://github.com/ul/kak-tree/";
+   |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:304:5:
+```
+    |
+304 |     meta.homepage = "https://github.com/gustavo-hms/luar/";
+    |     ^
+```
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:400:5:
+```
+    |
+400 |     meta.homepage = "https://github.com/andreyorst/smarttab.kak/";
+    |     ^
+```
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:184:5:
+```
+    |
+184 |     meta.homepage = "https://github.com/occivink/kakoune-phantom-selection/";
+    |     ^
+```
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:148:5:
+```
+    |
+148 |     meta.homepage = "https://github.com/occivink/kakoune-find/";
+    |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:412:5:
+```
+    |
+412 |     meta.homepage = "https://github.com/alexherbo2/snippets.kak/";
+    |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
+
+Near pkgs/applications/editors/kakoune/plugins/build-kakoune-plugin.nix:31:5:
+```
+   |
+31 |     configurePhase = ":";
+   |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:160:5:
+```
+    |
+160 |     meta.homepage = "https://github.com/occivink/kakoune-gdb/";
+    |     ^
+```
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:292:5:
+```
+    |
+292 |     meta.homepage = "https://github.com/andreyorst/kaktree/";
+    |     ^
+```
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:220:5:
+```
+    |
+220 |     meta.homepage = "https://github.com/occivink/kakoune-snippets/";
+    |     ^
+```
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:244:5:
+```
+    |
+244 |     meta.homepage = "https://github.com/h-youhei/kakoune-surround/";
+    |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:76:5:
+```
+   |
+76 |     meta.homepage = "https://github.com/lePerdu/kakboard/";
+   |     ^
+```
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near pkgs/applications/editors/kakoune/plugins/generated.nix:280:5:
+```
+    |
+280 |     meta.homepage = "https://github.com/TeddyDD/kakoune-wiki/";
+    |     ^
 ```
