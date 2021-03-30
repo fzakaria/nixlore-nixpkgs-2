@@ -1,15 +1,17 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.odd-order: init at 1.12.0
-Date: Tue, 30 Mar 2021 18:52:10 +0000
-Message-ID: <118028.c810497052@nixpkgs.nixlore.dev>
-In-Reply-To: <118028@nixpkgs.nixlore.dev>
-References: <118028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages: 5.4 -> 5.10
+Date: Tue, 30 Mar 2021 18:56:12 +0000
+Message-ID: <117961.r624603075@nixpkgs.nixlore.dev>
+In-Reply-To: <117961@nixpkgs.nixlore.dev>
+References: <117961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118028#issuecomment-810497052
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117961#pullrequestreview-624603075
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build  coqPackages_8_11.odd-order coqPackages_8_12.odd-order coqPackages_8_13.odd-order
+Approved.
+
+Reviewed-by: ivan <ivan@users.noreply.github.com>
