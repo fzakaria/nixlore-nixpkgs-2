@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliza: 1.98.43 -> 1.98.57
-Date: Tue, 30 Mar 2021 15:18:15 +0000
-Message-ID: <117799.merged.1617117495@nixpkgs.nixlore.dev>
-In-Reply-To: <117799@nixpkgs.nixlore.dev>
-References: <117799@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pyosmium:_3.1.0_=E2=86=92_3.1.3?=
+Date: Tue, 30 Mar 2021 15:18:40 +0000
+Message-ID: <117887.merged.1617117520@nixpkgs.nixlore.dev>
+In-Reply-To: <117887@nixpkgs.nixlore.dev>
+References: <117887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117887
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 498cb76bdf31ca18f72d0c6c48348963989ebebb.
+Merged into master as 36a4bbd3b981b25bfd3f130ee69f7fc76d4cdfcf.
