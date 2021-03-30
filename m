@@ -1,54 +1,52 @@
 From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/19] kakounePlugins: update
-Date: Tue, 30 Mar 2021 20:28:23 +0000
-Message-ID: <118109.patch.d6a209cb2a7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/19] kakounePlugins.kakoune-gdb: init at 2021-03-03
+Date: Tue, 30 Mar 2021 20:28:24 +0000
+Message-ID: <118109.patch.14ac11716c16@nixpkgs.nixlore.dev>
 In-Reply-To: <118109@nixpkgs.nixlore.dev>
 References: <118109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118109/commits/d6a209cb2a7c7fd08a379fe0283a87ad7d0b9b5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118109/commits/14ac11716c16aac43768b2bdc6a637cf94a1b6c8
 X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/kakoune/plugins/generated.nix            | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../editors/kakoune/plugins/generated.nix            | 12 ++++++++++++
+ .../editors/kakoune/plugins/kakoune-plugin-names     |  1 +
+ 2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/applications/editors/kakoune/plugins/generated.nix b/pkgs/applications/editors/kakoune/plugins/generated.nix
-index 4fada31a0f54..b34c72e4ffbb 100644
+index b34c72e4ffbb..217b699b3d1a 100644
 --- a/pkgs/applications/editors/kakoune/plugins/generated.nix
 +++ b/pkgs/applications/editors/kakoune/plugins/generated.nix
-@@ -17,12 +17,12 @@ let
- 
-   auto-pairs-kak = buildKakounePluginFrom2Nix {
-     pname = "auto-pairs-kak";
--    version = "2020-10-04";
-+    version = "2021-03-28";
-     src = fetchFromGitHub {
-       owner = "alexherbo2";
-       repo = "auto-pairs.kak";
--      rev = "fd735ec149ef0d9ca5f628a95b1e52858b5afbdc";
--      sha256 = "07795kv9njlnp6mckwv141ny2ns6wyf5r0dfjaxh9ngd105zgif1";
-+      rev = "526779a26a5cf5f48e7c4f5c5fecca274968a737";
-+      sha256 = "0gkhvwxyh8pdfydrj7zkfidk0drrbhvdi1fq3pkzllna3vz8q181";
-     };
-     meta.homepage = "https://github.com/alexherbo2/auto-pairs.kak/";
+@@ -99,6 +99,18 @@ let
+     meta.homepage = "https://github.com/kakoune-editor/kakoune-extra-filetypes/";
    };
-@@ -41,12 +41,12 @@ let
  
-   fzf-kak = buildKakounePluginFrom2Nix {
-     pname = "fzf-kak";
--    version = "2021-03-15";
-+    version = "2021-03-19";
-     src = fetchFromGitHub {
-       owner = "andreyorst";
-       repo = "fzf.kak";
--      rev = "4e6c9a857511fccdbbc835a1c9acb205b6486a4c";
--      sha256 = "0syhhdlsm7vg6hcd2n2acag9g562z49rbb5smh5p2gnplhmp93i0";
-+      rev = "435cc240f3732770b19cc7dce9bdf65e22d6ed6a";
-+      sha256 = "0ahcz7z5i8bngjnkd6yr782wah873yxgm8xrwa9g8gkddvj3q6rw";
-     };
-     meta.homepage = "https://github.com/andreyorst/fzf.kak/";
-   };
++  kakoune-gdb = buildKakounePluginFrom2Nix {
++    pname = "kakoune-gdb";
++    version = "2021-03-03";
++    src = fetchFromGitHub {
++      owner = "occivink";
++      repo = "kakoune-gdb";
++      rev = "e24d0eabbd0b6b277385448ff158434d249b9690";
++      sha256 = "17g5bd7yk3d8j6qlbrz1knphjls2s47k6sj2c7a9nyzyiw8821yp";
++    };
++    meta.homepage = "https://github.com/occivink/kakoune-gdb/";
++  };
++
+   kakoune-rainbow = buildKakounePluginFrom2Nix {
+     pname = "kakoune-rainbow";
+     version = "2020-09-01";
+diff --git a/pkgs/applications/editors/kakoune/plugins/kakoune-plugin-names b/pkgs/applications/editors/kakoune/plugins/kakoune-plugin-names
+index b18741460890..9ff711a327b4 100644
+--- a/pkgs/applications/editors/kakoune/plugins/kakoune-plugin-names
++++ b/pkgs/applications/editors/kakoune/plugins/kakoune-plugin-names
+@@ -14,4 +14,5 @@ kakounedotcom/prelude.kak
+ listentolist/kakoune-rainbow
+ mayjs/openscad.kak
+ occivink/kakoune-buffer-switcher
++occivink/kakoune-gdb
+ occivink/kakoune-vertical-selection
