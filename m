@@ -1,20 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] input-fonts: update hash
-Date: Tue, 30 Mar 2021 19:06:53 +0000
-Message-ID: <118049.r624612032@nixpkgs.nixlore.dev>
-In-Reply-To: <118049@nixpkgs.nixlore.dev>
-References: <118049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdu: 4.9.0 -> 4.9.1
+Date: Tue, 30 Mar 2021 19:11:24 +0000
+Message-ID: <118052.merged.1617131484@nixpkgs.nixlore.dev>
+In-Reply-To: <118052@nixpkgs.nixlore.dev>
+References: <118052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118049#pullrequestreview-624612032
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118052
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me.
-The old url redirects to the new one.
-
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+Merged into master as d4c982ba444dc5ffbe736dc3fb9a62969cc8a784.
