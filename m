@@ -1,15 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] spdlog: 1.8.2 -> 1.8.5
-Date: Tue, 30 Mar 2021 11:29:20 +0000
-Message-ID: <117987.c810145569@nixpkgs.nixlore.dev>
+Date: Tue, 30 Mar 2021 11:29:24 +0000
+Message-ID: <117987.merged.1617103764@nixpkgs.nixlore.dev>
 In-Reply-To: <117987@nixpkgs.nixlore.dev>
 References: <117987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117987#issuecomment-810145569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117987
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Other then that I see no breaking changes in the release notes.
+Merged into master as f69f4e412fbe925f53b1bde841eaa408b45f06fc.
