@@ -1,35 +1,32 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocamlPackages: init a bunch of libraries for the MirageOS xen target
-Date: Tue, 30 Mar 2021 14:41:58 +0000
-Message-ID: <118066.rc604162695@nixpkgs.nixlore.dev>
-In-Reply-To: <118066.patch.980a2bed3bdb@nixpkgs.nixlore.dev>
-References: <118066@nixpkgs.nixlore.dev> <118066.patch.980a2bed3bdb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koreader: 2021.02 -> 2021.03
+Date: Tue, 30 Mar 2021 14:43:27 +0000
+Message-ID: <118068.c810320181@nixpkgs.nixlore.dev>
+In-Reply-To: <118068@nixpkgs.nixlore.dev>
+References: <118068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118066#discussion_r604162695
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118068#issuecomment-810320181
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/mirage-xen/pkg-config.patch b/pkgs/development/ocaml-modules/mirage-xen/pkg-config.patch
-> @@ -0,0 +1,12 @@
-> [...]
-> +index a03a217..824c379 100644
-> +--- a/lib/bindings/mirage-xen.pc
-> ++++ b/lib/bindings/mirage-xen.pc
-> +@@ -1,6 +1,4 @@
-> +-prefix=${pcfiledir}/../..
-> +-exec_prefix=${prefix}
-> +-libdir=${exec_prefix}/lib
-> ++libdir=${pcfiledir}/../
+Result of `nixpkgs-review pr 118068` at 7c0fd4b7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Hmm normally we keep `prefix` and friends? And prefix is set to `$out` by default as a best effort.
+  1 package built successfully:
 
-I went into the rabbit hole a bit, looking at https://github.com/ocaml/dune/issues/1253 and linked issues like:
+- koreader
 
- - https://github.com/mirage/mirage-solo5/pull/61
- - https://github.com/ocaml/dune/issues/680
- - https://github.com/ocaml/dune/pull/3104
+  1 suggestion:
 
-It looks like perhaps the pieces are there and those issues can be resolved?
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/misc/koreader/default.nix:30:3:
+```
+   |
+30 |   installPhase = ''
+   |   ^
+```
