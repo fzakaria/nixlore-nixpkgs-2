@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Ambrevar" <Ambrevar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dune_2: 2.8.4 -> 2.8.5
-Date: Tue, 30 Mar 2021 14:46:16 +0000
-Message-ID: <117940.merged.1617115576@nixpkgs.nixlore.dev>
-In-Reply-To: <117940@nixpkgs.nixlore.dev>
-References: <117940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nyxt: 2020-10-23 -> 2021-03-27
+Date: Tue, 30 Mar 2021 14:52:10 +0000
+Message-ID: <117902.c810327035@nixpkgs.nixlore.dev>
+In-Reply-To: <117902@nixpkgs.nixlore.dev>
+References: <117902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117940
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117902#issuecomment-810327035
+X-GitHub-Login: Ambrevar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1ccfb3d1887dbff4db8e1b3bc288019ef9cf583.
+Thanks a lot, it's fantastic to see Nyxt in Nix again! :D
+
+Note: Osicat should no longer be necessary if you build Nyxt with SBCL.
