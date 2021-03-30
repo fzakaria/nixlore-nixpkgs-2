@@ -1,40 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] notcurses: 2.2.3 -> 2.2.4
-Date: Tue, 30 Mar 2021 15:31:51 +0000
-Message-ID: <118079.patch.3a082bf9f77f@nixpkgs.nixlore.dev>
-In-Reply-To: <118079@nixpkgs.nixlore.dev>
-References: <118079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden_rs: remove failing integration test
+Date: Tue, 30 Mar 2021 15:37:40 +0000
+Message-ID: <118072.c810363810@nixpkgs.nixlore.dev>
+In-Reply-To: <118072@nixpkgs.nixlore.dev>
+References: <118072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118079/commits/3a082bf9f77f888a2feac76a326c4db965e995d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118072#issuecomment-810363810
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/notcurses/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Firefox should mostly come from the cache: https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.firefox-unwrapped.x86_64-linux/all
 
-diff --git a/pkgs/development/libraries/notcurses/default.nix b/pkgs/development/libraries/notcurses/default.nix
-index 9b5043a1e234..dd2a816f7d32 100644
---- a/pkgs/development/libraries/notcurses/default.nix
-+++ b/pkgs/development/libraries/notcurses/default.nix
-@@ -3,7 +3,7 @@
-   multimediaSupport ? true
- }:
- let
--  version = "2.2.3";
-+  version = "2.2.4";
- in
- stdenv.mkDerivation {
-   pname = "notcurses";
-@@ -24,7 +24,7 @@ stdenv.mkDerivation {
-     owner  = "dankamongmen";
-     repo   = "notcurses";
-     rev    = "v${version}";
--    sha256 = "sha256-O6bu/tEotsxHAx6rCi0xRaklmF0l6neYwwscF2w0HJg=";
-+    sha256 = "sha256-FScs6eQxhRMEyPDSD+50RO1B6DIAo+KnvHP3RO2oAnw=";
-   };
- 
-   meta = {
+Ah, it actually seems like the x86_64 tests are [now passing](https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.bitwarden.sqlite.x86_64-linux/all)! 
+
+However, aarch64 is [still failing](https://hydra.nixos.org/eval/1659145?filter=bitwarden&compare=1658896&full=#tabs-still-fail). 
+
+Maybe the problem is that firefox is not cached for aarch64? https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.firefox-unwrapped.aarch64-linux/all
