@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins: removed phony dependencies attribute
-Date: Tue, 30 Mar 2021 10:23:31 +0000
-Message-ID: <118034.c810105429@nixpkgs.nixlore.dev>
-In-Reply-To: <118034@nixpkgs.nixlore.dev>
-References: <118034@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pyosmium:_3.1.0_=E2=86=92_3.1.3?=
+Date: Tue, 30 Mar 2021 10:30:27 +0000
+Message-ID: <117887.c810109642@nixpkgs.nixlore.dev>
+In-Reply-To: <117887@nixpkgs.nixlore.dev>
+References: <117887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118034#issuecomment-810105429
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117887#issuecomment-810109642
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it would be a good idea to leave the input and throw if it is used. That would prevent eval errors and be a better transition for external usages.
+> > support for lz4 compression (compiled in when library is found)
+> 
+> Is that something we want to enable?
+
+Sure, enabled.
