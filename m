@@ -1,15 +1,15 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] releaseTools: fix nixBuild function
-Date: Tue, 30 Mar 2021 20:35:18 +0000
-Message-ID: <117965.merged.1617136518@nixpkgs.nixlore.dev>
-In-Reply-To: <117965@nixpkgs.nixlore.dev>
-References: <117965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccache: 4.2 -> 4.2.1
+Date: Tue, 30 Mar 2021 20:58:49 +0000
+Message-ID: <118032.c810573535@nixpkgs.nixlore.dev>
+In-Reply-To: <118032@nixpkgs.nixlore.dev>
+References: <118032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117965
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118032#issuecomment-810573535
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a11dbc4a3b6bf6d372a0ffe32a210b5650f97e0.
+One of the tests fail on Mac with this upgrade: https://github.com/NixOS/nixpkgs/issues/108594#issuecomment-808918654. I'm looking into it right now.
