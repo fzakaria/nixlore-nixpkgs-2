@@ -1,15 +1,15 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtlwifi_new: fix build & rename to rtw88
-Date: Tue, 30 Mar 2021 08:27:19 +0000
-Message-ID: <116292.c810025051@nixpkgs.nixlore.dev>
-In-Reply-To: <116292@nixpkgs.nixlore.dev>
-References: <116292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] discourse: Add package and NixOS module
+Date: Tue, 30 Mar 2021 13:27:35 +0000
+Message-ID: <116074.c810241869@nixpkgs.nixlore.dev>
+In-Reply-To: <116074@nixpkgs.nixlore.dev>
+References: <116074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116292#issuecomment-810025051
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116074#issuecomment-810241869
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I've applied the suggested changes, is there anything else that needs to be done before this can be merged?
+Running the test on slow machines, one of the requests timed out. Discourse hardcodes Unicorn's request timeout to `30`, which is a reasonable default, but problematic in this case. I've now made it configurable and set it to `900` in the test.
