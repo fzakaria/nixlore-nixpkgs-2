@@ -1,42 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rtsp-simple-server: 0.15.1 -> 0.15.2
-Date: Tue, 30 Mar 2021 17:42:55 +0000
-Message-ID: <118088.patch.d5c378d0ff2c@nixpkgs.nixlore.dev>
-In-Reply-To: <118088@nixpkgs.nixlore.dev>
-References: <118088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mark: 5.4 -> 5.5
+Date: Tue, 30 Mar 2021 17:46:42 +0000
+Message-ID: <118089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118088/commits/d5c378d0ff2cc9325b0eff4b0a9232f2e8477d34
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118089
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/rtsp-simple-server/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/rtsp-simple-server/default.nix b/pkgs/servers/rtsp-simple-server/default.nix
-index ada7ea1c2200..df9cab557b4a 100644
---- a/pkgs/servers/rtsp-simple-server/default.nix
-+++ b/pkgs/servers/rtsp-simple-server/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "rtsp-simple-server";
--  version = "0.15.1";
-+  version = "0.15.2";
- 
-   src = fetchFromGitHub {
-     owner = "aler9";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-uahgIphp2/iE11v33sPNrm0evz6dQvzjEQ9uMVEuTTI=";
-+    sha256 = "sha256-XuyE0gubkE08Qei30/q8fLdX8V7zBsbFsdaiqbXgeI4=";
-   };
- 
--  vendorSha256 = "sha256-nAeP9ZmYu5VPKR628aJVNS8t41V/AYkgwOcO/d0nQv4=";
-+  vendorSha256 = "sha256-4R2gA9QwfyBNDasRuDawDFEmXu31yGuZUQZS6cZL3B0=";
- 
-   # Tests need docker
-   doCheck = false;
+https://github.com/kovetskiy/mark/releases/tag/5.5
+```
+❯ ./result/bin/mark --version
+5.5
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118089
+base-commit: 273010f6a2a7e611ebd4facf460d230d1d2f296c
