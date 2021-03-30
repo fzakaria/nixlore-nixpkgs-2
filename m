@@ -1,15 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] perlPackages.NetCIDRLite: add patch to prevent leading zeroes in ipv4 octets
-Date: Tue, 30 Mar 2021 23:15:09 +0000
-Message-ID: <118099.merged.1617146109@nixpkgs.nixlore.dev>
-In-Reply-To: <118099@nixpkgs.nixlore.dev>
-References: <118099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subversion19: drop
+Date: Tue, 30 Mar 2021 23:20:27 +0000
+Message-ID: <118101.rc604492626@nixpkgs.nixlore.dev>
+In-Reply-To: <118101.patch.550e69b7454c@nixpkgs.nixlore.dev>
+References: <118101@nixpkgs.nixlore.dev> <118101.patch.550e69b7454c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118099
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118101#discussion_r604492626
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as fe9aef0135d6496e2b2121c37217a57af78d4e69.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -25636,7 +25636,7 @@ in
+>      sublime-merge-dev;
+>  
+>    inherit (callPackages ../applications/version-management/subversion { sasl = cyrus_sasl; })
+> -    subversion19 subversion_1_10 subversion;
+
+Please add an alias to aliases.nix.
