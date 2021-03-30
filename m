@@ -1,44 +1,21 @@
-From: "smnhfr" <smnhfr@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: If I want to open a Website/no matter what, this happens: Gah. Your tab just crashed.
-Date: Tue, 30 Mar 2021 16:45:31 +0000
-Message-ID: <118085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden_rs: remove failing integration test
+Date: Tue, 30 Mar 2021 16:48:17 +0000
+Message-ID: <118072.c810416477@nixpkgs.nixlore.dev>
+In-Reply-To: <118072@nixpkgs.nixlore.dev>
+References: <118072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118085
-X-GitHub-Login: smnhfr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118072#issuecomment-810416477
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-If I want to open a Website/no matter what, this happens: Gah. Your tab just crashed.
+> > The test isn't even part of the tested set, so I don't see how it could block anything.
+> 
+> I'm not sure what you mean by this?
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. open Tor
-2. go "in a Website/no matter what (google, yt,...)
-3. Then comes the error
+The list of tests that decide whether a channel bump can occur.
 
-**Expected behavior**
-That the mistake no longer happens
-
-**Screenshots**
-![Screenshot (198)](https://user-images.githubusercontent.com/73385668/113025012-b64c5380-9187-11eb-865e-445d2e9674c0.png)
-
-**Additional context**
-Add any other context about the problem here.
-
-**Notify maintainers**
-
-Don't work...
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/118085
+https://github.com/NixOS/nixpkgs/blob/24466250ecbfa5ce0f0753324b16f5f221876f85/nixos/release-combined.nix#L36-L158
