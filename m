@@ -1,32 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgo-client: init at 4.6.2
-Date: Tue, 30 Mar 2021 07:56:38 +0000
-Message-ID: <118009.rc603867034@nixpkgs.nixlore.dev>
-In-Reply-To: <118009.patch.853f7b8a9bdd@nixpkgs.nixlore.dev>
-References: <118009@nixpkgs.nixlore.dev> <118009.patch.853f7b8a9bdd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sane: added lp and avahi group
+Date: Tue, 30 Mar 2021 07:57:48 +0000
+Message-ID: <117952.rc603867885@nixpkgs.nixlore.dev>
+In-Reply-To: <117952.rc603673869@nixpkgs.nixlore.dev>
+References: <117952@nixpkgs.nixlore.dev> <117952.rc603673869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118009#discussion_r603867034
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117952#discussion_r603867885
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/pgo-client/default.nix b/pkgs/applications/networking/cluster/pgo-client/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  pname = "pgo-client";
-> +  version = "4.6.2";
-> +
-> +  src = fetchFromGitHub {
-> +    rev = "v${version}";
-> +    owner = "CrunchyData";
-> +    repo = "postgres-operator";
-> +    sha256 = "sha256-zPFsLKbuVq2wMjFsqjBGiatPBwGR/X6q3mj8o5BE+r0=";
+> diff --git a/nixos/modules/services/hardware/sane.nix b/nixos/modules/services/hardware/sane.nix
+> @@ -153,6 +153,7 @@ in
+>        users.users.scanner = {
+>          uid = config.ids.uids.scanner;
+>          group = "scanner";
+> +        extraGroups = [ "lp" ] ++ (optionals config.services.avahi.enable [ "avahi" ]);
 
-```suggestion
-    owner = "CrunchyData";
-    repo = "postgres-operator";
-    rev = "v${version}";
-    sha256 = "sha256-zPFsLKbuVq2wMjFsqjBGiatPBwGR/X6q3mj8o5BE+r0=";
-```
+am I stupid, or concatenation doesn't work on non-arrays? 
+upd: (oof, okay, optional returns array)
