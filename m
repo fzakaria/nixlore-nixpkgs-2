@@ -1,35 +1,42 @@
-From: "diegolelis" <diego.lelis@keeptruckin.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add diegolelis
-Date: Tue, 30 Mar 2021 22:58:09 +0000
-Message-ID: <118113.patch.aa9ebb14d4bb@nixpkgs.nixlore.dev>
-In-Reply-To: <118113@nixpkgs.nixlore.dev>
-References: <118113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haxe: add 4.1 and 4.0 compiler versions
+Date: Tue, 30 Mar 2021 23:10:55 +0000
+Message-ID: <118112.c810637180@nixpkgs.nixlore.dev>
+In-Reply-To: <118112@nixpkgs.nixlore.dev>
+References: <118112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118113/commits/aa9ebb14d4bb5841d923fbc62cec1e3e7324fabc
-X-GitHub-Login: DiegoLelis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118112#issuecomment-810637180
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Result of `nixpkgs-review pr 118112` at 108cd8e8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2c7c2c3bdadf..cdba4a0a5d66 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2339,6 +2339,12 @@
-     githubId = 15774340;
-     name = "Thomas Depierre";
-   };
-+  diegolelis = {
-+    email = "diego.o.lelis@gmail.com";
-+    github = "diegolelis";
-+    githubId = 8404455;
-+    name = "Diego Lelis";
-+  };
-   dipinhora = {
-     email = "dipinhora+github@gmail.com";
-     github = "dipinhora";
+  2 packages built successfully:
+
+- haxe_4_0
+- haxe_4_1
+
+--------
+
+Result of `nixpkgs-review pr 118112` at 108cd8e8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- haxe_4_0
+- haxe_4_1
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/compilers/haxe/default.nix:63:7:
+```
+   |
+63 |       installPhase = ''
+   |       ^
+```
