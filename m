@@ -1,23 +1,29 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nyxt: 2020-10-23 -> 2021-03-27
-Date: Tue, 30 Mar 2021 15:07:49 +0000
-Message-ID: <117902.c810339797@nixpkgs.nixlore.dev>
-In-Reply-To: <117902@nixpkgs.nixlore.dev>
-References: <117902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jq: add configuration option to disable regex support
+Date: Tue, 30 Mar 2021 15:08:39 +0000
+Message-ID: <117895.rc604187334@nixpkgs.nixlore.dev>
+In-Reply-To: <117895.patch.f81b3cd9b59a@nixpkgs.nixlore.dev>
+References: <117895@nixpkgs.nixlore.dev> <117895.patch.f81b3cd9b59a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117902#issuecomment-810339797
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117895#discussion_r604187334
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Thanks a lot, it's fantastic to see Nyxt in Nix again! :D
+> diff --git a/pkgs/development/tools/jq/default.nix b/pkgs/development/tools/jq/default.nix
+> @@ -1,26 +1,53 @@
+> [...]
+> +    hash = "sha256-CIE8vumQPGK+TFAncmpBijANpFALLTadOvkob0gVzro";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "fix-tests-when-building-without-regex-supports.patch";
+> +      url =
+> +        "https://github.com/stedolan/jq/pull/2292/commits/f6a69a6e52b68a92b816a28eb20719a3d0cb51ae.patch";
 
-Well, Nyxt _was_ there, just too out of date (although still less out of date than the upstream release, so yeah)
-
->Note: Osicat should no longer be necessary if you build Nyxt with SBCL.
-
-I noticed that #- but decided to just keep it in (maybe it even works with CCL? I haven't tried)
-
-Given the huge WebKit FFI-dependency, minor stuff like osicat does not look like worth optimising, especially with subsystem dependency lists hidden deeper inside etc.
+```suggestion
+      url = "https://github.com/stedolan/jq/pull/2292/commits/f6a69a6e52b68a92b816a28eb20719a3d0cb51ae.patch";
+```
