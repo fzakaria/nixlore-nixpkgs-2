@@ -1,15 +1,19 @@
 From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parallel: 20210222 -> 20210322
-Date: Tue, 30 Mar 2021 03:01:00 +0000
-Message-ID: <117637.merged.1617073260@nixpkgs.nixlore.dev>
-In-Reply-To: <117637@nixpkgs.nixlore.dev>
-References: <117637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zabbix.agent2: minor cleanup
+Date: Tue, 30 Mar 2021 03:03:35 +0000
+Message-ID: <117982.c809869345@nixpkgs.nixlore.dev>
+In-Reply-To: <117982@nixpkgs.nixlore.dev>
+References: <117982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117982#issuecomment-809869345
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63dc77958d697c8cac4c7374524f8089b03285b8.
+Result of `nixpkgs-review pr 117982` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- zabbix.agent2 (zabbix50.agent2)
