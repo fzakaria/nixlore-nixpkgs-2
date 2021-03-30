@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clightd: 5.1 -> 5.2
-Date: Mon, 29 Mar 2021 12:33:01 +0000
-Message-ID: <116136.merged.1617021181@nixpkgs.nixlore.dev>
-In-Reply-To: <116136@nixpkgs.nixlore.dev>
-References: <116136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtlwifi_new: fix build & rename to rtw88
+Date: Tue, 30 Mar 2021 08:27:19 +0000
+Message-ID: <116292.c810025051@nixpkgs.nixlore.dev>
+In-Reply-To: <116292@nixpkgs.nixlore.dev>
+References: <116292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116136
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116292#issuecomment-810025051
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5bf0e509b56c5675cfba71900c88f733373650fb.
+@SuperSandro2000 I've applied the suggested changes, is there anything else that needs to be done before this can be merged?
