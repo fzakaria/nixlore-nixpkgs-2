@@ -1,17 +1,32 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcrossguid: 2016-02-21 -> 2019-05-29
-Date: Wed, 31 Mar 2021 20:15:30 +0000
-Message-ID: <118157.c811432200@nixpkgs.nixlore.dev>
-In-Reply-To: <118157@nixpkgs.nixlore.dev>
-References: <118157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slurm: 20.11.4.1 -> 20.11.5.1
+Date: Wed, 31 Mar 2021 20:27:57 +0000
+Message-ID: <118168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118157#issuecomment-811432200
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118168
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Asking upstream to tag a release might be something worth bugging them about... :man_shrugging:
+###### Motivation for this change
+Bugfix release: https://github.com/SchedMD/slurm/blob/slurm-20.11/NEWS
 
-As for `kodi` it seems like it wants a specific version and this new versions build system/layout has diverged a fair bit. We could hack `kodi` a bit to make it work, but the best thing to do is probably bug `kodi` to bump the version. Either way we're going to need a solution for `kodi` in the meantime... More to come.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118168
+base-commit: daf76b268e43073cc2816b0f06bc7741af7169c7
