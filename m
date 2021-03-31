@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vector: 0.10.0 -> 0.12.1
-Date: Wed, 31 Mar 2021 19:29:35 +0000
-Message-ID: <116017.c811377099@nixpkgs.nixlore.dev>
-In-Reply-To: <116017@nixpkgs.nixlore.dev>
-References: <116017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tautulli: 2.6.1 -> 2.6.8
+Date: Wed, 31 Mar 2021 21:17:19 +0000
+Message-ID: <115628.r625726476@nixpkgs.nixlore.dev>
+In-Reply-To: <115628@nixpkgs.nixlore.dev>
+References: <115628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116017#issuecomment-811377099
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115628#pullrequestreview-625726476
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It seems there is a new release of vector, would you also want to merge this on staging? Or wait until staging is merged on master before doing a PR?
+Approved.
 
-It is no problem to update staging again.
+Tested and working
+
+Reviewed-by: bachp <bachp@users.noreply.github.com>
