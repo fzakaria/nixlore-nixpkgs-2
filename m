@@ -1,36 +1,87 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.aiodiscover: init at 1.3.2
-Date: Wed, 31 Mar 2021 22:37:48 +0000
-Message-ID: <118176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.pytest-raises: init at 0.11
+Date: Wed, 31 Mar 2021 22:37:49 +0000
+Message-ID: <118176.patch.61f566d45b1a@nixpkgs.nixlore.dev>
+In-Reply-To: <118176@nixpkgs.nixlore.dev>
+References: <118176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118176/commits/61f566d45b1a15bbb1a029ca016a9938d5f98f85
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python module to discover hosts via ARP and PTR lookup
-
-https://github.com/bdraco/aiodiscover
-
-This will become a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118176
-base-commit: 87df3e15f029f44a3dca474907a3c02bcbe03414
+ .../python-modules/pytest-raises/default.nix  | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  6 ++++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-raises/default.nix
+
+diff --git a/pkgs/development/python-modules/pytest-raises/default.nix b/pkgs/development/python-modules/pytest-raises/default.nix
+new file mode 100644
+index 000000000000..7891437909ed
+--- /dev/null
++++ b/pkgs/development/python-modules/pytest-raises/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "pytest-raises";
++  version = "0.11";
++
++  src = fetchFromGitHub {
++    owner = "Lemmons";
++    repo = pname;
++    rev = version;
++    sha256 = "0gbb4kml2qv7flp66i73mgb4qihdaybb6c96b5dw3mhydhymcsy2";
++  };
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "pytest_raises" ];
++
++  meta = with lib; {
++    description = "An implementation of pytest.raises as a pytest.mark fixture";
++    homepage = "https://github.com/Lemmons/pytest-raises";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 10da6e1f33ca..4e0af09e84dd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -236,6 +236,8 @@ in {
+ 
+   aiocontextvars = callPackage ../development/python-modules/aiocontextvars { };
+ 
++  aiodiscover = callPackage ../development/python-modules/aiodiscover { };
++
+   aiodns = callPackage ../development/python-modules/aiodns { };
+ 
+   aioeafm = callPackage ../development/python-modules/aioeafm { };
+@@ -538,6 +540,8 @@ in {
+ 
+   async_generator = callPackage ../development/python-modules/async_generator { };
+ 
++  async-dns = callPackage ../development/python-modules/async-dns { };
++
+   asyncio-dgram = callPackage ../development/python-modules/asyncio-dgram { };
+ 
+   asyncio-mqtt = callPackage ../development/python-modules/asyncio_mqtt { };
+@@ -6567,6 +6571,8 @@ in {
+   pytest-quickcheck = self.pytestquickcheck;
+   pytestquickcheck = callPackage ../development/python-modules/pytest-quickcheck { };
+ 
++  pytest-raises = callPackage ../development/python-modules/pytest-raises { };
++
+   pytest-raisesregexp = callPackage ../development/python-modules/pytest-raisesregexp { };
+ 
+   pytest-randomly = callPackage ../development/python-modules/pytest-randomly { };
