@@ -1,37 +1,37 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/25] ocamlPackages: cohttp: 2.5.0 -> 4.0.0; conduit: 2.2.2 -> 4.0.0
-Date: Wed, 31 Mar 2021 13:59:45 +0000
-Message-ID: <118144@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/25] ocamlPackages.x509: 0.12.0 -> 0.13.0
+Date: Wed, 31 Mar 2021 13:59:46 +0000
+Message-ID: <118144.patch.fdb19ca5347c@nixpkgs.nixlore.dev>
+In-Reply-To: <118144@nixpkgs.nixlore.dev>
+References: <118144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118144/commits/fdb19ca5347ca19c2979b6e14e2f023840efe126
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately this currently breaks pretty much all `git` and `irmin` packages. They plan to move away from cohttp sometime soon after which this shouldn't be an issue anymore: <https://github.com/mirage/ocaml-git/pull/457#issuecomment-811086531>
-
-I'm marking this as a draft until more stuff develops. I would be fine with marking the affected `irmin`/`git` packages as broken until new releases happen, but there is also probably no real urgency.
-
-At the very least it would be nice to wait for <https://github.com/mirage/ca-certs/issues/16> being resolved which breaks a few test suites for us with the new certificate validation in `conduit-lwt-unix`.
-
-The mirage update could theoretically be merged now, but it may resolve dependencies on cohttp / conduit wrong relative to the state of `ocamlPackages` (haven't checked).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://github.com/mirleft/ocaml-x509/releases/tag/v0.13.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118144
-base-commit: 4397711c75f675f9f41cd18256362240c7ba2774
+ pkgs/development/ocaml-modules/x509/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/x509/default.nix b/pkgs/development/ocaml-modules/x509/default.nix
+index 637105361fda..0ce57b071689 100644
+--- a/pkgs/development/ocaml-modules/x509/default.nix
++++ b/pkgs/development/ocaml-modules/x509/default.nix
+@@ -8,11 +8,11 @@ buildDunePackage rec {
+   minimumOCamlVersion = "4.07";
+ 
+   pname = "x509";
+-  version = "0.12.0";
++  version = "0.13.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/mirleft/ocaml-x509/releases/download/v${version}/x509-v${version}.tbz";
+-    sha256 = "04g59j8sn8am0z0a94h8cyvr6cqzd5gkn2lj6g51nb5dkwajj19h";
++    sha256 = "4577c2a616bda45cc777869fc44e272397d63a029135a993df8937bcfd6f6c49";
+   };
+ 
+   useDune2 = true;
