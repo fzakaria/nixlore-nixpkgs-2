@@ -1,33 +1,66 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] multimon-ng: drop qt4
-Date: Wed, 31 Mar 2021 14:03:53 +0000
-Message-ID: <118145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] multimon-ng: drop qt4
+Date: Wed, 31 Mar 2021 14:03:54 +0000
+Message-ID: <118145.patch.22baca7dfb47@nixpkgs.nixlore.dev>
+In-Reply-To: <118145@nixpkgs.nixlore.dev>
+References: <118145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118145/commits/22baca7dfb478571d2fcc0302c8cb78dd64bbe49
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It works with plain X11, so we can drop qt4.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+qt4 was used to pull in X11 dependencies as well as qmake, but as upstream
+now supports cmake, just use that and be specific about the X11 dependency.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118145
-base-commit: 7d10c949fa3cb4d9f44e6a8017b89f55bf58f07d
+ .../radio/multimon-ng/default.nix             | 23 ++++++-------------
+ 1 file changed, 7 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/applications/radio/multimon-ng/default.nix b/pkgs/applications/radio/multimon-ng/default.nix
+index aea0944b29b4..67d7dbea1740 100644
+--- a/pkgs/applications/radio/multimon-ng/default.nix
++++ b/pkgs/applications/radio/multimon-ng/default.nix
+@@ -1,10 +1,8 @@
+-{ lib, stdenv, fetchFromGitHub, qt4, qmake4Hook, libpulseaudio }:
+-let
+-  version = "1.1.9";
+-in
+-stdenv.mkDerivation {
++{ lib, stdenv, fetchFromGitHub, cmake, libpulseaudio, libX11 }:
++
++stdenv.mkDerivation rec {
+   pname = "multimon-ng";
+-  inherit version;
++  version = "1.1.9";
+ 
+   src = fetchFromGitHub {
+     owner = "EliasOenal";
+@@ -13,16 +11,9 @@ stdenv.mkDerivation {
+     sha256 = "01716cfhxfzsab9zjply9giaa4nn4b7rm3p3vizrwi7n253yiwm2";
+   };
+ 
+-  buildInputs = [ qt4 libpulseaudio ];
+-
+-  nativeBuildInputs = [ qmake4Hook ];
+-
+-  qmakeFlags = [ "multimon-ng.pro" ];
++  buildInputs = [ libpulseaudio libX11 ];
+ 
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp multimon-ng $out/bin
+-  '';
++  nativeBuildInputs = [ cmake ];
+ 
+   meta = with lib; {
+     description = "Multimon is a digital baseband audio protocol decoder";
+@@ -39,6 +30,6 @@ stdenv.mkDerivation {
+     homepage = "https://github.com/EliasOenal/multimon-ng";
+     license = licenses.gpl2Only;
+     platforms = platforms.linux;
+-    maintainers = [ maintainers.markuskowa ];
++    maintainers = with maintainers; [ markuskowa ];
+   };
+ }
