@@ -1,24 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] credslayer: init at 0.1.2
+Subject: Re: [PATCH 0/1] num-utils: init at 0.5
 Date: Wed, 31 Mar 2021 23:48:27 +0000
-Message-ID: <118127.rc605290318@nixpkgs.nixlore.dev>
-In-Reply-To: <118127.rc604969997@nixpkgs.nixlore.dev>
-References: <118127@nixpkgs.nixlore.dev> <118127.rc604969997@nixpkgs.nixlore.dev>
+Message-ID: <118185.rc605290317@nixpkgs.nixlore.dev>
+In-Reply-To: <118185.patch.caf6e184f978@nixpkgs.nixlore.dev>
+References: <118185@nixpkgs.nixlore.dev> <118185.patch.caf6e184f978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118127#discussion_r605290318
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118185#discussion_r605290317
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/credslayer/default.nix b/pkgs/tools/security/credslayer/default.nix
-> @@ -0,0 +1,42 @@
-> +{ lib
-> +, fetchFromGitHub
-> +, python3
-> +, tshark
+> diff --git a/pkgs/tools/text/num-utils/default.nix b/pkgs/tools/text/num-utils/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    description = "programs for dealing with numbers from the command line";
+> +    homepage = "http://suso.suso.org/xulu/Num-utils";
+> +    license = licenses.gpl2Plus;
+> +    platforms = platforms.all;
+> +    executables = [
+> +      "average" "bound" "interval" "normalize"
+> +      "numgrep" "numprocess" "numsum" "random" "range" "round" ];
+> +  };
 
-`tshark` showed [up](https://search.nixos.org/packages?channel=unstable&show=tshark&from=0&size=50&sort=relevance&query=tshark).
+I don't think we normally set this.
 
-I have changed it to `wireshark-cli`.
+```suggestion
+```
