@@ -1,22 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multimon-ng: drop qt4
-Date: Wed, 31 Mar 2021 16:09:01 +0000
-Message-ID: <118145.c811187141@nixpkgs.nixlore.dev>
-In-Reply-To: <118145@nixpkgs.nixlore.dev>
-References: <118145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.mirage-crypto*: 0.8.10 -> 0.9.0
+Date: Wed, 31 Mar 2021 16:09:34 +0000
+Message-ID: <118148.c811187533@nixpkgs.nixlore.dev>
+In-Reply-To: <118148@nixpkgs.nixlore.dev>
+References: <118148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118145#issuecomment-811187141
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118148#issuecomment-811187533
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+Result of `nixpkgs-review pr 118148` at 9dc3bc32 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Result of `nixpkgs-review pr 118145` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+  1 package failed to build:
 
-1 package built:
+- jackline <https://gist.github.com/b0dbaef5fe863cc0926a862f199dbb4a>
 
-- multimon-ng
+  1 package built successfully:
+
+- dune-release
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
+
+--------
+
+Result of `nixpkgs-review pr 118148` at 9dc3bc32 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- dune-release
+- jackline
