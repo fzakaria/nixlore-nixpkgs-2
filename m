@@ -1,104 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: 2.2.14 -> 2.2.15
-Date: Wed, 31 Mar 2021 14:45:31 +0000
-Message-ID: <118138.c811125091@nixpkgs.nixlore.dev>
-In-Reply-To: <118138@nixpkgs.nixlore.dev>
-References: <118138@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lagrange:_1.2.2_=E2=86=92_1.3.0?=
+Date: Wed, 31 Mar 2021 14:46:07 +0000
+Message-ID: <118137.merged.1617201967@nixpkgs.nixlore.dev>
+In-Reply-To: <118137@nixpkgs.nixlore.dev>
+References: <118137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118138#issuecomment-811125091
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118137
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118138` at 13bb7556 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- vagrant
-
-  4 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/development/tools/vagrant/default.nix:54:5:
-```
-   |
-54 |     ./unofficial-installation-nowarn.patch
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/development/tools/vagrant/default.nix:56:5:
-```
-   |
-56 |     ./0004-Support-system-installed-plugins.patch
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/development/tools/vagrant/default.nix:55:5:
-```
-   |
-55 |     ./use-system-bundler-version.patch
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/development/tools/vagrant/default.nix:57:5:
-```
-   |
-57 |     ./0001-Revert-Merge-pull-request-12225-from-chrisroberts-re.patch
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 118138` at 13bb7556 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- vagrant
-
-  4 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/development/tools/vagrant/default.nix:55:5:
-```
-   |
-55 |     ./use-system-bundler-version.patch
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/development/tools/vagrant/default.nix:57:5:
-```
-   |
-57 |     ./0001-Revert-Merge-pull-request-12225-from-chrisroberts-re.patch
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/development/tools/vagrant/default.nix:56:5:
-```
-   |
-56 |     ./0004-Support-system-installed-plugins.patch
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/development/tools/vagrant/default.nix:54:5:
-```
-   |
-54 |     ./unofficial-installation-nowarn.patch
-   |     ^
-```
+Merged into master as d39c8e93fd87d7a9b7da07fd2e3ccb06ebd377ce.
