@@ -1,22 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Miscellaneous metadata updates
-Date: Wed, 31 Mar 2021 21:50:45 +0000
-Message-ID: <118172.rc605243681@nixpkgs.nixlore.dev>
-In-Reply-To: <118172.patch.6cb1865eb35f@nixpkgs.nixlore.dev>
-References: <118172@nixpkgs.nixlore.dev> <118172.patch.6cb1865eb35f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yosys: 0.9+3962 -> 0.9+4052
+Date: Wed, 31 Mar 2021 21:51:46 +0000
+Message-ID: <118171.merged.1617227506@nixpkgs.nixlore.dev>
+In-Reply-To: <118171@nixpkgs.nixlore.dev>
+References: <118171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118172#discussion_r605243681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118171
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/htop/default.nix b/pkgs/tools/system/htop/default.nix
-> @@ -24,5 +24,6 @@ stdenv.mkDerivation rec {
->      license = licenses.gpl2Only;
->      platforms = with platforms; linux ++ freebsd ++ openbsd ++ darwin;
-
-```suggestion
-    platforms = platforms.all;
-```
+Merged into master as 14d732a041a3119e980edbf6513b455c9a6ea279.
