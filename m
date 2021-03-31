@@ -1,46 +1,47 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.hidapi: use Dune 2
-Date: Wed, 31 Mar 2021 18:50:28 +0000
-Message-ID: <118163.patch.8bde95ece4e6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_ocamlPackages.bigstring:_0.2_=E2=86=92_0.3?=
+Date: Wed, 31 Mar 2021 18:50:29 +0000
+Message-ID: <118163.patch.594f23b8ad86@nixpkgs.nixlore.dev>
 In-Reply-To: <118163@nixpkgs.nixlore.dev>
 References: <118163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118163/commits/8bde95ece4e665a7669ae5a1f7a98b0f4e5dfb7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118163/commits/594f23b8ad864d5ffedeb92cd27068cb2f728907
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/hidapi/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/ocaml-modules/bigstring/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/hidapi/default.nix b/pkgs/development/ocaml-modules/hidapi/default.nix
-index cd95b34fa2bd..0de997881c2c 100644
---- a/pkgs/development/ocaml-modules/hidapi/default.nix
-+++ b/pkgs/development/ocaml-modules/hidapi/default.nix
-@@ -1,4 +1,4 @@
--{ pkgs, lib, fetchurl, buildDunePackage, pkg-config
-+{ pkgs, lib, fetchurl, buildDunePackage, pkg-config, dune-configurator
- , bigstring,
- }:
+diff --git a/pkgs/development/ocaml-modules/bigstring/default.nix b/pkgs/development/ocaml-modules/bigstring/default.nix
+index 98687262c33b..f966e0b90b1b 100644
+--- a/pkgs/development/ocaml-modules/bigstring/default.nix
++++ b/pkgs/development/ocaml-modules/bigstring/default.nix
+@@ -2,7 +2,9 @@
  
-@@ -6,6 +6,8 @@ buildDunePackage rec {
-   pname = "hidapi";
-   version = "1.1.1";
- 
-+  useDune2 = true;
+ buildDunePackage rec {
+   pname = "bigstring";
+-  version = "0.2";
++  version = "0.3";
 +
-   src = fetchurl {
-     url = "https://github.com/vbmithr/ocaml-hidapi/releases/download/${version}/${pname}-${version}.tbz";
-     sha256 = "1j7rd7ajrzla76r3sxljx6fb18f4f4s3jd7vhv59l2ilxyxycai2";
-@@ -13,7 +15,7 @@ buildDunePackage rec {
++  useDune2 = true;
  
    minimumOCamlVersion = "4.03";
  
--  buildInputs = [ pkgs.hidapi pkg-config ];
-+  buildInputs = [ pkgs.hidapi pkg-config dune-configurator ];
-   propagatedBuildInputs = [ bigstring ];
+@@ -10,10 +12,11 @@ buildDunePackage rec {
+     owner = "c-cube";
+     repo = "ocaml-bigstring";
+     rev = version;
+-    sha256 = "0ypdf29cmwmjm3djr5ygz8ls81dl41a4iz1xx5gbcdpbrdiapb77";
++    sha256 = "0bkxwdcswy80f6rmx5wjza92xzq4rdqsb4a9fm8aav8bdqx021n8";
+   };
  
-   doCheck = true;
+-  doCheck = true;
++  # Circular dependency with bigstring-unix
++  doCheck = false;
+ 
+   meta = with lib; {
+     homepage = "https://github.com/c-cube/ocaml-bigstring";
