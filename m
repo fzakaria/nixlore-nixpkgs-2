@@ -1,40 +1,32 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Steam / gtk+3 broken on master
-Date: Wed, 31 Mar 2021 16:25:00 +0000
-Message-ID: <118155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] steam: fix paradox launcher
+Date: Wed, 31 Mar 2021 16:31:46 +0000
+Message-ID: <118156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118156
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`gtk+3` is broken on master
-```
-       > FAILED: docs/reference/libtracker-sparql/examples/writeonly-example.p/writeonly-example.c.o
-       > gcc -Idocs/reference/libtracker-sparql/examples/writeonly-example.p -Idocs/reference/libtracker-sparql/examples -I../docs/reference/libtracker-sparql/examples -Isrc -I../src -I/nix/store/w98bzaw8cgpd3h9vwhg0qs2qgm96wxg0-glib-2.66.8-dev/include/glib-2.0 -I/nix/store/l8k9ji93sb9yd6mfig1jgh4g0imr7ygx-glib-2.66.8/lib/glib-2.0/include -I/nix/store/w98bzaw8cgpd3h9vwhg0qs2qgm96wxg0-glib-2.66.8-dev/include -fdiagnostics-color=always -pipe -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wformat -Wformat-security -Wno-pointer-sign -DTRACKER_COMPILATION '-DG_LOG_DOMAIN="Tracker"' -DG_LOG_STRUCTURED=1 -MD -MQ docs/reference/libtracker-sparql/examples/writeonly-example.p/writeonly-example.c.o -MF docs/reference/libtracker-sparql/examples/writeonly-example.p/writeonly-example.c.o.d -o docs/reference/libtracker-sparql/examples/writeonly-example.p/writeonly-example.c.o -c ../docs/reference/libtracker-sparql/examples/writeonly-example.c
-       > In file included from ../docs/reference/libtracker-sparql/examples/writeonly-example.c:1:
-       > ../src/libtracker-sparql/tracker-sparql.h:36:10: fatal error: libtracker-sparql/tracker-sparql-enum-types.h: No such file or directory
-       >    36 | #include <libtracker-sparql/tracker-sparql-enum-types.h>
-       >       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-       > compilation terminated.
-       > [32/168] Generating tracker-enum-types.h with a custom command (wrapped by meson to capture output)ls[Kresdump.vala src/libtracker-sparql/tracker-sparql-3.0.vapi
-       > ninja: build stopped: subcommand failed.
-       For full logs, run 'nix log /nix/store/rpaqyf426i2lv6q478kzfy2882cxgp30-tracker-3.0.3.drv'.
- ```
- The header is from `gnome3.tracker`, which seems to be passed
- ```
- $ nix-locate libtracker-sparql/tracker-sparql-enum-types.h
-gnome3.tracker.dev                                  916 r /nix/store/cqdzv09xdwqbkz9ymajgmch5fs5n4lvb-tracker-3.0.1-dev/include/tracker-3.0/libtracker-sparql/tracker-sparql-enum-types.h
-$ nix show-derivation /nix/store/biqlzpi9blxhqa270ppckdlz42visxbr-gtk+3-3.24.27.drv | grep tracker
-      "/nix/store/rpaqyf426i2lv6q478kzfy2882cxgp30-tracker-3.0.3.drv": [
-      "buildInputs": "/nix/store/ldzagpm90b9577ibxk6k73sgk8knm64k-libxkbcommon-1.1.0-dev /nix/store/3w4hvwb5bjrhafx5g0ahj020p8vy68zk-epoxy-1.5.4-dev /nix/store/s66rfjj9rpwbi2dls044jjn527x8vxd2-json-glib-1.6.2-dev /nix/store/z526yrbi0lmpcfcam8cccqgpmpj4h34d-iso-codes-4.6.0 /nix/store/w7glqhm22zhscawjhy1nv382ypr3d8cc-tracker-3.0.3-dev",
-      "mesonFlags": "-Dgtk_doc=true -Dtests=false -Dtracker3=true -Dbroadway_backend=true",
-```
-I haven't pin-pointed the failing commit yet, but it looks like meson isn't getting the include path correctly.
+###### Motivation for this change
+Noticed the launcher for games like CK3 and EU4 was having trouble launching because it couldn't find `libxkbcommon.so.0`
 
-cc @NixOS/gnome
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/118155
+GitHub: https://github.com/NixOS/nixpkgs/pull/118156
+base-commit: d80175fe0049f30c53783b1823963c9639d100dd
