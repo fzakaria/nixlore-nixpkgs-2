@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] svkbd: init at 0.3
-Date: Wed, 31 Mar 2021 21:56:21 +0000
-Message-ID: <118167.rc605246195@nixpkgs.nixlore.dev>
-In-Reply-To: <118167.rc605190265@nixpkgs.nixlore.dev>
-References: <118167@nixpkgs.nixlore.dev> <118167.rc605190265@nixpkgs.nixlore.dev>
+Date: Wed, 31 Mar 2021 21:56:47 +0000
+Message-ID: <118167.rc605246403@nixpkgs.nixlore.dev>
+In-Reply-To: <118167.rc605190510@nixpkgs.nixlore.dev>
+References: <118167@nixpkgs.nixlore.dev> <118167.rc605190510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118167#discussion_r605246195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118167#discussion_r605246403
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,6 +20,5 @@ Content-Transfer-Encoding: 8bit
 > +, pkg-config
 > +, xlibs
 > +, layout ? null
-> +, patches ? [ ]
 
-``null != [ ]`` but setting it to [] gives people a type hint which is preferable. null could avoid rebuilds which is irrelevant here.
+Yeah, that would cause issues.
