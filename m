@@ -1,52 +1,49 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heroku: 7.47.11 -> 7.51.0
-Date: Wed, 31 Mar 2021 03:27:47 +0000
-Message-ID: <118119.c810730773@nixpkgs.nixlore.dev>
-In-Reply-To: <118119@nixpkgs.nixlore.dev>
-References: <118119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bcc: devendor libbpf
+Date: Wed, 31 Mar 2021 04:08:27 +0000
+Message-ID: <118121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118119#issuecomment-810730773
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118121
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118119` at 611fe0fd run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built successfully:
+Follow-up cleanup after discussion in #116588
 
-- heroku
+###### /!\ Warning /!\
 
-  1 suggestion:
+While this does build on linuxPackage_latest, this will be much pickier about building "against" older linux kernels than it used to be.
+The rationale is that libbpf when vendored also in turn vendored linux headers appropriate for the libbpf version considered, but these are no longer available so we depend on every latest libbpf feature being present in the associated linux headers.
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+Linux is careful about ABI breakage so in practice using vendored libbpf headers was a good idea: it doesn't harm to have newer includes that define strictly more enum values and the code has runtime detection (well, trying to use newer features will just fail with ENOTSUP) -- it might actually make sense to have libbpf install its vendored linux uapi headers as well as its regular headers and have bcc/other bpf tools use these to avoid dependency hell...
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-Near pkgs/development/tools/heroku/default.nix:16:3:
-```
-   |
-16 |   installPhase = ''
-   |   ^
-```
---------
+TL;DR: with this patch, bcc will now only compile on linux kernels newer than bcc release date unless bcc is patched conditionally (e.g. to build with a 5.10 kernel removing a single line is enough: https://gitlab.alpinelinux.org/alpine/aports/-/raw/a55371125e8fd13800e8a394c80a4a4f930af64f/community/bcc/fix-newer-kernel-header-missing-enum.patch )
 
-Result of `nixpkgs-review pr 118119` at 611fe0fd run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+With that said it might be better to keep the current vendoring...
 
-  1 package built successfully:
+Cc @mic92 @ragnard @thoughtpolice (maintainers)
 
-- heroku
 
-  1 suggestion:
+###### Things done
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Near pkgs/development/tools/heroku/default.nix:16:3:
-```
-   |
-16 |   installPhase = ''
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118121
+base-commit: 2b5aed09eefd70880a7586b266dd498420f437d5
