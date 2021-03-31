@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ptman" <ptman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ameba: 0.14.1 -> 0.14.2
-Date: Wed, 31 Mar 2021 08:58:33 +0000
-Message-ID: <118023.merged.1617181113@nixpkgs.nixlore.dev>
-In-Reply-To: <118023@nixpkgs.nixlore.dev>
-References: <118023@nixpkgs.nixlore.dev>
+Subject: Re: Module Request: innernet (open-source, Rust, tailscale-alternative)
+Date: Wed, 31 Mar 2021 09:19:05 +0000
+Message-ID: <118005.c810914430@nixpkgs.nixlore.dev>
+In-Reply-To: <118005@nixpkgs.nixlore.dev>
+References: <118005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118023
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118005#issuecomment-810914430
+X-GitHub-Login: ptman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3bdbab0dd4e532d8d9144e7e35967680921e086.
+https://github.com/NixOS/nixpkgs/pull/118007
