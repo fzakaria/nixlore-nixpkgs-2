@@ -1,27 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] nixos/nextcloud: add extraOptions and secretFile options
-Date: Wed, 31 Mar 2021 11:16:07 +0000
-Message-ID: <118093.rc604807986@nixpkgs.nixlore.dev>
-In-Reply-To: <118093.patch.3fbc2a433d76@nixpkgs.nixlore.dev>
-References: <118093@nixpkgs.nixlore.dev> <118093.patch.3fbc2a433d76@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] abcmidi: 2021.03.27 -> 2021.03.30
+Date: Wed, 31 Mar 2021 11:21:56 +0000
+Message-ID: <118135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118093#discussion_r604807986
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118135
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -367,6 +367,32 @@ in {
-> [...]
-> +
-> +    extraOptions = mkOption {
-> +      type = with types; attrsOf anything;
-> +      default = {};
-> +      description = ''
-> +        Extra options which should be appended to nextcloud's config.php file.
-> +      '';
-> +      example = {
+###### Motivation for this change
 
-IIRC using `literalExample` makes better formatting in the manual.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118135
+base-commit: 34bc549bfc31ff64a922af52e8c552aad9c655a4
