@@ -1,19 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chipsec: 1.5.1 -> 1.6.1
-Date: Wed, 31 Mar 2021 07:18:35 +0000
-Message-ID: <117624.c810836287@nixpkgs.nixlore.dev>
-In-Reply-To: <117624@nixpkgs.nixlore.dev>
-References: <117624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] julia: init julia_16
+Date: Wed, 31 Mar 2021 07:39:35 +0000
+Message-ID: <118000.rc604665023@nixpkgs.nixlore.dev>
+In-Reply-To: <118000.rc604396100@nixpkgs.nixlore.dev>
+References: <118000@nixpkgs.nixlore.dev> <118000.rc604396100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117624#issuecomment-810836287
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118000#discussion_r604665023
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ERROR: Message: "Cannot find chipsec.ko module"
+> diff --git a/pkgs/development/compilers/julia/1.6.nix b/pkgs/development/compilers/julia/1.6.nix
+> @@ -0,0 +1,164 @@
+> [...]
+> +      "ARCH=${arch}"
+> +      "MARCH=${march}"
+> +      "JULIA_CPU_TARGET=${cpuTarget}"
+> +      "PREFIX=$(out)"
+> +      "prefix=$(out)"
+> +      "SHELL=${stdenv.shell}"
+> +
+> +      "USE_SYSTEM_BLAS=1"
 
-This is the same error message as for 1.5.1.
-
-I mark this as DRAFT till I have done more testing. Not sure it's related to the Kernel support.
+I don't really think there is a difference here between Julia versions, so probably it's better to apply this change here as well.
