@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chezmoi: 2.0.4 -> 2.0.5
-Date: Wed, 31 Mar 2021 07:14:51 +0000
-Message-ID: <118035.merged.1617174891@nixpkgs.nixlore.dev>
-In-Reply-To: <118035@nixpkgs.nixlore.dev>
-References: <118035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chipsec: 1.5.1 -> 1.6.1
+Date: Wed, 31 Mar 2021 07:18:35 +0000
+Message-ID: <117624.c810836287@nixpkgs.nixlore.dev>
+In-Reply-To: <117624@nixpkgs.nixlore.dev>
+References: <117624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117624#issuecomment-810836287
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6cd0a4baf0892d20f23c189c47c387346ddc3e85.
+> ERROR: Message: "Cannot find chipsec.ko module"
+
+This is the same error message as for 1.5.1.
+
+I mark this as DRAFT till I have done more testing. Not sure it's related to the Kernel support.
