@@ -1,19 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "mstrangfeld" <mstrangfeld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tektoncd-cli: 0.17.0 -> 0.17.1
-Date: Wed, 31 Mar 2021 12:10:47 +0000
-Message-ID: <118136.c811019868@nixpkgs.nixlore.dev>
+Date: Wed, 31 Mar 2021 12:35:27 +0000
+Message-ID: <118136.r625234229@nixpkgs.nixlore.dev>
 In-Reply-To: <118136@nixpkgs.nixlore.dev>
 References: <118136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118136#issuecomment-811019868
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118136#pullrequestreview-625234229
+X-GitHub-Login: mstrangfeld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118136` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- tektoncd-cli
+Reviewed-by: mstrangfeld <mstrangfeld@users.noreply.github.com>
