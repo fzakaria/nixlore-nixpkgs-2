@@ -1,43 +1,94 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/25] jackline: unstable-2020-09-03 -> unstable-2021-04-23
-Date: Wed, 31 Mar 2021 13:59:50 +0000
-Message-ID: <118144.patch.b2a404fccb5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/25] ocamlPackages.ca-certs-nss: init at 3.64.0.1
+Date: Wed, 31 Mar 2021 13:59:51 +0000
+Message-ID: <118144.patch.aa58084caf8e@nixpkgs.nixlore.dev>
 In-Reply-To: <118144@nixpkgs.nixlore.dev>
 References: <118144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118144/commits/b2a404fccb5b808edbbf0072ccaea5389fa8e3fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118144/commits/aa58084caf8e0774d944f0388f6642af4c8f6425
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compatibility with tls >= 0.13.0
 ---
- .../networking/instant-messengers/jackline/default.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../ocaml-modules/ca-certs-nss/default.nix    | 55 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/ca-certs-nss/default.nix
 
-diff --git a/pkgs/applications/networking/instant-messengers/jackline/default.nix b/pkgs/applications/networking/instant-messengers/jackline/default.nix
-index 4c067e384f95..89d4931a2fe4 100644
---- a/pkgs/applications/networking/instant-messengers/jackline/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/jackline/default.nix
-@@ -4,7 +4,7 @@ with ocamlPackages;
+diff --git a/pkgs/development/ocaml-modules/ca-certs-nss/default.nix b/pkgs/development/ocaml-modules/ca-certs-nss/default.nix
+new file mode 100644
+index 000000000000..5e6691a9feba
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/ca-certs-nss/default.nix
+@@ -0,0 +1,55 @@
++{ lib
++, buildDunePackage
++, fetchurl
++, rresult
++, mirage-crypto
++, mirage-clock
++, x509
++, logs
++, fmt
++, hex
++, bos
++, astring
++, cmdliner
++, alcotest
++}:
++
++buildDunePackage rec {
++  pname = "ca-certs-nss";
++  version = "3.64.0.1";
++
++  minimumOCamlVersion = "4.07";
++
++  src = fetchurl {
++    url = "https://github.com/mirage/ca-certs-nss/releases/download/v${version}/ca-certs-nss-v${version}.tbz";
++    sha256 = "909c64076491647471f785527bfdd9a886a34504edabf88542b43f27b86067f9";
++  };
++
++  useDune2 = true;
++
++  propagatedBuildInputs = [
++    rresult
++    mirage-crypto
++    mirage-clock
++    x509
++  ];
++
++  buildInputs = [
++    logs
++    fmt
++    hex
++    bos
++    astring
++    cmdliner
++  ];
++
++  doCheck = true;
++  checkInputs = [ alcotest ];
++
++  meta = with lib; {
++    license = licenses.isc;
++    description = "X.509 trust anchors extracted from Mozilla's NSS";
++    maintainers = [ maintainers.sternenseemann ];
++    homepage = "https://github.com/mirage/ca-certs-nss";
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 6ae5f43a63c7..1d8ffdd7d749 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -82,6 +82,8 @@ let
  
- buildDunePackage rec {
-   pname = "jackline";
--  version = "unstable-2020-09-03";
-+  version = "unstable-2021-04-23";
+     ca-certs = callPackage ../development/ocaml-modules/ca-certs { };
  
-   minimumOCamlVersion = "4.08";
++    ca-certs-nss = callPackage ../development/ocaml-modules/ca-certs-nss { };
++
+     carton = callPackage ../development/ocaml-modules/carton { };
  
-@@ -13,8 +13,8 @@ buildDunePackage rec {
-   src = fetchFromGitHub {
-     owner  = "hannesm";
-     repo   = "jackline";
--    rev    = "dd5f19636c9b99b72c348f0f639452d87b7c017c";
--    sha256 = "076smdgig4nwvqsqxa6gsl0c3daq5agwgzp4n2y8xxm3qiq91y89";
-+    rev    = "861c59bb7cd27ad5c7558ff94cb0d0e8dca249e5";
-+    sha256 = "00waw5qr0n70i9l9b25r9ryfi836x4qrj046bb4k9qa4d0p8q1sa";
-   };
- 
-   nativeBuildInpts = [
+     carton-git = callPackage ../development/ocaml-modules/carton/git.nix { };
