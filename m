@@ -1,25 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gleam: 0.14.3 -> 0.14.4
-Date: Wed, 31 Mar 2021 15:59:09 +0000
-Message-ID: <118120.rc605023818@nixpkgs.nixlore.dev>
-In-Reply-To: <118120.patch.cfd779a86c97@nixpkgs.nixlore.dev>
-References: <118120@nixpkgs.nixlore.dev> <118120.patch.cfd779a86c97@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] Kernels 2021-03-31
+Date: Wed, 31 Mar 2021 16:02:44 +0000
+Message-ID: <118152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118120#discussion_r605023818
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118152
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10408,6 +10408,7 @@ in
->  
->    gleam = callPackage ../development/compilers/gleam {
->      inherit (darwin.apple_sdk.frameworks) Security;
-> +    inherit (darwin) libiconv;
+###### Motivation for this change
+Updates
 
-```suggestion
-```
+###### Things done
 
-not required.
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118152
+base-commit: 36a361b2dd8281d02eabd1568b8c84a289d31d1f
