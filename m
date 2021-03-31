@@ -1,15 +1,22 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs.config.allowUnfreePredicate does not work with flakes
-Date: Wed, 31 Mar 2021 10:58:25 +0000
-Message-ID: <118115.c810974561@nixpkgs.nixlore.dev>
-In-Reply-To: <118115@nixpkgs.nixlore.dev>
-References: <118115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libtheora: Fix compilation when MACOSX_DEPLOYMENT_TARGET=11
+Date: Wed, 31 Mar 2021 11:01:05 +0000
+Message-ID: <118132.rc604799784@nixpkgs.nixlore.dev>
+In-Reply-To: <118132.patch.ce52305bd858@nixpkgs.nixlore.dev>
+References: <118132@nixpkgs.nixlore.dev> <118132.patch.ce52305bd858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118115#issuecomment-810974561
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118132#discussion_r604799784
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh NixOS module system already imports nixpkgs automatically and passes `config` to it. If the allowUnfreePredicate is set properly where it should be, there shouldn't be any problems. I don't think a documentation update is needed here since this option's semantics or usage pattern isn't changed or affected in any way by flakes.
+> diff --git a/pkgs/development/libraries/libtheora/default.nix b/pkgs/development/libraries/libtheora/default.nix
+> @@ -1,4 +1,4 @@
+> -{lib, stdenv, fetchurl, libogg, libvorbis, pkg-config}:
+> +{lib, stdenv, fetchurl, libogg, libvorbis, pkg-config, automake, autoconf, libtool}:
+
+```suggestion
+{ lib, stdenv, fetchurl, libogg, libvorbis, pkg-config, autoreconfHook }:
+```
