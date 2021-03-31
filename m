@@ -1,15 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "edude03" <edude03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "gnome3: Package all the Gnome extensions"
-Date: Wed, 31 Mar 2021 23:38:42 +0000
-Message-ID: <118184.merged.1617233922@nixpkgs.nixlore.dev>
-In-Reply-To: <118184@nixpkgs.nixlore.dev>
-References: <118184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] credslayer: init at 0.1.2
+Date: Wed, 31 Mar 2021 23:38:44 +0000
+Message-ID: <118127.rc605287161@nixpkgs.nixlore.dev>
+In-Reply-To: <118127.rc604969997@nixpkgs.nixlore.dev>
+References: <118127@nixpkgs.nixlore.dev> <118127.rc604969997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118184
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118127#discussion_r605287161
+X-GitHub-Login: edude03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d216d46849c63192b8c4ffb6eaab7661bc60e69.
+> diff --git a/pkgs/tools/security/credslayer/default.nix b/pkgs/tools/security/credslayer/default.nix
+> @@ -0,0 +1,42 @@
+> +{ lib
+> +, fetchFromGitHub
+> +, python3
+> +, tshark
+
+It does, it's in aliases? `tshark = wireshark-cli;`
