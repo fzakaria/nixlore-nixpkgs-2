@@ -1,31 +1,63 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gleam: 0.14.3 -> 0.14.4
-Date: Wed, 31 Mar 2021 03:13:39 +0000
-Message-ID: <118120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gleam: 0.14.3 -> 0.14.4
+Date: Wed, 31 Mar 2021 03:13:40 +0000
+Message-ID: <118120.patch.014b214f3ccf@nixpkgs.nixlore.dev>
+In-Reply-To: <118120@nixpkgs.nixlore.dev>
+References: <118120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118120/commits/014b214f3ccfc6856ea560b23eb7b181cd5fc623
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118120
-base-commit: 2b5aed09eefd70880a7586b266dd498420f437d5
+ pkgs/development/compilers/gleam/default.nix | 10 +++++-----
+ pkgs/top-level/all-packages.nix              |  1 +
+ 2 files changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/compilers/gleam/default.nix b/pkgs/development/compilers/gleam/default.nix
+index 50031f5acdc6..474a960d35f2 100644
+--- a/pkgs/development/compilers/gleam/default.nix
++++ b/pkgs/development/compilers/gleam/default.nix
+@@ -1,22 +1,22 @@
+-{ lib, stdenv, rustPlatform, fetchFromGitHub, pkg-config, openssl, Security }:
++{ lib, stdenv, rustPlatform, fetchFromGitHub, pkg-config, openssl, Security, libiconv }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "gleam";
+-  version = "0.14.3";
++  version = "0.14.4";
+ 
+   src = fetchFromGitHub {
+     owner = "gleam-lang";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-NCLPatJWpvYKM+QdJB/Gfldlz5MQynWZB8o4x4cf5cA=";
++    sha256 = "sha256-iW4mH9zLJzD+E+H/b0NAbPWzfSbDmRpirDwrLlyZppI=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [ openssl ] ++
+-    lib.optionals stdenv.isDarwin [ Security ];
++    lib.optionals stdenv.isDarwin [ Security libiconv ];
+ 
+-  cargoSha256 = "sha256-Tvb6QJubV8FS8UER++bEhst7Z0hVw42TCl+wOzZzi8Y=";
++  cargoSha256 = "sha256-ErLwrve2Fpyg9JaH3y7VIYuFcOPVP++XAIrRvv5dGm0=";
+ 
+   meta = with lib; {
+     description = "A statically typed language for the Erlang VM";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c21d9efd7dd0..ee08a9e23975 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10408,6 +10408,7 @@ in
+ 
+   gleam = callPackage ../development/compilers/gleam {
+     inherit (darwin.apple_sdk.frameworks) Security;
++    inherit (darwin) libiconv;
+   };
+ 
+   gtk-server = callPackage ../development/interpreters/gtk-server {};
