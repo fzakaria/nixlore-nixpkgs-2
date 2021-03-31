@@ -1,21 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mephistophiles" <Mephistophiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wapiti: init at 3.0.4
-Date: Wed, 31 Mar 2021 11:47:02 +0000
-Message-ID: <117984.c811001255@nixpkgs.nixlore.dev>
-In-Reply-To: <117984@nixpkgs.nixlore.dev>
-References: <117984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] i3wm.i3-auto-layout: init at 0.2.0
+Date: Wed, 31 Mar 2021 12:33:29 +0000
+Message-ID: <117870.c811032688@nixpkgs.nixlore.dev>
+In-Reply-To: <117870@nixpkgs.nixlore.dev>
+References: <117870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117984#issuecomment-811001255
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117870#issuecomment-811032688
+X-GitHub-Login: Mephistophiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117984` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Does it build for you?
 
-  3 packages built:
-
-- python38Packages.yaswfp
-- python39Packages.yaswfp
-- wapiti
+Oh, sorry, the result was cached from the previous build. Fixed and tested on the clean build.
