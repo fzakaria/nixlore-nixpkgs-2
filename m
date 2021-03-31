@@ -1,61 +1,43 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/25] ocamlPackages.dns*: 4.6.3 -> 5.0.0
-Date: Wed, 31 Mar 2021 13:59:49 +0000
-Message-ID: <118144.patch.c7751ff367a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/25] jackline: unstable-2020-09-03 -> unstable-2021-04-23
+Date: Wed, 31 Mar 2021 13:59:50 +0000
+Message-ID: <118144.patch.b2a404fccb5b@nixpkgs.nixlore.dev>
 In-Reply-To: <118144@nixpkgs.nixlore.dev>
 References: <118144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118144/commits/c7751ff367a21ca1f17581f561e701f43a1b0f01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118144/commits/b2a404fccb5b808edbbf0072ccaea5389fa8e3fe
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Compatibility with tls >= 0.13.0
 ---
- pkgs/development/ocaml-modules/dns/certify.nix | 4 ++--
- pkgs/development/ocaml-modules/dns/default.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ .../networking/instant-messengers/jackline/default.nix      | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/dns/certify.nix b/pkgs/development/ocaml-modules/dns/certify.nix
-index 1835114d707c..31b39d18225c 100644
---- a/pkgs/development/ocaml-modules/dns/certify.nix
-+++ b/pkgs/development/ocaml-modules/dns/certify.nix
-@@ -1,6 +1,6 @@
- { buildDunePackage, dns, dns-tsig, dns-mirage, randomconv, x509
- , mirage-random, mirage-time, mirage-clock, mirage-stack
--, logs, mirage-crypto-pk, mirage-crypto-rng, tls, lwt
-+, logs, mirage-crypto-pk, mirage-crypto-rng, mirage-crypto-ec, lwt
- }:
- 
- buildDunePackage {
-@@ -21,7 +21,7 @@ buildDunePackage {
-     logs
-     mirage-crypto-pk
-     mirage-crypto-rng
--    tls
-+    mirage-crypto-ec
-     lwt
-   ];
- 
-diff --git a/pkgs/development/ocaml-modules/dns/default.nix b/pkgs/development/ocaml-modules/dns/default.nix
-index 4f0b95da6cb3..f8d391e2e7c5 100644
---- a/pkgs/development/ocaml-modules/dns/default.nix
-+++ b/pkgs/development/ocaml-modules/dns/default.nix
-@@ -4,14 +4,14 @@
+diff --git a/pkgs/applications/networking/instant-messengers/jackline/default.nix b/pkgs/applications/networking/instant-messengers/jackline/default.nix
+index 4c067e384f95..89d4931a2fe4 100644
+--- a/pkgs/applications/networking/instant-messengers/jackline/default.nix
++++ b/pkgs/applications/networking/instant-messengers/jackline/default.nix
+@@ -4,7 +4,7 @@ with ocamlPackages;
  
  buildDunePackage rec {
-   pname = "dns";
--  version = "4.6.3";
-+  version = "5.0.0";
+   pname = "jackline";
+-  version = "unstable-2020-09-03";
++  version = "unstable-2021-04-23";
  
-   useDune2 = true;
-   minimumOCamlVersion = "4.07";
+   minimumOCamlVersion = "4.08";
  
-   src = fetchurl {
-     url = "https://github.com/mirage/ocaml-dns/releases/download/v${version}/dns-v${version}.tbz";
--    sha256 = "0g7xw43jm5hv0w9lsnhhi0w3243mxl615cdsvz29yh39fcqvqsdy";
-+    sha256 = "ef93435407955a46e51e3be857a1b00a6765ec3b673d4a859a9536c7e3365111";
+@@ -13,8 +13,8 @@ buildDunePackage rec {
+   src = fetchFromGitHub {
+     owner  = "hannesm";
+     repo   = "jackline";
+-    rev    = "dd5f19636c9b99b72c348f0f639452d87b7c017c";
+-    sha256 = "076smdgig4nwvqsqxa6gsl0c3daq5agwgzp4n2y8xxm3qiq91y89";
++    rev    = "861c59bb7cd27ad5c7558ff94cb0d0e8dca249e5";
++    sha256 = "00waw5qr0n70i9l9b25r9ryfi836x4qrj046bb4k9qa4d0p8q1sa";
    };
  
-   propagatedBuildInputs = [ rresult astring fmt logs ptime domain-name gmap cstruct ipaddr lru duration metrics ];
+   nativeBuildInpts = [
