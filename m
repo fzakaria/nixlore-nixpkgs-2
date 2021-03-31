@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pomerium: init at 0.13.3
-Date: Wed, 31 Mar 2021 15:53:02 +0000
-Message-ID: <108745.rc605019109@nixpkgs.nixlore.dev>
-In-Reply-To: <108745.patch.d4eb53399377@nixpkgs.nixlore.dev>
-References: <108745@nixpkgs.nixlore.dev> <108745.patch.d4eb53399377@nixpkgs.nixlore.dev>
+Date: Wed, 31 Mar 2021 15:58:35 +0000
+Message-ID: <108745.rc605023379@nixpkgs.nixlore.dev>
+In-Reply-To: <108745.rc605019109@nixpkgs.nixlore.dev>
+References: <108745@nixpkgs.nixlore.dev> <108745.rc605019109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108745#discussion_r605019109
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108745#discussion_r605023379
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  in [
 > +    "-ldflags=${varFlags}"
 
-Missing -s -w.
+Doesn't seem to be set in pkgs/development/go-modules/generic/default.nix as a default, so it's not like we're overriding it off, I think?
