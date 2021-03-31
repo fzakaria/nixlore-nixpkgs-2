@@ -1,19 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: After an upgrade from nixos-20.09 to nixos-unstable, `nixos-rebuild` segfaults
-Date: Wed, 31 Mar 2021 11:40:42 +0000
-Message-ID: <117835.c810997889@nixpkgs.nixlore.dev>
-In-Reply-To: <117835@nixpkgs.nixlore.dev>
-References: <117835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wapiti: init at 3.0.4
+Date: Wed, 31 Mar 2021 11:47:02 +0000
+Message-ID: <117984.c811001255@nixpkgs.nixlore.dev>
+In-Reply-To: <117984@nixpkgs.nixlore.dev>
+References: <117984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117835#issuecomment-810997889
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117984#issuecomment-811001255
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try leaving the hardened profile applied, and setting
+Result of `nixpkgs-review pr 117984` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-environment.memoryAllocator.provider = "libc";
-```
+  3 packages built:
+
+- python38Packages.yaswfp
+- python39Packages.yaswfp
+- wapiti
