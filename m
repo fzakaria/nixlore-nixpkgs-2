@@ -1,26 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gleam: 0.14.3 -> 0.14.4
-Date: Wed, 31 Mar 2021 02:18:56 +0000
-Message-ID: <118054.c810706547@nixpkgs.nixlore.dev>
-In-Reply-To: <118054@nixpkgs.nixlore.dev>
-References: <118054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.odd-order: init at 1.12.0
+Date: Wed, 31 Mar 2021 02:24:43 +0000
+Message-ID: <118028.c810708730@nixpkgs.nixlore.dev>
+In-Reply-To: <118028@nixpkgs.nixlore.dev>
+References: <118028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118054#issuecomment-810706547
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118028#issuecomment-810708730
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-error: --- Error --- nix-daemon
-builder for '/nix/store/iadxbsljm6lcpsfvsi61xy0k8wqlr0ah-gleam-0.14.4.drv' failed with exit code 101; last 10 log lines:
-            clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
+Result of `nixpkgs-review pr 118028` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
+  1 package built:
 
-  error: aborting due to previous error
-
-  error: could not compile `hyper`
-
-  To learn more, run the command again with --verbose.
-  warning: build failed, waiting for other jobs to finish...
-  error: build failed
+- coqPackages.odd-order
