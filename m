@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shadowsocks-rust: 1.9.2 -> 1.10.1
-Date: Wed, 31 Mar 2021 01:56:26 +0000
-Message-ID: <117832.merged.1617155786@nixpkgs.nixlore.dev>
-In-Reply-To: <117832@nixpkgs.nixlore.dev>
-References: <117832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] julia: init julia_16
+Date: Wed, 31 Mar 2021 02:04:43 +0000
+Message-ID: <118000.c810701037@nixpkgs.nixlore.dev>
+In-Reply-To: <118000@nixpkgs.nixlore.dev>
+References: <118000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117832
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118000#issuecomment-810701037
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8632d1f5b1c7f5ff4eec356af2a75a0a2d962cae.
+@samuela: could you file that as a ticket on nixpkgs-hammering? We may need to refine the check, or do some more testing.
