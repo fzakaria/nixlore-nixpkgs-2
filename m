@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nix: add static nix via `pkgs.nixStatic`
-Date: Mon, 29 Mar 2021 12:09:35 +0000
-Message-ID: <104031.r623156246@nixpkgs.nixlore.dev>
-In-Reply-To: <104031@nixpkgs.nixlore.dev>
-References: <104031@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.conduit,_cohttp:_=E2=86=92_3.0.0?=
+Date: Wed, 31 Mar 2021 14:00:36 +0000
+Message-ID: <103961.c811091922@nixpkgs.nixlore.dev>
+In-Reply-To: <103961@nixpkgs.nixlore.dev>
+References: <103961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104031#pullrequestreview-623156246
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103961#issuecomment-811091922
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+the OCaml ecosystem has moved past these versions, they were never properly released and changes to conduit have been reverted since.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+see #118144
