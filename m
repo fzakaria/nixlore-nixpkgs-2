@@ -1,16 +1,15 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtlwifi_new: fix build & rename to rtw88
-Date: Wed, 31 Mar 2021 08:21:47 +0000
-Message-ID: <116292.c810877054@nixpkgs.nixlore.dev>
-In-Reply-To: <116292@nixpkgs.nixlore.dev>
-References: <116292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] discourse: Add package and NixOS module
+Date: Wed, 31 Mar 2021 16:37:47 +0000
+Message-ID: <116074.c811227678@nixpkgs.nixlore.dev>
+In-Reply-To: <116074@nixpkgs.nixlore.dev>
+References: <116074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116292#issuecomment-810877054
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116074#issuecomment-811227678
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dasJ I've opened a PR fixing this: https://github.com/NixOS/nixpkgs/pull/118129.
-Thanks for reporting this!
+I plan to merge this on Friday unless someone objects.
