@@ -1,27 +1,34 @@
-From: "bsima" <bsima@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gmni{,srv}: init at 2021-03-26
-Date: Wed, 31 Mar 2021 23:11:35 +0000
-Message-ID: <118056.rc605277371@nixpkgs.nixlore.dev>
-In-Reply-To: <118056.patch.b79f866f8831@nixpkgs.nixlore.dev>
-References: <118056@nixpkgs.nixlore.dev> <118056.patch.b79f866f8831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.async-upnp-client: 0.14.15 -> 0.16.0, python3Packages.python-didl-lite: 1.2.5 -> 1.2.6
+Date: Wed, 31 Mar 2021 23:11:53 +0000
+Message-ID: <118181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118056#discussion_r605277371
-X-GitHub-Login: bsima
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118181
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/gemini/gmnisrv/default.nix b/pkgs/servers/gemini/gmnisrv/default.nix
-> @@ -0,0 +1,25 @@
-> +{ stdenv, lib, fetchFromSourcehut, pkg-config, openssl, mime-types, scdoc }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "gmnvisrv";
+###### Motivation for this change
+Update to latest upstream release 0.16.0
 
-ah I typo'd, there's an extra `v`
+Change log: https://github.com/StevenLooman/async_upnp_client/blob/development/CHANGES.rst
 
-```diff
--gmnvisrv
-+gmnisrv
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118181
+base-commit: a1d64d9419422ae9779ab5cada5828127a24e100
