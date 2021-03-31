@@ -1,19 +1,26 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins: removed phony dependencies attribute
-Date: Wed, 31 Mar 2021 23:10:37 +0000
-Message-ID: <118034.r625789317@nixpkgs.nixlore.dev>
-In-Reply-To: <118034@nixpkgs.nixlore.dev>
-References: <118034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] add protoc-gen-* for https://github.com/twitchtv/twirp
+Date: Wed, 31 Mar 2021 23:34:41 +0000
+Message-ID: <117944.c811532178@nixpkgs.nixlore.dev>
+In-Reply-To: <117944@nixpkgs.nixlore.dev>
+References: <117944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118034#pullrequestreview-625789317
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117944#issuecomment-811532178
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Not sure why I got requested, but everything makes sense to me.
+Result of `nixpkgs-review pr 117944` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+5 packages built:
+
+- protoc-gen-go
+- protoc-gen-twirp
+- protoc-gen-twirp_php
+- protoc-gen-twirp_swagger
+- protoc-gen-twirp_typescript
