@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pomerium: init at 0.13.3
-Date: Wed, 31 Mar 2021 17:46:14 +0000
-Message-ID: <108745.rc605099682@nixpkgs.nixlore.dev>
-In-Reply-To: <108745.rc605019109@nixpkgs.nixlore.dev>
-References: <108745@nixpkgs.nixlore.dev> <108745.rc605019109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxefmsynth: init at 1.3.5
+Date: Wed, 31 Mar 2021 19:19:25 +0000
+Message-ID: <108859.rc605158692@nixpkgs.nixlore.dev>
+In-Reply-To: <108859.patch.b052255e34da@nixpkgs.nixlore.dev>
+References: <108859@nixpkgs.nixlore.dev> <108859.patch.b052255e34da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108745#discussion_r605099682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108859#discussion_r605158692
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/pomerium/default.nix b/pkgs/servers/http/pomerium/default.nix
-> @@ -0,0 +1,80 @@
+> diff --git a/pkgs/applications/audio/oxefmsynth/default.nix b/pkgs/applications/audio/oxefmsynth/default.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> +      Version = "v${version}";
-> +      BuildMeta = "nixpkgs";
-> +      ProjectName = "pomerium";
-> +      ProjectURL = "github.com/pomerium/pomerium";
-> +    };
-> +    varFlags = concatStringsSep " " (mapAttrsToList (name: value: "-X github.com/pomerium/pomerium/internal/version.${name}=${value}") setVars);
-> +  in [
-> +    "-ldflags=${varFlags}"
+> +
+> +let
+> +
+> +  vst-sdk = stdenv.mkDerivation rec {
+> +    name = "vstsdk3610_11_06_2018_build_37";
+> +    src = fetchzip {
+> +      url =
+> +        "https://web.archive.org/web/20181016150224if_/https://download.steinberg.net/sdk_downloads/${name}.zip";
 
-Maybe does not work with all packages. Should be set anyway when specifying ldflags.
+```suggestion
+      url = "https://web.archive.org/web/20181016150224if_/https://download.steinberg.net/sdk_downloads/${name}.zip";
+```
