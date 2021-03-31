@@ -1,24 +1,36 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gleam: 0.14.3 -> 0.14.4
-Date: Wed, 31 Mar 2021 22:34:08 +0000
-Message-ID: <118120.rc605262778@nixpkgs.nixlore.dev>
-In-Reply-To: <118120.rc605023818@nixpkgs.nixlore.dev>
-References: <118120@nixpkgs.nixlore.dev> <118120.rc605023818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.aiodiscover: init at 1.3.2
+Date: Wed, 31 Mar 2021 22:37:48 +0000
+Message-ID: <118176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118120#discussion_r605262778
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118176
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10408,6 +10408,7 @@ in
->  
->    gleam = callPackage ../development/compilers/gleam {
->      inherit (darwin.apple_sdk.frameworks) Security;
-> +    inherit (darwin) libiconv;
+###### Motivation for this change
+Python module to discover hosts via ARP and PTR lookup
 
-Do you mean it is not required in this file?
+https://github.com/bdraco/aiodiscover
 
-I had a failure with libiconv missing on the bot update PR, and so I just added it here. I verified locally that the failure was due to that lib missing. Do you mean to say that it works without this on your machine?
+This will become a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118176
+base-commit: 87df3e15f029f44a3dca474907a3c02bcbe03414
