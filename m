@@ -1,22 +1,15 @@
-From: "edude03" <edude03@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Miscellaneous metadata updates
-Date: Wed, 31 Mar 2021 23:36:08 +0000
-Message-ID: <118172.rc605286191@nixpkgs.nixlore.dev>
-In-Reply-To: <118172.rc605243105@nixpkgs.nixlore.dev>
-References: <118172@nixpkgs.nixlore.dev> <118172.rc605243105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.async-upnp-client: 0.14.15 -> 0.16.0, python3Packages.python-didl-lite: 1.2.5 -> 1.2.6
+Date: Wed, 31 Mar 2021 23:36:56 +0000
+Message-ID: <118181.merged.1617233816@nixpkgs.nixlore.dev>
+In-Reply-To: <118181@nixpkgs.nixlore.dev>
+References: <118181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118172#discussion_r605286191
-X-GitHub-Login: edude03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118181
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/dstat/default.nix b/pkgs/os-specific/linux/dstat/default.nix
-> @@ -37,5 +37,6 @@ python3Packages.buildPythonApplication rec {
->      license = licenses.gpl2;
->      platforms = platforms.linux;
->      maintainers = with maintainers; [ ];
-> +    changelog = "https://raw.githubusercontent.com/dstat-real/dstat/v${version}/ChangeLog";
-
-Wonder if it could be swapped for `https://github.com/scottchiefbaker/dool`
+Merged into master as 87a25ded40ef9f7e9e71700d40247e6b7089410a.
