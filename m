@@ -1,17 +1,15 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.bigstring:_0.2_=E2=86=92_0.3?=
-Date: Wed, 31 Mar 2021 20:28:08 +0000
-Message-ID: <118163.r625690334@nixpkgs.nixlore.dev>
-In-Reply-To: <118163@nixpkgs.nixlore.dev>
-References: <118163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kuttl: init at version 0.9.0
+Date: Wed, 31 Mar 2021 20:40:33 +0000
+Message-ID: <118113.merged.1617223233@nixpkgs.nixlore.dev>
+In-Reply-To: <118113@nixpkgs.nixlore.dev>
+References: <118113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118163#pullrequestreview-625690334
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118113
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: alexfmpe <alexfmpe@users.noreply.github.com>
+Merged into master as ce865faa4bce04384ab1ecc3228ec59e4eb1663e.
