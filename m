@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylitterbot: 2021.2.5 -> 2021.3.1
-Date: Wed, 31 Mar 2021 23:37:59 +0000
-Message-ID: <118183.c811533248@nixpkgs.nixlore.dev>
-In-Reply-To: <118183@nixpkgs.nixlore.dev>
-References: <118183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "gnome3: Package all the Gnome extensions"
+Date: Wed, 31 Mar 2021 23:38:13 +0000
+Message-ID: <118184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118183#issuecomment-811533248
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118184
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118183` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Reverts NixOS/nixpkgs#108414
 
-  2 packages built:
+Merged the wrong commit :(
 
-- python38Packages.pylitterbot
-- python39Packages.pylitterbot
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118184
+base-commit: f76486302f832a9ec0dcc3204d5922b9ee38a564
