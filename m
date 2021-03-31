@@ -1,23 +1,18 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: 2.2.14 -> 2.2.15
-Date: Wed, 31 Mar 2021 15:17:58 +0000
-Message-ID: <118138.rc604990396@nixpkgs.nixlore.dev>
-In-Reply-To: <118138.rc604961944@nixpkgs.nixlore.dev>
-References: <118138@nixpkgs.nixlore.dev> <118138.rc604961944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zigbee2mqtt: 1.16.2 -> 1.18.2
+Date: Wed, 31 Mar 2021 15:32:18 +0000
+Message-ID: <118147.c811159735@nixpkgs.nixlore.dev>
+In-Reply-To: <118147@nixpkgs.nixlore.dev>
+References: <118147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118138#discussion_r604990396
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118147#issuecomment-811159735
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/vagrant/gemset.nix b/pkgs/development/tools/vagrant/gemset.nix
-> @@ -363,4 +353,4 @@
->      };
->      version = "1.3.5";
->    };
-> -}
-> +}
+We cannot update zigbee2mqtt at this time, because the resulting derivation exceeds 5 MB and results in an overflow in nix.
 
-That's a problem of bundix though.
+https://github.com/NixOS/nixpkgs/pull/114896
+https://github.com/svanderburg/node2nix/issues/46
