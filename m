@@ -1,19 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ombi: init at 4.0.1292
-Date: Wed, 31 Mar 2021 02:35:01 +0000
-Message-ID: <117946.r624844967@nixpkgs.nixlore.dev>
-In-Reply-To: <117946@nixpkgs.nixlore.dev>
-References: <117946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_cron: 1.3.0 -> 1.3.1
+Date: Wed, 31 Mar 2021 02:43:32 +0000
+Message-ID: <118006.rc604555751@nixpkgs.nixlore.dev>
+In-Reply-To: <118006.rc603864622@nixpkgs.nixlore.dev>
+References: <118006@nixpkgs.nixlore.dev> <118006.rc603864622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117946#pullrequestreview-624844967
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118006#discussion_r604555751
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/sql/postgresql/ext/pg_cron.nix b/pkgs/servers/sql/postgresql/ext/pg_cron.nix
+> @@ -2,15 +2,15 @@
+> [...]
+> +  version = "1.3.1";
+>  
+>    buildInputs = [ postgresql ];
+>  
+>    src = fetchFromGitHub {
+>      owner  = "citusdata";
+>      repo   = pname;
+>      rev    = "refs/tags/v${version}";
 
-The module looks good to me 👍 I'll leave final review to @SuperSandro2000.
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+updated, thanks!
