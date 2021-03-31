@@ -1,16 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcrossguid: 2016-02-21 -> 2019-05-29
-Date: Wed, 31 Mar 2021 19:35:43 +0000
-Message-ID: <118157.c811383381@nixpkgs.nixlore.dev>
-In-Reply-To: <118157@nixpkgs.nixlore.dev>
-References: <118157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sd-local: 1.0.27 -> 1.0.29
+Date: Wed, 31 Mar 2021 19:40:07 +0000
+Message-ID: <118091.r625653550@nixpkgs.nixlore.dev>
+In-Reply-To: <118091@nixpkgs.nixlore.dev>
+References: <118091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118157#issuecomment-811383381
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118091#pullrequestreview-625653550
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 thanks for the ping I'll investigate.
-@teto it looks like `crossguid` [uses version numbers now](https://github.com/graeme-hill/crossguid/commit/1273e0c9ff418fd5b1432cba4fed617ccb9809bd) so can we properly version this?
+Approved.
+
+Reviewed-by: midchildan <midchildan@users.noreply.github.com>
