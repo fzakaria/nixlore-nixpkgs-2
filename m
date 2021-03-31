@@ -1,31 +1,29 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] Miscellaneous metadata updates
-Date: Wed, 31 Mar 2021 21:22:23 +0000
-Message-ID: <118172@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] htop: add changelog
+Date: Wed, 31 Mar 2021 21:22:24 +0000
+Message-ID: <118172.patch.d2aabe8fed80@nixpkgs.nixlore.dev>
+In-Reply-To: <118172@nixpkgs.nixlore.dev>
+References: <118172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118172/commits/d2aabe8fed804f7525576c99082d57f61060106b
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update metadata, mostly changelog entries.
-
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118172
-base-commit: d01a9229f8252f61709924a126ff93b3e83aa902
+ pkgs/tools/system/htop/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/system/htop/default.nix b/pkgs/tools/system/htop/default.nix
+index 5f3cc2f6fcf2..f0f85ce94df8 100644
+--- a/pkgs/tools/system/htop/default.nix
++++ b/pkgs/tools/system/htop/default.nix
+@@ -24,5 +24,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2Only;
+     platforms = with platforms; linux ++ freebsd ++ openbsd ++ darwin;
+     maintainers = with maintainers; [ rob relrod ];
++    changelog = "https://github.com/htop-dev/${pname}/blob/${version}/ChangeLog";
+   };
+ }
