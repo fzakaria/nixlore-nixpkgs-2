@@ -1,85 +1,89 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.xpath-expressions: init at 1.1.0
-Date: Wed, 31 Mar 2021 13:10:31 +0000
-Message-ID: <118142.patch.1f1981a74364@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xcat: init at 1.2.0
+Date: Wed, 31 Mar 2021 13:10:32 +0000
+Message-ID: <118142.patch.42cbdb8e7afa@nixpkgs.nixlore.dev>
 In-Reply-To: <118142@nixpkgs.nixlore.dev>
 References: <118142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118142/commits/1f1981a74364c54f89bf07bcc294a49de6353660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118142/commits/42cbdb8e7afaad8597c9a5215d3004c052b7ff7e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../xpath-expressions/default.nix             | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/xpath-expressions/default.nix
+ pkgs/tools/security/xcat/default.nix | 50 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/tools/security/xcat/default.nix
 
-diff --git a/pkgs/development/python-modules/xpath-expressions/default.nix b/pkgs/development/python-modules/xpath-expressions/default.nix
+diff --git a/pkgs/tools/security/xcat/default.nix b/pkgs/tools/security/xcat/default.nix
 new file mode 100644
-index 000000000000..a7c08ddc0bec
+index 000000000000..516585f89126
 --- /dev/null
-+++ b/pkgs/development/python-modules/xpath-expressions/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/tools/security/xcat/default.nix
+@@ -0,0 +1,50 @@
 +{ lib
-+, buildPythonPackage
 +, fetchFromGitHub
-+, lxml
-+, poetry-core
-+, pythonOlder
-+, pytestCheckHook
++, python3
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "xpath-expressions";
-+  version = "1.1.0";
-+  disabled = pythonOlder "3.5";
++python3.pkgs.buildPythonApplication rec {
++  pname = "xcat";
++  version = "1.2.0";
++  disabled = python3.pythonOlder "3.7";
 +  format = "pyproject";
 +
 +  src = fetchFromGitHub {
 +    owner = "orf";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "0l289iw2zmzxyfi3g2z7b917vmsaz47h5jp871zvykpmpigc632h";
++    sha256 = "01r5998gdvqjdrahpk0ci27lx9yghbddlanqcspr3qp5y5930i0s";
 +  };
 +
-+  nativeBuildInputs = [
++  nativeBuildInputs = with python3.pkgs; [
 +    poetry-core
 +  ];
 +
-+  checkInputs = [
-+    lxml
-+    pytestCheckHook
++  propagatedBuildInputs = with python3.pkgs; [
++    aiodns
++    aiohttp
++    appdirs
++    cchardet
++    click
++    colorama
++    prompt_toolkit
++    xpath-expressions
 +  ];
 +
-+  postPatch = ''
-+    # Was fixed upstream but not released
-+    substituteInPlace pyproject.toml \
-+      --replace "poetry.masonry.api" "poetry.core.masonry.api"
-+  '';
-+
-+  pythonImportsCheck = [ "xpath" ];
++  # Project has no tests
++  doCheck = false;
++  pythonImportsCheck = [ "xcat" ];
 +
 +  meta = with lib; {
-+    description = "Python module to handle XPath expressions";
-+    homepage = "https://github.com/orf/xpath-expressions";
++    description = "XPath injection tool";
++    longDescription = ''
++      xcat is an advanced tool for exploiting XPath injection vulnerabilities,
++      featuring a comprehensive set of features to read the entire file being
++      queried as well as other files on the filesystem, environment variables
++      and directories.
++    '';
++    homepage = "https://github.com/orf/xcat";
 +    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5e925957e572..2bc44f0324f4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8956,6 +8956,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6b22227ce463..83df455e2337 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26515,6 +26515,8 @@ in
  
-   xnd = callPackage ../development/python-modules/xnd { };
+   xcape = callPackage ../tools/X11/xcape { };
  
-+  xpath-expressions = callPackage ../development/python-modules/xpath-expressions { };
++  xcat = callPackage ../tools/security/xcat { };
 +
-   xpybutil = callPackage ../development/python-modules/xpybutil { };
+   xchainkeys = callPackage ../tools/X11/xchainkeys { };
  
-   xstatic-bootbox = callPackage ../development/python-modules/xstatic-bootbox { };
+   xchm = callPackage ../applications/misc/xchm { };
