@@ -1,28 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libtheora: Fix compilation when MACOSX_DEPLOYMENT_TARGET=11
-Date: Wed, 31 Mar 2021 11:01:30 +0000
-Message-ID: <118132.rc604799968@nixpkgs.nixlore.dev>
-In-Reply-To: <118132.patch.ce52305bd858@nixpkgs.nixlore.dev>
-References: <118132@nixpkgs.nixlore.dev> <118132.patch.ce52305bd858@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs.config.allowUnfreePredicate does not work with flakes
+Date: Wed, 31 Mar 2021 11:04:53 +0000
+Message-ID: <118115.c810978290@nixpkgs.nixlore.dev>
+In-Reply-To: <118115@nixpkgs.nixlore.dev>
+References: <118115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118132#discussion_r604799968
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118115#issuecomment-810978290
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libtheora/default.nix b/pkgs/development/libraries/libtheora/default.nix
-> @@ -20,6 +20,10 @@ stdenv.mkDerivation rec {
->      substituteInPlace configure --replace "-fforce-addr" ""
->    '';
->  
-> +  # libtheora's configure script is generated with an old version of libtool.
-> +  # Regenerate with a modern version:
-> +  preConfigure = "sh autogen.sh";
-> +
+It might also be that the `hello-unfree` package doesn't come from the same `nixpkgs` instance that NixOS uses, in which case the error will be produced. While not an error, it might make closures larger if different Nixpkgs revisions are used. In this case, the culprit `nixpkgs` instance needs to be imported and configured manually. If you're doing it inside `configuration.nix`, I suggest the following snippet:
 
-```suggestion
+(assuming you're using `_module.args` to inject different flakes, if not, modify this example):
+
+```nix
+{ config, pkgs, lib, olderNixpkgs }: let
+  olderPkgs = import olderNixpkgs config.nixpkgs;
+in {
+  environment.systemPackages = with olderPkgs; [ hello-unfree ];
+}
 ```
 
-autoreconfHook should take care of this.
+This will make two Nixpkgs configs identical.
