@@ -1,30 +1,52 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/top-level/all-packages.nix
-Date: Wed, 31 Mar 2021 03:13:41 +0000
-Message-ID: <118120.patch.cfd779a86c97@nixpkgs.nixlore.dev>
-In-Reply-To: <118120@nixpkgs.nixlore.dev>
-References: <118120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroku: 7.47.11 -> 7.51.0
+Date: Wed, 31 Mar 2021 03:27:47 +0000
+Message-ID: <118119.c810730773@nixpkgs.nixlore.dev>
+In-Reply-To: <118119@nixpkgs.nixlore.dev>
+References: <118119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118120/commits/cfd779a86c979931ab70482b94a8cb64091460b4
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118119#issuecomment-810730773
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
+Result of `nixpkgs-review pr 118119` at 611fe0fd run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ee08a9e23975..c21d9efd7dd0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10408,7 +10408,6 @@ in
- 
-   gleam = callPackage ../development/compilers/gleam {
-     inherit (darwin.apple_sdk.frameworks) Security;
--    inherit (darwin) libiconv;
-   };
- 
-   gtk-server = callPackage ../development/interpreters/gtk-server {};
+  1 package built successfully:
+
+- heroku
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/tools/heroku/default.nix:16:3:
+```
+   |
+16 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 118119` at 611fe0fd run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- heroku
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/tools/heroku/default.nix:16:3:
+```
+   |
+16 |   installPhase = ''
+   |   ^
+```
