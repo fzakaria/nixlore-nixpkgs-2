@@ -1,15 +1,15 @@
-From: "PawelLipski" <PawelLipski@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitAndTools.git-machete: 3.0.0 -> 3.1.0
-Date: Wed, 31 Mar 2021 14:21:30 +0000
-Message-ID: <117475.c811107029@nixpkgs.nixlore.dev>
+Date: Wed, 31 Mar 2021 14:22:21 +0000
+Message-ID: <117475.c811107679@nixpkgs.nixlore.dev>
 In-Reply-To: <117475@nixpkgs.nixlore.dev>
 References: <117475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117475#issuecomment-811107029
-X-GitHub-Login: PawelLipski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117475#issuecomment-811107679
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, sorry, will remove you from now on 🙄
+Thanks! %)
