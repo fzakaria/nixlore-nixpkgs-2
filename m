@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Skipper 3.2.25 and Pulpo 1.1.3
+Subject: Re: Shared lib error at runtime with planor R package
 Date: Wed, 31 Mar 2021 06:16:54 +0000
-Message-ID: <99232.c810802329@nixpkgs.nixlore.dev>
-In-Reply-To: <99232@nixpkgs.nixlore.dev>
-References: <99232@nixpkgs.nixlore.dev>
+Message-ID: <99281.c810802323@nixpkgs.nixlore.dev>
+In-Reply-To: <99281@nixpkgs.nixlore.dev>
+References: <99281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99232#issuecomment-810802329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99281#issuecomment-810802323
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
