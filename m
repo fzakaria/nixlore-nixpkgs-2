@@ -1,53 +1,20 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nextcloud-client fails to build on nixos-unstable
-Date: Wed, 31 Mar 2021 21:30:42 +0000
-Message-ID: <118173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clightning: 0.9.3 -> 0.10.0
+Date: Wed, 31 Mar 2021 21:35:46 +0000
+Message-ID: <118169.c811481637@nixpkgs.nixlore.dev>
+In-Reply-To: <118169@nixpkgs.nixlore.dev>
+References: <118169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118173
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118169#issuecomment-811481637
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-nextcloud-client fails to build.
+On Wed, Mar 31, 2021 at 02:01:17PM -0700, ofborg[bot] wrote:
+***@***.***[bot] requested your review on: NixOS/nixpkgs#118169 clightning: 0.9.3 -&gt; 0.10.0.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Be on nixos-unstable commit `04a2b269d8921505a2969fc9ec25c1f517f2b307`
-2. Install nextcloud-client
+Tested ACK b80600aaef23ad7d8619c09337131b0f8f9ab7de
 
-**Expected behavior**
-It should pull the package from Hydra or build on your machine.
-
-**Additional context**
-I'm using Flakes and not channels. My most recent channel update was probably never. I experienced this build upon updating my flake input.
-
-**Notify maintainers**
-@caugner @bryanasdev000
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-`nix shell nixpkgs#nix-info -c nix-info -m`
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.11.8, NixOS, 21.05.20210330.04a2b26 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210326_dd77f71`
- - channels(ece): `""`
- - channels(root): `"nixos-21.05pre278406.d3f7e969b98"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: nextcloud-client
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/118173
+edit: I meant 4b85f4dd525a9b3fd621a33374b012b567816323, had the wrong base
