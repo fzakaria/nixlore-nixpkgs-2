@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_cron: 1.3.0 -> 1.3.1
-Date: Wed, 31 Mar 2021 19:26:12 +0000
-Message-ID: <118006.merged.1617218772@nixpkgs.nixlore.dev>
-In-Reply-To: <118006@nixpkgs.nixlore.dev>
-References: <118006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] protonmail-bridge: 1.5.0 -> 1.6.9
+Date: Wed, 31 Mar 2021 19:34:18 +0000
+Message-ID: <117814.rc605167186@nixpkgs.nixlore.dev>
+In-Reply-To: <117814.rc602797309@nixpkgs.nixlore.dev>
+References: <117814@nixpkgs.nixlore.dev> <117814.rc602797309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117814#discussion_r605167186
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf92d8ac944283e95e71dae51d586458f1c496f7.
+> diff --git a/pkgs/applications/networking/protonmail-bridge/default.nix b/pkgs/applications/networking/protonmail-bridge/default.nix
+> @@ -2,34 +2,43 @@
+> [...]
+>    buildPhase = ''
+> +    runHook preBuild
+> +
+> +    patchShebangs ./utils/
+>      make BUILD_TIME= build-nogui
+> +
+> +    runHook postBuild
+>    '';
+
+Oh, then we need to add ``-j$NIX_BUILD_CORES``.
