@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim-plugins: onehalf - fix path
-Date: Tue, 30 Mar 2021 13:56:10 +0000
-Message-ID: <98597.merged.1617112570@nixpkgs.nixlore.dev>
-In-Reply-To: <98597@nixpkgs.nixlore.dev>
-References: <98597@nixpkgs.nixlore.dev>
+Subject: Re: xorg.fontbhlucidatypewriter100dpi: gentoo says it's public domain, nixpkgs says it's unfree - who's right?
+Date: Wed, 31 Mar 2021 06:16:59 +0000
+Message-ID: <99014.c810802379@nixpkgs.nixlore.dev>
+In-Reply-To: <99014@nixpkgs.nixlore.dev>
+References: <99014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98597
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99014#issuecomment-810802379
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e1c5b6d3413b0735519c310cd9c1c7402e28dc3.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
