@@ -1,49 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asc: relax error
-Date: Wed, 31 Mar 2021 02:34:34 +0000
-Message-ID: <118118.c810712390@nixpkgs.nixlore.dev>
-In-Reply-To: <118118@nixpkgs.nixlore.dev>
-References: <118118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] heroku: 7.47.11 -> 7.51.0
+Date: Wed, 31 Mar 2021 02:37:25 +0000
+Message-ID: <118119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118118#issuecomment-810712390
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118119
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118118` at 06926a42 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built successfully:
+###### Things done
 
-- asc
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  2 suggestions:
-
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-zip is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/games/asc/default.nix:18:3:
-```
-   |
-18 |   buildInputs = [
-   |   ^
-```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-pkg-config is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/games/asc/default.nix:18:3:
-```
-   |
-18 |   buildInputs = [
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 118118` at 06926a42 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- asc
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118119
+base-commit: 2b5aed09eefd70880a7586b266dd498420f437d5
