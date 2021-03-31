@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xorg.fontbhlucidatypewriter100dpi: gentoo says it's public domain, nixpkgs says it's unfree - who's right?
-Date: Wed, 31 Mar 2021 06:16:59 +0000
-Message-ID: <99014.c810802379@nixpkgs.nixlore.dev>
-In-Reply-To: <99014@nixpkgs.nixlore.dev>
-References: <99014@nixpkgs.nixlore.dev>
+Subject: Re: DHCP in initrd does not wait for network device to appear
+Date: Wed, 31 Mar 2021 06:17:04 +0000
+Message-ID: <98741.c810802430@nixpkgs.nixlore.dev>
+In-Reply-To: <98741@nixpkgs.nixlore.dev>
+References: <98741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99014#issuecomment-810802379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98741#issuecomment-810802430
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
