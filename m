@@ -1,22 +1,31 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcrossguid: 2016-02-21 -> 2019-05-29
-Date: Wed, 31 Mar 2021 21:18:28 +0000
-Message-ID: <118157.c811472077@nixpkgs.nixlore.dev>
-In-Reply-To: <118157@nixpkgs.nixlore.dev>
-References: <118157@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/18] Miscellaneous metadata updates
+Date: Wed, 31 Mar 2021 21:22:23 +0000
+Message-ID: <118172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118157#issuecomment-811472077
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118172
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is what I came up with: https://github.com/NixOS/nixpkgs/commit/e1d4fb2485b563a753a15994af2343a0668136ac
+###### Motivation for this change
+Update metadata, mostly changelog entries.
 
-In the future I think it would be best if:
-- `libcrossguid` were to officially release a new version
-- `kodi` were to bump the version of `libcrossguid` they use to the above mentioned new release, adjusting their build system accordingly
-- `nixpkgs` were to revert back to using our own version of `libcrossguid`, undoing the commit I have proposed
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Each step relies on the prior, so this might take a while. Let me know if I got any of this wrong, otherwise feel free to use the commit in this PR.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118172
+base-commit: d01a9229f8252f61709924a126ff93b3e83aa902
