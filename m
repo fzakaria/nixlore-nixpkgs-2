@@ -1,15 +1,27 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins: removed phony dependencies attribute
-Date: Tue, 30 Mar 2021 23:57:20 +0000
-Message-ID: <118034.c810653144@nixpkgs.nixlore.dev>
-In-Reply-To: <118034@nixpkgs.nixlore.dev>
-References: <118034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.certbot: 1.12.0 -> 1.13.0
+Date: Wed, 31 Mar 2021 00:35:15 +0000
+Message-ID: <117734.rc604517493@nixpkgs.nixlore.dev>
+In-Reply-To: <117734.rc604372952@nixpkgs.nixlore.dev>
+References: <117734@nixpkgs.nixlore.dev> <117734.rc604372952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118034#issuecomment-810653144
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117734#discussion_r604517493
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1 on the main idea itself, always good to delete dead/confusing/useless code and slim down the implementation.  Tactically will defer to Sandro; throwing if used seems fine to me as well.
+> diff --git a/pkgs/development/python-modules/certbot/default.nix b/pkgs/development/python-modules/certbot/default.nix
+> @@ -37,16 +37,19 @@ buildPythonPackage rec {
+> [...]
+> -    pytest
+>      pytestCheckHook
+>      pytest_xdist
+>    ];
+>  
+> -  pytestFlagsArray = [ "-o cache_dir=$(mktemp -d)" ];
+> +  pytestFlagsArray = [
+> +    "-o cache_dir=$(mktemp -d)"
+
+seems reasonable, but I'm just concerned about some packages which may need to control it.
