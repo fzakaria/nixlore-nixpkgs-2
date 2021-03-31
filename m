@@ -1,44 +1,42 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] skopeo: add phase hooks
-Date: Wed, 31 Mar 2021 06:55:08 +0000
-Message-ID: <118123.patch.132969421408@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] cri-tools: add phase hooks
+Date: Wed, 31 Mar 2021 06:55:09 +0000
+Message-ID: <118123.patch.8c00f4d98bd7@nixpkgs.nixlore.dev>
 In-Reply-To: <118123@nixpkgs.nixlore.dev>
 References: <118123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118123/commits/13296942140876c152d3e0b6a9fe598793d9f2ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118123/commits/8c00f4d98bd7a1cd41b2c0d54f79d249f0a53a77
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/skopeo/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/tools/virtualization/cri-tools/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/tools/skopeo/default.nix b/pkgs/development/tools/skopeo/default.nix
-index 02f2e49a30cf..489ab85a249c 100644
---- a/pkgs/development/tools/skopeo/default.nix
-+++ b/pkgs/development/tools/skopeo/default.nix
-@@ -35,17 +35,22 @@ buildGoModule rec {
-   ++ lib.optionals stdenv.isLinux [ lvm2 btrfs-progs ];
+diff --git a/pkgs/tools/virtualization/cri-tools/default.nix b/pkgs/tools/virtualization/cri-tools/default.nix
+index a70eb45b0677..6e29a5a8d833 100644
+--- a/pkgs/tools/virtualization/cri-tools/default.nix
++++ b/pkgs/tools/virtualization/cri-tools/default.nix
+@@ -22,16 +22,20 @@ buildGoModule rec {
+   nativeBuildInputs = [ installShellFiles ];
  
    buildPhase = ''
 +    runHook preBuild
-     patchShebangs .
-     make bin/skopeo docs
+     make binaries VERSION=${version}
 +    runHook postBuild
    '';
  
    installPhase = ''
 +    runHook preInstall
-     install -Dm755 bin/skopeo -t $out/bin
-     installManPage docs/*.[1-9]
-     installShellCompletion --bash completions/bash/skopeo
-   '' + lib.optionalString stdenv.isLinux ''
-     wrapProgram $out/bin/skopeo \
-       --prefix PATH : ${lib.makeBinPath [ fuse-overlayfs ]}
-+  '' + ''
+     make install BINDIR=$out/bin
+ 
+     for shell in bash fish zsh; do
+       $out/bin/crictl completion $shell > crictl.$shell
+       installShellCompletion crictl.$shell
+     done
 +    runHook postInstall
    '';
  
