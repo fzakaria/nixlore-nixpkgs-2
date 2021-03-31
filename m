@@ -1,44 +1,42 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] runc: add phase hooks
-Date: Wed, 31 Mar 2021 06:55:06 +0000
-Message-ID: <118123.patch.39d55aac203c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] buildah: add phase hooks
+Date: Wed, 31 Mar 2021 06:55:07 +0000
+Message-ID: <118123.patch.211281e38548@nixpkgs.nixlore.dev>
 In-Reply-To: <118123@nixpkgs.nixlore.dev>
 References: <118123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118123/commits/39d55aac203c0f936e92c0ed6827966a86d567b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118123/commits/211281e3854806d26f5ab2a483fdea46cd302c0e
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/runc/default.nix | 4 ++++
+ pkgs/development/tools/buildah/default.nix | 4 ++++
  1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/applications/virtualization/runc/default.nix b/pkgs/applications/virtualization/runc/default.nix
-index f9fbec9f4bac..152cbf6199b8 100644
---- a/pkgs/applications/virtualization/runc/default.nix
-+++ b/pkgs/applications/virtualization/runc/default.nix
-@@ -35,17 +35,21 @@ buildGoPackage rec {
-   makeFlags = [ "BUILDTAGS+=seccomp" ];
+diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
+index 4ca0343d8fa1..cebd80ff83e6 100644
+--- a/pkgs/development/tools/buildah/default.nix
++++ b/pkgs/development/tools/buildah/default.nix
+@@ -45,15 +45,19 @@ buildGoModule rec {
+   ];
  
    buildPhase = ''
 +    runHook preBuild
-     cd go/src/${goPackagePath}
      patchShebangs .
-     make ${toString makeFlags} runc man
+     make bin/buildah GIT_COMMIT="unknown"
+     make -C docs GOMD2MAN="${go-md2man}/bin/go-md2man"
 +    runHook postBuild
    '';
  
    installPhase = ''
 +    runHook preInstall
-     install -Dm755 runc $out/bin/runc
-     installManPage man/*/*.[1-9]
-     wrapProgram $out/bin/runc \
-       --prefix PATH : ${lib.makeBinPath [ procps ]} \
-       --prefix PATH : /run/current-system/systemd/bin
+     install -Dm755 bin/buildah $out/bin/buildah
+     installShellCompletion --bash contrib/completions/bash/buildah
+     make -C docs install PREFIX="$man"
 +    runHook postInstall
    '';
  
-   passthru.tests = { inherit (nixosTests) cri-o docker podman; };
+   meta = with lib; {
