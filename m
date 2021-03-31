@@ -1,21 +1,34 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydeconz: 77 -> 78
-Date: Wed, 31 Mar 2021 23:12:23 +0000
-Message-ID: <118179.c811524386@nixpkgs.nixlore.dev>
-In-Reply-To: <118179@nixpkgs.nixlore.dev>
-References: <118179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.freebox-api: 0.0.9 -> 0.0.10
+Date: Wed, 31 Mar 2021 23:26:21 +0000
+Message-ID: <118182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118179#issuecomment-811524386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118182
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118179` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 0.0.10
 
-  3 packages built:
+Change log: https://github.com/hacf-fr/freebox-api/releases/tag/v0.0.10
 
-- home-assistant
-- python38Packages.pydeconz
-- python39Packages.pydeconz
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118182
+base-commit: 74e6e3c5bbb1cedafdb01893521402e94dddf596
