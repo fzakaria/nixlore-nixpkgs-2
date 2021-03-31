@@ -1,30 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: enable freebox tests
-Date: Wed, 31 Mar 2021 23:26:24 +0000
-Message-ID: <118182.patch.7522509a97af@nixpkgs.nixlore.dev>
-In-Reply-To: <118182@nixpkgs.nixlore.dev>
-References: <118182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.async-upnp-client: 0.14.15 -> 0.16.0, python3Packages.python-didl-lite: 1.2.5 -> 1.2.6
+Date: Wed, 31 Mar 2021 23:28:10 +0000
+Message-ID: <118181.c811530031@nixpkgs.nixlore.dev>
+In-Reply-To: <118181@nixpkgs.nixlore.dev>
+References: <118181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118182/commits/7522509a97af2558080694ef84071e50612ceff8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118181#issuecomment-811530031
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 118181` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index e667378af5b3..e2474ccb2764 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -213,6 +213,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "flux"
-     "folder"
-     "folder_watcher"
-+    "freebox"
-     "fritzbox"
-     "fritzbox_callmonitor"
-     "frontend"
+  5 packages built:
+
+- home-assistant
+- python38Packages.async-upnp-client
+- python38Packages.python-didl-lite
+- python39Packages.async-upnp-client
+- python39Packages.python-didl-lite
