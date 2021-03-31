@@ -1,15 +1,15 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: Sqlectron
-Date: Mon, 29 Mar 2021 23:47:53 +0000
-Message-ID: <98071.closed.1617061673@nixpkgs.nixlore.dev>
-In-Reply-To: <98071@nixpkgs.nixlore.dev>
-References: <98071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Dev agda shellfor
+Date: Wed, 31 Mar 2021 06:16:44 +0000
+Message-ID: <98087.c810802238@nixpkgs.nixlore.dev>
+In-Reply-To: <98087@nixpkgs.nixlore.dev>
+References: <98087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98071
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98087#issuecomment-810802238
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
