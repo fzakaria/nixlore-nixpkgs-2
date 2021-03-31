@@ -1,40 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pass-import: fix plugin usage
-Date: Wed, 31 Mar 2021 14:56:43 +0000
-Message-ID: <118143.c811133403@nixpkgs.nixlore.dev>
-In-Reply-To: <118143@nixpkgs.nixlore.dev>
-References: <118143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zigbee2mqtt: 1.16.2 -> 1.18.2
+Date: Wed, 31 Mar 2021 15:04:05 +0000
+Message-ID: <118147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118143#issuecomment-811133403
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118147
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118143` at 21980dd4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built successfully:
+Regular upstream update.
 
-- passExtensions.pass-import
+###### Things done
 
-  2 suggestions:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/tools/security/pass/extensions/import.nix:25:15:
-```
-   |
-25 |   patches = [ ./0001-Fix-installation-with-Nix.patch ];
-   |               ^
-```
-- warning: unused-argument
-
-Unused argument: `fetchpatch`.
-Near pkgs/tools/security/pass/extensions/import.nix:1:62:
-```
-  |
-1 | { lib, stdenv, fetchFromGitHub, pythonPackages, makeWrapper, fetchpatch }:
-  |                                                              ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118147
+base-commit: 54c1e44240d8a527a8f4892608c4bce5440c3ecb
