@@ -1,22 +1,25 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Miscellaneous metadata updates
-Date: Wed, 31 Mar 2021 21:55:42 +0000
-Message-ID: <118172.rc605245853@nixpkgs.nixlore.dev>
-In-Reply-To: <118172.rc605243105@nixpkgs.nixlore.dev>
-References: <118172@nixpkgs.nixlore.dev> <118172.rc605243105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svkbd: init at 0.3
+Date: Wed, 31 Mar 2021 21:56:21 +0000
+Message-ID: <118167.rc605246195@nixpkgs.nixlore.dev>
+In-Reply-To: <118167.rc605190265@nixpkgs.nixlore.dev>
+References: <118167@nixpkgs.nixlore.dev> <118167.rc605190265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118172#discussion_r605245853
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118167#discussion_r605246195
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/dstat/default.nix b/pkgs/os-specific/linux/dstat/default.nix
-> @@ -37,5 +37,6 @@ python3Packages.buildPythonApplication rec {
->      license = licenses.gpl2;
->      platforms = platforms.linux;
->      maintainers = with maintainers; [ ];
-> +    changelog = "https://raw.githubusercontent.com/dstat-real/dstat/v${version}/ChangeLog";
+> diff --git a/pkgs/applications/accessibility/svkbd/default.nix b/pkgs/applications/accessibility/svkbd/default.nix
+> @@ -0,0 +1,42 @@
+> +{ lib
+> +, stdenv
+> +, fetchurl
+> +, pkg-config
+> +, xlibs
+> +, layout ? null
+> +, patches ? [ ]
 
-I still use this program frequently. It still works fine.
+``null != [ ]`` but setting it to [] gives people a type hint which is preferable. null could avoid rebuilds which is irrelevant here.
