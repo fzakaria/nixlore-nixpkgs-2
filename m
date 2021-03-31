@@ -1,27 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "kolaente" <kolaente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/redis: add option and change access to directories
-Date: Wed, 31 Mar 2021 11:23:11 +0000
-Message-ID: <117456.rc604811964@nixpkgs.nixlore.dev>
-In-Reply-To: <117456.patch.9d4aaf236627@nixpkgs.nixlore.dev>
-References: <117456@nixpkgs.nixlore.dev> <117456.patch.9d4aaf236627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flutter 1.22.4 -> 2.0.3, dart 2.10.5 -> 2.12.2
+Date: Wed, 31 Mar 2021 11:25:33 +0000
+Message-ID: <117116.c810989510@nixpkgs.nixlore.dev>
+In-Reply-To: <117116@nixpkgs.nixlore.dev>
+References: <117116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117456#discussion_r604811964
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117116#issuecomment-810989510
+X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
-> @@ -277,11 +283,18 @@ in
-> [...]
-> +        # Runtime directory and mode
-> +        RuntimeDirectory = "redis";
-> +        RuntimeDirectoryMode = "0750";
-> +        # State directory and mode
-> +        StateDirectory = "redis";
-> +        StateDirectoryMode = "0750";
-> +        # Access write directories
-> +        UMask = "0027";
+@roosemberth A review from at least @babariviere would be great 🙂 
 
-What is this needed for?
+If you need to, you could also just clone my branch and build flutter yourself and use that for now.
