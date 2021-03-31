@@ -1,30 +1,27 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pahole: 1.17 -> 1.20
-Date: Wed, 31 Mar 2021 02:29:38 +0000
-Message-ID: <116588.rc604551744@nixpkgs.nixlore.dev>
-In-Reply-To: <116588.rc596474566@nixpkgs.nixlore.dev>
-References: <116588@nixpkgs.nixlore.dev> <116588.rc596474566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/privacyidea: use envsubst to avoid leaking secrets to the store
+Date: Wed, 31 Mar 2021 10:29:34 +0000
+Message-ID: <116639.rc604781371@nixpkgs.nixlore.dev>
+In-Reply-To: <116639.patch.4a4f7dfb7714@nixpkgs.nixlore.dev>
+References: <116639@nixpkgs.nixlore.dev> <116639.patch.4a4f7dfb7714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116588#discussion_r604551744
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116639#discussion_r604781371
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/pahole/default.nix b/pkgs/development/tools/misc/pahole/default.nix
-> @@ -2,11 +2,12 @@
+> diff --git a/nixos/modules/services/security/privacyidea.nix b/nixos/modules/services/security/privacyidea.nix
+> @@ -206,14 +218,18 @@ in
 > [...]
-> -  version = "1.17";
-> +  version = "1.20";
->    src = fetchgit {
->      url = "https://git.kernel.org/pub/scm/devel/pahole/pahole.git";
->      rev = "v${version}";
-> -    sha256 = "13dxsmhpf9n2wqggf4gd6f12rm0vhv0q96jd50gkvaxzzvgpzzbc";
-> +    sha256 = "11q9dpfi4qj2v8z0nlf8c0079mlv10ljhh0d1yr0j4ds3saacd15";
-> +    fetchSubmodules = true;
+>            psql = config.services.postgresql.package;
+>          in ''
+>            mkdir -p ${cfg.stateDir} /run/privacyidea
+>            chown ${cfg.user}:${cfg.group} -R ${cfg.stateDir} /run/privacyidea
+> +          ${lib.getBin pkgs.envsubst}/bin/envsubst -o ${cfg.stateDir}/privacyidea.cfg \
+> +                                                   -i "${piCfgFile}"
+> +          chown ${cfg.user}:${cfg.group} ${cfg.stateDir}/privacyidea.cfg
+> +          chmod o-r ${cfg.stateDir}/privacyidea.cfg
 
-Thanks, and sorry for the attitude.
-
-In this case libbpf is a repeat offender (for example bcc also uses the `bcc-src-with-submodule` release tarball despite having had a way of using the system's libbpf since 0.12 (~Dec 2019)); so while I agree cleanups would be good I think it should be independent of simple updates and I'd rather work with upstream along the debian efforts first than duplicate work.
-I'll work on this when time allows
+This is racy and can leak the secrets, prefer `umask 077` before creating the file or setting `o-x` on the parent directory.
