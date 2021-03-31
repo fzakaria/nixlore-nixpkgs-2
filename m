@@ -1,29 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tektoncd-cli: 0.17.0 -> 0.17.1
-Date: Wed, 31 Mar 2021 14:47:59 +0000
-Message-ID: <118136.rc604965561@nixpkgs.nixlore.dev>
-In-Reply-To: <118136.patch.e291ddadbe6c@nixpkgs.nixlore.dev>
-References: <118136@nixpkgs.nixlore.dev> <118136.patch.e291ddadbe6c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pass-import: fix plugin usage
+Date: Wed, 31 Mar 2021 14:48:26 +0000
+Message-ID: <118143.c811127169@nixpkgs.nixlore.dev>
+In-Reply-To: <118143@nixpkgs.nixlore.dev>
+References: <118143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118136#discussion_r604965561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118143#issuecomment-811127169
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/tektoncd-cli/default.nix b/pkgs/applications/networking/cluster/tektoncd-cli/default.nix
-> @@ -2,13 +2,13 @@
-> [...]
-> +  version = "0.17.1";
->  
->    src = fetchFromGitHub {
->      owner = "tektoncd";
->      repo = "cli";
->      rev = "v${version}";
-> -    sha256 = "sha256-IyYlmatgcVbUj1WCPAFVOIgn1iHM80P4ie6d1YD3ISM=";
-> +    sha256 = "sha256-TmQJfu8tCL1sbkrEzbKM51Yev0N2Pl341ZTyOfTtR5U=";
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-```suggestion
-    sha256 = "08skfixdankwb7d3vg1gfnw15gnwyhrflab4m38dr51bkm4161f7";
-```
+Result of `nixpkgs-review pr 118143` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- passExtensions.pass-import
