@@ -1,15 +1,15 @@
-From: "jbalme" <jbalme@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: If I want to open a Website/no matter what, this happens: Gah. Your tab just crashed.
-Date: Wed, 31 Mar 2021 14:39:12 +0000
-Message-ID: <118085.c811120589@nixpkgs.nixlore.dev>
-In-Reply-To: <118085@nixpkgs.nixlore.dev>
-References: <118085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prs: 0.2.6 -> 0.2.7
+Date: Wed, 31 Mar 2021 14:41:01 +0000
+Message-ID: <118141.merged.1617201661@nixpkgs.nixlore.dev>
+In-Reply-To: <118141@nixpkgs.nixlore.dev>
+References: <118141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118085#issuecomment-811120589
-X-GitHub-Login: jbalme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118141
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't appear to be Nixpkgs related, unless you managed to build Tor for Windows from Nixpkgs?
+Merged into master as af480a3b993acfc8910e77ff0bfa36443645733c.
