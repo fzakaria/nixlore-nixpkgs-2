@@ -1,41 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: 89.0.4389.90 -> 89.0.4389.114
-Date: Wed, 31 Mar 2021 10:55:28 +0000
-Message-ID: <118133.patch.9495de73ddb7@nixpkgs.nixlore.dev>
-In-Reply-To: <118133@nixpkgs.nixlore.dev>
-References: <118133@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs.config.allowUnfreePredicate does not work with flakes
+Date: Wed, 31 Mar 2021 10:56:18 +0000
+Message-ID: <118115.c810973416@nixpkgs.nixlore.dev>
+In-Reply-To: <118115@nixpkgs.nixlore.dev>
+References: <118115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118133/commits/9495de73ddb74e1ace3a8650e6aa6714cfd7ec94
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118115#issuecomment-810973416
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2021/03/stable-channel-update-for-desktop_30.html
-
-This update includes 8 security fixes.
-
-CVEs:
-CVE-2021-21194 CVE-2021-21195 CVE-2021-21196 CVE-2021-21197
-CVE-2021-21198 CVE-2021-21199
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 723ea6235c2f..cc99017a0972 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,8 +1,8 @@
- {
-   "stable": {
--    "version": "89.0.4389.90",
--    "sha256": "16i7bgk2jbcqs2p28nk5mlf0k6wah594pcsfm8b154nxbyf0iihi",
--    "sha256bin64": "1hgpx7isp9krarj7jpbhs97ym4i9j9a1srywv9pdfzbhw6cid2pk",
-+    "version": "89.0.4389.114",
-+    "sha256": "007df9p78bbmk3iyfi8qn57mmn68qqrdhx6z8n2hl8ksd7lspw7j",
-+    "sha256bin64": "06wblyvyr93032fbzwm6qpzz4jjm6adziq4i4n6kmfdix2ajif8a",
-     "deps": {
-       "gn": {
-         "version": "2021-01-07",
+I am using flakes with allowUnfreePredicate right now and I cannot reproduce the issue. Can you provide the flake source code?
