@@ -1,39 +1,38 @@
 From: "Zak B. Elep" <zakame@zakame.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] perlPackages.MojoliciousPluginStatus: 1.12 -> 1.17
-Date: Wed, 31 Mar 2021 06:46:41 +0000
-Message-ID: <118122.patch.6a8afedd8341@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] convos: 6.06 -> 6.11
+Date: Wed, 31 Mar 2021 06:46:42 +0000
+Message-ID: <118122.patch.ce19511cb90b@nixpkgs.nixlore.dev>
 In-Reply-To: <118122@nixpkgs.nixlore.dev>
 References: <118122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118122/commits/6a8afedd8341ea2fa6ac3e1d7572a36a2da97352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118122/commits/ce19511cb90bcf60c0367baed38ee12fcdf9d37b
 X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/networking/irc/convos/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 3b324f212e8d..0d0c7cde0156 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -13602,12 +13602,12 @@ let
+diff --git a/pkgs/applications/networking/irc/convos/default.nix b/pkgs/applications/networking/irc/convos/default.nix
+index 4bbc1589ed2e..ba1837ee96f2 100644
+--- a/pkgs/applications/networking/irc/convos/default.nix
++++ b/pkgs/applications/networking/irc/convos/default.nix
+@@ -6,13 +6,13 @@ with lib;
  
-   MojoliciousPluginStatus = buildPerlPackage {
-     pname = "Mojolicious-Plugin-Status";
--    version = "1.12";
-+    version = "1.17";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/S/SR/SRI/Mojolicious-Plugin-Status-1.12.tar.gz";
--      sha256 = "1hn333220ba3hxl9aks0ywx933zv6klyi3a0iw571q76z5a8r2jn";
-+      url = "mirror://cpan/authors/id/S/SR/SRI/Mojolicious-Plugin-Status-1.17.tar.gz";
-+      sha256 = "1d475ch43vbfn3h4lsmr3n6rhgxgz670xqj4rcdjd4g1wfpiyasc";
-     };
--    propagatedBuildInputs = [ BSDResource CpanelJSONXS FileMap Mojolicious ];
-+    propagatedBuildInputs = [ BSDResource CpanelJSONXS FileMap Mojolicious Sereal ];
-     meta = {
-       homepage = "https://github.com/mojolicious/mojo-status";
-       description = "Mojolicious server status plugin";
+ perlPackages.buildPerlPackage rec {
+   pname = "convos";
+-  version = "6.06";
++  version = "6.11";
+ 
+   src = fetchFromGitHub {
+     owner = "convos-chat";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0b3c8hj9cjmpzy9k949vdv1y3v7b94nh0mq15rcv3ax0sj3gd0qr";
++    sha256 = "19nzm7f3glvj34nj9pvnp0h9xx6baq58c11ddkqfmq7w3sci49hi";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ]
