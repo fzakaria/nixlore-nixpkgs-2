@@ -1,15 +1,15 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.youtube-quality: init at unstable-2020-02-11
-Date: Mon, 29 Mar 2021 23:02:54 +0000
-Message-ID: <96983.closed.1617058974@nixpkgs.nixlore.dev>
-In-Reply-To: <96983@nixpkgs.nixlore.dev>
-References: <96983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vollkorn: init at 4.105
+Date: Wed, 31 Mar 2021 12:31:11 +0000
+Message-ID: <96860.c811031305@nixpkgs.nixlore.dev>
+In-Reply-To: <96860@nixpkgs.nixlore.dev>
+References: <96860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96983
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96860#issuecomment-811031305
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is this obsolete now with https://github.com/NixOS/nixpkgs/pull/117096 merged?
