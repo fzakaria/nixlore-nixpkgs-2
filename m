@@ -1,40 +1,41 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/25] ocamlPackages.dns*: 5.0.0 -> 5.0.1
-Date: Wed, 31 Mar 2021 13:59:58 +0000
-Message-ID: <118144.patch.7f6affb7d743@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/25] ocamlPackages.awa*: 0.0.1 -> 0.0.3
+Date: Wed, 31 Mar 2021 13:59:59 +0000
+Message-ID: <118144.patch.86805fab8eec@nixpkgs.nixlore.dev>
 In-Reply-To: <118144@nixpkgs.nixlore.dev>
 References: <118144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118144/commits/7f6affb7d7434ab0b34ad76cbcd92986ab263bba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118144/commits/86805fab8eec0b7c1b467ee4e8eb8ad042524683
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mirage/ocaml-dns/releases/tag/v5.0.1
+https://github.com/mirage/awa-ssh/releases/tag/v0.0.2
+https://github.com/mirage/awa-ssh/releases/tag/v0.0.3
 ---
- pkgs/development/ocaml-modules/dns/default.nix | 4 ++--
+ pkgs/development/ocaml-modules/awa/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/dns/default.nix b/pkgs/development/ocaml-modules/dns/default.nix
-index f8d391e2e7c5..8a5115f10f05 100644
---- a/pkgs/development/ocaml-modules/dns/default.nix
-+++ b/pkgs/development/ocaml-modules/dns/default.nix
-@@ -4,14 +4,14 @@
+diff --git a/pkgs/development/ocaml-modules/awa/default.nix b/pkgs/development/ocaml-modules/awa/default.nix
+index 49d614cda884..14f99bb6f8db 100644
+--- a/pkgs/development/ocaml-modules/awa/default.nix
++++ b/pkgs/development/ocaml-modules/awa/default.nix
+@@ -8,14 +8,14 @@
  
  buildDunePackage rec {
-   pname = "dns";
--  version = "5.0.0";
-+  version = "5.0.1";
+   pname = "awa";
+-  version = "0.0.1";
++  version = "0.0.3";
  
-   useDune2 = true;
    minimumOCamlVersion = "4.07";
+   useDune2 = true;
  
    src = fetchurl {
-     url = "https://github.com/mirage/ocaml-dns/releases/download/v${version}/dns-v${version}.tbz";
--    sha256 = "ef93435407955a46e51e3be857a1b00a6765ec3b673d4a859a9536c7e3365111";
-+    sha256 = "72c0a1a91c8e409bd448c8e0ea28d16d13177c326aea403ee1c30ddcb5969adc";
+     url = "https://github.com/mirage/awa-ssh/releases/download/v${version}/awa-v${version}.tbz";
+-    sha256 = "c1d604645517b191184a5800f5c48a6a9a3e5a2fce4a0e2ecfeee74586301400";
++    sha256 = "5a7927363ffe672cccf12d5425386e84f6f553a17ffec2b01ae5dc28180c831a";
    };
  
-   propagatedBuildInputs = [ rresult astring fmt logs ptime domain-name gmap cstruct ipaddr lru duration metrics ];
+   nativeBuildInputs = [ ppx_sexp_conv ppx_cstruct ];
