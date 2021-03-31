@@ -1,12 +1,12 @@
 From: "fuwa25519" <fuwa25519@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wownero: 0.8.0.1 -> 0.9.2.2
-Date: Wed, 31 Mar 2021 07:46:44 +0000
-Message-ID: <117868.rc604669421@nixpkgs.nixlore.dev>
+Date: Wed, 31 Mar 2021 07:46:47 +0000
+Message-ID: <117868.rc604669440@nixpkgs.nixlore.dev>
 In-Reply-To: <117868.rc602940249@nixpkgs.nixlore.dev>
 References: <117868@nixpkgs.nixlore.dev> <117868.rc602940249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117868#discussion_r604669421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117868#discussion_r604669440
 X-GitHub-Login: fuwa25519
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
