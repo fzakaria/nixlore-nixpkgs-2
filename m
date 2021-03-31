@@ -1,24 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] svkbd: init at 0.3
-Date: Wed, 31 Mar 2021 22:31:17 +0000
-Message-ID: <118167.rc605261672@nixpkgs.nixlore.dev>
-In-Reply-To: <118167.rc605190510@nixpkgs.nixlore.dev>
-References: <118167@nixpkgs.nixlore.dev> <118167.rc605190510@nixpkgs.nixlore.dev>
+Date: Wed, 31 Mar 2021 22:32:56 +0000
+Message-ID: <118167.c811509238@nixpkgs.nixlore.dev>
+In-Reply-To: <118167@nixpkgs.nixlore.dev>
+References: <118167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118167#discussion_r605261672
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118167#issuecomment-811509238
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/accessibility/svkbd/default.nix b/pkgs/applications/accessibility/svkbd/default.nix
-> @@ -0,0 +1,42 @@
-> +{ lib
-> +, stdenv
-> +, fetchurl
-> +, pkg-config
-> +, xlibs
-> +, layout ? null
+cc @noneucat 
 
-But then again, that would fail quietly in some cases, so I think it should be left as is.
+Since it's partially (all?) packaged up here:
+
+ - https://git.sr.ht/~noneucat/nur-packages/tree/master/item/pkgs/pinephone/sxmo
+
+It would be better off in Nixpkgs though!
