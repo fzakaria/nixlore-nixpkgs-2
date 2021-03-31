@@ -1,25 +1,27 @@
-From: "stuebinm" <stuebinm@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] nixos/nextcloud: add extraOptions and secretFile options
+Subject: Re: [PATCH 0/2] xcat: init at 1.2.0
 Date: Wed, 31 Mar 2021 13:14:51 +0000
-Message-ID: <118093.rc604885915@nixpkgs.nixlore.dev>
-In-Reply-To: <118093.rc604791295@nixpkgs.nixlore.dev>
-References: <118093@nixpkgs.nixlore.dev> <118093.rc604791295@nixpkgs.nixlore.dev>
+Message-ID: <118142.rc604885909@nixpkgs.nixlore.dev>
+In-Reply-To: <118142.patch.1f1981a74364@nixpkgs.nixlore.dev>
+References: <118142@nixpkgs.nixlore.dev> <118142.patch.1f1981a74364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118093#discussion_r604885915
-X-GitHub-Login: stuebinm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118142#discussion_r604885909
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -480,6 +519,11 @@ in {
->                'trusted_proxies' => ${writePhpArrary (c.trustedProxies)},
->                ${optionalString (c.defaultPhoneRegion != null) "'default_phone_region' => '${c.defaultPhoneRegion}',"}
->              ];
+> diff --git a/pkgs/development/python-modules/xpath-expressions/default.nix b/pkgs/development/python-modules/xpath-expressions/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
 > +
-> +            $EXTRACONFIG = json_decode('${builtins.toJSON cfg.extraOptions}', true);
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0yn2n733cffk2pa7m1g3bp2kq8v9fa6dh91rxssly2sbpng0bk83";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    poetry
 
-Could you specify what you mean with RFC42-style approach? As far as I can see it suggests doing these extra-options like hooks as structured attribute sets instead of strings, which is what I have done (via json formatting, since I couldn't find any better way to serialise to php).
-
-Apart from that, the rfc talks a lot about balancing these options with "normal" nixos module options, but I didn't really want to replace any of the other parts, since the whole module is quiet complex and I don't actually understand any php (I just needed a way for secrets & extra options in my own deployment). I guess we could rename `extraOptions` to `extraSettings` though.
+`poetry-core`. If it does not work with only `poetry-core`, then upstream needs to fix their dependency.
