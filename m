@@ -1,40 +1,41 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/25] ocamlPackages.optint: 0.0.4 -> 0.1.0
-Date: Wed, 31 Mar 2021 14:00:00 +0000
-Message-ID: <118144.patch.60a1798658e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/25] ocamlPackages.decompress: 1.3.0 -> 1.4.0
+Date: Wed, 31 Mar 2021 14:00:01 +0000
+Message-ID: <118144.patch.c1fdecfc71f7@nixpkgs.nixlore.dev>
 In-Reply-To: <118144@nixpkgs.nixlore.dev>
 References: <118144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118144/commits/60a1798658e065cde154c20d73c6dd4084fcf734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118144/commits/c1fdecfc71f77eb6e1707e1125d6c0f00426a404
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mirage/optint/releases/tag/v0.0.5
-https://github.com/mirage/optint/releases/tag/v0.1.0
+https://github.com/mirage/decompress/releases/tag/v1.4.0
 ---
- pkgs/development/ocaml-modules/optint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/decompress/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/optint/default.nix b/pkgs/development/ocaml-modules/optint/default.nix
-index 7f8ded5feb6c..2227f6e033ca 100644
---- a/pkgs/development/ocaml-modules/optint/default.nix
-+++ b/pkgs/development/ocaml-modules/optint/default.nix
-@@ -1,12 +1,12 @@
- { lib, buildDunePackage, fetchurl }:
+diff --git a/pkgs/development/ocaml-modules/decompress/default.nix b/pkgs/development/ocaml-modules/decompress/default.nix
+index d2cba68d732e..505ffe3c4257 100644
+--- a/pkgs/development/ocaml-modules/decompress/default.nix
++++ b/pkgs/development/ocaml-modules/decompress/default.nix
+@@ -4,7 +4,7 @@
+ }:
  
  buildDunePackage rec {
--  minimumOCamlVersion = "4.03";
--  version = "0.0.4";
-+  minimumOCamlVersion = "4.07";
-+  version = "0.1.0";
-   pname = "optint";
+-  version = "1.3.0";
++  version = "1.4.0";
+   pname = "decompress";
+ 
+   minimumOCamlVersion = "4.07";
+@@ -13,7 +13,7 @@ buildDunePackage rec {
+ 
    src = fetchurl {
-     url = "https://github.com/mirage/optint/releases/download/v${version}/optint-v${version}.tbz";
--    sha256 = "1a7gabxqmfvii8qnxq1clx43md2h9glskxhac8y8r0rhzblx3s1a";
-+    sha256 = "27847660223c16cc7eaf8fcd9d5589a0b802114330a2529578f8007d3b01185d";
+     url = "https://github.com/mirage/decompress/releases/download/v${version}/decompress-v${version}.tbz";
+-    sha256 = "de149896939be13fedec46a4581121d5ab74850a2241d08e6aa8ae4bb18c52c4";
++    sha256 = "d1669e07446d73dd5e16f020d4a1682abcbb1b7a1e3bf19b805429636c26a19b";
    };
  
-   useDune2 = true;
+   buildInputs = [ cmdliner ];
