@@ -1,36 +1,35 @@
-From: "Zak B. Elep" <zakame@zakame.net>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] perlPackages.MojoliciousPluginTextExceptions: 0.01 -> 0.02
-Date: Wed, 31 Mar 2021 06:46:46 +0000
-Message-ID: <118122.patch.19d761b7cfde@nixpkgs.nixlore.dev>
-In-Reply-To: <118122@nixpkgs.nixlore.dev>
-References: <118122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] podman packages: add phase hooks
+Date: Wed, 31 Mar 2021 06:55:02 +0000
+Message-ID: <118123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118122/commits/19d761b7cfde706af4e6a2046653fe0b360e52c2
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118123
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 1a3961ff7a17..a31235466076 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -13618,10 +13618,10 @@ let
- 
-   MojoliciousPluginTextExceptions = buildPerlPackage {
-     pname = "Mojolicious-Plugin-TextExceptions";
--    version = "0.01";
-+    version = "0.02";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/M/MR/MRAMBERG/Mojolicious-Plugin-TextExceptions-0.01.tar.gz";
--      sha256 = "070daf284c5d3832b7fde42120eaf747aea4cc75de8ff807f77accc84fe4f22e";
-+      url = "mirror://cpan/authors/id/M/MR/MRAMBERG/Mojolicious-Plugin-TextExceptions-0.02.tar.gz";
-+      sha256 = "0x7qkd9nmarzb7kvk4dvhka4s44mfcd026zz3ikfwk3qql2p86rs";
-     };
-     propagatedBuildInputs = [ Mojolicious ];
-     meta = {
+Silence the bot suggestions.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+ cc @NixOS/podman
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118123
+base-commit: 268aa0d37b85c9f146ff36127c28c04ad60dfc72
