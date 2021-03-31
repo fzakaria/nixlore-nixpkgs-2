@@ -1,71 +1,63 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "rowanG077" <rowanG077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyhaversion: 20.12.1 -> 21.3.0
-Date: Wed, 31 Mar 2021 18:54:04 +0000
-Message-ID: <118160.c811343355@nixpkgs.nixlore.dev>
-In-Reply-To: <118160@nixpkgs.nixlore.dev>
-References: <118160@nixpkgs.nixlore.dev>
+Subject: freecad no longer builds
+Date: Wed, 31 Mar 2021 19:03:49 +0000
+Message-ID: <118164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118160#issuecomment-811343355
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118164
+X-GitHub-Login: rowanG077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118160` at b41c87d8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Describe the bug**
+Freecad no longer builds since a `qtwebengine` was updated to `5.15.3` while the other qt modules are still at `5.15.2`. The error was introduced with [this](https://github.com/NixOS/nixpkgs/commit/3aba63ab29e4ed073c689e7e9995ca682d133173) commit:
 
-  2 packages built successfully:
-
-- python38Packages.pyhaversion
-- python39Packages.pyhaversion
-
-  2 suggestions:
-
-- warning: duplicate-check-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/duplicate-check-inputs.md>
-
-Dependencies listed in `propagatedBuildInputs` should not be repeated in `checkInputs`.
-
-Detected duplicates:
-
-- python3.8-awesomeversion-21.2.3
-
-Near pkgs/development/python-modules/pyhaversion/default.nix:33:3:
 ```
-   |
-33 |   checkInputs = [
-   |   ^
-```
-Near pkgs/development/python-modules/pyhaversion/default.nix:27:3:
-```
-   |
-27 |   propagatedBuildInputs = [
-   |   ^
-```
-- warning: duplicate-check-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/duplicate-check-inputs.md>
+CMake Error at /nix/store/rnaf9x5rfx8s0in4rzn3f6mfmy1xabc9-qtwebengine-5.15.3-a059e74-dev/lib/cmake/Qt5WebEngineCore/Qt5WebEngineCoreConfig.cmake:97 (find_package):
+  Could not find a configuration file for package "Qt5Quick" that is
+  compatible with requested version "5.15.3".
 
-Dependencies listed in `propagatedBuildInputs` should not be repeated in `checkInputs`.
+  The following configuration files were considered but not accepted:
 
-Detected duplicates:
+    /nix/store/0wq9q2iimmpwpfilqnkh49fxcrj24irj-qtdeclarative-5.15.2-dev/lib/cmake/Qt5Quick/Qt5QuickConfig.cmake, version: 5.15.2
 
-- python3.9-awesomeversion-21.2.3
-
-Near pkgs/development/python-modules/pyhaversion/default.nix:33:3:
+Call Stack (most recent call first):
+  /nix/store/rnaf9x5rfx8s0in4rzn3f6mfmy1xabc9-qtwebengine-5.15.3-a059e74-dev/lib/cmake/Qt5WebEngineWidgets/Qt5WebEngineWidgetsConfig.cmake:97 (find_package)
+  cMake/FreeCAD_Helpers/SetupQt.cmake:85 (find_package)
+  CMakeLists.txt:69 (include)
 ```
-   |
-33 |   checkInputs = [
-   |   ^
-```
-Near pkgs/development/python-modules/pyhaversion/default.nix:27:3:
-```
-   |
-27 |   propagatedBuildInputs = [
-   |   ^
-```
---------
 
-Result of `nixpkgs-review pr 118160` at 527f088f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**To Reproduce**
+With the current master try to build `freecad`
 
-  2 packages built successfully:
+**Expected behavior**
+`freecad` builds successfully.
 
-- python38Packages.pyhaversion
-- python39Packages.pyhaversion
+**Screenshots**
+See attached build log
+[freecad.log](https://github.com/NixOS/nixpkgs/files/6237893/freecad.log)
+.
+
+**Notify maintainers**
+@viric @gebner @AndersonTorres
+Although this is not the fault of the freecad package I think. So I will ping the person who updated qtwebengine as well.
+
+@rnhmjoj 
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.8, NixOS, 21.05pre271938.c7d0dbe094c (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(rowan.goemans): `""`
+ - channels(root): `"nixos-21.05pre279012.ad47284f8b0, nixos-hardware, stable-20.09.3654.3a8a85da229"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Although I used the local nixpkgs master to verify this issue.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/118164
