@@ -1,15 +1,28 @@
-From: "Mephistophiles" <Mephistophiles@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] i3wm.i3-auto-layout: init at 0.2.0
-Date: Wed, 31 Mar 2021 15:36:55 +0000
-Message-ID: <117870.c811163153@nixpkgs.nixlore.dev>
-In-Reply-To: <117870@nixpkgs.nixlore.dev>
-References: <117870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] julia: init julia_16
+Date: Wed, 31 Mar 2021 17:30:33 +0000
+Message-ID: <118000.rc605089350@nixpkgs.nixlore.dev>
+In-Reply-To: <118000.patch.155f9f8e0a51@nixpkgs.nixlore.dev>
+References: <118000@nixpkgs.nixlore.dev> <118000.patch.155f9f8e0a51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117870#issuecomment-811163153
-X-GitHub-Login: Mephistophiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118000#discussion_r605089350
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review!
+> diff --git a/pkgs/development/compilers/julia/1.6.nix b/pkgs/development/compilers/julia/1.6.nix
+> @@ -0,0 +1,166 @@
+> [...]
+> +
+> +with lib;
+> +
+> +let
+> +  majorVersion = "1";
+> +  minorVersion = "6";
+> +  maintenanceVersion = "0";
+> +  src_sha256 = "14qhd0vp2y9c6126niz37vkz3n7skd6h565fai3khhd0li63vka6";
+
+```suggestion
+```
