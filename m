@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wunderbrick" <wunderbrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] agda nixos test: fix hello world program
-Date: Wed, 31 Mar 2021 01:41:15 +0000
-Message-ID: <116677.c810691389@nixpkgs.nixlore.dev>
-In-Reply-To: <116677@nixpkgs.nixlore.dev>
-References: <116677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] juniper: init at 2.3.0
+Date: Wed, 31 Mar 2021 02:18:40 +0000
+Message-ID: <116576.closed.1617157120@nixpkgs.nixlore.dev>
+In-Reply-To: <116576@nixpkgs.nixlore.dev>
+References: <116576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116677#issuecomment-810691389
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116576
+X-GitHub-Login: wunderbrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test agda
+Closed without merging.
