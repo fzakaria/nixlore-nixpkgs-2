@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.async-upnp-client: 0.14.15 -> 0.16.0, python3Packages.python-didl-lite: 1.2.5 -> 1.2.6
-Date: Wed, 31 Mar 2021 23:36:56 +0000
-Message-ID: <118181.merged.1617233816@nixpkgs.nixlore.dev>
-In-Reply-To: <118181@nixpkgs.nixlore.dev>
-References: <118181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylitterbot: 2021.2.5 -> 2021.3.1
+Date: Wed, 31 Mar 2021 23:37:59 +0000
+Message-ID: <118183.c811533248@nixpkgs.nixlore.dev>
+In-Reply-To: <118183@nixpkgs.nixlore.dev>
+References: <118183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118181
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118183#issuecomment-811533248
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87a25ded40ef9f7e9e71700d40247e6b7089410a.
+Result of `nixpkgs-review pr 118183` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.pylitterbot
+- python39Packages.pylitterbot
