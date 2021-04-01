@@ -1,27 +1,29 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] discourse: Add package and NixOS module
-Date: Thu, 01 Apr 2021 17:48:27 +0000
-Message-ID: <116074.rc605839562@nixpkgs.nixlore.dev>
-In-Reply-To: <116074.patch.642854055c43@nixpkgs.nixlore.dev>
-References: <116074@nixpkgs.nixlore.dev> <116074.patch.642854055c43@nixpkgs.nixlore.dev>
+Date: Thu, 01 Apr 2021 17:53:50 +0000
+Message-ID: <116074.c812072080@nixpkgs.nixlore.dev>
+In-Reply-To: <116074@nixpkgs.nixlore.dev>
+References: <116074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116074#discussion_r605839562
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116074#issuecomment-812072080
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/discourse.nix b/nixos/modules/services/web-apps/discourse.nix
-> @@ -0,0 +1,1079 @@
-> [...]
-> +      };
-> +    };
-> +
-> +    services.nginx = lib.mkIf cfg.nginx.enable {
-> +      enable = true;
-> +      package = cfg.nginx.package.override {
-> +        modules = cfg.nginx.package.modules ++ [ pkgs.nginxModules.brotli ];
-> +      };
+I'm interested by this module as well. I'm looking forward getting this to NixPkgs.
 
-This globally sets `services.nginx.package` (and exposes an option for it too). Is there a way we can expose which nginx modules are enabled in the nginx module, and just have this module configuring that?
+----------------------------------
+
+Apart from Flokli's comments, I was also a bit concerned about the v8 major version bump. I made a quick search in NixPkgs to see what's depending on that:
+
+```
+- proglodyte-wasm => seems abandonned
+- rq => active-ish, last updated in february 2020
+- There's a v8 R module
+- There's a libv8 ruby gem
+- plv8 => active-ish, last updated in July 2020
+```
+
+I don't see any widely used dependency here. Worst case scenario we'll break a leaf.
