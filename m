@@ -1,18 +1,28 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] dockerTools: Implement merging of image tarballs
-Date: Thu, 01 Apr 2021 20:12:34 +0000
-Message-ID: <118018.c812145376@nixpkgs.nixlore.dev>
-In-Reply-To: <118018@nixpkgs.nixlore.dev>
-References: <118018@nixpkgs.nixlore.dev>
+Date: Thu, 01 Apr 2021 20:28:56 +0000
+Message-ID: <118018.rc605927282@nixpkgs.nixlore.dev>
+In-Reply-To: <118018.rc605912436@nixpkgs.nixlore.dev>
+References: <118018@nixpkgs.nixlore.dev> <118018.rc605912436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118018#issuecomment-812145376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118018#discussion_r605927282
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What did you imagine the multi-arch image scenario looking like?
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -681,6 +681,38 @@ rec {
+> [...]
+> +    # Merge repositories objects and manifests
+> +    jq -s add "''${repos[@]}" > repositories
+> +    jq -s add "''${manifests[@]}" > manifest.json
+> +    # Replace output image repositories and manifest with merged versions
+> +    mv repositories image/repositories
+> +    mv manifest.json image/manifest.json
+> +    # Create tarball and gzip
+> +    tar -C image --hard-dereference --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=0 --group=0 --xform s:'^./':: -c . | pigz -nT > $out
 
-The way I understood it was that the runtime would simply ignore the images with incompatible arch. That way a tarball with multiple images will have the desired behavior, despite having 'duplicate' images when only considering the name and tag.
-I haven't fully read up on this though, so I may be wrong.
+I thought for a minute `fakeroot` was already introduced in `buildLayeredImage`, but https://github.com/NixOS/nixpkgs/pull/116749 isn't merged yet. It may already be useful as an example of using fakeroot though.
+For testing you could use `buildImage` with `runAsRoot` for the time being.
