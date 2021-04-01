@@ -1,32 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fava: add missing dependency on setuptools-scm
-Date: Thu, 01 Apr 2021 09:14:34 +0000
-Message-ID: <118218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fava: add missing dependency on setuptools-scm
+Date: Thu, 01 Apr 2021 09:14:35 +0000
+Message-ID: <118218.patch.274cef31c58d@nixpkgs.nixlore.dev>
+In-Reply-To: <118218@nixpkgs.nixlore.dev>
+References: <118218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118218/commits/274cef31c58d7347d56ed91650f81441c38083fa
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes #118170
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118218
-base-commit: 903437721fdaeb77d4dac6b599b6a53ca6538c52
+ pkgs/applications/office/fava/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/office/fava/default.nix b/pkgs/applications/office/fava/default.nix
+index b070683e6f2a..77208e05bd97 100644
+--- a/pkgs/applications/office/fava/default.nix
++++ b/pkgs/applications/office/fava/default.nix
+@@ -13,6 +13,7 @@ buildPythonApplication rec {
+   };
+ 
+   checkInputs = [ python3.pkgs.pytest ];
++  nativeBuildInputs = with python3.pkgs; [ setuptools-scm ];
+   propagatedBuildInputs = with python3.pkgs;
+     [
+       Babel
