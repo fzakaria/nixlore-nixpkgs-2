@@ -1,17 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zha-quirks: 0.0.54 -> 0.0.55
-Date: Thu, 01 Apr 2021 13:40:48 +0000
-Message-ID: <118249.r626279673@nixpkgs.nixlore.dev>
-In-Reply-To: <118249@nixpkgs.nixlore.dev>
-References: <118249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/moodle-dl: init module
+Date: Thu, 01 Apr 2021 13:41:22 +0000
+Message-ID: <118192.rc605667261@nixpkgs.nixlore.dev>
+In-Reply-To: <118192.rc605638830@nixpkgs.nixlore.dev>
+References: <118192@nixpkgs.nixlore.dev> <118192.rc605638830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118249#pullrequestreview-626279673
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118192#discussion_r605667261
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/moodle-dl.nix b/nixos/modules/services/networking/moodle-dl.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +
+> +    system.activationScripts.moodle-dl-config = "ln -sfn ${toString moodle-dl-json} ${cfg.directory}/config.json";
+> +
+> +    systemd.services.moodle-dl = {
+> +      enable = true;
+> +      serviceConfig = {
+> +        Type = "oneshot";
+> +        User = config.users.extraUsers.moodle.name;
 
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+Not that I'm aware of, sorry :disappointed:
