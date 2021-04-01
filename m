@@ -1,36 +1,27 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "kmein" <kmein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] chromiumBeta: 90.0.4430.40 -> 90.0.4430.51
-Date: Thu, 01 Apr 2021 13:14:54 +0000
-Message-ID: <118246.patch.267ac70cad85@nixpkgs.nixlore.dev>
-In-Reply-To: <118246@nixpkgs.nixlore.dev>
-References: <118246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/moodle-dl: init module
+Date: Thu, 01 Apr 2021 13:18:00 +0000
+Message-ID: <118192.rc605650266@nixpkgs.nixlore.dev>
+In-Reply-To: <118192.rc605632387@nixpkgs.nixlore.dev>
+References: <118192@nixpkgs.nixlore.dev> <118192.rc605632387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118246/commits/267ac70cad858a730b10577fe5c2d9dfd6b34752
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118192#discussion_r605650266
+X-GitHub-Login: kmein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e8c1d93f49ab0c7b23ba25e0338d052042b88a66)
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/networking/moodle-dl.nix b/nixos/modules/services/networking/moodle-dl.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +
+> +      directory = mkOption {
+> +        default = "/var/lib/moodle";
+> +        type = types.path;
+> +        description = "The path moodle-dl should download course files to.";
+> +      };
+> +
+> +      package = mkOption {
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index cc99017a0972..bf3d02fc823e 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -18,9 +18,9 @@
-     }
-   },
-   "beta": {
--    "version": "90.0.4430.40",
--    "sha256": "0n7g4j981h3fn5wgpb3azpili9682nq0yikhd4z7dr7agvpnfr3k",
--    "sha256bin64": "120rbh8bpcj3z5kqdaicqnsd2mh0xcr8y1411kl0zpwa6hfvgm3r",
-+    "version": "90.0.4430.51",
-+    "sha256": "1k87fw0pv0d2zlxm0il9b5p60gdz6l44jssmsns4zy2fmd9316wr",
-+    "sha256bin64": "0q5yx7bc266azs3nl29ksz4yafvy2nmzn09ifcgr69fjkvsr1qh7",
-     "deps": {
-       "gn": {
-         "version": "2021-02-09",
+I personally would use it to patch the moodle-dl program to change the text of the notifications it sends.
