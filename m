@@ -1,15 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pymodbus: 2.4.0 -> 2.5.1
-Date: Thu, 01 Apr 2021 17:18:29 +0000
-Message-ID: <118210.c812053034@nixpkgs.nixlore.dev>
-In-Reply-To: <118210@nixpkgs.nixlore.dev>
-References: <118210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rastertosag-gdi (cups driver): init at 0.1
+Date: Thu, 01 Apr 2021 17:24:13 +0000
+Message-ID: <118267.rc605824679@nixpkgs.nixlore.dev>
+In-Reply-To: <118267.patch.eaa62fa391e7@nixpkgs.nixlore.dev>
+References: <118267@nixpkgs.nixlore.dev> <118267.patch.eaa62fa391e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118210#issuecomment-812053034
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118267#discussion_r605824679
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The failures are caused by `pynetdicom` and it's 3000 tests.
+> diff --git a/pkgs/misc/cups/drivers/cups-drv-rastertosag-gdi/default.nix b/pkgs/misc/cups/drivers/cups-drv-rastertosag-gdi/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +    # port to python 3
+> +    ( fetchpatch {
+> +      url = "https://sources.debian.org/data/main/r/${pname}/0.1-7/debian/patches/0001-${pname}-python3.patch";
+> +      sha256 = "1l3xbrs67025595k9ba5794q3s74anizpbxwsshcfhmbrzd9h8hg";
+> +    })
+> +  ];
+> +  format = "other";
+> +  nativeBuildInputs = [ (lib.attrsets.getBin cups) ];
+
+```suggestion
+  nativeBuildInputs = [ (lib.getBin cups) ];
+```
