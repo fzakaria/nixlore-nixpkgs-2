@@ -1,27 +1,15 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/fprintd: add TOD support
-Date: Thu, 01 Apr 2021 12:16:25 +0000
-Message-ID: <117928.rc605607165@nixpkgs.nixlore.dev>
-In-Reply-To: <117928.rc605217486@nixpkgs.nixlore.dev>
-References: <117928@nixpkgs.nixlore.dev> <117928.rc605217486@nixpkgs.nixlore.dev>
+Subject: Re: jdk14 fails to build
+Date: Thu, 01 Apr 2021 12:16:30 +0000
+Message-ID: <117897.c811866216@nixpkgs.nixlore.dev>
+In-Reply-To: <117897@nixpkgs.nixlore.dev>
+References: <117897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117928#discussion_r605607165
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117897#issuecomment-811866216
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/fprintd.nix b/nixos/modules/services/security/fprintd.nix
-> @@ -27,27 +28,56 @@ in
-> [...]
-> +            default = pkgs.libfprint-2-tod1-goodix;
-> +            defaultText = "pkgs.libfprint-2-tod1-goodix";
-> +            description = ''
-> +              Touch OEM Drivers (TOD) package to use.
-> +            '';
-> +          };
-> +
-> +          path = mkOption {
-
-Oh! That makes total sense, let me dig into this a bit more.
+openjdk11 from nixos-20.09 works for me too.
