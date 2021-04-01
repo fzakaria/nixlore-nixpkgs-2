@@ -1,21 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zha-quirks: 0.0.54 -> 0.0.55
-Date: Thu, 01 Apr 2021 13:43:57 +0000
-Message-ID: <118249.c811918215@nixpkgs.nixlore.dev>
-In-Reply-To: <118249@nixpkgs.nixlore.dev>
-References: <118249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.spotipy: 2.16.1 -> 2.17.1
+Date: Thu, 01 Apr 2021 13:46:32 +0000
+Message-ID: <118245.r626285455@nixpkgs.nixlore.dev>
+In-Reply-To: <118245@nixpkgs.nixlore.dev>
+References: <118245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118249#issuecomment-811918215
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118245#pullrequestreview-626285455
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118249` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
-
-- home-assistant
-- python38Packages.zha-quirks
-- python39Packages.zha-quirks
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
