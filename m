@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pynanoleaf: 0.0.7 -> 0.1.0
-Date: Thu, 01 Apr 2021 15:22:08 +0000
-Message-ID: <118230.merged.1617290528@nixpkgs.nixlore.dev>
-In-Reply-To: <118230@nixpkgs.nixlore.dev>
-References: <118230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Vector: 0.12.1 -> 0.12.2
+Date: Thu, 01 Apr 2021 15:25:53 +0000
+Message-ID: <118247.c811984705@nixpkgs.nixlore.dev>
+In-Reply-To: <118247@nixpkgs.nixlore.dev>
+References: <118247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118247#issuecomment-811984705
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 250894c351dc88821dafba43cfe183f8bb70973f.
+Please name the format commit ``vector: formatted with nixpkgs-fmt``
