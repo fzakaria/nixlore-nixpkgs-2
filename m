@@ -1,15 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lisgd: init at 0.3.0
-Date: Thu, 01 Apr 2021 22:29:18 +0000
-Message-ID: <118287.merged.1617316158@nixpkgs.nixlore.dev>
-In-Reply-To: <118287@nixpkgs.nixlore.dev>
-References: <118287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quich: init at 3.1.0
+Date: Thu, 01 Apr 2021 22:29:45 +0000
+Message-ID: <118286.rc605980140@nixpkgs.nixlore.dev>
+In-Reply-To: <118286.patch.0d5bb58c52d4@nixpkgs.nixlore.dev>
+References: <118286@nixpkgs.nixlore.dev> <118286.patch.0d5bb58c52d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118286#discussion_r605980140
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2bc1a1d44e237d1fa823133f438e44d80782d1e3.
+> diff --git a/pkgs/tools/misc/quich/default.nix b/pkgs/tools/misc/quich/default.nix
+> @@ -0,0 +1,34 @@
+> +{ lib, stdenv, fetchFromGitHub }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "quich";
+
+```suggestion
+  pname = "quich";
+```
