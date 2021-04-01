@@ -1,34 +1,64 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.zha-quirks: 0.0.54 -> 0.0.55
-Date: Thu, 01 Apr 2021 13:28:14 +0000
-Message-ID: <118249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.zha-quirks: 0.0.54 -> 0.0.55
+Date: Thu, 01 Apr 2021 13:28:15 +0000
+Message-ID: <118249.patch.010677db15aa@nixpkgs.nixlore.dev>
+In-Reply-To: <118249@nixpkgs.nixlore.dev>
+References: <118249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118249/commits/010677db15aaaccbce4d07054bb7f1f652900d98
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.0.55
-
-Change log: https://github.com/zigpy/zha-device-handlers/releases/tag/0.0.55
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118249
-base-commit: b4919ea6cfde15c164c3b38eb6cd6c7970151163
+ .../python-modules/zha-quirks/default.nix     | 23 +++++++++++++------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
+index bc4599f08fbb..34a4c90d190a 100644
+--- a/pkgs/development/python-modules/zha-quirks/default.nix
++++ b/pkgs/development/python-modules/zha-quirks/default.nix
+@@ -1,25 +1,34 @@
+ { lib
+-, buildPythonPackage
+-, fetchFromGitHub
+ , aiohttp
+-, zigpy
+ , asynctest
++, buildPythonPackage
++, fetchFromGitHub
+ , pytestCheckHook
++, zigpy
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "zha-quirks";
+-  version = "0.0.54";
++  version = "0.0.55";
+ 
+   src = fetchFromGitHub {
+     owner = "zigpy";
+     repo = "zha-device-handlers";
+     rev = version;
+-    sha256 = "1xc4rky9x2n15rsb18vyg4lb2897k14gkz03khgf8gp37bg2dk5h";
++    sha256 = "sha256-mc7mOaxn2FCvwYv9yE0mIOSQ1F+xJJ+1LynOdEV07I8=";
+   };
+ 
+-  propagatedBuildInputs = [ aiohttp zigpy ];
+-  checkInputs = [ pytestCheckHook asynctest ];
++  propagatedBuildInputs = [
++    aiohttp
++    zigpy
++  ];
++
++  checkInputs = [
++    asynctest
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "zhaquirks" ];
+ 
+   meta = with lib; {
+     description = "ZHA Device Handlers are custom quirks implementations for Zigpy";
