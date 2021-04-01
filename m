@@ -1,15 +1,33 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openttd: 1.10.3 -> 1.11.0
-Date: Thu, 01 Apr 2021 15:37:11 +0000
-Message-ID: <118257.c811992352@nixpkgs.nixlore.dev>
-In-Reply-To: <118257@nixpkgs.nixlore.dev>
-References: <118257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chkrootkit: add missing binutils
+Date: Thu, 01 Apr 2021 15:46:08 +0000
+Message-ID: <118259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118257#issuecomment-811992352
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118259
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also updated the graphics and sound packs - they have changed in that the zips contain a tarball, which can be kept wrapped up.
+###### Motivation for this change
+
+Wrappe with `binutils` so that package works. Fixes error message `chkrootkit: can't find 'strings'.`
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118259
+base-commit: d01a9229f8252f61709924a126ff93b3e83aa902
