@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.airly: 1.0.0 -> 1.1.0
-Date: Thu, 01 Apr 2021 19:40:54 +0000
-Message-ID: <118280.c812129175@nixpkgs.nixlore.dev>
-In-Reply-To: <118280@nixpkgs.nixlore.dev>
-References: <118280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pipewire: Use formats.json, stricter typing and break up extremely long lines.
+Date: Thu, 01 Apr 2021 19:42:46 +0000
+Message-ID: <118154.c812130117@nixpkgs.nixlore.dev>
+In-Reply-To: <118154@nixpkgs.nixlore.dev>
+References: <118154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118280#issuecomment-812129175
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118154#issuecomment-812130117
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118280` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- home-assistant
-- python38Packages.airly
-- python39Packages.airly
+Appears to work, feel free to merge whenever!
