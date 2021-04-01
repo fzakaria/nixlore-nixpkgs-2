@@ -1,42 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fvwm: add readline, fix man build, refactor fetch
-Date: Thu, 01 Apr 2021 18:40:15 +0000
-Message-ID: <118256.c812097693@nixpkgs.nixlore.dev>
-In-Reply-To: <118256@nixpkgs.nixlore.dev>
-References: <118256@nixpkgs.nixlore.dev>
+Subject: Re: KDE Applications has been renamed to KDE Gear
+Date: Thu, 01 Apr 2021 18:42:47 +0000
+Message-ID: <118189.c812099072@nixpkgs.nixlore.dev>
+In-Reply-To: <118189@nixpkgs.nixlore.dev>
+References: <118189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118256#issuecomment-812097693
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118189#issuecomment-812099072
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118256` at a82cfd35 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- fvwm
-
-  2 suggestions:
-
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-automake is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/applications/window-managers/fvwm/default.nix:23:3:
-```
-   |
-23 |   buildInputs = [
-   |   ^
-```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-autoconf is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/applications/window-managers/fvwm/default.nix:23:3:
-```
-   |
-23 |   buildInputs = [
-   |   ^
-```
+As far as I can tell, this is not effective until the 21.04 release, at which time I agree we should rename the package set.
