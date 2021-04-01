@@ -1,32 +1,38 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "Tom Hall" <tahall256@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pure-maps: 2.6.0 -> 2.6.5
-Date: Thu, 01 Apr 2021 21:38:57 +0000
-Message-ID: <118285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pure-maps: 2.6.0 -> 2.6.5
+Date: Thu, 01 Apr 2021 21:38:58 +0000
+Message-ID: <118285.patch.dc991d5840e5@nixpkgs.nixlore.dev>
+In-Reply-To: <118285@nixpkgs.nixlore.dev>
+References: <118285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118285/commits/dc991d5840e5793ad587f9484f5cb7fd26e8ce34
 X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118285
-base-commit: 11ac9ab827fd48e142e0db32193a688627fbbaa6
+ pkgs/applications/misc/pure-maps/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/pure-maps/default.nix b/pkgs/applications/misc/pure-maps/default.nix
+index 14141ca1ea37..3f964824e6dd 100644
+--- a/pkgs/applications/misc/pure-maps/default.nix
++++ b/pkgs/applications/misc/pure-maps/default.nix
+@@ -6,13 +6,13 @@
+ 
+ mkDerivation rec {
+   pname = "pure-maps";
+-  version = "2.6.0";
++  version = "2.6.5";
+ 
+   src = fetchFromGitHub {
+     owner = "rinigus";
+     repo = "pure-maps";
+     rev = version;
+-    sha256 = "1nviq2pavyxwh9k4kyzqpbzmx1wybwdax4pyd017izh9h6gqnjhs";
++    sha256 = "17gfb7rdaadmcdba4mhish0jrz9lmiban6fpzwhyvn8z1rc43zx9";
+     fetchSubmodules = true;
+   };
+ 
