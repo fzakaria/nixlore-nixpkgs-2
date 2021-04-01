@@ -1,33 +1,41 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [20.09] chromium: 89.0.4389.90 -> 89.0.4389.114
-Date: Thu, 01 Apr 2021 13:14:47 +0000
-Message-ID: <118246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] chromiumBeta,chromiumDev: Mark as broken
+Date: Thu, 01 Apr 2021 13:14:48 +0000
+Message-ID: <118246.patch.607d7b5df526@nixpkgs.nixlore.dev>
+In-Reply-To: <118246@nixpkgs.nixlore.dev>
+References: <118246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118246/commits/607d7b5df5260862430042927d788b94bf74fb20
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+The builds currently fail with (should work with LLVM 12 [0]):
+../../base/check.h:88:3: error: 'nomerge' attribute cannot be applied to a declaration
+  NOMERGE ~CheckError();
+  ^       ~
+../../base/compiler_specific.h:344:19: note: expanded from macro 'NOMERGE'
+#define NOMERGE [[clang::nomerge]]
+                  ^
+1 error generated.
 
-Backport of #118133. If someone has the time/resources to build `nixosTests.chromium` that would be welcome (my build host is currently running a few other time-consuming builds).
+[0]: https://github.com/llvm/llvm-project/commit/fb0f7288051eb2745bb9211306f53ff9aa6f73e2
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 5e42fea124a2882cd6ac5e27c9827bdf97c29282)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118246
-base-commit: da7f4c4842520167f65c20ad75ecdbd14e27ae91
+ pkgs/applications/networking/browsers/chromium/browser.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/browser.nix b/pkgs/applications/networking/browsers/chromium/browser.nix
+index b9a42e825f31..1470a2e19f55 100644
+--- a/pkgs/applications/networking/browsers/chromium/browser.nix
++++ b/pkgs/applications/networking/browsers/chromium/browser.nix
+@@ -89,5 +89,6 @@ mkChromiumDerivation (base: rec {
+       then ["aarch64-linux" "x86_64-linux"]
+       else [];
+     timeout = 172800; # 48 hours (increased from the Hydra default of 10h)
++    broken = elem channel [ "beta" "dev" ]; # Build requires LLVM 12
+   };
+ })
