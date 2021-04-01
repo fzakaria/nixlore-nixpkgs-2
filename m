@@ -1,34 +1,39 @@
-From: "TeofilC" <TeofilC@users.noreply.github.com>
+From: "Teo Camarasu" <teofilcamarasu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.supervisor: drop meld3 dependency
-Date: Thu, 01 Apr 2021 22:54:34 +0000
-Message-ID: <118288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.supervisor: drop meld3 dependency
+Date: Thu, 01 Apr 2021 22:54:35 +0000
+Message-ID: <118288.patch.0777994864cb@nixpkgs.nixlore.dev>
+In-Reply-To: <118288@nixpkgs.nixlore.dev>
+References: <118288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118288/commits/0777994864cb792d550c3ea9c750904394cbf05a
 X-GitHub-Login: TeofilC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-supervisor no longer depends on meld3 as of version 4.1.0. This PR removes that unneeded dependency
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+supervisor no longer depends on meld3 as of version 4.1.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118288
-base-commit: 8a6f8f51d523806a68d2d3a9f7cccc7f8290cbf8
+ pkgs/development/python-modules/supervisor/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/supervisor/default.nix b/pkgs/development/python-modules/supervisor/default.nix
+index 10c8f28e4463..93569fe3da73 100644
+--- a/pkgs/development/python-modules/supervisor/default.nix
++++ b/pkgs/development/python-modules/supervisor/default.nix
+@@ -1,6 +1,5 @@
+ { stdenv, lib, buildPythonPackage, isPy3k, fetchPypi
+ , mock
+-, meld3
+ , pytest
+ , setuptools
+ }:
+@@ -22,7 +21,7 @@ buildPythonPackage rec {
+     pytest
+   '';
+ 
+-  propagatedBuildInputs = [ meld3 setuptools ];
++  propagatedBuildInputs = [ setuptools ];
+ 
+   meta = with lib; {
+     description = "A system for controlling process state under UNIX";
