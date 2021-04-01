@@ -1,26 +1,25 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] teck-programmer: init at 1.1.1
-Date: Thu, 01 Apr 2021 21:58:52 +0000
-Message-ID: <118228.c812197203@nixpkgs.nixlore.dev>
-In-Reply-To: <118228@nixpkgs.nixlore.dev>
-References: <118228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchurl: check that `url` is a string
+Date: Thu, 01 Apr 2021 22:08:06 +0000
+Message-ID: <118283.rc605972351@nixpkgs.nixlore.dev>
+In-Reply-To: <118283.rc605967173@nixpkgs.nixlore.dev>
+References: <118283@nixpkgs.nixlore.dev> <118283.rc605967173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118228#issuecomment-812197203
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118283#discussion_r605972351
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-when installed it looks like it works
-```
-louis at hadronsson in ~/Téléchargements [1]
- ↪ teck-firmware-upgrade TrulyErgonomic_v4_00.hex
-Found device in normal mode on bus 3, device 4.
-Switching to program mode.
-Rescanning for devices in one second.
-Found device in program mode on bus 3, device 5.
-Uploading firmware.
-Uploading done.
-Switching back to normal mode.
-Done.
+> diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+> @@ -104,7 +104,9 @@ let
+>      if urls != [] && url == "" then
+>        (if lib.isList urls then urls
+>         else throw "`urls` is not a list")
+> -    else if urls == [] && url != "" then [url]
+> +    else if urls == [] && url != "" then
+> +      (if lib.isString url then [url]
+> +       else throw "`url` is not a string")
+
+Empty `url` is the default.  We really want to throw something if neither is passed.
