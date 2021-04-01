@@ -1,31 +1,31 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mblaze: enableParallelBuilding
-Date: Thu, 01 Apr 2021 18:47:49 +0000
-Message-ID: <118273.patch.69dfae72a471@nixpkgs.nixlore.dev>
-In-Reply-To: <118273@nixpkgs.nixlore.dev>
-References: <118273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] foo2zjs: 20180519 -> 20210116
+Date: Thu, 01 Apr 2021 18:48:47 +0000
+Message-ID: <118274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118273/commits/69dfae72a471a36a0f5a4f7a41799714b737d902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118274
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/mailreaders/mblaze/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/mailreaders/mblaze/default.nix b/pkgs/applications/networking/mailreaders/mblaze/default.nix
-index b7527d04cb69..278561e0e5f4 100644
---- a/pkgs/applications/networking/mailreaders/mblaze/default.nix
-+++ b/pkgs/applications/networking/mailreaders/mblaze/default.nix
-@@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
- 
-   makeFlags = [ "PREFIX=$(out)" ];
- 
-+  enableParallelBuilding = true;
-+
-   postInstall = ''
-     installShellCompletion contrib/_mblaze
-   '' + lib.optionalString (ruby != null) ''
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118274
+base-commit: 540199893d51d13f59364471ac245c0a4475d29f
