@@ -1,57 +1,58 @@
 From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/37] tup: explain blocker for darwin build
-Date: Thu, 01 Apr 2021 17:43:41 +0000
-Message-ID: <118269.patch.21f9e5aac26d@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/37] curlftpfs: add darwin build
+Date: Thu, 01 Apr 2021 17:43:42 +0000
+Message-ID: <118269.patch.f21bfdd75b7d@nixpkgs.nixlore.dev>
 In-Reply-To: <118269@nixpkgs.nixlore.dev>
 References: <118269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118269/commits/21f9e5aac26d1255f06469740ab96423c26614b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118269/commits/f21bfdd75b7d59b409df0550024526c2d464e00c
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/build-managers/tup/default.nix        | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ pkgs/tools/filesystems/curlftpfs/default.nix | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/tup/default.nix b/pkgs/development/tools/build-managers/tup/default.nix
-index f0e6efdca3e9..85bf919f778f 100644
---- a/pkgs/development/tools/build-managers/tup/default.nix
-+++ b/pkgs/development/tools/build-managers/tup/default.nix
-@@ -1,6 +1,8 @@
--{ lib, stdenv, fetchFromGitHub, fuse3, pkg-config, pcre }:
-+{ lib, stdenv, fetchFromGitHub, fuse3, macfuse-stubs, pkg-config, pcre }:
+diff --git a/pkgs/tools/filesystems/curlftpfs/default.nix b/pkgs/tools/filesystems/curlftpfs/default.nix
+index 4bfa22838ad9..2c5d886c14df 100644
+--- a/pkgs/tools/filesystems/curlftpfs/default.nix
++++ b/pkgs/tools/filesystems/curlftpfs/default.nix
+@@ -1,4 +1,4 @@
+-{lib, stdenv, fetchurl, fuse, curl, pkg-config, glib, zlib}:
++{ lib, stdenv, fetchurl, autoreconfHook, fuse, curl, pkg-config, glib, zlib }:
  
--stdenv.mkDerivation rec {
-+let
-+  fuse = if stdenv.isDarwin then macfuse-stubs else fuse3;
-+in stdenv.mkDerivation rec {
-   pname = "tup";
-   version = "0.7.10";
-   outputs = [ "bin" "man" "out" ];
-@@ -13,7 +15,7 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation {
+   name = "curlftpfs-0.9.2";
+@@ -6,8 +6,18 @@ stdenv.mkDerivation {
+     url = "mirror://sourceforge/curlftpfs/curlftpfs-0.9.2.tar.gz";
+     sha256 = "0n397hmv21jsr1j7zx3m21i7ryscdhkdsyqpvvns12q7qwwlgd2f";
    };
- 
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ fuse3 pcre ];
-+  buildInputs = [ fuse pcre ];
- 
-   configurePhase = ''
-     sed -i 's/`git describe`/v${version}/g' src/tup/link.sh
-@@ -50,6 +52,13 @@ stdenv.mkDerivation rec {
-     homepage = "http://gittup.org/tup/";
-     license = licenses.gpl2;
-     maintainers = with maintainers; [ ehmry ];
--    platforms = platforms.linux ++ platforms.darwin;
-+    platforms = platforms.unix;
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [fuse curl glib zlib];
++  nativeBuildInputs = [ autoreconfHook pkg-config ];
++  buildInputs = [ fuse curl glib zlib ];
 +
-+    # TODO: Remove once nixpkgs uses newer SDKs that supports '*at' functions.
-+    # Probably MacOS SDK 10.13 or later. Check the current version in
-+    # ../../../../os-specific/darwin/apple-sdk/default.nix
-+    #
-+    # https://github.com/gittup/tup/commit/3697c74
-+    broken = stdenv.isDarwin;
++  CFLAGS = lib.optionalString stdenv.isDarwin "-D__off_t=off_t";
++
++  postPatch = lib.optionalString stdenv.isDarwin ''
++    # Fix the build on macOS with macFUSE installed. Needs autoreconfHook for
++    # this change to effect
++    substituteInPlace configure.ac --replace \
++      'export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:$PKG_CONFIG_PATH' \
++      ""
++  '';
+ 
+   doCheck = false; # fails, doesn't work well too, btw
+ 
+@@ -15,7 +25,6 @@ stdenv.mkDerivation {
+     description = "Filesystem for accessing FTP hosts based on FUSE and libcurl";
+     homepage = "http://curlftpfs.sourceforge.net";
+     license = licenses.gpl2;
+-    platforms = platforms.linux;
+-
++    platforms = platforms.unix;
    };
  }
