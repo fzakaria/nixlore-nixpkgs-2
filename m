@@ -1,34 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.spotipy: 2.16.1 -> 2.17.1
-Date: Thu, 01 Apr 2021 13:11:19 +0000
-Message-ID: <118245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.spotipy: 2.16.1 -> 2.17.1
+Date: Thu, 01 Apr 2021 13:11:20 +0000
+Message-ID: <118245.patch.0c15a9d74a1f@nixpkgs.nixlore.dev>
+In-Reply-To: <118245@nixpkgs.nixlore.dev>
+References: <118245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118245/commits/0c15a9d74a1f8004ff32a5810e84c89ce90e3077
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.17.1
-
-Change log: https://github.com/plamere/spotipy/blob/master/CHANGELOG.md#2171---2021-02-28
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118245
-base-commit: b4919ea6cfde15c164c3b38eb6cd6c7970151163
+ pkgs/development/python-modules/spotipy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/spotipy/default.nix b/pkgs/development/python-modules/spotipy/default.nix
+index 63ec4abcac42..6f29db2581b6 100644
+--- a/pkgs/development/python-modules/spotipy/default.nix
++++ b/pkgs/development/python-modules/spotipy/default.nix
+@@ -6,11 +6,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "spotipy";
+-  version = "2.16.1";
++  version = "2.17.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1f50xczv8kgly6wz6zrvqzwdj6nvhdlgx8wnrhmbipjrb6qacr25";
++    sha256 = "sha256-KcYMi5naHEufDXIhabwx5iS4wH1xhrjq3ZwC6NLULL8=";
+   };
+ 
+   propagatedBuildInputs = [ requests six ];
