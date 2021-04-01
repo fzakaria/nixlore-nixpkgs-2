@@ -1,30 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: enable airly tests
-Date: Thu, 01 Apr 2021 19:38:25 +0000
-Message-ID: <118280.patch.27f14259fc55@nixpkgs.nixlore.dev>
-In-Reply-To: <118280@nixpkgs.nixlore.dev>
-References: <118280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [20.09] chromium: 89.0.4389.90 -> 89.0.4389.114
+Date: Thu, 01 Apr 2021 19:38:43 +0000
+Message-ID: <118246.c812128141@nixpkgs.nixlore.dev>
+In-Reply-To: <118246@nixpkgs.nixlore.dev>
+References: <118246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118280/commits/27f14259fc55b59cdf0d0a2b6cafb7e11f4b83ea
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118246#issuecomment-812128141
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 5b5c63ee13de..88dde650e5af 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -177,6 +177,7 @@ in with py.pkgs; buildPythonApplication rec {
-   # its dependencies packaged and listed in ./component-packages.nix.
-   componentTests = [
-     "accuweather"
-+    "airly"
-     "alert"
-     "api"
-     "auth"
+Ok, strange :o Maybe I can try to reproduce it in a few hours / tomorrow. I also missed the `client_loop: send disconnect: Broken pipe` which is strange as well (IIRC I've only/mostly seen this for SSH disconnects).
