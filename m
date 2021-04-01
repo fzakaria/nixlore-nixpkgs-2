@@ -1,44 +1,32 @@
 From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/37] gitfs: add darwin build
-Date: Thu, 01 Apr 2021 17:43:38 +0000
-Message-ID: <118269.patch.92cde6f032de@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/37] encfs: add darwin build
+Date: Thu, 01 Apr 2021 17:43:39 +0000
+Message-ID: <118269.patch.a7540bb90adb@nixpkgs.nixlore.dev>
 In-Reply-To: <118269@nixpkgs.nixlore.dev>
 References: <118269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118269/commits/92cde6f032de748deb1c4be58f9658f0a49d889a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118269/commits/a7540bb90adb40b7961e9dbcbf2fc74e784edf71
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/gitfs/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/tools/filesystems/encfs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/gitfs/default.nix b/pkgs/tools/filesystems/gitfs/default.nix
-index e4a120264fd8..03e76e5fb275 100644
---- a/pkgs/tools/filesystems/gitfs/default.nix
-+++ b/pkgs/tools/filesystems/gitfs/default.nix
-@@ -14,6 +14,12 @@ python3Packages.buildPythonApplication rec {
-   patchPhase = ''
-     # requirement checks are unnecessary at runtime
-     echo > requirements.txt
-+
-+    # NOTE: As of gitfs 0.5.2, The pygit2 release that upstream uses is a major
-+    # version behind the one packaged in nixpkgs.
-+    substituteInPlace gitfs/mounter.py --replace \
-+      'from pygit2.remote import RemoteCallbacks' \
-+      'from pygit2 import RemoteCallbacks'
-   '';
- 
-   checkInputs = with python3Packages; [ pytest pytestcov mock ];
-@@ -31,7 +37,7 @@ python3Packages.buildPythonApplication rec {
-     '';
-     homepage = "https://github.com/PressLabs/gitfs";
-     license = lib.licenses.asl20;
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.unix;
-     maintainers = [ lib.maintainers.robbinch ];
+diff --git a/pkgs/tools/filesystems/encfs/default.nix b/pkgs/tools/filesystems/encfs/default.nix
+index 2b88dde1531a..14701a615c01 100644
+--- a/pkgs/tools/filesystems/encfs/default.nix
++++ b/pkgs/tools/filesystems/encfs/default.nix
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "An encrypted filesystem in user-space via FUSE";
+     homepage = "https://vgough.github.io/encfs";
+-    license = with licenses; [ gpl3 lgpl3 ];
+-    platforms = with platforms; linux;
++    license = with licenses; [ gpl3Plus lgpl3Plus ];
++    platforms = platforms.unix;
    };
  }
