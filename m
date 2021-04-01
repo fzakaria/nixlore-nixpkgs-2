@@ -1,27 +1,21 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/moodle-dl: init module
-Date: Thu, 01 Apr 2021 12:57:01 +0000
-Message-ID: <118192.rc605636115@nixpkgs.nixlore.dev>
-In-Reply-To: <118192.patch.f063bceb82e1@nixpkgs.nixlore.dev>
-References: <118192@nixpkgs.nixlore.dev> <118192.patch.f063bceb82e1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bellows: 0.22.0 -> 0.23.1
+Date: Thu, 01 Apr 2021 12:58:50 +0000
+Message-ID: <118241.c811889429@nixpkgs.nixlore.dev>
+In-Reply-To: <118241@nixpkgs.nixlore.dev>
+References: <118241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118192#discussion_r605636115
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118241#issuecomment-811889429
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/moodle-dl.nix b/nixos/modules/services/networking/moodle-dl.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +
-> +      startAt = mkOption {
-> +        type = with types; either str (listOf str);
-> +        description = "When to run moodle-dl. See systemd.time(7) for the format.";
-> +      };
-> +
-> +      directory = mkOption {
-> +        default = "/var/lib/moodle";
+Result of `nixpkgs-review pr 118241` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Seems like this will [conflict with our `moodle` module](https://github.com/NixOS/nixpkgs/blob/9cea2bf89b5cbe90d933b2a0b3018692342657b4/nixos/modules/services/web-apps/moodle.nix#L12). Not saying that is definitely a problem... but you should either change it or add an `assertion` that `services.moodle.enable` is not set to `true` if this module is enabled. Or change the user this runs as, etc...
+  3 packages built:
+
+- home-assistant
+- python38Packages.bellows
+- python39Packages.bellows
