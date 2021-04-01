@@ -1,35 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-quick-stats: 2.1.6 -> 2.1.7
-Date: Thu, 01 Apr 2021 14:13:28 +0000
-Message-ID: <118214.r626313362@nixpkgs.nixlore.dev>
-In-Reply-To: <118214@nixpkgs.nixlore.dev>
-References: <118214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packer: migrate to buildGoModule
+Date: Thu, 01 Apr 2021 14:14:59 +0000
+Message-ID: <118248.c811938095@nixpkgs.nixlore.dev>
+In-Reply-To: <118248@nixpkgs.nixlore.dev>
+References: <118248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118214#pullrequestreview-626313362
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118248#issuecomment-811938095
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 118248` at 2112a55c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/118214#issuecomment-811928884)
-- [ ] all depending packages build
-- [x] tested on x86_64
+  2 packages built successfully:
 
-```bash
-...~/nixpkgs]$ ../.cache/nixpkgs-review/pr-118214/results/git-quick-stats/bin/git-quick-stats
- Generate:
-    1) Contribution stats (by author)
-    2) Contribution stats (by author) on a specific branch
-    3) Git changelogs (last 20 days)
-[...]
-Please enter a menu option or press Enter to exit.
-> ^C
-[...]
-```
+- cryptomator
+- packer
 
-Change looks good to me.
+--------
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Result of `nixpkgs-review pr 118248` at 2112a55c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- cryptomator
+- packer
