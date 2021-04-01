@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] innernet: init at 1.0.0
-Date: Thu, 01 Apr 2021 10:46:26 +0000
-Message-ID: <118007.c811823397@nixpkgs.nixlore.dev>
-In-Reply-To: <118007@nixpkgs.nixlore.dev>
-References: <118007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensnitch: init at 1.3.6
+Date: Thu, 01 Apr 2021 11:13:13 +0000
+Message-ID: <117893.c811836344@nixpkgs.nixlore.dev>
+In-Reply-To: <117893@nixpkgs.nixlore.dev>
+References: <117893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118007#issuecomment-811823397
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117893#issuecomment-811836344
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamcofborg build innernet
+what is the recommended way to run this package? :)
