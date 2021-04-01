@@ -1,19 +1,31 @@
-From: "dramaturg" <dramaturg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exoscale-cli: 1.26.0 -> 1.27.0
-Date: Thu, 01 Apr 2021 07:51:54 +0000
-Message-ID: <118206.r625989417@nixpkgs.nixlore.dev>
-In-Reply-To: <118206@nixpkgs.nixlore.dev>
-References: <118206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wezterm: unstable-2020-11-22 -> 20210314 (+ fix build)
+Date: Thu, 01 Apr 2021 07:53:09 +0000
+Message-ID: <118208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118206#pullrequestreview-625989417
-X-GitHub-Login: dramaturg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118208
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Builds and runs fine
+###### Things done
 
-Reviewed-by: dramaturg <dramaturg@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118208
+base-commit: 9d9a1339b899c66cec23e59c62ad621242df5bd7
