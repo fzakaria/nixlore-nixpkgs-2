@@ -1,15 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk: 2.30.6 -> 2.32.0
-Date: Thu, 01 Apr 2021 19:39:42 +0000
-Message-ID: <117991.c812128619@nixpkgs.nixlore.dev>
-In-Reply-To: <117991@nixpkgs.nixlore.dev>
-References: <117991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dockerTools: Implement merging of image tarballs
+Date: Thu, 01 Apr 2021 19:44:11 +0000
+Message-ID: <118018.rc605903638@nixpkgs.nixlore.dev>
+In-Reply-To: <118018.patch.b2aa1f9d7a4f@nixpkgs.nixlore.dev>
+References: <118018@nixpkgs.nixlore.dev> <118018.patch.b2aa1f9d7a4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117991#issuecomment-812128619
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118018#discussion_r605903638
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't see that in the linked issue.  So... we patch this test out?   EDIT: I see that `geary` nixpkgs maintainers are already all participating in this thread.
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -681,6 +681,38 @@ rec {
+>      in
+>      result;
+>  
+> +  # Merge the tarballs of images built with buildImage into a single
+> +  # tarball that contains all images. Running `docker load` on the resulting
+> +  # tarball with load the images into the docker daemon.
+
+```suggestion
+  # tarball will load the images into the docker daemon.
+```
