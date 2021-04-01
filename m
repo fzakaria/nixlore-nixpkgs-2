@@ -1,30 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant: test homematic component
-Date: Thu, 01 Apr 2021 11:49:24 +0000
-Message-ID: <118233.patch.bd5c92ef89bd@nixpkgs.nixlore.dev>
-In-Reply-To: <118233@nixpkgs.nixlore.dev>
-References: <118233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfsprogs: 5.10.0 -> 5.11.0
+Date: Thu, 01 Apr 2021 11:51:01 +0000
+Message-ID: <118090.merged.1617277861@nixpkgs.nixlore.dev>
+In-Reply-To: <118090@nixpkgs.nixlore.dev>
+References: <118090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118233/commits/bd5c92ef89bd9008d1c22fb829d8d572e6f321af
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118090
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 09ea7dae554f..5eb224b6ba77 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -226,6 +226,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "history_stats"
-     "homekit_controller"
-     "homeassistant"
-+    "homematic"
-     "html5"
-     "http"
-     "hue"
+Merged into master as 2f42097c88b385c8fb025a282e9f87c02bdf79ff.
