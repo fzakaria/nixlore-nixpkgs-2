@@ -1,10 +1,12 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zfs: fix autoScrub.enable description
-Date: Thu, 01 Apr 2021 18:49:51 +0000
-Message-ID: <118275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zfs: fix autoScrub.enable description
+Date: Thu, 01 Apr 2021 18:49:52 +0000
+Message-ID: <118275.patch.34435787e00b@nixpkgs.nixlore.dev>
+In-Reply-To: <118275@nixpkgs.nixlore.dev>
+References: <118275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118275/commits/34435787e00ba5668881c77ff0588783a76b6e31
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 This was previously "Whether to enable Enables periodic scrubbing of
 ZFS pools.."
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118275
-base-commit: f67748ecda572f0c2e627fec16ae4226614d29c6
+ nixos/modules/tasks/filesystems/zfs.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+index 59676e996785..97fab6f11ea2 100644
+--- a/nixos/modules/tasks/filesystems/zfs.nix
++++ b/nixos/modules/tasks/filesystems/zfs.nix
+@@ -302,7 +302,7 @@ in
+     };
+ 
+     services.zfs.autoScrub = {
+-      enable = mkEnableOption "Enables periodic scrubbing of ZFS pools.";
++      enable = mkEnableOption "periodic scrubbing of ZFS pools";
+ 
+       interval = mkOption {
+         default = "Sun, 02:00";
