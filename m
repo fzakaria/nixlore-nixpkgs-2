@@ -1,31 +1,42 @@
 From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/37] avfs: add darwin build
-Date: Thu, 01 Apr 2021 17:43:50 +0000
-Message-ID: <118269.patch.0c81ece950c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/37] afuse: add darwin build
+Date: Thu, 01 Apr 2021 17:43:51 +0000
+Message-ID: <118269.patch.f8f5ae544b47@nixpkgs.nixlore.dev>
 In-Reply-To: <118269@nixpkgs.nixlore.dev>
 References: <118269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118269/commits/0c81ece950c00323df5f12a4e5f6c175b01616ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118269/commits/f8f5ae544b478f321ec6524ebd8daed67f5d7c6b
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/avfs/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/afuse/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/filesystems/avfs/default.nix b/pkgs/tools/filesystems/avfs/default.nix
-index e89828dd7508..3315085191e1 100644
---- a/pkgs/tools/filesystems/avfs/default.nix
-+++ b/pkgs/tools/filesystems/avfs/default.nix
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/os-specific/linux/afuse/default.nix b/pkgs/os-specific/linux/afuse/default.nix
+index 7375f45eb6db..75c44e111725 100644
+--- a/pkgs/os-specific/linux/afuse/default.nix
++++ b/pkgs/os-specific/linux/afuse/default.nix
+@@ -11,11 +11,18 @@ stdenv.mkDerivation {
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+   buildInputs = [ fuse ];
+ 
++  postPatch = lib.optionalString stdenv.isDarwin ''
++    # Fix the build on macOS with macFUSE installed
++    substituteInPlace configure.ac --replace \
++      'export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:$PKG_CONFIG_PATH' \
++      ""
++  '';
++
    meta = {
-     homepage = "http://avf.sourceforge.net/";
-     description = "Virtual filesystem that allows browsing of compressed files";
+     description = "Automounter in userspace";
+     homepage = "https://github.com/pcarrier/afuse";
+     license = lib.licenses.gpl2;
+     maintainers = [ lib.maintainers.marcweber ];
 -    platforms = lib.platforms.linux;
 +    platforms = lib.platforms.unix;
-     license = lib.licenses.gpl2;
    };
  }
