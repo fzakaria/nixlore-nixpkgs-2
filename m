@@ -1,19 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk: 2.30.6 -> 2.32.0
-Date: Thu, 01 Apr 2021 19:25:55 +0000
-Message-ID: <117991.c812121593@nixpkgs.nixlore.dev>
-In-Reply-To: <117991@nixpkgs.nixlore.dev>
-References: <117991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra-unstable: 2021-03-10 -> 2021-03-29
+Date: Thu, 01 Apr 2021 19:26:09 +0000
+Message-ID: <117981.c812121717@nixpkgs.nixlore.dev>
+In-Reply-To: <117981@nixpkgs.nixlore.dev>
+References: <117981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117991#issuecomment-812121593
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117981#issuecomment-812121717
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The webkitgtk update is nothing I'd like to revert, since it covers three arbitrary code execution CVEs, one of which is known by Apple to be actively exploited.
-
-https://webkitgtk.org/security/WSA-2021-0003.html
-
-I reported this to the gnome folks and their response was, that it works against geary 40 :/
+Hm, on master, the `nix flake info` command still exists:
+```
+./result/bin/nix flake info
+warning: 'nix flake info' is a deprecated alias for 'nix flake metadata'
+Resolved URL:  git+file:///home/lewo/repos/nixpkgs
+Locked URL:    git+file:///home/lewo/repos/nixpkgs?ref=master&rev=f67748ecda572f0c2e627fec16ae4226614d29c6
+Description:   A collection of packages for the Nix package manager
+Path:          /nix/store/ijfl8ngr7c465qri6b5gc5jxc3r6m395-source
+Revision:      f67748ecda572f0c2e627fec16ae4226614d29c6
+Revisions:     280289
+Last modified: 2021-04-01 20:34:27
+Inputs:
+```
