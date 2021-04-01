@@ -1,15 +1,15 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: enable security hardening flags
-Date: Thu, 01 Apr 2021 09:12:11 +0000
-Message-ID: <104091.c811771681@nixpkgs.nixlore.dev>
-In-Reply-To: <104091@nixpkgs.nixlore.dev>
-References: <104091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] curaLulzbot: Move from Python 3.8 back to 3.6 to avoid showstopper bugs
+Date: Thu, 01 Apr 2021 14:24:50 +0000
+Message-ID: <104205.c811944429@nixpkgs.nixlore.dev>
+In-Reply-To: <104205@nixpkgs.nixlore.dev>
+References: <104205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104091#issuecomment-811771681
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104205#issuecomment-811944429
+X-GitHub-Login: charles-dyfis-net
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra x86_64 Linux seems available so I pushed an update. Would prefer if we could let this build with very low priority rather than cancelling it because otherwise it is difficult to work on.
+One place where I'd appreciate feedback is on whether it's acceptable to have the change making numpy for Python 3.6 available (vs being in a gap between Python 3.4-and-older using numpy 1.16, and Python 3.8-and-newer using Numpy 1.20) inside the same commitish as the rest of the work, or whether it should be split either into its own commit, or into a completely separate PR.
