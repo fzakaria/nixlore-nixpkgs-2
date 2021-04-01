@@ -1,66 +1,34 @@
-From: "dshkyra" <dshkyra@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot download pam-krb5-4.9.tar.gz
-Date: Thu, 01 Apr 2021 14:43:54 +0000
-Message-ID: <118254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.zigpy: 0.32.0 -> 0.33.0
+Date: Thu, 01 Apr 2021 14:44:08 +0000
+Message-ID: <118255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118254
-X-GitHub-Login: dshkyra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118255
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-An error occurs when trying to download pam-krb5-4.9.tar.gz
-```
-trying https://archives.eyrie.org/software/kerberos/pam-krb5-4.9.tar.gz
-% Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-Dload  Upload   Total   Spent    Left  Speed
-0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-curl: (22) The requested URL returned error: 404 Not Found
-error: cannot download pam-krb5-4.9.tar.gz from any mirror
-error: build of '/nix/store/y2j9impis76sv05r0qvsyfssrd81lm1d-pam-krb5-4.9.tar.gz.drv' failed
-```
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Fetch url in `nix repl`:
-    ```
-    builtins.fetchurl { url = "https://archives.eyrie.org/software/kerberos/pam-krb5-4.9.tar.gz"; sha256 = "0kzz6mjkzw571pkv684vyczhl874f6p7lih3dj7s764gxdxnv4y5"; }
-    ```
-    Output:
-    ```
-    error: unable to download 'https://archives.eyrie.org/software/kerberos/pam-krb5-4.9.tar.gz': HTTP error 404
-    ```
-**Expected behavior**
-The derivation can be built successfully.
+###### Motivation for this change
+Update to latest upstream release 0.33.0
 
-**Screenshots**
-N/A
+Change log: https://github.com/zigpy/zigpy/releases/tag/0.33.0
 
-**Additional context**
-The package is needed on Linux and doesn't really affect MacOS.
+###### Things done
 
-**Notify maintainers**
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"x86_64-darwin"`
- - host os: `Darwin 19.6.0, macOS 10.15.7`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.4`
- - channels(user): `""`
- - channels(root): `"nixpkgs-20.09pre221814.10100a97c89"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/118254
+GitHub: https://github.com/NixOS/nixpkgs/pull/118255
+base-commit: 7ed640467296547e1d298ec4087c08165699c6dd
