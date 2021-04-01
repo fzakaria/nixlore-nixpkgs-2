@@ -1,30 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: enable devolo_home_control tests
-Date: Thu, 01 Apr 2021 12:06:49 +0000
-Message-ID: <118238.patch.24f64df777b6@nixpkgs.nixlore.dev>
-In-Reply-To: <118238@nixpkgs.nixlore.dev>
-References: <118238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.HAP-python: 3.4.0 -> 3.4.1
+Date: Thu, 01 Apr 2021 12:07:34 +0000
+Message-ID: <118234.c811861963@nixpkgs.nixlore.dev>
+In-Reply-To: <118234@nixpkgs.nixlore.dev>
+References: <118234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118238/commits/24f64df777b677d7142df961b1905ed5d26b338b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118234#issuecomment-811861963
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 118234` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 09ea7dae554f..5e1efe9eb3f2 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -200,6 +200,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "device_automation"
-     "device_sun_light_trigger"
-     "device_tracker"
-+    "devolo_home_control"
-     "dhcp"
-     "discovery"
-     "emulated_hue"
+  2 packages built:
+
+- python38Packages.HAP-python
+- python39Packages.HAP-python
