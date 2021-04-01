@@ -1,42 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bit: 1.0.5 -> 1.0.6
-Date: Thu, 01 Apr 2021 05:35:13 +0000
-Message-ID: <118196.patch.386b5cd12304@nixpkgs.nixlore.dev>
-In-Reply-To: <118196@nixpkgs.nixlore.dev>
-References: <118196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Unbreak some haskell packages
+Date: Thu, 01 Apr 2021 05:48:44 +0000
+Message-ID: <118197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118196/commits/386b5cd12304dc65ac57606c254075871021e0ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118197
+X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/bit/default.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/version-management/git-and-tools/bit/default.nix b/pkgs/applications/version-management/git-and-tools/bit/default.nix
-index e41c2569fcb3..1c88edfd901d 100644
---- a/pkgs/applications/version-management/git-and-tools/bit/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/bit/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "bit";
--  version = "1.0.5";
-+  version = "1.0.6";
- 
-   src = fetchFromGitHub {
-     owner = "chriswalz";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0dv6ma2vwb21cbxkxzrpmj7cqlhwr7a86i4g728m3y1aclh411sn";
-+    sha256 = "sha256-juQAFVqs0d4EtoX24EyrlKd2qRRseP+jKfM0ymkD39E=";
-   };
- 
--  vendorSha256 = "1j6w7bll4zyp99579dhs2rza4y9kgfz3g8d5grfzgqck6cjj9mn8";
-+  vendorSha256 = "sha256-3Y/B14xX5jaoL44rq9+Nn4niGViLPPXBa8WcJgTvYTA=";
- 
-   propagatedBuildInputs = [ git ];
- 
+I needed these packages to build `haskellPackages.haskell-ci`, and they seem to build and pass tests.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118197
+base-commit: 34d3182b649fb4daca49171afcb55e8965acccde
