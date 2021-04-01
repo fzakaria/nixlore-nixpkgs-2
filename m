@@ -1,17 +1,15 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud-client fails to build on nixos-unstable
-Date: Thu, 01 Apr 2021 12:19:52 +0000
-Message-ID: <118173.c811867785@nixpkgs.nixlore.dev>
-In-Reply-To: <118173@nixpkgs.nixlore.dev>
-References: <118173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] intel-gmmlib: 20.4.1 -> 21.1.1, intel-media-driver: 21.1.2 -> 21.1.3
+Date: Thu, 01 Apr 2021 12:22:12 +0000
+Message-ID: <118236.merged.1617279732@nixpkgs.nixlore.dev>
+In-Reply-To: <118236@nixpkgs.nixlore.dev>
+References: <118236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118173#issuecomment-811867785
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118236
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for testing @jshholland, still compiling here :S
-
-We can use https://nixpk.gs/pr-tracker.html?pr=118084 to track when  #118084 lands on nixos-unstable.
+Merged into master as 4045f88f023af71bdf69919d72fc54752429f991.
