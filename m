@@ -1,30 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dockerTools: Implement merging of image tarballs
-Date: Thu, 01 Apr 2021 20:00:34 +0000
-Message-ID: <118018.rc605912436@nixpkgs.nixlore.dev>
-In-Reply-To: <118018.patch.b2aa1f9d7a4f@nixpkgs.nixlore.dev>
-References: <118018@nixpkgs.nixlore.dev> <118018.patch.b2aa1f9d7a4f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: 1.50.0 -> 1.51.0
+Date: Thu, 01 Apr 2021 20:03:40 +0000
+Message-ID: <117605.merged.1617307420@nixpkgs.nixlore.dev>
+In-Reply-To: <117605@nixpkgs.nixlore.dev>
+References: <117605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118018#discussion_r605912436
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117605
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-> @@ -681,6 +681,38 @@ rec {
-> [...]
-> +    # Merge repositories objects and manifests
-> +    jq -s add "''${repos[@]}" > repositories
-> +    jq -s add "''${manifests[@]}" > manifest.json
-> +    # Replace output image repositories and manifest with merged versions
-> +    mv repositories image/repositories
-> +    mv manifest.json image/manifest.json
-> +    # Create tarball and gzip
-> +    tar -C image --hard-dereference --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=0 --group=0 --xform s:'^./':: -c . | pigz -nT > $out
-
-> `--owner=0` etc
-
-This changes the ownership info of the original images. This can be solved by running in fakeroot.
-We should probably keep the mtimes from the original images as well.
+Merged into staging as 6f73a8570ca0cb6d567e8eaebc59293f12bb7483.
