@@ -1,30 +1,40 @@
 From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/37] btfs: add darwin build
-Date: Thu, 01 Apr 2021 17:43:46 +0000
-Message-ID: <118269.patch.67db526c02b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/37] squashfs-tools-ng: document the specific blocker for a darwin build
+Date: Thu, 01 Apr 2021 17:43:47 +0000
+Message-ID: <118269.patch.cbc730d14422@nixpkgs.nixlore.dev>
 In-Reply-To: <118269@nixpkgs.nixlore.dev>
 References: <118269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118269/commits/67db526c02b25af7b9ada65dc86586159b78ab26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118269/commits/cbc730d14422f36239a5af07f9ad6425eb698730
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/btfs/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/filesystems/squashfs-tools-ng/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/btfs/default.nix b/pkgs/os-specific/linux/btfs/default.nix
-index 70864b311d29..342272f42861 100644
---- a/pkgs/os-specific/linux/btfs/default.nix
-+++ b/pkgs/os-specific/linux/btfs/default.nix
-@@ -22,6 +22,6 @@ stdenv.mkDerivation rec {
-     homepage    = "https://github.com/johang/btfs";
-     license     = licenses.gpl3;
-     maintainers = with maintainers; [ rnhmjoj ];
--    platforms   = platforms.linux;
-+    platforms   = platforms.unix;
+diff --git a/pkgs/tools/filesystems/squashfs-tools-ng/default.nix b/pkgs/tools/filesystems/squashfs-tools-ng/default.nix
+index 322f57fdca92..0763be782d8a 100644
+--- a/pkgs/tools/filesystems/squashfs-tools-ng/default.nix
++++ b/pkgs/tools/filesystems/squashfs-tools-ng/default.nix
+@@ -19,6 +19,17 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ qyliss ];
+     platforms = platforms.unix;
++
++    # TODO: Remove once nixpkgs uses newer SDKs that supports '*at' functions.
++    # Probably macOS SDK 10.13 or later. Check the current version in
++    # ../../../../os-specific/darwin/apple-sdk/default.nix
++    #
++    # From the build logs:
++    #
++    # > Undefined symbols for architecture x86_64:
++    # >   "_utimensat", referenced from:
++    # >       _set_attribs in rdsquashfs-restore_fstree.o
++    # > ld: symbol(s) not found for architecture x86_64
+     broken = stdenv.isDarwin;
    };
  }
