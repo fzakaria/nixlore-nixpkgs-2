@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tektoncd-cli: 0.17.0 -> 0.17.1
-Date: Thu, 01 Apr 2021 09:39:04 +0000
-Message-ID: <118136.merged.1617269944@nixpkgs.nixlore.dev>
-In-Reply-To: <118136@nixpkgs.nixlore.dev>
-References: <118136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 247.3 -> 247.6
+Date: Thu, 01 Apr 2021 09:45:10 +0000
+Message-ID: <118202.rc605520550@nixpkgs.nixlore.dev>
+In-Reply-To: <118202.rc605477974@nixpkgs.nixlore.dev>
+References: <118202@nixpkgs.nixlore.dev> <118202.rc605477974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118136
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118202#discussion_r605520550
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 130a7801f0d2e86a107207ac574a7fdc23d3a64d.
+> diff --git a/pkgs/os-specific/linux/systemd/0019-Revert-pkg-config-prefix-is-not-really-configurable-.patch b/pkgs/os-specific/linux/systemd/0019-Revert-pkg-config-prefix-is-not-really-configurable-.patch
+> @@ -1,4 +1,4 @@
+> -From cd5b1075499b8498d9c700a317ad11a3199c447a Mon Sep 17 00:00:00 2001
+> +From ba59e81758c3ae0382ee491181869ae4338a0f22 Mon Sep 17 00:00:00 2001
+
+No. It still sets prefix.
