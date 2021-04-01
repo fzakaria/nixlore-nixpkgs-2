@@ -1,33 +1,35 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] devpi-client: check-manifest and pkginfo needed at runtime
-Date: Thu, 01 Apr 2021 19:13:02 +0000
-Message-ID: <118278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] devpi-client: check-manifest and pkginfo needed at runtime
+Date: Thu, 01 Apr 2021 19:13:03 +0000
+Message-ID: <118278.patch.5759b6f16d0c@nixpkgs.nixlore.dev>
+In-Reply-To: <118278@nixpkgs.nixlore.dev>
+References: <118278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118278/commits/5759b6f16d0c7fb2a12c579a563b63a2c2830764
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This packages are required by the devpi upload command.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118278
-base-commit: f67748ecda572f0c2e627fec16ae4226614d29c6
+ pkgs/development/tools/devpi-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/devpi-client/default.nix b/pkgs/development/tools/devpi-client/default.nix
+index 5905e05d0710..5bca87337714 100644
+--- a/pkgs/development/tools/devpi-client/default.nix
++++ b/pkgs/development/tools/devpi-client/default.nix
+@@ -32,9 +32,9 @@ buildPythonApplication rec {
+     sha256 = "74ff365efeaa7b78c9eb7f6d7bd349ccd6252a6cdf879bcb4137ee5ff0fb127a";
+   };
+ 
+-  buildInputs = [ glibcLocales pkginfo check-manifest ];
++  buildInputs = [ glibcLocales ];
+ 
+-  propagatedBuildInputs = [ py devpi-common pluggy setuptools ];
++  propagatedBuildInputs = [ py devpi-common pluggy setuptools check-manifest pkginfo ];
+ 
+   checkInputs = [
+     pytest pytest-flake8 webtest mock
