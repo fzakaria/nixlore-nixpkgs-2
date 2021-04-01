@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE Applications has been renamed to KDE Gear
-Date: Thu, 01 Apr 2021 07:43:49 +0000
-Message-ID: <118189.c811716195@nixpkgs.nixlore.dev>
-In-Reply-To: <118189@nixpkgs.nixlore.dev>
-References: <118189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sphinx_rtd_theme: 0.4.3 -> 0.5.1
+Date: Thu, 01 Apr 2021 07:45:17 +0000
+Message-ID: <118180.rc605443883@nixpkgs.nixlore.dev>
+In-Reply-To: <118180.patch.784242967724@nixpkgs.nixlore.dev>
+References: <118180@nixpkgs.nixlore.dev> <118180.patch.784242967724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118189#issuecomment-811716195
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118180#discussion_r605443883
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-related is the issue regarding `kdeApplications` being removed from top-level https://github.com/NixOS/nixpkgs/issues/117542
+> diff --git a/pkgs/development/python-modules/sphinx_rtd_theme/default.nix b/pkgs/development/python-modules/sphinx_rtd_theme/default.nix
+> @@ -8,25 +8,26 @@
+> [...]
+> -    sha256 = "728607e34d60456d736cc7991fd236afb828b21b82f956c5ea75f94c8414040a";
+> +    sha256 = "19c31qhfiqbm6y7mamglrc2mc7l6n4lasb8jry01lc67l3nqk9pd";
+>    };
+>  
+>    propagatedBuildInputs = [ sphinx ];
+>  
+>    checkInputs = [ readthedocs-sphinx-ext pytest ];
+> +  CI=1;
+
+Can we export this variable where it is required?
