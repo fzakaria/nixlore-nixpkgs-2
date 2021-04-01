@@ -1,54 +1,31 @@
-From: "afontaine" <afontaine@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] buildMix: fix: initial try
-Date: Thu, 01 Apr 2021 20:19:06 +0000
-Message-ID: <112477.c812148802@nixpkgs.nixlore.dev>
-In-Reply-To: <112477@nixpkgs.nixlore.dev>
-References: <112477@nixpkgs.nixlore.dev>
+Date: Thu, 01 Apr 2021 23:07:45 +0000
+Message-ID: <112477.rc605992706@nixpkgs.nixlore.dev>
+In-Reply-To: <112477.rc605917075@nixpkgs.nixlore.dev>
+References: <112477@nixpkgs.nixlore.dev> <112477.rc605917075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477#issuecomment-812148802
-X-GitHub-Login: afontaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477#discussion_r605992706
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is awesome @happysalada! I've managed to use it to (sloppily) get elixir-ls packaged! It is kind of a special case, as it relies on some custom release tasks...
+> diff --git a/pkgs/development/beam-modules/mix-release.nix b/pkgs/development/beam-modules/mix-release.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +  fixupPhase = ''
+> +    runHook preFixup
+> +    rm $out/bin/${pname}.bat # windows file
+> +    # contains secrets and should not be in the nix store
+> +    # TODO document how to handle RELEASE_COOKIE
+> +    # secrets should not be in the nix store.
+> +    # This is only used for connecting multiple nodes
+> +    rm $out/releases/COOKIE
 
-For your own testing purposes, my derivation is below:
-
-```nix
-        erlangPackages.mixRelease {
-          pname = "elixir-ls";
-          version = "v0.6.5";
-          src = pkgs.fetchFromGitHub {
-            owner = "elixir-lsp";
-            repo = "elixir-ls";
-            rev = "v0.6.5";
-            sha256 = "sha256-3M0M/L2m9P9YYngCHcQBhnRPgr23Esj1Foyl2kQDJ2Y=";
-          };
-          installPhase = ''
-            runHook preInstall
-            mkdir -p $out/bin
-            mix do compile --no-deps-check, elixir_ls.release -o "$out/bin"
-
-            touch $out/bin/elixir-ls.bat
-
-            mkdir -p $out/releases
-            touch $out/releases/COOKIE
-
-            mv "$out/bin/language_server.sh" "$out/bin/elixir-ls"
-            runHook postInstall
-          '';
-          mixDeps = erlangPackages.fetchMixDeps {
-            pname = "elixir-ls-deps";
-            version = "v0.6.5";
-            src = pkgs.fetchFromGitHub {
-              owner = "elixir-lsp";
-              repo = "elixir-ls";
-              rev = "v0.6.5";
-              sha256 = "sha256-3M0M/L2m9P9YYngCHcQBhnRPgr23Esj1Foyl2kQDJ2Y=";
-            };
-            sha256 = "fXdo/hKEMJVqZGbKgP8bcCsmlQT/4lO9YM5AdQo7G08=";
-          };
-        }
-```
+it's awesome that you are interested in elixir-ls. 
+For reference, somebody when through the pain of making a release for it here
+https://github.com/hauleth/nix-elixir/blob/master/lib/elixir-ls.nix
+Perhaps you can get inspiration from this.
+Thanks for the heads up in those calls failing. I'm having a look.
