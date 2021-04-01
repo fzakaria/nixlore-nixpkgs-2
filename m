@@ -1,31 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant: test homematic component
-Date: Thu, 01 Apr 2021 11:49:23 +0000
-Message-ID: <118233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant: test homematic component
+Date: Thu, 01 Apr 2021 11:49:24 +0000
+Message-ID: <118233.patch.bd5c92ef89bd@nixpkgs.nixlore.dev>
+In-Reply-To: <118233@nixpkgs.nixlore.dev>
+References: <118233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118233/commits/bd5c92ef89bd9008d1c22fb829d8d572e6f321af
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118233
-base-commit: e8c1d93f49ab0c7b23ba25e0338d052042b88a66
+ pkgs/servers/home-assistant/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 09ea7dae554f..5eb224b6ba77 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -226,6 +226,7 @@ in with py.pkgs; buildPythonApplication rec {
+     "history_stats"
+     "homekit_controller"
+     "homeassistant"
++    "homematic"
+     "html5"
+     "http"
+     "hue"
