@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam-krb5: 4.9 -> 4.10
-Date: Thu, 01 Apr 2021 17:31:33 +0000
-Message-ID: <118265.c812060090@nixpkgs.nixlore.dev>
-In-Reply-To: <118265@nixpkgs.nixlore.dev>
-References: <118265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dhcpcd: Fix patch url
+Date: Thu, 01 Apr 2021 17:31:35 +0000
+Message-ID: <118264.c812060117@nixpkgs.nixlore.dev>
+In-Reply-To: <118264@nixpkgs.nixlore.dev>
+References: <118264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118265#issuecomment-812060090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118264#issuecomment-812060117
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
