@@ -1,15 +1,20 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freecad: disable spaceNav by default due to segfault
-Date: Thu, 01 Apr 2021 14:27:34 +0000
-Message-ID: <118252.merged.1617287254@nixpkgs.nixlore.dev>
-In-Reply-To: <118252@nixpkgs.nixlore.dev>
-References: <118252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.HAP-python: 3.4.0 -> 3.4.1
+Date: Thu, 01 Apr 2021 14:29:55 +0000
+Message-ID: <118234.c811947816@nixpkgs.nixlore.dev>
+In-Reply-To: <118234@nixpkgs.nixlore.dev>
+References: <118234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118252
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118234#issuecomment-811947816
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ed640467296547e1d298ec4087c08165699c6dd.
+Result of `nixpkgs-review pr 118234` at 66b35b53 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.HAP-python
+- python39Packages.HAP-python
