@@ -1,17 +1,40 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `services.nsd.keys` is broken
-Date: Thu, 01 Apr 2021 12:54:38 +0000
-Message-ID: <118140.c811887062@nixpkgs.nixlore.dev>
-In-Reply-To: <118140@nixpkgs.nixlore.dev>
-References: <118140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/moodle-dl: init module
+Date: Thu, 01 Apr 2021 12:55:58 +0000
+Message-ID: <118192.rc605635377@nixpkgs.nixlore.dev>
+In-Reply-To: <118192.patch.f063bceb82e1@nixpkgs.nixlore.dev>
+References: <118192@nixpkgs.nixlore.dev> <118192.patch.f063bceb82e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118140#issuecomment-811887062
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118192#discussion_r605635377
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @davidtwco,
+> diff --git a/nixos/modules/services/networking/moodle-dl.nix b/nixos/modules/services/networking/moodle-dl.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +
+> +    users.extraUsers.moodle = {
+> +      isNormalUser = false;
+> +      home = cfg.directory;
+> +      createHome = true;
 
-Thanks, for the bug report. This one however is not an easy one to fix. Maybe it can create dummy files in the build env before the check takes place. If this does not work however, we can only disable the check if an external file might be used somewhere. I will look into it, but this might take some time.
+This isn't ideal. See https://github.com/NixOS/nixpkgs/pull/115332#issuecomment-792287827 for an explanation.
+
+You might want to consider modifying your `systemd.services.moodle-dl.serviceConfig` to look like this instead:
+
+```
+      serviceConfig = mkMerge [
+        {
+          Type = "oneshot";
+          User = config.users.users.moodle.name;
+          WorkingDirectory = cfg.directory;
+        }
+        (mkIf (cfg.directory == "/var/lib/moodle-dl") { StateDirectory = "moodle"; })
+      ];
+```
