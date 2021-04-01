@@ -1,85 +1,52 @@
 From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/37] tmsu: add darwin build
-Date: Thu, 01 Apr 2021 17:44:11 +0000
-Message-ID: <118269.patch.cdc642f008fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/37] docs: add FUSE packaging tip for Darwin
+Date: Thu, 01 Apr 2021 17:44:12 +0000
+Message-ID: <118269.patch.80651c123ee9@nixpkgs.nixlore.dev>
 In-Reply-To: <118269@nixpkgs.nixlore.dev>
 References: <118269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118269/commits/cdc642f008fc06eeb6d51561a120c21330924819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118269/commits/80651c123ee99f36f478e4248024a0e53ac7ada7
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additionally,
-
-- remove libfuse dependency
-
-  TMSU doesn't depend on libfuse and instead uses go-fuse, a pure go
-  reimplementation.
-
-- upgrade go-fuse
-
-  The latest go-fuse release added support for recent versions of
-  macFUSE.
 ---
- pkgs/tools/filesystems/tmsu/default.nix | 12 +++++++-----
- pkgs/tools/filesystems/tmsu/deps.nix    |  4 ++--
- 2 files changed, 9 insertions(+), 7 deletions(-)
+ doc/builders/packages/fuse.section.md | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
-diff --git a/pkgs/tools/filesystems/tmsu/default.nix b/pkgs/tools/filesystems/tmsu/default.nix
-index 1eac3e03ec92..aa3057202c74 100644
---- a/pkgs/tools/filesystems/tmsu/default.nix
-+++ b/pkgs/tools/filesystems/tmsu/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoPackage, fetchFromGitHub, fuse, installShellFiles }:
-+{ lib, buildGoPackage, fetchFromGitHub, installShellFiles }:
- 
- buildGoPackage rec {
-   pname = "tmsu";
-@@ -14,7 +14,6 @@ buildGoPackage rec {
- 
-   goDeps = ./deps.nix;
- 
--  buildInputs = [ fuse ];
-   nativeBuildInputs = [ installShellFiles ];
- 
-   preBuild = ''
-@@ -24,7 +23,10 @@ buildGoPackage rec {
-   '';
- 
-   postInstall = ''
--    mv $out/bin/{TMSU,tmsu}
-+    # can't do "mv TMSU tmsu" on case-insensitive filesystems
-+    mv $out/bin/{TMSU,tmsu.tmp}
-+    mv $out/bin/{tmsu.tmp,tmsu}
+diff --git a/doc/builders/packages/fuse.section.md b/doc/builders/packages/fuse.section.md
+index 5603481115e7..eb0023fcbc3e 100644
+--- a/doc/builders/packages/fuse.section.md
++++ b/doc/builders/packages/fuse.section.md
+@@ -17,3 +17,29 @@ following, it's a likely sign that you need to have macFUSE installed.
+     Referenced from: /nix/store/w8bi72bssv0bnxhwfw3xr1mvn7myf37x-sshfs-fuse-2.10/bin/sshfs
+     Reason: image not found
+     [1]    92299 abort      /nix/store/w8bi72bssv0bnxhwfw3xr1mvn7myf37x-sshfs-fuse-2.10/bin/sshfs
 +
-     cp src/misc/bin/* $out/bin/
-     installManPage src/misc/man/tmsu.1
-     installShellCompletion --zsh src/misc/zsh/_tmsu
-@@ -34,7 +36,7 @@ buildGoPackage rec {
-     homepage    = "http://www.tmsu.org";
-     description = "A tool for tagging your files using a virtual filesystem";
-     maintainers = with maintainers; [ pSub ];
--    license     = licenses.gpl3;
--    platforms   = platforms.linux;
-+    license     = licenses.gpl3Plus;
-+    platforms   = platforms.unix;
-   };
- }
-diff --git a/pkgs/tools/filesystems/tmsu/deps.nix b/pkgs/tools/filesystems/tmsu/deps.nix
-index 90e64b434c4a..7dee6324b672 100644
---- a/pkgs/tools/filesystems/tmsu/deps.nix
-+++ b/pkgs/tools/filesystems/tmsu/deps.nix
-@@ -5,8 +5,8 @@
-     fetch = {
-       type = "git";
-       url = "https://github.com/hanwen/go-fuse";
--      rev = "730713460d4fc41afdc2533bd37ff60c94c0c586";
--      sha256 = "1y44d08fxyis99s6jxdr6dbbw5kv3wb8lkhq3xmr886i4w41lz03";
-+      rev = "0f728ba15b38579efefc3dc47821882ca18ffea7";
-+      sha256 = "05ymw2pp58avf19wvi0cgdzqf3d88k1jdf6ldj4hmhbkm3waqf7l";
-     };
-   }
-   {
++Package maintainers may often encounter the following error when building FUSE
++packages on macOS:
++
++    checking for fuse.h... no
++    configure: error: No fuse.h found.
++
++This happens on autoconf based projects that uses `AC_CHECK_HEADERS` or
++`AC_CHECK_LIBS` to detect libfuse, and will occur even when the `fuse` package
++is included in `buildInputs`. It happens because libfuse headers throw an error
++on macOS if the `FUSE_USE_VERSION` macro is undefined. Many proejcts do define
++`FUSE_USE_VERSION`, but only inside C source files. This results in the above
++error at configure time because the configure script would attempt to compile
++sample FUSE programs without defining `FUSE_USE_VERSION`.
++
++There are two possible solutions for this problem in Nixpkgs:
++
++1. Pass `FUSE_USE_VERSION` to the configure script by adding
++   `CFLAGS=-DFUSE_USE_VERSION=25` in `configureFlags`. The actual value would
++   have to match the definition used in the upstream source code.
++2. Remove `AC_CHECK_HEADERS` / `AC_CHECK_LIBS` for libfuse.
++
++However, a better solution might be to fix the build script upstream to use
++`PKG_CHECK_MODULES` instead. This approach wouldn't suffer from the problem that
++`AC_CHECK_HEADERS`/`AC_CHECK_LIBS` has at the price of introducing a dependency
++on pkg-config.
