@@ -1,106 +1,181 @@
 From: "Alexander Rezvov" <rezvov@majordomo.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/dhcpd: add following option: maxLeaseTime, defaultLeaseTime, logFacility and ddnsUpdateStyle
-Date: Thu, 01 Apr 2021 10:12:31 +0000
-Message-ID: <118224.patch.aaef3406a58a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/dhcpd: run nixfmt
+Date: Thu, 01 Apr 2021 10:12:32 +0000
+Message-ID: <118224.patch.e60e408782b4@nixpkgs.nixlore.dev>
 In-Reply-To: <118224@nixpkgs.nixlore.dev>
 References: <118224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118224/commits/aaef3406a58abc4cf6359d342d8df7afd9349c55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118224/commits/e60e408782b4d287db86d5f234f2d748009db213
 X-GitHub-Login: arezvov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/dhcpd.nix | 69 +++++++++++++++++++--
- 1 file changed, 65 insertions(+), 4 deletions(-)
+ nixos/modules/services/networking/dhcpd.nix | 94 +++++++++++----------
+ 1 file changed, 49 insertions(+), 45 deletions(-)
 
 diff --git a/nixos/modules/services/networking/dhcpd.nix b/nixos/modules/services/networking/dhcpd.nix
-index 8966deac76cb..69c34df8b38d 100644
+index 69c34df8b38d..500d27495c5b 100644
 --- a/nixos/modules/services/networking/dhcpd.nix
 +++ b/nixos/modules/services/networking/dhcpd.nix
-@@ -9,11 +9,11 @@ let
+@@ -7,8 +7,8 @@ let
+   cfg4 = config.services.dhcpd4;
+   cfg6 = config.services.dhcpd6;
  
-   writeConfig = cfg: pkgs.writeText "dhcpd.conf"
-     ''
--      default-lease-time 600;
--      max-lease-time 7200;
-+      default-lease-time ${toString cfg.defaultLeaseTime};
-+      max-lease-time ${toString cfg.maxLeaseTime};
+-  writeConfig = cfg: pkgs.writeText "dhcpd.conf"
+-    ''
++  writeConfig = cfg:
++    pkgs.writeText "dhcpd.conf" ''
+       default-lease-time ${toString cfg.defaultLeaseTime};
+       max-lease-time ${toString cfg.maxLeaseTime};
        ${optionalString (!cfg.authoritative) "not "}authoritative;
--      ddns-update-style interim;
--      log-facility local1; # see dhcpd.nix
-+      ddns-update-style ${cfg.ddnsUpdateStyle};
-+      log-facility ${cfg.logFacility}; # see dhcpd.nix
+@@ -17,39 +17,45 @@ let
  
        ${cfg.extraConfig}
  
-@@ -186,6 +186,67 @@ let
-       '';
-     };
+-      ${lib.concatMapStrings
+-          (machine: ''
+-            host ${machine.hostName} {
+-              hardware ethernet ${machine.ethernetAddress};
+-              fixed-address ${machine.ipAddress};
+-            }
+-          '')
+-          cfg.machines
+-      }
++      ${lib.concatMapStrings (machine: ''
++        host ${machine.hostName} {
++          hardware ethernet ${machine.ethernetAddress};
++          fixed-address ${machine.ipAddress};
++        }
++      '') cfg.machines}
+     '';
  
-+    ddnsUpdateStyle = mkOption {
-+      type = types.enum [ "ad-hoc" "interim" "none" ];
-+      default = "interim";
-+      description = ''
-+        The ddns-update-style statement is only meaningful in the outer scope
-+        it is evaluated once after reading the dhcpd.conf file, rather than each
-+        time a client is assigned an IP address, so there is no way to use
-+        different DNS update styles for different clients.
-+      '';
-+    };
+-  dhcpdService = postfix: cfg: optionalAttrs cfg.enable {
+-    "dhcpd${postfix}" = {
+-      description = "DHCPv${postfix} server";
+-      wantedBy = [ "multi-user.target" ];
+-      after = [ "network.target" ];
+-
+-      preStart = ''
+-        mkdir -m 755 -p ${cfg.stateDir}
+-        chown dhcpd:nogroup ${cfg.stateDir}
+-        touch ${cfg.stateDir}/dhcpd.leases
+-      '';
++  dhcpdService = postfix: cfg:
++    optionalAttrs cfg.enable {
++      "dhcpd${postfix}" = {
++        description = "DHCPv${postfix} server";
++        wantedBy = [ "multi-user.target" ];
++        after = [ "network.target" ];
 +
-+    defaultLeaseTime = mkOption {
-+      type = types.int;
-+      default = 600;
-+      description = ''
-+        Time should be the length in seconds that will be assigned to a lease
-+        if the client requesting the lease does not ask for a specific expiration time.
-+      '';
-+    };
-+
-+    maxLeaseTime = mkOption {
-+      type = types.int;
-+      default = 7200;
-+      description = ''
-+        Time should be the maximum length in seconds that will be assigned to a lease.
-+      '';
-+    };
-+
-+    logFacility = mkOption {
-+      type = types.enum [
-+        "auth"
-+        "authpriv"
-+        "cron"
-+        "daemon"
-+        "ftp"
-+        "kern"
-+        "lpr"
-+        "mail"
-+        "mark"
-+        "news"
-+        "ntp"
-+        "security"
-+        "syslog"
-+        "user"
-+        "uucp"
-+        "lo‐cal0"
-+        "local0"
-+        "local1"
-+        "local2"
-+        "local3"
-+        "local4"
-+        "local5"
-+        "local6"
-+        "local7"
-+      ];
-+      default = "local1";
-+      description = ''
-+        This statement causes the DHCP server to do all of its logging on the
-+        specified log facility once the dhcpd.conf file has been read.
-+      '';
-+    };
++        preStart = ''
++          mkdir -m 755 -p ${cfg.stateDir}
++          chown dhcpd:nogroup ${cfg.stateDir}
++          touch ${cfg.stateDir}/dhcpd.leases
++        '';
+ 
+-      serviceConfig =
+-        let
+-          configFile = if cfg.configFile != null then cfg.configFile else writeConfig cfg;
+-          args = [ "@${pkgs.dhcp}/sbin/dhcpd" "dhcpd${postfix}" "-${postfix}"
+-                   "-pf" "/run/dhcpd${postfix}/dhcpd.pid"
+-                   "-cf" "${configFile}"
+-                   "-lf" "${cfg.stateDir}/dhcpd.leases"
+-                   "-user" "dhcpd" "-group" "nogroup"
+-                 ] ++ cfg.extraFlags
+-                   ++ cfg.interfaces;
++        serviceConfig = let
++          configFile =
++            if cfg.configFile != null then cfg.configFile else writeConfig cfg;
++          args = [
++            "@${pkgs.dhcp}/sbin/dhcpd"
++            "dhcpd${postfix}"
++            "-${postfix}"
++            "-pf"
++            "/run/dhcpd${postfix}/dhcpd.pid"
++            "-cf"
++            "${configFile}"
++            "-lf"
++            "${cfg.stateDir}/dhcpd.leases"
++            "-user"
++            "dhcpd"
++            "-group"
++            "nogroup"
++          ] ++ cfg.extraFlags ++ cfg.interfaces;
+ 
+         in {
+           ExecStart = concatMapStringsSep " " escapeShellArg args;
+@@ -58,8 +64,8 @@ let
+           RuntimeDirectory = [ "dhcpd${postfix}" ];
+           PIDFile = "/run/dhcpd${postfix}/dhcpd.pid";
+         };
++      };
+     };
+-  };
+ 
+   machineOpts = { ... }: {
+ 
+@@ -134,7 +140,7 @@ let
+ 
+     extraFlags = mkOption {
+       type = types.listOf types.str;
+-      default = [];
++      default = [ ];
+       description = ''
+         Additional command line flags to be passed to the dhcpd daemon.
+       '';
+@@ -151,7 +157,7 @@ let
+ 
+     interfaces = mkOption {
+       type = types.listOf types.str;
+-      default = ["eth0"];
++      default = [ "eth0" ];
+       description = ''
+         The interfaces on which the DHCP server should listen.
+       '';
+@@ -159,13 +165,15 @@ let
+ 
+     machines = mkOption {
+       type = with types; listOf (submodule machineOpts);
+-      default = [];
++      default = [ ];
+       example = [
+-        { hostName = "foo";
++        {
++          hostName = "foo";
+           ethernetAddress = "00:16:76:9a:32:1d";
+           ipAddress = "192.168.1.10";
+         }
+-        { hostName = "bar";
++        {
++          hostName = "bar";
+           ethernetAddress = "00:19:d1:1d:c4:9a";
+           ipAddress = "192.168.1.11";
+         }
+@@ -249,13 +257,10 @@ let
+     };
    };
  
- in
+-in
++in {
+ 
+-{
+-
+-  imports = [
+-    (mkRenamedOptionModule [ "services" "dhcpd" ] [ "services" "dhcpd4" ])
+-  ];
++  imports =
++    [ (mkRenamedOptionModule [ "services" "dhcpd" ] [ "services" "dhcpd4" ]) ];
+ 
+   ###### interface
+ 
+@@ -266,7 +271,6 @@ in
+ 
+   };
+ 
+-
+   ###### implementation
+ 
+   config = mkIf (cfg4.enable || cfg6.enable) {
