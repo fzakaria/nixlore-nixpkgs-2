@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.HAP-python: 3.4.0 -> 3.4.1
-Date: Thu, 01 Apr 2021 16:44:23 +0000
-Message-ID: <118234.r626459830@nixpkgs.nixlore.dev>
-In-Reply-To: <118234@nixpkgs.nixlore.dev>
-References: <118234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svkbd: init at 0.3
+Date: Thu, 01 Apr 2021 16:58:20 +0000
+Message-ID: <118167.merged.1617296300@nixpkgs.nixlore.dev>
+In-Reply-To: <118167@nixpkgs.nixlore.dev>
+References: <118167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118234#pullrequestreview-626459830
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118167
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as b7db70cea63008bfaf8280a6487150f642c165cc.
