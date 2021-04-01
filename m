@@ -1,53 +1,54 @@
 From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/37] jmtpfs: add darwin build
-Date: Thu, 01 Apr 2021 17:44:07 +0000
-Message-ID: <118269.patch.6382f577bbb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/37] moosefs: add darwin build
+Date: Thu, 01 Apr 2021 17:44:08 +0000
+Message-ID: <118269.patch.8e71a4574f21@nixpkgs.nixlore.dev>
 In-Reply-To: <118269@nixpkgs.nixlore.dev>
 References: <118269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118269/commits/6382f577bbb287fbc7cd24c650968c7984d9d859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118269/commits/8e71a4574f2121200a6aa5294bf3b54277630931
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/jmtpfs/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/tools/filesystems/moosefs/default.nix | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/filesystems/jmtpfs/default.nix b/pkgs/tools/filesystems/jmtpfs/default.nix
-index a9d3c40aae31..8589abffc77d 100644
---- a/pkgs/tools/filesystems/jmtpfs/default.nix
-+++ b/pkgs/tools/filesystems/jmtpfs/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, pkg-config, file, fuse, libmtp }:
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, pkg-config, file, fuse, libmtp }:
+diff --git a/pkgs/tools/filesystems/moosefs/default.nix b/pkgs/tools/filesystems/moosefs/default.nix
+index e38b040ec0d0..ee0d5eedc921 100644
+--- a/pkgs/tools/filesystems/moosefs/default.nix
++++ b/pkgs/tools/filesystems/moosefs/default.nix
+@@ -24,14 +24,30 @@ stdenv.mkDerivation rec {
+   buildInputs =
+     [ fuse libpcap zlib python ];
  
- let version = "0.5"; in
- stdenv.mkDerivation {
-@@ -12,14 +12,22 @@ stdenv.mkDerivation {
-     owner = "JasonFerrara";
-   };
- 
-+  patches = [
-+    # Fix Darwin build (https://github.com/JasonFerrara/jmtpfs/pull/12)
-+    (fetchpatch {
-+      url = "https://github.com/JasonFerrara/jmtpfs/commit/b89084303477d1bc4dc9a887ba9cdd75221f497d.patch";
-+      sha256 = "0s7x3jfk8i86rd5bwhj7mb1lffcdlpj9bd7b41s1768ady91rb29";
-+    })
-+  ];
++  buildFlags = lib.optionals stdenv.isDarwin [ "CPPFLAGS=-UHAVE_STRUCT_STAT_ST_BIRTHTIME" ];
 +
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ file fuse libmtp ];
++  # Fix the build on macOS with macFUSE installed
++  postPatch = lib.optionalString stdenv.isDarwin ''
++    substituteInPlace configure --replace \
++      "/usr/local/lib/pkgconfig" "/nonexistent"
++  '';
++
++  preBuild = lib.optional stdenv.isDarwin ''
++    substituteInPlace config.h --replace \
++      "#define HAVE_STRUCT_STAT_ST_BIRTHTIME 1" \
++      "#undef HAVE_STRUCT_STAT_ST_BIRTHTIME"
++  '';
++
+   postInstall = ''
+     substituteInPlace $out/sbin/mfscgiserv --replace "datapath=\"$out" "datapath=\""
+   '';
  
++  doCheck = true;
++
    meta = with lib; {
-     description = "A FUSE filesystem for MTP devices like Android phones";
-     homepage = "https://github.com/JasonFerrara/jmtpfs";
--    license = licenses.gpl3;
+     homepage = "https://moosefs.com";
+     description = "Open Source, Petabyte, Fault-Tolerant, Highly Performing, Scalable Network Distributed File System";
 -    platforms = platforms.linux;
-+    license = licenses.gpl3Only;
 +    platforms = platforms.unix;
-     maintainers = [ maintainers.coconnor ];
+     license = licenses.gpl2;
+     maintainers = [ maintainers.mfossen ];
    };
- }
