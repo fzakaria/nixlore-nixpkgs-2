@@ -1,32 +1,35 @@
-From: "xdHampus" <xdHampus@users.noreply.github.com>
+From: "xdHampus" <16954508+xdHampus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] quich: init at 3.1.0
-Date: Thu, 01 Apr 2021 21:56:14 +0000
-Message-ID: <118286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add xdhampus
+Date: Thu, 01 Apr 2021 21:56:15 +0000
+Message-ID: <118286.patch.b6630e76a5ce@nixpkgs.nixlore.dev>
+In-Reply-To: <118286@nixpkgs.nixlore.dev>
+References: <118286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118286/commits/b6630e76a5ce72606baada3a0fc8c86156cf2ae9
 X-GitHub-Login: xdHampus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Wanted a calculator that was somewhat capable but easy to use.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118286
-base-commit: bc0144e5c9bad2e26ce15b6b75c6efc50a920889
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 89c506688a77..01a90266e924 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10470,6 +10470,12 @@
+     githubId = 13489144;
+     name = "Calle Rosenquist";
+   };
++  xdhampus = {
++    name = "Hampus";
++    email = "16954508+xdHampus@users.noreply.github.com";
++    github = "xdHampus";
++    githubId = 16954508;
++  };
+   xe = {
+     email = "me@christine.website";
+     github = "Xe";
