@@ -1,34 +1,36 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "dshkyra" <dshkyra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] dhcpcd: correct patch url
-Date: Thu, 01 Apr 2021 17:05:09 +0000
-Message-ID: <118264.patch.c9d941a74576@nixpkgs.nixlore.dev>
-In-Reply-To: <118264@nixpkgs.nixlore.dev>
-References: <118264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pam-krb5: 4.9 -> 4.10
+Date: Thu, 01 Apr 2021 17:06:44 +0000
+Message-ID: <118265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118264/commits/c9d941a745763ba87cbe8635fab2f3fdbd02173e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118265
 X-GitHub-Login: dshkyra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/dhcpcd/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Fix #118254.
 
-diff --git a/pkgs/tools/networking/dhcpcd/default.nix b/pkgs/tools/networking/dhcpcd/default.nix
-index 55a5bff4ec9e..cc1bad106f75 100644
---- a/pkgs/tools/networking/dhcpcd/default.nix
-+++ b/pkgs/tools/networking/dhcpcd/default.nix
-@@ -24,8 +24,9 @@ stdenv.mkDerivation rec {
- 
-   patches = [
-     (fetchpatch {
--      url = "https://roy.marples.name/git/dhcpcd/patch/?id=114870290a8d3d696bc4049c32eef3eed03d6070";
--      sha256 = "sha256-h1gg1QDi0pL0Qj+ld8Rb2trbsFmBI3XPxfX+/T5d0nA=";
-+      name = "?id=114870290a8d3d696bc4049c32eef3eed03d6070";
-+      url = "https://roy.marples.name/git/dhcpcd/commitdiff_plain/114870290a8d3d696bc4049c32eef3eed03d6070";
-+      sha256 = "0kzpwjh2gzvl5lvlnw6lis610p67nassk3apns68ga2pyxlky8qb";
-     })
-   ];
- 
+Change pam-krb5 version to 4.10 as
+https://archives.eyrie.org/software/kerberos/pam-krb5-4.9.tar.gz
+doesn't exists anymore.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118265
+base-commit: 682e8ac40949f9114f6fd2a2459aec3ca22c2d4e
