@@ -1,29 +1,35 @@
-From: "kmein" <kmein@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/moodle-dl: init module
-Date: Thu, 01 Apr 2021 14:12:37 +0000
-Message-ID: <118192.rc605690788@nixpkgs.nixlore.dev>
-In-Reply-To: <118192.rc605635377@nixpkgs.nixlore.dev>
-References: <118192@nixpkgs.nixlore.dev> <118192.rc605635377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-quick-stats: 2.1.6 -> 2.1.7
+Date: Thu, 01 Apr 2021 14:13:28 +0000
+Message-ID: <118214.r626313362@nixpkgs.nixlore.dev>
+In-Reply-To: <118214@nixpkgs.nixlore.dev>
+References: <118214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118192#discussion_r605690788
-X-GitHub-Login: kmein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118214#pullrequestreview-626313362
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/moodle-dl.nix b/nixos/modules/services/networking/moodle-dl.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +
-> +    users.extraUsers.moodle = {
-> +      isNormalUser = false;
-> +      home = cfg.directory;
-> +      createHome = true;
+Approved.
 
-Thank you for clearing this up! I'll follow your suggestion, using `StateDirectory = "moodle-dl"` to avoid conflics with the moodle module.
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/118214#issuecomment-811928884)
+- [ ] all depending packages build
+- [x] tested on x86_64
 
-But does systemd guarantee that the StateDirectory will exist before ExecStartPre is run? (Which copies the configuration file to `cfg.directory`)
+```bash
+...~/nixpkgs]$ ../.cache/nixpkgs-review/pr-118214/results/git-quick-stats/bin/git-quick-stats
+ Generate:
+    1) Contribution stats (by author)
+    2) Contribution stats (by author) on a specific branch
+    3) Git changelogs (last 20 days)
+[...]
+Please enter a menu option or press Enter to exit.
+> ^C
+[...]
+```
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
