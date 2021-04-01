@@ -1,39 +1,83 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Vector: 0.12.1 -> 0.12.2
-Date: Thu, 01 Apr 2021 13:18:43 +0000
-Message-ID: <118247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vector: formatted with nixpkgs-fmt
+Date: Thu, 01 Apr 2021 13:18:44 +0000
+Message-ID: <118247.patch.1c32aa351622@nixpkgs.nixlore.dev>
+In-Reply-To: <118247@nixpkgs.nixlore.dev>
+References: <118247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118247/commits/1c32aa351622e69efbae377a5ef258c03ef470ea
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-just a version update.
-
-I'm pleased to say that It built on my darwin hardware with no errors!
-
-I ran the nixpkgs-fmt on the first commit, I hope that's not a problem
-
-@thoughtpolice in case you have time
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118247
-base-commit: 8a6f8f51d523806a68d2d3a9f7cccc7f8290cbf8
+ pkgs/tools/misc/vector/default.nix | 35 +++++++++++++++++++-----------
+ 1 file changed, 22 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/tools/misc/vector/default.nix b/pkgs/tools/misc/vector/default.nix
+index 6de64acfafc5..6c2641ccf4ab 100644
+--- a/pkgs/tools/misc/vector/default.nix
++++ b/pkgs/tools/misc/vector/default.nix
+@@ -1,8 +1,17 @@
+-{ stdenv, lib, fetchFromGitHub, rustPlatform, openssl, pkg-config, protobuf
+-, Security, libiconv, rdkafka, tzdata, coreutils, CoreServices
+-
+-, features ?
+-       ([ "jemallocator" "rdkafka" "rdkafka/dynamic_linking" ]
++{ stdenv
++, lib
++, fetchFromGitHub
++, rustPlatform
++, openssl
++, pkg-config
++, protobuf
++, Security
++, libiconv
++, rdkafka
++, tzdata
++, coreutils
++, CoreServices
++, features ? ([ "jemallocator" "rdkafka" "rdkafka/dynamic_linking" ]
+     ++ (lib.optional stdenv.targetPlatform.isUnix "unix")
+     ++ [ "sinks" "sources" "transforms" ])
+ }:
+@@ -12,20 +21,20 @@ rustPlatform.buildRustPackage rec {
+   version = "0.12.1";
+ 
+   src = fetchFromGitHub {
+-    owner  = "timberio";
+-    repo   = pname;
+-    rev    = "v${version}";
++    owner = "timberio";
++    repo = pname;
++    rev = "v${version}";
+     sha256 = "0sw05472znxmggckxjbrl3b8ky8nsw42xmrsb41p8z4q0aw115fd";
+   };
+ 
+   cargoSha256 = "0mfhrdqry6qrzfx5px1zqgfv5iqa186vl2yh290ibinkxy0x5fa9";
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl protobuf rdkafka ]
+-                ++ lib.optional stdenv.isDarwin [ Security libiconv coreutils CoreServices ];
++    ++ lib.optional stdenv.isDarwin [ Security libiconv coreutils CoreServices ];
+ 
+   # needed for internal protobuf c wrapper library
+-  PROTOC="${protobuf}/bin/protoc";
+-  PROTOC_INCLUDE="${protobuf}/include";
++  PROTOC = "${protobuf}/bin/protoc";
++  PROTOC_INCLUDE = "${protobuf}/include";
+ 
+   cargoBuildFlags = [ "--no-default-features" "--features" (lib.concatStringsSep "," features) ];
+   checkPhase = "TZDIR=${tzdata}/share/zoneinfo cargo test --no-default-features --features ${lib.concatStringsSep "," features} -- --test-threads 1";
+@@ -54,8 +63,8 @@ rustPlatform.buildRustPackage rec {
+ 
+   meta = with lib; {
+     description = "A high-performance logs, metrics, and events router";
+-    homepage    = "https://github.com/timberio/vector";
+-    license     = with licenses; [ asl20 ];
++    homepage = "https://github.com/timberio/vector";
++    license = with licenses; [ asl20 ];
+     maintainers = with maintainers; [ thoughtpolice happysalada ];
+   };
+ }
