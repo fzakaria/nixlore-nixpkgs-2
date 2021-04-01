@@ -1,15 +1,17 @@
-From: "dnr" <dnr@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gphotos-sync: init at 2.14.2
-Date: Thu, 01 Apr 2021 18:40:33 +0000
-Message-ID: <116570.c812097861@nixpkgs.nixlore.dev>
-In-Reply-To: <116570@nixpkgs.nixlore.dev>
-References: <116570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dockerTools.streamLayeredImage: add fakeRootCommands option
+Date: Thu, 01 Apr 2021 20:25:25 +0000
+Message-ID: <116749.c812151978@nixpkgs.nixlore.dev>
+In-Reply-To: <116749@nixpkgs.nixlore.dev>
+References: <116749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116570#issuecomment-812097861
-X-GitHub-Login: dnr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116749#issuecomment-812151978
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(I'm not sure of the etiquette here yet, am I supposed to always "re-request review" after responding to comments?)
+Could you add a test case?
+The test script is in `nixos/tests/docker-tools.nix` and you can add a new image in `pkgs/build-support/docker/examples.nix`.
+After that, your PR should be good for merging.
