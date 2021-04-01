@@ -1,17 +1,15 @@
-From: "benneti" <benneti@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-shell-extension-pop-shell: init at 1.0.0
-Date: Wed, 31 Mar 2021 20:16:34 +0000
-Message-ID: <102150.r625680327@nixpkgs.nixlore.dev>
-In-Reply-To: <102150@nixpkgs.nixlore.dev>
-References: <102150@nixpkgs.nixlore.dev>
+Subject: Re: PipeWire status tracking issue
+Date: Thu, 01 Apr 2021 12:12:34 +0000
+Message-ID: <102547.c811864367@nixpkgs.nixlore.dev>
+In-Reply-To: <102547@nixpkgs.nixlore.dev>
+References: <102547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102150#pullrequestreview-625680327
-X-GitHub-Login: benneti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-811864367
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Isn't a patch like 
-https://github.com/NixOS/nixpkgs/blob/b4f8e0120472735bd0d056f1e1c9c2a14408bdff/pkgs/desktops/gnome-3/extensions/pop-os-shell/fix-gjs.patch
-necessary?
+I hope you excuse me posting this here, but I am really frustrated with PipeWire on NixOS now. It has worked for some time, but stopped working and I don't understand why. If anyone is willing to help me, please head over to Discourse, at https://discourse.nixos.org/t/pipewire-pulse-cant-create-server-for-unix-device-or-resource-busy/12084. Thanks.
