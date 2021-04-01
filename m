@@ -1,29 +1,15 @@
-From: "ianthehenry" <ianthehenry@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Install of mercurial aborts with assertion failed (size_ < capacity_) in attr-set.hh
-Date: Sun, 28 Mar 2021 23:08:56 +0000
-Message-ID: <112465.c808975032@nixpkgs.nixlore.dev>
-In-Reply-To: <112465@nixpkgs.nixlore.dev>
-References: <112465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildMix: fix: initial try
+Date: Thu, 01 Apr 2021 13:33:39 +0000
+Message-ID: <112477.c811911509@nixpkgs.nixlore.dev>
+In-Reply-To: <112477@nixpkgs.nixlore.dev>
+References: <112477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112465#issuecomment-808975032
-X-GitHub-Login: ianthehenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477#issuecomment-811911509
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As an alternative workaround that doesn't require switching channels, you can do this:
-
-```
-$ cat ~/.config/nixpkgs/config.nix
-{
-  packageOverrides = pkgs: with pkgs; {
-      mercurialHack = pkgs.buildEnv {
-        name = "mercurial-workaround";
-        paths = [ mercurial ];
-      };
-    };
-}
-```
-
-Then `nix-env -iA nixpkgs.mercurialHack` instead of `nixpkgs.mercurial`.
+@SuperSandro2000 @Mic92 sorry to bother you with this. I don't know who the best person to ask is. I think this is ready to merge. If you have a moment, please take a look.
