@@ -1,15 +1,31 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [20.09] chromium: 89.0.4389.90 -> 89.0.4389.114
-Date: Thu, 01 Apr 2021 19:26:35 +0000
-Message-ID: <118246.c812121940@nixpkgs.nixlore.dev>
-In-Reply-To: <118246@nixpkgs.nixlore.dev>
-References: <118246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tests/croc: remove stdenv.lib
+Date: Thu, 01 Apr 2021 19:28:02 +0000
+Message-ID: <118279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118246#issuecomment-812121940
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118279
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's unfortunate but `error: unexpected end-of-file` is hopefully due to disk-space or inode limits (e.g. an issue when building with /tmp on tmpfs, IIRC). Anyway, huge thanks for trying to build it.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118279
+base-commit: b0854238b0ff8dd80573aa03cef8373dcb54cd0b
