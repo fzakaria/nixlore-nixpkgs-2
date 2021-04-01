@@ -1,13 +1,13 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fetchurl: check that `url` is a string
-Date: Thu, 01 Apr 2021 22:08:06 +0000
-Message-ID: <118283.rc605972351@nixpkgs.nixlore.dev>
+Date: Thu, 01 Apr 2021 22:08:46 +0000
+Message-ID: <118283.rc605972602@nixpkgs.nixlore.dev>
 In-Reply-To: <118283.rc605967173@nixpkgs.nixlore.dev>
 References: <118283@nixpkgs.nixlore.dev> <118283.rc605967173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118283#discussion_r605972351
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118283#discussion_r605972602
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +      (if lib.isString url then [url]
 > +       else throw "`url` is not a string")
 
-Empty `url` is the default.  We really want to throw something if neither is passed.
+Oh right, definitely.
