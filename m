@@ -1,44 +1,32 @@
-From: "Mrinal Purohit" <github@mrinalpurohit.in>
+From: "kmein" <kmein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-cloud-sdk: 332.0.0 -> 334.0.0
-Date: Thu, 01 Apr 2021 04:54:01 +0000
-Message-ID: <118191.patch.e5a281314939@nixpkgs.nixlore.dev>
-In-Reply-To: <118191@nixpkgs.nixlore.dev>
-References: <118191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/moodle-dl: init module
+Date: Thu, 01 Apr 2021 04:59:14 +0000
+Message-ID: <118192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118191/commits/e5a281314939cac5dfc0f7d8e3bfd69cb8c0fcea
-X-GitHub-Login: iAmMrinal0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118192
+X-GitHub-Login: kmein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/google-cloud-sdk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+This module was missing.
 
-diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
-index 1d70fa24fb5a..2ff2bf92f89b 100644
---- a/pkgs/tools/admin/google-cloud-sdk/default.nix
-+++ b/pkgs/tools/admin/google-cloud-sdk/default.nix
-@@ -21,18 +21,18 @@ let
-   sources = name: system: {
-     x86_64-darwin = {
-       url = "${baseUrl}/${name}-darwin-x86_64.tar.gz";
--      sha256 = "09jhcv0ysq37k06b4rw3f9w33spvkkxx7fydraikm3zzvy28l58x";
-+      sha256 = "0csgdmzr9h3vnqn8gxvgg2mnjzackkvrid1i55l2fqcad69h6w1k";
-     };
- 
-     x86_64-linux = {
-       url = "${baseUrl}/${name}-linux-x86_64.tar.gz";
--      sha256 = "1971fz8cv69y7kvirgw9n0xr7z9b1yyh4y43mg10lvv3glx46xcy";
-+      sha256 = "0gcxldk3c03dipbkj9yzaa4v1s6bf9zlwslvi8dv3s3kbljjd84b";
-     };
-   }.${system};
- 
- in stdenv.mkDerivation rec {
-   pname = "google-cloud-sdk";
--  version = "332.0.0";
-+  version = "334.0.0";
- 
-   src = fetchurl (sources "${pname}-${version}" stdenv.hostPlatform.system);
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118192
+base-commit: 46e4c824cb71fdc1119632faf5c20cc50fac54a4
