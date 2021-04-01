@@ -1,29 +1,31 @@
 From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] discourse: Add package and NixOS module
-Date: Thu, 01 Apr 2021 17:53:50 +0000
-Message-ID: <116074.c812072080@nixpkgs.nixlore.dev>
-In-Reply-To: <116074@nixpkgs.nixlore.dev>
-References: <116074@nixpkgs.nixlore.dev>
+Date: Thu, 01 Apr 2021 17:57:00 +0000
+Message-ID: <116074.rc605844735@nixpkgs.nixlore.dev>
+In-Reply-To: <116074.patch.642854055c43@nixpkgs.nixlore.dev>
+References: <116074@nixpkgs.nixlore.dev> <116074.patch.642854055c43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116074#issuecomment-812072080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116074#discussion_r605844735
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm interested by this module as well. I'm looking forward getting this to NixPkgs.
+> diff --git a/nixos/modules/services/web-apps/discourse.nix b/nixos/modules/services/web-apps/discourse.nix
+> @@ -0,0 +1,1079 @@
+> [...]
+> +
+> +  discourse-rake = pkgs.runCommandNoCC "discourse-rake" {
+> +    nativeBuildInputs = [ pkgs.makeWrapper ];
+> +  } ''
+> +    mkdir -p $out/bin
+> +    makeWrapper ${cfg.package.rubyEnv}/bin/rake $out/bin/discourse-rake \
+> +        ${lib.concatStrings (lib.mapAttrsToList (name: value: "--set ${name} '${value}' ") discourseEnv)} \
+> +        --prefix PATH : ${lib.makeBinPath discourseDeps} \
 
-----------------------------------
+~Is there a particular thing preventing us from wrapping the binary with these dependencies directly in the discourse package fixupPhase?~
 
-Apart from Flokli's comments, I was also a bit concerned about the v8 major version bump. I made a quick search in NixPkgs to see what's depending on that:
+Right, we need to inject `discourseEnv`, it can't happen in the package description :thinking: 
 
-```
-- proglodyte-wasm => seems abandonned
-- rq => active-ish, last updated in february 2020
-- There's a v8 R module
-- There's a libv8 ruby gem
-- plv8 => active-ish, last updated in July 2020
-```
-
-I don't see any widely used dependency here. Worst case scenario we'll break a leaf.
+I don't really like seeing some dependency injection happening here, but I don't see any other way to do that.
