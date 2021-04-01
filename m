@@ -1,15 +1,32 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jdk14 fails to build
-Date: Thu, 01 Apr 2021 12:16:30 +0000
-Message-ID: <117897.c811866216@nixpkgs.nixlore.dev>
-In-Reply-To: <117897@nixpkgs.nixlore.dev>
-References: <117897@nixpkgs.nixlore.dev>
+Subject: Re: onboard: No status icon in GNOME3
+Date: Thu, 01 Apr 2021 12:26:28 +0000
+Message-ID: <117942.c811871154@nixpkgs.nixlore.dev>
+In-Reply-To: <117942@nixpkgs.nixlore.dev>
+References: <117942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117897#issuecomment-811866216
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117942#issuecomment-811871154
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-openjdk11 from nixos-20.09 works for me too.
+Thanks @rhoriguchi, but I am a bit confused.
+
+> On Ubuntu it is installed an enabled by default.
+
+Indeed, it as called Ubuntu Appindicators and can be enabled/disables through Extensions application. For some reason i cannot see its status through its GNOME shell extensions page in Firefox, contrary to other system extensions.
+
+On NixOS i installed `appindicator` and some other extensions by including them in  `systemPackages`:
+```nix
+# configuration.nix
+{ config, pkgs, ... }:
+{ # ...
+  environment.systemPackages = [
+    pkgs.gnomeExtensions.appindicator
+    # ...
+  ];
+}
+```
+For other extensions this was enough, but apparently not for `appindicator`. Could you tell me what is missing exactly? I am not using home-manager.
