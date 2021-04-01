@@ -1,22 +1,17 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Miscellaneous metadata updates
-Date: Thu, 01 Apr 2021 12:16:55 +0000
-Message-ID: <118172.rc605607445@nixpkgs.nixlore.dev>
-In-Reply-To: <118172.rc605243105@nixpkgs.nixlore.dev>
-References: <118172@nixpkgs.nixlore.dev> <118172.rc605243105@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud-client fails to build on nixos-unstable
+Date: Thu, 01 Apr 2021 12:19:52 +0000
+Message-ID: <118173.c811867785@nixpkgs.nixlore.dev>
+In-Reply-To: <118173@nixpkgs.nixlore.dev>
+References: <118173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118172#discussion_r605607445
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118173#issuecomment-811867785
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/dstat/default.nix b/pkgs/os-specific/linux/dstat/default.nix
-> @@ -37,5 +37,6 @@ python3Packages.buildPythonApplication rec {
->      license = licenses.gpl2;
->      platforms = platforms.linux;
->      maintainers = with maintainers; [ ];
-> +    changelog = "https://raw.githubusercontent.com/dstat-real/dstat/v${version}/ChangeLog";
+Thanks for testing @jshholland, still compiling here :S
 
-`dool` is not in nixpkgs. Please only remove `dstat` once `dool` is availble.
+We can use https://nixpk.gs/pr-tracker.html?pr=118084 to track when  #118084 lands on nixos-unstable.
