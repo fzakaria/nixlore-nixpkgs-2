@@ -1,34 +1,75 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pymodbus: 2.4.0 -> 2.5.1
-Date: Thu, 01 Apr 2021 08:07:46 +0000
-Message-ID: <118210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pymodbus: 2.4.0 -> 2.5.1
+Date: Thu, 01 Apr 2021 08:07:47 +0000
+Message-ID: <118210.patch.9664242aadf5@nixpkgs.nixlore.dev>
+In-Reply-To: <118210@nixpkgs.nixlore.dev>
+References: <118210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118210/commits/9664242aadf58197e59cfe0f63895c1dbf7d80fa
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.5.1
-
-CHange log: https://github.com/riptideio/pymodbus/releases/tag/v2.5.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118210
-base-commit: b5e8919e566d18ec4d6c2a6a2d698cc8f012f009
+ .../python-modules/pymodbus/default.nix           | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pymodbus/default.nix b/pkgs/development/python-modules/pymodbus/default.nix
+index 76f2e9a9338b..9d524bfe946f 100644
+--- a/pkgs/development/python-modules/pymodbus/default.nix
++++ b/pkgs/development/python-modules/pymodbus/default.nix
+@@ -1,12 +1,15 @@
+ { lib
++, aiohttp
+ , asynctest
+ , buildPythonPackage
++, click
+ , fetchFromGitHub
+ , mock
++, prompt_toolkit
++, pygments
+ , pyserial
+ , pyserial-asyncio
+ , pytestCheckHook
+-, pythonOlder
+ , redis
+ , sqlalchemy
+ , tornado
+@@ -15,17 +18,21 @@
+ 
+ buildPythonPackage rec {
+   pname = "pymodbus";
+-  version = "2.4.0";
++  version = "2.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "riptideio";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0x0dv02shcc2yxxm9kvcbhip111sna74dvcfssxdzzy967vnq76v";
++    sha256 = "sha256-b85jfBZfMZtqtmID+tGBgOe9o0BbmBH83UV71lYAI5c=";
+   };
+ 
+   # Twisted asynchronous version is not supported due to a missing dependency
+   propagatedBuildInputs = [
++    aiohttp
++    click
++    prompt_toolkit
++    pygments
+     pyserial
+     pyserial-asyncio
+     tornado
+@@ -34,11 +41,9 @@ buildPythonPackage rec {
+   checkInputs = [
+     asynctest
+     mock
+-    pyserial-asyncio
+     pytestCheckHook
+     redis
+     sqlalchemy
+-    tornado
+     twisted
+   ];
+ 
