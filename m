@@ -1,31 +1,38 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] foo2zjs: 20180519 -> 20210116
-Date: Thu, 01 Apr 2021 18:48:47 +0000
-Message-ID: <118274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] foo2zjs: 20180519 -> 20210116; name -> pname
+Date: Thu, 01 Apr 2021 18:48:48 +0000
+Message-ID: <118274.patch.75853f8564dd@nixpkgs.nixlore.dev>
+In-Reply-To: <118274@nixpkgs.nixlore.dev>
+References: <118274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118274/commits/75853f8564ddf10940e438dba4dec99e012ee9d2
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118274
-base-commit: 540199893d51d13f59364471ac245c0a4475d29f
+ pkgs/misc/drivers/foo2zjs/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/misc/drivers/foo2zjs/default.nix b/pkgs/misc/drivers/foo2zjs/default.nix
+index e25deb4c7795..7302cfb25bcf 100644
+--- a/pkgs/misc/drivers/foo2zjs/default.nix
++++ b/pkgs/misc/drivers/foo2zjs/default.nix
+@@ -1,11 +1,12 @@
+ { lib, stdenv, fetchurl, foomatic-filters, bc, unzip, ghostscript, systemd, vim, time }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "foo2zjs-20180519";
++  pname = "foo2zjs";
++  version = "20210116";
+ 
+   src = fetchurl {
+-    url = "http://www.loegria.net/mirrors/foo2zjs/${name}.tar.gz";
+-    sha256 = "1rmw4jmxn2lqp124mapvnic0ma8ipyvisx2vj848mvad5g5w9x3z";
++    url = "http://www.loegria.net/mirrors/foo2zjs/foo2zjs-${version}.tar.gz";
++    sha256 = "14x3wizvncdy0xgvmcx541qanwb7bg76abygqy17bxycn1zh5r1x";
+   };
+ 
+   nativeBuildInputs = [ unzip ];
