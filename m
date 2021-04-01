@@ -1,15 +1,42 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citrix: Delete CommonMark doc
-Date: Thu, 01 Apr 2021 18:11:12 +0000
-Message-ID: <118207.merged.1617300672@nixpkgs.nixlore.dev>
-In-Reply-To: <118207@nixpkgs.nixlore.dev>
-References: <118207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openttd: 1.10.3 -> 1.11.0
+Date: Thu, 01 Apr 2021 18:14:43 +0000
+Message-ID: <118257.c812083814@nixpkgs.nixlore.dev>
+In-Reply-To: <118257@nixpkgs.nixlore.dev>
+References: <118257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118207
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118257#issuecomment-812083814
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9091767fbaf14dae8388eee87be6177698c21a2a.
+Result of `nixpkgs-review pr 118257` at cf56e0eb run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- openttd
+- openttd-jgrpp
+
+--------
+
+Result of `nixpkgs-review pr 118257` at cf56e0eb run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- openttd
+- openttd-jgrpp
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/games/openttd/default.nix:86:5:
+```
+   |
+86 |     license = licenses.gpl2;
+   |     ^
+```
