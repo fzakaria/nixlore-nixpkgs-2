@@ -1,27 +1,32 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "endocrimes" <endocrimes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/moodle-dl: init module
-Date: Thu, 01 Apr 2021 13:19:34 +0000
-Message-ID: <118192.rc605651444@nixpkgs.nixlore.dev>
-In-Reply-To: <118192.rc605632387@nixpkgs.nixlore.dev>
-References: <118192@nixpkgs.nixlore.dev> <118192.rc605632387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] packer: migrate to buildGoModule
+Date: Thu, 01 Apr 2021 13:21:43 +0000
+Message-ID: <118248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118192#discussion_r605651444
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118248
+X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/moodle-dl.nix b/nixos/modules/services/networking/moodle-dl.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +
-> +      directory = mkOption {
-> +        default = "/var/lib/moodle";
-> +        type = types.path;
-> +        description = "The path moodle-dl should download course files to.";
-> +      };
-> +
-> +      package = mkOption {
+###### Motivation for this change
 
-Sounds cool and worthwhile :+1:
+Maintaining upstream build compatibility - they moved to Go Modules a while back and there's no need to deviate.
+
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118248
+base-commit: 41c0ad1c01ce87720eee330c8ba5aa29b7c296f3
