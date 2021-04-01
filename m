@@ -1,19 +1,15 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] citrix: Update doc to use CommonMark
-Date: Thu, 01 Apr 2021 05:02:46 +0000
-Message-ID: <108918.r625901399@nixpkgs.nixlore.dev>
+Date: Thu, 01 Apr 2021 05:02:52 +0000
+Message-ID: <108918.merged.1617253372@nixpkgs.nixlore.dev>
 In-Reply-To: <108918@nixpkgs.nixlore.dev>
 References: <108918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108918#pullrequestreview-625901399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108918
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-code, diff, and output look good to me, thanks!
-
-Reviewed-by: ryantm <ryantm@users.noreply.github.com>
+Merged into master as 86eedf1785637d1f779f6127544864ad3162588a.
