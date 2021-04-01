@@ -1,17 +1,34 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: 0.161.1 -> 0.162.0
-Date: Thu, 01 Apr 2021 13:26:30 +0000
-Message-ID: <118216.r626265202@nixpkgs.nixlore.dev>
-In-Reply-To: <118216@nixpkgs.nixlore.dev>
-References: <118216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.zha-quirks: 0.0.54 -> 0.0.55
+Date: Thu, 01 Apr 2021 13:28:14 +0000
+Message-ID: <118249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118216#pullrequestreview-626265202
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118249
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Update to latest upstream release 0.0.55
 
-Reviewed-by: endocrimes <endocrimes@users.noreply.github.com>
+Change log: https://github.com/zigpy/zha-device-handlers/releases/tag/0.0.55
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118249
+base-commit: b4919ea6cfde15c164c3b38eb6cd6c7970151163
