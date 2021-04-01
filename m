@@ -1,20 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.HAP-python: 3.4.0 -> 3.4.1
-Date: Thu, 01 Apr 2021 12:07:34 +0000
-Message-ID: <118234.c811861963@nixpkgs.nixlore.dev>
-In-Reply-To: <118234@nixpkgs.nixlore.dev>
-References: <118234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei: 2.3.2 -> 2.3.3
+Date: Thu, 01 Apr 2021 12:09:22 +0000
+Message-ID: <118237.c811862883@nixpkgs.nixlore.dev>
+In-Reply-To: <118237@nixpkgs.nixlore.dev>
+References: <118237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118234#issuecomment-811861963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118237#issuecomment-811862883
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118234` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python38Packages.HAP-python
-- python39Packages.HAP-python
+Duplicate of #118209
