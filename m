@@ -1,33 +1,55 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.gettext-camomile: init at 0.4.2
-Date: Thu, 01 Apr 2021 20:37:45 +0000
-Message-ID: <118281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.gettext-camomile: init at 0.4.2
+Date: Thu, 01 Apr 2021 20:37:46 +0000
+Message-ID: <118281.patch.a9419999d1bf@nixpkgs.nixlore.dev>
+In-Reply-To: <118281@nixpkgs.nixlore.dev>
+References: <118281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118281/commits/a9419999d1bfa8eddab24c1cbe0cfb063b980669
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This library is missing in `nixpkgs`…
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118281
-base-commit: b092bdccfacc7433e4fde52e8446948d77e61584
+ .../ocaml-modules/ocaml-gettext/camomile.nix     | 16 ++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix                |  2 ++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/ocaml-gettext/camomile.nix
+
+diff --git a/pkgs/development/ocaml-modules/ocaml-gettext/camomile.nix b/pkgs/development/ocaml-modules/ocaml-gettext/camomile.nix
+new file mode 100644
+index 000000000000..012f3b61ff32
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/ocaml-gettext/camomile.nix
+@@ -0,0 +1,16 @@
++{ buildDunePackage, ocaml_gettext, camomile, ounit, fileutils }:
++
++buildDunePackage {
++  pname = "gettext-camomile";
++  inherit (ocaml_gettext) src version useDune2;
++
++  propagatedBuildInputs = [ camomile ocaml_gettext ];
++
++  doCheck = true;
++  checkInputs = [ ounit fileutils ];
++
++  meta = ocaml_gettext.meta // {
++    description = "Internationalization library using camomile (i18n)";
++  };
++
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 826f7cf8e455..6d34d825a201 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -796,6 +796,8 @@ let
+ 
+     ocaml_gettext = callPackage ../development/ocaml-modules/ocaml-gettext { };
+ 
++    gettext-camomile = callPackage ../development/ocaml-modules/ocaml-gettext/camomile.nix { };
++
+     gettext-stub = callPackage ../development/ocaml-modules/ocaml-gettext/stub.nix { };
+ 
+     ocamlgraph = callPackage ../development/ocaml-modules/ocamlgraph { };
