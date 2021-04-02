@@ -1,15 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fscrypt-experimental: 0.2.9 -> 0.3.0
-Date: Fri, 02 Apr 2021 09:56:01 +0000
-Message-ID: <118243.merged.1617357361@nixpkgs.nixlore.dev>
-In-Reply-To: <118243@nixpkgs.nixlore.dev>
-References: <118243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmer: 0.17.0 -> 1.0.2
+Date: Fri, 02 Apr 2021 10:00:02 +0000
+Message-ID: <118303.rc606169028@nixpkgs.nixlore.dev>
+In-Reply-To: <118303.patch.5ead7d9343b6@nixpkgs.nixlore.dev>
+References: <118303@nixpkgs.nixlore.dev> <118303.patch.5ead7d9343b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118243
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118303#discussion_r606169028
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 619953ead4793e7945c5477c12192750783e1deb.
+> diff --git a/pkgs/development/interpreters/wasmer/default.nix b/pkgs/development/interpreters/wasmer/default.nix
+> @@ -8,25 +8,25 @@
+> [...]
+>    nativeBuildInputs = [ cmake pkg-config ];
+>  
+>    # Since wasmer 0.17 no backends are enabled by default. Backends are now detected
+>    # using the [makefile](https://github.com/wasmerio/wasmer/blob/master/Makefile).
+>    # Enabling cranelift as this used to be the old default. At least one backend is
+>    # needed for the run subcommand to work.
+> -  cargoBuildFlags = [ "--features" "backend-cranelift" ];
+> +  # cargoBuildFlags = [ "--features" "backend-cranelift" ];
+
+Does this not mean that no backends are enabled anymore?
