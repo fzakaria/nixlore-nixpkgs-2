@@ -1,21 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-openldap-exporter: init at 2.1
-Date: Fri, 02 Apr 2021 17:15:22 +0000
-Message-ID: <118305.rc606333135@nixpkgs.nixlore.dev>
-In-Reply-To: <118305.rc606274247@nixpkgs.nixlore.dev>
-References: <118305@nixpkgs.nixlore.dev> <118305.rc606274247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wayland: fix build on non-Linux
+Date: Fri, 02 Apr 2021 17:17:09 +0000
+Message-ID: <118276.rc606333870@nixpkgs.nixlore.dev>
+In-Reply-To: <118276.rc605974414@nixpkgs.nixlore.dev>
+References: <118276@nixpkgs.nixlore.dev> <118276.rc605974414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118305#discussion_r606333135
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118276#discussion_r606333870
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/prometheus/openldap-exporter.nix b/pkgs/servers/monitoring/prometheus/openldap-exporter.nix
-> @@ -0,0 +1,28 @@
-> +{ buildGoPackage, lib, fetchFromGitHub }:
-> +
-> +buildGoPackage rec {
+> diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
+> @@ -10,7 +10,8 @@
+>  , libxml2
+>  , wayland
+>  , expat ? null # Build wayland-scanner (currently cannot be disabled as of 1.7.0)
 
-I don't see a reason to use this fixed-output drv approach unless we have to though.
+I'll try to create a follow-up PR with some other changes as this seems out of scope. I don't think the comment makes sense anymore (we need wayland-scanner and could only consider splitting wayland-scanner into a dedicated package but this would be difficult to do without breaking packages or running a mass-rebuild for testing).
