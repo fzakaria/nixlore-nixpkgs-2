@@ -1,15 +1,33 @@
-From: "BBBSnowball" <BBBSnowball@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation for Wordpress module is misleading
-Date: Fri, 02 Apr 2021 21:03:51 +0000
-Message-ID: <118359.c812714939@nixpkgs.nixlore.dev>
-In-Reply-To: <118359@nixpkgs.nixlore.dev>
-References: <118359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] electrum: 4.0.9 -> 4.1.1
+Date: Fri, 02 Apr 2021 21:04:00 +0000
+Message-ID: <118363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118359#issuecomment-812714939
-X-GitHub-Login: BBBSnowball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118363
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. The template says maintainer or `git blame`. I didn't see any maintainer in this file (is there another way to find the maintainer?) so I did the latter ;)
+###### Motivation for this change
+
+- Electrum version update - https://github.com/spesmilo/electrum/blob/master/RELEASE-NOTES
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118363
+base-commit: 3ab6e84b79abc45855e666fff33078189b4960c3
