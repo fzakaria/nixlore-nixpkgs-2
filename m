@@ -1,33 +1,68 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [staging] tracker: 3.0.3 -> 3.1.1
-Date: Fri, 02 Apr 2021 21:31:10 +0000
-Message-ID: <118365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.tappy: init at 3.0
+Date: Fri, 02 Apr 2021 21:31:11 +0000
+Message-ID: <118365.patch.d2bc76e931f7@nixpkgs.nixlore.dev>
+In-Reply-To: <118365@nixpkgs.nixlore.dev>
+References: <118365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118365/commits/d2bc76e931f7f880fa55f0ae6acb2d9d6a820019
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes: https://github.com/NixOS/nixpkgs/issues/118155
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118365
-base-commit: 8c3fc3abfbed6f4975f4d5318035f606a153b042
+ .../python-modules/tappy/default.nix          | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tappy/default.nix
+
+diff --git a/pkgs/development/python-modules/tappy/default.nix b/pkgs/development/python-modules/tappy/default.nix
+new file mode 100644
+index 000000000000..9e0b83bc925d
+--- /dev/null
++++ b/pkgs/development/python-modules/tappy/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchPypi
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "tap.py";
++  version = "3.0";
++
++  disabled = pythonOlder "3.5";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-9e7u6/1k5T0yZhdSu0wohYmjuru5bbPzkaTsKfE1nHA=";
++  };
++
++  checkInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "tap" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/python-tap/tappy";
++    description = "A set of tools for working with the Test Anything Protocol (TAP) in Python";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ sfrijters ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 42e8892e2c97..e5632e4f6952 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7545,6 +7545,8 @@ in {
+ 
+   tahoma-api = callPackage ../development/python-modules/tahoma-api { };
+ 
++  tappy = callPackage ../development/python-modules/tappy { };
++
+   tasklib = callPackage ../development/python-modules/tasklib { };
+ 
+   taskw = callPackage ../development/python-modules/taskw { };
