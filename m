@@ -1,20 +1,19 @@
-From: "MayNiklas" <MayNiklas@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plex: 1.22.0.4163-d8c4875dd -> 1.22.1.4275-48e10484b
-Date: Thu, 01 Apr 2021 23:23:05 +0000
-Message-ID: <117569.c812229024@nixpkgs.nixlore.dev>
-In-Reply-To: <117569@nixpkgs.nixlore.dev>
-References: <117569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] backport python3Packages.furl: fix build
+Date: Fri, 02 Apr 2021 00:46:29 +0000
+Message-ID: <117950.r626731154@nixpkgs.nixlore.dev>
+In-Reply-To: <117950@nixpkgs.nixlore.dev>
+References: <117950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117569#issuecomment-812229024
-X-GitHub-Login: MayNiklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117950#pullrequestreview-626731154
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Plex just released version 1.22.1.4271-b86a5e175.
-If wished, I could easily add a commit with the new version to my pull request (maybe even force pushing?).
+Approved.
 
-The checksums would be:
-arm64: 0li26p4lqg1nigbkjap9p4khw8slhqc3ah5lpbb11arkvpcdwnzw
-amd64: 1hvmh33fkhp5zmyrr9iwgs1qhgdsg834cnmmnjch1q4g6qmwl6zq
+WFM macos 10.14, linux x86_64, LGTM
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
