@@ -1,45 +1,32 @@
-From: "Lucas Savva" <lucas@m1cr0man.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/acme: Add permissions tests
-Date: Fri, 02 Apr 2021 13:20:14 +0000
-Message-ID: <118320.patch.3e42bfa71269@nixpkgs.nixlore.dev>
-In-Reply-To: <118320@nixpkgs.nixlore.dev>
-References: <118320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qlcplus: fix build
+Date: Fri, 02 Apr 2021 13:20:56 +0000
+Message-ID: <118321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118320/commits/3e42bfa71269919459499b12b616595f8458b367
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118321
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2dd7973751e411e5dd6dc06e19b8c23e42ff2c3d)
----
- nixos/tests/acme.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+###### Motivation for this change
+fixes https://github.com/NixOS/nixpkgs/issues/118174
 
-diff --git a/nixos/tests/acme.nix b/nixos/tests/acme.nix
-index ef5021bf1a00..99dd8ec6fd3c 100644
---- a/nixos/tests/acme.nix
-+++ b/nixos/tests/acme.nix
-@@ -334,6 +334,21 @@ in import ./make-test-python.nix ({ lib, ... }: {
-           check_issuer(webserver, "a.example.test", "pebble")
-           check_connection(client, "a.example.test")
- 
-+      with subtest("Certificates and accounts have safe + valid permissions"):
-+          group = "${nodes.webserver.config.security.acme.certs."a.example.test".group}"
-+          webserver.succeed(
-+              f"test $(stat -L -c \"%a %U %G\" /var/lib/acme/a.example.test/* | tee /dev/stderr | grep '640 acme {group}' | wc -l) -eq 5"
-+          )
-+          webserver.succeed(
-+              f"test $(stat -L -c \"%a %U %G\" /var/lib/acme/.lego/a.example.test/**/* | tee /dev/stderr | grep '640 acme {group}' | wc -l) -eq 5"
-+          )
-+          webserver.succeed(
-+              f"test $(stat -L -c \"%a %U %G\" /var/lib/acme/a.example.test | tee /dev/stderr | grep '750 acme {group}' | wc -l) -eq 1"
-+          )
-+          webserver.succeed(
-+              f"test $(find /var/lib/acme/accounts -type f -exec stat -L -c \"%a %U %G\" {{}} \\; | tee /dev/stderr | grep -v '600 acme {group}' | wc -l) -eq 0"
-+          )
-+
-       with subtest("Can generate valid selfsigned certs"):
-           webserver.succeed("systemctl clean acme-a.example.test.service --what=state")
-           webserver.succeed("systemctl start acme-selfsigned-a.example.test.service")
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118321
+base-commit: 2f368c2060d564dd960de2de1592a84033eadc67
