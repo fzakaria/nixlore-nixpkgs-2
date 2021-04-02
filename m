@@ -1,31 +1,28 @@
-From: "Cheng Shao" <cheng.shao@tweag.io>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Address code review
-Date: Fri, 02 Apr 2021 12:49:15 +0000
-Message-ID: <118317.patch.f996c880039d@nixpkgs.nixlore.dev>
-In-Reply-To: <118317@nixpkgs.nixlore.dev>
-References: <118317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.yamllint: 1.25.0 -> 1.26.0
+Date: Fri, 02 Apr 2021 12:59:45 +0000
+Message-ID: <118304.rc606226056@nixpkgs.nixlore.dev>
+In-Reply-To: <118304.rc606175063@nixpkgs.nixlore.dev>
+References: <118304@nixpkgs.nixlore.dev> <118304.rc606175063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118317/commits/f996c880039d064b4842bb339b4c02135f3981b5
-X-GitHub-Login: TerrorJack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118304#discussion_r606226056
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/code-server/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/yamllint/default.nix b/pkgs/development/python-modules/yamllint/default.nix
+> @@ -27,8 +27,8 @@ buildPythonPackage rec {
+>    ];
+>  
+>    disabledTests = [
+> -    # Test failure could be related to https://github.com/adrienverge/yamllint/issues/334
+> -    "test_find_files_recursively"
+> +    "test_cli"
 
-diff --git a/pkgs/servers/code-server/default.nix b/pkgs/servers/code-server/default.nix
-index a4fd6d9c6354..8370dfb16a54 100644
---- a/pkgs/servers/code-server/default.nix
-+++ b/pkgs/servers/code-server/default.nix
-@@ -19,7 +19,7 @@ in stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "cdr";
-     repo = "code-server";
--    rev = commit;
-+    rev = "v${version}";
-     sha256 = "0jgmf8d7hki1iv6yy1z0s5qjyxchxnwj8kv53jrwkllim08swbi3";
-   };
- 
+My apologies, the failing tests only fail on BSDs (Darwin). See [upstream issue](https://github.com/adrienverge/yamllint/issues/307).
+
+I've modified my commit to wrap these in a `lib.optional stdenv.isDarwin` clause.
+
+@dotlambda I've reproduced failure with `test_find_files_recursively` and added it back in. There seems to already be an upstream issue [here](https://github.com/adrienverge/yamllint/issues/334).
