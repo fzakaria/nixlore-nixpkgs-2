@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mesa: 20.3.5 -> 21.0.1
-Date: Thu, 25 Mar 2021 14:34:08 +0000
-Message-ID: <109319.merged.1616682848@nixpkgs.nixlore.dev>
-In-Reply-To: <109319@nixpkgs.nixlore.dev>
-References: <109319@nixpkgs.nixlore.dev>
+Subject: Re: vmware-horizon-client crashes upon attempting to connect
+Date: Fri, 02 Apr 2021 23:55:44 +0000
+Message-ID: <109312.c812758561@nixpkgs.nixlore.dev>
+In-Reply-To: <109312@nixpkgs.nixlore.dev>
+References: <109312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109319
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109312#issuecomment-812758561
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8cd7e290e45ac99f302846b11a3505c7de7f042c.
+@06kellyjac if you get a chance, give the above PR a test. It fixes the crashing issue for me.
