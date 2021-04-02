@@ -1,16 +1,39 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "queezle42" <queezle42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gleam: 0.14.3 -> 0.14.4
-Date: Fri, 02 Apr 2021 02:43:51 +0000
-Message-ID: <118120.c812286303@nixpkgs.nixlore.dev>
-In-Reply-To: <118120@nixpkgs.nixlore.dev>
-References: <118120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/greetd: Add greetd module
+Date: Fri, 02 Apr 2021 02:54:23 +0000
+Message-ID: <118294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118120#issuecomment-812286303
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118294
+X-GitHub-Login: queezle42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+###### Motivation for this change
+Closes https://github.com/NixOS/nixpkgs/issues/87603
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Following the [NixOS manual](https://nixos.org/manual/nixos/stable/#sec-settings-nix-representable), this module exports a `settings`-Property that generates the underlying greetd config file.
+
+I have not added support for specific greeters, as e.g. configuring gtkgreet involves a custom sway configuration. They can later be built on top of this module.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/marvin opt-in
+/status awaiting_reviewer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118294
+base-commit: db6ac2141aadfa70f77384f07f29867b87d6dea9
