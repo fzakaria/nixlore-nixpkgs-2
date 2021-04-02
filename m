@@ -1,19 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] angelfish: init at 1.8.0
-Date: Thu, 01 Apr 2021 20:49:23 +0000
-Message-ID: <115368.c812164413@nixpkgs.nixlore.dev>
-In-Reply-To: <115368@nixpkgs.nixlore.dev>
-References: <115368@nixpkgs.nixlore.dev>
+Subject: Re: FreeCAD segfaults on nixos-unstable when spaceNav support is enabled
+Date: Fri, 02 Apr 2021 15:03:18 +0000
+Message-ID: <115150.c812568670@nixpkgs.nixlore.dev>
+In-Reply-To: <115150@nixpkgs.nixlore.dev>
+References: <115150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115368#issuecomment-812164413
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115150#issuecomment-812568670
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the report:
-
-https://bugs.kde.org/show_bug.cgi?id=435236
-
-Btw, we should **not** block this PR on that issue. It's an underlying framework issue. All Kirigami apps I packaged, too, suffer from the same issue.
+I've made a PR that fixes the segfaults: #118327.  FreeCAD, Blender, and OpenSCAD now work out of the box for me with a space mouse.
