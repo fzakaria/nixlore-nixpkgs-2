@@ -1,15 +1,27 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miller: 5.10.1 -> 5.10.2
-Date: Fri, 02 Apr 2021 20:16:06 +0000
-Message-ID: <117804.merged.1617394566@nixpkgs.nixlore.dev>
-In-Reply-To: <117804@nixpkgs.nixlore.dev>
-References: <117804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ryujinx & yuzu-{mainline,early-access}: bump
+Date: Fri, 02 Apr 2021 20:16:49 +0000
+Message-ID: <117995.rc606403904@nixpkgs.nixlore.dev>
+In-Reply-To: <117995.rc604149336@nixpkgs.nixlore.dev>
+References: <117995@nixpkgs.nixlore.dev> <117995.rc604149336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117804
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117995#discussion_r606403904
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db6ac2141aadfa70f77384f07f29867b87d6dea9.
+> diff --git a/pkgs/misc/emulators/ryujinx/updater.sh b/pkgs/misc/emulators/ryujinx/updater.sh
+> @@ -1,10 +1,32 @@
+> [...]
+>  deps_file="$(realpath "./deps.nix")"
+>  
+> +nix-prefetch-git https://github.com/ryujinx/ryujinx --quiet > repo_info
+> +new_hash="$(cat repo_info | jq -r ".sha256")"
+> +new_rev="$(cat repo_info | jq -r ".rev")"
+> +rm repo_info
+> +
+> +new_version="$(curl -s https://ci.appveyor.com/api/projects/gdkchan/ryujinx/branch/master | grep -Po '"version":.*?[^\\]",' | sed  's/"version":"\(.*\)",/\1/')"
+
+How would you prefer to have this be broken up? I can't quite seem to format it in a nice looking way.
