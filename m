@@ -1,27 +1,27 @@
-From: "queezle42" <queezle42@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/greetd: Add greetd module
-Date: Fri, 02 Apr 2021 18:14:35 +0000
-Message-ID: <118294.rc606356493@nixpkgs.nixlore.dev>
-In-Reply-To: <118294.rc606104738@nixpkgs.nixlore.dev>
-References: <118294@nixpkgs.nixlore.dev> <118294.rc606104738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wezterm: unstable-2020-11-22 -> 20210314 (+ fix build)
+Date: Fri, 02 Apr 2021 18:15:51 +0000
+Message-ID: <118208.rc606356998@nixpkgs.nixlore.dev>
+In-Reply-To: <118208.rc605449375@nixpkgs.nixlore.dev>
+References: <118208@nixpkgs.nixlore.dev> <118208.rc605449375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118294#discussion_r606356493
-X-GitHub-Login: queezle42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118208#discussion_r606356998
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/display-managers/greetd.nix b/nixos/modules/services/display-managers/greetd.nix
-> @@ -0,0 +1,104 @@
+> diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
+> @@ -77,21 +79,17 @@ rustPlatform.buildRustPackage {
 > [...]
-> +in
-> +{
-> +  options.services.greetd = {
-> +    enable = mkEnableOption "greetd";
-> +
-> +    package = mkOption {
-> +      type = types.package;
-> +      default = pkgs.greetd;
+> -  cp $releaseDir/wezterm-gui "$OUT_APP"
+> -  cp $releaseDir/strip-ansi-escapes "$OUT_APP"
+> +    mkdir -p "$out/Applications"
+> +    OUT_APP="$out/Applications/WezTerm.app"
+> +    cp -r assets/macos/WezTerm.app "$OUT_APP"
+> +    rm $OUT_APP/*.dylib
+> +    cp -r assets/shell-integration/* "$OUT_APP"
+> +    ln -s $out/bin/{wezterm,wezterm-mux-server,wezterm-gui,strip-ansi-escapes} "$OUT_APP"
 
-Thanks for catching that! My own greetd-package was still active while testing the module.
+I added libiconv. Does this fix the build for you?
