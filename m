@@ -1,17 +1,31 @@
-From: "emanueleperuffo" <emanueleperuffo@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnomeExtensions.topicons-plus: 22 -> 27
-Date: Fri, 02 Apr 2021 11:07:15 +0000
-Message-ID: <118306.c812484442@nixpkgs.nixlore.dev>
-In-Reply-To: <118306@nixpkgs.nixlore.dev>
-References: <118306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtension.disable-unredirect: init at unstable-2021-01-17
+Date: Fri, 02 Apr 2021 11:11:16 +0000
+Message-ID: <118310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118306#issuecomment-812484442
-X-GitHub-Login: emanueleperuffo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118310
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Isn't this extension unsupported and unmaintained?
+###### Motivation for this change
 
-https://github.com/phocean/TopIcons-plus/issues/91
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118310
+base-commit: b306301db1769f96921f428f10748b63f8cfc8d0
