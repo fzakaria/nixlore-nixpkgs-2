@@ -1,17 +1,37 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yamllint: 1.25.0 -> 1.26.0
-Date: Fri, 02 Apr 2021 13:19:34 +0000
-Message-ID: <118304.r626978416@nixpkgs.nixlore.dev>
-In-Reply-To: <118304@nixpkgs.nixlore.dev>
-References: <118304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/acme: Backport webroot fixes
+Date: Fri, 02 Apr 2021 13:20:12 +0000
+Message-ID: <118320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118304#pullrequestreview-626978416
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118320
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Closes #115976
+Backport of #116369
 
-Can we please disable single tests rather than the whole file `test_cli.py`?
+###### Motivation for this change
+
+The fixes for webroot creation + permissions need to be backported to hopefully resolve the issues reported in #115976.
+
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118320
+base-commit: 46ba1c345835d6ee71df68d7e9eafc845f2ad255
