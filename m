@@ -1,19 +1,30 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.imagelib: 20200929 -> 20210402
-Date: Fri, 02 Apr 2021 12:33:56 +0000
-Message-ID: <118314.r626957120@nixpkgs.nixlore.dev>
-In-Reply-To: <118314@nixpkgs.nixlore.dev>
-References: <118314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quich: init at 3.1.0
+Date: Fri, 02 Apr 2021 12:37:30 +0000
+Message-ID: <118286.c812511927@nixpkgs.nixlore.dev>
+In-Reply-To: <118286@nixpkgs.nixlore.dev>
+References: <118286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118314#pullrequestreview-626957120
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118286#issuecomment-812511927
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Fails to build, macos 10.14:
 
-What about splitting this in two commits? Update `imagelib` then remove `decompress-1-2`…
+```
+  unpacking source archive /nix/store/kh5jxp3gxlfxqjgl4b2m4xnha9i869ih-source
+  source root is source
+  patching sources
+  configuring
+  no configure script, doing nothing
+  building
+  build flags: SHELL=/nix/store/74shlfgb18717ixjlpivpxd7iqcyhyn5-bash-4.4-p23/bin/bash DESTDIR= PREFIX=\$\(out\)
+  gcc -o quich src/helper.c src/parser.c src/lexer.c src/variable.c src/quich.c -lm -std=c99 -pedantic -Wall -Wextra -Wmissing-prototypes -Wstrict-prototypes -Wold-style-definition 
+  /nix/store/74shlfgb18717ixjlpivpxd7iqcyhyn5-bash-4.4-p23/bin/bash: gcc: command not found
+  make: *** [Makefile:13: quich] Error 127
+```
 
-Reviewed-by: vbgl <vbgl@users.noreply.github.com>
+We either need to patch `${stdenv.cc.targetPrefix}cc` in there or disable for darwin.
