@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Ansible updates
-Date: Fri, 02 Apr 2021 13:16:03 +0000
-Message-ID: <118290.c812524609@nixpkgs.nixlore.dev>
-In-Reply-To: <118290@nixpkgs.nixlore.dev>
-References: <118290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.yamllint: 1.25.0 -> 1.26.0
+Date: Fri, 02 Apr 2021 13:17:46 +0000
+Message-ID: <118304.rc606232941@nixpkgs.nixlore.dev>
+In-Reply-To: <118304.rc606175063@nixpkgs.nixlore.dev>
+References: <118304@nixpkgs.nixlore.dev> <118304.rc606175063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118290#issuecomment-812524609
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118304#discussion_r606232941
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM. We still need the `ansible` / `ansible-base` split of 2.10, that comes with fetching ansible_2_10 from pypi.
+> diff --git a/pkgs/development/python-modules/yamllint/default.nix b/pkgs/development/python-modules/yamllint/default.nix
+> @@ -27,8 +27,8 @@ buildPythonPackage rec {
+>    ];
+>  
+>    disabledTests = [
+> -    # Test failure could be related to https://github.com/adrienverge/yamllint/issues/334
+> -    "test_find_files_recursively"
+> +    "test_cli"
+
+I don't think it has anything to do with that upstream issue. It's just that they assume the working directory to sort after `/etc`.
