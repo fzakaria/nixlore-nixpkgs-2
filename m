@@ -1,42 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] duf: 0.6.0 -> 0.6.1
-Date: Fri, 02 Apr 2021 19:44:36 +0000
-Message-ID: <118356.patch.d75eba8e1c82@nixpkgs.nixlore.dev>
-In-Reply-To: <118356@nixpkgs.nixlore.dev>
-References: <118356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] defaultGemConfig.pg_query: 2.0.1 -> 2.0.2
+Date: Fri, 02 Apr 2021 19:50:32 +0000
+Message-ID: <118296.rc606393211@nixpkgs.nixlore.dev>
+In-Reply-To: <118296.rc606271012@nixpkgs.nixlore.dev>
+References: <118296@nixpkgs.nixlore.dev> <118296.rc606271012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118356/commits/d75eba8e1c824ed2f08f69b69c1728f32896a6e9
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118296#discussion_r606393211
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/duf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+> @@ -211,12 +211,12 @@ in
+> [...]
+> -  pg_query = attrs: lib.optionalAttrs (attrs.version == "2.0.1") {
+> +  pg_query = attrs: lib.optionalAttrs (attrs.version == "2.0.2") {
+>      dontBuild = false;
+>      postPatch = ''
+>        sed -i "s;'https://codeload.github.com.*';'${fetchurl {
+> -        url = "https://codeload.github.com/lfittl/libpg_query/tar.gz/13-2.0.0";
+> -        sha256 = "0ghk0dlmrn634p3zjr41fy4ipgw8i44f67a4l8cspqg0395m3rp5";
+> +        url = "https://codeload.github.com/lfittl/libpg_query/tar.gz/13-2.0.2";
 
-diff --git a/pkgs/tools/misc/duf/default.nix b/pkgs/tools/misc/duf/default.nix
-index ee3573f9f458..58ec1c5f1c8e 100644
---- a/pkgs/tools/misc/duf/default.nix
-+++ b/pkgs/tools/misc/duf/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "duf";
--  version = "0.6.0";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "muesli";
-     repo = "duf";
-     rev = "v${version}";
--    sha256 = "sha256-Wm3gfir6blQFLLi+2bT5Y/5tf7qUxEddJQ7tCYfBGgM=";
-+    sha256 = "sha256-Uv7c4OhY+pblivypJBqSh/az3d5WybcOckB4HvO9/+s=";
-   };
- 
--  vendorSha256 = "0icxy6wbqjqawr6i5skwp1z37fq303p8f95crd8lwn6pjjiqzk4i";
-+  vendorSha256 = "sha256-A1rUC1dnlm3gZYjnwA/XQONSgaVjebFJfP2U5r2No94=";
- 
-   buildFlagsArray = [ "-ldflags=-s -w -X=main.Version=${version}" ];
- 
+These version numbers don't automatically match, historically, so I don't think this change is necessarily desirable. One is the version number for a ruby gem, and the other is for the C library it wraps.
