@@ -1,27 +1,27 @@
-From: "queezle42" <queezle42@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/greetd: Add greetd module
-Date: Fri, 02 Apr 2021 20:20:37 +0000
-Message-ID: <118294.rc606405173@nixpkgs.nixlore.dev>
-In-Reply-To: <118294.patch.5a17f82ff5f1@nixpkgs.nixlore.dev>
-References: <118294@nixpkgs.nixlore.dev> <118294.patch.5a17f82ff5f1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] kakoune: find plugins with GitHub's search API
+Date: Fri, 02 Apr 2021 20:27:45 +0000
+Message-ID: <118109.rc606407624@nixpkgs.nixlore.dev>
+In-Reply-To: <118109.patch.e5920f73965c@nixpkgs.nixlore.dev>
+References: <118109@nixpkgs.nixlore.dev> <118109.patch.e5920f73965c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118294#discussion_r606405173
-X-GitHub-Login: queezle42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118109#discussion_r606407624
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/display-managers/greetd.nix b/nixos/modules/services/display-managers/greetd.nix
-> @@ -0,0 +1,104 @@
+> diff --git a/pkgs/applications/editors/kakoune/plugins/generated.nix b/pkgs/applications/editors/kakoune/plugins/generated.nix
+> @@ -41,16 +41,41 @@ let
 > [...]
-> +        ExecStart = "${pkgs.greetd.greetd}/bin/greetd --config ${settingsFormat.generate "greetd.toml" cfg.settings}";
-> +
-> +        # Defaults from greetd upstream configuration
-> +        IgnoreSIGPIPE = false;
-> +        SendSIGHUP = true;
-> +        TimeoutStopSec = "30s";
-> +        KeyringMode = "shared";
-> +      } // optionalAttrs cfg.restart {
+> -      sha256 = "0syhhdlsm7vg6hcd2n2acag9g562z49rbb5smh5p2gnplhmp93i0";
+> +      rev = "435cc240f3732770b19cc7dce9bdf65e22d6ed6a";
+> +      sha256 = "0ahcz7z5i8bngjnkd6yr782wah873yxgm8xrwa9g8gkddvj3q6rw";
+>      };
+>      meta.homepage = "https://github.com/andreyorst/fzf.kak/";
+>    };
+>  
+> +  kak-tree = buildKakounePluginFrom2Nix {
 
-I just remembered that https://github.com/NixOS/nixpkgs/pull/112819 was specifically for _this module_
+This plugin needs to be compiled with rust, so it should be either on the blocklist or added with buildRustPackage.
