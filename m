@@ -1,31 +1,42 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/applications/audio/netease-music-tui/default.nix
-Date: Fri, 02 Apr 2021 01:13:41 +0000
-Message-ID: <118293.patch.09c4118ffab3@nixpkgs.nixlore.dev>
-In-Reply-To: <118293@nixpkgs.nixlore.dev>
-References: <118293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.54.3 -> 1.55.0
+Date: Fri, 02 Apr 2021 01:16:26 +0000
+Message-ID: <118292.c812264089@nixpkgs.nixlore.dev>
+In-Reply-To: <118292@nixpkgs.nixlore.dev>
+References: <118292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118293/commits/09c4118ffab37003aaf17630e53ecb9e4d7e4980
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118292#issuecomment-812264089
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/netease-music-tui/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 118292` at e689f682 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/audio/netease-music-tui/default.nix b/pkgs/applications/audio/netease-music-tui/default.nix
-index 66f34692d070..a8f90ef34efd 100644
---- a/pkgs/applications/audio/netease-music-tui/default.nix
-+++ b/pkgs/applications/audio/netease-music-tui/default.nix
-@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ alsaLib openssl ];
- 
--  cargoSha256 = "1p6z7p4z5kmsf12yfhxf84zzvkfsx0f1wl6mq5h0bsasdcba6v7s";
-+  cargoSha256 = "0f06wc7h2zjipifvxsskxvihjf6mykrjrm7yk0zf98ra079bc9g9";
- 
-   meta = with lib; {
-     homepage = "https://github.com/betta-cyber/netease-music-tui";
+  1 package built successfully:
+
+- vscodium
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/editors/vscode/generic.nix:73:5:
+```
+   |
+73 |     installPhase =
+   |     ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+wrapGAppsHook is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/applications/editors/vscode/generic.nix:63:5:
+```
+   |
+63 |     buildInputs = [ libsecret libXScrnSaver libxshmfence ]
+   |     ^
+```
