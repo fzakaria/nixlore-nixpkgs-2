@@ -1,33 +1,32 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Staging next
-Date: Fri, 02 Apr 2021 11:51:12 +0000
-Message-ID: <118312@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] fetchgit: escape dot in regex
+Date: Fri, 02 Apr 2021 11:51:13 +0000
+Message-ID: <118312.patch.e238ff073f7c@nixpkgs.nixlore.dev>
+In-Reply-To: <118312@nixpkgs.nixlore.dev>
+References: <118312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118312/commits/e238ff073f7cef9766261b6aec6cf98ae33f72b0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This regex should match files ending in `.git`, not any character and `git` after that.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118312
-base-commit: 9af991a1b1f02cfda10a152c0e4f193e424cf10f
+ pkgs/build-support/fetchgit/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
+index df97ef1492d9..3222866dc781 100644
+--- a/pkgs/build-support/fetchgit/default.nix
++++ b/pkgs/build-support/fetchgit/default.nix
+@@ -3,7 +3,7 @@
+     inherit (lib) removeSuffix splitString last;
+     base = last (splitString ":" (baseNameOf (removeSuffix "/" url)));
+ 
+-    matched = builtins.match "(.*).git" base;
++    matched = builtins.match "(.*)\\.git" base;
+ 
+     short = builtins.substring 0 7 rev;
+ 
