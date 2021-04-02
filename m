@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick7: 7.0.11-4 -> 7.0.11-5
-Date: Fri, 02 Apr 2021 17:08:26 +0000
-Message-ID: <118277.c812621312@nixpkgs.nixlore.dev>
-In-Reply-To: <118277@nixpkgs.nixlore.dev>
-References: <118277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nginx: update to 1.20.0, replace zlib to zlib-ng
+Date: Fri, 02 Apr 2021 17:09:29 +0000
+Message-ID: <118338.c812621779@nixpkgs.nixlore.dev>
+In-Reply-To: <118338@nixpkgs.nixlore.dev>
+References: <118338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118277#issuecomment-812621312
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118338#issuecomment-812621779
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> it would be nice if you could at least wait a little for their review.
+> I don't think we should use an unofficial patch by default and testing this on a home server is probably not enough.
 
-trying to remember to take a look at that.
+This patch is pending review and planned to include it in the next version. It is likely that other people have tried this patch as well. Messages about new bugs would appear on the forum.
