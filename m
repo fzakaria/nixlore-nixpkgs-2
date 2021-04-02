@@ -1,90 +1,37 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] libspnav: remove nonstandard patch
-Date: Fri, 02 Apr 2021 14:58:33 +0000
-Message-ID: <118327.patch.cc727746c643@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] freecad: reenable spacenav support
+Date: Fri, 02 Apr 2021 14:58:34 +0000
+Message-ID: <118327.patch.155f034b6289@nixpkgs.nixlore.dev>
 In-Reply-To: <118327@nixpkgs.nixlore.dev>
 References: <118327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118327/commits/cc727746c643736b9a05d5798a1144065e6d7421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118327/commits/155f034b62890f8e80a338208a41774870dbd94f
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libspnav/configure-socket-path.patch      | 47 -------------------
- .../libraries/libspnav/default.nix            |  6 ---
- 2 files changed, 53 deletions(-)
- delete mode 100644 pkgs/development/libraries/libspnav/configure-socket-path.patch
+ pkgs/applications/graphics/freecad/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libspnav/configure-socket-path.patch b/pkgs/development/libraries/libspnav/configure-socket-path.patch
-deleted file mode 100644
-index 2c315067f41f..000000000000
---- a/pkgs/development/libraries/libspnav/configure-socket-path.patch
-+++ /dev/null
-@@ -1,47 +0,0 @@
--diff --git a/spnav.c b/spnav.c
--index f9e10f8..27149f7 100644
----- a/spnav.c
--+++ b/spnav.c
--@@ -36,7 +36,7 @@ OF SUCH DAMAGE.
-- #include <sys/select.h>
-- #include "spnav.h"
-- 
---#define SPNAV_SOCK_PATH "/var/run/spnav.sock"
--+#define DEFAULT_SPNAV_SOCK_PATH "/run/spnav.sock"
-- 
-- #ifdef USE_X11
-- #include <X11/Xlib.h>
--@@ -70,6 +70,24 @@ static struct event_node *ev_queue, *ev_queue_tail;
-- /* AF_UNIX socket used for alternative communication with daemon */
-- static int sock = -1;
-- 
--+static char *spath = NULL;
--+
--+static char *socket_path()
--+{
--+	char *xdg_runtime_dir;
--+	if((xdg_runtime_dir = getenv("XDG_RUNTIME_DIR"))) {
--+		if ( spath == NULL ) {
--+			spath = malloc(strlen(xdg_runtime_dir) + strlen("/spnav.sock") + 1);
--+			if ( spath != NULL ) {
--+				sprintf(spath, sizeof(spath), "%s/spnav.sock", xdg_runtime_dir);
--+			}
--+		}
--+		if(access(spath, F_OK)){
--+			return spath;
--+		}
--+	}
--+	return DEFAULT_SPNAV_SOCK_PATH;
--+}
-- 
-- int spnav_open(void)
-- {
--@@ -92,7 +110,7 @@ int spnav_open(void)
-- 
-- 	memset(&addr, 0, sizeof addr);
-- 	addr.sun_family = AF_UNIX;
---	strncpy(addr.sun_path, SPNAV_SOCK_PATH, sizeof(addr.sun_path));
--+	strncpy(addr.sun_path, socket_path(), sizeof(addr.sun_path));
-- 
-- 
-- 	if(connect(s, (struct sockaddr*)&addr, sizeof addr) == -1) {
-diff --git a/pkgs/development/libraries/libspnav/default.nix b/pkgs/development/libraries/libspnav/default.nix
-index 9bd0a67041b1..fb2a2744d6ad 100644
---- a/pkgs/development/libraries/libspnav/default.nix
-+++ b/pkgs/development/libraries/libspnav/default.nix
-@@ -13,12 +13,6 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ libX11 ];
- 
--  patches = [
--    # Changes the socket path from /run/spnav.sock to $XDG_RUNTIME_DIR/spnav.sock
--    # to allow for a user service
--    ./configure-socket-path.patch
--  ];
--
-   configureFlags = [ "--disable-debug"];
- 
-   preInstall = ''
+diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
+index 473415788625..440cc7fa38df 100644
+--- a/pkgs/applications/graphics/freecad/default.nix
++++ b/pkgs/applications/graphics/freecad/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, stdenv
+ , mkDerivation
+ , fetchFromGitHub
+ , fetchpatch
+@@ -35,7 +36,7 @@
+ , scipy
+ , shiboken2
+ , soqt
+-, spaceNavSupport ? false
++, spaceNavSupport ? stdenv.isLinux
+ , swig
+ , vtk
+ , wrapQtAppsHook
