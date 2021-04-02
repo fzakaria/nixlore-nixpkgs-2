@@ -1,37 +1,61 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_003/100]_cryptoverif:_2.03pl1_=E2=86=92_2.04?=
-Date: Fri, 02 Apr 2021 16:25:40 +0000
-Message-ID: <118337.patch.dbdfc643d27e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_004/100]_xournalpp:_1.0.19_=E2=86=92_1.0.20?=
+Date: Fri, 02 Apr 2021 16:25:41 +0000
+Message-ID: <118337.patch.9d0859cefd74@nixpkgs.nixlore.dev>
 In-Reply-To: <118337@nixpkgs.nixlore.dev>
 References: <118337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118337/commits/dbdfc643d27ed253aef0409c69b7f54e02d5efee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118337/commits/9d0859cefd74d26241aaf9b44e3bdd3de04177b6
 X-GitHub-Login: Lucus16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 66c0fc3609a31ee090a925264f2c76c0d2af8ac0)
+(cherry picked from commit a5ec4f99db0050a962ae7bfae90b2ee3ce7c5d9f)
 ---
- pkgs/applications/science/logic/cryptoverif/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/graphics/xournalpp/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/cryptoverif/default.nix b/pkgs/applications/science/logic/cryptoverif/default.nix
-index 98d0a2637a7e..78861786defa 100644
---- a/pkgs/applications/science/logic/cryptoverif/default.nix
-+++ b/pkgs/applications/science/logic/cryptoverif/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/applications/graphics/xournalpp/default.nix b/pkgs/applications/graphics/xournalpp/default.nix
+index da453b426786..c21d0ed20545 100644
+--- a/pkgs/applications/graphics/xournalpp/default.nix
++++ b/pkgs/applications/graphics/xournalpp/default.nix
+@@ -4,7 +4,7 @@
+ , cmake
+ , gettext
+ , wrapGAppsHook
+-, pkgconfig
++, pkg-config
+ 
+ , glib
+ , gsettings-desktop-schemas
+@@ -22,16 +22,16 @@
  
  stdenv.mkDerivation rec {
-   pname = "cryptoverif";
--  version = "2.03pl1";
-+  version = "2.04";
+   pname = "xournalpp";
+-  version = "1.0.19";
++  version = "1.0.20";
  
-   src = fetchurl {
-     url    = "http://prosecco.gforge.inria.fr/personal/bblanche/cryptoverif/cryptoverif${version}.tar.gz";
--    sha256 = "0q7qa1qm7mbky3m36445gdmgmkb9mrhrdsk7mmwn8fzw0rfc6z00";
-+    sha256 = "1mzk6n0g2vdsv38y493zg85lxrpz72b92cmsray3g970xzanqd6s";
+   src = fetchFromGitHub {
+     owner = "xournalpp";
+     repo = pname;
+     rev = version;
+-    sha256 = "05nx4cmrka6hwdn7r91yy4h46qpa9k7iy9dkgaq3hrkh9z3fxlkq";
++    sha256 = "1c7n03xm3m4lwcwxgplkn25i8c6s3i7rijbkcx86br1j4jadcs3k";
    };
  
-   buildInputs = [ ocaml ];
+-  nativeBuildInputs = [ cmake gettext pkgconfig wrapGAppsHook ];
++  nativeBuildInputs = [ cmake gettext pkg-config wrapGAppsHook ];
+   buildInputs =
+     [ glib
+       gsettings-desktop-schemas
+@@ -50,8 +50,6 @@ stdenv.mkDerivation rec {
+ 
+   hardeningDisable = [ "format" ];
+ 
+-  enableParallelBuilding = true;
+-
+   meta = with stdenv.lib; {
+     description = "Xournal++ is a handwriting Notetaking software with PDF annotation support";
+     homepage    = "https://xournalpp.github.io/";
