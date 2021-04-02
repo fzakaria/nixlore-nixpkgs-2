@@ -1,101 +1,156 @@
 From: "Jappie Klooster" <jappieklooster@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] libinputplus: 2019-10-01 -> 2021-04-02
-Date: Fri, 02 Apr 2021 21:17:02 +0000
-Message-ID: <118364.patch.584490f6809d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] ydotool: 0.1.8 -> 2021-01-20
+Date: Fri, 02 Apr 2021 21:17:03 +0000
+Message-ID: <118364.patch.a0d817b48f15@nixpkgs.nixlore.dev>
 In-Reply-To: <118364@nixpkgs.nixlore.dev>
 References: <118364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118364/commits/584490f6809daa3d68c7200e95d9ebf714d60e0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118364/commits/a0d817b48f151ef7877e921ed490771ae56bf283
 X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This upgrade is made intandum with upgrading ydotools.
-ydotools is the only dependending package of
-this library at the moment.
+Upgrading ydotool gives two big features:
+1. support for sleep, making it easier to combine with sway
+2. recording support. Allowing you to record macros!
 
-fix spelling of Tomporarly
+This does however make the daemon a bit unstable, I had it crash
+on my when trying to type.
+However the daemon is optional, and this is an upstream issue.
+So I think it's a good change.
 
-readd rec block to libuintput
+Furthermore several libraries are upgraded with this change as well,
+they all seem to be used and maintained by the same authors.
 
-Add patch for missing cmake directives
+readd rec block  to ydotool
+
+Update pkgs/tools/wayland/ydotool/default.nix
+
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+
+Update pkgs/tools/wayland/ydotool/default.nix
+
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+
+Update pkgs/tools/wayland/ydotool/default.nix
+
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- .../0001-Add-cmake-install-directives.patch   | 40 +++++++++++++++++++
- .../libraries/libuinputplus/default.nix       | 11 +++--
- 2 files changed, 47 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/development/libraries/libuinputplus/0001-Add-cmake-install-directives.patch
+ pkgs/tools/wayland/ydotool/default.nix        | 24 +++++---
+ .../wayland/ydotool/fixup-cmakelists.patch    | 58 +++++++++++++++++++
+ 2 files changed, 74 insertions(+), 8 deletions(-)
+ create mode 100644 pkgs/tools/wayland/ydotool/fixup-cmakelists.patch
 
-diff --git a/pkgs/development/libraries/libuinputplus/0001-Add-cmake-install-directives.patch b/pkgs/development/libraries/libuinputplus/0001-Add-cmake-install-directives.patch
+diff --git a/pkgs/tools/wayland/ydotool/default.nix b/pkgs/tools/wayland/ydotool/default.nix
+index 76ebd2250061..4a75eac8c574 100644
+--- a/pkgs/tools/wayland/ydotool/default.nix
++++ b/pkgs/tools/wayland/ydotool/default.nix
+@@ -1,26 +1,34 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, cmake, boost, libevdevplus, libuinputplus }:
++{ lib, stdenv, fetchFromGitHub, pkg-config, cmake, boost, libevdevplus, libuinputplus, iodash, cxxopts}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "ydotool";
+-  version = "0.1.8";
++  version = "unstable-2021-01-20";
+ 
+   src = fetchFromGitHub {
+     owner = "ReimuNotMoe";
+     repo = "ydotool";
+-    rev = "v${version}";
+-    sha256 = "0mx3636p0f8pznmwm4rlbwq7wrmjb2ygkf8b3a6ps96a7j1fw39l";
++    rev = "b1d041f52f7bac364d6539b1251d29c3b77c0f37";
++    sha256 = "1gzdbx6fv0dbcyia3yyzhv93az2gf90aszb9kcj5cnxywfpv9w9g";
+   };
+ 
+-  # disable static linking
++  # upstream decided to use a cpp package manager called cpm.
++  # we need to disable that because it wants networking, furthermore,
++  # it does some system folder creating which also needs to be disabled.
++  # Both changes are to respect the sandbox.
++  patches = [ ./fixup-cmakelists.patch ];
++
++
++  # cxxopts is a header only library.
++  # See pull request: https://github.com/ReimuNotMoe/ydotool/pull/105
+   postPatch = ''
+     substituteInPlace CMakeLists.txt --replace \
+-      "-static" \
+-      ""
++      "PUBLIC cxxopts" \
++      "PUBLIC"
+   '';
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
+   buildInputs = [
+-    boost libevdevplus libuinputplus
++    boost libevdevplus libuinputplus iodash cxxopts
+   ];
+ 
+   meta = with lib; {
+diff --git a/pkgs/tools/wayland/ydotool/fixup-cmakelists.patch b/pkgs/tools/wayland/ydotool/fixup-cmakelists.patch
 new file mode 100644
-index 000000000000..cd6f43d37705
+index 000000000000..965d5c38d83f
 --- /dev/null
-+++ b/pkgs/development/libraries/libuinputplus/0001-Add-cmake-install-directives.patch
-@@ -0,0 +1,40 @@
-+From 265e406e254c8d84016b12b344d8df71d1765dd1 Mon Sep 17 00:00:00 2001
++++ b/pkgs/tools/wayland/ydotool/fixup-cmakelists.patch
+@@ -0,0 +1,58 @@
++From bb8bc44d22060cd1215712117cf30eae09f4f6ba Mon Sep 17 00:00:00 2001
 +From: Jappie Klooster <jappieklooster@hotmail.com>
-+Date: Fri, 2 Apr 2021 16:33:18 -0400
-+Subject: [PATCH] Add cmake install directives
++Date: Fri, 2 Apr 2021 14:04:14 -0400
++Subject: [PATCH] Fixup cmaklists
 +
-+To make nix builds work, it expect a make install command to
-+be available.
-+Adding these directives seems to fix the build.
++We remove cpm, which is a package manager for c++,
++which requires networking, so it's better just deleted.
 +
-+If it's no trouble to you, please consider adding them.
++Furthermore we delete the adddirectory statements.
++These want to modify directories outside of the sandbox.
 +---
-+ CMakeLists.txt | 8 ++++++++
-+ 1 file changed, 8 insertions(+)
++ CMakeLists.txt | 26 --------------------------
++ 1 file changed, 26 deletions(-)
 +
 +diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index cbfc9c1..948c432 100644
++index b5e8789..b797538 100644
 +--- a/CMakeLists.txt
 ++++ b/CMakeLists.txt
-+@@ -7,6 +7,8 @@ set(SOURCE_FILES
-+         uInput.cpp uInputSetup.cpp uInputResource.cpp
-+         uInput.hpp CommonIncludes.hpp uInputSetup.hpp)
++@@ -13,30 +13,6 @@ endif()
 + 
-++include(GNUInstallDirs)
-++
-+ add_library(uInputPlus ${SOURCE_FILES})
-+ target_include_directories(uInputPlus PUBLIC .)
++ include(${CPM_DOWNLOAD_LOCATION})
 + 
-+@@ -15,3 +17,9 @@ target_link_libraries(uInputPlus_test uInputPlus)
++-CPMAddPackage(
++-        NAME IODash
++-        GITHUB_REPOSITORY YukiWorkshop/IODash
++-        VERSION 0.1.0
++-)
++-
++-CPMAddPackage(
++-        NAME libevdevPlus
++-        GITHUB_REPOSITORY YukiWorkshop/libevdevPlus
++-        VERSION 0.2.1
++-)
++-
++-CPMAddPackage(
++-        NAME libuInputPlus
++-        GITHUB_REPOSITORY YukiWorkshop/libuInputPlus
++-        VERSION 0.2.1
++-)
++-
++-CPMAddPackage(
++-        NAME cxxopts
++-        GITHUB_REPOSITORY jarro2783/cxxopts
++-        VERSION 3.0.0
++-        GIT_TAG 2d8e17c4f88efce80e274cb03eeb902e055a91d3
++-)
 + 
-+ configure_file(uInputPlus.pc.in uInputPlus.pc @ONLY)
++ set(SOURCE_FILES_LIBRARY
++         CommonIncludes.hpp
++@@ -74,5 +50,3 @@ add_executable(ydotool ${SOURCE_FILES_CLIENT})
++ target_link_libraries(ydotool ydotool_library dl pthread uInputPlus evdevPlus)
++ install(TARGETS ydotool DESTINATION ${CMAKE_INSTALL_BINDIR})
 + 
-++
-++install(TARGETS uInputPlus
-++        LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
-++install(FILES uInput.hpp CommonIncludes.hpp uInputSetup.hpp
-++        DESTINATION include/)
-++
++-add_subdirectory(Daemon)
++-add_subdirectory(manpage)
 +-- 
 +2.29.2
 +
-diff --git a/pkgs/development/libraries/libuinputplus/default.nix b/pkgs/development/libraries/libuinputplus/default.nix
-index 9085b8610789..28110b577047 100644
---- a/pkgs/development/libraries/libuinputplus/default.nix
-+++ b/pkgs/development/libraries/libuinputplus/default.nix
-@@ -1,14 +1,17 @@
- { lib, stdenv, fetchFromGitHub, cmake, pkg-config }:
--
- stdenv.mkDerivation rec {
-   pname = "libuinputplus";
--  version = "2019-10-01";
-+  version = "2021-04-02";
-+
-+  # adds missing cmake install directives
-+  # https://github.com/YukiWorkshop/libuInputPlus/pull/7
-+  patches = [ ./0001-Add-cmake-install-directives.patch];
- 
-   src  = fetchFromGitHub {
-     owner  = "YukiWorkshop";
-     repo   = "libuInputPlus";
--    rev    = "962f180b4cc670e1f5cc73c2e4d5d196ae52d630";
--    sha256 = "0jy5i7bmjad7hw1qcyjl4swqribp2027s9g3609zwj7lj8z5x0bg";
-+    rev    = "f7f18eb339bba61a43f2cad481a9b1a453a66957";
-+    sha256 = "0sind2ghhy4h9kfkr5hsmhcq0di4ifwqyv4gac96rgj5mwvs33lp";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
