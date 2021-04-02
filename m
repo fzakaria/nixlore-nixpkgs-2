@@ -1,28 +1,35 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] kakoune: find plugins with GitHub's search API
-Date: Fri, 02 Apr 2021 12:03:49 +0000
-Message-ID: <118109.rc606206563@nixpkgs.nixlore.dev>
-In-Reply-To: <118109.patch.e3e77fac9586@nixpkgs.nixlore.dev>
-References: <118109@nixpkgs.nixlore.dev> <118109.patch.e3e77fac9586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages.imagelib: 20200929 -> 20210402
+Date: Fri, 02 Apr 2021 12:04:48 +0000
+Message-ID: <118314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118109#discussion_r606206563
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118314
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/pluginupdate.py b/maintainers/scripts/pluginupdate.py
-> @@ -514,6 +543,14 @@ def update_plugins(editor: Editor):
-> [...]
->  
-> +    if args.search:
-> +        results = search_github(editor)
-> +        with open(args.input_file, "r") as f:
-> +            lines = {line.strip("\n") for line in f.readlines()}
-> +            for plugin in results.intersection(lines):
-> +                results.remove(plugin)
-> +            args.add_plugins.extend(results)
+Allows us to get rid of decompress 1.2.0:
 
-This can be `arg.add_plugins.extend(results - lines)`.
-Also can be outside the `with` block.
+https://github.com/rlepigre/ocaml-imagelib/releases/tag/20210402
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118314
+base-commit: a960fead6e199d619ebf9119232fd6b9fad3ec80
