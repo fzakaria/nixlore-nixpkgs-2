@@ -1,54 +1,36 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsStatic: apply stdenvAdapters to all llvm stdenvs
-Date: Fri, 02 Apr 2021 11:56:39 +0000
-Message-ID: <118313.patch.79cd04d14fd0@nixpkgs.nixlore.dev>
-In-Reply-To: <118313@nixpkgs.nixlore.dev>
-References: <118313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] kakoune: find plugins with GitHub's search API
+Date: Fri, 02 Apr 2021 11:58:48 +0000
+Message-ID: <118109.rc606205186@nixpkgs.nixlore.dev>
+In-Reply-To: <118109.patch.e3e77fac9586@nixpkgs.nixlore.dev>
+References: <118109@nixpkgs.nixlore.dev> <118109.patch.e3e77fac9586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118313/commits/79cd04d14fd039f45fa122187c25f4ab8b613ed0
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118109#discussion_r606205186
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/static.nix | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/scripts/pluginupdate.py b/maintainers/scripts/pluginupdate.py
+> @@ -495,6 +505,25 @@ def update() -> dict:
+> [...]
+> +                lambda repo: not repo["archived"]
+> +                and not repo["disabled"]
+> +                and not repo["fork"]
+> +                and not repo["private"]
+> +                and repo["full_name"] not in blocked_repos,
+> +                items,
+> +            )
+> +            return {*map(lambda repo: repo["full_name"], live_repos)}
 
-diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
-index 3cddcde603d8..e73eba8e1422 100644
---- a/pkgs/top-level/static.nix
-+++ b/pkgs/top-level/static.nix
-@@ -83,15 +83,29 @@ self: super: let
-       });
-     };
- 
-+  llvmStaticAdapter = llvmPackages:
-+    llvmPackages // {
-+      stdenv = foldl (flip id) llvmPackages.stdenv staticAdapters;
-+      libcxxStdenv = foldl (flip id) llvmPackages.libcxxStdenv staticAdapters;
-+    };
-+
- in {
-   stdenv = foldl (flip id) super.stdenv staticAdapters;
-+
-   gcc49Stdenv = foldl (flip id) super.gcc49Stdenv staticAdapters;
-   gcc6Stdenv = foldl (flip id) super.gcc6Stdenv staticAdapters;
-   gcc7Stdenv = foldl (flip id) super.gcc7Stdenv staticAdapters;
-   gcc8Stdenv = foldl (flip id) super.gcc8Stdenv staticAdapters;
-   gcc9Stdenv = foldl (flip id) super.gcc9Stdenv staticAdapters;
--  clangStdenv = foldl (flip id) super.clangStdenv staticAdapters;
--  libcxxStdenv = foldl (flip id) super.libcxxStdenv staticAdapters;
-+
-+  llvmPackages_5 = llvmStaticAdapter super.llvmPackages_5;
-+  llvmPackages_6 = llvmStaticAdapter super.llvmPackages_6;
-+  llvmPackages_7 = llvmStaticAdapter super.llvmPackages_7;
-+  llvmPackages_8 = llvmStaticAdapter super.llvmPackages_8;
-+  llvmPackages_9 = llvmStaticAdapter super.llvmPackages_9;
-+  llvmPackages_10 = llvmStaticAdapter super.llvmPackages_10;
-+  llvmPackages_11 = llvmStaticAdapter super.llvmPackages_11;
-+  llvmPackages_12 = llvmStaticAdapter super.llvmPackages_12;
- 
-   boost = super.boost.override {
-     # Don’t use new stdenv for boost because it doesn’t like the
+I think you can close the `with`-block after parsing the request/file.
+This saves some indentation width:
+```python
+with urllib.request.urlopen(search_req, timeout=10) as req:
+    items = json.loads(req.read().decode("utf-8"))["items"]
+with open(editor.blocklist, "r") as f:
+    blocked_repos = {line.strip("\n") for line in f.readlines()}
+live_repos = filter(
+    …
+```
