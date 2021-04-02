@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnvidia-container: 1.3.1 -> 1.3.3
-Date: Fri, 02 Apr 2021 17:37:15 +0000
-Message-ID: <118341.c812633510@nixpkgs.nixlore.dev>
-In-Reply-To: <118341@nixpkgs.nixlore.dev>
-References: <118341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qmk: init at 0.0.45
+Date: Fri, 02 Apr 2021 17:40:20 +0000
+Message-ID: <118340.rc606343248@nixpkgs.nixlore.dev>
+In-Reply-To: <118340.rc606341420@nixpkgs.nixlore.dev>
+References: <118340@nixpkgs.nixlore.dev> <118340.rc606341420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118341#issuecomment-812633510
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118340#discussion_r606343248
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/tools/misc/qmk/default.nix b/pkgs/tools/misc/qmk/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    sha256 = "43f297f36b21d68c34c5efa0ce1449dddb2e28753f80939cadf761ee7a2a0901";
+> +  };
+> +
+> +  patches = [
+> +    # https://github.com/qmk/qmk_cli/pull/48
+> +    (fetchpatch {
+> +      name = "remove-unused-install-requires.patch";
+> +      url = "https://github.com/qmk/qmk_cli/pull/48/commits/75b6ada1feccfa5a9bc2bb07a4cc749ef40d02dd.patch";
+
+Oops, accident.
