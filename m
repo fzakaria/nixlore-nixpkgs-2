@@ -1,27 +1,25 @@
-From: "thyol" <thyol@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] protonmail-bridge: 1.5.0 -> 1.6.9
-Date: Fri, 02 Apr 2021 12:38:27 +0000
-Message-ID: <117814.rc606217928@nixpkgs.nixlore.dev>
-In-Reply-To: <117814.rc602797309@nixpkgs.nixlore.dev>
-References: <117814@nixpkgs.nixlore.dev> <117814.rc602797309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] md2gemini: init at 1.8.1
+Date: Fri, 02 Apr 2021 12:40:24 +0000
+Message-ID: <117917.rc606218675@nixpkgs.nixlore.dev>
+In-Reply-To: <117917.rc603082805@nixpkgs.nixlore.dev>
+References: <117917@nixpkgs.nixlore.dev> <117917.rc603082805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117814#discussion_r606217928
-X-GitHub-Login: thyol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117917#discussion_r606218675
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/protonmail-bridge/default.nix b/pkgs/applications/networking/protonmail-bridge/default.nix
-> @@ -2,34 +2,43 @@
-> [...]
->    buildPhase = ''
-> +    runHook preBuild
-> +
-> +    patchShebangs ./utils/
->      make BUILD_TIME= build-nogui
-> +
-> +    runHook postBuild
->    '';
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -4269,6 +4273,13 @@ in {
+>  
+>    mistune = callPackage ../development/python-modules/mistune { };
+>  
+> +  mistune_2 = callPackage ../development/python-modules/mistune {
+> +    source-info = {
+> +      version = "2.0.0a4";
+> +      sha256 = "0i6cblmjl58kdmaa21xm0l1ls0kvjpfy45sf73fw3ws6305f628k";
 
-Done, thank you for your feedback.
+Did it same way as postgresql do.
