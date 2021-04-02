@@ -1,35 +1,31 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "penguwin" <penguwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] bind: add patch for CVE-2020-8625
-Date: Fri, 02 Apr 2021 23:15:59 +0000
-Message-ID: <118369.patch.f3631d94a646@nixpkgs.nixlore.dev>
-In-Reply-To: <118369@nixpkgs.nixlore.dev>
-References: <118369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] duf: 0.6.0 -> 0.6.2
+Date: Fri, 02 Apr 2021 23:21:31 +0000
+Message-ID: <118370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118369/commits/f3631d94a6463c34c27000e2815e90c23a0af880
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118370
+X-GitHub-Login: penguwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-single line of code affected, fixing an off-by-one calculation
----
- pkgs/servers/dns/bind/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
-index 15b033aa01ae..5071ae2f2ce3 100644
---- a/pkgs/servers/dns/bind/default.nix
-+++ b/pkgs/servers/dns/bind/default.nix
-@@ -37,6 +37,11 @@ stdenv.mkDerivation rec {
-       url = "https://gitlab.isc.org/isc-projects/bind9/commit/7630a64141a997b5247d9ad4a7dfff6ac6d9a485.patch";
-       sha256 = "01xbi0nrl9zqv8yih92x2xman23dr8lbkxy4frrzsikfak41s1zd";
-     })
-+    (fetchpatch {
-+      name = "CVE-2020-8625.patch";
-+      url = "https://gitlab.isc.org/isc-projects/bind9/commit/b04cb88462863d762093760ffcfe1946200e30f5.patch";
-+      sha256 = "14h57z1jpp4hbqp8wmdwnfwgz63v8zdcy1gzgjbwg8nbfy2h1gmk";
-+    })
-   ];
- 
-   nativeBuildInputs = [ perl ];
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118370
+base-commit: d535600060e15e7fc2a0a396c80af3dc222cbb74
