@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] async-profiler: init at 1.8.4
-Date: Fri, 02 Apr 2021 17:09:10 +0000
-Message-ID: <115909.merged.1617383350@nixpkgs.nixlore.dev>
-In-Reply-To: <115909@nixpkgs.nixlore.dev>
-References: <115909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] acousticbrainz-client: init at 0.1
+Date: Fri, 02 Apr 2021 18:50:09 +0000
+Message-ID: <115780.c812663389@nixpkgs.nixlore.dev>
+In-Reply-To: <115780@nixpkgs.nixlore.dev>
+References: <115780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115909
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115780#issuecomment-812663389
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90fb692e5d3c43a82ca2a95ffcbb4cc0b9cde87e.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/492
