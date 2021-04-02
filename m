@@ -1,48 +1,55 @@
-From: "eyjhb" <eyjhbb@gmail.com>
+From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] evdi: unstable-20200416 -> v1.7.2
-Date: Fri, 02 Apr 2021 16:25:55 +0000
-Message-ID: <118337.patch.16c0b79decb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] pythonPackages.pyqtgraph: convert to pyqt5
+Date: Fri, 02 Apr 2021 16:25:56 +0000
+Message-ID: <118337.patch.46f46a8c0b96@nixpkgs.nixlore.dev>
 In-Reply-To: <118337@nixpkgs.nixlore.dev>
 References: <118337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118337/commits/16c0b79decb8d7b9e11f267e85a44cf3d273d0d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118337/commits/46f46a8c0b96e91666f992cb4580a7c040c96a39
 X-GitHub-Login: Lucus16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2636ff59fba11de326eb0f920874d5875439d604)
+(cherry picked from commit 9156890e87e90d239156886c2bdbf4fd5a768cc5)
 ---
- pkgs/os-specific/linux/evdi/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pyqtgraph/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
-index c61d2a943618..b2d4a2c722a0 100644
---- a/pkgs/os-specific/linux/evdi/default.nix
-+++ b/pkgs/os-specific/linux/evdi/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/pyqtgraph/default.nix b/pkgs/development/python-modules/pyqtgraph/default.nix
+index d1850c1288d6..80f914294848 100644
+--- a/pkgs/development/python-modules/pyqtgraph/default.nix
++++ b/pkgs/development/python-modules/pyqtgraph/default.nix
+@@ -1,10 +1,10 @@
+ { stdenv
+ , buildPythonPackage
+ , fetchPypi
+-, scipy
+ , numpy
+-, pyqt4
+ , pyopengl
++, pyqt5
++, scipy
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "evdi";
--  version = "unstable-20200416";
-+  version = "v1.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "DisplayLink";
-     repo = pname;
--    rev = "dc595db636845aef39490496bc075f6bf067106c";
--    sha256 = "1yrny6jj9403z0rxbd3nxf49xc4w0rfpl7xsq03pq32pb3vlbqw7";
-+    rev = version;
-+    sha256 = "074j0xh037n8mc4isihfz9lap57wvxaxib32pvy6jhjl3wyik632";
+ buildPythonPackage rec {
+@@ -16,13 +16,16 @@ buildPythonPackage rec {
+     sha256 = "0p5k73wjfh0zzjvby8b5107cx7x0c2rdj66zh1nc8y95i0anf2na";
    };
  
-   nativeBuildInputs = kernel.moduleBuildDependencies;
-@@ -33,6 +33,6 @@ stdenv.mkDerivation rec {
-     platforms = platforms.linux;
-     license = with licenses; [ lgpl21 gpl2 ];
-     homepage = "https://www.displaylink.com/";
--    broken = with kernel; kernelOlder "5" || kernelAtLeast "5.9" || stdenv.isAarch64;
-+    broken = with kernel; kernelOlder "5" || stdenv.isAarch64;
-   };
- }
+-  propagatedBuildInputs = [ scipy numpy pyqt4 pyopengl ];
++  propagatedBuildInputs = [ numpy pyopengl pyqt5 scipy ];
++
++  doCheck = false;  # tries to create windows (QApps) on collection, which fails (probably due to no display)
+ 
+-  doCheck = false;  # "PyQtGraph requires either PyQt4 or PySide; neither package could be imported."
++  pythonImportsCheck = [ "pyqtgraph" ];
+ 
+   meta = with stdenv.lib; {
+     description = "Scientific Graphics and GUI Library for Python";
+     homepage = "http://www.pyqtgraph.org/";
++    changelog = "https://github.com/pyqtgraph/pyqtgraph/blob/master/CHANGELOG";
+     license = licenses.mit;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ koral ];
