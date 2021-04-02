@@ -1,15 +1,27 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.09] nixos/acme regression: chown: Operation not permitted
-Date: Fri, 02 Apr 2021 13:21:04 +0000
-Message-ID: <115976.c812526390@nixpkgs.nixlore.dev>
-In-Reply-To: <115976@nixpkgs.nixlore.dev>
-References: <115976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] async-profiler: init at 1.8.4
+Date: Fri, 02 Apr 2021 17:08:42 +0000
+Message-ID: <115909.rc606330699@nixpkgs.nixlore.dev>
+In-Reply-To: <115909.rc592292930@nixpkgs.nixlore.dev>
+References: <115909@nixpkgs.nixlore.dev> <115909.rc592292930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115976#issuecomment-812526390
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115909#discussion_r606330699
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry it took me so long... busy week. PR is open. If someone like @arianvp could give it a test and see if it fixes their issues that would be great.
+> diff --git a/pkgs/development/tools/async-profiler/default.nix b/pkgs/development/tools/async-profiler/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  buildInputs = [ jdk8 ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -D "$src/profiler.sh" "$out/bin/async-profiler"
+> +    install -D build/jattach "$out/bin/jattach"
+> +    install -D build/libasyncProfiler.so "$out/lib/libasyncProfiler.so"
+> +    install -D -t "$out/share/java/" build/*.jar
+
+derp.
