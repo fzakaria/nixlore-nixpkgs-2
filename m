@@ -1,36 +1,46 @@
-From: "Tristan Helmich" <fadenb@utzutzutz.net>
+From: "Sam Bickley" <samb96@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] nixos/release-notes: Warn on wpa_supplicant changes
-Date: Fri, 02 Apr 2021 16:25:42 +0000
-Message-ID: <118337.patch.ae07ccf318d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] tor-browser-bundle-bin: 10.0.5 -> 10.0.6
+Date: Fri, 02 Apr 2021 16:25:43 +0000
+Message-ID: <118337.patch.3383a40ba277@nixpkgs.nixlore.dev>
 In-Reply-To: <118337@nixpkgs.nixlore.dev>
 References: <118337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118337/commits/ae07ccf318d381c73c9d4b90283ecf76cf3eef65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118337/commits/3383a40ba277d5af0ccd5ce7e463b490ae8b1ba9
 X-GitHub-Login: Lucus16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3049064aa58137a0385ec1a6f392e5a57587f463)
+(cherry picked from commit 8bb972a8ddcf00530cb1d1d62f5c9e415d4b7d86)
 ---
- nixos/doc/manual/release-notes/rl-2009.xml | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../networking/browsers/tor-browser-bundle-bin/default.nix  | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-index 52f6caf69577..81a141dd5562 100644
---- a/nixos/doc/manual/release-notes/rl-2009.xml
-+++ b/nixos/doc/manual/release-notes/rl-2009.xml
-@@ -1344,6 +1344,12 @@ CREATE ROLE postgres LOGIN SUPERUSER;
-       that makes it unsuitable to be a default app.
-     </para>
-    </listitem>
-+   <listitem>
-+     <para>
-+       If you want to manage the configuration of <package>wpa_supplicant</package> outside of NixOS you must ensure that none of <xref linkend="opt-networking.wireless.networks" />, <xref linkend="opt-networking.wireless.extraConfig" /> or <xref linkend="opt-networking.wireless.userControlled.enable" /> is being used or <literal>true</literal>.
-+       Using any of those options will cause <package>wpa_supplicant</package> to be started with a NixOS generated configuration file instead of your own.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
+diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+index 111ec0de0ba9..a085b09ddd48 100644
+--- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
++++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+@@ -91,19 +91,19 @@ let
+   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
  
+   # Upstream source
+-  version = "10.0.5";
++  version = "10.0.6";
+ 
+   lang = "en-US";
+ 
+   srcs = {
+     x86_64-linux = fetchurl {
+       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz";
+-      sha256 = "1cxh39x69m4lgqin5k5p67gs9g26w7cnlbdpjqi8dw47y0bpr9xw";
++      sha256 = "1pcfvrcxbcskxkwlc5ad42a8v4r3gx198194jncys0bfnbbkm894";
+     };
+ 
+     i686-linux = fetchurl {
+       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz";
+-      sha256 = "1cyg5ic7mrj6x1gxw5w609933d9ripa5b5gxyqnvnxfa23dkh608";
++      sha256 = "05hk00dasjpmv9ssfaz33d2ppbzvclz0vc2flc7j608h0fckgc36";
+     };
+   };
+ in
