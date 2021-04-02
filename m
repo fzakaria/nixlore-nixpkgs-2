@@ -1,58 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] salt: 3002.6 -> 3003
-Date: Fri, 02 Apr 2021 13:14:22 +0000
-Message-ID: <118316.c812524003@nixpkgs.nixlore.dev>
-In-Reply-To: <118316@nixpkgs.nixlore.dev>
-References: <118316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Ansible updates
+Date: Fri, 02 Apr 2021 13:15:20 +0000
+Message-ID: <118290.rc606231925@nixpkgs.nixlore.dev>
+In-Reply-To: <118290.patch.22662001c0be@nixpkgs.nixlore.dev>
+References: <118290@nixpkgs.nixlore.dev> <118290.patch.22662001c0be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118316#issuecomment-812524003
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118290#discussion_r606231925
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118316` at 3267661f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/admin/ansible/default.nix b/pkgs/tools/admin/ansible/default.nix
+> @@ -7,14 +7,14 @@ rec {
+>    # for now.
+>    ansible_2_10 = python3Packages.toPythonApplication (python3Packages.ansible.overridePythonAttrs (old: rec {
+>      pname = "ansible";
+> -    version = "2.10.0";
+> +    version = "2.10.7";
+>  
+>      # TODO: migrate to fetchurl, when release becomes available on releases.ansible.com
 
-  1 package marked as broken and skipped:
+>  ansible and ansible-base versions >=2.10 (and their tarballs) can be found on PyPI: 
 
-- pepper
-
-  1 package built successfully:
-
-- salt
-
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/tools/admin/salt/default.nix:29:15:
-```
-   |
-29 |   patches = [ ./fix-libcrypto-loading.patch ];
-   |               ^
-```
---------
-
-Result of `nixpkgs-review pr 118316` at 3267661f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- pepper
-
-  1 package built successfully:
-
-- salt
-
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/tools/admin/salt/default.nix:29:15:
-```
-   |
-29 |   patches = [ ./fix-libcrypto-loading.patch ];
-   |               ^
-```
+https://releases.ansible.com/
