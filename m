@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fava broken in master
+Subject: Re: [PATCH 0/1] fava: add missing dependency on setuptools-scm
 Date: Fri, 02 Apr 2021 18:33:05 +0000
-Message-ID: <118170.closed.1617388385@nixpkgs.nixlore.dev>
-In-Reply-To: <118170@nixpkgs.nixlore.dev>
-References: <118170@nixpkgs.nixlore.dev>
+Message-ID: <118218.merged.1617388385@nixpkgs.nixlore.dev>
+In-Reply-To: <118218@nixpkgs.nixlore.dev>
+References: <118218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118218
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as cc0dceb9e6196a305216760ade2aa88de9cc96ff.
