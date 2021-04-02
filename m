@@ -1,27 +1,29 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] empty: init at 0.6.21b
-Date: Fri, 02 Apr 2021 20:28:58 +0000
-Message-ID: <116067.rc606408045@nixpkgs.nixlore.dev>
-In-Reply-To: <116067.rc606308416@nixpkgs.nixlore.dev>
-References: <116067@nixpkgs.nixlore.dev> <116067.rc606308416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add instructions to remove a package
+Date: Fri, 02 Apr 2021 21:15:19 +0000
+Message-ID: <116475.rc606422808@nixpkgs.nixlore.dev>
+In-Reply-To: <116475.rc594724136@nixpkgs.nixlore.dev>
+References: <116475@nixpkgs.nixlore.dev> <116475.rc594724136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116067#discussion_r606408045
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116475#discussion_r606422808
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/empty/0.6-Makefile.patch b/pkgs/tools/misc/empty/0.6-Makefile.patch
-> @@ -0,0 +1,13 @@
+> diff --git a/doc/contributing/submitting-changes.chapter.md b/doc/contributing/submitting-changes.chapter.md
+> @@ -82,6 +82,48 @@ If a security fix applies to both master and a stable release then, similar to r
 > [...]
-> +--- a/Makefile
-> ++++ b/Makefile
-> +@@ -16,7 +16,7 @@ LIBS =	-lutil
-> + PREFIX = /usr/local
-> + 
-> + all:
-> +-	${CC} ${CFLAGS} -Wall ${LIBS} -o empty empty.c
-> ++	${CC} ${CFLAGS} -Wall -o empty empty.c ${LIBS}
+> +    For example in this case:
+> +    ```
+> +    jbidwatcher = throw "jbidwatcher was discontinued in march 2021"; # added 2021-03-15
+> +    ```
+> +
+> +    Explain shortly why the package was removed for users that still have it installed.
+> +
+> +1. test if the change introduced any issues with `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
 
-it could be, but it is suprisingly hard to get right.
+Yeah, that's better. nixpkgs-review does not even work in this case :grimacing: 
+
+https://github.com/Mic92/nixpkgs-review/issues/189
