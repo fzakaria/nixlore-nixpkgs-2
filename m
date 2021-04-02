@@ -1,17 +1,15 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtension.disable-unredirect: init at unstable-2021-01-17
-Date: Fri, 02 Apr 2021 11:40:57 +0000
-Message-ID: <118310.c812494418@nixpkgs.nixlore.dev>
-In-Reply-To: <118310@nixpkgs.nixlore.dev>
-References: <118310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpdf: 10.2.0 -> 10.3.1
+Date: Fri, 02 Apr 2021 11:43:19 +0000
+Message-ID: <118086.c812495066@nixpkgs.nixlore.dev>
+In-Reply-To: <118086@nixpkgs.nixlore.dev>
+References: <118086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118310#issuecomment-812494418
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118086#issuecomment-812495066
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 4 suggestions:
-
-Fixed
+Looks like @r-ryantm miscalculated the rebuilds, rebasing to `master`.
