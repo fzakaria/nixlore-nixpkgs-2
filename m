@@ -1,25 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yamllint: 1.25.0 -> 1.26.0
-Date: Fri, 02 Apr 2021 10:01:38 +0000
-Message-ID: <118304.rc606169544@nixpkgs.nixlore.dev>
-In-Reply-To: <118304.patch.f6062dce0252@nixpkgs.nixlore.dev>
-References: <118304@nixpkgs.nixlore.dev> <118304.patch.f6062dce0252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libplacebo: 3.104.0 -> 3.120.0
+Date: Fri, 02 Apr 2021 10:02:26 +0000
+Message-ID: <118271.merged.1617357746@nixpkgs.nixlore.dev>
+In-Reply-To: <118271@nixpkgs.nixlore.dev>
+References: <118271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118304#discussion_r606169544
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118271
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/yamllint/default.nix b/pkgs/development/python-modules/yamllint/default.nix
-> @@ -27,8 +27,8 @@ buildPythonPackage rec {
->    ];
->  
->    disabledTests = [
-> -    # Test failure could be related to https://github.com/adrienverge/yamllint/issues/334
-> -    "test_find_files_recursively"
-> +    "test_cli"
-> +    "test_key_ordering"
-
-Any idea why those fails? Does it give you an error message?
+Merged into master as 328ce4d864aee2120057f0ca601a18a23e89594f.
