@@ -1,33 +1,59 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] electrum: 4.0.9 -> 4.1.1
-Date: Fri, 02 Apr 2021 21:04:00 +0000
-Message-ID: <118363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.aiorpcx: 0.18.4 -> 0.18.7
+Date: Fri, 02 Apr 2021 21:04:01 +0000
+Message-ID: <118363.patch.340194a7b0d5@nixpkgs.nixlore.dev>
+In-Reply-To: <118363@nixpkgs.nixlore.dev>
+References: <118363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118363/commits/340194a7b0d5972000ed7a4c9f3689873a861764
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Electrum version update - https://github.com/spesmilo/electrum/blob/master/RELEASE-NOTES
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118363
-base-commit: 3ab6e84b79abc45855e666fff33078189b4960c3
+ .../python-modules/aiorpcx/default.nix         | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiorpcx/default.nix b/pkgs/development/python-modules/aiorpcx/default.nix
+index 5b270319661a..8e2078f52128 100644
+--- a/pkgs/development/python-modules/aiorpcx/default.nix
++++ b/pkgs/development/python-modules/aiorpcx/default.nix
+@@ -1,13 +1,18 @@
+-{ lib, fetchPypi, buildPythonPackage, pythonOlder, attrs }:
++{ lib
++, fetchPypi
++, buildPythonPackage
++, pythonOlder
++, attrs
++}:
+ 
+ buildPythonPackage rec {
+   pname = "aiorpcx";
+-  version = "0.18.4";
++  version = "0.18.7";
+ 
+   src = fetchPypi {
+     inherit version;
+     pname = "aiorpcX";
+-    sha256 = "0jpvrkan6w8bpq017m8si7r9hb1pyw3ip4vr1fl2pmi8ngzc1jdy";
++    sha256 = "808a9ec9172df11677a0f7b459b69d1a6cf8b19c19da55541fa31fb1afce5ce7";
+   };
+ 
+   propagatedBuildInputs = [ attrs ];
+@@ -17,9 +22,12 @@ buildPythonPackage rec {
+   # Checks needs internet access
+   doCheck = false;
+ 
+-  meta = {
++  pythonImportsCheck = [ "aiorpcx" ];
++
++  meta = with lib; {
+     description = "Transport, protocol and framing-independent async RPC client and server implementation";
+-    license = lib.licenses.mit;
+     homepage = "https://github.com/kyuupichan/aiorpcX";
++    license = licenses.mit;
++    maintainers = with maintainers; [ prusnak ];
+   };
+ }
