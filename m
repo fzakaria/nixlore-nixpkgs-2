@@ -1,15 +1,15 @@
-From: "Lucus16" <Lucus16@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] Merge pull request #107310 from sternenseemann/gitit-20.09-jailbreak
-Date: Fri, 02 Apr 2021 16:25:59 +0000
-Message-ID: <118337.patch.a3a3dda3bacf@nixpkgs.nixlore.dev>
-In-Reply-To: <118337@nixpkgs.nixlore.dev>
-References: <118337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.beancount_docverif: add build dependency
+Date: Fri, 02 Apr 2021 16:26:00 +0000
+Message-ID: <118301.c812602094@nixpkgs.nixlore.dev>
+In-Reply-To: <118301@nixpkgs.nixlore.dev>
+References: <118301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118337/commits/a3a3dda3bacf61e8a39258a0ed9c924eeca8e293
-X-GitHub-Login: Lucus16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118301#issuecomment-812602094
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a3a3dda3bacf61e8a39258a0ed9c924eeca8e293 is a merge and has no patch of its own.]
+@ofborg eval
