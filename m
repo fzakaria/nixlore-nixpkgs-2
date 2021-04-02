@@ -1,45 +1,44 @@
-From: "invictus80" <invictus80@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: g
-Date: Fri, 02 Apr 2021 10:55:24 +0000
-Message-ID: <118307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packer: migrate to buildGoModule
+Date: Fri, 02 Apr 2021 10:55:43 +0000
+Message-ID: <118248.rc606186900@nixpkgs.nixlore.dev>
+In-Reply-To: <118248.rc605817807@nixpkgs.nixlore.dev>
+References: <118248@nixpkgs.nixlore.dev> <118248.rc605817807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118307
-X-GitHub-Login: invictus80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118248#discussion_r606186900
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+> diff --git a/pkgs/development/tools/packer/default.nix b/pkgs/development/tools/packer/default.nix
+> @@ -1,25 +1,26 @@
+> [...]
+> +
+>    buildFlagsArray = [ "-ldflags=-s -w" ];
+>  
+>    nativeBuildInputs = [ installShellFiles ];
+>  
+>    postInstall = ''
+> -    installShellCompletion --zsh go/src/${goPackagePath}/contrib/zsh-completion/_packer
+> +    installShellCompletion --zsh contrib/zsh-completion/_packer
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. ...
-2. ...
-3. ...
+Looks fine to me:
+```shell
+$ ls -R result/
+result/:
+bin  share
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+result/bin:
+packer
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+result/share:
+zsh
 
-**Additional context**
-Add any other context about the problem here.
+result/share/zsh:
+site-functions
 
-**Notify maintainers**
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
+result/share/zsh/site-functions:
+_packer
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/118307
