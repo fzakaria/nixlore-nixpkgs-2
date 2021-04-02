@@ -1,31 +1,39 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gnuradio: 3.9.0.0 -> 3.9.1.0
-Date: Fri, 02 Apr 2021 17:49:36 +0000
-Message-ID: <118345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnuradio: 3.9.0.0 -> 3.9.1.0
+Date: Fri, 02 Apr 2021 17:49:37 +0000
+Message-ID: <118345.patch.24abc4bfc475@nixpkgs.nixlore.dev>
+In-Reply-To: <118345@nixpkgs.nixlore.dev>
+References: <118345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118345/commits/24abc4bfc475e100bc4c1cc5120474ff7050e124
 X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118345
-base-commit: 9d9a1339b899c66cec23e59c62ad621242df5bd7
+ pkgs/applications/radio/gnuradio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/radio/gnuradio/default.nix b/pkgs/applications/radio/gnuradio/default.nix
+index bcb2560144a9..13b498e9c469 100644
+--- a/pkgs/applications/radio/gnuradio/default.nix
++++ b/pkgs/applications/radio/gnuradio/default.nix
+@@ -44,14 +44,14 @@
+ , pname ? "gnuradio"
+ , versionAttr ? {
+   major = "3.9";
+-  minor = "0";
++  minor = "1";
+   patch = "0";
+ }
+ , fetchSubmodules ? false
+ }:
+ 
+ let
+-  sourceSha256 =  "ZjQzioAuWrd8jsYOnLNH1mK4n9EbrjgvPX3mTzVFdLk=";
++  sourceSha256 = "0zydmrr3gkaqiv4jv8f42awrfzs177bqb349q34rnr6j3d32z2vp";
+   featuresInfo = {
+     # Needed always
+     basic = {
