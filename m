@@ -1,13 +1,13 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/grafana: add socket configuration option
-Date: Fri, 02 Apr 2021 20:27:28 +0000
-Message-ID: <117941.rc606407523@nixpkgs.nixlore.dev>
+Date: Fri, 02 Apr 2021 20:34:34 +0000
+Message-ID: <117941.rc606409813@nixpkgs.nixlore.dev>
 In-Reply-To: <117941.rc606398644@nixpkgs.nixlore.dev>
 References: <117941@nixpkgs.nixlore.dev> <117941.rc606398644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117941#discussion_r606407523
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117941#discussion_r606409813
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >          User = "grafana";
 > +        RuntimeDirectory = "grafana";
 
-I set the default path of the unix socket in line 297 to `/run/grafana/grafana.sock` (only used if unix sockets are enabled). Of course the default could also be something like `/run/grafana.sock` when the runtime directory shouldn't be created.
+Sorry I was confusint this with the `PrivateTmp` option, which wouldn't have made sense if the socket was stored there. `RuntimeDirectory` of course makes sense to make the socket available.
