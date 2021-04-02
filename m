@@ -1,17 +1,23 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python2.7-pluggy not buildable
-Date: Fri, 02 Apr 2021 20:37:40 +0000
-Message-ID: <117718.c812701931@nixpkgs.nixlore.dev>
-In-Reply-To: <117718@nixpkgs.nixlore.dev>
-References: <117718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] util-linux: 2.36.1 -> 2.36.2
+Date: Fri, 02 Apr 2021 20:44:24 +0000
+Message-ID: <117741.rc606412985@nixpkgs.nixlore.dev>
+In-Reply-To: <117741.patch.7c8f80806e12@nixpkgs.nixlore.dev>
+References: <117741@nixpkgs.nixlore.dev> <117741.patch.7c8f80806e12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117718#issuecomment-812701931
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117741#discussion_r606412985
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can still be fixed by adding `setuptools_scm` to `nativeBuildInputs` for any derivations that fail in this way
+> diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
+> @@ -71,6 +66,7 @@ stdenv.mkDerivation rec {
+>    meta = with lib; {
+>      homepage = "https://www.kernel.org/pub/linux/utils/util-linux/";
+>      description = "A set of system utilities for Linux";
+> +    changelog = "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v${lib.versions.majorMinor version}/v${version}-ReleaseNotes";
+>      license = licenses.gpl2; # also contains parts under more permissive licenses
 
-What's happening is that `setuptools` doesn't find the `setuptools_scm` plugin when running the Nix build, so it attempts to impurely install the latest download of the plugin which is not Python-2-compatible.  Adding `setuptools_scm` to `nativeBuildInputs` provides a Python 2 compatible version
+Should this be ``gpl2Only`` or ``gpl2Plus``?
