@@ -1,39 +1,27 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh: 1.8.0 -> 1.8.1
-Date: Fri, 02 Apr 2021 19:50:35 +0000
-Message-ID: <118357.patch.b8418a696304@nixpkgs.nixlore.dev>
-In-Reply-To: <118357@nixpkgs.nixlore.dev>
-References: <118357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cirq: 0.9.1 -> 0.10.0
+Date: Fri, 02 Apr 2021 19:53:54 +0000
+Message-ID: <118352.rc606394279@nixpkgs.nixlore.dev>
+In-Reply-To: <118352.rc606384041@nixpkgs.nixlore.dev>
+References: <118352@nixpkgs.nixlore.dev> <118352.rc606384041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118357/commits/b8418a696304bc887ae9be631cd994f71f9d6ef6
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118352#discussion_r606394279
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cli/cli/releases/tag/v1.8.1
----
- .../version-management/git-and-tools/gh/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/cirq/default.nix b/pkgs/development/python-modules/cirq/default.nix
+> @@ -27,50 +28,44 @@
+> [...]
+>      sortedcontainers
+>      sympy
+> +    tqdm
+>      typing-extensions
+>    ];
+>  
+> -  doCheck = true;
+>    # pythonImportsCheck = [ "cirq" "cirq.Circuit" ];  # cirq's importlib hook doesn't work here
 
-diff --git a/pkgs/applications/version-management/git-and-tools/gh/default.nix b/pkgs/applications/version-management/git-and-tools/gh/default.nix
-index 89fce0050ba1..6b79d152380a 100644
---- a/pkgs/applications/version-management/git-and-tools/gh/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/gh/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "gh";
--  version = "1.8.0";
-+  version = "1.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "cli";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "009jh1i1ji7d773ismifdw4qvwlb8s1zn14d0n84j9h3n0hyynbc";
-+    sha256 = "1q0vc9wr4n813mxkf7jjj3prw1n7xv4l985qd57pg4a2js1dqa1y";
-   };
- 
-   vendorSha256 = "1wv30z0jg195nkpz3rwvhixyw81lg2wzwwajq9g6s3rfjj8gs9v2";
+Its [nixpkgs-review-checks](https://github.com/SuperSandro2000/nixpkgs-review-checks) and thanks 😄
