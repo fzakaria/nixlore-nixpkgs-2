@@ -1,29 +1,19 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] Support more FUSE packages on Darwin
-Date: Fri, 02 Apr 2021 01:34:35 +0000
-Message-ID: <118269.rc606029073@nixpkgs.nixlore.dev>
-In-Reply-To: <118269.rc605881742@nixpkgs.nixlore.dev>
-References: <118269@nixpkgs.nixlore.dev> <118269.rc605881742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] power-profiles-daemon: 0.1 -> 0.8
+Date: Fri, 02 Apr 2021 01:43:45 +0000
+Message-ID: <118065.r626744924@nixpkgs.nixlore.dev>
+In-Reply-To: <118065@nixpkgs.nixlore.dev>
+References: <118065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118269#discussion_r606029073
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118065#pullrequestreview-626744924
+X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fusepy/default.nix b/pkgs/development/python-modules/fusepy/default.nix
-> @@ -18,7 +19,9 @@ buildPythonPackage rec {
->    # No tests included
->    doCheck = false;
->  
-> -  patchPhase = ''
-> +  # On macOS, users are expected to install macFUSE. This means fusepy should
-> +  # be able to find libfuse in /usr/local/lib.
-> +  patchPhase = lib.optionalString (!stdenv.isDarwin) ''
+Approved.
 
-I get a syntax error without the parens:
+LGTM. I looked at systemd and I think python is used for building the docs, that's why the difference.
 
-```
-error: syntax error, unexpected '!', expecting ';', at /Users/midchildan/Documents/src/repos/github.com/NixOS/nixpkgs/pkgs/development/python-modules/fusepy/default.nix:24:35
-```
+Reviewed-by: mvnetbiz <mvnetbiz@users.noreply.github.com>
