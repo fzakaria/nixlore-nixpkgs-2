@@ -1,36 +1,51 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] samba: 4.13.3 -> 4.13.4
-Date: Fri, 02 Apr 2021 11:51:16 +0000
-Message-ID: <118312.patch.6d9f8bf0fe2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] python3Packages.setuptools-rust: 0.11.6 -> 0.12.1
+Date: Fri, 02 Apr 2021 11:51:17 +0000
+Message-ID: <118312.patch.807f70aff686@nixpkgs.nixlore.dev>
 In-Reply-To: <118312@nixpkgs.nixlore.dev>
 References: <118312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118312/commits/6d9f8bf0fe2bfb9687aeae16200be8b74ee21e19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118312/commits/807f70aff6868dcf5220260b680931516bd4fe6b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/samba/4.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog:
 
-diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-index 0c422970d56a..e5f3a1b12a03 100644
---- a/pkgs/servers/samba/4.x.nix
-+++ b/pkgs/servers/samba/4.x.nix
-@@ -44,11 +44,11 @@ with lib;
+https://github.com/PyO3/setuptools-rust/releases/tag/v0.12.1
+https://github.com/PyO3/setuptools-rust/releases/tag/v0.12.0
+---
+ .../python-modules/setuptools-rust/default.nix            | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/setuptools-rust/default.nix b/pkgs/development/python-modules/setuptools-rust/default.nix
+index e3d8a35186a9..f7cc04c4eebc 100644
+--- a/pkgs/development/python-modules/setuptools-rust/default.nix
++++ b/pkgs/development/python-modules/setuptools-rust/default.nix
+@@ -2,7 +2,7 @@
+ , lib
+ , buildPythonPackage
+ , fetchPypi
+-, isPy27
++, pythonOlder
+ , semantic-version
+ , setuptools
+ , setuptools-scm
+@@ -11,12 +11,12 @@
  
- stdenv.mkDerivation rec {
-   pname = "samba";
--  version = "4.13.3";
-+  version = "4.13.4";
+ buildPythonPackage rec {
+   pname = "setuptools-rust";
+-  version = "0.11.6";
+-  disabled = isPy27;
++  version = "0.12.1";
++  disabled = pythonOlder "3.6";
  
-   src = fetchurl {
-     url = "mirror://samba/pub/samba/stable/${pname}-${version}.tar.gz";
--    sha256 = "0hb5fli4kgwg376c289mcmdqszd51vs8pzzrw7j6yr9k7za8a1f1";
-+    sha256 = "sha256-obNMY/cQDMhiaQLYDzNcfLC0XUcH3TxLAQ96KO1hXHg=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "a5b5954909cbc5d66b914ee6763f81fa2610916041c7266105a469f504a7c4ca";
++    sha256 = "647009e924f0ae439c7f3e0141a184a69ad247ecb9044c511dabde232d3d570e";
    };
  
-   outputs = [ "out" "dev" "man" ];
+   nativeBuildInputs = [ setuptools-scm ];
