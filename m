@@ -1,29 +1,37 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] defaultGemConfig.pg_query: 2.0.1 -> 2.0.2
-Date: Fri, 02 Apr 2021 14:49:43 +0000
-Message-ID: <118296.rc606271012@nixpkgs.nixlore.dev>
-In-Reply-To: <118296.patch.dde94e3d8322@nixpkgs.nixlore.dev>
-References: <118296@nixpkgs.nixlore.dev> <118296.patch.dde94e3d8322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.gettext-camomile: init at 0.4.2
+Date: Fri, 02 Apr 2021 14:52:02 +0000
+Message-ID: <118281.rc606271944@nixpkgs.nixlore.dev>
+In-Reply-To: <118281.rc605981357@nixpkgs.nixlore.dev>
+References: <118281@nixpkgs.nixlore.dev> <118281.rc605981357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118296#discussion_r606271012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118281#discussion_r606271944
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-> @@ -211,12 +211,12 @@ in
+> diff --git a/pkgs/development/ocaml-modules/ocaml-gettext/camomile.nix b/pkgs/development/ocaml-modules/ocaml-gettext/camomile.nix
+> @@ -0,0 +1,16 @@
 > [...]
-> -  pg_query = attrs: lib.optionalAttrs (attrs.version == "2.0.1") {
-> +  pg_query = attrs: lib.optionalAttrs (attrs.version == "2.0.2") {
->      dontBuild = false;
->      postPatch = ''
->        sed -i "s;'https://codeload.github.com.*';'${fetchurl {
-> -        url = "https://codeload.github.com/lfittl/libpg_query/tar.gz/13-2.0.0";
-> -        sha256 = "0ghk0dlmrn634p3zjr41fy4ipgw8i44f67a4l8cspqg0395m3rp5";
-> +        url = "https://codeload.github.com/lfittl/libpg_query/tar.gz/13-2.0.2";
+> +  doCheck = true;
+> +  checkInputs = [ ounit ];
+> +
+> +  meta = ocaml_gettext.meta // {
+> +    description = "Internationalization library using camomile (i18n)";
+> +  };
+> +
+> +}
 
-```suggestion
-        url = "https://codeload.github.com/lfittl/libpg_query/tar.gz/13-${attrs.version}";
-```
+> Can you please explain why it is better not to put a blank line here so that I don’t repeat the same mistake in the future?
+
+Because no blank line is needed there.
+
+> A link to formatting guidelines would be appreciated.
+
+There are none and people would bikesheed until death about it.
+
+> proposed nixpkgs-fmt would reformat this.
+
+because it is not designed to do this.
