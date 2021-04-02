@@ -1,59 +1,68 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.imagelib: 20200929 -> 20210402
-Date: Fri, 02 Apr 2021 12:04:49 +0000
-Message-ID: <118314.patch.bcfd6f5028ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.decompress-1-2: remove at 1.2.0
+Date: Fri, 02 Apr 2021 12:04:50 +0000
+Message-ID: <118314.patch.94c82b61c84b@nixpkgs.nixlore.dev>
 In-Reply-To: <118314@nixpkgs.nixlore.dev>
 References: <118314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118314/commits/bcfd6f5028ee977d187612f37a50ca549ffc29fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118314/commits/94c82b61c84bd6db481e3596818a981b280db925
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows us to get rid of decompress 1.2.0:
-
-https://github.com/rlepigre/ocaml-imagelib/releases/tag/20210402
+With imagelib updated there remains no user of this in nixpkgs.
 ---
- pkgs/development/ocaml-modules/imagelib/default.nix | 6 +++---
- pkgs/top-level/ocaml-packages.nix                   | 4 +---
- 2 files changed, 4 insertions(+), 6 deletions(-)
+ .../ocaml-modules/decompress/1.2.nix          | 28 -------------------
+ pkgs/top-level/ocaml-packages.nix             |  2 --
+ 2 files changed, 30 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/decompress/1.2.nix
 
-diff --git a/pkgs/development/ocaml-modules/imagelib/default.nix b/pkgs/development/ocaml-modules/imagelib/default.nix
-index f7ca279b9885..0a846214dc05 100644
---- a/pkgs/development/ocaml-modules/imagelib/default.nix
-+++ b/pkgs/development/ocaml-modules/imagelib/default.nix
-@@ -4,14 +4,14 @@
- 
- buildDunePackage rec {
-   minimumOCamlVersion = "4.07";
--  version = "20200929";
-+  version = "20210402";
-   pname = "imagelib";
- 
-   useDune2 = true;
- 
-   src = fetchurl {
--    url = "https://github.com/rlepigre/ocaml-imagelib/releases/download/ocaml-imagelib_${version}/imagelib-ocaml-imagelib_${version}.tbz";
--    sha256 = "1wyq4xxj0dxwafbcmd7jylsd8w1gbyl7j4ak6jbq1n0ardwmpwca";
-+    url = "https://github.com/rlepigre/ocaml-imagelib/releases/download/${version}/imagelib-${version}.tbz";
-+    sha256 = "b3c8ace02b10b36b6c60b3ce3ae0b9109d4a861916ec320c59cc1194f4cc86e3";
-   };
- 
-   propagatedBuildInputs = [ decompress stdlib-shims ];
+diff --git a/pkgs/development/ocaml-modules/decompress/1.2.nix b/pkgs/development/ocaml-modules/decompress/1.2.nix
+deleted file mode 100644
+index e81202ea58fd..000000000000
+--- a/pkgs/development/ocaml-modules/decompress/1.2.nix
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{ lib, fetchurl, buildDunePackage
+-, checkseum, bigarray-compat, optint
+-}:
+-
+-buildDunePackage rec {
+-  version = "1.2.0";
+-  pname = "decompress";
+-
+-  minimumOCamlVersion = "4.07";
+-
+-  useDune2 = true;
+-
+-  src = fetchurl {
+-    url = "https://github.com/mirage/decompress/releases/download/v${version}/decompress-v${version}.tbz";
+-    sha256 = "1c3sq9a6kpzl0pj3gmg7w18ssjjl70yv0r3l7qjprcncjx23v62i";
+-  };
+-
+-  propagatedBuildInputs = [ optint bigarray-compat checkseum ];
+-  # required hxd version is not available in nixpkgs
+-  doCheck = false;
+-
+-  meta = {
+-    description = "Pure OCaml implementation of Zlib";
+-    license = lib.licenses.mit;
+-    maintainers = [ lib.maintainers.vbgl ];
+-    homepage = "https://github.com/mirage/decompress";
+-  };
+-}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 6d34d825a201..6b7d59b6fc94 100644
+index 6b7d59b6fc94..396423a339a3 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -415,9 +415,7 @@ let
+@@ -238,8 +238,6 @@ let
  
-     hxd = callPackage ../development/ocaml-modules/hxd { };
+     decompress =  callPackage ../development/ocaml-modules/decompress { };
  
--    imagelib = callPackage ../development/ocaml-modules/imagelib {
--      decompress = decompress-1-2;
--    };
-+    imagelib = callPackage ../development/ocaml-modules/imagelib { };
+-    decompress-1-2 = callPackage ../development/ocaml-modules/decompress/1.2.nix { };
+-
+     diet =  callPackage ../development/ocaml-modules/diet { };
  
-     inotify = callPackage ../development/ocaml-modules/inotify { };
- 
+     digestif =  callPackage ../development/ocaml-modules/digestif { };
