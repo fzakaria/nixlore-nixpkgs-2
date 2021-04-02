@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: use perl.withPackages when possible
-Date: Wed, 31 Mar 2021 22:57:55 +0000
-Message-ID: <114297.merged.1617231475@nixpkgs.nixlore.dev>
-In-Reply-To: <114297@nixpkgs.nixlore.dev>
-References: <114297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.meta: introduce `availableOn` to check package availability on given platform
+Date: Fri, 02 Apr 2021 15:30:07 +0000
+Message-ID: <114374.r627048504@nixpkgs.nixlore.dev>
+In-Reply-To: <114374@nixpkgs.nixlore.dev>
+References: <114374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114297
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114374#pullrequestreview-627048504
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 094710e3dae5d80a47bfe0c4de4e6edb394ad896.
+Approved.
+
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
