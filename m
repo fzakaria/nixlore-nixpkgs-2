@@ -1,42 +1,161 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] libspnav: remove nonstandard patches, fix segfaults
-Date: Fri, 02 Apr 2021 14:58:31 +0000
-Message-ID: <118327@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] spacenavd: remove nonstandard patch
+Date: Fri, 02 Apr 2021 14:58:32 +0000
+Message-ID: <118327.patch.3a4f71d5a08c@nixpkgs.nixlore.dev>
+In-Reply-To: <118327@nixpkgs.nixlore.dev>
+References: <118327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118327/commits/3a4f71d5a08c0f350a77d134a1c7d8b7a2960d94
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The existing spacenav packages include patches to support running spacenavd as a user service.  Upstream does not support this configuration, and recommends to run spacenavd as a system service instead.  The patches also seem to cause segfaults at least in FreeCAD: #115150.
-
-This PR removes the nonstandard patches and runs spacenavd as a system service instead.  I have tested this configuration with a SpaceMouse Compact.  It works out of the box with FreeCAD, Blender, and OpenSCAD.
-
-`spnavcfg` only works if you run it as root because it edits the configuration file located in `/etc/spnavrc`.  We might want to generate this configuration file via the nixos module instead, but (a) I'm not sure if this is a good idea (the tool allows you adjust the sensitivity, etc., which is hard to get right without interactive feedback), and (b) this should be done in a separate PR.
-
-@Sohalt I'm not opposed to patch spacenavd to run as a user service.  But these patches require more testing.  In particular they should not cause FreeCAD to segfault.  It should also be tested that you can still run FreeCAD on non-NixOS systems (with spnav support).  And `spnavcfg` probably also needs to be patched as well.
-
-Fixes #115150.
-See also #94234 (which is now almost obsolete except for patches to support wireless devices, which I can't test).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118327
-base-commit: d832cb56dd1a89d429d2d8eb5a17b93ef7b4b909
+ .../spacenavd/configure-socket-path.patch     | 118 ------------------
+ pkgs/misc/drivers/spacenavd/default.nix       |   6 -
+ 2 files changed, 124 deletions(-)
+ delete mode 100644 pkgs/misc/drivers/spacenavd/configure-socket-path.patch
+
+diff --git a/pkgs/misc/drivers/spacenavd/configure-socket-path.patch b/pkgs/misc/drivers/spacenavd/configure-socket-path.patch
+deleted file mode 100644
+index 03eb329f4b6e..000000000000
+--- a/pkgs/misc/drivers/spacenavd/configure-socket-path.patch
++++ /dev/null
+@@ -1,118 +0,0 @@
+-diff --git a/src/proto_unix.c b/src/proto_unix.c
+-index 998f234..d38452c 100644
+---- a/src/proto_unix.c
+-+++ b/src/proto_unix.c
+-@@ -36,11 +36,14 @@ enum {
+- 
+- static int lsock = -1;
+- 
+-+static char *spath = NULL;
+-+
+- int init_unix(void)
+- {
+- 	int s;
+- 	mode_t prev_umask;
+- 	struct sockaddr_un addr;
+-+	char *sock_path;
+- 
+- 	if(lsock >= 0) return 0;
+- 
+-@@ -49,16 +52,18 @@ int init_unix(void)
+- 		return -1;
+- 	}
+- 
+--	unlink(SOCK_NAME);	/* in case it already exists */
+-+	sock_path = socket_path();
+-+
+-+	unlink(sock_path);	/* in case it already exists */
+- 
+- 	memset(&addr, 0, sizeof addr);
+- 	addr.sun_family = AF_UNIX;
+--	strcpy(addr.sun_path, SOCK_NAME);
+-+	strcpy(addr.sun_path, sock_path);
+- 
+- 	prev_umask = umask(0);
+- 
+- 	if(bind(s, (struct sockaddr*)&addr, sizeof addr) == -1) {
+--		logmsg(LOG_ERR, "failed to bind unix socket: %s: %s\n", SOCK_NAME, strerror(errno));
+-+		logmsg(LOG_ERR, "failed to bind unix socket: %s: %s\n", sock_path, strerror(errno));
+- 		close(s);
+- 		return -1;
+- 	}
+-@@ -68,7 +73,7 @@ int init_unix(void)
+- 	if(listen(s, 8) == -1) {
+- 		logmsg(LOG_ERR, "listen failed: %s\n", strerror(errno));
+- 		close(s);
+--		unlink(SOCK_NAME);
+-+		unlink(sock_path);
+- 		return -1;
+- 	}
+- 
+-@@ -82,7 +87,7 @@ void close_unix(void)
+- 		close(lsock);
+- 		lsock = -1;
+- 
+--		unlink(SOCK_NAME);
+-+		unlink(socket_path());
+- 	}
+- }
+- 
+-@@ -173,3 +178,19 @@ int handle_uevents(fd_set *rset)
+- 
+- 	return 0;
+- }
+-+
+-+char *socket_path(void)
+-+{
+-+	char *xdg_runtime_dir;
+-+	if((xdg_runtime_dir = getenv("XDG_RUNTIME_DIR"))) {
+-+		if ( spath == NULL ) {
+-+			spath = malloc(strlen(xdg_runtime_dir) + strlen("/spnav.sock") + 1);
+-+			if ( spath != NULL ) {
+-+				sprintf(spath, "%s/spnav.sock", xdg_runtime_dir);
+-+			}
+-+		};
+-+		return spath;
+-+	} else {
+-+		return DEFAULT_SOCK_NAME;
+-+	}
+-+}
+-diff --git a/src/proto_unix.h b/src/proto_unix.h
+-index 045b379..ec4509c 100644
+---- a/src/proto_unix.h
+-+++ b/src/proto_unix.h
+-@@ -23,6 +23,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+- #include "event.h"
+- #include "client.h"
+- 
+-+char *socket_path(void);
+- int init_unix(void);
+- void close_unix(void);
+- int get_unix_socket(void);
+-diff --git a/src/spnavd.c b/src/spnavd.c
+-index cbea191..03080da 100644
+---- a/src/spnavd.c
+-+++ b/src/spnavd.c
+-@@ -344,7 +344,7 @@ static int find_running_daemon(void)
+- 	}
+- 	memset(&addr, 0, sizeof addr);
+- 	addr.sun_family = AF_UNIX;
+--	strncpy(addr.sun_path, SOCK_NAME, sizeof addr.sun_path);
+-+	strncpy(addr.sun_path, socket_path(), sizeof addr.sun_path);
+- 
+- 	if(connect(s, (struct sockaddr*)&addr, sizeof addr) == -1) {
+- 		close(s);
+-diff --git a/src/spnavd.h b/src/spnavd.h
+-index fa0a916..deea4e0 100644
+---- a/src/spnavd.h
+-+++ b/src/spnavd.h
+-@@ -26,7 +26,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+- #define DEF_CFGFILE		"/etc/spnavrc"
+- #define DEF_LOGFILE		"/var/log/spnavd.log"
+- 
+--#define SOCK_NAME	"/var/run/spnav.sock"
+-+#define DEFAULT_SOCK_NAME	"/run/spnav.sock"
+-+#define SOCK_NAME_ENV	"SPNAVD_SOCK_LOCATION"
+- #define PIDFILE		"/var/run/spnavd.pid"
+- #define SYSLOG_ID	"spnavd"
+- 
+diff --git a/pkgs/misc/drivers/spacenavd/default.nix b/pkgs/misc/drivers/spacenavd/default.nix
+index 1051d469f613..734b2229c877 100644
+--- a/pkgs/misc/drivers/spacenavd/default.nix
++++ b/pkgs/misc/drivers/spacenavd/default.nix
+@@ -13,12 +13,6 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ libX11 ];
+ 
+-  patches = [
+-    # Changes the socket path from /run/spnav.sock to $XDG_RUNTIME_DIR/spnav.sock
+-    # to allow for a user service
+-    ./configure-socket-path.patch
+-  ];
+-
+   configureFlags = [ "--disable-debug"];
+ 
+   meta = with lib; {
