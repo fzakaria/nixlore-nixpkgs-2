@@ -1,27 +1,21 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] buildMix: fix: initial try
-Date: Fri, 02 Apr 2021 00:16:34 +0000
-Message-ID: <112477.rc606010996@nixpkgs.nixlore.dev>
-In-Reply-To: <112477.rc605917075@nixpkgs.nixlore.dev>
-References: <112477@nixpkgs.nixlore.dev> <112477.rc605917075@nixpkgs.nixlore.dev>
+Date: Fri, 02 Apr 2021 00:37:16 +0000
+Message-ID: <112477.c812252044@nixpkgs.nixlore.dev>
+In-Reply-To: <112477@nixpkgs.nixlore.dev>
+References: <112477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477#discussion_r606010996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477#issuecomment-812252044
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/beam-modules/mix-release.nix b/pkgs/development/beam-modules/mix-release.nix
-> @@ -0,0 +1,102 @@
-> [...]
-> +  fixupPhase = ''
-> +    runHook preFixup
-> +    rm $out/bin/${pname}.bat # windows file
-> +    # contains secrets and should not be in the nix store
-> +    # TODO document how to handle RELEASE_COOKIE
-> +    # secrets should not be in the nix store.
-> +    # This is only used for connecting multiple nodes
-> +    rm $out/releases/COOKIE
+> nixpkgs-review or ofborg is not building any of those packages by default. I think we need recurseIntoAttrs somewhere but I am not sure where. Maybe https://github.com/NixOS/nixpkgs/pull/115246/files#diff-47bba45b2355a731c60917b1df71d696c8faf13cd40ca1415b4669470685d408R1472 can help you a bit?
 
-I've just added a check for those files before removing, you should be fine. Let me know.
+My understanding of nix might be lacking here, so forgive me if I say something that doesn't make sense at all.
+
+In this PR, no `packages` are being touched right? Those are modules, or functions that would help you build packages. Unless I'm wrong, nothing needs to be built on hydra. Just in the future, new packages will use this function to build, and those will need to be built on hydra.
+
+Let me know if I'm making sense.
