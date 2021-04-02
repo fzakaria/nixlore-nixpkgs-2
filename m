@@ -1,27 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wezterm: unstable-2020-11-22 -> 20210314 (+ fix build)
-Date: Fri, 02 Apr 2021 18:15:51 +0000
-Message-ID: <118208.rc606356998@nixpkgs.nixlore.dev>
-In-Reply-To: <118208.rc605449375@nixpkgs.nixlore.dev>
-References: <118208@nixpkgs.nixlore.dev> <118208.rc605449375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pystray: 0.17.2 -> 0.17.3
+Date: Fri, 02 Apr 2021 18:20:44 +0000
+Message-ID: <118344.c812651679@nixpkgs.nixlore.dev>
+In-Reply-To: <118344@nixpkgs.nixlore.dev>
+References: <118344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118208#discussion_r606356998
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118344#issuecomment-812651679
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
-> @@ -77,21 +79,17 @@ rustPlatform.buildRustPackage {
-> [...]
-> -  cp $releaseDir/wezterm-gui "$OUT_APP"
-> -  cp $releaseDir/strip-ansi-escapes "$OUT_APP"
-> +    mkdir -p "$out/Applications"
-> +    OUT_APP="$out/Applications/WezTerm.app"
-> +    cp -r assets/macos/WezTerm.app "$OUT_APP"
-> +    rm $OUT_APP/*.dylib
-> +    cp -r assets/shell-integration/* "$OUT_APP"
-> +    ln -s $out/bin/{wezterm,wezterm-mux-server,wezterm-gui,strip-ansi-escapes} "$OUT_APP"
+Result of `nixpkgs-review pr 118344` at 117e3984 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I added libiconv. Does this fix the build for you?
+  3 packages built successfully:
+
+- jellyfin-mpv-shim
+- python38Packages.pystray
+- python39Packages.pystray
+
+--------
+
+Result of `nixpkgs-review pr 118344` at 117e3984 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- jellyfin-mpv-shim
+- python38Packages.pystray
+- python39Packages.pystray
