@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wereHamster" <wereHamster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.drivelib: init at 0.3.0, python3Packages.expiringdict: init at 1.2.1, git-annex-remote-googledrive: init at 1.3.0
-Date: Fri, 02 Apr 2021 15:28:36 +0000
-Message-ID: <104919.merged.1617377316@nixpkgs.nixlore.dev>
-In-Reply-To: <104919@nixpkgs.nixlore.dev>
-References: <104919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/71] Native support for Apple Silicon
+Date: Fri, 02 Apr 2021 17:55:40 +0000
+Message-ID: <105026.c812640856@nixpkgs.nixlore.dev>
+In-Reply-To: <105026@nixpkgs.nixlore.dev>
+References: <105026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104919
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026#issuecomment-812640856
+X-GitHub-Login: wereHamster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a41d751ae7f35613e6dc39a9adafef870aa2159.
+If system is detected at build time, does it mean there will need to be a different binary for M1? And the install script (or the user) will have to select the correct tarball during installation?
+
+I guess as long as my nix binary is x86_64:
+
+```
+$ file `which nix`
+/nix/var/nix/profiles/default/bin/nix: Mach-O 64-bit executable x86_64
+```
+
+… I'll have to explicitly configure system through my nix.conf, correct?
