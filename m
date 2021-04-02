@@ -1,27 +1,25 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmer: 0.17.0 -> 1.0.2
-Date: Fri, 02 Apr 2021 10:00:02 +0000
-Message-ID: <118303.rc606169028@nixpkgs.nixlore.dev>
-In-Reply-To: <118303.patch.5ead7d9343b6@nixpkgs.nixlore.dev>
-References: <118303@nixpkgs.nixlore.dev> <118303.patch.5ead7d9343b6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.yamllint: 1.25.0 -> 1.26.0
+Date: Fri, 02 Apr 2021 10:01:38 +0000
+Message-ID: <118304.rc606169544@nixpkgs.nixlore.dev>
+In-Reply-To: <118304.patch.f6062dce0252@nixpkgs.nixlore.dev>
+References: <118304@nixpkgs.nixlore.dev> <118304.patch.f6062dce0252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118303#discussion_r606169028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118304#discussion_r606169544
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/wasmer/default.nix b/pkgs/development/interpreters/wasmer/default.nix
-> @@ -8,25 +8,25 @@
-> [...]
->    nativeBuildInputs = [ cmake pkg-config ];
+> diff --git a/pkgs/development/python-modules/yamllint/default.nix b/pkgs/development/python-modules/yamllint/default.nix
+> @@ -27,8 +27,8 @@ buildPythonPackage rec {
+>    ];
 >  
->    # Since wasmer 0.17 no backends are enabled by default. Backends are now detected
->    # using the [makefile](https://github.com/wasmerio/wasmer/blob/master/Makefile).
->    # Enabling cranelift as this used to be the old default. At least one backend is
->    # needed for the run subcommand to work.
-> -  cargoBuildFlags = [ "--features" "backend-cranelift" ];
-> +  # cargoBuildFlags = [ "--features" "backend-cranelift" ];
+>    disabledTests = [
+> -    # Test failure could be related to https://github.com/adrienverge/yamllint/issues/334
+> -    "test_find_files_recursively"
+> +    "test_cli"
+> +    "test_key_ordering"
 
-Does this not mean that no backends are enabled anymore?
+Any idea why those fails? Does it give you an error message?
