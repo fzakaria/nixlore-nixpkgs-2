@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: 0.10.0 -> 0.11.0
-Date: Fri, 02 Apr 2021 15:11:40 +0000
-Message-ID: <118318.merged.1617376300@nixpkgs.nixlore.dev>
-In-Reply-To: <118318@nixpkgs.nixlore.dev>
-References: <118318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] kakoune: find plugins with GitHub's search API
+Date: Fri, 02 Apr 2021 15:12:29 +0000
+Message-ID: <118109.rc606280833@nixpkgs.nixlore.dev>
+In-Reply-To: <118109.rc606208088@nixpkgs.nixlore.dev>
+References: <118109@nixpkgs.nixlore.dev> <118109.rc606208088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118318
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118109#discussion_r606280833
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b306301db1769f96921f428f10748b63f8cfc8d0.
+> diff --git a/pkgs/applications/editors/kakoune/plugins/kakoune-search-blocklist b/pkgs/applications/editors/kakoune/plugins/kakoune-search-blocklist
+> @@ -0,0 +1,4 @@
+> +eraserhd/rep
+> +eraserhd/parinfer-rust
+> +alexherbo2/kakoune.vim
+> +kak-lsp/kak-lsp
+
+np, that's a reasonable request, and simple enough in kakoune itself that I should have thought of it originally :sweat_smile:
