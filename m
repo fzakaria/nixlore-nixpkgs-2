@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qownnotes: 20.2.5 -> 21.3.2
-Date: Fri, 02 Apr 2021 18:34:40 +0000
-Message-ID: <116983.c812657469@nixpkgs.nixlore.dev>
-In-Reply-To: <116983@nixpkgs.nixlore.dev>
-References: <116983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/60] Update Haskell package set to Stackage Nightly 2021-03-21 (plus other fixes)
+Date: Fri, 02 Apr 2021 19:04:15 +0000
+Message-ID: <116965.merged.1617390255@nixpkgs.nixlore.dev>
+In-Reply-To: <116965@nixpkgs.nixlore.dev>
+References: <116965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116983#issuecomment-812657469
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116965
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry, I didn't come around to finishing it up until today.
-
-I am not waiting on this PR so take your time.
+Merged into master as a395ac23073345a3f8985569fb43d33cd9bc04b2.
