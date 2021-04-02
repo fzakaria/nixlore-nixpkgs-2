@@ -1,46 +1,31 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nginx: replace zlib to zlib-ng
-Date: Fri, 02 Apr 2021 16:28:38 +0000
-Message-ID: <118338.patch.ce8eb071d1c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nginxMainline: 1.19.9 -> 1.20.0
+Date: Fri, 02 Apr 2021 16:28:39 +0000
+Message-ID: <118338.patch.b36d55b67c6a@nixpkgs.nixlore.dev>
 In-Reply-To: <118338@nixpkgs.nixlore.dev>
 References: <118338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118338/commits/ce8eb071d1c12554b2ddc16510c8809d1c75ff6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118338/commits/b36d55b67c6a9beb2226a1766466119f115794d6
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/servers/http/nginx/mainline.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 55e57b74c9fa..0ed011fa565d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18698,6 +18698,7 @@ in
-   nginx = nginxStable;
+diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
+index 0409f6a26ea4..b7a11fc240d7 100644
+--- a/pkgs/servers/http/nginx/mainline.nix
++++ b/pkgs/servers/http/nginx/mainline.nix
+@@ -1,6 +1,6 @@
+ { callPackage, ... }@args:
  
-   nginxQuic = callPackage ../servers/http/nginx/quic.nix {
-+    zlib = zlib-ng.override { withZlibCompat = true; };
-     withPerl = false;
-     # We don't use `with` statement here on purpose!
-     # See https://github.com/NixOS/nixpkgs/pull/10474/files#r42369334
-@@ -18707,6 +18708,7 @@ in
-   };
- 
-   nginxStable = callPackage ../servers/http/nginx/stable.nix {
-+    zlib = zlib-ng.override { withZlibCompat = true; };
-     withPerl = false;
-     # We don't use `with` statement here on purpose!
-     # See https://github.com/NixOS/nixpkgs/pull/10474/files#r42369334
-@@ -18714,6 +18716,7 @@ in
-   };
- 
-   nginxMainline = callPackage ../servers/http/nginx/mainline.nix {
-+    zlib = zlib-ng.override { withZlibCompat = true; };
-     withPerl = false;
-     # We don't use `with` statement here on purpose!
-     # See https://github.com/NixOS/nixpkgs/pull/10474/files#r42369334
+ callPackage ./generic.nix args {
+-  version = "1.19.9";
+-  sha256 = "0hfqqyfgqa6wqazmb3d434nb3r5p8szfisa0m6nfh9lqdbqdyd9f";
++  version = "1.20.0";
++  sha256 = "072dn2qhgx20y4pfa3mi97qszbifhcnwj28ccin4iamwivn93vsl";
+ }
