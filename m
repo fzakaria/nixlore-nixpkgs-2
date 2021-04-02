@@ -1,31 +1,53 @@
-From: "Ivan Babrou" <github@ivan.computer>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] ocamlPackages.ocaml: 4.10.0 -> 4.10.2
-Date: Fri, 02 Apr 2021 11:51:14 +0000
-Message-ID: <118312.patch.86702daaf2dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] xorg.xorgproto: 2020.1 -> 2021.3
+Date: Fri, 02 Apr 2021 11:51:15 +0000
+Message-ID: <118312.patch.38462b44c683@nixpkgs.nixlore.dev>
 In-Reply-To: <118312@nixpkgs.nixlore.dev>
 References: <118312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118312/commits/86702daaf2dc49f455582bb55994ac0e116b308f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118312/commits/38462b44c6835cdaf83df93f81440a6333335a8d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://lists.x.org/archives/xorg-announce/2021-February/003072.html
+https://lists.x.org/archives/xorg-announce/2021-February/003073.html
 ---
- pkgs/development/compilers/ocaml/4.10.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/x11/xorg/default.nix   | 6 +++---
+ pkgs/servers/x11/xorg/tarballs.list | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/ocaml/4.10.nix b/pkgs/development/compilers/ocaml/4.10.nix
-index 955cc3bebe2a..78051040b571 100644
---- a/pkgs/development/compilers/ocaml/4.10.nix
-+++ b/pkgs/development/compilers/ocaml/4.10.nix
-@@ -1,6 +1,6 @@
- import ./generic.nix {
-   major_version = "4";
-   minor_version = "10";
--  patch_version = "0";
--  sha256 = "1dzy7lbdapcmwn1wg8k87419khi54f8hb6n314bdv7v0gfqlswrh";
-+  patch_version = "2";
-+  sha256 = "sha256-locUYQeCgtXbAiB32JveJchfteN2YStE+MN9ToTwAOM=";
- }
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index e8b29f9bbac9..217a0d4f7438 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -2679,11 +2679,11 @@ lib.makeScope newScope (self: with self; {
+   }) {};
+ 
+   xorgproto = callPackage ({ stdenv, pkg-config, fetchurl, libXt }: stdenv.mkDerivation {
+-    name = "xorgproto-2020.1";
++    name = "xorgproto-2021.3";
+     builder = ./builder.sh;
+     src = fetchurl {
+-      url = "mirror://xorg/individual/proto/xorgproto-2020.1.tar.bz2";
+-      sha256 = "1llrnrkq6iprgiqakmwlv89745s9h02xsiaq0xn3fnh377qm78al";
++      url = "mirror://xorg/individual/proto/xorgproto-2021.3.tar.bz2";
++      sha256 = "0dypp7cvjf0rvwa7cn1zp7djw5ynhs1rwk9p0r1vczbwzha2nwsc";
+     };
+     hardeningDisable = [ "bindnow" "relro" ];
+     nativeBuildInputs = [ pkg-config ];
+diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
+index 3ee31e4c2a7a..057e21f7dff8 100644
+--- a/pkgs/servers/x11/xorg/tarballs.list
++++ b/pkgs/servers/x11/xorg/tarballs.list
+@@ -211,7 +211,7 @@ mirror://xorg/individual/lib/libXxf86misc-1.0.4.tar.bz2
+ mirror://xorg/individual/lib/libXxf86vm-1.1.4.tar.bz2
+ mirror://xorg/individual/lib/xtrans-1.4.0.tar.bz2
+ mirror://xorg/individual/proto/xcb-proto-1.14.1.tar.xz
+-mirror://xorg/individual/proto/xorgproto-2020.1.tar.bz2
++mirror://xorg/individual/proto/xorgproto-2021.3.tar.bz2
+ mirror://xorg/individual/util/gccmakedep-1.0.3.tar.bz2
+ mirror://xorg/individual/util/imake-1.0.8.tar.bz2
+ mirror://xorg/individual/util/lndir-1.0.3.tar.bz2
