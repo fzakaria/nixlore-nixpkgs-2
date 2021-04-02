@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] agda nixos test: fix hello world program
-Date: Fri, 02 Apr 2021 10:19:01 +0000
-Message-ID: <116677.merged.1617358741@nixpkgs.nixlore.dev>
-In-Reply-To: <116677@nixpkgs.nixlore.dev>
-References: <116677@nixpkgs.nixlore.dev>
+Subject: Re: LLVM 12
+Date: Fri, 02 Apr 2021 10:24:52 +0000
+Message-ID: <116629.c812471720@nixpkgs.nixlore.dev>
+In-Reply-To: <116629@nixpkgs.nixlore.dev>
+References: <116629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116677
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116629#issuecomment-812471720
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 785d2c03a0def1a4e5bbf9b9bda980cc4fef3e03.
+RC3 added in https://github.com/NixOS/nixpkgs/commit/7c27d4981556c0a0a5ca9cf0e8eeaf579538883e.
