@@ -1,34 +1,42 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/24] mate: update packages
-Date: Fri, 02 Apr 2021 22:00:42 +0000
-Message-ID: <118367@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/24] mate: define mateUpdateScript attribute
+Date: Fri, 02 Apr 2021 22:00:43 +0000
+Message-ID: <118367.patch.9acbc0c674c9@nixpkgs.nixlore.dev>
+In-Reply-To: <118367@nixpkgs.nixlore.dev>
+References: <118367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118367/commits/9acbc0c674c9161b9c810e3a41eddafca54168cb
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Add  passthru update script
-- Update packages to the latest stable version
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118367
-base-commit: ddbad297028c65b23490f543e2e3b487a6b9c097
+ pkgs/desktops/mate/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
+index 10c278c8bf9a..291d26afcd5c 100644
+--- a/pkgs/desktops/mate/default.nix
++++ b/pkgs/desktops/mate/default.nix
+@@ -1,10 +1,18 @@
+-{ newScope }:
++{ pkgs, newScope }:
+ 
+ let
+   callPackage = newScope self;
+ 
+   self = rec {
+ 
++    # Update script tailored to mate packages from git repository
++    mateUpdateScript = { pname, version, odd-unstable ? true, url ? "https://pub.mate-desktop.org/releases" }:
++      pkgs.genericUpdater {
++        inherit pname version odd-unstable;
++        attrPath = "mate.${pname}";
++        versionLister = "${pkgs.common-updater-scripts}/bin/list-archive-two-level-versions ${url}";
++      };
++
+     atril = callPackage ./atril { };
+     caja = callPackage ./caja { };
+     caja-dropbox = callPackage ./caja-dropbox { };
