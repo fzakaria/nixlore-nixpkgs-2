@@ -1,24 +1,17 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.yamllint: 1.25.0 -> 1.26.0
-Date: Fri, 02 Apr 2021 13:17:46 +0000
-Message-ID: <118304.rc606232941@nixpkgs.nixlore.dev>
-In-Reply-To: <118304.rc606175063@nixpkgs.nixlore.dev>
-References: <118304@nixpkgs.nixlore.dev> <118304.rc606175063@nixpkgs.nixlore.dev>
+Date: Fri, 02 Apr 2021 13:19:34 +0000
+Message-ID: <118304.r626978416@nixpkgs.nixlore.dev>
+In-Reply-To: <118304@nixpkgs.nixlore.dev>
+References: <118304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118304#discussion_r606232941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118304#pullrequestreview-626978416
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/yamllint/default.nix b/pkgs/development/python-modules/yamllint/default.nix
-> @@ -27,8 +27,8 @@ buildPythonPackage rec {
->    ];
->  
->    disabledTests = [
-> -    # Test failure could be related to https://github.com/adrienverge/yamllint/issues/334
-> -    "test_find_files_recursively"
-> +    "test_cli"
+Changes requested.
 
-I don't think it has anything to do with that upstream issue. It's just that they assume the working directory to sort after `/etc`.
+Can we please disable single tests rather than the whole file `test_cli.py`?
