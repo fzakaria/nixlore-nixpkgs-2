@@ -1,53 +1,36 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] xorg.xorgproto: 2020.1 -> 2021.3
-Date: Fri, 02 Apr 2021 11:51:15 +0000
-Message-ID: <118312.patch.38462b44c683@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] samba: 4.13.3 -> 4.13.4
+Date: Fri, 02 Apr 2021 11:51:16 +0000
+Message-ID: <118312.patch.6d9f8bf0fe2b@nixpkgs.nixlore.dev>
 In-Reply-To: <118312@nixpkgs.nixlore.dev>
 References: <118312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118312/commits/38462b44c6835cdaf83df93f81440a6333335a8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118312/commits/6d9f8bf0fe2bfb9687aeae16200be8b74ee21e19
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.x.org/archives/xorg-announce/2021-February/003072.html
-https://lists.x.org/archives/xorg-announce/2021-February/003073.html
 ---
- pkgs/servers/x11/xorg/default.nix   | 6 +++---
- pkgs/servers/x11/xorg/tarballs.list | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/servers/samba/4.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index e8b29f9bbac9..217a0d4f7438 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -2679,11 +2679,11 @@ lib.makeScope newScope (self: with self; {
-   }) {};
+diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
+index 0c422970d56a..e5f3a1b12a03 100644
+--- a/pkgs/servers/samba/4.x.nix
++++ b/pkgs/servers/samba/4.x.nix
+@@ -44,11 +44,11 @@ with lib;
  
-   xorgproto = callPackage ({ stdenv, pkg-config, fetchurl, libXt }: stdenv.mkDerivation {
--    name = "xorgproto-2020.1";
-+    name = "xorgproto-2021.3";
-     builder = ./builder.sh;
-     src = fetchurl {
--      url = "mirror://xorg/individual/proto/xorgproto-2020.1.tar.bz2";
--      sha256 = "1llrnrkq6iprgiqakmwlv89745s9h02xsiaq0xn3fnh377qm78al";
-+      url = "mirror://xorg/individual/proto/xorgproto-2021.3.tar.bz2";
-+      sha256 = "0dypp7cvjf0rvwa7cn1zp7djw5ynhs1rwk9p0r1vczbwzha2nwsc";
-     };
-     hardeningDisable = [ "bindnow" "relro" ];
-     nativeBuildInputs = [ pkg-config ];
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 3ee31e4c2a7a..057e21f7dff8 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -211,7 +211,7 @@ mirror://xorg/individual/lib/libXxf86misc-1.0.4.tar.bz2
- mirror://xorg/individual/lib/libXxf86vm-1.1.4.tar.bz2
- mirror://xorg/individual/lib/xtrans-1.4.0.tar.bz2
- mirror://xorg/individual/proto/xcb-proto-1.14.1.tar.xz
--mirror://xorg/individual/proto/xorgproto-2020.1.tar.bz2
-+mirror://xorg/individual/proto/xorgproto-2021.3.tar.bz2
- mirror://xorg/individual/util/gccmakedep-1.0.3.tar.bz2
- mirror://xorg/individual/util/imake-1.0.8.tar.bz2
- mirror://xorg/individual/util/lndir-1.0.3.tar.bz2
+ stdenv.mkDerivation rec {
+   pname = "samba";
+-  version = "4.13.3";
++  version = "4.13.4";
+ 
+   src = fetchurl {
+     url = "mirror://samba/pub/samba/stable/${pname}-${version}.tar.gz";
+-    sha256 = "0hb5fli4kgwg376c289mcmdqszd51vs8pzzrw7j6yr9k7za8a1f1";
++    sha256 = "sha256-obNMY/cQDMhiaQLYDzNcfLC0XUcH3TxLAQ96KO1hXHg=";
+   };
+ 
+   outputs = [ "out" "dev" "man" ];
