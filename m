@@ -1,31 +1,35 @@
-From: "critbase" <critbase@users.noreply.github.com>
+From: "critbase" <12738442+critbase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kotlin-language-server: init at 1.1.1
-Date: Fri, 02 Apr 2021 18:41:17 +0000
-Message-ID: <118348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add critbase
+Date: Fri, 02 Apr 2021 18:41:18 +0000
+Message-ID: <118348.patch.6edffdf2aac7@nixpkgs.nixlore.dev>
+In-Reply-To: <118348@nixpkgs.nixlore.dev>
+References: <118348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118348/commits/6edffdf2aac7204e0d822b559a36a998a097384c
 X-GitHub-Login: critbase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118348
-base-commit: 497496a221005e9b3cf65483c6a8fe142c2aab59
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 89c506688a77..2a210e4a02eb 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1969,6 +1969,12 @@
+     githubId = 1222362;
+     name = "Matías Lang";
+   };
++  critbase = {
++    email = "12738442+critbase@users.noreply.github.com";
++    github = "critbase";
++    githubId = 12738442;
++    name = "critbase";
++  };
+   CRTified = {
+     email = "carl.schneider+nixos@rub.de";
+     github = "CRTified";
