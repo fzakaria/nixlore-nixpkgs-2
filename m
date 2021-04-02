@@ -1,33 +1,40 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] khard: add setuptools_scm dependency
-Date: Fri, 02 Apr 2021 15:13:02 +0000
-Message-ID: <118332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] khard: add setuptools_scm dependency
+Date: Fri, 02 Apr 2021 15:13:03 +0000
+Message-ID: <118332.patch.092d9d805b2f@nixpkgs.nixlore.dev>
+In-Reply-To: <118332@nixpkgs.nixlore.dev>
+References: <118332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118332/commits/092d9d805b2f1792631a0e221a9f5503326626b7
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-khard fails to build.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118332
-base-commit: 15656a7b79c16db275347ecb90ee76b6a8a0b872
+ pkgs/applications/misc/khard/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/khard/default.nix b/pkgs/applications/misc/khard/default.nix
+index 3bec8db06874..64e41eaa3d25 100644
+--- a/pkgs/applications/misc/khard/default.nix
++++ b/pkgs/applications/misc/khard/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, glibcLocales, python3 }:
++{ lib, python3 }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+   version = "0.17.0";
+@@ -9,6 +9,11 @@ python3.pkgs.buildPythonApplication rec {
+     sha256 = "062nv4xkfsjc11k9m52dh6xjn9z68a4a6x1s8z05wwv4jbp1lkhn";
+   };
+ 
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++  nativeBuildInputs = [
++    python3.pkgs.setuptools-scm
++  ];
++
+   propagatedBuildInputs = with python3.pkgs; [
+     atomicwrites
+     configobj
