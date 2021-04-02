@@ -1,33 +1,15 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/greetd: Add greetd module
-Date: Fri, 02 Apr 2021 07:42:21 +0000
-Message-ID: <118294.c812393313@nixpkgs.nixlore.dev>
-In-Reply-To: <118294@nixpkgs.nixlore.dev>
-References: <118294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchurl: check that `url` is a string
+Date: Fri, 02 Apr 2021 07:51:25 +0000
+Message-ID: <118283.c812397158@nixpkgs.nixlore.dev>
+In-Reply-To: <118283@nixpkgs.nixlore.dev>
+References: <118283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118294#issuecomment-812393313
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118283#issuecomment-812397158
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qzle thanks for taking care of this!
-With all the suggested changes my config looks like this:
-```nix
-  services.greetd = {
-    enable = true;
-    restart = false;
-    settings = {
-      default_session = {
-        command = "${pkgs.greetd.tuigreet}/bin/tuigreet --time --cmd ${swayRun}";
-        user = "greeter";
-      };
-      initial_session = {
-        command = "${swayRun}";
-        user = "ymatsiuk";
-      };
-    };
-  };
-```
-and works perfectly as I would expect it to.
+My comment about the `tarball` breakage was meant for similar situations in the future (so that they're easier discovered).  In any case, we can change the code, so everyone can keep commenting...
