@@ -1,30 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-openldap-exporter: init at 2.1
-Date: Fri, 02 Apr 2021 14:57:45 +0000
-Message-ID: <118305.rc606274356@nixpkgs.nixlore.dev>
-In-Reply-To: <118305.patch.4794829734ec@nixpkgs.nixlore.dev>
-References: <118305@nixpkgs.nixlore.dev> <118305.patch.4794829734ec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions.topicons-plus: 22 -> 27
+Date: Fri, 02 Apr 2021 14:58:16 +0000
+Message-ID: <118306.rc606274615@nixpkgs.nixlore.dev>
+In-Reply-To: <118306.patch.e1865d7ec18e@nixpkgs.nixlore.dev>
+References: <118306@nixpkgs.nixlore.dev> <118306.patch.e1865d7ec18e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118305#discussion_r606274356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118306#discussion_r606274615
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/prometheus/openldap-exporter.nix b/pkgs/servers/monitoring/prometheus/openldap-exporter.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/desktops/gnome-3/extensions/topicons-plus/default.nix b/pkgs/desktops/gnome-3/extensions/topicons-plus/default.nix
+> @@ -1,14 +1,14 @@
 > [...]
-> +    owner = "tomcz";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "sha256-Di1GiyVp/hGCFhqxhlqJSucGZK7f/FDDUFtJRaiAZu4=";
-> +  };
-> +
-> +  buildFlagsArray = ''
-> +    -ldflags=
+> +  version = "27";
+>  
+>    src = fetchFromGitHub {
+>      owner = "phocean";
+>      repo = "TopIcons-plus";
+> -    rev = "v${version}";
+> -    sha256 = "196s1gdir52gbc444pzrb5l7gn5xr5vqk5ajqaiqryqlmp3i8vil";
+> +    rev = "${version}";
 
 ```suggestion
-    -ldflags=
-      -s -w
+    rev = version;
 ```
