@@ -1,46 +1,35 @@
-From: "Thomas Heijligen" <src@posteo.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio: add pipewire to buildInputs
-Date: Fri, 02 Apr 2021 19:40:33 +0000
-Message-ID: <118354.patch.25280858bbde@nixpkgs.nixlore.dev>
-In-Reply-To: <118354@nixpkgs.nixlore.dev>
-References: <118354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fava: modernize expression
+Date: Fri, 02 Apr 2021 19:41:27 +0000
+Message-ID: <118355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118354/commits/25280858bbde36d0202c1d5e0749f6fa9f059628
-X-GitHub-Login: heijligen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118355
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-obs-studio (git master) has support for capturing wayland windows via
-pipewire.
-To build further releases of obs-studio this adds pipewire to buildInputs
+###### Motivation for this change
+use `pytestCheckHook`
 
-https://github.com/obsproject/obs-studio/pull/4287
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+The error that occurs in test_cli can also be reproduced by running `fava -d`. That's something the maintainers should look into.
+cc @matthiasbeyer
+
 ---
- pkgs/applications/video/obs-studio/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
-index caeffa56b178..47ab73d0ab7b 100644
---- a/pkgs/applications/video/obs-studio/default.nix
-+++ b/pkgs/applications/video/obs-studio/default.nix
-@@ -34,6 +34,8 @@
- , pulseaudioSupport ? config.pulseaudio or stdenv.isLinux
- , libpulseaudio
- , libcef
-+, pipewireSupport ? stdenv.isLinux
-+, pipewire
- }:
- 
- let
-@@ -76,7 +78,8 @@ in mkDerivation rec {
-   ]
-   ++ optionals scriptingSupport [ luajit swig python3 ]
-   ++ optional alsaSupport alsaLib
--  ++ optional pulseaudioSupport libpulseaudio;
-+  ++ optional pulseaudioSupport libpulseaudio
-+  ++ optional pipewireSupport pipewire;
- 
-   # Copied from the obs-linuxbrowser
-   postUnpack = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/118355
+base-commit: 8d59785746a9baaf947659b74442989b9a0a3113
