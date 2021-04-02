@@ -1,34 +1,134 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix: Run sandbox tests
-Date: Fri, 02 Apr 2021 08:53:36 +0000
-Message-ID: <118298.patch.85ae7d02da04@nixpkgs.nixlore.dev>
-In-Reply-To: <118298@nixpkgs.nixlore.dev>
-References: <118298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] liblinphone: 4.4.35 -> 4.5.1
+Date: Fri, 02 Apr 2021 08:56:44 +0000
+Message-ID: <118297.c812433616@nixpkgs.nixlore.dev>
+In-Reply-To: <118297@nixpkgs.nixlore.dev>
+References: <118297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118298/commits/85ae7d02da04451123dc8ad615423db9b394111f
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118297#issuecomment-812433616
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-on linux.
+Result of `nixpkgs-review pr 118297` at 1f8dc495 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-To find problems like this earlier: https://github.com/NixOS/nix/pull/4659
----
- pkgs/tools/package-management/nix/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+  4 packages marked as broken and skipped:
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 4a8cd9a1c621..76eded1e1f0e 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -41,7 +41,7 @@ common =
- 
-       nativeBuildInputs =
-         [ pkg-config ]
--        ++ lib.optionals (is24 && stdenv.isLinux) [ util-linuxMinimal ]
-+        ++ lib.optionals stdenv.isLinux [ util-linuxMinimal ]
-         ++ lib.optionals is24
-           [ autoreconfHook
-             autoconf-archive
+- belle-sip
+- liblinphone
+- lime
+- linphone
+
+  9 packages built successfully:
+
+- bctoolbox
+- belcard
+- belr
+- bzrtp
+- mediastreamer
+- mediastreamer-openh264
+- msilbc
+- ortp
+- trx
+
+  2 suggestions:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/libraries/mediastreamer/default.nix:105:5:
+```
+    |
+105 |     license = licenses.gpl3;
+    |     ^
+```
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/development/libraries/mediastreamer/default.nix:7:3:
+```
+  |
+7 | , fetchpatch
+  |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 118297` at 1f8dc495 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  13 packages built successfully:
+
+- bctoolbox
+- belcard
+- belle-sip
+- belr
+- bzrtp
+- liblinphone
+- lime
+- linphone
+- mediastreamer
+- mediastreamer-openh264
+- msilbc
+- ortp
+- trx
+
+  6 suggestions:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/libraries/lime/default.nix:33:5:
+```
+   |
+33 |     license = licenses.gpl3;
+   |     ^
+```
+- warning: unused-argument
+
+Unused argument: `mediastreamer-openh264`.
+Near pkgs/development/libraries/liblinphone/default.nix:33:3:
+```
+   |
+33 | , mediastreamer-openh264
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/libraries/mediastreamer/default.nix:105:5:
+```
+    |
+105 |     license = licenses.gpl3;
+    |     ^
+```
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/development/libraries/mediastreamer/default.nix:7:3:
+```
+  |
+7 | , fetchpatch
+  |   ^
+```
+- warning: unused-argument
+
+Unused argument: `git`.
+Near pkgs/development/libraries/liblinphone/default.nix:16:3:
+```
+   |
+16 | , git
+   |   ^
+```
+- warning: unused-argument
+
+Unused argument: `fetchurl`.
+Near pkgs/development/libraries/liblinphone/default.nix:13:3:
+```
+   |
+13 | , fetchurl
+   |   ^
+```
