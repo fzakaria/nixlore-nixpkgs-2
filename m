@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/fprintd: add TOD support
-Date: Fri, 02 Apr 2021 15:18:10 +0000
-Message-ID: <117928.c812574560@nixpkgs.nixlore.dev>
-In-Reply-To: <117928@nixpkgs.nixlore.dev>
-References: <117928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] md2gemini: init at 1.8.1
+Date: Fri, 02 Apr 2021 15:18:18 +0000
+Message-ID: <117917.c812574616@nixpkgs.nixlore.dev>
+In-Reply-To: <117917@nixpkgs.nixlore.dev>
+References: <117917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117928#issuecomment-812574560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117917#issuecomment-812574616
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
