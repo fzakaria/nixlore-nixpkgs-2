@@ -1,15 +1,17 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.geary: disable failing edit_context_font test
-Date: Fri, 02 Apr 2021 14:38:33 +0000
-Message-ID: <118326.c812558417@nixpkgs.nixlore.dev>
-In-Reply-To: <118326@nixpkgs.nixlore.dev>
-References: <118326@nixpkgs.nixlore.dev>
+Subject: Re: gnome3.geary doesn't build
+Date: Fri, 02 Apr 2021 14:40:06 +0000
+Message-ID: <118309.c812559035@nixpkgs.nixlore.dev>
+In-Reply-To: <118309@nixpkgs.nixlore.dev>
+References: <118309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118326#issuecomment-812558417
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118309#issuecomment-812559035
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fixes #118309
+Caused by #117991, reported upstream at https://gitlab.gnome.org/GNOME/geary/-/issues/1180.
+
+Fixed in #118326
