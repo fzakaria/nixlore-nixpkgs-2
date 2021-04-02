@@ -1,22 +1,34 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gleam: 0.14.3 -> 0.14.4
-Date: Fri, 02 Apr 2021 01:02:17 +0000
-Message-ID: <118120.rc606021792@nixpkgs.nixlore.dev>
-In-Reply-To: <118120.rc605023818@nixpkgs.nixlore.dev>
-References: <118120@nixpkgs.nixlore.dev> <118120.rc605023818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] netease-music-tui: 0.1.2 -> 0.1.3
+Date: Fri, 02 Apr 2021 01:13:38 +0000
+Message-ID: <118293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118120#discussion_r606021792
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118293
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10408,6 +10408,7 @@ in
->  
->    gleam = callPackage ../development/compilers/gleam {
->      inherit (darwin.apple_sdk.frameworks) Security;
-> +    inherit (darwin) libiconv;
+Add `update-cargo-lock.sh` as well.
 
-@SuperSandro2000 Sorry to bother you with this, I need more details here.
+###### Motivation for this change
+Update version.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118293
+base-commit: 3936f847b7b3137bde9a809e2de42f03f00fd561
