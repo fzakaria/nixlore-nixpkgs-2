@@ -1,33 +1,66 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crun: 0.18 -> 0.19
-Date: Fri, 02 Apr 2021 19:58:33 +0000
-Message-ID: <118358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crun: 0.18 -> 0.19
+Date: Fri, 02 Apr 2021 19:58:34 +0000
+Message-ID: <118358.patch.1dc826834c10@nixpkgs.nixlore.dev>
+In-Reply-To: <118358@nixpkgs.nixlore.dev>
+References: <118358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118358/commits/1dc826834c1045a4773e6940aeacbe20852fa722
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/containers/crun/releases/tag/0.19
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118358
-base-commit: c259908251dba1b94d5cbfb8793c6bb735e5c421
+ pkgs/applications/virtualization/crun/default.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/crun/default.nix b/pkgs/applications/virtualization/crun/default.nix
+index 15ca7c9667f2..1aee54c8af82 100644
+--- a/pkgs/applications/virtualization/crun/default.nix
++++ b/pkgs/applications/virtualization/crun/default.nix
+@@ -12,7 +12,6 @@
+ , nixosTests
+ , criu
+ , system
+-, fetchpatch
+ }:
+ 
+ let
+@@ -29,6 +28,7 @@ let
+     "test_pid_file.py"
+     "test_preserve_fds.py"
+     "test_resources"
++    "test_seccomp"
+     "test_start.py"
+     "test_uid_gid.py"
+     "test_update.py"
+@@ -38,24 +38,16 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "crun";
+-  version = "0.18";
++  version = "0.19";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-VjMpfj2qUQdhqdnLpZsYigfo2sM7gNl0GrE4nitp13g=";
++    sha256 = "sha256-G9asWedX03cP5Qg5HIzlSIwwqNL16kiyWairk+6Kabw=";
+     fetchSubmodules = true;
+   };
+ 
+-  patches = [
+-    # For 0.18 some tests switched to static builds, this was reverted after 0.18 was released
+-    (fetchpatch {
+-      url = "https://github.com/containers/crun/commit/d26579bfe56aa36dd522745d47a661ce8c70d4e7.patch";
+-      sha256 = "1xmc0wj0j2xcg0915vxn0pplc4s94rpmw0s5g8cyf8dshfl283f9";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ autoreconfHook go-md2man pkg-config python3 ];
+ 
+   buildInputs = [ libcap libseccomp systemd yajl ]
