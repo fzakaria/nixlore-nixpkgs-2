@@ -1,24 +1,29 @@
-From: "glittershark" <glittershark@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ryujinx & yuzu-{mainline,early-access}: bump
-Date: Fri, 02 Apr 2021 21:06:38 +0000
-Message-ID: <117995.c812715883@nixpkgs.nixlore.dev>
-In-Reply-To: <117995@nixpkgs.nixlore.dev>
-References: <117995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.ronin: init at 1.1.1
+Date: Fri, 02 Apr 2021 21:07:28 +0000
+Message-ID: <117860.rc606420440@nixpkgs.nixlore.dev>
+In-Reply-To: <117860.patch.34da7899c52e@nixpkgs.nixlore.dev>
+References: <117860@nixpkgs.nixlore.dev> <117860.patch.34da7899c52e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117995#issuecomment-812715883
-X-GitHub-Login: glittershark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117860#discussion_r606420440
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117995` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/ronin/default.nix b/pkgs/development/python-modules/ronin/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    colorama
+> +    glob2
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "blessings"
+> +    "colorama"
+> +    "glob2"
 
-  1 package failed to build:
-
-- yuzu-ea
-
-  2 packages built:
-
-- ryujinx
-- yuzu (yuzu-mainline)
+```suggestion
+```
+Usually (for me at least), I just check that the package I'm building imports, not the dependencies.
