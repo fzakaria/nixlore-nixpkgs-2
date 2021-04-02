@@ -1,23 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] mate: update packages
-Date: Fri, 02 Apr 2021 23:53:04 +0000
-Message-ID: <118367.rc606511682@nixpkgs.nixlore.dev>
-In-Reply-To: <118367.patch.21b93fa0cc8c@nixpkgs.nixlore.dev>
-References: <118367@nixpkgs.nixlore.dev> <118367.patch.21b93fa0cc8c@nixpkgs.nixlore.dev>
+Date: Fri, 02 Apr 2021 23:53:13 +0000
+Message-ID: <118367.rc606511750@nixpkgs.nixlore.dev>
+In-Reply-To: <118367.patch.7501beac87f5@nixpkgs.nixlore.dev>
+References: <118367@nixpkgs.nixlore.dev> <118367.patch.7501beac87f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118367#discussion_r606511682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118367#discussion_r606511750
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/mate/mate-utils/default.nix b/pkgs/desktops/mate/mate-utils/default.nix
-> @@ -1,4 +1,4 @@
-> -{ lib, stdenv, fetchurl, pkg-config, gettext, itstool, glib, gtk3, libxml2, libgtop, libcanberra-gtk3, inkscape, udisks2, mate, hicolor-icon-theme, wrapGAppsHook }:
-> +{ lib, stdenv, fetchurl, pkg-config, gettext, itstool, glib, gtk3, libxml2, libgtop, libcanberra-gtk3, inkscape, udisks2, mate, hicolor-icon-theme, wrapGAppsHook, mateUpdateScript }:
+> diff --git a/pkgs/desktops/mate/pluma/default.nix b/pkgs/desktops/mate/pluma/default.nix
+> @@ -1,12 +1,12 @@
+> -{ lib, stdenv, fetchurl, pkg-config, gettext, perl, itstool, isocodes, enchant, libxml2, python3, gnome3, gtksourceview3, libpeas, mate, wrapGAppsHook }:
+> +{ lib, stdenv, fetchurl, pkg-config, gettext, perl, itstool, isocodes, enchant, libxml2, python3, gnome3, gtksourceview3, libpeas, mate, wrapGAppsHook, mateUpdateScript }:
 
 ```suggestion
-{ lib, stdenv, fetchurl, pkg-config, gettext, itstool, glib, gtk3, libxml2, libgtop, libcanberra-gtk3
-, inkscape, udisks2, mate, hicolor-icon-theme, wrapGAppsHook, mateUpdateScript }:
+{ lib, stdenv, fetchurl, pkg-config, gettext, perl, itstool, isocodes, enchant, libxml2, python3
+, gnome3, gtksourceview3, libpeas, mate, wrapGAppsHook, mateUpdateScript }:
 ```
