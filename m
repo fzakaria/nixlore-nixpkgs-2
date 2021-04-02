@@ -1,25 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtension.disable-unredirect: init at unstable-2021-01-17
-Date: Fri, 02 Apr 2021 14:59:53 +0000
-Message-ID: <118310.rc606275344@nixpkgs.nixlore.dev>
-In-Reply-To: <118310.patch.7216d19e4e2f@nixpkgs.nixlore.dev>
-References: <118310@nixpkgs.nixlore.dev> <118310.patch.7216d19e4e2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ominisharp-roslyn: 1.37.4 -> 1.37.8
+Date: Fri, 02 Apr 2021 15:00:01 +0000
+Message-ID: <118328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118310#discussion_r606275344
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118328
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/extensions/disable-unredirect/default.nix b/pkgs/desktops/gnome-3/extensions/disable-unredirect/default.nix
-> @@ -0,0 +1,31 @@
-> +{ lib, stdenv, fetchFromGitHub }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "gnome-shell-extension-disable-unredirect";
-> +  version = "2021-01-17";
+###### Motivation for this change
+Bump package
 
-```suggestion
-  version = "unstable-2021-01-17";
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118328
+base-commit: d836234e77cc5bd0f5479a28a11a1953293aa7bf
