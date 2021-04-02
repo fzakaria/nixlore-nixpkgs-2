@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: Run sandbox tests
-Date: Fri, 02 Apr 2021 15:24:42 +0000
-Message-ID: <118298.merged.1617377082@nixpkgs.nixlore.dev>
-In-Reply-To: <118298@nixpkgs.nixlore.dev>
-References: <118298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.geary: disable failing edit_context_font test
+Date: Fri, 02 Apr 2021 15:24:43 +0000
+Message-ID: <118326.c812577292@nixpkgs.nixlore.dev>
+In-Reply-To: <118326@nixpkgs.nixlore.dev>
+References: <118326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118298
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118326#issuecomment-812577292
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac47295b0f0307cfd94aae1ff5ba5567702d9925.
+@ofborg eval
