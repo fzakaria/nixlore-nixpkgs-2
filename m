@@ -1,24 +1,62 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.beancount_docverif: add build dependency
+Subject: [PATCH 042/100] monero-gui: 0.17.1.4 -> 0.17.1.5
 Date: Fri, 02 Apr 2021 16:26:19 +0000
-Message-ID: <118301.rc606311551@nixpkgs.nixlore.dev>
-In-Reply-To: <118301.patch.3c1e706beecf@nixpkgs.nixlore.dev>
-References: <118301@nixpkgs.nixlore.dev> <118301.patch.3c1e706beecf@nixpkgs.nixlore.dev>
+Message-ID: <118337.patch.a3b76e6f5079@nixpkgs.nixlore.dev>
+In-Reply-To: <118337@nixpkgs.nixlore.dev>
+References: <118337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118301#discussion_r606311551
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118337/commits/a3b76e6f5079b442ac3d04ec616ea20c24033eec
+X-GitHub-Login: Lucus16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/beancount_docverif/default.nix b/pkgs/development/python-modules/beancount_docverif/default.nix
-> @@ -14,6 +15,10 @@ buildPythonPackage rec {
->      sha256 = "1kjc0axrxpvm828lqq5m2ikq0ls8xksbmm7312zw867gdx56x5aj";
->    };
->  
-> +  buildInputs = [
+(cherry picked from commit 7e3fc72080bca23378295cc269f3aa38e4528657)
+---
+ .../blockchains/monero-gui/default.nix             | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
-```suggestion
-  nativeBuildInputs = [
-```
+diff --git a/pkgs/applications/blockchains/monero-gui/default.nix b/pkgs/applications/blockchains/monero-gui/default.nix
+index 6275a26118f6..16f4aefe349e 100644
+--- a/pkgs/applications/blockchains/monero-gui/default.nix
++++ b/pkgs/applications/blockchains/monero-gui/default.nix
+@@ -1,6 +1,5 @@
+ { stdenv, wrapQtAppsHook, makeDesktopItem
+ , fetchFromGitHub
+-, fetchpatch
+ , cmake, qttools, pkgconfig
+ , qtbase, qtdeclarative, qtgraphicaleffects
+ , qtmultimedia, qtxmlpatterns
+@@ -28,13 +27,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "monero-gui";
+-  version = "0.17.1.4";
++  version = "0.17.1.5";
+ 
+   src = fetchFromGitHub {
+     owner  = "monero-project";
+     repo   = "monero-gui";
+     rev    = "v${version}";
+-    sha256 = "1ixjfdlvwr2an2s9jaql240bk7jpq5hhm5c4hww0bicyy3fp12ng";
++    sha256 = "0qlcqli0wvrjfy89mbgh1hpmk60dxgn5sws93h8lhgyfwx557iw0";
+   };
+ 
+   nativeBuildInputs = [
+@@ -59,14 +58,7 @@ stdenv.mkDerivation rec {
+     chmod -R +w source/monero
+   '';
+ 
+-  patches = [
+-    ./move-log-file.patch
+-    # fix build failure due to invalid use of CMAKE_PREFIX_PATH
+-    (fetchpatch {
+-      url = "https://github.com/monero-project/monero-gui/commit/ef2be82c21b0934522ad8e110805b66f5948da1f.patch";
+-      sha256 = "1rhazk2xwa5dv1cmkrkq8yr08qxslg4k929cvlliabrx20kbr5z5";
+-    })
+-  ];
++  patches = [ ./move-log-file.patch ];
+ 
+   postPatch = ''
+     # set monero-gui version
