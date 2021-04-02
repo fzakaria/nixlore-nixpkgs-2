@@ -1,24 +1,15 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btcpayserver: 1.0.7.0 -> 1.0.7.2
+Subject: [PATCH 050/100] Merge staging-next into staging
 Date: Fri, 02 Apr 2021 11:52:02 +0000
-Message-ID: <118311.r626941546@nixpkgs.nixlore.dev>
-In-Reply-To: <118311@nixpkgs.nixlore.dev>
-References: <118311@nixpkgs.nixlore.dev>
+Message-ID: <118312.patch.eba34ded871e@nixpkgs.nixlore.dev>
+In-Reply-To: <118312@nixpkgs.nixlore.dev>
+References: <118312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118311#pullrequestreview-626941546
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118312/commits/eba34ded871ebc46667146ddfcb32140f0554d14
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Things tested:
-
-- pkgs/applications/blockchains/btcpayserver/update.sh produces the same content as this PR.
-- The package builds and the nix-bitcoin VM test succeeds.
-
-ping @SuperSandro2000
-
-Reviewed-by: erikarvstedt <erikarvstedt@users.noreply.github.com>
+[nixlore: commit eba34ded871ebc46667146ddfcb32140f0554d14 is a merge and has no patch of its own.]
