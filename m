@@ -1,26 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wayland: fix build on non-Linux
-Date: Fri, 02 Apr 2021 17:10:41 +0000
-Message-ID: <118276.rc606331488@nixpkgs.nixlore.dev>
-In-Reply-To: <118276.rc605974128@nixpkgs.nixlore.dev>
-References: <118276@nixpkgs.nixlore.dev> <118276.rc605974128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] code-server: 3.8.0 -> 3.9.0
+Date: Fri, 02 Apr 2021 17:11:26 +0000
+Message-ID: <118317.rc606331763@nixpkgs.nixlore.dev>
+In-Reply-To: <118317.rc606313109@nixpkgs.nixlore.dev>
+References: <118317@nixpkgs.nixlore.dev> <118317.rc606313109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118276#discussion_r606331488
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118317#discussion_r606331763
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
-> @@ -71,16 +78,16 @@ stdenv.mkDerivation rec {
->    ];
+> diff --git a/pkgs/servers/code-server/default.nix b/pkgs/servers/code-server/default.nix
+> @@ -1,26 +1,26 @@
+> [...]
+> +  commit = "fc6d123da59a4e5a675ac8e080f66e032ba01a1b";
 >  
->    buildInputs = [
-> -    libffi
->      expat
->      libxml2
-> -  ] ++ lib.optionals withDocumentation [
-> +  ] ++ lib.optional withLibraries libffi
+>    src = fetchFromGitHub {
+>      owner = "cdr";
+>      repo = "code-server";
+> -    rev = "v${version}";
+> -    sha256 = "1snc7dbqfz53337h6av2zhkrn54ypanxljs5by4jqczq96c2v6yk";
+> +    rev = commit;
 
-I've pushed a slightly modified variant to keep the style consistent.
+I am not aware of any blockers when updating the yarn.lock but fetching a later commit would require to change the version number to unstable-XXXX-XX-XX.
