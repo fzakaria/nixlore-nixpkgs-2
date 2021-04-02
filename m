@@ -1,59 +1,53 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] libva: 2.10.0 -> 2.11.0
-Date: Fri, 02 Apr 2021 11:52:03 +0000
-Message-ID: <118312.patch.780fa5556a68@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] e2fsprogs: 1.45.6 -> 1.46.2
+Date: Fri, 02 Apr 2021 11:52:04 +0000
+Message-ID: <118312.patch.c5fbf84eb0f8@nixpkgs.nixlore.dev>
 In-Reply-To: <118312@nixpkgs.nixlore.dev>
 References: <118312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118312/commits/780fa5556a686076196e66aea0df62be0254f44d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118312/commits/c5fbf84eb0f8089af4659a305e343dfce104003c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libva/default.nix | 4 ++--
- pkgs/development/libraries/libva/utils.nix   | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/filesystems/e2fsprogs/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/libva/default.nix b/pkgs/development/libraries/libva/default.nix
-index d78332bf5aae..69a593268565 100644
---- a/pkgs/development/libraries/libva/default.nix
-+++ b/pkgs/development/libraries/libva/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/tools/filesystems/e2fsprogs/default.nix b/pkgs/tools/filesystems/e2fsprogs/default.nix
+index 154b0006663c..327ddbf8d6dd 100644
+--- a/pkgs/tools/filesystems/e2fsprogs/default.nix
++++ b/pkgs/tools/filesystems/e2fsprogs/default.nix
+@@ -4,11 +4,11 @@
  
  stdenv.mkDerivation rec {
-   name = "libva-${lib.optionalString minimal "minimal-"}${version}";
--  version = "2.10.0";
-+  version = "2.11.0";
+   pname = "e2fsprogs";
+-  version = "1.45.6";
++  version = "1.46.2";
  
-   src = fetchFromGitHub {
-     owner  = "intel";
-     repo   = "libva";
-     rev    = version;
--    sha256 = "1xyxnxmq04s3s6135v6av1rl5z809j9vxvg7af9wvyh3dgsxrlds";
-+    sha256 = "0qk30p53mnwiqh2x68vyif11vg3gyjvw8v4qihg099m41qb44hws";
+   src = fetchurl {
+     url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-X2SsUKK2C45nxbOCuxN97Dk0QBcQPK/8OmFVRCTy1pM=";
++    sha256 = "sha256-958mtPZb3AWfyhLh7GowQMPOGlA/tw65Fb7nGQOBXNU=";
    };
  
-   outputs = [ "dev" "out" ];
-diff --git a/pkgs/development/libraries/libva/utils.nix b/pkgs/development/libraries/libva/utils.nix
-index bcd24d519535..6dae93269bbb 100644
---- a/pkgs/development/libraries/libva/utils.nix
-+++ b/pkgs/development/libraries/libva/utils.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libva-utils";
--  version = "2.10.0";
-+  version = "2.11.0";
- 
-   src = fetchFromGitHub {
-     owner  = "intel";
-     repo   = "libva-utils";
-     rev    = version;
--    sha256 = "14v4mw0asjgg4l0683hn87d8jai8lrmcpbfcm9z93p4mpn2sp7aw";
-+    sha256 = "130h1y67p5ig4pd7l56kncb93mws1i3zf6cklzhyj41f2k2lxayd";
+   outputs = [ "bin" "dev" "out" "man" "info" ];
+@@ -68,10 +68,13 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     homepage = "http://e2fsprogs.sourceforge.net/";
+     description = "Tools for creating and checking ext2/ext3/ext4 filesystems";
+-    license = licenses.gpl2;
++    license = with licenses; [
++      gpl2Plus
++      lgpl2Plus # lib/ext2fs, lib/e2p
++      bsd3      # lib/uuid
++      mit       # lib/et, lib/ss
++    ];
+     platforms = platforms.unix;
+     maintainers = [ maintainers.eelco ];
+-    # imager.c:70:2: error: unknown type name 'loff_t'; did you mean 'off_t'?
+-    broken = stdenv.isDarwin;
    };
- 
-   nativeBuildInputs = [ meson ninja pkg-config ];
+ }
