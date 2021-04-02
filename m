@@ -1,15 +1,21 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nginx: update to 1.20.0, replace zlib to zlib-ng
-Date: Fri, 02 Apr 2021 19:42:08 +0000
-Message-ID: <118338.c812682072@nixpkgs.nixlore.dev>
-In-Reply-To: <118338@nixpkgs.nixlore.dev>
-References: <118338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fava: add missing dependency on setuptools-scm
+Date: Fri, 02 Apr 2021 19:42:20 +0000
+Message-ID: <118218.rc606390337@nixpkgs.nixlore.dev>
+In-Reply-To: <118218.rc606220275@nixpkgs.nixlore.dev>
+References: <118218@nixpkgs.nixlore.dev> <118218.rc606220275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118338#issuecomment-812682072
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118218#discussion_r606390337
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My vote would be for waiting on upstream then, if that's fine by you.
+> diff --git a/pkgs/applications/office/fava/default.nix b/pkgs/applications/office/fava/default.nix
+> @@ -13,6 +13,7 @@ buildPythonApplication rec {
+>    };
+>  
+>    checkInputs = [ python3.pkgs.pytest ];
+
+https://github.com/NixOS/nixpkgs/pull/118355
