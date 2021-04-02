@@ -1,17 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nginx: update to 1.20.0, replace zlib to zlib-ng
-Date: Fri, 02 Apr 2021 19:05:56 +0000
-Message-ID: <118338.c812669457@nixpkgs.nixlore.dev>
-In-Reply-To: <118338@nixpkgs.nixlore.dev>
-References: <118338@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/30] Update Haskell package set to Stackage Nightly 2021-04-02 (plus other fixes)
+Date: Fri, 02 Apr 2021 19:08:08 +0000
+Message-ID: <118350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118338#issuecomment-812669457
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118350
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd be more comfortable with merging this, once it actually gets committed to nginx and we can fetch it from there or just waiting for the release.
+This PR is test-built by Hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. I'll fix up the remaining errors and merge it on **Friday, 2021-04-09 20:00 UTC+2**. Everyone can participate in that process live on Twitch at https://www.twitch.tv/peti343. In addition to the chat features offered by Twitch, there is also a voice conference at https://discord.gg/YTEa3XR viewers can use to chat with me and with each other.
 
-My Russian isn't quite good enough to follow the discussion (извини), how long do you think it will take until this is part of a nginx release @Izorkin?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118350
+base-commit: a82f4038d3320bcf1ac85c1a82f934e3fc264183
