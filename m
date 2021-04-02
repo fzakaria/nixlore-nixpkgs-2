@@ -1,37 +1,79 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] gcompris: 0.98 -> 1.0
-Date: Fri, 02 Apr 2021 16:25:48 +0000
-Message-ID: <118337.patch.d8453603b464@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] mitmproxy: 5.1.1 -> 5.3.0 (backport)
+Date: Fri, 02 Apr 2021 16:25:49 +0000
+Message-ID: <118337.patch.7d57790bc12e@nixpkgs.nixlore.dev>
 In-Reply-To: <118337@nixpkgs.nixlore.dev>
 References: <118337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118337/commits/d8453603b464de815ee03f482fdb7a6d352957f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118337/commits/7d57790bc12edaa8cbb76c38b28b59535492864e
 X-GitHub-Login: Lucus16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7275a26ed50f1ffd12732b6c48067f8c9701a7ca)
----
- pkgs/games/gcompris/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This ports the changes to `mitmproxy` to 20.09 from
 
-diff --git a/pkgs/games/gcompris/default.nix b/pkgs/games/gcompris/default.nix
-index 67d52ac7bcb4..e4bc00793eb0 100644
---- a/pkgs/games/gcompris/default.nix
-+++ b/pkgs/games/gcompris/default.nix
-@@ -18,11 +18,11 @@
+* 9c6c7acf2218dc38009a5e630bb7ce1034b93318
+* fccb704f87b1faaae56413564f4ca5227734a3bc
+
+This is not cherry-picked on purpose since
+0e5657498d9606a85e776d9c90f9ecd0321435a6 (`mitmproxy: convert to
+python3Packages`) would have to be backported as well.
+
+Rationale for backport: the package doesn't build anymore with openssl
+>1.1.1g[1]. On 20.09 is openssl-1.1.1i to fix CVE-2020-1971[2].
+
+[1] https://github.com/NixOS/nixpkgs/issues/103992
+[2] https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-1971
+---
+ pkgs/tools/networking/mitmproxy/default.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/networking/mitmproxy/default.nix b/pkgs/tools/networking/mitmproxy/default.nix
+index b9d873fad6af..9075df36da86 100644
+--- a/pkgs/tools/networking/mitmproxy/default.nix
++++ b/pkgs/tools/networking/mitmproxy/default.nix
+@@ -4,28 +4,25 @@ with python3Packages;
  
- mkDerivation rec {
-   pname = "gcompris";
--  version = "0.98";
-+  version = "1.0";
+ buildPythonPackage rec {
+   pname = "mitmproxy";
+-  version = "5.1.1";
++  version = "5.3.0";
  
-   src = fetchurl {
-     url = "http://gcompris.net/download/qt/src/gcompris-qt-${version}.tar.xz";
--    sha256 = "1jmjykn0lpk0v6hs2flmch8v4da5bgxl891nav7szxw9l7aqnf4y";
-+    sha256 = "08dw1q0h4qz2q0ksa5pbmb9v60hr1zv9skx6z8dlq9b1i7harnds";
+   src = fetchFromGitHub {
+     owner  = pname;
+     repo   = pname;
+     rev    = "v${version}";
+-    sha256 = "1lirlckpvd3c6s6q3p32w4k4yfna5mlgr1x9g39lhzzq0sdiz3lk";
++    sha256 = "sha256-Wfan1sx0o6cDIihUo05MQ1d7M6fcHfpPJEFnrXt3xxM=";
    };
  
-   cmakeFlags = [
+   postPatch = ''
+     # remove dependency constraints
+-    sed 's/>=\([0-9]\.\?\)\+\( \?, \?<\([0-9]\.\?\)\+\)\?//' -i setup.py
++    sed 's/>=\([0-9]\.\?\)\+\( \?, \?<\([0-9]\.\?\)\+\)\?\( \?, \?!=\([0-9]\.\?\)\+\)\?//' -i setup.py
+   '';
+ 
+   doCheck = (!stdenv.isDarwin);
+ 
+-  # examples.complex.xss_scanner doesn't import correctly with pytest5
+   checkPhase = ''
+     export HOME=$(mktemp -d)
+-    export LC_CTYPE=en_US.UTF-8
+-    pytest --ignore test/examples \
+-      -k 'not test_find_unclaimed_URLs and not test_tcp'
++    pytest -k 'not test_get_version' # expects a Git repository
+   '';
+ 
+   propagatedBuildInputs = [
+@@ -36,7 +33,8 @@ buildPythonPackage rec {
+     passlib protobuf publicsuffix2 pyasn1
+     pycparser pyopenssl pyparsing pyperclip
+     ruamel_yaml setuptools six sortedcontainers
+-    tornado urwid werkzeug wsproto zstandard
++    tornado urwid werkzeug wsproto zstandard asgiref
++    msgpack
+   ];
+ 
+   checkInputs = [
