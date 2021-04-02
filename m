@@ -1,28 +1,27 @@
-From: "kolam" <kolam@posteo.me>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.taskell: jailbreak and dontCheck
-Date: Fri, 02 Apr 2021 15:07:55 +0000
-Message-ID: <118331.patch.2a649d0d598c@nixpkgs.nixlore.dev>
-In-Reply-To: <118331@nixpkgs.nixlore.dev>
-References: <118331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions.topicons-plus: 22 -> 27
+Date: Fri, 02 Apr 2021 15:08:46 +0000
+Message-ID: <118306.rc606279166@nixpkgs.nixlore.dev>
+In-Reply-To: <118306.rc606274615@nixpkgs.nixlore.dev>
+References: <118306@nixpkgs.nixlore.dev> <118306.rc606274615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118331/commits/2a649d0d598c4b109d7b804627fc9866670081ef
-X-GitHub-Login: koslambrou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118306#discussion_r606279166
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-nix.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/desktops/gnome-3/extensions/topicons-plus/default.nix b/pkgs/desktops/gnome-3/extensions/topicons-plus/default.nix
+> @@ -1,14 +1,14 @@
+> [...]
+> +  version = "27";
+>  
+>    src = fetchFromGitHub {
+>      owner = "phocean";
+>      repo = "TopIcons-plus";
+> -    rev = "v${version}";
+> -    sha256 = "196s1gdir52gbc444pzrb5l7gn5xr5vqk5ajqaiqryqlmp3i8vil";
+> +    rev = "${version}";
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index deaca9341800..bca7d5720fa9 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -817,4 +817,5 @@ self: super: builtins.intersectAttrs super {
-   # Tests access internet
-   prune-juice = dontCheck super.prune-juice;
- 
-+  taskell = dontCheck (doJailbreak super.taskell);
- }
+Squashed
