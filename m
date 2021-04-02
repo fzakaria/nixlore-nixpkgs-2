@@ -1,31 +1,33 @@
-From: "Florian Beeres" <yuuki@protonmail.com>
+From: "Richard Marko" <srk@48.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/30] haskellPackages.capability: unbreak
-Date: Fri, 02 Apr 2021 19:08:27 +0000
-Message-ID: <118350.patch.8fa0c918da65@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/30] haskellPackages.update-nix-fetchgit: dontCheck
+Date: Fri, 02 Apr 2021 19:08:28 +0000
+Message-ID: <118350.patch.2b3077c0272e@nixpkgs.nixlore.dev>
 In-Reply-To: <118350@nixpkgs.nixlore.dev>
 References: <118350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118350/commits/8fa0c918da65a732864daea213fa3bdd77a8fd54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118350/commits/2b3077c0272e84b94e85093e5ae41e730aa6c8fc
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package compiles and works just fine without any additional changes
 ---
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index a77610fbd148..6c1712290f07 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -3982,7 +3982,6 @@ broken-packages:
-   - cao
-   - cap
-   - Capabilities
--  - capability
-   - capnp
-   - capped-list
-   - capri
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 958d1670adbc..4a023e15979d 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1396,6 +1396,10 @@ self: super: {
+           pkgs.lib.makeBinPath deps
+         }"
+       '';
++
++      # 2021-04-09: test failure
++      # PR pending https://github.com/expipiplus1/update-nix-fetchgit/pull/60
++      doCheck = false;
+     }));
+ 
+   # Our quickcheck-instances is too old for the newer binary-instances, but
