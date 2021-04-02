@@ -1,33 +1,54 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] duplicity: add setuptools_scm dependency
-Date: Fri, 02 Apr 2021 15:18:31 +0000
-Message-ID: <118334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] duplicity: add setuptools_scm dependency
+Date: Fri, 02 Apr 2021 15:18:32 +0000
+Message-ID: <118334.patch.757a09c4377f@nixpkgs.nixlore.dev>
+In-Reply-To: <118334@nixpkgs.nixlore.dev>
+References: <118334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118334/commits/757a09c4377fb2a31033a3802798b5f115e34cd2
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-duplicity fails to build
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118334
-base-commit: 33e7d7907edb80b0b0e4185c5bdcda60d7b4c6c0
+ pkgs/tools/backup/duplicity/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/backup/duplicity/default.nix b/pkgs/tools/backup/duplicity/default.nix
+index 399d6b9ada32..42db541cf3b7 100644
+--- a/pkgs/tools/backup/duplicity/default.nix
++++ b/pkgs/tools/backup/duplicity/default.nix
+@@ -1,5 +1,4 @@
+ { lib, stdenv
+-, fetchpatch
+ , fetchurl
+ , pythonPackages
+ , librsync
+@@ -9,7 +8,6 @@
+ , par2cmdline
+ , util-linux
+ , rsync
+-, backblaze-b2
+ , makeWrapper
+ , gettext
+ }:
+@@ -34,13 +32,17 @@ pythonPackages.buildPythonApplication rec {
+     # to make the testing code stop assuming it is run from the source directory.
+     ./use-installed-scripts-in-test.patch
+   ] ++ lib.optionals stdenv.isLinux [
++    # Broken on Linux in Nix' build environment
+     ./linux-disable-timezone-test.patch
+   ];
+ 
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
+   nativeBuildInputs = [
+     makeWrapper
+     gettext
+     pythonPackages.wrapPython
++    pythonPackages.setuptools-scm
+   ];
+   buildInputs = [
+     librsync
