@@ -1,76 +1,37 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libreoffice-fresh: 7.1.1.2 -> 7.1.2.2
-Date: Fri, 02 Apr 2021 13:21:00 +0000
-Message-ID: <118322.patch.29a28565631d@nixpkgs.nixlore.dev>
-In-Reply-To: <118322@nixpkgs.nixlore.dev>
-References: <118322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmer: 0.17.0 -> 1.0.2
+Date: Fri, 02 Apr 2021 13:24:48 +0000
+Message-ID: <118303.rc606235752@nixpkgs.nixlore.dev>
+In-Reply-To: <118303.rc606169028@nixpkgs.nixlore.dev>
+References: <118303@nixpkgs.nixlore.dev> <118303.rc606169028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118322/commits/29a28565631d180e384f535733ad77bd134b74bb
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118303#discussion_r606235752
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../office/libreoffice/src-fresh/download.nix             | 8 ++++----
- .../applications/office/libreoffice/src-fresh/primary.nix | 8 ++++----
- 2 files changed, 8 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/development/interpreters/wasmer/default.nix b/pkgs/development/interpreters/wasmer/default.nix
+> @@ -8,25 +8,25 @@
+> [...]
+>    nativeBuildInputs = [ cmake pkg-config ];
+>  
+>    # Since wasmer 0.17 no backends are enabled by default. Backends are now detected
+>    # using the [makefile](https://github.com/wasmerio/wasmer/blob/master/Makefile).
+>    # Enabling cranelift as this used to be the old default. At least one backend is
+>    # needed for the run subcommand to work.
+> -  cargoBuildFlags = [ "--features" "backend-cranelift" ];
+> +  # cargoBuildFlags = [ "--features" "backend-cranelift" ];
 
-diff --git a/pkgs/applications/office/libreoffice/src-fresh/download.nix b/pkgs/applications/office/libreoffice/src-fresh/download.nix
-index 75c6b5704716..3b8bba9ac19e 100644
---- a/pkgs/applications/office/libreoffice/src-fresh/download.nix
-+++ b/pkgs/applications/office/libreoffice/src-fresh/download.nix
-@@ -742,11 +742,11 @@
-     md5name = "12345c83b89aa29808568977f5200d6da00f88a035517f925293355432ffe61f-postgresql-13.1.tar.bz2";
-   }
-   {
--    name = "Python-3.8.4.tar.xz";
--    url = "https://dev-www.libreoffice.org/src/Python-3.8.4.tar.xz";
--    sha256 = "5f41968a95afe9bc12192d7e6861aab31e80a46c46fa59d3d837def6a4cd4d37";
-+    name = "Python-3.8.8rc1.tar.xz";
-+    url = "https://dev-www.libreoffice.org/src/Python-3.8.8rc1.tar.xz";
-+    sha256 = "bd746ed1ad9ccfa9b2a8d13736a5c452025c3600913d000078e6ed1df3d767b6";
-     md5 = "";
--    md5name = "5f41968a95afe9bc12192d7e6861aab31e80a46c46fa59d3d837def6a4cd4d37-Python-3.8.4.tar.xz";
-+    md5name = "bd746ed1ad9ccfa9b2a8d13736a5c452025c3600913d000078e6ed1df3d767b6-Python-3.8.8rc1.tar.xz";
-   }
-   {
-     name = "QR-Code-generator-1.4.0.tar.gz";
-diff --git a/pkgs/applications/office/libreoffice/src-fresh/primary.nix b/pkgs/applications/office/libreoffice/src-fresh/primary.nix
-index ab320f067857..d3fbc261c366 100644
---- a/pkgs/applications/office/libreoffice/src-fresh/primary.nix
-+++ b/pkgs/applications/office/libreoffice/src-fresh/primary.nix
-@@ -8,7 +8,7 @@ rec {
- 
-   major = "7";
-   minor = "1";
--  patch = "1";
-+  patch = "2";
-   tweak = "2";
- 
-   subdir = "${major}.${minor}.${patch}";
-@@ -17,13 +17,13 @@ rec {
- 
-   src = fetchurl {
-     url = "https://download.documentfoundation.org/libreoffice/src/${subdir}/libreoffice-${version}.tar.xz";
--    sha256 = "1vz028hzbc4n8jznigs419ygylz1vp426dprrkm62bzckv2p1rfn";
-+    sha256 = "1y19p9701msf6jjzp9d5ighvmyjzj68qzhm2bk3l5p16ys8qk9bb";
-   };
- 
-   # FIXME rename
-   translations = fetchSrc {
-     name = "translations";
--    sha256 = "1vidv8077f394zn87b2ng1hsld0hgr1zb1p9lmjx0n9k7s7clavh";
-+    sha256 = "1j5251lbc35d521d92w52lgps0v5pg8mhr8y3r6x2nl9p0gvw957";
-   };
- 
-   # the "dictionaries" archive is not used for LO build because we already build hunspellDicts packages from
-@@ -31,6 +31,6 @@ rec {
- 
-   help = fetchSrc {
-     name = "help";
--    sha256 = "14wn0lvvplsj194jdqqv184xx0adb4mm8bjflddvcqsl7xsfqx27";
-+    sha256 = "1bsrkmzhhpyrmi7akmdfvz4zb543fc093az9965k14rp8l6rhnvf";
-   };
- }
+`cargoBuildFlags = [ "--features" "backend-cranelift" ];` unfortunately fails with:
+
+```
+error: Package `wasmer-workspace v1.0.2 (/private/tmp/nix-build-wasmer-1.0.2.drv-0/source)` does not have the feature `backend-cranelift`
+```
+
+It appears back-ends are enabled by default; the documentation says to simply run `make build-wasmer`: https://docs.wasmer.io/ecosystem/wasmer/building-from-source.
+
+The Makefile enables cranelift by default [here](https://github.com/wasmerio/wasmer/blob/9e0122e1f7bdb6fedf5fc17cc9a3a0fda30031a0/Makefile#L115).
+
+This build can also be successfully run with `cargoBuildFlags = [ "--all-features" ];`, which may be the better approach?
