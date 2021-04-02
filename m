@@ -1,15 +1,17 @@
-From: "heijligen" <heijligen@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: add possibility to add command Line arguments
-Date: Fri, 02 Apr 2021 21:11:59 +0000
-Message-ID: <118360.c812717686@nixpkgs.nixlore.dev>
-In-Reply-To: <118360@nixpkgs.nixlore.dev>
-References: <118360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.bpftrace: 0.11.4 -> 0.12.0
+Date: Fri, 02 Apr 2021 21:15:31 +0000
+Message-ID: <118335.r627339965@nixpkgs.nixlore.dev>
+In-Reply-To: <118335@nixpkgs.nixlore.dev>
+References: <118335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118360#issuecomment-812717686
-X-GitHub-Login: heijligen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118335#pullrequestreview-627339965
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no environment for wayland tests in nixos/tests. Chromium let the user also just add commandLineArgs
+Approved.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
