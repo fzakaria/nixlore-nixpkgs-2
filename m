@@ -1,39 +1,31 @@
-From: "V" <v@anomalous.eu>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.bpftrace: 0.11.4 -> 0.12.0
-Date: Fri, 02 Apr 2021 15:43:55 +0000
-Message-ID: <118335.patch.fb1a5d09d9f0@nixpkgs.nixlore.dev>
-In-Reply-To: <118335@nixpkgs.nixlore.dev>
-References: <118335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruffle: nightly-2021-01-12 -> nightly-2021-04-02
+Date: Fri, 02 Apr 2021 15:44:32 +0000
+Message-ID: <118336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118335/commits/fb1a5d09d9f0c0b2b2c748c46f0ab183482d5439
-X-GitHub-Login: deviant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118336
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/bpftrace/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/bpftrace/default.nix b/pkgs/os-specific/linux/bpftrace/default.nix
-index 8edd9257fed2..701fed06bb62 100644
---- a/pkgs/os-specific/linux/bpftrace/default.nix
-+++ b/pkgs/os-specific/linux/bpftrace/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bpftrace";
--  version = "0.11.4";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner  = "iovisor";
-     repo   = "bpftrace";
--    rev    = "refs/tags/v${version}";
--    sha256 = "0y4qgm2cpccrsm20rnh92hqplddqsc5q5zhw9nqn2igm3h9i0z7h";
-+    rev    = "v${version}";
-+    sha256 = "0njbixkrpdl9gjnkzg0ybmqsva0ydfda5vms66v8ij7xida2qy07";
-   };
- 
-   buildInputs = with llvmPackages;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118336
+base-commit: b45bd598dcdbc9db50876ee0b01408abf97bc404
