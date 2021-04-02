@@ -1,10 +1,12 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shellhub-agent: Fix scp support
-Date: Fri, 02 Apr 2021 03:45:49 +0000
-Message-ID: <118295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shellhub-agent: Fix scp support
+Date: Fri, 02 Apr 2021 03:45:50 +0000
+Message-ID: <118295.patch.a3fa479eae88@nixpkgs.nixlore.dev>
+In-Reply-To: <118295@nixpkgs.nixlore.dev>
+References: <118295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118295/commits/a3fa479eae88e8ed7f1fd49fd71badca38fe0a15
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +16,33 @@ We need to have access to the scp binary so we can use it to the
 transfer of files or the file transfer fails to run.
 
 Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118295
-base-commit: 54c1e44240d8a527a8f4892608c4bce5440c3ecb
+ pkgs/applications/networking/shellhub-agent/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/applications/networking/shellhub-agent/default.nix b/pkgs/applications/networking/shellhub-agent/default.nix
+index 58ff92b5484b..fa129baabc14 100644
+--- a/pkgs/applications/networking/shellhub-agent/default.nix
++++ b/pkgs/applications/networking/shellhub-agent/default.nix
+@@ -3,6 +3,8 @@
+ , fetchFromGitHub
+ , genericUpdater
+ , common-updater-scripts
++, makeWrapper
++, openssh
+ }:
+ 
+ buildGoModule rec {
+@@ -31,6 +33,12 @@ buildGoModule rec {
+     };
+   };
+ 
++  nativeBuildInputs = [ makeWrapper ];
++
++  postInstall = ''
++    wrapProgram $out/bin/agent --prefix PATH : ${lib.makeBinPath [ openssh ]}
++  '';
++
+   meta = with lib; {
+     description =
+       "Enables easy access any Linux device behind firewall and NAT";
