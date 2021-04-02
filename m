@@ -1,19 +1,33 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs.config.allowUnfreePredicate does not work with flakes
-Date: Fri, 02 Apr 2021 18:51:15 +0000
-Message-ID: <118115.c812663795@nixpkgs.nixlore.dev>
-In-Reply-To: <118115@nixpkgs.nixlore.dev>
-References: <118115@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_nixos/tests/pomerium:_stdenv.lib_=E2=86=92_lib?=
+Date: Fri, 02 Apr 2021 18:54:50 +0000
+Message-ID: <118349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118115#issuecomment-812663795
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118349
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kisik21 The build failed, saying that it cannot find "system" or something.
+Just to be safe doesn't seem to have broken any evaluation checks so far.
 
-It now says that the error is cached, and I don't know how to show it.
+###### Motivation for this change
 
-I'll write a toy configuration (as shown previously) later to reproduce this.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118349
+base-commit: 0e811d7fbad11dbb5c08ef04252b0c1a8054db50
