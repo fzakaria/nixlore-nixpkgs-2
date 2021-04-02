@@ -1,27 +1,29 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.gettext-camomile: init at 0.4.2
-Date: Fri, 02 Apr 2021 06:46:22 +0000
-Message-ID: <118281.rc606098135@nixpkgs.nixlore.dev>
-In-Reply-To: <118281.rc605952868@nixpkgs.nixlore.dev>
-References: <118281@nixpkgs.nixlore.dev> <118281.rc605952868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/greetd: Add greetd module
+Date: Fri, 02 Apr 2021 07:08:23 +0000
+Message-ID: <118294.rc606104738@nixpkgs.nixlore.dev>
+In-Reply-To: <118294.patch.5a17f82ff5f1@nixpkgs.nixlore.dev>
+References: <118294@nixpkgs.nixlore.dev> <118294.patch.5a17f82ff5f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118281#discussion_r606098135
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118294#discussion_r606104738
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/ocaml-gettext/camomile.nix b/pkgs/development/ocaml-modules/ocaml-gettext/camomile.nix
-> @@ -0,0 +1,16 @@
+> diff --git a/nixos/modules/services/display-managers/greetd.nix b/nixos/modules/services/display-managers/greetd.nix
+> @@ -0,0 +1,104 @@
 > [...]
-> +buildDunePackage {
-> +  pname = "gettext-camomile";
-> +  inherit (ocaml_gettext) src version useDune2;
+> +in
+> +{
+> +  options.services.greetd = {
+> +    enable = mkEnableOption "greetd";
 > +
-> +  propagatedBuildInputs = [ camomile ocaml_gettext ];
-> +
-> +  doCheck = true;
-> +  checkInputs = [ ounit ];
+> +    package = mkOption {
+> +      type = types.package;
+> +      default = pkgs.greetd;
 
-As `filutils` is explicitly listed there: https://github.com/gildor478/ocaml-gettext/blob/v0.4.2/test/test-camomile/dune#L7, I’ve just added it to the `checkInputs`. Thanks.
+```suggestion
+      default = pkgs.greetd.greetd;
+```
