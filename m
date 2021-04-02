@@ -1,15 +1,19 @@
-From: "bb2020" <bb2020@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qmk: init at 0.0.45
-Date: Fri, 02 Apr 2021 18:46:01 +0000
-Message-ID: <118340.c812661749@nixpkgs.nixlore.dev>
-In-Reply-To: <118340@nixpkgs.nixlore.dev>
-References: <118340@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs.config.allowUnfreePredicate does not work with flakes
+Date: Fri, 02 Apr 2021 18:51:15 +0000
+Message-ID: <118115.c812663795@nixpkgs.nixlore.dev>
+In-Reply-To: <118115@nixpkgs.nixlore.dev>
+References: <118115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118340#issuecomment-812661749
-X-GitHub-Login: bb2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118115#issuecomment-812663795
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are actually working on this in #109639. It is still draft as there is a blocking issue about compiling custom keyboards.
+@kisik21 The build failed, saying that it cannot find "system" or something.
+
+It now says that the error is cached, and I don't know how to show it.
+
+I'll write a toy configuration (as shown previously) later to reproduce this.
