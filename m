@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pystray: 0.17.2 -> 0.17.3
-Date: Fri, 02 Apr 2021 17:30:36 +0000
-Message-ID: <118344.c812630753@nixpkgs.nixlore.dev>
-In-Reply-To: <118344@nixpkgs.nixlore.dev>
-References: <118344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: add patches for CVE-2021-22876, CVE-2021-22890
+Date: Fri, 02 Apr 2021 17:31:49 +0000
+Message-ID: <118343.rc606339763@nixpkgs.nixlore.dev>
+In-Reply-To: <118343.patch.6808269554a2@nixpkgs.nixlore.dev>
+References: <118343@nixpkgs.nixlore.dev> <118343.patch.6808269554a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118344#issuecomment-812630753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118343#discussion_r606339763
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/tools/networking/curl/7.74.0-CVE-2021-22876.patch b/pkgs/tools/networking/curl/7.74.0-CVE-2021-22876.patch
+> @@ -0,0 +1,139 @@
+> [...]
+> ++        if(!uc)
+> ++          uc = curl_url_set(u, CURLUPART_FRAGMENT, NULL, 0);
+> ++        if(!uc)
+> ++          uc = curl_url_set(u, CURLUPART_USER, NULL, 0);
+> ++        if(!uc)
+> ++          uc = curl_url_set(u, CURLUPART_PASSWORD, NULL, 0);
+> ++        if(!uc)
+> ++          uc = curl_url_get(u, CURLUPART_URL, &referer, 0);
+
+C can't group commands behind an if? 😂 
+
+Well it can and upstream should have used it here.
