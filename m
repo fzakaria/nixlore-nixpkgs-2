@@ -1,17 +1,27 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "queezle42" <queezle42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document unwritten rule of backporting to stable
-Date: Fri, 02 Apr 2021 18:07:53 +0000
-Message-ID: <118222.c812646135@nixpkgs.nixlore.dev>
-In-Reply-To: <118222@nixpkgs.nixlore.dev>
-References: <118222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/greetd: Add greetd module
+Date: Fri, 02 Apr 2021 18:14:35 +0000
+Message-ID: <118294.rc606356493@nixpkgs.nixlore.dev>
+In-Reply-To: <118294.rc606104738@nixpkgs.nixlore.dev>
+References: <118294@nixpkgs.nixlore.dev> <118294.rc606104738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118222#issuecomment-812646135
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118294#discussion_r606356493
+X-GitHub-Login: queezle42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer a comment in a package definition is not a general rule, but of course helps the maintainers
+> diff --git a/nixos/modules/services/display-managers/greetd.nix b/nixos/modules/services/display-managers/greetd.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +in
+> +{
+> +  options.services.greetd = {
+> +    enable = mkEnableOption "greetd";
+> +
+> +    package = mkOption {
+> +      type = types.package;
+> +      default = pkgs.greetd;
 
-@Mic92 i think it belongs in the manual. backporting is documented here: https://nixos.org/manual/nixpkgs/stable/#submitting-changes-stable-release-branches
+Thanks for catching that! My own greetd-package was still active while testing the module.
