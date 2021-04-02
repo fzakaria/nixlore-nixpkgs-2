@@ -1,13 +1,13 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "glittershark" <glittershark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ryujinx & yuzu-{mainline,early-access}: bump
-Date: Fri, 02 Apr 2021 20:16:49 +0000
-Message-ID: <117995.rc606403904@nixpkgs.nixlore.dev>
+Date: Fri, 02 Apr 2021 20:20:06 +0000
+Message-ID: <117995.rc606405004@nixpkgs.nixlore.dev>
 In-Reply-To: <117995.rc604149336@nixpkgs.nixlore.dev>
 References: <117995@nixpkgs.nixlore.dev> <117995.rc604149336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117995#discussion_r606403904
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117995#discussion_r606405004
+X-GitHub-Login: glittershark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +
 > +new_version="$(curl -s https://ci.appveyor.com/api/projects/gdkchan/ryujinx/branch/master | grep -Po '"version":.*?[^\\]",' | sed  's/"version":"\(.*\)",/\1/')"
 
-How would you prefer to have this be broken up? I can't quite seem to format it in a nice looking way.
+does something like this work?
+
+```suggestion
+new_version="$(
+    curl -s https://ci.appveyor.com/api/projects/gdkchan/ryujinx/branch/master \
+        | grep -Po '"version":.*?[^\\]",' \
+        | sed  's/"version":"\(.*\)",/\1/'
+    )"
+```
