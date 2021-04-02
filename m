@@ -1,19 +1,22 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-openldap-exporter: init at 2.1
-Date: Fri, 02 Apr 2021 19:03:33 +0000
-Message-ID: <118305.r627213052@nixpkgs.nixlore.dev>
-In-Reply-To: <118305@nixpkgs.nixlore.dev>
-References: <118305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kotlin-language-server: init at 1.1.1
+Date: Fri, 02 Apr 2021 19:04:33 +0000
+Message-ID: <118348.rc606376870@nixpkgs.nixlore.dev>
+In-Reply-To: <118348.patch.82af88c108f4@nixpkgs.nixlore.dev>
+References: <118348@nixpkgs.nixlore.dev> <118348.patch.82af88c108f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118305#pullrequestreview-627213052
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118348#discussion_r606376870
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/kotlin-language-server/default.nix b/pkgs/development/tools/kotlin-language-server/default.nix
+> @@ -0,0 +1,76 @@
+> +{ lib, writeText, stdenv, fetchFromGitHub, jdk11, gradle, perl, kotlin, unzip
+> +, ... }:
 
-WFM, nixos test passes, x86_64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+```suggestion
+{ lib, writeText, stdenv, fetchFromGitHub, jdk11, gradle, perl, kotlin, unzip }:
+```
