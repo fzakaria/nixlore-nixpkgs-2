@@ -1,134 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] liblinphone: 4.4.35 -> 4.5.1
-Date: Fri, 02 Apr 2021 08:56:44 +0000
-Message-ID: <118297.c812433616@nixpkgs.nixlore.dev>
-In-Reply-To: <118297@nixpkgs.nixlore.dev>
-References: <118297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aioasuswrt: 1.3.2 -> 1.3.3
+Date: Fri, 02 Apr 2021 09:10:01 +0000
+Message-ID: <118299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118297#issuecomment-812433616
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118299
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118297` at 1f8dc495 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 1.3.3
 
-  4 packages marked as broken and skipped:
+Change log: https://github.com/kennedyshead/aioasuswrt/releases/tag/V1.3.3
 
-- belle-sip
-- liblinphone
-- lime
-- linphone
+HOme Assistant tests for `asuswrt` don't pass (Config flow issue).
 
-  9 packages built successfully:
+###### Things done
 
-- bctoolbox
-- belcard
-- belr
-- bzrtp
-- mediastreamer
-- mediastreamer-openh264
-- msilbc
-- ortp
-- trx
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  2 suggestions:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/development/libraries/mediastreamer/default.nix:105:5:
-```
-    |
-105 |     license = licenses.gpl3;
-    |     ^
-```
-- warning: unused-argument
-
-Unused argument: `fetchpatch`.
-Near pkgs/development/libraries/mediastreamer/default.nix:7:3:
-```
-  |
-7 | , fetchpatch
-  |   ^
-```
---------
-
-Result of `nixpkgs-review pr 118297` at 1f8dc495 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  13 packages built successfully:
-
-- bctoolbox
-- belcard
-- belle-sip
-- belr
-- bzrtp
-- liblinphone
-- lime
-- linphone
-- mediastreamer
-- mediastreamer-openh264
-- msilbc
-- ortp
-- trx
-
-  6 suggestions:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/development/libraries/lime/default.nix:33:5:
-```
-   |
-33 |     license = licenses.gpl3;
-   |     ^
-```
-- warning: unused-argument
-
-Unused argument: `mediastreamer-openh264`.
-Near pkgs/development/libraries/liblinphone/default.nix:33:3:
-```
-   |
-33 | , mediastreamer-openh264
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/development/libraries/mediastreamer/default.nix:105:5:
-```
-    |
-105 |     license = licenses.gpl3;
-    |     ^
-```
-- warning: unused-argument
-
-Unused argument: `fetchpatch`.
-Near pkgs/development/libraries/mediastreamer/default.nix:7:3:
-```
-  |
-7 | , fetchpatch
-  |   ^
-```
-- warning: unused-argument
-
-Unused argument: `git`.
-Near pkgs/development/libraries/liblinphone/default.nix:16:3:
-```
-   |
-16 | , git
-   |   ^
-```
-- warning: unused-argument
-
-Unused argument: `fetchurl`.
-Near pkgs/development/libraries/liblinphone/default.nix:13:3:
-```
-   |
-13 | , fetchurl
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118299
+base-commit: cf8da7eabda0336a3be0329eb95bbe1feb24df52
