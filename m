@@ -1,36 +1,36 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/24] mate.mate-themes: 3.22.21 -> 3.22.22
-Date: Fri, 02 Apr 2021 22:00:58 +0000
-Message-ID: <118367.patch.b54b1ea41de3@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/24] mate.mate-settings-daemon: 1.24.1 -> 1.24.2
+Date: Fri, 02 Apr 2021 22:00:59 +0000
+Message-ID: <118367.patch.ebfbb86478b7@nixpkgs.nixlore.dev>
 In-Reply-To: <118367@nixpkgs.nixlore.dev>
 References: <118367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118367/commits/b54b1ea41de30f21fc445c9c3b079b0855f1c014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118367/commits/ebfbb86478b7469350c8e8f4b97e26fd4346fb41
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/mate-themes/default.nix | 4 ++--
+ pkgs/desktops/mate/mate-settings-daemon/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/mate/mate-themes/default.nix b/pkgs/desktops/mate/mate-themes/default.nix
-index b220478184a3..8153ea1ec7af 100644
---- a/pkgs/desktops/mate/mate-themes/default.nix
-+++ b/pkgs/desktops/mate/mate-themes/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/desktops/mate/mate-settings-daemon/default.nix b/pkgs/desktops/mate/mate-settings-daemon/default.nix
+index 90b931403c7b..ed908759877b 100644
+--- a/pkgs/desktops/mate/mate-settings-daemon/default.nix
++++ b/pkgs/desktops/mate/mate-settings-daemon/default.nix
+@@ -5,11 +5,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "mate-themes";
--  version = "3.22.21";
-+  version = "3.22.22";
+   pname = "mate-settings-daemon";
+-  version = "1.24.1";
++  version = "1.24.2";
  
    src = fetchurl {
-     url = "https://pub.mate-desktop.org/releases/themes/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "051g2vq817g84yrqzf7hjcqr4xrghnw1rprjd6jf5mhhzmwcas6n";
-+    sha256 = "18crdwfpfm3br4pv94wy7rpmzzb69im4j8dgq1b7c8gcbbzay05x";
+     url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0n1ywr3ir5p536s7azdbw2mh40ylqlpx3a74mjrivbms1rpjxyab";
++    sha256 = "051r7xrx1byllsszbwsk646sq4izyag9yxg8jw2rm6x6mgwb89cc";
    };
  
-   nativeBuildInputs = [ pkg-config gettext gtk3 ];
+   nativeBuildInputs = [
