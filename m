@@ -1,17 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcc: devendor libbpf
-Date: Fri, 02 Apr 2021 20:48:24 +0000
-Message-ID: <118121.r627290205@nixpkgs.nixlore.dev>
-In-Reply-To: <118121@nixpkgs.nixlore.dev>
-References: <118121@nixpkgs.nixlore.dev>
+Subject: Re: Documentation for Wordpress module is misleading
+Date: Fri, 02 Apr 2021 20:54:32 +0000
+Message-ID: <118359.c812711674@nixpkgs.nixlore.dev>
+In-Reply-To: <118359@nixpkgs.nixlore.dev>
+References: <118359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118121#pullrequestreview-627290205
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118359#issuecomment-812711674
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-(See prior comment.)
+I'll take a look at this when I get a chance... but I'm not listed as a maintainer so not sure why you put me as maintainer 😄
