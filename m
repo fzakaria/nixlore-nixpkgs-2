@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 100: swagger-codegen-2.4.17: 1 advisory [7.0]
-Date: Sat, 03 Apr 2021 12:51:34 +0000
-Message-ID: <116925.closed.1617454294@nixpkgs.nixlore.dev>
-In-Reply-To: <116925@nixpkgs.nixlore.dev>
-References: <116925@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 100: thrift-0.10.0: 1 advisory [7.5]
+Date: Sat, 03 Apr 2021 15:31:35 +0000
+Message-ID: <116926.closed.1617463895@nixpkgs.nixlore.dev>
+In-Reply-To: <116926@nixpkgs.nixlore.dev>
+References: <116926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116925
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116926
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
