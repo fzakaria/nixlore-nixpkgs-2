@@ -1,27 +1,29 @@
-From: "jwygoda" <jwygoda@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: add google oauth2 config
-Date: Sat, 03 Apr 2021 13:09:22 +0000
-Message-ID: <118395.rc606663244@nixpkgs.nixlore.dev>
-In-Reply-To: <118395.rc606659032@nixpkgs.nixlore.dev>
-References: <118395@nixpkgs.nixlore.dev> <118395.rc606659032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: 2.91.0 -> 2.92.0
+Date: Sat, 03 Apr 2021 13:10:02 +0000
+Message-ID: <118389.c812863513@nixpkgs.nixlore.dev>
+In-Reply-To: <118389@nixpkgs.nixlore.dev>
+References: <118389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118395#discussion_r606663244
-X-GitHub-Login: jwygoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118389#issuecomment-812863513
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
-> @@ -528,23 +532,57 @@ in {
-> [...]
-> +          type = types.bool;
-> +        };
-> +        clientId = mkOption {
-> +          description = "Google OAuth2 client ID.";
-> +          default = "";
-> +          type = types.str;
-> +        };
-> +        clientSecret = mkOption {
+Build fails on macos 10.14
 
-Done
+```
+builder for '/nix/store/lyx8ybqszizqnwlspd1p9r238llvyz74-blender-2.92.0.drv' failed with exit code 1; last 10 log lines:
+  patching sources
+  applying patch /nix/store/34qxfshykvm7js636bni6sxpjgssjscn-darwin.patch
+  patching file build_files/cmake/platform/platform_apple.cmake
+  Hunk #1 succeeded at 77 with fuzz 1 (offset -3 lines).
+  Hunk #2 succeeded at 112 (offset 1 line).
+  Hunk #3 succeeded at 128 (offset 1 line).
+  Hunk #4 succeeded at 169 (offset 1 line).
+  Hunk #5 FAILED at 259.
+  Hunk #6 succeeded at 444 with fuzz 2 (offset 12 lines).
+  1 out of 6 hunks FAILED -- saving rejects to file build_files/cmake/platform/platform_apple.cmake.rej
+```
