@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: don't compress by ZSTD on 32-bit
-Date: Sat, 03 Apr 2021 09:17:08 +0000
-Message-ID: <118386.c812838983@nixpkgs.nixlore.dev>
-In-Reply-To: <118386@nixpkgs.nixlore.dev>
-References: <118386@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs.config.allowUnfreePredicate does not work with flakes
+Date: Sat, 03 Apr 2021 09:17:15 +0000
+Message-ID: <118115.c812838996@nixpkgs.nixlore.dev>
+In-Reply-To: <118115@nixpkgs.nixlore.dev>
+References: <118115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118386#issuecomment-812838983
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118115#issuecomment-812838996
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-🤔 on second thought, using `buildPlatform` instead of `hostPlatform` might be closer to the failing condition.
+@ShamrockLee you should be able to work around the cached failure thing by deleting `~/.cache/nix/eval-cache-v2`.
+
+IIRC there's no flag to force a re-evaluation although it seems possible on a low-level in the code. Since I got bitten by this in the past, I guess I'll file a patch for this against Nix :)
