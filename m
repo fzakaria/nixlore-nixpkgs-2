@@ -1,34 +1,66 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "Sumner Evans" <me@sumnerevans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openring: init at f13edb5d
-Date: Sat, 03 Apr 2021 16:43:14 +0000
-Message-ID: <118414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openring: init at f13edb5d
+Date: Sat, 03 Apr 2021 16:43:15 +0000
+Message-ID: <118414.patch.fa07c270b63b@nixpkgs.nixlore.dev>
+In-Reply-To: <118414@nixpkgs.nixlore.dev>
+References: <118414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118414/commits/fa07c270b63b1f4d38dc03b23cd47d1eb38defa8
 X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Initialize the openring package from https://git.sr.ht/~sircmpwn/openring
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-   - Tested in a Nix shell: https://git.sr.ht/~sumner/sumnerevans.com/tree/master/item/shell.nix
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Initialize the openring package from
+https://git.sr.ht/~sircmpwn/openring
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118414
-base-commit: 435128bee812264b2bd95476477e933a1a879a3a
+ pkgs/applications/misc/openring/default.nix | 25 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/applications/misc/openring/default.nix
+
+diff --git a/pkgs/applications/misc/openring/default.nix b/pkgs/applications/misc/openring/default.nix
+new file mode 100644
+index 000000000000..6d840b1d9e79
+--- /dev/null
++++ b/pkgs/applications/misc/openring/default.nix
+@@ -0,0 +1,25 @@
++{ buildGoModule, fetchFromSourcehut, lib }:
++
++buildGoModule rec {
++  pname = "openring";
++  version = "unstable-2021-04-03";
++
++  src = fetchFromSourcehut {
++    owner = "~sircmpwn";
++    repo = pname;
++    rev = "f13edb5dfd882ce608d61cf6b6740650ce9d84a3";
++    sha256 = "sha256-Z65V77JZ9jCzBg7T2+d5Agxxd+MV2R7nYcLedYP5eOE=";
++  };
++
++  vendorSha256 = "sha256-BbBTmkGyLrIWphXC+dBaHaVzHuXRZ+4N/Jt2k3nF7Z4=";
++
++  # The package has no tests.
++  doCheck = false;
++
++  meta = with lib; {
++    description = "A webring for static site generators";
++    homepage = "https://git.sr.ht/~sircmpwn/openring";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ sumnerevans ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 68e5c7e1c0b6..cb014af26c98 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30565,6 +30565,8 @@ in
+ 
+   opengrm-ngram = callPackage ../development/libraries/opengrm-ngram {};
+ 
++  openring = callPackage ../applications/misc/openring { };
++
+   phonetisaurus = callPackage ../development/libraries/phonetisaurus {};
+ 
+   duti = callPackage ../os-specific/darwin/duti {
