@@ -1,39 +1,61 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "Alexander V. Nikolaev" <avn@avnik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tracker: 3.0.4 -> 3.1.1
-Date: Sat, 03 Apr 2021 22:48:05 +0000
-Message-ID: <118439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python-tap: init at 3.0
+Date: Sat, 03 Apr 2021 22:48:06 +0000
+Message-ID: <118439.patch.1c10bb68aa1c@nixpkgs.nixlore.dev>
+In-Reply-To: <118439@nixpkgs.nixlore.dev>
+References: <118439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118439/commits/1c10bb68aa1c96f2b8ce209319d3eeb407bbb9ce
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update tracker, which fails to pass tests.
-I updated it to latest, but any release include https://gitlab.gnome.org/GNOME/tracker/-/issues/275 fix should works
-Should fix #118155 (also breaks today's master snapshot build -- all depends on gtk3 was broken)
-
-Would be nice, if someone who have faster build machine than my builder will test it (I can prove only that it unbreak build).
-
-Also this PR include python-tap module, which needed by tracker 3.1.1 test suite
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This module need for testsuite of gnome tracker
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118439
-base-commit: e4598c9f6b42218ed755b4f7761f8f1c179b5f67
+ .../python-modules/python-tap/default.nix     | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-tap/default.nix
+
+diff --git a/pkgs/development/python-modules/python-tap/default.nix b/pkgs/development/python-modules/python-tap/default.nix
+new file mode 100644
+index 000000000000..fd366a7d080d
+--- /dev/null
++++ b/pkgs/development/python-modules/python-tap/default.nix
+@@ -0,0 +1,21 @@
++{ lib, buildPythonPackage, fetchFromGitHub
++}:
++
++buildPythonPackage rec {
++  pname = "python-tap";
++  version = "3.0";
++
++  src = fetchFromGitHub {
++    owner = "python-tap";
++    repo = "tappy";
++    rev = "v${version}";
++    sha256 = "sha256-KKuIIG5IRsVIWxFv+amn/fo7CFMkQW3hbCA0ygJROyc=";
++  };
++
++  meta = with lib; {
++    description = "Pythonic API to Linux uinput kernel module";
++    homepage = "https://github.com/python-tap/tappy";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ avnik ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 19442dff09d3..ac1c7932dba8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8128,6 +8128,8 @@ in {
+ 
+   tahoma-api = callPackage ../development/python-modules/tahoma-api { };
+ 
++  tap = callPackage ../development/python-modules/python-tap { };
++
+   tarman = callPackage ../development/python-modules/tarman { };
+ 
+   tasklib = callPackage ../development/python-modules/tasklib { };
