@@ -1,15 +1,17 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-media-sdk: 20.4.1 -> 20.5.1
-Date: Sat, 03 Apr 2021 13:28:28 +0000
-Message-ID: <116190.c812865697@nixpkgs.nixlore.dev>
-In-Reply-To: <116190@nixpkgs.nixlore.dev>
-References: <116190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add instructions to remove a package
+Date: Sat, 03 Apr 2021 14:20:00 +0000
+Message-ID: <116475.c812871719@nixpkgs.nixlore.dev>
+In-Reply-To: <116475@nixpkgs.nixlore.dev>
+References: <116475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116190#issuecomment-812865697
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116475#issuecomment-812871719
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tagging @schmittlauch @peterhoeg and @zowoq for the `soundkonverter` failure.
+> @FRidh where is the right place to add python aliases?
+
+Not merged yet.
