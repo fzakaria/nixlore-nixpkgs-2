@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/netdata: add config option for disabling analytics
-Date: Thu, 01 Apr 2021 11:06:19 +0000
-Message-ID: <97361.c811833294@nixpkgs.nixlore.dev>
-In-Reply-To: <97361@nixpkgs.nixlore.dev>
-References: <97361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pcsctools: use the local smartcard list
+Date: Sat, 03 Apr 2021 11:09:48 +0000
+Message-ID: <97440.merged.1617448188@nixpkgs.nixlore.dev>
+In-Reply-To: <97440@nixpkgs.nixlore.dev>
+References: <97440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97361#issuecomment-811833294
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97440
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the thousands of roundtrips!
+Merged into staging as 6c5934523585bfd2e5c177e78c468cffc282b5da.
