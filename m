@@ -1,61 +1,55 @@
 From: "Alexander V. Nikolaev" <avn@avnik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python-tap: init at 3.0
-Date: Sat, 03 Apr 2021 22:48:06 +0000
-Message-ID: <118439.patch.1c10bb68aa1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tracker: 3.0.4 -> 3.1.1
+Date: Sat, 03 Apr 2021 22:48:07 +0000
+Message-ID: <118439.patch.f8c680df2eeb@nixpkgs.nixlore.dev>
 In-Reply-To: <118439@nixpkgs.nixlore.dev>
 References: <118439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118439/commits/1c10bb68aa1c96f2b8ce209319d3eeb407bbb9ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118439/commits/f8c680df2eebb34fdeaf32fcbe60adc68bf9885e
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This module need for testsuite of gnome tracker
+Should fix #118155
 ---
- .../python-modules/python-tap/default.nix     | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-tap/default.nix
+ pkgs/development/libraries/tracker/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-tap/default.nix b/pkgs/development/python-modules/python-tap/default.nix
-new file mode 100644
-index 000000000000..fd366a7d080d
---- /dev/null
-+++ b/pkgs/development/python-modules/python-tap/default.nix
-@@ -0,0 +1,21 @@
-+{ lib, buildPythonPackage, fetchFromGitHub
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "python-tap";
-+  version = "3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "python-tap";
-+    repo = "tappy";
-+    rev = "v${version}";
-+    sha256 = "sha256-KKuIIG5IRsVIWxFv+amn/fo7CFMkQW3hbCA0ygJROyc=";
-+  };
-+
-+  meta = with lib; {
-+    description = "Pythonic API to Linux uinput kernel module";
-+    homepage = "https://github.com/python-tap/tappy";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ avnik ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 19442dff09d3..ac1c7932dba8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8128,6 +8128,8 @@ in {
+diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
+index 1da2f34aa5bb..48df12fd6d25 100644
+--- a/pkgs/development/libraries/tracker/default.nix
++++ b/pkgs/development/libraries/tracker/default.nix
+@@ -29,13 +29,13 @@
  
-   tahoma-api = callPackage ../development/python-modules/tahoma-api { };
+ stdenv.mkDerivation rec {
+   pname = "tracker";
+-  version = "3.0.3";
++  version = "3.1.1";
  
-+  tap = callPackage ../development/python-modules/python-tap { };
-+
-   tarman = callPackage ../development/python-modules/tarman { };
+   outputs = [ "out" "dev" "devdoc" ];
  
-   tasklib = callPackage ../development/python-modules/tasklib { };
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-b1yEqzvh7aUgUBsq7XIhYWoM8VKRDFN3V7U4vAXv/KM=";
++    sha256 = "sha256-Q3bi6YRUBm9E96JC5FuZs7/kwDtn+rGauw7Vhsp0iuc=";
+   };
+ 
+   patches = [
+@@ -76,6 +76,7 @@ stdenv.mkDerivation rec {
+ 
+   checkInputs = [
+     python3.pkgs.pygobject3
++    python3.pkgs.tap
+   ];
+ 
+   mesonFlags = [
+@@ -89,6 +90,7 @@ stdenv.mkDerivation rec {
+     patchShebangs utils/data-generators/cc/generate
+     patchShebangs tests/functional-tests/test-runner.sh.in
+     patchShebangs tests/functional-tests/*.py
++    patchShebangs examples/python/*.py
+   '';
+ 
+   preCheck = ''
