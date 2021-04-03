@@ -1,17 +1,22 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] teck-programmer: init at 1.1.1
-Date: Sat, 03 Apr 2021 05:45:06 +0000
-Message-ID: <118228.r627434772@nixpkgs.nixlore.dev>
-In-Reply-To: <118228@nixpkgs.nixlore.dev>
-References: <118228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.beancount_docverif: add build dependency
+Date: Sat, 03 Apr 2021 06:07:35 +0000
+Message-ID: <118301.rc606625184@nixpkgs.nixlore.dev>
+In-Reply-To: <118301.rc606311551@nixpkgs.nixlore.dev>
+References: <118301@nixpkgs.nixlore.dev> <118301.rc606311551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118228#pullrequestreview-627434772
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118301#discussion_r606625184
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/beancount_docverif/default.nix b/pkgs/development/python-modules/beancount_docverif/default.nix
+> @@ -14,6 +15,10 @@ buildPythonPackage rec {
+>      sha256 = "1kjc0axrxpvm828lqq5m2ikq0ls8xksbmm7312zw867gdx56x5aj";
+>    };
+>  
+> +  buildInputs = [
 
-Reviewed-by: midchildan <midchildan@users.noreply.github.com>
+Agreed, this is cleaner. Respun and force-pushed.
