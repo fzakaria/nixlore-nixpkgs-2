@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ispc: 1.13.0 -> unstable-2021-04-02
-Date: Sat, 03 Apr 2021 17:43:18 +0000
-Message-ID: <118418.r627474475@nixpkgs.nixlore.dev>
-In-Reply-To: <118418@nixpkgs.nixlore.dev>
-References: <118418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openring: init at f13edb5d
+Date: Sat, 03 Apr 2021 17:44:10 +0000
+Message-ID: <118414.rc606690730@nixpkgs.nixlore.dev>
+In-Reply-To: <118414.rc606690549@nixpkgs.nixlore.dev>
+References: <118414@nixpkgs.nixlore.dev> <118414.rc606690549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118418#pullrequestreview-627474475
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118414#discussion_r606690730
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/misc/openring/default.nix b/pkgs/applications/misc/openring/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  vendorSha256 = "sha256-BbBTmkGyLrIWphXC+dBaHaVzHuXRZ+4N/Jt2k3nF7Z4=";
+> +
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "A webring for static site generators";
+> +    homepage = "https://git.sr.ht/~sircmpwn/openring";
+> +    license = licenses.gpl3;
+
+I've asked upstream developer on IRC and the mailing list to clarify.
