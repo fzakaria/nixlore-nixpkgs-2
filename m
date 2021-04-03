@@ -1,23 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland: Add a "bin" and "dev" output
-Date: Sat, 03 Apr 2021 13:41:44 +0000
-Message-ID: <118406.rc606666324@nixpkgs.nixlore.dev>
-In-Reply-To: <118406.rc606665823@nixpkgs.nixlore.dev>
-References: <118406@nixpkgs.nixlore.dev> <118406.rc606665823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27: fix CVE-2021-23336
+Date: Sat, 03 Apr 2021 13:42:08 +0000
+Message-ID: <118403.c812867172@nixpkgs.nixlore.dev>
+In-Reply-To: <118403@nixpkgs.nixlore.dev>
+References: <118403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118406#discussion_r606666324
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118403#issuecomment-812867172
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wlroots/default.nix b/pkgs/development/libraries/wlroots/default.nix
-> @@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
->    # $out for the library and $examples for the example programs (in examples):
->    outputs = [ "out" "examples" ];
->  
-> -  nativeBuildInputs = [ meson ninja pkg-config wayland ];
-> +  nativeBuildInputs = [ meson ninja pkg-config wayland-scanner ];
-
-This part of the patch only serves as an example btw to demonstrate this.
+What is the source of the patchset? Is it https://github.com/python/cpython/pull/24297? Looks like https://gitweb.gentoo.org/fork/cpython.git/commit/?h=gentoo-2.7-vanilla&id=255d1d464a7f45a20986aa014c78e85ef47e6591 in fact.
