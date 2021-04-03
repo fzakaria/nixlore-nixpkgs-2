@@ -1,27 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: add google oauth2 config
-Date: Sat, 03 Apr 2021 14:32:51 +0000
-Message-ID: <118395.rc606671316@nixpkgs.nixlore.dev>
-In-Reply-To: <118395.rc606659032@nixpkgs.nixlore.dev>
-References: <118395@nixpkgs.nixlore.dev> <118395.rc606659032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioshelly: 0.6.1 -> 0.6.2
+Date: Sat, 03 Apr 2021 14:37:15 +0000
+Message-ID: <118401.c812873990@nixpkgs.nixlore.dev>
+In-Reply-To: <118401@nixpkgs.nixlore.dev>
+References: <118401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118395#discussion_r606671316
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118401#issuecomment-812873990
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
-> @@ -528,23 +532,57 @@ in {
-> [...]
-> +          type = types.bool;
-> +        };
-> +        clientId = mkOption {
-> +          description = "Google OAuth2 client ID.";
-> +          default = "";
-> +          type = types.str;
-> +        };
-> +        clientSecret = mkOption {
+> > @fabaff pushed 0 commits.
+> 
+> What are you doing?
 
-That's great. Thank you!
+I think that happens when you just remove a commit.
