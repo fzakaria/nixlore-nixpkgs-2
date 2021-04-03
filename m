@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ooesili" <ooesili@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papirus-icon-theme: 20210302 -> 20210401
-Date: Sat, 03 Apr 2021 23:33:02 +0000
-Message-ID: <118422.merged.1617492782@nixpkgs.nixlore.dev>
-In-Reply-To: <118422@nixpkgs.nixlore.dev>
-References: <118422@nixpkgs.nixlore.dev>
+Subject: Re: Discord silently fails to open links in firefox
+Date: Sat, 03 Apr 2021 23:42:10 +0000
+Message-ID: <118432.c812941724@nixpkgs.nixlore.dev>
+In-Reply-To: <118432@nixpkgs.nixlore.dev>
+References: <118432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118422
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118432#issuecomment-812941724
+X-GitHub-Login: ooesili
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebba57534e10f087dfd2ee0b33d1054df7437610.
+> By fork, do you mean launch the subprocess? I think that's just what `xdg-open` does
+
+Yes I do mean this. I had my `strace` goggles on and was thinking in terms of system calls (launching a process involves `fork(2)`-ing the current process and `execve(2)`-ing the program)
