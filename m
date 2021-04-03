@@ -1,29 +1,52 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Apache HTTPD module - structrured configuration
-Date: Sat, 03 Apr 2021 22:31:33 +0000
-Message-ID: <118437.rc606718010@nixpkgs.nixlore.dev>
-In-Reply-To: <118437.patch.e643bb67fe25@nixpkgs.nixlore.dev>
-References: <118437@nixpkgs.nixlore.dev> <118437.patch.e643bb67fe25@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aqualogic: 2.5 -> 2.6
+Date: Sat, 03 Apr 2021 22:32:18 +0000
+Message-ID: <118433.c812934732@nixpkgs.nixlore.dev>
+In-Reply-To: <118433@nixpkgs.nixlore.dev>
+References: <118433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118437#discussion_r606718010
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118433#issuecomment-812934732
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/apache-httpd2/default.nix b/nixos/modules/services/web-servers/apache-httpd2/default.nix
-> @@ -0,0 +1,123 @@
-> [...]
-> +                  ${pkgs.util-linux}/bin/ipcrm -s $i
-> +                done
-> +            '';
-> +
-> +          serviceConfig = {
-> +            ExecStart = "${pkg}/bin/httpd -f ${httpdConf}";
-> +            ExecStop = "${pkg}/bin/httpd -f ${httpdConf} -k graceful-stop";
-> +            ExecReload = "${pkg}/bin/httpd -f ${httpdConf} -k graceful";
+Result of `nixpkgs-review pr 118433` at 8d0b81ca run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-~~It would be cool if the package could be overwritten.~~
+  2 packages built successfully:
 
-Maybe don't name the option pkg but instead use cfg.package which is more obvious.
+- python38Packages.aqualogic
+- python39Packages.aqualogic
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/development/python-modules/aqualogic/default.nix:21:5:
+```
+   |
+21 |     (fetchpatch {
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 118433` at 8d0b81ca run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.aqualogic
+- python39Packages.aqualogic
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/development/python-modules/aqualogic/default.nix:21:5:
+```
+   |
+21 |     (fetchpatch {
+   |     ^
+```
