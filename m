@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: geary's tests fail on master
-Date: Sat, 03 Apr 2021 12:02:49 +0000
-Message-ID: <118394.closed.1617451369@nixpkgs.nixlore.dev>
-In-Reply-To: <118394@nixpkgs.nixlore.dev>
-References: <118394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/home-assistant: use overridePythonAttrs
+Date: Sat, 03 Apr 2021 12:03:16 +0000
+Message-ID: <118392.r627452903@nixpkgs.nixlore.dev>
+In-Reply-To: <118392@nixpkgs.nixlore.dev>
+References: <118392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118394
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118392#pullrequestreview-627452903
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
