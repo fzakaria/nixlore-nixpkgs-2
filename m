@@ -1,17 +1,21 @@
-From: "nuxeh" <nuxeh@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openzwave: use official version
-Date: Sat, 03 Apr 2021 16:15:06 +0000
-Message-ID: <118391.r627468583@nixpkgs.nixlore.dev>
-In-Reply-To: <118391@nixpkgs.nixlore.dev>
-References: <118391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [staging] tracker: 3.0.3 -> 3.1.1
+Date: Sat, 03 Apr 2021 16:15:51 +0000
+Message-ID: <118365.c812887308@nixpkgs.nixlore.dev>
+In-Reply-To: <118365@nixpkgs.nixlore.dev>
+References: <118365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118391#pullrequestreview-627468583
-X-GitHub-Login: nuxeh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118365#issuecomment-812887308
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+rebased failed... Please do the following:
 
-Reviewed-by: nuxeh <nuxeh@users.noreply.github.com>
+```
+git rebase --onto=origin/staging HEAD~2
+git push .. ... --force
+```
+then change the base branch in the github PR from `master` -> `staging`
