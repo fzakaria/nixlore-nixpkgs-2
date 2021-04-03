@@ -1,38 +1,32 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd: increase default numeric PID range
-Date: Sat, 03 Apr 2021 08:35:28 +0000
-Message-ID: <118384.patch.c709fd42d9f7@nixpkgs.nixlore.dev>
-In-Reply-To: <118384@nixpkgs.nixlore.dev>
-References: <118384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clickclack: init at 0.1.1
+Date: Sat, 03 Apr 2021 08:49:54 +0000
+Message-ID: <118385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118384/commits/c709fd42d9f7b7df45dd730dbe5b56817dfe0e5b
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118385
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/systemd.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+###### Motivation for this change
+for https://sr.ht/~mil/Sxmo/
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 03c70102c8ce..d4ae4c93468f 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -1188,9 +1188,12 @@ in
-     systemd.services.systemd-remount-fs.unitConfig.ConditionVirtualization = "!container";
-     systemd.services.systemd-random-seed.unitConfig.ConditionVirtualization = "!container";
- 
--    boot.kernel.sysctl = mkIf (!cfg.coredump.enable) {
--      "kernel.core_pattern" = "core";
--    };
-+    boot.kernel.sysctl."kernel.core_pattern" = mkIf (!cfg.coredump.enable) "core";
-+
-+    # Increase numeric PID range (set directly instead of copying a one-line file from systemd)
-+    # https://github.com/systemd/systemd/pull/12226
-+    boot.kernel.sysctl."kernel.pid_max" = mkIf pkgs.stdenv.is64bit (lib.mkDefault 4194304);
-+
-     boot.kernelParams = optional (!cfg.enableUnifiedCgroupHierarchy) "systemd.unified_cgroup_hierarchy=0";
-   };
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118385
+base-commit: 3ab6e84b79abc45855e666fff33078189b4960c3
