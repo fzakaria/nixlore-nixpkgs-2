@@ -1,72 +1,34 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clickclack: init at 0.1.1
-Date: Sat, 03 Apr 2021 08:49:55 +0000
-Message-ID: <118385.patch.3bbb11e0e577@nixpkgs.nixlore.dev>
-In-Reply-To: <118385@nixpkgs.nixlore.dev>
-References: <118385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: don't compress by ZSTD on 32-bit
+Date: Sat, 03 Apr 2021 08:51:57 +0000
+Message-ID: <118386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118385/commits/3bbb11e0e577d82cddfc0bb10d56deab9c3764ce
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118386
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/clickclack/default.nix | 33 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/tools/misc/clickclack/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/clickclack/default.nix b/pkgs/tools/misc/clickclack/default.nix
-new file mode 100644
-index 000000000000..75518e554ca8
---- /dev/null
-+++ b/pkgs/tools/misc/clickclack/default.nix
-@@ -0,0 +1,33 @@
-+{ lib
-+, stdenv
-+, fetchFromSourcehut
-+, SDL2
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "clickclack";
-+  version = "0.1.1";
-+
-+  src = fetchFromSourcehut {
-+    owner = "~proycon";
-+    repo = "clickclack";
-+    rev = version;
-+    sha256 = "1q8r0ng1bld5n82gh7my7ck90f4plf8vf019hm2wz475dl38izd5";
-+  };
-+
-+  buildInputs = [
-+    SDL2
-+  ];
-+
-+  makeFlags = [
-+    "PREFIX=${placeholder "out"}"
-+  ];
-+
-+  meta = with lib; {
-+    description = "A vibration/audio feedback tool to be used with virtual keyboards";
-+    homepage = "https://git.sr.ht/~proycon/clickclack";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ebe086b21109..d9af49c3941a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2002,6 +2002,8 @@ in
- 
-   cli-visualizer = callPackage ../applications/misc/cli-visualizer { };
- 
-+  clickclack = callPackage ../tools/misc/clickclack { };
-+
-   clog-cli = callPackage ../development/tools/clog-cli { };
- 
-   cloud-init = python3.pkgs.callPackage ../tools/virtualization/cloud-init { };
+It doesn't build on i686 and I don't consider it worth deep
+investigation.  I tried a VM test, too (nixosTests.knot).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118386
+base-commit: 032fc65fcaa407f099d6ab1e1276e24852f07dde
