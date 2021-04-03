@@ -1,33 +1,36 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] samba: 4.12.11 -> 4.12.14
-Date: Sat, 03 Apr 2021 13:08:35 +0000
-Message-ID: <118402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] samba: 4.12.11 -> 4.12.14
+Date: Sat, 03 Apr 2021 13:08:36 +0000
+Message-ID: <118402.patch.89546cc97bf4@nixpkgs.nixlore.dev>
+In-Reply-To: <118402@nixpkgs.nixlore.dev>
+References: <118402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118402/commits/89546cc97bf486a44ee310e7fbb01254549e4b27
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://www.samba.org/samba/security/CVE-2020-27840.html
-https://www.samba.org/samba/security/CVE-2021-20277.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118402
-base-commit: 704566fcba9265eede7aef427c605001f04b3d05
+ pkgs/servers/samba/4.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
+index f288cbf84bd2..1c7e1281fd75 100644
+--- a/pkgs/servers/samba/4.x.nix
++++ b/pkgs/servers/samba/4.x.nix
+@@ -42,11 +42,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "samba";
+-  version = "4.12.11";
++  version = "4.12.14";
+ 
+   src = fetchurl {
+     url = "mirror://samba/pub/samba/stable/${pname}-${version}.tar.gz";
+-    sha256 = "0rvwzm2r96xbim3vnh9ylprgsg2gb5zjh32mbbzpqklasx8b26g9";
++    sha256 = "1009hs6nvmvcny3cvjaggx41fc65v95q404y0k7flpinwas8q3s4";
+   };
+ 
+   outputs = [ "out" "dev" "man" ];
