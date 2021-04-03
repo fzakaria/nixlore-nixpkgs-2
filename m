@@ -1,22 +1,15 @@
-From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.beancount_docverif: add build dependency
-Date: Sat, 03 Apr 2021 06:07:35 +0000
-Message-ID: <118301.rc606625184@nixpkgs.nixlore.dev>
-In-Reply-To: <118301.rc606311551@nixpkgs.nixlore.dev>
-References: <118301@nixpkgs.nixlore.dev> <118301.rc606311551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddcutil: use nixos paths for kernel modules
+Date: Sat, 03 Apr 2021 06:10:49 +0000
+Message-ID: <118362.merged.1617430249@nixpkgs.nixlore.dev>
+In-Reply-To: <118362@nixpkgs.nixlore.dev>
+References: <118362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118301#discussion_r606625184
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118362
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/beancount_docverif/default.nix b/pkgs/development/python-modules/beancount_docverif/default.nix
-> @@ -14,6 +15,10 @@ buildPythonPackage rec {
->      sha256 = "1kjc0axrxpvm828lqq5m2ikq0ls8xksbmm7312zw867gdx56x5aj";
->    };
->  
-> +  buildInputs = [
-
-Agreed, this is cleaner. Respun and force-pushed.
+Merged into master as 990196a38197e0fa88c7c2dc2e26c01444965e08.
