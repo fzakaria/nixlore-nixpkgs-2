@@ -1,36 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.axis: 43 -> 44
-Date: Sat, 03 Apr 2021 13:26:07 +0000
-Message-ID: <118404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.axis: 43 -> 44
+Date: Sat, 03 Apr 2021 13:26:08 +0000
+Message-ID: <118404.patch.b465c2e3fdda@nixpkgs.nixlore.dev>
+In-Reply-To: <118404@nixpkgs.nixlore.dev>
+References: <118404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118404/commits/b465c2e3fdda16be380eea13117ac6f1c36cadf9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 44
-
-Change log: https://github.com/Kane610/axis/releases/tag/v44
-
-Enable Home Assistant's tests.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118404
-base-commit: a009dfc1afe2d24913cfd5d0da8737c6d8e60afd
+ pkgs/development/python-modules/axis/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/axis/default.nix b/pkgs/development/python-modules/axis/default.nix
+index 707d958bab53..b926a1abc25b 100644
+--- a/pkgs/development/python-modules/axis/default.nix
++++ b/pkgs/development/python-modules/axis/default.nix
+@@ -9,13 +9,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "axis";
+-  version = "43";
++  version = "44";
+ 
+   src = fetchFromGitHub {
+     owner = "Kane610";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1p9yfixsrkw7rxbvgybcb653rbqv0x18wzqkh620g193snm9sgm2";
++    sha256 = "sha256-GC8GiDP/QHU+8swe60VFPRx8kSMMHuXjIPEKCja8HPE=";
+   };
+ 
+   propagatedBuildInputs = [
