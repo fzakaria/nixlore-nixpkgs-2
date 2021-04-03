@@ -1,33 +1,97 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tellico: 3.3.3 -> 3.4
-Date: Sat, 03 Apr 2021 12:01:35 +0000
-Message-ID: <118396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tellico: 3.3.3 -> 3.4
+Date: Sat, 03 Apr 2021 12:01:36 +0000
+Message-ID: <118396.patch.9e66ef701df7@nixpkgs.nixlore.dev>
+In-Reply-To: <118396@nixpkgs.nixlore.dev>
+References: <118396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118396/commits/9e66ef701df7aba37f702ba4bd62f5fcc043d2ae
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream update. khtml -> qtwebengine
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118396
-base-commit: 1222c8282d38604f727620469743266506301745
+ pkgs/applications/misc/tellico/default.nix | 36 ++++++++++++----------
+ 1 file changed, 19 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/applications/misc/tellico/default.nix b/pkgs/applications/misc/tellico/default.nix
+index 7037b40816ca..65cd003253dc 100644
+--- a/pkgs/applications/misc/tellico/default.nix
++++ b/pkgs/applications/misc/tellico/default.nix
+@@ -1,29 +1,30 @@
+ { lib
+ , fetchurl
+ , mkDerivation
+-, libkcddb
+-, kinit
+-, kdelibs4support
+-, solid
+-, kxmlgui
++, cmake
++, exempi
++, extra-cmake-modules
+ , karchive
++, kdoctools
+ , kfilemetadata
+ , khtml
++, kitemmodels
+ , knewstuff
+-, libksane
+-, cmake
+-, exempi
+-, extra-cmake-modules
++, kxmlgui
+ , libcdio
+-, poppler
++, libkcddb
++, libksane
+ , makeWrapper
+-, kdoctools
++, poppler
++, qtcharts
++, qtwebengine
++, solid
+ , taglib
+ }:
+ 
+ mkDerivation rec {
+-  name = "tellico";
+-  version = "3.3.3";
++  pname = "tellico";
++  version = "3.4";
+ 
+   src = fetchurl {
+     # version 3.3.0 just uses 3.3 in its name
+@@ -31,7 +32,7 @@ mkDerivation rec {
+       "https://tellico-project.org/files/tellico-${version}.tar.xz"
+       "https://tellico-project.org/files/tellico-${lib.versions.majorMinor version}.tar.xz"
+     ];
+-    sha256 = "sha256-9cdbUTa2Mt3/yNylOSdGjgDETD74sR0dU4C58uW0Y6o=";
++    sha256 = "sha256-YXMJrAkfehe3ox4WZ19igyFbXwtjO5wxN3bmgP01jPs=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -43,17 +44,18 @@ mkDerivation rec {
+ 
+   buildInputs = [
+     exempi
+-    extra-cmake-modules
+     karchive
+-    libkcddb
+-    kdelibs4support
+     kfilemetadata
+     khtml
++    kitemmodels
+     knewstuff
+     kxmlgui
+     libcdio
++    libkcddb
+     libksane
+     poppler
++    qtcharts
++    qtwebengine
+     solid
+     taglib
+   ];
