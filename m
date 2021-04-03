@@ -1,19 +1,27 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-media-sdk: 20.4.1 -> 20.5.1
-Date: Sat, 03 Apr 2021 15:08:51 +0000
-Message-ID: <116190.c812878031@nixpkgs.nixlore.dev>
-In-Reply-To: <116190@nixpkgs.nixlore.dev>
-References: <116190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Move TODO aliases to aliases.nix
+Date: Sat, 03 Apr 2021 16:30:23 +0000
+Message-ID: <116335.rc606683102@nixpkgs.nixlore.dev>
+In-Reply-To: <116335.rc593946146@nixpkgs.nixlore.dev>
+References: <116335@nixpkgs.nixlore.dev> <116335.rc593946146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116190#issuecomment-812878031
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116335#discussion_r606683102
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So the soundkonverter build failure is caused by `aacgain` failing to build.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -803,11 +809,13 @@ mapAliases ({
+> [...]
+>    xv = xxv; # added 2020-02-22
+> +  yacc = bison; # moved from top-level 2021-03-14
+>    youtubeDL = youtube-dl;  # added 2014-10-26
+>    ytop = throw "ytop has been abandoned by upstream. Consider switching to bottom instead";
+>    yubikey-neo-manager = throw "yubikey-neo-manager has been removed because it was broken. Use yubikey-manager-qt instead."; # added 2021-03-08
+>    yuzu = yuzu-mainline; # added 2021-01-25
+>    zdfmediathk = mediathekview; # added 2019-01-19
+> +
 
-**edit**: the source repo used in the current nix expression is still available, my mistake.
-
-So the question is whether @robbinch wants to have a look in either fixing aacgain-1.9 or have a look at an updated fork https://github.com/dgilman/aacgain
+Please add a separate commit for this change if you include it.
