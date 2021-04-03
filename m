@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thrift: mark as insecure
-Date: Sat, 03 Apr 2021 21:37:44 +0000
-Message-ID: <118399.c812929005@nixpkgs.nixlore.dev>
-In-Reply-To: <118399@nixpkgs.nixlore.dev>
-References: <118399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openring: init at f13edb5d
+Date: Sat, 03 Apr 2021 21:38:14 +0000
+Message-ID: <118414.rc606713495@nixpkgs.nixlore.dev>
+In-Reply-To: <118414.rc606690549@nixpkgs.nixlore.dev>
+References: <118414@nixpkgs.nixlore.dev> <118414.rc606690549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118399#issuecomment-812929005
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118414#discussion_r606713495
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport: 7ba580b688a62eeff78145ad232506ae5b2310d2 and caffdd1e7018b673fb6c18b3dd7060a2ff0615a0
+> diff --git a/pkgs/applications/misc/openring/default.nix b/pkgs/applications/misc/openring/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  vendorSha256 = "sha256-BbBTmkGyLrIWphXC+dBaHaVzHuXRZ+4N/Jt2k3nF7Z4=";
+> +
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "A webring for static site generators";
+> +    homepage = "https://git.sr.ht/~sircmpwn/openring";
+> +    license = licenses.gpl3;
+
+The maintainer clarified that it is `gpl3Only`. https://lists.sr.ht/~sircmpwn/public-inbox/%3C20210403182413.g64oc5alrgkbkmeh%40coruscant%3E#%3CCAEDVDIBZ5PX.1YXHCZQG995MC@taiga%3E
