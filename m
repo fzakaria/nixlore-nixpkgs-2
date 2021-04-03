@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: add instructions to remove a package
-Date: Sat, 03 Apr 2021 08:28:15 +0000
-Message-ID: <116475.r627441569@nixpkgs.nixlore.dev>
-In-Reply-To: <116475@nixpkgs.nixlore.dev>
-References: <116475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] discourse: Add package and NixOS module
+Date: Sat, 03 Apr 2021 09:37:46 +0000
+Message-ID: <116074.c812841094@nixpkgs.nixlore.dev>
+In-Reply-To: <116074@nixpkgs.nixlore.dev>
+References: <116074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116475#pullrequestreview-627441569
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116074#issuecomment-812841094
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@NinjaTrappeur Yeah, it seems to have surprisingly few dependents, many of which are already broken or abandoned. I did try building all of them and the build status was unchanged for all packages. `plv8` even has its own version of `v8` already, so it shouldn't be affected.
