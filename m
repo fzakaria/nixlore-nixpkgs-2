@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.pyturbojpeg: init at 1.4.1
-Date: Sat, 03 Apr 2021 23:07:39 +0000
-Message-ID: <118407.merged.1617491259@nixpkgs.nixlore.dev>
-In-Reply-To: <118407@nixpkgs.nixlore.dev>
-References: <118407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuradio: remove volk cmake flags mistakenly added
+Date: Sat, 03 Apr 2021 23:13:14 +0000
+Message-ID: <118431.merged.1617491594@nixpkgs.nixlore.dev>
+In-Reply-To: <118431@nixpkgs.nixlore.dev>
+References: <118431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118407
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118431
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba96478bf329bcf00d86f1cbd792354e2408e405.
+Merged into master as 016e953a55d87c0af33c47b0e3a8884674822b8b.
