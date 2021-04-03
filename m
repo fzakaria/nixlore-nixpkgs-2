@@ -1,15 +1,15 @@
-From: "floyza" <floyza@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE audio control tray icon is gone when using pipewire
-Date: Sat, 03 Apr 2021 05:18:30 +0000
-Message-ID: <117966.c812813919@nixpkgs.nixlore.dev>
-In-Reply-To: <117966@nixpkgs.nixlore.dev>
-References: <117966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages: 5.4 -> 5.10
+Date: Sat, 03 Apr 2021 08:53:08 +0000
+Message-ID: <117961.c812836622@nixpkgs.nixlore.dev>
+In-Reply-To: <117961@nixpkgs.nixlore.dev>
+References: <117961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117966#issuecomment-812813919
-X-GitHub-Login: floyza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117961#issuecomment-812836622
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe the solution is just to have `kmix` and `plasma-pa` installed, so you can install them manually for now and that should work.
+So, we simply won't use zstd in that case?  https://github.com/NixOS/nixpkgs/pull/118386
