@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.zopfli: 0.1.7 -> 0.1.8
-Date: Sat, 03 Apr 2021 15:32:10 +0000
-Message-ID: <118398.rc606677373@nixpkgs.nixlore.dev>
-In-Reply-To: <118398.patch.d6ac9f26fcfc@nixpkgs.nixlore.dev>
-References: <118398@nixpkgs.nixlore.dev> <118398.patch.d6ac9f26fcfc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.bokeh: add comment to update together with panel, zigbee2mqtt: add upgrade warning
+Date: Sat, 03 Apr 2021 15:32:33 +0000
+Message-ID: <118412.c812881108@nixpkgs.nixlore.dev>
+In-Reply-To: <118412@nixpkgs.nixlore.dev>
+References: <118412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118398#discussion_r606677373
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118412#issuecomment-812881108
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/zopfli/default.nix b/pkgs/development/python-modules/zopfli/default.nix
-> @@ -2,14 +2,15 @@
-> [...]
->      inherit pname version;
-> -    sha256 = "512892714f0e3dcc9a77222cb509ed519f41ce2b92467e47a4b406a23b48561a";
-> +    sha256 = "8b977dc07e3797907ab59e08096583bcd0b7e6c739849fbbeec09263f6356623";
->      extension = "zip";
->    };
->  
-> +  # doesn't work with pytestCheckHook
->    checkInputs = [ pytest ];
+We might as well drop the package if we cannot update it.
 
-How are the tests run? with ``python setup.py test``?
+To clarify: This would probably better be kept in a NUR repo, in fact I imported it into mine, so it's available at `nur.repos.mweinelt.zigbee2mqtt` now.
