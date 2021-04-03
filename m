@@ -1,27 +1,15 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gphotos-sync: init at 2.14.2
-Date: Sat, 03 Apr 2021 12:32:50 +0000
-Message-ID: <116570.rc606659597@nixpkgs.nixlore.dev>
-In-Reply-To: <116570.rc606299028@nixpkgs.nixlore.dev>
-References: <116570@nixpkgs.nixlore.dev> <116570.rc606299028@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 100: traefik-2.2.8: 1 advisory [5.3]
+Date: Sat, 03 Apr 2021 12:37:06 +0000
+Message-ID: <116928.closed.1617453426@nixpkgs.nixlore.dev>
+In-Reply-To: <116928@nixpkgs.nixlore.dev>
+References: <116928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116570#discussion_r606659597
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116928
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/plum-py/default.nix b/pkgs/development/python-modules/plum-py/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +
-> +  postPatch = ''
-> +    substituteInPlace src/plum/int/flag/_flag.py \
-> +      --replace 'if sys.version_info < (3, 7):' 'if True:'
-> +  '';
-> +
-> +  checkInputs = [ pytest baseline ];
-> +  checkPhase = "pytest tests";
-
-https://github.com/NixOS/nixpkgs/pull/116570#discussion_r602584894
+Closed.
