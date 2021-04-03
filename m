@@ -1,27 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jappeace" <jappeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openring: init at f13edb5d
-Date: Sat, 03 Apr 2021 18:42:28 +0000
-Message-ID: <118414.rc606696580@nixpkgs.nixlore.dev>
-In-Reply-To: <118414.rc606690530@nixpkgs.nixlore.dev>
-References: <118414@nixpkgs.nixlore.dev> <118414.rc606690530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ydotool: 0.1.8 -> 2021-01-20
+Date: Sat, 03 Apr 2021 18:43:07 +0000
+Message-ID: <118364.c812909160@nixpkgs.nixlore.dev>
+In-Reply-To: <118364@nixpkgs.nixlore.dev>
+References: <118364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118414#discussion_r606696580
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118364#issuecomment-812909160
+X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/openring/default.nix b/pkgs/applications/misc/openring/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    repo = pname;
-> +    rev = "f13edb5dfd882ce608d61cf6b6740650ce9d84a3";
-> +    sha256 = "sha256-Z65V77JZ9jCzBg7T2+d5Agxxd+MV2R7nYcLedYP5eOE=";
-> +  };
-> +
-> +  vendorSha256 = "sha256-BbBTmkGyLrIWphXC+dBaHaVzHuXRZ+4N/Jt2k3nF7Z4=";
-> +
-> +  doCheck = false;
+> Can we update to 0.2.0 instead?
 
-Adding a comment that the package has not tests is fine.
+I prefer not to, this is a hard project to build, just getting a working build took me over a day.
+Unless you have a very good reason for this downgrade, please accept it as is.
