@@ -1,15 +1,24 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fix usbip listing functionality
-Date: Sat, 03 Apr 2021 12:55:40 +0000
-Message-ID: <116380.c812861779@nixpkgs.nixlore.dev>
-In-Reply-To: <116380@nixpkgs.nixlore.dev>
-References: <116380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add instructions to remove a package
+Date: Sat, 03 Apr 2021 13:22:07 +0000
+Message-ID: <116475.rc606664428@nixpkgs.nixlore.dev>
+In-Reply-To: <116475.rc606635657@nixpkgs.nixlore.dev>
+References: <116475@nixpkgs.nixlore.dev> <116475.rc606635657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116380#issuecomment-812861779
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116475#discussion_r606664428
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, I just didn't feel like doing it at the time, feel free to PR. - also maybe I wasn't sure if I missed something, and just wanted to get it noted down.
+> diff --git a/doc/contributing/submitting-changes.chapter.md b/doc/contributing/submitting-changes.chapter.md
+> @@ -82,6 +82,50 @@ If a security fix applies to both master and a stable release then, similar to r
+>  
+>  Critical security fixes may by-pass the staging branches and be delivered directly to release branches such as `master` and `release-*`.
+>  
+> +## Deprecating/removing packages {#submitting-changes-deprecating-packages}
+> +
+> +When software projects got discontinued, are unmaintained for a year, broken for a year or have severe security vulnerabilities that don't get fixed, we should remove them. Another reason would be that there is no maintainer for the package in nixpkgs for more than 6 months. In any case, it should always be attempted to find a new maintainer or fix smaller issues first.
+
+How can we come to a policy here? Discuss in Forum or does it need an RFC?
