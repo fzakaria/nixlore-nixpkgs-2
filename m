@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27: fix CVE-2021-23336
-Date: Sat, 03 Apr 2021 15:24:35 +0000
-Message-ID: <118403.r627465227@nixpkgs.nixlore.dev>
-In-Reply-To: <118403@nixpkgs.nixlore.dev>
-References: <118403@nixpkgs.nixlore.dev>
+Subject: Re: Run time closure of duplicity includes mesa drivers
+Date: Sat, 03 Apr 2021 15:25:01 +0000
+Message-ID: <118410.c812880164@nixpkgs.nixlore.dev>
+In-Reply-To: <118410@nixpkgs.nixlore.dev>
+References: <118410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118403#pullrequestreview-627465227
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118410#issuecomment-812880164
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Be prepared to patch up failing packages that are still in use.
-
-Python2 package are in a broken state anyway and regularly break üackages that still rely on them like nixops. Also from the issue it is not clear what will be broken.
+We need to get rid of `propagatedBuildInputs` for Python packages entirely. https://github.com/NixOS/nixpkgs/pull/102613 shows how it could be done. After an RFC discussion on overriding of derivations I concluded we should use less Nix and instead use a file such as `$out/nix-support/python-packages` so https://github.com/NixOS/nixpkgs/pull/102613 won't go in.
