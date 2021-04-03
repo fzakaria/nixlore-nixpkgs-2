@@ -1,36 +1,27 @@
-From: "devhell" <devhell@mailfresser.de>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mediainfo-gui: 20.09 -> 21.03
-Date: Sat, 03 Apr 2021 18:57:13 +0000
-Message-ID: <118426.patch.0d12b459918a@nixpkgs.nixlore.dev>
-In-Reply-To: <118426@nixpkgs.nixlore.dev>
-References: <118426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lark-parser: 0.8.8 -> 0.11.2
+Date: Sat, 03 Apr 2021 18:57:48 +0000
+Message-ID: <118353.rc606698194@nixpkgs.nixlore.dev>
+In-Reply-To: <118353.rc606641604@nixpkgs.nixlore.dev>
+References: <118353@nixpkgs.nixlore.dev> <118353.rc606641604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118426/commits/0d12b459918a2b686cb8d6c80bcc9fcef458ab83
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118353#discussion_r606698194
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mediainfo-gui/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/lark-parser/default.nix b/pkgs/development/python-modules/lark-parser/default.nix
+> @@ -1,23 +1,29 @@
+> [...]
+>  
+> -  # tests of Nearley support require js2py
+> -  preCheck = ''
+> -    rm -r tests/test_nearley
+> -  '';
+> +  checkInputs = [ pytestCheckHook regex ];
+> +  pytestFlagsArray = [
+> +    "--ignore=tests/test_nearley" # requires Js2Py package (not in nixpkgs)
 
-diff --git a/pkgs/applications/misc/mediainfo-gui/default.nix b/pkgs/applications/misc/mediainfo-gui/default.nix
-index 3e8aacb98957..89d7c2df741a 100644
---- a/pkgs/applications/misc/mediainfo-gui/default.nix
-+++ b/pkgs/applications/misc/mediainfo-gui/default.nix
-@@ -2,11 +2,11 @@
- , desktop-file-utils, libSM, imagemagick }:
- 
- stdenv.mkDerivation rec {
--  version = "20.09";
-+  version = "21.03";
-   pname = "mediainfo-gui";
-   src = fetchurl {
-     url = "https://mediaarea.net/download/source/mediainfo/${version}/mediainfo_${version}.tar.xz";
--    sha256 = "0rqg9z7s5bk7vlvjrs4gackzg7ib05a0dffi2ihsjf5a7kw7wcir";
-+    sha256 = "07h2a1lbw5ak6c9bcn8qydchl0wpgk945rf9sfcqjyv05h5wll6y";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+Cool, that's new :)
