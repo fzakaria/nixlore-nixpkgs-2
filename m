@@ -1,32 +1,36 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] thrift: mark as insecure
-Date: Sat, 03 Apr 2021 12:48:16 +0000
-Message-ID: <118399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] thrift-0_10: mark as insecure
+Date: Sat, 03 Apr 2021 12:48:17 +0000
+Message-ID: <118399.patch.216ce4486f1b@nixpkgs.nixlore.dev>
+In-Reply-To: <118399@nixpkgs.nixlore.dev>
+References: <118399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118399/commits/216ce4486f1b955e0cf65823c610cf01fdac1179
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-closes https://github.com/NixOS/nixpkgs/issues/90994, closes https://github.com/NixOS/nixpkgs/issues/116926, and closes https://github.com/NixOS/nixpkgs/issues/116927
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+See https://repology.org/project/apache-thrift/cves?version=0.10.0.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118399
-base-commit: d6a67759e7743bb80a0bc66c860a7f51a902816d
+ pkgs/development/libraries/thrift/0.10.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/libraries/thrift/0.10.nix b/pkgs/development/libraries/thrift/0.10.nix
+index a735e146214a..d81912b07c61 100644
+--- a/pkgs/development/libraries/thrift/0.10.nix
++++ b/pkgs/development/libraries/thrift/0.10.nix
+@@ -35,5 +35,12 @@ stdenv.mkDerivation rec {
+     license = licenses.asl20;
+     platforms = platforms.linux ++ platforms.darwin;
+     maintainers = [ maintainers.bjornfor ];
++    knownVulnerabilities = [
++      "CVE-2018-1320"
++      "CVE-2018-11798"
++      "CVE-2019-0205"
++      "CVE-2019-0210"
++      "CVE-2020-13949"
++    ];
+   };
+ }
