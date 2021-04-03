@@ -1,32 +1,39 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/home-assistant: use overridePythonAttrs
-Date: Sat, 03 Apr 2021 10:44:55 +0000
-Message-ID: <118392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/home-assistant: use overridePythonAttrs
+Date: Sat, 03 Apr 2021 10:44:56 +0000
+Message-ID: <118392.patch.f9bd8b1b7bda@nixpkgs.nixlore.dev>
+In-Reply-To: <118392@nixpkgs.nixlore.dev>
+References: <118392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118392/commits/f9bd8b1b7bda019a823e93a0ecb719e15ac620cb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I can't reproduce the problem @mweinelt had in https://github.com/NixOS/nixpkgs/pull/115016#issuecomment-790165642.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118392
-base-commit: 8442c216af8ce966796d3096e5ef21b1f20887fb
+ nixos/modules/services/misc/home-assistant.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
+index f53c49a1ee6d..35a6e2996302 100644
+--- a/nixos/modules/services/misc/home-assistant.nix
++++ b/nixos/modules/services/misc/home-assistant.nix
+@@ -183,12 +183,12 @@ in {
+     };
+ 
+     package = mkOption {
+-      default = pkgs.home-assistant.overrideAttrs (oldAttrs: {
+-        doInstallCheck = false;
++      default = pkgs.home-assistant.overridePythonAttrs (oldAttrs: {
++        doCheck = false;
+       });
+       defaultText = literalExample ''
+-        pkgs.home-assistant.overrideAttrs (oldAttrs: {
+-          doInstallCheck = false;
++        pkgs.home-assistant.overridePythonAttrs (oldAttrs: {
++          doCheck = false;
+         })
+       '';
+       type = types.package;
