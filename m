@@ -1,41 +1,40 @@
 From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/19] pebble: add link to acme nixos test
-Date: Sat, 03 Apr 2021 23:28:47 +0000
-Message-ID: <118442.patch.dc42bda5e733@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/19] bcachefs-tools: add link to bcachefs nixos test
+Date: Sat, 03 Apr 2021 23:28:48 +0000
+Message-ID: <118442.patch.20ee7bd673eb@nixpkgs.nixlore.dev>
 In-Reply-To: <118442@nixpkgs.nixlore.dev>
 References: <118442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118442/commits/dc42bda5e7332670da2f64eb9124476a35634093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118442/commits/20ee7bd673eb4b0d54e580ae19b4eaba0df8bea5
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/pebble/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/tools/filesystems/bcachefs-tools/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/admin/pebble/default.nix b/pkgs/tools/admin/pebble/default.nix
-index 4813f86ea641..1fb902a8c803 100644
---- a/pkgs/tools/admin/pebble/default.nix
-+++ b/pkgs/tools/admin/pebble/default.nix
-@@ -1,6 +1,7 @@
- { buildGoPackage
- , fetchFromGitHub
- , lib
-+, nixosTests
- }:
+diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+index 8ab82b672265..a28499f77328 100644
+--- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
++++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, pkg-config, attr, libuuid, libscrypt, libsodium, keyutils
+-, liburcu, zlib, libaio, udev, zstd, lz4, valgrind, python3Packages
++, liburcu, zlib, libaio, udev, zstd, lz4, valgrind, python3Packages, nixosTests
+ , fuseSupport ? false, fuse3 ? null }:
  
- let
-@@ -17,6 +18,10 @@ in buildGoPackage {
-     sha256 = "1piwzzfqsdx6s2niczzp4mf4r3qn9nfdgpn7882g52cmmm0vzks2";
-   };
+ assert fuseSupport -> fuse3 != null;
+@@ -39,6 +39,10 @@ stdenv.mkDerivation {
+ 
+   installFlags = [ "PREFIX=${placeholder "out"}" ];
  
 +  passthru.tests = {
-+    smoke-test = nixosTests.acme;
++    smoke-test = nixosTests.bcachefs;
 +  };
 +
-   meta = {
-     homepage = "https://github.com/letsencrypt/pebble";
-     description = "A miniature version of Boulder, Pebble is a small RFC 8555 ACME test server not suited for a production CA";
+   meta = with lib; {
+     description = "Tool for managing bcachefs filesystems";
+     homepage = "https://bcachefs.org/";
