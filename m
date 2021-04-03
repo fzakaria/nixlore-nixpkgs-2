@@ -1,33 +1,33 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnuradio: remove volk cmake flags mistakenly added
-Date: Sat, 03 Apr 2021 20:36:42 +0000
-Message-ID: <118431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnuradio: remove volk cmake flags mistakenly added
+Date: Sat, 03 Apr 2021 20:36:43 +0000
+Message-ID: <118431.patch.07700e51dc3c@nixpkgs.nixlore.dev>
+In-Reply-To: <118431@nixpkgs.nixlore.dev>
+References: <118431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118431/commits/07700e51dc3c9671b878eadb835a242c8ad65953
 X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 see https://github.com/NixOS/nixpkgs/pull/118345#discussion_r606706207
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118431
-base-commit: 577a220c1650ea8d1f0ed56c305235f92371b4fe
+ pkgs/applications/radio/gnuradio/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/pkgs/applications/radio/gnuradio/default.nix b/pkgs/applications/radio/gnuradio/default.nix
+index cb464bde16ef..d622fef424d2 100644
+--- a/pkgs/applications/radio/gnuradio/default.nix
++++ b/pkgs/applications/radio/gnuradio/default.nix
+@@ -260,9 +260,6 @@ stdenv.mkDerivation rec {
+       "-DLIBGSM_LIBRARIES=${gsm}/lib/libgsm.so"
+       "-DLIBGSM_INCLUDE_DIRS=${gsm}/include/gsm"
+     ]
+-    ++ lib.optionals (hasFeature "volk" features && volk != null) [
+-      "-DENABLE_INTERNAL_VOLK=OFF"
+-    ]
+   ;
+ 
+   postInstall = shared.postInstall
