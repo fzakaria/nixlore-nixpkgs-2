@@ -1,27 +1,16 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] discourse: Add package and NixOS module
-Date: Sat, 03 Apr 2021 16:38:43 +0000
-Message-ID: <116074.rc606683882@nixpkgs.nixlore.dev>
-In-Reply-To: <116074.rc605839562@nixpkgs.nixlore.dev>
-References: <116074@nixpkgs.nixlore.dev> <116074.rc605839562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-media-sdk: 20.4.1 -> 20.5.1
+Date: Sat, 03 Apr 2021 19:23:14 +0000
+Message-ID: <116190.c812913938@nixpkgs.nixlore.dev>
+In-Reply-To: <116190@nixpkgs.nixlore.dev>
+References: <116190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116074#discussion_r606683882
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116190#issuecomment-812913938
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/discourse.nix b/nixos/modules/services/web-apps/discourse.nix
-> @@ -0,0 +1,1079 @@
-> [...]
-> +      };
-> +    };
-> +
-> +    services.nginx = lib.mkIf cfg.nginx.enable {
-> +      enable = true;
-> +      package = cfg.nginx.package.override {
-> +        modules = cfg.nginx.package.modules ++ [ pkgs.nginxModules.brotli ];
-> +      };
-
-Looks good to me
+I've just built `soundkonverter` successfully from this PR after removing `aacgain` as a dependency.
+So if you want to merge this before @robbinch or I had the chance to fix aacgain, then I'd be okay with that and remove it as a dependency – at least for a while.
