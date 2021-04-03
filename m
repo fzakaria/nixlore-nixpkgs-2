@@ -1,31 +1,22 @@
-From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
+From: "jappeace" <jappeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter: Add aarch64 support
-Date: Sat, 03 Apr 2021 14:12:54 +0000
-Message-ID: <118408.patch.f822651e70d8@nixpkgs.nixlore.dev>
-In-Reply-To: <118408@nixpkgs.nixlore.dev>
-References: <118408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ydotool: 0.1.8 -> 2021-01-20
+Date: Sat, 03 Apr 2021 14:13:01 +0000
+Message-ID: <118364.rc606669369@nixpkgs.nixlore.dev>
+In-Reply-To: <118364.rc606513717@nixpkgs.nixlore.dev>
+References: <118364@nixpkgs.nixlore.dev> <118364.rc606513717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118408/commits/f822651e70d83a87c38b0f2367086b0d7cdb4b33
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118364#discussion_r606669369
+X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tree-sitter compiles on aarch64
----
- pkgs/development/tools/parsing/tree-sitter/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -4283,6 +4283,12 @@
+>      githubId = 2588851;
+>      name = "Jan Solanti";
+>    };
+> +  jappie = {
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
-index ac2ad69fea33..0ce151f65071 100644
---- a/pkgs/development/tools/parsing/tree-sitter/default.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/default.nix
-@@ -135,7 +135,5 @@ rustPlatform.buildRustPackage {
-     '';
-     license = licenses.mit;
-     maintainers = with maintainers; [ Profpatsch ];
--    # Aarch has test failures with how tree-sitter compiles the generated C files
--    broken = stdenv.isAarch64;
-   };
- }
+I moved the change to a seperate commit
