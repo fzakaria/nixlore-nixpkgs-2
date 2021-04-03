@@ -1,36 +1,55 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aqualogic: 2.5 -> 2.6
-Date: Sat, 03 Apr 2021 20:47:23 +0000
-Message-ID: <118433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aqualogic: 2.5 -> 2.6
+Date: Sat, 03 Apr 2021 20:47:24 +0000
+Message-ID: <118433.patch.8d0b81ca5d15@nixpkgs.nixlore.dev>
+In-Reply-To: <118433@nixpkgs.nixlore.dev>
+References: <118433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118433/commits/8d0b81ca5d15669cf91ce8da7fe9167dc33ab0c5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.6
-
-Change log: https://github.com/swilson/aqualogic/releases/tag/2.6
-
-The Home Assistant's tests don't pass (`python-jose` issue).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118433
-base-commit: 577a220c1650ea8d1f0ed56c305235f92371b4fe
+ .../python-modules/aqualogic/default.nix            | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aqualogic/default.nix b/pkgs/development/python-modules/aqualogic/default.nix
+index a6081858afb5..9a23ebd82a9f 100644
+--- a/pkgs/development/python-modules/aqualogic/default.nix
++++ b/pkgs/development/python-modules/aqualogic/default.nix
+@@ -1,21 +1,30 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , pyserial
+ , pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aqualogic";
+-  version = "2.5";
++  version = "2.6";
+ 
+   src = fetchFromGitHub {
+     owner = "swilson";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-yxd+A5dsB9gBwVlPNjz+IgDHKTktNky84bWZMhA/xa4=";
++    sha256 = "sha256-dAC/0OjvrC8J/5pu5vcOKV/WqgkAlz0LuFl0up6FQRM=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "allow-iobase-objects.patch";
++      url = "https://github.com/swilson/aqualogic/commit/185fe25a86c82c497a55c78914b55ed39f5ca339.patch";
++      sha256 = "072jrrsqv86bn3skibjc57111jlpm8pq2503997fl3h4v6ziwdxg";
++    })
++  ];
++
+   propagatedBuildInputs = [ pyserial ];
+ 
+   checkInputs = [ pytestCheckHook ];
