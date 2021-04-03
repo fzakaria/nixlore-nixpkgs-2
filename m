@@ -1,39 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/home-assistant: use overridePythonAttrs
-Date: Sat, 03 Apr 2021 10:44:56 +0000
-Message-ID: <118392.patch.f9bd8b1b7bda@nixpkgs.nixlore.dev>
-In-Reply-To: <118392@nixpkgs.nixlore.dev>
-References: <118392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] gogs: 0.11.91 -> 0.12.3
+Date: Sat, 03 Apr 2021 10:49:41 +0000
+Message-ID: <118390.merged.1617446981@nixpkgs.nixlore.dev>
+In-Reply-To: <118390@nixpkgs.nixlore.dev>
+References: <118390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118392/commits/f9bd8b1b7bda019a823e93a0ecb719e15ac620cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118390
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/home-assistant.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
-index f53c49a1ee6d..35a6e2996302 100644
---- a/nixos/modules/services/misc/home-assistant.nix
-+++ b/nixos/modules/services/misc/home-assistant.nix
-@@ -183,12 +183,12 @@ in {
-     };
- 
-     package = mkOption {
--      default = pkgs.home-assistant.overrideAttrs (oldAttrs: {
--        doInstallCheck = false;
-+      default = pkgs.home-assistant.overridePythonAttrs (oldAttrs: {
-+        doCheck = false;
-       });
-       defaultText = literalExample ''
--        pkgs.home-assistant.overrideAttrs (oldAttrs: {
--          doInstallCheck = false;
-+        pkgs.home-assistant.overridePythonAttrs (oldAttrs: {
-+          doCheck = false;
-         })
-       '';
-       type = types.package;
+Merged into release-20.09 as 3f89cc781a9b2e3f90eb460004f6930a349c9707.
