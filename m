@@ -1,27 +1,22 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox and Thinderbird misuse `config`
-Date: Sat, 03 Apr 2021 14:39:29 +0000
-Message-ID: <117983.c812874274@nixpkgs.nixlore.dev>
-In-Reply-To: <117983@nixpkgs.nixlore.dev>
-References: <117983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/64] Python: be explicit on whether it is python2 or python3 that is used
+Date: Sat, 03 Apr 2021 15:10:40 +0000
+Message-ID: <117593.rc606675220@nixpkgs.nixlore.dev>
+In-Reply-To: <117593.rc601592154@nixpkgs.nixlore.dev>
+References: <117593@nixpkgs.nixlore.dev> <117593.rc601592154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117983#issuecomment-812874274
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117593#discussion_r606675220
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[del]
-Solution sketch:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14131,8 +14131,6 @@ in
+>      autoreconfHook = buildPackages.autoreconfHook269;
+>    };
+>  
+> -  gdal_1_11 = callPackage ../development/libraries/gdal/gdal-1_11.nix { };
 
-- Take a parameter `locale`, defaults to null.
-- If the parameter is null, try the followings in order:
-  1. `config.i18n.defaultLocale`
-  2. `config.i18n.defaultLocale` without modifier
-  3. `config.i18n.defaultLocale` without modifier or codeset
-  4. `config.i18n.defaultLocale` without modifier, codeset, or territory
-  5. "en-US"
-
-https://www.gnu.org/software/libc/manual/html_node/Locale-Names.html
-[/del]
+added alias
