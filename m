@@ -1,17 +1,30 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs.config.allowUnfreePredicate does not work with flakes
-Date: Sat, 03 Apr 2021 09:17:15 +0000
-Message-ID: <118115.c812838996@nixpkgs.nixlore.dev>
-In-Reply-To: <118115@nixpkgs.nixlore.dev>
-References: <118115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lark-parser: 0.8.8 -> 0.11.2
+Date: Sat, 03 Apr 2021 09:17:36 +0000
+Message-ID: <118353.rc606641604@nixpkgs.nixlore.dev>
+In-Reply-To: <118353.patch.b33018e08a09@nixpkgs.nixlore.dev>
+References: <118353@nixpkgs.nixlore.dev> <118353.patch.b33018e08a09@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118115#issuecomment-812838996
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118353#discussion_r606641604
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ShamrockLee you should be able to work around the cached failure thing by deleting `~/.cache/nix/eval-cache-v2`.
+> diff --git a/pkgs/development/python-modules/lark-parser/default.nix b/pkgs/development/python-modules/lark-parser/default.nix
+> @@ -1,23 +1,29 @@
+> [...]
+>  
+> -  # tests of Nearley support require js2py
+> -  preCheck = ''
+> -    rm -r tests/test_nearley
+> -  '';
+> +  checkInputs = [ pytestCheckHook regex ];
+> +  pytestFlagsArray = [
+> +    "--ignore=tests/test_nearley" # requires Js2Py package (not in nixpkgs)
 
-IIRC there's no flag to force a re-evaluation although it seems possible on a low-level in the code. Since I got bitten by this in the past, I guess I'll file a patch for this against Nix :)
+```suggestion
+  disabledTestPaths = [
+    "tests/test_nearley" # requires Js2Py package (not in nixpkgs)
+```
