@@ -1,27 +1,32 @@
-From: "queezle42" <queezle42@users.noreply.github.com>
+From: "servalcatty" <servalcatty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/greetd: Add greetd module
-Date: Sat, 03 Apr 2021 19:05:42 +0000
-Message-ID: <118294.rc606699020@nixpkgs.nixlore.dev>
-In-Reply-To: <118294.rc606663519@nixpkgs.nixlore.dev>
-References: <118294@nixpkgs.nixlore.dev> <118294.rc606663519@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] v2ray: 4.36.2 -> 4.37.0
+Date: Sat, 03 Apr 2021 19:07:03 +0000
+Message-ID: <118427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118294#discussion_r606699020
-X-GitHub-Login: queezle42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118427
+X-GitHub-Login: servalcatty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/display-managers/greetd.nix b/nixos/modules/services/display-managers/greetd.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +      type = types.int;
-> +      default = 1;
-> +      description = ''
-> +        The virtual console (tty) that greetd should use. This option also disables getty on that tty.
-> +      '';
-> +    };
-> +
-> +    restart = mkOption {
+###### Motivation for this change
+4.36.2 -> 4.37.0
 
-I like the general idea but dislike the hidden behavior, so I left the `restart`-option in to preserve the documentation but set it's default accordingly. Is that an acceptable solution?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118427
+base-commit: b5e8919e566d18ec4d6c2a6a2d698cc8f012f009
