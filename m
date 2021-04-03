@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libzen: 0.4.38 -> 0.4.39
-Date: Sat, 03 Apr 2021 17:39:20 +0000
-Message-ID: <118417.merged.1617471560@nixpkgs.nixlore.dev>
-In-Reply-To: <118417@nixpkgs.nixlore.dev>
-References: <118417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediainfo: 20.09 -> 21.03
+Date: Sat, 03 Apr 2021 17:39:39 +0000
+Message-ID: <118416.r627474229@nixpkgs.nixlore.dev>
+In-Reply-To: <118416@nixpkgs.nixlore.dev>
+References: <118416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118416#pullrequestreview-627474229
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5e3b37c9286f7671a703d094e7fe149cd536735.
+Changes requested.
+
+Please put each update into one commit.
