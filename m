@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openzwave: use official version
+Subject: Re: [PATCH 0/2] thrift: mark as insecure
 Date: Sat, 03 Apr 2021 15:44:06 +0000
-Message-ID: <118391.rc606678540@nixpkgs.nixlore.dev>
-In-Reply-To: <118391.patch.c435971bab51@nixpkgs.nixlore.dev>
-References: <118391@nixpkgs.nixlore.dev> <118391.patch.c435971bab51@nixpkgs.nixlore.dev>
+Message-ID: <118399.c812882625@nixpkgs.nixlore.dev>
+In-Reply-To: <118399@nixpkgs.nixlore.dev>
+References: <118399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118391#discussion_r606678540
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118399#issuecomment-812882625
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/homeassistant-pyozw/default.nix b/pkgs/development/python-modules/homeassistant-pyozw/default.nix
-> @@ -12,4 +12,17 @@ python_openzwave.overridePythonAttrs (oldAttrs: rec {
->  
->    patches = [];
->    meta.homepage = "https://github.com/home-assistant/python-openzwave";
-> -})
-> +})).override {
-> +  openzwave = openzwave.overrideAttrs (oldAttrs: {
-> +    version = "2020-03-24";
-
-```suggestion
-    version = "unstable-2020-03-24";
-```
+@SuperSandro2000 Please slow down! We should give people interested in this package the time to update it instead.
