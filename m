@@ -1,27 +1,27 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] nixos/sourcehut: init
-Date: Sat, 03 Apr 2021 02:33:50 +0000
-Message-ID: <113244.rc606604144@nixpkgs.nixlore.dev>
+Date: Sat, 03 Apr 2021 02:34:31 +0000
+Message-ID: <113244.rc606604535@nixpkgs.nixlore.dev>
 In-Reply-To: <113244.patch.609d7f3706b2@nixpkgs.nixlore.dev>
 References: <113244@nixpkgs.nixlore.dev> <113244.patch.609d7f3706b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#discussion_r606604144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#discussion_r606604535
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/sourcehut/meta.nix b/nixos/modules/services/misc/sourcehut/meta.nix
-> @@ -0,0 +1,215 @@
+> diff --git a/nixos/modules/services/misc/sourcehut/paste.nix b/nixos/modules/services/misc/sourcehut/paste.nix
+> @@ -0,0 +1,137 @@
 > [...]
-> +          assertion = with cfgIni."meta.sr.ht::billing"; enabled == "yes" -> (stripe-public-key != null && stripe-secret-key != null);
-> +          message = "If meta.sr.ht::billing is enabled, the keys should be defined.";
-> +        }
-> +      ];
+> +      '';
+> +    };
+> +  };
 > +
+> +  config = with scfg; lib.mkIf (cfg.enable && elem "paste" cfg.services) {
 > +    users = {
 > +      users = {
-> +        ${user} = {
+> +        "${user}" = {
 
 `isSystemUser`.
