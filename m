@@ -1,15 +1,15 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jpexs: rename to jpexs-ffdec
-Date: Mon, 29 Mar 2021 23:03:27 +0000
-Message-ID: <100165.closed.1617059007@nixpkgs.nixlore.dev>
-In-Reply-To: <100165@nixpkgs.nixlore.dev>
-References: <100165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/plasma: use upstream xsession/wayland files
+Date: Sat, 03 Apr 2021 11:29:32 +0000
+Message-ID: <100057.c812852350@nixpkgs.nixlore.dev>
+In-Reply-To: <100057@nixpkgs.nixlore.dev>
+References: <100057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100165
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100057#issuecomment-812852350
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@peterhoeg please add this issue to the wayland project
