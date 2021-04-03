@@ -1,19 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioshelly: 0.6.1 -> 0.6.2
-Date: Sat, 03 Apr 2021 14:37:15 +0000
-Message-ID: <118401.c812873990@nixpkgs.nixlore.dev>
-In-Reply-To: <118401@nixpkgs.nixlore.dev>
-References: <118401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: add google oauth2 config
+Date: Sat, 03 Apr 2021 14:37:23 +0000
+Message-ID: <118395.r627462271@nixpkgs.nixlore.dev>
+In-Reply-To: <118395@nixpkgs.nixlore.dev>
+References: <118395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118401#issuecomment-812873990
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118395#pullrequestreview-627462271
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @fabaff pushed 0 commits.
-> 
-> What are you doing?
+Approved.
 
-I think that happens when you just remove a commit.
+I don't use `grafana` so I can't test this or anything... but it's a pretty straight forward and LGTM 👍 
+
+Would be nice if someone who knows something about `grafana` could take a quick look before we merge, but ping me if that doesn't happen in the next week or so.
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
