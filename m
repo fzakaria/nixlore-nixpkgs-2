@@ -1,37 +1,31 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ldb: 2.2.0 -> 2.2.1
-Date: Sat, 03 Apr 2021 18:00:17 +0000
-Message-ID: <118421.patch.bb6bd0ba60dc@nixpkgs.nixlore.dev>
-In-Reply-To: <118421@nixpkgs.nixlore.dev>
-References: <118421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] papirus-icon-theme: 20210302 -> 20210401
+Date: Sat, 03 Apr 2021 18:03:29 +0000
+Message-ID: <118422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118421/commits/bb6bd0ba60dc6199d742d57096a3c73312f7ceda
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118422
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-addressing CVE-2020-27840 & CVE-2021-20277
----
- pkgs/development/libraries/ldb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/ldb/default.nix b/pkgs/development/libraries/ldb/default.nix
-index 9810234eefa6..d947a948e795 100644
---- a/pkgs/development/libraries/ldb/default.nix
-+++ b/pkgs/development/libraries/ldb/default.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ldb";
--  version = "2.2.0";
-+  version = "2.2.1";
- 
-   src = fetchurl {
-     url = "mirror://samba/ldb/${pname}-${version}.tar.gz";
--    sha256 = "0pxxb3sn9lignkf80kndd84shxqk9m2qwimz62gzb6khd4bvajqk";
-+    sha256 = "014qgsm226k4b8yzbib3qnzsrk2idwdmk3pyy2k40wlw75pqzszp";
-   };
- 
-   outputs = [ "out" "dev" ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118422
+base-commit: 577a220c1650ea8d1f0ed56c305235f92371b4fe
