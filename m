@@ -1,27 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openimagedenoise: 1.2.2 -> 1.3.0
-Date: Sat, 03 Apr 2021 17:37:38 +0000
-Message-ID: <118419.rc606690066@nixpkgs.nixlore.dev>
-In-Reply-To: <118419.r627474078@nixpkgs.nixlore.dev>
-References: <118419@nixpkgs.nixlore.dev> <118419.r627474078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exa: unstable-2021-01-14 -> 0.10.0
+Date: Sat, 03 Apr 2021 17:37:56 +0000
+Message-ID: <118420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118419#discussion_r606690066
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118420
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ispc/default.nix b/pkgs/development/compilers/ispc/default.nix
-> @@ -7,15 +7,27 @@
-> [...]
-> +  version = "1.15.0.2021-04-02";
->  
->    src = fetchFromGitHub {
->      owner  = pname;
->      repo   = pname;
-> -    rev    = "v${version}";
-> -    sha256 = "1l74xkpwwxc38k2ngg7mpvswziiy91yxslgfad6688hh1n5jvayd";
-> +    # ISPC release 1.15.0 doesn't build against LLVM 11.1, only against 11.0. So we
+###### Motivation for this change
+update to stable release [0.10.0](https://github.com/ogham/exa/releases/tag/v0.10.0)
 
-Can we fetch patches instead?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118420
+base-commit: 7e3eb490ece0ae5a54b2bf3e7ad7f40db5be90dc
