@@ -1,28 +1,24 @@
 From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wayland: Add a "bin" and "dev" output
-Date: Sat, 03 Apr 2021 13:37:06 +0000
-Message-ID: <118406.rc606665823@nixpkgs.nixlore.dev>
+Date: Sat, 03 Apr 2021 13:40:59 +0000
+Message-ID: <118406.rc606666279@nixpkgs.nixlore.dev>
 In-Reply-To: <118406.patch.6a30a601c7df@nixpkgs.nixlore.dev>
 References: <118406@nixpkgs.nixlore.dev> <118406.patch.6a30a601c7df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118406#discussion_r606665823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118406#discussion_r606666279
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wlroots/default.nix b/pkgs/development/libraries/wlroots/default.nix
-> @@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
->    # $out for the library and $examples for the example programs (in examples):
->    outputs = [ "out" "examples" ];
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -17687,6 +17687,7 @@ in
+>    wavpack = callPackage ../development/libraries/wavpack { };
 >  
-> -  nativeBuildInputs = [ meson ninja pkg-config wayland ];
-> +  nativeBuildInputs = [ meson ninja pkg-config wayland-scanner ];
+>    wayland = callPackage ../development/libraries/wayland { };
+> +  wayland-scanner = wayland.bin;
 
-I thought this change would be required (which would be very problematic) but luckily it seems like the "bin" output is always added, even if `wayland` isn't in `nativeBuildInputs`. In other words the following still works because `wayland` is in `buildInputs` (but it obviously doesn't work for cross-compilation - both with and without this PR):
-```suggestion
-  nativeBuildInputs = [ meson ninja pkg-config ];
-```
+This is optional btw. I think that alias makes sense but apparently only Gentoo packages it that way: https://repology.org/project/wayland-scanner/versions
 
-So I guess this shouldn't break anything then.
+We could also drop this part and continue adding `wayland` to `nativeBuildInputs` or even create an independent `wayland-scanner` package that only builds the binary and let `wayland` only build the libs (but this should break a lot of existing packages...).
