@@ -1,32 +1,47 @@
-From: "Amir-Ahmad" <Amir-Ahmad@users.noreply.github.com>
+From: "Amir Ahmad" <amir@kodabyte.com.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gibo: 1.0.6 -> 2.2.4
-Date: Sat, 03 Apr 2021 05:23:34 +0000
-Message-ID: <118380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gibo: 1.0.6 -> 2.2.4
+Date: Sat, 03 Apr 2021 05:23:35 +0000
+Message-ID: <118380.patch.10d036c9362c@nixpkgs.nixlore.dev>
+In-Reply-To: <118380@nixpkgs.nixlore.dev>
+References: <118380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118380/commits/10d036c9362c1562eef745895190cd55e4aec895
 X-GitHub-Login: Amir-Ahmad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update from 1.0.6 to 2.2.4
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118380
-base-commit: 470e4a9bbc98b171a7e733dfc9e62531f7b9ceca
+ pkgs/tools/misc/gibo/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/gibo/default.nix b/pkgs/tools/misc/gibo/default.nix
+index 70d0eb19ca85..5f14a45f3c12 100644
+--- a/pkgs/tools/misc/gibo/default.nix
++++ b/pkgs/tools/misc/gibo/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gibo";
+-  version = "1.0.6";
++  version = "2.2.4";
+ 
+   src = fetchFromGitHub {
+     owner = "simonwhitaker";
+     repo = "gibo";
+     rev = version;
+-    sha256 = "07j3sv9ar9l074krajw8nfmsfmdp836irsbd053dbqk2v880gfm6";
++    sha256 = "0d3596yfyic6sarny23aw4yrb6gr7adpiw5cxx20fqj7xpw72m7a";
+   };
+ 
+   phases = [ "unpackPhase" "installPhase" "fixupPhase" ];
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     mkdir -p $out/bin $out/share/bash-completion/completions
+     cp gibo $out/bin
+-    cp gibo-completion.bash $out/share/bash-completion/completions
++    cp shell-completions/gibo-completion.bash $out/share/bash-completion/completions
+ 
+     sed -e 's|\<git |${git}/bin/git |g' \
+         -e 's|\<basename |${coreutils}/bin/basename |g' \
