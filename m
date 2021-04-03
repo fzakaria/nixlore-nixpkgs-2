@@ -1,43 +1,27 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cc-wrapper: -nostdlib does not imply -nostdinc++
-Date: Sat, 03 Apr 2021 18:54:10 +0000
-Message-ID: <118424.patch.0f7efdb1bfac@nixpkgs.nixlore.dev>
-In-Reply-To: <118424@nixpkgs.nixlore.dev>
-References: <118424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ispc: 1.13.0 -> unstable-2021-04-02
+Date: Sat, 03 Apr 2021 18:55:38 +0000
+Message-ID: <118418.rc606697901@nixpkgs.nixlore.dev>
+In-Reply-To: <118418.rc606690654@nixpkgs.nixlore.dev>
+References: <118418@nixpkgs.nixlore.dev> <118418.rc606690654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118424/commits/0f7efdb1bfac9dde6189dba00ca5a9aa1039734f
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118418#discussion_r606697901
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The check for including the C++ standard library headers was nested inside the
-check for linking with the C++ standard library. As a result, the `-nostdlib`
-flag incorrectly implied `-nostdinc++`, which made it virtually impossible to
-partially link C++ objects.
----
- pkgs/build-support/cc-wrapper/cc-wrapper.sh | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/compilers/ispc/default.nix b/pkgs/development/compilers/ispc/default.nix
+> @@ -7,15 +7,27 @@
+> [...]
+> +  version = "1.15.0.2021-04-02";
+>  
+>    src = fetchFromGitHub {
+>      owner  = pname;
+>      repo   = pname;
+> -    rev    = "v${version}";
+> -    sha256 = "1l74xkpwwxc38k2ngg7mpvswziiy91yxslgfad6688hh1n5jvayd";
+> +    # ISPC release 1.15.0 doesn't build against LLVM 11.1, only against 11.0. So we
 
-diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-index 7e734f57773e..88d1b68539fd 100644
---- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-+++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-@@ -129,12 +129,13 @@ if [ "$NIX_ENFORCE_NO_NATIVE_@suffixSalt@" = 1 ]; then
- fi
- 
- if [[ "$isCpp" = 1 ]]; then
--    if [[ "$cppInclude" = 1 ]]; then
--        NIX_CFLAGS_COMPILE_@suffixSalt@+=" $NIX_CXXSTDLIB_COMPILE_@suffixSalt@"
--    fi
-     NIX_CFLAGS_LINK_@suffixSalt@+=" $NIX_CXXSTDLIB_LINK_@suffixSalt@"
- fi
- 
-+if [[ "$cppInclude" = 1 ]]; then
-+    NIX_CFLAGS_COMPILE_@suffixSalt@+=" $NIX_CXXSTDLIB_COMPILE_@suffixSalt@"
-+fi
-+
- source @out@/nix-support/add-hardening.sh
- 
- # Add the flags for the C compiler proper.
+Sure, did that.
