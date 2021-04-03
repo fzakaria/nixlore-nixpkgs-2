@@ -1,22 +1,32 @@
-From: "jappeace" <jappeace@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ydotool: 0.1.8 -> 2021-01-20
-Date: Sat, 03 Apr 2021 14:12:50 +0000
-Message-ID: <118364.rc606669360@nixpkgs.nixlore.dev>
-In-Reply-To: <118364.rc606513889@nixpkgs.nixlore.dev>
-References: <118364@nixpkgs.nixlore.dev> <118364.rc606513889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tree-sitter: Add aarch64 support
+Date: Sat, 03 Apr 2021 14:12:53 +0000
+Message-ID: <118408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118364#discussion_r606669360
-X-GitHub-Login: jappeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118408
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6096,6 +6096,7 @@ in
->  
->    ispell = callPackage ../tools/text/ispell {};
->  
-> +  iodash = callPackage ../development/libraries/iodash { };
+###### Motivation for this change
+tree-sitter compiles on aarch64
 
-Correct me if I'm wrong, but I think this is the fitting category sorted alphabetically, iodash is a native library.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118408
+base-commit: 032fc65fcaa407f099d6ab1e1276e24852f07dde
