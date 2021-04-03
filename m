@@ -1,22 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pymodbus: 2.4.0 -> 2.5.1
-Date: Sat, 03 Apr 2021 18:43:24 +0000
-Message-ID: <118210.c812909190@nixpkgs.nixlore.dev>
-In-Reply-To: <118210@nixpkgs.nixlore.dev>
-References: <118210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ispc: 1.13.0 -> unstable-2021-04-02
+Date: Sat, 03 Apr 2021 18:44:53 +0000
+Message-ID: <118418.rc606696760@nixpkgs.nixlore.dev>
+In-Reply-To: <118418.rc606690654@nixpkgs.nixlore.dev>
+References: <118418@nixpkgs.nixlore.dev> <118418.rc606690654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118210#issuecomment-812909190
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118418#discussion_r606696760
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118210` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/compilers/ispc/default.nix b/pkgs/development/compilers/ispc/default.nix
+> @@ -7,15 +7,27 @@
+> [...]
+> +  version = "1.15.0.2021-04-02";
+>  
+>    src = fetchFromGitHub {
+>      owner  = pname;
+>      repo   = pname;
+> -    rev    = "v${version}";
+> -    sha256 = "1l74xkpwwxc38k2ngg7mpvswziiy91yxslgfad6688hh1n5jvayd";
+> +    # ISPC release 1.15.0 doesn't build against LLVM 11.1, only against 11.0. So we
 
-  4 packages built:
-
-- expliot
-- home-assistant
-- python38Packages.pymodbus
-- python39Packages.pymodbus
+Then please set the version number to unstable-XXXX-XX-XX.
