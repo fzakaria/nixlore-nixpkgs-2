@@ -1,48 +1,66 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodi.packages.inputstream-adaptive: 2.6.7 -> 2.6.8
-Date: Sat, 03 Apr 2021 01:32:16 +0000
-Message-ID: <118374.patch.226a0ef401e4@nixpkgs.nixlore.dev>
-In-Reply-To: <118374@nixpkgs.nixlore.dev>
-References: <118374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] mate: update packages
+Date: Sat, 03 Apr 2021 02:21:18 +0000
+Message-ID: <118367.c812778870@nixpkgs.nixlore.dev>
+In-Reply-To: <118367@nixpkgs.nixlore.dev>
+References: <118367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118374/commits/226a0ef401e43740730ea71bbf22b7ae69fef9cd
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118367#issuecomment-812778870
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/kodi-packages/inputstream-adaptive/default.nix  | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/applications/video/kodi-packages/inputstream-adaptive/default.nix b/pkgs/applications/video/kodi-packages/inputstream-adaptive/default.nix
-index 136efe8a2432..00e58ece0758 100644
---- a/pkgs/applications/video/kodi-packages/inputstream-adaptive/default.nix
-+++ b/pkgs/applications/video/kodi-packages/inputstream-adaptive/default.nix
-@@ -2,13 +2,13 @@
- buildKodiBinaryAddon rec {
-   pname = "inputstream-adaptive";
-   namespace = "inputstream.adaptive";
--  version = "2.6.7";
-+  version = "2.6.8";
- 
-   src = fetchFromGitHub {
--    owner = "peak3d";
-+    owner = "xbmc";
-     repo = "inputstream.adaptive";
-     rev = "${version}-${rel}";
--    sha256 = "1pwqmbr78wp12jn6rwv63npdfc456adwz0amlxf6gvgg43li6p7s";
-+    sha256 = "0m2d5r0f82qv4kqmq5yxzpi1awkjir2b2s2mfwkjn8p55r7gzp7c";
-   };
- 
-   extraBuildInputs = [ expat ];
-@@ -20,7 +20,7 @@ buildKodiBinaryAddon rec {
-   '';
- 
-   meta = with lib; {
--    homepage = "https://github.com/peak3d/inputstream.adaptive";
-+    homepage = "https://github.com/xbmc/inputstream.adaptive";
-     description = "Kodi inputstream addon for several manifest types";
-     platforms = platforms.all;
-     license = licenses.gpl2Only;
+Result of `nixpkgs-review pr 118367` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+45 packages built:
+
+- blueberry
+- cinnamon.cinnamon-common
+- cinnamon.cinnamon-gsettings-overrides
+- cinnamon.cinnamon-screensaver
+- cinnamon.cinnamon-session
+- cinnamon.cjs
+- cinnamon.nemo
+- cinnamon.warpinator
+- cinnamon.xapps
+- cinnamon.xviewer
+- mate.atril
+- mate.caja
+- mate.caja-dropbox
+- mate.caja-extensions
+- mate.caja-with-extensions
+- mate.engrampa
+- mate.eom
+- mate.marco
+- mate.mate-applets
+- mate.mate-calc
+- mate.mate-control-center
+- mate.mate-indicator-applet
+- mate.mate-media
+- mate.mate-netbook
+- mate.mate-notification-daemon
+- mate.mate-panel
+- mate.mate-power-manager
+- mate.mate-screensaver
+- mate.mate-sensors-applet
+- mate.mate-session-manager
+- mate.mate-settings-daemon
+- mate.mate-system-monitor
+- mate.mate-themes
+- mate.mate-tweak
+- mate.mate-user-share
+- mate.mate-utils
+- mate.mozo
+- mate.pluma
+- mate.python-caja
+- plata-theme
+- python38Packages.xapp
+- python39Packages.xapp
+- xed-editor
+- xmonad_log_applet_mate
+- xplayer
