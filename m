@@ -1,28 +1,27 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: atom: cannot exec /usr/bin/wget
-Date: Sat, 03 Apr 2021 14:24:40 +0000
-Message-ID: <117954.c812872300@nixpkgs.nixlore.dev>
-In-Reply-To: <117954@nixpkgs.nixlore.dev>
-References: <117954@nixpkgs.nixlore.dev>
+Subject: Re: Firefox and Thinderbird misuse `config`
+Date: Sat, 03 Apr 2021 14:39:29 +0000
+Message-ID: <117983.c812874274@nixpkgs.nixlore.dev>
+In-Reply-To: <117983@nixpkgs.nixlore.dev>
+References: <117983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117954#issuecomment-812872300
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117983#issuecomment-812874274
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is how I tried to reproduce the issue:
-```bash
-ymatsiuk in nixps in nixpkgs on  master ❯ strace -o /tmp/atom -f ./result/bin/atom
-strace: decode_nlattr: [xlat 0x515800, dflt "AF_???", decoders 0x7ffcc9f16aa0] size is zero (going to pass nla_type as decoder argument), but opaque data (0x7ffcc9f16b60) is not - will be ignored
-...
-# Killing atom with 2GB file
-ymatsiuk in nixps in nixpkgs on  master took 10s ❯ grep -i wget /tmp/atom
-ymatsiuk in nixps in nixpkgs on  master ❯ which wget
-wget not found
-```
+[del]
+Solution sketch:
 
-In my case it shows this pop-up:
+- Take a parameter `locale`, defaults to null.
+- If the parameter is null, try the followings in order:
+  1. `config.i18n.defaultLocale`
+  2. `config.i18n.defaultLocale` without modifier
+  3. `config.i18n.defaultLocale` without modifier or codeset
+  4. `config.i18n.defaultLocale` without modifier, codeset, or territory
+  5. "en-US"
 
-![](https://i.imgur.com/Vp0VPbP.png)
+https://www.gnu.org/software/libc/manual/html_node/Locale-Names.html
+[/del]
