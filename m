@@ -1,32 +1,84 @@
-From: "malte-v" <malte-v@users.noreply.github.com>
+From: "Malte Voos" <malte@malvo.ml>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/acme: Add option to make certificates world readable
-Date: Sat, 03 Apr 2021 19:42:23 +0000
-Message-ID: <118428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/acme: Add option to make certificates world readable
+Date: Sat, 03 Apr 2021 19:42:24 +0000
+Message-ID: <118428.patch.fc01fab1502a@nixpkgs.nixlore.dev>
+In-Reply-To: <118428@nixpkgs.nixlore.dev>
+References: <118428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118428/commits/fc01fab1502ad913b81d256057663d24ecb35a7d
 X-GitHub-Login: malte-v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I generate wildcard certificates using a local BIND instance and use them for a lot of different services, and even in containers by mounting them. It is quite a pain to figure out the users of all the services I'm running so I can add them to the `acme` group. I'm willing to accept the security risk of making the certificates world readable (if someone manages to break into my system, I have bigger problems than comprimised SSL keys).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118428
-base-commit: e4598c9f6b42218ed755b4f7761f8f1c179b5f67
+ nixos/modules/security/acme.nix | 20 +++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+index eb3599b924d7..3435a6f1b3df 100644
+--- a/nixos/modules/security/acme.nix
++++ b/nixos/modules/security/acme.nix
+@@ -68,7 +68,7 @@ let
+     '' + (concatStringsSep "\n" (mapAttrsToList (cert: data: ''
+       for fixpath in ${escapeShellArg cert} .lego/${escapeShellArg cert}; do
+         if [ -d "$fixpath" ]; then
+-          chmod -R u=rwX,g=rX,o= "$fixpath"
++          chmod -R u=rwX,g=rX,o=${optionalString data.worldReadable "rX"} "$fixpath"
+           chown -R acme:${data.group} "$fixpath"
+         fi
+       done
+@@ -94,6 +94,7 @@ let
+     acmeServer = if data.server != null then data.server else cfg.server;
+     useDns = data.dnsProvider != null;
+     destPath = "/var/lib/acme/${cert}";
++    certPermissions = if data.worldReadable then "644" else "640";
+     selfsignedDeps = optionals (cfg.preliminarySelfsigned) [ "acme-selfsigned-${cert}.service" ];
+ 
+     # Minica and lego have a "feature" which replaces * with _. We need
+@@ -159,8 +160,7 @@ let
+ 
+   in {
+     inherit accountHash cert selfsignedDeps;
+-
+-    group = data.group;
++    inherit (data) group worldReadable;
+ 
+     renewTimer = {
+       description = "Renew ACME Certificate for ${cert}";
+@@ -220,7 +220,7 @@ let
+         cat cert.pem chain.pem > fullchain.pem
+         cat key.pem fullchain.pem > full.pem
+ 
+-        chmod 640 *
++        chmod ${certPermissions} *
+ 
+         # Group might change between runs, re-apply it
+         chown 'acme:${data.group}' *
+@@ -340,7 +340,7 @@ let
+         fi
+ 
+         mv domainhash.txt certificates/
+-        chmod 640 certificates/*
++        chmod ${certPermissions} certificates/*
+         chmod -R u=rwX,g=,o= accounts/*
+ 
+         # Group might change between runs, re-apply it
+@@ -424,6 +424,16 @@ let
+         description = "Group running the ACME client.";
+       };
+ 
++      worldReadable = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Makes the certificate files world readable. This alleviates the need
++          to add deamon users to the <literal>acme</literal> group, at the cost
++          of decreased security.
++        '';
++      };
++
+       postRun = mkOption {
+         type = types.lines;
+         default = "";
