@@ -1,90 +1,109 @@
 From: "nixinator" <33lockdown33@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] clanlib: init at 4.1.0
-Date: Sat, 03 Apr 2021 02:51:15 +0000
-Message-ID: <118377.patch.55dc257d9f36@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] methane: init at 2.0.1
+Date: Sat, 03 Apr 2021 02:51:16 +0000
+Message-ID: <118377.patch.3c2a675b05a0@nixpkgs.nixlore.dev>
 In-Reply-To: <118377@nixpkgs.nixlore.dev>
 References: <118377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118377/commits/55dc257d9f365c93448a9c9f89bae41ba4c62766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118377/commits/3c2a675b05a04dbee480383d977941522f854cc1
 X-GitHub-Login: nixinator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- .../development/libraries/clanlib/default.nix | 50 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/libraries/clanlib/default.nix
+ pkgs/games/methane/default.nix  | 70 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 +
+ 2 files changed, 72 insertions(+)
+ create mode 100644 pkgs/games/methane/default.nix
 
-diff --git a/pkgs/development/libraries/clanlib/default.nix b/pkgs/development/libraries/clanlib/default.nix
+diff --git a/pkgs/games/methane/default.nix b/pkgs/games/methane/default.nix
 new file mode 100644
-index 000000000000..15fd9cd7286d
+index 000000000000..17c9dc425677
 --- /dev/null
-+++ b/pkgs/development/libraries/clanlib/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/games/methane/default.nix
+@@ -0,0 +1,70 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
-+, autoreconfHook
-+, libGL
-+, libpng
 +, pkg-config
-+, xorg
-+, file
-+, freetype
++, SDL2
++, SDL2_image
++, SDL2_mixer
 +, fontconfig
-+, xlibsWrapper
-+, alsaLib
++, freealut
++, freeglut
++, gettext
++, libGL
++, libGLU
++, openal
++, quesoglc
++, clanlib
 +, libXrender
++, libmikmod
++, alsaLib
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "clanlib";
-+  version = "4.1.0";
++  pname = "methane";
++  version = "2.0.1";
 +
 +  src = fetchFromGitHub {
-+    repo = "ClanLib";
-+    owner = "sphair";
++    repo = "methane";
++    owner = "rombust";
 +    rev = "v${version}";
-+    sha256 = "sha256-SVsLWcTP+PCIGDWLkadMpJPj4coLK9dJrW4sc2+HotE=";
++    sha256 = "sha256-STS2+wfZ8E1jpr0PYQOBQsztxhJU0Dt3IhWBE3sjdWE=";
 +  };
 +
 +  nativeBuildInputs = [
++    gettext
 +    pkg-config
-+    autoreconfHook
 +  ];
 +  buildInputs = [
-+    libGL
-+    libpng
-+    xorg.xorgproto
-+    freetype
++    SDL2
++    SDL2_image
++    SDL2_mixer
 +    fontconfig
-+    xlibsWrapper
-+    alsaLib
++    freealut
++    freeglut
++    libGL
++    libGLU
++    openal
++    quesoglc
++    clanlib
 +    libXrender
++    libmikmod
++    alsaLib
 +  ];
 +
++  installPhase  = ''
++    runHook preInstall
++    mkdir -p $out/bin/ $out/share/methane/ $out/share/docs/
++    cp methane $out/bin
++    cp -r resources/* $out/share/methane/.
++    cp -r docs/* $out/share/docs/.
++    runHook postInstall
++  '';
++
 +  meta = with lib; {
-+    homepage = "https://github.com/sphair/ClanLib";
-+    description = "A cross platform toolkit library with a primary focus on game creation";
-+    license = licenses.mit;
++    homepage = "https://github.com/rombust/methane";
++    description = "A clone of Taito's Bubble Bobble arcade game released for Amiga in 1993 by Apache Software";
++    license = licenses.gpl2Only;
 +    maintainers = with maintainers; [ nixinator ];
 +    platforms = [ "x86_64-linux" ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d2b36e26773c..a707d4bebc3b 100644
+index a707d4bebc3b..1cfd0fb03d47 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13575,6 +13575,8 @@ in
+@@ -27197,6 +27197,8 @@ in
  
-   cl = callPackage ../development/libraries/cl { };
+   megaglest = callPackage ../games/megaglest {};
  
-+  clanlib = callPackage ../development/libraries/clanlib { };
++  methane = callPackage ../games/methane { };
 +
-   classads = callPackage ../development/libraries/classads { };
+   mindustry = callPackage ../games/mindustry { };
+   mindustry-wayland = callPackage ../games/mindustry { glew = glew-egl; };
  
-   clearsilver = callPackage ../development/libraries/clearsilver { };
