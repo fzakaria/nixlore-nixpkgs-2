@@ -1,35 +1,33 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "nixinator" <nixinator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libfyaml: enable tests
-Date: Sat, 03 Apr 2021 02:48:16 +0000
-Message-ID: <118376.patch.76f9ddf4700d@nixpkgs.nixlore.dev>
-In-Reply-To: <118376@nixpkgs.nixlore.dev>
-References: <118376@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] methane: init at 2.0.1
+Date: Sat, 03 Apr 2021 02:51:14 +0000
+Message-ID: <118377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118376/commits/76f9ddf4700d1132a2ad604185b1af4885e18b5a
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118377
+X-GitHub-Login: nixinator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libfyaml/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libfyaml/default.nix b/pkgs/development/libraries/libfyaml/default.nix
-index a95c2d523b6a..dfb540b0bd29 100644
---- a/pkgs/development/libraries/libfyaml/default.nix
-+++ b/pkgs/development/libraries/libfyaml/default.nix
-@@ -13,6 +13,12 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
- 
-+  doCheck = true;
-+
-+  preCheck = ''
-+    patchShebangs test
-+  '';
-+
-   meta = with lib; {
-     homepage = "https://github.com/pantoniou/libfyaml";
-     description = "Fully feature complete YAML parser and emitter, supporting the latest YAML spec and passing the full YAML testsuite";
+Bring Super Methane Brothers to Nix/OS
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118377
+base-commit: 7ee53c0c4fe28f81095298893c8c2fd4e7bc2886
