@@ -1,29 +1,27 @@
-From: "Martin-Masson" <Martin-Masson@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Undetected screen resolution
-Date: Sat, 03 Apr 2021 18:35:51 +0000
-Message-ID: <118423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openring: init at f13edb5d
+Date: Sat, 03 Apr 2021 18:42:28 +0000
+Message-ID: <118414.rc606696580@nixpkgs.nixlore.dev>
+In-Reply-To: <118414.rc606690530@nixpkgs.nixlore.dev>
+References: <118414@nixpkgs.nixlore.dev> <118414.rc606690530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118423
-X-GitHub-Login: Martin-Masson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118414#discussion_r606696580
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue Description
-I installed NixOS just a few days ago and took the same configuration of a friend of mine. His screen is rather standard 1080p while mine is a 2560x1600. All the windows are zoomed out and all the text is thus very tiny. Can anyone help me figure out how to solve this ?
+> diff --git a/pkgs/applications/misc/openring/default.nix b/pkgs/applications/misc/openring/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    repo = pname;
+> +    rev = "f13edb5dfd882ce608d61cf6b6740650ce9d84a3";
+> +    sha256 = "sha256-Z65V77JZ9jCzBg7T2+d5Agxxd+MV2R7nYcLedYP5eOE=";
+> +  };
+> +
+> +  vendorSha256 = "sha256-BbBTmkGyLrIWphXC+dBaHaVzHuXRZ+4N/Jt2k3nF7Z4=";
+> +
+> +  doCheck = false;
 
-I've looked in the config files and didn't find anything related to screen resolution. I might need to specify that my friend help me for almost the entire installation as he is way more aquainted with NixOS than I am.
-
-**Metadata**
-- system: `"x86_64-linux"`
- - host os: `Linux 5.11.9, NixOS, 20.09.3670.310885ec804 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(root): `"nixos-20.09.3670.310885ec804, nixos-unstable-21.05pre279012.ad47284f8b0"`
- - channels(martin): `"home-manager-20.09"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/118423
+Adding a comment that the package has not tests is fine.
