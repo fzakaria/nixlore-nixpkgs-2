@@ -1,27 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: add instructions to remove a package
-Date: Sat, 03 Apr 2021 00:22:42 +0000
-Message-ID: <116475.rc606528638@nixpkgs.nixlore.dev>
-In-Reply-To: <116475.rc594724136@nixpkgs.nixlore.dev>
-References: <116475@nixpkgs.nixlore.dev> <116475.rc594724136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreutils: disable tests which fail in sandbox
+Date: Sat, 03 Apr 2021 00:36:42 +0000
+Message-ID: <116241.c812765868@nixpkgs.nixlore.dev>
+In-Reply-To: <116241@nixpkgs.nixlore.dev>
+References: <116241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116475#discussion_r606528638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116241#issuecomment-812765868
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/submitting-changes.chapter.md b/doc/contributing/submitting-changes.chapter.md
-> @@ -82,6 +82,48 @@ If a security fix applies to both master and a stable release then, similar to r
-> [...]
-> +    For example in this case:
-> +    ```
-> +    jbidwatcher = throw "jbidwatcher was discontinued in march 2021"; # added 2021-03-15
-> +    ```
-> +
-> +    Explain shortly why the package was removed for users that still have it installed.
-> +
-> +1. test if the change introduced any issues with `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+> "futile"? future? Is this for a version bump? I still don't understand, sorry.
 
-I run it locally with that option since a bit but taking a look at the issue.
+I meant to write uutils coreutils stdenv which I was trying at the time.
