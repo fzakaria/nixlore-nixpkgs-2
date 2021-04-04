@@ -1,39 +1,34 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "bhankas" <bhankas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nginx: set "recommended" proxy timeouts to 60s
-Date: Sun, 04 Apr 2021 05:47:55 +0000
-Message-ID: <118443.patch.db5a15676cfa@nixpkgs.nixlore.dev>
-In-Reply-To: <118443@nixpkgs.nixlore.dev>
-References: <118443@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pmbootstrap: init at 1.30.0
+Date: Sun, 04 Apr 2021 05:49:41 +0000
+Message-ID: <118444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118443/commits/db5a15676cfa0b072d271e76fe1c7825907a833a
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118444
+X-GitHub-Login: bhankas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the nginx documentation [1] those values  cannot usually exceed 75 seconds.
-The defaults are 60s and should probably be lowered to something reasonable like 20 or 30 seconds.
+###### Motivation for this change
+Add pmboostrap utility from postmarketOS in nixpkgs.
 
-[1] https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_connect_timeout
+###### Things done
+
+Tested built python package to build and flash postmarketOS on mobile device via USB.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/web-servers/nginx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index 6c8341c1115f..f011b5272389 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -154,9 +154,9 @@ let
- 
-       ${optionalString (cfg.recommendedProxySettings) ''
-         proxy_redirect          off;
--        proxy_connect_timeout   90;
--        proxy_send_timeout      90;
--        proxy_read_timeout      90;
-+        proxy_connect_timeout   60;
-+        proxy_send_timeout      60;
-+        proxy_read_timeout      60;
-         proxy_http_version      1.0;
-         include ${recommendedProxyConfig};
-       ''}
+GitHub: https://github.com/NixOS/nixpkgs/pull/118444
+base-commit: 8a32c47586c75093ff15aace7e3d31b23786083e
