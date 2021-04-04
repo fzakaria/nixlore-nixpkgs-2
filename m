@@ -1,21 +1,32 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pysmappee: 0.2.17 -> 0.2.18
-Date: Sun, 04 Apr 2021 20:18:21 +0000
-Message-ID: <118501.c813093609@nixpkgs.nixlore.dev>
-In-Reply-To: <118501@nixpkgs.nixlore.dev>
-References: <118501@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-smarttub: 0.0.19 -> 0.0.21
+Date: Sun, 04 Apr 2021 20:18:45 +0000
+Message-ID: <118504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118501#issuecomment-813093609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118504
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118501` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 0.0.21
 
-  3 packages built:
+###### Things done
 
-- home-assistant
-- python38Packages.pysmappee
-- python39Packages.pysmappee
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118504
+base-commit: 7d0ba0850fe9f0a520c6c8fb2f5db8f71f323627
