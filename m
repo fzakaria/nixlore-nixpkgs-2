@@ -1,29 +1,31 @@
-From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnuradio3_8: remove fetchpatch from inputs (not used)
-Date: Sun, 04 Apr 2021 19:34:53 +0000
-Message-ID: <118496.patch.667da2996258@nixpkgs.nixlore.dev>
-In-Reply-To: <118496@nixpkgs.nixlore.dev>
-References: <118496@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cloud-hypervisor: 0.8.0 -> 0.14.1
+Date: Sun, 04 Apr 2021 19:41:06 +0000
+Message-ID: <118497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118496/commits/667da2996258b4f5c1fc98f2b1d3cba441a1618b
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118497
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/gnuradio/3.8.nix | 1 -
- 1 file changed, 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/radio/gnuradio/3.8.nix b/pkgs/applications/radio/gnuradio/3.8.nix
-index 7e2069c346c7..9f90d3c03535 100644
---- a/pkgs/applications/radio/gnuradio/3.8.nix
-+++ b/pkgs/applications/radio/gnuradio/3.8.nix
-@@ -1,6 +1,5 @@
- { lib, stdenv
- , fetchFromGitHub
--, fetchpatch
- , cmake
- # Remove gcc and python references
- , removeReferencesTo
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118497
+base-commit: 48fa79f2ed5d9612d3ba323bf73e453f132a882c
