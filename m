@@ -1,22 +1,30 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Status of macOS
-Date: Sun, 04 Apr 2021 00:48:54 +0000
-Message-ID: <116341.c812949286@nixpkgs.nixlore.dev>
-In-Reply-To: <116341@nixpkgs.nixlore.dev>
-References: <116341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] sage: 9.2 -> 9.3
+Date: Sun, 04 Apr 2021 02:49:26 +0000
+Message-ID: <116365.c812960863@nixpkgs.nixlore.dev>
+In-Reply-To: <116365@nixpkgs.nixlore.dev>
+References: <116365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116341#issuecomment-812949286
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116365#issuecomment-812960863
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another minor thing that is broken because of this is zig [see PR](https://github.com/NixOS/nixpkgs/pull/94559)
-(it's probably not a priority but just adding it here for consideration)
+I have tried to update this patch and a few dependencies, adapting @timokau's Singular update along the way. My changes are at https://github.com/collares/nixpkgs/tree/sage-9.3rc1 :) Feel free to use it as you like.
 
-Regarding Apple SDK
-Personally I would vote for the functional approach that you mentioned.
-Packaging every version of the sdk and letting every package define the minimum version they require.
-The only problem I see with that approach would be potentially for Big Sur users, if they need to override every package they install to define the sdk they need, it could quickly get tedious.
-I think the main thing that will decide this is, do we know what the impact on the hydra builds this would have? Would this be possible or is it something that would not get feasible past a certain number of package?
+Currently failing tests:
+```
+  "src/sage/env.py"
+  "src/sage/graphs/strongly_regular_db.pyx"
+  "src/sage/interfaces/singular.py"
+  "src/sage/libs/singular/function.pyx"
+  "src/sage/plot/animate.py"
+  "src/sage/plot/plot3d/base.pyx"
+  "src/sage/repl/rich_output/backend_ipython.py"
+  "src/sage/repl/rich_output/display_manager.py"
+  "src/sage/schemes/elliptic_curves/ell_modular_symbols.py"
+  "src/sage/schemes/elliptic_curves/ell_rational_field.py"
+  "src/sage/symbolic/expression.pyx"
+```
