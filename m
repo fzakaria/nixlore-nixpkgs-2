@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldb: 2.2.0 -> 2.3.0
-Date: Sun, 04 Apr 2021 15:43:41 +0000
-Message-ID: <118319.c813054683@nixpkgs.nixlore.dev>
-In-Reply-To: <118319@nixpkgs.nixlore.dev>
-References: <118319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] curl: add patches for CVE-2021-22876, CVE-2021-22890
+Date: Sun, 04 Apr 2021 15:52:06 +0000
+Message-ID: <118469.c813055889@nixpkgs.nixlore.dev>
+In-Reply-To: <118469@nixpkgs.nixlore.dev>
+References: <118469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118319#issuecomment-813054683
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118469#issuecomment-813055889
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was sufficient, thanks for asking!
+Knew there was something I forgot to do.
+
+Building for darwin... (takes ages because llvm is in the loop...)
