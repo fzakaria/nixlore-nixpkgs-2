@@ -1,30 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supertag: init at 0.1.4
-Date: Sun, 04 Apr 2021 13:38:37 +0000
-Message-ID: <118458.c813034927@nixpkgs.nixlore.dev>
-In-Reply-To: <118458@nixpkgs.nixlore.dev>
-References: <118458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hdf5: make possible to use the v1.10 API
+Date: Sun, 04 Apr 2021 13:39:15 +0000
+Message-ID: <118454.c813035039@nixpkgs.nixlore.dev>
+In-Reply-To: <118454@nixpkgs.nixlore.dev>
+References: <118454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118458#issuecomment-813034927
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118454#issuecomment-813035039
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118458` at a766787b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Good vigra is fixed. Pandas could have another cause then, or it is the update itself despite using the old api. To check, it is worthwhile building pandas against the old hdf5.
 
-  1 package failed to build:
+It tried to revert the upgrade and build pandas and the segfault does not happen. 
 
-- supertag <https://gist.github.com/09ac5948a718a7654b5b339a25ea6111>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
-
---------
-
-Result of `nixpkgs-review pr 118458` at a766787b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- supertag
+I'm trying to see what's wrong with the upgrade.
