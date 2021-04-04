@@ -1,47 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcfly: 0.5.5 -> 0.5.6
-Date: Sun, 04 Apr 2021 23:55:12 +0000
-Message-ID: <118520.patch.8d8a0d80d947@nixpkgs.nixlore.dev>
-In-Reply-To: <118520@nixpkgs.nixlore.dev>
-References: <118520@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nginx: add option to change proxy timeouts
+Date: Sun, 04 Apr 2021 23:59:31 +0000
+Message-ID: <118521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118520/commits/8d8a0d80d947345a5db324506043771f5c7bea9e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118521
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mcfly/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/mcfly/default.nix b/pkgs/tools/misc/mcfly/default.nix
-index aebff1da47f8..55e2b75684ee 100644
---- a/pkgs/tools/misc/mcfly/default.nix
-+++ b/pkgs/tools/misc/mcfly/default.nix
-@@ -2,13 +2,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mcfly";
--  version = "0.5.5";
-+  version = "0.5.6";
- 
-   src = fetchFromGitHub {
-     owner = "cantino";
-     repo = "mcfly";
-     rev = "v${version}";
--    sha256 = "sha256-4slE/11N9L9Q45w/LF5rNkOZbADjY1n4NxdoNlXPdo8=";
-+    sha256 = "sha256-x2cED+WEc50RB8BxiDEm/XnauT1RqqGjSIdL5MMaFBY=";
-   };
- 
-   postInstall = ''
-@@ -20,7 +20,7 @@ rustPlatform.buildRustPackage rec {
-     install -Dm644 -t $out/share/mcfly mcfly.fish
-   '';
- 
--  cargoSha256 = "sha256-MlhltJh+Z2GFHm+qCD8UDEvY+W8EprxVoBv/kj4v1Qc=";
-+  cargoSha256 = "sha256-JCV1cj+RncY/myVJTJ5fNkVqTITqGusA71tv7zGG9Uw=";
- 
-   meta = with lib; {
-     homepage = "https://github.com/cantino/mcfly";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118521
+base-commit: 9bc04854e191812f0f4907813d04d7c141a844e5
