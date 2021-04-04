@@ -1,30 +1,17 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "nbren12" <nbren12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] sage: 9.2 -> 9.3
-Date: Sun, 04 Apr 2021 02:49:26 +0000
-Message-ID: <116365.c812960863@nixpkgs.nixlore.dev>
-In-Reply-To: <116365@nixpkgs.nixlore.dev>
-References: <116365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python37Packages.tensorflow-bin_2: fix tensorflow-bin_2 on mac
+Date: Sun, 04 Apr 2021 07:34:07 +0000
+Message-ID: <116496.c812988839@nixpkgs.nixlore.dev>
+In-Reply-To: <116496@nixpkgs.nixlore.dev>
+References: <116496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116365#issuecomment-812960863
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116496#issuecomment-812988839
+X-GitHub-Login: nbren12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have tried to update this patch and a few dependencies, adapting @timokau's Singular update along the way. My changes are at https://github.com/collares/nixpkgs/tree/sage-9.3rc1 :) Feel free to use it as you like.
+@jonringer @SuperSandro2000 This fixes several important python packages on darwin, and your last review comments, which I addressed, were mostly of an aesthetic nature...I would’ve been okay with you manually applying those changes when I had your attention.
 
-Currently failing tests:
-```
-  "src/sage/env.py"
-  "src/sage/graphs/strongly_regular_db.pyx"
-  "src/sage/interfaces/singular.py"
-  "src/sage/libs/singular/function.pyx"
-  "src/sage/plot/animate.py"
-  "src/sage/plot/plot3d/base.pyx"
-  "src/sage/repl/rich_output/backend_ipython.py"
-  "src/sage/repl/rich_output/display_manager.py"
-  "src/sage/schemes/elliptic_curves/ell_modular_symbols.py"
-  "src/sage/schemes/elliptic_curves/ell_rational_field.py"
-  "src/sage/symbolic/expression.pyx"
-```
+This is my first contribution so would appreciate some feedback. Would splitting this into multiple PRs have made it easier for you? Just wondering for future contributions...seems like “I made some small change and merged your PR” is pretty common in the guix mailing lists, but if each iteration in nixpkgs takes weeks before re-review it puts a lot of emphasis on simplifying the PRs I think.
