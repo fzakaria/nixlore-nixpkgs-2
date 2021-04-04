@@ -1,41 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] devilutionx: remove not required enableParallelBuilding, move unstable to version number
-Date: Sun, 04 Apr 2021 22:45:27 +0000
-Message-ID: <118513.patch.1f79e3530b79@nixpkgs.nixlore.dev>
-In-Reply-To: <118513@nixpkgs.nixlore.dev>
-References: <118513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-multi-rtmp: init at 0.2.6
+Date: Sun, 04 Apr 2021 22:46:09 +0000
+Message-ID: <118507.rc606863242@nixpkgs.nixlore.dev>
+In-Reply-To: <118507.patch.3141ba7b5033@nixpkgs.nixlore.dev>
+References: <118507@nixpkgs.nixlore.dev> <118507.patch.3141ba7b5033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118513/commits/1f79e3530b79eb1ce2803c55322c9267938dab01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118507#discussion_r606863242
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/devilutionx/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/applications/video/obs-studio/obs-multi-rtmp.nix b/pkgs/applications/video/obs-studio/obs-multi-rtmp.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    ln -s $out/lib/obs-plugins/obs-multi-rtmp.so $out/share/obs/obs-plugins/obs-multi-rtmp/${pluginPath}
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/sorayuki/obs-multi-rtmp/";
+> +    changelog = "https://github.com/sorayuki/obs-multi-rtmp/releases/tag/${version}";
+> +    description = "Multi-site simultaneous broadcast plugin for OBS Studio";
+> +    license = licenses.gpl2;
 
-diff --git a/pkgs/games/devilutionx/default.nix b/pkgs/games/devilutionx/default.nix
-index 1e88907cc17d..af036696c048 100644
---- a/pkgs/games/devilutionx/default.nix
-+++ b/pkgs/games/devilutionx/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchFromGitHub, cmake, SDL2, SDL2_mixer, SDL2_ttf, libsodium, pkg-config }:
- stdenv.mkDerivation rec {
--  version = "2020-10-20";
--  pname = "devilutionx-unstable";
-+  pname = "devilutionx";
-+  version = "unstable-2020-10-20";
- 
-   src = fetchFromGitHub {
-     owner = "diasurgical";
-@@ -19,8 +19,6 @@ stdenv.mkDerivation rec {
-     "-DBINARY_RELEASE=ON"
-   ];
- 
--  enableParallelBuilding = true;
--
-   nativeBuildInputs = [ pkg-config cmake ];
-   buildInputs = [ libsodium SDL2 SDL2_mixer SDL2_ttf ];
- 
+gpl2Only or gpl2Plus?
