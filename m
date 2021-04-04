@@ -1,17 +1,19 @@
-From: "roedals" <roedals@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] joycond: init at unstable-2021-03-27
-Date: Sun, 04 Apr 2021 16:14:51 +0000
-Message-ID: <107099.r627553214@nixpkgs.nixlore.dev>
-In-Reply-To: <107099@nixpkgs.nixlore.dev>
-References: <107099@nixpkgs.nixlore.dev>
+Date: Sun, 04 Apr 2021 16:17:18 +0000
+Message-ID: <107099.rc606822623@nixpkgs.nixlore.dev>
+In-Reply-To: <107099.rc606822174@nixpkgs.nixlore.dev>
+References: <107099@nixpkgs.nixlore.dev> <107099.rc606822174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107099#pullrequestreview-627553214
-X-GitHub-Login: roedals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107099#discussion_r606822623
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/os-specific/linux/joycond/default.nix b/pkgs/os-specific/linux/joycond/default.nix
+> @@ -0,0 +1,37 @@
+> +{ lib, stdenv, fetchFromGitHub, cmake, pkgconfig, libevdev, udev }:
 
-The reason CI is failing is because `pkgconfig` should be `pkg-config`. If you fix this I'm fairly sure it'll pass.
+Done, thanks!
