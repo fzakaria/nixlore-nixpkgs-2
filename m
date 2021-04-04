@@ -1,17 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libzip: install man-pages and add optionas for three optional dependencies
-Date: Sun, 04 Apr 2021 20:57:17 +0000
-Message-ID: <118464.c813098084@nixpkgs.nixlore.dev>
-In-Reply-To: <118464@nixpkgs.nixlore.dev>
-References: <118464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supertag: init at 0.1.4
+Date: Sun, 04 Apr 2021 21:08:32 +0000
+Message-ID: <118458.c813099498@nixpkgs.nixlore.dev>
+In-Reply-To: <118458@nixpkgs.nixlore.dev>
+References: <118458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118464#issuecomment-813098084
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118458#issuecomment-813099498
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do we want to enable them by default?
-
-According to ofborg, around 100 to 500 packages depend on `libzip`. This means we would increase the closure size for all these packages while non of them use these features. I think the best way for packages what need these features would be a local `.override`, but I am not against it. I just tend towards no.
+@SuperSandro2000: I have limited the supported platforms to `i686-linux` and `x86_64-linux`. I am not able to test other architectures and there seems to be complications with FUSE regarding macOS, [as the documentation says](https://nixos.org/manual/nixpkgs/unstable/#sec-fuse).
