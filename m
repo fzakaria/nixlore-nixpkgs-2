@@ -1,28 +1,57 @@
-From: "ooesili" <ooesili@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discord silently fails to open links in firefox
-Date: Sun, 04 Apr 2021 00:01:31 +0000
-Message-ID: <118432.c812943978@nixpkgs.nixlore.dev>
-In-Reply-To: <118432@nixpkgs.nixlore.dev>
-References: <118432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thrift: 0.13.0 -> 0.14.1
+Date: Sun, 04 Apr 2021 00:07:08 +0000
+Message-ID: <118441.c812944784@nixpkgs.nixlore.dev>
+In-Reply-To: <118441@nixpkgs.nixlore.dev>
+References: <118441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118432#issuecomment-812943978
-X-GitHub-Login: ooesili
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118441#issuecomment-812944784
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There's a wrapper to `firefox` that appends to `LD_LIBRARY_PATH`, shouldn't it prepend instead?
-> 
-> https://github.com/NixOS/nixpkgs/blob/42a03e4728fc05cb9f123057670e41967f628360/pkgs/applications/networking/browsers/firefox/wrapper.nix#L124
+Result of `nixpkgs-review pr 118441` at a054e8b9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think you're right about this. I dug through the commit history for that `wrapper.nix` file and it doesn't look like there was any particular reason for using `--suffix` over `--prefix`. I also noticed that `--prefix` is used in most derivations in this repo, so it's probably a safe bet.
+  1 package marked as broken and skipped:
 
-```
-nixpkgs $ rg -- '--suffix LD_LIBRARY_PATH' | wc -l
-19
-nixpkgs $ rg -- '--prefix LD_LIBRARY_PATH' | wc -l
-179
-```
+- python39Packages.google-cloud-bigquery
 
-I'll make a PR if a contributor can give me a 👍🏻 on the approach. The firefox derivation scares me a little bit and I'm not sure what consequences that change might have.
+  3 packages skipped due to time constraints:
+
+- python39Packages.datasets
+- python39Packages.intake
+- python39Packages.pyarrow
+
+  6 packages built successfully:
+
+- arrow-cpp
+- python38Packages.datasets
+- python38Packages.google-cloud-bigquery
+- python38Packages.intake
+- python38Packages.pyarrow
+- thrift
+
+--------
+
+Result of `nixpkgs-review pr 118441` at a054e8b9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- python39Packages.google-cloud-bigquery
+
+  3 packages skipped due to time constraints:
+
+- python39Packages.datasets
+- python39Packages.intake
+- python39Packages.pyarrow
+
+  6 packages built successfully:
+
+- arrow-cpp
+- python38Packages.datasets
+- python38Packages.google-cloud-bigquery
+- python38Packages.intake
+- python38Packages.pyarrow
+- thrift
