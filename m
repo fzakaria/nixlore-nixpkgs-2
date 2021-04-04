@@ -1,35 +1,34 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Update pkgs/development/libraries/libzip/default.nix
-Date: Sun, 04 Apr 2021 14:18:31 +0000
-Message-ID: <118464.patch.e1fcfa01bcd5@nixpkgs.nixlore.dev>
-In-Reply-To: <118464@nixpkgs.nixlore.dev>
-References: <118464@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tflint: 0.25.0 -> 0.26.0
+Date: Sun, 04 Apr 2021 14:21:49 +0000
+Message-ID: <118465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118464/commits/e1fcfa01bcd5f7780da823175f832e953c7befc2
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118465
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libzip/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libzip/default.nix b/pkgs/development/libraries/libzip/default.nix
-index 8e21fac977e4..a3f7f3ef5f6f 100644
---- a/pkgs/development/libraries/libzip/default.nix
-+++ b/pkgs/development/libraries/libzip/default.nix
-@@ -34,9 +34,9 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake perl groff ];
-   propagatedBuildInputs = [ zlib ];
--  buildInputs = (lib.optional withLZMA xz)
--    ++ (lib.optional withBzip2 bzip2)
--    ++ (lib.optional withOpenssl openssl );
-+  buildInputs = lib.optionals withLZMA [ xz ]
-+    ++ lib.optionals withBzip2 [ bzip2 ]
-+    ++ lib.optionals withOpenssl [ openssl ];
- 
-   preCheck = ''
-     # regress/runtest is a generated file
+###### Motivation for this change
+
+https://github.com/terraform-linters/tflint/releases/tag/v0.26.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118465
+base-commit: 68e901c68446539165b19b227f51f7fc2b3655f9
