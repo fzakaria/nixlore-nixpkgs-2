@@ -1,49 +1,31 @@
-From: "quantumpotato" <quantumpotato@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Bad Magic bug running nixos-sd-image-21.05pre279095.31e9d07ed15-aarch64-linux.img onto a Raspberry PI 4
-Date: Sun, 04 Apr 2021 23:52:35 +0000
-Message-ID: <118518@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.gsd: 1.9.3 -> 2.4.1
+Date: Sun, 04 Apr 2021 23:54:08 +0000
+Message-ID: <118519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118518
-X-GitHub-Login: quantumpotato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118519
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Bad magic booting up `nixos-sd-image-21.05pre279095.31e9d07ed15-aarch64-linux.img`
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-sudo dd if=~/Downloads/nixos-sd-image-21.05pre279095.31e9d07ed15-aarch64-linux.img of=/dev/mmcblk0 bs=4096 status=progress
-[sudo] password for home:
-2804445184 bytes (2.8 GB, 2.6 GiB) copied, 1 s, 2.8 GB/s
-712305+0 records in
-712305+0 records out
-2917601280 bytes (2.9 GB, 2.7 GiB) copied, 1.05059 s, 2.8 GB/s
+###### Things done
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
-
-**Screenshots**
-![badmagic](https://user-images.githubusercontent.com/433852/113524820-3eaf6780-957f-11eb-80f3-0d2e0661c771.jpg)
-
-**Additional context**
-`nixos-sd-image-21.03pre262561.581232454fd-aarch64-linux.img of=/dev/mmcblk0` does boot successfully on the Raspberry PI 4.
-So possibly this isn't a huge concern since that other build worked.
-
-**Notify maintainers**
-
-**Metadata**
-N/A won't boot
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/118518
+GitHub: https://github.com/NixOS/nixpkgs/pull/118519
+base-commit: 131299a60ff3db9defb1e84ff4cfa41a07e61ecb
