@@ -1,54 +1,32 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs: 27.1 -> 27.2
-Date: Sun, 04 Apr 2021 16:38:58 +0000
-Message-ID: <118476.patch.ee2dcf059db3@nixpkgs.nixlore.dev>
-In-Reply-To: <118476@nixpkgs.nixlore.dev>
-References: <118476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wpa_supplicant: Enable bgscan 'learn' module
+Date: Sun, 04 Apr 2021 16:42:50 +0000
+Message-ID: <118477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118476/commits/ee2dcf059db39e002a8535ffc5fc5bd7b968dd72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118477
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/emacs/27.nix                |  4 ++--
- .../editors/emacs/tramp-detect-wrapped-gvfsd.patch    | 11 +++++------
- 2 files changed, 7 insertions(+), 8 deletions(-)
+###### Motivation for this change
+Enable learning mode for bgscan
 
-diff --git a/pkgs/applications/editors/emacs/27.nix b/pkgs/applications/editors/emacs/27.nix
-index 8bc65bad8b50..b629c2d21207 100644
---- a/pkgs/applications/editors/emacs/27.nix
-+++ b/pkgs/applications/editors/emacs/27.nix
-@@ -1,6 +1,6 @@
- import ./generic.nix (rec {
--  version = "27.1";
--  sha256 = "0h9f2wpmp6rb5rfwvqwv1ia1nw86h74p7hnz3vb3gjazj67i4k2a";
-+  version = "27.2";
-+  sha256 = "sha256-tKfMTnjmPzeGJOCRkhW5EK9bsqCvyBn60pgnLp9Awbk=";
-   patches = [
-     ./tramp-detect-wrapped-gvfsd.patch
-   ];
-diff --git a/pkgs/applications/editors/emacs/tramp-detect-wrapped-gvfsd.patch b/pkgs/applications/editors/emacs/tramp-detect-wrapped-gvfsd.patch
-index 5af6fcaba8c0..b27dfd47e60e 100644
---- a/pkgs/applications/editors/emacs/tramp-detect-wrapped-gvfsd.patch
-+++ b/pkgs/applications/editors/emacs/tramp-detect-wrapped-gvfsd.patch
-@@ -1,12 +1,11 @@
- diff --git a/lisp/net/tramp-gvfs.el b/lisp/net/tramp-gvfs.el
--index 34a234c..b5a471c 100644
-+index 9e26c8fd6d..fa220e513c 100644
- --- a/lisp/net/tramp-gvfs.el
- +++ b/lisp/net/tramp-gvfs.el
--@@ -122,6 +122,7 @@
-- 	 (tramp-compat-funcall 'dbus-get-unique-name :system)
-- 	 (tramp-compat-funcall 'dbus-get-unique-name :session)
-- 	 (or (tramp-compat-process-running-p "gvfs-fuse-daemon")
-+@@ -125,5 +125,6 @@
-+ 	     ;; for some processes.  Better we don't check.
-+ 	     (<= emacs-major-version 25)
-+ 	     (tramp-compat-process-running-p "gvfs-fuse-daemon")
- +	     (tramp-compat-process-running-p ".gvfsd-fuse-wrapped")
-  	     (tramp-compat-process-running-p "gvfsd-fuse"))))
-    "Non-nil when GVFS is available.")
-- 
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118477
+base-commit: 540199893d51d13f59364471ac245c0a4475d29f
