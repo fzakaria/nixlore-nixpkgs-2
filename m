@@ -1,31 +1,41 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] dash: enable parallel building
-Date: Sun, 04 Apr 2021 18:56:19 +0000
-Message-ID: <118491.patch.91f4afd66a25@nixpkgs.nixlore.dev>
-In-Reply-To: <118491@nixpkgs.nixlore.dev>
-References: <118491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.minio: add certifi
+Date: Sun, 04 Apr 2021 19:10:17 +0000
+Message-ID: <118487.c813084840@nixpkgs.nixlore.dev>
+In-Reply-To: <118487@nixpkgs.nixlore.dev>
+References: <118487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118491/commits/91f4afd66a25c15c28175a112dac8eeac6df16b1
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118487#issuecomment-813084840
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/dash/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 118487` at a528b5b7 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/shells/dash/default.nix b/pkgs/shells/dash/default.nix
-index fedd22c0b4ec..f044c41b73d6 100644
---- a/pkgs/shells/dash/default.nix
-+++ b/pkgs/shells/dash/default.nix
-@@ -29,6 +29,8 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = [ "--with-libedit" ];
- 
-+  enableParallelBuilding = true;
-+
-   meta = with lib; {
-     homepage = "http://gondor.apana.org.au/~herbert/dash/";
-     description = "A POSIX-compliant implementation of /bin/sh that aims to be as small as possible";
+  2 packages marked as broken and skipped:
+
+- python38Packages.rl-coach
+- python39Packages.rl-coach
+
+  3 packages built successfully:
+
+- python38Packages.minio
+- python39Packages.minio
+- sourcehut.gitsrht
+
+--------
+
+Result of `nixpkgs-review pr 118487` at a528b5b7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- python38Packages.rl-coach
+- python39Packages.rl-coach
+
+  3 packages built successfully:
+
+- python38Packages.minio
+- python39Packages.minio
+- sourcehut.gitsrht
