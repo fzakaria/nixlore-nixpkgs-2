@@ -1,27 +1,32 @@
-From: "MagicRB" <MagicRB@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Apache HTTPD module - structrured configuration
-Date: Sun, 04 Apr 2021 08:38:58 +0000
-Message-ID: <118437.rc606768833@nixpkgs.nixlore.dev>
-In-Reply-To: <118437.rc606718010@nixpkgs.nixlore.dev>
-References: <118437@nixpkgs.nixlore.dev> <118437.rc606718010@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shellharden: init at 4.1.2
+Date: Sun, 04 Apr 2021 08:53:51 +0000
+Message-ID: <118451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118437#discussion_r606768833
-X-GitHub-Login: MagicRB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118451
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/apache-httpd2/default.nix b/nixos/modules/services/web-servers/apache-httpd2/default.nix
-> @@ -0,0 +1,123 @@
-> [...]
-> +                  ${pkgs.util-linux}/bin/ipcrm -s $i
-> +                done
-> +            '';
-> +
-> +          serviceConfig = {
-> +            ExecStart = "${pkg}/bin/httpd -f ${httpdConf}";
-> +            ExecStop = "${pkg}/bin/httpd -f ${httpdConf} -k graceful-stop";
-> +            ExecReload = "${pkg}/bin/httpd -f ${httpdConf} -k graceful";
+###### Motivation for this change
+Package [shellharden](https://github.com/anordal/shellharden) for the nixpkgs.
 
-the option itself is called `package` like it should be, `pkg` was copied from the existing implementation, I'm trying to keep the same style as the old one
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118451
+base-commit: 7f46b19d767b9e085c4ee656ed2ee3f25e35e0af
