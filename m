@@ -1,15 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox and Thinderbird misuse `config`
-Date: Sun, 04 Apr 2021 03:12:25 +0000
-Message-ID: <117983.c812962981@nixpkgs.nixlore.dev>
-In-Reply-To: <117983@nixpkgs.nixlore.dev>
-References: <117983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gleam: 0.14.3 -> 0.14.4
+Date: Sun, 04 Apr 2021 05:33:48 +0000
+Message-ID: <118054.c812976654@nixpkgs.nixlore.dev>
+In-Reply-To: <118054@nixpkgs.nixlore.dev>
+References: <118054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117983#issuecomment-812962981
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118054#issuecomment-812976654
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: #58153
+merged in https://github.com/NixOS/nixpkgs/pull/118120
