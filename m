@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document unwritten rule of backporting to stable
-Date: Sun, 04 Apr 2021 11:42:03 +0000
-Message-ID: <118222.c813018777@nixpkgs.nixlore.dev>
-In-Reply-To: <118222@nixpkgs.nixlore.dev>
-References: <118222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.zopfli: 0.1.7 -> 0.1.8
+Date: Sun, 04 Apr 2021 11:44:48 +0000
+Message-ID: <118398.merged.1617536688@nixpkgs.nixlore.dev>
+In-Reply-To: <118398@nixpkgs.nixlore.dev>
+References: <118398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118222#issuecomment-813018777
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118398
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with @veprbl . An outsider cannot judge the trade-off between a functioning system, and a *potentially* more secure system. Potentially, because whether a reported issue is practically exploitable depends on the environment the software runs in.
+Merged into master as 68e901c68446539165b19b227f51f7fc2b3655f9.
