@@ -1,22 +1,32 @@
-From: "jwygoda" <jwygoda@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grafana: add bigquery-grafana plugin
-Date: Sun, 04 Apr 2021 12:48:29 +0000
-Message-ID: <118405.rc606797200@nixpkgs.nixlore.dev>
-In-Reply-To: <118405.rc606701647@nixpkgs.nixlore.dev>
-References: <118405@nixpkgs.nixlore.dev> <118405.rc606701647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] supertag: init at 0.1.4
+Date: Sun, 04 Apr 2021 12:50:11 +0000
+Message-ID: <118458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118405#discussion_r606797200
-X-GitHub-Login: jwygoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118458
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/grafana/plugins/bigquery-grafana/default.nix b/pkgs/servers/monitoring/grafana/plugins/bigquery-grafana/default.nix
-> @@ -0,0 +1,13 @@
-> +{ grafanaPlugin, lib }:
-> +
-> +grafanaPlugin rec {
-> +  pname = "doitintl-bigquery-datasource";
+###### Motivation for this change
+Supertag is a tag-based filesystem, written in Rust, for Linux and MacOS. Merging will close #116279.
 
-Thanks for the feedback. Changed commit message, attr name and dir name.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118458
+base-commit: 5779eac94814f33023c7cdda03b16df291f402a9
