@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] async-profiler: 1.8.4 -> 1.8.5
-Date: Sun, 04 Apr 2021 16:06:08 +0000
-Message-ID: <118473.patch.fc175754626a@nixpkgs.nixlore.dev>
-In-Reply-To: <118473@nixpkgs.nixlore.dev>
-References: <118473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] macchanger: apply patches from Debian
+Date: Sun, 04 Apr 2021 16:09:12 +0000
+Message-ID: <118474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118473/commits/fc175754626a87ae74cc2f3879513a70a797cf96
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118474
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/async-profiler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Gentoo does the same:
+https://gitweb.gentoo.org/repo/gentoo.git/plain/net-analyzer/macchanger/macchanger-1.7.0_p5_p4.ebuild
 
-diff --git a/pkgs/development/tools/async-profiler/default.nix b/pkgs/development/tools/async-profiler/default.nix
-index 3d887d6c8935..d271528de7ef 100644
---- a/pkgs/development/tools/async-profiler/default.nix
-+++ b/pkgs/development/tools/async-profiler/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "async-profiler";
--  version = "1.8.4";
-+  version = "1.8.5";
- 
-   src = fetchFromGitHub {
-     owner = "jvm-profiling-tools";
-     repo = "async-profiler";
-     rev = "v${version}";
--    sha256 = "sha256-R/TFElytq3mBG+jKjb7XlFUqpXBpSZGfbscUdg2vevE=";
-+    sha256 = "sha256-vSBueRNraMgLcaprPsBUriX3WZ7N0UrllnSVLL2F738=";
-   };
- 
-   buildInputs = [ jdk8 ];
+This fixes e.g. https://github.com/alobbs/macchanger/issues/17.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118474
+base-commit: 7d0ba0850fe9f0a520c6c8fb2f5db8f71f323627
