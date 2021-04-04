@@ -1,32 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.python-smarttub: 0.0.19 -> 0.0.21
-Date: Sun, 04 Apr 2021 20:18:45 +0000
-Message-ID: <118504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.python-smarttub: 0.0.19 -> 0.0.21
+Date: Sun, 04 Apr 2021 20:18:46 +0000
+Message-ID: <118504.patch.f78d635e4c03@nixpkgs.nixlore.dev>
+In-Reply-To: <118504@nixpkgs.nixlore.dev>
+References: <118504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118504/commits/f78d635e4c03f21c18da3fd714aa55f84850474a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.0.21
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118504
-base-commit: 7d0ba0850fe9f0a520c6c8fb2f5db8f71f323627
+ pkgs/development/python-modules/python-smarttub/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-smarttub/default.nix b/pkgs/development/python-modules/python-smarttub/default.nix
+index 3e5889b93560..372c12c3599d 100644
+--- a/pkgs/development/python-modules/python-smarttub/default.nix
++++ b/pkgs/development/python-modules/python-smarttub/default.nix
+@@ -13,14 +13,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "python-smarttub";
+-  version = "0.0.19";
++  version = "0.0.21";
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "mdz";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "01i4pvgvpl7inwhy53c6b34pi5zvfiv2scn507j8jdg5cjs04g80";
++    sha256 = "sha256-7phx6CI6sqUCZIUxL6ea25UWAcI3NAz66hIleUfN4bk=";
+   };
+ 
+   propagatedBuildInputs = [
