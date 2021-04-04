@@ -1,27 +1,27 @@
 From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.docx2python: init at unstable-2020-11-15
-Date: Sun, 04 Apr 2021 14:57:47 +0000
-Message-ID: <107299.rc606813055@nixpkgs.nixlore.dev>
-In-Reply-To: <107299.rc546476546@nixpkgs.nixlore.dev>
-References: <107299@nixpkgs.nixlore.dev> <107299.rc546476546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joycond: init at unstable-2021-03-27
+Date: Sun, 04 Apr 2021 15:13:06 +0000
+Message-ID: <107099.rc606815001@nixpkgs.nixlore.dev>
+In-Reply-To: <107099.rc594459447@nixpkgs.nixlore.dev>
+References: <107099@nixpkgs.nixlore.dev> <107099.rc594459447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107299#discussion_r606813055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107099#discussion_r606815001
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/docx2python/default.nix b/pkgs/development/python-modules/docx2python/default.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/pkgs/os-specific/linux/joycond/default.nix b/pkgs/os-specific/linux/joycond/default.nix
+> @@ -0,0 +1,37 @@
 > [...]
-> +    repo = pname;
-> +    rev = "21b2edafc0a01a6cfb73aefc61747a65917e2cad";
-> +    sha256 = "1nwg17ziwm9a2x7yxsscj8zgc1d383ifsk5w7qa2fws6gf627kyi";
-> +  };
+> +  buildInputs = [ libevdev udev ];
 > +
-> +  preCheck = "cd test"; # Tests require the `test/resources` folder to be accessible
-> +  checkInputs = [ pytestCheckHook ];
-> +  disabledTests = [ "test_docx2python.py" "test_docx_context.py" "test_google_docs.py" ]; # Failing tests
+> +  # CMake has hardcoded install paths
+> +  installPhase = ''
+> +    mkdir -p $out/{bin,etc/systemd/system,lib/{udev/rules.d,modules-load.d}}
+> +
+> +    cp ./joycond $out/bin
+> +    cp $src/udev/{89,72}-joycond.rules $out/lib/udev/rules.d
 
-Done :)
+Thanks! I'm not too familiar with udev rules, so i really appreciate this feedback.
