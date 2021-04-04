@@ -1,31 +1,29 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnuradio3_8: remove fetchpatch from inputs (not used)
-Date: Sun, 04 Apr 2021 19:34:52 +0000
-Message-ID: <118496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnuradio3_8: remove fetchpatch from inputs (not used)
+Date: Sun, 04 Apr 2021 19:34:53 +0000
+Message-ID: <118496.patch.667da2996258@nixpkgs.nixlore.dev>
+In-Reply-To: <118496@nixpkgs.nixlore.dev>
+References: <118496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118496/commits/667da2996258b4f5c1fc98f2b1d3cba441a1618b
 X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118496
-base-commit: 7d0ba0850fe9f0a520c6c8fb2f5db8f71f323627
+ pkgs/applications/radio/gnuradio/3.8.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/applications/radio/gnuradio/3.8.nix b/pkgs/applications/radio/gnuradio/3.8.nix
+index 7e2069c346c7..9f90d3c03535 100644
+--- a/pkgs/applications/radio/gnuradio/3.8.nix
++++ b/pkgs/applications/radio/gnuradio/3.8.nix
+@@ -1,6 +1,5 @@
+ { lib, stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , cmake
+ # Remove gcc and python references
+ , removeReferencesTo
