@@ -1,72 +1,33 @@
-From: "Pierre Labadens" <labadens.pierre@gmail.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] free42: add desktop items
-Date: Sun, 04 Apr 2021 15:28:27 +0000
-Message-ID: <118468.patch.37515f7df0e7@nixpkgs.nixlore.dev>
-In-Reply-To: <118468@nixpkgs.nixlore.dev>
-References: <118468@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] curl: add patches for CVE-2021-22876, CVE-2021-22890
+Date: Sun, 04 Apr 2021 15:35:44 +0000
+Message-ID: <118469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118468/commits/37515f7df0e7f5ef6c032ff1b817c17c7dc00752
-X-GitHub-Login: plabadens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118469
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a desktop item for both the `free42bin1 and `free42dec` variant of
-Free42.
----
- pkgs/applications/misc/free42/default.nix | 27 ++++++++++++++++++++++-
- 1 file changed, 26 insertions(+), 1 deletion(-)
+Backport of #118343
 
-diff --git a/pkgs/applications/misc/free42/default.nix b/pkgs/applications/misc/free42/default.nix
-index c48e151e8aeb..51867a6acee7 100644
---- a/pkgs/applications/misc/free42/default.nix
-+++ b/pkgs/applications/misc/free42/default.nix
-@@ -1,6 +1,8 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, makeDesktopItem
-+, copyDesktopItems
- , pkg-config
- , gtk3
- , alsaLib
-@@ -17,7 +19,7 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-Htk2NHgYVL622URx67BUtounAUopLTahaSqfAqd3+ZI=";
-   };
- 
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [ copyDesktopItems pkg-config ];
-   buildInputs = [ gtk3 alsaLib ];
- 
-   postPatch = ''
-@@ -55,6 +57,29 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "com.thomasokken.free42bin";
-+      desktopName = "Free42Bin";
-+      genericName = "Calculator";
-+      exec = "free42bin";
-+      type = "Application";
-+      comment = meta.description;
-+      categories = "Utility;Calculator;";
-+      terminal = "false";
-+    })
-+    (makeDesktopItem {
-+      name = "com.thomasokken.free42dec";
-+      desktopName = "Free42Dec";
-+      genericName = "Calculator";
-+      exec = "free42dec";
-+      type = "Application";
-+      comment = meta.description;
-+      categories = "Utility;Calculator;";
-+      terminal = "false";
-+    })
-+  ];
-+
-   meta = with lib; {
-     homepage = "https://github.com/thomasokken/free42";
-     description = "A software clone of HP-42S Calculator";
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118469
+base-commit: 67fe7b4b81486e197a0d4e2ec48d9e5d1fd20cce
