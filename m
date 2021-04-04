@@ -1,27 +1,35 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloud-hypervisor: 0.8.0 -> 0.14.1
-Date: Sun, 04 Apr 2021 22:43:13 +0000
-Message-ID: <118497.rc606862981@nixpkgs.nixlore.dev>
-In-Reply-To: <118497.rc606854760@nixpkgs.nixlore.dev>
-References: <118497@nixpkgs.nixlore.dev> <118497.rc606854760@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_devilutionx:_remove_not_required_enableParallelBuil?= =?utf-8?q?ding,_move_unstabl=E2=80=A6?=
+Date: Sun, 04 Apr 2021 22:45:26 +0000
+Message-ID: <118513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118497#discussion_r606862981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118513
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/cloud-hypervisor/default.nix b/pkgs/applications/virtualization/cloud-hypervisor/default.nix
-> @@ -1,28 +1,27 @@
-> [...]
->      homepage = "https://github.com/cloud-hypervisor/cloud-hypervisor";
->      description = "Open source Virtual Machine Monitor (VMM) that runs on top of KVM";
->      changelog = "https://github.com/cloud-hypervisor/cloud-hypervisor/releases/tag/v${version}";
->      license = with licenses; [ asl20 bsd3 ];
-> -    maintainers = with maintainers; [ offline ];
-> -    platforms = [ "x86_64-linux" ];
-> +    maintainers = with maintainers; [ offline qyliss ];
-> +    platforms = [ "aarch64-linux" "x86_64-linux" ];
+…e to version number
 
-Thanks for clarifying.
+###### Motivation for this change
+
+cleanup after https://github.com/NixOS/nixpkgs/pull/101633
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118513
+base-commit: 60d4ac8280338495f03803628a49cf042cbabfa6
