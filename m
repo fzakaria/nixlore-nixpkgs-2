@@ -1,17 +1,21 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "roedals" <roedals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] joycond: init at unstable-2021-03-27
-Date: Sun, 04 Apr 2021 15:16:50 +0000
-Message-ID: <107099.c813050307@nixpkgs.nixlore.dev>
-In-Reply-To: <107099@nixpkgs.nixlore.dev>
-References: <107099@nixpkgs.nixlore.dev>
+Date: Sun, 04 Apr 2021 16:13:01 +0000
+Message-ID: <107099.rc606822174@nixpkgs.nixlore.dev>
+In-Reply-To: <107099.patch.b47a5fd5448c@nixpkgs.nixlore.dev>
+References: <107099@nixpkgs.nixlore.dev> <107099.patch.b47a5fd5448c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107099#issuecomment-813050307
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107099#discussion_r606822174
+X-GitHub-Login: roedals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You also probably want to patch the `joycond.service` file since it hardcodes the path to the joycond executable.
+> diff --git a/pkgs/os-specific/linux/joycond/default.nix b/pkgs/os-specific/linux/joycond/default.nix
+> @@ -0,0 +1,37 @@
+> +{ lib, stdenv, fetchFromGitHub, cmake, pkgconfig, libevdev, udev }:
 
-I am already doing this though, see this: https://github.com/NixOS/nixpkgs/blob/e47e2659400b69330123a080f876038f9e8a09e6/pkgs/os-specific/linux/joycond/default.nix#L26
+```suggestion
+{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, libevdev, udev }:
+```
