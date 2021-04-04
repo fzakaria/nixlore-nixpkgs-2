@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linuxPackages.isgx: init at 2.11
-Date: Wed, 31 Mar 2021 23:33:39 +0000
-Message-ID: <109013.merged.1617233619@nixpkgs.nixlore.dev>
-In-Reply-To: <109013@nixpkgs.nixlore.dev>
-References: <109013@nixpkgs.nixlore.dev>
+Subject: Re: New reproducibility NIX_CFLAGS_COMPILE breaks ccache caching
+Date: Sun, 04 Apr 2021 04:13:28 +0000
+Message-ID: <109033.c812968192@nixpkgs.nixlore.dev>
+In-Reply-To: <109033@nixpkgs.nixlore.dev>
+References: <109033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109013
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109033#issuecomment-812968192
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72e1e3177364cab322746760738350301eb64788.
+The solution referenced by the lean4 package works to trim out the `-frandom-seed`.
