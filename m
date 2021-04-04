@@ -1,17 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging] tracker: 3.0.3 -> 3.1.1
-Date: Sun, 04 Apr 2021 07:01:34 +0000
-Message-ID: <118365.c812985292@nixpkgs.nixlore.dev>
-In-Reply-To: <118365@nixpkgs.nixlore.dev>
-References: <118365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pmbootstrap: init at 1.30.0
+Date: Sun, 04 Apr 2021 07:02:39 +0000
+Message-ID: <118444.rc606758270@nixpkgs.nixlore.dev>
+In-Reply-To: <118444.patch.ea3137a66b37@nixpkgs.nixlore.dev>
+References: <118444@nixpkgs.nixlore.dev> <118444.patch.ea3137a66b37@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118365#issuecomment-812985292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118444#discussion_r606758270
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I understand why it going staging -- due amount of changes, but also I feel master won't able build w/o it
+> diff --git a/pkgs/tools/misc/pmbootstrap/default.nix b/pkgs/tools/misc/pmbootstrap/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description =
+> +      "Sophisticated chroot/build/flash tool to develop and install postmarketOS";
+> +    homepage = "https://gitlab.com/postmarketOS/pmbootstrap";
+> +    license = licenses.gpl3;
 
-We can't merge 5000+ rebuilds into master.
+gpl3Only or gpl3Plus?
