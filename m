@@ -1,19 +1,24 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging] tracker: 3.0.3 -> 3.1.1
-Date: Sun, 04 Apr 2021 13:40:35 +0000
-Message-ID: <118365.c813035272@nixpkgs.nixlore.dev>
-In-Reply-To: <118365@nixpkgs.nixlore.dev>
-References: <118365@nixpkgs.nixlore.dev>
+Subject: Create opensnitch nixos module
+Date: Sun, 04 Apr 2021 13:48:17 +0000
+Message-ID: <118463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118365#issuecomment-813035272
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118463
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I understand why it going staging -- due amount of changes, but also I feel master won't able build w/o it
-> 
-> We can't merge 5000+ rebuilds into master.
+## Issue description
 
-5k not-builds I believe.
+A package for opensnitch was added in https://github.com/NixOS/nixpkgs/pull/117893, but it is not easy to use.
+
+There is a How To from @onny: https://blog.project-insanity.org/2021/04/01/setup-opensnitch-on-nixos/
+
+It would be great to have a nixos module to set it up.
+
+cc @raboof
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/118463
