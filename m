@@ -1,19 +1,16 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.manhole: 1.6.0 -> 1.7.0
-Date: Sat, 03 Apr 2021 22:10:57 +0000
-Message-ID: <117700.r627489469@nixpkgs.nixlore.dev>
-In-Reply-To: <117700@nixpkgs.nixlore.dev>
-References: <117700@nixpkgs.nixlore.dev>
+Subject: Re: Firefox and Thinderbird misuse `config`
+Date: Sun, 04 Apr 2021 03:02:18 +0000
+Message-ID: <117983.c812961946@nixpkgs.nixlore.dev>
+In-Reply-To: <117983@nixpkgs.nixlore.dev>
+References: <117983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117700#pullrequestreview-627489469
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117983#issuecomment-812961946
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I tested the manhole and grab-site builds on NixOS master, and confirmed that grab-site still runs with the updated manhole.
-
-Reviewed-by: ivan <ivan@users.noreply.github.com>
+I have understood the problem. We cannot detect the system locale via `config.i18n.defaultLocale`. So, what should we do?
+I personally (mis)use `~/.nixpkgs/config.nix` to set `i18n.defaultLocale` for the packages.
