@@ -1,27 +1,38 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pschyska" <pschyska@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Move TODO aliases to aliases.nix
-Date: Sun, 04 Apr 2021 09:47:17 +0000
-Message-ID: <116335.rc606776471@nixpkgs.nixlore.dev>
-In-Reply-To: <116335.rc593946146@nixpkgs.nixlore.dev>
-References: <116335@nixpkgs.nixlore.dev> <116335.rc593946146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak: attempt to fix flatpak-spawn --clear-env
+Date: Sun, 04 Apr 2021 13:36:46 +0000
+Message-ID: <116236.c813034638@nixpkgs.nixlore.dev>
+In-Reply-To: <116236@nixpkgs.nixlore.dev>
+References: <116236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116335#discussion_r606776471
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116236#issuecomment-813034638
+X-GitHub-Login: pschyska
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -803,11 +809,13 @@ mapAliases ({
-> [...]
->    xv = xxv; # added 2020-02-22
-> +  yacc = bison; # moved from top-level 2021-03-14
->    youtubeDL = youtube-dl;  # added 2014-10-26
->    ytop = throw "ytop has been abandoned by upstream. Consider switching to bottom instead";
->    yubikey-neo-manager = throw "yubikey-neo-manager has been removed because it was broken. Use yubikey-manager-qt instead."; # added 2021-03-08
->    yuzu = yuzu-mainline; # added 2021-01-25
->    zdfmediathk = mediathekview; # added 2019-01-19
-> +
+I simplified my expression in accordance with the updates in this branch by using fetchpatch:
 
-Alright, a better suggestion: Make one PR per alias. 237 changed files is too much to review.
+```configuration.nix
+{
+  nixpkgs.overlays = [
+    (self: super: {
+      flatpak = super.flatpak.overrideAttrs (old: {
+        patches = (old.patches or [ ]) ++ [
+          # https://github.com/NixOS/nixpkgs/pull/116236
+          # Hardcode flatpak binary path for flatpak-spawn.
+          # When calling the portal’s Spawn command with FLATPAK_SPAWN_FLAGS_CLEAR_ENV flag,
+          # it will clear environment, including PATH, making the flatpak run fail.
+          # https://github.com/flatpak/flatpak/pull/4174
+          (super.fetchpatch {
+            url =
+              "https://github.com/flatpak/flatpak/commit/5283de04e8f32709939e4f8f4c1112032fe53fa9.patch";
+            sha256 = "gOX/sGupAE7Yg3MVrMhFXzWHpFn+izVyjtkuPzIckuY=";
+          })
+        ];
+      });
+    })
+  ];
+}
+```
