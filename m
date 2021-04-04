@@ -1,17 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] haskell-modules: Fixes build for beam-* and postgresql-simple-migration
-Date: Sun, 04 Apr 2021 11:49:06 +0000
-Message-ID: <118434.c813019627@nixpkgs.nixlore.dev>
-In-Reply-To: <118434@nixpkgs.nixlore.dev>
-References: <118434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Apache HTTPD module - structrured configuration
+Date: Sun, 04 Apr 2021 12:06:25 +0000
+Message-ID: <118437.rc606792241@nixpkgs.nixlore.dev>
+In-Reply-To: <118437.rc606718010@nixpkgs.nixlore.dev>
+References: <118437@nixpkgs.nixlore.dev> <118437.rc606718010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118434#issuecomment-813019627
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118437#discussion_r606792241
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Let me know if we should still attach a "Needed till next beam's release" note though.
+> diff --git a/nixos/modules/services/web-servers/apache-httpd2/default.nix b/nixos/modules/services/web-servers/apache-httpd2/default.nix
+> @@ -0,0 +1,123 @@
+> [...]
+> +                  ${pkgs.util-linux}/bin/ipcrm -s $i
+> +                done
+> +            '';
+> +
+> +          serviceConfig = {
+> +            ExecStart = "${pkg}/bin/httpd -f ${httpdConf}";
+> +            ExecStop = "${pkg}/bin/httpd -f ${httpdConf} -k graceful-stop";
+> +            ExecReload = "${pkg}/bin/httpd -f ${httpdConf} -k graceful";
 
-Grouping them together and adding a comment like “beam overrides are needed until the next release (current is 0.9.0.0)” would be great, yeah!
+The existing module is very old and doesn't follow modern conventions. If you're entirely rewriting then feel free to abandon older style if out of date.
