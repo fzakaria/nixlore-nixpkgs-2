@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exa: unstable-2021-01-14 -> 0.10.0
-Date: Sun, 04 Apr 2021 02:26:07 +0000
-Message-ID: <118420.merged.1617503167@nixpkgs.nixlore.dev>
-In-Reply-To: <118420@nixpkgs.nixlore.dev>
-References: <118420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aqualogic: 2.5 -> 2.6
+Date: Sun, 04 Apr 2021 02:26:36 +0000
+Message-ID: <118433.merged.1617503196@nixpkgs.nixlore.dev>
+In-Reply-To: <118433@nixpkgs.nixlore.dev>
+References: <118433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118433
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6a132c53b089dd4ae0dc31913f0483373418f15.
+Merged into master as 851caf313504d2dbdc7fb37fe5fd8d866641d954.
