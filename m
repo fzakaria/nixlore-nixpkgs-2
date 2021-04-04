@@ -1,34 +1,45 @@
-From: "bramd" <bramd@users.noreply.github.com>
+From: "corpix" <corpix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] brltty: 6.1 -> 6.3; nixos/brltty: use upstream units
-Date: Sat, 03 Apr 2021 21:05:25 +0000
-Message-ID: <114745.c812925279@nixpkgs.nixlore.dev>
-In-Reply-To: <114745@nixpkgs.nixlore.dev>
-References: <114745@nixpkgs.nixlore.dev>
+Subject: Re: Racket 8.0 CS: Can't build executables
+Date: Sun, 04 Apr 2021 01:05:35 +0000
+Message-ID: <114993.c812951247@nixpkgs.nixlore.dev>
+In-Reply-To: <114993@nixpkgs.nixlore.dev>
+References: <114993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114745#issuecomment-812925279
-X-GitHub-Login: bramd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114993#issuecomment-812951247
+X-GitHub-Login: corpix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Another issue is that the SupplementaryGroups for the brltty units contains
-> > pulse-access
-> 
-> This is a group to control access to a system wide pulseaudio server, which is
-> not the usual way to run pulseaudio (it's actually not recommended). In NixOS
-> this doesn't seem to work currently: #114399. Anyway, I don't think pulseaudio
-> is a requirement (and system wide even more so) and this shouldn't be an error:
-> this should be reported upstream.
+Found this while debugging https://github.com/racket/racket/blob/v8.0/racket/collects/compiler/find-exe.rkt#L28
+`exe` equals to `/nix/store/gc91wvmdf62fkdgpr7pw36drhz62vz6y-racket-8.0/bin/racketcs` on my system which is not presented under `bin/` of racket derivation.
+But I can not understand why it behaves like this at the moment.
 
-Based on BRLTTY's docs and mailing list archive, the idea here is that a user might want to run a system-wide Pulseaudio daemon to have seamless BRLTTY speech/audio output in a real text console as well as in a graphical environment. BRLTTY itself does not interface directly to Pulseaudio and will just output to ALSA, which Pulse emulates. Since this is not really recommended/supported, this would be a custom setup by the user anyway. You might argue that NixOS should create this group if the systemwide option for Pulse is enabled, which is not the behavior now. If that was the case, we could conditionally enable this additional group membership. For now I commented it out.
+UPD: Probably this is the root of the problem https://github.com/racket/racket/blob/v8.0/racket/collects/setup/variant.rkt#L27
+`plain-variant` is `3m` on NixOS and `cs` in Racket docker container (`docker pull racket/racket:8.0-full`).
+```console
+user@nixos $ strings /nix/store/gc91wvmdf62fkdgpr7pw36drhz62vz6y-racket-8.0/bin/racket | grep bINARy
+user@nixos $ strings /nix/store/gc91wvmdf62fkdgpr7pw36drhz62vz6y-racket-8.0/bin/.racket-wrapped | grep bINARy
+bINARy tYPe:zis
 
-> > It seems some generic USB device identifiers are commented in the udev rules
-> 
-> We should probably ask about this too.
+user@docker $ strings /usr/bin/racket | grep bINARy
+bINARy tYPe:zis
+```
+Here is a messy example script which could be used to reproduce and debug the problem https://gist.github.com/corpix/b43d3a23b4d2e5a73b5a33edf14f6905
 
-Based on commit history and old mailing list posts the idea here is that the default option is very safe to just drop in a system. So, it will not mess with any other devices that match these generic identifiers, such as the FTDI usb-serial converters. Some distributions include this in their base installation, so most braille displays can work out of the box when plugged in. I think it is reasonable to be a bit more unsafe and include these braille devices, since the user asked to enable braille support explicitly. I changed the make options to do this. If we ever want to include this in NixOS live CDs/base installations, which would ease the installation dramatically for braille display users, we might want to use the safe version without the generic identifiers and add an option to switch between these versions.
+And it's output on NixOS and in docker:
+```console
+user@nixos $ racket racket-cs-nixos-problem.rkt
+(plain-variant f /nix/store/gc91wvmdf62fkdgpr7pw36drhz62vz6y-racket-8.0/bin/racket)
+(exe /nix/store/gc91wvmdf62fkdgpr7pw36drhz62vz6y-racket-8.0/bin/racketcs (cross-system-type) unix mred? #f variant cs (get-cs-suffix) #f (force plain-variant) 3m (cross-installation?) #f (variant-suffix variant #f) cs)
+find-exe: can't find Racket executable for variant cs
+  context...:
+   body of "/home/user/.../racket-cs-nixos-problem.rkt"
 
-Speaking of options, would it be a good idea to rename the enabled option? We are not really just enabling/disabling a service anymore. Shouldn't it be something like `hardware.braille.enable`?
-
-I did not change the option naming, but sent a PR to you containing the other changes.
+user@docker $ racket racket-cs-nixos-problem.rkt
+(plain-variant f /usr/bin/racket)
+(exe /usr/bin/racket (cross-system-type) unix mred? #f variant cs (get-cs-suffix) #f (force plain-variant) cs (cross-installation?) #f (variant-suffix variant #f) )
+#<path:/usr/bin/racket>
+```
+Conclusion: Racket fails to correctly detect it's variant because it detects it by matching a string in it's own binary, it matches substring against a wrapper script in nixpkgs.
