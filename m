@@ -1,24 +1,31 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Create opensnitch nixos module
-Date: Sun, 04 Apr 2021 13:48:17 +0000
-Message-ID: <118463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duplicity: reduce closure size
+Date: Sun, 04 Apr 2021 13:49:28 +0000
+Message-ID: <118459.c813036628@nixpkgs.nixlore.dev>
+In-Reply-To: <118459@nixpkgs.nixlore.dev>
+References: <118459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118463
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118459#issuecomment-813036628
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Result of `nixpkgs-review pr 118459` at d2076566 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-A package for opensnitch was added in https://github.com/NixOS/nixpkgs/pull/117893, but it is not easy to use.
+  3 packages built successfully:
 
-There is a How To from @onny: https://blog.project-insanity.org/2021/04/01/setup-opensnitch-on-nixos/
+- deja-dup
+- duplicity
+- duply
 
-It would be great to have a nixos module to set it up.
+--------
 
-cc @raboof
+Result of `nixpkgs-review pr 118459` at d2076566 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/118463
+  3 packages built successfully:
+
+- deja-dup
+- duplicity
+- duply
