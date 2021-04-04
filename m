@@ -1,17 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: remove xen_dom0 feature entirely
-Date: Sun, 04 Apr 2021 19:17:26 +0000
-Message-ID: <118467.c813085741@nixpkgs.nixlore.dev>
-In-Reply-To: <118467@nixpkgs.nixlore.dev>
-References: <118467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] macchanger: apply patches from Debian
+Date: Sun, 04 Apr 2021 19:33:38 +0000
+Message-ID: <118474.c813087949@nixpkgs.nixlore.dev>
+In-Reply-To: <118474@nixpkgs.nixlore.dev>
+References: <118474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118467#issuecomment-813085741
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118474#issuecomment-813087949
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aarch64 tests timed out...
+> Would be an alternative to just drop the program?
 
-What should we do about that?
+It's working just fine and kinda useful. Do you know of an alternative with the same features?
