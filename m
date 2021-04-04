@@ -1,24 +1,15 @@
-From: "aaronjanse" <aaronjanse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: package request: couchbase
-Date: Sun, 04 Apr 2021 21:56:45 +0000
-Message-ID: <118510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-domain-exporter: init at 1.10.0
+Date: Sun, 04 Apr 2021 22:00:22 +0000
+Message-ID: <118505.c813105689@nixpkgs.nixlore.dev>
+In-Reply-To: <118505@nixpkgs.nixlore.dev>
+References: <118505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118510
-X-GitHub-Login: aaronjanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118505#issuecomment-813105689
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-[Couchbase](https://www.couchbase.com/) is a document-oriented database.
-
-**Metadata**
-
-* homepage URL: https://www.couchbase.com/
-* source URL: https://github.com/couchbase/manifest
-* license: apache
-* platforms: linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/118510
+WFM macos 10.14, linux x86_64, nixos test passes.
