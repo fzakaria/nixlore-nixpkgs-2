@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "aaschmid" <aaschmid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Apache HTTPD module - structrured configuration
-Date: Sun, 04 Apr 2021 13:58:38 +0000
-Message-ID: <118437.c813037849@nixpkgs.nixlore.dev>
-In-Reply-To: <118437@nixpkgs.nixlore.dev>
-References: <118437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rmlint: darwin.support
+Date: Sun, 04 Apr 2021 13:58:48 +0000
+Message-ID: <118461.c813037877@nixpkgs.nixlore.dev>
+In-Reply-To: <118461@nixpkgs.nixlore.dev>
+References: <118461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118437#issuecomment-813037849
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118461#issuecomment-813037877
+X-GitHub-Login: aaschmid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse more like nixos/rfcs#42 which has motivation independent of portability of structured configs
+Is there a different solution to make `libintl` available using `scons`? I at least have not found anything searching the internet...
