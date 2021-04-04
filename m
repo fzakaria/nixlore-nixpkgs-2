@@ -1,25 +1,40 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuradio3_8: 3.8.2.0 -> 3.8.3.0
-Date: Sun, 04 Apr 2021 18:24:06 +0000
-Message-ID: <118347.rc606837005@nixpkgs.nixlore.dev>
-In-Reply-To: <118347.patch.525420ef36e5@nixpkgs.nixlore.dev>
-References: <118347@nixpkgs.nixlore.dev> <118347.patch.525420ef36e5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-make: 0.32.15 -> 0.32.16
+Date: Sun, 04 Apr 2021 18:30:11 +0000
+Message-ID: <118480.c813079164@nixpkgs.nixlore.dev>
+In-Reply-To: <118480@nixpkgs.nixlore.dev>
+References: <118480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118347#discussion_r606837005
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118480#issuecomment-813079164
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/gnuradio/3.8.nix b/pkgs/applications/radio/gnuradio/3.8.nix
-> @@ -262,23 +267,4 @@ stdenv.mkDerivation rec {
->        ${removeReferencesTo}/bin/remove-references-to -t ${python} $out/lib/cmake/gnuradio/GnuradioConfig.cmake
->      ''
->    ;
-> -  patches = [
-> -    # Don't install python referencing files if python support is disabled.
-> -    # See: https://github.com/gnuradio/gnuradio/pull/3839
-> -    (fetchpatch {
+Result of `nixpkgs-review pr 118480` at 9a3bd785 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please remove fetchpatch from inputs.
+  1 package built successfully:
+
+- cargo-make
+
+  2 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `runCommand`.
+Near pkgs/development/tools/rust/cargo-make/default.nix:1:26:
+```
+  |
+1 | { lib, stdenv, fetchurl, runCommand, fetchCrate, rustPlatform, Security, openssl, pkg-config
+  |                          ^
+```
+- warning: unused-argument
+
+Unused argument: `fetchurl`.
+Near pkgs/development/tools/rust/cargo-make/default.nix:1:16:
+```
+  |
+1 | { lib, stdenv, fetchurl, runCommand, fetchCrate, rustPlatform, Security, openssl, pkg-config
+  |                ^
+```
