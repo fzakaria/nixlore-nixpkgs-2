@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mousai: init at 0.3.1
-Date: Sun, 04 Apr 2021 21:15:52 +0000
-Message-ID: <118498.rc606854715@nixpkgs.nixlore.dev>
-In-Reply-To: <118498.patch.1e4829a7859c@nixpkgs.nixlore.dev>
-References: <118498@nixpkgs.nixlore.dev> <118498.patch.1e4829a7859c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-hypervisor: 0.8.0 -> 0.14.1
+Date: Sun, 04 Apr 2021 21:16:26 +0000
+Message-ID: <118497.rc606854760@nixpkgs.nixlore.dev>
+In-Reply-To: <118497.patch.3b6fce67f753@nixpkgs.nixlore.dev>
+References: <118497@nixpkgs.nixlore.dev> <118497.patch.3b6fce67f753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118498#discussion_r606854715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118497#discussion_r606854760
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/mousai/default.nix b/pkgs/applications/audio/mousai/default.nix
-> @@ -0,0 +1,66 @@
+> diff --git a/pkgs/applications/virtualization/cloud-hypervisor/default.nix b/pkgs/applications/virtualization/cloud-hypervisor/default.nix
+> @@ -1,28 +1,27 @@
 > [...]
-> +  ] ++ (with gst_all_1; [
-> +    gstreamer
-> +    gst-plugins-good
-> +    gst-plugins-ugly
-> +    gst-plugins-base
-> +  ]);
-> +
-> +  propagatedBuildInputs = with python3.pkgs; [
+>      homepage = "https://github.com/cloud-hypervisor/cloud-hypervisor";
+>      description = "Open source Virtual Machine Monitor (VMM) that runs on top of KVM";
+>      changelog = "https://github.com/cloud-hypervisor/cloud-hypervisor/releases/tag/v${version}";
+>      license = with licenses; [ asl20 bsd3 ];
+> -    maintainers = with maintainers; [ offline ];
+> -    platforms = [ "x86_64-linux" ];
+> +    maintainers = with maintainers; [ offline qyliss ];
+> +    platforms = [ "aarch64-linux" "x86_64-linux" ];
 
-Wrapping the binaries is preferred.
+Maybe linux is just fine.
