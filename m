@@ -1,27 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Move TODO aliases to aliases.nix
-Date: Sat, 03 Apr 2021 23:37:03 +0000
-Message-ID: <116335.rc606723218@nixpkgs.nixlore.dev>
-In-Reply-To: <116335.rc593946146@nixpkgs.nixlore.dev>
-References: <116335@nixpkgs.nixlore.dev> <116335.rc593946146@nixpkgs.nixlore.dev>
+Subject: Re: Status of macOS
+Date: Sun, 04 Apr 2021 00:48:54 +0000
+Message-ID: <116341.c812949286@nixpkgs.nixlore.dev>
+In-Reply-To: <116341@nixpkgs.nixlore.dev>
+References: <116341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116335#discussion_r606723218
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116341#issuecomment-812949286
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -803,11 +809,13 @@ mapAliases ({
-> [...]
->    xv = xxv; # added 2020-02-22
-> +  yacc = bison; # moved from top-level 2021-03-14
->    youtubeDL = youtube-dl;  # added 2014-10-26
->    ytop = throw "ytop has been abandoned by upstream. Consider switching to bottom instead";
->    yubikey-neo-manager = throw "yubikey-neo-manager has been removed because it was broken. Use yubikey-manager-qt instead."; # added 2021-03-08
->    yuzu = yuzu-mainline; # added 2021-01-25
->    zdfmediathk = mediathekview; # added 2019-01-19
-> +
+Another minor thing that is broken because of this is zig [see PR](https://github.com/NixOS/nixpkgs/pull/94559)
+(it's probably not a priority but just adding it here for consideration)
 
-This is really bikeshedding.
+Regarding Apple SDK
+Personally I would vote for the functional approach that you mentioned.
+Packaging every version of the sdk and letting every package define the minimum version they require.
+The only problem I see with that approach would be potentially for Big Sur users, if they need to override every package they install to define the sdk they need, it could quickly get tedious.
+I think the main thing that will decide this is, do we know what the impact on the hydra builds this would have? Would this be possible or is it something that would not get feasible past a certain number of package?
