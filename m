@@ -1,31 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duplicity: reduce closure size
-Date: Sun, 04 Apr 2021 13:49:28 +0000
-Message-ID: <118459.c813036628@nixpkgs.nixlore.dev>
-In-Reply-To: <118459@nixpkgs.nixlore.dev>
-References: <118459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hdf5: make possible to use the v1.10 API
+Date: Sun, 04 Apr 2021 13:55:13 +0000
+Message-ID: <118454.c813037454@nixpkgs.nixlore.dev>
+In-Reply-To: <118454@nixpkgs.nixlore.dev>
+References: <118454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118459#issuecomment-813036628
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118454#issuecomment-813037454
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118459` at d2076566 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- deja-dup
-- duplicity
-- duply
-
---------
-
-Result of `nixpkgs-review pr 118459` at d2076566 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- deja-dup
-- duplicity
-- duply
+In case we won't figure out (within a day or two, so staging-next can proceed), the alternative is to keep 1.11 in just for pandas.
