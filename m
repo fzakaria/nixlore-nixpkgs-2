@@ -1,53 +1,27 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "MagicRB" <MagicRB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.printbox:_0.4_=E2=86=92_0.5?=
-Date: Sun, 04 Apr 2021 08:33:59 +0000
-Message-ID: <118450.patch.9227edefebeb@nixpkgs.nixlore.dev>
-In-Reply-To: <118450@nixpkgs.nixlore.dev>
-References: <118450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Apache HTTPD module - structrured configuration
+Date: Sun, 04 Apr 2021 08:38:58 +0000
+Message-ID: <118437.rc606768833@nixpkgs.nixlore.dev>
+In-Reply-To: <118437.rc606718010@nixpkgs.nixlore.dev>
+References: <118437@nixpkgs.nixlore.dev> <118437.rc606718010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118450/commits/9227edefebeba043811b0965a9f72940a856abdc
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118437#discussion_r606768833
+X-GitHub-Login: MagicRB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/printbox/default.nix            | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+> diff --git a/nixos/modules/services/web-servers/apache-httpd2/default.nix b/nixos/modules/services/web-servers/apache-httpd2/default.nix
+> @@ -0,0 +1,123 @@
+> [...]
+> +                  ${pkgs.util-linux}/bin/ipcrm -s $i
+> +                done
+> +            '';
+> +
+> +          serviceConfig = {
+> +            ExecStart = "${pkg}/bin/httpd -f ${httpdConf}";
+> +            ExecStop = "${pkg}/bin/httpd -f ${httpdConf} -k graceful-stop";
+> +            ExecReload = "${pkg}/bin/httpd -f ${httpdConf} -k graceful";
 
-diff --git a/pkgs/development/ocaml-modules/printbox/default.nix b/pkgs/development/ocaml-modules/printbox/default.nix
-index f2bbfdcec18a..04361de72221 100644
---- a/pkgs/development/ocaml-modules/printbox/default.nix
-+++ b/pkgs/development/ocaml-modules/printbox/default.nix
-@@ -1,21 +1,24 @@
--{ lib, fetchFromGitHub, buildDunePackage, uucp, uutf }:
-+{ lib, fetchFromGitHub, buildDunePackage, ocaml, uucp, uutf, mdx }:
- 
- buildDunePackage rec {
-   pname = "printbox";
--  version = "0.4";
-+  version = "0.5";
- 
--  minimumOCamlVersion = "4.05";
-+  useDune2 = true;
-+
-+  minimumOCamlVersion = "4.03";
- 
-   src = fetchFromGitHub {
-     owner = "c-cube";
-     repo = pname;
-     rev = version;
--    sha256 = "0bq2v37v144i00h1zwyqhkfycxailr245n97yff0f7qnidxprix0";
-+    sha256 = "099yxpp7d9bms6dwzp9im7dv1qb801hg5rx6awpx3rpfl4cvqfn2";
-   };
- 
--  checkInputs = lib.optionals doCheck [ uucp uutf ];
-+  checkInputs = [ uucp uutf mdx.bin ];
- 
--  doCheck = true;
-+  # mdx is not available for OCaml < 4.07
-+  doCheck = lib.versionAtLeast ocaml.version "4.07";
- 
-   meta = {
-     homepage = "https://github.com/c-cube/printbox/";
+the option itself is called `package` like it should be, `pkg` was copied from the existing implementation, I'm trying to keep the same style as the old one
