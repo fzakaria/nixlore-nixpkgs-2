@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crlfuzz: 1.4.0 -> 1.4.1
-Date: Sun, 04 Apr 2021 18:09:26 +0000
-Message-ID: <118486.merged.1617559766@nixpkgs.nixlore.dev>
-In-Reply-To: <118486@nixpkgs.nixlore.dev>
-References: <118486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chezmoi: 2.0.7 -> 2.0.8
+Date: Sun, 04 Apr 2021 18:12:33 +0000
+Message-ID: <118482.c813076076@nixpkgs.nixlore.dev>
+In-Reply-To: <118482@nixpkgs.nixlore.dev>
+References: <118482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118482#issuecomment-813076076
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d0ba0850fe9f0a520c6c8fb2f5db8f71f323627.
+Result of `nixpkgs-review pr 118482` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- chezmoi
