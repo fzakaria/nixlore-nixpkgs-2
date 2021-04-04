@@ -1,33 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nginx: use http 1.1 in "recommended" proxySettings
-Date: Sun, 04 Apr 2021 05:53:15 +0000
-Message-ID: <118445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nginx: use http 1.1 in "recommended" proxySettings
+Date: Sun, 04 Apr 2021 05:53:16 +0000
+Message-ID: <118445.patch.fb9a2414dc5c@nixpkgs.nixlore.dev>
+In-Reply-To: <118445@nixpkgs.nixlore.dev>
+References: <118445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118445/commits/fb9a2414dc5c06e9014909edcab9c77156d7e09f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This allows http keep-alive by default which requires http 1.1.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118445
-base-commit: 354703e66fb39a3e33ce998814a8fa46021670d8
+ nixos/modules/services/web-servers/nginx/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index f011b5272389..05dd841a221a 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -157,7 +157,7 @@ let
+         proxy_connect_timeout   60;
+         proxy_send_timeout      60;
+         proxy_read_timeout      60;
+-        proxy_http_version      1.0;
++        proxy_http_version      1.1;
+         include ${recommendedProxyConfig};
+       ''}
+ 
