@@ -1,17 +1,27 @@
-From: "nbren12" <nbren12@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python37Packages.tensorflow-bin_2: fix tensorflow-bin_2 on mac
-Date: Sun, 04 Apr 2021 07:34:07 +0000
-Message-ID: <116496.c812988839@nixpkgs.nixlore.dev>
-In-Reply-To: <116496@nixpkgs.nixlore.dev>
-References: <116496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Move TODO aliases to aliases.nix
+Date: Sun, 04 Apr 2021 09:47:17 +0000
+Message-ID: <116335.rc606776471@nixpkgs.nixlore.dev>
+In-Reply-To: <116335.rc593946146@nixpkgs.nixlore.dev>
+References: <116335@nixpkgs.nixlore.dev> <116335.rc593946146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116496#issuecomment-812988839
-X-GitHub-Login: nbren12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116335#discussion_r606776471
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer @SuperSandro2000 This fixes several important python packages on darwin, and your last review comments, which I addressed, were mostly of an aesthetic nature...I would’ve been okay with you manually applying those changes when I had your attention.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -803,11 +809,13 @@ mapAliases ({
+> [...]
+>    xv = xxv; # added 2020-02-22
+> +  yacc = bison; # moved from top-level 2021-03-14
+>    youtubeDL = youtube-dl;  # added 2014-10-26
+>    ytop = throw "ytop has been abandoned by upstream. Consider switching to bottom instead";
+>    yubikey-neo-manager = throw "yubikey-neo-manager has been removed because it was broken. Use yubikey-manager-qt instead."; # added 2021-03-08
+>    yuzu = yuzu-mainline; # added 2021-01-25
+>    zdfmediathk = mediathekview; # added 2019-01-19
+> +
 
-This is my first contribution so would appreciate some feedback. Would splitting this into multiple PRs have made it easier for you? Just wondering for future contributions...seems like “I made some small change and merged your PR” is pretty common in the guix mailing lists, but if each iteration in nixpkgs takes weeks before re-review it puts a lot of emphasis on simplifying the PRs I think.
+Alright, a better suggestion: Make one PR per alias. 237 changed files is too much to review.
