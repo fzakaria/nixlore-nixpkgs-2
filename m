@@ -1,42 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crlfuzz: 1.4.0 -> 1.4.1
-Date: Sun, 04 Apr 2021 17:51:14 +0000
-Message-ID: <118486.patch.adfad6c5b88a@nixpkgs.nixlore.dev>
-In-Reply-To: <118486@nixpkgs.nixlore.dev>
-References: <118486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] libGL: use headers from glvnd
+Date: Sun, 04 Apr 2021 17:58:25 +0000
+Message-ID: <118479.c813073532@nixpkgs.nixlore.dev>
+In-Reply-To: <118479@nixpkgs.nixlore.dev>
+References: <118479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118486/commits/adfad6c5b88a2d720bb8baf944573a4626a3f8c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118479#issuecomment-813073532
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/crlfuzz/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+There's quite a few packages that depend on mesa because require libgbm.  This is still a bit of a problem because `mesa.dev` still depends on the mesa drivers.  Maybe it would be good to extract libgbm to a separate derivation, or make extra outputs for gbm and gbmdev.
 
-diff --git a/pkgs/tools/security/crlfuzz/default.nix b/pkgs/tools/security/crlfuzz/default.nix
-index 88bd45bb5e16..d203d0d7f463 100644
---- a/pkgs/tools/security/crlfuzz/default.nix
-+++ b/pkgs/tools/security/crlfuzz/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "crlfuzz";
--  version = "1.4.0";
-+  version = "1.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "dwisiswant0";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "03g7z7cczn52hvg6srp1i5xhdbpia226adrh2d54cs640063bx3m";
-+    sha256 = "sha256-rqhdxOQmZCRtq+IZygKLleb5GoKP2akyEc3rbGcnZmw=";
-   };
- 
--  vendorSha256 = "19cj07f7d3ksp7lh5amdjz1s8p7xmqbwal4vp61al82n8944ify8";
-+  vendorSha256 = "sha256-yLtISEJWIKqCuZtQxReu/Vykw5etqgLpuXqOdtwBkqU=";
- 
-   doCheck = true;
- 
+EDIT: this has been fixed in the meantime.  mesa.dev no longer depends on mesa.drivers.
