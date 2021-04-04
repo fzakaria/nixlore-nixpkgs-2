@@ -1,31 +1,59 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.gsd: 1.9.3 -> 2.4.1
-Date: Sun, 04 Apr 2021 23:54:08 +0000
-Message-ID: <118519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.gsd: 1.9.3 -> 2.4.1
+Date: Sun, 04 Apr 2021 23:54:09 +0000
+Message-ID: <118519.patch.1ccf09884bc4@nixpkgs.nixlore.dev>
+In-Reply-To: <118519@nixpkgs.nixlore.dev>
+References: <118519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118519/commits/1ccf09884bc469a36bc89dfd098cb7196bdfff34
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118519
-base-commit: 131299a60ff3db9defb1e84ff4cfa41a07e61ecb
+ .../development/python-modules/gsd/default.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/gsd/default.nix b/pkgs/development/python-modules/gsd/default.nix
+index 8eefb1f4318b..b23cfc71e602 100644
+--- a/pkgs/development/python-modules/gsd/default.nix
++++ b/pkgs/development/python-modules/gsd/default.nix
+@@ -1,10 +1,10 @@
+ { lib, buildPythonPackage, fetchFromGitHub, isPy27
+-, numpy
+-, pytest
++, cython, numpy
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "1.9.3";
++  version = "2.4.1";
+   pname = "gsd";
+   disabled = isPy27;
+ 
+@@ -12,14 +12,18 @@ buildPythonPackage rec {
+     owner = "glotzerlab";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "07hw29r2inyp493dia4fx3ysfr1wxi2jb3n9cmwdi0l54s2ahqvf";
++    sha256 = "02zxfmqw7a5kz8qjdph9a9961mbkd4haxwwa28yjkxs5hzs5x3c8";
+   };
+ 
++  nativeBuildInputs = [ cython ];
+   propagatedBuildInputs = [ numpy ];
+ 
+-  checkInputs = [ pytest ];
+-  checkPhase = ''
+-    pytest
++  checkInputs = [ pytestCheckHook ];
++  preCheck = ''
++    pushd gsd/test
++  '';
++  postCheck = ''
++    popd
+   '';
+ 
+   meta = with lib; {
