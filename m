@@ -1,67 +1,19 @@
-From: "Alvar Penning" <post@0x21.biz>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shellharden: init at 4.1.2
-Date: Sun, 04 Apr 2021 08:53:52 +0000
-Message-ID: <118451.patch.673d561cd268@nixpkgs.nixlore.dev>
-In-Reply-To: <118451@nixpkgs.nixlore.dev>
-References: <118451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcc: devendor libbpf
+Date: Sun, 04 Apr 2021 09:10:10 +0000
+Message-ID: <118121.c813000286@nixpkgs.nixlore.dev>
+In-Reply-To: <118121@nixpkgs.nixlore.dev>
+References: <118121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118451/commits/673d561cd26888679a46ac0fe986ed2150aa1bce
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118121#issuecomment-813000286
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/tools/shellharden/default.nix | 28 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/tools/shellharden/default.nix
+> We cannot use /run/booted-system/kernel-modules/ however in the current form however since it does not contain kernel headers right now but only kernel modules.
 
-diff --git a/pkgs/development/tools/shellharden/default.nix b/pkgs/development/tools/shellharden/default.nix
-new file mode 100644
-index 000000000000..09c77f087d26
---- /dev/null
-+++ b/pkgs/development/tools/shellharden/default.nix
-@@ -0,0 +1,28 @@
-+{ lib, rustPlatform, fetchFromGitHub }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "shellharden";
-+  version = "4.1.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "anordal";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1003kgnql0z158d3rzz8s3i7s7rx9hjqqvp3li8xhzrgszvkgqk4";
-+  };
-+
-+  cargoSha256 = "1h4wp9xs9nq90ml2km9gd0afrzri6fbgskz6d15jqykm2fw72l88";
-+
-+  postPatch = "patchShebangs moduletests/run";
-+
-+  meta = with lib; {
-+    description = "The corrective bash syntax highlighter";
-+    longDescription = ''
-+      Shellharden is a syntax highlighter and a tool to semi-automate the
-+      rewriting of scripts to ShellCheck conformance, mainly focused on quoting.
-+    '';
-+    homepage = "https://github.com/anordal/shellharden";
-+    license = licenses.mpl20;
-+    maintainers = with maintainers; [ oxzi ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 68e5c7e1c0b6..cadc1b629569 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13228,6 +13228,8 @@ in
- 
-   shellcheck = callPackage ../development/tools/shellcheck {};
- 
-+  shellharden = callPackage ../development/tools/shellharden {};
-+
-   schemaspy = callPackage ../development/tools/database/schemaspy { };
- 
-   shncpd = callPackage ../tools/networking/shncpd { };
+I made the same mistake at the start of this thread, but kernel headers do NOT come from kernelPackages : they are packaged in the glibc package, and all kernel builds regardless of version use whatever is in the current glibc (so right now even 5.4 or 4.14 kernels bcc will build with kernel 5.11 kernel headers thanks to this packaging)
+
+This also solves the problem of run-time bcc usage that also needs kernel headers, they can use whatever is in glibc's
