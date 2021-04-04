@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pmbootstrap: init at 1.30.0
-Date: Sun, 04 Apr 2021 07:04:04 +0000
-Message-ID: <118444.r627510517@nixpkgs.nixlore.dev>
-In-Reply-To: <118444@nixpkgs.nixlore.dev>
-References: <118444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: don't compress by ZSTD on 32-bit
+Date: Sun, 04 Apr 2021 07:55:22 +0000
+Message-ID: <118386.merged.1617522922@nixpkgs.nixlore.dev>
+In-Reply-To: <118386@nixpkgs.nixlore.dev>
+References: <118386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118444#pullrequestreview-627510517
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118386
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 7f46b19d767b9e085c4ee656ed2ee3f25e35e0af.
