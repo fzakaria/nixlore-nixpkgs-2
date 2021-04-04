@@ -1,25 +1,33 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Apache HTTPD module - structrured configuration
-Date: Sun, 04 Apr 2021 12:31:01 +0000
-Message-ID: <118437.r627533501@nixpkgs.nixlore.dev>
-In-Reply-To: <118437@nixpkgs.nixlore.dev>
-References: <118437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] openldap: 2.4.57 -> 2.4.58, addressing CVE-2021-27212
+Date: Sun, 04 Apr 2021 12:35:24 +0000
+Message-ID: <118457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118437#pullrequestreview-627533501
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118457
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is ambitious. I'm sure @7c6f434c and @svanderburg will be at least slightly interested in this PR because they suggested someone could/should write this PR at the last nixcon. I expressed skepticism that this PR could work at all, and if it were to work that it wouldn't be an effective (as in a "better" solution than the current solution).
+###### Motivation for this change
+https://nvd.nist.gov/vuln/detail/CVE-2021-27212
 
-Can you expand on your motivation for this PR? What benefit does this approach bring over the current? Are there any perceived downsides in your opinion, and if so what are your thoughts on them? Do you currently use the existing module? Do you used apache on any other distros? Most people in the NixOS community use nginx and see apache as a dinosaur... do you have specific reasons for using apache and should we implement the same thing with nginx?
+Very few other changes in this update, so just backported the bump from #116766
+###### Things done
 
-Since `configuration` is an array this doesn't add any flexibility over the current module so does everything boil down to a more structured configuration for the module and users of it? If so... why is that adding value over the current situation? Remember that this new approach adds a steep learning curve for the seasoned apache sysadmin.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Anyways... sorry for the brain dump but I'm very interested in better understanding the questions I've asked above.
-
-Thanks!
-
-😄
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118457
+base-commit: 704566fcba9265eede7aef427c605001f04b3d05
