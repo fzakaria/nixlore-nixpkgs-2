@@ -1,25 +1,39 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] maintainers/team: add home-assistant team
-Date: Mon, 05 Apr 2021 23:22:17 +0000
-Message-ID: <118633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers/team: add home-assistant team
+Date: Mon, 05 Apr 2021 23:22:18 +0000
+Message-ID: <118633.patch.0e31f097742d@nixpkgs.nixlore.dev>
+In-Reply-To: <118633@nixpkgs.nixlore.dev>
+References: <118633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118633/commits/0e31f097742d84de7946c974be204f05b8383958
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With #118503 alot of packages were left without maintainers. It is clear that an ecosystem like home-assistant should be maintained by multiple people, so a home-assistant team isn't too far fetched I hope.
-
-This is purely opt-in, I haven't migrated anyone into the team yet, but I'd hope some of you might want to join me.
-
-@globin 
-@Mic92
-@fabaff 
-
-and possibly others I've missed.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118633
-base-commit: faf4e17e6da882c6ec4fa0113b2171d88308e2c2
+ maintainers/team-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 8acf68ac3af1..39c9b7671873 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -87,6 +87,16 @@ with lib.maintainers; {
+     scope = "Maintain GNOME desktop environment and platform.";
+   };
+ 
++  home-assistant = {
++    members = [
++      fab
++      globin
++      hexa
++      mic92
++    ];
++    scope = "Maintain the Home Assistant ecosystem";
++  };
++
+   jitsi = {
+     members = [
+       mmilata
