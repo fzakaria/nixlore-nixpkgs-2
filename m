@@ -1,29 +1,35 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/wireless: add rnhmjoj as maintainer
-Date: Mon, 05 Apr 2021 10:52:09 +0000
-Message-ID: <118583.patch.0d082b464dcc@nixpkgs.nixlore.dev>
-In-Reply-To: <118583@nixpkgs.nixlore.dev>
-References: <118583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.nats-python: init at 0.8.0, python3Packages.asyncio-nats-client: init at 0.11.4
+Date: Mon, 05 Apr 2021 10:56:18 +0000
+Message-ID: <118584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118583/commits/0d082b464dcc303a95e01a37e0b117eeeddfc04e
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118584
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/wpa_supplicant.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Add NATS client.
 
-diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
-index e50912da0d49..155c6fdd0ab0 100644
---- a/nixos/modules/services/networking/wpa_supplicant.nix
-+++ b/nixos/modules/services/networking/wpa_supplicant.nix
-@@ -410,5 +410,5 @@ in {
-     '';
-   };
- 
--  meta.maintainers = with lib.maintainers; [ globin ];
-+  meta.maintainers = with lib.maintainers; [ globin rnhmjoj ];
- }
+- asyncio-nats-client: https://github.com/nats-io/nats.py
+- nats-python: Python client for NATS messaging system
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118584
+base-commit: 60fa97197d68b612167a95f1979bf9ec780b6063
