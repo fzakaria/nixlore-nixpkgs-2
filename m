@@ -1,17 +1,29 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mandoc: set HOMEBREWDIR on macOS
-Date: Sat, 03 Apr 2021 12:33:15 +0000
-Message-ID: <112441.c812859384@nixpkgs.nixlore.dev>
-In-Reply-To: <112441@nixpkgs.nixlore.dev>
-References: <112441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.pyxbe: init at 0.0.2, python3Packages.angr: init at 9.0.5739
+Date: Mon, 05 Apr 2021 20:55:43 +0000
+Message-ID: <112434.rc607328422@nixpkgs.nixlore.dev>
+In-Reply-To: <112434.patch.5ba1edf6c8aa@nixpkgs.nixlore.dev>
+References: <112434@nixpkgs.nixlore.dev> <112434.patch.5ba1edf6c8aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112441#issuecomment-812859384
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112434#discussion_r607328422
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm postponing this for now. I've been in touch with upstream and they [suggest we could use `HOMEBREWDIR` to allow supporting man pages in `/nix/store` for now](https://inbox.vuxu.org/mandoc-tech/20210330203020.GA94101@athene.usta.de/) which I'd say is more of a priority for us than homebrew support. I think I'll PR this plus a module for mandoc in the next few days.
+> diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +    rpyc
+> +    sortedcontainers
+> +    unicorn
+> +  ];
+> +
+> +  # Version identifier doesn't match
+> +  postPatch = ''
+> +    substituteInPlace setup.py --replace "unicorn==1.0.2rc4" "unicorn~=1.0.2"
 
-In the future there may be a way to [exempt multiple directories from the symlink target checks](https://inbox.vuxu.org/mandoc-tech/20210331173434.GA57338@athene.usta.de/) which we then could use to _also_ support homebrew.
+Integration of `unicorn` within `angr` is a WIP.
+`unicorn` at version `1.0.2rc4` is known to be working, and other versions are known to break it (`1.0.2rc5`, `1.0.2rc6` and `1.0.2` break angr - as per the developpers I asked).
+This is why it is pinned to this specific version in their `setup.py`.
