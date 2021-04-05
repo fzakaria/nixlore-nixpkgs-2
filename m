@@ -1,36 +1,36 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/25] python3Packages.googleapis-common-protos: 1.52.0 -> 1.53.0
-Date: Mon, 05 Apr 2021 03:02:53 +0000
-Message-ID: <118542.patch.f3a6e227e63a@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/25] python3Packages.google-cloud-websecurityscanner: 1.0.0 -> 1.1.0
+Date: Mon, 05 Apr 2021 03:02:54 +0000
+Message-ID: <118542.patch.8d859559b7f8@nixpkgs.nixlore.dev>
 In-Reply-To: <118542@nixpkgs.nixlore.dev>
 References: <118542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118542/commits/f3a6e227e63a7646ae443a17099a6f354f894e04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118542/commits/8d859559b7f85fa914912c4b400121a09c79aece
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/googleapis-common-protos/default.nix       | 4 ++--
+ .../google-cloud-websecurityscanner/default.nix               | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/googleapis-common-protos/default.nix b/pkgs/development/python-modules/googleapis-common-protos/default.nix
-index 267e0e5f08ae..1b54d64f1a2c 100644
---- a/pkgs/development/python-modules/googleapis-common-protos/default.nix
-+++ b/pkgs/development/python-modules/googleapis-common-protos/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/google-cloud-websecurityscanner/default.nix b/pkgs/development/python-modules/google-cloud-websecurityscanner/default.nix
+index ac91ab85bd64..971f5cce90e7 100644
+--- a/pkgs/development/python-modules/google-cloud-websecurityscanner/default.nix
++++ b/pkgs/development/python-modules/google-cloud-websecurityscanner/default.nix
+@@ -11,11 +11,11 @@
  
  buildPythonPackage rec {
-   pname = "googleapis-common-protos";
--  version = "1.52.0";
-+  version = "1.53.0";
+   pname = "google-cloud-websecurityscanner";
+-  version = "1.0.0";
++  version = "1.1.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0lakcsd35qm5x4visvw6z5f1niasv9a0mjyf2bd98wqi0z41c1sn";
-+    sha256 = "sha256-qI7okDqgqB9sPOwtXPYtPIqmfAZDmwSWtJBI+xhU6/Q=";
+-    sha256 = "14sky9bkl00n65ksig3f6psm31pkmkvlcprlk6s9if470j40zrhx";
++    sha256 = "sha256-lrMnp9jVndz0C8VdreVudYdwh7zSdRniPHYm9BNdjak=";
    };
  
-   propagatedBuildInputs = [ grpc protobuf ];
+   propagatedBuildInputs = [ google-api-core libcst proto-plus ];
