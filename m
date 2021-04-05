@@ -1,15 +1,27 @@
-From: "malte-v" <malte-v@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: Add option to make certificates world readable
-Date: Mon, 05 Apr 2021 09:49:05 +0000
-Message-ID: <118428.closed.1617616145@nixpkgs.nixlore.dev>
-In-Reply-To: <118428@nixpkgs.nixlore.dev>
-References: <118428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lark-parser: 0.8.8 -> 0.11.2
+Date: Mon, 05 Apr 2021 11:40:42 +0000
+Message-ID: <118353.rc607046739@nixpkgs.nixlore.dev>
+In-Reply-To: <118353.rc606703047@nixpkgs.nixlore.dev>
+References: <118353@nixpkgs.nixlore.dev> <118353.rc606703047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118428
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118353#discussion_r607046739
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/lark-parser/default.nix b/pkgs/development/python-modules/lark-parser/default.nix
+> @@ -1,28 +1,34 @@
+> [...]
+> +    sha256 = "1v1piaxpz4780km2z5i6sr9ygi9wpn09yyh999b3f4y0dcz20pbd";
+>    };
+>  
+> -  # tests of Nearley support require js2py
+> -  preCheck = ''
+> -    rm -r tests/test_nearley
+> -  '';
+> +  checkInputs = [ pytestCheckHook regex ];
+
+Good point, thanks.
