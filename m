@@ -1,35 +1,35 @@
-From: "GregorySchwartz" <GregorySchwartz@users.noreply.github.com>
+From: "Gregory W. Schwartz" <gsch@pennmedicine.upenn.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] macs2: init at 2.2.6
-Date: Mon, 05 Apr 2021 16:18:11 +0000
-Message-ID: <118610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add gschwartz
+Date: Mon, 05 Apr 2021 16:18:12 +0000
+Message-ID: <118610.patch.926fd178ba56@nixpkgs.nixlore.dev>
+In-Reply-To: <118610@nixpkgs.nixlore.dev>
+References: <118610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118610/commits/926fd178ba56bcab49536c1956c0511d6d7a3df7
 X-GitHub-Login: GregorySchwartz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`MACS2` is a commonly used tool for peak finding in ChIP-seq data.
-
-###### Things done
-
-`MACS2` is a python application so I did the (what I interpret as) basic procedure to add the package.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions (Arch Linux)
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118610
-base-commit: 55ac7d4580c9ab67848c98cb9519317a1cc399c8
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d7747768cde8..2dac158cb99c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3689,6 +3689,12 @@
+     githubId = 343415;
+     name = "Greg Roodt";
+   };
++  gschwartz = {
++    email = "gsch@pennmedicine.upenn.edu";
++    github = "GregorySchwartz";
++    githubId = 2490088;
++    name = "Gregory Schwartz";
++  };
+   gtrunsec = {
+     email = "gtrunsec@hardenedlinux.org";
+     github = "GTrunSec";
