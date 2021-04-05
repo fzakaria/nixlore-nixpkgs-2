@@ -1,31 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yle-dl: 20201022 -> 20210212
-Date: Mon, 05 Apr 2021 02:50:31 +0000
-Message-ID: <118536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yle-dl: 20201022 -> 20210212
+Date: Mon, 05 Apr 2021 02:50:32 +0000
+Message-ID: <118536.patch.08c9cbaf45ff@nixpkgs.nixlore.dev>
+In-Reply-To: <118536@nixpkgs.nixlore.dev>
+References: <118536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118536/commits/08c9cbaf45ff84c53bf5935f13273087d1bba257
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118536
-base-commit: 36a661333a8ba85019af866197d8ea8666f6c1c5
+ pkgs/tools/misc/yle-dl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/yle-dl/default.nix b/pkgs/tools/misc/yle-dl/default.nix
+index 9ee81cd1b158..818ad5ec645e 100644
+--- a/pkgs/tools/misc/yle-dl/default.nix
++++ b/pkgs/tools/misc/yle-dl/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "yle-dl";
+-  version = "20201022";
++  version = "20210212";
+ 
+   src = fetchFromGitHub {
+     owner = "aajanki";
+     repo = "yle-dl";
+     rev = version;
+-    sha256 = "0p56pb3wxdzqgs4fsh4hn06xs0mgzgznqqr0bn2vkkkibnkr1asp";
++    sha256 = "sha256-0JnigYmslQ/7KsQAFg3AaWPAU/tD1lS7lF6OCcv/ze4=";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
