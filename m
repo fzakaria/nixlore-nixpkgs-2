@@ -1,159 +1,118 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/wireless: generate pretty configuration
-Date: Mon, 05 Apr 2021 10:52:06 +0000
-Message-ID: <118583.patch.33372e8b752d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/wireless: add options for better roaming
+Date: Mon, 05 Apr 2021 10:52:07 +0000
+Message-ID: <118583.patch.bef963963a7c@nixpkgs.nixlore.dev>
 In-Reply-To: <118583@nixpkgs.nixlore.dev>
 References: <118583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118583/commits/33372e8b752d6c19213e8e6e7badc83175dbfe7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118583/commits/bef963963a7c4146daac7f965b2ebb02cccb8364
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns this mess
+- Add an option to automatically launch a scan when the
+signal of the current network is low
 
-    ctrl_interface=DIR=/run/wpa_supplicant GROUP=wheel
-    update_config=1
-
-    network={
-      ssid="cool-network"
-
-      psk="ciao"
-
-    }
-
-    network={
-      ssid="fancy-network"
-
-      eap=PEAP
-    identity="user@example.com"
-    password="secret"
-
-    }
-
-    network={
-      ssid="free-network"
-
-      key_mgmt=NONE
-
-    }
-
-    network={
-      ssid="raw-network"
-
-      psk=fafafa
-
-    }
-
-into something more human readable:
-
-    network={
-      ssid="cool-network"
-      psk="ciao"
-    }
-
-    network={
-      ssid="fancy-network"
-      eap=PEAP
-      identity="user@example.com"
-      password="secret"
-    }
-
-    network={
-      ssid="free-network"
-      key_mgmt=NONE
-    }
-
-    network={
-      ssid="raw-network"
-      psk=fafafa
-    }
-
-    ctrl_interface=/run/wpa_supplicant
-    ctrl_interface_group=wheel
-    update_config=1
+- Enable 802.11r (fast access point transition) by default for all
+protected networks
 ---
- .../services/networking/wpa_supplicant.nix    | 61 ++++++++++++-------
- 1 file changed, 39 insertions(+), 22 deletions(-)
+ .../services/networking/wpa_supplicant.nix    | 58 ++++++++++++++++++-
+ 1 file changed, 56 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
-index 6238a351b998..56896e9c3412 100644
+index 56896e9c3412..0bd44fd13178 100644
 --- a/nixos/modules/services/networking/wpa_supplicant.nix
 +++ b/nixos/modules/services/networking/wpa_supplicant.nix
-@@ -8,28 +8,44 @@ let
-     else pkgs.wpa_supplicant;
+@@ -20,8 +20,10 @@ let
  
-   cfg = config.networking.wireless;
--  configFile = if cfg.networks != {} || cfg.extraConfig != "" || cfg.userControlled.enable then pkgs.writeText "wpa_supplicant.conf" ''
--    ${optionalString cfg.userControlled.enable ''
--      ctrl_interface=DIR=/run/wpa_supplicant GROUP=${cfg.userControlled.group}
--      update_config=1''}
--    ${cfg.extraConfig}
--    ${concatStringsSep "\n" (mapAttrsToList (ssid: config: with config; let
--      key = if psk != null
--        then ''"${psk}"''
--        else pskRaw;
--      baseAuth = if key != null
--        then "psk=${key}"
--        else "key_mgmt=NONE";
--    in ''
--      network={
--        ssid="${ssid}"
--        ${optionalString (priority != null) ''priority=${toString priority}''}
--        ${optionalString hidden "scan_ssid=1"}
--        ${if (auth != null) then auth else baseAuth}
--        ${extraConfig}
--      }
--    '') cfg.networks)}
--  '' else "/etc/wpa_supplicant.conf";
-+
-+  mkNetwork = ssid: opts:
-+  let
-+    quote = x: ''"${x}"'';
-+    indent = x: "  " + x;
-+
-+    pskString = if opts.psk != null
-+      then quote opts.psk
-+      else opts.pskRaw;
-+
-+    options = [
-+      "ssid=${quote ssid}"
-+    ] ++ optional opts.hidden "scan_ssid=1"
-+      ++ optional (pskString == null && opts.auth == null) "key_mgmt=NONE"
-+      ++ optional (pskString != null) "psk=${pskString}"
-+      ++ optionals (opts.auth != null) (filter (x: x != "") (splitString "\n" opts.auth))
-+      ++ optional (opts.priority != null) "priority=${toString opts.priority}"
-+      ++ optional (opts.extraConfig != "") opts.extraConfig;
-+  in ''
-+    network={
-+    ${concatMapStringsSep "\n" indent options}
-+    }
-+  '';
-+
-+  generatedConfig = concatStringsSep "\n" (
-+    (mapAttrsToList mkNetwork cfg.networks)
-+    ++ optional cfg.userControlled.enable (concatStringsSep "\n"
-+      [ "ctrl_interface=/run/wpa_supplicant"
-+        "ctrl_interface_group=${cfg.userControlled.group}"
-+        "update_config=1"
-+      ])
-+    ++ optional (cfg.extraConfig != "") cfg.extraConfig);
-+
-+  configFile =
-+    if cfg.networks != {} || cfg.extraConfig != "" || cfg.userControlled.enable
-+      then pkgs.writeText "wpa_supplicant.conf" generatedConfig
-+      else "/etc/wpa_supplicant.conf";
-+
- in {
-   options = {
-     networking.wireless = {
-@@ -200,6 +216,7 @@ in {
-           description = "Members of this group can control wpa_supplicant.";
-         };
+     options = [
+       "ssid=${quote ssid}"
++      (if pskString != null || opts.auth != null
++        then "key_mgmt=${concatStringsSep " " opts.authProtocols}"
++        else "key_mgmt=NONE")
+     ] ++ optional opts.hidden "scan_ssid=1"
+-      ++ optional (pskString == null && opts.auth == null) "key_mgmt=NONE"
+       ++ optional (pskString != null) "psk=${pskString}"
+       ++ optionals (opts.auth != null) (filter (x: x != "") (splitString "\n" opts.auth))
+       ++ optional (opts.priority != null) "priority=${toString opts.priority}"
+@@ -39,6 +41,7 @@ let
+         "ctrl_interface_group=${cfg.userControlled.group}"
+         "update_config=1"
+       ])
++    ++ optional cfg.scanOnLowSignal ''bgscan="simple:30:-70:3600"''
+     ++ optional (cfg.extraConfig != "") cfg.extraConfig);
+ 
+   configFile =
+@@ -77,6 +80,16 @@ in {
+         '';
        };
+ 
++      scanOnLowSignal = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Whether to periodically scan for (better) networks when the signal of
++          the current one is low. This will make roaming between access points
++          faster, but will consume more power.
++        '';
++      };
 +
-       extraConfig = mkOption {
-         type = types.str;
-         default = "";
+       networks = mkOption {
+         type = types.attrsOf (types.submodule {
+           options = {
+@@ -105,11 +118,52 @@ in {
+               '';
+             };
+ 
++            authProtocols = mkOption {
++              default = [
++                # WPA2 and WPA3
++                "WPA-PSK" "WPA-EAP" "SAE"
++                # 802.11r variants of the above
++                "FT-PSK" "FT-EAP" "FT-SAE"
++              ];
++              # The list can be obtained by running this command
++              # awk '
++              #   /^# key_mgmt: /{ run=1 }
++              #   /^#$/{ run=0 }
++              #   /^# [A-Z0-9-]{2,}/{ if(run){printf("\"%s\"\n", $2)} }
++              # ' /run/current-system/sw/share/doc/wpa_supplicant/wpa_supplicant.conf.example
++              type = types.listOf (types.enum [
++                "WPA-PSK"
++                "WPA-EAP"
++                "IEEE8021X"
++                "NONE"
++                "WPA-NONE"
++                "FT-PSK"
++                "FT-EAP"
++                "FT-EAP-SHA384"
++                "WPA-PSK-SHA256"
++                "WPA-EAP-SHA256"
++                "SAE"
++                "FT-SAE"
++                "WPA-EAP-SUITE-B"
++                "WPA-EAP-SUITE-B-192"
++                "OSEN"
++                "FILS-SHA256"
++                "FILS-SHA384"
++                "FT-FILS-SHA256"
++                "FT-FILS-SHA384"
++                "OWE"
++                "DPP"
++              ]);
++              description = ''
++                The list of authentication protocols accepted by this network.
++                This corresponds to the <literal>key_mgmt</literal> option in wpa_supplicant.
++              '';
++            };
++
+             auth = mkOption {
+               type = types.nullOr types.str;
+               default = null;
+               example = ''
+-                key_mgmt=WPA-EAP
+                 eap=PEAP
+                 identity="user@example.com"
+                 password="secret"
