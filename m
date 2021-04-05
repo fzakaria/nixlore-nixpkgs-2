@@ -1,31 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/25] python3Packages.google-*: upgrades
-Date: Mon, 05 Apr 2021 03:02:52 +0000
-Message-ID: <118542@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/25] python3Packages.googleapis-common-protos: 1.52.0 -> 1.53.0
+Date: Mon, 05 Apr 2021 03:02:53 +0000
+Message-ID: <118542.patch.f3a6e227e63a@nixpkgs.nixlore.dev>
+In-Reply-To: <118542@nixpkgs.nixlore.dev>
+References: <118542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118542/commits/f3a6e227e63a7646ae443a17099a6f354f894e04
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118542
-base-commit: 239d8e251763b666e6c9d54162b0ac1341ab8533
+ .../python-modules/googleapis-common-protos/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/googleapis-common-protos/default.nix b/pkgs/development/python-modules/googleapis-common-protos/default.nix
+index 267e0e5f08ae..1b54d64f1a2c 100644
+--- a/pkgs/development/python-modules/googleapis-common-protos/default.nix
++++ b/pkgs/development/python-modules/googleapis-common-protos/default.nix
+@@ -7,11 +7,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "googleapis-common-protos";
+-  version = "1.52.0";
++  version = "1.53.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0lakcsd35qm5x4visvw6z5f1niasv9a0mjyf2bd98wqi0z41c1sn";
++    sha256 = "sha256-qI7okDqgqB9sPOwtXPYtPIqmfAZDmwSWtJBI+xhU6/Q=";
+   };
+ 
+   propagatedBuildInputs = [ grpc protobuf ];
