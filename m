@@ -1,17 +1,24 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages: 5.4 -> 5.10
-Date: Mon, 05 Apr 2021 14:47:31 +0000
-Message-ID: <117961.c813432984@nixpkgs.nixlore.dev>
-In-Reply-To: <117961@nixpkgs.nixlore.dev>
-References: <117961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ryujinx & yuzu-{mainline,early-access}: bump
+Date: Mon, 05 Apr 2021 15:13:08 +0000
+Message-ID: <117995.c813446290@nixpkgs.nixlore.dev>
+In-Reply-To: <117995@nixpkgs.nixlore.dev>
+References: <117995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117961#issuecomment-813432984
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117995#issuecomment-813446290
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt wow, nice find. I could not find any definite answer to the issue when I went looking.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-#118152 contains 5.10.27
+Result of `nixpkgs-review pr 117995` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- ryujinx
+- yuzu-ea
+- yuzu-mainline
