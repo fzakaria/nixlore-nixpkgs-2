@@ -1,22 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] meme-suite: init at 5.1.1
-Date: Mon, 05 Apr 2021 15:04:07 +0000
-Message-ID: <118603.rc607139067@nixpkgs.nixlore.dev>
-In-Reply-To: <118603.patch.c003000c2464@nixpkgs.nixlore.dev>
-References: <118603@nixpkgs.nixlore.dev> <118603.patch.c003000c2464@nixpkgs.nixlore.dev>
+Date: Mon, 05 Apr 2021 15:04:17 +0000
+Message-ID: <118603.rc607139147@nixpkgs.nixlore.dev>
+In-Reply-To: <118603.patch.a0a1381f4c1e@nixpkgs.nixlore.dev>
+References: <118603@nixpkgs.nixlore.dev> <118603.patch.a0a1381f4c1e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118603#discussion_r607139067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118603#discussion_r607139147
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -3689,6 +3689,12 @@
->      githubId = 343415;
->      name = "Greg Roodt";
->    };
-> +  gschwartz = {
+> diff --git a/pkgs/applications/science/biology/meme-suite/default.nix b/pkgs/applications/science/biology/meme-suite/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +  meta = with stdenv.lib; {
+> +    description = "Motif-based sequence analysis tools";
+> +    license = licenses.unfree;
+> +    maintainers = with maintainers; [ gschwartz ];
+> +    platforms = platforms.linux;
+> +  };
+> +
+> +}
 
-Please put this into a separate commit with the message ``maintainers: add gschwartz`` and sort it alphabetically.
+```suggestion
+  };
+}
+```
