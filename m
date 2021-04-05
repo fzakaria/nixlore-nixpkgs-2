@@ -1,31 +1,37 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.uproot3-methods: 0.10.0 -> 0.10.1
-Date: Mon, 05 Apr 2021 02:49:43 +0000
-Message-ID: <118535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.uproot3-methods: 0.10.0 -> 0.10.1
+Date: Mon, 05 Apr 2021 02:49:44 +0000
+Message-ID: <118535.patch.078285dffbe9@nixpkgs.nixlore.dev>
+In-Reply-To: <118535@nixpkgs.nixlore.dev>
+References: <118535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118535/commits/078285dffbe93ac1e5282326e8858ac8ee8f38e8
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118535
-base-commit: 36a661333a8ba85019af866197d8ea8666f6c1c5
+ pkgs/development/python-modules/uproot3-methods/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/uproot3-methods/default.nix b/pkgs/development/python-modules/uproot3-methods/default.nix
+index aca6095d333f..9fb9807d3994 100644
+--- a/pkgs/development/python-modules/uproot3-methods/default.nix
++++ b/pkgs/development/python-modules/uproot3-methods/default.nix
+@@ -6,12 +6,12 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "0.10.0";
++  version = "0.10.1";
+   pname = "uproot3-methods";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1rk9i1ra3panli96ghz80ddpqk77xb1kpxs3wf8rw0jy5d88pc26";
++    sha256 = "sha256-3Wj5C+HqJ2NguWNpg2hJ3ykEX3/k5TT5rCHqAHmO41g=";
+   };
+ 
+   nativeBuildInputs = [ awkward0 ];
