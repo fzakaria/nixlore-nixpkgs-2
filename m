@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nats-python: init at 0.8.0, python3Packages.asyncio-nats-client: init at 0.11.4
-Date: Mon, 05 Apr 2021 15:34:36 +0000
-Message-ID: <118584.rc607155811@nixpkgs.nixlore.dev>
-In-Reply-To: <118584.patch.c8b27b818f41@nixpkgs.nixlore.dev>
-References: <118584@nixpkgs.nixlore.dev> <118584.patch.c8b27b818f41@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/wireless: add options for better roaming
+Date: Mon, 05 Apr 2021 15:35:53 +0000
+Message-ID: <118583.rc607156528@nixpkgs.nixlore.dev>
+In-Reply-To: <118583.patch.0d082b464dcc@nixpkgs.nixlore.dev>
+References: <118583@nixpkgs.nixlore.dev> <118583.patch.0d082b464dcc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118584#discussion_r607155811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118583#discussion_r607156528
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/asyncio-nats-client/default.nix b/pkgs/development/python-modules/asyncio-nats-client/default.nix
-> @@ -0,0 +1,50 @@
+> diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
+> @@ -75,11 +101,48 @@ in {
 > [...]
-> +
-> +  postPatch = ''
-> +    substituteInPlace setup.cfg \
-> +      --replace "--cov=nats --cov-report html" ""
-> +  '';
-> +
-> +  disabledTests = [
-> +    # RuntimeError: Event loop is closed
+> +              # The list can be obtained by running this command
+> +              # awk '
+> +              #   /^# key_mgmt: /{ run=1 }
+> +              #   /^#$/{ run=0 }
+> +              #   /^# [A-Z0-9-]{2,}/{ if(run){printf("\"%s\"\n", $2)} }
+> +              # ' /run/current-system/sw/share/doc/wpa_supplicant/wpa_supplicant.conf.example
+> +              type = types.listOf (types.enum [
+> +                "WPA-PSK"
 
-That is a new warning in pytest 6.2.2.
+Is WPA2 and WPA3 in here and just named differently?
