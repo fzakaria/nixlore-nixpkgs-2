@@ -1,15 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Julia 1.6.0
-Date: Sun, 04 Apr 2021 20:07:52 +0000
-Message-ID: <116697.c813092349@nixpkgs.nixlore.dev>
-In-Reply-To: <116697@nixpkgs.nixlore.dev>
-References: <116697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i2pd: 2.36.0 -> 2.37.0
+Date: Mon, 05 Apr 2021 08:12:14 +0000
+Message-ID: <116623.r627699918@nixpkgs.nixlore.dev>
+In-Reply-To: <116623@nixpkgs.nixlore.dev>
+References: <116623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116697#issuecomment-813092349
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116623#pullrequestreview-627699918
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there's also https://github.com/NixOS/nixpkgs/pull/118483. right now we're all stuck on test failures AFAIU
+Approved.
+
+Reviewed-by: edwtjo <edwtjo@users.noreply.github.com>
