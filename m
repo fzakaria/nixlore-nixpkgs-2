@@ -1,33 +1,39 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] curaPlugins.octoprint: 3.5.16 -> 3.5.18
-Date: Mon, 05 Apr 2021 10:24:17 +0000
-Message-ID: <118578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] curaPlugins.octoprint: 3.5.16 -> 3.5.18
+Date: Mon, 05 Apr 2021 10:24:18 +0000
+Message-ID: <118578.patch.c961f317d70a@nixpkgs.nixlore.dev>
+In-Reply-To: <118578@nixpkgs.nixlore.dev>
+References: <118578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118578/commits/c961f317d70ac154fc8a1f5314fe1e3ce702e6f2
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream release
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118578
-base-commit: fae6b041601b9fa0e42e799736c212748cba9d6e
+ pkgs/applications/misc/cura/plugins.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/cura/plugins.nix b/pkgs/applications/misc/cura/plugins.nix
+index 699df0e1936f..bd22cc4745a7 100644
+--- a/pkgs/applications/misc/cura/plugins.nix
++++ b/pkgs/applications/misc/cura/plugins.nix
+@@ -6,13 +6,13 @@ let
+ 
+     octoprint = stdenv.mkDerivation rec {
+       pname = "Cura-OctoPrintPlugin";
+-      version = "3.5.16";
++      version = "3.5.18";
+ 
+       src = fetchFromGitHub {
+         owner = "fieldOfView";
+         repo = pname;
+-        rev = "8affa8aa9796cb37129d3b7222fff03f86c936cd";
+-        sha256 = "0l4qfcashkdmpdm8nm3klz6hmi1f0bmbpb9b1yn4mvg0fam6c5xi";
++        rev = "7bd73946fbf22d18337dc900a81a011ece26bee0";
++        sha256 = "057b2f5f49p96lkh2wsr9w6yh2003x4a85irqsgbzp6igmk8imdn";
+       };
+ 
+       propagatedBuildInputs = with python3Packages; [
