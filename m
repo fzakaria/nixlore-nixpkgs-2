@@ -1,17 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] KDE Frameworks 5.80 and Applications 20.12.3
-Date: Mon, 05 Apr 2021 15:13:58 +0000
-Message-ID: <117947.c813446714@nixpkgs.nixlore.dev>
-In-Reply-To: <117947@nixpkgs.nixlore.dev>
-References: <117947@nixpkgs.nixlore.dev>
+Subject: Re: qmk_cli should have a nix package
+Date: Mon, 05 Apr 2021 15:15:05 +0000
+Message-ID: <118016.closed.1617635705@nixpkgs.nixlore.dev>
+In-Reply-To: <118016@nixpkgs.nixlore.dev>
+References: <118016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117947#issuecomment-813446714
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118016
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can't we drop qtbase as well and simply propagate that the same way?
-
-Sorry, I'm not sure what you mean.
+Closed.
