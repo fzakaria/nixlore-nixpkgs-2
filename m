@@ -1,47 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] raspberrypi-eeprom: 2021-01-11 -> 2021-03-18
-Date: Mon, 05 Apr 2021 03:59:59 +0000
-Message-ID: <118548.patch.10abcde05317@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] raspberrypifw: 1.20210201 -> 1.20210303
+Date: Mon, 05 Apr 2021 04:00:00 +0000
+Message-ID: <118548.patch.c067f62fb95d@nixpkgs.nixlore.dev>
 In-Reply-To: <118548@nixpkgs.nixlore.dev>
 References: <118548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118548/commits/10abcde053177e2fcb1b3579f5955e54d286349c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118548/commits/c067f62fb95d4accb6a58c153e1cf1dde2f36bf4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/raspberrypi-eeprom/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/firmware/raspberrypi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/raspberrypi-eeprom/default.nix b/pkgs/os-specific/linux/raspberrypi-eeprom/default.nix
-index b0fd6b354b90..90af44f83530 100644
---- a/pkgs/os-specific/linux/raspberrypi-eeprom/default.nix
-+++ b/pkgs/os-specific/linux/raspberrypi-eeprom/default.nix
+diff --git a/pkgs/os-specific/linux/firmware/raspberrypi/default.nix b/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
+index 8a19e6b8584c..7e0c48a439d7 100644
+--- a/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
++++ b/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
 @@ -3,13 +3,13 @@
- }:
- stdenvNoCC.mkDerivation {
-   pname = "raspberrypi-eeprom";
--  version = "2021-01-11";
-+  version = "2021-03-18";
+ stdenvNoCC.mkDerivation rec {
+   # NOTE: this should be updated with linux_rpi
+   pname = "raspberrypi-firmware";
+-  version = "1.20210201";
++  version = "1.20210303";
  
    src = fetchFromGitHub {
      owner = "raspberrypi";
-     repo = "rpi-eeprom";
--    rev = "54cadc816ba739afd08ead6d679e647de028a65c";
--    sha256 = "0zlacr4z6h40h0g47195xsbss29gaa7kf8r31h372sxsn8srlnjf";
-+    rev = "ff27ccf69403b01e337fc4ee6e7ae75244028cce";
-+    sha256 = "1q1vlld0xxh9zinf5g0qa6jw1dggq93br938mvrfx3nb2aviiwcj";
+     repo = "firmware";
+     rev = version;
+-    sha256 = "0frmsixzy9nd8nfg15jsz037522h4gq1hca666cyaf9zg2sa1i7i";
++    sha256 = "0pgiw93hq4gfph5dnwbi8w59g0f7yhmagwzam971k529mh5yl86m";
    };
  
-   buildInputs = [ python3 ];
-@@ -28,7 +28,6 @@ stdenvNoCC.mkDerivation {
- 
-     cp rpi-eeprom-config rpi-eeprom-update $out/bin
-     cp -r firmware/{beta,critical,old,stable} $out/share/rpi-eeprom
--    cp -r firmware/vl805 $out/bin
-   '';
- 
-   fixupPhase = ''
+   installPhase = ''
