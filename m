@@ -1,29 +1,73 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos rpi bootloader: install files for raspberry pi 4 (rpi4)
-Date: Mon, 05 Apr 2021 18:41:04 +0000
-Message-ID: <112677.rc607257384@nixpkgs.nixlore.dev>
-In-Reply-To: <112677.patch.d2fd0025cc28@nixpkgs.nixlore.dev>
-References: <112677@nixpkgs.nixlore.dev> <112677.patch.d2fd0025cc28@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_xanmod: init at 5.11.10
+Date: Mon, 05 Apr 2021 20:47:45 +0000
+Message-ID: <112715.c813640476@nixpkgs.nixlore.dev>
+In-Reply-To: <112715@nixpkgs.nixlore.dev>
+References: <112715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112677#discussion_r607257384
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112715#issuecomment-813640476
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/raspberrypi/uboot-builder.nix b/nixos/modules/system/boot/loader/raspberrypi/uboot-builder.nix
-> @@ -15,8 +15,13 @@ let
-> [...]
-> +    else if version == 4 then
-> +      if isAarch64 then
-> +        pkgs.ubootRaspberryPi4_64bit
-> +      else
-> +        pkgs.ubootRaspberryPi4_32bit
->      else
-> -      throw "U-Boot is not yet supported on the raspberry pi 4.";
-> +      throw "U-Boot is not yet supported on the raspberry pi 5.";
+Could you please mark it as broken for aarch64? ofborg's build fails:
 
-```suggestion
-      throw "U-Boot is not yet supported on the raspberry pi ${toString version}.";
-```
+https://logs.nix.ci/?key=nixos/nixpkgs.112715&attempt_id=304f2d41-4544-4094-8dd2-f148a5a4ebc0
+
+Also: 
+
+> 25 packages failed to build:
+> 
+>     * linuxPackages_xanmod.akvcam
+> 
+>     * linuxPackages_xanmod.amdgpu-pro
+> 
+>     * linuxPackages_xanmod.anbox
+> 
+>     * linuxPackages_xanmod.ati_drivers_x11
+> 
+>     * linuxPackages_xanmod.chipsec
+> 
+>     * linuxPackages_xanmod.cryptodev
+> 
+>     * linuxPackages_xanmod.dpdk
+> 
+>     * linuxPackages_xanmod.ena
+> 
+>     * linuxPackages_xanmod.evdi
+> 
+>     * linuxPackages_xanmod.mwprocapture
+> 
+>     * linuxPackages_xanmod.mxu11x0
+> 
+>     * linuxPackages_xanmod.nvidia_x11_beta
+> 
+>     * linuxPackages_xanmod.nvidia_x11_legacy340
+> 
+>     * linuxPackages_xanmod.nvidia_x11_legacy390
+> 
+>     * linuxPackages_xanmod.nvidia_x11_vulkan_beta
+> 
+>     * linuxPackages_xanmod.openafs_1_9
+> 
+>     * linuxPackages_xanmod.rtl8192eu
+> 
+>     * linuxPackages_xanmod.rtl8812au
+> 
+>     * linuxPackages_xanmod.rtl8814au
+> 
+>     * linuxPackages_xanmod.rtl8821au
+> 
+>     * linuxPackages_xanmod.rtl88x2bu
+> 
+>     * linuxPackages_xanmod.rtl88xxau-aircrack
+> 
+>     * linuxPackages_xanmod.rtlwifi_new
+> 
+>     * linuxPackages_xanmod.virtualbox
+> 
+>     * linuxPackages_xanmod.virtualboxGuestAdditions
+
+Are these failures legitimate?
