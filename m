@@ -1,49 +1,33 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Plasma Emoji Selector is broken
-Date: Mon, 05 Apr 2021 10:23:16 +0000
-Message-ID: <118577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curaPlugins.octoprint: 3.5.16 -> 3.5.18
+Date: Mon, 05 Apr 2021 10:24:17 +0000
+Message-ID: <118578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118577
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118578
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The Plasma Emoji Selector is missing some components: the window appears "blank" or "empty" when opened:
-![Screenshot_20210405_051801](https://user-images.githubusercontent.com/563054/113564142-7265ae00-95ce-11eb-931c-38ec1a2354b5.png)
-It does not respond to key presses and the buttons in the side bar are not effective.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Open Plasma session
-2. Press `Meta + .` to open the Emoji Selector.
+New upstream release
 
-**Expected behavior**
-The Emoji Selector will display and select emoji.
+###### Things done
 
-**Screenshots**
-See above.
-
-**Notify maintainers**
-@NixOS/qt-kde
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.108, NixOS, 21.05.git.0afce22758a (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - nixpkgs: `/etc/nixos/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/118577
+GitHub: https://github.com/NixOS/nixpkgs/pull/118578
+base-commit: fae6b041601b9fa0e42e799736c212748cba9d6e
