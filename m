@@ -1,19 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] redmine: 4.1.2 -> 4.2.0
-Date: Mon, 05 Apr 2021 16:30:10 +0000
-Message-ID: <117910.r627971264@nixpkgs.nixlore.dev>
+Date: Mon, 05 Apr 2021 16:30:16 +0000
+Message-ID: <117910.c813487622@nixpkgs.nixlore.dev>
 In-Reply-To: <117910@nixpkgs.nixlore.dev>
 References: <117910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117910#pullrequestreview-627971264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117910#issuecomment-813487622
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff LGTM
+Result of `nixpkgs-review pr 117910` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+1 package built:
+
+- redmine
