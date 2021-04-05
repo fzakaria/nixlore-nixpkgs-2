@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pounce: 2.1p1 -> 2.3
-Date: Mon, 05 Apr 2021 04:29:52 +0000
-Message-ID: <117487.merged.1617596992@nixpkgs.nixlore.dev>
-In-Reply-To: <117487@nixpkgs.nixlore.dev>
-References: <117487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.17.699 -> 0.17.764
+Date: Mon, 05 Apr 2021 08:24:07 +0000
+Message-ID: <117196.merged.1617611047@nixpkgs.nixlore.dev>
+In-Reply-To: <117196@nixpkgs.nixlore.dev>
+References: <117196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117487
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117196
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 612bcdcd063c7211cb2f7d2bd4ad68d840563d77.
+Merged into master as 3c3437afa62737ba11306ff937d398fac6c6ac63.
