@@ -1,27 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hey-mail: init at 1.1.0
-Date: Mon, 05 Apr 2021 11:45:29 +0000
-Message-ID: <117878.rc607048251@nixpkgs.nixlore.dev>
-In-Reply-To: <117878.patch.de4ea338c569@nixpkgs.nixlore.dev>
-References: <117878@nixpkgs.nixlore.dev> <117878.patch.de4ea338c569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] md2gemini: init at 1.8.1
+Date: Mon, 05 Apr 2021 12:29:07 +0000
+Message-ID: <117917.rc607063017@nixpkgs.nixlore.dev>
+In-Reply-To: <117917.rc606918979@nixpkgs.nixlore.dev>
+References: <117917@nixpkgs.nixlore.dev> <117917.rc606918979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117878#discussion_r607048251
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117917#discussion_r607063017
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/hey-mail/default.nix b/pkgs/applications/networking/mailreaders/hey-mail/default.nix
-> @@ -0,0 +1,114 @@
+> diff --git a/pkgs/development/python-modules/mistune/common.nix b/pkgs/development/python-modules/mistune/common.nix
+> @@ -0,0 +1,18 @@
 > [...]
-> +  ];
-> +  rev = "10";
+> +    inherit pname version sha256;
+> +  };
 > +
-> +in
+> +  buildInputs = [ nose ];
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "hey-mail";
-> +  version = "1.1.0";
+> +  meta = with lib; {
+> +    description = "The fastest markdown parser in pure Python";
+> +    homepage = "https://github.com/lepture/mistune";
 
-Maybe the `rev` should be defined here, if it's sort of related to the `version`.
+It was this way before.
