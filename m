@@ -1,33 +1,75 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.pytest-randomly: 3.5.0 -> 3.6.0
-Date: Mon, 05 Apr 2021 11:28:16 +0000
-Message-ID: <118588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.backports-entry-points-selectable: init at 1.0.3
+Date: Mon, 05 Apr 2021 11:28:17 +0000
+Message-ID: <118588.patch.596e5eed55cb@nixpkgs.nixlore.dev>
+In-Reply-To: <118588@nixpkgs.nixlore.dev>
+References: <118588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118588/commits/596e5eed55cbb4c368a89253976eef2e324aa725
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-<https://github.com/pytest-dev/pytest-randomly/releases/tag/3.6.0>
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118588
-base-commit: 1bd19698678b607479ef1bb68a0bbe1a593b61d9
+ .../default.nix                               | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/backports-entry-points-selectable/default.nix
+
+diff --git a/pkgs/development/python-modules/backports-entry-points-selectable/default.nix b/pkgs/development/python-modules/backports-entry-points-selectable/default.nix
+new file mode 100644
+index 000000000000..a14d1fa920da
+--- /dev/null
++++ b/pkgs/development/python-modules/backports-entry-points-selectable/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, importlib-metadata
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "backports.entry-points-selectable";
++  version = "1.0.3";
++
++  src = fetchPypi {
++    inherit version;
++    # pypi project name and tarball name differ
++    pname = builtins.replaceStrings [ "-" ] [ "_" ] pname;
++    sha256 = "f30bcd19c5e2728ac93821d2b6ae0a325597e0ca12324fd91a39fa80e1cd0dd8";
++  };
++
++  format = "pyproject";
++
++  propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [
++    importlib-metadata
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  meta = with lib; {
++    description = "Compatibility shim providing selectable entry points for older implementations";
++    license = licenses.mit;
++    maintainers = [ maintainers.sternenseemann ];
++    homepage = "https://github.com/jaraco/backports.entry_points_selectable";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f460f07a0fc5..681497fc92da 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -896,6 +896,8 @@ in {
+ 
+   backports-datetime-fromisoformat = callPackage ../development/python-modules/backports-datetime-fromisoformat { };
+ 
++  backports-entry-points-selectable = callPackage ../development/python-modules/backports-entry-points-selectable { };
++
+   backports_functools_lru_cache = callPackage ../development/python-modules/backports_functools_lru_cache { };
+ 
+   backports_lzma = callPackage ../development/python-modules/backports_lzma { };
