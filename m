@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel-remote: 1.0.0 -> 2.0.1
-Date: Wed, 31 Mar 2021 16:33:40 +0000
-Message-ID: <98983.c811220534@nixpkgs.nixlore.dev>
-In-Reply-To: <98983@nixpkgs.nixlore.dev>
-References: <98983@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs docs for fetchzip don't explain how the hash is calculated.
+Date: Mon, 05 Apr 2021 01:03:33 +0000
+Message-ID: <98981.c813131460@nixpkgs.nixlore.dev>
+In-Reply-To: <98981@nixpkgs.nixlore.dev>
+References: <98981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98983#issuecomment-811220534
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98981#issuecomment-813131460
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nevermind my previous message, it worked. still the hash seems non deterministic. Maybe it's fixed in the 1.3.1 version ?
+Does https://nixos.wiki/wiki/Nix_Hash help? Especially https://nixos.wiki/wiki/Nix_Hash#What_exactly_is_hashed
