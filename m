@@ -1,26 +1,42 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pytest-randomly: 3.5.0 -> 3.6.0
-Date: Mon, 05 Apr 2021 16:48:48 +0000
-Message-ID: <118588.rc607196084@nixpkgs.nixlore.dev>
-In-Reply-To: <118588.rc607150311@nixpkgs.nixlore.dev>
-References: <118588@nixpkgs.nixlore.dev> <118588.rc607150311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.NetCIDRLite: 0.21 -> 0.22
+Date: Mon, 05 Apr 2021 16:49:36 +0000
+Message-ID: <118607.c813498715@nixpkgs.nixlore.dev>
+In-Reply-To: <118607@nixpkgs.nixlore.dev>
+References: <118607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118588#discussion_r607196084
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118607#issuecomment-813498715
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -896,6 +896,8 @@ in {
->  
->    backports-datetime-fromisoformat = callPackage ../development/python-modules/backports-datetime-fromisoformat { };
->  
-> +  backports_entry-points-selectable = callPackage ../development/python-modules/backports_entry-points-selectable { };
+Result of `nixpkgs-review pr 118607` at 8fca47fd run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> backports-entry-points-selectable would be a different package on PyPi.
+  9 packages built successfully:
 
-really?! I am not sure how to properly to it then without breaking PEP503. https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#contributing-guidelines
+- almanah
+- evolution
+- evolution-ews
+- evolutionWithPlugins
+- perl530Packages.NetCIDRLite
+- perl530Packages.NetPatricia
+- perl532Packages.NetCIDRLite
+- perl532Packages.NetPatricia
+- spamassassin
 
-@jonringer how would you do it?
+--------
+
+Result of `nixpkgs-review pr 118607` at 8fca47fd run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built successfully:
+
+- almanah
+- evolution
+- evolution-ews
+- perl530Packages.NetCIDRLite
+- perl530Packages.NetPatricia
+- perl532Packages.NetCIDRLite
+- perl532Packages.NetPatricia
+- spamassassin
