@@ -1,15 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libzip: install man-pages and add optionas for three optional dependencies
-Date: Mon, 05 Apr 2021 18:37:18 +0000
-Message-ID: <118464.merged.1617647838@nixpkgs.nixlore.dev>
-In-Reply-To: <118464@nixpkgs.nixlore.dev>
-References: <118464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: 7.74.0 -> 7.76.1
+Date: Mon, 05 Apr 2021 18:37:43 +0000
+Message-ID: <118128.c813565638@nixpkgs.nixlore.dev>
+In-Reply-To: <118128@nixpkgs.nixlore.dev>
+References: <118128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118128#issuecomment-813565638
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 87c1a24c477a3665d40831d2c537c7e6d3f54cad.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on
+ a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 118128` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- nix
