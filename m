@@ -1,26 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redmine: 4.1.2 -> 4.2.0
-Date: Mon, 05 Apr 2021 16:30:16 +0000
-Message-ID: <117910.c813487622@nixpkgs.nixlore.dev>
-In-Reply-To: <117910@nixpkgs.nixlore.dev>
-References: <117910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.ronin: init at 1.1.1
+Date: Mon, 05 Apr 2021 16:57:12 +0000
+Message-ID: <117860.rc607201064@nixpkgs.nixlore.dev>
+In-Reply-To: <117860.rc606420440@nixpkgs.nixlore.dev>
+References: <117860@nixpkgs.nixlore.dev> <117860.rc606420440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117910#issuecomment-813487622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117860#discussion_r607201064
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/development/python-modules/ronin/default.nix b/pkgs/development/python-modules/ronin/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    colorama
+> +    glob2
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "blessings"
+> +    "colorama"
+> +    "glob2"
 
-Result of `nixpkgs-review pr 117910` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-1 package built:
-
-- redmine
+That is the correct usage you described.
