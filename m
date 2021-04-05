@@ -1,25 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Add_=E2=80=9Cplace-cursor-at=E2=80=9D_to_top-le?= =?utf-8?q?vel_packages?=
-Date: Mon, 05 Apr 2021 16:46:33 +0000
-Message-ID: <118598.rc607194843@nixpkgs.nixlore.dev>
-In-Reply-To: <118598.patch.c01ebaabbee4@nixpkgs.nixlore.dev>
-References: <118598@nixpkgs.nixlore.dev> <118598.patch.c01ebaabbee4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pytest-randomly: 3.5.0 -> 3.6.0
+Date: Mon, 05 Apr 2021 16:48:48 +0000
+Message-ID: <118588.rc607196084@nixpkgs.nixlore.dev>
+In-Reply-To: <118588.rc607150311@nixpkgs.nixlore.dev>
+References: <118588@nixpkgs.nixlore.dev> <118588.rc607150311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118598#discussion_r607194843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118588#discussion_r607196084
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -16740,6 +16740,9 @@ in
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -896,6 +896,8 @@ in {
 >  
->    pkgdiff = callPackage ../tools/misc/pkgdiff { };
+>    backports-datetime-fromisoformat = callPackage ../development/python-modules/backports-datetime-fromisoformat { };
 >  
-> +  place-cursor-at =
-> +    lib.getBin (haskell.lib.justStaticExecutables haskellPackages.place-cursor-at);
+> +  backports_entry-points-selectable = callPackage ../development/python-modules/backports_entry-points-selectable { };
 
-```suggestion
-  place-cursor-at = lib.getBin (haskell.lib.justStaticExecutables haskellPackages.place-cursor-at);
-```
+> backports-entry-points-selectable would be a different package on PyPi.
+
+really?! I am not sure how to properly to it then without breaking PEP503. https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#contributing-guidelines
+
+@jonringer how would you do it?
