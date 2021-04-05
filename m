@@ -1,15 +1,33 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Add_=E2=80=9Cplace-cursor-at=E2=80=9D_to_top-le?= =?utf-8?q?vel_packages?=
-Date: Mon, 05 Apr 2021 19:31:40 +0000
-Message-ID: <118598.c813599908@nixpkgs.nixlore.dev>
-In-Reply-To: <118598@nixpkgs.nixlore.dev>
-References: <118598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fioctl: 0.14.1 -> 0.15
+Date: Mon, 05 Apr 2021 19:31:44 +0000
+Message-ID: <118623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118598#issuecomment-813599908
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118623
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not automatically. You can backport it by following [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#backporting-changes)
+###### Motivation for this change
+
+Updates `fioctl` to v0.15. The upstream maintainer is not adhering to semantic versioning, hence chopping off the `v0.0.x`.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118623
+base-commit: ba3e930e5c0dbce7d8d9c32fd14a49feb5872452
