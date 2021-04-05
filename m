@@ -1,37 +1,31 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.proto-plus: 1.13.0 -> 1.18.1
-Date: Mon, 05 Apr 2021 02:54:30 +0000
-Message-ID: <118539.patch.3c34ea9b4c29@nixpkgs.nixlore.dev>
-In-Reply-To: <118539@nixpkgs.nixlore.dev>
-References: <118539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.libcst: 0.3.17 -> 0.3.18
+Date: Mon, 05 Apr 2021 02:57:11 +0000
+Message-ID: <118540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118539/commits/3c34ea9b4c296fde9dc06e1a5a6c22436b26feab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118540
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/proto-plus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/proto-plus/default.nix b/pkgs/development/python-modules/proto-plus/default.nix
-index 4784dcdfa2f1..120d5215b2fe 100644
---- a/pkgs/development/python-modules/proto-plus/default.nix
-+++ b/pkgs/development/python-modules/proto-plus/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "proto-plus";
--  version = "1.13.0";
-+  version = "1.18.1";
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1i5jjnwpd288378h37zads08h695iwmhxm0sxbr3ln6aax97rdb1";
-+    sha256 = "sha256-z8RUdMftoP48S57KJUISTyoP9VQyQr7GHo0IvOD1vUg=";
-   };
- 
-   propagatedBuildInputs = [ protobuf ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118540
+base-commit: 36a661333a8ba85019af866197d8ea8666f6c1c5
