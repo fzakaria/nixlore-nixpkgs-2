@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "unclechu" <unclechu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linkchecker: add pyopenssl dependency to fix build
-Date: Mon, 05 Apr 2021 22:09:59 +0000
-Message-ID: <118619.merged.1617660599@nixpkgs.nixlore.dev>
-In-Reply-To: <118619@nixpkgs.nixlore.dev>
-References: <118619@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_Backport_=E2=80=98Add_=E2=80=9Cplace-cursor-at?= =?utf-8?q?=E2=80=9D_to_top-level_packages=E2=80=99_to_=E2=80=98release-20?= =?utf-8?q?.09=E2=80=99_branch?=
+Date: Mon, 05 Apr 2021 22:16:53 +0000
+Message-ID: <118626.c813681813@nixpkgs.nixlore.dev>
+In-Reply-To: <118626@nixpkgs.nixlore.dev>
+References: <118626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118619
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118626#issuecomment-813681813
+X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ce0745147b903e12cad3b465d2a8f24eeb69d44.
+> ofborg-eval — This PR does not cleanly list package outputs after merging.
+
+Any ideas how I can fix this?
