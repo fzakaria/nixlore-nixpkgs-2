@@ -1,98 +1,71 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.asyncio-nats-client: init at 0.11.4
-Date: Mon, 05 Apr 2021 10:56:19 +0000
-Message-ID: <118584.patch.c8b27b818f41@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.nats-python: init at 0.8.0
+Date: Mon, 05 Apr 2021 10:56:20 +0000
+Message-ID: <118584.patch.4cdb34f8aa42@nixpkgs.nixlore.dev>
 In-Reply-To: <118584@nixpkgs.nixlore.dev>
 References: <118584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118584/commits/c8b27b818f418ec76bdbe9286e573d9b1a4c419e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118584/commits/4cdb34f8aa4283d4b78efb8ac936581e67581727
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../asyncio-nats-client/default.nix           | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/asyncio-nats-client/default.nix
+ .../python-modules/nats-python/default.nix    | 46 +++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/nats-python/default.nix
 
-diff --git a/pkgs/development/python-modules/asyncio-nats-client/default.nix b/pkgs/development/python-modules/asyncio-nats-client/default.nix
+diff --git a/pkgs/development/python-modules/nats-python/default.nix b/pkgs/development/python-modules/nats-python/default.nix
 new file mode 100644
-index 000000000000..a7feac7312f5
+index 000000000000..5bf5b2a6d21c
 --- /dev/null
-+++ b/pkgs/development/python-modules/asyncio-nats-client/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/nats-python/default.nix
+@@ -0,0 +1,46 @@
 +{ lib
 +, buildPythonPackage
-+, ed25519
 +, fetchFromGitHub
-+, nats-server
-+, pytestCheckHook
++, fetchpatch
++, poetry-core
 +, pythonOlder
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "asyncio-nats-client";
-+  version = "0.11.4";
++  pname = "nats-python";
++  version = "0.8.0";
 +  disabled = pythonOlder "3.6";
++  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "nats-io";
-+    repo = "nats.py";
-+    rev = "v${version}";
-+    sha256 = "1aj57xi2rj1xswq8air13xdsll1ybpi0nmz5f6jq01azm0zy9xyd";
++    owner = "Gr1N";
++    repo = "nats-python";
++    rev = version;
++    sha256 = "1j7skyxldir3mphvnsyhjxmf3cimv4h7n5v58jl2gff4yd0hdw7g";
 +  };
 +
-+  propagatedBuildInputs = [
-+    ed25519
++  nativeBuildInputs = [
++    poetry-core
 +  ];
 +
-+  checkInputs = [
-+    nats-server
-+    pytestCheckHook
++  patches = [
++    # Switch to poetry-core, https://github.com/Gr1N/nats-python/pull/19
++    (fetchpatch {
++      name = "use-poetry-core.patch";
++      url = "https://github.com/Gr1N/nats-python/commit/71b25b324212dccd7fc06ba3914491adba22e83f.patch";
++      sha256 = "1fip1qpzk2ka7qgkrdpdr6vnrnb1p8cwapa51xp0h26nm7yis1gl";
++    })
 +  ];
 +
-+  postPatch = ''
-+    substituteInPlace setup.cfg \
-+      --replace "--cov=nats --cov-report html" ""
-+  '';
++  # Tests require a running NATS server
++  doCheck = false;
 +
-+  disabledTests = [
-+    # RuntimeError: Event loop is closed
-+    "test_subscribe_no_echo"
-+    "test_reconnect_to_new_server_with_auth"
-+  ];
-+
-+  pythonImportsCheck = [ "nats.aio" ];
++  pythonImportsCheck = [ "pynats" ];
 +
 +  meta = with lib; {
-+    description = "Python client for NATS.io";
-+    homepage = "https://github.com/nats-io/nats.py";
-+    license = with licenses; [ asl20 ];
++    description = "Python client for NATS messaging system";
++    homepage = "https://github.com/Gr1N/nats-python";
++    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c11dcd085961..97d0b412b769 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -542,6 +542,8 @@ in {
- 
-   asyncio-mqtt = callPackage ../development/python-modules/asyncio_mqtt { };
- 
-+  asyncio-nats-client = callPackage ../development/python-modules/asyncio-nats-client { };
-+
-   asyncio-throttle = callPackage ../development/python-modules/asyncio-throttle { };
- 
-   asyncpg = callPackage ../development/python-modules/asyncpg { };
-@@ -4512,6 +4514,8 @@ in {
- 
-   nassl = callPackage ../development/python-modules/nassl { };
- 
-+  nats-python = callPackage ../development/python-modules/nats-python { };
-+
-   natsort = callPackage ../development/python-modules/natsort { };
- 
-   naturalsort = callPackage ../development/python-modules/naturalsort { };
