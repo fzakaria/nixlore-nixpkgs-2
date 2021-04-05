@@ -1,37 +1,43 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.minisat:_0.2_=E2=86=92_0.3?=
-Date: Mon, 05 Apr 2021 18:42:58 +0000
-Message-ID: <118620@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.minisat:_0.2_=E2=86=92_0.3?=
+Date: Mon, 05 Apr 2021 18:42:59 +0000
+Message-ID: <118620.patch.787ff33db2d6@nixpkgs.nixlore.dev>
+In-Reply-To: <118620@nixpkgs.nixlore.dev>
+References: <118620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118620/commits/787ff33db2d68fd1d9204f26918daa42c1095a6b
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes: https://github.com/c-cube/ocaml-minisat/blob/v0.3/CHANGELOG.md#03
-
-Use Dune 2 (compatibility with OCaml 4.12).
-
-cc maintainer @mgttlinger
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118620
-base-commit: 2293b337e1c3a5d68378449866ca71204f0a0f86
+ pkgs/development/ocaml-modules/minisat/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/minisat/default.nix b/pkgs/development/ocaml-modules/minisat/default.nix
+index 9a02f57cc385..f9d37d6b4faf 100644
+--- a/pkgs/development/ocaml-modules/minisat/default.nix
++++ b/pkgs/development/ocaml-modules/minisat/default.nix
+@@ -2,15 +2,17 @@
+ 
+ buildDunePackage rec {
+   pname = "minisat";
+-  version = "0.2";
++  version = "0.3";
++
++  useDune2 = true;
+ 
+   minimumOCamlVersion = "4.05";
+ 
+   src = fetchFromGitHub {
+     owner  = "c-cube";
+     repo   = "ocaml-minisat";
+-    rev    = version;
+-    sha256 = "1jibylmb1ww0x42n6wl8bdwicaysgxp0ag244x7w5m3jifq3xs6q";
++    rev    = "v${version}";
++    sha256 = "01wggbziqz5x6d7mwdl40sbf6qal7fd853b224zjf9n0kzzsnczh";
+   };
+ 
+   meta = {
