@@ -1,27 +1,29 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/spacecookie: convert into settings-style service module
-Date: Mon, 29 Mar 2021 16:45:37 +0000
-Message-ID: <107766.rc603450860@nixpkgs.nixlore.dev>
-In-Reply-To: <107766.rc602952635@nixpkgs.nixlore.dev>
-References: <107766@nixpkgs.nixlore.dev> <107766.rc602952635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimix-cursors init at 1.0
+Date: Mon, 05 Apr 2021 22:22:38 +0000
+Message-ID: <107609.rc607368249@nixpkgs.nixlore.dev>
+In-Reply-To: <107609.rc595604259@nixpkgs.nixlore.dev>
+References: <107609@nixpkgs.nixlore.dev> <107609.rc595604259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107766#discussion_r603450860
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107609#discussion_r607368249
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/spacecookie.nix b/nixos/modules/services/networking/spacecookie.nix
-> @@ -4,43 +4,182 @@ with lib;
+> diff --git a/pkgs/data/icons/vimix-cursors/default.nix b/pkgs/data/icons/vimix-cursors/default.nix
+> @@ -0,0 +1,56 @@
 > [...]
-> +              Files in there need to be world-readable since
-> +              the spacecookie service file sets
-> +              <literal>DynamicUser=true</literal>.
-> +            '';
-> +          };
 > +
-> +          options.log = mkOption {
-> +            type = types.submodule {
+> +  installPhase = ''
+> +    install -dm 0755 $out/share/icons
+> +    cp -pr dist $out/share/icons/Vimix-cursors
+> +    cp -pr dist-white $out/share/icons/Vimix-cursors-white
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
 
-You're right, thanks! The generated config file is a bit noisier now, but shouldn't really matter.
+```suggestion
+  meta = with lib; {
+```
