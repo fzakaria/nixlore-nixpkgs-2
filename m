@@ -1,27 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/wireless: add options for better roaming
-Date: Mon, 05 Apr 2021 15:35:53 +0000
-Message-ID: <118583.rc607156528@nixpkgs.nixlore.dev>
-In-Reply-To: <118583.patch.0d082b464dcc@nixpkgs.nixlore.dev>
-References: <118583@nixpkgs.nixlore.dev> <118583.patch.0d082b464dcc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krita: 4.4.2 -> 4.4.3
+Date: Mon, 05 Apr 2021 15:37:11 +0000
+Message-ID: <118597.c813458749@nixpkgs.nixlore.dev>
+In-Reply-To: <118597@nixpkgs.nixlore.dev>
+References: <118597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118583#discussion_r607156528
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118597#issuecomment-813458749
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
-> @@ -75,11 +101,48 @@ in {
-> [...]
-> +              # The list can be obtained by running this command
-> +              # awk '
-> +              #   /^# key_mgmt: /{ run=1 }
-> +              #   /^#$/{ run=0 }
-> +              #   /^# [A-Z0-9-]{2,}/{ if(run){printf("\"%s\"\n", $2)} }
-> +              # ' /run/current-system/sw/share/doc/wpa_supplicant/wpa_supplicant.conf.example
-> +              type = types.listOf (types.enum [
-> +                "WPA-PSK"
+Result of `nixpkgs-review pr 118597` at bfcf7de5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Is WPA2 and WPA3 in here and just named differently?
+  1 package skipped due to time constraints:
+
+- gmic-qt-krita
+
+  1 package built successfully:
+
+- krita
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/graphics/krita/default.nix:55:5:
+```
+   |
+55 |     license = licenses.gpl2;
+   |     ^
+```
