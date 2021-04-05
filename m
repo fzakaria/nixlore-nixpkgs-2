@@ -1,31 +1,40 @@
-From: "ali-abrar" <ali-abrar@users.noreply.github.com>
+From: "Ali Abrar" <aliabrar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux-testing: 5.12-rc4 -> 5.12-rc6
-Date: Mon, 05 Apr 2021 17:12:56 +0000
-Message-ID: <118613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-testing: 5.12-rc4 -> 5.12-rc6
+Date: Mon, 05 Apr 2021 17:12:57 +0000
+Message-ID: <118613.patch.3b111701128f@nixpkgs.nixlore.dev>
+In-Reply-To: <118613@nixpkgs.nixlore.dev>
+References: <118613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118613/commits/3b111701128fed51f3d4eb127875206bffc5d4f6
 X-GitHub-Login: ali-abrar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118613
-base-commit: 5343c0426ce29d2fe5fbfab1d876b15005faa6cc
+ pkgs/os-specific/linux/kernel/linux-testing.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
+index 06efc5da1ec4..eec306f2892c 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
+@@ -3,7 +3,7 @@
+ with lib;
+ 
+ buildLinux (args // rec {
+-  version = "5.12-rc4";
++  version = "5.12-rc6";
+   extraMeta.branch = "5.12";
+ 
+   # modDirVersion needs to be x.y.z, will always add .0
+@@ -11,7 +11,7 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "https://git.kernel.org/torvalds/t/linux-${version}.tar.gz";
+-    sha256 = "06i6xnfbyn522pj9zksx6ka01yxwv8dsrb2z517grv682sp8j70k";
++    sha256 = "0w0zk2byimdbcvn8myqaq0ab6lyd43493fnkv9a1407dimpxb03d";
+   };
+ 
+   # Should the testing kernels ever be built on Hydra?
