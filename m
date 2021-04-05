@@ -1,29 +1,29 @@
 From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Plasma Night Color is broken
-Date: Mon, 05 Apr 2021 10:25:54 +0000
-Message-ID: <118579@nixpkgs.nixlore.dev>
+Subject: Plasma System Settings does not display the NixOS logo
+Date: Mon, 05 Apr 2021 10:29:15 +0000
+Message-ID: <118580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118580
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Describe the bug**
-Plasma's Night Color feature is broken in X11 (and maybe Wayland, too) because the module cannot communicate with the window manager.
+The `System Information` tab in `System Settings` does not display the NixOS logo.
 
 **To Reproduce**
 Steps to reproduce the behavior:
 1. Open `System Settings`.
-2. Navigate to `Display and Monitor > Night Color`.
+2. Navigate to `System Information`.
 3. Observe.
 
 **Expected behavior**
-The Night Color module connects to the window manager.
+The NixOS logo appears.
 
 **Screenshots**
-![Screenshot_20210405_052326](https://user-images.githubusercontent.com/563054/113564620-4bf44280-95cf-11eb-8828-d3398ce24648.png)
+![Screenshot_20210405_052652](https://user-images.githubusercontent.com/563054/113564890-b86f4180-95cf-11eb-84a6-f3019f29495d.png)
 
 **Notify maintainers**
 @NixOS/qt-kde 
@@ -45,4 +45,4 @@ module:
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/118579
+GitHub: https://github.com/NixOS/nixpkgs/issues/118580
