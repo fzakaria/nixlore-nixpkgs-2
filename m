@@ -1,49 +1,39 @@
 From: "Lucas Savva" <lucas@m1cr0man.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.aiosmtpd: 1.2.1 -> 1.4.2
-Date: Mon, 05 Apr 2021 01:20:32 +0000
-Message-ID: <118527.patch.fb3fddfb5a1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mailman: 3.3.1 -> 3.3.4
+Date: Mon, 05 Apr 2021 01:20:33 +0000
+Message-ID: <118527.patch.4002146ff5c9@nixpkgs.nixlore.dev>
 In-Reply-To: <118527@nixpkgs.nixlore.dev>
 References: <118527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118527/commits/fb3fddfb5a1acdbd2eaf380af897266fbf54516d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118527/commits/4002146ff5c9951ee5243175099ca2d04c4e5d60
 X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required for mailman update to 3.3.4
+Postorious 1.3.4 (AKA mailman-web, already in unstable/master)
+    requires this version to work
 ---
- pkgs/development/python-modules/aiosmtpd/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/servers/mail/mailman/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiosmtpd/default.nix b/pkgs/development/python-modules/aiosmtpd/default.nix
-index 7bdddb42d4e3..c204261644c5 100644
---- a/pkgs/development/python-modules/aiosmtpd/default.nix
-+++ b/pkgs/development/python-modules/aiosmtpd/default.nix
-@@ -1,9 +1,9 @@
- { lib, isPy3k, fetchFromGitHub, buildPythonPackage
--, atpublic }:
-+, attrs, atpublic }:
+diff --git a/pkgs/servers/mail/mailman/default.nix b/pkgs/servers/mail/mailman/default.nix
+index 9a86cc31fdd8..7f1e02fd76ec 100644
+--- a/pkgs/servers/mail/mailman/default.nix
++++ b/pkgs/servers/mail/mailman/default.nix
+@@ -6,12 +6,12 @@
  
  buildPythonPackage rec {
-   pname = "aiosmtpd";
--  version = "1.2.1";
-+  version = "1.4.2";
+   pname = "mailman";
+-  version = "3.3.1";
++  version = "3.3.4";
    disabled = !isPy3k;
  
-   # Release not published to Pypi
-@@ -11,11 +11,11 @@ buildPythonPackage rec {
-     owner = "aio-libs";
-     repo = pname;
-     rev = version;
--    sha256 = "14c30dm6jzxiblnsah53fdv68vqhxwvb9x0aq9bc4vcdas747vr7";
-+    sha256 = "0hbpyns1j1fpvpj7gyb8cz359j7l4hzfqbig74xp4xih59sih0wj";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0idfiv48jjgc0jq4731094ddhraqq8bxnwmjk6sg5ask0jss9kxq";
++    sha256 = "01rx322b8mzcdj9xh4bjwnl0zis6n2wxd31rrij4cw3a2j03xpas";
    };
  
    propagatedBuildInputs = [
--    atpublic
-+    atpublic attrs
-   ];
- 
-   # Tests need network access
