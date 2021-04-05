@@ -1,38 +1,23 @@
-From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sunpy: add missing dependency
-Date: Mon, 05 Apr 2021 03:27:35 +0000
-Message-ID: <118546.patch.b305c971a7c7@nixpkgs.nixlore.dev>
-In-Reply-To: <118546@nixpkgs.nixlore.dev>
-References: <118546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: remove dotlambda from maintainers
+Date: Mon, 05 Apr 2021 03:35:58 +0000
+Message-ID: <118503.c813162927@nixpkgs.nixlore.dev>
+In-Reply-To: <118503@nixpkgs.nixlore.dev>
+References: <118503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118546/commits/b305c971a7c763d2d8cb03feb161d5a63ecb76b7
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118503#issuecomment-813162927
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sunpy/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> What kind of result are you expecting given the diff?
 
-diff --git a/pkgs/development/python-modules/sunpy/default.nix b/pkgs/development/python-modules/sunpy/default.nix
-index 3ad8b6fea1d7..48eb36d6e87d 100644
---- a/pkgs/development/python-modules/sunpy/default.nix
-+++ b/pkgs/development/python-modules/sunpy/default.nix
-@@ -5,6 +5,7 @@
- , pythonOlder
- , asdf
- , astropy
-+, setuptools-scm
- , astropy-helpers
- , astropy-extension-helpers
- , beautifulsoup4
-@@ -38,6 +39,7 @@ buildPythonPackage rec {
-   };
- 
-   nativeBuildInputs = [
-+    setuptools-scm
-     astropy-extension-helpers
-   ];
- 
+ofborg tends to not start on some PRs the last days. I expected it to pass and just gave it the hit it needed.
+
+> Maybe a home-assistant team would be appropriate here.
+
+If we can get more than one person that would be a good idea 😄 
+
+globin did 4 commits to nixpkgs the last year so I think we can't really count on him.
