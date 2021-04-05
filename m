@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ryujinx & yuzu-{mainline,early-access}: bump
-Date: Mon, 05 Apr 2021 15:13:23 +0000
-Message-ID: <117995.merged.1617635603@nixpkgs.nixlore.dev>
-In-Reply-To: <117995@nixpkgs.nixlore.dev>
-References: <117995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] KDE Frameworks 5.80 and Applications 20.12.3
+Date: Mon, 05 Apr 2021 15:13:58 +0000
+Message-ID: <117947.c813446714@nixpkgs.nixlore.dev>
+In-Reply-To: <117947@nixpkgs.nixlore.dev>
+References: <117947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117995
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117947#issuecomment-813446714
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de9aaa3d51502ac637a829ae41d2d029704d109b.
+> Can't we drop qtbase as well and simply propagate that the same way?
+
+Sorry, I'm not sure what you mean.
