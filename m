@@ -1,27 +1,27 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "SEbbaDK" <SEbbaDK@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rclone: build with 'cmount' support
-Date: Mon, 05 Apr 2021 14:20:32 +0000
-Message-ID: <117119.rc607114493@nixpkgs.nixlore.dev>
-In-Reply-To: <117119.rc606897924@nixpkgs.nixlore.dev>
-References: <117119@nixpkgs.nixlore.dev> <117119.rc606897924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] i3wsr: init at 1.3.1
+Date: Mon, 05 Apr 2021 16:12:52 +0000
+Message-ID: <117377.rc607176637@nixpkgs.nixlore.dev>
+In-Reply-To: <117377.rc599769258@nixpkgs.nixlore.dev>
+References: <117377@nixpkgs.nixlore.dev> <117377.rc599769258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117119#discussion_r607114493
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117377#discussion_r607176637
+X-GitHub-Login: SEbbaDK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/sync/rclone/default.nix b/pkgs/applications/networking/sync/rclone/default.nix
-> @@ -17,9 +20,13 @@ buildGoModule rec {
+> diff --git a/pkgs/applications/window-managers/i3/wsr.nix b/pkgs/applications/window-managers/i3/wsr.nix
+> @@ -0,0 +1,30 @@
 > [...]
->  
-> -  nativeBuildInputs = [ installShellFiles ];
-> +  buildInputs = lib.optional enableCmount (if stdenv.isDarwin then macfuse-stubs else fuse);
-> +  nativeBuildInputs = [ installShellFiles makeWrapper ];
->  
-> -  buildFlagsArray = [ "-ldflags=-s -w -X github.com/rclone/rclone/fs.Version=${version}" ];
-> +  buildFlagsArray = [
-> +    "-tags=cmount"
+> +  };
+> +
+> +  cargoSha256 = "0snys419d32anf73jcvrq8h9kp1fq0maqcxz6ww04yg2jv6j47nc";
+> +
+> +  nativeBuildInputs = [ libxcb python3 ];
+> +  buildInputs = [ libxcb ];
+> +
+> +  doCheck = false;
 
-Missed that, thanks.
+Included in newest commits
