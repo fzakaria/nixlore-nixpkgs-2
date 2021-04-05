@@ -1,24 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: reproducible
-Date: Mon, 05 Apr 2021 20:51:56 +0000
-Message-ID: <118551.rc607326423@nixpkgs.nixlore.dev>
-In-Reply-To: <118551.rc607121493@nixpkgs.nixlore.dev>
-References: <118551@nixpkgs.nixlore.dev> <118551.rc607121493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: remove dotlambda from maintainers
+Date: Mon, 05 Apr 2021 23:09:32 +0000
+Message-ID: <118503.merged.1617664172@nixpkgs.nixlore.dev>
+In-Reply-To: <118503@nixpkgs.nixlore.dev>
+References: <118503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118551#discussion_r607326423
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118503
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ruby-modules/gem/default.nix b/pkgs/development/ruby-modules/gem/default.nix
-> @@ -218,7 +218,9 @@ stdenv.mkDerivation ((builtins.removeAttrs attrs ["source"]) // {
->      # looks like useless files which break build repeatability and consume space
->      pushd $out/${ruby.gemPath}
->      rm -fv doc/*/*/created.rid || true
-> -    rm -fv {gems/*/ext/*,extensions/*/*/*}/{Makefile,mkmf.log,gem_make.out} || true
-> +    shopt -s globstar
-> +    rm -fv {gems/*/ext/**/,extensions/**/}/{Makefile,mkmf.log,gem_make.out} || true
-
-thanks, I learned something as well
+Merged into master as b0cf9f6775e09b3611ad6632cd2a46372496531e.
