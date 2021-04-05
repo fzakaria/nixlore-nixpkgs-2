@@ -1,31 +1,38 @@
-From: "ali-abrar" <ali-abrar@users.noreply.github.com>
+From: "Ali Abrar" <aliabrar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zfs-unstable: 2.0.4 -> 2.1.0-rc1
-Date: Mon, 05 Apr 2021 17:56:49 +0000
-Message-ID: <118616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zfs-unstable: 2.0.4 -> 2.1.0-rc1
+Date: Mon, 05 Apr 2021 17:56:50 +0000
+Message-ID: <118616.patch.c219dd11e18e@nixpkgs.nixlore.dev>
+In-Reply-To: <118616@nixpkgs.nixlore.dev>
+References: <118616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118616/commits/c219dd11e18e3a3a19e0bde487e1f94e87ebb69c
 X-GitHub-Login: ali-abrar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118616
-base-commit: 2293b337e1c3a5d68378449866ca71204f0a0f86
+ pkgs/os-specific/linux/zfs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+index 15c8df3cb137..185a5b781562 100644
+--- a/pkgs/os-specific/linux/zfs/default.nix
++++ b/pkgs/os-specific/linux/zfs/default.nix
+@@ -207,12 +207,12 @@ in {
+ 
+   zfsUnstable = common {
+     # check the release notes for compatible kernels
+-    kernelCompatible = kernel.kernelAtLeast "3.10" && kernel.kernelOlder "5.12";
++    kernelCompatible = kernel.kernelAtLeast "3.10" && kernel.kernelOlder "5.13";
+ 
+     # this package should point to a version / git revision compatible with the latest kernel release
+-    version = "2.0.4";
++    version = "2.1.0-rc1";
+ 
+-    sha256 = "sha256-ySTt0K3Lc0Le35XTwjiM5l+nIf9co7wBn+Oma1r8YHo=";
++    sha256 = "0c5m3rra8bymcvv5md2sqxq25anzv98m2v1cwqkmhcjbkj8lppw3"; # "sha256-ySTt0K3Lc0Le35XTwjiM5l+nIf9co7wBn+Oma1r8YHo=";
+ 
+     isUnstable = true;
+   };
