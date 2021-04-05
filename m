@@ -1,19 +1,27 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs-unstable: 2.0.4 -> 2.1.0-rc1
-Date: Mon, 05 Apr 2021 19:49:55 +0000
-Message-ID: <118616.c813611365@nixpkgs.nixlore.dev>
-In-Reply-To: <118616@nixpkgs.nixlore.dev>
-References: <118616@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_viking:_1.8_=E2=86=92_1.9?=
+Date: Mon, 05 Apr 2021 19:57:41 +0000
+Message-ID: <118618.rc607297917@nixpkgs.nixlore.dev>
+In-Reply-To: <118618.rc607254427@nixpkgs.nixlore.dev>
+References: <118618@nixpkgs.nixlore.dev> <118618.rc607254427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118616#issuecomment-813611365
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118618#discussion_r607297917
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the release notes:
+> diff --git a/pkgs/applications/misc/viking/default.nix b/pkgs/applications/misc/viking/default.nix
+> @@ -1,60 +1,63 @@
+> [...]
+> -      url = "https://github.com/viking-gps/viking/commit/995feefcb97bdb1590ed018224cf47ce197fe0c1.patch";
+> -      sha256 = "1xb0b76kg690fag9mw3yfj5k766jmqp1sm8q4f29n1h3nz5g8izd";
+> -    })
+> -  ];
+> +  postPatch = ''
+> +    substituteInPlace help/Makefile.in \
+> +      --replace "http://docbook.sourceforge.net/release/xsl/current/manpages/docbook.xsl" \
+> +                "${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl"
 
-> Linux: compatible with 3.10 - 5.11 kernels
-
-Why did you bump it to 5.12?
+You are right, it works.
