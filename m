@@ -1,40 +1,35 @@
-From: "Jesper Geertsen Jonsson" <yesbox@users.noreply.github.com>
+From: "GregorySchwartz" <GregorySchwartz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svtplay-dl: Update crypto dependency
-Date: Mon, 05 Apr 2021 16:14:00 +0000
-Message-ID: <118609.patch.830609e2063a@nixpkgs.nixlore.dev>
-In-Reply-To: <118609@nixpkgs.nixlore.dev>
-References: <118609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] macs2: init at 2.2.6
+Date: Mon, 05 Apr 2021 16:18:11 +0000
+Message-ID: <118610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118609/commits/830609e2063a1035a8f8b089ad761c7f67044716
-X-GitHub-Login: yesbox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118610
+X-GitHub-Login: GregorySchwartz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/svtplay-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/svtplay-dl/default.nix b/pkgs/tools/misc/svtplay-dl/default.nix
-index 8b5d49c4613e..58c488f7b800 100644
---- a/pkgs/tools/misc/svtplay-dl/default.nix
-+++ b/pkgs/tools/misc/svtplay-dl/default.nix
-@@ -4,7 +4,7 @@
- let
- 
-   inherit (python3Packages)
--    python nose pycrypto pyyaml requests mock python-dateutil setuptools;
-+    python nose cryptography pyyaml requests mock python-dateutil setuptools;
- 
- in stdenv.mkDerivation rec {
-   pname = "svtplay-dl";
-@@ -17,7 +17,7 @@ in stdenv.mkDerivation rec {
-     sha256 = "00pz5vv39qjsw67fdlj6942371lyvv368lc82z17nnh723ck54yy";
-   };
- 
--  pythonPaths = [ pycrypto pyyaml requests ];
-+  pythonPaths = [ cryptography pyyaml requests ];
-   buildInputs = [ python perl nose mock python-dateutil setuptools ] ++ pythonPaths;
-   nativeBuildInputs = [ gitMinimal zip makeWrapper ];
- 
+`MACS2` is a commonly used tool for peak finding in ChIP-seq data.
+
+###### Things done
+
+`MACS2` is a python application so I did the (what I interpret as) basic procedure to add the package.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions (Arch Linux)
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118610
+base-commit: 55ac7d4580c9ab67848c98cb9519317a1cc399c8
