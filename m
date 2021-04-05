@@ -1,29 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/34] [WIP] Lomiri DE
-Date: Mon, 05 Apr 2021 22:55:39 +0000
-Message-ID: <108366.rc607380324@nixpkgs.nixlore.dev>
-In-Reply-To: <108366.patch.9979529d2c70@nixpkgs.nixlore.dev>
-References: <108366@nixpkgs.nixlore.dev> <108366.patch.9979529d2c70@nixpkgs.nixlore.dev>
+Date: Mon, 05 Apr 2021 22:56:04 +0000
+Message-ID: <108366.rc607380462@nixpkgs.nixlore.dev>
+In-Reply-To: <108366.patch.793d78a5e50e@nixpkgs.nixlore.dev>
+References: <108366@nixpkgs.nixlore.dev> <108366.patch.793d78a5e50e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108366#discussion_r607380324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108366#discussion_r607380462
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/lomiri/gmenuharness/default.nix b/pkgs/desktops/lomiri/gmenuharness/default.nix
-> @@ -0,0 +1,31 @@
-> +{ mkDerivation, lib, fetchFromGitHub
-> +, cmake, cmake-extras
-> +, glib, unity-api, qtbase, libqtdbustest
+> diff --git a/pkgs/desktops/lomiri/geonames/default.nix b/pkgs/desktops/lomiri/geonames/default.nix
+> @@ -0,0 +1,35 @@
+> +{ stdenv, fetchbzr
+> +, gnome2, autoreconfHook, pkg-config
+> +, glib
 > +}:
 > +
-> +mkDerivation rec {
-> +  pname = "gmenuharness-unstable";
-> +  version = "2020-05-17";
+> +stdenv.mkDerivation rec {
+> +  pname = "geonames-unstable";
+> +  version = "2019-02-14";
 
 ```suggestion
-  pname = "gmenuharness";
-  version = "unstable-2020-05-17";
+  pname = "geonames";
+  version = "unstable-2019-02-14";
 ```
