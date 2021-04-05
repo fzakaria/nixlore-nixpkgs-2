@@ -1,55 +1,60 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] fetchzip: accept urls
-Date: Mon, 05 Apr 2021 01:42:08 +0000
-Message-ID: <118530.patch.9f78dd4a1cb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] paratype-pt-*: convert url -> urls
+Date: Mon, 05 Apr 2021 01:42:09 +0000
+Message-ID: <118530.patch.36c50a6f4812@nixpkgs.nixlore.dev>
 In-Reply-To: <118530@nixpkgs.nixlore.dev>
 References: <118530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118530/commits/9f78dd4a1cb4b20c820ed98c7a69e9c6534fff71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118530/commits/36c50a6f48127c1847b0bfb84006b034a851d3fc
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required after 9bbfb268540e0cc0404a6b9ef33ea3bf160066ed
+Fixes eval after 9bbfb268540e0cc0404a6b9ef33ea3bf160066ed
 ---
- pkgs/build-support/fetchzip/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/data/fonts/paratype-pt/mono.nix  | 2 +-
+ pkgs/data/fonts/paratype-pt/sans.nix  | 2 +-
+ pkgs/data/fonts/paratype-pt/serif.nix | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/build-support/fetchzip/default.nix b/pkgs/build-support/fetchzip/default.nix
-index b00983772e4b..cde4d4f579f4 100644
---- a/pkgs/build-support/fetchzip/default.nix
-+++ b/pkgs/build-support/fetchzip/default.nix
-@@ -5,16 +5,19 @@
- # (e.g. due to minor changes in the compression algorithm, or changes
- # in timestamps).
+diff --git a/pkgs/data/fonts/paratype-pt/mono.nix b/pkgs/data/fonts/paratype-pt/mono.nix
+index 6b1cd370241b..4dd6093922cc 100644
+--- a/pkgs/data/fonts/paratype-pt/mono.nix
++++ b/pkgs/data/fonts/paratype-pt/mono.nix
+@@ -3,7 +3,7 @@
+ fetchzip {
+   name = "paratype-pt-mono";
  
--{ fetchurl, unzip }:
-+{ lib, fetchurl, unzip }:
+-  url = [
++  urls = [
+     "https://company.paratype.com/system/attachments/631/original/ptmono.zip"
+     "http://rus.paratype.ru/system/attachments/631/original/ptmono.zip"
+   ];
+diff --git a/pkgs/data/fonts/paratype-pt/sans.nix b/pkgs/data/fonts/paratype-pt/sans.nix
+index d6b783ebe4c7..8b47dd9ee1fb 100644
+--- a/pkgs/data/fonts/paratype-pt/sans.nix
++++ b/pkgs/data/fonts/paratype-pt/sans.nix
+@@ -3,7 +3,7 @@
+ fetchzip {
+   name = "paratype-pt-sans";
  
- { # Optionally move the contents of the unpacked tree up one level.
-   stripRoot ? true
--, url
-+, url ? ""
-+, urls ? []
- , extraPostFetch ? ""
- , name ? "source"
- , ... } @ args:
+-  url = [
++  urls = [
+     "https://company.paratype.com/system/attachments/629/original/ptsans.zip"
+     "http://rus.paratype.ru/system/attachments/629/original/ptsans.zip"
+   ];
+diff --git a/pkgs/data/fonts/paratype-pt/serif.nix b/pkgs/data/fonts/paratype-pt/serif.nix
+index 2b5eeafd09b9..a4142f757fcc 100644
+--- a/pkgs/data/fonts/paratype-pt/serif.nix
++++ b/pkgs/data/fonts/paratype-pt/serif.nix
+@@ -3,7 +3,7 @@
+ fetchzip {
+   name = "paratype-pt-serif";
  
--(fetchurl ({
-+(fetchurl (let
-+  basename = baseNameOf (if url != "" then url else builtins.head urls);
-+in {
-   inherit name;
- 
-   recursiveHash = true;
-@@ -27,7 +30,7 @@
-       mkdir "$unpackDir"
-       cd "$unpackDir"
- 
--      renamed="$TMPDIR/${baseNameOf url}"
-+      renamed="$TMPDIR/${basename}"
-       mv "$downloadedFile" "$renamed"
-       unpackFile "$renamed"
-     ''
+-  url = [
++  urls = [
+     "https://company.paratype.com/system/attachments/634/original/ptserif.zip"
+     "http://rus.paratype.ru/system/attachments/634/original/ptserif.zip"
+   ];
