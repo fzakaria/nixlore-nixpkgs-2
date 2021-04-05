@@ -1,28 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mailcap: 2.1.48 -> 2.1.49
-Date: Mon, 05 Apr 2021 21:43:45 +0000
-Message-ID: <112020.rc607352253@nixpkgs.nixlore.dev>
-In-Reply-To: <112020.patch.607e239d75c4@nixpkgs.nixlore.dev>
-References: <112020@nixpkgs.nixlore.dev> <112020.patch.607e239d75c4@nixpkgs.nixlore.dev>
+Date: Mon, 05 Apr 2021 21:50:30 +0000
+Message-ID: <112020.c813671197@nixpkgs.nixlore.dev>
+In-Reply-To: <112020@nixpkgs.nixlore.dev>
+References: <112020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112020#discussion_r607352253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112020#issuecomment-813671197
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/misc/mailcap/default.nix b/pkgs/data/misc/mailcap/default.nix
-> @@ -1,23 +1,23 @@
-> [...]
-> -  sha256 = "08d0avz8971hkggd60dk9yyd14izz24yag3prpfafbvm670jlmqg";
-> +  sha256 = "1nl6zv6lwjyg85m7ffxlfy9gmhicg76l7iiy3qnn2vhkmaxipmcy";
->  
->    postFetch = ''
->      tar -xavf $downloadedFile --strip-components=1
->      substituteInPlace mailcap --replace "/usr/bin/" ""
-> -    gzip mailcap.4
-> +    gzip mailcap.5
-
-```suggestion
-```
+Replaced by #118631
