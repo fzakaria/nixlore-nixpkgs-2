@@ -1,15 +1,23 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "unclechu" <unclechu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curaPlugins.rawmouse: init at 1.0.13
-Date: Mon, 05 Apr 2021 17:52:08 +0000
-Message-ID: <118581.merged.1617645128@nixpkgs.nixlore.dev>
-In-Reply-To: <118581@nixpkgs.nixlore.dev>
-References: <118581@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_Add_=E2=80=9Cplace-cursor-at=E2=80=9D_to_top-le?= =?utf-8?q?vel_packages?=
+Date: Mon, 05 Apr 2021 17:53:01 +0000
+Message-ID: <118598.rc607231376@nixpkgs.nixlore.dev>
+In-Reply-To: <118598.rc607114023@nixpkgs.nixlore.dev>
+References: <118598@nixpkgs.nixlore.dev> <118598.rc607114023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118581
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118598#discussion_r607231376
+X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2293b337e1c3a5d68378449866ca71204f0a0f86.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -16740,6 +16740,9 @@ in
+>  
+>    pkgdiff = callPackage ../tools/misc/pkgdiff { };
+>  
+> +  place-cursor-at =
+> +    lib.getBin (haskell.lib.justStaticExecutables haskellPackages.place-cursor-at);
+
+@lourkeur Yes, you’re probably right, I just copy-pasted it from `niv`. Removed that.
