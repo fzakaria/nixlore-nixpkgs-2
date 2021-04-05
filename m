@@ -1,36 +1,36 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/25] python3Packages.google-cloud-bigquery-datatransfer: 3.0.1 -> 3.1.0
-Date: Mon, 05 Apr 2021 03:03:12 +0000
-Message-ID: <118542.patch.6630b4e24f93@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/25] python3Packages.google-auth-oauthlib: 0.4.2 -> 0.4.4
+Date: Mon, 05 Apr 2021 03:03:13 +0000
+Message-ID: <118542.patch.7456e0e52923@nixpkgs.nixlore.dev>
 In-Reply-To: <118542@nixpkgs.nixlore.dev>
 References: <118542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118542/commits/6630b4e24f93d52cb72e724fe3709b73bb594c57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118542/commits/7456e0e529231abc047a21bb40329f1e17be85b7
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../google-cloud-bigquery-datatransfer/default.nix            | 4 ++--
+ .../python-modules/google-auth-oauthlib/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix b/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix
-index ccc8aa83975f..3b194dae92c7 100644
---- a/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/google-auth-oauthlib/default.nix b/pkgs/development/python-modules/google-auth-oauthlib/default.nix
+index 7fa7200fbbe5..37752601e265 100644
+--- a/pkgs/development/python-modules/google-auth-oauthlib/default.nix
++++ b/pkgs/development/python-modules/google-auth-oauthlib/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-bigquery-datatransfer";
--  version = "3.0.1";
-+  version = "3.1.0";
+   pname = "google-auth-oauthlib";
+-  version = "0.4.2";
++  version = "0.4.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "c5669410018eb41cecf6f9c90136d24d0ca9ed141bda8fbb3d52cd3de7162960";
-+    sha256 = "sha256-mAZSVxiTiLbMeXR4xLK9+G6ejNyspdFw3tAnZGREpYY=";
+-    sha256 = "1nai9k86g7g7w1pxk105dllncgax8nc5hpmk758b3jnqkb1mpdk5";
++    sha256 = "sha256-CYMsbnUDL5OBjt8a/+R0YSHWQMYlpb75tclq9nbpju4=";
    };
  
-   propagatedBuildInputs = [ google-api-core libcst proto-plus ];
+   propagatedBuildInputs = [
