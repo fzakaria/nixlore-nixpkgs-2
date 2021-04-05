@@ -1,24 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ryujinx & yuzu-{mainline,early-access}: bump
-Date: Mon, 05 Apr 2021 15:13:08 +0000
-Message-ID: <117995.c813446290@nixpkgs.nixlore.dev>
+Date: Mon, 05 Apr 2021 15:13:23 +0000
+Message-ID: <117995.merged.1617635603@nixpkgs.nixlore.dev>
 In-Reply-To: <117995@nixpkgs.nixlore.dev>
 References: <117995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117995#issuecomment-813446290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117995
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 117995` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-3 packages built:
-
-- ryujinx
-- yuzu-ea
-- yuzu-mainline
+Merged into master as de9aaa3d51502ac637a829ae41d2d029704d109b.
