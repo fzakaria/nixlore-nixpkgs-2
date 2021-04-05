@@ -1,28 +1,28 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] natscli: init at 0.0.22
-Date: Mon, 05 Apr 2021 12:15:41 +0000
-Message-ID: <118592.patch.460af4c14b8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nats-top: init at 0.4.0
+Date: Mon, 05 Apr 2021 12:15:42 +0000
+Message-ID: <118592.patch.858f5740a154@nixpkgs.nixlore.dev>
 In-Reply-To: <118592@nixpkgs.nixlore.dev>
 References: <118592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118592/commits/460af4c14b8dbb018708a3b0d09b06e162f28b13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118592/commits/858f5740a154196af51744738ea903eb7cc80737
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/natscli/default.nix | 25 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
+ pkgs/tools/system/nats-top/default.nix | 25 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
  2 files changed, 27 insertions(+)
- create mode 100644 pkgs/tools/system/natscli/default.nix
+ create mode 100644 pkgs/tools/system/nats-top/default.nix
 
-diff --git a/pkgs/tools/system/natscli/default.nix b/pkgs/tools/system/natscli/default.nix
+diff --git a/pkgs/tools/system/nats-top/default.nix b/pkgs/tools/system/nats-top/default.nix
 new file mode 100644
-index 000000000000..dbf85f9b7329
+index 000000000000..f2be03d4301c
 --- /dev/null
-+++ b/pkgs/tools/system/natscli/default.nix
++++ b/pkgs/tools/system/nats-top/default.nix
 @@ -0,0 +1,25 @@
 +{ lib
 +, buildGoModule
@@ -30,35 +30,35 @@ index 000000000000..dbf85f9b7329
 +}:
 +
 +buildGoModule rec {
-+  pname = "natscli";
-+  version = "0.0.22";
++  pname = "nats-top";
++  version = "0.4.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "nats-io";
 +    repo = pname;
-+    rev = version;
-+    sha256 = "1qc6lpgl878kc316z10x59px6jyfzdwsj7fdr8k4ayln0lplvbq3";
++    rev = "v${version}";
++    sha256 = "0b1hpnq8m1xfrn58ammmnx6lmhk319m8z4xjxgckz7wvy2fbzw0n";
 +  };
 +
-+  vendorSha256 = "1a9d7hqj43qdh0h7pc5wckqshi8lacf6m2107wymzzz62j1msy26";
++  vendorSha256 = "1a48p9gx5zdc340ma6cqakhi6f3lw9b0kz2597j1jcsk2qb7s581";
 +
 +  meta = with lib; {
-+    description = "NATS Command Line Interface";
-+    homepage = "https://github.com/nats-io/natscli";
-+    license = with licenses; [ asl20 ];
++    description = "top-like tool for monitoring NATS servers";
++    homepage = "https://github.com/nats-io/nats-top";
++    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 74ec2651b48f..6946fbe903ed 100644
+index 6946fbe903ed..6baead3d745d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -6047,6 +6047,8 @@ in
      pythonPackages = python3Packages;
    };
  
-+  natscli = callPackage ../tools/system/natscli { };
++  nats-top = callPackage ../tools/system/nats-top { };
 +
-   nbench = callPackage ../tools/misc/nbench { };
+   natscli = callPackage ../tools/system/natscli { };
  
-   ncrack = callPackage ../tools/security/ncrack { };
+   nbench = callPackage ../tools/misc/nbench { };
