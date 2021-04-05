@@ -1,34 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cytopia" <cytopia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krita: 4.4.2 -> 4.4.3
-Date: Mon, 05 Apr 2021 15:29:00 +0000
-Message-ID: <118597.rc607152827@nixpkgs.nixlore.dev>
-In-Reply-To: <118597.patch.bfcf7de5d29a@nixpkgs.nixlore.dev>
-References: <118597@nixpkgs.nixlore.dev> <118597.patch.bfcf7de5d29a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pwncat: 0.1.0 -> 0.1.1
+Date: Mon, 05 Apr 2021 15:30:24 +0000
+Message-ID: <118606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118597#discussion_r607152827
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118606
+X-GitHub-Login: cytopia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/krita/default.nix b/pkgs/applications/graphics/krita/default.nix
-> @@ -10,11 +10,15 @@
-> [...]
->    src = fetchurl {
-> -    url = "https://download.kde.org/stable/${pname}/${version}/${pname}-${version}.tar.xz";
-> -    sha256 = "121fjdv5phx1aqk21vx9k9vsc5k1w8s86gp6pamy2y31r2ph7r8y";
-> +    # FIXME: this should unconditionally be `tar.xz` but for 4.4.3 the file was actually `bzip2`
-> +    # compressed, rather than `xz` compressed, and nix can't deal with that well.
-> +    url = if version == "4.4.3"
-> +      then "https://download.kde.org/stable/${pname}/${version}/${pname}-${version}.tar.gz"
-> +      else "https://download.kde.org/stable/${pname}/${version}/${pname}-${version}.tar.xz";
+# pwncat v0.1.1
 
-```suggestion
-    urls = [
-      "https://download.kde.org/stable/${pname}/${version}/${pname}-${version}.tar.gz"
-      "https://download.kde.org/stable/${pname}/${version}/${pname}-${version}.tar.xz"
-    ];
-```
+Updated pwncat from version 0.1.0 to version 0.1.1 via `python-package-init pwncat`
 
-that is less brittle and might catch such errors in the future.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118606
+base-commit: 5343c0426ce29d2fe5fbfab1d876b15005faa6cc
