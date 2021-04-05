@@ -1,34 +1,31 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/25] pythonPackages.google-cloud-asset: fix google-cloud-org-policy version range
-Date: Mon, 05 Apr 2021 03:03:17 +0000
-Message-ID: <118542.patch.4e91741b3cc2@nixpkgs.nixlore.dev>
-In-Reply-To: <118542@nixpkgs.nixlore.dev>
-References: <118542@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.exdown: 0.8.5 -> 0.8.6
+Date: Mon, 05 Apr 2021 03:04:18 +0000
+Message-ID: <118543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118542/commits/4e91741b3cc23071453246ed007a053fbc0cee78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118543
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-asset/default.nix            | 5 +++++
- 1 file changed, 5 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/google-cloud-asset/default.nix b/pkgs/development/python-modules/google-cloud-asset/default.nix
-index aec3b51acb5e..bd8bdc0b8c31 100644
---- a/pkgs/development/python-modules/google-cloud-asset/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-asset/default.nix
-@@ -24,6 +24,11 @@ buildPythonPackage rec {
-     sha256 = "05q0yaw6b553qmzylr45zin17h8mvi8yyyxhbv3cxa7f0ahviw8w";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace '"google-cloud-org-policy >= 0.1.2, < 0.2.0dev"' '"google-cloud-org-policy >= 0.1.2, < 0.2.1"'
-+  '';
-+
-   propagatedBuildInputs = [
-     grpc_google_iam_v1
-     google-api-core
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118543
+base-commit: 36a661333a8ba85019af866197d8ea8666f6c1c5
