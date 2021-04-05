@@ -1,21 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/34] [WIP] Lomiri DE
-Date: Mon, 05 Apr 2021 22:57:46 +0000
-Message-ID: <108366.rc607381076@nixpkgs.nixlore.dev>
-In-Reply-To: <108366.patch.34aee76c4cce@nixpkgs.nixlore.dev>
-References: <108366@nixpkgs.nixlore.dev> <108366.patch.34aee76c4cce@nixpkgs.nixlore.dev>
+Date: Mon, 05 Apr 2021 22:58:06 +0000
+Message-ID: <108366.rc607381191@nixpkgs.nixlore.dev>
+In-Reply-To: <108366.patch.c67333494625@nixpkgs.nixlore.dev>
+References: <108366@nixpkgs.nixlore.dev> <108366.patch.c67333494625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108366#discussion_r607381076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108366#discussion_r607381191
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/lomiri/cmake-extras/default.nix b/pkgs/desktops/lomiri/cmake-extras/default.nix
-> @@ -0,0 +1,38 @@
-> +{ stdenv, fetchFromGitHub, fetchurl
+> diff --git a/pkgs/desktops/lomiri/click/default.nix b/pkgs/desktops/lomiri/click/default.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +    postInstall = ''
+> +      mkdir $click_package
+> +      cp -a setup.py click_package/ $click_package
+> +    '';
+> +  };
+> +in
+> +  python3.pkgs.buildPythonApplication {
+> +    pname = "click-unstable";
 
 ```suggestion
-{ lib, stdenv, fetchFromGitHub, fetchurl
+    pname = "click";
 ```
