@@ -1,27 +1,39 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.recoll: init
-Date: Mon, 05 Apr 2021 15:42:52 +0000
-Message-ID: <118574.rc607160222@nixpkgs.nixlore.dev>
-In-Reply-To: <118574.rc607140315@nixpkgs.nixlore.dev>
-References: <118574@nixpkgs.nixlore.dev> <118574.rc607140315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.mousepad: 0.5.3 -> 0.5.4
+Date: Mon, 05 Apr 2021 15:48:53 +0000
+Message-ID: <118601.c813464998@nixpkgs.nixlore.dev>
+In-Reply-To: <118601@nixpkgs.nixlore.dev>
+References: <118601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118574#discussion_r607160222
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118601#issuecomment-813464998
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/search/recoll/default.nix b/pkgs/applications/search/recoll/default.nix
-> @@ -48,10 +48,12 @@ mkDerivation rec {
-> [...]
-> +  nativeBuildInputs = [
-> +    file pkg-config python3Packages.setuptools which
-> +  ];
->  
-> -  buildInputs = with python3Packages; [
-> -    bison chmlib file python setuptools which xapian zlib
-> +  buildInputs = [
-> +    bison chmlib python3Packages.python xapian zlib
+Result of `nixpkgs-review pr 118601` at 4a236044 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Is that a common thing to do with this package? Maybe we should upstream some of those overrides if it is a very common use case.
+  1 package built successfully:
+
+- xfce.mousepad
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near lib/attrsets.nix:362:7:
+```
+    |
+362 |       value = f name (catAttrs name sets);
+    |       ^
+```
+--------
+
+Result of `nixpkgs-review pr 118601` at 4a236044 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- xfce.mousepad
