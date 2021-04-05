@@ -1,50 +1,30 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hey-mail: init at 1.1.0
-Date: Mon, 05 Apr 2021 20:42:14 +0000
-Message-ID: <117878.rc607321178@nixpkgs.nixlore.dev>
-In-Reply-To: <117878.rc607048119@nixpkgs.nixlore.dev>
-References: <117878@nixpkgs.nixlore.dev> <117878.rc607048119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtk-doc + json-glib: fix cross-compilation
+Date: Mon, 05 Apr 2021 20:52:45 +0000
+Message-ID: <117914.c813643220@nixpkgs.nixlore.dev>
+In-Reply-To: <117914@nixpkgs.nixlore.dev>
+References: <117914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117878#discussion_r607321178
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117914#issuecomment-813643220
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/hey-mail/default.nix b/pkgs/applications/networking/mailreaders/hey-mail/default.nix
-> @@ -0,0 +1,114 @@
-> [...]
-> +
-> +in
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "hey-mail";
-> +  version = "1.1.0";
-> +
-> +  src = fetchurl {
+I tried building some packages with these changes (native x86-64):
 
-`zoom-us` has:
+- [x] xwayland
+- [x] gtk3
+- [x] flatpak
 
-https://github.com/NixOS/nixpkgs/blob/560cc2af818e6f08c5ef316d2f1dedfa47aee51a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix#L119
+I guess that gives pretty good confidence this at least builds.
 
-And this enables anyone to update it with:
+Also built:
 
-```
-nix-shell maintainers/scripts/update.nix --argstr package zoom-us --argstr commit true
-```
+- [x] pkgsCross.aarch64-multiplatform.gtk-doc
+- [x] pkgsCross.aarch64-multiplatform.json-glib
 
-Which with a certain mediator calls the update script which has:
+Note that disabling gobject-introspection has some disadvantages, e.g. python apps using pygobject won't work / compile. However, I think it's a reasonable tradeoff considering some application are able to be cross-compiled when you disable introspection, and something is more than nothing.
 
-https://github.com/NixOS/nixpkgs/blob/560cc2af818e6f08c5ef316d2f1dedfa47aee51a/pkgs/applications/networking/instant-messengers/zoom-us/update.sh#L1-L10
-
------
-
-Overall, this is a sophisticated way of showing anyone interested not only where the version of the package appears in upstream's website, it also automates the process of retrieving the version string and updating the nix expression of the package. It doesn't build the package you updated but with `--argstr commit true` it runs a `git commit` with a proper `--message` suitable for the change in version done, if any. In your case it might be a bit more complicated because as I see it, you have to update 3-4 strings in the expression:
-
-1. The version.
-2. The `rev` maybe?
-3. The hash that's part of the URL.
-4. The `sha256` of the downloaded file.
-
-`update-source-version` usually updates easily only `version` and `sha256` of the downloaded link. In your case it might get complicated. If you think it's above your Nix / shell skills level, at least please make the effort of explaining in a comment what is `rev` and where do you find the download link (I didn't find it easily) and what is the source of the small hash in the URL, if it's likely to change in the next version of the package.
+In the future we could consider re-enabling introspection whenever we figure out how to properly cross-compile apps using introspection (see also https://github.com/NixOS/nixpkgs/pull/88222).
