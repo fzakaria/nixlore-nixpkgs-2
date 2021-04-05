@@ -1,16 +1,15 @@
-From: "ThibautMarty" <ThibautMarty@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poweralertd: init at 0.1.0
-Date: Mon, 05 Apr 2021 15:01:19 +0000
-Message-ID: <105165.c813440114@nixpkgs.nixlore.dev>
-In-Reply-To: <105165@nixpkgs.nixlore.dev>
-References: <105165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] GH Action: merge staging(-next) periodically
+Date: Mon, 05 Apr 2021 18:14:49 +0000
+Message-ID: <105153.c813552311@nixpkgs.nixlore.dev>
+In-Reply-To: <105153@nixpkgs.nixlore.dev>
+References: <105153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105165#issuecomment-813440114
-X-GitHub-Login: ThibautMarty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-813552311
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just force-pushed some modifications which make cross-compilation work (with the given patch, #117914 is needed too).
-I submitted the patch upstream.
+An automatic merge [failed](https://github.com/NixOS/nixpkgs/actions/runs/720022267).
