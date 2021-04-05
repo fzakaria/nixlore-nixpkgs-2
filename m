@@ -1,33 +1,38 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "Mauricio Scheffer" <mauricioscheffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dapr: 1.0.1 -> 1.1.0
-Date: Mon, 05 Apr 2021 15:18:49 +0000
-Message-ID: <118605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dapr: 1.0.1 -> 1.1.0
+Date: Mon, 05 Apr 2021 15:18:50 +0000
+Message-ID: <118605.patch.9502f708ca65@nixpkgs.nixlore.dev>
+In-Reply-To: <118605@nixpkgs.nixlore.dev>
+References: <118605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118605/commits/9502f708ca65c47db0ae0dfc7c1eff041427b467
 X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Apologies, seems I didn't notice that a new version had been published already when I created the PR for 1.0.1 ( https://github.com/NixOS/nixpkgs/pull/118325 ) :confused:
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118605
-base-commit: 3dc435115965b43223a2c0614de84eeb2d2cb38c
+ pkgs/development/tools/dapr/cli/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/dapr/cli/default.nix b/pkgs/development/tools/dapr/cli/default.nix
+index dac1848865bc..59e04455c2a4 100644
+--- a/pkgs/development/tools/dapr/cli/default.nix
++++ b/pkgs/development/tools/dapr/cli/default.nix
+@@ -2,12 +2,12 @@
+ 
+ buildGoModule rec {
+   pname = "dapr";
+-  version = "1.0.1";
++  version = "1.1.0";
+ 
+-  vendorSha256 = "13fb6fdjqrsl74569nh2l7x9w7w61bcvkksj410s2f85bicc29rf";
++  vendorSha256 = "0fng5a1pvpbwil79xapdalzgkgc9dwsdxs6bznjfwnkyd1vvw6fm";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "15zz212sm83l6l7npislixxn23fg190b44bfxnrjrlyjbz370kch";
++    sha256 = "0x2mvlzlmcik6ys6xp722px9l4lj9ssyxb06bzxd7yj7m1wwcwp9";
+ 
+     owner = "dapr";
+     repo = "cli";
