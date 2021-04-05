@@ -1,27 +1,30 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.pbkdf: init at 1.1.0
-Date: Mon, 05 Apr 2021 15:51:21 +0000
-Message-ID: <118590.rc607164853@nixpkgs.nixlore.dev>
-In-Reply-To: <118590.rc607149434@nixpkgs.nixlore.dev>
-References: <118590@nixpkgs.nixlore.dev> <118590.rc607149434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pwncat: 0.1.0 -> 0.1.1
+Date: Mon, 05 Apr 2021 15:51:49 +0000
+Message-ID: <118606.c813466596@nixpkgs.nixlore.dev>
+In-Reply-To: <118606@nixpkgs.nixlore.dev>
+References: <118606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118590#discussion_r607164853
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118606#issuecomment-813466596
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/pbkdf/default.nix b/pkgs/development/ocaml-modules/pbkdf/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  meta = {
-> +    description = "Password based key derivation functions (PBKDF) from PKCS#5";
-> +    maintainers = [ lib.maintainers.sternenseemann ];
-> +    license = lib.licenses.bsd2;
-> +    homepage = "https://github.com/abeaumont/ocaml-pbkdf";
-> +  };
-> +}
-> +
+Result of `nixpkgs-review pr 118606` at 076d0de5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-No, I actually inserted that one deliberately.
+  1 package failed to build:
+
+- pwncat <https://gist.github.com/52eb1924d4399590d4b81643e5996603>
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
+
+--------
+
+Result of `nixpkgs-review pr 118606` at 076d0de5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- pwncat
