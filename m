@@ -1,17 +1,29 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pytest-randomly: 3.5.0 -> 3.6.0
-Date: Tue, 06 Apr 2021 22:14:44 +0000
-Message-ID: <118588.c814471065@nixpkgs.nixlore.dev>
-In-Reply-To: <118588@nixpkgs.nixlore.dev>
-References: <118588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubelogin-oidc: init at 1.23.0
+Date: Tue, 06 Apr 2021 22:14:53 +0000
+Message-ID: <118694.c814471144@nixpkgs.nixlore.dev>
+In-Reply-To: <118694@nixpkgs.nixlore.dev>
+References: <118694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118588#issuecomment-814471065
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118694#issuecomment-814471144
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> When pandas is fixed on staging we can test this with home-assistant to see if it breaks tests.
+Result of `nixpkgs-review pr 118694` at 49e09bd6 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-That is not really necessary. Only two packages depend on `pytest-randomly` directly: `httplib2` and `fonttools`. There are a lot of rebuilds, but almost all of them are indirectly affected. I've confirmed that the test suites for the packages in question are unaffected.
+  2 packages built successfully:
+
+- kubelogin-azure
+- kubelogin-oidc
+
+--------
+
+Result of `nixpkgs-review pr 118694` at 49e09bd6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- kubelogin-azure
+- kubelogin-oidc
