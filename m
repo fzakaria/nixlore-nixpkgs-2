@@ -1,39 +1,36 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_036/100]_libdazzle:_3.38.0_=E2=86=92_3.40.0?=
-Date: Tue, 06 Apr 2021 20:25:21 +0000
-Message-ID: <118688.patch.9b9d2c82202c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_037/100]_libgda:_5.2.10_=E2=86=92_6.0.0?=
+Date: Tue, 06 Apr 2021 20:25:22 +0000
+Message-ID: <118688.patch.756c6e008d20@nixpkgs.nixlore.dev>
 In-Reply-To: <118688@nixpkgs.nixlore.dev>
 References: <118688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118688/commits/9b9d2c82202cc2843c42b5ee08b35f48e3d70970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118688/commits/756c6e008d207d2f0f7cbbd96546c613099ce27d
 X-GitHub-Login: tenaf0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libdazzle/default.nix | 4 ++--
+ pkgs/development/libraries/libgda/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libdazzle/default.nix b/pkgs/development/libraries/libdazzle/default.nix
-index d6ecb6e9747e..d929af5d47f1 100644
---- a/pkgs/development/libraries/libdazzle/default.nix
-+++ b/pkgs/development/libraries/libdazzle/default.nix
-@@ -3,14 +3,14 @@
+diff --git a/pkgs/development/libraries/libgda/default.nix b/pkgs/development/libraries/libgda/default.nix
+index 307cc14a6efe..3009cc9b1109 100644
+--- a/pkgs/development/libraries/libgda/default.nix
++++ b/pkgs/development/libraries/libgda/default.nix
+@@ -29,11 +29,11 @@ assert postgresSupport -> postgresql != null;
  
- stdenv.mkDerivation rec {
-   pname = "libdazzle";
--  version = "3.38.0";
-+  version = "3.40.0";
- 
-   outputs = [ "out" "dev" "devdoc" ];
-   outputBin = "dev";
+ (if stdenv.isAarch64 then overrideCC stdenv gcc6 else stdenv).mkDerivation rec {
+   pname = "libgda";
+-  version = "5.2.10";
++  version = "6.0.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/libdazzle/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "13v7s46cgw135ycx0byn7am4inn33slrhljq0v0wwfwl2y1g52p1";
-+    sha256 = "19abrrjsyjhhl1xflnb0likb9wwzz78fa1mk2b064rpscmz9mafv";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1j1l4dwjgw6w4d1v4bl5a4kwyj7bcih8mj700ywm7xakh1xxyv3g";
++    sha256 = "0w564z7krgjk19r39mi5qn4kggpdg9ggbyn9pb4aavb61r14npwr";
    };
  
-   nativeBuildInputs = [ ninja meson pkg-config vala gobject-introspection libxml2 gtk-doc docbook_xsl docbook_xml_dtd_43 dbus xvfb_run glib ];
+   patches = [
