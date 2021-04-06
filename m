@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdctl: 0.7.2 -> 0.7.3
-Date: Tue, 06 Apr 2021 14:53:37 +0000
-Message-ID: <118664.c814186360@nixpkgs.nixlore.dev>
-In-Reply-To: <118664@nixpkgs.nixlore.dev>
-References: <118664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Django: 2.2.19 -> 2.2.20; 3.1.7 -> 3.2; asgiref: 3.3.1 -> 3.3.2
+Date: Tue, 06 Apr 2021 14:54:36 +0000
+Message-ID: <118670.c814187149@nixpkgs.nixlore.dev>
+In-Reply-To: <118670@nixpkgs.nixlore.dev>
+References: <118670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118664#issuecomment-814186360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118670#issuecomment-814187149
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> I think the safe approach will be to change that after 21.05 branchoff.
+
+We should do that before that it lands in 21.05.
