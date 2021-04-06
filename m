@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doh-proxy-rust: init at 0.3.8
-Date: Fri, 02 Apr 2021 19:45:04 +0000
-Message-ID: <91318.r627227951@nixpkgs.nixlore.dev>
-In-Reply-To: <91318@nixpkgs.nixlore.dev>
-References: <91318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openlp: init at 2.4.6
+Date: Tue, 06 Apr 2021 00:31:32 +0000
+Message-ID: <91291.c813739859@nixpkgs.nixlore.dev>
+In-Reply-To: <91291@nixpkgs.nixlore.dev>
+References: <91291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91318#pullrequestreview-627227951
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91291#issuecomment-813739859
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A nice and simple module 👍 Just a few points for discussion.
+@ofborg eval
