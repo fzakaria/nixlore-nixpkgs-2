@@ -1,31 +1,33 @@
-From: "Philipp Bartsch" <phil@grmr.de>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] dtc: clarify GPL license
-Date: Tue, 06 Apr 2021 22:37:15 +0000
-Message-ID: <118700.patch.d4b386e000bd@nixpkgs.nixlore.dev>
-In-Reply-To: <118700@nixpkgs.nixlore.dev>
-References: <118700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pipewire: 0.3.24 -> 0.3.25
+Date: Tue, 06 Apr 2021 22:39:39 +0000
+Message-ID: <118701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118700/commits/d4b386e000bd1eb43b6d18555f1504e15990d9a3
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118701
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/dtc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/dtc/default.nix b/pkgs/development/compilers/dtc/default.nix
-index cae2db4e6dbd..ac1acfe4b8f1 100644
---- a/pkgs/development/compilers/dtc/default.nix
-+++ b/pkgs/development/compilers/dtc/default.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Device Tree Compiler";
-     homepage = "https://git.kernel.org/cgit/utils/dtc/dtc.git";
--    license = licenses.gpl2; # dtc itself is GPLv2, libfdt is dual GPL/BSD
-+    license = licenses.gpl2Plus; # dtc itself is GPLv2, libfdt is dual GPL/BSD
-     maintainers = [ maintainers.dezgeg ];
-     platforms = platforms.unix;
-   };
+https://gitlab.freedesktop.org/pipewire/pipewire/-/releases/0.3.25
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118701
+base-commit: 58b21dea7812f5334e3b3c37bfc003e057d5f215
