@@ -1,33 +1,36 @@
-From: "petrosagg" <petrosagg@users.noreply.github.com>
+From: "Petros Angelatos" <petrosagg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] materialize: init at 0.7.1
-Date: Tue, 06 Apr 2021 19:40:56 +0000
-Message-ID: <118685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add petrosagg
+Date: Tue, 06 Apr 2021 19:40:57 +0000
+Message-ID: <118685.patch.b30ee6df1718@nixpkgs.nixlore.dev>
+In-Reply-To: <118685@nixpkgs.nixlore.dev>
+References: <118685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118685/commits/b30ee6df1718478c9eda2cf7785e7600fdfed879
 X-GitHub-Login: petrosagg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Make materialize available though nixpkgs
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Petros Angelatos <petrosagg@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118685
-base-commit: 59917dc3a9012fa74a127cd5b107a45c711942be
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index cbb7ef09dfbc..e449babb0aa4 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7563,6 +7563,12 @@
+     githubId = 28323;
+     name = "Peter Simons";
+   };
++  petrosagg = {
++    email = "petrosagg@gmail.com";
++    github = "petrosagg";
++    githubId = 939420;
++    name = "Petros Angelatos";
++  };
+   petterstorvik = {
+     email = "petterstorvik@gmail.com";
+     github = "storvik";
