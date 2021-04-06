@@ -1,17 +1,42 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Django: 2.2.19 -> 2.2.20; 3.1.7 -> 3.2; asgiref: 3.3.1 -> 3.3.2
-Date: Tue, 06 Apr 2021 15:44:03 +0000
-Message-ID: <118670.c814225151@nixpkgs.nixlore.dev>
-In-Reply-To: <118670@nixpkgs.nixlore.dev>
-References: <118670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytube: 10.6.1 -> 10.7.1
+Date: Tue, 06 Apr 2021 15:51:26 +0000
+Message-ID: <118672.c814231012@nixpkgs.nixlore.dev>
+In-Reply-To: <118672@nixpkgs.nixlore.dev>
+References: <118672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118670#issuecomment-814225151
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118672#issuecomment-814231012
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So exactly the opposite of what the maintainer proposed, why?
+Result of `nixpkgs-review pr 118672` at 408399ca run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I thought it still points to 3.1 for which support ended today and the bump to 3.2 would be logically to do but apparently it still points to 2.X which has support until mid 2022 so we can also bump it after the branch off.
+  3 packages built successfully:
+
+- python38Packages.pytube
+- python39Packages.pytube
+- spotdl
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `typing-extensions`.
+Near pkgs/development/python-modules/pytube/default.nix:5:3:
+```
+  |
+5 | , typing-extensions
+  |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 118672` at 9fa74cc5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- python38Packages.pytube
+- python39Packages.pytube
+- spotdl
