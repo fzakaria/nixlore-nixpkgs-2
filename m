@@ -1,27 +1,19 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gtk-doc + json-glib: fix cross-compilation
-Date: Tue, 06 Apr 2021 00:48:01 +0000
-Message-ID: <117914.rc607415311@nixpkgs.nixlore.dev>
-In-Reply-To: <117914.patch.8e14bce57181@nixpkgs.nixlore.dev>
-References: <117914@nixpkgs.nixlore.dev> <117914.patch.8e14bce57181@nixpkgs.nixlore.dev>
+Date: Tue, 06 Apr 2021 00:56:36 +0000
+Message-ID: <117914.r628320593@nixpkgs.nixlore.dev>
+In-Reply-To: <117914@nixpkgs.nixlore.dev>
+References: <117914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117914#discussion_r607415311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117914#pullrequestreview-628320593
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/json-glib/default.nix b/pkgs/development/libraries/json-glib/default.nix
-> @@ -14,25 +14,35 @@
-> [...]
->      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
->      sha256 = "092g2dyy1hhl0ix9kp33wcab0pg1qicnsv0cj5ms9g9qs336cgd3";
->    };
->  
-> +  strictDeps = true;
-> +
-> +  depsBuildBuild = [
-> +    pkg-config
+I agree that disabling introspection for cross is good idea for now since it makes greater range of packages build.
 
-Not sure how `pkg-config`'s target figures in things but I would expect `nativeBuildInputs` to work here as well.
+I think including the gtk-doc changes here is fine, as it was done in order to make json-glib cross-compile. It would be nice to add `assert !isCross` to `gobject-introspection` / `python3.pkgs.pygobject3` so that the apps relying on introspection could fail fast instead of at runtime but that is probably too out of scope.
+
+My understanding of cross-compilation is still somewhat incomplete so I am not really qualified to review that.
