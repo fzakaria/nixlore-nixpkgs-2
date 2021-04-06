@@ -1,28 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] materialize: init at 0.7.1
-Date: Tue, 06 Apr 2021 20:20:52 +0000
-Message-ID: <118685.rc608153774@nixpkgs.nixlore.dev>
-In-Reply-To: <118685.patch.f8c1312e955a@nixpkgs.nixlore.dev>
-References: <118685@nixpkgs.nixlore.dev> <118685.patch.f8c1312e955a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kube3d: 4.4.0 -> 4.4.1
+Date: Tue, 06 Apr 2021 20:21:24 +0000
+Message-ID: <118687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118685#discussion_r608153774
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118687
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/materialize/default.nix b/pkgs/servers/sql/materialize/default.nix
-> @@ -0,0 +1,74 @@
-> +{ lib, fetchFromGitHub, fetchzip, rustPlatform, cmake, openssl, perl, pkg-config }:
-> +
-> +let
-> +  fetchNpmPackage = {name, version, sha256, js_prod_file, js_dev_file, ...} @ args:
-> +  let
-> +    package = fetchzip {
-> +      url = "https://registry.npmjs.org/${name}/-/${baseNameOf name}-${version}.tgz";
-> +      sha256 = sha256;
+###### Motivation for this change
 
-```suggestion
-      inherit sha256;
-```
+Bump kube3d to `4.4.1`
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118687
+base-commit: 23f5b0961ec73c0574aa5df09b79e09880d1c7ab
