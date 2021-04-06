@@ -1,15 +1,16 @@
-From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python37Packages.tensorflow-bin_2: fix tensorflow-bin_2 on mac
-Date: Tue, 06 Apr 2021 03:42:28 +0000
-Message-ID: <116496.c813799228@nixpkgs.nixlore.dev>
-In-Reply-To: <116496@nixpkgs.nixlore.dev>
-References: <116496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] sage: 9.2 -> 9.3
+Date: Tue, 06 Apr 2021 07:38:07 +0000
+Message-ID: <116365.c813900629@nixpkgs.nixlore.dev>
+In-Reply-To: <116365@nixpkgs.nixlore.dev>
+References: <116365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116496#issuecomment-813799228
-X-GitHub-Login: alexvorobiev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116365#issuecomment-813900629
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is correct. I reported https://github.com/NixOS/nixpkgs/issues/108614, now after applying the change `tensorflow-bin_2` installs on Linux again.
+Thank you so much for your assistance, @collares!
+Sorry for being inactive recently due to my employment situation. I will regain some spare time for NixOS in mid-May (unless something goes to worse...) so that I will be able to work on this PR.
