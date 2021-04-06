@@ -1,17 +1,19 @@
-From: "aaschmid" <aaschmid@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rmlint: darwin.support
-Date: Tue, 06 Apr 2021 07:26:59 +0000
-Message-ID: <118461.c813893504@nixpkgs.nixlore.dev>
-In-Reply-To: <118461@nixpkgs.nixlore.dev>
-References: <118461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crun: 0.18 -> 0.19
+Date: Tue, 06 Apr 2021 07:30:40 +0000
+Message-ID: <118358.r628655287@nixpkgs.nixlore.dev>
+In-Reply-To: <118358@nixpkgs.nixlore.dev>
+References: <118358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118461#issuecomment-813893504
-X-GitHub-Login: aaschmid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118358#pullrequestreview-628655287
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There is some impurity going on. Only difference between builds was adding a `--build-args="--fallback"`
+Approved.
 
-Can you be a bit more precise as it is unclear for me what you mean?
+LGTM
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
