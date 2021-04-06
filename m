@@ -1,69 +1,34 @@
-From: "Benjamin Staffin" <bstaffin@singlestore.com>
+From: "plabadens" <plabadens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubelogin-oidc: init at 1.23.0
-Date: Tue, 06 Apr 2021 21:22:32 +0000
-Message-ID: <118694.patch.f7592006ca1d@nixpkgs.nixlore.dev>
-In-Reply-To: <118694@nixpkgs.nixlore.dev>
-References: <118694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins: add taskwiki
+Date: Tue, 06 Apr 2021 21:25:31 +0000
+Message-ID: <118695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118694/commits/f7592006ca1dfdbeade84bc4e22e520ceeb8e1f3
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118695
+X-GitHub-Login: plabadens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cluster/kubelogin-oidc/default.nix        | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/applications/networking/cluster/kubelogin-oidc/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/kubelogin-oidc/default.nix b/pkgs/applications/networking/cluster/kubelogin-oidc/default.nix
-new file mode 100644
-index 000000000000..7cbe55585336
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/kubelogin-oidc/default.nix
-@@ -0,0 +1,30 @@
-+{ lib, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  pname = "kubelogin";
-+  version = "1.23.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "int128";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0n94nx17c6ln2nd6d9yr93vc251y1xphq1wj2vzs4j2l8dqfyjpn";
-+  };
-+
-+  subPackages = ["."];
-+
-+  vendorSha256 = "1dvrk6z6k66wawgb50n8hbgdd8fly399mlbgnvxi671vfi7lkz09";
-+
-+  # Rename the binary instead of symlinking to avoid conflict with the
-+  # Azure version of kubelogin
-+  postInstall = ''
-+    mv $out/bin/kubelogin $out/bin/kubectl-oidc_login
-+  '';
-+
-+  meta = with lib; {
-+    description = "A Kubernetes credential plugin implementing OpenID Connect (OIDC) authentication";
-+    inherit (src.meta) homepage;
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ benley ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 483eb1057df0..50072c515f82 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23832,6 +23832,8 @@ in
- 
-   kubelogin = callPackage ../applications/networking/cluster/kubelogin { };
- 
-+  kubelogin-oidc = callPackage ../applications/networking/cluster/kubelogin-oidc { };
-+
-   k9s = callPackage ../applications/networking/cluster/k9s { };
- 
-   pgo-client = callPackage ../applications/networking/cluster/pgo-client { };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/marvin opt-in
+/status needs_reviewer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118695
+base-commit: 7e98527206460798e73117b2b4dfb5a9a0606ae0
