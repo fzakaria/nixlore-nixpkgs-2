@@ -1,27 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antsimulator: init at 1.2
-Date: Tue, 06 Apr 2021 00:11:24 +0000
-Message-ID: <118636.rc607404793@nixpkgs.nixlore.dev>
-In-Reply-To: <118636.rc607402823@nixpkgs.nixlore.dev>
-References: <118636@nixpkgs.nixlore.dev> <118636.rc607402823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grit: init at 0.2.0
+Date: Tue, 06 Apr 2021 00:31:48 +0000
+Message-ID: <118634.merged.1617669108@nixpkgs.nixlore.dev>
+In-Reply-To: <118634@nixpkgs.nixlore.dev>
+References: <118634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118636#discussion_r607404793
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118634
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/antsimulator/default.nix b/pkgs/games/antsimulator/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +  buildInputs = [ sfml ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp ./AntSimulator $out/bin
-
-Sure, done :+1:
+Merged into master as 9fa9f5edae9bee15b0460ce0594719b91cefa700.
