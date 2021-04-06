@@ -1,17 +1,15 @@
-From: "meithecatte" <meithecatte@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] isabelle: 2020 -> 2021
-Date: Mon, 05 Apr 2021 22:05:32 +0000
-Message-ID: <115339.c813677297@nixpkgs.nixlore.dev>
-In-Reply-To: <115339@nixpkgs.nixlore.dev>
-References: <115339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] network-manager: 1.26.0 -> 1.26.6
+Date: Tue, 06 Apr 2021 00:25:59 +0000
+Message-ID: <115414.c813738231@nixpkgs.nixlore.dev>
+In-Reply-To: <115414@nixpkgs.nixlore.dev>
+References: <115414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115339#issuecomment-813677297
-X-GitHub-Login: meithecatte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115414#issuecomment-813738231
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What about other scripts in bin, such as `isabelle_java` or
-`isabelle_scala_script`? AFAIK, the correct way to set up environment
-variables for Isabelle is to edit `Isabelle2021/etc/settings`.
+@dnr the above output does not contain any helpful logs. Please create an issue if you still have that problem.
