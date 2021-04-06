@@ -1,32 +1,35 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "Vincenzo Mantova" <xworld21@users.sf.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mftrace: init at 1.2.20
-Date: Tue, 06 Apr 2021 12:44:22 +0000
-Message-ID: <118660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add xworld21
+Date: Tue, 06 Apr 2021 12:44:23 +0000
+Message-ID: <118660.patch.d9e725e71721@nixpkgs.nixlore.dev>
+In-Reply-To: <118660@nixpkgs.nixlore.dev>
+References: <118660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118660/commits/d9e725e717210b22916cb98a1be801328b3d4996
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-See my packaging request in #117876.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118660
-base-commit: 9ca28714c8b3dcd874ea5b5971e2eac244832d19
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e2bf9f5f49ed..3005c02c4679 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10638,6 +10638,12 @@
+     githubId = 11824817;
+     name = "Marti Serra";
+   };
++  xworld21 = {
++    email = "1962985+xworld21@users.noreply.github.com";
++    github = "xworld21";
++    githubId = 1962985;
++    name = "Vincenzo Mantova";
++  };
+   xwvvvvwx = {
+     email = "davidterry@posteo.de";
+     github = "xwvvvvwx";
