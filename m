@@ -1,47 +1,34 @@
-From: "Yurii Matsiuk" <ymatsiuk@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] appgate-sdp: add missing xdg-utils
-Date: Tue, 06 Apr 2021 16:53:43 +0000
-Message-ID: <118676.patch.f1b7ee849d73@nixpkgs.nixlore.dev>
-In-Reply-To: <118676@nixpkgs.nixlore.dev>
-References: <118676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libplacebo: 3.120.0 -> 3.120.1
+Date: Tue, 06 Apr 2021 16:58:28 +0000
+Message-ID: <118677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118676/commits/f1b7ee849d730d45db54faf0e20894ec475fe723
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118677
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/appgate-sdp/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Disable the demos to avoid warnings (this doesn't change anything as
+they weren't built before due to missing dependencies).
 
-diff --git a/pkgs/applications/networking/appgate-sdp/default.nix b/pkgs/applications/networking/appgate-sdp/default.nix
-index 3b5e00a7ffbd..f6006468d85b 100644
---- a/pkgs/applications/networking/appgate-sdp/default.nix
-+++ b/pkgs/applications/networking/appgate-sdp/default.nix
-@@ -48,6 +48,7 @@
- , python37Packages
- , stdenv
- , systemd
-+, xdg-utils
- , zlib
- }:
- with lib;
-@@ -92,7 +93,7 @@ let
-     systemd
-     zlib
-   ];
--  rpath = lib.makeLibraryPath deps ;
-+  rpath = lib.makeLibraryPath deps;
- in
- stdenv.mkDerivation rec {
-   pname = "appgate-sdp";
-@@ -171,6 +172,7 @@ stdenv.mkDerivation rec {
- 
-     wrapProgram $out/opt/appgate/appgate-driver --prefix PATH : ${lib.makeBinPath [ iproute2 networkmanager dnsmasq ]}
-     wrapProgram $out/opt/appgate/linux/set_dns --set PYTHONPATH $PYTHONPATH
-+    wrapProgram $out/bin/appgate --prefix PATH : ${xdg-utils}/bin
-   '';
-   meta = with lib; {
-     description = "Appgate SDP (Software Defined Perimeter) desktop client";
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118677
+base-commit: 873991697f8f6eeaa9d5bc80334eda4807c0e712
