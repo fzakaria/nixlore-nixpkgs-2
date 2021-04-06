@@ -1,31 +1,55 @@
-From: "bratorange" <bratorange@users.noreply.github.com>
+From: "voidless" <juliusjedermann@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geogebra6: 6_0_620_0 -> 6_0_631_0
-Date: Tue, 06 Apr 2021 09:53:17 +0000
-Message-ID: <118652@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geogebra6: 6_0_620_0 -> 6_0_631_0
+Date: Tue, 06 Apr 2021 09:53:18 +0000
+Message-ID: <118652.patch.b6c315b4fbae@nixpkgs.nixlore.dev>
+In-Reply-To: <118652@nixpkgs.nixlore.dev>
+References: <118652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118652/commits/b6c315b4fbae5f9a202115defdff191ced3c7e05
 X-GitHub-Login: bratorange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118652
-base-commit: 048c9600dca9520f25db102d7dfba80debfcc6d9
+ pkgs/applications/science/math/geogebra/geogebra6.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/science/math/geogebra/geogebra6.nix b/pkgs/applications/science/math/geogebra/geogebra6.nix
+index dc952dc23295..20708004158b 100644
+--- a/pkgs/applications/science/math/geogebra/geogebra6.nix
++++ b/pkgs/applications/science/math/geogebra/geogebra6.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, unzip, fetchurl, electron_6, makeWrapper, geogebra }:
+ let
+   pname = "geogebra";
+-  version = "6-0-620-0";
++  version = "6-0-631-0";
+ 
+   srcIcon = geogebra.srcIcon;
+   desktopItem = geogebra.desktopItem;
+@@ -18,9 +18,9 @@ let
+     src = fetchurl {
+       urls = [
+         "https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
+-        "https://web.archive.org/web/20210101214511/https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
++        "https://web.archive.org/web/20210406083122/https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
+       ];
+-      sha256 = "0xxzmphbfvmhnxnc1pkjgdhccjndyzmlvvaa8xfdrvswwwk7zh43";
++      sha256 = "1k4jxcvxxjxfrdghs4a29zpp4yid2vh1mfgp8xxr3qlzxnqv92ha";
+     };
+ 
+     dontConfigure = true;
+@@ -53,9 +53,9 @@ let
+     src = fetchurl {
+       urls = [
+         "https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
+-        "https://web.archive.org/web/20210101214236/https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
++        "https://web.archive.org/web/20210406084052/https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
+       ];
+-      sha256 = "13g05d45j6dn9zwxpxnln83j7w1cvcd7l8jnir30pxlmdi7h8r78";
++      sha256 = "0fa680yyz4nry1xvb9v6qqh1mib6grff5d3p7d90nyjlv101p262";
+     };
+ 
+     dontUnpack = true;
