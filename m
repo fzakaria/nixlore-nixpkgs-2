@@ -1,15 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qqc2-breeze-style: init at 5.21.3
-Date: Tue, 06 Apr 2021 07:09:55 +0000
-Message-ID: <118637.merged.1617692995@nixpkgs.nixlore.dev>
-In-Reply-To: <118637@nixpkgs.nixlore.dev>
-References: <118637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs-unstable: 2.0.4 -> 2.1.0-rc1
+Date: Tue, 06 Apr 2021 07:10:58 +0000
+Message-ID: <118616.c813883657@nixpkgs.nixlore.dev>
+In-Reply-To: <118616@nixpkgs.nixlore.dev>
+References: <118616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118637
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118616#issuecomment-813883657
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 609a1f17a80c1b6e5d90f36b3380f22f3e6827e1.
+> This version includes some [fixes for 5.12](https://github.com/openzfs/zfs/pull/11639) and can be used with that kernel (though at the users own risk, as neither the kernel nor the openzfs release candidate are final yet).
+
+I'm strongly against this.  We should at least uphold the upstream guarantees regarding supported kernel versions. While I don't think there have been reports of data loss, there were definitely some serious issues with unsupported kernels in the past, see e.g. @Atemu's report here https://github.com/danielfullmer/robotnix/issues/74
