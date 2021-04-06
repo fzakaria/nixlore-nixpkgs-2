@@ -1,36 +1,38 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_034/100]_gtksourceviewmm:_3.21.3_=E2=86=92_3.91.1?=
-Date: Tue, 06 Apr 2021 20:25:19 +0000
-Message-ID: <118688.patch.3ce303e55eb9@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_035/100]_lasem:_0.4.4_=E2=86=92_0.5.1?=
+Date: Tue, 06 Apr 2021 20:25:20 +0000
+Message-ID: <118688.patch.2c27ba8d1966@nixpkgs.nixlore.dev>
 In-Reply-To: <118688@nixpkgs.nixlore.dev>
 References: <118688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118688/commits/3ce303e55eb989c05ec7366f396513ac141f6745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118688/commits/2c27ba8d19665fbf99dcee2f4ee653b9f5d0681e
 X-GitHub-Login: tenaf0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gtksourceviewmm/default.nix | 4 ++--
+ pkgs/development/libraries/lasem/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtksourceviewmm/default.nix b/pkgs/development/libraries/gtksourceviewmm/default.nix
-index 7ee6b656ead1..d16f715eb403 100644
---- a/pkgs/development/libraries/gtksourceviewmm/default.nix
-+++ b/pkgs/development/libraries/gtksourceviewmm/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/libraries/lasem/default.nix b/pkgs/development/libraries/lasem/default.nix
+index 22f0436edca9..3d5c2bd74196 100644
+--- a/pkgs/development/libraries/lasem/default.nix
++++ b/pkgs/development/libraries/lasem/default.nix
+@@ -3,13 +3,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "gtksourceviewmm";
--  version = "3.21.3";
-+  version = "3.91.1";
+   pname = "lasem";
+-  version = "0.4.4";
++  version = "0.5.1";
+ 
+   outputs = [ "bin" "out" "dev" "man" "doc" "devdoc" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gtksourceviewmm/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1danc9mp5mnb65j01qxkwj92z8jf1gns41wbgp17qh7050f0pc6v";
-+    sha256 = "088p2ch1b4fvzl9416nw3waj0pqgp31cd5zj4lx5hzzrq2afgapy";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0fds3fsx84ylsfvf55zp65y8xqjj5n8gbhcsk02vqglivk7izw4v";
++    sha256 = "0hxlcqngznchv71mqjjq0j9pai83jpr7mfvhxh6qljy99fc1kw2i";
    };
  
-   passthru = {
+   nativeBuildInputs = [ pkg-config intltool gobject-introspection ];
