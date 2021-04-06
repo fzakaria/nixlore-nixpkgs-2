@@ -1,73 +1,22 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_xanmod: init at 5.11.10
-Date: Mon, 05 Apr 2021 20:47:45 +0000
-Message-ID: <112715.c813640476@nixpkgs.nixlore.dev>
-In-Reply-To: <112715@nixpkgs.nixlore.dev>
-References: <112715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bzflag: install desktop file and icon; enable parallel building
+Date: Tue, 06 Apr 2021 00:37:35 +0000
+Message-ID: <112719.rc607412366@nixpkgs.nixlore.dev>
+In-Reply-To: <112719.patch.753be2148557@nixpkgs.nixlore.dev>
+References: <112719@nixpkgs.nixlore.dev> <112719.patch.753be2148557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112715#issuecomment-813640476
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112719#discussion_r607412366
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please mark it as broken for aarch64? ofborg's build fails:
+> diff --git a/pkgs/games/bzflag/default.nix b/pkgs/games/bzflag/default.nix
+> @@ -11,10 +11,20 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-nmRlMwK2V72LX5b+EVCp/4Ch1Tptfoo1E4xrGwIAak0=";
+>    };
+>  
+> +  patches = [ ./bzflag-2.4.20-desktop-file.patch ];
 
-https://logs.nix.ci/?key=nixos/nixpkgs.112715&attempt_id=304f2d41-4544-4094-8dd2-f148a5a4ebc0
-
-Also: 
-
-> 25 packages failed to build:
-> 
->     * linuxPackages_xanmod.akvcam
-> 
->     * linuxPackages_xanmod.amdgpu-pro
-> 
->     * linuxPackages_xanmod.anbox
-> 
->     * linuxPackages_xanmod.ati_drivers_x11
-> 
->     * linuxPackages_xanmod.chipsec
-> 
->     * linuxPackages_xanmod.cryptodev
-> 
->     * linuxPackages_xanmod.dpdk
-> 
->     * linuxPackages_xanmod.ena
-> 
->     * linuxPackages_xanmod.evdi
-> 
->     * linuxPackages_xanmod.mwprocapture
-> 
->     * linuxPackages_xanmod.mxu11x0
-> 
->     * linuxPackages_xanmod.nvidia_x11_beta
-> 
->     * linuxPackages_xanmod.nvidia_x11_legacy340
-> 
->     * linuxPackages_xanmod.nvidia_x11_legacy390
-> 
->     * linuxPackages_xanmod.nvidia_x11_vulkan_beta
-> 
->     * linuxPackages_xanmod.openafs_1_9
-> 
->     * linuxPackages_xanmod.rtl8192eu
-> 
->     * linuxPackages_xanmod.rtl8812au
-> 
->     * linuxPackages_xanmod.rtl8814au
-> 
->     * linuxPackages_xanmod.rtl8821au
-> 
->     * linuxPackages_xanmod.rtl88x2bu
-> 
->     * linuxPackages_xanmod.rtl88xxau-aircrack
-> 
->     * linuxPackages_xanmod.rtlwifi_new
-> 
->     * linuxPackages_xanmod.virtualbox
-> 
->     * linuxPackages_xanmod.virtualboxGuestAdditions
-
-Are these failures legitimate?
+Please us substituteInPlace instead.
