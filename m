@@ -1,25 +1,33 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Maintainers: please don't push directly to master/release branches
-Date: Tue, 06 Apr 2021 13:09:19 +0000
-Message-ID: <118661.c814106500@nixpkgs.nixlore.dev>
-In-Reply-To: <118661@nixpkgs.nixlore.dev>
-References: <118661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trilium: 0.46.6 -> 0.46.7
+Date: Tue, 06 Apr 2021 13:19:32 +0000
+Message-ID: <118663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118661#issuecomment-814106500
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118663
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Mainly because nixpkgs is a huge project and we've hit the critical mass where things break too often. We can not rely on discipline any longer.
+###### Motivation for this change
 
-Break = channel stall? I wonder how much average channel advance frequency is actually affected by broken direct pushes as opposed to everything else.
+https://github.com/zadam/trilium/releases/tag/v0.46.7
 
->There are exceptions that are allowed for the time being:
+###### Things done
 
-Is leaving out backports a typo?
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
->Note that there was https://github.com/NixOS/rfcs/pull/79 that will get a successor to formalize this.
-
-Not sure how relevant one more failed RFC is to anything…
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118663
+base-commit: 413e9561f817ae4cbeb870f777ec5a66ab34e76c
