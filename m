@@ -1,36 +1,36 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_042/100]_libsigcxx:_2.10.1_=E2=86=92_3.0.6?=
-Date: Tue, 06 Apr 2021 20:25:27 +0000
-Message-ID: <118688.patch.c1db18ae8866@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_043/100]_mobile-broadband-provider-info:_20190116_?= =?utf-8?q?=E2=86=92_20201225?=
+Date: Tue, 06 Apr 2021 20:25:28 +0000
+Message-ID: <118688.patch.b5fe312da958@nixpkgs.nixlore.dev>
 In-Reply-To: <118688@nixpkgs.nixlore.dev>
 References: <118688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118688/commits/c1db18ae88663f88154ac6d1460d0b5827fcee3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118688/commits/b5fe312da95878ad883c8824e06e7209bbc460a8
 X-GitHub-Login: tenaf0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libsigcxx/default.nix | 4 ++--
+ pkgs/data/misc/mobile-broadband-provider-info/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libsigcxx/default.nix b/pkgs/development/libraries/libsigcxx/default.nix
-index c933d92f3255..dce7975bf3aa 100644
---- a/pkgs/development/libraries/libsigcxx/default.nix
-+++ b/pkgs/development/libraries/libsigcxx/default.nix
+diff --git a/pkgs/data/misc/mobile-broadband-provider-info/default.nix b/pkgs/data/misc/mobile-broadband-provider-info/default.nix
+index f487edba9815..90967615f4fc 100644
+--- a/pkgs/data/misc/mobile-broadband-provider-info/default.nix
++++ b/pkgs/data/misc/mobile-broadband-provider-info/default.nix
 @@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "libsigc++";
--  version = "2.10.1";
-+  version = "3.0.6";
+   pname = "mobile-broadband-provider-info";
+-  version = "20190116";
++  version = "20201225";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "00v08km4wwzbh6vjxb21388wb9dm6g2xh14rgwabnv4c2wk5z8n9";
-+    sha256 = "1kn57b039lg20182lnchl1ys27vf34brn43f895cal8nc7sdq3mp";
+     url = "mirror://gnome/sources/${pname}/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "16y5lc7pfdvai9c8xwb825zc3v46039gghbip13fqslf5gw11fic";
++    sha256 = "1g9x2i4xjm2sagaha07n9psacbylrwfrmfqkp17gjwhpyi6w0zqd";
    };
  
-   nativeBuildInputs = [ pkg-config gnum4 ];
+   passthru = {
