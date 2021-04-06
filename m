@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.PyChromecast: 9.1.1 -> 9.1.2
-Date: Tue, 06 Apr 2021 23:24:24 +0000
-Message-ID: <118648.r629482201@nixpkgs.nixlore.dev>
-In-Reply-To: <118648@nixpkgs.nixlore.dev>
-References: <118648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: add taskwiki
+Date: Tue, 06 Apr 2021 23:29:37 +0000
+Message-ID: <118695.merged.1617751777@nixpkgs.nixlore.dev>
+In-Reply-To: <118695@nixpkgs.nixlore.dev>
+References: <118695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118648#pullrequestreview-629482201
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118695
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please enable tests for the `cast` component.
+Merged into master as c48c82c80124e81e02a64a9ddf4cc86885f68b12.
