@@ -1,17 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Django: 2.2.19 -> 2.2.20; 3.1.7 -> 3.2; asgiref: 3.3.1 -> 3.3.2
-Date: Tue, 06 Apr 2021 14:54:36 +0000
-Message-ID: <118670.c814187149@nixpkgs.nixlore.dev>
-In-Reply-To: <118670@nixpkgs.nixlore.dev>
-References: <118670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mftrace: init at 1.2.20
+Date: Tue, 06 Apr 2021 14:55:22 +0000
+Message-ID: <118660.rc607925556@nixpkgs.nixlore.dev>
+In-Reply-To: <118660.rc607898776@nixpkgs.nixlore.dev>
+References: <118660@nixpkgs.nixlore.dev> <118660.rc607898776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118670#issuecomment-814187149
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118660#discussion_r607925556
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think the safe approach will be to change that after 21.05 branchoff.
+> diff --git a/pkgs/tools/typesetting/tex/mftrace/default.nix b/pkgs/tools/typesetting/tex/mftrace/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  # - one of fontforge (preferred), ghostscript
+> +  extraBuildInputs = [ fontforge potrace ];
+> +
+> +  preConfigure = ''
+> +    autoconf
+> +  '';
+> +
+> +  postInstall = lib.optionalString (extraBuildInputs != [ ]) ''
 
-We should do that before that it lands in 21.05.
+At last, I have read the source of `mkDerivation`, I get it now. That doesn't work as I thought.
+
+Would passing `extraBuildInputs` as an argument be reasonable?
