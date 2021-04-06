@@ -1,45 +1,95 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant: error out if enabled component test does not exist
-Date: Tue, 06 Apr 2021 23:46:46 +0000
-Message-ID: <118703.patch.b85dd8136e96@nixpkgs.nixlore.dev>
-In-Reply-To: <118703@nixpkgs.nixlore.dev>
-References: <118703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dtc: add yaml support and enable tests
+Date: Tue, 06 Apr 2021 23:54:00 +0000
+Message-ID: <118700.c814505598@nixpkgs.nixlore.dev>
+In-Reply-To: <118700@nixpkgs.nixlore.dev>
+References: <118700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118703/commits/b85dd8136e96022a4bbfa8c1204d0326fe4bf133
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118700#issuecomment-814505598
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately enabling xdist hides the error away and the tests fail
-abruptly with no clear indication of what went wrong.
+Result of `nixpkgs-review pr 118700` at a8ddf1dd run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Only after disabling xdist (`-n auto`, `--dist loadfile`) you would see
+  1 package marked as broken and skipped:
 
-> ERROR: file or directory not found: tests/components/openhome
+- odroid-xu3-bootloader
 
-https://github.com/NixOS/nixpkgs/pull/118453#issuecomment-814491608
----
- pkgs/servers/home-assistant/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+  1 package failed to build:
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 2ae7a6c33faa..407bac84b5a8 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -383,6 +383,14 @@ in with py.pkgs; buildPythonApplication rec {
-   preCheck = ''
-     # the tests require the existance of a media dir
-     mkdir /build/media
-+
-+    # error out when component test directory is missing, otherwise hidden by xdist execution :(
-+    for component in ${lib.concatStringsSep " " (map lib.escapeShellArg componentTests)}; do
-+      test -d "tests/components/$component" || {
-+        >2& echo "ERROR: Tests for component '$component' were enabled, but they do not exist!"
-+        exit 1
-+      }
-+    done
-   '';
- 
-   passthru = {
+- crosvm <https://gist.github.com/8c2a7798d9b77fb96e387e25a2db9492>
+
+  1 package skipped due to time constraints:
+
+- ubootRockPro64
+
+  24 packages built successfully:
+
+- bareboxTools
+- cloud-hypervisor
+- diffoscope
+- dtc
+- fwts
+- python38Packages.libfdt
+- python39Packages.libfdt
+- spike
+- ubootBananaPim64
+- ubootNanoPCT4
+- ubootOdroidC2
+- ubootOrangePiZeroPlus2H5
+- ubootPine64
+- ubootPine64LTS
+- ubootPinebook
+- ubootPinebookPro
+- ubootQemuAarch64
+- ubootROCPCRK3399
+- ubootRaspberryPi3_64bit
+- ubootRaspberryPi4_64bit
+- ubootRock64
+- ubootRockPi4
+- ubootSopine
+- ubootTools
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
+
+--------
+
+Result of `nixpkgs-review pr 118700` at a8ddf1dd run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- odroid-xu3-bootloader
+
+  1 package failed to build:
+
+- crosvm <https://gist.github.com/05cb92f4691a418ca3fb81f2c03bda4e>
+
+  8 packages built successfully:
+
+- bareboxTools
+- diffoscope
+- dtc
+- fwts
+- python38Packages.libfdt
+- python39Packages.libfdt
+- spike
+- ubootTools
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/dtc/default.nix:30:5:
+```
+   |
+30 |     license = licenses.gpl2; # dtc itself is GPLv2, libfdt is dual GPL/BSD
+   |     ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
