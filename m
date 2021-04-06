@@ -1,64 +1,32 @@
 From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: appgate-sdp: missing xdg-utils
-Date: Tue, 06 Apr 2021 16:50:54 +0000
-Message-ID: <118675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] appgate-sdp: add missing xdg-utils
+Date: Tue, 06 Apr 2021 16:53:42 +0000
+Message-ID: <118676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118676
 X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Signing using external provider is not able to open browser for SAML authentication.
+###### Motivation for this change
+Fixes #118675
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. ./result/bin/appgate
-2. with configured provider click on "sign in with provider"
-3. observe the error
+###### Things done
 
-**Expected behavior**
-Browser opens to sign in.
-
-**Screenshots**
-![](https://i.imgur.com/S2PXNSh.png)
-
-**Additional context**
-The strace output snippet:
-```
-41203 stat("/home/ymatsiuk/bin/xdg-open", 0x7f53d15cbc60) = -1 ENOENT (No such file or directory)
-41203 lstat("/home/ymatsiuk/bin/xdg-open", 0x7f53d15cbc70) = -1 ENOENT (No such file or directory)
-41203 stat("/run/wrappers/bin/xdg-open", 0x7f53d15cbc60) = -1 ENOENT (No such file or directory)
-41203 lstat("/run/wrappers/bin/xdg-open", 0x7f53d15cbc70) = -1 ENOENT (No such file or directory)
-41203 stat("/home/ymatsiuk/.nix-profile/bin/xdg-open", 0x7f53d15cbc60) = -1 ENOENT (No such file or directory)
-41203 lstat("/home/ymatsiuk/.nix-profile/bin/xdg-open", 0x7f53d15cbc70) = -1 ENOENT (No such file or directory)
-```
-
-**Notify maintainers**
-@ymatsiuk 
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```bash
- - system: `"x86_64-linux"`
- - host os: `Linux 5.11.11, NixOS, 21.05pre281004.3d1a7716d7f (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210326_dd77f71`
- - channels(ymatsiuk): `""`
- - channels(root): `"nixos-21.05pre281004.3d1a7716d7f, home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: appgate-sdp
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/118675
+GitHub: https://github.com/NixOS/nixpkgs/pull/118676
+base-commit: 873991697f8f6eeaa9d5bc80334eda4807c0e712
