@@ -1,40 +1,38 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_044/100]_python38Packages.pygobject3:_3.38.0_=E2=86=92_3?= =?utf-8?q?.40.0?=
-Date: Tue, 06 Apr 2021 20:25:29 +0000
-Message-ID: <118688.patch.9d365dcb500e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_045/100]_sound-juicer:_3.24.0_=E2=86=92_3.38.0?=
+Date: Tue, 06 Apr 2021 20:25:30 +0000
+Message-ID: <118688.patch.f54dfbeb7976@nixpkgs.nixlore.dev>
 In-Reply-To: <118688@nixpkgs.nixlore.dev>
 References: <118688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118688/commits/9d365dcb500e365400d043805b80563d75891ed1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118688/commits/f54dfbeb7976d40164a1b69f847b2c6cee4798fd
 X-GitHub-Login: tenaf0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pygobject/3.nix | 4 ++--
+ pkgs/applications/audio/sound-juicer/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygobject/3.nix b/pkgs/development/python-modules/pygobject/3.nix
-index 8c26ec6174b2..b91085e897d9 100644
---- a/pkgs/development/python-modules/pygobject/3.nix
-+++ b/pkgs/development/python-modules/pygobject/3.nix
-@@ -3,7 +3,7 @@ pycairo, cairo, which, ncurses, meson, ninja, isPy3k, gnome3 }:
+diff --git a/pkgs/applications/audio/sound-juicer/default.nix b/pkgs/applications/audio/sound-juicer/default.nix
+index 740757a639e3..1342e02d69c0 100644
+--- a/pkgs/applications/audio/sound-juicer/default.nix
++++ b/pkgs/applications/audio/sound-juicer/default.nix
+@@ -4,13 +4,13 @@
  
- buildPythonPackage rec {
-   pname = "pygobject";
--  version = "3.38.0";
-+  version = "3.40.0";
- 
-   disabled = ! isPy3k;
- 
-@@ -11,7 +11,7 @@ buildPythonPackage rec {
+ let
+   pname = "sound-juicer";
+-  version = "3.24.0";
++  version = "3.38.0";
+ in stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "A3LRu5Ei/Bn1AKJJsfOMK7Z0hQAPWIdJe0sgWz5whNU=";
-+    sha256 = "0pwhxnk92nvnghxi10wgvqyiq3yf09l2ig6cxpr3pa2skyn1zmk7";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "19qg4xv0f9rkq34lragkmhii1llxsa87llbl28i759b0ks4f6sny";
++    sha256 = "08d5d81rz9sj3m5paw8fwbgxmhlbr7bcjdzpmzj832qvg8smydxf";
    };
  
-   outputs = [ "out" "dev" ];
+   nativeBuildInputs = [ pkg-config intltool itstool libxml2 wrapGAppsHook ];
