@@ -1,34 +1,36 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] root: 6.22.06 -> 6.22.08
-Date: Tue, 06 Apr 2021 06:42:11 +0000
-Message-ID: <118643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] root: 6.22.06 -> 6.22.08
+Date: Tue, 06 Apr 2021 06:42:12 +0000
+Message-ID: <118643.patch.1d9324346715@nixpkgs.nixlore.dev>
+In-Reply-To: <118643@nixpkgs.nixlore.dev>
+References: <118643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118643/commits/1d9324346715898f7b237e2150f68eb56cc9a5a4
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Minor bugfix release
-https://root.cern/doc/v622/release-notes.html#release-6.2208
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118643
-base-commit: 3b45528a3274556d7bbbac56be075adcfa9b713c
+ pkgs/applications/science/misc/root/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
+index 9df3b0020a01..ab5352975f76 100644
+--- a/pkgs/applications/science/misc/root/default.nix
++++ b/pkgs/applications/science/misc/root/default.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "root";
+-  version = "6.22.06";
++  version = "6.22.08";
+ 
+   src = fetchurl {
+     url = "https://root.cern.ch/download/root_v${version}.source.tar.gz";
+-    sha256 = "0mqvj42nax0bmz8h83jjlwjm3xxjy1n0n10inc8csip9ly28fs64";
++    sha256 = "0vrgi83hrw4n9zgx873fn4ba3vk54slrwk1cl4cc4plgxzv1y1kg";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper cmake pkg-config ];
