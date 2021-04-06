@@ -1,19 +1,17 @@
-From: "groodt" <groodt@users.noreply.github.com>
+From: "aaschmid" <aaschmid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argo: 2.12.10 -> 3.0.0
-Date: Tue, 06 Apr 2021 06:44:27 +0000
-Message-ID: <118193.r628621890@nixpkgs.nixlore.dev>
-In-Reply-To: <118193@nixpkgs.nixlore.dev>
-References: <118193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rmlint: darwin.support
+Date: Tue, 06 Apr 2021 07:26:59 +0000
+Message-ID: <118461.c813893504@nixpkgs.nixlore.dev>
+In-Reply-To: <118461@nixpkgs.nixlore.dev>
+References: <118461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118193#pullrequestreview-628621890
-X-GitHub-Login: groodt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118461#issuecomment-813893504
+X-GitHub-Login: aaschmid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> There is some impurity going on. Only difference between builds was adding a `--build-args="--fallback"`
 
-LGTM
-
-Reviewed-by: groodt <groodt@users.noreply.github.com>
+Can you be a bit more precise as it is unclear for me what you mean?
