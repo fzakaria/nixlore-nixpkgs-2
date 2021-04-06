@@ -1,39 +1,38 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_005/100]_dconf:_0.38.0_=E2=86=92_0.40.0?=
-Date: Tue, 06 Apr 2021 20:24:50 +0000
-Message-ID: <118688.patch.2abdc1edb003@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_006/100]_evince:_3.38.2_=E2=86=92_3.39.2?=
+Date: Tue, 06 Apr 2021 20:24:51 +0000
+Message-ID: <118688.patch.fbac7253ad85@nixpkgs.nixlore.dev>
 In-Reply-To: <118688@nixpkgs.nixlore.dev>
 References: <118688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118688/commits/2abdc1edb003d6b001743c8ac7d6de8cd07cd4ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118688/commits/fbac7253ad8568f2086ddc54d972901be934c5a6
 X-GitHub-Login: tenaf0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/dconf/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/core/evince/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/dconf/default.nix b/pkgs/development/libraries/dconf/default.nix
-index 6834a605f1a5..361971919986 100644
---- a/pkgs/development/libraries/dconf/default.nix
-+++ b/pkgs/development/libraries/dconf/default.nix
-@@ -19,14 +19,14 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "dconf";
--  version = "0.38.0";
-+  version = "0.40.0";
+diff --git a/pkgs/desktops/gnome-3/core/evince/default.nix b/pkgs/desktops/gnome-3/core/evince/default.nix
+index 31828bad0af1..b34d08425720 100644
+--- a/pkgs/desktops/gnome-3/core/evince/default.nix
++++ b/pkgs/desktops/gnome-3/core/evince/default.nix
+@@ -43,13 +43,13 @@
  
-   outputs = [ "out" "lib" "dev" ]
-     ++ lib.optional (!isCross) "devdoc";
+ stdenv.mkDerivation rec {
+   pname = "evince";
+-  version = "3.38.2";
++  version = "3.39.2";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0n2gqkp6d61h7gnnp2xnxp6w5wcl7w9ay58krrf729qd6d0hzxj5";
-+    sha256 = "0cs5nayg080y8pb9b7qccm1ni8wkicdmqp1jsgc22110r6j24zyg";
+     url = "mirror://gnome/sources/evince/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "J9QZ1f7WMF4HRijtz94MtzT//aIF1jysMjORwEkDvZQ=";
++    sha256 = "06q01a5vdzhh92ymyjb21956swqpmvdywp3xbwcb7b68f6x5iyzp";
    };
  
-   nativeBuildInputs = [
+   postPatch = ''
