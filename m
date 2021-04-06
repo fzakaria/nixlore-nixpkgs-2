@@ -1,42 +1,25 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchzip: allow adding an extension
-Date: Tue, 06 Apr 2021 12:57:45 +0000
-Message-ID: <118662.patch.18643a61740f@nixpkgs.nixlore.dev>
-In-Reply-To: <118662@nixpkgs.nixlore.dev>
-References: <118662@nixpkgs.nixlore.dev>
+Subject: Re: Maintainers: please don't push directly to master/release branches
+Date: Tue, 06 Apr 2021 13:09:19 +0000
+Message-ID: <118661.c814106500@nixpkgs.nixlore.dev>
+In-Reply-To: <118661@nixpkgs.nixlore.dev>
+References: <118661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118662/commits/18643a61740f208bde397677da1f0b732a763543
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118661#issuecomment-814106500
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows fetchzip to handle zips/tarballs/etc without a filename
-extension indicating their type, at least with manual intervention. A
-better approach may be to use `file` to detect the type of the file.
----
- pkgs/build-support/fetchzip/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+>Mainly because nixpkgs is a huge project and we've hit the critical mass where things break too often. We can not rely on discipline any longer.
 
-diff --git a/pkgs/build-support/fetchzip/default.nix b/pkgs/build-support/fetchzip/default.nix
-index b00983772e4b..eeaba3f6ddfe 100644
---- a/pkgs/build-support/fetchzip/default.nix
-+++ b/pkgs/build-support/fetchzip/default.nix
-@@ -12,6 +12,7 @@
- , url
- , extraPostFetch ? ""
- , name ? "source"
-+, extension ? ""
- , ... } @ args:
- 
- (fetchurl ({
-@@ -27,7 +28,7 @@
-       mkdir "$unpackDir"
-       cd "$unpackDir"
- 
--      renamed="$TMPDIR/${baseNameOf url}"
-+      renamed="$TMPDIR/${baseNameOf url}${extension}"
-       mv "$downloadedFile" "$renamed"
-       unpackFile "$renamed"
-     ''
+Break = channel stall? I wonder how much average channel advance frequency is actually affected by broken direct pushes as opposed to everything else.
+
+>There are exceptions that are allowed for the time being:
+
+Is leaving out backports a typo?
+
+>Note that there was https://github.com/NixOS/rfcs/pull/79 that will get a successor to formalize this.
+
+Not sure how relevant one more failed RFC is to anything…
