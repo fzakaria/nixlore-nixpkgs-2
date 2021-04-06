@@ -1,39 +1,36 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_092/100]_orca:_3.38.2_=E2=86=92_40.0?=
-Date: Tue, 06 Apr 2021 20:26:17 +0000
-Message-ID: <118688.patch.b451bf676c89@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_093/100]_pangomm:_2.42.2_=E2=86=92_2.48.0?=
+Date: Tue, 06 Apr 2021 20:26:18 +0000
+Message-ID: <118688.patch.1e5224420596@nixpkgs.nixlore.dev>
 In-Reply-To: <118688@nixpkgs.nixlore.dev>
 References: <118688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118688/commits/b451bf676c89a567320a178bddd178bf41f9588e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118688/commits/1e52244205962ecfff49f1e78e54930219374cf0
 X-GitHub-Login: tenaf0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/orca/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/pangomm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/orca/default.nix b/pkgs/applications/misc/orca/default.nix
-index 72d68431b8c0..71bc4daad771 100644
---- a/pkgs/applications/misc/orca/default.nix
-+++ b/pkgs/applications/misc/orca/default.nix
-@@ -35,13 +35,13 @@
+diff --git a/pkgs/development/libraries/pangomm/default.nix b/pkgs/development/libraries/pangomm/default.nix
+index d858288af84f..c13e0c2d5e89 100644
+--- a/pkgs/development/libraries/pangomm/default.nix
++++ b/pkgs/development/libraries/pangomm/default.nix
+@@ -3,11 +3,11 @@
  
- buildPythonApplication rec {
-   pname = "orca";
--  version = "3.38.2";
-+  version = "40.0";
- 
-   format = "other";
+ stdenv.mkDerivation rec {
+   pname = "pangomm";
+-  version= "2.42.2";
++  version= "2.48.0";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "UAX/LhHdH3E/WswZA6JwEZvFjDD9uMn4K8rHFJfGwjw=";
-+    url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
-+    sha256 = "0hq0zdcn80ficpcffbk667907v6m7dih3dhyc7ss01mrj3iyw000";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-GyTJJiSuEnXMtXdYF10198Oa0zQtjAtLpg8NmEnS0Io=";
++    sha256 = "sha256-ng7UdMM/jCACyp4rYcoNHz2OQJ4J6Z9NjBnur8z1W3g=";
    };
  
-   patches = [
+   outputs = [ "out" "dev" ];
