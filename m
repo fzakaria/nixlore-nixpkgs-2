@@ -1,31 +1,31 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "Andrey Kuznetsov" <fear@loathing.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] vimPlugins: fix branch, add jellybeans-nvim, rust-tools-nvim
-Date: Tue, 06 Apr 2021 16:26:59 +0000
-Message-ID: <118674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] vimPlugins.glow-nvim: set branch to main
+Date: Tue, 06 Apr 2021 16:27:00 +0000
+Message-ID: <118674.patch.71c4f6c24b37@nixpkgs.nixlore.dev>
+In-Reply-To: <118674@nixpkgs.nixlore.dev>
+References: <118674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118674/commits/71c4f6c24b37f130b5021603c1fc4a2c4b80fcb1
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118674
-base-commit: 873991697f8f6eeaa9d5bc80334eda4807c0e712
+ pkgs/misc/vim-plugins/vim-plugin-names | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index f180ba419f3d..99fb13a7169a 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -424,7 +424,7 @@ noc7c9/vim-iced-coffee-script
+ norcalli/nvim-colorizer.lua
+ norcalli/nvim-terminal.lua
+ norcalli/snippets.nvim
+-npxbr/glow.nvim
++npxbr/glow.nvim@main
+ ntpeters/vim-better-whitespace
+ numirias/semshi
+ nvie/vim-flake8
