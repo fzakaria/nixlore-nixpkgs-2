@@ -1,29 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "cript0nauta" <cript0nauta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packer: 1.7.1 -> 1.7.2
-Date: Tue, 06 Apr 2021 18:53:20 +0000
-Message-ID: <118679.c814362055@nixpkgs.nixlore.dev>
-In-Reply-To: <118679@nixpkgs.nixlore.dev>
-References: <118679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: 0.33 -> 0.33.1 (security fix)
+Date: Tue, 06 Apr 2021 19:03:05 +0000
+Message-ID: <118639.c814367886@nixpkgs.nixlore.dev>
+In-Reply-To: <118639@nixpkgs.nixlore.dev>
+References: <118639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118679#issuecomment-814362055
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118639#issuecomment-814367886
+X-GitHub-Login: cript0nauta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118679` at 2cf150ab run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Check if 0.33 is a release with lots of breaking changes (if not, we can just go to 0.33.1 on 20.09) or try to identify the patch with the fix and try to apply it to 0.32 on 20.09
 
-  2 packages built successfully:
-
-- cryptomator
-- packer
-
---------
-
-Result of `nixpkgs-review pr 118679` at 2cf150ab run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- cryptomator
-- packer
+The commit fixing the vulnerability is https://github.com/mpv-player/mpv/commit/d0c530919d8cd4d7a774e38ab064e0fabdae34e6. I confirmed that I can cherrypick it into v0.32. Adding this patch to 20.09 looks like the most sensible decision.
