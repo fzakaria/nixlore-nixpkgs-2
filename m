@@ -1,37 +1,36 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_090/100]_gsettings-desktop-schemas:_3.38.0_=E2=86=92_40.?= =?utf-8?q?rc?=
-Date: Tue, 06 Apr 2021 20:26:15 +0000
-Message-ID: <118688.patch.998eb81e4ac6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_091/100]_gtkmm3:_3.24.3_=E2=86=92_4.0.1?=
+Date: Tue, 06 Apr 2021 20:26:16 +0000
+Message-ID: <118688.patch.4f2a9585aa4d@nixpkgs.nixlore.dev>
 In-Reply-To: <118688@nixpkgs.nixlore.dev>
 References: <118688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118688/commits/998eb81e4ac66cb102f549ccb373754f1dc4a61d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118688/commits/4f2a9585aa4da84c2d263f54a9daed3365c2182d
 X-GitHub-Login: tenaf0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/gsettings-desktop-schemas/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/gtkmm/3.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gsettings-desktop-schemas/default.nix b/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
-index 318d07dfacc8..de13ea027df2 100644
---- a/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
-+++ b/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/development/libraries/gtkmm/3.x.nix b/pkgs/development/libraries/gtkmm/3.x.nix
+index 8c14e76b444e..59c1850ade54 100644
+--- a/pkgs/development/libraries/gtkmm/3.x.nix
++++ b/pkgs/development/libraries/gtkmm/3.x.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gsettings-desktop-schemas";
--  version = "3.38.0";
-+  version = "40.rc";
+   pname = "gtkmm";
+-  version = "3.24.3";
++  version = "4.0.1";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0rwcg9sd5rv7gjwapcd1jjk6l16w0p3j7wkicq1rdch4c0kch12p";
-+    url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
-+    sha256 = "0pfy6gs0dvgscrrrqwg6n7479y0slwflhgnndv222g2d5kbq8vfv";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-YEl8T381TDvSVXSF8CVPi3tM9L68n+4L4mp3dE6s1DU=";
++    sha256 = "sha256-iXPZvHhI4CyyBR4F8+46S6/+L+tK9KVIfw4xMu7AOIQ=";
    };
  
-   nativeBuildInputs = [
+   outputs = [ "out" "dev" ];
