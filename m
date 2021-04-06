@@ -1,48 +1,39 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] loki: format with nixpkgs-fmt
-Date: Tue, 06 Apr 2021 01:55:07 +0000
-Message-ID: <118638.patch.fc4c2e410365@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] loki: 2.2.0 -> 2.2.1
+Date: Tue, 06 Apr 2021 01:55:08 +0000
+Message-ID: <118638.patch.ba0fe82b7815@nixpkgs.nixlore.dev>
 In-Reply-To: <118638@nixpkgs.nixlore.dev>
 References: <118638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118638/commits/fc4c2e4103653c59b590af6b70a914413c3abd57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118638/commits/ba0fe82b781549454141037efad1e301459d889f
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/loki/default.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ pkgs/servers/monitoring/loki/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/monitoring/loki/default.nix b/pkgs/servers/monitoring/loki/default.nix
-index e27167041c47..f3fb18a862cf 100644
+index f3fb18a862cf..83150e424758 100644
 --- a/pkgs/servers/monitoring/loki/default.nix
 +++ b/pkgs/servers/monitoring/loki/default.nix
-@@ -1,4 +1,10 @@
--{ stdenv, lib, buildGoModule, fetchFromGitHub, makeWrapper, nixosTests, systemd
-+{ stdenv
-+, lib
-+, buildGoModule
-+, fetchFromGitHub
-+, makeWrapper
-+, nixosTests
-+, systemd
+@@ -8,14 +8,14 @@
  }:
  
  buildGoModule rec {
-@@ -32,9 +38,10 @@ buildGoModule rec {
+-  version = "2.2.0";
++  version = "2.2.1";
+   pname = "grafana-loki";
  
-   passthru.tests = { inherit (nixosTests) loki; };
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "grafana";
+     repo = "loki";
+-    sha256 = "sha256-mEu9z3lhHSE0NMXXViX4OBbIiNba7/RPr+AFmIM77g4=";
++    sha256 = "sha256-ujZD5GIgMewvEQW3Wnt0eHdMIFs77PkkEecgCDw9290=";
+   };
  
--  buildFlagsArray = let t = "github.com/grafana/loki/pkg/build"; in ''
--    -ldflags=-s -w -X ${t}.Version=${version} -X ${t}.BuildUser=nix@nixpkgs -X ${t}.BuildDate=unknown -X ${t}.Branch=unknown -X ${t}.Revision=unknown
--  '';
-+  buildFlagsArray = let t = "github.com/grafana/loki/pkg/build"; in
-+    ''
-+      -ldflags=-s -w -X ${t}.Version=${version} -X ${t}.BuildUser=nix@nixpkgs -X ${t}.BuildDate=unknown -X ${t}.Branch=unknown -X ${t}.Revision=unknown
-+    '';
- 
-   doCheck = true;
- 
+   vendorSha256 = null;
