@@ -1,27 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "cript0nauta" <cript0nauta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antsimulator: init at 1.2
-Date: Tue, 06 Apr 2021 20:48:33 +0000
-Message-ID: <118636.rc608170210@nixpkgs.nixlore.dev>
-In-Reply-To: <118636.rc607714441@nixpkgs.nixlore.dev>
-References: <118636@nixpkgs.nixlore.dev> <118636.rc607714441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] mpv: backport security fix
+Date: Tue, 06 Apr 2021 20:49:08 +0000
+Message-ID: <118683.c814430883@nixpkgs.nixlore.dev>
+In-Reply-To: <118683@nixpkgs.nixlore.dev>
+References: <118683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118636#discussion_r608170210
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118683#issuecomment-814430883
+X-GitHub-Login: cript0nauta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/antsimulator/default.nix b/pkgs/games/antsimulator/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +  buildInputs = [ sfml ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp ./AntSimulator $out/bin/antsimulator
-
-Done, thanks :+1:
+LGTM
