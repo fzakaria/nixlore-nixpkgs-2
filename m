@@ -1,15 +1,19 @@
 From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabbitmq-c: 0.10.0 -> 0.11.0
-Date: Tue, 06 Apr 2021 05:44:43 +0000
-Message-ID: <118549.merged.1617687883@nixpkgs.nixlore.dev>
-In-Reply-To: <118549@nixpkgs.nixlore.dev>
-References: <118549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p7zip: 17.03 -> 17.04
+Date: Tue, 06 Apr 2021 06:26:54 +0000
+Message-ID: <118532.c813859289@nixpkgs.nixlore.dev>
+In-Reply-To: <118532@nixpkgs.nixlore.dev>
+References: <118532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118532#issuecomment-813859289
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 827f307514aa89601ef27d5d6f40f17e8f7d9d69.
+Result of `nixpkgs-review pr 118532` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- p7zip
