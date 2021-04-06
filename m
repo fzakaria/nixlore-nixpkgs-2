@@ -1,24 +1,19 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "yvesf" <yvesf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualisation/containers: move to settings model for containersConf
-Date: Tue, 06 Apr 2021 22:05:11 +0000
-Message-ID: <118409.rc608210187@nixpkgs.nixlore.dev>
-In-Reply-To: <118409.rc608196541@nixpkgs.nixlore.dev>
-References: <118409@nixpkgs.nixlore.dev> <118409.rc608196541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qcad: 3.26.0.1 -> 3.26.1.0
+Date: Tue, 06 Apr 2021 22:17:43 +0000
+Message-ID: <118397.r629452880@nixpkgs.nixlore.dev>
+In-Reply-To: <118397@nixpkgs.nixlore.dev>
+References: <118397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118409#discussion_r608210187
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118397#pullrequestreview-629452880
+X-GitHub-Login: yvesf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
-> @@ -45,23 +42,10 @@ in
->        description = "Enable the OCI seccomp BPF hook";
->      };
->  
-> -    containersConf = mkOption {
-> -      default = {};
-> +    settings = mkOption {
+Approved.
 
-I reverted back to `settings`, but I can push a non working version.
+tested, works well for me. Thanks!
+
+Reviewed-by: yvesf <yvesf@users.noreply.github.com>
