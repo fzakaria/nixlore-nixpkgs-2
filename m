@@ -1,38 +1,19 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "bergkvist" <bergkvist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] packer: 1.7.1 -> 1.7.2
-Date: Tue, 06 Apr 2021 17:55:14 +0000
-Message-ID: <118679.patch.2cf150ab8cb1@nixpkgs.nixlore.dev>
-In-Reply-To: <118679@nixpkgs.nixlore.dev>
-References: <118679@nixpkgs.nixlore.dev>
+Subject: Re: Maintainers: please don't push directly to master/release branches
+Date: Tue, 06 Apr 2021 18:07:12 +0000
+Message-ID: <118661.c814329273@nixpkgs.nixlore.dev>
+In-Reply-To: <118661@nixpkgs.nixlore.dev>
+References: <118661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118679/commits/2cf150ab8cb16229328f4c344d323d820904ef95
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118661#issuecomment-814329273
+X-GitHub-Login: bergkvist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/packer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@grahamc Sure, auditing/reviewing everything sounds like a nice ideal, but this might be an issue:
 
-diff --git a/pkgs/development/tools/packer/default.nix b/pkgs/development/tools/packer/default.nix
-index 8331e3b92a79..6c59eaa73838 100644
---- a/pkgs/development/tools/packer/default.nix
-+++ b/pkgs/development/tools/packer/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "packer";
--  version = "1.7.1";
-+  version = "1.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "packer";
-     rev = "v${version}";
--    sha256 = "sha256-PZwKvb43Xf8HaC148Xo076u3sP53nwC4fJ2X7HU0gDo=";
-+    sha256 = "sha256-Ey1gkld7WosJgoqnNp4Lz2x3PTI+w5p+A8Cwv4+uUZw=";
-   };
- 
-   vendorSha256 = null;
+> As has been already pointed out, the four eyes principle is hugely impractical for Nixpkgs, when we can't even get four eyes on mostsmall PRs as it is.
+
+https://github.com/NixOS/rfcs/pull/79#issuecomment-714543485
