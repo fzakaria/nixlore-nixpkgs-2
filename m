@@ -1,52 +1,27 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `electron-cash` failed to build on master
-Date: Tue, 06 Apr 2021 20:46:53 +0000
-Message-ID: <118692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antsimulator: init at 1.2
+Date: Tue, 06 Apr 2021 20:48:33 +0000
+Message-ID: <118636.rc608170210@nixpkgs.nixlore.dev>
+In-Reply-To: <118636.rc607714441@nixpkgs.nixlore.dev>
+References: <118636@nixpkgs.nixlore.dev> <118636.rc607714441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118692
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118636#discussion_r608170210
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`electron-cash` failed to build on master.
-```
-ERROR: Could not find a version that satisfies the requirement cryptography>=2.6; extra == "dnssec" (from dnspython[dnssec])
-ERROR: No matching distribution found for cryptography>=2.6; extra == "dnssec"
-```
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Checkout nixpkgs master 23f5b0961ec73c0574aa5df09b79e09880d1c7ab
-2. `nix build .#electron-cash -L`
+> diff --git a/pkgs/games/antsimulator/default.nix b/pkgs/games/antsimulator/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +  buildInputs = [ sfml ];
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp ./AntSimulator $out/bin/antsimulator
 
-**Expected behavior**
-It builds.
-
-**Notify maintainers**
-
-@Lassulus @nyanloutre
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.106, NixOS, 21.05.20210319.f5e8bdd (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210317_8a5203d`
- - channels(root): `"nixos-21.03pre257339.83cbad92d73"`
- - channels(oxa): `"home-manager"`
- - nixpkgs: `/nix/store/mz372xs1z8r6b3337zs0qxkg0ffrbnn3-source`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-- electron-cash
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/118692
+Done, thanks :+1:
