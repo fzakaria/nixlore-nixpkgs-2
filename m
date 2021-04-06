@@ -1,18 +1,18 @@
 From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mcfly: 0.5.5 -> 0.5.6
-Date: Tue, 06 Apr 2021 07:51:04 +0000
-Message-ID: <118520.c813909040@nixpkgs.nixlore.dev>
+Date: Tue, 06 Apr 2021 07:54:32 +0000
+Message-ID: <118520.c813911465@nixpkgs.nixlore.dev>
 In-Reply-To: <118520@nixpkgs.nixlore.dev>
 References: <118520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118520#issuecomment-813909040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118520#issuecomment-813911465
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118520` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 118520` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
