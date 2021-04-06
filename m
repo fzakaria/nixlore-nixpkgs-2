@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appgate-sdp: add missing xdg-utils
-Date: Tue, 06 Apr 2021 21:56:52 +0000
-Message-ID: <118676.merged.1617746212@nixpkgs.nixlore.dev>
-In-Reply-To: <118676@nixpkgs.nixlore.dev>
-References: <118676@nixpkgs.nixlore.dev>
+Subject: Re: appgate-sdp: missing xdg-utils
+Date: Tue, 06 Apr 2021 21:56:53 +0000
+Message-ID: <118675.closed.1617746213@nixpkgs.nixlore.dev>
+In-Reply-To: <118675@nixpkgs.nixlore.dev>
+References: <118675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118675
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as adfccd848d2393a398134049cce53ee175fa0283.
+Closed.
