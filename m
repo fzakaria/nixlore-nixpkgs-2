@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshfs: add darwin build
-Date: Tue, 06 Apr 2021 01:06:39 +0000
-Message-ID: <117217.r628356573@nixpkgs.nixlore.dev>
-In-Reply-To: <117217@nixpkgs.nixlore.dev>
-References: <117217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passExtensions.pass-import: fix, convert to buildPythonApplication
+Date: Tue, 06 Apr 2021 01:09:44 +0000
+Message-ID: <117165.rc607421512@nixpkgs.nixlore.dev>
+In-Reply-To: <117165.patch.40b9f4ef8777@nixpkgs.nixlore.dev>
+References: <117165@nixpkgs.nixlore.dev> <117165.patch.40b9f4ef8777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117217#pullrequestreview-628356573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117165#discussion_r607421512
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/security/pass/extensions/import.nix b/pkgs/tools/security/pass/extensions/import.nix
+> @@ -1,17 +1,12 @@
+> [...]
+> -    p.secretstorage
+> -  ]);
+> -
+> -in stdenv.mkDerivation rec {
+> +{ lib
+> +, fetchFromGitHub
+> +, fetchpatch
+> +, pythonPackages
+
+```suggestion
+, python3Packages
+```
