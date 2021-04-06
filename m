@@ -1,17 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchzip: allow adding an extension
-Date: Tue, 06 Apr 2021 14:23:16 +0000
-Message-ID: <118662.c814162593@nixpkgs.nixlore.dev>
-In-Reply-To: <118662@nixpkgs.nixlore.dev>
-References: <118662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mftrace: init at 1.2.20
+Date: Tue, 06 Apr 2021 14:23:41 +0000
+Message-ID: <118660.rc607896691@nixpkgs.nixlore.dev>
+In-Reply-To: <118660.patch.d9e725e71721@nixpkgs.nixlore.dev>
+References: <118660@nixpkgs.nixlore.dev> <118660.patch.d9e725e71721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118662#issuecomment-814162593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118660#discussion_r607896691
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A better approach may be to use file to detect the type of the file.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -10604,6 +10604,12 @@
+>      githubId = 11824817;
+>      name = "Marti Serra";
+>    };
+> +  xworld21 = {
 
-I think it is better to add the filetype we expect to prevent file detection issues and attacks.
+Please put this into a separate commit with the message ``maintainers: add xworld21`` and sort it alphabetically.
