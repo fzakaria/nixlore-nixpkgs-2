@@ -1,30 +1,32 @@
-From: "Philip Munksgaard" <philip@munksgaard.me>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] haskellPackages.shake-futhark: mark as no longer broken
-Date: Tue, 06 Apr 2021 12:38:21 +0000
-Message-ID: <118659.patch.02d002207ffb@nixpkgs.nixlore.dev>
-In-Reply-To: <118659@nixpkgs.nixlore.dev>
-References: <118659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mftrace: init at 1.2.20
+Date: Tue, 06 Apr 2021 12:44:22 +0000
+Message-ID: <118660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118659/commits/02d002207ffb24f2c9a32901e4564870712b846e
-X-GitHub-Login: Munksgaard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118660
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 1 file changed, 1 deletion(-)
+###### Motivation for this change
+See my packaging request in #117876.
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 6ff129c40412..7ab1d8f2f68a 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -10009,7 +10009,6 @@ broken-packages:
-   - shake-cabal-build
-   - shake-dhall
-   - shake-extras
--  - shake-futhark
-   - shake-minify
-   - shake-pack
-   - shake-path
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118660
+base-commit: 9ca28714c8b3dcd874ea5b5971e2eac244832d19
