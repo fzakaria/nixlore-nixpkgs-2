@@ -1,28 +1,33 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antsimulator: init at 1.2
-Date: Tue, 06 Apr 2021 20:50:23 +0000
-Message-ID: <118636.c814431666@nixpkgs.nixlore.dev>
-In-Reply-To: <118636@nixpkgs.nixlore.dev>
-References: <118636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtg: unstable-2020-10-22 -> 0.5
+Date: Tue, 06 Apr 2021 20:50:58 +0000
+Message-ID: <118689.c814431984@nixpkgs.nixlore.dev>
+In-Reply-To: <118689@nixpkgs.nixlore.dev>
+References: <118689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118636#issuecomment-814431666
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118689#issuecomment-814431984
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The sim started built and started without problems. This was stdout. Dont know if it is supposed to be like this.
-> 
-> ```
-> Failed to load image "res/ant_2.png". Reason: Unable to open file
-> Failed to load image "res/marker.png". Reason: Unable to open file
-> Couldn't find 'conf.txt', loading default
-> Failed to load image "res/circle.png". Reason: Unable to open file
-> ```
-> 
-> And the sim didnt automaticly update when changing window size. But thats propably intendet.
+Result of `nixpkgs-review pr 118689` at 6c8d6dff run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I saw those errors as well, I've tried putting both the `res` and the executable in `$out/lib`, and than using `makeWrapper` to symlink this to `$out/bin`. This unfortunately didn't fix the problem. 
+  1 package failed to build:
 
-I'm unsure what it effects, as the program seems to be working as intended.
+- gtg <https://gist.github.com/e20d42100303f443d378eb680328fe4d>
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
+
+--------
+
+Result of `nixpkgs-review pr 118689` at 6c8d6dff run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- gtg <https://gist.github.com/8bfd91323c2a45b8a7c71cc982465102>
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
