@@ -1,38 +1,36 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_006/100]_evince:_3.38.2_=E2=86=92_3.39.2?=
-Date: Tue, 06 Apr 2021 20:24:51 +0000
-Message-ID: <118688.patch.fbac7253ad85@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_007/100]_evolution:_3.38.4_=E2=86=92_3.40.0?=
+Date: Tue, 06 Apr 2021 20:24:52 +0000
+Message-ID: <118688.patch.bcfd3d7b5ae5@nixpkgs.nixlore.dev>
 In-Reply-To: <118688@nixpkgs.nixlore.dev>
 References: <118688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118688/commits/fbac7253ad8568f2086ddc54d972901be934c5a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118688/commits/bcfd3d7b5ae557abc104d0ff2540b5d42be4e0a8
 X-GitHub-Login: tenaf0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/evince/default.nix | 4 ++--
+ .../networking/mailreaders/evolution/evolution/default.nix    | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/evince/default.nix b/pkgs/desktops/gnome-3/core/evince/default.nix
-index 31828bad0af1..b34d08425720 100644
---- a/pkgs/desktops/gnome-3/core/evince/default.nix
-+++ b/pkgs/desktops/gnome-3/core/evince/default.nix
-@@ -43,13 +43,13 @@
+diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
+index f6bea3c83574..c40198efdcc2 100644
+--- a/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
++++ b/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
+@@ -41,11 +41,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "evince";
--  version = "3.38.2";
-+  version = "3.39.2";
- 
-   outputs = [ "out" "dev" "devdoc" ];
+   pname = "evolution";
+-  version = "3.38.4";
++  version = "3.40.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/evince/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "J9QZ1f7WMF4HRijtz94MtzT//aIF1jysMjORwEkDvZQ=";
-+    sha256 = "06q01a5vdzhh92ymyjb21956swqpmvdywp3xbwcb7b68f6x5iyzp";
+     url = "mirror://gnome/sources/evolution/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "NB+S0k4rRMJ4mwA38aiU/xZUh9qksAuA+uMTii4Fr9Q=";
++    sha256 = "06ym6ch120z4vqrich8s7q8z9y4z7w1dj10v3j13a64pdjs2f2h3";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
