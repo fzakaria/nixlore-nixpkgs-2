@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: improve documentation for specialised fetchers
-Date: Tue, 06 Apr 2021 00:38:45 +0000
-Message-ID: <112425.c813742443@nixpkgs.nixlore.dev>
-In-Reply-To: <112425@nixpkgs.nixlore.dev>
-References: <112425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.pyxbe: init at 0.0.2, python3Packages.angr: init at 9.0.5739
+Date: Tue, 06 Apr 2021 13:52:23 +0000
+Message-ID: <112434.rc607868905@nixpkgs.nixlore.dev>
+In-Reply-To: <112434.rc607328422@nixpkgs.nixlore.dev>
+References: <112434@nixpkgs.nixlore.dev> <112434.rc607328422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112425#issuecomment-813742443
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112434#discussion_r607868905
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @alyssais
+> diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +    rpyc
+> +    sortedcontainers
+> +    unicorn
+> +  ];
+> +
+> +  # Version identifier doesn't match
+> +  postPatch = ''
+> +    substituteInPlace setup.py --replace "unicorn==1.0.2rc4" "unicorn~=1.0.2"
+
+Overriding it will probably the only way to go.
