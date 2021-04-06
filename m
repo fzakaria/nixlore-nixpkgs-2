@@ -1,33 +1,36 @@
-From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
+From: "JesusMtnez" <jesusmartinez93@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sbt: 1.4.9 -> 1.5.0
-Date: Tue, 06 Apr 2021 06:46:07 +0000
-Message-ID: <118644@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sbt: 1.4.9 -> 1.5.0
+Date: Tue, 06 Apr 2021 06:46:08 +0000
+Message-ID: <118644.patch.4dc997ad3638@nixpkgs.nixlore.dev>
+In-Reply-To: <118644@nixpkgs.nixlore.dev>
+References: <118644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118644/commits/4dc997ad36384cb1d8ecdbbe21e41e31a031b8ae
 X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump `sbt` to latest 1.5.0 release
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118644
-base-commit: c86f67bfb94c5c315421f782429343013faf1b33
+ pkgs/development/tools/build-managers/sbt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
+index 5b3ce3ab1623..00e70c46b2a9 100644
+--- a/pkgs/development/tools/build-managers/sbt/default.nix
++++ b/pkgs/development/tools/build-managers/sbt/default.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "sbt";
+-  version = "1.4.9";
++  version = "1.5.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/sbt/sbt/releases/download/v${version}/sbt-${version}.tgz";
+-    sha256 = "sha256-lUaBGfdkFJk2czCmCkuKYhHm6n+L3n1kfGexndj9224=";
++    sha256 = "1dj241cj3v8kzqnz5s499rijpl7wv4rw171swqnc0xza90513pxa";
+   };
+ 
+   postPatch = ''
