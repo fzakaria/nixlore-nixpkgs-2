@@ -1,39 +1,37 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_074/100]_gnome3.gnome-desktop:_3.38.4_=E2=86=92_40.rc?=
-Date: Tue, 06 Apr 2021 20:25:59 +0000
-Message-ID: <118688.patch.9fcf625a3257@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_075/100]_gnome3.gnome-devel-docs:_3.38.2_=E2=86=92_40.0?=
+Date: Tue, 06 Apr 2021 20:26:00 +0000
+Message-ID: <118688.patch.1284c65b8924@nixpkgs.nixlore.dev>
 In-Reply-To: <118688@nixpkgs.nixlore.dev>
 References: <118688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118688/commits/9fcf625a3257ce26c023b1c248d13329e70dc82f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118688/commits/1284c65b8924cd961454a97fed4774187818898e
 X-GitHub-Login: tenaf0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/gnome-desktop/default.nix | 6 +++---
+ pkgs/desktops/gnome-3/devtools/gnome-devel-docs/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix b/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
-index c6d8b319308d..a6dff6ebfeba 100644
---- a/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/desktops/gnome-3/devtools/gnome-devel-docs/default.nix b/pkgs/desktops/gnome-3/devtools/gnome-devel-docs/default.nix
+index bdbe73d2f88c..6349a318456c 100644
+--- a/pkgs/desktops/gnome-3/devtools/gnome-devel-docs/default.nix
++++ b/pkgs/desktops/gnome-3/devtools/gnome-devel-docs/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-desktop";
--  version = "3.38.4";
-+  version = "40.rc";
- 
-   outputs = [ "out" "dev" "devdoc" ];
+   pname = "gnome-devel-docs";
+-  version = "3.38.2";
++  version = "40.0";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/gnome-desktop/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-P2A+pb/UdyLJLPybiFRGtGJg6gnIz7Y/a92f7+NC5Iw=";
-+    url = "mirror://gnome/sources/gnome-desktop/${lib.versions.major version}/${pname}-${version}.tar.xz";
-+    sha256 = "sha256-vVvBq5ZAMB78fMHb/Fll/Lfcrau29vOVrotXGu2E9Eg=";
+-    url = "mirror://gnome/sources/gnome-devel-docs/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1h6481hbz1c5p69r6h96hbgf560lhp1jibszscgw0s2yikdh6q8n";
++    url = "mirror://gnome/sources/gnome-devel-docs/${lib.versions.major version}/${pname}-${version}.tar.xz";
++    sha256 = "0zqp01ks8m3s6jn5xqd05rw4fwbvxy5qvcfg9g50b2ar2j7v1ar8";
    };
  
-   nativeBuildInputs = [
+   passthru = {
