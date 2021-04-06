@@ -1,19 +1,35 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Django: 2.2.19 -> 2.2.20; 3.1.7 -> 3.2; asgiref: 3.3.1 -> 3.3.2
-Date: Tue, 06 Apr 2021 15:35:09 +0000
-Message-ID: <118670.c814218080@nixpkgs.nixlore.dev>
-In-Reply-To: <118670@nixpkgs.nixlore.dev>
-References: <118670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] connman: set sysconfdir to /etc
+Date: Tue, 06 Apr 2021 15:37:22 +0000
+Message-ID: <118673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118670#issuecomment-814218080
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118673
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I think the safe approach will be to change that after 21.05 branchoff.
-> 
-> We should do that before that it lands in 21.05.
+###### Motivation for this change
 
-So exactly the opposite of what the maintainer proposed, why?
+If sysconfdir is set to something in connman's prefix, it's not
+possible to change the configuration (at least without providing a
+flag to connman).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118673
+base-commit: 873991697f8f6eeaa9d5bc80334eda4807c0e712
