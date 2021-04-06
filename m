@@ -1,15 +1,36 @@
 From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] velero: 1.5.3 -> 1.5.4
-Date: Tue, 06 Apr 2021 03:58:20 +0000
-Message-ID: <118566.merged.1617681500@nixpkgs.nixlore.dev>
-In-Reply-To: <118566@nixpkgs.nixlore.dev>
-References: <118566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: 0.33 -> 0.33.1 (security fix)
+Date: Tue, 06 Apr 2021 04:01:02 +0000
+Message-ID: <118639.c813804746@nixpkgs.nixlore.dev>
+In-Reply-To: <118639@nixpkgs.nixlore.dev>
+References: <118639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118639#issuecomment-813804746
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b5bc75e27e048a47094b1a6eeb494513bdf77ce.
+Result of `nixpkgs-review pr 118639` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages marked as broken and skipped:
+
+- hydrus
+- jellyfin-mpv-shim
+- mpc-qt
+- sublime-music
+
+  3 packages failed to build:
+
+- anki
+- mnemosyne
+- plex-mpv-shim
+
+  5 packages built:
+
+- curseradio
+- mpv-unwrapped
+- python38Packages.mpv
+- python39Packages.mpv
+- somafm-cli
