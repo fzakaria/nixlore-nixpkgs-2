@@ -1,34 +1,32 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "lugray" <lugray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/btrbk: init
-Date: Tue, 06 Apr 2021 19:28:41 +0000
-Message-ID: <118629.c814383175@nixpkgs.nixlore.dev>
-In-Reply-To: <118629@nixpkgs.nixlore.dev>
-References: <118629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruby_3_0: 3.0.0 -> 3.0.1
+Date: Tue, 06 Apr 2021 19:35:48 +0000
+Message-ID: <118684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118629#issuecomment-814383175
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118684
+X-GitHub-Login: lugray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR!
-I have a competing implementation here: https://discourse.nixos.org/t/btrfs-backup-tools-in-nixos/11364/3
-I'm obviously biased but I think mine is more complete
-- supports several configuration files, which is necessary to have snapshots at several frequencies
-- sets systemd timers up
-- supports serving snapshots via ssh
-Also did you take into account that the order of options matters:
-```
-volume ssh://foo
- snapshot_dir var/lib/btrbk/remote
- target /archive/btrbk
- subvolume var/lib/bitwarden_backup
-```
-iirc target must appear before subvolume because otherwise, subvolume will use the target of the enclosing context. If you map it to the obvious nix, it fails because nix sorts keys alphabetically.
+###### Motivation for this change
+https://www.ruby-lang.org/en/news/2021/04/05/ruby-3-0-1-released/
 
-Your module also has advantages over mine:
-- typechecking at evaluation time instead of build time
-- it has a test !
+###### Things done
 
-Again, I'm obviously biased, but what would you think about taking my module and your test?
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118684
+base-commit: f7ff87470148462b06ff5516ae9c4439f9519935
