@@ -1,50 +1,32 @@
-From: "Moritz Scheuren" <m.scheuren@oyra.eu>
+From: "arjunv27" <arjunv27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtg: unstable-2020-10-22 -> 0.5
-Date: Tue, 06 Apr 2021 20:34:30 +0000
-Message-ID: <118689.patch.a2db6d1c9f26@nixpkgs.nixlore.dev>
-In-Reply-To: <118689@nixpkgs.nixlore.dev>
-References: <118689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages_(gatsby-cli: init at 3.2.0, fleek-cli: init at 0.0.1)
+Date: Tue, 06 Apr 2021 20:36:27 +0000
+Message-ID: <118690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118689/commits/a2db6d1c9f26c052f9a9e62bcfd836cd7be37956
-X-GitHub-Login: oyren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118690
+X-GitHub-Login: arjunv27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/gtg/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Added a couple of node command line tools for use
 
-diff --git a/pkgs/applications/office/gtg/default.nix b/pkgs/applications/office/gtg/default.nix
-index 4c892b2605bb..3b7052dff7f3 100644
---- a/pkgs/applications/office/gtg/default.nix
-+++ b/pkgs/applications/office/gtg/default.nix
-@@ -16,13 +16,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "gtg";
--  version = "unstable-2020-10-22";
-+  version = "0.5";
- 
-   src = fetchFromGitHub {
-     owner = "getting-things-gnome";
-     repo = "gtg";
--    rev = "144814c16723fa9d00e17e047df5d79ab443fc5f";
--    sha256 = "1lpanfbj8y8b6cqp92lgbvfs8irrc5bsdffzcjcycazv19qm7z2n";
-+    rev = "v${version}";
-+    sha256 = "0b2slm7kjq6q8c7v4m7aqc8m1ynjxn3bl7445srpv1xc0dilq403";
-   };
- 
- 
-@@ -56,6 +56,10 @@ python3Packages.buildPythonApplication rec {
-     xvfb_run
-   ];
- 
-+  preBuild = ''
-+    export HOME="$TMP"
-+  '';
-+
-   format = "other";
-   strictDeps = false; # gobject-introspection does not run with strictDeps (https://github.com/NixOS/nixpkgs/issues/56943)
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118690
+base-commit: 23f5b0961ec73c0574aa5df09b79e09880d1c7ab
