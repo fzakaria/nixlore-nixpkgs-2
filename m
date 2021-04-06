@@ -1,38 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_004/100]_cantarell-fonts:_0.111_=E2=86=92_0.301?=
-Date: Tue, 06 Apr 2021 20:24:49 +0000
-Message-ID: <118688.patch.17fd6d4c4a65@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_005/100]_dconf:_0.38.0_=E2=86=92_0.40.0?=
+Date: Tue, 06 Apr 2021 20:24:50 +0000
+Message-ID: <118688.patch.2abdc1edb003@nixpkgs.nixlore.dev>
 In-Reply-To: <118688@nixpkgs.nixlore.dev>
 References: <118688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118688/commits/17fd6d4c4a65bbb46c2b986a0c519f37cebbff33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118688/commits/2abdc1edb003d6b001743c8ac7d6de8cd07cd4ce
 X-GitHub-Login: tenaf0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/cantarell-fonts/default.nix | 4 ++--
+ pkgs/development/libraries/dconf/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/fonts/cantarell-fonts/default.nix b/pkgs/data/fonts/cantarell-fonts/default.nix
-index 5129cf271886..891eb249de21 100644
---- a/pkgs/data/fonts/cantarell-fonts/default.nix
-+++ b/pkgs/data/fonts/cantarell-fonts/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/libraries/dconf/default.nix b/pkgs/development/libraries/dconf/default.nix
+index 6834a605f1a5..361971919986 100644
+--- a/pkgs/development/libraries/dconf/default.nix
++++ b/pkgs/development/libraries/dconf/default.nix
+@@ -19,14 +19,14 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "dconf";
+-  version = "0.38.0";
++  version = "0.40.0";
  
- let
-   pname = "cantarell-fonts";
--  version = "0.111";
-+  version = "0.301";
- in stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
+   outputs = [ "out" "lib" "dev" ]
+     ++ lib.optional (!isCross) "devdoc";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "05hpnhihwm9sxlq1qn993g03pwkmpjbn0dvnba71r1gfjv0jp2w5";
-+    sha256 = "10sycxscs9kzl451mhygyj2qj8qlny8pamskb86np7izq05dnd9x";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0n2gqkp6d61h7gnnp2xnxp6w5wcl7w9ay58krrf729qd6d0hzxj5";
++    sha256 = "0cs5nayg080y8pb9b7qccm1ni8wkicdmqp1jsgc22110r6j24zyg";
    };
  
-   nativeBuildInputs = [ meson ninja gettext appstream-glib ];
+   nativeBuildInputs = [
