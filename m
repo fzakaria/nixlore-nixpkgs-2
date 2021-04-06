@@ -1,12 +1,12 @@
 From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mftrace: init at 1.2.20
-Date: Tue, 06 Apr 2021 14:55:22 +0000
-Message-ID: <118660.rc607925556@nixpkgs.nixlore.dev>
+Date: Tue, 06 Apr 2021 14:59:24 +0000
+Message-ID: <118660.rc607929435@nixpkgs.nixlore.dev>
 In-Reply-To: <118660.rc607898776@nixpkgs.nixlore.dev>
 References: <118660@nixpkgs.nixlore.dev> <118660.rc607898776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118660#discussion_r607925556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118660#discussion_r607929435
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  postInstall = lib.optionalString (extraBuildInputs != [ ]) ''
 
-At last, I have read the source of `mkDerivation`, I get it now. That doesn't work as I thought.
-
-Would passing `extraBuildInputs` as an argument be reasonable?
+Just for the record, I tried implementing a `passthru.withEnv` function that wraps a minimal build (i.e. without `postInstall`) with whatever you pass it. I took inspiration from some `passthru.withPlugins` I have seen around. It worked very well, but it also felt overkill (I had to create an `mftraceMinimal` as well to keep things properly overrideable).
