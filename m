@@ -1,23 +1,37 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] maintainers/team: add home-assistant team
-Date: Tue, 06 Apr 2021 13:45:13 +0000
-Message-ID: <118633.rc607862567@nixpkgs.nixlore.dev>
-In-Reply-To: <118633.rc607848083@nixpkgs.nixlore.dev>
-References: <118633@nixpkgs.nixlore.dev> <118633.rc607848083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Django: 2.2.19 -> 2.2.20; 3.1.7 -> 3.2; asgiref: 3.3.1 -> 3.3.2
+Date: Tue, 06 Apr 2021 13:48:27 +0000
+Message-ID: <118670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118633#discussion_r607862567
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118670
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/appdaemon.nix b/pkgs/servers/home-assistant/appdaemon.nix
-> @@ -82,6 +82,6 @@ in python.pkgs.buildPythonApplication rec {
->      description = "Sandboxed Python execution environment for writing automation apps for Home Assistant";
->      homepage = "https://github.com/AppDaemon/appdaemon";
->      license = licenses.mit;
-> -    maintainers = with maintainers; [ peterhoeg ];
-> +    maintainers = with maintainers; [ peterhoeg ] ++ teams.home-assistant.members;
+###### Motivation for this change
 
-I am not - I moved everything over to `openhab` when HA upstream mentioned that GUI is the way to go. And since openhab upstream is keeping configuration via files a first class citizen (and simply generating all the various data from a single source is awesome) I don't foresee coming back to HA.
+https://www.djangoproject.com/weblog/2021/apr/06/security-releases/
+https://www.djangoproject.com/weblog/2021/apr/06/django-32-released/
+
+Django 3.2 required an asgiref update.
+https://github.com/django/asgiref/blob/34d1602c90ff1f5f0ca70919bc9c6a268285f80a/CHANGELOG.txt#L1-L14
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118670
+base-commit: e4d788f8a284150f20a4dce39bf5fa4c293c79ba
