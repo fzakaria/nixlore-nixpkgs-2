@@ -1,15 +1,17 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_gnome:_Package_all_the_Gnome_extensions_?= =?utf-8?q?=E2=80=A6_again=3F!?=
-Date: Mon, 05 Apr 2021 23:57:27 +0000
-Message-ID: <118232.c813720577@nixpkgs.nixlore.dev>
-In-Reply-To: <118232@nixpkgs.nixlore.dev>
-References: <118232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rmlint: darwin.support
+Date: Tue, 06 Apr 2021 01:12:38 +0000
+Message-ID: <118461.c813752745@nixpkgs.nixlore.dev>
+In-Reply-To: <118461@nixpkgs.nixlore.dev>
+References: <118461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118232#issuecomment-813720577
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118461#issuecomment-813752745
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's *really* ugly, but I think the hash mismatches are now finally and completely resolved.
+> Can we ask someone else or what would be the next steps?
+
+If it is not strictly required we can leave it disabled for now.
