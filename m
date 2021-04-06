@@ -1,36 +1,37 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_093/100]_pangomm:_2.42.2_=E2=86=92_2.48.0?=
-Date: Tue, 06 Apr 2021 20:26:18 +0000
-Message-ID: <118688.patch.1e5224420596@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_094/100]_python38Packages.pyatspi:_2.38.0_=E2=86=92_2.38?= =?utf-8?q?.1?=
+Date: Tue, 06 Apr 2021 20:26:19 +0000
+Message-ID: <118688.patch.a91a1346413f@nixpkgs.nixlore.dev>
 In-Reply-To: <118688@nixpkgs.nixlore.dev>
 References: <118688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118688/commits/1e52244205962ecfff49f1e78e54930219374cf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118688/commits/a91a1346413f57c54e722a82571a8c527216ce2d
 X-GitHub-Login: tenaf0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/pangomm/default.nix | 4 ++--
+ pkgs/development/python-modules/pyatspi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/pangomm/default.nix b/pkgs/development/libraries/pangomm/default.nix
-index d858288af84f..c13e0c2d5e89 100644
---- a/pkgs/development/libraries/pangomm/default.nix
-+++ b/pkgs/development/libraries/pangomm/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/python-modules/pyatspi/default.nix b/pkgs/development/python-modules/pyatspi/default.nix
+index fc2ec2a98645..bd4de5229432 100644
+--- a/pkgs/development/python-modules/pyatspi/default.nix
++++ b/pkgs/development/python-modules/pyatspi/default.nix
+@@ -2,12 +2,12 @@
  
- stdenv.mkDerivation rec {
-   pname = "pangomm";
--  version= "2.42.2";
-+  version= "2.48.0";
+ buildPythonPackage rec {
+   pname = "pyatspi";
+-  version = "2.38.0";
++  version = "2.38.1";
+   format = "other";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-GyTJJiSuEnXMtXdYF10198Oa0zQtjAtLpg8NmEnS0Io=";
-+    sha256 = "sha256-ng7UdMM/jCACyp4rYcoNHz2OQJ4J6Z9NjBnur8z1W3g=";
+-    sha256 = "/4CTEv0ML2HhkcGBoaY4owtXm5G2gs+1oFU1pVJltD0=";
++    sha256 = "0lc1p6p296c9q3lffi03v902jlsj34i7yyl3rcyaq94wwbljg7z4";
    };
  
-   outputs = [ "out" "dev" ];
+   nativeBuildInputs = [ pkg-config ];
