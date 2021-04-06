@@ -1,37 +1,37 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_070/100]_gnome3.gnome-chess:_3.38.1_=E2=86=92_40.alpha?=
-Date: Tue, 06 Apr 2021 20:25:55 +0000
-Message-ID: <118688.patch.bbfecacc72ae@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_071/100]_gnome3.gnome-clocks:_3.38.0_=E2=86=92_40.beta?=
+Date: Tue, 06 Apr 2021 20:25:56 +0000
+Message-ID: <118688.patch.621715f37a4a@nixpkgs.nixlore.dev>
 In-Reply-To: <118688@nixpkgs.nixlore.dev>
 References: <118688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118688/commits/bbfecacc72aec5a9b52cbd8b28f5d948996b4a1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118688/commits/621715f37a4af435af6efff208103f690b797e24
 X-GitHub-Login: tenaf0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/games/gnome-chess/default.nix | 6 +++---
+ pkgs/desktops/gnome-3/apps/gnome-clocks/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/games/gnome-chess/default.nix b/pkgs/desktops/gnome-3/games/gnome-chess/default.nix
-index 918adc0eccff..819c825f20ec 100644
---- a/pkgs/desktops/gnome-3/games/gnome-chess/default.nix
-+++ b/pkgs/desktops/gnome-3/games/gnome-chess/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/desktops/gnome-3/apps/gnome-clocks/default.nix b/pkgs/desktops/gnome-3/apps/gnome-clocks/default.nix
+index a2caaf068eb7..3abffb01135e 100644
+--- a/pkgs/desktops/gnome-3/apps/gnome-clocks/default.nix
++++ b/pkgs/desktops/gnome-3/apps/gnome-clocks/default.nix
+@@ -27,11 +27,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-chess";
--  version = "3.38.1";
-+  version = "40.alpha";
+   pname = "gnome-clocks";
+-  version = "3.38.0";
++  version = "40.beta";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/gnome-chess/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1bpmi5p5vvjdq2rlm5x9k4gpci8jbrjvdxr1q62h5znzq0vz0w0l";
-+    url = "mirror://gnome/sources/gnome-chess/${lib.versions.major version}/${pname}-${version}.tar.xz";
-+    sha256 = "18jnh7ch8n7hkjqnam53i26lv648gian4zl2r10y4c14sagij12i";
+-    url = "mirror://gnome/sources/gnome-clocks/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0f24g76ax59qnms1rjfyf1i0sa84nadgbr0r6m26p90w1w2wnmnr";
++    url = "mirror://gnome/sources/gnome-clocks/${lib.versions.major version}/${pname}-${version}.tar.xz";
++    sha256 = "1mljy91sksl6wnicj247xsb0920w79z6calh0c1878znwh28rjd3";
    };
  
-   nativeBuildInputs = [ meson ninja vala pkg-config gettext itstool libxml2 python3 wrapGAppsHook gobject-introspection ];
+   nativeBuildInputs = [
