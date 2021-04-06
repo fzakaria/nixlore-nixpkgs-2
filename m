@@ -1,54 +1,32 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] umoci: 0.4.6 -> 0.4.7
-Date: Tue, 06 Apr 2021 22:16:04 +0000
-Message-ID: <118698.patch.e6a9df050ab9@nixpkgs.nixlore.dev>
-In-Reply-To: <118698@nixpkgs.nixlore.dev>
-References: <118698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcloud: 1.8.9 -> 1.9.1
+Date: Tue, 06 Apr 2021 22:17:40 +0000
+Message-ID: <118691.c814472273@nixpkgs.nixlore.dev>
+In-Reply-To: <118691@nixpkgs.nixlore.dev>
+References: <118691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118698/commits/e6a9df050ab9dbb9a8d968840c17b61af0e1414a
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118691#issuecomment-814472273
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: CVE-2021-29136
----
- pkgs/applications/virtualization/umoci/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 118691` at e595d747 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/virtualization/umoci/default.nix b/pkgs/applications/virtualization/umoci/default.nix
-index bef40bef87b1..82e6ca9086f3 100644
---- a/pkgs/applications/virtualization/umoci/default.nix
-+++ b/pkgs/applications/virtualization/umoci/default.nix
-@@ -3,17 +3,18 @@
- , buildGoModule
- , go-md2man
- , installShellFiles
-+, bash
- }:
- 
- buildGoModule rec {
-   pname = "umoci";
--  version = "0.4.6";
-+  version = "0.4.7";
- 
-   src = fetchFromGitHub {
-     owner = "opencontainers";
-     repo = "umoci";
-     rev = "v${version}";
--    sha256 = "0jaar26l940yh77cs31c3zndiycp85m3fz4zivcibzi68g6n6yzg";
-+    sha256 = "0in8kyi4jprvbm3zsl3risbjj8b0ma62yl3rq8rcvcgypx0mn7d4";
-   };
- 
-   vendorSha256 = null;
-@@ -25,7 +26,8 @@ buildGoModule rec {
-   nativeBuildInputs = [ go-md2man installShellFiles ];
- 
-   postInstall = ''
--    sed -i '/SHELL =/d' Makefile
-+    substituteInPlace Makefile --replace \
-+      '$(shell which bash)' '${lib.getBin bash}/bin/bash'
-     make docs
-     installManPage doc/man/*.[1-9]
-   '';
+  1 package built successfully:
+
+- pcloud
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/networking/pcloud/default.nix:66:3:
+```
+   |
+66 |   installPhase = ''
+   |   ^
+```
