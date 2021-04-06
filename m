@@ -1,15 +1,30 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs-unstable: 2.0.4 -> 2.1.0-rc1
-Date: Tue, 06 Apr 2021 07:16:25 +0000
-Message-ID: <118616.r628643748@nixpkgs.nixlore.dev>
-In-Reply-To: <118616@nixpkgs.nixlore.dev>
-References: <118616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: 1.14.0 -> 1.15.1
+Date: Tue, 06 Apr 2021 07:25:45 +0000
+Message-ID: <118647.c813892734@nixpkgs.nixlore.dev>
+In-Reply-To: <118647@nixpkgs.nixlore.dev>
+References: <118647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118616#pullrequestreview-628643748
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118647#issuecomment-813892734
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 118647` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- syncthing-gtk
+
+  1 package failed to build:
+
+- syncthing-cli
+
+  4 packages built:
+
+- qsyncthingtray
+- syncthing
+- syncthing-discovery
+- syncthing-relay
