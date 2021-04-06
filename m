@@ -1,21 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Maintainers: please don't push directly to master/release branches
-Date: Tue, 06 Apr 2021 15:32:06 +0000
-Message-ID: <118661.c814215839@nixpkgs.nixlore.dev>
+Date: Tue, 06 Apr 2021 15:32:09 +0000
+Message-ID: <118661.c814215887@nixpkgs.nixlore.dev>
 In-Reply-To: <118661@nixpkgs.nixlore.dev>
 References: <118661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118661#issuecomment-814215839
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118661#issuecomment-814215887
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Break = channel stall? I wonder how much average channel advance frequency is actually affected by broken direct pushes as opposed to everything else.
-
-Anything that doesn't pass the CI (excluding builds for the moment), which breaks all subsequent commits and PRs. This has happened many times in the past and PRs give a chance for everyone to review things.
-
-> Is leaving out backports a typo?
-
-I don't understand.
+Looking back at the old RFC, my comments regarding staging-(next) were irrelevant; as long as pushes remain possible to staging(-next), it is fine. Now, I would suggest to block pushing to master, and discourage on all other branches. That way, backports will at least keep happening. But let's discuss that further in an RFC.
