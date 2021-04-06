@@ -1,17 +1,34 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: 1.14.0 -> 1.15.1
-Date: Tue, 06 Apr 2021 07:51:36 +0000
-Message-ID: <118647.c813909485@nixpkgs.nixlore.dev>
-In-Reply-To: <118647@nixpkgs.nixlore.dev>
-References: <118647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.PyChromecast: 9.1.1 -> 9.1.2
+Date: Tue, 06 Apr 2021 07:55:08 +0000
+Message-ID: <118648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118647#issuecomment-813909485
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118648
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->   Does the syncthing-cli package need to be deprecated with a note saying to
+###### Motivation for this change
+Update to latest upstream release 9.1.2
 
-Yep, exactly.
+Change log: https://github.com/home-assistant-libs/pychromecast/releases/tag/9.1.2
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118648
+base-commit: 4b59c62682bd03d52ca5cecc3b720ac2278bd195
