@@ -1,40 +1,52 @@
-From: "239" <239@pm.me>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pcloud: 1.8.9 -> 1.9.1
-Date: Tue, 06 Apr 2021 20:46:10 +0000
-Message-ID: <118691.patch.e595d747c74e@nixpkgs.nixlore.dev>
-In-Reply-To: <118691@nixpkgs.nixlore.dev>
-References: <118691@nixpkgs.nixlore.dev>
+Subject: `electron-cash` failed to build on master
+Date: Tue, 06 Apr 2021 20:46:53 +0000
+Message-ID: <118692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118691/commits/e595d747c74e4f73fdcefb245e52cfd1f981378e
-X-GitHub-Login: 239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118692
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/pcloud/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+**Describe the bug**
+`electron-cash` failed to build on master.
+```
+ERROR: Could not find a version that satisfies the requirement cryptography>=2.6; extra == "dnssec" (from dnspython[dnssec])
+ERROR: No matching distribution found for cryptography>=2.6; extra == "dnssec"
+```
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Checkout nixpkgs master 23f5b0961ec73c0574aa5df09b79e09880d1c7ab
+2. `nix build .#electron-cash -L`
 
-diff --git a/pkgs/applications/networking/pcloud/default.nix b/pkgs/applications/networking/pcloud/default.nix
-index 08a8bc98e1a5..312734dba147 100644
---- a/pkgs/applications/networking/pcloud/default.nix
-+++ b/pkgs/applications/networking/pcloud/default.nix
-@@ -26,13 +26,14 @@
- 
- let
-   pname = "pcloud";
--  version = "1.8.9";
-+  version = "1.9.1";
-+  code = "XZXB3fXZgXyQbnTkTm5XOJH9i6NsKX9lL21V";
-   name = "${pname}-${version}";
- 
-   # Archive link's code thanks to: https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=pcloud-drive
-   src = fetchzip {
--    url = "https://api.pcloud.com/getpubzip?code=XZjfKzXZ6h3uGRFId48VRNHHkuqajhRvMlPV&filename=${name}.zip";
--    hash = "sha256:1bwdwfwgy3wwzlggi8qhf5q2bq2kqiqi3mgvsr9w0mxyaxxv13r8";
-+    url = "https://api.pcloud.com/getpubzip?code=${code}&filename=${name}.zip";
-+    hash = "sha256-vUrz4thp9tcU9T8d52DJUAbt6Jnv+E3pbUytzMR8d/E=";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
+**Expected behavior**
+It builds.
+
+**Notify maintainers**
+
+@Lassulus @nyanloutre
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.106, NixOS, 21.05.20210319.f5e8bdd (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210317_8a5203d`
+ - channels(root): `"nixos-21.03pre257339.83cbad92d73"`
+ - channels(oxa): `"home-manager"`
+ - nixpkgs: `/nix/store/mz372xs1z8r6b3337zs0qxkg0ffrbnn3-source`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+- electron-cash
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/118692
