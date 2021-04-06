@@ -1,39 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gdown: fix build
-Date: Tue, 06 Apr 2021 00:32:43 +0000
-Message-ID: <118635.rc607411012@nixpkgs.nixlore.dev>
-In-Reply-To: <118635.patch.7e4a51394e04@nixpkgs.nixlore.dev>
-References: <118635@nixpkgs.nixlore.dev> <118635.patch.7e4a51394e04@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qqc2-breeze-style: init at 5.21.3
+Date: Tue, 06 Apr 2021 00:39:11 +0000
+Message-ID: <118637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118635#discussion_r607411012
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118637
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gdown/default.nix b/pkgs/development/python-modules/gdown/default.nix
-> @@ -16,7 +16,12 @@ buildPythonApplication rec {
->      sha256 = "4b3a1301e57bfd8dce939bf25ef8fbb4b23967fd0f878eede328bdcc41386bac";
->    };
->  
-> -  propagatedBuildInputs = [ filelock requests tqdm setuptools ];
-> +  propagatedBuildInputs = [
-> +    filelock
-> +    requests
-> +    six
+###### Motivation for this change
 
-```suggestion
-    requests
-    setuptools
-    six
-```
-```
-results/gdown/bin/gdown --version
-Traceback (most recent call last):
-  File "/nix/store/x8m83myhw1nsa5i7kj3h64xn4ds4l8z7-gdown-3.12.2/bin/.gdown-wrapped", line 6, in <module>
-    from gdown.cli import main
-  File "/nix/store/x8m83myhw1nsa5i7kj3h64xn4ds4l8z7-gdown-3.12.2/lib/python3.8/site-packages/gdown/__init__.py", line 3, in <module>
-    import pkg_resources
-ModuleNotFoundError: No module named 'pkg_resources'
-```
+For plasma mobile so I'm guessing @samueldr might be interested.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118637
+base-commit: 9fa9f5edae9bee15b0460ce0594719b91cefa700
