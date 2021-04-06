@@ -1,40 +1,36 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_032/100]_gtk4:_4.0.3_=E2=86=92_4.1.2?=
-Date: Tue, 06 Apr 2021 20:25:17 +0000
-Message-ID: <118688.patch.b4acd1fccea5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_033/100]_gtksourceview4:_4.8.1_=E2=86=92_5.0.0?=
+Date: Tue, 06 Apr 2021 20:25:18 +0000
+Message-ID: <118688.patch.351b815ae9dd@nixpkgs.nixlore.dev>
 In-Reply-To: <118688@nixpkgs.nixlore.dev>
 References: <118688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118688/commits/b4acd1fccea5b01530e01d98b91bb9f61b98104b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118688/commits/351b815ae9dd43085e1630f9182f7cfd6fe0836c
 X-GitHub-Login: tenaf0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gtk/4.x.nix | 4 ++--
+ pkgs/development/libraries/gtksourceview/4.x.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
-index 28247d6c9728..65178afd4aba 100644
---- a/pkgs/development/libraries/gtk/4.x.nix
-+++ b/pkgs/development/libraries/gtk/4.x.nix
-@@ -66,7 +66,7 @@ in
+diff --git a/pkgs/development/libraries/gtksourceview/4.x.nix b/pkgs/development/libraries/gtksourceview/4.x.nix
+index 72646fc198bb..94cf8773bbf3 100644
+--- a/pkgs/development/libraries/gtksourceview/4.x.nix
++++ b/pkgs/development/libraries/gtksourceview/4.x.nix
+@@ -4,11 +4,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gtk4";
--  version = "4.0.3";
-+  version = "4.1.2";
- 
-   outputs = [ "out" "dev" ] ++ lib.optional withGtkDoc "devdoc";
-   outputBin = "dev";
-@@ -78,7 +78,7 @@ stdenv.mkDerivation rec {
+   pname = "gtksourceview";
+-  version = "4.8.1";
++  version = "5.0.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gtk/${lib.versions.majorMinor version}/gtk-${version}.tar.xz";
--    sha256 = "18mJNyV5C1C9mjuyeIVtnVQ7RLa5uVHXtg573swTGJA=";
-+    sha256 = "0xwnc397vsdwwaxvhlqrpa03vni5s0xvlqx4ww4srrf56yj7sh1k";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0WPXG1/K+8Wx7sbdhB7b283dOnURzV/c/9hri7/mmsE=";
++    sha256 = "1hyrmh9r1zd5kjh5ch9d7bhk2kphbqhm7ijfxfkcdln8q0rnd0k4";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
