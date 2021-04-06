@@ -1,49 +1,20 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libplacebo: 3.120.0 -> 3.120.1
-Date: Tue, 06 Apr 2021 16:58:29 +0000
-Message-ID: <118677.patch.1e005a2d9253@nixpkgs.nixlore.dev>
-In-Reply-To: <118677@nixpkgs.nixlore.dev>
-References: <118677@nixpkgs.nixlore.dev>
+Subject: Re: Maintainers: please don't push directly to master/release branches
+Date: Tue, 06 Apr 2021 17:09:17 +0000
+Message-ID: <118661.c814286037@nixpkgs.nixlore.dev>
+In-Reply-To: <118661@nixpkgs.nixlore.dev>
+References: <118661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118677/commits/1e005a2d925357bf5b562cb2378d21fba256f292
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118661#issuecomment-814286037
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disable the demos to avoid warnings (this doesn't change anything as
-they weren't built before due to missing dependencies).
----
- pkgs/development/libraries/libplacebo/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+I've been still doing direct pushes to nixpkgs master occasionally, always in cases that:
+- are unlikely to get any feedback (from previous experience), _and_
+- don't change anything critical, _and_
+- are very unlikely to break anything (or anything else, at least, e.g. trivial version+hash bumps)
 
-diff --git a/pkgs/development/libraries/libplacebo/default.nix b/pkgs/development/libraries/libplacebo/default.nix
-index 98d9c3477e75..210542e0c981 100644
---- a/pkgs/development/libraries/libplacebo/default.nix
-+++ b/pkgs/development/libraries/libplacebo/default.nix
-@@ -16,14 +16,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libplacebo";
--  version = "3.120.0";
-+  version = "3.120.1";
- 
-   src = fetchFromGitLab {
-     domain = "code.videolan.org";
-     owner = "videolan";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1vjcp703h0a8z70bqkx1fawhpyv3zl11c7rczyky8v4cmcihscgg";
-+    sha256 = "0x7jyzsdf884jrky4yci151pk4nzsz1w88wz8sk0cqing7bpaq16";
-   };
- 
-   nativeBuildInputs = [
-@@ -46,6 +46,7 @@ stdenv.mkDerivation rec {
- 
-   mesonFlags = [
-     "-Dvulkan-registry=${vulkan-headers}/share/vulkan/registry/vk.xml"
-+    "-Ddemos=false"
-   ];
- 
-   meta = with lib; {
+I could do them through PRs, though it'd be some extra hassle that didn't seem worth it under those conditions. (They don't seem covered by the "trivial changes" bullet, as you formulate it.)  Anyway, not a big deal to me if I have to PR them.
