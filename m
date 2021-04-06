@@ -1,19 +1,27 @@
-From: "mstrangfeld" <mstrangfeld@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gradle: Add 7-rc-2, leave latest pointing at 6.8
-Date: Tue, 06 Apr 2021 07:33:20 +0000
-Message-ID: <117462.r628657473@nixpkgs.nixlore.dev>
-In-Reply-To: <117462@nixpkgs.nixlore.dev>
-References: <117462@nixpkgs.nixlore.dev>
+Date: Tue, 06 Apr 2021 08:07:00 +0000
+Message-ID: <117462.rc607625511@nixpkgs.nixlore.dev>
+In-Reply-To: <117462.patch.08f25fd4b081@nixpkgs.nixlore.dev>
+References: <117462@nixpkgs.nixlore.dev> <117462.patch.08f25fd4b081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117462#pullrequestreview-628657473
-X-GitHub-Login: mstrangfeld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117462#discussion_r607625511
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+> @@ -1,6 +1,15 @@
+> [...]
+> +    src = fetchurl {
+> +      inherit sha256;
+> +      url = "https://services.gradle.org/distributions/${name}-bin.zip";
+> +    };
+> +  };
+> +in rec {
+>    gradleGen = {name, src, nativeVersion} : stdenv.mkDerivation {
+>      inherit name src nativeVersion;
 
-This seems like a good idea to test the compatibility of the new version. I am not quite sure what breaking changes 7.0 will introduce so we should definitely have an eye on this before we change the default version.
-
-Reviewed-by: mstrangfeld <mstrangfeld@users.noreply.github.com>
+This could be converted to pname + version in another PR.
