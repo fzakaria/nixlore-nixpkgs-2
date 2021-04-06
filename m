@@ -1,25 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] indilib: set platform to linux
-Date: Tue, 06 Apr 2021 22:23:10 +0000
-Message-ID: <118696.c814474359@nixpkgs.nixlore.dev>
-In-Reply-To: <118696@nixpkgs.nixlore.dev>
-References: <118696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] dtc: add yaml support and enable tests
+Date: Tue, 06 Apr 2021 22:37:12 +0000
+Message-ID: <118700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118696#issuecomment-814474359
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118700
+X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118696` at d18d31cb run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package marked as broken and skipped:
+I noticed dtc has yaml support, but this was not avaiable in the nixpkgs version. Getting the feature is as easy as providing the correct library at compiletime.
 
-- kstars
+###### Things done
 
-  3 packages built successfully:
+Set libyaml as a buildInput. Make sure tests of the dtc project run.
 
-- indi-3rdparty
-- indi-full
-- indilib
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118700
+base-commit: c2f5468cec517043ff9147855d45e849c742ed41
