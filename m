@@ -1,34 +1,17 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] connman: set sysconfdir to /etc
-Date: Tue, 06 Apr 2021 15:37:23 +0000
-Message-ID: <118673.patch.b0372cefc4cf@nixpkgs.nixlore.dev>
-In-Reply-To: <118673@nixpkgs.nixlore.dev>
-References: <118673@nixpkgs.nixlore.dev>
+Subject: Re: Maintainers: please don't push directly to master/release branches
+Date: Tue, 06 Apr 2021 15:42:24 +0000
+Message-ID: <118661.c814223925@nixpkgs.nixlore.dev>
+In-Reply-To: <118661@nixpkgs.nixlore.dev>
+References: <118661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118673/commits/b0372cefc4cf6d088219fc137534fb18055aa405
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118661#issuecomment-814223925
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If sysconfdir is set to something in connman's prefix, it's not
-possible to change the configuration (at least without providing a
-flag to connman).
----
- pkgs/tools/networking/connman/connman.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Looking back at the old RFC, my comments regarding staging-(next) were irrelevant; as long as pushes remain possible to staging(-next), it is fine. Now, I would suggest to block pushing to master, and discourage on all other branches. That way, backports will at least keep happening. But let's discuss that further in an RFC.
 
-diff --git a/pkgs/tools/networking/connman/connman.nix b/pkgs/tools/networking/connman/connman.nix
-index d8380340caea..c6792ecfd3b6 100644
---- a/pkgs/tools/networking/connman/connman.nix
-+++ b/pkgs/tools/networking/connman/connman.nix
-@@ -86,7 +86,7 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = [
-     # directories flags
--    "--sysconfdir=${placeholder "out"}/etc"
-+    "--sysconfdir=/etc"
-     "--localstatedir=/var"
-     "--with-dbusconfdir=${placeholder "out"}/share"
-     "--with-dbusdatadir=${placeholder "out"}/share"
+I still wonder where the idea of "just pushing a backport" is different from a change to master comes from. It might as well be a breaking change even if the commit applies. IMHO maintainers should also be involved in those and especially in stable updates. Those might each have a different impact from package to package.
