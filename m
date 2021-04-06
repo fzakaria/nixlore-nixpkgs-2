@@ -1,19 +1,15 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: copy/move LaTeXML outside of perl-packages
-Date: Tue, 06 Apr 2021 09:42:30 +0000
-Message-ID: <117740.c813983665@nixpkgs.nixlore.dev>
-In-Reply-To: <117740@nixpkgs.nixlore.dev>
-References: <117740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] julia: init julia_16
+Date: Tue, 06 Apr 2021 10:35:08 +0000
+Message-ID: <118000.c814015122@nixpkgs.nixlore.dev>
+In-Reply-To: <118000@nixpkgs.nixlore.dev>
+References: <118000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117740#issuecomment-813983665
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118000#issuecomment-814015122
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but I feel like rolling any one-of-a-kind additional wrappers is not worth it
-
-That's fair. And `nix-env -u` does not seem to be in good shape anyway.
-
-Since `nix-env -u` was the main reason for asking this, unless there is appetite for a generic `toPerlApplication`, I guess this issue should be closed.
+For the record: numerical precision tests need some care to figure out whether they are an upstream problem with over-constraining the exact answer expected. I think it is fine to merge the version that has not improvement over 1.5 in terms of testing (although of course it would be nice to run at least some of the «discrete» tests). On the other hand, if a build with separate LLVM is almost done, maybe it is better to just merge it once it's ready.
