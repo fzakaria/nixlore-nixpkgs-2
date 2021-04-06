@@ -1,32 +1,40 @@
-From: "239" <239@users.noreply.github.com>
+From: "239" <239@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pcloud: 1.8.9 -> 1.9.1
-Date: Tue, 06 Apr 2021 20:46:09 +0000
-Message-ID: <118691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pcloud: 1.8.9 -> 1.9.1
+Date: Tue, 06 Apr 2021 20:46:10 +0000
+Message-ID: <118691.patch.e595d747c74e@nixpkgs.nixlore.dev>
+In-Reply-To: <118691@nixpkgs.nixlore.dev>
+References: <118691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118691/commits/e595d747c74e4f73fdcefb245e52cfd1f981378e
 X-GitHub-Login: 239
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updated pCloud to 1.9.1
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118691
-base-commit: 23f5b0961ec73c0574aa5df09b79e09880d1c7ab
+ pkgs/applications/networking/pcloud/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/pcloud/default.nix b/pkgs/applications/networking/pcloud/default.nix
+index 08a8bc98e1a5..312734dba147 100644
+--- a/pkgs/applications/networking/pcloud/default.nix
++++ b/pkgs/applications/networking/pcloud/default.nix
+@@ -26,13 +26,14 @@
+ 
+ let
+   pname = "pcloud";
+-  version = "1.8.9";
++  version = "1.9.1";
++  code = "XZXB3fXZgXyQbnTkTm5XOJH9i6NsKX9lL21V";
+   name = "${pname}-${version}";
+ 
+   # Archive link's code thanks to: https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=pcloud-drive
+   src = fetchzip {
+-    url = "https://api.pcloud.com/getpubzip?code=XZjfKzXZ6h3uGRFId48VRNHHkuqajhRvMlPV&filename=${name}.zip";
+-    hash = "sha256:1bwdwfwgy3wwzlggi8qhf5q2bq2kqiqi3mgvsr9w0mxyaxxv13r8";
++    url = "https://api.pcloud.com/getpubzip?code=${code}&filename=${name}.zip";
++    hash = "sha256-vUrz4thp9tcU9T8d52DJUAbt6Jnv+E3pbUytzMR8d/E=";
+   };
+ 
+   appimageContents = appimageTools.extractType2 {
