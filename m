@@ -1,33 +1,30 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "Philip Munksgaard" <philip@munksgaard.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages.futhark: mark as no longer broken
-Date: Tue, 06 Apr 2021 12:38:19 +0000
-Message-ID: <118659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.futhark: mark as no longer broken
+Date: Tue, 06 Apr 2021 12:38:20 +0000
+Message-ID: <118659.patch.06c1f252b735@nixpkgs.nixlore.dev>
+In-Reply-To: <118659@nixpkgs.nixlore.dev>
+References: <118659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118659/commits/06c1f252b73577084fcee4936a4a540dbd9c542e
 X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Futhark is no longer broken
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118659
-base-commit: ebe555f4f479b64b05f226d56fa9396acb06f874
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 08fb8aa88f75..6ff129c40412 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -5485,7 +5485,6 @@ broken-packages:
+   - fused-effects-squeal
+   - fused-effects-th
+   - fusion
+-  - futhark
+   - futun
+   - future
+   - fuzzy-time-gen
