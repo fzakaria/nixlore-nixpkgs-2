@@ -1,15 +1,22 @@
-From: "RasmusRendal" <RasmusRendal@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: toybox: fetchTarball uses toybox's tar implementation and fails
-Date: Tue, 06 Apr 2021 12:01:11 +0000
-Message-ID: <118651.closed.1617710471@nixpkgs.nixlore.dev>
-In-Reply-To: <118651@nixpkgs.nixlore.dev>
-References: <118651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontforge-fonttools: Install all tools
+Date: Tue, 06 Apr 2021 12:11:57 +0000
+Message-ID: <118586.r628894928@nixpkgs.nixlore.dev>
+In-Reply-To: <118586@nixpkgs.nixlore.dev>
+References: <118586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118651
-X-GitHub-Login: RasmusRendal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118586#pullrequestreview-628894928
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+LGTM and builds for me.
+I wonder why Debian folks didn't try to bring this upstream?
+
+Could you rebase it on staging?
+
+Reviewed-by: erictapen <erictapen@users.noreply.github.com>
