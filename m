@@ -1,36 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_091/100]_gtkmm3:_3.24.3_=E2=86=92_4.0.1?=
-Date: Tue, 06 Apr 2021 20:26:16 +0000
-Message-ID: <118688.patch.4f2a9585aa4d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_092/100]_orca:_3.38.2_=E2=86=92_40.0?=
+Date: Tue, 06 Apr 2021 20:26:17 +0000
+Message-ID: <118688.patch.b451bf676c89@nixpkgs.nixlore.dev>
 In-Reply-To: <118688@nixpkgs.nixlore.dev>
 References: <118688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118688/commits/4f2a9585aa4da84c2d263f54a9daed3365c2182d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118688/commits/b451bf676c89a567320a178bddd178bf41f9588e
 X-GitHub-Login: tenaf0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gtkmm/3.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/orca/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtkmm/3.x.nix b/pkgs/development/libraries/gtkmm/3.x.nix
-index 8c14e76b444e..59c1850ade54 100644
---- a/pkgs/development/libraries/gtkmm/3.x.nix
-+++ b/pkgs/development/libraries/gtkmm/3.x.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/applications/misc/orca/default.nix b/pkgs/applications/misc/orca/default.nix
+index 72d68431b8c0..71bc4daad771 100644
+--- a/pkgs/applications/misc/orca/default.nix
++++ b/pkgs/applications/misc/orca/default.nix
+@@ -35,13 +35,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "gtkmm";
--  version = "3.24.3";
-+  version = "4.0.1";
+ buildPythonApplication rec {
+   pname = "orca";
+-  version = "3.38.2";
++  version = "40.0";
+ 
+   format = "other";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-YEl8T381TDvSVXSF8CVPi3tM9L68n+4L4mp3dE6s1DU=";
-+    sha256 = "sha256-iXPZvHhI4CyyBR4F8+46S6/+L+tK9KVIfw4xMu7AOIQ=";
+-    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "UAX/LhHdH3E/WswZA6JwEZvFjDD9uMn4K8rHFJfGwjw=";
++    url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
++    sha256 = "0hq0zdcn80ficpcffbk667907v6m7dih3dhyc7ss01mrj3iyw000";
    };
  
-   outputs = [ "out" "dev" ];
+   patches = [
