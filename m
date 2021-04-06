@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rmlint: darwin.support
-Date: Tue, 06 Apr 2021 19:31:46 +0000
-Message-ID: <118461.c814385048@nixpkgs.nixlore.dev>
-In-Reply-To: <118461@nixpkgs.nixlore.dev>
-References: <118461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/greetd: Add greetd module
+Date: Tue, 06 Apr 2021 19:35:33 +0000
+Message-ID: <118294.merged.1617737733@nixpkgs.nixlore.dev>
+In-Reply-To: <118294@nixpkgs.nixlore.dev>
+References: <118294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118461#issuecomment-814385048
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118294
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build succeeds for me, macos 10.14
+Merged into master as f7ff87470148462b06ff5516ae9c4439f9519935.
