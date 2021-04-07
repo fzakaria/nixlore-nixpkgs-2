@@ -1,34 +1,69 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomachine-client: 7.2.3 -> 7.4.1
-Date: Wed, 07 Apr 2021 13:27:08 +0000
-Message-ID: <118711.r630004615@nixpkgs.nixlore.dev>
-In-Reply-To: <118711@nixpkgs.nixlore.dev>
-References: <118711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] yubikey-manager: 3.1.2 -> 4.0.1
+Date: Wed, 07 Apr 2021 13:30:04 +0000
+Message-ID: <118725.c814915673@nixpkgs.nixlore.dev>
+In-Reply-To: <118725@nixpkgs.nixlore.dev>
+References: <118725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118711#pullrequestreview-630004615
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118725#issuecomment-814915673
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 118725` at f62afcde run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/118711#issuecomment-814912118)
-- [ ] all depending packages build
-- [x] tested on x86_64
+  9 packages built successfully:
 
-```bash
-...ew/pr-118711]$ ./results/nomachine-client/bin/nxssh localhost
-The authenticity of host 'localhost (::1)' can't be established.
-RSA key fingerprint is 29:32:bb:9b:30:de:35:9e:4b:12:46:0d:8c:33:1b:38.
-Are you sure you want to continue connecting (yes/no)? yes
-Warning: Permanently added 'localhost' (RSA) to the list of known hosts.
-Enter passphrase for key '/home/test-nixos/.ssh/id_nix': 
-Password: 
-Last login: Wed Apr  7 06:07:19 2021 from 192.168.122.102
+- aws-adfs (python38Packages.aws-adfs)
+- gen-oath-safe
+- python38Packages.fido2
+- python38Packages.solo-python
+- python39Packages.aws-adfs
+- python39Packages.fido2
+- python39Packages.solo-python
+- yubikey-manager
+- yubikey-manager-qt
+
+  1 suggestion:
+
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/tools/misc/yubikey-manager/default.nix:50:0:
 ```
+   |
+50 |     description = "Command line tool for configuring any YubiKey over all USB transports";
+   | ^
+```
+--------
 
-Change looks good to me.
+Result of `nixpkgs-review pr 118725` at f62afcde run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+  10 packages built successfully:
+
+- aws-adfs (python38Packages.aws-adfs)
+- gen-oath-safe
+- python38Packages.fido2
+- python38Packages.solo-python
+- python39Packages.aws-adfs
+- python39Packages.fido2
+- python39Packages.solo-python
+- yubikey-manager
+- yubikey-manager-qt
+- yubioath-desktop
+
+  1 suggestion:
+
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/tools/misc/yubikey-manager/default.nix:50:0:
+```
+   |
+50 |     description = "Command line tool for configuring any YubiKey over all USB transports";
+   | ^
+```
