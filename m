@@ -1,27 +1,27 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.qiskit: 0.24.1 -> 0.25.0
-Date: Wed, 07 Apr 2021 15:00:00 +0000
-Message-ID: <118729.rc608736469@nixpkgs.nixlore.dev>
-In-Reply-To: <118729.rc608685521@nixpkgs.nixlore.dev>
-References: <118729@nixpkgs.nixlore.dev> <118729.rc608685521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] electron-cash: 4.2.0 -> 4.2.4 and fix build
+Date: Wed, 07 Apr 2021 15:03:24 +0000
+Message-ID: <118723.rc608739371@nixpkgs.nixlore.dev>
+In-Reply-To: <118723.rc608676159@nixpkgs.nixlore.dev>
+References: <118723@nixpkgs.nixlore.dev> <118723.rc608676159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118729#discussion_r608736469
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118723#discussion_r608739371
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qiskit-aer/default.nix b/pkgs/development/python-modules/qiskit-aer/default.nix
-> @@ -62,7 +62,12 @@ buildPythonPackage rec {
+> diff --git a/pkgs/development/python-modules/pathvalidate/default.nix b/pkgs/development/python-modules/pathvalidate/default.nix
+> @@ -0,0 +1,24 @@
 > [...]
-> -    substituteInPlace setup.py --replace "'cmake!=3.17,!=3.17.0'," ""
-> +    substituteInPlace setup.py \
-> +      --replace "'cmake!=3.17,!=3.17.0'," "" \
-> +      --replace "'pybind11', min_version='2.6'" "'pybind11'" \
-> +      --replace "pybind11>=2.6" "pybind11" \
-> +      --replace "scikit-build>=0.11.0" "scikit-build" \
-> +      --replace "min_version='0.11.0'" ""
->    '';
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-PJvZTH7CPpz7IR/741audfl51sCZosdF7pSQ9STzJGg=";
+> +  };
+> +
+> +  disabled = pythonOlder "3.5";
+> +
+> +  # Tests require pytest-discord and pytest-md-report.
 
-This is a carry-over from my NUR build, where I support nixos [20.03, 20.09]. The min versions don't apply here b/c the ``nixpkgs`` versions are higher than the min requirements. Good spot.
+`pytest-md-report` is actually depends on `pathvalidate` itself, making a cycle. They also have some dependencies missing. I'm not sure they are worth packaging for a test.
