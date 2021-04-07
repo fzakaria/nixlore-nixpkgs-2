@@ -1,31 +1,40 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_xanmod: 5.11.10 -> 5.11.12
-Date: Wed, 07 Apr 2021 21:40:39 +0000
-Message-ID: <118762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_xanmod: 5.11.10 -> 5.11.12
+Date: Wed, 07 Apr 2021 21:40:40 +0000
+Message-ID: <118762.patch.9c529802fa5d@nixpkgs.nixlore.dev>
+In-Reply-To: <118762@nixpkgs.nixlore.dev>
+References: <118762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118762/commits/9c529802fa5d13f4b29578b2064a725b5a8af452
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118762
-base-commit: 41ea44cb105088a90bc3f9be7180e19d3210246b
+ pkgs/os-specific/linux/kernel/linux-xanmod.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-xanmod.nix b/pkgs/os-specific/linux/kernel/linux-xanmod.nix
+index ab01a4bcc27d..efb87df6c970 100644
+--- a/pkgs/os-specific/linux/kernel/linux-xanmod.nix
++++ b/pkgs/os-specific/linux/kernel/linux-xanmod.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, buildLinux, fetchFromGitHub, ... } @ args:
+ 
+ let
+-  version = "5.11.10";
++  version = "5.11.12";
+   suffix = "xanmod1-cacule";
+ in
+   buildLinux (args // rec {
+@@ -12,7 +12,7 @@ in
+       owner = "xanmod";
+       repo = "linux";
+       rev = modDirVersion;
+-      sha256 = "sha256-Pn1rX61mA8FEt5G1GppK/YyzXnB+hdm5pWh/4swQ4VE=";
++      sha256 = "sha256-omRZ9oAmW3mauUolPf/lgMFMwUCYU4YaZ+OS75Ag+lM=";
+       extraPostFetch = ''
+         rm $out/.config
+       '';
