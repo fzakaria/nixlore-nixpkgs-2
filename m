@@ -1,33 +1,102 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "Pablo Ovelleiro Corral" <github@pablo.tools>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wezterm: unstable-2020-11-22 -> 20210407-nightly
-Date: Wed, 07 Apr 2021 06:19:03 +0000
-Message-ID: <118712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wezterm: unstable-2020-11-22 -> 20210314
+Date: Wed, 07 Apr 2021 06:19:04 +0000
+Message-ID: <118712.patch.fd12aef5f649@nixpkgs.nixlore.dev>
+In-Reply-To: <118712@nixpkgs.nixlore.dev>
+References: <118712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118712/commits/fd12aef5f6498a623a045df73a73e0b3c4528c22
 X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes wezterm build + annoying font bug.
-
-@SuperSandro2000
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118712
-base-commit: c1c617ff8dcb42c05e4e8a20ddc0dde1a50b3dd3
+ .../terminal-emulators/wezterm/default.nix    | 32 +++++++++----------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
+index 12abd98beb48..aa0ce0c8b20d 100644
+--- a/pkgs/applications/terminal-emulators/wezterm/default.nix
++++ b/pkgs/applications/terminal-emulators/wezterm/default.nix
+@@ -13,11 +13,13 @@
+ , CoreGraphics
+ , Cocoa
+ , Foundation
++, libiconv
+ 
+ , dbus
+ , libX11
+ , xcbutil
+ , libxcb
++, xcbutilimage
+ , xcbutilkeysyms
+ , xcbutilwm # contains xcb-ewmh among others
+ , libxkbcommon
+@@ -38,6 +40,7 @@ let
+     libX11
+     xcbutil
+     libxcb
++    xcbutilimage
+     xcbutilkeysyms
+     xcbutilwm
+     libxkbcommon
+@@ -51,22 +54,23 @@ let
+     Foundation
+     CoreGraphics
+     Cocoa
++    libiconv
+   ];
+   pname = "wezterm";
+ in
+ 
+ rustPlatform.buildRustPackage {
+   inherit pname;
+-  version = "unstable-2020-11-22";
++  version = "20210314";
+ 
+   src = fetchFromGitHub {
+     owner = "wez";
+     repo = pname;
+-    rev = "3bd8d8c84591f4d015ff9a47ddb478e55c231fda";
+-    sha256 = "13xf3685kir4p159hsxrqkj9p2lwgfp0n13h9zadslrd44l8b8j8";
++    rev = "20210314-114017-04b7cedd";
++    sha256 = "sha256-EwoJLwOgoXtTEBbf/4pM+pCCG8fGkVruHVYh2HivCd0=";
+     fetchSubmodules = true;
+   };
+-  cargoSha256 = "1ghjpyd3f5dqi6bblr6d2lihdschpyj5djfd1600hvb41x75lmhx";
++  cargoSha256 = "sha256-OHbWgnlul9VfbPcMdzbuRJG59+myiukkzmnWohj5v2k=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -77,21 +81,17 @@ rustPlatform.buildRustPackage {
+ 
+   buildInputs = runtimeDeps;
+ 
+-  installPhase = "" + lib.optionalString stdenv.isLinux ''
++  preFixup = "" + lib.optionalString stdenv.isLinux ''
+     for artifact in wezterm wezterm-gui wezterm-mux-server strip-ansi-escapes; do
+-      patchelf --set-rpath "${lib.makeLibraryPath runtimeDeps}" $releaseDir/$artifact
+-      install -D $releaseDir/$artifact -t $out/bin
++      patchelf --set-rpath "${lib.makeLibraryPath runtimeDeps}" $out/bin/$artifact
+     done
+   '' + lib.optionalString stdenv.isDarwin ''
+-  mkdir -p "$out/Applications"
+-  OUT_APP="$out/Applications/WezTerm.app"
+-  cp -r assets/macos/WezTerm.app "$OUT_APP"
+-  rm $OUT_APP/*.dylib
+-  cp -r assets/shell-integration/* "$OUT_APP"
+-  cp $releaseDir/wezterm "$OUT_APP"
+-  cp $releaseDir/wezterm-mux-server "$OUT_APP"
+-  cp $releaseDir/wezterm-gui "$OUT_APP"
+-  cp $releaseDir/strip-ansi-escapes "$OUT_APP"
++    mkdir -p "$out/Applications"
++    OUT_APP="$out/Applications/WezTerm.app"
++    cp -r assets/macos/WezTerm.app "$OUT_APP"
++    rm $OUT_APP/*.dylib
++    cp -r assets/shell-integration/* "$OUT_APP"
++    ln -s $out/bin/{wezterm,wezterm-mux-server,wezterm-gui,strip-ansi-escapes} "$OUT_APP"
+   '';
+ 
+   # prevent further changes to the RPATH
