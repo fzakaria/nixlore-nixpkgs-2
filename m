@@ -1,34 +1,32 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] linux/hardened/patches/5.4: 5.4.109-hardened1 -> 5.4.111-hardened1
-Date: Wed, 07 Apr 2021 18:19:35 +0000
-Message-ID: <118749.patch.8954bcbfcb4f@nixpkgs.nixlore.dev>
-In-Reply-To: <118749@nixpkgs.nixlore.dev>
-References: <118749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] awscli: 1.19.45 -> 1.19.46
+Date: Wed, 07 Apr 2021 18:20:17 +0000
+Message-ID: <118750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118749/commits/8954bcbfcb4f22959038cd90240cef89cab8a124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118750
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Updates
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 37084f42079d..9580836ced86 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -25,8 +25,8 @@
-     },
-     "5.4": {
-         "extra": "-hardened1",
--        "name": "linux-hardened-5.4.109-hardened1.patch",
--        "sha256": "19likbds74lzym969p6hbchlfii4qnsp8y4ryfkba1vv6hv51zzj",
--        "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.109-hardened1/linux-hardened-5.4.109-hardened1.patch"
-+        "name": "linux-hardened-5.4.111-hardened1.patch",
-+        "sha256": "1zvhdyhvmzi58g07bsg8140nf9k29dzxlbqvha2sylnlj99sjjfd",
-+        "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.111-hardened1/linux-hardened-5.4.111-hardened1.patch"
-     }
- }
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118750
+base-commit: d1183f3dc44b9ee5134fcbcd45555c48aa678e93
