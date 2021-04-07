@@ -1,15 +1,21 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland: Add a "bin" and "dev" output
-Date: Wed, 07 Apr 2021 16:42:56 +0000
-Message-ID: <118406.merged.1617813776@nixpkgs.nixlore.dev>
-In-Reply-To: <118406@nixpkgs.nixlore.dev>
-References: <118406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] teck-programmer: init at 1.1.1
+Date: Wed, 07 Apr 2021 17:15:10 +0000
+Message-ID: <118228.c815082973@nixpkgs.nixlore.dev>
+In-Reply-To: <118228@nixpkgs.nixlore.dev>
+References: <118228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118406
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118228#issuecomment-815082973
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c49bdf33ddcf42132e5e406920deb72432ccc697.
+That should make things smoother on nixpkgs-review.
+
+Result of `nixpkgs-review pr 118228` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- teck-programmer
