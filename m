@@ -1,32 +1,38 @@
-From: "ciferkey" <ciferkey@users.noreply.github.com>
+From: "ciferkey" <ciferkey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yaru-theme: 20.10.6.1 -> 21.04.1
-Date: Wed, 07 Apr 2021 21:55:43 +0000
-Message-ID: <118763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yaru-theme: 20.10.6.1 -> 21.04.1
+Date: Wed, 07 Apr 2021 21:55:44 +0000
+Message-ID: <118763.patch.7485b524dd38@nixpkgs.nixlore.dev>
+In-Reply-To: <118763@nixpkgs.nixlore.dev>
+References: <118763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118763/commits/7485b524dd38812c8bd45b1966cd0a587c8d1e80
 X-GitHub-Login: ciferkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updating to new version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118763
-base-commit: 41ea44cb105088a90bc3f9be7180e19d3210246b
+ pkgs/data/themes/yaru/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/themes/yaru/default.nix b/pkgs/data/themes/yaru/default.nix
+index 29176c664cad..f0d2493473a4 100644
+--- a/pkgs/data/themes/yaru/default.nix
++++ b/pkgs/data/themes/yaru/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "yaru";
+-  version = "20.10.6.1";
++  version = "21.04.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ubuntu";
+     repo = "yaru";
+     rev = version;
+-    sha256 = "0kcmxfz2rfav7aj5v1vv335vqzyj0n53lbhwx0g6gxxfi0x3vv6v";
++    sha256 = "0z6k8q9b5xjx6xwirqbsqq5jjxw79ar2d61r7cgipqmbjdsjfgjz";
+   };
+ 
+   nativeBuildInputs = [ meson sassc pkg-config glib ninja python3 ];
