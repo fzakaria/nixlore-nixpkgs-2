@@ -1,15 +1,15 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.cntr: init
-Date: Wed, 07 Apr 2021 18:30:37 +0000
-Message-ID: <114241.c815131643@nixpkgs.nixlore.dev>
-In-Reply-To: <114241@nixpkgs.nixlore.dev>
-References: <114241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rnp: init at 0.14.0-gffcfb63
+Date: Wed, 07 Apr 2021 21:29:03 +0000
+Message-ID: <114238.c815277115@nixpkgs.nixlore.dev>
+In-Reply-To: <114238@nixpkgs.nixlore.dev>
+References: <114238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114241#issuecomment-815131643
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114238#issuecomment-815277115
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated, I've missed the last notification.
+You could have updated that PR instead.
