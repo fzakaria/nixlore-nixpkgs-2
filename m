@@ -1,104 +1,48 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform_0_14: 0.14.9 -> 0.14.10
-Date: Wed, 07 Apr 2021 19:25:22 +0000
-Message-ID: <118755.c815166971@nixpkgs.nixlore.dev>
-In-Reply-To: <118755@nixpkgs.nixlore.dev>
-References: <118755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] home-assistant: 2021.3.4 -> 2021.4.0
+Date: Wed, 07 Apr 2021 19:29:50 +0000
+Message-ID: <118758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118755#issuecomment-815166971
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118758
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118755` at 03bd054f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built successfully:
+Waiting for #118176 @fabaff
 
-- terraform_0_14
+https://www.home-assistant.io/blog/2021/04/07/release-20214/
 
-  4 suggestions:
+nixosTests.home-assistant probably still broken because of #110863. No idea what is wrong there.
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+###### Things done
 
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/applications/networking/cluster/terraform/default.nix:155:17:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 ```
-    |
-155 |     patches = [ ./provider-path.patch ];
-    |                 ^
+       Outdated dependencies        
+┏━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━┓
+┃ Package       ┃ Current ┃ Wanted ┃
+┡━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━┩
+│ numpy         │ 1.20.1  │ 1.20.2 │
+│ pillow        │ 8.1.1   │ 8.1.2  │
+│ plexapi       │ 4.5.0   │ 4.5.1  │
+│ plexwebsocket │ 0.0.12  │ 0.0.13 │
+└───────────────┴─────────┴────────┘
 ```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
 
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/applications/networking/cluster/terraform/default.nix:144:9:
-```
-    |
-144 |         (fetchpatch {
-    |         ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/applications/networking/cluster/terraform/default.nix:163:17:
-```
-    |
-163 |     patches = [ ./provider-path.patch ];
-    |                 ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/applications/networking/cluster/terraform/default.nix:143:9:
-```
-    |
-143 |         ./provider-path.patch
-    |         ^
-```
---------
-
-Result of `nixpkgs-review pr 118755` at 03bd054f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- terraform_0_14
-
-  4 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/applications/networking/cluster/terraform/default.nix:155:17:
-```
-    |
-155 |     patches = [ ./provider-path.patch ];
-    |                 ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/applications/networking/cluster/terraform/default.nix:144:9:
-```
-    |
-144 |         (fetchpatch {
-    |         ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/applications/networking/cluster/terraform/default.nix:143:9:
-```
-    |
-143 |         ./provider-path.patch
-    |         ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/applications/networking/cluster/terraform/default.nix:163:17:
-```
-    |
-163 |     patches = [ ./provider-path.patch ];
-    |                 ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118758
+base-commit: 5db7e33f1d642852764ce0f756b98cff09cad23f
