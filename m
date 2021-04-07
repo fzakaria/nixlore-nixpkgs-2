@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sm64ex: unstable-2020-06-19 -> unstable-2020-10-09
-Date: Mon, 05 Apr 2021 19:40:30 +0000
-Message-ID: <97657.merged.1617651630@nixpkgs.nixlore.dev>
-In-Reply-To: <97657@nixpkgs.nixlore.dev>
-References: <97657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx-sso: add environmentfile config load
+Date: Wed, 07 Apr 2021 02:53:53 +0000
+Message-ID: <98001.c814563012@nixpkgs.nixlore.dev>
+In-Reply-To: <98001@nixpkgs.nixlore.dev>
+References: <98001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97657
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98001#issuecomment-814563012
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 448e3c4d857239413f75787f1e43469dec6c70bf.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
