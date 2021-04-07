@@ -1,27 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LutzCle" <LutzCle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monitoring-plugins: 2.2.0 -> 2.3.0
-Date: Wed, 07 Apr 2021 08:19:27 +0000
-Message-ID: <118716.rc608441144@nixpkgs.nixlore.dev>
-In-Reply-To: <118716.patch.18646d4cce70@nixpkgs.nixlore.dev>
-References: <118716@nixpkgs.nixlore.dev> <118716.patch.18646d4cce70@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zoom-us 5.5.7938.0228 -> 5.6.13632.0328
+Date: Wed, 07 Apr 2021 08:25:17 +0000
+Message-ID: <118717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118716#discussion_r608441144
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118717
+X-GitHub-Login: LutzCle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/plugins/default.nix b/pkgs/servers/monitoring/plugins/default.nix
-> @@ -1,86 +1,117 @@
-> [...]
-> -  meta = {
-> +  meta = with lib; {
->      description = "Official monitoring plugins for Nagios/Icinga/Sensu and others";
-> -    homepage    = "https://www.monitoring-plugins.org";
-> -    license     = licenses.gpl2;
-> -    platforms   = platforms.linux;
-> +    homepage = "https://www.monitoring-plugins.org";
-> +    license = licenses.gpl2;
+###### Motivation for this change
 
-gpl2Only or gpl2Plus?
+Zoom fails to start with the message: "Update required: Your app version needs to be 5.6.1 (13632.0328) or higher to sign in. Please update to continue."
+
+This PR backports 5.6.13632.0328 from the master branch.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118717
+base-commit: a5f9d585dfbcb5cc177bee7c7d1afc3ae929b7ed
