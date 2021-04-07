@@ -1,97 +1,66 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.yalexs: init at 1.1.10
-Date: Wed, 07 Apr 2021 22:44:37 +0000
-Message-ID: <118766.patch.c33772a78197@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pubnub: 4.8.0 -> 5.1.1
+Date: Wed, 07 Apr 2021 22:44:38 +0000
+Message-ID: <118766.patch.712ab79af54d@nixpkgs.nixlore.dev>
 In-Reply-To: <118766@nixpkgs.nixlore.dev>
 References: <118766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118766/commits/c33772a78197885cc00b8f35c77aa8cda5068af8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118766/commits/712ab79af54d64a7594894861cd2650e51290586
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/yalexs/default.nix         | 58 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/yalexs/default.nix
+ .../python-modules/pubnub/default.nix           | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/yalexs/default.nix b/pkgs/development/python-modules/yalexs/default.nix
-new file mode 100644
-index 000000000000..c65c88b88d5b
---- /dev/null
-+++ b/pkgs/development/python-modules/yalexs/default.nix
-@@ -0,0 +1,58 @@
-+{ lib
-+, aiofiles
-+, aiohttp
-+, aioresponses
-+, aiounittest
-+, asynctest
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pubnub
-+, pytestCheckHook
-+, python-dateutil
-+, pythonOlder
-+, requests
-+, requests-mock
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "yalexs";
-+  version = "1.1.10";
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "bdraco";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1qmxiafqmh51i3l30pajaqj5h0kziq4d37fn6hl58429bb85dpp9";
-+  };
-+
-+  propagatedBuildInputs = [
-+    aiofiles
+diff --git a/pkgs/development/python-modules/pubnub/default.nix b/pkgs/development/python-modules/pubnub/default.nix
+index 8c9c0ea004ca..c2f1a9fb34dd 100644
+--- a/pkgs/development/python-modules/pubnub/default.nix
++++ b/pkgs/development/python-modules/pubnub/default.nix
+@@ -13,16 +13,17 @@
+ 
+ buildPythonPackage rec {
+   pname = "pubnub";
+-  version = "4.8.0";
++  version = "5.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = "python";
+     rev = "v${version}";
+-    sha256 = "16wjal95042kh5fxhvji0rwmw892pacqcnyms520mw15wcwilqir";
++    sha256 = "sha256-ir8f8A6XuN1ZQIYQbArChLzTlYu4ZKpkoOXQtSLOvKg=";
+   };
+ 
+   propagatedBuildInputs = [
 +    aiohttp
-+    pubnub
-+    python-dateutil
-+    requests
-+  ];
-+
-+  checkInputs = [
-+    aioresponses
-+    aiounittest
-+    asynctest
-+    pytestCheckHook
-+    requests-mock
-+  ];
-+
-+  postPatch = ''
-+    # Not used requirement
-+    substituteInPlace setup.py --replace '"vol",' ""
-+  '';
-+
-+  pythonImportsCheck = [ "yalexs" ];
-+
-+  meta = with lib; {
-+    description = "Python API for Yale Access (formerly August) Smart Lock and Doorbell";
-+    homepage = "https://github.com/bdraco/yalexs";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 10da6e1f33ca..6025efface97 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9025,6 +9025,8 @@ in {
+     cbor2
+     pycryptodomex
+     requests
+@@ -30,19 +31,15 @@ buildPythonPackage rec {
+   ];
  
-   yalesmartalarmclient = callPackage ../development/python-modules/yalesmartalarmclient { };
+   checkInputs = [
+-    aiohttp
+-    pycryptodomex
+     pytest-asyncio
+     pytestCheckHook
+     pytest-vcr
+-
+   ];
  
-+  yalexs = callPackage ../development/python-modules/yalexs { };
-+
-   yamale = callPackage ../development/python-modules/yamale { };
+-  # Some tests don't pass with recent releases of tornado/twisted
+-  pytestFlagsArray = [
+-    "--ignore tests/integrational"
+-    "--ignore tests/manual/asyncio"
+-    "--ignore tests/manual/tornado/test_reconnections.py"
++  # Some tests don't pass with recent releases of twisted
++  disabledTestPaths = [
++    "tests/integrational"
++    "tests/manual/asyncio"
+   ];
  
-   yamllint = callPackage ../development/python-modules/yamllint { };
+   pythonImportsCheck = [ "pubnub" ];
