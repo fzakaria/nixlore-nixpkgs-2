@@ -1,17 +1,27 @@
-From: "considerate" <considerate@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dockerTools: Implement merging of image tarballs
-Date: Wed, 07 Apr 2021 15:34:11 +0000
-Message-ID: <118018.c815012204@nixpkgs.nixlore.dev>
-In-Reply-To: <118018@nixpkgs.nixlore.dev>
-References: <118018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtk-doc + json-glib: fix cross-compilation
+Date: Wed, 07 Apr 2021 18:48:56 +0000
+Message-ID: <117914.rc608915285@nixpkgs.nixlore.dev>
+In-Reply-To: <117914.rc607414761@nixpkgs.nixlore.dev>
+References: <117914@nixpkgs.nixlore.dev> <117914.rc607414761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118018#issuecomment-815012204
-X-GitHub-Login: considerate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117914#discussion_r608915285
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry, I was confused by the nesting of tarballs. Your first approach was correct all along. Please revert and make sure to produce a deterministic tarball. The [original line](https://github.com/NixOS/nixpkgs/pull/118018#discussion_r605912436) looks ok.
+> diff --git a/pkgs/development/libraries/json-glib/default.nix b/pkgs/development/libraries/json-glib/default.nix
+> @@ -14,25 +14,35 @@
+> [...]
+>  
+> +  strictDeps = true;
+> +
+> +  depsBuildBuild = [
+> +    pkg-config
+> +  ] ++ lib.optionals (!isCross) [
+> +    gobject-introspection
+> +    gtk-doc
 
-No problem, it wasn't clear to me before testing it out either. I have now reverted the change and tested that it still works correctly.
+I've changed the PR up so json-glib dependencies are just in nativeBuildInputs. This required disabling strictDeps again.
