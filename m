@@ -1,50 +1,90 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdrm: 2.4.104 -> 2.4.105
-Date: Wed, 07 Apr 2021 14:47:50 +0000
-Message-ID: <118733.patch.91fb2358fcc0@nixpkgs.nixlore.dev>
-In-Reply-To: <118733@nixpkgs.nixlore.dev>
-References: <118733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-lnd-exporter: unstable-2020-12-04 -> unstable-2021-03-26, fix test
+Date: Wed, 07 Apr 2021 14:48:37 +0000
+Message-ID: <118630.r630105632@nixpkgs.nixlore.dev>
+In-Reply-To: <118630@nixpkgs.nixlore.dev>
+References: <118630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118733/commits/91fb2358fcc0f3b9ab220177743f9a7062a83d99
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118630#pullrequestreview-630105632
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: There are no "*-symbol-check" files anymore.
----
- pkgs/development/libraries/libdrm/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/libraries/libdrm/default.nix b/pkgs/development/libraries/libdrm/default.nix
-index b4ba311165a2..b7fd94f9f123 100644
---- a/pkgs/development/libraries/libdrm/default.nix
-+++ b/pkgs/development/libraries/libdrm/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libdrm";
--  version = "2.4.104";
-+  version = "2.4.105";
- 
-   src = fetchurl {
-     url = "https://dri.freedesktop.org/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "1jqvx9c23hgwhq109zqj6vg3ng40pcvh3r1k2fn1a424qasxhsnn";
-+    sha256 = "0iiamypwdfiz250ki120nh598r48yyacmnndb4mkximdgi5h478x";
-   };
- 
-   outputs = [ "out" "dev" "bin" ];
-@@ -20,12 +20,6 @@ stdenv.mkDerivation rec {
- 
-   patches = [ ./cross-build-nm-path.patch ];
- 
--  postPatch = ''
--    for a in */*-symbol-check ; do
--      patchShebangs $a
--    done
--  '';
--
-   mesonFlags = [
-     "-Dnm-path=${stdenv.cc.targetPrefix}nm"
-     "-Dinstall-test-programs=true"
+* [x] Diff LGTM
+* [x] Commits LGTM
+* [x] Builds via ``nix-review`` on x86-64-linux:
+```
+1 package built:
+prometheus-lnd-exporter
+```
+* [ ] Nixos tests fail:
+```
+running the VM test script
+apcupsd: starting vm
+apcupsd: starting vm
+apcupsd # Formatting '/build/vm-state-apcupsd/apcupsd.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=536870912 lazy_refcounts=off refcount_bits=16
+apcupsd # Formatting '/build/vm-state-apcupsd/apcupsd.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=536870912 lazy_refcounts=off refcount_bits=16
+apcupsd # Could not access KVM kernel module: Permission denied
+apcupsd # Could not access KVM kernel module: Permission denied
+apcupsd # qemu-system-x86_64: failed to initialize kvm: Permission denied
+apcupsd # qemu-system-x86_64: failed to initialize kvm: Permission denied
+apcupsd: QEMU running (pid 7)
+apcupsd: QEMU running (pid 7)
+apcupsd: waiting for the VM to finish booting
+apcupsd: waiting for the VM to finish booting
+apcupsd: connected to guest root shell
+apcupsd: connected to guest root shell
+apcupsd: (connecting took 0.00 seconds)
+apcupsd: (connecting took 0.00 seconds)
+(0.00 seconds)
+(0.00 seconds)
+error:
+error: 
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/nix/store/kywf23qy7r8857ba5m0z1shjswrf2qd1-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 897, in run_tests
+  File "/nix/store/kywf23qy7r8857ba5m0z1shjswrf2qd1-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 897, in run_tests
+    exec(tests, globals())
+    exec(tests, globals())
+  File "<string>", line 1, in <module>
+  File "<string>", line 1, in <module>
+  File "<string>", line 2, in <module>
+  File "<string>", line 2, in <module>
+  File "/nix/store/kywf23qy7r8857ba5m0z1shjswrf2qd1-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 348, in wait_for_unit
+  File "/nix/store/kywf23qy7r8857ba5m0z1shjswrf2qd1-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 348, in wait_for_unit
+    retry(check_active)
+    retry(check_active)
+  File "/nix/store/kywf23qy7r8857ba5m0z1shjswrf2qd1-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 136, in retry
+  File "/nix/store/kywf23qy7r8857ba5m0z1shjswrf2qd1-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 136, in retry
+    if fn(False):
+    if fn(False):
+  File "/nix/store/kywf23qy7r8857ba5m0z1shjswrf2qd1-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 330, in check_active
+  File "/nix/store/kywf23qy7r8857ba5m0z1shjswrf2qd1-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 330, in check_active
+    info = self.get_unit_info(unit, user)
+    info = self.get_unit_info(unit, user)
+  File "/nix/store/kywf23qy7r8857ba5m0z1shjswrf2qd1-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 351, in get_unit_info
+  File "/nix/store/kywf23qy7r8857ba5m0z1shjswrf2qd1-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 351, in get_unit_info
+    status, lines = self.systemctl('--no-pager show "{}"'.format(unit), user)
+    status, lines = self.systemctl('--no-pager show "{}"'.format(unit), user)
+  File "/nix/store/kywf23qy7r8857ba5m0z1shjswrf2qd1-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 382, in systemctl
+  File "/nix/store/kywf23qy7r8857ba5m0z1shjswrf2qd1-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 382, in systemctl
+    return self.execute("systemctl {}".format(q))
+    return self.execute("systemctl {}".format(q))
+  File "/nix/store/kywf23qy7r8857ba5m0z1shjswrf2qd1-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 400, in execute
+  File "/nix/store/kywf23qy7r8857ba5m0z1shjswrf2qd1-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 400, in execute
+    self.shell.send(out_command.encode())
+    self.shell.send(out_command.encode())
+BrokenPipeError: [Errno 32] Broken pipe
+BrokenPipeError: [Errno 32] Broken pipe
+cleaning up
+cleaning up
+killing apcupsd (pid 7)
+killing apcupsd (pid 7)
+(0.00 seconds)
+(0.00 seconds)
+builder for '/nix/store/ciqfgbblkhb5iv96y4qjx1id8jg1bvpv-vm-test-run-prometheus-apcupsd-exporter.drv' failed with exit code 1
+```
