@@ -1,33 +1,36 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wpehrc" <73182853+eropleco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adguardhome: 0.104.3 -> 0.105.2
-Date: Wed, 07 Apr 2021 03:59:07 +0000
-Message-ID: <118709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adguardhome: 0.104.3 -> 0.105.2
+Date: Wed, 07 Apr 2021 03:59:08 +0000
+Message-ID: <118709.patch.386fc750e0d3@nixpkgs.nixlore.dev>
+In-Reply-To: <118709@nixpkgs.nixlore.dev>
+References: <118709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118709/commits/386fc750e0d39af21aaec50cf9cf2b8f98a65ad1
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrading adguardhome to the latest available version.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118709
-base-commit: 4cb48cc25622334f17ec6b9bf56e83de0d521fb7
+ pkgs/servers/adguardhome/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/adguardhome/default.nix b/pkgs/servers/adguardhome/default.nix
+index b62de105702b..87de7589ae97 100644
+--- a/pkgs/servers/adguardhome/default.nix
++++ b/pkgs/servers/adguardhome/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "adguardhome";
+-  version = "0.104.3";
++  version = "0.105.2";
+ 
+   src = fetchurl {
+     url = "https://github.com/AdguardTeam/AdGuardHome/releases/download/v${version}/AdGuardHome_linux_amd64.tar.gz";
+-    sha256 = "0p660d1nvaigyjc39xq5ar775davcbdgf0dh1z6gl3v4gx1h7bkn";
++    sha256 = "1gpaqyczidsy7h05g318zc83swvwninidddlmlq3hgs8s7ibk2cb";
+   };
+ 
+   installPhase = ''
