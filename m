@@ -1,24 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.aiodiscover: init at 1.3.2
-Date: Wed, 07 Apr 2021 21:32:45 +0000
-Message-ID: <118176.c815279078@nixpkgs.nixlore.dev>
-In-Reply-To: <118176@nixpkgs.nixlore.dev>
-References: <118176@nixpkgs.nixlore.dev>
+Subject: Re: Steam / gtk+3 broken on master
+Date: Wed, 07 Apr 2021 21:34:32 +0000
+Message-ID: <118155.c815279836@nixpkgs.nixlore.dev>
+In-Reply-To: <118155@nixpkgs.nixlore.dev>
+References: <118155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118176#issuecomment-815279078
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118155#issuecomment-815279836
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118176` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- python38Packages.aiodiscover
-- python38Packages.async-dns
-- python38Packages.pytest-raises
-- python39Packages.aiodiscover
-- python39Packages.async-dns
-- python39Packages.pytest-raises
+The issue seems to have been fixed upstream: https://gitlab.gnome.org/GNOME/tracker/-/commit/57386f7e5a722a4b24ec503cb4cf1da57b44588c
