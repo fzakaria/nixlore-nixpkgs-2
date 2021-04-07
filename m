@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.aiodiscover: init at 1.3.2
-Date: Wed, 07 Apr 2021 23:27:33 +0000
-Message-ID: <118176.merged.1617838053@nixpkgs.nixlore.dev>
-In-Reply-To: <118176@nixpkgs.nixlore.dev>
-References: <118176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.plexwebsocket: 0.0.12 -> 0.0.13, python3Packages.plexapi: 4.5.0 -> 4.5.1
+Date: Wed, 07 Apr 2021 23:45:33 +0000
+Message-ID: <118436.c815341914@nixpkgs.nixlore.dev>
+In-Reply-To: <118436@nixpkgs.nixlore.dev>
+References: <118436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118436#issuecomment-815341914
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0b81f0a514129d7b55119e9758beb0fa6c6dbd9.
+Is this ready for review?
