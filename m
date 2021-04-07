@@ -1,16 +1,22 @@
-From: "aaschmid" <aaschmid@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rmlint: darwin.support
-Date: Wed, 07 Apr 2021 21:13:21 +0000
-Message-ID: <118461.c815268448@nixpkgs.nixlore.dev>
-In-Reply-To: <118461@nixpkgs.nixlore.dev>
-References: <118461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland: Add a "bin" and "dev" output
+Date: Wed, 07 Apr 2021 21:30:54 +0000
+Message-ID: <118406.rc609082685@nixpkgs.nixlore.dev>
+In-Reply-To: <118406.rc606666279@nixpkgs.nixlore.dev>
+References: <118406@nixpkgs.nixlore.dev> <118406.rc606666279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118461#issuecomment-815268448
-X-GitHub-Login: aaschmid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118406#discussion_r609082685
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very interesting @abathur. As my last build failed - even it work on my machine (TM) - I will also test yours asap. Also I need deeper dive into the references... 
-Thanks!
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -17687,6 +17687,7 @@ in
+>    wavpack = callPackage ../development/libraries/wavpack { };
+>  
+>    wayland = callPackage ../development/libraries/wayland { };
+> +  wayland-scanner = wayland.bin;
+
+I think this is fine and it should make it easier to port packages to darwin.
