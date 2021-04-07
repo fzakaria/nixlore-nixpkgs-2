@@ -1,52 +1,33 @@
 From: "Vincent Haupert" <mail@vincent-haupert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] pythonPackages.fido2: 0.8.1 -> 0.9.1
-Date: Wed, 07 Apr 2021 12:31:45 +0000
-Message-ID: <118725.patch.7b36a1ad090d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.aws-adfs: loosen fido2 version constraint
+Date: Wed, 07 Apr 2021 12:31:46 +0000
+Message-ID: <118725.patch.0e489fbc9741@nixpkgs.nixlore.dev>
 In-Reply-To: <118725@nixpkgs.nixlore.dev>
 References: <118725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118725/commits/7b36a1ad090dbe66c3d4fb5d28b6ed49978d19e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118725/commits/0e489fbc97413394644271885ed4c49fafa3202b
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fido2/default.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aws-adfs/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/fido2/default.nix b/pkgs/development/python-modules/fido2/default.nix
-index ac8e912ba3d4..1e1af8e95916 100644
---- a/pkgs/development/python-modules/fido2/default.nix
-+++ b/pkgs/development/python-modules/fido2/default.nix
-@@ -9,17 +9,27 @@
+diff --git a/pkgs/development/python-modules/aws-adfs/default.nix b/pkgs/development/python-modules/aws-adfs/default.nix
+index 2f9cd1a0b19c..461ce9d90d9d 100644
+--- a/pkgs/development/python-modules/aws-adfs/default.nix
++++ b/pkgs/development/python-modules/aws-adfs/default.nix
+@@ -44,7 +44,9 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "fido2";
--  version = "0.8.1";
-+  version = "0.9.1";
+   # Relax version constraint
+   postPatch = ''
+-    sed -i 's/coverage < 4/coverage/' setup.py
++    substituteInPlace setup.py \
++      --replace 'coverage < 4' 'coverage' \
++      --replace 'fido2>=0.8.1,<0.9.0' 'fido2>=0.8.1,<1.0.0'
+   '';
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1hzprnd407g2xh9kyv8j8pq949hwr1snmg3fp65pqfbghzv6i424";
-+    hash = "sha256-hoDuJSOOIwdZbrOQCg+MDZzJEYkUbtgDlUTxo6ad/m4=";
-   };
- 
-   propagatedBuildInputs = [ six cryptography ];
- 
-   checkInputs = [ mock pyfakefs ];
- 
-+  # Testing with `python setup.py test` doesn't work:
-+  # https://github.com/Yubico/python-fido2/issues/108#issuecomment-763513576
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    python -m unittest discover -v
-+
-+    runHook postCheck
-+  '';
-+
-   pythonImportsCheck = [ "fido2" ];
- 
-   meta = with lib; {
+   # Test suite writes files to $HOME/.aws/, or /homeless-shelter if unset
