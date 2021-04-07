@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Skipper: init at 3.2.25.1701
-Date: Mon, 05 Apr 2021 23:55:55 +0000
-Message-ID: <99233.r628241101@nixpkgs.nixlore.dev>
-In-Reply-To: <99233@nixpkgs.nixlore.dev>
-References: <99233@nixpkgs.nixlore.dev>
+Subject: Re: buildFlagsArray concatenated into single string for buildGoModule
+Date: Wed, 07 Apr 2021 02:54:55 +0000
+Message-ID: <99200.c814563384@nixpkgs.nixlore.dev>
+In-Reply-To: <99200@nixpkgs.nixlore.dev>
+References: <99200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99233#pullrequestreview-628241101
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99200#issuecomment-814563384
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
