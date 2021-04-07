@@ -1,27 +1,22 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] electron-cash: 4.2.0 -> 4.2.4 and fix build
-Date: Wed, 07 Apr 2021 15:03:24 +0000
-Message-ID: <118723.rc608739371@nixpkgs.nixlore.dev>
-In-Reply-To: <118723.rc608676159@nixpkgs.nixlore.dev>
-References: <118723@nixpkgs.nixlore.dev> <118723.rc608676159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-lnd-exporter: unstable-2020-12-04 -> unstable-2021-03-26, fix test
+Date: Wed, 07 Apr 2021 15:07:03 +0000
+Message-ID: <118630.c814991701@nixpkgs.nixlore.dev>
+In-Reply-To: <118630@nixpkgs.nixlore.dev>
+References: <118630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118723#discussion_r608739371
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118630#issuecomment-814991701
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pathvalidate/default.nix b/pkgs/development/python-modules/pathvalidate/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "sha256-PJvZTH7CPpz7IR/741audfl51sCZosdF7pSQ9STzJGg=";
-> +  };
-> +
-> +  disabled = pythonOlder "3.5";
-> +
-> +  # Tests require pytest-discord and pytest-md-report.
+@drewrisinger thanks for reviewing this! The failure looks unrelated to the PR, the failing test is for apcupsd exporter. Also the problem doesn't seem to be the exporter itself but rather the (execution of?) the testing infrastructure:
 
-`pytest-md-report` is actually depends on `pathvalidate` itself, making a cycle. They also have some dependencies missing. I'm not sure they are worth packaging for a test.
+```
+apcupsd # Could not access KVM kernel module: Permission denied
+apcupsd # qemu-system-x86_64: failed to initialize kvm: Permission denied
+```
+
+If other NixOS tests work fine for you, could this be caused by the exporters test creating huge amount of virtual machines at once? It should be possible to run just the `prometheus-lnd-exporter` test by `nix-build -A lnd prometheus-exporters.nix` or `nix-build -A nixosTests.prometheus-exporters.lnd`.
