@@ -1,15 +1,29 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "ddelabru" <ddelabru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sane: allow to disable enabled-by-default plugins
-Date: Mon, 05 Apr 2021 11:49:43 +0000
-Message-ID: <113703.merged.1617623383@nixpkgs.nixlore.dev>
-In-Reply-To: <113703@nixpkgs.nixlore.dev>
-References: <113703@nixpkgs.nixlore.dev>
+Subject: Re: hplip missing modules.
+Date: Wed, 07 Apr 2021 02:12:00 +0000
+Message-ID: <114051.c814549721@nixpkgs.nixlore.dev>
+In-Reply-To: <114051@nixpkgs.nixlore.dev>
+References: <114051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113703
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114051#issuecomment-814549721
+X-GitHub-Login: ddelabru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e83ef80265849e5c8cca2dd15540e0a33628618.
+I'm experiencing a similar issue with a missing Python module in hplip; this is preventing me from installing a new printer (since CUPS seems to be incapable of discovering this HP printer on its own).
+
+```
+$ nix run nixpkgs.hplipWithPlugin -c sudo hp-setup
+
+HP Linux Imaging and Printing System (ver. 3.20.11)
+Printer/Fax Setup Utility ver. 9.0
+
+Copyright (c) 2001-18 HP Development Company, LP
+This software comes with ABSOLUTELY NO WARRANTY.
+This is free software, and you are welcome to distribute it
+under certain conditions. See COPYING file for more details.
+
+error: No module named 'PyQt5.sip'
+```
