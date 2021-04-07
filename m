@@ -1,15 +1,19 @@
-From: "bb2020" <bb2020@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] QMK tools update
-Date: Fri, 02 Apr 2021 20:33:53 +0000
-Message-ID: <109639.c812700373@nixpkgs.nixlore.dev>
+Date: Wed, 07 Apr 2021 21:43:55 +0000
+Message-ID: <109639.c815284016@nixpkgs.nixlore.dev>
 In-Reply-To: <109639@nixpkgs.nixlore.dev>
 References: <109639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109639#issuecomment-812700373
-X-GitHub-Login: bb2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109639#issuecomment-815284016
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres I've simplified [cli.nix](https://github.com/bb2020/nixpkgs/blob/qmk/pkgs/development/misc/qmk/cli.nix) a little bit. What are your opinions?
+Looks cleaner. I will manually update this.
+
+But the main concern still stands: what to do with this?
+
+I am a bit rusty with Nix, but my idea is to nixify this: create an environment where the QMK tool is present, the tools needed to build QMK source code are present too, and the source code is not downloaded by "impure" means.
