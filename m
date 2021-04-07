@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update coc-metals vim plugin
-Date: Wed, 07 Apr 2021 02:53:59 +0000
-Message-ID: <92993.c814563042@nixpkgs.nixlore.dev>
-In-Reply-To: <92993@nixpkgs.nixlore.dev>
-References: <92993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi-blocks: init at 2020-07-09
+Date: Wed, 07 Apr 2021 02:54:16 +0000
+Message-ID: <92858.c814563182@nixpkgs.nixlore.dev>
+In-Reply-To: <92858@nixpkgs.nixlore.dev>
+References: <92858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92993#issuecomment-814563042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92858#issuecomment-814563182
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
