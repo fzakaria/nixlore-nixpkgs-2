@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildFlagsArray concatenated into single string for buildGoModule
-Date: Wed, 07 Apr 2021 02:54:55 +0000
-Message-ID: <99200.c814563384@nixpkgs.nixlore.dev>
-In-Reply-To: <99200@nixpkgs.nixlore.dev>
-References: <99200@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs spyder - ERROR: Could not find a version that satisfies the requirement parso==0.7.0 (from spyder==4.1.4) (from versions: none)
+Date: Wed, 07 Apr 2021 02:55:14 +0000
+Message-ID: <99455.c814563481@nixpkgs.nixlore.dev>
+In-Reply-To: <99455@nixpkgs.nixlore.dev>
+References: <99455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99200#issuecomment-814563384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99455#issuecomment-814563481
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
