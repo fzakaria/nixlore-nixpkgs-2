@@ -1,69 +1,32 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/home-assistant: use override before overridePythonAttrs
-Date: Wed, 07 Apr 2021 10:08:57 +0000
-Message-ID: <118719.patch.5e0defcb2536@nixpkgs.nixlore.dev>
-In-Reply-To: <118719@nixpkgs.nixlore.dev>
-References: <118719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.transitions: 0.8.7 -> 0.8.8
+Date: Wed, 07 Apr 2021 10:28:46 +0000
+Message-ID: <118720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118719/commits/5e0defcb25364b47c96b8eabf2b01e75d641dedb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118720
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modules/services/misc/home-assistant.nix  | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+###### Motivation for this change
+https://github.com/pytransitions/transitions/releases/tag/0.8.8
 
-diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
-index 31b6afb499e0..0c10b29a639e 100644
---- a/nixos/modules/services/misc/home-assistant.nix
-+++ b/nixos/modules/services/misc/home-assistant.nix
-@@ -50,10 +50,15 @@ let
-   # List of components used in config
-   extraComponents = filter useComponent availableComponents;
- 
--  package = if (cfg.autoExtraComponents && cfg.config != null)
-+  testedPackage = if (cfg.autoExtraComponents && cfg.config != null)
-     then (cfg.package.override { inherit extraComponents; })
-     else cfg.package;
- 
-+  # overridePythonAttrs has to be applied after override
-+  package = testedPackage.overridePythonAttrs (oldAttrs: {
-+    doCheck = false;
-+  });
-+
-   # If you are changing this, please update the description in applyDefaultConfig
-   defaultConfig = {
-     homeassistant.time_zone = config.time.timeZone;
-@@ -183,13 +188,9 @@ in {
-     };
- 
-     package = mkOption {
--      default = pkgs.home-assistant.overridePythonAttrs (oldAttrs: {
--        doCheck = false;
--      });
-+      default = pkgs.home-assistant;
-       defaultText = literalExample ''
--        pkgs.home-assistant.overridePythonAttrs (oldAttrs: {
--          doCheck = false;
--        })
-+        pkgs.home-assistant
-       '';
-       type = types.package;
-       example = literalExample ''
-@@ -198,10 +199,12 @@ in {
-         }
-       '';
-       description = ''
--        Home Assistant package to use. By default the tests are disabled, as they take a considerable amout of time to complete.
-+        Home Assistant package to use. Tests are automatically disabled, as they take a considerable amout of time to complete.
-         Override <literal>extraPackages</literal> or <literal>extraComponents</literal> in order to add additional dependencies.
-         If you specify <option>config</option> and do not set <option>autoExtraComponents</option>
-         to <literal>false</literal>, overriding <literal>extraComponents</literal> will have no effect.
-+        Avoid <literal>home-assistant.overridePythonAttrs</literal> if you use
-+        <literal>autoExtraComponents</literal>.
-       '';
-     };
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118720
+base-commit: de679c57ca579974f35fab5444c7892ceb16230a
