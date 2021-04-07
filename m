@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform_0_14: 0.14.9 -> 0.14.10
-Date: Wed, 07 Apr 2021 21:21:25 +0000
-Message-ID: <118755.merged.1617830485@nixpkgs.nixlore.dev>
-In-Reply-To: <118755@nixpkgs.nixlore.dev>
-References: <118755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 13.9.4 -> 13.10.2
+Date: Wed, 07 Apr 2021 21:23:16 +0000
+Message-ID: <118736.c815274071@nixpkgs.nixlore.dev>
+In-Reply-To: <118736@nixpkgs.nixlore.dev>
+References: <118736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118755
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118736#issuecomment-815274071
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ead4b3caabbe48d1c4101570861d728a1a8799d8.
+This is interesting: 
+
+```
+WARNING: This version of GitLab depends on gitlab-shell 13.17.0, but you're running 13.15.1. Please update gitlab-shell.
+```
+
+Previously it would say we were running version `unknown`, so this is not necessarily bad compared to before and everything seems to work.
