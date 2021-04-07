@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbot: 3.0.2 -> 3.1.0
-Date: Wed, 07 Apr 2021 07:49:09 +0000
-Message-ID: <118710.merged.1617781749@nixpkgs.nixlore.dev>
-In-Reply-To: <118710@nixpkgs.nixlore.dev>
-References: <118710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pomerium: fix useACMEHost
+Date: Wed, 07 Apr 2021 07:50:36 +0000
+Message-ID: <118706.merged.1617781836@nixpkgs.nixlore.dev>
+In-Reply-To: <118706@nixpkgs.nixlore.dev>
+References: <118706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118706
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54767a9b45a62da8753b12b416a700af08e26684.
+Merged into master as 597f75375bbb13235cc18b9249018c89f32f5d75.
