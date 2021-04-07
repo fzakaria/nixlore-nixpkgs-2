@@ -1,39 +1,33 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "bfortz" <bfortz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Revert "Revert "python3Packages.bokeh: 2.2.3 -> 2.3.0""
-Date: Wed, 07 Apr 2021 15:41:58 +0000
-Message-ID: <118737.patch.c6ed6450c935@nixpkgs.nixlore.dev>
-In-Reply-To: <118737@nixpkgs.nixlore.dev>
-References: <118737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitwig-studio: 3.3.6 -> 3.3.7
+Date: Wed, 07 Apr 2021 15:51:05 +0000
+Message-ID: <118738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118737/commits/c6ed6450c9357c95d542b60e866b82f2475afb16
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118738
+X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bokeh is now used with a supposedly compatible version of panel.
-This reverts commit 3660d282acaf1e00aecdb38fa9a4d848f599b8ba.
----
- pkgs/development/python-modules/bokeh/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/bokeh/default.nix b/pkgs/development/python-modules/bokeh/default.nix
-index 9375aa22a3fe..cbe00ec32f95 100644
---- a/pkgs/development/python-modules/bokeh/default.nix
-+++ b/pkgs/development/python-modules/bokeh/default.nix
-@@ -33,11 +33,12 @@
- 
- buildPythonPackage rec {
-   pname = "bokeh";
--  version = "2.2.3";  # update together with panel which is not straightforward
-+  # update together with panel which is not straightforward
-+  version = "2.3.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "c4a3f97afe5f525019dd58ee8c4e3d43f53fe1b1ac264ccaae9b02c07b2abc17";
-+    sha256 = "dd417708f90702190222b1068a645acae99e66d4b58d7a336d545aeaa04e9b40";
-   };
- 
-   patches = [
+Version bump
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118738
+base-commit: d1183f3dc44b9ee5134fcbcd45555c48aa678e93
