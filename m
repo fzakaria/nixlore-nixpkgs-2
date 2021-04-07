@@ -1,32 +1,56 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.transitions: 0.8.7 -> 0.8.8
-Date: Wed, 07 Apr 2021 10:28:46 +0000
-Message-ID: <118720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.transitions: 0.8.7 -> 0.8.8
+Date: Wed, 07 Apr 2021 10:28:47 +0000
+Message-ID: <118720.patch.6d49bb239f9a@nixpkgs.nixlore.dev>
+In-Reply-To: <118720@nixpkgs.nixlore.dev>
+References: <118720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118720/commits/6d49bb239f9ad3198d9717c2f1e8c72ddf484f77
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 https://github.com/pytransitions/transitions/releases/tag/0.8.8
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118720
-base-commit: de679c57ca579974f35fab5444c7892ceb16230a
+ .../python-modules/transitions/default.nix           | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/transitions/default.nix b/pkgs/development/python-modules/transitions/default.nix
+index 013cf73ee1f9..c469875728cd 100644
+--- a/pkgs/development/python-modules/transitions/default.nix
++++ b/pkgs/development/python-modules/transitions/default.nix
+@@ -7,15 +7,16 @@
+ , mock
+ , graphviz
+ , pycodestyle
++, fontconfig
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "transitions";
+-  version = "0.8.7";
++  version = "0.8.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "8c60ec0828cd037820726283cad5d4d77a5e31514e058b51250420e9873e9bc7";
++    sha256 = "sha256-56hrMaFhp2Ez8Ymzrp2tJ1WoDqTB4O7hgFZI0CH7Z30=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -30,10 +31,9 @@ buildPythonPackage rec {
+     pycodestyle
+   ];
+ 
+-  disabledTests = [
+-    # Fontconfig error: Cannot load default config file
+-    "test_diagram"
+-  ];
++  preCheck = ''
++    export FONTCONFIG_FILE=${fontconfig.out}/etc/fonts/fonts.conf
++  '';
+ 
+   meta = with lib; {
+     homepage = "https://github.com/pytransitions/transitions";
