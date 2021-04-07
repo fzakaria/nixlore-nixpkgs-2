@@ -1,15 +1,33 @@
-From: "tenaf0" <tenaf0@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] GNOME 40: GDM now works and one can log in
-Date: Wed, 07 Apr 2021 07:17:16 +0000
-Message-ID: <118688.c814668037@nixpkgs.nixlore.dev>
-In-Reply-To: <118688@nixpkgs.nixlore.dev>
-References: <118688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gitlab: do not set backup.upload by default
+Date: Wed, 07 Apr 2021 07:23:26 +0000
+Message-ID: <118715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118688#issuecomment-814668037
-X-GitHub-Login: tenaf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118715
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar Could you please have a look? (Sorry if you've already got a notification, not sure how it works on large projects)
+###### Motivation for this change
+
+GitLab backups started failing after #114362 because backup.upload was set to `{}` by default, which is not a valid config.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118715
+base-commit: 29363442f5e6b14d3f2fdfd5f13605a47bd02301
