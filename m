@@ -1,31 +1,38 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "Christian Kampka" <christian@kampka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wesnoth: 1.14.15 -> 1.14.16
-Date: Wed, 07 Apr 2021 19:09:47 +0000
-Message-ID: <118756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wesnoth: 1.14.15 -> 1.14.16
+Date: Wed, 07 Apr 2021 19:09:48 +0000
+Message-ID: <118756.patch.2ea305eeb060@nixpkgs.nixlore.dev>
+In-Reply-To: <118756@nixpkgs.nixlore.dev>
+References: <118756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118756/commits/2ea305eeb0603b0effa533299f84e54f389bea90
 X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118756
-base-commit: c50e680b03adecae01fdd1ea4e44c82e641de0cf
+ pkgs/games/wesnoth/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/wesnoth/default.nix b/pkgs/games/wesnoth/default.nix
+index 205937028a73..6eedc446f53f 100644
+--- a/pkgs/games/wesnoth/default.nix
++++ b/pkgs/games/wesnoth/default.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "wesnoth";
+-  version = "1.14.15";
++  version = "1.14.16";
+ 
+   src = fetchFromGitHub {
+     rev = version;
+     owner = "wesnoth";
+     repo = "wesnoth";
+-    sha256 = "sha256-HbQy5yhNe6HFydipqh2wWcyLfIjbdRjcBQaqAOtBJsY=";
++    sha256 = "sha256-QMz7atxol18r//UNb6+H6xAAEQdR4hAN8UW0KeGSH1g=";
+   };
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
