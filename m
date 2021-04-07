@@ -1,17 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez: 5.56 -> 5.58
-Date: Wed, 07 Apr 2021 21:26:08 +0000
-Message-ID: <118746.r630636182@nixpkgs.nixlore.dev>
-In-Reply-To: <118746@nixpkgs.nixlore.dev>
-References: <118746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rnp: init at 0.15.1
+Date: Wed, 07 Apr 2021 21:27:42 +0000
+Message-ID: <118744.rc609081004@nixpkgs.nixlore.dev>
+In-Reply-To: <118744.patch.bb2d32cab8ed@nixpkgs.nixlore.dev>
+References: <118744@nixpkgs.nixlore.dev> <118744.patch.bb2d32cab8ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118746#pullrequestreview-630636182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118744#discussion_r609081004
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/security/rnp/default.nix b/pkgs/tools/security/rnp/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +, json_c
+> +, pkg-config
+> +, zlib
+> +}:
+> +let
+> +  version = "0.15.0";
+> +in
+> +stdenv.mkDerivation rec {
 
-patches need adjustment.
+```suggestion
+}:
+
+stdenv.mkDerivation rec {
+```
