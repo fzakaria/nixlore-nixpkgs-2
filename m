@@ -1,27 +1,27 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gobgpd: init at 2.26.0
-Date: Wed, 07 Apr 2021 00:25:34 +0000
-Message-ID: <111316.rc608260735@nixpkgs.nixlore.dev>
-In-Reply-To: <111316.patch.45cffe798503@nixpkgs.nixlore.dev>
-References: <111316@nixpkgs.nixlore.dev> <111316.patch.45cffe798503@nixpkgs.nixlore.dev>
+Date: Wed, 07 Apr 2021 00:27:20 +0000
+Message-ID: <111316.rc608261347@nixpkgs.nixlore.dev>
+In-Reply-To: <111316.patch.8b11f5b705fd@nixpkgs.nixlore.dev>
+References: <111316@nixpkgs.nixlore.dev> <111316.patch.8b11f5b705fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111316#discussion_r608260735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111316#discussion_r608261347
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/gobgpd.nix b/nixos/modules/services/networking/gobgpd.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/nixos/tests/gobgpd.nix b/nixos/tests/gobgpd.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> +      after = [ "network.target" ];
-> +      description = "GoBGP Routing Daemon";
-> +      serviceConfig = {
-> +        Type = "notify";
-> +        ExecStartPre = "${pkgs.gobgpd}/bin/gobgpd -f ${confFile} -d";
-> +        ExecStart = "${pkgs.gobgpd}/bin/gobgpd -f ${confFile} --sdnotify";
-> +        ExecReload = "${pkgs.gobgpd}/bin/gobgpd -r";
-> +        DynamicUser = true;
+> +  name = "gobgpd";
+> +
+> +  meta = with pkgs.lib.maintainers; {
+> +    maintainers = [ higebu ];
+> +  };
+> +
+> +  nodes = {
+> +    node = { ... }: {
 
-Can gobpgd sync its routes into the kernel routing table? If so, we'd need CAP_NET_ADMIN.
+The test should likely have multiple nodes to establish bgp sessions amongst each other, and check that this works.
