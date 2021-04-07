@@ -1,27 +1,23 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] yubikey-manager: 3.1.2 -> 4.0.1
-Date: Wed, 07 Apr 2021 14:00:52 +0000
-Message-ID: <118725.rc608682735@nixpkgs.nixlore.dev>
-In-Reply-To: <118725.patch.7b36a1ad090d@nixpkgs.nixlore.dev>
-References: <118725@nixpkgs.nixlore.dev> <118725.patch.7b36a1ad090d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flint: 2.5.2 -> 2.7.1
+Date: Wed, 07 Apr 2021 14:02:09 +0000
+Message-ID: <118730.rc608683900@nixpkgs.nixlore.dev>
+In-Reply-To: <118730.patch.962cac656b11@nixpkgs.nixlore.dev>
+References: <118730@nixpkgs.nixlore.dev> <118730.patch.962cac656b11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118725#discussion_r608682735
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118730#discussion_r608683900
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fido2/default.nix b/pkgs/development/python-modules/fido2/default.nix
-> @@ -9,17 +9,27 @@
-> [...]
->      inherit pname version;
-> -    sha256 = "1hzprnd407g2xh9kyv8j8pq949hwr1snmg3fp65pqfbghzv6i424";
-> +    hash = "sha256-hoDuJSOOIwdZbrOQCg+MDZzJEYkUbtgDlUTxo6ad/m4=";
->    };
+> diff --git a/pkgs/development/libraries/flint/default.nix b/pkgs/development/libraries/flint/default.nix
+> @@ -41,14 +41,6 @@ stdenv.mkDerivation rec {
+>    # issues with ntl -- https://github.com/wbhart/flint2/issues/487
+>    NIX_CXXSTDLIB_COMPILE = "-std=c++11";
 >  
->    propagatedBuildInputs = [ six cryptography ];
->  
->    checkInputs = [ mock pyfakefs ];
+> -  patches = [
+> -    (fetchpatch {
 
-Maybe try using ``checkInputs = [ pytestCheckHook ... ];``? You might not need the custom checkPhase if that works. Pytest should nominally run all ``unittest`` tests out-of-the-box.
+Please remove fetchpatch from inputs.
