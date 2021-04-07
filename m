@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] why3: 1.3.1 -> 1.3.2
-Date: Wed, 07 Apr 2021 02:54:21 +0000
-Message-ID: <97241.c814563212@nixpkgs.nixlore.dev>
+Date: Wed, 07 Apr 2021 04:06:19 +0000
+Message-ID: <97241.c814584156@nixpkgs.nixlore.dev>
 In-Reply-To: <97241@nixpkgs.nixlore.dev>
 References: <97241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97241#issuecomment-814563212
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97241#issuecomment-814584156
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Subsumed by #98441
