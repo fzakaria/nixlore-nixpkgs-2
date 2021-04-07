@@ -1,15 +1,15 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tensorflow-lite: init at 2.5.0
-Date: Sun, 04 Apr 2021 18:28:45 +0000
-Message-ID: <96001.r627562646@nixpkgs.nixlore.dev>
-In-Reply-To: <96001@nixpkgs.nixlore.dev>
-References: <96001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] makeBinaryWrapper: create binary wrappers
+Date: Wed, 07 Apr 2021 02:53:52 +0000
+Message-ID: <95569.c814563009@nixpkgs.nixlore.dev>
+In-Reply-To: <95569@nixpkgs.nixlore.dev>
+References: <95569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96001#pullrequestreview-627562646
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95569#issuecomment-814563009
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
