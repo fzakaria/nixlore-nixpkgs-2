@@ -1,33 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wezterm: unstable-2020-11-22 -> 20210407-nightly
-Date: Wed, 07 Apr 2021 07:08:07 +0000
-Message-ID: <118712.c814662549@nixpkgs.nixlore.dev>
-In-Reply-To: <118712@nixpkgs.nixlore.dev>
-References: <118712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-dl: 2021.04.01 -> 2021.04.07
+Date: Wed, 07 Apr 2021 07:15:49 +0000
+Message-ID: <118714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118712#issuecomment-814662549
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118714
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118712` at 3c4db116 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+https://github.com/ytdl-org/youtube-dl/releases/tag/2021.04.07
 
-  1 package failed to build:
+###### Motivation for this change
 
-- wezterm <https://gist.github.com/4996c3abb82f0656d771ffd4f670ae11>
+###### Things done
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
---------
-
-Result of `nixpkgs-review pr 118712` at 3c4db116 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- wezterm <https://gist.github.com/afdfdd1b310cc1f987a49c9b4790f758>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118714
+base-commit: 29363442f5e6b14d3f2fdfd5f13605a47bd02301
