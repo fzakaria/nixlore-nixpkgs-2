@@ -1,32 +1,35 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "wkral" <wkral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: texlive.combine: the man pages of some binary packages are not linked
-Date: Wed, 07 Apr 2021 18:03:23 +0000
-Message-ID: <118745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bluez: 5.56 -> 5.58
+Date: Wed, 07 Apr 2021 18:12:00 +0000
+Message-ID: <118746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118745
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118746
+X-GitHub-Login: wkral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The man pages of some texlive binaries do not make it to the final combined output, for example `dvipng` and `dvisvgm`.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install `texlive.combined.scheme-full`.
-2. Run `man dvisvgm`.
+Update `bluez` to incorpoarte fixes from the latest release.
 
-**Expected behavior**
-The man page of `dvisvgm` should open.
+###### Things done
 
-**Additional context**
-If I follow the code correctly, [combine.nix](https://github.com/NixOS/nixpkgs/blob/d1183f3dc44b9ee5134fcbcd45555c48aa678e93/pkgs/tools/typesetting/tex/texlive/combine.nix#L62) ignores the content of the packages with `tlType = "bin"` except for the `bin/` folder, so that's where the problem is.
+`nixpkgs-review` was going to perform a massive rebuild, so submitting to staging. I wasn't able to identify any nixos tests to execute for this, but will run any if someone can let me know which are applicable.
 
-**Notify maintainers**
-
-@veprbl
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/118745
+GitHub: https://github.com/NixOS/nixpkgs/pull/118746
+base-commit: b8d1e164c75a7aaf9363206362cfcc7543a25fd4
