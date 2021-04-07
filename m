@@ -1,43 +1,24 @@
-From: "Vladimir Serov" <me@cab404.ru>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] noisetorch: 0.9.0 -> 0.10.1
-Date: Wed, 07 Apr 2021 14:50:03 +0000
-Message-ID: <118734.patch.d4a5b28e3d9c@nixpkgs.nixlore.dev>
-In-Reply-To: <118734@nixpkgs.nixlore.dev>
-References: <118734@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.stdpp:_1.4.0_=E2=86=92_1.5.0;_coqPa?= =?utf-8?q?ckages.iris:_3.3.0_=E2=86=92_3.4.0?=
+Date: Wed, 07 Apr 2021 14:52:06 +0000
+Message-ID: <118599.r630109812@nixpkgs.nixlore.dev>
+In-Reply-To: <118599@nixpkgs.nixlore.dev>
+References: <118599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118734/commits/d4a5b28e3d9cfe31925ec37bfeb0c9195848d866
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118599#pullrequestreview-630109812
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/noisetorch/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/applications/audio/noisetorch/default.nix b/pkgs/applications/audio/noisetorch/default.nix
-index fea6e097de7a..6f63bf542f41 100644
---- a/pkgs/applications/audio/noisetorch/default.nix
-+++ b/pkgs/applications/audio/noisetorch/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "NoiseTorch";
--  version = "0.9.0";
-+  version = "0.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "lawl";
-@@ -11,7 +11,10 @@ buildGoModule rec {
-     sha256 = "1a4g112h83m55pga8kq2a1wzxpycj59v4bygyjfyi1s09q1y97qg";
-   };
- 
--  patches = [ ./version.patch ];
-+  patches = [
-+    # Get version from environment instead of git tags
-+    ./version.patch
-+  ];
- 
-   vendorSha256 = null;
- 
+* [x] Diff LGTM
+* [ ] Commits should be split per-package
+* [x] Builds via ``nix-review`` on x86-64-linux:
+
+```
+2 packages built:
+coqPackages.iris coqPackages.stdpp
+```
