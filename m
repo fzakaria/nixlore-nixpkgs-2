@@ -1,32 +1,33 @@
-From: "Vincent Haupert" <mail@vincent-haupert.de>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] yubikey-manager: run tests
-Date: Wed, 07 Apr 2021 12:31:50 +0000
-Message-ID: <118725.patch.042b7059c508@nixpkgs.nixlore.dev>
-In-Reply-To: <118725@nixpkgs.nixlore.dev>
-References: <118725@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ginkgo: 1.16.0 -> 1.16.1
+Date: Wed, 07 Apr 2021 12:32:07 +0000
+Message-ID: <118726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118725/commits/042b7059c50826b39c4021686dc2f6e7f2fa5fce
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118726
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/yubikey-manager/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/yubikey-manager/default.nix b/pkgs/tools/misc/yubikey-manager/default.nix
-index d15483c8badd..12b3aa0f05f6 100644
---- a/pkgs/tools/misc/yubikey-manager/default.nix
-+++ b/pkgs/tools/misc/yubikey-manager/default.nix
-@@ -42,8 +42,7 @@ python3Packages.buildPythonPackage rec {
-       --replace 'compdef _ykman_completion ykman;' '_ykman_completion "$@"'
-   '';
- 
--  # See https://github.com/NixOS/nixpkgs/issues/29169
--  doCheck = false;
-+  checkInputs = with python3Packages; [ pytestCheckHook makefun ];
- 
-   meta = with lib; {
-     homepage = "https://developers.yubico.com/yubikey-manager";
+###### Motivation for this change
+Update to the latest version
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118726
+base-commit: 3660d282acaf1e00aecdb38fa9a4d848f599b8ba
