@@ -1,38 +1,47 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "Vincenzo Mantova" <xworld21@users.sf.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] perlPackages.LaTeXML: make into a texlive package
-Date: Wed, 07 Apr 2021 17:01:03 +0000
-Message-ID: <118743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] perlPackages.LaTeXML: output tex package
+Date: Wed, 07 Apr 2021 17:01:04 +0000
+Message-ID: <118743.patch.4136fb11a8b6@nixpkgs.nixlore.dev>
+In-Reply-To: <118743@nixpkgs.nixlore.dev>
+References: <118743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118743/commits/4136fb11a8b68685ef39eb2a5f4a6d9a75db40f4
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Yet another LaTeXML packaging tweak. LaTeXML includes two `.sty` files ~and has a soft dependency on `dvisvgm` and `dvipng`, as well as a hard dependency on some texlive being available~.
-
-This PR makes LaTeXML into a texlive ~binary~ package that can be combined with TeXLive. ~The `.sty` files themselves are available separately as `perlPackages.LaTeXML.tex`, if one wants to combine the styles only.`~
-
-Edit: after perusing `texlive.combine`, I decided to keep it simple. Now `texlive.combine { perlPackages.LaTeXML; inherit (texlive) ...; }` simply adds the LaTeXML styles to texlive. This is done in the same way as `auctex`, `eukleides`, `noweb`.
-
-Cc @veprbl
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118743
-base-commit: 4335222fd5119562f37028ad18df05cc94329222
+ pkgs/top-level/perl-packages.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 9db246eae432..a8025dacd699 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -10969,11 +10969,13 @@ let
+       url = "mirror://cpan/authors/id/B/BR/BRMILLER/${pname}-${version}.tar.gz";
+       sha256 = "0dr69rgl4si9i9ww1r4dc7apgb7y6f7ih808w4g0924cvz823s0x";
+     };
++    outputs = [ "out" "tex" ];
+     propagatedBuildInputs = [ ArchiveZip DBFile FileWhich IOString ImageSize JSONXS LWP ParseRecDescent PerlMagick PodParser TextUnidecode XMLLibXSLT ];
+     preCheck = ''
+       rm t/931_epub.t # epub test fails
+     '';
+     nativeBuildInputs = [ pkgs.makeWrapper ] ++ lib.optional stdenv.isDarwin shortenPerlShebang;
++    makeMakerFlags = "TEXMF=\${tex} NOMKTEXLSR";
+     # shebangs need to be patched before executables are copied to $out
+     preBuild = ''
+       patchShebangs bin/
+@@ -10992,6 +10994,10 @@ let
+       description = "Transforms TeX and LaTeX into XML/HTML/MathML";
+       license = lib.licenses.free;
+     };
++    passthru = {
++      tlType = "run";
++      pkgs = [ LaTeXML.tex ];
++    };
+   };
+ 
+   libapreq2 = buildPerlPackage {
