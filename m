@@ -1,40 +1,32 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_sbt-extras:_2021-03-29_=E2=86=92_2021-04-06?=
-Date: Wed, 07 Apr 2021 18:18:21 +0000
-Message-ID: <118747.patch.5452be4bc6ac@nixpkgs.nixlore.dev>
-In-Reply-To: <118747@nixpkgs.nixlore.dev>
-References: <118747@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_jenkins:_2.277.1_=E2=86=92_2.277.2?=
+Date: Wed, 07 Apr 2021 18:18:39 +0000
+Message-ID: <118748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118747/commits/5452be4bc6ac0d5994b080e93bc87bf85bb447cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118748
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/tools/build-managers/sbt-extras/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/development/tools/build-managers/sbt-extras/default.nix b/pkgs/development/tools/build-managers/sbt-extras/default.nix
-index d4d4c7552761..b49e5f7558a9 100644
---- a/pkgs/development/tools/build-managers/sbt-extras/default.nix
-+++ b/pkgs/development/tools/build-managers/sbt-extras/default.nix
-@@ -3,14 +3,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sbt-extras";
--  rev = "b430596eb8566a59793ea0b8ddd2c693505e801f";
--  version = "2021-03-29";
-+  rev = "a76f1f15e6ec39d886f8bf07d5bdfaf70cdc62d8";
-+  version = "2021-04-06";
- 
-   src = fetchFromGitHub {
-     owner = "paulp";
-     repo = "sbt-extras";
-     inherit rev;
--    sha256 = "0r0ysv7dzrlmj3c82fv60i2490ky7q70jlv40q7zdmm5q2wp7y63";
-+    sha256 = "0zmhn8nvzrbw047g5z4q2slp0wdg6pvfh2pqnpwcq1hscf7dvz8f";
-   };
- 
-   dontBuild = true;
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118748
+base-commit: d1183f3dc44b9ee5134fcbcd45555c48aa678e93
