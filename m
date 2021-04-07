@@ -1,32 +1,36 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_jenkins:_2.277.1_=E2=86=92_2.277.2?=
-Date: Wed, 07 Apr 2021 18:18:39 +0000
-Message-ID: <118748@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_jenkins:_2.277.1_=E2=86=92_2.277.2?=
+Date: Wed, 07 Apr 2021 18:18:40 +0000
+Message-ID: <118748.patch.5e504f87a87b@nixpkgs.nixlore.dev>
+In-Reply-To: <118748@nixpkgs.nixlore.dev>
+References: <118748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118748/commits/5e504f87a87bde464d26e7f00d353d09d5ad63e5
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118748
-base-commit: d1183f3dc44b9ee5134fcbcd45555c48aa678e93
+ .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+index 9807866f1bdf..669dc846e10d 100644
+--- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
++++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "jenkins";
+-  version = "2.277.1";
++  version = "2.277.2";
+ 
+   src = fetchurl {
+     url = "http://mirrors.jenkins.io/war-stable/${version}/jenkins.war";
+-    sha256 = "0lficvngxzl7q088n3ssnnhjicd0xxr0k3n0inz7pvjj27dl35rr";
++    sha256 = "08lv5v5kxp9ln798gjmh8j9a8r8xc471fbhiz2l7gxncpxn50ga2";
+   };
+ 
+   buildCommand = ''
