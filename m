@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rofi-blocks: init at 2020-07-09
-Date: Wed, 07 Apr 2021 02:54:16 +0000
-Message-ID: <92858.c814563182@nixpkgs.nixlore.dev>
-In-Reply-To: <92858@nixpkgs.nixlore.dev>
-References: <92858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] parsedmarc: init at 6.10.0
+Date: Wed, 07 Apr 2021 06:45:42 +0000
+Message-ID: <92836.c814649677@nixpkgs.nixlore.dev>
+In-Reply-To: <92836@nixpkgs.nixlore.dev>
+References: <92836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92858#issuecomment-814563182
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92836#issuecomment-814649677
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+There is some activity on #96533. Basically the lack of a new enough elastic held me back to push forward on this. I intend to pick it up again soon-ish as I have a renewed need for parsedmarc.
