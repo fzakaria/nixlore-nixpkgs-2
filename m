@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.regex: 2020.11.13 -> 2021.4.4
-Date: Tue, 06 Apr 2021 23:00:12 +0000
-Message-ID: <118522.rc608232104@nixpkgs.nixlore.dev>
-In-Reply-To: <118522.patch.1d54442bc3ff@nixpkgs.nixlore.dev>
-References: <118522@nixpkgs.nixlore.dev> <118522.patch.1d54442bc3ff@nixpkgs.nixlore.dev>
+Date: Wed, 07 Apr 2021 06:26:08 +0000
+Message-ID: <118522.rc608371809@nixpkgs.nixlore.dev>
+In-Reply-To: <118522.rc608232104@nixpkgs.nixlore.dev>
+References: <118522@nixpkgs.nixlore.dev> <118522.rc608232104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118522#discussion_r608232104
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118522#discussion_r608371809
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    sha256 = "sha256-Uro9P5uULEnX5LwQW7KFUcRAZfE5plBiq3kSvvEMmvs=";
 > +>>>>>>> a8abf713a3b (python3Packages.regex: 2020.11.13 -> 2021.4.4)
 
-This looks like a rebase gone wrong?
+Yes, it did. Thanks.
