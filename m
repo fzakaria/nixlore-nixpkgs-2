@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.bokeh: add comment to update together with panel, zigbee2mqtt: add upgrade warning
-Date: Wed, 07 Apr 2021 13:07:33 +0000
-Message-ID: <118412.c814898538@nixpkgs.nixlore.dev>
-In-Reply-To: <118412@nixpkgs.nixlore.dev>
-References: <118412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nmap: 7.80 -> 7.91
+Date: Wed, 07 Apr 2021 13:16:22 +0000
+Message-ID: <118158.c814906208@nixpkgs.nixlore.dev>
+In-Reply-To: <118158@nixpkgs.nixlore.dev>
+References: <118158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118412#issuecomment-814898538
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118158#issuecomment-814906208
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added another commit by accident but they fit into the theme of comments for updates so just keeping it.
+I assume that the Debian legal team has reviewed the current situation and if they agrees that the available statements are enough, it's fine for me.
