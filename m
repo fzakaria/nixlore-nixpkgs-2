@@ -1,33 +1,43 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "Vladimir Serov" <me@cab404.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] noisetorch: 0.9.0 -> 0.10.1
-Date: Wed, 07 Apr 2021 14:50:02 +0000
-Message-ID: <118734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] noisetorch: 0.9.0 -> 0.10.1
+Date: Wed, 07 Apr 2021 14:50:03 +0000
+Message-ID: <118734.patch.d4a5b28e3d9c@nixpkgs.nixlore.dev>
+In-Reply-To: <118734@nixpkgs.nixlore.dev>
+References: <118734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118734/commits/d4a5b28e3d9cfe31925ec37bfeb0c9195848d866
 X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-version bump
-
-###### Things done
-bumped version, added comment on patch
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118734
-base-commit: c91da29544712dae558eca24f11fc3396e779f6d
+ pkgs/applications/audio/noisetorch/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/noisetorch/default.nix b/pkgs/applications/audio/noisetorch/default.nix
+index fea6e097de7a..6f63bf542f41 100644
+--- a/pkgs/applications/audio/noisetorch/default.nix
++++ b/pkgs/applications/audio/noisetorch/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoModule rec {
+   pname = "NoiseTorch";
+-  version = "0.9.0";
++  version = "0.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "lawl";
+@@ -11,7 +11,10 @@ buildGoModule rec {
+     sha256 = "1a4g112h83m55pga8kq2a1wzxpycj59v4bygyjfyi1s09q1y97qg";
+   };
+ 
+-  patches = [ ./version.patch ];
++  patches = [
++    # Get version from environment instead of git tags
++    ./version.patch
++  ];
+ 
+   vendorSha256 = null;
+ 
