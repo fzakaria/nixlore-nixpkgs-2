@@ -1,15 +1,26 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging] tracker: 3.0.3 -> 3.1.1
-Date: Wed, 07 Apr 2021 21:54:53 +0000
-Message-ID: <118365.c815289117@nixpkgs.nixlore.dev>
-In-Reply-To: <118365@nixpkgs.nixlore.dev>
-References: <118365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.plexwebsocket: 0.0.12 -> 0.0.13, python3Packages.plexapi: 4.5.0 -> 4.5.1
+Date: Wed, 07 Apr 2021 22:15:25 +0000
+Message-ID: <118436.c815298248@nixpkgs.nixlore.dev>
+In-Reply-To: <118436@nixpkgs.nixlore.dev>
+References: <118436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118365#issuecomment-815289117
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118436#issuecomment-815298248
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just built using https://gitlab.gnome.org/GNOME/tracker/-/merge_requests/401 and it fixes the issue(s) for me. The developer is actively responsing to my issue so I guess we will not have to wait long to at least take a commit from the master branch, or we can ask if there can be an actual release for it.
+Result of `nixpkgs-review pr 118436` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- home-assistant
+
+  4 packages built:
+
+- python38Packages.plexapi
+- python38Packages.plexwebsocket
+- python39Packages.plexapi
+- python39Packages.plexwebsocket
