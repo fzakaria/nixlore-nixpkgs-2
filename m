@@ -1,38 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.requests-aws4auth: fix build, add missing six dep
-Date: Wed, 07 Apr 2021 20:11:48 +0000
-Message-ID: <118760.patch.3e5d576717f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.ec2instanceconnectcli: fix build, add missing cryptography dep
+Date: Wed, 07 Apr 2021 20:11:49 +0000
+Message-ID: <118760.patch.3be643819124@nixpkgs.nixlore.dev>
 In-Reply-To: <118760@nixpkgs.nixlore.dev>
 References: <118760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118760/commits/3e5d576717f3682a834b21a0e7c1bf91360c9649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118760/commits/3be64381912463816488bebc9f8478939cb838b0
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/requests-aws4auth/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/tools/virtualization/ec2instanceconnectcli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/requests-aws4auth/default.nix b/pkgs/development/python-modules/requests-aws4auth/default.nix
-index a2e92283dc72..3267b0a78652 100644
---- a/pkgs/development/python-modules/requests-aws4auth/default.nix
-+++ b/pkgs/development/python-modules/requests-aws4auth/default.nix
-@@ -1,4 +1,5 @@
--{ lib, buildPythonPackage, fetchPypi, python, requests }:
-+{ lib, buildPythonPackage, fetchPypi, python, requests, six }:
-+
- with lib;
+diff --git a/pkgs/tools/virtualization/ec2instanceconnectcli/default.nix b/pkgs/tools/virtualization/ec2instanceconnectcli/default.nix
+index 4068d71383c3..16c10b5ae7f0 100644
+--- a/pkgs/tools/virtualization/ec2instanceconnectcli/default.nix
++++ b/pkgs/tools/virtualization/ec2instanceconnectcli/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, fetchPypi, boto3 }:
++{ lib, buildPythonPackage, fetchPypi, boto3, cryptography }:
+ 
  buildPythonPackage rec {
-   pname = "requests-aws4auth";
-@@ -9,7 +10,7 @@ buildPythonPackage rec {
-     sha256 = "9a4a5f4a61c49f098f5f669410308ac5b0ea2682fd511ee3a4f9ff73b5bb275a";
+   pname = "ec2instanceconnectcli";
+@@ -9,7 +9,7 @@ buildPythonPackage rec {
+     sha256 = "sha256-VaCyCnEhSx1I3bNo57p0IXf92+tO1tT7KSUXzO1IyIU=";
    };
  
--  propagatedBuildInputs = [ requests ];
-+  propagatedBuildInputs = [ requests six ];
+-  propagatedBuildInputs = [ boto3 ];
++  propagatedBuildInputs = [ boto3 cryptography ];
  
-   # pypi package no longer contains tests
+   # has no tests
    doCheck = false;
