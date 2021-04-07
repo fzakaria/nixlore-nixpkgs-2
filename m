@@ -1,16 +1,19 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Dead link in pkgs/development/tools/documentation/gi-docgen/default.nix
-Date: Wed, 07 Apr 2021 13:19:28 +0000
-Message-ID: <118728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomachine-client: 7.2.3 -> 7.4.1
+Date: Wed, 07 Apr 2021 13:24:57 +0000
+Message-ID: <118711.c814912118@nixpkgs.nixlore.dev>
+In-Reply-To: <118711@nixpkgs.nixlore.dev>
+References: <118711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118728
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118711#issuecomment-814912118
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In 17e45089daea0c2bd7c97b295598acfb6ae82bf5 @jtojnar fetches a patch from https://gitlab.gnome.org/ebassi/gi-docgen/commit/d65ed2e4827c4129d26e3c1df9a48054b4e72c50.patch, but that URL seems dead now (maybe a rebase there).
+Result of `nixpkgs-review pr 118711` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/118728
+  1 package built:
+
+- nomachine-client
