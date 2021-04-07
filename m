@@ -1,32 +1,33 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomachine-client: 7.2.3 -> 7.4.1
-Date: Wed, 07 Apr 2021 07:04:17 +0000
-Message-ID: <118711.c814660131@nixpkgs.nixlore.dev>
-In-Reply-To: <118711@nixpkgs.nixlore.dev>
-References: <118711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wezterm: unstable-2020-11-22 -> 20210407-nightly
+Date: Wed, 07 Apr 2021 07:08:07 +0000
+Message-ID: <118712.c814662549@nixpkgs.nixlore.dev>
+In-Reply-To: <118712@nixpkgs.nixlore.dev>
+References: <118712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118711#issuecomment-814660131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118712#issuecomment-814662549
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118711` at 5df9c14c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 118712` at 3c4db116 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  1 package failed to build:
 
-- nomachine-client
+- wezterm <https://gist.github.com/4996c3abb82f0656d771ffd4f670ae11>
 
-  1 suggestion:
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+--------
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+Result of `nixpkgs-review pr 118712` at 3c4db116 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Near pkgs/tools/admin/nomachine-client/default.nix:42:5:
-```
-   |
-42 |     installPhase = ''
-   |     ^
-```
+  1 package failed to build:
+
+- wezterm <https://gist.github.com/afdfdd1b310cc1f987a49c9b4790f758>
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
