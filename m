@@ -1,29 +1,16 @@
-From: "twoolie" <twoolie@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Please backport this virtualbox fix to 20.09
-Date: Wed, 07 Apr 2021 12:51:48 +0000
-Message-ID: <118727@nixpkgs.nixlore.dev>
+Subject: Dead link in pkgs/development/tools/documentation/gi-docgen/default.nix
+Date: Wed, 07 Apr 2021 13:19:28 +0000
+Message-ID: <118728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118727
-X-GitHub-Login: twoolie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118728
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Project name
-`nix search` name: nixos.linuxPackages_latest_hardened.virtualbox > virtualbox-modules-6.1.18-5.11.10
-
-This fix [4499318](https://github.com/NixOS/nixpkgs/commit/44993187127edd1e0a20dbe03bcf5bea22943d74) is needed on nixos-20.09 or virtualbox-modules will fail to build against 5.11 kernel.
-
-Please can someone cherry-pick this fix.
-
-###### Notify maintainers
-
-maintainers: @andresilva @svanderburg 
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
+In 17e45089daea0c2bd7c97b295598acfb6ae82bf5 @jtojnar fetches a patch from https://gitlab.gnome.org/ebassi/gi-docgen/commit/d65ed2e4827c4129d26e3c1df9a48054b4e72c50.patch, but that URL seems dead now (maybe a rebase there).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/118727
+GitHub: https://github.com/NixOS/nixpkgs/issues/118728
