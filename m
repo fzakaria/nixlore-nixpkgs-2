@@ -1,23 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flint: 2.5.2 -> 2.7.1
-Date: Wed, 07 Apr 2021 14:02:09 +0000
-Message-ID: <118730.rc608683900@nixpkgs.nixlore.dev>
-In-Reply-To: <118730.patch.962cac656b11@nixpkgs.nixlore.dev>
-References: <118730@nixpkgs.nixlore.dev> <118730.patch.962cac656b11@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.qiskit: 0.24.1 -> 0.25.0
+Date: Wed, 07 Apr 2021 14:02:31 +0000
+Message-ID: <118729.rc608684253@nixpkgs.nixlore.dev>
+In-Reply-To: <118729.patch.e7650150ad6d@nixpkgs.nixlore.dev>
+References: <118729@nixpkgs.nixlore.dev> <118729.patch.e7650150ad6d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118730#discussion_r608683900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118729#discussion_r608684253
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/flint/default.nix b/pkgs/development/libraries/flint/default.nix
-> @@ -41,14 +41,6 @@ stdenv.mkDerivation rec {
->    # issues with ntl -- https://github.com/wbhart/flint2/issues/487
->    NIX_CXXSTDLIB_COMPILE = "-std=c++11";
->  
-> -  patches = [
-> -    (fetchpatch {
+> diff --git a/pkgs/development/python-modules/tweedledum/default.nix b/pkgs/development/python-modules/tweedledum/default.nix
+> @@ -0,0 +1,39 @@
+> +{ lib
+> +, buildPythonPackage
+> +, fetchFromGitHub
+> +, cmake
+> +, ninja
+> +, scikit-build
+> +  # Check Inputs
+> +, pytestCheckHook
 
-Please remove fetchpatch from inputs.
+```suggestion
+, scikit-build
+, pytestCheckHook
+```
