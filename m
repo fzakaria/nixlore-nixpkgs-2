@@ -1,39 +1,32 @@
 From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rkdeveloptool: unstable-2019-07-01 -> unstable-2021-02-03
-Date: Wed, 07 Apr 2021 03:40:38 +0000
-Message-ID: <118707.patch.bd12b6cda64c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rkdeveloptool: fix build by suppressing warning
+Date: Wed, 07 Apr 2021 03:40:39 +0000
+Message-ID: <118707.patch.15b03e1e827c@nixpkgs.nixlore.dev>
 In-Reply-To: <118707@nixpkgs.nixlore.dev>
 References: <118707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118707/commits/bd12b6cda64cfc8035fafa80af8916752722d4b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118707/commits/15b03e1e827cbb62368677bf4785a6d9e7689c24
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/rkdeveloptool/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/misc/rkdeveloptool/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/misc/rkdeveloptool/default.nix b/pkgs/misc/rkdeveloptool/default.nix
-index 9ef7013fbfd1..418bed256983 100644
+index 418bed256983..517a8cc65328 100644
 --- a/pkgs/misc/rkdeveloptool/default.nix
 +++ b/pkgs/misc/rkdeveloptool/default.nix
-@@ -2,13 +2,13 @@
+@@ -15,6 +15,9 @@ stdenv.mkDerivation {
  
- stdenv.mkDerivation {
-   pname = "rkdeveloptool";
--  version = "unstable-2019-07-01";
-+  version = "unstable-2021-02-03";
+   buildInputs = [ libusb1 ];
  
-   src = fetchFromGitHub {
-     owner = "rockchip-linux";
-     repo = "rkdeveloptool";
--    rev = "6e92ebcf8b1812da02663494a68972f956e490d3";
--    sha256 = "0zwrkqfxd671iy69v3q0844gfdpm1yk51i9qh2rqc969bd8glxga";
-+    rev = "e607a5d6ad3f6af66d3daf3f6370e6dc9763a20d";
-+    sha256 = "08m0yfds5rpr5l0s75ynfarq3hrv94l3aadld17cz5gqapqcfs2n";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
++  # main.cpp:1568:36: error: '%s' directive output may be truncated writing up to 557 bytes into a region of size 5
++  CPPFLAGS = "-Wno-error=format-truncation";
++
+   meta = with lib; {
+     homepage = "https://github.com/rockchip-linux/rkdeveloptool";
+     description = "A tool from Rockchip to communicate with Rockusb devices";
