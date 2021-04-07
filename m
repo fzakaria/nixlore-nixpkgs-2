@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rebar3: 3.14.2 -> 3.14.4
-Date: Wed, 07 Apr 2021 00:37:44 +0000
-Message-ID: <118596.c814520243@nixpkgs.nixlore.dev>
-In-Reply-To: <118596@nixpkgs.nixlore.dev>
-References: <118596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] connman: set sysconfdir to /etc
+Date: Wed, 07 Apr 2021 00:39:18 +0000
+Message-ID: <118673.merged.1617755958@nixpkgs.nixlore.dev>
+In-Reply-To: <118673@nixpkgs.nixlore.dev>
+References: <118673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118596#issuecomment-814520243
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118673
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 sorry to bother you with this. I think this PR is ok to merge. Do you think we could merge it?
+Merged into master as 55fc885fbcda96040a92245dbbcdd6d295ff8dc7.
