@@ -1,35 +1,36 @@
-From: "LutzCle" <LutzCle@users.noreply.github.com>
+From: "Julius de Bruijn" <julius+github@nauk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zoom-us 5.5.7938.0228 -> 5.6.13632.0328
-Date: Wed, 07 Apr 2021 08:25:17 +0000
-Message-ID: <118717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zoom-us 5.5.7938.0228 -> 5.6.13632.0328
+Date: Wed, 07 Apr 2021 08:25:18 +0000
+Message-ID: <118717.patch.d962006889ae@nixpkgs.nixlore.dev>
+In-Reply-To: <118717@nixpkgs.nixlore.dev>
+References: <118717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118717/commits/d962006889ae884c740fa939d767572adcbef7ee
 X-GitHub-Login: LutzCle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Zoom fails to start with the message: "Update required: Your app version needs to be 5.6.1 (13632.0328) or higher to sign in. Please update to continue."
-
-This PR backports 5.6.13632.0328 from the master branch.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118717
-base-commit: a5f9d585dfbcb5cc177bee7c7d1afc3ae929b7ed
+ .../networking/instant-messengers/zoom-us/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+index 6df5ff9f973a..ad358690dac8 100644
+--- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
++++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+@@ -30,11 +30,11 @@
+ assert pulseaudioSupport -> libpulseaudio != null;
+ 
+ let
+-  version = "5.5.7938.0228";
++  version = "5.6.13632.0328";
+   srcs = {
+     x86_64-linux = fetchurl {
+       url = "https://zoom.us/client/${version}/zoom_x86_64.pkg.tar.xz";
+-      sha256 = "KM8o2tgIn0lecOM4gKdTOdk/zsohlFqtNX+ca/S6FGY=";
++      sha256 = "0nskpg3rbv40jcbih95sfdr0kfv5hjv50z9jdz1cddl8v7hbqg71";
+     };
+   };
+   dontUnpack = true;
