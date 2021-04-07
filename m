@@ -1,49 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flint: 2.5.2 -> 2.7.1
-Date: Wed, 07 Apr 2021 16:07:02 +0000
-Message-ID: <118730.c815036320@nixpkgs.nixlore.dev>
-In-Reply-To: <118730@nixpkgs.nixlore.dev>
-References: <118730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitkraken: 7.5.3 -> 7.5.4
+Date: Wed, 07 Apr 2021 16:07:22 +0000
+Message-ID: <118739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118730#issuecomment-815036320
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118739
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118730` at 962cac65 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package marked as broken and skipped:
 
-- polymake
+###### Things done
 
-  7 packages built successfully:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- arb
-- flint
-- pynac
-- python38Packages.symengine
-- python39Packages.symengine
-- singular
-- symengine
-
---------
-
-Result of `nixpkgs-review pr 118730` at 962cac65 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages skipped due to time constraints:
-
-- polymake
-- sage
-- sageWithDoc
-
-  7 packages built successfully:
-
-- arb
-- flint
-- pynac
-- python38Packages.symengine
-- python39Packages.symengine
-- singular
-- symengine
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118739
+base-commit: d1183f3dc44b9ee5134fcbcd45555c48aa678e93
