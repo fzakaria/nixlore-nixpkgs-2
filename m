@@ -1,35 +1,60 @@
-From: "wkral" <wkral@users.noreply.github.com>
+From: "William Kral" <william.kral@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bluez: 5.56 -> 5.58
-Date: Wed, 07 Apr 2021 18:12:00 +0000
-Message-ID: <118746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bluez: 5.56 -> 5.58
+Date: Wed, 07 Apr 2021 18:12:01 +0000
+Message-ID: <118746.patch.3e0b9f52d2de@nixpkgs.nixlore.dev>
+In-Reply-To: <118746@nixpkgs.nixlore.dev>
+References: <118746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118746/commits/3e0b9f52d2de636726a3a1d0ff811afb03d96bc5
 X-GitHub-Login: wkral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update `bluez` to incorpoarte fixes from the latest release.
-
-###### Things done
-
-`nixpkgs-review` was going to perform a massive rebuild, so submitting to staging. I wasn't able to identify any nixos tests to execute for this, but will run any if someone can let me know which are applicable.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Remove applying patch incorporated into this release
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118746
-base-commit: b8d1e164c75a7aaf9363206362cfcc7543a25fd4
+ pkgs/os-specific/linux/bluez/default.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/bluez/default.nix b/pkgs/os-specific/linux/bluez/default.nix
+index 96f9f23e97e0..2e342fbc0392 100644
+--- a/pkgs/os-specific/linux/bluez/default.nix
++++ b/pkgs/os-specific/linux/bluez/default.nix
+@@ -1,6 +1,5 @@
+ { stdenv
+ , lib
+-, fetchpatch
+ , fetchurl
+ , alsaLib
+ , dbus
+@@ -20,11 +19,11 @@
+   ];
+ in stdenv.mkDerivation rec {
+   pname = "bluez";
+-  version = "5.56";
++  version = "5.58";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/bluetooth/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-WcTbqfyKripqX48S8ZvBsMLcJzVcfKMSPu0/5r19C50=";
++    sha256 = "1wgiv8cqya6n1w5fz24cb8q401bhn5aa6s7g95l26rzblmsmw1n8";
+   };
+ 
+   buildInputs = [
+@@ -45,15 +44,6 @@ in stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" "dev" ] ++ lib.optional doCheck "test";
+ 
+-  patches = [
+-    # Fixes https://github.com/NixOS/nixpkgs/issues/117663
+-    (fetchpatch {
+-      name = "disconnect-fix.patch";
+-      url = "https://github.com/bluez/bluez/commit/28ddec8d6b829e002fa268c07b71e4c564ba9e16.patch";
+-      sha256 = "sha256-vzMf1i44e4JrpL7cXbn9oDr+3B+Glf7dPW3QDstEnEM=";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace tools/hid2hci.rules \
+       --replace /sbin/udevadm ${systemd}/bin/udevadm \
