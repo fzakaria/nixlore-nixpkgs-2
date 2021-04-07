@@ -1,27 +1,48 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] electron-cash: 4.2.0 -> 4.2.4 and fix build
-Date: Wed, 07 Apr 2021 15:30:31 +0000
-Message-ID: <118723.rc608763380@nixpkgs.nixlore.dev>
-In-Reply-To: <118723.rc608675756@nixpkgs.nixlore.dev>
-References: <118723@nixpkgs.nixlore.dev> <118723.rc608675756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] laminar: use "pname" instead of "name" in mkDerivation
+Date: Wed, 07 Apr 2021 15:35:34 +0000
+Message-ID: <118735.c815013329@nixpkgs.nixlore.dev>
+In-Reply-To: <118735@nixpkgs.nixlore.dev>
+References: <118735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118723#discussion_r608763380
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118735#issuecomment-815013329
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/electron-cash/default.nix b/pkgs/applications/misc/electron-cash/default.nix
-> @@ -3,35 +3,45 @@
-> [...]
-> +    # requirements-hw
-> +    cython
->      trezor
-> +    keepkey
->      btchip
-> +    hidapi
-> +    pyscard
-> +    #pysatochip
+Result of `nixpkgs-review pr 118735` at 19b0f562 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Now packaged.
+  1 package built successfully:
+
+- laminar
+
+  2 suggestions:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/tools/continuous-integration/laminar/default.nix:61:5:
+```
+   |
+61 |     license = licenses.gpl3;
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/development/tools/continuous-integration/laminar/default.nix:37:15:
+```
+   |
+37 |   patches = [ ./patches/no-network.patch ];
+   |               ^
+```
+--------
+
+Result of `nixpkgs-review pr 118735` at 19b0f562 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- laminar
