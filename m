@@ -1,46 +1,112 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] zabbix: 5.0.9 -> 5.0.10
-Date: Wed, 07 Apr 2021 20:49:17 +0000
-Message-ID: <118761.patch.eabeeb79efcd@nixpkgs.nixlore.dev>
-In-Reply-To: <118761@nixpkgs.nixlore.dev>
-References: <118761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 21.0.1 -> 21.0.2
+Date: Wed, 07 Apr 2021 20:57:53 +0000
+Message-ID: <118753.c815258368@nixpkgs.nixlore.dev>
+In-Reply-To: <118753@nixpkgs.nixlore.dev>
+References: <118753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118761/commits/eabeeb79efcdde5630a6692a8680bb1dfd0892cc
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118753#issuecomment-815258368
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/zabbix/agent2.nix   | 2 +-
- pkgs/servers/monitoring/zabbix/versions.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 118753` at e3bc983d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/monitoring/zabbix/agent2.nix b/pkgs/servers/monitoring/zabbix/agent2.nix
-index c2b6c0bb54b6..1deada436374 100644
---- a/pkgs/servers/monitoring/zabbix/agent2.nix
-+++ b/pkgs/servers/monitoring/zabbix/agent2.nix
-@@ -12,7 +12,7 @@ import ./versions.nix ({ version, sha256 }:
- 
-     modRoot = "src/go";
- 
--    vendorSha256 = "1ral3xg58x0lf5vl839nlabf443yzqnbrlzm0q127mvv412f5ajc";
-+    vendorSha256 = "07caz0jfy0r1vb1h9mhb169wyn949z9xj0pmvyamr2d8y3k3hbyd";
- 
-     nativeBuildInputs = [ autoreconfHook pkg-config ];
-     buildInputs = [ libiconv openssl pcre zlib ];
-diff --git a/pkgs/servers/monitoring/zabbix/versions.nix b/pkgs/servers/monitoring/zabbix/versions.nix
-index 1b80405795ca..b9f5ad1be24a 100644
---- a/pkgs/servers/monitoring/zabbix/versions.nix
-+++ b/pkgs/servers/monitoring/zabbix/versions.nix
-@@ -1,7 +1,7 @@
- generic: {
-   v50 = generic {
--    version = "5.0.9";
--    sha256 = "16vwh01hlxmh9qg3d7q1vsmz3bwydk7v7da58d3764ldmh8ag199";
-+    version = "5.0.10";
-+    sha256 = "15kbbj1vclsys1z3ghcz9j5faz67k3z8yl81bn7bhmqaflavgicb";
-   };
- 
-   v40 = generic {
+  699 packages marked as broken and skipped:
+
+- adobe-reader
+- adoptopenjdk-hotspot-bin-13
+- adoptopenjdk-hotspot-bin-14
+- adoptopenjdk-jre-hotspot-bin-13
+- adoptopenjdk-jre-hotspot-bin-14
+- adoptopenjdk-jre-openj9-bin-13
+- adoptopenjdk-jre-openj9-bin-14
+- adoptopenjdk-openj9-bin-13
+- adoptopenjdk-openj9-bin-14
+- agdaPackages.iowa-stdlib
+- ...
+
+  1 package failed to build:
+
+- ocz-ssd-guru <https://gist.github.com/cbcdeef902a030edfb8fd1d9d152375f>
+
+  8284 packages skipped due to time constraints:
+
+- AusweisApp2
+- DisnixWebService
+- EmptyEpsilon
+- Fabric (python38Packages.Fabric)
+- MIDIVisualizer
+- OSCAR
+- R
+- SDL
+- SDL2_gfx
+- SDL2_image
+- ...
+
+  38 packages built successfully:
+
+- SDL2
+- asciidoctor
+- at-spi2-atk
+- at-spi2-core
+- atk (gnome2.atk ,gnome3.atk)
+- cairo (gnome2.cairo)
+- egl-wayland
+- epoxy
+- freeglut
+- gdk-pixbuf
+- gl2ps
+- libsoup (gnome2.libsoup)
+- pango (gnome2.pango)
+- gobject-introspection (gnome3.gobject-introspection)
+- gsettings-desktop-schemas (gnome3.gsettings-desktop-schemas)
+- libgudev (gnome3.libgudev)
+- tracker (gnome3.tracker)
+- harfbuzz
+- icesl
+- json-glib
+- lasem
+- libGL
+- libGLU (mesa_glu)
+- libass
+- libdevil
+- libinput
+- libmanette
+- libmbim
+- libnotify
+- libqrtr-glib
+- libva
+- libwacom
+- mesa
+- python38Packages.dbus-python
+- python38Packages.pycairo
+- python38Packages.pygobject3
+- softmaker-office
+- tesseract4
+
+  2 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `enableRadv`.
+Near pkgs/development/libraries/mesa/default.nix:8:3:
+```
+  |
+8 | , enableRadv ? true
+  |   ^
+```
+- warning: unnecessary-parallel-building <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unnecessary-parallel-building.md>
+
+Meson, CMake and qmake already set `enableParallelBuilding = true` by default so it is not necessary.
+
+Near pkgs/development/libraries/mesa/default.nix:147:3:
+```
+    |
+147 |   enableParallelBuilding = true;
+    |   ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
