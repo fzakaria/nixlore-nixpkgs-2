@@ -1,35 +1,25 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Streamlit is out of date
-Date: Wed, 07 Apr 2021 21:57:12 +0000
-Message-ID: <118764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 13.9.4 -> 13.10.2
+Date: Wed, 07 Apr 2021 22:04:50 +0000
+Message-ID: <118736.rc609099744@nixpkgs.nixlore.dev>
+In-Reply-To: <118736.rc609087622@nixpkgs.nixlore.dev>
+References: <118736@nixpkgs.nixlore.dev> <118736.rc609087622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118764
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118736#discussion_r609099744
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+> diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
+> @@ -32,6 +32,10 @@ let
+>          openssl = x.openssl // {
+>            buildInputs = [ openssl ];
+>          };
+> +        ruby-magic-static = x.ruby-magic-static // {
+> +          buildInputs = [ file ];
+> +          buildFlags = [ "--enable-system-libraries" ];
+> +        };
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: `streamlit`
-current version: `0.50.0`
-desired version: `>= 0.68.0`
-latest version: `0.79.0`
-
-###### Notify maintainers
-
-maintainers:
-
-@yrashk 
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/118764
+This specific override might be unnecessary in the next version, if they change back to mimemagic. But for the others it would be a good idea, if they're needed everywhere. But then again, we should already have the necessary overrides to build openssl bindings in the global gemconfig? :o
