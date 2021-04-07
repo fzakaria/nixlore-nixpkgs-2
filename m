@@ -1,15 +1,15 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wezterm: unstable-2020-11-22 -> 20210314 (+ fix build)
-Date: Wed, 07 Apr 2021 06:20:02 +0000
-Message-ID: <118208.c814635987@nixpkgs.nixlore.dev>
-In-Reply-To: <118208@nixpkgs.nixlore.dev>
-References: <118208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.openhomedevice: init at 1.0.0
+Date: Wed, 07 Apr 2021 06:33:50 +0000
+Message-ID: <118453.c814643131@nixpkgs.nixlore.dev>
+In-Reply-To: <118453@nixpkgs.nixlore.dev>
+References: <118453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118208#issuecomment-814635987
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118453#issuecomment-814643131
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since this PR is closed I continued the work over here: https://github.com/NixOS/nixpkgs/pull/118712
+Thanks
