@@ -1,13 +1,13 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "tewfik-ghariani" <tewfik-ghariani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] add new Google Cloud image for the current release
-Date: Wed, 07 Apr 2021 17:42:42 +0000
-Message-ID: <117021.rc608863523@nixpkgs.nixlore.dev>
+Date: Wed, 07 Apr 2021 17:57:48 +0000
+Message-ID: <117021.rc608873870@nixpkgs.nixlore.dev>
 In-Reply-To: <117021.rc599017823@nixpkgs.nixlore.dev>
 References: <117021@nixpkgs.nixlore.dev> <117021.rc599017823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117021#discussion_r608863523
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117021#discussion_r608873870
+X-GitHub-Login: tewfik-ghariani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  # This format will be handled by the upcoming NixOPS 2.0 release.
 > +  # The old images based on a GS object are deprecated.
 
-@tewfik-ghariani thanks. I was finding them by running `gsutil ls -l gs://nixos-cloud-images`, which interestingly also has a 21.03 image :/
+Yes I believe the 21.03 image was uploaded during testing and hasn't been released officially yet
