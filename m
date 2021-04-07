@@ -1,25 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mosquitto: 1.6.12 -> 2.0.10
-Date: Tue, 06 Apr 2021 18:12:47 +0000
-Message-ID: <110863.c814333151@nixpkgs.nixlore.dev>
+Date: Wed, 07 Apr 2021 07:43:45 +0000
+Message-ID: <110863.c814684504@nixpkgs.nixlore.dev>
 In-Reply-To: <110863@nixpkgs.nixlore.dev>
 References: <110863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110863#issuecomment-814333151
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110863#issuecomment-814684504
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Authentication with Mosquitto broke (`Connection refused: not authorized`) in the `nixosTests.home-assistant` due to this upgrade. This is our setup:
+I wanted to, but didn't have a chance to work through the module, so I suggest we do this.
 
-https://github.com/NixOS/nixpkgs/blob/a05293a93c8498ee3b2e72afc91cbfbd04547918/nixos/tests/home-assistant.nix#L15-L23
+1. revert this 
+2. introduce a new mosquitto2 with this version
+3. introduce mosquitto1 with the latest 1.6.x
+4. make mosquitto an alias for mosquitto1
 
-The credentials are being reused for `home-assistant` and `mosquitto_sub`:
-
-https://github.com/NixOS/nixpkgs/blob/a05293a93c8498ee3b2e72afc91cbfbd04547918/nixos/tests/home-assistant.nix#L38-L42
-
-https://github.com/NixOS/nixpkgs/blob/a05293a93c8498ee3b2e72afc91cbfbd04547918/nixos/tests/home-assistant.nix#L79-L86
-
-Looking for advice.
+1.6 is still maintained (and there are some security fixes we need) so we can then always add proper support in the nixos module.
