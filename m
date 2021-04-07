@@ -1,21 +1,15 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform_0_14: 0.14.9 -> 0.14.10
-Date: Wed, 07 Apr 2021 18:54:01 +0000
-Message-ID: <118755.c815147235@nixpkgs.nixlore.dev>
-In-Reply-To: <118755@nixpkgs.nixlore.dev>
-References: <118755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Django: 2.2.19 -> 2.2.20; 3.1.7 -> 3.2; asgiref: 3.3.1 -> 3.3.2
+Date: Wed, 07 Apr 2021 18:58:14 +0000
+Message-ID: <118670.c815149769@nixpkgs.nixlore.dev>
+In-Reply-To: <118670@nixpkgs.nixlore.dev>
+References: <118670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118755#issuecomment-815147235
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118670#issuecomment-815149769
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118755` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- terraform_0_14
-
-Also did quick test just running the `terraform` binary, and looks good.
+`{python38Packages}{python39Packages}.{django_2,django_3,asgiref}` build happily, macos 10.14
