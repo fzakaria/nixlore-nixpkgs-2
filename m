@@ -1,21 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] awscli: 1.19.45 -> 1.19.46
-Date: Wed, 07 Apr 2021 20:14:29 +0000
-Message-ID: <118750.r630513824@nixpkgs.nixlore.dev>
-In-Reply-To: <118750@nixpkgs.nixlore.dev>
-References: <118750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: 3.2.1 -> 3.2.2
+Date: Wed, 07 Apr 2021 20:23:00 +0000
+Message-ID: <118752.merged.1617826980@nixpkgs.nixlore.dev>
+In-Reply-To: <118752@nixpkgs.nixlore.dev>
+References: <118752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118750#pullrequestreview-630513824
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118752
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-failures are unrelated to bump
-
-diff LGTM
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as c53e14fbabee60bc3451a379097fe7622dc6120a.
