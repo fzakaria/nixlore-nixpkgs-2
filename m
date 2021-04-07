@@ -1,33 +1,35 @@
-From: "p-h" <p-h@users.noreply.github.com>
+From: =?utf-8?q?Philippe_H=C3=BCrlimann?= <p@hurlimann.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] foxitreader: init at 2.4.4.0911
-Date: Wed, 07 Apr 2021 23:45:07 +0000
-Message-ID: <118769@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add p-h
+Date: Wed, 07 Apr 2021 23:45:08 +0000
+Message-ID: <118769.patch.c131e6286afa@nixpkgs.nixlore.dev>
+In-Reply-To: <118769@nixpkgs.nixlore.dev>
+References: <118769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118769/commits/c131e6286afa0b2217cf3bba4cd2ecdbca7bc98c
 X-GitHub-Login: p-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-closes #110839
-
-###### Things done
-Based on https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=foxitreader
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118769
-base-commit: 034c49f514e0aa759eb3f320c1a8c78084b69eec
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 047372b63aac..c20583e2c2f5 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7517,6 +7517,12 @@
+     githubId = 3438604;
+     name = "Petter Storvik";
+   };
++  p-h = {
++    email = "p@hurlimann.org";
++    github = "p-h";
++    githubId = 645664;
++    name = "Philippe Hürlimann";
++  };
+   philandstuff = {
+     email = "philip.g.potter@gmail.com";
+     github = "philandstuff";
