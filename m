@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dnr" <dnr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kitsas: init at 2.3
-Date: Wed, 07 Apr 2021 08:36:00 +0000
-Message-ID: <115270.rc608453182@nixpkgs.nixlore.dev>
-In-Reply-To: <115270.patch.8d75eaf225de@nixpkgs.nixlore.dev>
-References: <115270@nixpkgs.nixlore.dev> <115270.patch.8d75eaf225de@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] network-manager: 1.26.0 -> 1.26.6
+Date: Wed, 07 Apr 2021 21:05:52 +0000
+Message-ID: <115414.c815263074@nixpkgs.nixlore.dev>
+In-Reply-To: <115414@nixpkgs.nixlore.dev>
+References: <115414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115270#discussion_r608453182
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115414#issuecomment-815263074
+X-GitHub-Login: dnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/kitsas/default.nix b/pkgs/applications/office/kitsas/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    make clean
-> +    rm Makefile
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin $out/share
-> +    cp kitsas $out/bin
-> +    cp $src/kitsas.png $out/share
+If there were logs I would have included them :)  It just hangs for 30 seconds.
 
-This probably needs adjustment, too.
+This was just a quick check in advance of a full bug report, to see if someone familiar with network-manager or this update might know what's going on.
