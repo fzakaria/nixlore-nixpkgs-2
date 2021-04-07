@@ -1,10 +1,12 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fish: 3.2.1 -> 3.2.2
-Date: Wed, 07 Apr 2021 18:24:44 +0000
-Message-ID: <118752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fish: 3.2.1 -> 3.2.2
+Date: Wed, 07 Apr 2021 18:24:45 +0000
+Message-ID: <118752.patch.563451277f2a@nixpkgs.nixlore.dev>
+In-Reply-To: <118752@nixpkgs.nixlore.dev>
+References: <118752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118752/commits/563451277f2a79fc933f487b1e7f1b563005f950
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,23 +15,37 @@ Content-Transfer-Encoding: 8bit
 Replacing all occurrences of `/usr` with `/nix` doesn't work, because
 one test is just verifying if `wdirname` works (and `dirname /usr/lib`
 is not the same as `dirname /nix/lib`).
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118752
-base-commit: d1183f3dc44b9ee5134fcbcd45555c48aa678e93
+ pkgs/shells/fish/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
+index c467c04c3ff6..b2677715d514 100644
+--- a/pkgs/shells/fish/default.nix
++++ b/pkgs/shells/fish/default.nix
+@@ -131,7 +131,7 @@ let
+ 
+   fish = stdenv.mkDerivation rec {
+     pname = "fish";
+-    version = "3.2.1";
++    version = "3.2.2";
+ 
+     src = fetchurl {
+       # There are differences between the release tarball and the tarball GitHub
+@@ -141,14 +141,14 @@ let
+       # --version`), as well as the local documentation for all builtins (and
+       # maybe other things).
+       url = "https://github.com/fish-shell/fish-shell/releases/download/${version}/${pname}-${version}.tar.xz";
+-      sha256 = "2OSfQJDTd43xfdgl5KKoAZIBVoJCPNndArZnXWXDr1s=";
++      sha256 = "WUTaGoiT0RsIKKT9kTbuF0VJ2v+z0K392JF4Vv5rQAk=";
+     };
+ 
+     # Fix FHS paths in tests
+     postPatch = ''
+       # src/fish_tests.cpp
+       sed -i 's|/bin/ls|${coreutils}/bin/ls|' src/fish_tests.cpp
+-      sed -i 's|L"/usr"|L"/nix"|' src/fish_tests.cpp
++      sed -i 's|is_potential_path(L"/usr"|is_potential_path(L"/nix"|' src/fish_tests.cpp
+       sed -i 's|L"/bin/echo"|L"${coreutils}/bin/echo"|' src/fish_tests.cpp
+       sed -i 's|L"/bin/c"|L"${coreutils}/bin/c"|' src/fish_tests.cpp
+       sed -i 's|L"/bin/ca"|L"${coreutils}/bin/ca"|' src/fish_tests.cpp
