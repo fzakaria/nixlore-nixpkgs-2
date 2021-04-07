@@ -1,36 +1,25 @@
-From: "Bernard Fortz" <bernard.fortz@gmail.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwig-studio: 3.3.6 -> 3.3.7
-Date: Wed, 07 Apr 2021 15:51:06 +0000
-Message-ID: <118738.patch.8a5bae4ef81d@nixpkgs.nixlore.dev>
-In-Reply-To: <118738@nixpkgs.nixlore.dev>
-References: <118738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] yubikey-manager: 3.1.2 -> 4.0.1
+Date: Wed, 07 Apr 2021 15:52:41 +0000
+Message-ID: <118725.rc608782703@nixpkgs.nixlore.dev>
+In-Reply-To: <118725.rc608687121@nixpkgs.nixlore.dev>
+References: <118725@nixpkgs.nixlore.dev> <118725.rc608687121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118738/commits/8a5bae4ef81dfc052d54812fbdb9d1712eb70c4e
-X-GitHub-Login: bfortz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118725#discussion_r608782703
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/solo-python/default.nix b/pkgs/development/python-modules/solo-python/default.nix
+> @@ -11,7 +12,17 @@
+>  , pyusb
+>  , requests
+>  }:
+> -
+> +let
+> +  # https://github.com/solokeys/solo-python/issues/110#issuecomment-802945287
+> +  fido2_0_8_1 = fido2.overridePythonAttrs(oldAttrs: rec {
 
-diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
-index fac816649c7f..28b5ef438e22 100644
---- a/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
-+++ b/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bitwig-studio";
--  version = "3.3.6";
-+  version = "3.3.7";
- 
-   src = fetchurl {
-     url = "https://downloads.bitwig.com/stable/${version}/${pname}-${version}.deb";
--    sha256 = "sha256-k7L6CU2lY9192tfaWtVOxq9BCY7FZZdxmHT8EA+ZFsk=";
-+    sha256 = "13jr45kzv0xjhhqk30qpq793349qyx8jpas4kl6i6bk3xfrd3fbz";
-   };
- 
-   nativeBuildInputs = [ dpkg makeWrapper wrapGAppsHook ];
++1 for making `solo-python` broken for now with nice comment explaining where it should be marked as unbroken again
