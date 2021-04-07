@@ -1,25 +1,49 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] yubikey-manager: 3.1.2 -> 4.0.1
-Date: Wed, 07 Apr 2021 15:52:41 +0000
-Message-ID: <118725.rc608782703@nixpkgs.nixlore.dev>
-In-Reply-To: <118725.rc608687121@nixpkgs.nixlore.dev>
-References: <118725@nixpkgs.nixlore.dev> <118725.rc608687121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flint: 2.5.2 -> 2.7.1
+Date: Wed, 07 Apr 2021 16:07:02 +0000
+Message-ID: <118730.c815036320@nixpkgs.nixlore.dev>
+In-Reply-To: <118730@nixpkgs.nixlore.dev>
+References: <118730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118725#discussion_r608782703
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118730#issuecomment-815036320
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/solo-python/default.nix b/pkgs/development/python-modules/solo-python/default.nix
-> @@ -11,7 +12,17 @@
->  , pyusb
->  , requests
->  }:
-> -
-> +let
-> +  # https://github.com/solokeys/solo-python/issues/110#issuecomment-802945287
-> +  fido2_0_8_1 = fido2.overridePythonAttrs(oldAttrs: rec {
+Result of `nixpkgs-review pr 118730` at 962cac65 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-+1 for making `solo-python` broken for now with nice comment explaining where it should be marked as unbroken again
+  1 package marked as broken and skipped:
+
+- polymake
+
+  7 packages built successfully:
+
+- arb
+- flint
+- pynac
+- python38Packages.symengine
+- python39Packages.symengine
+- singular
+- symengine
+
+--------
+
+Result of `nixpkgs-review pr 118730` at 962cac65 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages skipped due to time constraints:
+
+- polymake
+- sage
+- sageWithDoc
+
+  7 packages built successfully:
+
+- arb
+- flint
+- pynac
+- python38Packages.symengine
+- python39Packages.symengine
+- singular
+- symengine
