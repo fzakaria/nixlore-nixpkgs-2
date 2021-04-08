@@ -1,15 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3-openvino: init at 2021.2
-Date: Wed, 07 Apr 2021 23:12:22 +0000
-Message-ID: <116114.r630781250@nixpkgs.nixlore.dev>
-In-Reply-To: <116114@nixpkgs.nixlore.dev>
-References: <116114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python37Packages.tensorflow-bin_2: fix tensorflow-bin_2 on mac
+Date: Thu, 08 Apr 2021 00:16:59 +0000
+Message-ID: <116496.rc609154267@nixpkgs.nixlore.dev>
+In-Reply-To: <116496.patch.db242e168182@nixpkgs.nixlore.dev>
+References: <116496@nixpkgs.nixlore.dev> <116496.patch.db242e168182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116114#pullrequestreview-630781250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116496#discussion_r609154267
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/google-auth/default.nix b/pkgs/development/python-modules/google-auth/default.nix
+> @@ -1,4 +1,5 @@
+> -{ lib
+> +{stdenv
+
+```suggestion
+{ stdenv
+```
