@@ -1,22 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pythonPackages.jupyterlab:_move_jupyter-packagi?= =?utf-8?q?ng_to_nativeBuildInput=E2=80=A6?=
-Date: Thu, 08 Apr 2021 20:51:30 +0000
-Message-ID: <118847.r631822184@nixpkgs.nixlore.dev>
-In-Reply-To: <118847@nixpkgs.nixlore.dev>
-References: <118847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pyobjc: 7.0.1 -> 7.1
+Date: Thu, 08 Apr 2021 20:53:31 +0000
+Message-ID: <118851.c816186525@nixpkgs.nixlore.dev>
+In-Reply-To: <118851@nixpkgs.nixlore.dev>
+References: <118851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118847#pullrequestreview-631822184
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118851#issuecomment-816186525
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-nixpkgs-review results:
-
-2 packages built:
-python38Packages.jupyterlab python39Packages.jupyterlab
-
-Reviewed-by: bachp <bachp@users.noreply.github.com>
+Ah, this'll have to go against staging since it touches the SDK bits.
