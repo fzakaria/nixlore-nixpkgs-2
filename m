@@ -1,26 +1,33 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] erlang: add updateScript and update versions
-Date: Thu, 08 Apr 2021 23:20:38 +0000
-Message-ID: <118831.rc610192232@nixpkgs.nixlore.dev>
-In-Reply-To: <118831.patch.cbf73f0803ea@nixpkgs.nixlore.dev>
-References: <118831@nixpkgs.nixlore.dev> <118831.patch.cbf73f0803ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] home-assistant: 2021.4.0 -> 2021.4.1
+Date: Thu, 08 Apr 2021 23:22:12 +0000
+Message-ID: <118865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118831#discussion_r610192232
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118865
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/erlang/R19.nix b/pkgs/development/interpreters/erlang/R19.nix
-> @@ -1,8 +1,8 @@
->  { mkDerivation, fetchpatch }:
->  
->  mkDerivation {
-> -  version = "19.3.6.11";
-> -  sha256 = "0b02iv8dly1vkc2xnqqi030sdj34h4gji2h4qgilllajr1f868vm";
-> +  version = "19.3.6.13";
+###### Motivation for this change
 
->error: Package ‘openssl-1.0.2u’ in /nix/store/0va5bxj2948l0y3zihj4j0qd2zh7z8yn-source/pkgs/development/libraries/openssl/default.nix:160 is marked as insecure, refusing to evaluate.
+https://github.com/home-assistant/core/releases/tag/2021.4.1
 
-With `NIXPKGS_ALLOW_INSECURE=1` this builds and works as expected for me on NixOS.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118865
+base-commit: 1ce6b05ea18de429b2ddf06332b99264cdb49bb1
