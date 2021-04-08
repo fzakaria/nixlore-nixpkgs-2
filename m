@@ -1,52 +1,62 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pymazda: 0.0.10 -> 0.1.1
-Date: Thu, 08 Apr 2021 08:20:45 +0000
-Message-ID: <118791.patch.79cb814ec4f7@nixpkgs.nixlore.dev>
-In-Reply-To: <118791@nixpkgs.nixlore.dev>
-References: <118791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] libvpx: 1.9.0 -> 1.10.0
+Date: Thu, 08 Apr 2021 08:32:56 +0000
+Message-ID: <118783.c815568023@nixpkgs.nixlore.dev>
+In-Reply-To: <118783@nixpkgs.nixlore.dev>
+References: <118783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118791/commits/79cb814ec4f7d3c7984a6d66bf76d662a41ca03f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118783#issuecomment-815568023
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymazda/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 118783` at 12e8ff8e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pymazda/default.nix b/pkgs/development/python-modules/pymazda/default.nix
-index 8b390ac12faf..77d4f175273b 100644
---- a/pkgs/development/python-modules/pymazda/default.nix
-+++ b/pkgs/development/python-modules/pymazda/default.nix
-@@ -1,22 +1,25 @@
- { lib
- , aiohttp
- , buildPythonPackage
-+, cryptography
- , fetchPypi
--, pycryptodome
- , pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "pymazda";
--  version = "0.0.10";
-+  version = "0.1.1";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-sJj4RkVaELNitcz1H8YitNgIx4f35WeQf7M5miYD5yI=";
-+    sha256 = "sha256-Z0sRfLkOxYmPDZiSKqqbd68dcTDU+x8QhPe/Oo43KEA=";
-   };
- 
--  propagatedBuildInputs = [ aiohttp pycryptodome ];
-+  propagatedBuildInputs = [
-+    aiohttp
-+    cryptography
-+  ];
- 
-   # Project has no tests
-   doCheck = false;
+  176 packages marked as broken and skipped:
+
+- aldor
+- apostrophe
+- avxsynth
+- clickshare-csc1
+- foo-yc20
+- frogatto
+- gnome3.gnome-books
+- gnome3.gnome-documents
+- gnunet-gtk
+- grass
+- ...
+
+  1399 packages skipped due to time constraints:
+
+- DisnixWebService
+- MIDIVisualizer
+- Sylk
+- acoustidFingerprinter
+- adapta-gtk-theme
+- adoptopenjdk-icedtea-web
+- aegisub
+- ahoviewer
+- airtame
+- alarm-clock-applet
+- ...
+
+  16 packages built successfully:
+
+- chromaprint
+- ffmpeg (ffmpeg_4)
+- ffmpeg_3 (ffmpeg_3_4)
+- harvid
+- keyfinder-cli
+- libtoxcore (libtoxcore_0_2)
+- libvpx
+- navidrome
+- python38Packages.ha-ffmpeg
+- python38Packages.pyacoustid
+- youtube-dl (python38Packages.youtube-dl)
+- ratox
+- roon-server
+- togglesg-download
+- unpaper
+- yle-dl
