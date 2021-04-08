@@ -1,33 +1,31 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] codeowners: add marsam to Ruby and PostgreSQL
-Date: Thu, 08 Apr 2021 04:42:55 +0000
-Message-ID: <118776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] bundix: add marsam to maintainers
+Date: Thu, 08 Apr 2021 04:42:56 +0000
+Message-ID: <118776.patch.e36ce4359fd5@nixpkgs.nixlore.dev>
+In-Reply-To: <118776@nixpkgs.nixlore.dev>
+References: <118776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118776/commits/e36ce4359fd56ac061bf3524f7e55408a20db1a1
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I've been using and maintaining these packages a few years, so I'd appreciate to be added as codeowner
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118776
-base-commit: a634ea874acffbd49b315bded6a531d9d76d13f8
+ pkgs/development/ruby-modules/bundix/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/ruby-modules/bundix/default.nix b/pkgs/development/ruby-modules/bundix/default.nix
+index 4eb06f76abaf..17f5d6553f68 100644
+--- a/pkgs/development/ruby-modules/bundix/default.nix
++++ b/pkgs/development/ruby-modules/bundix/default.nix
+@@ -38,7 +38,7 @@ buildRubyGem rec {
+     '';
+     homepage = "https://github.com/manveru/bundix";
+     license = "MIT";
+-    maintainers = with lib.maintainers; [ manveru zimbatm ];
++    maintainers = with lib.maintainers; [ manveru marsam zimbatm ];
+     platforms = lib.platforms.all;
+   };
+ }
