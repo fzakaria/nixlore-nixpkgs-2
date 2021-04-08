@@ -1,13 +1,13 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] sway: 1.5 -> 1.6; wlroots: 1.12 -> 1.13
-Date: Thu, 08 Apr 2021 15:04:42 +0000
-Message-ID: <116544.rc609800382@nixpkgs.nixlore.dev>
+Date: Thu, 08 Apr 2021 15:07:14 +0000
+Message-ID: <116544.rc609802994@nixpkgs.nixlore.dev>
 In-Reply-To: <116544.rc609765108@nixpkgs.nixlore.dev>
 References: <116544@nixpkgs.nixlore.dev> <116544.rc609765108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116544#discussion_r609800382
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116544#discussion_r609802994
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    extend (_: _: { wlroots = wlroots_0_12; });
 > +  wayfirePlugins = callPackage ../applications/window-managers/wayfire/plugins.nix {
 
-Hmm, now it still says 
-
-```
-1 package removed:
-wf-shell (†0.7.0)
-```
-
-Not sure why...
+It still missing for `wayfirePlugins` (will appear as `wayfireApplications-unwrapped.wayfirePlugins.wf-shell` in the search). Then it should work.
