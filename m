@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Move TODO aliases to aliases.nix
-Date: Thu, 08 Apr 2021 11:36:11 +0000
-Message-ID: <116335.c815691308@nixpkgs.nixlore.dev>
-In-Reply-To: <116335@nixpkgs.nixlore.dev>
-References: <116335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] discourse: Add package and NixOS module
+Date: Thu, 08 Apr 2021 12:19:49 +0000
+Message-ID: <116074.merged.1617884389@nixpkgs.nixlore.dev>
+In-Reply-To: <116074@nixpkgs.nixlore.dev>
+References: <116074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116335#issuecomment-815691308
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116074
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#118805
+Merged into master as 5a1bd5ff6600ab22c29bff3151c9084bdfbc92ee.
