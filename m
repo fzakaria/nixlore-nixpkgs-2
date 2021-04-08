@@ -1,33 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: error out if enabled component test does not exist
-Date: Thu, 08 Apr 2021 07:30:21 +0000
-Message-ID: <118703.rc609396727@nixpkgs.nixlore.dev>
-In-Reply-To: <118703.rc609149815@nixpkgs.nixlore.dev>
-References: <118703@nixpkgs.nixlore.dev> <118703.rc609149815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cue: 0.2.2 -> 0.3.0
+Date: Thu, 08 Apr 2021 07:39:27 +0000
+Message-ID: <118782.c815530146@nixpkgs.nixlore.dev>
+In-Reply-To: <118782@nixpkgs.nixlore.dev>
+References: <118782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118703#discussion_r609396727
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118782#issuecomment-815530146
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-> @@ -383,6 +383,14 @@ in with py.pkgs; buildPythonApplication rec {
-> [...]
->      mkdir /build/media
-> +
-> +    # error out when component test directory is missing, otherwise hidden by xdist execution :(
-> +    for component in ${lib.concatStringsSep " " (map lib.escapeShellArg componentTests)}; do
-> +      test -d "tests/components/$component" || {
-> +        >2& echo "ERROR: Tests for component '$component' were enabled, but they do not exist!"
-> +        exit 1
-> +      }
+Result of `nixpkgs-review pr 118782` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-if support running multiple commands without using {}.
-```bash
-      if [[ ! -d tests/components/$component ]]; then
-        >2& echo "ERROR: Tests for component '$component' were enabled, but they do not exist!"
-        exit 1
-      fi
+  1 package built:
+
+- cue
+
+Did a basic test:
+```
+$ cue version
+cue version 0.3.0 darwin/amd64
 ```
