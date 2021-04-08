@@ -1,40 +1,33 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metadata-cleaner: 1.0.3 -> 1.0.4
-Date: Thu, 08 Apr 2021 13:25:03 +0000
-Message-ID: <118812.patch.fc8324445581@nixpkgs.nixlore.dev>
-In-Reply-To: <118812@nixpkgs.nixlore.dev>
-References: <118812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] agate: 3.0.1 -> 3.0.2
+Date: Thu, 08 Apr 2021 13:25:05 +0000
+Message-ID: <118813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118812/commits/fc8324445581203261a9e1364311d20fa151278d
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118813
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/metadata-cleaner/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/metadata-cleaner/default.nix b/pkgs/applications/misc/metadata-cleaner/default.nix
-index de715bf315fc..b1b77a53ea00 100644
---- a/pkgs/applications/misc/metadata-cleaner/default.nix
-+++ b/pkgs/applications/misc/metadata-cleaner/default.nix
-@@ -17,7 +17,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "metadata-cleaner";
--  version = "1.0.3";
-+  version = "1.0.4";
- 
-   format = "other";
- 
-@@ -25,7 +25,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "rmnvgr";
-     repo = "metadata-cleaner";
-     rev = "v${version}";
--    sha256 = "06dzfcnjb1xd8lk0r7bi4i784gfj8r7habbjbk2c4vn2847v71lf";
-+    sha256 = "sha256-F/xh4dFX7W50kFzpWpGKyMUhxOlDO3WDXBzXVsDViY8=";
-   };
- 
-   nativeBuildInputs = [
+Bump agate to 3.0.2
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118813
+base-commit: a5f6343808293cb77a2f6f735bce0442d13a0999
