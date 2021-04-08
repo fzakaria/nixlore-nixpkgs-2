@@ -1,40 +1,19 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] document packagekit
-Date: Thu, 08 Apr 2021 01:25:33 +0000
-Message-ID: <118773.patch.b7f5bc61f3ba@nixpkgs.nixlore.dev>
-In-Reply-To: <118773@nixpkgs.nixlore.dev>
-References: <118773@nixpkgs.nixlore.dev>
+Subject: Re: Deselect specific test case in specific file using pytestCheckHook
+Date: Thu, 08 Apr 2021 01:30:28 +0000
+Message-ID: <118770.c815380941@nixpkgs.nixlore.dev>
+In-Reply-To: <118770@nixpkgs.nixlore.dev>
+References: <118770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118773/commits/b7f5bc61f3bafa12c005a55f06aeef2ff76f2683
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118770#issuecomment-815380941
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2105.xml | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+> Is there a need for this option outside of home-assistant? I can't remember seeing deselect anywhere in nixpkgs yet and right now we would just disable all tests with that name ignoring the extra ones.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
-index ba42601096b2..446e26bd1f0c 100644
---- a/nixos/doc/manual/release-notes/rl-2105.xml
-+++ b/nixos/doc/manual/release-notes/rl-2105.xml
-@@ -83,6 +83,17 @@
-      further details.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+     The <option>services.packagekit.backend</option> option has been removed as
-+     it only supported a single setting which would always be the default.
-+     Instead new <link
-+     xlink:href="https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md">RFC
-+     0042</link> compliant <xref linkend="opt-services.packagekit.settings"/>
-+     and <xref linkend="opt-services.packagekit.vendorSettings"/> options have
-+     been introduced.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- 
+It is unclear to me how many tests we have accidentally disabled, because they share the same name, but there is certainly `n > 1` within nixpkgs.
+
+People most likely jump onto the `disabledTests` or, before that existed, the `-k test_foo` bandwagon without thinking too much about the possible side-effects.
