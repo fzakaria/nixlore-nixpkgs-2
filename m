@@ -1,36 +1,27 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "eyjhb" <eyjhbb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texlive: 2020.20210109 -> 20210408
-Date: Thu, 08 Apr 2021 17:19:22 +0000
-Message-ID: <118834@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlive: 2020.20210109 -> 20210408
+Date: Thu, 08 Apr 2021 17:19:23 +0000
+Message-ID: <118834.patch.422ad2a30846@nixpkgs.nixlore.dev>
+In-Reply-To: <118834@nixpkgs.nixlore.dev>
+References: <118834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118834/commits/422ad2a3084617875fe996f77dc0a6217e93d47f
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Wanted to get moderncv with Gitlab support.....
-
-Everything compiles, as that is needed to get all the hashes etc..
-
-Works fine, would not recompile it again (not fun).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118834
-base-commit: c6bd90d48fbb60297c9406edc1693b7aa66cd33b
+ .../tools/typesetting/tex/texlive/default.nix |    4 +-
+ .../typesetting/tex/texlive/fixedHashes.nix   | 1630 ++++----
+ pkgs/tools/typesetting/tex/texlive/pkgs.nix   | 3397 ++++++++++-------
+ 3 files changed, 2830 insertions(+), 2201 deletions(-)
+
+[nixlore: this patch is 590063 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+diff --git a/pkgs/tools/typesetting/tex/texlive/fixedHashes.nix b/pkgs/tools/typesetting/tex/texlive/fixedHashes.nix
+diff --git a/pkgs/tools/typesetting/tex/texlive/pkgs.nix b/pkgs/tools/typesetting/tex/texlive/pkgs.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/422ad2a3084617875fe996f77dc0a6217e93d47f.patch
