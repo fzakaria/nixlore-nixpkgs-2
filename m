@@ -1,36 +1,26 @@
-From: "ajs124" <git@ajs124.de>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 1.30.0 -> 1.31.0
-Date: Thu, 08 Apr 2021 23:17:53 +0000
-Message-ID: <118864.patch.3fca2338d85b@nixpkgs.nixlore.dev>
-In-Reply-To: <118864@nixpkgs.nixlore.dev>
-References: <118864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] erlang: add updateScript and update versions
+Date: Thu, 08 Apr 2021 23:20:38 +0000
+Message-ID: <118831.rc610192232@nixpkgs.nixlore.dev>
+In-Reply-To: <118831.patch.cbf73f0803ea@nixpkgs.nixlore.dev>
+References: <118831@nixpkgs.nixlore.dev> <118831.patch.cbf73f0803ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118864/commits/3fca2338d85b893e3cce50c9f521a13c5e79a01e
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118831#discussion_r610192232
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/matrix-synapse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/interpreters/erlang/R19.nix b/pkgs/development/interpreters/erlang/R19.nix
+> @@ -1,8 +1,8 @@
+>  { mkDerivation, fetchpatch }:
+>  
+>  mkDerivation {
+> -  version = "19.3.6.11";
+> -  sha256 = "0b02iv8dly1vkc2xnqqi030sdj34h4gji2h4qgilllajr1f868vm";
+> +  version = "19.3.6.13";
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 468c46b12695..c41c6cbdab1a 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -12,11 +12,11 @@ let
- in
- buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.30.0";
-+  version = "1.31.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1ca69v479537bbj2hjliwk9zzy9fqqsf7fm188k6xxj0a37q9y41";
-+    sha256 = "0yr1lij66s9sc6razzjr9r6xvl462ff31xg0a3m7ys2f9zzrms0v";
-   };
- 
-   patches = [
+>error: Package ‘openssl-1.0.2u’ in /nix/store/0va5bxj2948l0y3zihj4j0qd2zh7z8yn-source/pkgs/development/libraries/openssl/default.nix:160 is marked as insecure, refusing to evaluate.
+
+With `NIXPKGS_ALLOW_INSECURE=1` this builds and works as expected for me on NixOS.
