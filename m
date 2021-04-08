@@ -1,19 +1,33 @@
-From: "drodriguez" <drodriguez@users.noreply.github.com>
+From: "davegallant" <davegallant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: Fix Darwin SDK module
-Date: Thu, 08 Apr 2021 17:09:41 +0000
-Message-ID: <118781.c815992828@nixpkgs.nixlore.dev>
-In-Reply-To: <118781@nixpkgs.nixlore.dev>
-References: <118781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] awscli2: 2.1.29 -> 2.1.35
+Date: Thu, 08 Apr 2021 17:10:01 +0000
+Message-ID: <118832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118781#issuecomment-815992828
-X-GitHub-Login: drodriguez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118832
+X-GitHub-Login: davegallant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would it not work to just add `dontFixCmake = true;` for the relevant derivation?
+###### Motivation for this change
 
-I am not trying to build other derivation. I am trying to use CMake to build an external project (not a Nix package). Imagine a library targeted to iOS: CMake supports using the Darwin SDKs to compile for those targets, but the replacement done by the Nix packaging breaks that support. `dontFixCmake` is something that works inside Nix, but I cannot apply it outside, it only applies when doing `cmakeConfigurePhase`, which is what other packages do.
+https://aws.amazon.com/about-aws/whats-new/2021/03/amazon-ecs-now-allows-you-to-execute-commands-in-a-container-running-on-amazon-ec2-or-aws-fargate/
 
-I will add that comment shortly. I was thinking in adding it, but it finished building successfully last night and I wasn't thinking clearly.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118832
+base-commit: c6bd90d48fbb60297c9406edc1693b7aa66cd33b
