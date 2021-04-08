@@ -1,32 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python3Packages.pyxbe: init at 0.0.2, python3Packages.angr: init at 9.0.5739
-Date: Tue, 06 Apr 2021 20:26:37 +0000
-Message-ID: <112434.c814416729@nixpkgs.nixlore.dev>
-In-Reply-To: <112434@nixpkgs.nixlore.dev>
-References: <112434@nixpkgs.nixlore.dev>
+Date: Thu, 08 Apr 2021 20:09:28 +0000
+Message-ID: <112434.rc610062021@nixpkgs.nixlore.dev>
+In-Reply-To: <112434.patch.b2ca9d14afc1@nixpkgs.nixlore.dev>
+References: <112434@nixpkgs.nixlore.dev> <112434.patch.b2ca9d14afc1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112434#issuecomment-814416729
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112434#discussion_r610062021
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112434` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/pyxbe/default.nix b/pkgs/development/python-modules/pyxbe/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +, fetchFromGitHub
+> +, pytestCheckHook
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "pyxbe";
+> +  version = "20210110-${lib.strings.substring 0 7 rev}";
+> +  rev = "a7ae1bb21b02a57783831eb080c1edbafaad1d5d";
 
-  14 packages built:
-
-- python38Packages.ailment
-- python38Packages.angr
-- python38Packages.archinfo
-- python38Packages.claripy
-- python38Packages.cle
-- python38Packages.pyvex
-- python38Packages.pyxbe
-- python39Packages.ailment
-- python39Packages.angr
-- python39Packages.archinfo
-- python39Packages.claripy
-- python39Packages.cle
-- python39Packages.pyvex
-- python39Packages.pyxbe
+```suggestion
+  version = "unstable-2021-01-10";
+```
