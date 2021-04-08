@@ -1,18 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pytorch: don't install test binaries
-Date: Thu, 08 Apr 2021 19:10:08 +0000
-Message-ID: <118818.c816077642@nixpkgs.nixlore.dev>
-In-Reply-To: <118818@nixpkgs.nixlore.dev>
-References: <118818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{panel,bokeh}: update packages
+Date: Thu, 08 Apr 2021 19:11:05 +0000
+Message-ID: <118737.merged.1617909065@nixpkgs.nixlore.dev>
+In-Reply-To: <118737@nixpkgs.nixlore.dev>
+References: <118737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118818#issuecomment-816077642
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118737
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-du -sh /nix/store/3jgj6mi7dpqqfiax81a1x8mv125nrj56-python3.8-pytorch-1.8.1/lib/python3.8/site-packages/torch/test
-113M    /nix/store/3jgj6mi7dpqqfiax81a1x8mv125nrj56-python3.8-pytorch-1.8.1/lib/python3.8/site-packages/torch/test
-```
+Merged into master as 4117f541ccaaa8db08d87f319555ccbcb1827c88.
