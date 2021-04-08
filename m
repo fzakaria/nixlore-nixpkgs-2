@@ -1,27 +1,32 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] place-cursor-at: init at 1.0.1
-Date: Thu, 08 Apr 2021 21:54:13 +0000
-Message-ID: <118845.rc610140227@nixpkgs.nixlore.dev>
-In-Reply-To: <118845.rc610101961@nixpkgs.nixlore.dev>
-References: <118845@nixpkgs.nixlore.dev> <118845.rc610101961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pyobjc: repackage 7.1
+Date: Thu, 08 Apr 2021 21:55:19 +0000
+Message-ID: <118854.rc610140756@nixpkgs.nixlore.dev>
+In-Reply-To: <118854.patch.28f7cbd82337@nixpkgs.nixlore.dev>
+References: <118854@nixpkgs.nixlore.dev> <118854.patch.28f7cbd82337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118845#discussion_r610140227
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118854#discussion_r610140756
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/place-cursor-at/default.nix b/pkgs/applications/misc/place-cursor-at/default.nix
-> @@ -0,0 +1,14 @@
+> diff --git a/pkgs/development/python-modules/pyobjc/default.nix b/pkgs/development/python-modules/pyobjc/default.nix
+> @@ -1,22 +1,476 @@
 > [...]
-> +    owner = "unclechu";
-> +    repo = "place-cursor-at";
-> +    rev = "v${version}";
-> +    sha256 = "1kryqcjnj33v6dva8nfb46qjw7ar9x7lhrns1ncns53xy2mdl9f0";
-> +  };
-> +in
+> +    pythonModuleName = if name == "pyobjc-core" then "objc" else lib.removePrefix "pyobjc-framework-" name;
+> +  in buildPythonPackage {
+> +    pname = name;
+> +    inherit version src;
 > +
-> +callPackage src {}
+> +    sourceRoot = "${src.name}/${name}";
+> +    propagatedBuildInputs = deps ++ lib.optional (!skipCoreDep) modules.pyobjc-core;
+> +    buildInputs = frameworkInputs ++ buildInputs ++ [ libobjc frameworks.Foundation ];
 
-@sternenseemann It’s now fixed. Please check.
+```suggestion
+    buildInputs = frameworkInputs ++ buildInputs ++ [ frameworks.Foundation ];
+```
+When I packaged it none of the packages depended on libobjc. I am pretty sure it needs to be added to the Frameworks itself to solve the compile errors.
+
+Foundation is not required for all Packages but most so I think it is fine to just add it to everything.
