@@ -1,15 +1,21 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] discourse: Add package and NixOS module
-Date: Thu, 08 Apr 2021 12:19:49 +0000
-Message-ID: <116074.merged.1617884389@nixpkgs.nixlore.dev>
-In-Reply-To: <116074@nixpkgs.nixlore.dev>
-References: <116074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-media-sdk: 20.4.1 -> 20.5.1
+Date: Thu, 08 Apr 2021 15:04:19 +0000
+Message-ID: <116190.c815898435@nixpkgs.nixlore.dev>
+In-Reply-To: <116190@nixpkgs.nixlore.dev>
+References: <116190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116074
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116190#issuecomment-815898435
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a1bd5ff6600ab22c29bff3151c9084bdfbc92ee.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
