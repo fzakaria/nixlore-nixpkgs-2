@@ -1,18 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.h5py: 3.1.0 -> 3.2.1
-Date: Thu, 08 Apr 2021 21:42:57 +0000
-Message-ID: <118844.c816240061@nixpkgs.nixlore.dev>
-In-Reply-To: <118844@nixpkgs.nixlore.dev>
-References: <118844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pyobjc: repackage 7.1
+Date: Thu, 08 Apr 2021 21:43:25 +0000
+Message-ID: <118854.rc610133405@nixpkgs.nixlore.dev>
+In-Reply-To: <118854.patch.28f7cbd82337@nixpkgs.nixlore.dev>
+References: <118854@nixpkgs.nixlore.dev> <118854.patch.28f7cbd82337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118844#issuecomment-816240061
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118854#discussion_r610133405
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`hickle` want [`h5py<3.0.0`](https://github.com/telegraphic/hickle/blob/master/requirements.txt).
-```bash
-  ERROR: Could not find a version that satisfies the requirement h5py<3.0.0,>=2.8.0 (from hickle)
+> diff --git a/pkgs/development/python-modules/pyobjc/default.nix b/pkgs/development/python-modules/pyobjc/default.nix
+> @@ -1,22 +1,476 @@
+> [...]
+> +  pname = "pyobjc";
+> +  inherit version meta src;
+> +
+> +  sourceRoot = "${src.name}/pyobjc";
+> +  buildInputs = [ packaging ];
+> +  propagatedBuildInputs = builtins.attrValues modules;
+> +
+> +  doCheck = false;
+
+```suggestion
+  # pyobjc has no tests and the subpackages tests depend on the SDK version and running services and though sometimes break in strange ways
+  doCheck = false;
 ```
