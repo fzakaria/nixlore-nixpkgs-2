@@ -1,34 +1,115 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] foxotron: init at 2021-03-12
-Date: Thu, 08 Apr 2021 12:16:34 +0000
-Message-ID: <118807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] foxotron: init at 2021-03-12
+Date: Thu, 08 Apr 2021 12:16:35 +0000
+Message-ID: <118807.patch.66be5560298f@nixpkgs.nixlore.dev>
+In-Reply-To: <118807@nixpkgs.nixlore.dev>
+References: <118807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118807/commits/66be5560298f6c7ae9799202d891d967daa74b25
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Package [Foxotron](https://github.com/Gargaj/Foxotron), a Public Domain 3D model viewer created & used for Revision 2021's 3D Graphics Competition.
-
-![grafik](https://user-images.githubusercontent.com/23431373/114024692-a5c96680-9874-11eb-991b-585964be3f70.png)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118807
-base-commit: 08546595671398eb7939eb5865d111351c546cf1
+ .../graphics/foxotron/default.nix             | 74 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +
+ 2 files changed, 78 insertions(+)
+ create mode 100644 pkgs/applications/graphics/foxotron/default.nix
+
+diff --git a/pkgs/applications/graphics/foxotron/default.nix b/pkgs/applications/graphics/foxotron/default.nix
+new file mode 100644
+index 000000000000..71adfe0d2dba
+--- /dev/null
++++ b/pkgs/applications/graphics/foxotron/default.nix
+@@ -0,0 +1,74 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, nix-update-script
++, cmake
++, pkg-config
++, makeWrapper
++, zlib
++, libX11
++, libXrandr
++, libXinerama
++, libXcursor
++, libXi
++, libXext
++, libGLU
++, alsaLib
++, fontconfig
++, AVFoundation
++, Carbon
++, Cocoa
++, CoreAudio
++, Kernel
++, OpenGL
++}:
++
++stdenv.mkDerivation rec {
++  pname = "foxotron";
++  version = "2021-03-12";
++
++  src = fetchFromGitHub {
++    owner = "Gargaj";
++    repo = "Foxotron";
++    rev = version;
++    fetchSubmodules = true;
++    sha256 = "1finvbs3pbfyvm525blwgwl5jci2zjxb1923i0cm8rmf7wasaapb";
++  };
++
++  nativeBuildInputs = [ cmake pkg-config makeWrapper ];
++
++  buildInputs = [ zlib ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [ libX11 libXrandr libXinerama libXcursor libXi libXext alsaLib fontconfig libGLU ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [ AVFoundation Carbon Cocoa CoreAudio Kernel OpenGL ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/{bin,lib/foxotron}
++    cp -R ${lib.optionalString stdenv.hostPlatform.isDarwin "Foxotron.app/Contents/MacOS/"}Foxotron \
++      ../{config.json,Shaders,Skyboxes} $out/lib/foxotron/
++    wrapProgram $out/lib/foxotron/Foxotron \
++      --run "cd $out/lib/foxotron"
++    ln -s $out/{lib/foxotron,bin}/Foxotron
++
++    runHook postInstall
++  '';
++
++  passthru = {
++    updateScript = nix-update-script {
++      attrPath = pname;
++    };
++  };
++
++  meta = with lib; {
++    description = "General purpose model viewer";
++    longDescription = ''
++      ASSIMP based general purpose model viewer ("turntable") created for the
++      Revision 2021 3D Graphics Competition.
++    '';
++    homepage = "https://github.com/Gargaj/Foxotron";
++    license = licenses.publicDomain;
++    maintainers = with maintainers; [ OPNA2608 ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 30ed47709050..99ebbc0a77bb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22959,6 +22959,10 @@ in
+     inherit buildPythonApplication;
+   };
+ 
++  foxotron = callPackage ../applications/graphics/foxotron {
++    inherit (darwin.apple_sdk.frameworks) AVFoundation Carbon Cocoa CoreAudio Kernel OpenGL;
++  };
++
+   foxtrotgps = callPackage ../applications/misc/foxtrotgps { };
+ 
+   fractal = callPackage ../applications/networking/instant-messengers/fractal { };
