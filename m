@@ -1,36 +1,31 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.speedtest-cli: 2.1.2 -> 2.1.3
-Date: Thu, 08 Apr 2021 23:22:14 +0000
-Message-ID: <118865.patch.67b7e63d41f6@nixpkgs.nixlore.dev>
-In-Reply-To: <118865@nixpkgs.nixlore.dev>
-References: <118865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kid3: 3.8.5 -> 3.8.6
+Date: Thu, 08 Apr 2021 23:22:50 +0000
+Message-ID: <118866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118865/commits/67b7e63d41f683cf7fcb87cdff6fc93886680c29
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118866
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/speedtest-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/speedtest-cli/default.nix b/pkgs/development/python-modules/speedtest-cli/default.nix
-index 7476a54a98bd..b4842a547610 100644
---- a/pkgs/development/python-modules/speedtest-cli/default.nix
-+++ b/pkgs/development/python-modules/speedtest-cli/default.nix
-@@ -7,11 +7,11 @@
- # required for home-assistant
- buildPythonPackage rec {
-   pname = "speedtest-cli";
--  version = "2.1.2";
-+  version = "2.1.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0m1fpsb318mrpliw026a7nhx8iky306rmfi565734k7r49i3h7fg";
-+    sha256 = "1w4h7m0isbvfy4zx6m5j4594p5y4pjbpzsr0h4yzmdgd7hip69sy";
-   };
- 
-   # tests require working internet connection
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118866
+base-commit: 1ce6b05ea18de429b2ddf06332b99264cdb49bb1
