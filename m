@@ -1,23 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant: 2021.3.4 -> 2021.4.0
-Date: Thu, 08 Apr 2021 00:06:04 +0000
-Message-ID: <118758.c815349101@nixpkgs.nixlore.dev>
-In-Reply-To: <118758@nixpkgs.nixlore.dev>
-References: <118758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] foxitreader: init at 2.4.4.0911
+Date: Thu, 08 Apr 2021 00:06:59 +0000
+Message-ID: <118769.rc609151120@nixpkgs.nixlore.dev>
+In-Reply-To: <118769.patch.73d596e3f7cd@nixpkgs.nixlore.dev>
+References: <118769@nixpkgs.nixlore.dev> <118769.patch.73d596e3f7cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118758#issuecomment-815349101
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118769#discussion_r609151120
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-=========================== short test summary info ============================
-FAILED tests/util/test_package.py::test_check_package_version_does_not_match
-FAILED tests/components/litterrobot/test_sensor.py::test_waste_drawer_sensor[pyloop]
-FAILED tests/components/litterrobot/test_sensor.py::test_sleep_time_sensor_with_none_state[pyloop]
-FAILED tests/components/screenlogic/test_config_flow.py::test_form_cannot_connect[pyloop]
-ERROR tests/components/litterrobot/test_vacuum.py::test_vacuum_with_error[pyloop]
-= 4 failed, 7763 passed, 5 skipped, 3371 warnings, 1 error in 495.78s (0:08:15) =
+> diff --git a/pkgs/applications/misc/foxitreader/default.nix b/pkgs/applications/misc/foxitreader/default.nix
+> @@ -0,0 +1,72 @@
+> +{ mkDerivation, lib, fetchzip, libarchive, patchelf, autoPatchelfHook, libsecret, libGL, zlib, openssl, qtbase, qtwebkit, qtxmlpatterns }:
+> +
+> +mkDerivation rec {
+> +  pname = "foxitreader";
+> +
+> +  version = "2.4.4.0911";
+> +  src = fetchzip {
+
+```suggestion
+  pname = "foxitreader";
+  version = "2.4.4.0911";
+  
+  src = fetchzip {
 ```
