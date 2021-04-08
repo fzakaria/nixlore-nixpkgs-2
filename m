@@ -1,39 +1,48 @@
 From: "Pierre Labadens" <labadens.pierre@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add plabadens
-Date: Thu, 08 Apr 2021 21:40:42 +0000
-Message-ID: <118857.patch.f55d36505841@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] free42: 3.0.1 -> 3.0.2
+Date: Thu, 08 Apr 2021 21:40:43 +0000
+Message-ID: <118857.patch.c60e80494b4f@nixpkgs.nixlore.dev>
 In-Reply-To: <118857@nixpkgs.nixlore.dev>
 References: <118857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118857/commits/f55d365058411f6aa34aedb50ffd69876e54e8d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118857/commits/c60e80494b4f7e1aea680fd540319524b600d114
 X-GitHub-Login: plabadens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Add plabadens as a maintainer.
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/applications/misc/free42/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7eaed583f78a..c616567ba264 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7631,6 +7631,16 @@
-     githubId = 610615;
-     name = "Chih-Mao Chen";
+diff --git a/pkgs/applications/misc/free42/default.nix b/pkgs/applications/misc/free42/default.nix
+index 51867a6acee7..4ae1e8aede8e 100644
+--- a/pkgs/applications/misc/free42/default.nix
++++ b/pkgs/applications/misc/free42/default.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "free42";
+-  version = "3.0.1";
++  version = "3.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "thomasokken";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-Htk2NHgYVL622URx67BUtounAUopLTahaSqfAqd3+ZI=";
++    sha256 = "sha256-dU8c+tpt+4nCWQj3P2rl6CJNtWFcXaYb3ZESg8hAllQ=";
    };
-+  plabadens = {
-+    name = "Pierre Labadens";
-+    email = "labadens.pierre+nixpkgs@gmail.com";
-+    github = "plabadens";
-+    githubId = 4303706;
-+    keys = [{
-+      longkeyid = "rsa2048/0xF55814E4D6874375";
-+      fingerprint = "B00F E582 FD3F 0732 EA48  3937 F558 14E4 D687 4375";
-+    }];
-+  };
-   plchldr = {
-     email = "mail@oddco.de";
-     github = "plchldr";
+ 
+   nativeBuildInputs = [ copyDesktopItems pkg-config ];
+@@ -84,7 +84,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/thomasokken/free42";
+     description = "A software clone of HP-42S Calculator";
+     license = licenses.gpl2Only;
+-    maintainers = with maintainers; [ AndersonTorres ];
++    maintainers = with maintainers; [ AndersonTorres plabadens ];
+     platforms = with platforms; unix;
+   };
+ }
