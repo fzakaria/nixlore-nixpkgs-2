@@ -1,27 +1,33 @@
-From: "ribose-jeffreylau" <ribose-jeffreylau@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rnp: init at 0.15.1
-Date: Thu, 08 Apr 2021 04:18:11 +0000
-Message-ID: <118744.rc609277403@nixpkgs.nixlore.dev>
-In-Reply-To: <118744.rc609081364@nixpkgs.nixlore.dev>
-References: <118744@nixpkgs.nixlore.dev> <118744.rc609081364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] codeowners: add marsam to Ruby and PostgreSQL
+Date: Thu, 08 Apr 2021 04:42:55 +0000
+Message-ID: <118776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118744#discussion_r609277403
-X-GitHub-Login: ribose-jeffreylau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118776
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/rnp/default.nix b/pkgs/tools/security/rnp/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  };
-> +
-> +  buildInputs = [ zlib bzip2 json_c botan2 ];
-> +
-> +  cmakeFlags = [
-> +    "-DCMAKE_INSTALL_PREFIX=${placeholder "out"}"
-> +    "-DBUILD_SHARED_LIBS=on"
-> +    "-DBUILD_TESTING=off"
+###### Motivation for this change
 
-Running tests would involve fetching various things like `googletest` from the Internet, so it's not as straightforward as we'd like.
+I've been using and maintaining these packages a few years, so I'd appreciate to be added as codeowner
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118776
+base-commit: a634ea874acffbd49b315bded6a531d9d76d13f8
