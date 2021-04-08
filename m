@@ -1,38 +1,77 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.webexteamssdk: init at 1.6
-Date: Thu, 08 Apr 2021 12:40:47 +0000
-Message-ID: <118809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.webexteamssdk: init at 1.6
+Date: Thu, 08 Apr 2021 12:40:48 +0000
+Message-ID: <118809.patch.4dc34642e366@nixpkgs.nixlore.dev>
+In-Reply-To: <118809@nixpkgs.nixlore.dev>
+References: <118809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118809/commits/4dc34642e3667e2e009ef833b35235c9bb08c4d0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python module for Webex Teams APIs
-
-https://github.com/CiscoDevNet/webexteamssdk
-
-This is a Home Assistant dependency.
-
-There are no tests available (thanks @mweinelt for checking).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118809
-base-commit: 41d8ec87b2429177dcc053977f225a2979271057
+ .../python-modules/webexteamssdk/default.nix  | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/webexteamssdk/default.nix
+
+diff --git a/pkgs/development/python-modules/webexteamssdk/default.nix b/pkgs/development/python-modules/webexteamssdk/default.nix
+new file mode 100644
+index 000000000000..21c9e352bf0d
+--- /dev/null
++++ b/pkgs/development/python-modules/webexteamssdk/default.nix
+@@ -0,0 +1,38 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, future
++, pyjwt
++, requests
++, requests_toolbelt
++}:
++
++buildPythonPackage rec {
++  pname = "webexteamssdk";
++  version = "1.6";
++
++  src = fetchFromGitHub {
++    owner = "CiscoDevNet";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0bw28ag1iqyqlxz83m4qb3r94kipv5mpf3bsvc8zv5vh4dv52bp2";
++  };
++
++  propagatedBuildInputs = [
++    future
++    pyjwt
++    requests
++    requests_toolbelt
++  ];
++
++  # Tests require a Webex Teams test domain
++  doCheck = false;
++  pythonImportsCheck = [ "webexteamssdk" ];
++
++  meta = with lib; {
++    description = "Python module for Webex Teams APIs";
++    homepage = "https://github.com/CiscoDevNet/webexteamssdk";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7489fc234387..7d22f221412c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8834,6 +8834,8 @@ in {
+ 
+   webencodings = callPackage ../development/python-modules/webencodings { };
+ 
++  webexteamssdk = callPackage ../development/python-modules/webexteamssdk { };
++
+   webhelpers = callPackage ../development/python-modules/webhelpers { };
+ 
+   webob = callPackage ../development/python-modules/webob { };
