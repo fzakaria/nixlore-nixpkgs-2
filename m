@@ -1,15 +1,15 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] perlPackages.LaTeXML: make into a texlive package
-Date: Thu, 08 Apr 2021 12:48:42 +0000
-Message-ID: <118743.r631153088@nixpkgs.nixlore.dev>
-In-Reply-To: <118743@nixpkgs.nixlore.dev>
-References: <118743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.webexteamssdk: init at 1.6
+Date: Thu, 08 Apr 2021 12:49:18 +0000
+Message-ID: <118809.c815791148@nixpkgs.nixlore.dev>
+In-Reply-To: <118809@nixpkgs.nixlore.dev>
+References: <118809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118743#pullrequestreview-631153088
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118809#issuecomment-815791148
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I discover that I shouldn't have "started" a review! Sorry about that. I have changed the code so that the outputs `LaTeXML(.out)` and `LaTeXML.tex` are LaTeX packages, no need for the `texStyles` attribute.
+@mweinelt You're help with home-assistant tests is needed here :)
