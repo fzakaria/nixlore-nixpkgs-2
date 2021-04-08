@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.ipywidgets: 7.5.1 -> 7.6.3
-Date: Thu, 08 Apr 2021 16:25:12 +0000
-Message-ID: <118825.c815963631@nixpkgs.nixlore.dev>
+Date: Thu, 08 Apr 2021 16:25:21 +0000
+Message-ID: <118825.closed.1617899121@nixpkgs.nixlore.dev>
 In-Reply-To: <118825@nixpkgs.nixlore.dev>
 References: <118825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118825#issuecomment-815963631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118825
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The changes in this PR are already in staging.
+Closed without merging.
