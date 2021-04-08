@@ -1,33 +1,51 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ruby: 2.6.6 -> 2.6.7, 2.7.2 -> 2.7.3
-Date: Thu, 08 Apr 2021 02:26:12 +0000
-Message-ID: <118774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ruby_2_6: 2.6.6 -> 2.6.7
+Date: Thu, 08 Apr 2021 02:26:13 +0000
+Message-ID: <118774.patch.3d7c1202df37@nixpkgs.nixlore.dev>
+In-Reply-To: <118774@nixpkgs.nixlore.dev>
+References: <118774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118774/commits/3d7c1202df37383279bdfe8f8f9cd373d19ea467
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 https://www.ruby-lang.org/en/news/2021/04/05/ruby-2-6-7-released/
-https://www.ruby-lang.org/en/news/2021/04/05/ruby-2-7-3-released/
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118774
-base-commit: 8bb815459201f001046ce2951c8585cb6b1501de
+ pkgs/development/interpreters/ruby/default.nix   | 6 +++---
+ pkgs/development/interpreters/ruby/patchsets.nix | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+index b13c50f18d2e..06cb517316ee 100644
+--- a/pkgs/development/interpreters/ruby/default.nix
++++ b/pkgs/development/interpreters/ruby/default.nix
+@@ -249,10 +249,10 @@ let
+ 
+ in {
+   ruby_2_6 = generic {
+-    version = rubyVersion "2" "6" "6" "";
++    version = rubyVersion "2" "6" "7" "";
+     sha256 = {
+-      src = "1492x795qzgp3zhpl580kd1sdp50n5hfsmpbfhdsq2rnxwyi8jrn";
+-      git = "1jr9v99a7awssqmw7531afbx4a8i9x5yfqyffha545g7r4s7kj50";
++      src = "17m9qxalwhk95dw1qhgxbvr3kkcxs3h86yirfg5mwj35gy5pw8p4";
++      git = "08gvknanwdfsaj3lmcv1bdqjf9lldphzi7gmlv3cfa8ligx2vbap";
+     };
+   };
+ 
+diff --git a/pkgs/development/interpreters/ruby/patchsets.nix b/pkgs/development/interpreters/ruby/patchsets.nix
+index 3abba61bc246..523526208076 100644
+--- a/pkgs/development/interpreters/ruby/patchsets.nix
++++ b/pkgs/development/interpreters/ruby/patchsets.nix
+@@ -1,7 +1,7 @@
+ { patchSet, useRailsExpress, ops, patchLevel, fetchpatch }:
+ 
+ {
+-  "2.6.6" = ops useRailsExpress [
++  "2.6.7" = ops useRailsExpress [
+     "${patchSet}/patches/ruby/2.6/head/railsexpress/01-fix-broken-tests-caused-by-ad.patch"
+     "${patchSet}/patches/ruby/2.6/head/railsexpress/02-improve-gc-stats.patch"
+     "${patchSet}/patches/ruby/2.6/head/railsexpress/03-more-detailed-stacktrace.patch"
