@@ -1,33 +1,52 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] agate: 3.0.1 -> 3.0.2
-Date: Thu, 08 Apr 2021 13:25:05 +0000
-Message-ID: <118813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] agate: 3.0.1 -> 3.0.2
+Date: Thu, 08 Apr 2021 13:25:06 +0000
+Message-ID: <118813.patch.0c2126ae61bb@nixpkgs.nixlore.dev>
+In-Reply-To: <118813@nixpkgs.nixlore.dev>
+References: <118813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118813/commits/0c2126ae61bbb7b0491784764921488c146899ab
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump agate to 3.0.2
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118813
-base-commit: a5f6343808293cb77a2f6f735bce0442d13a0999
+ pkgs/servers/gemini/agate/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/gemini/agate/default.nix b/pkgs/servers/gemini/agate/default.nix
+index f27299079553..a52e759bb357 100644
+--- a/pkgs/servers/gemini/agate/default.nix
++++ b/pkgs/servers/gemini/agate/default.nix
+@@ -2,19 +2,26 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "agate";
+-  version = "3.0.1";
++  version = "3.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "mbrubeck";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-ODD5XwLYVUJOHQCETVUqMUojL4Y8eWJ/xhmfzV9Cp3k=";
++    sha256 = "sha256-+X1ibnYAUB34u8+oNBSkjLtsArxlrg0Nq5zJrXi7Rfk=";
+   };
+ 
+-  cargoSha256 = "sha256-PJOlXFx+MYfq7daaOEZ5wPuWD7gAr8gc/5AJG2SYTq4=";
++  cargoSha256 = "sha256-ZVu7wQFe+FHWX2wevVYct1dQSE9rFET8bkmv85wNV8A=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ Security ];
+ 
++  checkFlags = [
++    # Username and Password use the same ports and causes collision
++    # https://github.com/mbrubeck/agate/issues/50
++    "--skip username"
++    "--skip password"
++  ];
++
+   doInstallCheck = true;
+   installCheckPhase = ''
+     runHook preInstallCheck
