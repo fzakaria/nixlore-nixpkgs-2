@@ -1,13 +1,13 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] sway: 1.5 -> 1.6; wlroots: 1.12 -> 1.13
-Date: Thu, 08 Apr 2021 15:13:08 +0000
-Message-ID: <116544.rc609809185@nixpkgs.nixlore.dev>
+Date: Thu, 08 Apr 2021 15:22:51 +0000
+Message-ID: <116544.rc609818707@nixpkgs.nixlore.dev>
 In-Reply-To: <116544.rc609765108@nixpkgs.nixlore.dev>
 References: <116544@nixpkgs.nixlore.dev> <116544.rc609765108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116544#discussion_r609809185
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116544#discussion_r609818707
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    extend (_: _: { wlroots = wlroots_0_12; });
 > +  wayfirePlugins = callPackage ../applications/window-managers/wayfire/plugins.nix {
 
-It used to be on both `wayfireApplications-unwrapped` and `wayfirePlugins` (s. diff) which is why I'd keep it on both.
+Okay. Marking this resolved 👍🏻
