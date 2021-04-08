@@ -1,20 +1,29 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jdk: 15.0.1-ga -> 16+36
-Date: Thu, 08 Apr 2021 20:21:09 +0000
-Message-ID: <116717.c816152060@nixpkgs.nixlore.dev>
-In-Reply-To: <116717@nixpkgs.nixlore.dev>
-References: <116717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/node-red: add module
+Date: Thu, 08 Apr 2021 20:24:08 +0000
+Message-ID: <116578.rc610072369@nixpkgs.nixlore.dev>
+In-Reply-To: <116578.rc610020826@nixpkgs.nixlore.dev>
+References: <116578@nixpkgs.nixlore.dev> <116578.rc610020826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116717#issuecomment-816152060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116578#discussion_r610072369
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://forum.kodi.tv/showthread.php?tid=233523&pid=2065257#pid2065257
-> java is needed for swig, which we use to generate parts of our code(interfaces like json-rpc and python).
-It is only needed during bootstrap phase.
-It is possible to ship pre-bootstrapped code, which is what gentoo does iirc. 
+> diff --git a/nixos/modules/services/web-apps/node-red.nix b/nixos/modules/services/web-apps/node-red.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +    package = mkOption {
+> +      default = pkgs.nodePackages.node-red;
+> +      defaultText = "pkgs.nodePackages.node-red";
+> +      type = types.package;
+> +      description = "Node-RED package to use.";
+> +    };
+> +
+> +    configFile = mkOption {
 
-This makes me wonder if we even actually need `java` in `kodi`... 🤔
+`builtins.fromJSON`?
+
+I'm just offering suggestions on this, though. Please don't take my word as final or authoritative.
