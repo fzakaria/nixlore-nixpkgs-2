@@ -1,33 +1,33 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nodejs-14_x: 14.16.0 -> 14.16.1
-Date: Thu, 08 Apr 2021 05:10:02 +0000
-Message-ID: <118777.patch.bfd326421ef0@nixpkgs.nixlore.dev>
-In-Reply-To: <118777@nixpkgs.nixlore.dev>
-References: <118777@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.safepass:_3.0_=E2=86=92_3.1?=
+Date: Thu, 08 Apr 2021 05:14:17 +0000
+Message-ID: <118778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118777/commits/bfd326421ef093b77d70dfe8b9195e1cee78c097
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118778
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nodejs/node/releases/tag/v14.16.1
----
- pkgs/development/web/nodejs/v14.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/web/nodejs/v14.nix b/pkgs/development/web/nodejs/v14.nix
-index 9a40bf8654d7..0d48003268c7 100644
---- a/pkgs/development/web/nodejs/v14.nix
-+++ b/pkgs/development/web/nodejs/v14.nix
-@@ -8,7 +8,7 @@ let
- in
-   buildNodejs {
-     inherit enableNpm;
--    version = "14.16.0";
--    sha256 = "19nz2mhmn6ikahxqyna1dn25pb5v3z9vsz9zb2flb6zp2yk4hxjf";
-+    version = "14.16.1";
-+    sha256 = "1hxsk83g2plv6vv3ir1ngca0rwqdy3lq70r504d2qv3msszdnjp4";
-     patches = lib.optional stdenv.isDarwin ./bypass-xcodebuild.diff;
-   }
+Use Dune 2: https://github.com/darioteixeira/ocaml-safepass/blob/v3.1/CHANGES.md#v31-2021-03-20
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118778
+base-commit: a634ea874acffbd49b315bded6a531d9d76d13f8
