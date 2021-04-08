@@ -1,10 +1,12 @@
-From: "drodriguez" <drodriguez@users.noreply.github.com>
+From: =?utf-8?q?Daniel_Rodri=CC=81guez_Troitin=CC=83o?= <danielrodriguez@fb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cmake: Fix Darwin SDK module
-Date: Thu, 08 Apr 2021 06:40:01 +0000
-Message-ID: <118781@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cmake: Fix Darwin SDK module.
+Date: Thu, 08 Apr 2021 06:40:02 +0000
+Message-ID: <118781.patch.b761bb23538e@nixpkgs.nixlore.dev>
+In-Reply-To: <118781@nixpkgs.nixlore.dev>
+References: <118781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118781/commits/b761bb23538e1fd927c1dc6a8a4c6e014de01e07
 X-GitHub-Login: drodriguez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,28 +24,28 @@ breaking those paths, and making very difficult to use CMake to target
 macOS, or other Darwin platforms.
 
 The changes modify the replacement to skip lines where the replacement
-is preceded by the variables used in the CMake files.
-
-###### Motivation for this change
-
-Fixing the CMake installation and making it usable for targetting Darwin platforms with the resulting CMake package.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [#] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I tested this change by executing `cmake` against a private project that builds targeting Darwin platforms. Before this change, the project would not had finish building, failing to find headers and libraries because the search paths include `/var/empty`. With the changes the project builds just fine.
-
+is preceeded by the variables used in the CMake files.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118781
-base-commit: 625ce6c7f66c0b2ccae30f95cdd9e48feed8561c
+ pkgs/development/tools/build-managers/cmake/setup-hook.sh | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/build-managers/cmake/setup-hook.sh b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
+index 89e8e0e197a0..7ed05ba13d94 100755
+--- a/pkgs/development/tools/build-managers/cmake/setup-hook.sh
++++ b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
+@@ -4,10 +4,14 @@ addCMakeParams() {
+ 
+ fixCmakeFiles() {
+     # Replace occurences of /usr and /opt by /var/empty.
++    # However, avoid replacing when /usr appears in the middle of a path with
++    # _CMAKE_OSX_SYSROOT_PATH or sdk_path variables preceding it. Those cases
++    # happen in the files related to the Darwin platform, and they relate to
++    # the Xcode SDK. Replacing by /var/empty in those cases would be incorrect.
+     echo "fixing cmake files..."
+     find "$1" \( -type f -name "*.cmake" -o -name "*.cmake.in" -o -name CMakeLists.txt \) -print |
+         while read fn; do
+-            sed -e 's^/usr\([ /]\|$\)^/var/empty\1^g' -e 's^/opt\([ /]\|$\)^/var/empty\1^g' < "$fn" > "$fn.tmp"
++            sed -e '/\${\(_CMAKE_OSX_SYSROOT_PATH\|sdk_path\)}\/usr/! s^/usr\([ /]\|$\)^/var/empty\1^g' -e 's^/opt\([ /]\|$\)^/var/empty\1^g' < "$fn" > "$fn.tmp"
+             mv "$fn.tmp" "$fn"
+         done
+ }
