@@ -1,15 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rippled: 1.6.0 -> 1.7.0
-Date: Thu, 08 Apr 2021 18:48:17 +0000
-Message-ID: <118829.r631729658@nixpkgs.nixlore.dev>
-In-Reply-To: <118829@nixpkgs.nixlore.dev>
-References: <118829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dtc: add yaml support and enable tests
+Date: Thu, 08 Apr 2021 18:49:22 +0000
+Message-ID: <118700.rc610001214@nixpkgs.nixlore.dev>
+In-Reply-To: <118700.rc609957454@nixpkgs.nixlore.dev>
+References: <118700@nixpkgs.nixlore.dev> <118700.rc609957454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118829#pullrequestreview-631729658
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118700#discussion_r610001214
+X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why are all those not using fetchFromGitHub?
+> diff --git a/pkgs/development/compilers/dtc/default.nix b/pkgs/development/compilers/dtc/default.nix
+> @@ -14,19 +12,20 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+>    postPatch = ''
+>      patchShebangs pylibfdt/
+>    '';
+>  
+> -  makeFlags = [ "PYTHON=python" ];
+> +  makeFlags = [ "PYTHON=python" "check" ];
+>    installFlags = [ "INSTALL=install" "PREFIX=$(out)" "SETUP_PREFIX=$(out)" ];
+
+A thank you. Putting "check" there already felt a bit dirty. xD
+
+Fixed it.
