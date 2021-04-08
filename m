@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mftrace: init at 1.2.20
-Date: Thu, 08 Apr 2021 20:40:56 +0000
-Message-ID: <118660.rc610085603@nixpkgs.nixlore.dev>
-In-Reply-To: <118660.patch.69fefe9d376d@nixpkgs.nixlore.dev>
-References: <118660@nixpkgs.nixlore.dev> <118660.patch.69fefe9d376d@nixpkgs.nixlore.dev>
+Date: Thu, 08 Apr 2021 20:42:25 +0000
+Message-ID: <118660.rc610086937@nixpkgs.nixlore.dev>
+In-Reply-To: <118660.rc607898776@nixpkgs.nixlore.dev>
+References: <118660@nixpkgs.nixlore.dev> <118660.rc607898776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118660#discussion_r610085603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118660#discussion_r610086937
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/typesetting/tex/mftrace/default.nix b/pkgs/tools/typesetting/tex/mftrace/default.nix
-> @@ -0,0 +1,61 @@
+> @@ -0,0 +1,51 @@
 > [...]
+> +  # - one of fontforge (preferred), ghostscript
+> +  extraBuildInputs = [ fontforge potrace ];
 > +
-> +  postInstall = ''
-> +    wrapProgram $out/bin/mftrace --prefix PATH : ${lib.makeBinPath buildInputs}
+> +  preConfigure = ''
+> +    autoconf
 > +  '';
 > +
-> +  passthru.tlType = "bin";
-> +  passthru.pkgs = [ self ] ++ (builtins.concatMap (builtins.getAttr "pkgs")
-> +    (with texlive; [ kpathsea t1utils metafont ]));
+> +  postInstall = lib.optionalString (extraBuildInputs != [ ]) ''
 
-I am not sure about this as I don't see such pattern very often.
+> after checking that they are not null
+
+You don't need to check if packages are not null in inputs and overriding packages to null in inputs is not encouraged.
