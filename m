@@ -1,25 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hdf5: make possible to use the v1.10 API
-Date: Thu, 08 Apr 2021 00:24:08 +0000
-Message-ID: <118454.rc609157022@nixpkgs.nixlore.dev>
-In-Reply-To: <118454@nixpkgs.nixlore.dev>
-References: <118454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qcad: 3.26.0.1 -> 3.26.1.0
+Date: Thu, 08 Apr 2021 00:31:06 +0000
+Message-ID: <118397.merged.1617841866@nixpkgs.nixlore.dev>
+In-Reply-To: <118397@nixpkgs.nixlore.dev>
+References: <118397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118454#discussion_r609157022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118397
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
-> @@ -110,6 +110,12 @@ buildPythonPackage rec {
->      "test_clipboard"
->    ];
->  
-> +  disabledTestPaths = [
-> +    # some test in this file either crashes python or hangs for hours
-> +    # TODO: figure out why and how to fix it
-> +    "tests/io/pytables/test_pytables_missing.py"
-
-Is this still required with hdf5 1.10?
+Merged into master as 8a17db4c8af0ca20ad380c5fd3fbfe10c22acf75.
