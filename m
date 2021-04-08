@@ -1,21 +1,33 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "trepetti" <trepetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.ipympl: fix build
-Date: Thu, 08 Apr 2021 19:17:06 +0000
-Message-ID: <118820.c816084659@nixpkgs.nixlore.dev>
-In-Reply-To: <118820@nixpkgs.nixlore.dev>
-References: <118820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.vim-opencl: init at 1.1
+Date: Thu, 08 Apr 2021 19:18:32 +0000
+Message-ID: <118843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118820#issuecomment-816084659
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118843
+X-GitHub-Login: trepetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package was already upgraded in staging, but it doesn't build. It gives the following error:
+###### Motivation for this change
 
-```
-ModuleNotFoundError: No module named 'jupyter_packaging'
-```
+Adding basic OpenCL support for Vim. Also an update of other plugin packages.
 
-Now this PR fixes that issue.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118843
+base-commit: 4117f541ccaaa8db08d87f319555ccbcb1827c88
