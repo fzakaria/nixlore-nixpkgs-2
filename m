@@ -1,40 +1,27 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "ribose-jeffreylau" <ribose-jeffreylau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qgroundcontrol: 4.1.1 -> 4.1.2
-Date: Thu, 08 Apr 2021 04:05:17 +0000
-Message-ID: <118775.patch.1e52d002bb71@nixpkgs.nixlore.dev>
-In-Reply-To: <118775@nixpkgs.nixlore.dev>
-References: <118775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rnp: init at 0.15.1
+Date: Thu, 08 Apr 2021 04:18:11 +0000
+Message-ID: <118744.rc609277403@nixpkgs.nixlore.dev>
+In-Reply-To: <118744.rc609081364@nixpkgs.nixlore.dev>
+References: <118744@nixpkgs.nixlore.dev> <118744.rc609081364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118775/commits/1e52d002bb71455d6ed5800fe09b719caf8adf19
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118744#discussion_r609277403
+X-GitHub-Login: ribose-jeffreylau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/robotics/qgroundcontrol/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/security/rnp/default.nix b/pkgs/tools/security/rnp/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  };
+> +
+> +  buildInputs = [ zlib bzip2 json_c botan2 ];
+> +
+> +  cmakeFlags = [
+> +    "-DCMAKE_INSTALL_PREFIX=${placeholder "out"}"
+> +    "-DBUILD_SHARED_LIBS=on"
+> +    "-DBUILD_TESTING=off"
 
-diff --git a/pkgs/applications/science/robotics/qgroundcontrol/default.nix b/pkgs/applications/science/robotics/qgroundcontrol/default.nix
-index 82959e7f5e35..c4d9605ddf80 100644
---- a/pkgs/applications/science/robotics/qgroundcontrol/default.nix
-+++ b/pkgs/applications/science/robotics/qgroundcontrol/default.nix
-@@ -6,7 +6,7 @@
- 
- mkDerivation rec {
-   pname = "qgroundcontrol";
--  version = "4.1.1";
-+  version = "4.1.2";
- 
-   qtInputs = [
-     qtbase qtcharts qtlocation qtserialport qtsvg qtquickcontrols2
-@@ -63,7 +63,7 @@ mkDerivation rec {
-     owner = "mavlink";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1dji7jmwsrgcgzhra94wrgz67ydsdra7p10fw8gbw54gf6ncjfjm";
-+    sha256 = "16q0g9b1kyan3qhhp5mmfnrx9h8q7qn83baplbiprqjgpvkxfll4";
-     fetchSubmodules = true;
-   };
- 
+Running tests would involve fetching various things like `googletest` from the Internet, so it's not as straightforward as we'd like.
