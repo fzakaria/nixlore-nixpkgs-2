@@ -1,40 +1,31 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: LD_LIBRARY_PATH not set correctly,causing plasmasession to not start
-Date: Thu, 08 Apr 2021 11:07:27 +0000
-Message-ID: <118802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Radare cleanup
+Date: Thu, 08 Apr 2021 11:09:29 +0000
+Message-ID: <118803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118802
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118803
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-On latest nixos-unstable, the plasma session could not start without the following workaround:
-```
-environment.sessionVariables.LD_LIBRARY_PATH="/run/current-systyem/sw/lib";
-```
+###### Motivation for this change
 
-**Notify maintainers**
-@NixOS/qt-kde 
+###### Things done
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.27, NixOS, 21.05.20210405.3d1a771 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210326_dd77f71`
- - channels(root): `""`
- - nixpkgs: `/nix/store/sz015sc0y6adpacafc4zs35wf8364c6a-source`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/118802
+GitHub: https://github.com/NixOS/nixpkgs/pull/118803
+base-commit: 78198301f34a4994daf8385b6e2f5f936991f0ba
