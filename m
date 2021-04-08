@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pyobjc: repackage 7.1
-Date: Thu, 08 Apr 2021 21:34:04 +0000
-Message-ID: <118852.c816227160@nixpkgs.nixlore.dev>
-In-Reply-To: <118852@nixpkgs.nixlore.dev>
-References: <118852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.h5py: 3.1.0 -> 3.2.1
+Date: Thu, 08 Apr 2021 21:38:15 +0000
+Message-ID: <118844.r631861732@nixpkgs.nixlore.dev>
+In-Reply-To: <118844@nixpkgs.nixlore.dev>
+References: <118844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118852#issuecomment-816227160
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118844#pullrequestreview-631861732
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I already repacked all of pyobjc here #102306
+Could you please update the license in the process? [BSD3](https://github.com/h5py/h5py/blob/master/LICENSE) and not BSD2.
