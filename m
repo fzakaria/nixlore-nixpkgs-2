@@ -1,22 +1,34 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python38Packages.internetarchive: 1.9.9 -> 2.0.2
-Date: Thu, 08 Apr 2021 07:09:51 +0000
-Message-ID: <118779.c815510611@nixpkgs.nixlore.dev>
+Date: Thu, 08 Apr 2021 07:12:24 +0000
+Message-ID: <118779.r631048823@nixpkgs.nixlore.dev>
 In-Reply-To: <118779@nixpkgs.nixlore.dev>
 References: <118779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118779#issuecomment-815510611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118779#pullrequestreview-631048823
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118779` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/118779#issuecomment-815510611)
+- [ ] all depending packages build
+- [x] tested on x86_64
 
-- python38Packages.internetarchive
-- python38Packages.tubeup
-- python39Packages.internetarchive
-- python39Packages.tubeup
+```bash
+...ew/pr-118779/results/python38Packages.internetarchive/lib/python3.8/site-packages]$ python
+Python 3.8.8 (default, Feb 19 2021, 11:04:50) 
+[GCC 10.2.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> from internetarchive import get_item
+>>> item = get_item('nasa')
+>>> item.item_metadata['metadata']['title']
+'NASA Images'
+```
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
