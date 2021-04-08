@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Amazon has killed KindleGen
-Date: Wed, 31 Mar 2021 10:42:21 +0000
-Message-ID: <96439.closed.1617187341@nixpkgs.nixlore.dev>
-In-Reply-To: <96439@nixpkgs.nixlore.dev>
-References: <96439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnvim: add librsvg
+Date: Thu, 08 Apr 2021 07:21:42 +0000
+Message-ID: <96552.c815517962@nixpkgs.nixlore.dev>
+In-Reply-To: <96552@nixpkgs.nixlore.dev>
+References: <96552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96439
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96552#issuecomment-815517962
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+closing due to lack of interest, if a maintainer of the package could like to do so, please do.
