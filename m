@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] musl fixes
-Date: Tue, 06 Apr 2021 09:35:37 +0000
-Message-ID: <115841.c813979232@nixpkgs.nixlore.dev>
-In-Reply-To: <115841@nixpkgs.nixlore.dev>
-References: <115841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pywebview: 3.3.1 -> 3.4
+Date: Thu, 08 Apr 2021 00:03:44 +0000
+Message-ID: <115915.rc609150062@nixpkgs.nixlore.dev>
+In-Reply-To: <115915.rc607280287@nixpkgs.nixlore.dev>
+References: <115915@nixpkgs.nixlore.dev> <115915.rc607280287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115841#issuecomment-813979232
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115915#discussion_r609150062
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-done.
+> diff --git a/pkgs/development/python-modules/pywebview/default.nix b/pkgs/development/python-modules/pywebview/default.nix
+> @@ -1,25 +1,53 @@
+> [...]
+> +
+>      pushd tests
+> +    substituteInPlace run.sh \
+> +      --replace "PYTHONPATH=.." "PYTHONPATH=$PYTHONPATH" \
+> +      --replace "pywebviewtest test_js_api.py::test_concurrent ''${PYTEST_OPTIONS}" "# skip flaky test_js_api.py::test_concurrent"
+> +
+>      patchShebangs run.sh
+> +    wrapQtApp run.sh
+
+I thought the binaries is in $out.
