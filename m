@@ -1,15 +1,23 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 93: terraform-0.13.3: 1 advisory [9.8]
-Date: Wed, 07 Apr 2021 16:33:12 +0000
-Message-ID: <99859.closed.1617813192@nixpkgs.nixlore.dev>
-In-Reply-To: <99859@nixpkgs.nixlore.dev>
-References: <99859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode.fhs: add buildFHSUserEnv wrapped version
+Date: Thu, 08 Apr 2021 07:08:30 +0000
+Message-ID: <99968.c815509819@nixpkgs.nixlore.dev>
+In-Reply-To: <99968@nixpkgs.nixlore.dev>
+References: <99968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99859
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99968#issuecomment-815509819
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+decided to revive this. You can do
+```
+vscode.fhs
+# or
+vscode.fhsWithPackages (pkgs: with pkgs; [ rustup zlib ] )
+```
+to either have a minimal environment or one with additional tools that you only care to have a available for vscode.
+
+Been able to use extensions and the terminal fine
