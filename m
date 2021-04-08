@@ -1,32 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] sway: 1.5 -> 1.6; wlroots: 1.12 -> 1.13
-Date: Thu, 08 Apr 2021 14:37:13 +0000
-Message-ID: <116544.r631466345@nixpkgs.nixlore.dev>
-In-Reply-To: <116544@nixpkgs.nixlore.dev>
-References: <116544@nixpkgs.nixlore.dev>
+Date: Thu, 08 Apr 2021 15:01:56 +0000
+Message-ID: <116544.rc609797568@nixpkgs.nixlore.dev>
+In-Reply-To: <116544.rc609765108@nixpkgs.nixlore.dev>
+References: <116544@nixpkgs.nixlore.dev> <116544.rc609765108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116544#pullrequestreview-631466345
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116544#discussion_r609797568
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -26432,10 +26440,12 @@ in
+> [...]
+>    wayfireApplications = wayfireApplications-unwrapped.withPlugins (plugins: [ plugins.wf-shell ]);
+>    inherit (wayfireApplications) wayfire wcm;
+> -  wayfireApplications-unwrapped = recurseIntoAttrs (callPackage ../applications/window-managers/wayfire/applications.nix { });
+> -  wayfirePlugins = recurseIntoAttrs (callPackage ../applications/window-managers/wayfire/plugins.nix {
+> +  wayfireApplications-unwrapped =
+> +    (callPackage ../applications/window-managers/wayfire/applications.nix { }).
+> +    extend (_: _: { wlroots = wlroots_0_12; });
+> +  wayfirePlugins = callPackage ../applications/window-managers/wayfire/plugins.nix {
 
-Overall it LGTM now, thanks a lot! We mainly need to re-add `recurseIntoAttrs` for Wayfire (s. below).
-
-`nixpkgs-review` result:
-```
-1 package added:
-wlroots_0_12 (init at 0.12.0)
-
-11 packages updated:
-dwl fuzzel sway-contrib.grimshot (1.5.1 → 1.6) labwc (2021-02-06 → 2021-03-15) qt-video-wlr sway (1.5.1 → 1.6) sway-contrib.inactive-windows-transparency (1.5.1 → 1.6) sway-unwrapped (1.5.1 → 1.6) waybar wbg-unstable wlroots (0.12.0 → 0.13.0)
-
-3 packages removed:
-wayfire (†0.7.0) wcm (†0.7.0) wf-shell (†0.7.0)
-
-12 packages built:
-dwl fuzzel labwc qt-video-wlr sway sway-contrib.grimshot sway-contrib.inactive-windows-transparency sway-unwrapped waybar wbg wlroots wlroots_0_12
-```
+@primeos I have pushed something that compiles, checking the result of nixpkgs-review now
