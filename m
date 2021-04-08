@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [staging] tracker: 3.0.3 -> 3.1.1
-Date: Thu, 08 Apr 2021 14:46:31 +0000
-Message-ID: <118365.rc609781650@nixpkgs.nixlore.dev>
-In-Reply-To: <118365.patch.1649b632894a@nixpkgs.nixlore.dev>
-References: <118365@nixpkgs.nixlore.dev> <118365.patch.1649b632894a@nixpkgs.nixlore.dev>
+Date: Thu, 08 Apr 2021 14:48:23 +0000
+Message-ID: <118365.rc609783555@nixpkgs.nixlore.dev>
+In-Reply-To: <118365.rc609781650@nixpkgs.nixlore.dev>
+References: <118365@nixpkgs.nixlore.dev> <118365.rc609781650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118365#discussion_r609781650
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118365#discussion_r609783555
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      url = "https://gitlab.gnome.org/GNOME/tracker/-/merge_requests/401.diff";
 
-Note that this patch might change if someone pushes to the branch before it is merged.
+So I assume it is better to  include the patch in nixpkgs directly for now?
