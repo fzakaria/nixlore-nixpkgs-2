@@ -1,27 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{panel,bokeh}: update packages
-Date: Thu, 08 Apr 2021 19:12:00 +0000
-Message-ID: <118737.rc610018407@nixpkgs.nixlore.dev>
-In-Reply-To: <118737.patch.5e2eccd2981f@nixpkgs.nixlore.dev>
-References: <118737@nixpkgs.nixlore.dev> <118737.patch.5e2eccd2981f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/spacenavd: run as user service
+Date: Thu, 08 Apr 2021 19:15:12 +0000
+Message-ID: <118617.c816082800@nixpkgs.nixlore.dev>
+In-Reply-To: <118617@nixpkgs.nixlore.dev>
+References: <118617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118737#discussion_r610018407
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118617#issuecomment-816082800
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/panel/default.nix b/pkgs/development/python-modules/panel/default.nix
-> @@ -8,19 +8,39 @@
-> [...]
-> +  # Downside of disabling bundling is that in an airgapped environment
-> +  # one may miss assets.
-> +  # https://github.com/holoviz/panel/issues/1819
-> +  preBuild = ''
-> +    substituteInPlace setup.py --replace "bundle_resources()" ""
-> +    pushd panel
-> +    ln -s ${node.nodeDependencies}/lib/node_modules
-> +    export PATH="${node.nodeDependencies}/bin:$PATH"
+> The binary is installed setuid root in order to be able to modify /etc/spnavrc and send signals to the daemon. However, it was designed from start to be as secure as possible.
 
-I think the export could have been removed actually
+Huuh, yeah, this won't work editing files in the nix store, and running as setuid root isn't even required on user services.
