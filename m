@@ -1,34 +1,36 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-synapse: 1.30.0 -> 1.31.0
-Date: Thu, 08 Apr 2021 23:17:52 +0000
-Message-ID: <118864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-synapse: 1.30.0 -> 1.31.0
+Date: Thu, 08 Apr 2021 23:17:53 +0000
+Message-ID: <118864.patch.3fca2338d85b@nixpkgs.nixlore.dev>
+In-Reply-To: <118864@nixpkgs.nixlore.dev>
+References: <118864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118864/commits/3fca2338d85b893e3cce50c9f521a13c5e79a01e
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/matrix-org/synapse/releases/tag/v1.31.0
-
-Needs `python3.pkgs.cryptography` from staging.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118864
-base-commit: 494ecec6f0bdd899d0c4a51ec1c37f7e97fc5777
+ pkgs/servers/matrix-synapse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index 468c46b12695..c41c6cbdab1a 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -12,11 +12,11 @@ let
+ in
+ buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "1.30.0";
++  version = "1.31.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1ca69v479537bbj2hjliwk9zzy9fqqsf7fm188k6xxj0a37q9y41";
++    sha256 = "0yr1lij66s9sc6razzjr9r6xvl462ff31xg0a3m7ys2f9zzrms0v";
+   };
+ 
+   patches = [
