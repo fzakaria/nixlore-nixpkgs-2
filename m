@@ -1,48 +1,32 @@
 From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: teleport: missing xdg-open
-Date: Thu, 08 Apr 2021 10:14:44 +0000
-Message-ID: <118799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Xdgteleport
+Date: Thu, 08 Apr 2021 10:22:21 +0000
+Message-ID: <118800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118800
 X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Browser page fails to open if no `xdg-utils` installed on the system. [Source](https://github.com/gravitational/teleport/blob/3f9f33408dd2527cf5abce2366ece047a6a59a5a/constants.go#L666)
+###### Motivation for this change
+Closes #118799  + version bump
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Setup teleport using SAML (might need enterprise license)
-2. Login using tsh + SAML
-3. No errors thrown, but the browser page doesn't open
+###### Things done
 
-**Expected behavior**
-Browser page should open and ask for credentials.
-
-**Notify maintainers**
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```bash
- - system: `"x86_64-linux"`
- - host os: `Linux 5.11.11, NixOS, 21.05pre281004.3d1a7716d7f (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210326_dd77f71`
- - channels(ymatsiuk): `""`
- - channels(root): `"nixos-21.05pre281004.3d1a7716d7f, home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: teleport
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/118799
+GitHub: https://github.com/NixOS/nixpkgs/pull/118800
+base-commit: 952a87d19070a7da057067eb4ef249f5a7db440c
