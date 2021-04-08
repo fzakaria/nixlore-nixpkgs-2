@@ -1,15 +1,30 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pure Data crashes when attempting to connect to Jack via Pipewire
-Date: Thu, 08 Apr 2021 22:25:57 +0000
-Message-ID: <118835.c816272418@nixpkgs.nixlore.dev>
-In-Reply-To: <118835@nixpkgs.nixlore.dev>
-References: <118835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] erlang: add updateScript and update versions
+Date: Thu, 08 Apr 2021 22:31:16 +0000
+Message-ID: <118831.rc610163105@nixpkgs.nixlore.dev>
+In-Reply-To: <118831.rc609998469@nixpkgs.nixlore.dev>
+References: <118831@nixpkgs.nixlore.dev> <118831.rc609998469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118835#issuecomment-816272418
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118831#discussion_r610163105
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe related to this upstream issue that was fixed a short time ago? https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/988
+> diff --git a/pkgs/development/interpreters/erlang/generic-builder.nix b/pkgs/development/interpreters/erlang/generic-builder.nix
+> @@ -103,6 +105,31 @@ in stdenv.mkDerivation ({
+> [...]
+> +      set -ox errexit
+> +      PATH=${
+> +        lib.makeBinPath [
+> +          common-updater-scripts
+> +          coreutils
+> +          git
+> +          gnused
+> +        ]
+
+I'm fairly strongly in favor of multiple lines here as it makes future diffs easier to reason about. Evan, the author of Elm, had a good blog post about this a while back, but I can't seem to find it quickly. Can you help me understand your reasoning behind this suggestion?
+
+
+**Edit**: Reading the full context, I don't feel strongly in this case. :+1:
