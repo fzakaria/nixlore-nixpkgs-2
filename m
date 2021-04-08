@@ -1,32 +1,18 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/servers/monitoring/lcdproc/default.nix
-Date: Thu, 08 Apr 2021 01:17:28 +0000
-Message-ID: <118772.patch.cedd2dc34124@nixpkgs.nixlore.dev>
-In-Reply-To: <118772@nixpkgs.nixlore.dev>
-References: <118772@nixpkgs.nixlore.dev>
+Subject: Re: Deselect specific test case in specific file using pytestCheckHook
+Date: Thu, 08 Apr 2021 01:19:29 +0000
+Message-ID: <118770.c815377206@nixpkgs.nixlore.dev>
+In-Reply-To: <118770@nixpkgs.nixlore.dev>
+References: <118770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118772/commits/cedd2dc3412476b5f9876cb67b3e9a38eda33b3c
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118770#issuecomment-815377206
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/servers/monitoring/lcdproc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Is there a need for this option outside of home-assistant? I can't remember seeing deselect anywhere in nixpkgs yet and right now we would just disable all tests with that name ignoring the extra ones.
 
-diff --git a/pkgs/servers/monitoring/lcdproc/default.nix b/pkgs/servers/monitoring/lcdproc/default.nix
-index 9f7d2126c8ea..bd0a7dc0dfbe 100644
---- a/pkgs/servers/monitoring/lcdproc/default.nix
-+++ b/pkgs/servers/monitoring/lcdproc/default.nix
-@@ -59,7 +59,7 @@ stdenv.mkDerivation rec {
-       --replace server/drivers/ $out/lib/lcdproc/
-   '';
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "Client/server suite for controlling a wide variety of LCD devices";
-     homepage = "http://lcdproc.org/";
-     license = licenses.gpl2;
+Can deselect take other arguments which we would want to use? If not 
+I think we could add it to disabledTests to reduce the extra variables you can possibly define. It should be easy to detect of we can use new test with regex compare. ``[[ $var =~ :: ]]``
