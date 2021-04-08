@@ -1,33 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/k3s: improve zfs/docker support
-Date: Thu, 08 Apr 2021 11:02:33 +0000
-Message-ID: <118801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/k3s: add to environment.systemPackages for adminstration
+Date: Thu, 08 Apr 2021 11:02:34 +0000
+Message-ID: <118801.patch.7c310e8d28ef@nixpkgs.nixlore.dev>
+In-Reply-To: <118801@nixpkgs.nixlore.dev>
+References: <118801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118801/commits/7c310e8d28ef23066cec5367e9834d648442a4ba
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-fixes https://github.com/NixOS/nixpkgs/issues/111835
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118801
-base-commit: afdb5675a180f347bfa8ae909d4e419fb8b151bd
+ nixos/modules/services/cluster/k3s/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
+index e62fbc94415c..afcc7abec4c5 100644
+--- a/nixos/modules/services/cluster/k3s/default.nix
++++ b/nixos/modules/services/cluster/k3s/default.nix
+@@ -81,6 +81,8 @@ in
+     # supporting it, or their bundled containerd
+     systemd.enableUnifiedCgroupHierarchy = false;
+ 
++    environment.systemPackages = [ config.services.k3s.package ];
++
+     systemd.services.k3s = {
+       description = "k3s service";
+       after = mkIf cfg.docker [ "docker.service" ];
