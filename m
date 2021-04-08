@@ -1,62 +1,47 @@
-From: "Akshat Agarwal" <humancalico@disroot.org>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tremor-rs: 0.10.1 -> 0.11.0
-Date: Thu, 08 Apr 2021 14:41:41 +0000
-Message-ID: <118819.patch.a5aa71ee4734@nixpkgs.nixlore.dev>
-In-Reply-To: <118819@nixpkgs.nixlore.dev>
-References: <118819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.ipympl: fix build
+Date: Thu, 08 Apr 2021 15:01:45 +0000
+Message-ID: <118820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118819/commits/a5aa71ee47347ec7dc6dff24c3aebe9c84a875db
-X-GitHub-Login: akshatagarwl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118820
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/tools/misc/tremor-rs/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/tremor-rs/default.nix b/pkgs/tools/misc/tremor-rs/default.nix
-index fb1268acc6fa..ca3f3058755f 100644
---- a/pkgs/tools/misc/tremor-rs/default.nix
-+++ b/pkgs/tools/misc/tremor-rs/default.nix
-@@ -3,22 +3,26 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tremor";
--  version = "0.10.1";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "tremor-rs";
-     repo = "tremor-runtime";
-     rev = "v${version}";
--    sha256 = "1z1khxfdj2j0xf7dp0x2cd9kl6r4qicp7kc4p4sdky2yib66512y";
-+    sha256 = "19g0ijkclrza6s0qcbwwh3lhlkisy00ffcl0c0d7dfqwrcisgz57";
-   };
- 
--  cargoSha256 = "sha256-rN/d6BL2d0D0ichQR6v0543Bh/Y2ktz8ExMH50M8B8c=";
-+  cargoSha256 = "1xv205czb2z6qpqi6vslyrx2n21510qqa11i2hwya3jdcc9lkrsd";
- 
-   nativeBuildInputs = [ cmake pkg-config installShellFiles ];
- 
-   buildInputs = [ openssl ];
- 
-+  # TODO export TREMOR_PATH($out/lib) variable
-   postInstall = ''
-+    # Copy the standard library to $out/lib
-+    cp -r ${src}/tremor-script/lib/ $out
-+
-     installShellCompletion --cmd tremor \
-       --bash <($out/bin/tremor completions bash) \
-       --fish <($out/bin/tremor completions fish) \
-@@ -30,7 +34,7 @@ rustPlatform.buildRustPackage rec {
-   # OPENSSL_NO_VENDOR - If set, always find OpenSSL in the system, even if the vendored feature is enabled.
-   OPENSSL_NO_VENDOR = 1;
- 
--  cargoBuildFlags = [ "--all" ];
-+  cargoBuildFlags = [ "-p tremor-cli" ];
- 
-   meta = with lib; {
-     description = "Early stage event processing system for unstructured data with rich support for structural pattern matching, filtering and transformation";
+EDIT: The package had already been upgraded in staging but the build was broken. This PR fixes that.
+
+This update fixes matplotlib widget compatibility issues with JupyterLab 3
+
+To test, launch Jupyter Lab with matplotlib:
+```sh
+nix-shell -p "(python3.withPackages (ps: with ps; [ jupyterlab matplotlib ipykernel ipympl ]))" --run jupyter-lab
+```
+In the Jupyter Lab, open a Python notebook and execute the following cell:
+```python
+%matplotlib widget
+import matplotlib.pyplot as plt
+plt.plot([1,2,4,8,16])
+```
+Without this upgrade, the plot won't show up.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118820
+base-commit: 625ce6c7f66c0b2ccae30f95cdd9e48feed8561c
