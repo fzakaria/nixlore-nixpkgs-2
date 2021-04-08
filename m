@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: 1.20.4+k3s1 -> 1.20.5+k3s1
-Date: Thu, 08 Apr 2021 16:27:54 +0000
-Message-ID: <118822.c815965563@nixpkgs.nixlore.dev>
-In-Reply-To: <118822@nixpkgs.nixlore.dev>
-References: <118822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tracker: fixup i686 temporarily
+Date: Thu, 08 Apr 2021 16:29:54 +0000
+Message-ID: <118823.c815967064@nixpkgs.nixlore.dev>
+In-Reply-To: <118823@nixpkgs.nixlore.dev>
+References: <118823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118822#issuecomment-815965563
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118823#issuecomment-815967064
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you add the suggestion from the bot?
+I think we can tackle the update with the rest of GNOME updates in the GNOME 40 branch.
