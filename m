@@ -1,18 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE audio control tray icon is gone when using pipewire
-Date: Thu, 08 Apr 2021 15:41:16 +0000
-Message-ID: <117966.c815926230@nixpkgs.nixlore.dev>
-In-Reply-To: <117966@nixpkgs.nixlore.dev>
-References: <117966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: bump the attribute from PostgreSQL 11 to version 13
+Date: Thu, 08 Apr 2021 16:18:54 +0000
+Message-ID: <117968.c815959153@nixpkgs.nixlore.dev>
+In-Reply-To: <117968@nixpkgs.nixlore.dev>
+References: <117968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117966#issuecomment-815926230
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117968#issuecomment-815959153
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@archseer 
-> sound.enable = true should be removed from your config, according to #102547. I think it enables ALSA.
-
-Tried but it made no difference.
+Could you also update the default package in the `postgresql` module?
