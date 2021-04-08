@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] watson: 1.10.0 -> 2.0.0
-Date: Thu, 08 Apr 2021 11:12:12 +0000
-Message-ID: <116831.rc609582203@nixpkgs.nixlore.dev>
-In-Reply-To: <116831.patch.95794c43d96e@nixpkgs.nixlore.dev>
-References: <116831@nixpkgs.nixlore.dev> <116831.patch.95794c43d96e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blucontrol-wrapper: init
+Date: Thu, 08 Apr 2021 12:21:42 +0000
+Message-ID: <116651.rc609637228@nixpkgs.nixlore.dev>
+In-Reply-To: <116651.rc607420883@nixpkgs.nixlore.dev>
+References: <116651@nixpkgs.nixlore.dev> <116651.rc607420883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116831#discussion_r609582203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116651#discussion_r609637228
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/arrow/1.nix b/pkgs/development/python-modules/arrow/1.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/applications/misc/blucontrol/wrapper.nix b/pkgs/applications/misc/blucontrol/wrapper.nix
+> @@ -0,0 +1,32 @@
 > [...]
-> +    pytestcov
-> +    pytest-mock
-> +    pytz
-> +    simplejson
-> +    sphinx
-> +  ];
+> +    buildCommand = ''
+> +      makeWrapper ${blucontrolEnv}/bin/blucontrol $out/bin/blucontrol \
+> +        --prefix PATH : ${lib.makeBinPath [ blucontrolEnv ]}
+> +    '';
 > +
-> +  # ParserError: Could not parse timezone expression "America/Nuuk"
+> +    # trivial derivation
+> +    preferLocalBuild = true;
+> +    allowSubstitues = false;
 
-This maybe requires to fix paths to the tzdata file. Can you check that it works as indented at runtime?
+I am not sure why I wanted to remove this.
+
+Tbh those options could probably be removed treewide from all packages and the real world difference would be ignorable.
