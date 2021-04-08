@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] glibc: 2.32-35 -> 2.33-42
-Date: Tue, 06 Apr 2021 23:13:40 +0000
-Message-ID: <111616.c814492539@nixpkgs.nixlore.dev>
-In-Reply-To: <111616@nixpkgs.nixlore.dev>
-References: <111616@nixpkgs.nixlore.dev>
+Subject: Re: flutter: 1.22.4 -> 1.22.5/1.22.6
+Date: Thu, 08 Apr 2021 00:24:58 +0000
+Message-ID: <111620.closed.1617841498@nixpkgs.nixlore.dev>
+In-Reply-To: <111620@nixpkgs.nixlore.dev>
+References: <111620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111616#issuecomment-814492539
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111620
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah that's totally normal. May be helpful to look at the previous bumps (#95089, #79391, #66528), especially regarding the bootstrap tools stuff :)
+Closed.
