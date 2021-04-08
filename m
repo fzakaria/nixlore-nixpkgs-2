@@ -1,33 +1,31 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "Philip Munksgaard" <philip@munksgaard.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sway: 1.5.1 -> 1.6.0
-Date: Thu, 08 Apr 2021 06:29:01 +0000
-Message-ID: <118780@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sway: 1.5.1 -> 1.6.0
+Date: Thu, 08 Apr 2021 06:29:02 +0000
+Message-ID: <118780.patch.804a790a70f7@nixpkgs.nixlore.dev>
+In-Reply-To: <118780@nixpkgs.nixlore.dev>
+References: <118780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118780/commits/804a790a70f7379568164ece9cf0ba8f3cde986d
 X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/swaywm/sway/releases/tag/1.6
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118780
-base-commit: 394315def1def20193e583342bb1663f6fd47922
+ pkgs/applications/window-managers/sway/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
+index 1798c8235d05..6171e6ed5404 100644
+--- a/pkgs/applications/window-managers/sway/default.nix
++++ b/pkgs/applications/window-managers/sway/default.nix
+@@ -7,7 +7,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "sway-unwrapped";
+-  version = "1.5.1";
++  version = "1.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "swaywm";
