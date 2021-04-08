@@ -1,30 +1,18 @@
-From: "Tom Repetti" <trepetti@cs.columbia.edu>
+From: "Sohalt" <Sohalt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] appimage-run: add missing dependency libxshmfence
-Date: Thu, 08 Apr 2021 19:36:27 +0000
-Message-ID: <118846.patch.f3f3f0c5dd8b@nixpkgs.nixlore.dev>
-In-Reply-To: <118846@nixpkgs.nixlore.dev>
-References: <118846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/spacenavd: run as user service
+Date: Thu, 08 Apr 2021 19:39:07 +0000
+Message-ID: <118617.c816107095@nixpkgs.nixlore.dev>
+In-Reply-To: <118617@nixpkgs.nixlore.dev>
+References: <118617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118846/commits/f3f3f0c5dd8bfdda11d43d5156f54c4df0431a16
-X-GitHub-Login: trepetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118617#issuecomment-816107095
+X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/appimage/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> Huuh, yeah, this won't work editing files in the nix store, and running as setuid root isn't even required on user services.
 
-diff --git a/pkgs/build-support/appimage/default.nix b/pkgs/build-support/appimage/default.nix
-index 7659c9f42a10..3926a4940b80 100644
---- a/pkgs/build-support/appimage/default.nix
-+++ b/pkgs/build-support/appimage/default.nix
-@@ -129,6 +129,7 @@ rec {
-       xorg.libXt
-       xorg.libXmu
-       xorg.libxcb
-+      xorg.libxshmfence
-       xorg.xcbutil
-       xorg.xcbutilwm
-       xorg.xcbutilimage
+The module does not generate any config in the nix store currently (it just uses the defaults).
+When running a user service, you obviously wouldn't need setuid root, but then you would need a user writable location for the config file (e.g. `~/.config/spnavrc`) and both spacenavd and spnavcfg would need to be patched accordingly.
