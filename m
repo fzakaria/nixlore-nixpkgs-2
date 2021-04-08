@@ -1,40 +1,29 @@
-From: "kraem" <ebrin.ronnie@protonmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go_1_15: 1.15.10 -> 1.15.11
-Date: Thu, 08 Apr 2021 08:06:11 +0000
-Message-ID: <118788.patch.004584d3b624@nixpkgs.nixlore.dev>
-In-Reply-To: <118788@nixpkgs.nixlore.dev>
-References: <118788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wezterm: unstable-2020-11-22 -> 20210407-nightly
+Date: Thu, 08 Apr 2021 08:07:47 +0000
+Message-ID: <118712.rc609430049@nixpkgs.nixlore.dev>
+In-Reply-To: <118712.patch.1618465939a9@nixpkgs.nixlore.dev>
+References: <118712@nixpkgs.nixlore.dev> <118712.patch.1618465939a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118788/commits/004584d3b624fcf18cf47ac32e3d479fbcfe0bb0
-X-GitHub-Login: kraem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118712#discussion_r609430049
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/go/1.15.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
+> @@ -51,22 +54,23 @@ let
+> [...]
+> -    rev = "3bd8d8c84591f4d015ff9a47ddb478e55c231fda";
+> -    sha256 = "13xf3685kir4p159hsxrqkj9p2lwgfp0n13h9zadslrd44l8b8j8";
+> +    rev = "d2419fb99e567e3b260980694cc840a1a3b86922";
+> +    sha256 = "4tVjrdDlrDPKzcbTYK9vRlzfC9tfvkD+D0aN19A8RWE=";
+>      fetchSubmodules = true;
+>    };
+> -  cargoSha256 = "1ghjpyd3f5dqi6bblr6d2lihdschpyj5djfd1600hvb41x75lmhx";
+> +  cargoSha256 = "sha256-OHbWgnlul9VfbPcMdzbuRJG59+myiukkzmnWohj5v2k=";
 
-diff --git a/pkgs/development/compilers/go/1.15.nix b/pkgs/development/compilers/go/1.15.nix
-index d44f28f89294..7f7870b7e06d 100644
---- a/pkgs/development/compilers/go/1.15.nix
-+++ b/pkgs/development/compilers/go/1.15.nix
-@@ -11,7 +11,7 @@ let
- 
-   inherit (lib) optionals optionalString;
- 
--  version = "1.15.10";
-+  version = "1.15.11";
- 
-   go_bootstrap = buildPackages.callPackage ./bootstrap.nix { };
- 
-@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://dl.google.com/go/go${version}.src.tar.gz";
--    sha256 = "0rfx20y13cflv68nn8jci1fx34vfdn7qgyavm5hivd0h15pcmny1";
-+    sha256 = "1rb1s130yqy80kcl140k5a53xhvw4fmrpmclvqygcv67si0j8nzj";
-   };
- 
-   # perl is used for testing go vet
+```suggestion
+  cargoSha256 = "sha256-UaXeeuRuQk+CWF936mEAaWTjZuTSRPmxbQ/9E2oZIqg=";
+```
