@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kakoune.cr: init at unstable-2021-04-30
-Date: Thu, 08 Apr 2021 07:40:48 +0000
-Message-ID: <115011.c815531026@nixpkgs.nixlore.dev>
-In-Reply-To: <115011@nixpkgs.nixlore.dev>
-References: <115011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/modules: provide a better error message when "imports" contains a list
+Date: Thu, 08 Apr 2021 19:41:53 +0000
+Message-ID: <114955.c816109978@nixpkgs.nixlore.dev>
+In-Reply-To: <114955@nixpkgs.nixlore.dev>
+References: <114955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115011#issuecomment-815531026
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114955#issuecomment-816109978
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or inject a "git" script that just echoes out the version (or whatever the consumer needs).
+@Infinisil Hi, could this be reviewed ? 😄
