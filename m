@@ -1,29 +1,24 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fehnomenal" <fehnomenal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hplip missing modules.
-Date: Wed, 07 Apr 2021 17:44:06 +0000
-Message-ID: <114051.c815101816@nixpkgs.nixlore.dev>
-In-Reply-To: <114051@nixpkgs.nixlore.dev>
-References: <114051@nixpkgs.nixlore.dev>
+Subject: Re: kakoune: prelude plugin fails to load on start
+Date: Thu, 08 Apr 2021 09:31:44 +0000
+Message-ID: <113733.c815609606@nixpkgs.nixlore.dev>
+In-Reply-To: <113733@nixpkgs.nixlore.dev>
+References: <113733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114051#issuecomment-815101816
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113733#issuecomment-815609606
+X-GitHub-Login: fehnomenal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The situation is weird because when I check `${hplip}/share/hplip/setup.py` which is called eventually by `/bin/hp-setup`, I see the following python paths inserted by our build:
+Had the same problem with other plugins. But I just wanted to fix the problem and discovered there is no longer a problem
 
-```
-   '/nix/store/f47n9sfv7k32rgnyc3alq1vz80bpmbgh-hplip-3.20.11/lib/python3.8/site-packages'
-   '/nix/store/650lc4vklxjlyblahyv1j1mllfkvqkwr-python3.8-Pillow-8.1.1/lib/python3.8/site-packages'
-   '/nix/store/25bwzszvxf4dxrl77qjjrgwvwx763jr1-python3.8-olefile-0.46/lib/python3.8/site-packages'
-   '/nix/store/93ih2qsmk3ncq8ndcc4bpymijx4lc3h8-python3.8-pygobject-3.38.0/lib/python3.8/site-packages'
-   '/nix/store/z6165p02ikwcisna3v3fbx64x312shvb-python3.8-reportlab-3.5.59/lib/python3.8/site-packages'
-   '/nix/store/i8mg05sws19a76aj58qaqg4x7fga0nyr-python3.8-sip-4.19.24/lib/python3.8/site-packages'
-   '/nix/store/svf7plwq1pgj1njm0qgp6lv1v8s9ibpm-python3.8-dbus-python-1.2.16/lib/python3.8/site-packages'
-   '/nix/store/9zdlh7cv13pnrrnhyfj6q4mrc7y50bn0-python3.8-PyQt5-5.15.2/lib/python3.8/site-packages'
-   '/nix/store/53i9pspavs2h86a46s1zvlr1p3l475xl-python3.8-enum-compat-0.0.3/lib/python3.8/site-packages'
-```
-
-And it includes `sip` I think...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.27, NixOS, 21.05.20210405.3d1a771 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210326_dd77f71`
+ - channels(root): `"nixos-21.05pre272380.f6b5bfdb470"`
+ - channels(andi): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
