@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Dehumanizer77" <Dehumanizer77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/prometheus-bitcoin-exporter: init
-Date: Mon, 05 Apr 2021 22:08:33 +0000
-Message-ID: <89267.merged.1617660513@nixpkgs.nixlore.dev>
-In-Reply-To: <89267@nixpkgs.nixlore.dev>
-References: <89267@nixpkgs.nixlore.dev>
+Subject: Re: Pulseaudio bluetooth audio device profile always set to the highest priority profile after reconnect
+Date: Thu, 08 Apr 2021 14:27:14 +0000
+Message-ID: <89410.c815869618@nixpkgs.nixlore.dev>
+In-Reply-To: <89410@nixpkgs.nixlore.dev>
+References: <89410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89267
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89410#issuecomment-815869618
+X-GitHub-Login: Dehumanizer77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 073fbba9bffab65abb70a8d488f412a7ed99ffbc.
+Really noone else does have the same problem?
