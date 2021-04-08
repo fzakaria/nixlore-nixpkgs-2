@@ -1,19 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "anthr76" <anthr76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koules: init at 1.4
-Date: Thu, 08 Apr 2021 16:04:46 +0000
-Message-ID: <108990.rc609859245@nixpkgs.nixlore.dev>
-In-Reply-To: <108990.patch.03b659b9b25f@nixpkgs.nixlore.dev>
-References: <108990@nixpkgs.nixlore.dev> <108990.patch.03b659b9b25f@nixpkgs.nixlore.dev>
+Subject: Re: Allowing NixOS VM's to be run on macOS
+Date: Thu, 08 Apr 2021 17:01:40 +0000
+Message-ID: <108984.c815987689@nixpkgs.nixlore.dev>
+In-Reply-To: <108984@nixpkgs.nixlore.dev>
+References: <108984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108990#discussion_r609859245
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108984#issuecomment-815987689
+X-GitHub-Login: anthr76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/koules/default.nix b/pkgs/games/koules/default.nix
-> @@ -0,0 +1,65 @@
-> +{ stdenv, lib, fetchurl, fetchzip, makeDesktopItem, imake, gccmakedep, libX11, libXext, installShellFiles }:
-
-Put one element per line, to help readability.
+@mroi Would be help to at least submit the patch to Homebrew. Thanks for the work! I'll look on giving it a try.
