@@ -1,48 +1,103 @@
-From: "Yurii Matsiuk" <ymatsiuk@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] teleport: 5.1.2 -> 5.2.1
-Date: Thu, 08 Apr 2021 10:22:23 +0000
-Message-ID: <118800.patch.db3e568d98e8@nixpkgs.nixlore.dev>
-In-Reply-To: <118800@nixpkgs.nixlore.dev>
-References: <118800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.rtl88x2bu: 2020-08-20 -> 2021-01-21
+Date: Thu, 08 Apr 2021 10:27:11 +0000
+Message-ID: <118792.c815647207@nixpkgs.nixlore.dev>
+In-Reply-To: <118792@nixpkgs.nixlore.dev>
+References: <118792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118800/commits/db3e568d98e8cb42a0e298263d42895d48c55025
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118792#issuecomment-815647207
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/teleport/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 118792` at e8323955 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/teleport/default.nix b/pkgs/servers/teleport/default.nix
-index 8c6caab8f627..2350311b9db2 100644
---- a/pkgs/servers/teleport/default.nix
-+++ b/pkgs/servers/teleport/default.nix
-@@ -4,21 +4,21 @@ let
-   webassets = fetchFromGitHub {
-     owner = "gravitational";
-     repo = "webassets";
--    rev = "2d79788dbcd005bdcfe5b5120007d0faf8f1fc82";
--    sha256 = "001a3bx8yyx1hq8y5yiy1jzp122q8gcl369lj0609gaxp6dk5bdw";
-+    rev = "8ace0cfcc6867651bed3fd5b5f35aaa2a80e1106";
-+    sha256 = "sha256-mzvYysCFMvWHo8Y4cmhAju62jjpe92j564gc12BSdZA=";
-   };
- in
- 
- buildGoPackage rec {
-   pname = "teleport";
--  version = "5.1.2";
-+  version = "5.2.1";
- 
-   # This repo has a private submodule "e" which fetchgit cannot handle without failing.
-   src = fetchFromGitHub {
-     owner = "gravitational";
-     repo = "teleport";
-     rev = "v${version}";
--    sha256 = "0h1hn2dpdsmhxac06gn6787z2mnfcwb3wn0c2l7l2qhw6iqpgmvh";
-+    sha256 = "sha256-8WEVH+04y1/s9KpBlK/LrgHG7qTpu2LqtanKKdi9N08=";
-   };
- 
-   goPackagePath = "github.com/gravitational/teleport";
+  6 packages marked as broken and skipped:
+
+- linuxPackages-libre.rtl88x2bu
+- linuxPackages_hardkernel_4_14.rtl88x2bu
+- linuxPackages_hardkernel_latest.rtl88x2bu
+- linuxPackages_latest-libre.rtl88x2bu
+- linuxPackages_testing_bcachefs.rtl88x2bu
+- linuxPackages_xanmod.rtl88x2bu
+
+  2 packages failed to build:
+
+- linuxPackages_4_4.rtl88x2bu <https://gist.github.com/1ebd92bed1fcf299b3abf2b7e806a90d>
+- linuxPackages_4_9.rtl88x2bu <https://gist.github.com/b76e4dc3c4ab3de0a9dad675b31878a4>
+
+  9 packages built successfully:
+
+- linuxPackages.rtl88x2bu (linuxPackages_5_10.rtl88x2bu ,linuxPackages_xen_dom0.rtl88x2bu)
+- linuxPackages_4_14.rtl88x2bu
+- linuxPackages_4_19.rtl88x2bu
+- linuxPackages_5_11.rtl88x2bu (linuxPackages_latest.rtl88x2bu ,linuxPackages_latest_xen_dom0.rtl88x2bu)
+- linuxPackages_5_4.rtl88x2bu
+- linuxPackages_hardened.rtl88x2bu (linuxPackages_xen_dom0_hardened.rtl88x2bu)
+- linuxPackages_latest_hardened.rtl88x2bu (linuxPackages_latest_xen_dom0_hardened.rtl88x2bu)
+- linuxPackages_lqx.rtl88x2bu
+- linuxPackages_zen.rtl88x2bu
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/os-specific/linux/rtl88x2bu/default.nix:34:5:
+```
+   |
+34 |     license = licenses.gpl2;
+   |     ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
+
+--------
+
+Result of `nixpkgs-review pr 118792` at e8323955 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages marked as broken and skipped:
+
+- linuxPackages-libre.rtl88x2bu
+- linuxPackages_hardkernel_4_14.rtl88x2bu
+- linuxPackages_hardkernel_latest.rtl88x2bu
+- linuxPackages_latest-libre.rtl88x2bu
+
+  1 package skipped due to time constraints:
+
+- linuxPackages_xanmod.rtl88x2bu
+
+  16 packages built successfully:
+
+- linuxPackages.rtl88x2bu (linuxPackages_5_10.rtl88x2bu)
+- linuxPackages_4_14.rtl88x2bu
+- linuxPackages_4_19.rtl88x2bu
+- linuxPackages_4_4.rtl88x2bu
+- linuxPackages_4_9.rtl88x2bu
+- linuxPackages_5_11.rtl88x2bu (linuxPackages_latest.rtl88x2bu)
+- linuxPackages_5_4.rtl88x2bu
+- linuxPackages_hardened.rtl88x2bu
+- linuxPackages_latest_hardened.rtl88x2bu
+- linuxPackages_latest_xen_dom0.rtl88x2bu
+- linuxPackages_latest_xen_dom0_hardened.rtl88x2bu
+- linuxPackages_lqx.rtl88x2bu
+- linuxPackages_testing_bcachefs.rtl88x2bu
+- linuxPackages_xen_dom0.rtl88x2bu
+- linuxPackages_xen_dom0_hardened.rtl88x2bu
+- linuxPackages_zen.rtl88x2bu
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/os-specific/linux/rtl88x2bu/default.nix:34:5:
+```
+   |
+34 |     license = licenses.gpl2;
+   |     ^
+```
