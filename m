@@ -1,35 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.ipympl: fix build
-Date: Thu, 08 Apr 2021 16:55:23 +0000
-Message-ID: <118820.c815983550@nixpkgs.nixlore.dev>
-In-Reply-To: <118820@nixpkgs.nixlore.dev>
-References: <118820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fluxcd: 0.11.0 -> 0.12.0
+Date: Thu, 08 Apr 2021 17:01:07 +0000
+Message-ID: <118830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118820#issuecomment-815983550
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118830
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118820` at fff5829b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+version bump
 
-  2 packages failed to build:
+###### Things done
 
-- python38Packages.ipympl <https://gist.github.com/238fc89576422e305d3bb93aba225b42>
-- python39Packages.ipympl <https://gist.github.com/053059dc86b6e94e5a295e59b26c7077>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
-
---------
-
-Result of `nixpkgs-review pr 118820` at fff5829b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- python38Packages.ipympl <https://gist.github.com/bca753feeadb1537cc180e70c8e1a380>
-- python39Packages.ipympl <https://gist.github.com/2ca3630215b5f348789ad2ca9517124d>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118830
+base-commit: 9e377a6ce42dccd9b624ae4ce8f978dc892ba0e2
