@@ -1,40 +1,59 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django_2: 2.2.19 -> 2.2.20
-Date: Thu, 08 Apr 2021 08:46:51 +0000
-Message-ID: <118793.patch.c1ce7b66e7ac@nixpkgs.nixlore.dev>
-In-Reply-To: <118793@nixpkgs.nixlore.dev>
-References: <118793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_15: 1.15.10 -> 1.15.11
+Date: Thu, 08 Apr 2021 08:55:43 +0000
+Message-ID: <118788.c815584244@nixpkgs.nixlore.dev>
+In-Reply-To: <118788@nixpkgs.nixlore.dev>
+References: <118788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118793/commits/c1ce7b66e7aceccda32816abadcd802389379acd
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118788#issuecomment-815584244
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: CVE-2021-28658
-(cherry picked from commit cf4a573ef17b812513f35801682adb28433df4fc)
----
- pkgs/development/python-modules/django/2_2.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 118788` at 004584d3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/django/2_2.nix b/pkgs/development/python-modules/django/2_2.nix
-index f5e15a2b1769..9cdc24ec87c4 100644
---- a/pkgs/development/python-modules/django/2_2.nix
-+++ b/pkgs/development/python-modules/django/2_2.nix
-@@ -6,13 +6,13 @@
- 
- buildPythonPackage rec {
-   pname = "Django";
--  version = "2.2.19";
-+  version = "2.2.20";
- 
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0hysjf8bz4g8xrn2cdx6pmawimpyr6ag2fg3jxsnc1byr3g3bhih";
-+    sha256 = "0r3a6gbhwngxl172yy6n0sq5knibl2vxc0wbk1g8licfbzfgjs95";
-   };
- 
-   patches = stdenv.lib.optional withGdal
+  14 packages built successfully:
+
+- coyim
+- galene
+- garble
+- go_1_15
+- grafana-loki
+- ibus-engines.bamboo
+- kuttl
+- nncp
+- nomad (nomad_1_0)
+- oauth2_proxy
+- prometheus
+- step-ca
+- trillian
+- v2ray
+
+--------
+
+Result of `nixpkgs-review pr 118788` at 004584d3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- step-ca <https://gist.github.com/4d58a602e49a834be1bb94b00a8495c5>
+
+  13 packages built successfully:
+
+- coyim
+- galene
+- garble
+- go_1_15
+- grafana-loki
+- ibus-engines.bamboo
+- kuttl
+- nncp
+- nomad (nomad_1_0)
+- oauth2_proxy
+- prometheus
+- trillian
+- v2ray
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
