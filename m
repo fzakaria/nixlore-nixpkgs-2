@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agate: 3.0.1 -> 3.0.2
-Date: Thu, 08 Apr 2021 13:37:46 +0000
-Message-ID: <118813.c815831617@nixpkgs.nixlore.dev>
-In-Reply-To: <118813@nixpkgs.nixlore.dev>
-References: <118813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.nats-python: init at 0.8.0, python3Packages.asyncio-nats-client: init at 0.11.4
+Date: Thu, 08 Apr 2021 13:40:32 +0000
+Message-ID: <118584.merged.1617889232@nixpkgs.nixlore.dev>
+In-Reply-To: <118584@nixpkgs.nixlore.dev>
+References: <118584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118813#issuecomment-815831617
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118584
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118813` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- agate
+Merged into master as f9544583b6702ec234c1f36f8cc3d6c23295c76a.
