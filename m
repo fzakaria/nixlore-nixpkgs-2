@@ -1,37 +1,44 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] lib3mf: patch CVE-2021-21882
-Date: Thu, 08 Apr 2021 18:58:21 +0000
-Message-ID: <118841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib3mf: patch CVE-2021-21882
+Date: Thu, 08 Apr 2021 18:58:22 +0000
+Message-ID: <118841.patch.c73ee4b3c025@nixpkgs.nixlore.dev>
+In-Reply-To: <118841@nixpkgs.nixlore.dev>
+References: <118841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118841/commits/c73ee4b3c02551db2840eab0fb8b60631d1e06d1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-> A use-after-free vulnerability exists in the NMR::COpcPackageReader::releaseZIP() functionality of 3MF Consortium lib3mf 2.0.0. A specially crafted 3MF file can lead to code execution. An attacker can provide a malicious file to trigger this vulnerability.
-
-https://talosintelligence.com/vulnerability_reports/TALOS-2020-1226
-
-Fixed on master in #116952.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+A use-after-free vulnerability exists in the NMR::COpcPackageReader::releaseZIP() functionality of 3MF Consortium lib3mf 2.0.0. A specially crafted 3MF file can lead to code execution. An attacker can provide a malicious file to trigger this vulnerability.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118841
-base-commit: cbf39a8168bddf7552e51b072294ef76b3360990
+ pkgs/development/libraries/lib3mf/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/lib3mf/default.nix b/pkgs/development/libraries/lib3mf/default.nix
+index 5d1894da5799..772eddcc5560 100644
+--- a/pkgs/development/libraries/lib3mf/default.nix
++++ b/pkgs/development/libraries/lib3mf/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, cmake, ninja, libuuid, libossp_uuid, gtest }:
++{ stdenv, fetchFromGitHub, fetchpatch, cmake, ninja, libuuid, libossp_uuid, gtest }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "lib3mf";
+@@ -11,6 +11,14 @@ stdenv.mkDerivation rec {
+     sha256 = "11wpk6n9ga2p57h1dcrp37w77mii0r7r6mlrgmykf7rvii1rzgqd";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2021-21772.patch";
++      url = "https://github.com/3MFConsortium/lib3mf/commit/6ac5f521f0a3e9f100814f515e380859c9a6ec46.patch";
++      sha256 = "1ry1ij8d4bhs6gs85p0s80r4vydv33w32aapbxw2f12wxcw0wbhk";
++    })
++  ];
++
+   nativeBuildInputs = [ cmake ninja ];
+ 
+   buildInputs = if stdenv.isDarwin then [ libossp_uuid ] else [ libuuid ];
