@@ -1,26 +1,33 @@
-From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: add patch to enable building with linux kernel 5.11
-Date: Thu, 08 Apr 2021 23:48:00 +0000
-Message-ID: <118740.rc610208850@nixpkgs.nixlore.dev>
-In-Reply-To: <118740.rc609085059@nixpkgs.nixlore.dev>
-References: <118740@nixpkgs.nixlore.dev> <118740.rc609085059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zoxide: 0.5.0 -> 0.6.0
+Date: Thu, 08 Apr 2021 23:50:25 +0000
+Message-ID: <118868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118740#discussion_r610208850
-X-GitHub-Login: ryantrinkle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118868
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/virtualbox/default.nix b/pkgs/os-specific/linux/virtualbox/default.nix
-> @@ -14,6 +14,12 @@ stdenv.mkDerivation {
->    makeFlags = [ "INSTALL_MOD_PATH=$(out)" ];
->    installTargets = [ "install" ];
->  
-> +  # VirtualBox 6.1.18 doesn't build with linux kernel 5.11.  This fix is based on
-> +  # the discussion at https://forums.virtualbox.org/viewtopic.php?f=7&t=101860
-> +  patches = lib.optionals (lib.versionAtLeast kernel.version "5.11" || lib.versionAtLeast "6.1.18" virtualbox.version) [
+https://github.com/ajeetdsouza/zoxide/compare/v0.5.0...v0.6.0
 
-@SuperSandro2000 I think it ought to work with other kernels, but I'm not sure.
+###### Motivation for this change
 
-My expectation is that this will almost certainly be fixed in a near-future release of VirtualBox, so we could remove it then.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118868
+base-commit: 494ecec6f0bdd899d0c4a51ec1c37f7e97fc5777
