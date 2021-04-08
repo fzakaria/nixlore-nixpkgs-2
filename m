@@ -1,34 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python38Packages.internetarchive: 1.9.9 -> 2.0.2
-Date: Thu, 08 Apr 2021 07:12:24 +0000
-Message-ID: <118779.r631048823@nixpkgs.nixlore.dev>
-In-Reply-To: <118779@nixpkgs.nixlore.dev>
-References: <118779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway: 1.5.1 -> 1.6.0
+Date: Thu, 08 Apr 2021 07:12:31 +0000
+Message-ID: <118780.c815512220@nixpkgs.nixlore.dev>
+In-Reply-To: <118780@nixpkgs.nixlore.dev>
+References: <118780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118779#pullrequestreview-631048823
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118780#issuecomment-815512220
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Duplicate of https://github.com/NixOS/nixpkgs/pull/116544
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/118779#issuecomment-815510611)
-- [ ] all depending packages build
-- [x] tested on x86_64
+On Thu, 8 Apr 2021, 09:05 wahjava, ***@***.***> wrote:
 
-```bash
-...ew/pr-118779/results/python38Packages.internetarchive/lib/python3.8/site-packages]$ python
-Python 3.8.8 (default, Feb 19 2021, 11:04:50) 
-[GCC 10.2.0] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> from internetarchive import get_item
->>> item = get_item('nasa')
->>> item.item_metadata['metadata']['title']
-'NASA Images'
-```
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+> When building, it didn't complain about me needing to change the sha256,
+> so I'm not sure how to get the right value?
+>
+> You need to set sha256 to lib.fakeSha256, then it will try to fetch
+> again, and display the checksum mismatch error along with right checksum
+> which you can then replace.
+>
+> —
+> You are receiving this because your review was requested.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/118780#issuecomment-815507683>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/ABV7PJ2BFIYXBBXMTLBXJITTHVITZANCNFSM42SGJZ7Q>
+> .
+>
