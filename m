@@ -1,61 +1,37 @@
-From: "figsoda" <figsoda@pm.me>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/programs/fish: add shellAbbrs config
-Date: Thu, 08 Apr 2021 16:48:29 +0000
-Message-ID: <118828.patch.54668c575c59@nixpkgs.nixlore.dev>
-In-Reply-To: <118828@nixpkgs.nixlore.dev>
-References: <118828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rippled: 1.6.0 -> 1.7.0
+Date: Thu, 08 Apr 2021 16:52:38 +0000
+Message-ID: <118829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118828/commits/54668c575c598cdead08a55fade654cbc54ba05c
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118829
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/fish.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
-index 392f06eb9332..8dd7101947fa 100644
---- a/nixos/modules/programs/fish.nix
-+++ b/nixos/modules/programs/fish.nix
-@@ -8,6 +8,11 @@ let
- 
-   cfg = config.programs.fish;
- 
-+  fishAbbrs = concatStringsSep "\n" (
-+    mapAttrsFlatten (k: v: "abbr -ag ${k} ${escapeShellArg v}")
-+      cfg.shellAbbrs
-+  );
-+
-   fishAliases = concatStringsSep "\n" (
-     mapAttrsFlatten (k: v: "alias ${k} ${escapeShellArg v}")
-       (filterAttrs (k: v: v != null) cfg.shellAliases)
-@@ -83,6 +88,18 @@ in
-         '';
-       };
- 
-+      shellAbbrs = mkOption {
-+        default = {};
-+        example = {
-+          gco = "git checkout";
-+          npu = "nix-prefetch-url";
-+        };
-+        description = ''
-+          Set of fish abbreviations.
-+        '';
-+        type = with types; attrsOf str;
-+      };
-+
-       shellAliases = mkOption {
-         default = {};
-         description = ''
-@@ -205,6 +222,7 @@ in
-         # if we haven't sourced the interactive config, do it
-         status --is-interactive; and not set -q __fish_nixos_interactive_config_sourced
-         and begin
-+          ${fishAbbrs}
-           ${fishAliases}
- 
-           ${sourceEnv "interactiveShellInit"}
+Updates rippled to 1.7.0
+
+This does not include support for the recent postgres and cassandra archival settings.
+
+Putting this up first as 1.6.0 no longer syncs with the network. I will make a separate PR for the export to postgres features in a few days.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118829
+base-commit: 9e377a6ce42dccd9b624ae4ce8f978dc892ba0e2
