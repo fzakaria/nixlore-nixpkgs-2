@@ -1,95 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.smartypants: 1.8.6 -> 2.0.1
-Date: Thu, 08 Apr 2021 20:51:22 +0000
-Message-ID: <118826.c816184263@nixpkgs.nixlore.dev>
-In-Reply-To: <118826@nixpkgs.nixlore.dev>
-References: <118826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pytest-randomly: 3.5.0 -> 3.6.0
+Date: Thu, 08 Apr 2021 20:51:27 +0000
+Message-ID: <118588.rc610094303@nixpkgs.nixlore.dev>
+In-Reply-To: <118588.rc610066935@nixpkgs.nixlore.dev>
+References: <118588@nixpkgs.nixlore.dev> <118588.rc610066935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118826#issuecomment-816184263
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118588#discussion_r610094303
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118826` at 64df21f0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/backports-entry-points-selectable/default.nix b/pkgs/development/python-modules/backports-entry-points-selectable/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    importlib-metadata
+> +  ];
+> +
+> +  checkInputs = [
+> +    pytestCheckHook
+> +  ];
+> +
+> +  meta = with lib; {
 
-  645 packages marked as broken and skipped:
-
-- adoptopenjdk-hotspot-bin-13
-- adoptopenjdk-hotspot-bin-14
-- adoptopenjdk-jre-hotspot-bin-13
-- adoptopenjdk-jre-hotspot-bin-14
-- agdaPackages.iowa-stdlib
-- aldor
-- ams-lv2
-- amule
-- amuleDaemon
-- amuleGui
-- ...
-
-  5985 packages skipped due to time constraints:
-
-- AusweisApp2
-- DisnixWebService
-- Fabric (python38Packages.Fabric)
-- MIDIVisualizer
-- R
-- SDL_Pango
-- SDL_mixer
-- abcl
-- abcm2ps
-- abiword
-- ...
-
-  9 packages built successfully:
-
-- asciidoctor
-- gi-docgen
-- git
-- pango (gnome2.pango)
-- python38Packages.smartypants
-- python38Packages.typogrify
-- python39Packages.pelican
-- python39Packages.smartypants
-- python39Packages.typogrify
-
---------
-
-Result of `nixpkgs-review pr 118826` at 64df21f0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  572 packages marked as broken and skipped:
-
-- adobe-reader
-- adoptopenjdk-hotspot-bin-13
-- adoptopenjdk-hotspot-bin-14
-- adoptopenjdk-jre-hotspot-bin-13
-- adoptopenjdk-jre-hotspot-bin-14
-- adoptopenjdk-jre-openj9-bin-13
-- adoptopenjdk-jre-openj9-bin-14
-- adoptopenjdk-openj9-bin-13
-- adoptopenjdk-openj9-bin-14
-- agdaPackages.iowa-stdlib
-- ...
-
-  6951 packages skipped due to time constraints:
-
-- AusweisApp2
-- DisnixWebService
-- Fabric (python38Packages.Fabric)
-- MIDIVisualizer
-- OSCAR
-- R
-- SDL_Pango
-- SDL_mixer
-- Sylk
-- _1password-gui
-- ...
-
-  5 packages built successfully:
-
-- gi-docgen
-- python38Packages.smartypants
-- python38Packages.typogrify
-- python39Packages.smartypants
-- python39Packages.typogrify
+pkgutil is a standard library?
