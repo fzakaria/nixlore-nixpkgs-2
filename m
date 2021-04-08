@@ -1,47 +1,37 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.ipympl: fix build
-Date: Thu, 08 Apr 2021 15:01:45 +0000
-Message-ID: <118820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.ipympl: fix build
+Date: Thu, 08 Apr 2021 15:01:46 +0000
+Message-ID: <118820.patch.94cfb8770f23@nixpkgs.nixlore.dev>
+In-Reply-To: <118820@nixpkgs.nixlore.dev>
+References: <118820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118820/commits/94cfb8770f231c9f2373f09f7d855b2bb42e7387
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-EDIT: The package had already been upgraded in staging but the build was broken. This PR fixes that.
-
-This update fixes matplotlib widget compatibility issues with JupyterLab 3
-
-To test, launch Jupyter Lab with matplotlib:
-```sh
-nix-shell -p "(python3.withPackages (ps: with ps; [ jupyterlab matplotlib ipykernel ipympl ]))" --run jupyter-lab
-```
-In the Jupyter Lab, open a Python notebook and execute the following cell:
-```python
-%matplotlib widget
-import matplotlib.pyplot as plt
-plt.plot([1,2,4,8,16])
-```
-Without this upgrade, the plot won't show up.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118820
-base-commit: 625ce6c7f66c0b2ccae30f95cdd9e48feed8561c
+ pkgs/development/python-modules/ipympl/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/ipympl/default.nix b/pkgs/development/python-modules/ipympl/default.nix
+index 44c8c7bfd061..7d563962fd3d 100644
+--- a/pkgs/development/python-modules/ipympl/default.nix
++++ b/pkgs/development/python-modules/ipympl/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, fetchPypi, ipywidgets, matplotlib }:
++{ lib, buildPythonPackage, fetchPypi, ipywidgets, jupyter-packaging, matplotlib }:
+ 
+ buildPythonPackage rec {
+   pname = "ipympl";
+@@ -9,6 +9,8 @@ buildPythonPackage rec {
+     sha256 = "f0f1f356d8cb9d4fb51bb86dbbf837c190145316cb72f66081872ebc4d6db0a1";
+   };
+ 
++  buildInputs = [ jupyter-packaging ];
++
+   propagatedBuildInputs = [ ipywidgets matplotlib ];
+ 
+   # There are no unit tests in repository
