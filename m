@@ -1,30 +1,23 @@
-From: "Tom Repetti" <trepetti@cs.columbia.edu>
+From: "dlesl" <dlesl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.vim-opencl: init at 1.1
-Date: Thu, 08 Apr 2021 19:18:34 +0000
-Message-ID: <118843.patch.51553c5353ac@nixpkgs.nixlore.dev>
-In-Reply-To: <118843@nixpkgs.nixlore.dev>
-References: <118843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] erlang: add updateScript and update versions
+Date: Thu, 08 Apr 2021 19:18:46 +0000
+Message-ID: <118831.rc610023754@nixpkgs.nixlore.dev>
+In-Reply-To: <118831.rc609998241@nixpkgs.nixlore.dev>
+References: <118831@nixpkgs.nixlore.dev> <118831.rc609998241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118843/commits/51553c5353ac0026c401fd71b717ce13a188edec
-X-GitHub-Login: trepetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118831#discussion_r610023754
+X-GitHub-Login: dlesl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/vim-plugin-names | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/interpreters/erlang/R23.nix b/pkgs/development/interpreters/erlang/R23.nix
+> @@ -4,5 +4,5 @@
+>  # nix-prefetch-url --unpack https://github.com/erlang/otp/archive/OTP-${version}.tar.gz
+>  mkDerivation {
+>    version = "23.3.1";
+> -  sha256 = "1nx9yv3l8hf37js7pqs536ywy786mxhkqba1jsmy1b3yc6xki1mq";
+> +  sha256 = "sha256-uIY4u2F+rOCrlkEtPGGvBh3PvRlF43u0PMNBRMf2qds=";
 
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 0eb035485d31..82b6543b4188 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -465,6 +465,7 @@ pearofducks/ansible-vim
- peitalin/vim-jsx-typescript
- peterbjorgensen/sved
- peterhoeg/vim-qml
-+petRUShka/vim-opencl
- phaazon/hop.nvim
- phanviet/vim-monokai-pro
- plasticboy/vim-markdown
+The script shouldn't change the hash if the version hasn't increased, actually, what happen is that I replaced this file with an older version to check that it was able to update it, and it ended up with the new hash format.
