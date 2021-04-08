@@ -1,13 +1,13 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "vojta001" <vojta001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [staging] tracker: 3.0.3 -> 3.1.1
-Date: Thu, 08 Apr 2021 14:48:23 +0000
-Message-ID: <118365.rc609783555@nixpkgs.nixlore.dev>
+Date: Thu, 08 Apr 2021 14:50:18 +0000
+Message-ID: <118365.rc609785334@nixpkgs.nixlore.dev>
 In-Reply-To: <118365.rc609781650@nixpkgs.nixlore.dev>
 References: <118365@nixpkgs.nixlore.dev> <118365.rc609781650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118365#discussion_r609783555
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118365#discussion_r609785334
+X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      url = "https://gitlab.gnome.org/GNOME/tracker/-/merge_requests/401.diff";
 
-So I assume it is better to  include the patch in nixpkgs directly for now?
+Or fetch directly by commit hash
