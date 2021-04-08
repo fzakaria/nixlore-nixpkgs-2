@@ -1,27 +1,33 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pytest-randomly: 3.5.0 -> 3.6.0
-Date: Thu, 08 Apr 2021 21:14:35 +0000
-Message-ID: <118588.rc610111865@nixpkgs.nixlore.dev>
-In-Reply-To: <118588.rc610066935@nixpkgs.nixlore.dev>
-References: <118588@nixpkgs.nixlore.dev> <118588.rc610066935@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terragrunt: 0.28.18 -> 0.28.19
+Date: Thu, 08 Apr 2021 21:29:34 +0000
+Message-ID: <118856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118588#discussion_r610111865
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118856
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/backports-entry-points-selectable/default.nix b/pkgs/development/python-modules/backports-entry-points-selectable/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    importlib-metadata
-> +  ];
-> +
-> +  checkInputs = [
-> +    pytestCheckHook
-> +  ];
-> +
-> +  meta = with lib; {
+###### Motivation for this change
 
-Also this has an enabled test suite.
+Bump terragrunt to `0.28.19`
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118856
+base-commit: a5f6343808293cb77a2f6f735bce0442d13a0999
