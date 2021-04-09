@@ -1,17 +1,23 @@
-From: "danderson" <danderson@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.tailscale: add openresolv to path
+Subject: Re: [PATCH 0/2] python3Packages.pyezviz: init at 0.1.8.7
 Date: Fri, 09 Apr 2021 19:48:45 +0000
-Message-ID: <118742.c816929646@nixpkgs.nixlore.dev>
-In-Reply-To: <118742@nixpkgs.nixlore.dev>
-References: <118742@nixpkgs.nixlore.dev>
+Message-ID: <118920.rc610870058@nixpkgs.nixlore.dev>
+In-Reply-To: <118920.patch.cb564f152624@nixpkgs.nixlore.dev>
+References: <118920@nixpkgs.nixlore.dev> <118920.patch.cb564f152624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118742#issuecomment-816929646
-X-GitHub-Login: danderson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118920#discussion_r610870058
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, on a non-nixos system, we probe for which binaries are in $PATH, combined with other stuff like dbus services and hints in /etc/resolv.conf. Part of the problem with nixos is our $PATH is mostly empty.
+> diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+> @@ -238,7 +238,7 @@
+>      "eufy" = ps: with ps; [ ]; # missing inputs: lakeside
+>      "everlights" = ps: with ps; [ pyeverlights ];
+>      "evohome" = ps: with ps; [ evohome-async ];
+> -    "ezviz" = ps: with ps; [ ]; # missing inputs: pyezviz
+> +    "ezviz" = ps: with ps; [ pyezviz ];
 
-If there's a nice way of specifying "include (e.g.) resolvectl in tailscale's $PATH, but only if resolved is enabled systemwide", then that would make our general heuristics work correctly.
+Can we enable new tests in home-assistant?
