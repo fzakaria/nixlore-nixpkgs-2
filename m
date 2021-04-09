@@ -1,33 +1,17 @@
-From: "Richard Marko" <srk@48.io>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.update-nix-fetchgit: dontCheck
-Date: Fri, 09 Apr 2021 14:29:09 +0000
-Message-ID: <118905.patch.2b3077c0272e@nixpkgs.nixlore.dev>
-In-Reply-To: <118905@nixpkgs.nixlore.dev>
-References: <118905@nixpkgs.nixlore.dev>
+Subject: Re: Maintainers: please don't push directly to master/release branches
+Date: Fri, 09 Apr 2021 14:32:56 +0000
+Message-ID: <118661.c816726066@nixpkgs.nixlore.dev>
+In-Reply-To: <118661@nixpkgs.nixlore.dev>
+References: <118661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118905/commits/2b3077c0272e84b94e85093e5ae41e730aa6c8fc
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118661#issuecomment-816726066
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Totally, but it currently just states the number of rebuilds. It would be easier if it also told me which branch to target (and maybe even blocks merging to the wrong branch)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 958d1670adbc..4a023e15979d 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1396,6 +1396,10 @@ self: super: {
-           pkgs.lib.makeBinPath deps
-         }"
-       '';
-+
-+      # 2021-04-09: test failure
-+      # PR pending https://github.com/expipiplus1/update-nix-fetchgit/pull/60
-+      doCheck = false;
-     }));
- 
-   # Our quickcheck-instances is too old for the newer binary-instances, but
+Some logic to suggest backporting would also be fantastic :D
