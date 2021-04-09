@@ -1,29 +1,28 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/node-red: add module
-Date: Thu, 08 Apr 2021 20:24:08 +0000
-Message-ID: <116578.rc610072369@nixpkgs.nixlore.dev>
-In-Reply-To: <116578.rc610020826@nixpkgs.nixlore.dev>
-References: <116578@nixpkgs.nixlore.dev> <116578.rc610020826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] juniper: init at 2.3.0
+Date: Fri, 09 Apr 2021 00:43:28 +0000
+Message-ID: <116576.rc610239475@nixpkgs.nixlore.dev>
+In-Reply-To: <116576.rc595813029@nixpkgs.nixlore.dev>
+References: <116576@nixpkgs.nixlore.dev> <116576.rc595813029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116578#discussion_r610072369
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116576#discussion_r610239475
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/node-red.nix b/nixos/modules/services/web-apps/node-red.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +    package = mkOption {
-> +      default = pkgs.nodePackages.node-red;
-> +      defaultText = "pkgs.nodePackages.node-red";
-> +      type = types.package;
-> +      description = "Node-RED package to use.";
-> +    };
-> +
-> +    configFile = mkOption {
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -10888,4 +10888,10 @@
+>      github = "zupo";
+>      githubId = 311580;
+>    };
+> +  wunderbrick = {
 
-`builtins.fromJSON`?
+> Would you like me to change the maintainers so mine is in alphabetical order?
 
-I'm just offering suggestions on this, though. Please don't take my word as final or authoritative.
+yes please.
+
+> The last few entries are in no particular order.
+
+thats by accident. They should be sorted, too.
