@@ -1,19 +1,22 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-multi-rtmp: init at 0.2.6
-Date: Thu, 08 Apr 2021 21:37:47 +0000
-Message-ID: <118507.c816233235@nixpkgs.nixlore.dev>
-In-Reply-To: <118507@nixpkgs.nixlore.dev>
-References: <118507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.regex: 2020.11.13 -> 2021.4.4
+Date: Fri, 09 Apr 2021 00:23:13 +0000
+Message-ID: <118522.c816318065@nixpkgs.nixlore.dev>
+In-Reply-To: <118522@nixpkgs.nixlore.dev>
+References: <118522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118507#issuecomment-816233235
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118522#issuecomment-816318065
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118507` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-  1 package built:
+Result of `nixpkgs-review pr 118522` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- obs-multi-rtmp
+1 package built:
+
+- home-assistant
