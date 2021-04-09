@@ -1,40 +1,36 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_017/100]_sbt-extras:_2021-03-29_=E2=86=92_2021-04-06?=
-Date: Fri, 09 Apr 2021 13:59:09 +0000
-Message-ID: <118903.patch.5452be4bc6ac@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_018/100]_jenkins:_2.277.1_=E2=86=92_2.277.2?=
+Date: Fri, 09 Apr 2021 13:59:10 +0000
+Message-ID: <118903.patch.5e504f87a87b@nixpkgs.nixlore.dev>
 In-Reply-To: <118903@nixpkgs.nixlore.dev>
 References: <118903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/5452be4bc6ac0d5994b080e93bc87bf85bb447cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/5e504f87a87bde464d26e7f00d353d09d5ad63e5
 X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/tools/build-managers/sbt-extras/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/sbt-extras/default.nix b/pkgs/development/tools/build-managers/sbt-extras/default.nix
-index d4d4c7552761..b49e5f7558a9 100644
---- a/pkgs/development/tools/build-managers/sbt-extras/default.nix
-+++ b/pkgs/development/tools/build-managers/sbt-extras/default.nix
-@@ -3,14 +3,14 @@
+diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+index 9807866f1bdf..669dc846e10d 100644
+--- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
++++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+@@ -3,11 +3,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "sbt-extras";
--  rev = "b430596eb8566a59793ea0b8ddd2c693505e801f";
--  version = "2021-03-29";
-+  rev = "a76f1f15e6ec39d886f8bf07d5bdfaf70cdc62d8";
-+  version = "2021-04-06";
+   pname = "jenkins";
+-  version = "2.277.1";
++  version = "2.277.2";
  
-   src = fetchFromGitHub {
-     owner = "paulp";
-     repo = "sbt-extras";
-     inherit rev;
--    sha256 = "0r0ysv7dzrlmj3c82fv60i2490ky7q70jlv40q7zdmm5q2wp7y63";
-+    sha256 = "0zmhn8nvzrbw047g5z4q2slp0wdg6pvfh2pqnpwcq1hscf7dvz8f";
+   src = fetchurl {
+     url = "http://mirrors.jenkins.io/war-stable/${version}/jenkins.war";
+-    sha256 = "0lficvngxzl7q088n3ssnnhjicd0xxr0k3n0inz7pvjj27dl35rr";
++    sha256 = "08lv5v5kxp9ln798gjmh8j9a8r8xc471fbhiz2l7gxncpxn50ga2";
    };
  
-   dontBuild = true;
+   buildCommand = ''
