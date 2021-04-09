@@ -1,15 +1,31 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qutebrowser crashes on unstable
-Date: Fri, 09 Apr 2021 06:11:07 +0000
-Message-ID: <118784.c816436118@nixpkgs.nixlore.dev>
-In-Reply-To: <118784@nixpkgs.nixlore.dev>
-References: <118784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqtail-math: init at 20201124
+Date: Fri, 09 Apr 2021 06:19:44 +0000
+Message-ID: <118837.rc610373450@nixpkgs.nixlore.dev>
+In-Reply-To: <118837.patch.cf6d97a6e5c2@nixpkgs.nixlore.dev>
+References: <118837@nixpkgs.nixlore.dev> <118837.patch.cf6d97a6e5c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118784#issuecomment-816436118
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118837#discussion_r610373450
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I had to guess, @dotlambda is running a system built from a git checkout, so the version is something like `VERSION="21.05.git.3d1a771"` which doesn't trigger the crash.
+> diff --git a/pkgs/development/coq-modules/coqtail-math/default.nix b/pkgs/development/coq-modules/coqtail-math/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +
+> +with lib;
+> +
+> +mkCoqDerivation {
+> +  pname = "coqtail-math";
+> +  owner = "coq-community";
+> +  inherit version;
+> +  defaultVersion = if versions.range "8.10" "8.12" coq.coq-version then "20201124" else null;
+
+```suggestion
+  defaultVersion = if versions.range "8.11" "8.13" coq.coq-version then "20201124" else null;
+```
+
+This version of `coqtail-math` works with Coq 8.13 but does not work with Coq 8.10.
