@@ -1,19 +1,27 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "necessarily-equal" <necessarily-equal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove wlroots_0_12 (tracking issue)
-Date: Fri, 09 Apr 2021 20:51:52 +0000
-Message-ID: <118838.c816964941@nixpkgs.nixlore.dev>
-In-Reply-To: <118838@nixpkgs.nixlore.dev>
-References: <118838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unvanquished: init at 0.52.0
+Date: Fri, 09 Apr 2021 20:54:04 +0000
+Message-ID: <118921.rc610899405@nixpkgs.nixlore.dev>
+In-Reply-To: <118921.rc610868153@nixpkgs.nixlore.dev>
+References: <118921@nixpkgs.nixlore.dev> <118921.rc610868153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118838#issuecomment-816964941
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118921#discussion_r610899405
+X-GitHub-Login: necessarily-equal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cage: https://github.com/Hjdskes/cage/pull/174 was just merged, do we want to:
+> diff --git a/pkgs/games/unvanquished/default.nix b/pkgs/games/unvanquished/default.nix
+> @@ -0,0 +1,139 @@
+> [...]
+> +      };
+> +      outputHash = "sha256:15vndprms0vi5rbvf67hqxwgs3xhlcrxbzn4z3kz9d54g0z1zbzh";
+> +      outputHashMode = "recursive";
+> +      nativeBuildInputs = [ aria2 cacert ];
+> +      meta = {
+> +        license = lib.licenses.cc-by-sa-25;
+> +        description = "Assets for the Unvanquished game";
+> +      };
 
-1. Wait until a next release
-2. Patch it using the now-merged patch
-3. Use the latest version from master
+By merging, you mean moving the licence to the final section? Do you think it should mention the assets too?
