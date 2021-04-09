@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam / gtk+3 broken on master
-Date: Fri, 09 Apr 2021 07:47:50 +0000
-Message-ID: <118155.c816488739@nixpkgs.nixlore.dev>
-In-Reply-To: <118155@nixpkgs.nixlore.dev>
-References: <118155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutris: 0.5.7.1 -> 0.5.8.3
+Date: Fri, 09 Apr 2021 08:51:15 +0000
+Message-ID: <118383.c816530119@nixpkgs.nixlore.dev>
+In-Reply-To: <118383@nixpkgs.nixlore.dev>
+References: <118383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118155#issuecomment-816488739
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118383#issuecomment-816530119
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, the fix is in all the three channels already.
+/marvin opt-in
+/status needs_reviewer
