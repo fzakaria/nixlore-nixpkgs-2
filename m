@@ -1,32 +1,48 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mailman: reenable tests, add necessary deps
-Date: Fri, 09 Apr 2021 05:55:44 +0000
-Message-ID: <118879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mailman: reenable tests, add necessary deps
+Date: Fri, 09 Apr 2021 05:55:45 +0000
+Message-ID: <118879.patch.bcf30d429efd@nixpkgs.nixlore.dev>
+In-Reply-To: <118879@nixpkgs.nixlore.dev>
+References: <118879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118879/commits/bcf30d429efd8f40c670f09229b64e4f8214cd49
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118879
-base-commit: 5a13b3f48d3e22576db81bacf9b5ca70e75a23de
+ pkgs/servers/mail/mailman/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/mail/mailman/default.nix b/pkgs/servers/mail/mailman/default.nix
+index 7f1e02fd76ec..3ab44862081c 100644
+--- a/pkgs/servers/mail/mailman/default.nix
++++ b/pkgs/servers/mail/mailman/default.nix
+@@ -2,6 +2,7 @@
+ , flufl_bounce, flufl_i18n, flufl_lock, lazr_config, lazr_delegates, passlib
+ , requests, zope_configuration, click, falcon, importlib-resources
+ , zope_component, lynx, postfix, authheaders, gunicorn
++, docutils, sphinx
+ }:
+ 
+ buildPythonPackage rec {
+@@ -20,6 +21,8 @@ buildPythonPackage rec {
+     zope_component authheaders gunicorn
+   ];
+ 
++  checkInputs = [ docutils sphinx ];
++
+   patches = [
+     (fetchpatch {
+       url = https://gitlab.com/mailman/mailman/-/commit/4b206e2a5267a0e17f345fd7b2d957122ba57566.patch;
+@@ -48,8 +51,6 @@ buildPythonPackage rec {
+   # 'runner' scripts.
+   dontWrapPythonPrograms = true;
+ 
+-  doCheck = false;
+-
+   meta = {
+     homepage = "https://www.gnu.org/software/mailman/";
+     description = "Free software for managing electronic mail discussion and newsletter lists";
