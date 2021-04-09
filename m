@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: 1.20.4+k3s1 -> 1.20.5+k3s1
-Date: Fri, 09 Apr 2021 05:39:06 +0000
-Message-ID: <118822.merged.1617946746@nixpkgs.nixlore.dev>
-In-Reply-To: <118822@nixpkgs.nixlore.dev>
-References: <118822@nixpkgs.nixlore.dev>
+Subject: Re: rustc is outdated
+Date: Fri, 09 Apr 2021 05:40:53 +0000
+Message-ID: <118874.c816422844@nixpkgs.nixlore.dev>
+In-Reply-To: <118874@nixpkgs.nixlore.dev>
+References: <118874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118822
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118874#issuecomment-816422844
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c80690a681afb5ba8c5d03ad8c567679a847d534.
+Rust 1.51.0 is already in the current `staging-next` branch, and it will be merged into master in #118312
