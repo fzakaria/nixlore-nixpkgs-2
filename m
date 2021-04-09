@@ -1,27 +1,33 @@
-From: "necessarily-equal" <necessarily-equal@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unvanquished: init at 0.52.0
-Date: Fri, 09 Apr 2021 22:40:54 +0000
-Message-ID: <118921.rc610937443@nixpkgs.nixlore.dev>
-In-Reply-To: <118921.rc610866408@nixpkgs.nixlore.dev>
-References: <118921@nixpkgs.nixlore.dev> <118921.rc610866408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] home-assistant: 2021.4.1 -> 2021.4.2
+Date: Fri, 09 Apr 2021 22:42:44 +0000
+Message-ID: <118943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118921#discussion_r610937443
-X-GitHub-Login: necessarily-equal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118943
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/unvanquished/default.nix b/pkgs/games/unvanquished/default.nix
-> @@ -0,0 +1,139 @@
-> [...]
-> +    # for 0.52, this will be:
-> +    #for d in dist/icons/*; do
-> +    #  install -Dm0644 -t $out/usr/share/icons/hicolor/$(basename $d)/apps/ $d/unvanquished.png
-> +    #done
-> +    '';
-> +  meta = {
-> +    platform = "x86_64-linux";
-> +    description = "A fast paced, first person strategy game";
+###### Motivation for this change
 
-Fixed
+https://github.com/home-assistant/core/releases/tag/2021.4.2
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118943
+base-commit: 27693c7205491695af5bf218ac92495f2364b6f0
