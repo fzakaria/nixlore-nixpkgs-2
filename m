@@ -1,29 +1,38 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imagemagick7: 7.0.11-5 -> 7.0.11-6
-Date: Fri, 09 Apr 2021 21:19:23 +0000
-Message-ID: <118938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imagemagick7: 7.0.11-5 -> 7.0.11-6
+Date: Fri, 09 Apr 2021 21:19:24 +0000
+Message-ID: <118938.patch.a19afca4169e@nixpkgs.nixlore.dev>
+In-Reply-To: <118938@nixpkgs.nixlore.dev>
+References: <118938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118938/commits/a19afca4169e45c5d9df44afec55e5de4209c847
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's [not base imagemagick bumps on staging](https://github.com/NixOS/nixpkgs/pull/118277#issuecomment-812406401) from now on, as the rebuild count isn't that high.
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118938
-base-commit: c1c617ff8dcb42c05e4e8a20ddc0dde1a50b3dd3
+ pkgs/applications/graphics/ImageMagick/7.0.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
+index d4a7d2923227..8cf7966703fb 100644
+--- a/pkgs/applications/graphics/ImageMagick/7.0.nix
++++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
+@@ -16,13 +16,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "imagemagick";
+-  version = "7.0.11-5";
++  version = "7.0.11-6";
+ 
+   src = fetchFromGitHub {
+     owner = "ImageMagick";
+     repo = "ImageMagick";
+     rev = version;
+-    sha256 = "sha256-HJUC8lUHORZMHvSv1/EYM+JOsd89quFaU1Fz08AckG8=";
++    sha256 = "sha256-QClOS58l17KHeQXya+IKNx6nIkd6jCKp8uupRH7Fwnk=";
+   };
+ 
+   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
