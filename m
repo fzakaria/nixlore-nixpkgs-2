@@ -1,31 +1,31 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/audio/distrho/default.nix
-Date: Fri, 09 Apr 2021 20:29:38 +0000
-Message-ID: <118928.patch.41eb9d6a8554@nixpkgs.nixlore.dev>
-In-Reply-To: <118928@nixpkgs.nixlore.dev>
-References: <118928@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] drumgizmo: 0.9.18.1 -> 0.9.19
+Date: Fri, 09 Apr 2021 20:31:04 +0000
+Message-ID: <118929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118928/commits/41eb9d6a8554a0df80b2d4b05a130cdddef3a08d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118929
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/distrho/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/distrho/default.nix b/pkgs/applications/audio/distrho/default.nix
-index ff23b6ac8911..dbe6bdeee424 100644
---- a/pkgs/applications/audio/distrho/default.nix
-+++ b/pkgs/applications/audio/distrho/default.nix
-@@ -92,7 +92,7 @@ stdenv.mkDerivation rec {
-         vitalium
-         wolpertinger
-     '';
--    license = with licenses; [ gpl2Only gpl3Onlu gpl2Plus lgpl2Plus lgpl3Only mit ];
-+    license = with licenses; [ gpl2Only gpl3Only gpl2Plus lgpl2Plus lgpl3Only mit ];
-     maintainers = [ maintainers.goibhniu ];
-     platforms = [ "x86_64-linux" ];
-   };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118929
+base-commit: e002b635cd099b6d7bb671b32f753c830c074796
