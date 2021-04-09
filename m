@@ -1,27 +1,15 @@
-From: "necessarily-equal" <necessarily-equal@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unvanquished: init at 0.52.0
-Date: Fri, 09 Apr 2021 20:49:23 +0000
-Message-ID: <118921.rc610897558@nixpkgs.nixlore.dev>
-In-Reply-To: <118921.rc610867434@nixpkgs.nixlore.dev>
-References: <118921@nixpkgs.nixlore.dev> <118921.rc610867434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trezord: 2.0.30 -> 2.0.31
+Date: Fri, 09 Apr 2021 20:49:47 +0000
+Message-ID: <118913.merged.1618001387@nixpkgs.nixlore.dev>
+In-Reply-To: <118913@nixpkgs.nixlore.dev>
+References: <118913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118921#discussion_r610897558
-X-GitHub-Login: necessarily-equal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118913
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/unvanquished/default.nix b/pkgs/games/unvanquished/default.nix
-> @@ -0,0 +1,139 @@
-> [...]
-> +    };
-> +
-> +# this really is the daemon game engine, the game itself is in the assets
-> +in stdenv.mkDerivation rec {
-> +  name = "unvanquished-${version}";
-> +  inherit version;
-> +  inherit binary-deps-version;
-> +  src = fetchgit {
-
-I can't really use fetchFromGitHub here, because there are more than 5 submodules that would need to be handled manually otherwise.
+Merged into master as 6a128e22fac1cf5d9aef2a650d1c86d08a63a8de.
