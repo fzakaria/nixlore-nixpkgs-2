@@ -1,30 +1,20 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "sweber83" <sweber83@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] home-assistant: enable kodi component test
-Date: Fri, 09 Apr 2021 22:42:51 +0000
-Message-ID: <118943.patch.3c88beebb0b3@nixpkgs.nixlore.dev>
-In-Reply-To: <118943@nixpkgs.nixlore.dev>
-References: <118943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/home-assistant: use override before overridePythonAttrs
+Date: Fri, 09 Apr 2021 22:45:02 +0000
+Message-ID: <118719.c817011520@nixpkgs.nixlore.dev>
+In-Reply-To: <118719@nixpkgs.nixlore.dev>
+References: <118719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118943/commits/3c88beebb0b3f2b66e873868d03ced3918242e86
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118719#issuecomment-817011520
+X-GitHub-Login: sweber83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 4f95364b9360..1d0a0b308aa3 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -258,6 +258,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "intent_script"
-     "ipp"
-     "kmtronic"
-+    "kodi"
-     "light"
-     "litterrobot"
-     "local_file"
+@mweinelt 
+Commit f9bd8b1 broke home assistant, when no overrides where used.
+When I applied `overridePythonAttrs` it was also broken.
+As I understand it, the problem is, that one can't call `override` on the result of the `overridePythonAttrs` invocation.
+The problem with your override then seems to be similar, only that it's `overridePythonAttrs` which is not available, after calling `overrideAttrs`.
+Going back to the original solution really seems best.
