@@ -1,36 +1,36 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] qt514.qtbase: Fix qtPrepareTool function
-Date: Fri, 09 Apr 2021 14:28:01 +0000
-Message-ID: <118904.patch.ab2e0553ca25@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] qt515.qtbase: Fix qtPrepareTool function
+Date: Fri, 09 Apr 2021 14:28:02 +0000
+Message-ID: <118904.patch.0be6b8cb7e8a@nixpkgs.nixlore.dev>
 In-Reply-To: <118904@nixpkgs.nixlore.dev>
 References: <118904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118904/commits/ab2e0553ca25eefcd2a8fc1ac54d7b22446ff7b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118904/commits/0be6b8cb7e8a758389dc2f74197215368c4a305b
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../qtbase.patch.d/0003-qtbase-mkspecs.patch  | 50 ++++++++++++++-----
- 1 file changed, 38 insertions(+), 12 deletions(-)
+ .../qtbase.patch.d/0003-qtbase-mkspecs.patch  | 60 +++++++++++++------
+ 1 file changed, 43 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-5/5.14/qtbase.patch.d/0003-qtbase-mkspecs.patch b/pkgs/development/libraries/qt-5/5.14/qtbase.patch.d/0003-qtbase-mkspecs.patch
-index b704d0dc8722..dbd6b3663443 100644
---- a/pkgs/development/libraries/qt-5/5.14/qtbase.patch.d/0003-qtbase-mkspecs.patch
-+++ b/pkgs/development/libraries/qt-5/5.14/qtbase.patch.d/0003-qtbase-mkspecs.patch
+diff --git a/pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/0003-qtbase-mkspecs.patch b/pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/0003-qtbase-mkspecs.patch
+index 9f8ef67ab5d9..1c9012c0f2e8 100644
+--- a/pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/0003-qtbase-mkspecs.patch
++++ b/pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/0003-qtbase-mkspecs.patch
 @@ -1,6 +1,6 @@
--From 1cb5581d7f20bf87ac8d67a7295447a78a1d9645 Mon Sep 17 00:00:00 2001
+-From 82771c437957b3684ce296997d795432756aa8b1 Mon Sep 17 00:00:00 2001
 -From: =?UTF-8?q?Milan=20P=C3=A4ssler?= <me@pbb.lc>
 -Date: Sat, 4 Apr 2020 00:25:52 +0200
-+From 87c81a31d65862a2f32fdc575cfb47b7a46bfae7 Mon Sep 17 00:00:00 2001
++From 03a5a7eab673d18d00c9b5eb8c7d5b790079e8ff Mon Sep 17 00:00:00 2001
 +From: OPNA2608 <christoph.neidahl@gmail.com>
-+Date: Mon, 12 Apr 2021 20:05:25 +0200
- Subject: [PATCH 03/10] qtbase-mkspecs
++Date: Mon, 12 Apr 2021 20:20:46 +0200
+ Subject: [PATCH 03/11] qtbase-mkspecs
  
  ---
-@@ -12,10 +12,10 @@ Subject: [PATCH 03/10] qtbase-mkspecs
+@@ -12,10 +12,10 @@ Subject: [PATCH 03/11] qtbase-mkspecs
   mkspecs/features/qt_build_paths.prf           |  4 +-
   mkspecs/features/qt_docs.prf                  | 10 +--
   mkspecs/features/qt_example_installs.prf      |  2 +-
@@ -42,8 +42,53 @@ index b704d0dc8722..dbd6b3663443 100644
 + 11 files changed, 52 insertions(+), 152 deletions(-)
  
  diff --git a/mkspecs/features/create_cmake.prf b/mkspecs/features/create_cmake.prf
- index 0e71fd0015..ba071d9a70 100644
-@@ -369,18 +369,44 @@ index 72b47bce27..d59e949e78 100644
+ index 24ed125f12..f0666a1986 100644
+@@ -105,7 +105,7 @@ index 24ed125f12..f0666a1986 100644
+  # We are generating cmake files. Most developers of Qt are not aware of cmake,
+  # so we require automatic tests to be available. The only module which should
+ diff --git a/mkspecs/features/data/cmake/Qt5BasicConfig.cmake.in b/mkspecs/features/data/cmake/Qt5BasicConfig.cmake.in
+-index 309798a767..b6c3ab8609 100644
++index db18dbece6..8246f37931 100644
+ --- a/mkspecs/features/data/cmake/Qt5BasicConfig.cmake.in
+ +++ b/mkspecs/features/data/cmake/Qt5BasicConfig.cmake.in
+ @@ -2,30 +2,6 @@ if (CMAKE_VERSION VERSION_LESS 3.1.0)
+@@ -200,7 +200,7 @@ index 309798a767..b6c3ab8609 100644
+  !!IF !isEmpty(CMAKE_ADD_SOURCE_INCLUDE_DIRS)
+      include(\"${CMAKE_CURRENT_LIST_DIR}/ExtraSourceIncludes.cmake\" OPTIONAL)
+  !!ENDIF
+-@@ -499,25 +455,13 @@ if (NOT TARGET Qt5::$${CMAKE_MODULE_NAME})
++@@ -491,25 +447,13 @@ if (NOT TARGET Qt5::$${CMAKE_MODULE_NAME})
+  !!IF !isEmpty(CMAKE_FIND_OTHER_LIBRARY_BUILD)
+  !!IF isEmpty(CMAKE_DEBUG_TYPE)
+  !!IF !isEmpty(CMAKE_STATIC_WINDOWS_BUILD)
+@@ -226,7 +226,7 @@ index 309798a767..b6c3ab8609 100644
+          _populate_$${CMAKE_MODULE_NAME}_target_properties(DEBUG \"$${CMAKE_LIB_FILE_LOCATION_DEBUG}\" \"$${CMAKE_IMPLIB_FILE_LOCATION_DEBUG}\" $${CMAKE_DEBUG_AND_RELEASE})
+  !!ENDIF // CMAKE_STATIC_WINDOWS_BUILD
+      endif()
+-@@ -536,25 +480,13 @@ if (NOT TARGET Qt5::$${CMAKE_MODULE_NAME})
++@@ -528,25 +472,13 @@ if (NOT TARGET Qt5::$${CMAKE_MODULE_NAME})
+  !!IF !isEmpty(CMAKE_FIND_OTHER_LIBRARY_BUILD)
+  !!IF isEmpty(CMAKE_RELEASE_TYPE)
+  !!IF !isEmpty(CMAKE_STATIC_WINDOWS_BUILD)
+@@ -252,7 +252,7 @@ index 309798a767..b6c3ab8609 100644
+          _populate_$${CMAKE_MODULE_NAME}_target_properties(RELEASE \"$${CMAKE_LIB_FILE_LOCATION_RELEASE}\" \"$${CMAKE_IMPLIB_FILE_LOCATION_RELEASE}\" $${CMAKE_DEBUG_AND_RELEASE})
+  !!ENDIF // CMAKE_STATIC_WINDOWS_BUILD
+      endif()
+-@@ -581,11 +513,7 @@ if (NOT TARGET Qt5::$${CMAKE_MODULE_NAME})
++@@ -573,11 +505,7 @@ if (NOT TARGET Qt5::$${CMAKE_MODULE_NAME})
+            IsDebugAndRelease)
+          set_property(TARGET Qt5::${Plugin} APPEND PROPERTY IMPORTED_CONFIGURATIONS ${Configuration})
+  
+@@ -265,7 +265,7 @@ index 309798a767..b6c3ab8609 100644
+          set_target_properties(Qt5::${Plugin} PROPERTIES
+              \"IMPORTED_LOCATION_${Configuration}\" ${imported_location}
+ diff --git a/mkspecs/features/qml_module.prf b/mkspecs/features/qml_module.prf
+-index c0b50416c9..cabe39b22e 100644
++index 3d6cd9b3db..ca8b0b2701 100644
+ --- a/mkspecs/features/qml_module.prf
+ +++ b/mkspecs/features/qml_module.prf
+ @@ -51,7 +51,7 @@ builtin_resources {
+@@ -369,18 +369,44 @@ index 15b373ba40..5c373fe1d5 100644
   
   check_examples {
  diff --git a/mkspecs/features/qt_functions.prf b/mkspecs/features/qt_functions.prf
@@ -98,6 +143,6 @@ index b704d0dc8722..dbd6b3663443 100644
   
   qt_libinfix_plugins: TARGET = $$TARGET$$QT_LIBINFIX
  -- 
--2.25.1
+-2.25.4
 +2.29.3
  
