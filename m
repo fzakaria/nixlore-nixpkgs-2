@@ -1,27 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "jshholland" <jshholland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildMix: fix: initial try
-Date: Fri, 09 Apr 2021 11:52:19 +0000
-Message-ID: <112477.rc610565424@nixpkgs.nixlore.dev>
-In-Reply-To: <112477.rc609699354@nixpkgs.nixlore.dev>
-References: <112477@nixpkgs.nixlore.dev> <112477.rc609699354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stgit: 0.23 -> 1.0
+Date: Fri, 09 Apr 2021 13:13:04 +0000
+Message-ID: <112533.c816672471@nixpkgs.nixlore.dev>
+In-Reply-To: <112533@nixpkgs.nixlore.dev>
+References: <112533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477#discussion_r610565424
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112533#issuecomment-816672471
+X-GitHub-Login: jshholland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/beam-modules/fetch-mix-deps.nix b/pkgs/development/beam-modules/fetch-mix-deps.nix
-> @@ -1,34 +1,49 @@
-> [...]
->    '';
->  
->    dontBuild = true;
->  
-> -  installPhase = ''
-> +  installPhase = attrs.installPhase or ''
-> +    runHook preInstall
->      mix deps.get --only ${mixEnv}
-
-Thank you so much @schneebyte for providing a minimal example! I was actually investigating this a while ago, and it seemed like the built in pcre2 library in Erlang sometimes doesn't produce deterministic compiled regex data. I feel like with the minimal example, we should be able to report a bug to the Erlang project
+This builds correctly for me if I use the `16q8994widg040n1ag4m82kbn3r02n39ah7dvwa7aixhw5y35vlm` hash as reported by @Lassulus. Also, the project has migrated to a new GitHub repository owner and homepage. I've pushed a commit to my fork jshholland/nixpkgs@d21c1db15c2156c93dedc9a547b5bb1b500faaff and can open a separate PR for that if that's preferable to maintainers.
