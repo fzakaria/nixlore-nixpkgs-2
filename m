@@ -1,55 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.zulip: fix build
-Date: Fri, 09 Apr 2021 09:07:51 +0000
-Message-ID: <118888.patch.1b0c015b9104@nixpkgs.nixlore.dev>
-In-Reply-To: <118888@nixpkgs.nixlore.dev>
-References: <118888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] thunderbird, thunderbird-bin: 78.9.0 -> 78.9.1 [Moderate security fixes]
+Date: Fri, 09 Apr 2021 09:11:38 +0000
+Message-ID: <118889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118888/commits/1b0c015b910455e95bc24713fc06d71fb8392d50
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118889
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zulip/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/zulip/default.nix b/pkgs/development/python-modules/zulip/default.nix
-index 2c7b7582b80e..ed2276623c3a 100644
---- a/pkgs/development/python-modules/zulip/default.nix
-+++ b/pkgs/development/python-modules/zulip/default.nix
-@@ -5,6 +5,9 @@
- , requests
- , matrix-client
- , distro
-+, cryptography
-+, pyopenssl
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-@@ -26,12 +29,22 @@ buildPythonPackage rec {
-     requests
-     matrix-client
-     distro
-+
-+    # from requests[security]
-+    cryptography
-+    pyopenssl
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-   ];
- 
-   preCheck = ''
-     export COLUMNS=80
-   '';
- 
-+  pythonImportsCheck = [ "zulip" ];
-+
-   meta = with lib; {
-     description = "Bindings for the Zulip message API";
-     homepage = "https://github.com/zulip/python-zulip-api";
+- Moderate security fixes.
+- Support recipient aliases for OpenPGP encryption.
+- Other fixes.
+
+https://www.thunderbird.net/en-US/thunderbird/78.9.1/releasenotes/
+https://www.mozilla.org/en-US/security/advisories/mfsa2021-13/
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118889
+base-commit: 544664d484f7d29fcd02957e5cd6cbe978208b80
