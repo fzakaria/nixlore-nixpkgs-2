@@ -1,38 +1,19 @@
-From: "oxalica" <oxalicc@pm.me>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/binfmt: correctly handle argv0 when preserveArgvZero
-Date: Fri, 09 Apr 2021 20:08:45 +0000
-Message-ID: <118926.patch.0defebdd225a@nixpkgs.nixlore.dev>
-In-Reply-To: <118926@nixpkgs.nixlore.dev>
-References: <118926@nixpkgs.nixlore.dev>
+Subject: Re: Maintainers: please don't push directly to master/release branches
+Date: Fri, 09 Apr 2021 20:09:44 +0000
+Message-ID: <118661.c816939940@nixpkgs.nixlore.dev>
+In-Reply-To: <118661@nixpkgs.nixlore.dev>
+References: <118661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118926/commits/0defebdd225a262d1481828710370ed7ffc3f3cf
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118661#issuecomment-816939940
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/binfmt.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+I support this absolutely.
 
-diff --git a/nixos/modules/system/boot/binfmt.nix b/nixos/modules/system/boot/binfmt.nix
-index cbdf581d73a7..fb51c3900146 100644
---- a/nixos/modules/system/boot/binfmt.nix
-+++ b/nixos/modules/system/boot/binfmt.nix
-@@ -20,11 +20,13 @@ let
-                  optionalString fixBinary "F";
-   in ":${name}:${type}:${offset'}:${magicOrExtension}:${mask'}:${interpreter}:${flags}";
- 
--  activationSnippet = name: { interpreter, ... }: ''
-+  activationSnippet = name: { interpreter, preserveArgvZero, ... }: ''
-     rm -f /run/binfmt/${name}
-     cat > /run/binfmt/${name} << 'EOF'
-     #!${pkgs.bash}/bin/sh
--    exec -- ${interpreter} "$@"
-+    ${if preserveArgvZero && interpreter == getEmulator name
-+    then ''exec -- ${interpreter} -0 "$2" "$1" "''${@:3}"'' # Correctly handle argv0 for the default QEMU emulator.
-+    else ''exec -- ${interpreter} "$@"''}
-     EOF
-     chmod +x /run/binfmt/${name}
-   '';
+Even as a release manager, there's very few instances where I should be pushing directly (`git tag` and creating a release branch). Otherwise all "work" should really follow a PR process. Even when doing release notes, it was nice for others to find some mistakes I may have overlooked. No one is perfect, pull requests are a great to "improve" the quality of nixpkgs. If we had a proportional number of members with commit access, I would even go so far to say that you wouldn't be able to merge your own PR. However, this is a mostly volunteer organization, and people's free time is precious.
+
+Also, nixpkgs conventions are subject to change over time as we develop better practices for packaging using nix. Some conventions which were acceptable long ago may not be now, as with https://github.com/NixOS/nixpkgs/pull/109461.
