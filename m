@@ -1,28 +1,15 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "cideM" <cideM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] kube3d: correct the k3sVersion to be inline with upstream
-Date: Fri, 09 Apr 2021 14:00:24 +0000
-Message-ID: <118903.patch.aeb4a2b5e6fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] Merge pull request #103816 from wedens/vendor-reset
+Date: Fri, 09 Apr 2021 14:00:25 +0000
+Message-ID: <118903.patch.61b8c50e4dfe@nixpkgs.nixlore.dev>
 In-Reply-To: <118903@nixpkgs.nixlore.dev>
 References: <118903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/aeb4a2b5e6fccea6f8a82c76325f0f06c11a26fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/61b8c50e4dfebf2ef0a41306f823d3f56904bddb
 X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kube3d/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/cluster/kube3d/default.nix b/pkgs/applications/networking/cluster/kube3d/default.nix
-index 9616d59b69fa..d0aa1029d632 100644
---- a/pkgs/applications/networking/cluster/kube3d/default.nix
-+++ b/pkgs/applications/networking/cluster/kube3d/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub, installShellFiles, k3sVersion ? "1.20.4-k3s1" }:
-+{ lib, buildGoModule, fetchFromGitHub, installShellFiles, k3sVersion ? "1.20.5-k3s1" }:
- 
- buildGoModule rec {
-   pname = "kube3d";
+[nixlore: commit 61b8c50e4dfebf2ef0a41306f823d3f56904bddb is a merge and has no patch of its own.]
