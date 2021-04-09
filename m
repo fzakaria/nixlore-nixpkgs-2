@@ -1,26 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant: 2021.4.0 -> 2021.4.1
-Date: Fri, 09 Apr 2021 11:04:17 +0000
-Message-ID: <118865.c816604560@nixpkgs.nixlore.dev>
-In-Reply-To: <118865@nixpkgs.nixlore.dev>
-References: <118865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bonzomatic: 2018-03-29 -> 2021-03-07
+Date: Fri, 09 Apr 2021 11:10:27 +0000
+Message-ID: <118602.c816607916@nixpkgs.nixlore.dev>
+In-Reply-To: <118602@nixpkgs.nixlore.dev>
+References: <118602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118865#issuecomment-816604560
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118602#issuecomment-816607916
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a reference (Raspberry Pi 4, 4 GB):
-
-Result of `nixpkgs-review pr 118865` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- home-assistant
-
-  2 packages built:
-
-- speedtest-cli (python38Packages.speedtest-cli)
-- python39Packages.speedtest-cli
+@ilian: Please excuse the delay. I have both adjusted the config file's path and the commit message.
