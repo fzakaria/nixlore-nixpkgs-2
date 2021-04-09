@@ -1,22 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/nginx: add upstreams examples
-Date: Fri, 09 Apr 2021 10:49:12 +0000
-Message-ID: <118447.rc610531086@nixpkgs.nixlore.dev>
-In-Reply-To: <118447.patch.ac76a05500e0@nixpkgs.nixlore.dev>
-References: <118447@nixpkgs.nixlore.dev> <118447.patch.ac76a05500e0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.plexwebsocket: 0.0.12 -> 0.0.13, python3Packages.plexapi: 4.5.0 -> 4.5.1
+Date: Fri, 09 Apr 2021 11:32:18 +0000
+Message-ID: <118436.c816618833@nixpkgs.nixlore.dev>
+In-Reply-To: <118436@nixpkgs.nixlore.dev>
+References: <118436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118447#discussion_r610531086
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118436#issuecomment-816618833
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -676,6 +677,14 @@ in
->            Defines a group of servers to use as proxy target.
->          '';
->          default = {};
-> +        example = {
+Result of `nixpkgs-review pr 118436` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-May be better to use `literalExample` here: this has better rendering in the manual.
+  5 packages built:
+
+- home-assistant
+- python38Packages.plexapi
+- python38Packages.plexwebsocket
+- python39Packages.plexapi
+- python39Packages.plexwebsocket
