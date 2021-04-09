@@ -1,27 +1,27 @@
-From: "necessarily-equal" <necessarily-equal@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unvanquished: init at 0.52.0
-Date: Fri, 09 Apr 2021 20:54:04 +0000
-Message-ID: <118921.rc610899405@nixpkgs.nixlore.dev>
-In-Reply-To: <118921.rc610868153@nixpkgs.nixlore.dev>
-References: <118921@nixpkgs.nixlore.dev> <118921.rc610868153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drumgizmo: 0.9.18.1 -> 0.9.19
+Date: Fri, 09 Apr 2021 20:54:39 +0000
+Message-ID: <118929.rc610899639@nixpkgs.nixlore.dev>
+In-Reply-To: <118929.patch.6f2cc4b839ef@nixpkgs.nixlore.dev>
+References: <118929@nixpkgs.nixlore.dev> <118929.patch.6f2cc4b839ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118921#discussion_r610899405
-X-GitHub-Login: necessarily-equal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118929#discussion_r610899639
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/unvanquished/default.nix b/pkgs/games/unvanquished/default.nix
-> @@ -0,0 +1,139 @@
+> diff --git a/pkgs/applications/audio/drumgizmo/default.nix b/pkgs/applications/audio/drumgizmo/default.nix
+> @@ -3,24 +3,14 @@
 > [...]
-> +      };
-> +      outputHash = "sha256:15vndprms0vi5rbvf67hqxwgs3xhlcrxbzn4z3kz9d54g0z1zbzh";
-> +      outputHashMode = "recursive";
-> +      nativeBuildInputs = [ aria2 cacert ];
-> +      meta = {
-> +        license = lib.licenses.cc-by-sa-25;
-> +        description = "Assets for the Unvanquished game";
-> +      };
+>      url = "https://www.drumgizmo.org/releases/${pname}-${version}/${pname}-${version}.tar.gz";
+> -    sha256 = "0bpbkzcr3znbwfdk79c14n5k5hh80iqlk2nc03q95vhimbadk8k7";
+> +    sha256 = "18x28vhif0c97xz02k22xwqxxig6fi6j0356mlz2vf7vb25z69kl";
+>    };
+>  
+> -  patches = [
+> -    # Fix build for lv2 1.18.0
+> -    (fetchpatch {
 
-By merging, you mean moving the licence to the final section? Do you think it should mention the assets too?
+Please remove fetchpatch from inputs.
