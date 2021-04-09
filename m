@@ -1,77 +1,76 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python3Packages.async-dns: init at 1.1.9
-Date: Fri, 09 Apr 2021 13:59:55 +0000
-Message-ID: <118903.patch.4a238865363c@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] python3Packages.aiodiscover: init at 1.3.2
+Date: Fri, 09 Apr 2021 13:59:56 +0000
+Message-ID: <118903.patch.eca0abfd504e@nixpkgs.nixlore.dev>
 In-Reply-To: <118903@nixpkgs.nixlore.dev>
 References: <118903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/4a238865363c4277288351ff4e710de21ee7c7d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/eca0abfd504e6380ace27c00386d385a95d962c5
 X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/async-dns/default.nix      | 52 +++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/async-dns/default.nix
+ .../python-modules/aiodiscover/default.nix    | 51 +++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aiodiscover/default.nix
 
-diff --git a/pkgs/development/python-modules/async-dns/default.nix b/pkgs/development/python-modules/async-dns/default.nix
+diff --git a/pkgs/development/python-modules/aiodiscover/default.nix b/pkgs/development/python-modules/aiodiscover/default.nix
 new file mode 100644
-index 000000000000..fdf240f5ba96
+index 000000000000..923be510c457
 --- /dev/null
-+++ b/pkgs/development/python-modules/async-dns/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/aiodiscover/default.nix
+@@ -0,0 +1,51 @@
 +{ lib
++, async-dns
 +, buildPythonPackage
 +, fetchFromGitHub
 +, fetchpatch
-+, poetry-core
-+, python
++, ifaddr
++, pyroute2
 +, pythonOlder
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "async-dns";
-+  version = "1.1.9";
-+  disabled = pythonOlder "3.6";
-+  format = "pyproject";
++  pname = "aiodiscover";
++  version = "1.3.2";
++  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "gera2ld";
-+    repo = "async_dns";
++    owner = "bdraco";
++    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "1z8j0s3dwcyavarhx41q75k1cmfzmwiqdh4svv3v15np26cywyag";
++    sha256 = "0qg2wm6ddsfai788chylr5ynrvakwg91q3dszz7dxzbkfdcxixj3";
 +  };
 +
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
 +  patches = [
-+    # Switch to poetry-core, https://github.com/gera2ld/async_dns/pull/22
-+    # Can be remove for async-dns>1.1.9
 +    (fetchpatch {
-+      name = "switch-to-poetry-core.patch";
-+      url = "https://github.com/gera2ld/async_dns/commit/25fee497aae3bde0ddf9f8804d249a27edbe607e.patch";
-+      sha256 = "0w4zlppnp1a2q1wasc95ymqx3djswl32y5nw6fvz3nn8jg4gc743";
++      name = "remove-entry_point.patch";
++      url = "https://github.com/bdraco/aiodiscover/commit/4c497fb7d4c8685a78209c710e92e0bd17f46bb2.patch";
++      sha256 = "0py9alhg6qdncbn6a04mrnjhs4j19kg759dv69knpqzryikcfa63";
 +    })
 +  ];
 +
-+  checkPhase = ''
-+    export HOME=$TMPDIR
-+    # Test needs network access
-+    rm tests/test_resolver.py
-+    ${python.interpreter} -m unittest
++  propagatedBuildInputs = [
++    async-dns
++    pyroute2
++    ifaddr
++  ];
++
++  postPatch = ''
++    substituteInPlace setup.py --replace '"pytest-runner>=5.2",' ""
 +  '';
 +
-+  pythonImportsCheck = [ "async_dns" ];
++  # Tests require access to /etc/resolv.conf
++  # pythonImportsCheck doesn't work as async-dns wants to create its CONFIG_DIR
++  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Python DNS library";
-+    homepage = "https://github.com/gera2ld/async_dns";
-+    license = with licenses; [ mit ];
++    description = "Python module to discover hosts via ARP and PTR lookup";
++    homepage = "https://github.com/bdraco/aiodiscover";
++    license = with licenses; [ asl20 ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
