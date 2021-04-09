@@ -1,35 +1,42 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <milan@petabyte.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustc: prevent SSE2 instructions in i686 output
-Date: Fri, 09 Apr 2021 17:24:49 +0000
-Message-ID: <118917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustc: prevent SSE2 instructions in i686 output
+Date: Fri, 09 Apr 2021 17:24:50 +0000
+Message-ID: <118917.patch.ec6f1020e589@nixpkgs.nixlore.dev>
+In-Reply-To: <118917@nixpkgs.nixlore.dev>
+References: <118917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118917/commits/ec6f1020e58936aee71b15c44a40c3466b16e773
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The i686 instruction set does not include SSE2 instructions, so the
-output of `nix-build "<nixpkgs>" -A fd --system i686-linux` will not run
-on some i686 machines. This change intends to solve that.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118917
-base-commit: 9c989f2fd9471ec27c5b420fce6b8f2769fb70a6
+ pkgs/development/compilers/rust/rustc.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index 315fe7c0c6d1..32c779579d5d 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -125,6 +125,19 @@ in stdenv.mkDerivation rec {
+ 
+     # Useful debugging parameter
+     # export VERBOSE=1
++  '' +
++  # From Arch/Debian: prevent SSE2 instructions in i686 output.
++  # While the rest of the userspace is built for the P6 instruction set
++  # architecture (Pentium Pro and later), Rust arbitrarily redefines i686 to
++  # include SSE2 instructions as introduced by the P68 instruction set
++  # architecture (Pentium 4 and later). To be able to run NixOS i686-linux
++  # on all 686 processors, we have to tell Rust to exclude SSE2 instructions,
++  # as GCC does for the rest of userspace.
++  optionalString stdenv.targetPlatform.isx86_32 ''
++    substituteInPlace vendor/rustc-ap-rustc_target/src/spec/i686_unknown_linux_gnu.rs \
++      --replace "pentium4" "pentiumpro"
++    substituteInPlace compiler/rustc_target/src/spec/i686_unknown_linux_gnu.rs \
++      --replace "pentium4" "pentiumpro"
+   '';
+ 
+   # rustc unfortunately needs cmake to compile llvm-rt but doesn't
