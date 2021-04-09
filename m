@@ -1,15 +1,28 @@
-From: "cideM" <cideM@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] Merge pull request #118762 from fortuneteller2k/update-xanmod
-Date: Fri, 09 Apr 2021 14:00:23 +0000
-Message-ID: <118903.patch.e4d3ea862a6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] kube3d: correct the k3sVersion to be inline with upstream
+Date: Fri, 09 Apr 2021 14:00:24 +0000
+Message-ID: <118903.patch.aeb4a2b5e6fc@nixpkgs.nixlore.dev>
 In-Reply-To: <118903@nixpkgs.nixlore.dev>
 References: <118903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/e4d3ea862a6ea58c0eb5336928948da37fbbac8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/aeb4a2b5e6fccea6f8a82c76325f0f06c11a26fc
 X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e4d3ea862a6ea58c0eb5336928948da37fbbac8f is a merge and has no patch of its own.]
+---
+ pkgs/applications/networking/cluster/kube3d/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/cluster/kube3d/default.nix b/pkgs/applications/networking/cluster/kube3d/default.nix
+index 9616d59b69fa..d0aa1029d632 100644
+--- a/pkgs/applications/networking/cluster/kube3d/default.nix
++++ b/pkgs/applications/networking/cluster/kube3d/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromGitHub, installShellFiles, k3sVersion ? "1.20.4-k3s1" }:
++{ lib, buildGoModule, fetchFromGitHub, installShellFiles, k3sVersion ? "1.20.5-k3s1" }:
+ 
+ buildGoModule rec {
+   pname = "kube3d";
