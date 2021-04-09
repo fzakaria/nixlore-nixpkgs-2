@@ -1,36 +1,36 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python3Packages.boto3: 1.17.45 -> 1.17.46
-Date: Fri, 09 Apr 2021 13:59:30 +0000
-Message-ID: <118903.patch.608bb089e902@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] awscli: 1.19.45 -> 1.19.46
+Date: Fri, 09 Apr 2021 13:59:31 +0000
+Message-ID: <118903.patch.5152bc8337d8@nixpkgs.nixlore.dev>
 In-Reply-To: <118903@nixpkgs.nixlore.dev>
 References: <118903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/608bb089e902f3e7f9fde533c94921322a509b52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/5152bc8337d8038b2d7208ca81ca0f245eb9a9b3
 X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/boto3/default.nix | 4 ++--
+ pkgs/tools/admin/awscli/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
-index d1543c24b396..9fdd4f35d1b2 100644
---- a/pkgs/development/python-modules/boto3/default.nix
-+++ b/pkgs/development/python-modules/boto3/default.nix
-@@ -13,11 +13,11 @@
- 
- buildPythonPackage rec {
-   pname = "boto3";
--  version = "1.17.45"; # N.B: if you change this, change botocore and awscli to a matching version
-+  version = "1.17.46"; # N.B: if you change this, change botocore and awscli to a matching version
+diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
+index 81e340f5bcf7..fe28df060a67 100644
+--- a/pkgs/tools/admin/awscli/default.nix
++++ b/pkgs/tools/admin/awscli/default.nix
+@@ -21,11 +21,11 @@ let
+ in
+ with py.pkgs; buildPythonApplication rec {
+   pname = "awscli";
+-  version = "1.19.45"; # N.B: if you change this, change botocore and boto3 to a matching version too
++  version = "1.19.46"; # N.B: if you change this, change botocore and boto3 to a matching version too
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-7dMELrpeIZFKfQmcuKJfAJwMQqlSnJrE9bhSrVs6ys8=";
-+    sha256 = "sha256-Xe4Vv5YepYTWgfrkLFADTIOXF+dFTD2pDLV6bFLpdTI=";
+-    sha256 = "sha256-eYH8AbMYs9Pez+DfKS4OyhD39+vKQZ2uegMwi6qHr2w=";
++    sha256 = "sha256-Cs+VOgbW/x1vsgMPgUG6PRlqZcvzHQCIRYuR6AsSYP4=";
    };
  
-   propagatedBuildInputs = [ botocore jmespath s3transfer ] ++ lib.optionals (!isPy3k) [ futures ];
+   # https://github.com/aws/aws-cli/issues/4837
