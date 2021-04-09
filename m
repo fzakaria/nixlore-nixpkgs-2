@@ -1,52 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] distrho: 2020-07-14 -> 2021-03-15
-Date: Fri, 09 Apr 2021 21:27:02 +0000
-Message-ID: <118928.c816981270@nixpkgs.nixlore.dev>
-In-Reply-To: <118928@nixpkgs.nixlore.dev>
-References: <118928@nixpkgs.nixlore.dev>
+Subject: Re: Sage: Black canvas output when using threejs viewer in jupyter notebook
+Date: Fri, 09 Apr 2021 21:27:24 +0000
+Message-ID: <118806.c816981425@nixpkgs.nixlore.dev>
+In-Reply-To: <118806@nixpkgs.nixlore.dev>
+References: <118806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118928#issuecomment-816981270
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118806#issuecomment-816981425
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118928` at f55466d7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Hi @tenaf0, thanks for working on this! I took the easy way out in #113603 and I am glad someone is fixing this. I am working on updating Sage to version 9.3, and it's my goal to finish this ASAP so we can have it in NixOS 21.05. Hopefully that will make it easier to use threejs-sage directly, since I believe 9.3 is the first version to use the threejs fork. 
 
-  1 package built successfully:
-
-- distrho
-
-  3 suggestions:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/audio/distrho/default.nix:93:5:
-```
-   |
-93 |     license = with licenses; [ gpl2 gpl3 gpl2Plus lgpl3 mit ];
-   |     ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/audio/distrho/default.nix:93:5:
-```
-   |
-93 |     license = with licenses; [ gpl2 gpl3 gpl2Plus lgpl3 mit ];
-   |     ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/audio/distrho/default.nix:93:5:
-```
-   |
-93 |     license = with licenses; [ gpl2 gpl3 gpl2Plus lgpl3 mit ];
-   |     ^
-```
+I am posting updates in #116365 and I will probably have more time to work on it this weekend.
