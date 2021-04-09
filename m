@@ -1,17 +1,25 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Maintainers: please don't push directly to master/release branches
-Date: Fri, 09 Apr 2021 14:23:06 +0000
-Message-ID: <118661.c816719413@nixpkgs.nixlore.dev>
-In-Reply-To: <118661@nixpkgs.nixlore.dev>
-References: <118661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox/wrapper.nix: Fixed issue #118860
+Date: Fri, 09 Apr 2021 14:24:56 +0000
+Message-ID: <118900.c816720566@nixpkgs.nixlore.dev>
+In-Reply-To: <118900@nixpkgs.nixlore.dev>
+References: <118900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118661#issuecomment-816719413
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118900#issuecomment-816720566
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  I think we need a way for an automatic label or a bot to ensure changes are sent to the correct target branches
+Result of `nixpkgs-review pr 118900` at 9d4bf18c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Aren't the tags about how much gets rebuilt by a PR automatically added by a bot? Those could serve well for that purpose, I suppose?
+  1 package skipped due to time constraints:
+
+- slimerjs
+
+  3 packages built successfully:
+
+- dropbox
+- dropbox-cli
+- mate.caja-dropbox
