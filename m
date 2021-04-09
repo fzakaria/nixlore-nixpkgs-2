@@ -1,67 +1,97 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python3Packages.screenlogicpy: init at 0.3.0
-Date: Fri, 09 Apr 2021 13:59:58 +0000
-Message-ID: <118903.patch.529811ddcb73@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python3Packages.yalexs: init at 1.1.10
+Date: Fri, 09 Apr 2021 13:59:59 +0000
+Message-ID: <118903.patch.c33772a78197@nixpkgs.nixlore.dev>
 In-Reply-To: <118903@nixpkgs.nixlore.dev>
 References: <118903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/529811ddcb732720ace1f0ebe5da77f15c05a277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/c33772a78197885cc00b8f35c77aa8cda5068af8
 X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/screenlogicpy/default.nix  | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/screenlogicpy/default.nix
+ .../python-modules/yalexs/default.nix         | 58 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/yalexs/default.nix
 
-diff --git a/pkgs/development/python-modules/screenlogicpy/default.nix b/pkgs/development/python-modules/screenlogicpy/default.nix
+diff --git a/pkgs/development/python-modules/yalexs/default.nix b/pkgs/development/python-modules/yalexs/default.nix
 new file mode 100644
-index 000000000000..100c487acee6
+index 000000000000..c65c88b88d5b
 --- /dev/null
-+++ b/pkgs/development/python-modules/screenlogicpy/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/yalexs/default.nix
+@@ -0,0 +1,58 @@
 +{ lib
++, aiofiles
++, aiohttp
++, aioresponses
++, aiounittest
++, asynctest
 +, buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
++, pubnub
++, pytestCheckHook
++, python-dateutil
 +, pythonOlder
++, requests
++, requests-mock
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "screenlogicpy";
-+  version = "0.3.0";
++  pname = "yalexs";
++  version = "1.1.10";
 +  disabled = pythonOlder "3.6";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0gn2mf2n2g1ffdbijrydgb7dgd60lkvckblx6s86kxlkrp1wqgrq";
++  src = fetchFromGitHub {
++    owner = "bdraco";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1qmxiafqmh51i3l30pajaqj5h0kziq4d37fn6hl58429bb85dpp9";
 +  };
 +
-+  # Project doesn't publish tests
-+  # https://github.com/dieselrabbit/screenlogicpy/issues/8
-+  doCheck = false;
-+  pythonImportsCheck = [ "screenlogicpy" ];
++  propagatedBuildInputs = [
++    aiofiles
++    aiohttp
++    pubnub
++    python-dateutil
++    requests
++  ];
++
++  checkInputs = [
++    aioresponses
++    aiounittest
++    asynctest
++    pytestCheckHook
++    requests-mock
++  ];
++
++  postPatch = ''
++    # Not used requirement
++    substituteInPlace setup.py --replace '"vol",' ""
++  '';
++
++  pythonImportsCheck = [ "yalexs" ];
 +
 +  meta = with lib; {
-+    description = "Python interface for Pentair Screenlogic devices";
-+    homepage = "https://github.com/dieselrabbit/screenlogicpy";
-+    license = with licenses; [ gpl3Only ];
++    description = "Python API for Yale Access (formerly August) Smart Lock and Doorbell";
++    homepage = "https://github.com/bdraco/yalexs";
++    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 10da6e1f33ca..35a4bf853194 100644
+index 10da6e1f33ca..6025efface97 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7534,6 +7534,8 @@ in {
+@@ -9025,6 +9025,8 @@ in {
  
-   screeninfo = callPackage ../development/python-modules/screeninfo { };
+   yalesmartalarmclient = callPackage ../development/python-modules/yalesmartalarmclient { };
  
-+  screenlogicpy = callPackage ../development/python-modules/screenlogicpy { };
++  yalexs = callPackage ../development/python-modules/yalexs { };
 +
-   scripttest = callPackage ../development/python-modules/scripttest { };
+   yamale = callPackage ../development/python-modules/yamale { };
  
-   scs = callPackage ../development/python-modules/scs { scs = pkgs.scs; };
+   yamllint = callPackage ../development/python-modules/yamllint { };
