@@ -1,39 +1,36 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] Revert "Revert "python3Packages.bokeh: 2.2.3 -> 2.3.0""
-Date: Fri, 09 Apr 2021 13:59:04 +0000
-Message-ID: <118903.patch.c6ed6450c935@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] gitkraken: 7.5.3 -> 7.5.4
+Date: Fri, 09 Apr 2021 13:59:05 +0000
+Message-ID: <118903.patch.a9053b687011@nixpkgs.nixlore.dev>
 In-Reply-To: <118903@nixpkgs.nixlore.dev>
 References: <118903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/c6ed6450c9357c95d542b60e866b82f2475afb16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/a9053b687011d9bbce76b98f98b0feb3f4bc6afe
 X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bokeh is now used with a supposedly compatible version of panel.
-This reverts commit 3660d282acaf1e00aecdb38fa9a4d848f599b8ba.
 ---
- pkgs/development/python-modules/bokeh/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/applications/version-management/gitkraken/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bokeh/default.nix b/pkgs/development/python-modules/bokeh/default.nix
-index 9375aa22a3fe..cbe00ec32f95 100644
---- a/pkgs/development/python-modules/bokeh/default.nix
-+++ b/pkgs/development/python-modules/bokeh/default.nix
-@@ -33,11 +33,12 @@
+diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
+index 4199cf0910f6..63fd61f6671e 100644
+--- a/pkgs/applications/version-management/gitkraken/default.nix
++++ b/pkgs/applications/version-management/gitkraken/default.nix
+@@ -13,11 +13,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "gitkraken";
+-  version = "7.5.3";
++  version = "7.5.4";
  
- buildPythonPackage rec {
-   pname = "bokeh";
--  version = "2.2.3";  # update together with panel which is not straightforward
-+  # update together with panel which is not straightforward
-+  version = "2.3.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "c4a3f97afe5f525019dd58ee8c4e3d43f53fe1b1ac264ccaae9b02c07b2abc17";
-+    sha256 = "dd417708f90702190222b1068a645acae99e66d4b58d7a336d545aeaa04e9b40";
+   src = fetchzip {
+     url = "https://release.axocdn.com/linux/GitKraken-v${version}.tar.gz";
+-    sha256 = "0vxvfq0dh6l1plqbq67gfydr8bh5w3q6d5y3bn3rdia10wa1dac6";
++    sha256 = "1laqki01zcmsl9s18dnwg3x3jbbs0xcipiyj2qlsb1sx9y4x05wm";
    };
  
-   patches = [
+   dontBuild = true;
