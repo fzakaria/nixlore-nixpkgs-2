@@ -1,51 +1,43 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pango: devdoc target is not reproducible
-Date: Fri, 09 Apr 2021 15:20:56 +0000
-Message-ID: <118910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskellPackages: add changelog argument to Haskell generic-builder.nix
+Date: Fri, 09 Apr 2021 15:21:28 +0000
+Message-ID: <118911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118910
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118911
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-Building the `devdoc` output of `pango` does not produce the exact same output each time it is build.
+`changelog` was recently added as a new meta field in https://github.com/NixOS/nixpkgs/pull/60371.
 
-Having bit-by-bit reproducible derivations makes auditing build processes easier. This package is especially interesting since it is part of the milestone tracked by https://r13y.com
+This PR adds similar support to the Haskell generic builder.
 
-**To Reproduce**
-Steps to reproduce the behavior:
+I update `spago` to make use of this new meta field as a test.
 
-`nix-build "<nixpkgs>" -A pango.devdoc --check`
-
-**Expected behavior**
-
-Success!
-
-**Additional context**
-
-There is an upstream patch to gi-docgen at https://gitlab.gnome.org/GNOME/gi-docgen/-/merge_requests/53/diffs.patch that might help, but doesn't seem to completely fix the issue yet. Starting point:
+Now you should be able to do something like the following to check the changelog:
+```console
+$ nix repl ./.
+nix-repl> spago.meta.changelog
+"https://github.com/purescript/spago/releases/tag/0.19.0"
 ```
-diff --git a/pkgs/development/tools/documentation/gi-docgen/default.nix b/pkgs/development/tools/documentation/gi-docgen/default.nix
-index 72b5364eb45..57dbe62a667 100644
---- a/pkgs/development/tools/documentation/gi-docgen/default.nix
-+++ b/pkgs/development/tools/documentation/gi-docgen/default.nix
-@@ -61,6 +61,11 @@ python3.pkgs.buildPythonApplication rec {
-       url = "https://gitlab.gnome.org/jtojnar/gi-docgen/commit/08dcc31f62be1a5af9bd9f8f702f321f4b5cffde.patch";
-       sha256 = "vAT8s7zQ9zCoZWK+6PsxcD5/48ZAfIOl4RSNljRCGWQ=";
-     })
-+    # make DevHelp sections & index.json have stable ordering
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/gi-docgen/-/merge_requests/53/diffs.patch";
-+      sha256 = "sha256-nG0Dt///w7agXAvWNtGdBQSaKMXNHraGO1svmn9FynI=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/118910
+GitHub: https://github.com/NixOS/nixpkgs/pull/118911
+base-commit: 47643b5acbecf51ed5b689ac82bdfb2ac92271d6
