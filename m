@@ -1,31 +1,48 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cvs: fix cross; clarify license
-Date: Fri, 09 Apr 2021 20:37:17 +0000
-Message-ID: <118930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cvs: fix cross; clarify license
+Date: Fri, 09 Apr 2021 20:37:18 +0000
+Message-ID: <118930.patch.25628c6454b8@nixpkgs.nixlore.dev>
+In-Reply-To: <118930@nixpkgs.nixlore.dev>
+References: <118930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118930/commits/25628c6454b82e7343050be75a28534cd2472342
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118930
-base-commit: 2c8e88dabe0f0830d0dcbd94a23b0ad8f1145102
+ .../applications/version-management/cvs/default.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/cvs/default.nix b/pkgs/applications/version-management/cvs/default.nix
+index 273433298fa1..2879b688c6a5 100644
+--- a/pkgs/applications/version-management/cvs/default.nix
++++ b/pkgs/applications/version-management/cvs/default.nix
+@@ -28,14 +28,23 @@ stdenv.mkDerivation {
+     done
+   '';
+ 
+-  buildInputs = [ nano ];
++  configureFlags = [
++    "--with-editor=${nano}/bin/nano"
++
++    # Required for cross-compilation.
++    "cvs_cv_func_printf_ptr=yes"
++  ];
++
++  makeFlags = [
++    "AR=${stdenv.cc.targetPrefix}ar"
++  ];
+ 
+   doCheck = false; # fails 1 of 1 tests
+ 
+   meta = with lib; {
+     homepage = "http://cvs.nongnu.org";
+     description = "Concurrent Versions System - a source control system";
+-    license = licenses.gpl2; # library is GPLv2, main is GPLv1
++    license = licenses.gpl2Plus; # library is GPLv2, main is GPLv1
+     platforms = platforms.all;
+   };
+ }
