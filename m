@@ -1,25 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.urwid-readline: 0.12 -> 0.13
-Date: Fri, 09 Apr 2021 09:56:56 +0000
-Message-ID: <118888.rc610501673@nixpkgs.nixlore.dev>
-In-Reply-To: <118888.rc610476061@nixpkgs.nixlore.dev>
-References: <118888@nixpkgs.nixlore.dev> <118888.rc610476061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluez: 5.56 -> 5.58
+Date: Fri, 09 Apr 2021 09:57:53 +0000
+Message-ID: <118746.merged.1617962273@nixpkgs.nixlore.dev>
+In-Reply-To: <118746@nixpkgs.nixlore.dev>
+References: <118746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118888#discussion_r610501673
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118746
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/zulip/default.nix b/pkgs/development/python-modules/zulip/default.nix
-> @@ -26,12 +29,22 @@ buildPythonPackage rec {
->      requests
->      matrix-client
->      distro
-> +
-> +    # from requests[security]
-> +    cryptography
-> +    pyopenssl
-
-The root cause is 2fd38834a82a0b78681d1b9f9005d85ec0b243f1.
+Merged into staging as f14fc104f4adc786162cd9974c9c60723dcedfe1.
