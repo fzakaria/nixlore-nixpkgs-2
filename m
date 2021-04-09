@@ -1,23 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Support aarch64-android using minimal prebuilt components
-Date: Fri, 09 Apr 2021 03:15:59 +0000
-Message-ID: <117591.rc610315560@nixpkgs.nixlore.dev>
-In-Reply-To: <117591.rc603379395@nixpkgs.nixlore.dev>
-References: <117591@nixpkgs.nixlore.dev> <117591.rc603379395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chipsec: 1.5.1 -> 1.6.1
+Date: Fri, 09 Apr 2021 03:18:27 +0000
+Message-ID: <117624.c816372125@nixpkgs.nixlore.dev>
+In-Reply-To: <117624@nixpkgs.nixlore.dev>
+References: <117624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117591#discussion_r610315560
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117624#issuecomment-816372125
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9608,7 +9608,8 @@ in
->  
->    ### SHELLS
->  
-> -  runtimeShell = "${runtimeShellPackage}${runtimeShellPackage.shellPath}";
-> +  runtimeShell = if stdenv.targetPlatform.isAndroid then "${androidRuntimeShellPackage}/ash" else "${runtimeShellPackage}${runtimeShellPackage.shellPath}";
-
-It looks like you didn't so reformat it?
+And [1.6.1](https://github.com/chipsec/chipsec/releases/tag/1.6.1)
