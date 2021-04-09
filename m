@@ -1,34 +1,45 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qutebrowser: don't crash on :version command
-Date: Fri, 09 Apr 2021 08:18:42 +0000
-Message-ID: <118885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qutebrowser: don't crash on :version command
+Date: Fri, 09 Apr 2021 08:18:43 +0000
+Message-ID: <118885.patch.994ab93c74ac@nixpkgs.nixlore.dev>
+In-Reply-To: <118885@nixpkgs.nixlore.dev>
+References: <118885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118885/commits/994ab93c74ac0e1d343539e85248d5af2a04ccf9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes https://github.com/NixOS/nixpkgs/issues/118784
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @wedens
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118885
-base-commit: 970b82e7d083553fa0b5dfd0c0e81825e4f276df
+ .../networking/browsers/qutebrowser/default.nix      | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+index 6cb947cb8164..a94b7eb76055 100644
+--- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
++++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchurl, fetchzip, python3
++{ lib, fetchpatch, fetchurl, fetchzip, python3
+ , mkDerivationWith, wrapQtAppsHook, wrapGAppsHook, qtbase, glib-networking
+ , asciidoc, docbook_xml_dtd_45, docbook_xsl, libxml2
+ , libxslt, gst_all_1 ? null
+@@ -67,7 +67,15 @@ in mkDerivationWith python3Packages.buildPythonApplication rec {
+     ++ lib.optional (pythonOlder "3.9") importlib-resources
+   );
+ 
+-  patches = [ ./fix-restart.patch ];
++  patches = [
++    ./fix-restart.patch
++    (fetchpatch {
++      name = "fix-version-parsing.patch";
++      url = "https://github.com/qutebrowser/qutebrowser/commit/c3d1b71c6f08607f47353f406aca0168bb3062a1.patch";
++      excludes = [ "doc/changelog.asciidoc" ];
++      sha256 = "1vm2yjvmrw4cyn8mpwfwvvcihn74f60ql3qh1rjj8n0wak8z1ir6";
++    })
++  ];
+ 
+   dontWrapGApps = true;
+   dontWrapQtApps = true;
