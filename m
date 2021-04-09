@@ -1,47 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "dpausp" <dpausp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] home-assistant: 2021.4.1 -> 2021.4.2
-Date: Fri, 09 Apr 2021 23:41:58 +0000
-Message-ID: <118943.c817028870@nixpkgs.nixlore.dev>
-In-Reply-To: <118943@nixpkgs.nixlore.dev>
-References: <118943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-rebuild: prevent build result from being garbage-collected in switch
+Date: Fri, 09 Apr 2021 23:43:11 +0000
+Message-ID: <118946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118943#issuecomment-817028870
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118946
+X-GitHub-Login: dpausp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118943` at 668c5889 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages failed to build:
+The system built in `nixos-rebuild switch` should be protected from garbage-collection in all cases.
+When not using the flake, create a result link in the temp dir. The flake case already does this.
 
-- python38Packages.pykodi <https://gist.github.com/c2b557e9e5409f4b7e963ea700b23647>
-- python39Packages.pykodi <https://gist.github.com/4cab77564351566b1ba6222f8ed917a9>
+ Fixes #118804
 
-  3 packages built successfully:
+###### Things done
 
-- home-assistant
-- python38Packages.zha-quirks
-- python39Packages.zha-quirks
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - nixosTests.installer
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
-
---------
-
-Result of `nixpkgs-review pr 118943` at 3c88beeb run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  11 packages built successfully:
-
-- home-assistant
-- python38Packages.jsonrpc-async
-- python38Packages.jsonrpc-base
-- python38Packages.jsonrpc-websocket
-- python38Packages.pykodi
-- python38Packages.zha-quirks
-- python39Packages.jsonrpc-async
-- python39Packages.jsonrpc-base
-- python39Packages.jsonrpc-websocket
-- python39Packages.pykodi
-- python39Packages.zha-quirks
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118946
+base-commit: d4637d084bf2e8caa6cba328716c74c78951bbb4
