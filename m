@@ -1,15 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "Trundle" <Trundle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] fcitx5: 5.0.4 -> 5.0.5
-Date: Thu, 08 Apr 2021 14:31:58 +0000
-Message-ID: <115386.c815873092@nixpkgs.nixlore.dev>
-In-Reply-To: <115386@nixpkgs.nixlore.dev>
-References: <115386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponyc: 0.38.3 -> 0.39.0
+Date: Fri, 09 Apr 2021 17:30:21 +0000
+Message-ID: <115253.c816839425@nixpkgs.nixlore.dev>
+In-Reply-To: <115253@nixpkgs.nixlore.dev>
+References: <115253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115386#issuecomment-815873092
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115253#issuecomment-816839425
+X-GitHub-Login: Trundle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@poscat0x04 Fine. Since the default `libsForQt5` refers to Qt 5.15.2 now, it should work well with plasma and the compatibility should be less important.
+I don't know how to move this PR forward.
