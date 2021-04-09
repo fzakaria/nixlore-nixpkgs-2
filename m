@@ -1,33 +1,33 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] erlang: add updateScript and update versions
-Date: Fri, 09 Apr 2021 02:26:07 +0000
-Message-ID: <118831.c816355686@nixpkgs.nixlore.dev>
-In-Reply-To: <118831@nixpkgs.nixlore.dev>
-References: <118831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zoxide: 0.5.0 -> 0.6.0; fix darwin build
+Date: Fri, 09 Apr 2021 02:27:51 +0000
+Message-ID: <118875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118831#issuecomment-816355686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118875
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118831` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  7 packages marked as broken and skipped:
+version update and broken darwin build
 
-- couchdb
-- couchdb2
-- couchdb3
-- cuter
-- erlangR18
-- erlangR19
-- lfe_1_2
+###### Things done
 
-  5 packages built:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- asls
-- erlangR20
-- erlangR21
-- erlangR22
-- lfe (lfe_1_3)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118875
+base-commit: 4462a1f678e445e1a9b346fa3b2e8f73e7c45cdc
