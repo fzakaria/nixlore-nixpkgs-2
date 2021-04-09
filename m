@@ -1,33 +1,15 @@
-From: "JesusMtnez" <jesusmartinez93@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscx/ms-vsliveshare-vsliveshare: 1.0.4070 -> 1.0.4116
-Date: Fri, 09 Apr 2021 03:46:52 +0000
-Message-ID: <118877.patch.70d723302655@nixpkgs.nixlore.dev>
-In-Reply-To: <118877@nixpkgs.nixlore.dev>
-References: <118877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nodejs: 10.24.0 -> 10.24.1, 12.22.0 -> 12.22.1, 14.16.0 -> 14.16.1
+Date: Fri, 09 Apr 2021 04:13:52 +0000
+Message-ID: <118777.merged.1617941632@nixpkgs.nixlore.dev>
+In-Reply-To: <118777@nixpkgs.nixlore.dev>
+References: <118777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118877/commits/70d7233026552f0cb7bdfb21781aceb1688d49a7
-X-GitHub-Login: JesusMtnez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118777
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode-extensions/ms-vsliveshare-vsliveshare/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix b/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix
-index a307ed57019d..3023642e77cb 100644
---- a/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix
-+++ b/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix
-@@ -38,8 +38,8 @@ in ((vscode-utils.override { stdenv = gccStdenv; }).buildVscodeMarketplaceExtens
-   mktplcRef = {
-     name = "vsliveshare";
-     publisher = "ms-vsliveshare";
--    version = "1.0.4070";
--    sha256 = "18dddaz5g0kbrmj9l9k0fivdj6p6y5a6iw24ikvzmypz8zql7gd5";
-+    version = "1.0.4116";
-+    sha256 = "1wrqmsrrc80agrw5ii4vcp2v6gzps9hvpjizwn30p0vf43mmw3mj";
-   };
- }).overrideAttrs({ nativeBuildInputs ? [], buildInputs ? [], ... }: {
-   nativeBuildInputs = nativeBuildInputs ++ [
+Merged into master as b20a244252b6b6493c37629f2abe4eebc1b9165a.
