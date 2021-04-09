@@ -1,24 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailman: reenable tests, add necessary deps
-Date: Fri, 09 Apr 2021 12:25:01 +0000
-Message-ID: <118879.c816645371@nixpkgs.nixlore.dev>
-In-Reply-To: <118879@nixpkgs.nixlore.dev>
-References: <118879@nixpkgs.nixlore.dev>
+Subject: Re: LD_LIBRARY_PATH not set correctly,causing plasmasession to not start
+Date: Fri, 09 Apr 2021 12:26:08 +0000
+Message-ID: <118802.c816645936@nixpkgs.nixlore.dev>
+In-Reply-To: <118802@nixpkgs.nixlore.dev>
+References: <118802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118879#issuecomment-816645371
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118802#issuecomment-816645936
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lheckemann are you sure the tests are properly executed? Since I get the following output while building:
-
-```
-python3.8-mailman> writing manifest file 'src/mailman.egg-info/SOURCES.txt'
-python3.8-mailman> running build_ext
-python3.8-mailman> ----------------------------------------------------------------------
-python3.8-mailman> Ran 0 tests in 0.000s
-python3.8-mailman> OK
-
-```
+After latest update it now workd without the workaround. My bad, just the usual brokeness of updating plasma
