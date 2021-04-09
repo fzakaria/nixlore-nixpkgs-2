@@ -1,29 +1,22 @@
-From: "alarsyo" <alarsyo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jellyfin: update breaking ffmpeg transcoding
-Date: Sun, 04 Apr 2021 15:31:18 +0000
-Message-ID: <103218.c813052766@nixpkgs.nixlore.dev>
-In-Reply-To: <103218@nixpkgs.nixlore.dev>
-References: <103218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/k3s: Update service to match upstream
+Date: Fri, 09 Apr 2021 11:43:48 +0000
+Message-ID: <103228.rc610559624@nixpkgs.nixlore.dev>
+In-Reply-To: <103228.rc523892718@nixpkgs.nixlore.dev>
+References: <103228@nixpkgs.nixlore.dev> <103228.rc523892718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103218#issuecomment-813052766
-X-GitHub-Login: alarsyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103228#discussion_r610559624
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For other Nix noobs like me looking for a fix to the problem, here's how to find the path to the new ffmpeg binary to set it in Jellyfin's admin interface:
+> diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
+> @@ -87,6 +88,10 @@ in
+>          Delegate = "yes";
+>          Restart = "always";
+>          RestartSec = "5s";
+> +        LimitNOFILE = 1048576;
 
-1. run `systemctl status jellyfin`
-
-   This will show you the path to the `jellyfin.service` file in the nix store.
-
-2. `cat /nix/store/the_hash_for_jellyfin.service/jellyfin.service`
-
-   This will show you the path to the `jellyfin` wrapper script in the nix store
-
-3. `cat /nix/store/path_to_wrapper_script/bin/jellyfin`
-
-   This script contains the full path to the currently used ffmpeg binary for this derivation
-
-Of course if anyone has a more efficient nix-something one-liner to do the same thing, I'd be happy to learn about it :)
+Looks good to me.
