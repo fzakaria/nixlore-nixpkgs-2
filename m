@@ -1,23 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyezviz: init at 0.1.8.7
-Date: Fri, 09 Apr 2021 19:48:45 +0000
-Message-ID: <118920.rc610870058@nixpkgs.nixlore.dev>
-In-Reply-To: <118920.patch.cb564f152624@nixpkgs.nixlore.dev>
-References: <118920@nixpkgs.nixlore.dev> <118920.patch.cb564f152624@nixpkgs.nixlore.dev>
+Subject: Re: Maintainers: please don't push directly to master/release branches
+Date: Fri, 09 Apr 2021 19:55:23 +0000
+Message-ID: <118661.c816932810@nixpkgs.nixlore.dev>
+In-Reply-To: <118661@nixpkgs.nixlore.dev>
+References: <118661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118920#discussion_r610870058
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118661#issuecomment-816932810
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-> @@ -238,7 +238,7 @@
->      "eufy" = ps: with ps; [ ]; # missing inputs: lakeside
->      "everlights" = ps: with ps; [ pyeverlights ];
->      "evohome" = ps: with ps; [ evohome-async ];
-> -    "ezviz" = ps: with ps; [ ]; # missing inputs: pyezviz
-> +    "ezviz" = ps: with ps; [ pyezviz ];
+> I imagine the new workflow to be applying that label opens up a new PR for a stable release. So then CI can kick in immediately and reviewing can be done.
+>
+> Does that make sense? There was no question so I'm not sure this conflicts with my suggestion (now that I've clarified that I'm for PRs also for backports, just need to find good automation).
 
-Can we enable new tests in home-assistant?
+Yes it does, that seems like a great idea to me!
+
+Not sure if I'm just confused currently, but to me the OP reads like we *currently* have to file PRs for every single backport (as we don't have such a mechanism at the moment) which is something I don't really agree with for the reasons I stated above.
