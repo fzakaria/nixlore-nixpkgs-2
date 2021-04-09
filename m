@@ -1,27 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] libungif: remove in favour of giflib
-Date: Fri, 09 Apr 2021 21:29:36 +0000
-Message-ID: <118934.rc610914047@nixpkgs.nixlore.dev>
-In-Reply-To: <118934.rc610911190@nixpkgs.nixlore.dev>
-References: <118934@nixpkgs.nixlore.dev> <118934.rc610911190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.systembridge: init at 1.1.1
+Date: Fri, 09 Apr 2021 21:31:30 +0000
+Message-ID: <118937.c816982979@nixpkgs.nixlore.dev>
+In-Reply-To: <118937@nixpkgs.nixlore.dev>
+References: <118937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118934#discussion_r610914047
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118937#issuecomment-816982979
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/camlimages/4.1.2.nix b/pkgs/development/ocaml-modules/camlimages/4.1.2.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  '';
-> +
-> +  installPhase = ''
-> +    omake install
-> +  '';
-> +
-> +  meta = with lib; {
-> +    branch = "4.0";
+Result of `nixpkgs-review pr 118937` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yes, it's a dependency of glsurf, as a simple grep would have told you.
+  2 packages built:
+
+- python38Packages.systembridge
+- python39Packages.systembridge
