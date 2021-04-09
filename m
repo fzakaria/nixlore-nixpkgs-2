@@ -1,45 +1,20 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qutebrowser: don't crash on :version command
-Date: Fri, 09 Apr 2021 08:18:43 +0000
-Message-ID: <118885.patch.994ab93c74ac@nixpkgs.nixlore.dev>
-In-Reply-To: <118885@nixpkgs.nixlore.dev>
-References: <118885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.qiskit: 0.24.1 -> 0.25.0
+Date: Fri, 09 Apr 2021 08:21:53 +0000
+Message-ID: <118729.c816511014@nixpkgs.nixlore.dev>
+In-Reply-To: <118729@nixpkgs.nixlore.dev>
+References: <118729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118885/commits/994ab93c74ac0e1d343539e85248d5af2a04ccf9
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118729#issuecomment-816511014
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/qutebrowser/default.nix      | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-index 6cb947cb8164..a94b7eb76055 100644
---- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
-+++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchurl, fetchzip, python3
-+{ lib, fetchpatch, fetchurl, fetchzip, python3
- , mkDerivationWith, wrapQtAppsHook, wrapGAppsHook, qtbase, glib-networking
- , asciidoc, docbook_xml_dtd_45, docbook_xsl, libxml2
- , libxslt, gst_all_1 ? null
-@@ -67,7 +67,15 @@ in mkDerivationWith python3Packages.buildPythonApplication rec {
-     ++ lib.optional (pythonOlder "3.9") importlib-resources
-   );
- 
--  patches = [ ./fix-restart.patch ];
-+  patches = [
-+    ./fix-restart.patch
-+    (fetchpatch {
-+      name = "fix-version-parsing.patch";
-+      url = "https://github.com/qutebrowser/qutebrowser/commit/c3d1b71c6f08607f47353f406aca0168bb3062a1.patch";
-+      excludes = [ "doc/changelog.asciidoc" ];
-+      sha256 = "1vm2yjvmrw4cyn8mpwfwvvcihn74f60ql3qh1rjj8n0wak8z1ir6";
-+    })
-+  ];
- 
-   dontWrapGApps = true;
-   dontWrapQtApps = true;
+```
+python3.8-qiskit-aqua> Requirement already satisfied: numpy<=1.20.1,>=1.17 in /nix/store/pwjsgyqgsvqi5wg5h7rqk57i9qv9lqyc-python3.8-numpy-1.20.1/lib/python3.8/site-packages (from qiskit-aqua==0.9.0) (1.20.1)
+python3.8-qiskit-aqua> Requirement already satisfied: yfinance<=0.1.55 in /nix/store/rl858rjjm13385hs9v5ksh3nhkcvpiai-python3.8-yfinance-0.1.55/lib/python3.8/site-packages (from qiskit-aqua==0.9.0) (0.1.55)
+python3.8-qiskit-aqua> ERROR: Could not find a version that satisfies the requirement h5py<=3.1.0 (from qiskit-aqua)
+python3.8-qiskit-aqua> ERROR: No matching distribution found for h5py<=3.1.0
+```
