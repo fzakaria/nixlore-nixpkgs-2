@@ -1,42 +1,73 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] ocamlPackages.sqlite3: use Dune 2
-Date: Fri, 09 Apr 2021 13:59:25 +0000
-Message-ID: <118903.patch.cf42b2eb0f8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] pythonPackages.ronin: init at 1.1.1
+Date: Fri, 09 Apr 2021 13:59:26 +0000
+Message-ID: <118903.patch.34da7899c52e@nixpkgs.nixlore.dev>
 In-Reply-To: <118903@nixpkgs.nixlore.dev>
 References: <118903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/cf42b2eb0f8e2b7b22b1257c0a2d7a2f6ea1f87c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/34da7899c52e45b832807bfe836e893a8f8daa16
 X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/sqlite3/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../python-modules/ronin/default.nix          | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ronin/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/sqlite3/default.nix b/pkgs/development/ocaml-modules/sqlite3/default.nix
-index 1b8f9d629e39..90b469288c7f 100644
---- a/pkgs/development/ocaml-modules/sqlite3/default.nix
-+++ b/pkgs/development/ocaml-modules/sqlite3/default.nix
-@@ -1,8 +1,9 @@
--{ lib, fetchurl, sqlite, pkg-config, buildDunePackage }:
-+{ lib, fetchurl, sqlite, pkg-config, buildDunePackage, dune-configurator }:
+diff --git a/pkgs/development/python-modules/ronin/default.nix b/pkgs/development/python-modules/ronin/default.nix
+new file mode 100644
+index 000000000000..c9b0a0d25617
+--- /dev/null
++++ b/pkgs/development/python-modules/ronin/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, blessings
++, colorama
++, glob2
++}:
++
++buildPythonPackage rec {
++  pname = "ronin";
++  version = "1.1.1";
++
++  src = fetchPypi {
++    inherit version pname;
++    hash = "sha256-5gZ8S0NR4JzKBIdi/xYtVmFg9ObbCSkT7sz+OKWnK/U=";
++  };
++
++  propagatedBuildInputs = [
++    blessings
++    colorama
++    glob2
++  ];
++
++  pythonImportsCheck = [
++    "ronin"
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/tliron/ronin/";
++    description = "A straightforward but powerful build system based on Ninja and Python";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ AndersonTorres ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2875eca59b3a..5231a498a4d7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7302,6 +7302,8 @@ in {
  
- buildDunePackage rec {
-   pname = "sqlite3";
-   version = "5.0.2";
-+  useDune2 = true;
-   minimumOCamlVersion = "4.05";
+   roombapy = callPackage ../development/python-modules/roombapy { };
  
-   src = fetchurl {
-@@ -11,7 +12,7 @@ buildDunePackage rec {
-   };
++  ronin = callPackage ../development/python-modules/ronin { };
++
+   rope = callPackage ../development/python-modules/rope { };
  
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ sqlite ];
-+  buildInputs = [ dune-configurator sqlite ];
- 
-   meta = with lib; {
-     homepage = "http://mmottl.github.io/sqlite3-ocaml/";
+   ROPGadget = callPackage ../development/python-modules/ROPGadget { };
