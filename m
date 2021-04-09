@@ -1,32 +1,32 @@
-From: "Qubasa" <Qubasa@users.noreply.github.com>
+From: "Luis Hebendanz" <luis.nixos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox/wrapper.nix: Fixed issue #118860
-Date: Fri, 09 Apr 2021 13:33:18 +0000
-Message-ID: <118900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox/wrapper.nix: Fixed firefox is always 'managed by your organization'
+Date: Fri, 09 Apr 2021 13:33:19 +0000
+Message-ID: <118900.patch.94d7d46e20ad@nixpkgs.nixlore.dev>
+In-Reply-To: <118900@nixpkgs.nixlore.dev>
+References: <118900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118900/commits/94d7d46e20ad1673d73d4a4e53883f8e216807ec
 X-GitHub-Login: Qubasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Since https://github.com/NixOS/nixpkgs/commit/eedee46f2fff823147d1b9aaa767397737bdea11 pkgs.firefox is always "managed by your organization". This is because the Extensions section of enterprisePolicies is always set.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118900
-base-commit: 27693c7205491695af5bf218ac92495f2364b6f0
+ pkgs/applications/networking/browsers/firefox/wrapper.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+index 26fb49ef2a3e..390b26a1b9ee 100644
+--- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
++++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+@@ -115,8 +115,7 @@ let
+                 };
+               }
+             ) {} extensions;
+-          } //
+-          {
++          } // lib.optionalAttrs usesNixExtensions {
+             Extensions = {
+               Install = lib.foldr (e: ret:
+                 ret ++ [ "${e.outPath}/${e.extid}.xpi" ]
