@@ -1,80 +1,151 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] rtl-sdr: minor build fixes
-Date: Fri, 09 Apr 2021 08:25:12 +0000
-Message-ID: <118886.patch.7f505bf73b8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sdrangel: 6.4.0 -> 6.8.0
+Date: Fri, 09 Apr 2021 08:25:13 +0000
+Message-ID: <118886.patch.4f63854738bc@nixpkgs.nixlore.dev>
 In-Reply-To: <118886@nixpkgs.nixlore.dev>
 References: <118886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118886/commits/7f505bf73b8a332c805c39768a84d08ea64fec6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118886/commits/4f63854738bcf1ac35697453bb4ad3e42d0a7a1a
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/radio/rtl-sdr/default.nix | 39 ++++++++++-----------
- 1 file changed, 18 insertions(+), 21 deletions(-)
+ pkgs/applications/radio/sdrangel/default.nix | 100 ++++++++++++-------
+ 1 file changed, 62 insertions(+), 38 deletions(-)
 
-diff --git a/pkgs/applications/radio/rtl-sdr/default.nix b/pkgs/applications/radio/rtl-sdr/default.nix
-index 2fe57eaf2968..2df7c3829c85 100644
---- a/pkgs/applications/radio/rtl-sdr/default.nix
-+++ b/pkgs/applications/radio/rtl-sdr/default.nix
-@@ -1,4 +1,10 @@
--{ lib, stdenv, fetchgit, fetchpatch, cmake, pkg-config, libusb1 }:
-+{ lib
-+, stdenv
-+, fetchgit
+diff --git a/pkgs/applications/radio/sdrangel/default.nix b/pkgs/applications/radio/sdrangel/default.nix
+index 6f723971c8e6..ff3ca497c7fc 100644
+--- a/pkgs/applications/radio/sdrangel/default.nix
++++ b/pkgs/applications/radio/sdrangel/default.nix
+@@ -1,54 +1,78 @@
+-{
+-airspy,
+-boost,
+-cm256cc,
+-cmake,
+-codec2,
+-fetchFromGitHub,
+-fftwFloat,
+-glew,
+-hackrf,
+-lib,
+-ffmpeg,
+-libiio,
+-libopus,
+-libpulseaudio,
+-libusb1,
+-limesuite,
+-libbladeRF,
+-mkDerivation,
+-ocl-icd,
+-opencv3,
+-pkg-config,
+-qtbase,
+-qtmultimedia,
+-qtserialport,
+-qtwebsockets,
+-rtl-sdr,
+-serialdv,
+-soapysdr-with-plugins,
+-uhd
++{ airspy
++, boost
++, cm256cc
 +, cmake
-+, pkg-config
++, codec2
++, fetchFromGitHub
++, fftwFloat
++, glew
++, hackrf
++, lib
++, ffmpeg
++, libiio
++, libopus
++, libpulseaudio
 +, libusb1
-+}:
++, limesuite
++, libbladeRF
++, mkDerivation
++, ocl-icd
++, opencv3
++, pkg-config
++, qtcharts
++, qtlocation
++, qtmultimedia
++, qtserialport
++, qtspeech
++, qtwebsockets
++, rtl-sdr
++, serialdv
++, soapysdr-with-plugins
++, uhd
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "rtl-sdr";
-@@ -10,34 +16,25 @@ stdenv.mkDerivation rec {
-     sha256 = "0lmvsnb4xw4hmz6zs0z5ilsah5hjz29g1s0050n59fllskqr3b8k";
+ mkDerivation rec {
+   pname = "sdrangel";
+-  version = "6.4.0";
++  version = "6.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "f4exb";
+     repo = "sdrangel";
+     rev = "v${version}";
+-    sha256 = "4iJoKs0BHmBR6JRFuTIqs0GW3SjhPRMPRlqdyTI38T4=";
++    sha256 = "sha256-dFWwEs2nvcaCWpM4tA3/w8PbmNXn/R7JvxP3XEHasSQ=";
+     fetchSubmodules = false;
    };
  
--  patches = [ (fetchpatch {
--    name = "hardened-udev-rules.patch";
--    url = "https://osmocom.org/projects/rtl-sdr/repository/revisions/b2814731563be4d5a0a68554ece6454a2c63af12/diff?format=diff";
--    sha256 = "0ns740s2rys4glq4la4bh0sxfv1mn61yfjns2yllhx70rsb2fqrn";
--  }) ];
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace '/etc/udev/rules.d' "$out/etc/udev/rules.d"
+   nativeBuildInputs = [ cmake pkg-config ];
 +
-+    substituteInPlace rtl-sdr.rules \
-+      --replace 'MODE:="0666"' 'ENV{ID_SOFTWARE_RADIO}="1", MODE="0660", GROUP="plugdev"'
-+  '';
- 
-   nativeBuildInputs = [ pkg-config cmake ];
+   buildInputs = [
+-    glew opencv3 libusb1 boost libopus limesuite ffmpeg libiio libpulseaudio
+-    qtbase qtwebsockets qtmultimedia rtl-sdr airspy hackrf
+-    fftwFloat codec2 cm256cc serialdv qtserialport
+-    libbladeRF uhd soapysdr-with-plugins
++    airspy
++    boost
++    cm256cc
++    codec2
++    ffmpeg
++    fftwFloat
++    glew
++    hackrf
++    libbladeRF
++    libiio
++    libopus
++    libpulseaudio
++    libusb1
++    limesuite
++    opencv3
++    qtcharts
++    qtlocation
++    qtmultimedia
++    qtserialport
++    qtspeech
++    qtwebsockets
++    rtl-sdr
++    serialdv
++    soapysdr-with-plugins
++    uhd
+   ];
 +
-   buildInputs = [ libusb1 ];
- 
--  # TODO: get these fixes upstream:
--  # * Building with -DINSTALL_UDEV_RULES=ON tries to install udev rules to
--  #   /etc/udev/rules.d/, and there is no option to install elsewhere. So install
--  #   rules manually.
--  # * Propagate libusb-1.0 dependency in pkg-config file.
--  postInstall = lib.optionalString stdenv.isLinux ''
--    mkdir -p "$out/etc/udev/rules.d/"
--    cp ../rtl-sdr.rules "$out/etc/udev/rules.d/99-rtl-sdr.rules"
--
--    pcfile="$out"/lib/pkgconfig/librtlsdr.pc
--    grep -q "Requires:" "$pcfile" && { echo "Upstream has added 'Requires:' in $(basename "$pcfile"); update nix expression."; exit 1; }
--    echo "Requires: libusb-1.0" >> "$pcfile"
--  '';
-+  cmakeFlags = lib.optional stdenv.isLinux "-DINSTALL_UDEV_RULES=ON";
- 
+   cmakeFlags = [
+     "-DLIBSERIALDV_INCLUDE_DIR:PATH=${serialdv}/include/serialdv"
+     "-DLIMESUITE_INCLUDE_DIR:PATH=${limesuite}/include"
+@@ -61,11 +85,11 @@ mkDerivation rec {
    meta = with lib; {
-     description = "Turns your Realtek RTL2832 based DVB dongle into a SDR receiver";
--    homepage = "http://sdr.osmocom.org/trac/wiki/rtl-sdr";
-+    homepage = "http://github.com/librtlsdr/librtlsdr";
-     license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ bjornfor ];
-     platforms = platforms.linux ++ platforms.darwin;
--    maintainers = [ maintainers.bjornfor ];
+     description = "Software defined radio (SDR) software";
+     longDescription = ''
+-        SDRangel is an Open Source Qt5 / OpenGL 3.0+ SDR and signal analyzer frontend to various hardware.
++      SDRangel is an Open Source Qt5 / OpenGL 3.0+ SDR and signal analyzer frontend to various hardware.
+     '';
+     homepage = "https://github.com/f4exb/sdrangel";
+     license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
+     maintainers = with maintainers; [ alkeryn ];
++    platforms = platforms.linux;
    };
  }
