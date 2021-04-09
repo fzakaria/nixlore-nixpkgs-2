@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "f4814" <f4814@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zsteg: init at 0.2.2
-Date: Tue, 06 Apr 2021 08:19:41 +0000
-Message-ID: <107190.merged.1617697181@nixpkgs.nixlore.dev>
-In-Reply-To: <107190@nixpkgs.nixlore.dev>
-References: <107190@nixpkgs.nixlore.dev>
+Subject: Re: cross compiling nixos -> darwin gives infinite recursion error
+Date: Fri, 09 Apr 2021 19:37:55 +0000
+Message-ID: <107241.c816924379@nixpkgs.nixlore.dev>
+In-Reply-To: <107241@nixpkgs.nixlore.dev>
+References: <107241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107190
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107241#issuecomment-816924379
+X-GitHub-Login: f4814
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f45d62f2b370e1ed8eb03746f35aec3ec4e457a.
+Git bisect tells me 0de6275003170cb82e5f9a3bdfb649ff22b8b12a is the first bad commit. I'll try to find a fix.
+
+CC @pikajude
