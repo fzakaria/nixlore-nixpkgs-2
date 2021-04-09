@@ -1,86 +1,54 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sdrangel: 6.4.0 -> 6.8.0
-Date: Fri, 09 Apr 2021 09:41:05 +0000
-Message-ID: <118886.c816560266@nixpkgs.nixlore.dev>
-In-Reply-To: <118886@nixpkgs.nixlore.dev>
-References: <118886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 78.9.0 -> 78.9.1 [Moderate security fixes]
+Date: Fri, 09 Apr 2021 09:48:09 +0000
+Message-ID: <118889.c816564460@nixpkgs.nixlore.dev>
+In-Reply-To: <118889@nixpkgs.nixlore.dev>
+References: <118889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118886#issuecomment-816560266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118889#issuecomment-816564460
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118886` at c0bdeb5e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 118889` at 45754ad6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages skipped due to time constraints:
+  1 package skipped due to time constraints:
 
-- pothos
-- sdrangel
+- thunderbird (thunderbird-78)
 
-  25 packages built successfully:
+  1 package built successfully:
 
-- cubicsdr
-- dabtools
-- dump1090
-- gnss-sdr
-- gnuradio3_7Packages.ais
-- gnuradio3_7Packages.gsm
-- gnuradio3_7Packages.osmosdr
-- gnuradio3_8Packages.osmosdr
-- gqrx
-- haskellPackages.rtlsdr
-- kalibrate-rtl
-- librtlsdr
-- nrsc5
-- python38Packages.pyrtlsdr
-- python38Packages.soapysdr-with-plugins
-- python39Packages.pyrtlsdr
-- python39Packages.soapysdr-with-plugins
-- qradiolink
-- rtl-ais
-- rtl-sdr
-- rtl_433
-- soapyrtlsdr
-- soapysdr-with-plugins
-- svxlink
-- urh
+- thunderbird-bin (thunderbird-bin-78)
 
---------
+  3 suggestions:
 
-Result of `nixpkgs-review pr 118886` at c0bdeb5e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
 
-  2 packages skipped due to time constraints:
+zip is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
 
-- pothos
-- sdrangel
+Near pkgs/applications/networking/mailreaders/thunderbird/default.nix:105:3:
+```
+    |
+105 |   buildInputs = [
+    |   ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
 
-  26 packages built successfully:
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/mailreaders/thunderbird/default.nix:153:5:
+```
+    |
+153 |     ./no-buildconfig.patch
+    |     ^
+```
+- warning: unused-argument
 
-- cubicsdr
-- dabtools
-- dump1090
-- gnss-sdr
-- gnuradio3_7Packages.ais
-- gnuradio3_7Packages.gsm
-- gnuradio3_7Packages.osmosdr
-- gnuradio3_8Packages.osmosdr
-- gqrx
-- haskellPackages.rtlsdr
-- kalibrate-rtl
-- librtlsdr
-- nrsc5
-- python38Packages.pyrtlsdr
-- python38Packages.soapysdr-with-plugins
-- python39Packages.pyrtlsdr
-- python39Packages.soapysdr-with-plugins
-- qradiolink
-- rtl-ais
-- rtl-sdr
-- rtl_433
-- soapyrtlsdr
-- soapysdr-with-plugins
-- svxlink
-- urh
-- welle-io
+Unused argument: `fetchpatch`.
+Near pkgs/applications/networking/mailreaders/thunderbird/default.nix:10:3:
+```
+   |
+10 | , fetchpatch
+   |   ^
+```
