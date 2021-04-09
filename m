@@ -1,36 +1,31 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] gitkraken: 7.5.3 -> 7.5.4
-Date: Fri, 09 Apr 2021 13:59:05 +0000
-Message-ID: <118903.patch.a9053b687011@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] services.tailscale: add openresolv to path
+Date: Fri, 09 Apr 2021 13:59:06 +0000
+Message-ID: <118903.patch.b9ef51a84b74@nixpkgs.nixlore.dev>
 In-Reply-To: <118903@nixpkgs.nixlore.dev>
 References: <118903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/a9053b687011d9bbce76b98f98b0feb3f4bc6afe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/b9ef51a84b746d577c0ec8f7472b475ca9eaceee
 X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Without openresolv, magic dns is not very usable.
 ---
- pkgs/applications/version-management/gitkraken/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/networking/tailscale.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
-index 4199cf0910f6..63fd61f6671e 100644
---- a/pkgs/applications/version-management/gitkraken/default.nix
-+++ b/pkgs/applications/version-management/gitkraken/default.nix
-@@ -13,11 +13,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "gitkraken";
--  version = "7.5.3";
-+  version = "7.5.4";
- 
-   src = fetchzip {
-     url = "https://release.axocdn.com/linux/GitKraken-v${version}.tar.gz";
--    sha256 = "0vxvfq0dh6l1plqbq67gfydr8bh5w3q6d5y3bn3rdia10wa1dac6";
-+    sha256 = "1laqki01zcmsl9s18dnwg3x3jbbs0xcipiyj2qlsb1sx9y4x05wm";
+diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
+index 1a1474595beb..9a28a266a928 100644
+--- a/nixos/modules/services/networking/tailscale.nix
++++ b/nixos/modules/services/networking/tailscale.nix
+@@ -28,6 +28,7 @@ in {
+     systemd.packages = [ cfg.package ];
+     systemd.services.tailscaled = {
+       wantedBy = [ "multi-user.target" ];
++      path = [ pkgs.openresolv ];
+       serviceConfig.Environment = "PORT=${toString cfg.port}";
+     };
    };
- 
-   dontBuild = true;
