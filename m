@@ -1,36 +1,55 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.urwid-readline: 0.12 -> 0.13
-Date: Fri, 09 Apr 2021 09:07:50 +0000
-Message-ID: <118888.patch.9dc49179e051@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.zulip: fix build
+Date: Fri, 09 Apr 2021 09:07:51 +0000
+Message-ID: <118888.patch.1b0c015b9104@nixpkgs.nixlore.dev>
 In-Reply-To: <118888@nixpkgs.nixlore.dev>
 References: <118888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118888/commits/9dc49179e0512cf25f8960b0db6a49127b0ec87a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118888/commits/1b0c015b910455e95bc24713fc06d71fb8392d50
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/urwid-readline/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/zulip/default.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/development/python-modules/urwid-readline/default.nix b/pkgs/development/python-modules/urwid-readline/default.nix
-index 1c5f1c8307ef..192676ceac82 100644
---- a/pkgs/development/python-modules/urwid-readline/default.nix
-+++ b/pkgs/development/python-modules/urwid-readline/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/python-modules/zulip/default.nix b/pkgs/development/python-modules/zulip/default.nix
+index 2c7b7582b80e..ed2276623c3a 100644
+--- a/pkgs/development/python-modules/zulip/default.nix
++++ b/pkgs/development/python-modules/zulip/default.nix
+@@ -5,6 +5,9 @@
+ , requests
+ , matrix-client
+ , distro
++, cryptography
++, pyopenssl
++, pytestCheckHook
+ }:
  
  buildPythonPackage rec {
-   pname = "urwid_readline";
--  version = "0.12";
-+  version = "0.13";
+@@ -26,12 +29,22 @@ buildPythonPackage rec {
+     requests
+     matrix-client
+     distro
++
++    # from requests[security]
++    cryptography
++    pyopenssl
++  ];
++
++  checkInputs = [
++    pytestCheckHook
+   ];
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "f7384e03017c3fb07bfba0d829d70287793326d9f6dac145dd09e0d693d7bf9c";
-+    sha256 = "sha256-AYAgy8hku17Ye+F9wmsGnq4nVcsp86nFaarDve0e+vQ=";
-   };
+   preCheck = ''
+     export COLUMNS=80
+   '';
  
-   propagatedBuildInputs = [
++  pythonImportsCheck = [ "zulip" ];
++
+   meta = with lib; {
+     description = "Bindings for the Zulip message API";
+     homepage = "https://github.com/zulip/python-zulip-api";
