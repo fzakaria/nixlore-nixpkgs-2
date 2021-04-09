@@ -1,22 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "futile" <futile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/k3s: improve zfs/docker support
-Date: Fri, 09 Apr 2021 12:08:12 +0000
-Message-ID: <118801.rc610574608@nixpkgs.nixlore.dev>
-In-Reply-To: <118801.rc610563065@nixpkgs.nixlore.dev>
-References: <118801@nixpkgs.nixlore.dev> <118801.rc610563065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] rustup: 1.22.1 -> 1.23.1
+Date: Fri, 09 Apr 2021 12:12:42 +0000
+Message-ID: <118897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118801#discussion_r610574608
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118897
+X-GitHub-Login: futile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
-> @@ -95,6 +98,7 @@ in
->          ExecStart = concatStringsSep " \\\n " (
->            [
->              "${cfg.package}/bin/k3s ${cfg.role}"
-> +            "--kubelet-arg=cgroup-driver=systemd"
+(cherry picked from commit dfc4b9d107c7df7aa66ed5d8b578f9575b5b721e)
 
-TL;DR this is not supported by k3s also see https://github.com/k3s-io/k3s/issues/797 and https://github.com/k3s-io/k3s/blob/8a9c8675c2a16591e13a655617acdb1e75d3962b/pkg/daemons/agent/agent.go#L65
+###### Motivation for this change
+
+Update rustup version for the 20.09 channel.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118897
+base-commit: a6847cb5460b47241eb35d1a6588652411642066
