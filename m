@@ -1,25 +1,63 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: prevent SSE2 instructions in i686 output
-Date: Fri, 09 Apr 2021 19:58:02 +0000
-Message-ID: <118917.rc610874403@nixpkgs.nixlore.dev>
-In-Reply-To: <118917.patch.ec6f1020e589@nixpkgs.nixlore.dev>
-References: <118917@nixpkgs.nixlore.dev> <118917.patch.ec6f1020e589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs-lib/formats: support top level INI keys
+Date: Fri, 09 Apr 2021 20:05:14 +0000
+Message-ID: <118925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118917#discussion_r610874403
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118925
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-> @@ -125,6 +125,10 @@ in stdenv.mkDerivation rec {
->  
->      # Useful debugging parameter
->      # export VERBOSE=1
-> +  '' + optionalString stdenv.targetPlatform.isx86_32 ''
-> +    # From Arch: prevent SSE2 instructions in i686 output
-> +    sed -i "s/pentium4/pentium3/g" vendor/rustc-ap-rustc_target/src/spec/i686_unknown_linux_gnu.rs
-> +    sed -i "s/pentium4/pentium3/g" compiler/rustc_target/src/spec/i686_unknown_linux_gnu.rs
+lib/generators: support top level keys in toINI
 
-This is unlikely to change but if it does substituteInPlace would print a warning instead of silenting failing.
+Many packages using INI as their configuration format allow top-level
+keys that don't belong to a section before the first section, for
+example gmnisrv and foot. However lib.generators.toINI and
+pkgs.formats.ini don't support this currently. This commit introduces
+support for this.
+
+All keys in the attribute set passed are considered as top-level entries
+if they are not attribute sets (that is don't represent a section).
+Introducing a switch for turning this behavior on or off doesn't seem
+necessary as there is no valid representation for such values in the
+input attribute set for the use case without top-level attributes.
+
+Now such things are possible:
+```nix
+lib.generators.toINI {} {
+  foo = 13;
+  bar = {
+    baz = 12;
+    hello = "world";
+  };
+} == ''
+  foo=13
+  [bar]
+  baz=12
+  hello=world
+''
+```
+Thanks to Ben Sima for cleaning up and porting a snippet I had for
+proper nixpkgs!
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118925
+base-commit: cbdbd24665dc5323b608281c470cd347cb3c2213
