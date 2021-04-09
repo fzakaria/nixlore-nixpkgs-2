@@ -1,31 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Fri, 09 Apr 2021 17:35:50 +0000
-Message-ID: <118920.patch.cb564f152624@nixpkgs.nixlore.dev>
-In-Reply-To: <118920@nixpkgs.nixlore.dev>
-References: <118920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.omnilogic: init at 0.4.3
+Date: Fri, 09 Apr 2021 17:37:18 +0000
+Message-ID: <118919.c816843504@nixpkgs.nixlore.dev>
+In-Reply-To: <118919@nixpkgs.nixlore.dev>
+References: <118919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118920/commits/cb564f15262447fdd8d7de30db8f9ee915eb7a7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118919#issuecomment-816843504
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 118919` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 5b7d21a16bfc..89ff66f46b2b 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -238,7 +238,7 @@
-     "eufy" = ps: with ps; [ ]; # missing inputs: lakeside
-     "everlights" = ps: with ps; [ pyeverlights ];
-     "evohome" = ps: with ps; [ evohome-async ];
--    "ezviz" = ps: with ps; [ ]; # missing inputs: pyezviz
-+    "ezviz" = ps: with ps; [ pyezviz ];
-     "faa_delays" = ps: with ps; [ faadelays ];
-     "facebook" = ps: with ps; [ ];
-     "facebox" = ps: with ps; [ ];
+  3 packages built:
+
+- home-assistant
+- python38Packages.omnilogic
+- python39Packages.omnilogic
