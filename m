@@ -1,36 +1,63 @@
-From: "Bernard Fortz" <bernard.fortz@gmail.com>
+From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] bitwig-studio: 3.3.6 -> 3.3.7
-Date: Fri, 09 Apr 2021 13:58:59 +0000
-Message-ID: <118903.patch.8a5bae4ef81d@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] pythonPackages.pathvalidate: init at 2.4.1
+Date: Fri, 09 Apr 2021 13:59:00 +0000
+Message-ID: <118903.patch.a81bd15fcf1b@nixpkgs.nixlore.dev>
 In-Reply-To: <118903@nixpkgs.nixlore.dev>
 References: <118903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/8a5bae4ef81dfc052d54812fbdb9d1712eb70c4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/a81bd15fcf1b8f7523300f3efc29b3995115438d
 X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pathvalidate/default.nix   | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pathvalidate/default.nix
 
-diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
-index fac816649c7f..28b5ef438e22 100644
---- a/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
-+++ b/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/pathvalidate/default.nix b/pkgs/development/python-modules/pathvalidate/default.nix
+new file mode 100644
+index 000000000000..75dff606e9b9
+--- /dev/null
++++ b/pkgs/development/python-modules/pathvalidate/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildPythonPackage, fetchPypi, pythonOlder }:
++
++buildPythonPackage rec {
++  pname = "pathvalidate";
++  version = "2.4.1";
++  disabled = pythonOlder "3.5";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-PJvZTH7CPpz7IR/741audfl51sCZosdF7pSQ9STzJGg=";
++  };
++
++  # Requires `pytest-md-report`, causing infinite recursion.
++  doCheck = false;
++
++  pythonImportsCheck = [ "pathvalidate" ];
++
++  meta = with lib; {
++    description = "A Python library to sanitize/validate a string such as filenames/file-paths/etc";
++    homepage = "https://github.com/thombashi/pathvalidate";
++    license = licenses.mit;
++    maintainers = with maintainers; [ oxalica ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 10da6e1f33ca..c2853aa327b6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4990,6 +4990,8 @@ in {
  
- stdenv.mkDerivation rec {
-   pname = "bitwig-studio";
--  version = "3.3.6";
-+  version = "3.3.7";
+   pathtools = callPackage ../development/python-modules/pathtools { };
  
-   src = fetchurl {
-     url = "https://downloads.bitwig.com/stable/${version}/${pname}-${version}.deb";
--    sha256 = "sha256-k7L6CU2lY9192tfaWtVOxq9BCY7FZZdxmHT8EA+ZFsk=";
-+    sha256 = "13jr45kzv0xjhhqk30qpq793349qyx8jpas4kl6i6bk3xfrd3fbz";
-   };
++  pathvalidate = callPackage ../development/python-modules/pathvalidate { };
++
+   patiencediff = callPackage ../development/python-modules/patiencediff { };
  
-   nativeBuildInputs = [ dpkg makeWrapper wrapGAppsHook ];
+   patool = callPackage ../development/python-modules/patool { };
