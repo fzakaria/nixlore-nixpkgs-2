@@ -1,17 +1,15 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chipsec: 1.5.1 -> 1.6.1
-Date: Fri, 09 Apr 2021 09:28:00 +0000
-Message-ID: <117624.r632221098@nixpkgs.nixlore.dev>
-In-Reply-To: <117624@nixpkgs.nixlore.dev>
-References: <117624@nixpkgs.nixlore.dev>
+Subject: Re: patch `bluez` to fix device disconnecting issues.
+Date: Fri, 09 Apr 2021 11:20:18 +0000
+Message-ID: <117663.c816612911@nixpkgs.nixlore.dev>
+In-Reply-To: <117663@nixpkgs.nixlore.dev>
+References: <117663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117624#pullrequestreview-632221098
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117663#issuecomment-816612911
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-~~Ahh wait, I broke the build without kernel modules~~
+Finally `bluez` 5.58 has been released and contains mentioned fix. Just got merged into `staging` #118746
