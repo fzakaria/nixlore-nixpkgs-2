@@ -1,21 +1,27 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kore: 4.0.1 -> 4.1.0
-Date: Thu, 08 Apr 2021 11:35:56 +0000
-Message-ID: <111285.c815691174@nixpkgs.nixlore.dev>
-In-Reply-To: <111285@nixpkgs.nixlore.dev>
-References: <111285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] llvmPackages_11.libclc: 2019-06-09 -> 11.0.1
+Date: Fri, 09 Apr 2021 00:22:00 +0000
+Message-ID: <111065.rc610227267@nixpkgs.nixlore.dev>
+In-Reply-To: <111065.rc598328748@nixpkgs.nixlore.dev>
+References: <111065@nixpkgs.nixlore.dev> <111065.rc598328748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111285#issuecomment-815691174
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111065#discussion_r610227267
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 111285` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/libclc/default.nix b/pkgs/development/libraries/libclc/default.nix
+> @@ -1,33 +1,30 @@
+> [...]
+>    postPatch = ''
+> -    sed -i 's,llvm_clang =.*,llvm_clang = "${clang-unwrapped}/bin/clang",' configure.py
+> -    sed -i 's,cxx_compiler =.*,cxx_compiler = "${clang}/bin/clang++",' configure.py
+> -  '';
+> -
+> -  configurePhase = ''
+> -    ${python.interpreter} ./configure.py --prefix=$out
+> +    sed -i 's,find_program( LLVM_CLANG clang PATHS ''${LLVM_BINDIR} NO_DEFAULT_PATH ),find_program( LLVM_CLANG clang PATHS "${clang-unwrapped}/bin" NO_DEFAULT_PATH ),' CMakeLists.txt
 
-  1 package built:
-
-- kore
-
-Lgtm, was able to create and run a simple test app using `kodev`.
+I think this sed is rather long and complex and we won't notice when it changes. We should probably replace it with a substituteInPlace or patch to know when it breaks.
