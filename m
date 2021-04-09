@@ -1,37 +1,42 @@
-From: "dpausp" <dpausp@users.noreply.github.com>
+From: "Eli Kogan-Wang" <elikowa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-rebuild: prevent build result from being garbage-collected in switch
-Date: Fri, 09 Apr 2021 23:43:11 +0000
-Message-ID: <118946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Prevent build result from being garbage-collected in nixos-rebuild switch
+Date: Fri, 09 Apr 2021 23:43:12 +0000
+Message-ID: <118946.patch.f064f3ffac69@nixpkgs.nixlore.dev>
+In-Reply-To: <118946@nixpkgs.nixlore.dev>
+References: <118946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118946/commits/f064f3ffac69e3c50613767c1483380715b6d48c
 X-GitHub-Login: dpausp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+When not using the flake, create a result link in the temp dir
+to protect the built system. The flake case already does this.
 
-The system built in `nixos-rebuild switch` should be protected from garbage-collection in all cases.
-When not using the flake, create a result link in the temp dir. The flake case already does this.
-
- Fixes #118804
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - nixosTests.installer
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-authored-by: Tobias Stenzel <ts@flyingcircus.io>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118946
-base-commit: d4637d084bf2e8caa6cba328716c74c78951bbb4
+ pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+index ebbb596f91f6..f9d5f4274124 100755
+--- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
++++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+@@ -512,9 +512,13 @@ if [ -z "$rollback" ]; then
+     log "building the system configuration..."
+     if [[ "$action" = switch || "$action" = boot ]]; then
+         if [[ -z $flake ]]; then
+-            pathToConfig="$(nixBuild '<nixpkgs/nixos>' --no-out-link -A system "${extraBuildFlags[@]}")"
++            # Saving a temporary result link prevents garbage collection mid-switch.
++            # The flake case does the same in nixFlakeBuild.
++            outLink=$tmpDir/result
++            nixBuild '<nixpkgs/nixos>' --out-link $outLink -A system "${extraBuildFlags[@]}"
++            pathToConfig="$(readlink -f $outLink)"
+         else
+-            pathToConfig="$(nixFlakeBuild "$flake#$flakeAttr.config.system.build.toplevel" "${extraBuildFlags[@]}" "${lockFlags[@]}")"
++            nixFlakeBuild "$flake#$flakeAttr.config.system.build.toplevel" "${extraBuildFlags[@]}" "${lockFlags[@]}"
+         fi
+         copyToTarget "$pathToConfig"
+         targetHostCmd nix-env -p "$profile" --set "$pathToConfig"
