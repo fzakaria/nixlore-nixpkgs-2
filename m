@@ -1,73 +1,69 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "Benjamin Staffin" <bstaffin@singlestore.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] pythonPackages.ronin: init at 1.1.1
-Date: Fri, 09 Apr 2021 13:59:26 +0000
-Message-ID: <118903.patch.34da7899c52e@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] kubelogin-oidc: init at 1.23.0
+Date: Fri, 09 Apr 2021 13:59:27 +0000
+Message-ID: <118903.patch.f7592006ca1d@nixpkgs.nixlore.dev>
 In-Reply-To: <118903@nixpkgs.nixlore.dev>
 References: <118903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/34da7899c52e45b832807bfe836e893a8f8daa16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/f7592006ca1dfdbeade84bc4e22e520ceeb8e1f3
 X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ronin/default.nix          | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/ronin/default.nix
+ .../cluster/kubelogin-oidc/default.nix        | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/kubelogin-oidc/default.nix
 
-diff --git a/pkgs/development/python-modules/ronin/default.nix b/pkgs/development/python-modules/ronin/default.nix
+diff --git a/pkgs/applications/networking/cluster/kubelogin-oidc/default.nix b/pkgs/applications/networking/cluster/kubelogin-oidc/default.nix
 new file mode 100644
-index 000000000000..c9b0a0d25617
+index 000000000000..7cbe55585336
 --- /dev/null
-+++ b/pkgs/development/python-modules/ronin/default.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, blessings
-+, colorama
-+, glob2
-+}:
++++ b/pkgs/applications/networking/cluster/kubelogin-oidc/default.nix
+@@ -0,0 +1,30 @@
++{ lib, buildGoModule, fetchFromGitHub }:
 +
-+buildPythonPackage rec {
-+  pname = "ronin";
-+  version = "1.1.1";
++buildGoModule rec {
++  pname = "kubelogin";
++  version = "1.23.0";
 +
-+  src = fetchPypi {
-+    inherit version pname;
-+    hash = "sha256-5gZ8S0NR4JzKBIdi/xYtVmFg9ObbCSkT7sz+OKWnK/U=";
++  src = fetchFromGitHub {
++    owner = "int128";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0n94nx17c6ln2nd6d9yr93vc251y1xphq1wj2vzs4j2l8dqfyjpn";
 +  };
 +
-+  propagatedBuildInputs = [
-+    blessings
-+    colorama
-+    glob2
-+  ];
++  subPackages = ["."];
 +
-+  pythonImportsCheck = [
-+    "ronin"
-+  ];
++  vendorSha256 = "1dvrk6z6k66wawgb50n8hbgdd8fly399mlbgnvxi671vfi7lkz09";
++
++  # Rename the binary instead of symlinking to avoid conflict with the
++  # Azure version of kubelogin
++  postInstall = ''
++    mv $out/bin/kubelogin $out/bin/kubectl-oidc_login
++  '';
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/tliron/ronin/";
-+    description = "A straightforward but powerful build system based on Ninja and Python";
++    description = "A Kubernetes credential plugin implementing OpenID Connect (OIDC) authentication";
++    inherit (src.meta) homepage;
 +    license = licenses.asl20;
-+    maintainers = with maintainers; [ AndersonTorres ];
++    maintainers = with maintainers; [ benley ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2875eca59b3a..5231a498a4d7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7302,6 +7302,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 483eb1057df0..50072c515f82 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23832,6 +23832,8 @@ in
  
-   roombapy = callPackage ../development/python-modules/roombapy { };
+   kubelogin = callPackage ../applications/networking/cluster/kubelogin { };
  
-+  ronin = callPackage ../development/python-modules/ronin { };
++  kubelogin-oidc = callPackage ../applications/networking/cluster/kubelogin-oidc { };
 +
-   rope = callPackage ../development/python-modules/rope { };
+   k9s = callPackage ../applications/networking/cluster/k9s { };
  
-   ROPGadget = callPackage ../development/python-modules/ROPGadget { };
+   pgo-client = callPackage ../applications/networking/cluster/pgo-client { };
