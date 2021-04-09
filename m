@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam / gtk+3 broken on master
-Date: Fri, 09 Apr 2021 17:46:28 +0000
-Message-ID: <118155.c816849273@nixpkgs.nixlore.dev>
-In-Reply-To: <118155@nixpkgs.nixlore.dev>
-References: <118155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] Update Haskell package set to Stackage Nightly 2021-04-02 (plus other fixes)
+Date: Fri, 09 Apr 2021 18:50:19 +0000
+Message-ID: <118350.merged.1617994219@nixpkgs.nixlore.dev>
+In-Reply-To: <118350@nixpkgs.nixlore.dev>
+References: <118350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118155#issuecomment-816849273
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118350
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For reference, the fix is in all the three channels already.
-
-I'm going to consider this issue closed, as the user experience is not impacted on updated channels. But a proper fix like https://github.com/NixOS/nixpkgs/pull/118365 should still be prioritized.
+Merged into master as cb29de02c4c0e0bcb95ddbd7cc653dd720689bab.
