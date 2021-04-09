@@ -1,27 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drumgizmo: 0.9.18.1 -> 0.9.19
-Date: Fri, 09 Apr 2021 21:02:47 +0000
-Message-ID: <118929.rc610903336@nixpkgs.nixlore.dev>
-In-Reply-To: <118929.rc610899639@nixpkgs.nixlore.dev>
-References: <118929@nixpkgs.nixlore.dev> <118929.rc610899639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pywizlight: 0.4.5 -> 0.4.6
+Date: Fri, 09 Apr 2021 21:03:42 +0000
+Message-ID: <118895.merged.1618002222@nixpkgs.nixlore.dev>
+In-Reply-To: <118895@nixpkgs.nixlore.dev>
+References: <118895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118929#discussion_r610903336
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118895
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/drumgizmo/default.nix b/pkgs/applications/audio/drumgizmo/default.nix
-> @@ -3,24 +3,14 @@
-> [...]
->      url = "https://www.drumgizmo.org/releases/${pname}-${version}/${pname}-${version}.tar.gz";
-> -    sha256 = "0bpbkzcr3znbwfdk79c14n5k5hh80iqlk2nc03q95vhimbadk8k7";
-> +    sha256 = "18x28vhif0c97xz02k22xwqxxig6fi6j0356mlz2vf7vb25z69kl";
->    };
->  
-> -  patches = [
-> -    # Fix build for lv2 1.18.0
-> -    (fetchpatch {
-
-Done.
+Merged into master as c1c617ff8dcb42c05e4e8a20ddc0dde1a50b3dd3.
