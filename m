@@ -1,22 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] [WIP] Lomiri DE
-Date: Thu, 08 Apr 2021 13:41:50 +0000
-Message-ID: <108366.rc609714488@nixpkgs.nixlore.dev>
-In-Reply-To: <108366.rc607377533@nixpkgs.nixlore.dev>
-References: <108366@nixpkgs.nixlore.dev> <108366.rc607377533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] losslesscut-bin: init at 3.33.1
+Date: Fri, 09 Apr 2021 10:03:52 +0000
+Message-ID: <108512.c816573657@nixpkgs.nixlore.dev>
+In-Reply-To: <108512@nixpkgs.nixlore.dev>
+References: <108512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108366#discussion_r609714488
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108512#issuecomment-816573657
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -12465,6 +12467,7 @@ in
->  
->    abseil-cpp = callPackage ../development/libraries/abseil-cpp { };
->  
-> +  accountsservice_0642 = callPackage ../development/libraries/accountsservice/0.6.42.nix { };
+> Seems like calling the per-platform files in a let-expression makes them impossible to override (AFAIK).
 
-Didn't know that. ``accountsservice_0_6_42`` is probably still a bit more clear.
+@ryneeverett Would it be better for the three of them be visible in all-packages.nix or should I put them in the `passthru`?
