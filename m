@@ -1,15 +1,26 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] util-linux: 2.36.1 -> 2.36.2
-Date: Fri, 09 Apr 2021 19:42:28 +0000
-Message-ID: <117741.merged.1617997348@nixpkgs.nixlore.dev>
-In-Reply-To: <117741@nixpkgs.nixlore.dev>
-References: <117741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] apkid: init at 2.1.1, python3Packages.yara-python: init at 4.0.5
+Date: Fri, 09 Apr 2021 20:52:53 +0000
+Message-ID: <117873.c816965432@nixpkgs.nixlore.dev>
+In-Reply-To: <117873@nixpkgs.nixlore.dev>
+References: <117873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117741
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117873#issuecomment-816965432
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 79aa8089cc75ac2ddadc23d0e2a638e4e04c6859.
+Result of `nixpkgs-review pr 117873` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- python39Packages.apkid
+
+  4 packages built:
+
+- apkid (python38Packages.apkid)
+- python38Packages.yara-python
+- python39Packages.yara-python
+- yara
