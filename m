@@ -1,68 +1,55 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python3Packages.jsonrpc-websocket: 1.2.2 -> 3.0.0
-Date: Fri, 09 Apr 2021 22:42:49 +0000
-Message-ID: <118943.patch.47e2cb49d550@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python3Packages.pykodi: 0.2.3 -> 0.2.5
+Date: Fri, 09 Apr 2021 22:42:50 +0000
+Message-ID: <118943.patch.e27e160247d7@nixpkgs.nixlore.dev>
 In-Reply-To: <118943@nixpkgs.nixlore.dev>
 References: <118943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118943/commits/47e2cb49d5504d2b7e8b8e476acd3f06ca2198cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118943/commits/e27e160247d7a3f8081828081775d9c29213fb2a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../jsonrpc-websocket/default.nix             | 26 ++++++++++++-------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+ .../python-modules/pykodi/default.nix         | 21 +++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jsonrpc-websocket/default.nix b/pkgs/development/python-modules/jsonrpc-websocket/default.nix
-index bf8960ad27d9..faecca760d31 100644
---- a/pkgs/development/python-modules/jsonrpc-websocket/default.nix
-+++ b/pkgs/development/python-modules/jsonrpc-websocket/default.nix
-@@ -1,28 +1,36 @@
--{ lib, buildPythonPackage, fetchPypi
--, aiohttp, jsonrpc-base, pep8
--, pytestCheckHook
+diff --git a/pkgs/development/python-modules/pykodi/default.nix b/pkgs/development/python-modules/pykodi/default.nix
+index 24450270a836..a0ca9a4c5737 100644
+--- a/pkgs/development/python-modules/pykodi/default.nix
++++ b/pkgs/development/python-modules/pykodi/default.nix
+@@ -1,15 +1,28 @@
+-{ lib, buildPythonPackage, fetchPypi, aiohttp, jsonrpc-async, jsonrpc-websocket }:
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
 +, aiohttp
-+, jsonrpc-base
- , pytest-asyncio
-+, pytestCheckHook
- }:
++, jsonrpc-async
++, jsonrpc-websocket
++}:
  
  buildPythonPackage rec {
-   pname = "jsonrpc-websocket";
--  version = "1.2.1";
-+  version = "3.0.0";
+   pname = "pykodi";
+-  version = "0.2.3";
++  version = "0.2.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "c343d057b572791ed3107b771c17358bc710772a9a6156047a3cfafb409ed895";
-+    sha256 = "0fmw8xjzlhi7r84swn4w3njy389qqll5ad5ljdq5n2wpg424k98h";
+-    sha256 = "099xyn5aql5mdim6kh4hwx0fg1a3bx73qdvwr48nz23cljmmk1m8";
++    sha256 = "1al2q4jiqxjnz0j2xvs2hqzrz6fm3hmda5zjnkp8gdvgchd1cmn7";
    };
  
--  nativeBuildInputs = [ pep8 ];
+-  propagatedBuildInputs = [ aiohttp jsonrpc-async jsonrpc-websocket ];
 +  propagatedBuildInputs = [
 +    aiohttp
-+    jsonrpc-base
++    jsonrpc-async
++    jsonrpc-websocket
 +  ];
++
++  # has no tests
++  doCheck = false;
  
--  propagatedBuildInputs = [ aiohttp jsonrpc-base ];
-+  checkInputs = [
-+    pytestCheckHook
-+    pytest-asyncio
-+  ];
+   pythonImportsCheck = [ "pykodi" ];
  
--  checkInputs = [ pytestCheckHook pytest-asyncio ];
-   pytestFlagsArray = [ "tests.py" ];
- 
-   meta = with lib; {
-     description = "A JSON-RPC websocket client library for asyncio";
--    homepage = "https://github.com/armills/jsonrpc-websocket";
-+    homepage = "https://github.com/emlove/jsonrpc-websocket";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ peterhoeg ];
-   };
