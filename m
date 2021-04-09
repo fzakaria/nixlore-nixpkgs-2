@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labgrid: 0.3.2 -> 0.3.3
-Date: Fri, 09 Apr 2021 07:51:55 +0000
-Message-ID: <118880.merged.1617954715@nixpkgs.nixlore.dev>
-In-Reply-To: <118880@nixpkgs.nixlore.dev>
-References: <118880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbsdmux: 0.1.8 -> 0.2.0
+Date: Fri, 09 Apr 2021 07:52:28 +0000
+Message-ID: <118878.c816491757@nixpkgs.nixlore.dev>
+In-Reply-To: <118878@nixpkgs.nixlore.dev>
+References: <118878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118878#issuecomment-816491757
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5eec8b7fe780be8fcefb0b7650ff86d1cca7fd6.
+@Emantor please fix 0 running tests discovered by the bot.
