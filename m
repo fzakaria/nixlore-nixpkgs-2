@@ -1,23 +1,21 @@
 From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchmail: 6.4.16 -> 6.4.17
-Date: Fri, 09 Apr 2021 09:47:35 +0000
-Message-ID: <115924.c816564138@nixpkgs.nixlore.dev>
-In-Reply-To: <115924@nixpkgs.nixlore.dev>
-References: <115924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yquake2: 7.43 -> 7.45
+Date: Fri, 09 Apr 2021 09:52:16 +0000
+Message-ID: <115724.c816566869@nixpkgs.nixlore.dev>
+In-Reply-To: <115724@nixpkgs.nixlore.dev>
+References: <115724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115924#issuecomment-816564138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115724#issuecomment-816566869
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115924` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 115724` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- fetchmail
+- yquake2
 
-Not sure why the bot didn't do a binary check, but the `fetchmail` executable works fine.
-
-Upstream has released 6.4.18 in the meantime.
+I guess I need data files for this I don't have, but binaries at least execute. Though `yquake2` without args seems to look for dylibs in the wrong place, but maybe that behaviour is the same as before (or even expected).
