@@ -1,33 +1,70 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/binfmt: correctly handle argv0 when preserveArgvZero
-Date: Fri, 09 Apr 2021 20:08:43 +0000
-Message-ID: <118926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixosTests.systemd-binfmt-argv0: test binfmt with preserveArgvZero
+Date: Fri, 09 Apr 2021 20:08:44 +0000
+Message-ID: <118926.patch.4741eed50fd6@nixpkgs.nixlore.dev>
+In-Reply-To: <118926@nixpkgs.nixlore.dev>
+References: <118926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118926/commits/4741eed50fd667b290f2d6109534b7355c7fa706
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Currently when `preserveArgvZero` is enabled, the prepended argv0 is directly pass to QEMU as `exec -- ${interpreter} "$@"`, which makes it actually interpreted as argv1.
-This PR fix the interpreter script to correctly pass argv0 to QEMU, only when the default QEMU `interpreter` is used.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118926
-base-commit: cbdbd24665dc5323b608281c470cd347cb3c2213
+ nixos/tests/all-tests.nix            |  1 +
+ nixos/tests/systemd-binfmt-argv0.nix | 32 ++++++++++++++++++++++++++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 nixos/tests/systemd-binfmt-argv0.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 58b2ba7fa514..5a9a0c4570b4 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -389,6 +389,7 @@ in
+   systemd = handleTest ./systemd.nix {};
+   systemd-analyze = handleTest ./systemd-analyze.nix {};
+   systemd-binfmt = handleTestOn ["x86_64-linux"] ./systemd-binfmt.nix {};
++  systemd-binfmt-argv0 = handleTestOn ["x86_64-linux"] ./systemd-binfmt-argv0.nix {};
+   systemd-boot = handleTest ./systemd-boot.nix {};
+   systemd-confinement = handleTest ./systemd-confinement.nix {};
+   systemd-journal = handleTest ./systemd-journal.nix {};
+diff --git a/nixos/tests/systemd-binfmt-argv0.nix b/nixos/tests/systemd-binfmt-argv0.nix
+new file mode 100644
+index 000000000000..306cf0b05393
+--- /dev/null
++++ b/nixos/tests/systemd-binfmt-argv0.nix
+@@ -0,0 +1,32 @@
++# Test the default interpreter script correctly handle argv0
++# when `preserveArgvZero` is enabled.
++import ./make-test-python.nix ({ pkgs, ... }: {
++  name = "systemd-binfmt-argv0";
++  machine = {
++    boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
++    boot.binfmt.registrations."aarch64-linux".preserveArgvZero = true;
++  };
++
++  testScript = let
++    echoArgs = pkgs.pkgsCross.aarch64-multiplatform.runCommandCC "echo-args" {} ''
++      cat >echo.c <<EOF
++      #include <stdio.h>
++      int main(int argc, char **argv) {
++        printf("<");
++        for (int i = 0; i < argc; ++i)
++          printf("%s-", argv[i]);
++        puts(">");
++        return 0;
++      }
++      EOF
++      mkdir -p $out/bin
++      $CC echo.c -o $out/bin/echo -O2
++    '';
++  in ''
++    machine.start()
++    ret = machine.succeed(
++        "exec -a hello ${echoArgs}/bin/echo world"
++    )
++    assert "<hello-world->" in ret, "Got: " + ret
++  '';
++})
