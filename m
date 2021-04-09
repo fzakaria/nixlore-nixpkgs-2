@@ -1,39 +1,29 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Musescore opens .zip instead of Ark
-Date: Fri, 09 Apr 2021 17:07:20 +0000
-Message-ID: <118916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/k3s: improve zfs/docker support
+Date: Fri, 09 Apr 2021 17:15:00 +0000
+Message-ID: <118801.rc610787725@nixpkgs.nixlore.dev>
+In-Reply-To: <118801.patch.03582eb6e3c6@nixpkgs.nixlore.dev>
+References: <118801@nixpkgs.nixlore.dev> <118801.patch.03582eb6e3c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118916
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118801#discussion_r610787725
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When opening a .zip file in KDE, I would expect Ark to open it (it has always done that before). However, since I installed Musescore, musescore has priority over Ark to open zip, and therefore the opening crashes. I guess it's just matter of setting some priorities.
+> diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
+> @@ -41,8 +41,12 @@ in
+> [...]
+>        type = types.bool;
+> -      default = false;
+> -      description = "Use docker to run containers rather than the built-in containerd.";
+> +      default = config.boot.zfs.enabled;
+> +      defaultText = "config.boot.zfs.enabled";
+> +      description = ''
+> +        Use docker to run containers rather than the built-in containerd.
+> +        If zfs is used k3s defaults to docker k3s's containerd does not support zfs.
 
-I know it's simple to override on user side, but I think to remember it's possible to override that directly in the `.desktop` file by putting a lower priority number, and it may help inexperienced users. Actually, I even think that Musescore should not open .zip at all since it can't deal with them properly.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install Ark and Musescore in KDE
-2. Open a .zip file
-3. See error when Musescore (instead of Ark) opens it
-
-**Notify maintainers**
-@vandenoever @turio @ttuegel 
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.93, NixOS, 21.03pre-git (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20201205_a5d85d0`
- - channels(root): `"nixos-unstable-21.03pre267299.5ff6700bb82, nixos-21.03pre267299.5ff6700bb82"`
- - channels(me): `"local-nixos-unstable-21.05pre279012.ad47284f8b0, home-manager, local-nixpkgs-unstable-21.03pre267409.f5daa8ab31f, nixos-20-03-20.03.3324.929768261a3, test, nixos-unstable-21.03pre250162.34ad166a830"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/118916
+```suggestion
+        If zfs is used, k3s defaults to docker because k3s's containerd does not support zfs.
+```
