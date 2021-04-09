@@ -1,63 +1,63 @@
 From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] pythonPackages.pathvalidate: init at 2.4.1
-Date: Fri, 09 Apr 2021 13:59:00 +0000
-Message-ID: <118903.patch.a81bd15fcf1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] pythonPackages.pysatochip: init at 0.11.4
+Date: Fri, 09 Apr 2021 13:59:01 +0000
+Message-ID: <118903.patch.5162507599da@nixpkgs.nixlore.dev>
 In-Reply-To: <118903@nixpkgs.nixlore.dev>
 References: <118903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/a81bd15fcf1b8f7523300f3efc29b3995115438d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/5162507599daca2ffb0682a4eb15c4ce19894753
 X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pathvalidate/default.nix   | 24 +++++++++++++++++++
+ .../python-modules/pysatochip/default.nix     | 24 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/pathvalidate/default.nix
+ create mode 100644 pkgs/development/python-modules/pysatochip/default.nix
 
-diff --git a/pkgs/development/python-modules/pathvalidate/default.nix b/pkgs/development/python-modules/pathvalidate/default.nix
+diff --git a/pkgs/development/python-modules/pysatochip/default.nix b/pkgs/development/python-modules/pysatochip/default.nix
 new file mode 100644
-index 000000000000..75dff606e9b9
+index 000000000000..f24571a78cf1
 --- /dev/null
-+++ b/pkgs/development/python-modules/pathvalidate/default.nix
++++ b/pkgs/development/python-modules/pysatochip/default.nix
 @@ -0,0 +1,24 @@
-+{ lib, buildPythonPackage, fetchPypi, pythonOlder }:
++{ lib, buildPythonPackage, fetchPypi, pyscard, ecdsa, pyaes
++, pythonOlder }:
 +
 +buildPythonPackage rec {
-+  pname = "pathvalidate";
-+  version = "2.4.1";
-+  disabled = pythonOlder "3.5";
++  pname = "pysatochip";
++  version = "0.11.4";
++  disabled = pythonOlder "3.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-PJvZTH7CPpz7IR/741audfl51sCZosdF7pSQ9STzJGg=";
++    sha256 = "sha256-Jj/zZIS9aXmZ2xdi29Eun7iRIrIk9oBlrtN9+6opIMo=";
 +  };
 +
-+  # Requires `pytest-md-report`, causing infinite recursion.
-+  doCheck = false;
++  propagatedBuildInputs = [ pyscard ecdsa pyaes ];
 +
-+  pythonImportsCheck = [ "pathvalidate" ];
++  pythonImportsCheck = [ "pysatochip" ];
 +
 +  meta = with lib; {
-+    description = "A Python library to sanitize/validate a string such as filenames/file-paths/etc";
-+    homepage = "https://github.com/thombashi/pathvalidate";
-+    license = licenses.mit;
++    description = "Simple python library to communicate with a Satochip hardware wallet";
++    homepage = "https://github.com/Toporin/pysatochip";
++    license = licenses.lgpl3Only;
 +    maintainers = with maintainers; [ oxalica ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 10da6e1f33ca..c2853aa327b6 100644
+index c2853aa327b6..a5e5a3a65da7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4990,6 +4990,8 @@ in {
+@@ -6255,6 +6255,8 @@ in {
+     inherit (pkgs) xmlsec;
+   };
  
-   pathtools = callPackage ../development/python-modules/pathtools { };
- 
-+  pathvalidate = callPackage ../development/python-modules/pathvalidate { };
++  pysatochip = callPackage ../development/python-modules/pysatochip { };
 +
-   patiencediff = callPackage ../development/python-modules/patiencediff { };
+   pysc2 = callPackage ../development/python-modules/pysc2 { };
  
-   patool = callPackage ../development/python-modules/patool { };
+   pyscard = callPackage ../development/python-modules/pyscard {
