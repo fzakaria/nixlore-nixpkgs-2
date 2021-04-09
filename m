@@ -1,23 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geonkick: 2.6.1 -> 2.8.0
-Date: Fri, 09 Apr 2021 20:59:08 +0000
-Message-ID: <118927.rc610901803@nixpkgs.nixlore.dev>
-In-Reply-To: <118927.rc610900005@nixpkgs.nixlore.dev>
-References: <118927@nixpkgs.nixlore.dev> <118927.rc610900005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox/wrapper.nix: Fixed issue #118860
+Date: Fri, 09 Apr 2021 20:59:51 +0000
+Message-ID: <118900.c816968977@nixpkgs.nixlore.dev>
+In-Reply-To: <118900@nixpkgs.nixlore.dev>
+References: <118900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118927#discussion_r610901803
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118900#issuecomment-816968977
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -17107,8 +17107,6 @@ in
->  
->    randomx = callPackage ../development/libraries/randomx { };
->  
-> -  redkite = callPackage ../development/libraries/redkite { };
-
-You mean a message saying it's been removed?
-Redkite was written for geonkick so I'm pretty sure no one has or wants it installed standalone.
+It would be great to not only have the issue number in the commit message because if it disappears we have no idea what happened here.
