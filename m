@@ -1,33 +1,24 @@
-From: "talyz" <kim.lindberger@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/gitlab: Set MALLOC_ARENA_MAX to "2"
-Date: Fri, 09 Apr 2021 12:24:25 +0000
-Message-ID: <118898.patch.6389170b3927@nixpkgs.nixlore.dev>
-In-Reply-To: <118898@nixpkgs.nixlore.dev>
-References: <118898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailman: reenable tests, add necessary deps
+Date: Fri, 09 Apr 2021 12:25:01 +0000
+Message-ID: <118879.c816645371@nixpkgs.nixlore.dev>
+In-Reply-To: <118879@nixpkgs.nixlore.dev>
+References: <118879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118898/commits/6389170b3927556ca3f2404b6525f2f57948419d
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118879#issuecomment-816645371
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should reduce memory fragmentation drastically and is recommended
-by both the Puma and the Sidekiq author. It's also the default value
-for Ruby deployments on Heroku.
----
- nixos/modules/services/misc/gitlab.nix | 1 +
- 1 file changed, 1 insertion(+)
+@lheckemann are you sure the tests are properly executed? Since I get the following output while building:
 
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index 1240b3e69294..fbd5d0185b03 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -155,6 +155,7 @@ let
-     GITLAB_REDIS_CONFIG_FILE = pkgs.writeText "redis.yml" (builtins.toJSON redisConfig);
-     prometheus_multiproc_dir = "/run/gitlab";
-     RAILS_ENV = "production";
-+    MALLOC_ARENA_MAX = "2";
-   };
- 
-   gitlab-rake = pkgs.stdenv.mkDerivation {
+```
+python3.8-mailman> writing manifest file 'src/mailman.egg-info/SOURCES.txt'
+python3.8-mailman> running build_ext
+python3.8-mailman> ----------------------------------------------------------------------
+python3.8-mailman> Ran 0 tests in 0.000s
+python3.8-mailman> OK
+
+```
