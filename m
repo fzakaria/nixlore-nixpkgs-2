@@ -1,32 +1,42 @@
-From: "Vincent Haupert" <mail@vincent-haupert.de>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] yubikey-manager: run tests
-Date: Fri, 09 Apr 2021 13:59:24 +0000
-Message-ID: <118903.patch.042b7059c508@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] ocamlPackages.sqlite3: use Dune 2
+Date: Fri, 09 Apr 2021 13:59:25 +0000
+Message-ID: <118903.patch.cf42b2eb0f8e@nixpkgs.nixlore.dev>
 In-Reply-To: <118903@nixpkgs.nixlore.dev>
 References: <118903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/042b7059c50826b39c4021686dc2f6e7f2fa5fce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/cf42b2eb0f8e2b7b22b1257c0a2d7a2f6ea1f87c
 X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/yubikey-manager/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/ocaml-modules/sqlite3/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/yubikey-manager/default.nix b/pkgs/tools/misc/yubikey-manager/default.nix
-index d15483c8badd..12b3aa0f05f6 100644
---- a/pkgs/tools/misc/yubikey-manager/default.nix
-+++ b/pkgs/tools/misc/yubikey-manager/default.nix
-@@ -42,8 +42,7 @@ python3Packages.buildPythonPackage rec {
-       --replace 'compdef _ykman_completion ykman;' '_ykman_completion "$@"'
-   '';
+diff --git a/pkgs/development/ocaml-modules/sqlite3/default.nix b/pkgs/development/ocaml-modules/sqlite3/default.nix
+index 1b8f9d629e39..90b469288c7f 100644
+--- a/pkgs/development/ocaml-modules/sqlite3/default.nix
++++ b/pkgs/development/ocaml-modules/sqlite3/default.nix
+@@ -1,8 +1,9 @@
+-{ lib, fetchurl, sqlite, pkg-config, buildDunePackage }:
++{ lib, fetchurl, sqlite, pkg-config, buildDunePackage, dune-configurator }:
  
--  # See https://github.com/NixOS/nixpkgs/issues/29169
--  doCheck = false;
-+  checkInputs = with python3Packages; [ pytestCheckHook makefun ];
+ buildDunePackage rec {
+   pname = "sqlite3";
+   version = "5.0.2";
++  useDune2 = true;
+   minimumOCamlVersion = "4.05";
+ 
+   src = fetchurl {
+@@ -11,7 +12,7 @@ buildDunePackage rec {
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ sqlite ];
++  buildInputs = [ dune-configurator sqlite ];
  
    meta = with lib; {
-     homepage = "https://developers.yubico.com/yubikey-manager";
+     homepage = "http://mmottl.github.io/sqlite3-ocaml/";
