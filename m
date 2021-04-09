@@ -1,15 +1,15 @@
-From: "petrosagg" <petrosagg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] materialize: init at 0.7.1
-Date: Fri, 09 Apr 2021 09:31:55 +0000
-Message-ID: <118685.c816554751@nixpkgs.nixlore.dev>
-In-Reply-To: <118685@nixpkgs.nixlore.dev>
-References: <118685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.tailscale: add openresolv to path
+Date: Fri, 09 Apr 2021 09:37:59 +0000
+Message-ID: <118742.c816558387@nixpkgs.nixlore.dev>
+In-Reply-To: <118742@nixpkgs.nixlore.dev>
+References: <118742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118685#issuecomment-816554751
-X-GitHub-Login: petrosagg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118742#issuecomment-816558387
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 thanks again for the review! I added your proposed changed and also moved out `bootstrap_cmds`. Could you explain the motivation though? Is it a purely stylistic change or is there a more substantial difference in the behaviour?
+Maybe this was not such a good idea to add by default. Having both `openresolv` and `NetworkManager` manage your network at the same time causes issues. For example, I am always connected with tailscale, but also connect sometimes to a work VPN. The latter broke now openresolv is used by tailscale.
