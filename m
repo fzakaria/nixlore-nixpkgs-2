@@ -1,39 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] python3Packages.gdown: fix build, add missing six dep
-Date: Fri, 09 Apr 2021 13:59:32 +0000
-Message-ID: <118903.patch.a4c701e7e324@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] python3Packages.requests-aws4auth: fix build, add missing six dep
+Date: Fri, 09 Apr 2021 13:59:33 +0000
+Message-ID: <118903.patch.141ece8fe211@nixpkgs.nixlore.dev>
 In-Reply-To: <118903@nixpkgs.nixlore.dev>
 References: <118903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/a4c701e7e3241d1949ba1e802cb2dd6c87a5ec32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/141ece8fe21136cb417b4fed94c9f6682b62937a
 X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/gdown/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../development/python-modules/requests-aws4auth/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gdown/default.nix b/pkgs/development/python-modules/gdown/default.nix
-index 9af107272854..8195bb0d4039 100644
---- a/pkgs/development/python-modules/gdown/default.nix
-+++ b/pkgs/development/python-modules/gdown/default.nix
-@@ -5,6 +5,7 @@
- , requests
- , tqdm
- , setuptools
-+, six
- }:
- 
- buildPythonApplication rec {
-@@ -16,7 +17,7 @@ buildPythonApplication rec {
-     sha256 = "4b3a1301e57bfd8dce939bf25ef8fbb4b23967fd0f878eede328bdcc41386bac";
+diff --git a/pkgs/development/python-modules/requests-aws4auth/default.nix b/pkgs/development/python-modules/requests-aws4auth/default.nix
+index a2e92283dc72..3267b0a78652 100644
+--- a/pkgs/development/python-modules/requests-aws4auth/default.nix
++++ b/pkgs/development/python-modules/requests-aws4auth/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, buildPythonPackage, fetchPypi, python, requests }:
++{ lib, buildPythonPackage, fetchPypi, python, requests, six }:
++
+ with lib;
+ buildPythonPackage rec {
+   pname = "requests-aws4auth";
+@@ -9,7 +10,7 @@ buildPythonPackage rec {
+     sha256 = "9a4a5f4a61c49f098f5f669410308ac5b0ea2682fd511ee3a4f9ff73b5bb275a";
    };
  
--  propagatedBuildInputs = [ filelock requests tqdm setuptools ];
-+  propagatedBuildInputs = [ filelock requests tqdm setuptools six ];
+-  propagatedBuildInputs = [ requests ];
++  propagatedBuildInputs = [ requests six ];
  
-   checkPhase = ''
-     $out/bin/gdown --help > /dev/null
+   # pypi package no longer contains tests
+   doCheck = false;
