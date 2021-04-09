@@ -1,36 +1,74 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.nad-receiver: init at 0.2.0
-Date: Fri, 09 Apr 2021 16:14:17 +0000
-Message-ID: <118915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.nad-receiver: init at 0.2.0
+Date: Fri, 09 Apr 2021 16:14:18 +0000
+Message-ID: <118915.patch.af602afe9d73@nixpkgs.nixlore.dev>
+In-Reply-To: <118915@nixpkgs.nixlore.dev>
+References: <118915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118915/commits/af602afe9d7330d55eb656739fe9eb76f1a01b20
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python interface for NAD receivers
-
-https://github.com/joopert/nad_receiver
-
-This is a Home Assistant dependency but no tests are available.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118915
-base-commit: 842f900e73c7ce985218cc4f455e34d1d56475c1
+ .../python-modules/nad-receiver/default.nix   | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/nad-receiver/default.nix
+
+diff --git a/pkgs/development/python-modules/nad-receiver/default.nix b/pkgs/development/python-modules/nad-receiver/default.nix
+new file mode 100644
+index 000000000000..ee7ac9648e18
+--- /dev/null
++++ b/pkgs/development/python-modules/nad-receiver/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, pyserial
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "nad-receiver";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "joopert";
++    repo = "nad_receiver";
++    rev = version;
++    sha256 = "1mylrrvxczhplscayf4hvj56vaqkh7mv32fn9pcvla83y39kg8rw";
++  };
++
++  propagatedBuildInputs = [
++    pyserial
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "nad_receiver" ];
++
++  meta = with lib; {
++    description = "Python interface for NAD receivers";
++    homepage = "https://github.com/joopert/nad_receiver";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9010d78e57c6..13cf64a3fea5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4513,6 +4513,8 @@ in {
+ 
+   mysql-connector = callPackage ../development/python-modules/mysql-connector { };
+ 
++  nad-receiver = callPackage ../development/python-modules/nad-receiver { };
++
+   nagiosplugin = callPackage ../development/python-modules/nagiosplugin { };
+ 
+   namebench = callPackage ../development/python-modules/namebench { };
