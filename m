@@ -1,20 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lualatex cannot find Fira Code
-Date: Fri, 09 Apr 2021 10:24:00 +0000
-Message-ID: <118891.c816584581@nixpkgs.nixlore.dev>
-In-Reply-To: <118891@nixpkgs.nixlore.dev>
-References: <118891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isl_0_20: do not guess -march=/-mtune=
+Date: Fri, 09 Apr 2021 10:29:21 +0000
+Message-ID: <118870.rc610520334@nixpkgs.nixlore.dev>
+In-Reply-To: <118870.rc610400048@nixpkgs.nixlore.dev>
+References: <118870@nixpkgs.nixlore.dev> <118870.rc610400048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118891#issuecomment-816584581
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118870#discussion_r610520334
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This works for me
-```tex
-\usepackage{fontspec}
+> diff --git a/pkgs/development/libraries/isl/0.20.0.nix b/pkgs/development/libraries/isl/0.20.0.nix
+> @@ -10,6 +10,10 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> +  configureFlags = [
+> +    "--with-gcc-arch=generic" # don't guess -march=/mtune=
+> +  ];
+> +
+>    enableParallelBuilding = true;
+>  
+>    meta = {
 
-\setmainfont[Path=/nix/store/41qphrp1ksc1fqm01i7khs30n1zjl56r-fira-code-5.2/share/fonts/truetype/]{FiraCode-VF.ttf}
-```
+I'm quite unsure if I'm in fact the appropriate maintainer here. I'd rather not :)
