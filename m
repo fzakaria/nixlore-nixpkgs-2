@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "TilCreator" <TilCreator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] llvmPackages_11.libclc: 2019-06-09 -> 11.0.1
-Date: Fri, 09 Apr 2021 00:22:00 +0000
-Message-ID: <111065.rc610227267@nixpkgs.nixlore.dev>
+Date: Fri, 09 Apr 2021 07:34:16 +0000
+Message-ID: <111065.rc610411086@nixpkgs.nixlore.dev>
 In-Reply-To: <111065.rc598328748@nixpkgs.nixlore.dev>
 References: <111065@nixpkgs.nixlore.dev> <111065.rc598328748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111065#discussion_r610227267
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111065#discussion_r610411086
+X-GitHub-Login: TilCreator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    ${python.interpreter} ./configure.py --prefix=$out
 > +    sed -i 's,find_program( LLVM_CLANG clang PATHS ''${LLVM_BINDIR} NO_DEFAULT_PATH ),find_program( LLVM_CLANG clang PATHS "${clang-unwrapped}/bin" NO_DEFAULT_PATH ),' CMakeLists.txt
 
-I think this sed is rather long and complex and we won't notice when it changes. We should probably replace it with a substituteInPlace or patch to know when it breaks.
+I didn't know about `substituteInPlace`, I will use that. The `sed` command sadly has to be that long, because `LLVM_BINDIR` is used a lot in the Makefile, but only in this case is it used to find `clang` and not `llvm*`.
