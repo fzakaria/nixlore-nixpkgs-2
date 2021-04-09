@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyezviz: init at 0.1.8.7
-Date: Fri, 09 Apr 2021 17:38:35 +0000
-Message-ID: <118920.c816844227@nixpkgs.nixlore.dev>
-In-Reply-To: <118920@nixpkgs.nixlore.dev>
-References: <118920@nixpkgs.nixlore.dev>
+Subject: Re: Maintainers: please don't push directly to master/release branches
+Date: Fri, 09 Apr 2021 17:44:28 +0000
+Message-ID: <118661.c816848147@nixpkgs.nixlore.dev>
+In-Reply-To: <118661@nixpkgs.nixlore.dev>
+References: <118661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118920#issuecomment-816844227
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118661#issuecomment-816848147
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118920` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Any comment on this? :) Because this may be relevant for the policy itself :)
 
-  2 packages built:
+I imagine the new workflow to be applying that label opens up a new PR for a stable release. So then CI can kick in immediately and reviewing can be done.
 
-- python38Packages.pyezviz
-- python39Packages.pyezviz
+Does that make sense? There was no question so I'm not sure this conflicts with my suggestion (now that I've clarified that I'm for PRs also for backports, just need to find good automation).
