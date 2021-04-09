@@ -1,27 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/nginx: add upstreams examples
-Date: Fri, 09 Apr 2021 20:57:47 +0000
-Message-ID: <118447.rc610901177@nixpkgs.nixlore.dev>
-In-Reply-To: <118447.rc610896009@nixpkgs.nixlore.dev>
-References: <118447@nixpkgs.nixlore.dev> <118447.rc610896009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutris: 0.5.7.1 -> 0.5.8.3
+Date: Fri, 09 Apr 2021 22:45:57 +0000
+Message-ID: <118383.c817011819@nixpkgs.nixlore.dev>
+In-Reply-To: <118383@nixpkgs.nixlore.dev>
+References: <118383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118447#discussion_r610901177
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118383#issuecomment-817011819
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -676,6 +677,14 @@ in
-> [...]
-> +        example = {
-> +          "backend_server" = {
-> +            servers = { "127.0.0.1:8000" = {}; };
-> +            extraConfig = ''
-> +              keepalive 16;
-> +            '';
-> +          };
-> +        };
+Result of `nixpkgs-review pr 118383` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`example = literalExample '' ... '';` IIRC :)
+  3 packages built:
+
+- lutris
+- lutris-free
+- lutris-unwrapped
