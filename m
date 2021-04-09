@@ -1,36 +1,39 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] awscli: 1.19.45 -> 1.19.46
-Date: Fri, 09 Apr 2021 13:59:31 +0000
-Message-ID: <118903.patch.5152bc8337d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python3Packages.gdown: fix build, add missing six dep
+Date: Fri, 09 Apr 2021 13:59:32 +0000
+Message-ID: <118903.patch.a4c701e7e324@nixpkgs.nixlore.dev>
 In-Reply-To: <118903@nixpkgs.nixlore.dev>
 References: <118903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/5152bc8337d8038b2d7208ca81ca0f245eb9a9b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118903/commits/a4c701e7e3241d1949ba1e802cb2dd6c87a5ec32
 X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/awscli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/gdown/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
-index 81e340f5bcf7..fe28df060a67 100644
---- a/pkgs/tools/admin/awscli/default.nix
-+++ b/pkgs/tools/admin/awscli/default.nix
-@@ -21,11 +21,11 @@ let
- in
- with py.pkgs; buildPythonApplication rec {
-   pname = "awscli";
--  version = "1.19.45"; # N.B: if you change this, change botocore and boto3 to a matching version too
-+  version = "1.19.46"; # N.B: if you change this, change botocore and boto3 to a matching version too
+diff --git a/pkgs/development/python-modules/gdown/default.nix b/pkgs/development/python-modules/gdown/default.nix
+index 9af107272854..8195bb0d4039 100644
+--- a/pkgs/development/python-modules/gdown/default.nix
++++ b/pkgs/development/python-modules/gdown/default.nix
+@@ -5,6 +5,7 @@
+ , requests
+ , tqdm
+ , setuptools
++, six
+ }:
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-eYH8AbMYs9Pez+DfKS4OyhD39+vKQZ2uegMwi6qHr2w=";
-+    sha256 = "sha256-Cs+VOgbW/x1vsgMPgUG6PRlqZcvzHQCIRYuR6AsSYP4=";
+ buildPythonApplication rec {
+@@ -16,7 +17,7 @@ buildPythonApplication rec {
+     sha256 = "4b3a1301e57bfd8dce939bf25ef8fbb4b23967fd0f878eede328bdcc41386bac";
    };
  
-   # https://github.com/aws/aws-cli/issues/4837
+-  propagatedBuildInputs = [ filelock requests tqdm setuptools ];
++  propagatedBuildInputs = [ filelock requests tqdm setuptools six ];
+ 
+   checkPhase = ''
+     $out/bin/gdown --help > /dev/null
