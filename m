@@ -1,17 +1,15 @@
-From: "ilian" <ilian@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bonzomatic: 2018-03-29 -> 2021-03-07
-Date: Fri, 09 Apr 2021 12:17:57 +0000
-Message-ID: <118602.c816641817@nixpkgs.nixlore.dev>
-In-Reply-To: <118602@nixpkgs.nixlore.dev>
-References: <118602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.mirage-crypto*: 0.9.1 -> 0.9.2
+Date: Fri, 09 Apr 2021 12:23:12 +0000
+Message-ID: <118890.merged.1617970992@nixpkgs.nixlore.dev>
+In-Reply-To: <118890@nixpkgs.nixlore.dev>
+References: <118890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118602#issuecomment-816641817
-X-GitHub-Login: ilian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118890
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the update!
-I have launched the executable in a directory outside of `${pname}/share/bonzomatic/` and it launched with default options. It seems that we don't have to provide any default configuration file for Bonzomatic to launch thanks to improvements such as Gargaj/Bonzomatic#120 since the introduction of bonzomatic to nixpkgs.
-I think we can safely omit the sample `config.json` file and the sample font from this PR.
+Merged into master as f0ceaf880e6f3b5cf819f9b26787d37e902ed331.
