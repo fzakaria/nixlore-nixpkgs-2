@@ -1,34 +1,34 @@
-From: "beardhatcode" <beardhatcode@users.noreply.github.com>
+From: "Robbert Gurdeep Singh" <git@beardhatcode.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nextcloud: 21.0.0 -> 21.0.1
-Date: Fri, 09 Apr 2021 07:00:21 +0000
-Message-ID: <118882@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud: 21.0.0 -> 21.0.1
+Date: Fri, 09 Apr 2021 07:00:22 +0000
+Message-ID: <118882.patch.c3367cc4f70d@nixpkgs.nixlore.dev>
+In-Reply-To: <118882@nixpkgs.nixlore.dev>
+References: <118882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118882/commits/c3367cc4f70d32f64e7f2d473a4db1c20ced97f7
 X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump the version,
-
-I also added a comment to quickly get the sha from nextcloud
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118882
-base-commit: 4462a1f678e445e1a9b346fa3b2e8f73e7c45cdc
+ pkgs/servers/nextcloud/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index 8205f4f860a9..8c15ca57e15f 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -58,7 +58,9 @@ in {
+   };
+ 
+   nextcloud21 = generic {
+-    version = "21.0.0";
+-    sha256 = "sha256-zq2u72doWhGvxbI7Coa6PHvQp7E41dHswFJiODZV8fA=";
++    version = "21.0.1";
++    sha256 = "dd7c8ccc01547914a75b44bbf86028289c8919dc39f4e2e720147b6bd596aebe";
+   };
++  # tip: get she sha with:
++  # curl 'https://download.nextcloud.com/server/releases/nextcloud-${version}.tar.bz2.sha256'
+ }
