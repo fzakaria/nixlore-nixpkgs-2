@@ -1,40 +1,36 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] palemoon: 29.1.0 -> 29.1.1
-Date: Fri, 09 Apr 2021 17:25:57 +0000
-Message-ID: <118918.patch.f9333b0bc5ad@nixpkgs.nixlore.dev>
-In-Reply-To: <118918@nixpkgs.nixlore.dev>
-References: <118918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.omnilogic: init at 0.4.3
+Date: Fri, 09 Apr 2021 17:28:57 +0000
+Message-ID: <118919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118918/commits/f9333b0bc5ad9c12949ba5d59e1608dd89968deb
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118919
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7e47d1088746580a672e04c9ab5544dca0ad1fb8)
----
- pkgs/applications/networking/browsers/palemoon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Python interface for the Hayward Omnilogic pool control system
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
-index df672e5160bd..f5ce438280b1 100644
---- a/pkgs/applications/networking/browsers/palemoon/default.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/default.nix
-@@ -16,14 +16,14 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "palemoon";
--  version = "29.1.0";
-+  version = "29.1.1";
- 
-   src = fetchFromGitHub {
-     githubBase = "repo.palemoon.org";
-     owner = "MoonchildProductions";
-     repo = "Pale-Moon";
-     rev = "${version}_Release";
--    sha256 = "02blhk3v7gpnicd7s5l5fpqvdvj2279g3rq8xyhcd4sw6qnms8m6";
-+    sha256 = "1ppdmj816zwccb0l0mgpq14ckdwg785wmqz41wran0nl63fg6i1x";
-     fetchSubmodules = true;
-   };
- 
+https://github.com/djtimca/omnilogic-api
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118919
+base-commit: ae09772927566314ad11e366ddb46a9c7ffb666a
