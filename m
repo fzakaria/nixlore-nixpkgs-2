@@ -1,17 +1,30 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.tailscale: add openresolv to path
-Date: Fri, 09 Apr 2021 19:45:19 +0000
-Message-ID: <118742.c816927881@nixpkgs.nixlore.dev>
-In-Reply-To: <118742@nixpkgs.nixlore.dev>
-References: <118742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unvanquished: init at 0.52.0
+Date: Fri, 09 Apr 2021 19:45:51 +0000
+Message-ID: <118921.rc610868589@nixpkgs.nixlore.dev>
+In-Reply-To: <118921.patch.758c87007c97@nixpkgs.nixlore.dev>
+References: <118921@nixpkgs.nixlore.dev> <118921.patch.758c87007c97@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118742#issuecomment-816927881
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118921#discussion_r610868589
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> More generally, this is a problem with NixOS: there's not good way to figure out "how did the user want DNS to be managed?" Depending on your configuration.nix, the correct answer might be resolved, networkmanager, openresolv, or "none of the above".
+> diff --git a/pkgs/games/unvanquished/default.nix b/pkgs/games/unvanquished/default.nix
+> @@ -0,0 +1,139 @@
+> [...]
+> +            patchelf --set-interpreter "$interpreter" "$f"
+> +          fi
+> +        done
+> +      '';
+> +      preCheck = "pnacl/bin/clang -v"; # check it links correctly
+> +      meta = {
+> +        platform = "x86_64-linux";
+> +      };
 
-What if the tool that is enabled in the `configuration.nix` for managing network is made available to the tailscale service. Then, I suppose it simplifies the heuristic by checking whether any of the following is available `bin/resolvconf`, `bin/NetworkManager`, `bin/systemd-resolve`?
+```suggestion
+```
+
+Already set by the final derivation and fetchzip does not accept it.
