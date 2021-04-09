@@ -1,48 +1,49 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cvs: fix cross; clarify license
-Date: Fri, 09 Apr 2021 20:37:18 +0000
-Message-ID: <118930.patch.25628c6454b8@nixpkgs.nixlore.dev>
-In-Reply-To: <118930@nixpkgs.nixlore.dev>
-References: <118930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sdrangel: 6.4.0 -> 6.8.0
+Date: Fri, 09 Apr 2021 20:43:54 +0000
+Message-ID: <118886.c816961337@nixpkgs.nixlore.dev>
+In-Reply-To: <118886@nixpkgs.nixlore.dev>
+References: <118886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118930/commits/25628c6454b82e7343050be75a28534cd2472342
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118886#issuecomment-816961337
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/version-management/cvs/default.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/applications/version-management/cvs/default.nix b/pkgs/applications/version-management/cvs/default.nix
-index 273433298fa1..2879b688c6a5 100644
---- a/pkgs/applications/version-management/cvs/default.nix
-+++ b/pkgs/applications/version-management/cvs/default.nix
-@@ -28,14 +28,23 @@ stdenv.mkDerivation {
-     done
-   '';
- 
--  buildInputs = [ nano ];
-+  configureFlags = [
-+    "--with-editor=${nano}/bin/nano"
-+
-+    # Required for cross-compilation.
-+    "cvs_cv_func_printf_ptr=yes"
-+  ];
-+
-+  makeFlags = [
-+    "AR=${stdenv.cc.targetPrefix}ar"
-+  ];
- 
-   doCheck = false; # fails 1 of 1 tests
- 
-   meta = with lib; {
-     homepage = "http://cvs.nongnu.org";
-     description = "Concurrent Versions System - a source control system";
--    license = licenses.gpl2; # library is GPLv2, main is GPLv1
-+    license = licenses.gpl2Plus; # library is GPLv2, main is GPLv1
-     platforms = platforms.all;
-   };
- }
+Result of `nixpkgs-review pr 118886` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+28 packages built:
+
+- cubicsdr
+- dabtools
+- dump1090
+- gnss-sdr
+- gnuradio3_7Packages.ais
+- gnuradio3_7Packages.gsm
+- gnuradio3_7Packages.osmosdr
+- gnuradio3_8Packages.osmosdr
+- gqrx
+- haskellPackages.rtlsdr
+- kalibrate-rtl
+- librtlsdr
+- nrsc5
+- pothos
+- python38Packages.pyrtlsdr
+- python38Packages.soapysdr-with-plugins
+- python39Packages.pyrtlsdr
+- python39Packages.soapysdr-with-plugins
+- qradiolink
+- rtl-ais
+- rtl-sdr
+- rtl_433
+- sdrangel
+- soapyrtlsdr
+- soapysdr-with-plugins
+- svxlink
+- urh
+- welle-io
