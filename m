@@ -1,32 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unvanquished: init at 0.52.0
-Date: Fri, 09 Apr 2021 19:43:33 +0000
-Message-ID: <118921.rc610867531@nixpkgs.nixlore.dev>
-In-Reply-To: <118921.patch.758c87007c97@nixpkgs.nixlore.dev>
-References: <118921@nixpkgs.nixlore.dev> <118921.patch.758c87007c97@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protoc-gen-twirp: 7.1.1 -> 7.2.0
+Date: Fri, 09 Apr 2021 19:43:52 +0000
+Message-ID: <118924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118921#discussion_r610867531
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118924
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/unvanquished/default.nix b/pkgs/games/unvanquished/default.nix
-> @@ -0,0 +1,139 @@
-> [...]
-> +    };
-> +
-> +# this really is the daemon game engine, the game itself is in the assets
-> +in stdenv.mkDerivation rec {
-> +  name = "unvanquished-${version}";
-> +  inherit version;
-> +  inherit binary-deps-version;
-> +  src = fetchgit {
+###### Motivation for this change
+Update to latest release https://github.com/twitchtv/twirp/releases/tag/v7.2.0. Also enabled `doCheck` to run the tests of the two built sub-packages.
 
-```suggestion
-  pname = "unvanquished";
-  inherit version binary-deps-version;
+###### Things done
 
-  src = fetchgit {
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118924
+base-commit: cb29de02c4c0e0bcb95ddbd7cc653dd720689bab
