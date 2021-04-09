@@ -1,125 +1,241 @@
 From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tboot: 1.9.8 -> 1.10.1
-Date: Fri, 09 Apr 2021 23:36:44 +0000
-Message-ID: <118945.patch.8fd7590f2715@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] binutils: 2.35.1 -> 2.36.1
+Date: Fri, 09 Apr 2021 23:36:45 +0000
+Message-ID: <118945.patch.7409700d3e33@nixpkgs.nixlore.dev>
 In-Reply-To: <118945@nixpkgs.nixlore.dev>
 References: <118945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118945/commits/8fd7590f27154184a266446833eeab7d70ec21d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118945/commits/7409700d3e3365fd8f723d96acfcb61d2c076b13
 X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://sourceforge.net/p/tboot/code/ci/v1.10.1/tree/CHANGELOG
+https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;a=blob_plain;f=binutils/NEWS;hb=refs/tags/binutils-2_36_1
+https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;a=blob_plain;f=gas/NEWS;;hb=refs/tags/binutils-2_36_1
+https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;a=blob_plain;f=ld/NEWS;hb=refs/tags/binutils-2_36_1
 ---
- pkgs/tools/security/tboot/default.nix         | 21 ++++----
- ...-known-secret-option-to-lcp_writepol.patch | 50 -------------------
- 2 files changed, 9 insertions(+), 62 deletions(-)
- delete mode 100644 pkgs/tools/security/tboot/tboot-add-well-known-secret-option-to-lcp_writepol.patch
+ pkgs/applications/science/misc/root/5.nix     |  2 +
+ .../window-managers/afterstep/default.nix     |  5 +-
+ pkgs/desktops/cdesktopenv/default.nix         |  2 +
+ .../libraries/libAfterImage/default.nix       |  2 +
+ .../tools/misc/binutils/CVE-2020-35448.patch  | 77 -------------------
+ .../tools/misc/binutils/default.nix           |  7 +-
+ pkgs/stdenv/linux/make-bootstrap-tools.nix    |  3 +-
+ pkgs/tools/X11/nx-libs/default.nix            |  2 +
+ 8 files changed, 17 insertions(+), 83 deletions(-)
+ delete mode 100644 pkgs/development/tools/misc/binutils/CVE-2020-35448.patch
 
-diff --git a/pkgs/tools/security/tboot/default.nix b/pkgs/tools/security/tboot/default.nix
-index bf13fe7822e8..9c5d44c6d607 100644
---- a/pkgs/tools/security/tboot/default.nix
-+++ b/pkgs/tools/security/tboot/default.nix
-@@ -1,27 +1,23 @@
--{ lib, stdenv, fetchurl, trousers, openssl, zlib }:
-+{ lib, stdenv, fetchurl, openssl, perl, trousers, zlib }:
+diff --git a/pkgs/applications/science/misc/root/5.nix b/pkgs/applications/science/misc/root/5.nix
+index 75607fdda348..5c95907114ae 100644
+--- a/pkgs/applications/science/misc/root/5.nix
++++ b/pkgs/applications/science/misc/root/5.nix
+@@ -29,6 +29,8 @@ stdenv.mkDerivation rec {
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "tboot";
--  version = "1.9.8";
-+  version = "1.10.1";
+   preConfigure = ''
++    sed -i 's/clq/cq/' cint/demo/gl/make0 cint/demo/exception/Makefile cint/demo/makecint/KRcc/Makefile cint/demo/makecint/Stub2/Make2 cint/demo/makecint/Array/Makefile cint/demo/makecint/DArray/Makefile cint/demo/makecint/ReadFile/Makefile cint/demo/makecint/stl/Makefile cint/demo/makecint/Stub2/Make1 cint/cint/include/makemat cint/cint/lib/WildCard/Makefile cint/cint/include/make.arc cint/cint/lib/qt/Makefile cint/cint/lib/pthread/Makefile graf2d/asimage/src/libAfterImage/Makefile.in
++
+     patchShebangs build/unix/
+     ln -s ${lib.getDev stdenv.cc.libc}/include/AvailabilityMacros.h cint/cint/include/
+   ''
+diff --git a/pkgs/applications/window-managers/afterstep/default.nix b/pkgs/applications/window-managers/afterstep/default.nix
+index fbb4a7a5e490..52a360deaadc 100644
+--- a/pkgs/applications/window-managers/afterstep/default.nix
++++ b/pkgs/applications/window-managers/afterstep/default.nix
+@@ -27,8 +27,11 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ libjpeg libtiff libpng freetype fltk gtk libX11 libXext libICE dbus dbus ];
  
-   src = fetchurl {
-     url = "mirror://sourceforge/tboot/${pname}-${version}.tar.gz";
--    sha256 = "06f0ggl6vrb5ghklblvh2ixgmmjv31rkp1vfj9qm497iqwq9ac00";
-+    sha256 = "18bnkwnlk16cc20nysqfcjx006idi7jmmhahk8vk09w458bhaajg";
-   };
- 
--  patches = [ ./tboot-add-well-known-secret-option-to-lcp_writepol.patch ];
--
--  buildInputs = [ trousers openssl zlib ];
-+  buildInputs = [ openssl trousers zlib ];
- 
-   enableParallelBuilding = true;
- 
--  hardeningDisable = [ "pic" "stackprotector" ];
--
--  NIX_CFLAGS_COMPILE = [ "-Wno-error=address-of-packed-member" ];
-+  preConfigure = ''
-+    substituteInPlace tboot/Makefile --replace /usr/bin/perl ${perl}/bin/perl
- 
--  configurePhase = ''
--    for a in lcptools utils tb_polgen; do
--      substituteInPlace $a/Makefile --replace /usr/sbin /sbin
-+    for a in lcptools-v2 tb_polgen utils; do
-+      substituteInPlace "$a/Makefile" --replace /usr/sbin /sbin
-     done
-     substituteInPlace docs/Makefile --replace /usr/share /share
+-  # A strange type of bug: dbus is not immediately found by pkg-config
+   preConfigure = ''
++     # https://github.com/afterstep/afterstep/issues/2
++     sed -i 's/clq/cq/' autoconf/Makefile.defines.in libAfterImage/aftershow/Makefile.in libAfterImage/apps/Makefile.in libAfterBase/Makefile.in libAfterImage/Makefile.in
++
++     # A strange type of bug: dbus is not immediately found by pkg-config
+      export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE $(pkg-config dbus-1 --cflags)"
    '';
-@@ -31,6 +27,7 @@ stdenv.mkDerivation rec {
+ 
+diff --git a/pkgs/desktops/cdesktopenv/default.nix b/pkgs/desktops/cdesktopenv/default.nix
+index 2a0769c92e99..11f4ceb4e83a 100644
+--- a/pkgs/desktops/cdesktopenv/default.nix
++++ b/pkgs/desktops/cdesktopenv/default.nix
+@@ -45,6 +45,8 @@ in stdenv.mkDerivation rec {
+     "LOCALE_ARCHIVE=${glibcLocales}/lib/locale/locale-archive"
+   ];
+ 
++  preConfigure = "sed -i 's/clq/cq/' config/cf/Imake.tmpl config/util/crayar.sh config/util/crayar.sh programs/dtwm/Makefile.tmpl";
++
+   preBuild = ''
+     while IFS= read -r -d ''$'\0' i; do
+       substituteInPlace "$i" --replace /usr/dt $out/opt/dt
+diff --git a/pkgs/development/libraries/libAfterImage/default.nix b/pkgs/development/libraries/libAfterImage/default.nix
+index 1c88459ba9b6..bf226b78121f 100644
+--- a/pkgs/development/libraries/libAfterImage/default.nix
++++ b/pkgs/development/libraries/libAfterImage/default.nix
+@@ -15,6 +15,8 @@ stdenv.mkDerivation {
+ 
+   buildInputs = [ zlib ];
+ 
++  preConfigure = "sed -i 's/clq/cq/' aftershow/Makefile.in Makefile.in apps/Makefile.in";
++
    meta = with lib; {
-     description = "A pre-kernel/VMM module that uses Intel(R) TXT to perform a measured and verified launch of an OS kernel/VMM";
-     homepage    = "https://sourceforge.net/projects/tboot/";
-+    changelog   = "https://sourceforge.net/p/tboot/code/ci/v${version}/tree/CHANGELOG";
-     license     = licenses.bsd3;
-     maintainers = with maintainers; [ ak ];
-     platforms   = [ "x86_64-linux" "i686-linux" ];
-diff --git a/pkgs/tools/security/tboot/tboot-add-well-known-secret-option-to-lcp_writepol.patch b/pkgs/tools/security/tboot/tboot-add-well-known-secret-option-to-lcp_writepol.patch
+     homepage = "http://www.afterstep.org/afterimage/";
+     description = "A generic image manipulation library";
+diff --git a/pkgs/development/tools/misc/binutils/CVE-2020-35448.patch b/pkgs/development/tools/misc/binutils/CVE-2020-35448.patch
 deleted file mode 100644
-index a16ba9f4fbab..000000000000
---- a/pkgs/tools/security/tboot/tboot-add-well-known-secret-option-to-lcp_writepol.patch
+index 2eba7b51849f..000000000000
+--- a/pkgs/development/tools/misc/binutils/CVE-2020-35448.patch
 +++ /dev/null
-@@ -1,50 +0,0 @@
--diff -urp tboot-1.8.0.orig/lcptools/writepol.c tboot-1.8.0/lcptools/writepol.c
----- tboot-1.8.0.orig/lcptools/writepol.c	2014-01-30 10:34:57.000000000 +0100
--+++ tboot-1.8.0/lcptools/writepol.c	2014-02-12 01:48:51.523581057 +0100
--@@ -40,6 +40,7 @@
-- #include <getopt.h>
-- #include <trousers/tss.h>
-- #include <trousers/trousers.h>
--+#include <tss/tss_defines.h>
+@@ -1,77 +0,0 @@
+-From 8642dafaef21aa6747cec01df1977e9c52eb4679 Mon Sep 17 00:00:00 2001
+-From: Alan Modra <amodra@gmail.com>
+-Date: Fri, 4 Sep 2020 19:19:18 +0930
+-Subject: [PATCH] PR26574, heap buffer overflow in
+- _bfd_elf_slurp_secondary_reloc_section
+-
+-A horribly fuzzed object with section headers inside the ELF header.
+-Disallow that, and crazy reloc sizes.
+-
+-	PR 26574
+-	* elfcode.h (elf_object_p): Sanity check section header offset.
+-	* elf.c (_bfd_elf_slurp_secondary_reloc_section): Sanity check
+-	sh_entsize.
+----
+- bfd/elf.c     | 4 +++-
+- bfd/elfcode.h | 8 ++++----
+- 3 files changed, 14 insertions(+), 5 deletions(-)
+-
+-diff --git a/bfd/elf.c b/bfd/elf.c
+-index ac2095f787d..5a02f8dc309 100644
+---- a/bfd/elf.c
+-+++ b/bfd/elf.c
+-@@ -12576,7 +12576,9 @@ _bfd_elf_slurp_secondary_reloc_section (bfd *      abfd,
+-       Elf_Internal_Shdr * hdr = & elf_section_data (relsec)->this_hdr;
 - 
-- #define PRINT   printf
-- #include "../include/uuid.h"
--@@ -51,14 +52,15 @@ static uint32_t index_value = 0;
-- static char *file_arg=NULL;
-- static uint32_t fLeng;
-- static unsigned char *policy_data = NULL;
---static char *password = NULL;
--+static const char *password = NULL;
-- static uint32_t passwd_length = 0;
--+static const char well_known_secret[] = TSS_WELL_KNOWN_SECRET;
-- static int help_input = 0;
-- static unsigned char empty_pol_data[] = {0};
+-       if (hdr->sh_type == SHT_SECONDARY_RELOC
+--	  && hdr->sh_info == (unsigned) elf_section_data (sec)->this_idx)
+-+	  && hdr->sh_info == (unsigned) elf_section_data (sec)->this_idx
+-+	  && (hdr->sh_entsize == ebd->s->sizeof_rel
+-+	      || hdr->sh_entsize == ebd->s->sizeof_rela))
+- 	{
+- 	  bfd_byte * native_relocs;
+- 	  bfd_byte * native_reloc;
+-diff --git a/bfd/elfcode.h b/bfd/elfcode.h
+-index 2ed2f135c34..606ff64fd4d 100644
+---- a/bfd/elfcode.h
+-+++ b/bfd/elfcode.h
+-@@ -571,7 +571,7 @@ elf_object_p (bfd *abfd)
 - 
---static const char *short_option = "ehi:f:p:";
--+static const char *short_option = "ehi:f:p:Z";
-- static const char *usage_string = "lcp_writepol -i index_value "
---                                  "[-f policy_file] [-e] [-p passwd] [-h]";
--+                                  "[-f policy_file] [-e] [-p passwd|-Z] [-h]";
+-   /* If this is a relocatable file and there is no section header
+-      table, then we're hosed.  */
+--  if (i_ehdrp->e_shoff == 0 && i_ehdrp->e_type == ET_REL)
+-+  if (i_ehdrp->e_shoff < sizeof (x_ehdr) && i_ehdrp->e_type == ET_REL)
+-     goto got_wrong_format_error;
 - 
-- static const char *option_strings[] = {
--     "-i index value: uint32/string.\n"
--@@ -67,6 +69,7 @@ static const char *option_strings[] = {
--     "\tINDEX_AUX:0x50000002 or \"aux\"\n",
--     "-f file_name: string. File name of the policy data is stored. \n",
--     "-p password: string. \n",
--+    "-Z use well known secret as password. \n",
--     "-e write 0 length data to the index.\n"
--     "\tIt will be used for some special index.\n"
--     "\tFor example, the index with permission WRITEDEFINE.\n",
--@@ -119,6 +122,11 @@ parse_cmdline(int argc, const char * arg
--                 fLeng = 0;
--                 break;
+-   /* As a simple sanity check, verify that what BFD thinks is the
+-@@ -581,7 +581,7 @@ elf_object_p (bfd *abfd)
+-     goto got_wrong_format_error;
 - 
--+            case 'Z':
--+                password = well_known_secret;
--+                passwd_length = sizeof(well_known_secret);
--+                break;
--+
--             case 'h':
--                 help_input = 1;
--                 break;
+-   /* Further sanity check.  */
+--  if (i_ehdrp->e_shoff == 0 && i_ehdrp->e_shnum != 0)
+-+  if (i_ehdrp->e_shoff < sizeof (x_ehdr) && i_ehdrp->e_shnum != 0)
+-     goto got_wrong_format_error;
+- 
+-   ebd = get_elf_backend_data (abfd);
+-@@ -618,7 +618,7 @@ elf_object_p (bfd *abfd)
+-       && ebd->elf_osabi != ELFOSABI_NONE)
+-     goto got_wrong_format_error;
+- 
+--  if (i_ehdrp->e_shoff != 0)
+-+  if (i_ehdrp->e_shoff >= sizeof (x_ehdr))
+-     {
+-       file_ptr where = (file_ptr) i_ehdrp->e_shoff;
+- 
+-@@ -819,7 +819,7 @@ elf_object_p (bfd *abfd)
+- 	}
+-     }
+- 
+--  if (i_ehdrp->e_shstrndx != 0 && i_ehdrp->e_shoff != 0)
+-+  if (i_ehdrp->e_shstrndx != 0 && i_ehdrp->e_shoff >= sizeof (x_ehdr))
+-     {
+-       unsigned int num_sec;
+- 
+--- 
+-2.27.0
+-
+-
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index 37ba3420b18d..0ef74aba7d27 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -19,7 +19,7 @@
+ let
+   reuseLibs = enableShared && withAllTargets;
+ 
+-  version = "2.35.1";
++  version = "2.36.1";
+   basename = "binutils";
+   # The targetPrefix prepended to binary names to allow multiple binuntils on the
+   # PATH to both be usable.
+@@ -34,7 +34,7 @@ let
+   # HACK to ensure that we preserve source from bootstrap binutils to not rebuild LLVM
+   normal-src = stdenv.__bootPackages.binutils-unwrapped.src or (fetchurl {
+     url = "mirror://gnu/binutils/${basename}-${version}.tar.bz2";
+-    sha256 = "sha256-Mg56HQ9G/Nn0E/EEbiFsviO7K85t62xqYzBEJeSLGUI=";
++    sha256 = "18ypqr5y48vxqg9mkz1c47798jp1xb1d4vfpmfq8vkihkvkx4jsv";
+   });
+ in
+ 
+@@ -61,7 +61,6 @@ stdenv.mkDerivation {
+     # cross-compiling.
+     ./always-search-rpath.patch
+ 
+-    ./CVE-2020-35448.patch
+   ] ++ lib.optional stdenv.targetPlatform.isiOS ./support-ios.patch
+     ++ # This patch was suggested by Nick Clifton to fix
+        # https://sourceware.org/bugzilla/show_bug.cgi?id=16177
+@@ -105,7 +104,7 @@ stdenv.mkDerivation {
+     then "-Wno-string-plus-int -Wno-deprecated-declarations"
+     else "-static-libgcc";
+ 
+-  hardeningDisable = [ "format" "pie" ];
++  hardeningDisable = [ "pie" ];
+ 
+   # TODO(@Ericson2314): Always pass "--target" and always targetPrefix.
+   configurePlatforms = [ "build" "host" ] ++ lib.optional (stdenv.targetPlatform != stdenv.hostPlatform) "target";
+diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
+index e4db92b7717c..2b50f5dbf1ee 100644
+--- a/pkgs/stdenv/linux/make-bootstrap-tools.nix
++++ b/pkgs/stdenv/linux/make-bootstrap-tools.nix
+@@ -167,7 +167,7 @@ in with pkgs; rec {
+         for i in as ld ar ranlib nm strip readelf objdump; do
+           cp ${bootBinutils.out}/bin/$i $out/bin
+         done
+-        cp '${lib.getLib binutils.bintools}'/lib/* "$out/lib/"
++        cp -r '${lib.getLib binutils.bintools}'/lib/* "$out/lib/"
+ 
+         chmod -R u+w $out
+ 
+@@ -181,6 +181,7 @@ in with pkgs; rec {
+ 
+         nuke-refs $out/bin/*
+         nuke-refs $out/lib/*
++        nuke-refs $out/lib/*/*
+         nuke-refs $out/libexec/gcc/*/*/*
+         nuke-refs $out/lib/gcc/*/*/*
+         nuke-refs $out/lib/gcc/*/*/include-fixed/*/*
+diff --git a/pkgs/tools/X11/nx-libs/default.nix b/pkgs/tools/X11/nx-libs/default.nix
+index 022111e4b314..87cc5d09a7f7 100644
+--- a/pkgs/tools/X11/nx-libs/default.nix
++++ b/pkgs/tools/X11/nx-libs/default.nix
+@@ -29,6 +29,8 @@ stdenv.mkDerivation rec {
+     ln -s libNX_X11.so.6.3.0
+   '';
+ 
++  preConfigure = "sed -i 's/clq/cq/' nx-X11/config/cf/Imake.tmpl"; # https://github.com/ArcticaProject/nx-libs/issues/1003
++
+   PREFIX=""; # Don't install to $out/usr/local
+   installPhase = ''
+     make DESTDIR="$out" install
