@@ -1,32 +1,44 @@
 From: "Richard Marko" <srk@48.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] haskellPackages.cayene-lpp renamed to cayenne-lpp, fix in maintainer list
-Date: Fri, 09 Apr 2021 12:54:52 +0000
-Message-ID: <118899.patch.befd20add940@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] haskellPackages.language-lua: doJailbreak
+Date: Fri, 09 Apr 2021 12:54:53 +0000
+Message-ID: <118899.patch.233e105f450e@nixpkgs.nixlore.dev>
 In-Reply-To: <118899@nixpkgs.nixlore.dev>
 References: <118899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118899/commits/befd20add94065a9d51d14e10035244b6cfef5d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118899/commits/233e105f450e5d690ebbec38340292440147c4a7
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've made a costly typo. Old package is now deprecated.
 ---
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix     | 4 ++++
+ .../haskell-modules/configuration-hackage2nix.yaml            | 1 -
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 3082e0ca9148..0e05399d3912 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1798,4 +1798,8 @@ self: super: {
+     ];
+   });
+ 
++  # 2021-04-09: outdated base and alex-tools
++  # PR pending https://github.com/glguy/language-lua/pull/6
++  language-lua = doJailbreak super.language-lua;
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 894e31fcf6d0..efcf00dbc07f 100644
+index efcf00dbc07f..6e92c33558a0 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -2871,7 +2871,7 @@ package-maintainers:
-     - iCalendar
-     - stm-containers
-   sorki:
--    - cayene-lpp
-+    - cayenne-lpp
-     - data-stm32
-     - gcodehs
-     - nix-derivation
+@@ -7574,7 +7574,6 @@ broken-packages:
+   - language-hcl
+   - language-java-classfile
+   - language-kort
+-  - language-lua
+   - language-lua-qq
+   - language-lua2
+   - language-mixal
