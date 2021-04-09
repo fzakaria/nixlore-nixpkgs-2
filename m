@@ -1,37 +1,39 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <milan@petabyte.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systems: add appropriate rustc.config for android
-Date: Fri, 09 Apr 2021 07:19:52 +0000
-Message-ID: <118883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systems: add appropriate rustc.config for android
+Date: Fri, 09 Apr 2021 07:19:53 +0000
+Message-ID: <118883.patch.0f6853bc6024@nixpkgs.nixlore.dev>
+In-Reply-To: <118883@nixpkgs.nixlore.dev>
+References: <118883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118883/commits/0f6853bc6024c1ee2c7d9f937b608a73ab813561
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Rust doesn't like the `-unknown` vendor component in the target triple.
-
-###### Motivation for this change
-
-`nix-build -A pkgsCross.aarch64-android-prebuilt.buildPackages.rustc` failed, because Rust didn't know the target triple (or rather quadruple).
-
-With this change I was able to build a rustc with the aarch64-linux-android target and use it to cross-compile something. Even something like `nix-build -A pkgsCross.aarch64-android-prebuilt.fd` works fine and the resulting binary can be run in termux.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118883
-base-commit: ce5c9191223a036d1c42d919bb9d801737bf55ca
+ lib/systems/examples.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+index 8a43b86db701..389c4eebcc89 100644
+--- a/lib/systems/examples.nix
++++ b/lib/systems/examples.nix
+@@ -60,6 +60,7 @@ rec {
+ 
+   armv7a-android-prebuilt = {
+     config = "armv7a-unknown-linux-androideabi";
++    rustc.config = "armv7-linux-androideabi";
+     sdkVer = "29";
+     ndkVer = "21";
+     useAndroidPrebuilt = true;
+@@ -67,6 +68,7 @@ rec {
+ 
+   aarch64-android-prebuilt = {
+     config = "aarch64-unknown-linux-android";
++    rustc.config = "aarch64-linux-android";
+     sdkVer = "29";
+     ndkVer = "21";
+     useAndroidPrebuilt = true;
