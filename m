@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_3.38_=E2=86=92_40?=
-Date: Thu, 08 Apr 2021 14:36:43 +0000
-Message-ID: <117081.c815876612@nixpkgs.nixlore.dev>
-In-Reply-To: <117081@nixpkgs.nixlore.dev>
-References: <117081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: Fix regression that prevents people to boot from zfs using grub if they didn't add zfs to boot.initrd.supportedFilesystems
+Date: Fri, 09 Apr 2021 14:26:48 +0000
+Message-ID: <117071.c816721805@nixpkgs.nixlore.dev>
+In-Reply-To: <117071@nixpkgs.nixlore.dev>
+References: <117071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081#issuecomment-815876612
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117071#issuecomment-816721805
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Extensions that are incompatible with GNOME 40 will be automatically disabled at runtime.
+I still think this is really important before the release
