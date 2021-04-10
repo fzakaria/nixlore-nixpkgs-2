@@ -1,22 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] astc-encoder: init at 2.5
-Date: Sat, 10 Apr 2021 15:05:30 +0000
-Message-ID: <119018.rc611055654@nixpkgs.nixlore.dev>
-In-Reply-To: <119018.patch.6426d1e6c063@nixpkgs.nixlore.dev>
-References: <119018@nixpkgs.nixlore.dev> <119018.patch.6426d1e6c063@nixpkgs.nixlore.dev>
+Date: Sat, 10 Apr 2021 15:05:39 +0000
+Message-ID: <119018.rc611055685@nixpkgs.nixlore.dev>
+In-Reply-To: <119018.patch.d94462e97be8@nixpkgs.nixlore.dev>
+References: <119018@nixpkgs.nixlore.dev> <119018.patch.d94462e97be8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119018#discussion_r611055654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119018#discussion_r611055685
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -2171,6 +2171,16 @@
->      githubId = 4971975;
->      name = "Janne Heß";
->    };
-> +  dasisdormax = {
+> diff --git a/pkgs/tools/graphics/astc-encoder/default.nix b/pkgs/tools/graphics/astc-encoder/default.nix
+> @@ -0,0 +1,46 @@
+> +{ lib, stdenv, fetchFromGitHub, cmake }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "astc-encoder";
+> +  version = "2.5";
+> +  outputs = [ "out" ];
 
-Please put this into a separate commit with the message ``maintainers: add dasisdormax`` and sort it alphabetically.
+```suggestion
+```
