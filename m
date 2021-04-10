@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httpx: 1.0.3 -> 1.0.4
-Date: Sat, 10 Apr 2021 13:35:27 +0000
-Message-ID: <119021.merged.1618061727@nixpkgs.nixlore.dev>
-In-Reply-To: <119021@nixpkgs.nixlore.dev>
-References: <119021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chezmoi: 2.0.8 -> 2.0.9
+Date: Sat, 10 Apr 2021 13:40:20 +0000
+Message-ID: <118968.c817138488@nixpkgs.nixlore.dev>
+In-Reply-To: <118968@nixpkgs.nixlore.dev>
+References: <118968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118968#issuecomment-817138488
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b596339ee05d1191e9ccdce3f3dd41de01334103.
+Result of `nixpkgs-review pr 118968` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- chezmoi
