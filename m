@@ -1,15 +1,28 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "michojel" <michojel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.afdko: 3.5.1 -> 3.6.2
-Date: Sat, 10 Apr 2021 16:10:32 +0000
-Message-ID: <114833.c817159986@nixpkgs.nixlore.dev>
-In-Reply-To: <114833@nixpkgs.nixlore.dev>
-References: <114833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megasync: 4.3.5.0 -> 4.4.0.0
+Date: Sat, 10 Apr 2021 17:55:44 +0000
+Message-ID: <114776.rc611074420@nixpkgs.nixlore.dev>
+In-Reply-To: <114776.rc610230998@nixpkgs.nixlore.dev>
+References: <114776@nixpkgs.nixlore.dev> <114776.rc610230998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114833#issuecomment-817159986
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114776#discussion_r611074420
+X-GitHub-Login: michojel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-<https://github.com/adobe-type-tools/afdko/issues/1339>
+> diff --git a/pkgs/applications/misc/megasync/default.nix b/pkgs/applications/misc/megasync/default.nix
+> @@ -24,21 +25,30 @@
+> [...]
+> +      doxygen
+> +      libtool
+> +      lsb-release
+> +      pkg-config
+> +      qttools
+> +      swig
+> +      unzip
+> +    ];
+
+my bad for relying solely on nix-community/nixpkgs-fmt
+addressed
