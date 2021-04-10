@@ -1,24 +1,52 @@
-From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: add patch to enable building with linux kernel 5.11
-Date: Sat, 10 Apr 2021 18:17:04 +0000
-Message-ID: <118740.rc611076619@nixpkgs.nixlore.dev>
-In-Reply-To: <118740.rc609085059@nixpkgs.nixlore.dev>
-References: <118740@nixpkgs.nixlore.dev> <118740.rc609085059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minikube: 1.18.1 -> 1.19.0
+Date: Sat, 10 Apr 2021 18:17:45 +0000
+Message-ID: <119050.c817182131@nixpkgs.nixlore.dev>
+In-Reply-To: <119050@nixpkgs.nixlore.dev>
+References: <119050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118740#discussion_r611076619
-X-GitHub-Login: ryantrinkle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119050#issuecomment-817182131
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/virtualbox/default.nix b/pkgs/os-specific/linux/virtualbox/default.nix
-> @@ -14,6 +14,12 @@ stdenv.mkDerivation {
->    makeFlags = [ "INSTALL_MOD_PATH=$(out)" ];
->    installTargets = [ "install" ];
->  
-> +  # VirtualBox 6.1.18 doesn't build with linux kernel 5.11.  This fix is based on
-> +  # the discussion at https://forums.virtualbox.org/viewtopic.php?f=7&t=101860
-> +  patches = lib.optionals (lib.versionAtLeast kernel.version "5.11" || lib.versionAtLeast "6.1.18" virtualbox.version) [
+Result of `nixpkgs-review pr 119050` at 311acb33 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Good call!  Ought to be `&&`; just pushed a fix.
+  2 packages built successfully:
+
+- docker-machine-kvm2
+- minikube
+
+--------
+
+Result of `nixpkgs-review pr 119050` at 311acb33 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- docker-machine-kvm2
+- minikube
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/go-modules/generic/default.nix:220:5:
+```
+    |
+220 |     installPhase = args.installPhase or ''
+    |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild`.
+
+Near pkgs/development/go-modules/generic/default.nix:145:5:
+```
+    |
+145 |     buildPhase = args.buildPhase or ''
+    |     ^
+```
