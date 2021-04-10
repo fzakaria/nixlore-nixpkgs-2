@@ -1,33 +1,52 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kicad: include desktop, icon and mime files
-Date: Sat, 10 Apr 2021 16:26:26 +0000
-Message-ID: <119055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kicad: include desktop, icon and mime files
+Date: Sat, 10 Apr 2021 16:26:27 +0000
+Message-ID: <119055.patch.427edc8b5a45@nixpkgs.nixlore.dev>
+In-Reply-To: <119055@nixpkgs.nixlore.dev>
+References: <119055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119055/commits/427edc8b5a45fbf84d9fadc6bfee7b3fab6667dc
 X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Fixes https://github.com/NixOS/nixpkgs/issues/106295.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119055
-base-commit: a73020b2a150322c9832b50baeb0296ba3b13dd7
+ .../science/electronics/kicad/default.nix             | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
+index b91b5ad14a9c..bf1ce9c542aa 100644
+--- a/pkgs/applications/science/electronics/kicad/default.nix
++++ b/pkgs/applications/science/electronics/kicad/default.nix
+@@ -216,6 +216,8 @@ stdenv.mkDerivation rec {
+     in
+     (concatStringsSep "\n"
+       (flatten [
++        "runHook preInstall"
++
+         (optionalString (withScripting) "buildPythonPath \"${base} $pythonPath\" \n")
+ 
+         # wrap each of the directly usable tools
+@@ -227,10 +229,19 @@ stdenv.mkDerivation rec {
+ 
+         # link in the CLI utils
+         (map (util: "ln -s ${base}/bin/${util} $out/bin/${util}") utils)
++
++        "runHook postInstall"
+       ])
+     )
+   ;
+ 
++  postInstall = ''
++    mkdir -p $out/share
++    ln -s ${base}/share/applications $out/share/applications
++    ln -s ${base}/share/icons $out/share/icons
++    ln -s ${base}/share/mime $out/share/mime
++  '';
++
+   # can't run this for each pname
+   # stable and unstable are in the same versions.nix
+   # and kicad-small reuses stable
