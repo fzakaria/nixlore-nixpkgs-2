@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/keycloak: use db username in db init scripts
-Date: Fri, 09 Apr 2021 17:59:46 +0000
-Message-ID: <117072.c816857175@nixpkgs.nixlore.dev>
-In-Reply-To: <117072@nixpkgs.nixlore.dev>
-References: <117072@nixpkgs.nixlore.dev>
+Subject: Re: qmk_firmware Broken in NixOS 20.09
+Date: Sat, 10 Apr 2021 16:34:03 +0000
+Message-ID: <117077.c817163437@nixpkgs.nixlore.dev>
+In-Reply-To: <117077@nixpkgs.nixlore.dev>
+References: <117077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117072#issuecomment-816857175
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117077#issuecomment-817163437
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe it would be fine to add a note that tells users they have to manually adjust the state to make sure the user has the permissions when changing the value assigned to this option after the first deployment?
+@mcdviii This is unlikely to be fixed for 20.09. But maybe you can help @AndersonTorres to make it work on master.
