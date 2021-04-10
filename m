@@ -1,35 +1,73 @@
 From: "Hubert Jasudowicz" <hubert.jasudowicz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add chivay
-Date: Sat, 10 Apr 2021 21:04:39 +0000
-Message-ID: <119082.patch.83838f723329@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.karton-core: init at 4.2.0
+Date: Sat, 10 Apr 2021 21:04:40 +0000
+Message-ID: <119082.patch.fac3725e5bc5@nixpkgs.nixlore.dev>
 In-Reply-To: <119082@nixpkgs.nixlore.dev>
 References: <119082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119082/commits/83838f72332968d7694a89386c5159ee2788a6d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119082/commits/fac3725e5bc5d960f79b9baf57cc1bf05ea0fd73
 X-GitHub-Login: chivay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../python-modules/karton-core/default.nix    | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/karton-core/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e2bf9f5f49ed..6190de79b7af 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1707,6 +1707,12 @@
-     githubId = 3086255;
-     name = "Barry Moore II";
-   };
-+  chivay = {
-+    email = "hubert.jasudowicz@gmail.com";
-+    github = "chivay";
-+    githubId = 14790226;
-+    name = "Hubert Jasudowicz";
+diff --git a/pkgs/development/python-modules/karton-core/default.nix b/pkgs/development/python-modules/karton-core/default.nix
+new file mode 100644
+index 000000000000..b05c6bd343fa
+--- /dev/null
++++ b/pkgs/development/python-modules/karton-core/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, minio
++, python
++, redis
++}:
++
++buildPythonPackage rec {
++  pname = "karton-core";
++  version = "4.2.0";
++
++  src = fetchFromGitHub {
++    owner = "CERT-Polska";
++    repo = "karton";
++    rev = "v${version}";
++    sha256 = "08j1bm9g58576sswcrpfczaki24nlqqaypp7qv1rxxwsyp5pq6h6";
 +  };
-   chkno = {
-     email = "chuck@intelligence.org";
-     github = "chkno";
++
++  propagatedBuildInputs = [ minio redis ];
++
++  checkPhase = ''
++    runHook preCheck
++    ${python.interpreter} -m unittest discover
++    runHook postCheck
++  '';
++
++  meta = with lib; {
++    description = "Distributed malware processing framework";
++    homepage = "https://karton-core.readthedocs.io/";
++    maintainers = with maintainers; [ chivay ];
++    license = licenses.bsd3;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 486a1b2c21ed..bb6a9d34e0d3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3665,6 +3665,8 @@ in {
+ 
+   kaptan = callPackage ../development/python-modules/kaptan { };
+ 
++  karton-core = callPackage ../development/python-modules/karton-core { };
++
+   kazoo = callPackage ../development/python-modules/kazoo { };
+ 
+   kconfiglib = callPackage ../development/python-modules/kconfiglib { };
