@@ -1,22 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.snitun: disable failing test on darwin
-Date: Sat, 10 Apr 2021 10:48:19 +0000
-Message-ID: <119009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.snitun: disable failing test on darwin
+Date: Sat, 10 Apr 2021 10:48:20 +0000
+Message-ID: <119009.patch.c79b3b152441@nixpkgs.nixlore.dev>
+In-Reply-To: <119009@nixpkgs.nixlore.dev>
+References: <119009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119009/commits/c79b3b152441ade8fdd717af5f703ed54f936834
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://hydra.nixos.org/job/nixpkgs/trunk/python38Packages.snitun.x86_64-darwin
-
 The upstream advertises this package as "OS independent", but from
 issues it is clear they cannot test it on MacOS. So we simply disable
 this test.
+
 ```
 ______________________ test_peer_listener_timeout[pyloop] ______________________
 
@@ -60,20 +59,20 @@ self = <_SelectorSocketTransport closed fd=19>
 >           data = self._sock.recv(self.max_size)
 E           ConnectionResetError: [Errno 54] Connection reset by peer
 ```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119009
-base-commit: f4af2f267a4a2e47277078e498b69400b6859478
+ pkgs/development/python-modules/snitun/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/snitun/default.nix b/pkgs/development/python-modules/snitun/default.nix
+index 901987fbff66..10eada9f0955 100644
+--- a/pkgs/development/python-modules/snitun/default.nix
++++ b/pkgs/development/python-modules/snitun/default.nix
+@@ -22,6 +22,8 @@ buildPythonPackage rec {
+     # port binding conflicts
+     "test_snitun_single_runner_timeout"
+     "test_snitun_single_runner_throttling"
++    # ConnectionResetError: [Errno 54] Connection reset by peer
++    "test_peer_listener_timeout"
+   ];
+ 
+   meta = with lib; {
