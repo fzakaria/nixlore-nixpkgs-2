@@ -1,43 +1,64 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.pytorch: disable building of tests
-Date: Sat, 10 Apr 2021 06:24:34 +0000
-Message-ID: <118964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.pytorch: convert boolean environment variables
+Date: Sat, 10 Apr 2021 06:24:35 +0000
+Message-ID: <118964.patch.4f876309fee0@nixpkgs.nixlore.dev>
+In-Reply-To: <118964@nixpkgs.nixlore.dev>
+References: <118964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118964/commits/4f876309fee0eabe5d48d2dc4e577266c61fe9f6
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Disable building of tests:
-
-- We do not run them.
-- The test binaries are installed into site-packages by default.
-
-When disabling building of tests, I found that the stdenv
-serialization of booleans does not work for the PyTorch setup script
-(which expect 0 or 1 values).
-
-Finally, also remove USE_MKL, since it is not used (the setup script
-will always try to find and enable MKL).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+We relied on the stdenv serialization for booleans. However, the
+PyTorch configure script expects 0/1. So convert the options to 0/1
+values.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118964
-base-commit: 85e62de17bc6070705c3ee4c31f344510f9c78ec
+ pkgs/development/python-modules/pytorch/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
+index 22a87b386e18..225bba02c61c 100644
+--- a/pkgs/development/python-modules/pytorch/default.nix
++++ b/pkgs/development/python-modules/pytorch/default.nix
+@@ -38,6 +38,7 @@ assert !(MPISupport && cudaSupport) || mpi.cudatoolkit == cudatoolkit;
+ assert !cudaSupport || magma.cudatoolkit == cudatoolkit;
+ 
+ let
++  setBool = v: if v then "1" else "0";
+   cudatoolkit_joined = symlinkJoin {
+     name = "${cudatoolkit.name}-unsplit";
+     # nccl is here purely for semantic grouping it could be moved to nativeBuildInputs
+@@ -160,16 +161,16 @@ in buildPythonPackage rec {
+   # Use pytorch's custom configurations
+   dontUseCmakeConfigure = true;
+ 
+-  BUILD_NAMEDTENSOR = true;
+-  BUILD_DOCS = buildDocs;
++  BUILD_NAMEDTENSOR = setBool true;
++  BUILD_DOCS = setBool buildDocs;
+ 
+-  USE_MKL = blas.implementation == "mkl";
++  USE_MKL = setBool (blas.implementation == "mkl");
+ 
+   # Unlike MKL, oneDNN (née MKLDNN) is FOSS, so we enable support for
+   # it by default. PyTorch currently uses its own vendored version
+   # of oneDNN through Intel iDeep.
+-  USE_MKLDNN = mklDnnSupport;
+-  USE_MKLDNN_CBLAS = mklDnnSupport;
++  USE_MKLDNN = setBool mklDnnSupport;
++  USE_MKLDNN_CBLAS = setBool mklDnnSupport;
+ 
+   preBuild = ''
+     export MAX_JOBS=$NIX_BUILD_CORES
+@@ -198,7 +199,7 @@ in buildPythonPackage rec {
+   PYTORCH_BUILD_VERSION = version;
+   PYTORCH_BUILD_NUMBER = 0;
+ 
+-  USE_SYSTEM_NCCL=useSystemNccl;                  # don't build pytorch's third_party NCCL
++  USE_SYSTEM_NCCL=setBool useSystemNccl;                  # don't build pytorch's third_party NCCL
+ 
+   # Suppress a weird warning in mkl-dnn, part of ideep in pytorch
+   # (upstream seems to have fixed this in the wrong place?)
