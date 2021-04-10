@@ -1,15 +1,33 @@
-From: "tenaf0" <tenaf0@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sage: Black canvas output when using threejs viewer in jupyter notebook
-Date: Sat, 10 Apr 2021 07:57:17 +0000
-Message-ID: <118806.c817096689@nixpkgs.nixlore.dev>
-In-Reply-To: <118806@nixpkgs.nixlore.dev>
-References: <118806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.09] thunderbird, thunderbird-bin: 78.9.0 -> 78.9.1 [Moderate security fixes]
+Date: Sat, 10 Apr 2021 07:58:29 +0000
+Message-ID: <118981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118806#issuecomment-817096689
-X-GitHub-Login: tenaf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118981
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure how I missed that pull request, thanks for linking it! I've subscribed to both and will try to be somehow useful.
+###### Motivation for this change
+
+#118889 for 20.09.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118981
+base-commit: 628be63860a3bcd1be3a3d5017848b1d34756a0f
