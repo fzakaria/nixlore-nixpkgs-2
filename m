@@ -1,8 +1,8 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libselinux: fix build without python
-Date: Sat, 10 Apr 2021 23:53:26 +0000
-Message-ID: <119090.closed.1618098806@nixpkgs.nixlore.dev>
+Date: Sat, 10 Apr 2021 23:53:28 +0000
+Message-ID: <119090.reopened.1618098808@nixpkgs.nixlore.dev>
 In-Reply-To: <119090@nixpkgs.nixlore.dev>
 References: <119090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
