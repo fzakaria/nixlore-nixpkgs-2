@@ -1,26 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edk2/OVMF: add hooks for building for IA32 on 64bit stdenv
-Date: Sat, 10 Apr 2021 14:37:03 +0000
-Message-ID: <118991.rc611052335@nixpkgs.nixlore.dev>
-In-Reply-To: <118991.patch.cf0f61d43c96@nixpkgs.nixlore.dev>
-References: <118991@nixpkgs.nixlore.dev> <118991.patch.cf0f61d43c96@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: make sslCertificate and sslCertificateKey nullable
+Date: Sat, 10 Apr 2021 14:39:01 +0000
+Message-ID: <119039.c817146736@nixpkgs.nixlore.dev>
+In-Reply-To: <119039@nixpkgs.nixlore.dev>
+References: <119039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118991#discussion_r611052335
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119039#issuecomment-817146736
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
-> @@ -2,25 +2,47 @@
->  , csmSupport ? false, seabios ? null
->  , secureBoot ? false
->  , httpSupport ? false
-> +, crossIa32 ? false
+We could also instead add a `rejectSSL` option that implements this, with an assertion on the nginx version (`ssl_reject_handshake` was introduced in 1.19.4 but the current stable is 1.18.0). Then the check would be something like `hasSSL -> rejectSSL == true || (sslCertificate != null && sslCertificateKey != null)`.
 
-```suggestion
-, crossIa32 ? (stdenv.isi686 || stdenv.isx86_64)
-```
+It looks like this would match the internal check performed by nginx:
 
-Not sure if this is correct. Maybe I missed a not.
+https://github.com/nginx/nginx/blob/eb52de83114e8d98722cd17ec8435c47956b6315/src/http/modules/ngx_http_ssl_module.c#L1366-L1374
