@@ -1,36 +1,67 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.aiosyncthing: init at 0.5.1
-Date: Sat, 10 Apr 2021 18:46:35 +0000
-Message-ID: <119071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.expects: init at 0.9.0
+Date: Sat, 10 Apr 2021 18:46:36 +0000
+Message-ID: <119071.patch.124aa0218585@nixpkgs.nixlore.dev>
+In-Reply-To: <119071@nixpkgs.nixlore.dev>
+References: <119071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119071/commits/124aa0218585de217fd6ae9a7dfb5a0699fafe36
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python client for the Syncthing REST API
-
-https://github.com/zhulik/aiosyncthing
-
-This is a future Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119071
-base-commit: 27d7c671af091aea5049fa2605d540e63e3e9fe6
+ .../python-modules/expects/default.nix        | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/expects/default.nix
+
+diff --git a/pkgs/development/python-modules/expects/default.nix b/pkgs/development/python-modules/expects/default.nix
+new file mode 100644
+index 000000000000..093bdc27bf84
+--- /dev/null
++++ b/pkgs/development/python-modules/expects/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++}:
++
++buildPythonPackage rec {
++  pname = "expects";
++  version = "0.9.0";
++
++  src = fetchFromGitHub {
++    owner = "jaimegildesagredo";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0mk1mhh8n9ly820krkhazn1w96f10vmgh21y2wr44sn8vwr4ngyy";
++  };
++
++  # mamba is used as test runner. Not available and should not be used as
++  # it's just another unmaintained test runner.
++  doCheck = false;
++  pythonImportsCheck = [ "expects" ];
++
++  meta = with lib; {
++    description = "Expressive and extensible TDD/BDD assertion library for Python";
++    homepage = "https://expects.readthedocs.io/";
++    license = with licenses; [ asl20 ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9010d78e57c6..a146eb9fbbd2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2254,6 +2254,8 @@ in {
+ 
+   exifread = callPackage ../development/python-modules/exifread { };
+ 
++  expects = callPackage ../development/python-modules/expects { };
++
+   expiringdict = callPackage ../development/python-modules/expiringdict { };
+ 
+   exrex = callPackage ../development/python-modules/exrex { };
