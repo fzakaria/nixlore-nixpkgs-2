@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: use unix socket for redis
-Date: Sat, 10 Apr 2021 06:08:34 +0000
-Message-ID: <117501.c817085811@nixpkgs.nixlore.dev>
-In-Reply-To: <117501@nixpkgs.nixlore.dev>
-References: <117501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepspeech: init at 0.9.3
+Date: Sat, 10 Apr 2021 14:53:50 +0000
+Message-ID: <117416.c817148785@nixpkgs.nixlore.dev>
+In-Reply-To: <117416@nixpkgs.nixlore.dev>
+References: <117416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117501#issuecomment-817085811
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117416#issuecomment-817148785
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed PR merged. @erictapen please check this PR.
+@SuperSandro2000
