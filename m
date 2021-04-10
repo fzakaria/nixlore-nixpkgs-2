@@ -1,31 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libtransmission: init at 3.00
-Date: Sat, 10 Apr 2021 14:49:12 +0000
-Message-ID: <118998.rc611053846@nixpkgs.nixlore.dev>
-In-Reply-To: <118998.patch.0666544982f4@nixpkgs.nixlore.dev>
-References: <118998@nixpkgs.nixlore.dev> <118998.patch.0666544982f4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beam-packages: init elixir_ls 0.7.0
+Date: Sat, 10 Apr 2021 14:49:41 +0000
+Message-ID: <118950.rc611053906@nixpkgs.nixlore.dev>
+In-Reply-To: <118950.rc611050413@nixpkgs.nixlore.dev>
+References: <118950@nixpkgs.nixlore.dev> <118950.rc611050413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118998#discussion_r611053846
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118950#discussion_r611053906
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libtransmission/default.nix b/pkgs/development/libraries/libtransmission/default.nix
-> @@ -0,0 +1,82 @@
+> diff --git a/pkgs/development/beam-modules/elixir_ls.nix b/pkgs/development/beam-modules/elixir_ls.nix
+> @@ -0,0 +1,69 @@
 > [...]
-> +}:
+> +in
 > +
-> +let
-> +  version = "3.00";
+> +mixRelease {
+> +  inherit pname version src mixDeps;
 > +
-> +in stdenv.mkDerivation {
-> +  pname = "libtransmission";
-> +  inherit version;
+> +  # elixir_ls is an umbrella app
+> +  # override configurePhase to not skip umbrella children
+> +  configurePhase = ''
 
-```suggestion
-stdenv.mkDerivation rec {
-  pname = "libtransmission";
-  version = "3.00";
-```
+I'm not sure I understand this one.
+Elixir Language Server is supposed to be a package and not a module, so I don't think we need to add pre and post hooks.
+Let me know if I misunderstood something.
