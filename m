@@ -1,38 +1,36 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openvswitch-lts: 2.5.9 -> 2.5.12
-Date: Sat, 10 Apr 2021 19:07:00 +0000
-Message-ID: <119073.patch.0afff9c1972d@nixpkgs.nixlore.dev>
-In-Reply-To: <119073@nixpkgs.nixlore.dev>
-References: <119073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aioemonitor: init at 1.0.5
+Date: Sat, 10 Apr 2021 19:13:09 +0000
+Message-ID: <119074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119073/commits/0afff9c1972d0af662b0c2e1718f99c00ae86c3d
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119074
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 079dd98976e4134996aca6f01ae972a494a8c78d)
----
- pkgs/os-specific/linux/openvswitch/lts.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Python client for SiteSage Emonitor
 
-diff --git a/pkgs/os-specific/linux/openvswitch/lts.nix b/pkgs/os-specific/linux/openvswitch/lts.nix
-index 358a8b39917b..625378ca88c0 100644
---- a/pkgs/os-specific/linux/openvswitch/lts.nix
-+++ b/pkgs/os-specific/linux/openvswitch/lts.nix
-@@ -7,12 +7,12 @@ with stdenv.lib;
- let
-   _kernel = kernel;
- in stdenv.mkDerivation rec {
--  version = "2.5.9";
-+  version = "2.5.12";
-   pname = "openvswitch";
- 
-   src = fetchurl {
-     url = "https://www.openvswitch.org/releases/${pname}-${version}.tar.gz";
--    sha256 = "0iv0ncwl6s4qyyb655yj5xvqrjr1zbymmab96q259wa09xnyw7b7";
-+    sha256 = "0a8wa1lj5p28x3vq0yaxjhqmppp4hvds6hhm0j3czpp8mc09fsfq";
-   };
- 
-   patches = [ ./patches/lts-ssl.patch ];
+https://github.com/bdraco/aioemonitor
+
+This is a future Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119074
+base-commit: 27d7c671af091aea5049fa2605d540e63e3e9fe6
