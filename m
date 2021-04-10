@@ -1,21 +1,15 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cri-tools: 1.20.0 -> 1.21.0
-Date: Sat, 10 Apr 2021 10:36:59 +0000
-Message-ID: <118977.c817115019@nixpkgs.nixlore.dev>
-In-Reply-To: <118977@nixpkgs.nixlore.dev>
-References: <118977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] certbot: 1.13.0 -> 1.14.0
+Date: Sat, 10 Apr 2021 10:38:07 +0000
+Message-ID: <118965.c817115184@nixpkgs.nixlore.dev>
+In-Reply-To: <118965@nixpkgs.nixlore.dev>
+References: <118965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118977#issuecomment-817115019
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118965#issuecomment-817115184
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118977` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- cri-tools
-
-Tested `crictl --help` and `critest --help`, works.
+We should be able to disable the whole package on darwin, since we did the same for home-assistant. I don't think the upstream really supports running it natively on darwin.
