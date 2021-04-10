@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svkbd: init at 0.3
-Date: Mon, 05 Apr 2021 23:04:53 +0000
-Message-ID: <104147.c813699624@nixpkgs.nixlore.dev>
-In-Reply-To: <104147@nixpkgs.nixlore.dev>
-References: <104147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] curaLulzbot: Move from Python 3.8 back to 3.6 to avoid showstopper bugs
+Date: Sat, 10 Apr 2021 17:41:10 +0000
+Message-ID: <104205.c817176726@nixpkgs.nixlore.dev>
+In-Reply-To: <104205@nixpkgs.nixlore.dev>
+References: <104205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104147#issuecomment-813699624
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104205#issuecomment-817176726
+X-GitHub-Login: charles-dyfis-net
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was just victim of stale ofborg checks. :P
-
-> Curiously, @SuperSandro2000 even merged both PRs.
-
-I can't remember all PRs I have merged. There are just to many.
+Upstream indicated that the failure to tag a new `curaBinaryData` release with updated firmware was in error, and they've retroactively created a tag at the correct position; revising the version-bump part of this PR to include the previously-missing components (which will enable support for the new 1.75mm toolhead).
