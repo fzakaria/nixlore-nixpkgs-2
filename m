@@ -1,36 +1,71 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.pyeconet: init at 0.1.13
-Date: Sat, 10 Apr 2021 21:12:43 +0000
-Message-ID: <119083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.pyeconet: init at 0.1.13
+Date: Sat, 10 Apr 2021 21:12:44 +0000
+Message-ID: <119083.patch.48d9b4524a17@nixpkgs.nixlore.dev>
+In-Reply-To: <119083@nixpkgs.nixlore.dev>
+References: <119083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119083/commits/48d9b4524a17ce1b06d2d3cbc8c60fb892e0cfa5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python interface to the EcoNet API
-
-https://github.com/w1ll1am23/pyeconet
-
-This is a Home assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119083
-base-commit: dd69888b9c83518e5ac5b574db97a98091a3e56b
+ .../python-modules/pyeconet/default.nix       | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyeconet/default.nix
+
+diff --git a/pkgs/development/python-modules/pyeconet/default.nix b/pkgs/development/python-modules/pyeconet/default.nix
+new file mode 100644
+index 000000000000..2a5bbd9470f6
+--- /dev/null
++++ b/pkgs/development/python-modules/pyeconet/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, paho-mqtt
++, buildPythonPackage
++, fetchPypi
++, aiohttp
++}:
++
++buildPythonPackage rec {
++  pname = "pyeconet";
++  version = "0.1.13";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0pxwsmxzbmrab6p6qr867pc43ky2yjv2snra534wrdrknpj40h4s";
++  };
++
++  propagatedBuildInputs = [
++    paho-mqtt
++    aiohttp
++  ];
++
++  # Tests require credentials
++  doCheck = false;
++  pythonImportsCheck = [ "pyeconet" ];
++
++  meta = with lib; {
++    description = "Python interface to the EcoNet API";
++    homepage = "https://github.com/w1ll1am23/pyeconet";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9010d78e57c6..f6bbf65c0bae 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5690,6 +5690,8 @@ in {
+ 
+   pyechonest = callPackage ../development/python-modules/pyechonest { };
+ 
++  pyeconet = callPackage ../development/python-modules/pyeconet { };
++
+   pyedimax = callPackage ../development/python-modules/pyedimax { };
+ 
+   pyee = callPackage ../development/python-modules/pyee { };
