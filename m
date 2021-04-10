@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SEbbaDK" <SEbbaDK@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minimap2: 2.17 -> 2.18
-Date: Sat, 10 Apr 2021 16:03:02 +0000
-Message-ID: <119051.patch.071a476874f4@nixpkgs.nixlore.dev>
-In-Reply-To: <119051@nixpkgs.nixlore.dev>
-References: <119051@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ranger: Add 'source ranger' support
+Date: Sat, 10 Apr 2021 16:07:19 +0000
+Message-ID: <119052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119051/commits/071a476874f41b91f24389ef8c7532dba2bf1090
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119052
+X-GitHub-Login: SEbbaDK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/minimap2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+The current ranger derivation does not support the `source ranger` trick to easily use ranger as a `cd` replacement for the bash shell.
+It might be confusing for people using nix that this behaviour is not supported when it is mentioned in the ranger manual, so this commit adds support for it.
 
-diff --git a/pkgs/applications/science/biology/minimap2/default.nix b/pkgs/applications/science/biology/minimap2/default.nix
-index d21ef8b3d7a9..f669c1ec9acb 100644
---- a/pkgs/applications/science/biology/minimap2/default.nix
-+++ b/pkgs/applications/science/biology/minimap2/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "minimap2";
--  version = "2.17";
-+  version = "2.18";
- 
-   src = fetchFromGitHub {
-     repo = pname;
-     owner = "lh3";
-     rev = "v${version}";
--    sha256 = "0qdwlkib3aa6112372hdgvnvk86hsjjkhjar0p53pq4ajrr2cdlb";
-+    sha256 = "sha256-EfPcX+exEh2GPw1If2gdMRTj+lyevC7PKA7GVRMxVAk=";
-   };
- 
-   buildInputs = [ zlib ];
+###### Things done
+Changed the wrapper to check if the script is being sourced from bash, and automatically uses the `--choosedir` flag to write the path to a temporary file (much as the original ranger file does).
+I would have preferred to actually use the code from the `.ranger-wrapped` file that ranger ships with, but it seems rather involved because of the shebangs and mixed python code.
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119052
+base-commit: 7ed23e37bda780b4b912d5859d352831afb6f46f
