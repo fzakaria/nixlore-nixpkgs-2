@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "moaxcp" <moaxcp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imgproxy: 2.16.2 -> 2.16.3
-Date: Sat, 10 Apr 2021 20:41:38 +0000
-Message-ID: <119025.merged.1618087298@nixpkgs.nixlore.dev>
-In-Reply-To: <119025@nixpkgs.nixlore.dev>
-References: <119025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jbang: 0.69.2 -> 0.70.0
+Date: Sat, 10 Apr 2021 20:44:14 +0000
+Message-ID: <119027.r632951673@nixpkgs.nixlore.dev>
+In-Reply-To: <119027@nixpkgs.nixlore.dev>
+References: <119027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119025
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119027#pullrequestreview-632951673
+X-GitHub-Login: moaxcp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4addb868bb310f046ea8837854ef5f1f05040760.
+Approved.
+
+Reviewed-by: moaxcp <moaxcp@users.noreply.github.com>
