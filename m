@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kime: init at 2.5.2
-Date: Sat, 10 Apr 2021 19:45:01 +0000
-Message-ID: <119058.rc611085517@nixpkgs.nixlore.dev>
+Date: Sat, 10 Apr 2021 19:45:21 +0000
+Message-ID: <119058.rc611085555@nixpkgs.nixlore.dev>
 In-Reply-To: <119058.patch.7ba68694a046@nixpkgs.nixlore.dev>
 References: <119058@nixpkgs.nixlore.dev> <119058.patch.7ba68694a046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119058#discussion_r611085517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119058#discussion_r611085555
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,19 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/inputmethods/kime/default.nix b/pkgs/tools/inputmethods/kime/default.nix
 > @@ -0,0 +1,120 @@
 > [...]
-> +    rustPlatform.cargoSetupHook
-> +    rustc
-> +    cargo
+> +  ++ optionals withGtk3 [
+> +    gtk3
 > +  ]
 > +  ++ optionals withQt5 [
-> +    qt5.wrapQtAppsHook
+> +    qt5.qtbase
 > +  ];
-> +  LIBCLANG_PATH = "${llvmPackages.libclang}/lib";
+> +  nativeBuildInputs = [
+> +    bash
 
 ```suggestion
-  ] ++ lib.optionals withQt5 [
-    qt5.wrapQtAppsHook
-  ];
-
-  LIBCLANG_PATH = "${llvmPackages.libclang}/lib";
 ```
+
+bash is part of the stdenv.
