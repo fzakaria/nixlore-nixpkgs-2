@@ -1,39 +1,64 @@
 From: "Alexandre Iooss" <erdnaxe@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add erdnaxe
-Date: Sat, 10 Apr 2021 16:29:31 +0000
-Message-ID: <119057.patch.7eedec57e8f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] obs-websocket: init at 4.9.0
+Date: Sat, 10 Apr 2021 16:29:32 +0000
+Message-ID: <119057.patch.9e3118de6b33@nixpkgs.nixlore.dev>
 In-Reply-To: <119057@nixpkgs.nixlore.dev>
 References: <119057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119057/commits/7eedec57e8f6ce7baceb7086d5e2f24c9c6b414b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119057/commits/9e3118de6b335a7396f26dba2551d2258e849fb4
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../obs-studio/plugins/obs-websocket.nix      | 39 +++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/applications/video/obs-studio/plugins/obs-websocket.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e2bf9f5f49ed..e2c00b8690de 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2927,6 +2927,16 @@
-     githubId = 147284;
-     name = "Jason Felice";
-   };
-+  erdnaxe = {
-+    email = "erdnaxe@crans.org";
-+    github = "erdnaxe";
-+    githubId = 2663216;
-+    name = "Alexandre Iooss";
-+    keys = [{
-+      longkeyid = "rsa4096/0x6C79278F3FCDCC02";
-+      fingerprint = "2D37 1AD2 7E2B BC77 97E1  B759 6C79 278F 3FCD CC02";
-+    }];
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-websocket.nix b/pkgs/applications/video/obs-studio/plugins/obs-websocket.nix
+new file mode 100644
+index 000000000000..eb95353e8d6c
+--- /dev/null
++++ b/pkgs/applications/video/obs-studio/plugins/obs-websocket.nix
+@@ -0,0 +1,39 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, cmake
++, qtbase
++, obs-studio
++, asio_1_10
++, websocketpp
++}:
++
++stdenv.mkDerivation rec {
++  pname = "obs-websocket";
++  version = "4.9.0";
++
++  src = fetchFromGitHub {
++    owner = "Palakis";
++    repo = "obs-websocket";
++    rev = version;
++    sha256 = "1dxih5czcfs1vczbq48784jvmgs8awbsrwk8mdfi4pg8n577cr1w";
 +  };
-   ericbmerritt = {
-     email = "eric@afiniate.com";
-     github = "ericbmerritt";
++
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ qtbase obs-studio asio_1_10 websocketpp ];
++
++  dontWrapQtApps = true;
++
++  cmakeFlags = [
++    "-DLIBOBS_INCLUDE_DIR=${obs-studio.src}/libobs"
++  ];
++
++  meta = with lib; {
++    description = "Remote-control OBS Studio through WebSockets";
++    homepage = "https://github.com/Palakis/obs-websocket";
++    maintainers = with maintainers; [ erdnaxe ];
++    license = licenses.gpl2Plus;
++    platforms = [ "x86_64-linux" "i686-linux" ];
++  };
++}
