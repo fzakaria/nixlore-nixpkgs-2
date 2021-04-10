@@ -1,38 +1,55 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/redis: enable sandbox mode
-Date: Sat, 10 Apr 2021 06:05:09 +0000
-Message-ID: <118961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/redis: enable sandbox mode
+Date: Sat, 10 Apr 2021 06:05:10 +0000
+Message-ID: <118961.patch.061c913c366b@nixpkgs.nixlore.dev>
+In-Reply-To: <118961@nixpkgs.nixlore.dev>
+References: <118961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118961/commits/061c913c366b339fd28b741ca2f56dacb64497f8
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Enable sandbox mode.
-
-Result:
-```
-systemd-analyze security redis
-...
-→ Overall exposure level for redis.service: 1.3 OK 🙂
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118961
-base-commit: a1c0d6ddbcb6d307d44b158d1056d15ad2bd05d0
+ nixos/modules/services/databases/redis.nix | 26 ++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+
+diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
+index 3ddc7aad81e9..24fe4ab3cc24 100644
+--- a/nixos/modules/services/databases/redis.nix
++++ b/nixos/modules/services/databases/redis.nix
+@@ -295,6 +295,32 @@ in
+         StateDirectoryMode = "0700";
+         # Access write directories
+         UMask = "0077";
++        # Capabilities
++        CapabilityBoundingSet = "";
++        # Security
++        NoNewPrivileges = true;
++        # Sandboxing
++        ProtectSystem = "strict";
++        ProtectHome = true;
++        PrivateTmp = true;
++        PrivateDevices = true;
++        PrivateUsers = true;
++        ProtectClock = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectControlGroups = true;
++        RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" ];
++        RestrictNamespaces = true;
++        LockPersonality = true;
++        MemoryDenyWriteExecute = true;
++        RestrictRealtime = true;
++        RestrictSUIDSGID = true;
++        PrivateMounts = true;
++        # System Call Filtering
++        SystemCallArchitectures = "native";
++        SystemCallFilter = "~@clock @cpu-emulation @debug @keyring @memlock @module @mount @obsolete @privileged @raw-io @reboot @resources @setuid @swap";
+       };
+     };
+   };
