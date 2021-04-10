@@ -1,152 +1,150 @@
 From: "Riey" <creeper844@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kime: init at 2.5.2
-Date: Sat, 10 Apr 2021 16:47:48 +0000
-Message-ID: <119058.patch.7ba68694a046@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] input methods: add kime
+Date: Sat, 10 Apr 2021 16:47:49 +0000
+Message-ID: <119058.patch.767cc9fa4dfd@nixpkgs.nixlore.dev>
 In-Reply-To: <119058@nixpkgs.nixlore.dev>
 References: <119058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119058/commits/7ba68694a046b3d0e09c56eec00a7c563ed89013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119058/commits/767cc9fa4dfd1dd0eb52a6d3c6f4d60233cca63e
 X-GitHub-Login: Riey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/inputmethods/kime/default.nix | 113 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |   2 +
- 2 files changed, 115 insertions(+)
- create mode 100644 pkgs/tools/inputmethods/kime/default.nix
+ nixos/modules/i18n/input-method/default.nix |  3 +-
+ nixos/modules/i18n/input-method/default.xml | 22 +++++++++
+ nixos/modules/i18n/input-method/kime.nix    | 49 +++++++++++++++++++++
+ nixos/modules/module-list.nix               |  1 +
+ 4 files changed, 74 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/modules/i18n/input-method/kime.nix
 
-diff --git a/pkgs/tools/inputmethods/kime/default.nix b/pkgs/tools/inputmethods/kime/default.nix
+diff --git a/nixos/modules/i18n/input-method/default.nix b/nixos/modules/i18n/input-method/default.nix
+index 4649f9b862a5..bbc5783565a3 100644
+--- a/nixos/modules/i18n/input-method/default.nix
++++ b/nixos/modules/i18n/input-method/default.nix
+@@ -29,7 +29,7 @@ in
+   options.i18n = {
+     inputMethod = {
+       enabled = mkOption {
+-        type    = types.nullOr (types.enum [ "ibus" "fcitx" "fcitx5" "nabi" "uim" "hime" ]);
++        type    = types.nullOr (types.enum [ "ibus" "fcitx" "fcitx5" "nabi" "uim" "hime" "kime" ]);
+         default = null;
+         example = "fcitx";
+         description = ''
+@@ -46,6 +46,7 @@ in
+           <listitem><para>nabi: A Korean input method based on XIM. Nabi doesn't support Qt 5.</para></listitem>
+           <listitem><para>uim: The universal input method, is a library with a XIM bridge. uim mainly support Chinese, Japanese and Korean.</para></listitem>
+           <listitem><para>hime: An extremely easy-to-use input method framework.</para></listitem>
++          <listitem><para>kime: Koream IME.</para></listitem>
+           </itemizedlist>
+         '';
+       };
+diff --git a/nixos/modules/i18n/input-method/default.xml b/nixos/modules/i18n/input-method/default.xml
+index 73911059f8a6..dd66316c7308 100644
+--- a/nixos/modules/i18n/input-method/default.xml
++++ b/nixos/modules/i18n/input-method/default.xml
+@@ -40,6 +40,11 @@
+     Hime: An extremely easy-to-use input method framework.
+    </para>
+   </listitem>
++  <listitem>
++    <para>
++     Kime: Korean IME
++    </para>
++  </listitem>
+  </itemizedlist>
+  <section xml:id="module-services-input-methods-ibus">
+   <title>IBus</title>
+@@ -264,6 +269,23 @@ i18n.inputMethod = {
+ i18n.inputMethod = {
+   <link linkend="opt-i18n.inputMethod.enabled">enabled</link> = "hime";
+ };
++</programlisting>
++ </section>
++ <section xml:id="module-services-input-methods-kime">
++  <title>Kime</title>
++
++  <para>
++   Kime is Korean IME. it's built with Rust language and let you get simple, safe, fast Korean typing
++  </para>
++
++  <para>
++   The following snippet can be used to configure Kime:
++  </para>
++
++<programlisting>
++i18n.inputMethod = {
++  <link linkend="opt-i18n.inputMethod.enabled">enabled</link> = "kime";
++};
+ </programlisting>
+  </section>
+ </chapter>
+diff --git a/nixos/modules/i18n/input-method/kime.nix b/nixos/modules/i18n/input-method/kime.nix
 new file mode 100644
-index 000000000000..35ed99b5a426
+index 000000000000..2a73cb3f4605
 --- /dev/null
-+++ b/pkgs/tools/inputmethods/kime/default.nix
-@@ -0,0 +1,113 @@
-+{ lib, stdenv, rustPlatform, rustc, cargo, fetchFromGitHub, pkg-config, cmake, extra-cmake-modules, llvmPackages
-+, withWayland ? true
-+, withIndicator ? true, dbus, libdbusmenu
-+, withXim ? true, xorg, cairo
-+, withGtk2 ? true, gtk2
-+, withGtk3 ? true, gtk3
-+, withQt5 ? true, qt5
-+}:
-+
++++ b/nixos/modules/i18n/input-method/kime.nix
+@@ -0,0 +1,49 @@
++{ config, pkgs, lib, generators, ... }:
++with lib;
 +let
-+  cmake_args = lib.optionals withGtk2 ["-DENABLE_GTK2=ON"]
-+  ++ lib.optionals withGtk3 ["-DENABLE_GTK3=ON"]
-+  ++ lib.optionals withQt5 ["-DENABLE_QT5=ON"];
-+
-+  optFlag = w: (if w then "1" else "0");
++  cfg = config.i18n.inputMethod.kime;
++  yamlFormat = pkgs.formats.yaml { };
 +in
-+stdenv.mkDerivation rec {
-+  pname = "kime";
-+  version = "2.5.2";
++{
++  options = {
++    i18n.inputMethod.kime = {
++      config = mkOption {
++        type = yamlFormat.type;
++        default = { };
++        example = literalExample ''
++          {
++            daemon = {
++              modules = ["Xim" "Indicator"];
++            };
 +
-+  src = fetchFromGitHub {
-+    owner = "Riey";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "10zd4yrqxzxf4nj3b5bsblcmlbqssxqq9pac0misa1g61jdbszj8";
++            indicator = {
++              icon_color = "White";
++            };
++
++            engine = {
++              hangul = {
++                layout = "dubeolsik";
++              };
++            };
++          }
++          '';
++        description = ''
++          kime configuration. Refer to <link xlink:href="https://github.com/Riey/kime/blob/v${pkgs.kime.version}/docs/CONFIGURATION.md"/> for details on supported values.
++        '';
++      };
++    };
 +  };
 +
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit src;
-+    sha256 = "1bimi7020m7v287bh7via7zm9m7y13d13kqpd772xmpdbwrj8nrl";
-+  };
++  config = mkIf (config.i18n.inputMethod.enabled == "kime") {
++    i18n.inputMethod.package = pkgs.kime;
 +
-+  # Replace autostart path
-+  postPatch = ''
-+    substituteInPlace res/kime.desktop --replace "/usr/bin/kime" "$out/bin/kime"
-+  '';
++    environment.variables = {
++      GTK_IM_MODULE = "kime";
++      QT_IM_MODULE  = "kime";
++      XMODIFIERS    = "@im=kime";
++    };
 +
-+  dontUseCmakeConfigure = true;
-+  dontWrapQtApps = true;
-+  buildPhase = ''
-+    runHook preBuild
-+    export KIME_BUILD_CHECK=1
-+    export KIME_BUILD_INDICATOR=${optFlag withIndicator}
-+    export KIME_BUILD_XIM=${optFlag withXim}
-+    export KIME_BUILD_WAYLAND=${optFlag withWayland}
-+    export KIME_BUILD_KIME=1
-+    export KIME_CARGO_ARGS="-j$NIX_BUILD_CORES --frozen"
-+    export KIME_MAKE_ARGS="-j$NIX_BUILD_CORES"
-+    export KIME_CMAKE_ARGS="${lib.concatStringsSep " " cmake_args}"
-+    bash scripts/build.sh -r
-+    runHook postBuild
-+  '';
-+
-+  doCheck = true;
-+  checkPhase = ''
-+    runHook preCheck
-+    cargo test --release --frozen
-+    runHook postCheck
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    export KIME_BIN_DIR=bin
-+    export KIME_INSTALL_HEADER=1
-+    export KIME_INSTALL_DOC=1
-+    export KIME_INCLUDE_DIR=include
-+    export KIME_DOC_DIR=share/doc/kime
-+    export KIME_ICON_DIR=share/icons
-+    export KIME_LIB_DIR=lib
-+    export KIME_QT5_DIR=lib/qt-${qt5.qtbase.version}
-+    bash scripts/install.sh "$out"
-+    runHook postInstall
-+  '';
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    # Don't pipe output to head directly it will cause broken pipe error https://github.com/rust-lang/rust/issues/46016
-+    kimeVersion=$(echo "$($out/bin/kime --version)" | head -n1)
-+    echo "'kime --version | head -n1' returns: $kimeVersion"
-+    [[ "$kimeVersion" == "kime ${version}" ]]
-+    runHook postInstallCheck
-+  '';
-+
-+  buildInputs = lib.optionals withIndicator [ dbus libdbusmenu ]
-+  ++ lib.optionals withXim [ xorg.libxcb cairo ]
-+  ++ lib.optionals withGtk2 [ gtk2 ]
-+  ++ lib.optionals withGtk3 [ gtk3 ]
-+  ++ lib.optionals withQt5 [ qt5.qtbase ];
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    llvmPackages.clang
-+    llvmPackages.libclang
-+    llvmPackages.bintools
-+    cmake
-+    extra-cmake-modules
-+    rustPlatform.cargoSetupHook
-+    rustc
-+    cargo
-+  ];
-+
-+  RUST_BACKTRACE = 1;
-+  LIBCLANG_PATH = "${llvmPackages.libclang}/lib";
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/Riey/kime";
-+    description = "Korean IME";
-+    license = licenses.gpl3Plus;
-+    maintainers = [ maintainers.riey ];
-+    platforms = platforms.linux;
++    environment.etc."xdg/kime/config.yaml".text = replaceStrings [ "\\\\" ] [ "\\" ] (builtins.toJSON cfg.config);
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ad178f83a182..fdae24416e66 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3462,6 +3462,8 @@ in
- 
-   gebaar-libinput = callPackage ../tools/inputmethods/gebaar-libinput { };
- 
-+  kime = callPackage ../tools/inputmethods/kime { };
 +
-   libpinyin = callPackage ../development/libraries/libpinyin { };
- 
-   libskk = callPackage ../development/libraries/libskk {
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index f72be732216e..67f852ca3f47 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -92,6 +92,7 @@
+   ./i18n/input-method/ibus.nix
+   ./i18n/input-method/nabi.nix
+   ./i18n/input-method/uim.nix
++  ./i18n/input-method/kime.nix
+   ./installer/tools/tools.nix
+   ./misc/assertions.nix
+   ./misc/crashdump.nix
