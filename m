@@ -1,31 +1,47 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] amule: unbreak
-Date: Sat, 10 Apr 2021 14:51:20 +0000
-Message-ID: <119043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] amule: unbreak
+Date: Sat, 10 Apr 2021 14:51:21 +0000
+Message-ID: <119043.patch.acf4e2c84a6c@nixpkgs.nixlore.dev>
+In-Reply-To: <119043@nixpkgs.nixlore.dev>
+References: <119043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119043/commits/acf4e2c84a6cc57ebf2712cfecb06718df1d5100
 X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119043
-base-commit: aa058084562e14516cf10d8198f471d4f2739a05
+ pkgs/tools/networking/p2p/amule/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/networking/p2p/amule/default.nix b/pkgs/tools/networking/p2p/amule/default.nix
+index 075d60038d8e..49f20bf525ff 100644
+--- a/pkgs/tools/networking/p2p/amule/default.nix
++++ b/pkgs/tools/networking/p2p/amule/default.nix
+@@ -35,14 +35,14 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ autoreconfHook gettext makeWrapper pkg-config ];
+ 
+   buildInputs = [
+-    zlib wxGTK perl cryptopp libupnp
++    zlib wxGTK perl cryptopp.dev libupnp
+   ] ++ lib.optional httpServer libpng
+     ++ lib.optional client libX11;
+ 
+   enableParallelBuilding = true;
+ 
+   configureFlags = [
+-    "--with-crypto-prefix=${cryptopp}"
++    "--with-crypto-prefix=${cryptopp.dev}"
+     "--disable-debug"
+     "--enable-optimize"
+     (lib.enableFeature monolithic   "monolithic")
+@@ -75,7 +75,5 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ phreedom ];
+     platforms = platforms.unix;
+-    # Could not find crypto++ installation or sources.
+-    broken = true;
+   };
+ }
