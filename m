@@ -1,35 +1,35 @@
-From: "chivay" <chivay@users.noreply.github.com>
+From: "Hubert Jasudowicz" <hubert.jasudowicz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.karton-core: init at 4.2.0
-Date: Sat, 10 Apr 2021 21:04:38 +0000
-Message-ID: <119082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add chivay
+Date: Sat, 10 Apr 2021 21:04:39 +0000
+Message-ID: <119082.patch.83838f723329@nixpkgs.nixlore.dev>
+In-Reply-To: <119082@nixpkgs.nixlore.dev>
+References: <119082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119082/commits/83838f72332968d7694a89386c5159ee2788a6d8
 X-GitHub-Login: chivay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Karton is a Python-based framework designed for building malware analysis pipelines.
-
-Add myself as the maintainer.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119082
-base-commit: 2140791f9b2be837880a4e8cd03378f835cc94be
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e2bf9f5f49ed..6190de79b7af 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1707,6 +1707,12 @@
+     githubId = 3086255;
+     name = "Barry Moore II";
+   };
++  chivay = {
++    email = "hubert.jasudowicz@gmail.com";
++    github = "chivay";
++    githubId = 14790226;
++    name = "Hubert Jasudowicz";
++  };
+   chkno = {
+     email = "chuck@intelligence.org";
+     github = "chkno";
