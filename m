@@ -1,33 +1,40 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "Austin Butler" <austinabutler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.poetry: 1.1.4 -> 1.1.5
-Date: Sat, 10 Apr 2021 23:48:10 +0000
-Message-ID: <119091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.poetry: 1.1.4 -> 1.1.5
+Date: Sat, 10 Apr 2021 23:48:11 +0000
+Message-ID: <119091.patch.45e3b793576a@nixpkgs.nixlore.dev>
+In-Reply-To: <119091@nixpkgs.nixlore.dev>
+References: <119091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119091/commits/45e3b793576a3a312194d4fd471acc44dea7e4f2
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrade package.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119091
-base-commit: 2c8e88dabe0f0830d0dcbd94a23b0ad8f1145102
+ pkgs/development/python-modules/poetry/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/poetry/default.nix b/pkgs/development/python-modules/poetry/default.nix
+index 1519187d174b..95e45020d463 100644
+--- a/pkgs/development/python-modules/poetry/default.nix
++++ b/pkgs/development/python-modules/poetry/default.nix
+@@ -24,7 +24,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "poetry";
+-  version = "1.1.4";
++  version = "1.1.5";
+   format = "pyproject";
+   disabled = isPy27;
+ 
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
+     owner = "python-poetry";
+     repo = pname;
+     rev = version;
+-    sha256 = "0lx3qpz5dad0is7ki5a4vxphvc8cm8fnv4bmrx226a6nvvaj6ahs";
++    sha256 = "0bv6irpscpak6pldkzrx4j12dqnpfz5h8fy5lliglizv0avh60hf";
+   };
+ 
+   postPatch = ''
