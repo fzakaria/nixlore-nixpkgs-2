@@ -1,33 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kicad: include desktop, icon and mime files
-Date: Sat, 10 Apr 2021 17:39:15 +0000
-Message-ID: <119055.c817176456@nixpkgs.nixlore.dev>
-In-Reply-To: <119055@nixpkgs.nixlore.dev>
-References: <119055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beam-packages: init elixir_ls 0.7.0
+Date: Sat, 10 Apr 2021 17:58:49 +0000
+Message-ID: <118950.rc611074832@nixpkgs.nixlore.dev>
+In-Reply-To: <118950.rc611050413@nixpkgs.nixlore.dev>
+References: <118950@nixpkgs.nixlore.dev> <118950.rc611050413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119055#issuecomment-817176456
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118950#discussion_r611074832
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119055` at 427edc8b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/beam-modules/elixir_ls.nix b/pkgs/development/beam-modules/elixir_ls.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +in
+> +
+> +mixRelease {
+> +  inherit pname version src mixDeps;
+> +
+> +  # elixir_ls is an umbrella app
+> +  # override configurePhase to not skip umbrella children
+> +  configurePhase = ''
 
-  2 packages built successfully:
-
-- kicad-small
-- kicad-unstable-small
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`agpl3` is a deprecated license, please check if project uses `agpl3Plus` or `agpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/science/electronics/kicad/default.nix:262:5:
-```
-    |
-262 |     license = lib.licenses.agpl3;
-    |     ^
-```
+It is recommended for derivations in general that override whole phases (instead of just using `<phase>Pre/Post`) to run these hooks even if those do not exist, it allows for using `<phase>Pre/Post` when you override a package. More info [here](https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md)
