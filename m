@@ -1,42 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amber: 0.5.8 -> 0.5.9
-Date: Sat, 10 Apr 2021 04:17:46 +0000
-Message-ID: <118956.patch.43a54d59a13b@nixpkgs.nixlore.dev>
-In-Reply-To: <118956@nixpkgs.nixlore.dev>
-References: <118956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pynvim: 0.4.2 -> 0.4.3
+Date: Sat, 10 Apr 2021 05:16:42 +0000
+Message-ID: <118957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118956/commits/43a54d59a13bbf1c68afaa0ef96bb9f95fae6aad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118957
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/amber/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Noticed it was out of date
 
-diff --git a/pkgs/tools/text/amber/default.nix b/pkgs/tools/text/amber/default.nix
-index e9ceaffa7342..632a318e8620 100644
---- a/pkgs/tools/text/amber/default.nix
-+++ b/pkgs/tools/text/amber/default.nix
-@@ -4,16 +4,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "amber";
--  version = "0.5.8";
-+  version = "0.5.9";
- 
-   src = fetchFromGitHub {
-     owner = "dalance";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0j9h9zzg6n4mhq2bqj71k5db595ilbgd9dn6ygmzsm74619q4454";
-+    sha256 = "sha256-mmgJCD7kJjvpxyagsoe5CSzqIEZcIiYMAMP3axRphv4=";
-   };
- 
--  cargoSha256 = "0h47xqqq8f8m28rl1s6r305cf3dvk94aa86j6m0rk535i2jqfvhp";
-+  cargoSha256 = "sha256-opRinhTmhZxpAwHNiVOLXL8boQf09Y1NXrWQ6HWQYQ0=";
- 
-   buildInputs = lib.optional stdenv.isDarwin Security;
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118957
+base-commit: f7e08360b0c12feb319d04284712bb7e441d66c3
