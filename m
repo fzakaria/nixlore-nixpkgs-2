@@ -1,15 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant: 2021.4.2 -> 2021.4.3
-Date: Sat, 10 Apr 2021 12:11:01 +0000
-Message-ID: <119004.merged.1618056661@nixpkgs.nixlore.dev>
-In-Reply-To: <119004@nixpkgs.nixlore.dev>
-References: <119004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcpdump: 4.9.3 -> 4.99.0
+Date: Sat, 10 Apr 2021 12:15:10 +0000
+Message-ID: <119005.rc611037882@nixpkgs.nixlore.dev>
+In-Reply-To: <119005.rc611030587@nixpkgs.nixlore.dev>
+References: <119005@nixpkgs.nixlore.dev> <119005.rc611030587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119004
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119005#discussion_r611037882
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79fa31eff9636713007c22796eaf73e3c805aa65.
+> diff --git a/pkgs/tools/networking/tcpdump/default.nix b/pkgs/tools/networking/tcpdump/default.nix
+> @@ -2,21 +2,13 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "tcpdump";
+> -  version = "4.9.3";
+> +  version = "4.9.99";
+
+Updated the PR to use 4.99.0, sorry for the confusion.
