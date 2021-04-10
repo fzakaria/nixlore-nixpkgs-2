@@ -1,30 +1,29 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Infnoise: init at master
-Date: Sat, 10 Apr 2021 21:40:42 +0000
-Message-ID: <119081.c817205922@nixpkgs.nixlore.dev>
-In-Reply-To: <119081@nixpkgs.nixlore.dev>
-References: <119081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.karton-core: init at 4.2.0
+Date: Sat, 10 Apr 2021 21:41:26 +0000
+Message-ID: <119082.c817205992@nixpkgs.nixlore.dev>
+In-Reply-To: <119082@nixpkgs.nixlore.dev>
+References: <119082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119081#issuecomment-817205922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119082#issuecomment-817205992
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119081` at 604a3cfb run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 119082` at 06982f83 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  2 packages built successfully:
 
-- infnoise <https://gist.github.com/8e7393ca1c404e5c744e0de5548f69b4>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
+- python38Packages.karton-core
+- python39Packages.karton-core
 
 --------
 
-Result of `nixpkgs-review pr 119081` at 604a3cfb run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 119082` at 06982f83 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  2 packages built successfully:
 
-- infnoise
+- python38Packages.karton-core
+- python39Packages.karton-core
