@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] blender: install with python3Packages.requests, fixes #97250
+Subject: Re: [PATCH 0/1] lazygit: 0.26.1 -> 0.27.3
 Date: Sat, 10 Apr 2021 14:33:01 +0000
-Message-ID: <118987.rc611051926@nixpkgs.nixlore.dev>
-In-Reply-To: <118987.patch.5f0592acd8ff@nixpkgs.nixlore.dev>
-References: <118987@nixpkgs.nixlore.dev> <118987.patch.5f0592acd8ff@nixpkgs.nixlore.dev>
+Message-ID: <119033.c817145890@nixpkgs.nixlore.dev>
+In-Reply-To: <119033@nixpkgs.nixlore.dev>
+References: <119033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118987#discussion_r611051926
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119033#issuecomment-817145890
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-> @@ -35,7 +35,9 @@ stdenv.mkDerivation rec {
->  
->    patches = lib.optional stdenv.isDarwin ./darwin.patch;
->  
-> -  nativeBuildInputs = [ cmake makeWrapper ] ++ optional cudaSupport addOpenGLRunpath;
-> +  nativeBuildInputs =
-> +    [ cmake makeWrapper python3Packages.wrapPython ]
-> +    ++ optional cudaSupport addOpenGLRunpath;
+Result of `nixpkgs-review pr 119033` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    ++ optionals cudaSupport [ addOpenGLRunpath ];
-```
+  1 package built:
+
+- lazygit
