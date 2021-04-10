@@ -1,50 +1,64 @@
-From: "sss123next" <sss123next@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixpkgs-unstable broken on freebsd
-Date: Sat, 10 Apr 2021 19:20:21 +0000
-Message-ID: <119075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] openvswitch: 2.13.0 -> 2.13.3, resolving CVE-2020-35498 & CVE-2020-27827
+Date: Sat, 10 Apr 2021 19:23:13 +0000
+Message-ID: <119070.c817190617@nixpkgs.nixlore.dev>
+In-Reply-To: <119070@nixpkgs.nixlore.dev>
+References: <119070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119075
-X-GitHub-Login: sss123next
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119070#issuecomment-817190617
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-nixpkgs-unstable broken on freebsd
-**To Reproduce**
-```
-nix-channel --add https://nixos.org/channels/nixpkgs-unstable
+Result of `nixpkgs-review pr 119070` at 2ade6bc3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-nix-channel --update                                          
-unpacking channels...
-created 1 symlinks in user environment
+  6 packages skipped due to time constraints:
 
-nix-env -u
-error: attribute 'override' missing, at /nix/store/4s7yf9rm9mvlshn9akzhial01a7l92dg-nixpkgs-21.05pre281594.6fc2b7ecc2a/nixpkgs/pkgs/top-level/all-packages.nix:12380:5
+- qemu_xen (qemu_xen_4_8)
+- qemu_xen-light (qemu_xen_4_8-light)
+- qemu_xen_4_10
+- qemu_xen_4_10-light
+- xen-light (xenPackages.xen-light ,xenPackages.xen_4_8-light ,xen_4_8-light)
+- xen-slim (xenPackages.xen-slim ,xenPackages.xen_4_8-slim ,xen_4_8-slim)
 
-```
-**Expected behavior**
-usual nix operations
+  14 packages built successfully:
 
-**Additional context**
-nix built from ports tree
-```
-nix --version
-nix (Nix) 2.3.10
+- gnome3.gnome-boxes
+- libguestfs
+- libvmi
+- openvswitch
+- pipework
+- python27Packages.guestfs
+- python37Packages.guestfs
+- python38Packages.guestfs
+- qubes-core-vchan-xen
+- vagrant
+- xen (xenPackages.xen-vanilla ,xenPackages.xen_4_8-vanilla ,xen_4_8)
+- xen_4_10-light (xenPackages.xen_4_10-light)
+- xen_4_10-slim (xenPackages.xen_4_10-slim)
+- xen_4_10 (xenPackages.xen_4_10-vanilla)
 
-nix-instantiate --eval --strict -E builtins.currentSystem
-"x86_64-freebsd"
+--------
 
-```
-**Notify maintainers**
+Result of `nixpkgs-review pr 119070` at 2ade6bc3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
-nix-shell -p nix-info --run "nix-info -m"
-error: file 'nixpkgs' was not found in the Nix search path (add it using $NIX_PATH or -I), at (string):1:13
-```
+  14 packages marked as broken and skipped:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/119075
+- gnome3.gnome-boxes
+- libguestfs
+- libvmi
+- python27Packages.guestfs
+- python37Packages.guestfs
+- python38Packages.guestfs
+- qemu_xen
+- qemu_xen-light
+- qemu_xen_4_10
+- qemu_xen_4_10-light
+- ...
+
+  2 packages built successfully:
+
+- openvswitch
+- pipework
