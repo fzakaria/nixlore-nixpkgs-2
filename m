@@ -1,54 +1,30 @@
-From: "Emery Hemingway" <ehmry@posteo.net>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zstd: do not cross-compile tests
-Date: Sat, 10 Apr 2021 11:23:50 +0000
-Message-ID: <119014.patch.a0cc31f266bb@nixpkgs.nixlore.dev>
-In-Reply-To: <119014@nixpkgs.nixlore.dev>
-References: <119014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.west: 0.8.0 -> 0.10.1
+Date: Sat, 10 Apr 2021 11:25:43 +0000
+Message-ID: <118951.r632912842@nixpkgs.nixlore.dev>
+In-Reply-To: <118951@nixpkgs.nixlore.dev>
+References: <118951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119014/commits/a0cc31f266bb36c093fbaa6cf65ba1266237d732
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118951#pullrequestreview-632912842
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/compression/zstd/default.nix | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/118951#issuecomment-817120004)
+- [ ] all depending packages build
+- [x] tested on x86_64
+```bash
+...ew/pr-118951/results/python38Packages.west/bin]$ west
+/nix/store/h92zbdyw6kkhladwy9841i3l50xrbhp3-python3.9-pykwalify-1.7.0/lib/python3.9/site-packages/pykwalify/rule.py:343: SyntaxWarning: 'tuple' object is not callable; perhaps you missed a comma?
+  ('nullable', 'nullable')
+usage: west [-h] [-z ZEPHYR_BASE] [-v] [-V] <command> ...
 
-diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
-index 6394ea3338d1..e890518a45a9 100644
---- a/pkgs/tools/compression/zstd/default.nix
-+++ b/pkgs/tools/compression/zstd/default.nix
-@@ -36,13 +36,15 @@ stdenv.mkDerivation rec {
-       tests/playTests.sh
-   '';
- 
--  cmakeFlags = [
--    "-DZSTD_BUILD_SHARED:BOOL=${if (!static) then "ON" else "OFF"}"
--    "-DZSTD_BUILD_STATIC:BOOL=${if static then "ON" else "OFF"}"
--    "-DZSTD_PROGRAMS_LINK_SHARED:BOOL=${if (!static) then "ON" else "OFF"}"
--    "-DZSTD_LEGACY_SUPPORT:BOOL=${if legacySupport then "ON" else "OFF"}"
--    "-DZSTD_BUILD_TESTS:BOOL=ON"
--  ];
-+  cmakeFlags = lib.attrsets.mapAttrsToList
-+    (name: value: "-DZSTD_${name}:BOOL=${if value then "ON" else "OFF"}") {
-+      BUILD_SHARED = !static;
-+      BUILD_STATIC = static;
-+      PROGRAMS_LINK_SHARED = !static;
-+      LEGACY_SUPPORT = legacySupport;
-+      BUILD_TESTS = doCheck;
-+    };
-+
-   cmakeDir = "../build/cmake";
-   dontUseCmakeBuildDir = true;
-   preConfigure = ''
-@@ -50,7 +52,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   checkInputs = [ file ];
--  doCheck = true;
-+  doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
-   checkPhase = ''
-     runHook preCheck
-     # Patch shebangs for playTests
+The Zephyr RTOS meta-tool.
+
+optional arguments:
+  -h, --help            get help for west or a command
+  -z ZEPHYR_BASE, --zephyr-base ZEPHYR_BASE
+```
+Change looks good to me.
