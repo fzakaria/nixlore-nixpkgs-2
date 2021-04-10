@@ -1,27 +1,27 @@
-From: "contrun" <contrun@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash: 1.4.2 -> 1.5.0
-Date: Sat, 10 Apr 2021 08:44:50 +0000
-Message-ID: <118971.r632902994@nixpkgs.nixlore.dev>
-In-Reply-To: <118971@nixpkgs.nixlore.dev>
-References: <118971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gitlab: Add options to tame GitLab's memory usage somewhat
+Date: Sat, 10 Apr 2021 08:47:19 +0000
+Message-ID: <118898.rc611017982@nixpkgs.nixlore.dev>
+In-Reply-To: <118898.rc610902789@nixpkgs.nixlore.dev>
+References: <118898@nixpkgs.nixlore.dev> <118898.rc610902789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118971#pullrequestreview-632902994
-X-GitHub-Login: contrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118898#discussion_r611017982
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+> @@ -1145,7 +1251,11 @@ in {
+> [...]
+>          Restart = "on-failure";
+>          WorkingDirectory = "${cfg.packages.gitlab}/share/gitlab";
+> -        ExecStart = "${cfg.packages.gitlab.rubyEnv}/bin/puma -C ${cfg.statePath}/config/puma.rb -e production";
+> +        ExecStart = "${cfg.packages.gitlab.rubyEnv}/bin/puma "
+> +                    + "-e production "
+> +                    + "-C ${cfg.statePath}/config/puma.rb "
+> +                    + "-w ${cfg.puma.workers} "
+> +                    + "-t ${cfg.puma.threadsMin}:${cfg.puma.threadsMax} ";
 
-./results/clash/bin/clash
-INFO[0000] Start initial compatible provider fallback
-INFO[0000] Start initial compatible provider relay
-INFO[0000] Start initial compatible provider fallback-auto
-INFO[0000] Start initial compatible provider preferred-auto
-INFO[0000] Start initial compatible provider auto
-INFO[0000] Start initial compatible provider Proxy
-INFO[0000] Start initial compatible provider load-balance
-INFO[0000] Start initial compatible provider select
-
-Reviewed-by: contrun <contrun@users.noreply.github.com>
+Hm, I find the original more readable than your suggestion. Alternatively, we could use `concatStringsSep " "` instead. That's probably better anyway, to avoid potential future problems.
