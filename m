@@ -1,35 +1,76 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nginx: make sslCertificate and sslCertificateKey nullable
-Date: Sat, 10 Apr 2021 14:02:52 +0000
-Message-ID: <119039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nginx: make sslCertificate and sslCertificateKey nullable
+Date: Sat, 10 Apr 2021 14:02:53 +0000
+Message-ID: <119039.patch.e7784faee793@nixpkgs.nixlore.dev>
+In-Reply-To: <119039@nixpkgs.nixlore.dev>
+References: <119039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119039/commits/e7784faee79312e5c5fd352eb3feeb67fadaf6ae
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It sometimes makes sense to have `addSSL = true` without defining `sslCertificate` or `sslCertificateKey`, for example if one wants to use the `ssl_reject_handshake` directive.
-
-cc @globin @aanderse @Ma27 
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119039
-base-commit: 937e6da44e5c24368b11cdac17bb93cbf67b6eed
+ .../services/web-servers/nginx/default.nix       | 14 +++++++++-----
+ .../services/web-servers/nginx/vhost-options.nix | 16 ++++++++++++----
+ 2 files changed, 21 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index 52fcce6d17b4..c934d96d2c8a 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -289,11 +289,15 @@ let
+             return 301 http${optionalString hasSSL "s"}://${vhost.globalRedirect}$request_uri;
+           ''}
+           ${optionalString hasSSL ''
+-            ssl_certificate ${vhost.sslCertificate};
+-            ssl_certificate_key ${vhost.sslCertificateKey};
+-          ''}
+-          ${optionalString (hasSSL && vhost.sslTrustedCertificate != null) ''
+-            ssl_trusted_certificate ${vhost.sslTrustedCertificate};
++            ${optionalString (vhost.sslCertificate != null) ''
++              ssl_certificate ${vhost.sslCertificate};
++            ''}
++            ${optionalString (vhost.sslCertificateKey != null) ''
++              ssl_certificate_key ${vhost.sslCertificateKey};
++            ''}
++            ${optionalString (vhost.sslTrustedCertificate != null) ''
++              ssl_trusted_certificate ${vhost.sslTrustedCertificate};
++            ''}
+           ''}
+ 
+           ${mkBasicAuth vhostName vhost}
+diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
+index cf211ea9a71b..72010856916f 100644
+--- a/nixos/modules/services/web-servers/nginx/vhost-options.nix
++++ b/nixos/modules/services/web-servers/nginx/vhost-options.nix
+@@ -119,15 +119,23 @@ with lib;
+     };
+ 
+     sslCertificate = mkOption {
+-      type = types.path;
++      type = types.nullOr types.path;
++      default = null;
+       example = "/var/host.cert";
+-      description = "Path to server SSL certificate.";
++      description = ''
++        Path to server SSL certificate. Can be left unset, for example if
++        <literal>ssl_reject_handshake</literal> is used.
++      '';
+     };
+ 
+     sslCertificateKey = mkOption {
+-      type = types.path;
++      type = types.nullOr types.path;
++      default = null;
+       example = "/var/host.key";
+-      description = "Path to server SSL certificate key.";
++      description = ''
++        Path to server SSL certificate key. Can be left unset, for example if
++        <literal>ssl_reject_handshake</literal> is used.
++      '';
+     };
+ 
+     sslTrustedCertificate = mkOption {
