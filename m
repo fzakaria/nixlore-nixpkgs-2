@@ -1,34 +1,55 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] umoci: 0.4.6 -> 0.4.7, addressing CVE-2021-29136
-Date: Sat, 10 Apr 2021 19:33:27 +0000
-Message-ID: <119077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] umoci: 0.4.6 -> 0.4.7
+Date: Sat, 10 Apr 2021 19:33:28 +0000
+Message-ID: <119077.patch.147f3ab4e6ca@nixpkgs.nixlore.dev>
+In-Reply-To: <119077@nixpkgs.nixlore.dev>
+References: <119077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119077/commits/147f3ab4e6ca3938c6ff65e966938d9b706a0ddc
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2021-29136
-
-Backport of  #118698
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes: CVE-2021-29136
+(cherry picked from commit e6a9df050ab9dbb9a8d968840c17b61af0e1414a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119077
-base-commit: ad7604ddbd9b299701fb5e15bc39cff80deffce2
+ pkgs/applications/virtualization/umoci/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/umoci/default.nix b/pkgs/applications/virtualization/umoci/default.nix
+index bef40bef87b1..82e6ca9086f3 100644
+--- a/pkgs/applications/virtualization/umoci/default.nix
++++ b/pkgs/applications/virtualization/umoci/default.nix
+@@ -3,17 +3,18 @@
+ , buildGoModule
+ , go-md2man
+ , installShellFiles
++, bash
+ }:
+ 
+ buildGoModule rec {
+   pname = "umoci";
+-  version = "0.4.6";
++  version = "0.4.7";
+ 
+   src = fetchFromGitHub {
+     owner = "opencontainers";
+     repo = "umoci";
+     rev = "v${version}";
+-    sha256 = "0jaar26l940yh77cs31c3zndiycp85m3fz4zivcibzi68g6n6yzg";
++    sha256 = "0in8kyi4jprvbm3zsl3risbjj8b0ma62yl3rq8rcvcgypx0mn7d4";
+   };
+ 
+   vendorSha256 = null;
+@@ -25,7 +26,8 @@ buildGoModule rec {
+   nativeBuildInputs = [ go-md2man installShellFiles ];
+ 
+   postInstall = ''
+-    sed -i '/SHELL =/d' Makefile
++    substituteInPlace Makefile --replace \
++      '$(shell which bash)' '${lib.getBin bash}/bin/bash'
+     make docs
+     installManPage doc/man/*.[1-9]
+   '';
