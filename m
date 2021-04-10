@@ -1,29 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bisq: init at 1.7.0
-Date: Sat, 10 Apr 2021 14:02:50 +0000
-Message-ID: <119038.rc611048904@nixpkgs.nixlore.dev>
-In-Reply-To: <119038.patch.02b42cf7b4fb@nixpkgs.nixlore.dev>
-References: <119038@nixpkgs.nixlore.dev> <119038.patch.02b42cf7b4fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nginx: make sslCertificate and sslCertificateKey nullable
+Date: Sat, 10 Apr 2021 14:02:52 +0000
+Message-ID: <119039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119038#discussion_r611048904
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119039
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/bisq-desktop/default.nix b/pkgs/applications/blockchains/bisq-desktop/default.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +      ${desktopItem}/share/applications/*
-> +
-> +    for n in 16 24 32 48 64 96 128 256; do
-> +      size=$n"x"$n
-> +      ${imagemagick}/bin/convert $src/desktop/package/linux/icon.png -resize $size bisq.png
-> +      install -Dm644 \
-> +        -t $out/share/icons/hicolor/$size/apps \
-> +        bisq.png
+###### Motivation for this change
 
-```suggestion
-      install -Dm644 -t $out/share/icons/hicolor/$size/apps bisq.png
-```
+It sometimes makes sense to have `addSSL = true` without defining `sslCertificate` or `sslCertificateKey`, for example if one wants to use the `ssl_reject_handshake` directive.
+
+cc @globin @aanderse @Ma27 
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119039
+base-commit: 937e6da44e5c24368b11cdac17bb93cbf67b6eed
