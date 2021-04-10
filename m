@@ -1,15 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zstd: do not cross-compile tests
-Date: Sat, 10 Apr 2021 13:04:26 +0000
-Message-ID: <119014.c817133681@nixpkgs.nixlore.dev>
-In-Reply-To: <119014@nixpkgs.nixlore.dev>
-References: <119014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcpdump: 4.9.3 -> 4.99.0
+Date: Sat, 10 Apr 2021 13:05:02 +0000
+Message-ID: <119005.rc611042860@nixpkgs.nixlore.dev>
+In-Reply-To: <119005.rc611030587@nixpkgs.nixlore.dev>
+References: <119005@nixpkgs.nixlore.dev> <119005.rc611030587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119014#issuecomment-817133681
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119005#discussion_r611042860
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was hoping the evaluation would yield the same result, but `lib.attrsets.mapAttrsToList` reorders `cmakeFlags`.
+> diff --git a/pkgs/tools/networking/tcpdump/default.nix b/pkgs/tools/networking/tcpdump/default.nix
+> @@ -2,21 +2,13 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "tcpdump";
+> -  version = "4.9.3";
+> +  version = "4.9.99";
+
+Well, at a glance 4.99.0 doesn't sound stable either :-)
