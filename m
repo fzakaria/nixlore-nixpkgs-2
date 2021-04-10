@@ -1,29 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pydanfossair: init at 0.1.0
-Date: Sat, 10 Apr 2021 17:39:59 +0000
-Message-ID: <119060.c817176560@nixpkgs.nixlore.dev>
-In-Reply-To: <119060@nixpkgs.nixlore.dev>
-References: <119060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] feeds: Rename to gnome-feeds
+Date: Sat, 10 Apr 2021 17:40:35 +0000
+Message-ID: <119067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119060#issuecomment-817176560
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119067
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119060` at 5bfab71c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Make it reach repology's `gnome-feeds` project:
 
-  2 packages built successfully:
+https://repology.org/project/gnome-feeds
 
-- python38Packages.pydanfossair
-- python39Packages.pydanfossair
+Ref: https://github.com/NixOS/nixpkgs/pull/92339#issuecomment-817111748
 
---------
+###### Motivation for this change
 
-Result of `nixpkgs-review pr 119060` at 5bfab71c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
 
-  2 packages built successfully:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- python38Packages.pydanfossair
-- python39Packages.pydanfossair
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119067
+base-commit: cc7a19c7ed27a5f47dcaea70476a59d9d7984ec4
