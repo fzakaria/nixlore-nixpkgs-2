@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/dbus: support dbus-broker
-Date: Sat, 10 Apr 2021 07:31:03 +0000
-Message-ID: <112879.c817093894@nixpkgs.nixlore.dev>
-In-Reply-To: <112879@nixpkgs.nixlore.dev>
-References: <112879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvswitch: 2.14.1 -> 2.14.2
+Date: Sat, 10 Apr 2021 14:08:00 +0000
+Message-ID: <112956.c817142324@nixpkgs.nixlore.dev>
+In-Reply-To: <112956@nixpkgs.nixlore.dev>
+References: <112956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112879#issuecomment-817093894
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112956#issuecomment-817142324
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I heard that sadly worldofpeace will no longer be actively working on nixpkgs. Could we merge this as is (maybe with a warning that its experimental and some things might not work yet)? I would very much like to use it even in the current state and could also take over the pr if this is desired.
+@ofborg eval
