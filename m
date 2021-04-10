@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nginx: make sslCertificate and sslCertificateKey nullable
-Date: Sat, 10 Apr 2021 14:10:58 +0000
-Message-ID: <119039.rc611049784@nixpkgs.nixlore.dev>
+Date: Sat, 10 Apr 2021 14:13:44 +0000
+Message-ID: <119039.rc611049970@nixpkgs.nixlore.dev>
 In-Reply-To: <119039.rc611049353@nixpkgs.nixlore.dev>
 References: <119039@nixpkgs.nixlore.dev> <119039.rc611049353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119039#discussion_r611049784
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119039#discussion_r611049970
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,6 @@ Content-Transfer-Encoding: 8bit
 >        example = "/var/host.cert";
 >        description = "Path to server SSL certificate.";
 
-Doesn't that moreso imply `sslTrustedCertificate` also requires an update to the description? 😄
+Should I also update the descriptions for `root`, `globalRedirect`, `basicAuthFile`... ?
+
+I don't understand why the description should mention what the type already says. It's not like the behaviour when the option is null is surprising.
