@@ -1,39 +1,19 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mediawiki: 1.35.1 -> 1.35.2
-Date: Sat, 10 Apr 2021 07:47:48 +0000
-Message-ID: <118979.patch.571c050fc322@nixpkgs.nixlore.dev>
-In-Reply-To: <118979@nixpkgs.nixlore.dev>
-References: <118979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox/wrapper.nix: Fixed issue #118860
+Date: Sat, 10 Apr 2021 07:50:36 +0000
+Message-ID: <118900.c817095878@nixpkgs.nixlore.dev>
+In-Reply-To: <118900@nixpkgs.nixlore.dev>
+References: <118900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118979/commits/571c050fc322352566bffc8cd0819cad5cd1ca69
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118900#issuecomment-817095878
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2021-30152, CVE-2021-30159, CVE-2021-30155 and CVE-2021-30458.
+> > So semantically this looks good to me, but I find the indentation a bit confusing as is. Could you improve that maybe while touching the file?
+> 
+> How do you think it could be improved? I was about to merge this.
 
-Release notes: https://www.mediawiki.org/wiki/Release_notes/1.35#Changes_since_MediaWiki_1.35.1
----
- pkgs/servers/web-apps/mediawiki/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/web-apps/mediawiki/default.nix b/pkgs/servers/web-apps/mediawiki/default.nix
-index e05fc6d62495..50ad9f1e2574 100644
---- a/pkgs/servers/web-apps/mediawiki/default.nix
-+++ b/pkgs/servers/web-apps/mediawiki/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mediawiki";
--  version = "1.35.1";
-+  version = "1.35.2";
- 
-   src = with lib; fetchurl {
-     url = "https://releases.wikimedia.org/mediawiki/${versions.majorMinor version}/${pname}-${version}.tar.gz";
--    sha256 = "05g3mgyi789drhzk3wclkyw4f06mz21q90m2c0z6zshn98fscrcf";
-+    sha256 = "07cch4j2lcncfjv71351c1fxh200p83g2ijb3c9x8rv6nzcmiymz";
-   };
- 
-   prePatch = ''
+Around https://github.com/NixOS/nixpkgs/blob/94d7d46e20ad1673d73d4a4e53883f8e216807ec/pkgs/applications/networking/browsers/firefox/wrapper.nix#L111, but its ok to merge this as is I think. We can fix that in a separate pr.
