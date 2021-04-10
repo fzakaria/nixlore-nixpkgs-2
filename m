@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/freebsd/cc: make overrideable fixing nixpkgs eval
-Date: Sat, 10 Apr 2021 20:06:49 +0000
-Message-ID: <119076.c817195736@nixpkgs.nixlore.dev>
-In-Reply-To: <119076@nixpkgs.nixlore.dev>
-References: <119076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: 0.11.9 -> 0.11.13
+Date: Sat, 10 Apr 2021 20:13:09 +0000
+Message-ID: <119059.r632949774@nixpkgs.nixlore.dev>
+In-Reply-To: <119059@nixpkgs.nixlore.dev>
+References: <119059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119076#issuecomment-817195736
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119059#pullrequestreview-632949774
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope, it's because `stdenv.cc.libc == null` on FreeBSD because we don't package a libc for that platform (or it's not part of the stdenv at least).
+Approved.
+
+Reviewed-by: zaninime <zaninime@users.noreply.github.com>
