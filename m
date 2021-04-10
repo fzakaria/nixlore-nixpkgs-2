@@ -1,19 +1,27 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "addict3d" <addict3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PipeWire status tracking issue
-Date: Thu, 08 Apr 2021 02:19:54 +0000
-Message-ID: <102547.c815396956@nixpkgs.nixlore.dev>
-In-Reply-To: <102547@nixpkgs.nixlore.dev>
-References: <102547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add python diagrams from GitHub
+Date: Sat, 10 Apr 2021 11:25:43 +0000
+Message-ID: <102060.rc611033011@nixpkgs.nixlore.dev>
+In-Reply-To: <102060.rc531198501@nixpkgs.nixlore.dev>
+References: <102060@nixpkgs.nixlore.dev> <102060.rc531198501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-815396956
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102060#discussion_r611033011
+X-GitHub-Login: addict3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And it's in master now: #118701
-Updated the OP again with up to date config examples.
+> diff --git a/pkgs/applications/graphics/round/default.nix b/pkgs/applications/graphics/round/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "mingrammer";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "09brjr3h4qnhlidxlki1by5anahxy16ai078zm4k7ryl579amzdw";
+> +  };
+> +
+> +  #vendorSha256 = "17v5nzswaaaabawxrvkza8a5d9aqyhb2gkncp3fqv6rszmkwwww6";  # there isn't any?
 
-
-@viric the bluez module is already included in the `with-pulseaudio` list which gets loaded when pulse emulation is enabled so no need to add it to the default modules.
+It was a statement. Sorry, I PR'ed this is a messy state. Cleaning
