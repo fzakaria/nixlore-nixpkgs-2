@@ -1,31 +1,31 @@
 From: "Holger Peters" <holger.peters@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] fixup! Add pyramid_tm
-Date: Sat, 10 Apr 2021 10:42:29 +0000
-Message-ID: <119007.patch.3f0e94a14648@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] Add pyramid_tm to toplevel
+Date: Sat, 10 Apr 2021 10:42:30 +0000
+Message-ID: <119007.patch.ecaac9efc2c2@nixpkgs.nixlore.dev>
 In-Reply-To: <119007@nixpkgs.nixlore.dev>
 References: <119007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119007/commits/3f0e94a14648b0a2d98126f79eefd34e4b36c82c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119007/commits/ecaac9efc2c2e7b8e0860a3164e36cc84a274882
 X-GitHub-Login: HolgerPeters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyramid_tm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/python-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pyramid_tm/default.nix b/pkgs/development/python-modules/pyramid_tm/default.nix
-index d7cf49b18196..8d263dfec0e0 100644
---- a/pkgs/development/python-modules/pyramid_tm/default.nix
-+++ b/pkgs/development/python-modules/pyramid_tm/default.nix
-@@ -7,7 +7,7 @@
- }:
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 486a1b2c21ed..060bc4bc1067 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6234,6 +6234,8 @@ in {
  
- buildPythonPackage rec {
--  pname = "pyramid_chameleon";
-+  pname = "pyramid_tm";
-   version = "2.4";
+   pyramid_multiauth = callPackage ../development/python-modules/pyramid_multiauth { };
  
-   src = fetchPypi {
++  pyramid_tm = callPackage ../development/python-modules/pyramid_tm { };
++
+   pyreadability = callPackage ../development/python-modules/pyreadability { };
+ 
+   pyrealsense2 = toPythonModule (pkgs.librealsense.override {
