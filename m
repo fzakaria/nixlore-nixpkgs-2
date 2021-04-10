@@ -1,23 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcpdump: 4.9.3 -> 4.99.0
-Date: Sat, 10 Apr 2021 13:05:02 +0000
-Message-ID: <119005.rc611042860@nixpkgs.nixlore.dev>
-In-Reply-To: <119005.rc611030587@nixpkgs.nixlore.dev>
-References: <119005@nixpkgs.nixlore.dev> <119005.rc611030587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] blender: install with python3Packages.requests, fixes #97250
+Date: Sat, 10 Apr 2021 13:07:20 +0000
+Message-ID: <118987.rc611043150@nixpkgs.nixlore.dev>
+In-Reply-To: <118987.rc611017294@nixpkgs.nixlore.dev>
+References: <118987@nixpkgs.nixlore.dev> <118987.rc611017294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119005#discussion_r611042860
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118987#discussion_r611043150
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/tcpdump/default.nix b/pkgs/tools/networking/tcpdump/default.nix
-> @@ -2,21 +2,13 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "tcpdump";
-> -  version = "4.9.3";
-> +  version = "4.9.99";
+> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+> @@ -63,6 +65,7 @@ stdenv.mkDerivation rec {
+>      ++ optional cudaSupport cudatoolkit
+>      ++ optional colladaSupport opencollada
+>      ++ optional spaceNavSupport libspnav;
+> +  propagatedBuildInputs = with python3Packages; [ numpy requests ];
 
-Well, at a glance 4.99.0 doesn't sound stable either :-)
+Thanks @gebner, I've changed accordingly.
