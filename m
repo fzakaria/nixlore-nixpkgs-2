@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "critbase" <critbase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] async-profiler: 1.8.4 -> 1.8.5
-Date: Sat, 10 Apr 2021 03:50:02 +0000
-Message-ID: <118473.merged.1618026602@nixpkgs.nixlore.dev>
-In-Reply-To: <118473@nixpkgs.nixlore.dev>
-References: <118473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kotlin-language-server: init at 1.1.1
+Date: Sat, 10 Apr 2021 06:00:42 +0000
+Message-ID: <118348.c817084963@nixpkgs.nixlore.dev>
+In-Reply-To: <118348@nixpkgs.nixlore.dev>
+References: <118348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118473
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118348#issuecomment-817084963
+X-GitHub-Login: critbase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd7dc1b724b624711ac2c5c8409e2a5a28662920.
+@SuperSandro2000 i think i've applied all your suggestions, is there anything else i should do for this pr?
