@@ -1,31 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] home-assistant: update component-packages
-Date: Sat, 10 Apr 2021 21:12:45 +0000
-Message-ID: <119083.patch.14c2dd372b10@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] home-assistant: enable econet tests
+Date: Sat, 10 Apr 2021 21:12:46 +0000
+Message-ID: <119083.patch.ca7c3c7377c2@nixpkgs.nixlore.dev>
 In-Reply-To: <119083@nixpkgs.nixlore.dev>
 References: <119083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119083/commits/14c2dd372b10eeacf31326bf5a1a2d52b40e259c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119083/commits/ca7c3c7377c20d8c8f39a28bd3c1039def511e3c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/home-assistant/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 5b7d21a16bfc..6701fdd7852e 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -202,7 +202,7 @@
-     "ebusd" = ps: with ps; [ ]; # missing inputs: ebusdpy
-     "ecoal_boiler" = ps: with ps; [ ]; # missing inputs: ecoaliface
-     "ecobee" = ps: with ps; [ ]; # missing inputs: python-ecobee-api
--    "econet" = ps: with ps; [ ]; # missing inputs: pyeconet
-+    "econet" = ps: with ps; [ pyeconet ];
-     "ecovacs" = ps: with ps; [ ]; # missing inputs: sucks
-     "eddystone_temperature" = ps: with ps; [ construct ]; # missing inputs: beacontools[scan]
-     "edimax" = ps: with ps; [ pyedimax ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index c2987c19e6f1..1ea912c8b8bd 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -213,6 +213,7 @@ in with py.pkgs; buildPythonApplication rec {
+     "devolo_home_control"
+     "dhcp"
+     "discovery"
++    "econet"
+     "emulated_hue"
+     "esphome"
+     "fan"
