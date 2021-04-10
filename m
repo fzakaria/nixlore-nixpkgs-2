@@ -1,40 +1,63 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] blender: install with python3Packages.requests, fixes #97250
-Date: Sat, 10 Apr 2021 08:23:50 +0000
-Message-ID: <118987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] blender: install with python3Packages.requests, fixes #97250
+Date: Sat, 10 Apr 2021 08:23:51 +0000
+Message-ID: <118987.patch.b6b821df2ac7@nixpkgs.nixlore.dev>
+In-Reply-To: <118987@nixpkgs.nixlore.dev>
+References: <118987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118987/commits/b6b821df2ac730b2d3f5395b7d591745cd50054d
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes https://github.com/NixOS/nixpkgs/issues/97250.
-Some popular add-ons need `python3Packages.requests` (eg. [BlenderBIM](https://blenderbim.org/)).
-It could be provided with `nix-shell -p python3Packages.requests --run blender` because the wrapper only prepend to `PYTHONPATH` instead of setting it, but still it's a better user-experience to just have this dependency bundled by default.
-There was also an attempt to wrap blender in a separate derivation in https://github.com/NixOS/nixpkgs/pull/97388 which could be resurrected.
-
-###### Things done
-`requests` can now be imported from the console and by add-ons, including its dependencies because `buildPythonPath` is now used.
-I'm not setting `PYTHON_REQUESTS_PATH` because `WITH_PYTHON_INSTALL_REQUESTS=OFF`, and I guess setting `PYTHON_NUMPY_PATH` is useless as well but I'm not removing it, however `PYTHON_NUMPY_INCLUDE_DIRS` would likely still be needed because `WITH_PYTHON_NUMPY=ON`.
-
-###### FIXME
-When running the "Render presets thumbs" of the community module Archipack, the `No module named 'numpy'` error is still raised without my knowing why. That kind of error was previously mentioned here https://github.com/NixOS/nixpkgs/issues/82337 but believed to be fixed in https://github.com/NixOS/nixpkgs/pull/82341.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/118987
-base-commit: 4b9e672792739ceee37f5e5a5bd9fbc05a022df6
+ pkgs/applications/misc/blender/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+index 451cc9a33f37..3085b7d577e6 100644
+--- a/pkgs/applications/misc/blender/default.nix
++++ b/pkgs/applications/misc/blender/default.nix
+@@ -35,7 +35,9 @@ stdenv.mkDerivation rec {
+ 
+   patches = lib.optional stdenv.isDarwin ./darwin.patch;
+ 
+-  nativeBuildInputs = [ cmake makeWrapper ] ++ optional cudaSupport addOpenGLRunpath;
++  nativeBuildInputs =
++    [ cmake makeWrapper python3Packages.wrapPython ]
++    ++ optional cudaSupport addOpenGLRunpath;
+   buildInputs =
+     [ boost ffmpeg gettext glew ilmbase
+       freetype libjpeg libpng libsamplerate libsndfile libtiff
+@@ -63,6 +65,7 @@ stdenv.mkDerivation rec {
+     ++ optional cudaSupport cudatoolkit
+     ++ optional colladaSupport opencollada
+     ++ optional spaceNavSupport libspnav;
++  pythonPath = with python3Packages; [ numpy requests ];
+ 
+   postPatch = ''
+     # allow usage of dynamically linked embree
+@@ -109,6 +112,7 @@ stdenv.mkDerivation rec {
+       "-DWITH_PYTHON_INSTALL_NUMPY=OFF"
+       "-DPYTHON_NUMPY_PATH=${python3Packages.numpy}/${python.sitePackages}"
+       "-DPYTHON_NUMPY_INCLUDE_DIRS=${python3Packages.numpy}/${python.sitePackages}/numpy/core/include"
++      "-DWITH_PYTHON_INSTALL_REQUESTS=OFF"
+       "-DWITH_OPENVDB=ON"
+       "-DWITH_TBB=ON"
+       "-DWITH_IMAGE_OPENJPEG=ON"
+@@ -137,10 +141,11 @@ stdenv.mkDerivation rec {
+ 
+   blenderExecutable =
+     placeholder "out" + (if stdenv.isDarwin then "/Blender.app/Contents/MacOS/Blender" else "/bin/blender");
+-  # --python-expr is used to workaround https://developer.blender.org/T74304
+   postInstall = ''
++    buildPythonPath "$pythonPath"
+     wrapProgram $blenderExecutable \
+-      --prefix PYTHONPATH : ${python3Packages.numpy}/${python.sitePackages} \
++      --prefix PATH : $program_PATH \
++      --prefix PYTHONPATH : "$program_PYTHONPATH" \
+       --add-flags '--python-use-system-env'
+   '';
+ 
