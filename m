@@ -1,21 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.splinter: fix build
-Date: Sat, 10 Apr 2021 13:58:59 +0000
-Message-ID: <119020.c817141007@nixpkgs.nixlore.dev>
-In-Reply-To: <119020@nixpkgs.nixlore.dev>
-References: <119020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: prevent SSE2 instructions in i686 output
+Date: Sat, 10 Apr 2021 13:59:12 +0000
+Message-ID: <118917.rc611048581@nixpkgs.nixlore.dev>
+In-Reply-To: <118917.rc610874403@nixpkgs.nixlore.dev>
+References: <118917@nixpkgs.nixlore.dev> <118917.rc610874403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119020#issuecomment-817141007
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118917#discussion_r611048581
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119020` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+> @@ -125,6 +125,10 @@ in stdenv.mkDerivation rec {
+>  
+>      # Useful debugging parameter
+>      # export VERBOSE=1
+> +  '' + optionalString stdenv.targetPlatform.isx86_32 ''
+> +    # From Arch: prevent SSE2 instructions in i686 output
+> +    sed -i "s/pentium4/pentium3/g" vendor/rustc-ap-rustc_target/src/spec/i686_unknown_linux_gnu.rs
+> +    sed -i "s/pentium4/pentium3/g" compiler/rustc_target/src/spec/i686_unknown_linux_gnu.rs
 
-  3 packages built:
-
-- python38Packages.splinter
-- python39Packages.splinter
-- searx
+Done.
