@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octant: 0.18.0 -> 0.19.0
-Date: Sat, 10 Apr 2021 19:40:29 +0000
-Message-ID: <119061.closed.1618083629@nixpkgs.nixlore.dev>
-In-Reply-To: <119061@nixpkgs.nixlore.dev>
-References: <119061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/freebsd/cc: make overrideable fixing nixpkgs eval
+Date: Sat, 10 Apr 2021 19:41:47 +0000
+Message-ID: <119076.c817192779@nixpkgs.nixlore.dev>
+In-Reply-To: <119076@nixpkgs.nixlore.dev>
+References: <119076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119061
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119076#issuecomment-817192779
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+`cmake` not evaluating is also not good news, but anything not depending on `cmake` should work at least.
