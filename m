@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.matplotlib: 3.3.4 -> 3.4.1
-Date: Sat, 10 Apr 2021 15:03:10 +0000
-Message-ID: <119008.rc611055456@nixpkgs.nixlore.dev>
-In-Reply-To: <119008.patch.72a1c0cbc46a@nixpkgs.nixlore.dev>
-References: <119008@nixpkgs.nixlore.dev> <119008.patch.72a1c0cbc46a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-toml: 1.8.1 -> 1.9.0
+Date: Sat, 10 Apr 2021 15:03:14 +0000
+Message-ID: <119013.merged.1618066994@nixpkgs.nixlore.dev>
+In-Reply-To: <119013@nixpkgs.nixlore.dev>
+References: <119013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119008#discussion_r611055456
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119013
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-> @@ -1,14 +1,16 @@
-> [...]
->  , which, cycler, dateutil, nose, numpy, pyparsing, sphinx, tornado, kiwisolver
-> -, freetype, libpng, pkg-config, mock, pytz, pygobject3, gobject-introspection
-> +, freetype, qhull, libpng, pkg-config, mock, pytz, pygobject3, gobject-introspection
->  , certifi, pillow
->  , enableGhostscript ? true, ghostscript ? null, gtk3
->  , enableGtk3 ? false, cairo
->  # darwin has its own "MacOSX" backend
->  , enableTk ? !stdenv.isDarwin, tcl ? null, tk ? null, tkinter ? null, libX11 ? null
-
-```suggestion
-, enableTk ? !stdenv.isDarwin, tcl, tk , tkinter , libX11
-```
+Merged into master as 763b66fef55bfca9bc3c5f12b3da6ed894a998fb.
