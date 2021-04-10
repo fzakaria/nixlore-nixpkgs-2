@@ -1,25 +1,25 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] blender: install with python3Packages.requests, fixes #97250
-Date: Sat, 10 Apr 2021 08:38:53 +0000
-Message-ID: <118987.rc611017294@nixpkgs.nixlore.dev>
-In-Reply-To: <118987.patch.5f0592acd8ff@nixpkgs.nixlore.dev>
-References: <118987@nixpkgs.nixlore.dev> <118987.patch.5f0592acd8ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffmpeg: 4.3.2 -> 4.4
+Date: Sat, 10 Apr 2021 08:38:55 +0000
+Message-ID: <118990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118987#discussion_r611017294
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118990
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-> @@ -63,6 +65,7 @@ stdenv.mkDerivation rec {
->      ++ optional cudaSupport cudatoolkit
->      ++ optional colladaSupport opencollada
->      ++ optional spaceNavSupport libspnav;
-> +  propagatedBuildInputs = with python3Packages; [ numpy requests ];
+###### Motivation for this change
+https://github.com/FFmpeg/FFmpeg/blob/n4.4/Changelog
 
-```suggestion
-  pythonPath = with python3Packages; [ numpy requests ];
-```
-I believe that's the proper attribute since blender is not a python library.  https://github.com/NixOS/nixpkgs/issues/118410#issuecomment-813017540
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118990
+base-commit: 66d1da7e0068d19b3db47df463a2ea6c78552e1b
