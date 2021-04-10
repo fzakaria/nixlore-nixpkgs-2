@@ -1,31 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdu: 4.9.1 -> 4.10.0
-Date: Sat, 10 Apr 2021 10:05:16 +0000
-Message-ID: <118999.r632907835@nixpkgs.nixlore.dev>
-In-Reply-To: <118999@nixpkgs.nixlore.dev>
-References: <118999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] disfetch: 1.21 -> 1.22
+Date: Sat, 10 Apr 2021 10:08:09 +0000
+Message-ID: <118982.c817111902@nixpkgs.nixlore.dev>
+In-Reply-To: <118982@nixpkgs.nixlore.dev>
+References: <118982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118999#pullrequestreview-632907835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118982#issuecomment-817111902
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 118982` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/118999#issuecomment-817111387)
-- [ ] all depending packages build
-- [x] tested on x86_64
+  1 package built:
 
-```bash
-...ew/pr-118999]$ ./results/gdu/bin/gdu -v
-Max cores set to 4
-Version:         4.10.0
-Built time:      
-Built user:  
-```
-
-Change looks good to me. TUI works.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- disfetch
