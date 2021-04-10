@@ -1,19 +1,19 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pytorch: don't install test binaries
-Date: Sat, 10 Apr 2021 06:12:56 +0000
-Message-ID: <118818.r632893827@nixpkgs.nixlore.dev>
-In-Reply-To: <118818@nixpkgs.nixlore.dev>
-References: <118818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unvanquished: init at 0.52.0
+Date: Sat, 10 Apr 2021 06:16:15 +0000
+Message-ID: <118921.c817086572@nixpkgs.nixlore.dev>
+In-Reply-To: <118921@nixpkgs.nixlore.dev>
+References: <118921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118818#pullrequestreview-632893827
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118921#issuecomment-817086572
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 118921` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-PyTorch' setup script has options to disable building of tests and installation of tests. I think we should use that instead.
+  1 package marked as broken and skipped:
 
-I will do a PR in a few minutes (it requires some other changes as well, since we are not passing options correctly.)
+- unvanquished
