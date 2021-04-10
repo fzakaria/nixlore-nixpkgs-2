@@ -1,52 +1,32 @@
 From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kicad: include desktop, icon and mime files
-Date: Sat, 10 Apr 2021 16:26:27 +0000
-Message-ID: <119055.patch.427edc8b5a45@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kicad: fix license
+Date: Sat, 10 Apr 2021 16:26:28 +0000
+Message-ID: <119055.patch.b5c90bb4da05@nixpkgs.nixlore.dev>
 In-Reply-To: <119055@nixpkgs.nixlore.dev>
 References: <119055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119055/commits/427edc8b5a45fbf84d9fadc6bfee7b3fab6667dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119055/commits/b5c90bb4da054d5f2142d995813045be95d7ea30
 X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/106295.
+https://kicad.org/about/licenses/
 ---
- .../science/electronics/kicad/default.nix             | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/applications/science/electronics/kicad/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
-index b91b5ad14a9c..bf1ce9c542aa 100644
+index bf1ce9c542aa..76048733a6a3 100644
 --- a/pkgs/applications/science/electronics/kicad/default.nix
 +++ b/pkgs/applications/science/electronics/kicad/default.nix
-@@ -216,6 +216,8 @@ stdenv.mkDerivation rec {
-     in
-     (concatStringsSep "\n"
-       (flatten [
-+        "runHook preInstall"
-+
-         (optionalString (withScripting) "buildPythonPath \"${base} $pythonPath\" \n")
- 
-         # wrap each of the directly usable tools
-@@ -227,10 +229,19 @@ stdenv.mkDerivation rec {
- 
-         # link in the CLI utils
-         (map (util: "ln -s ${base}/bin/${util} $out/bin/${util}") utils)
-+
-+        "runHook postInstall"
-       ])
-     )
-   ;
- 
-+  postInstall = ''
-+    mkdir -p $out/share
-+    ln -s ${base}/share/applications $out/share/applications
-+    ln -s ${base}/share/icons $out/share/icons
-+    ln -s ${base}/share/mime $out/share/mime
-+  '';
-+
-   # can't run this for each pname
-   # stable and unstable are in the same versions.nix
-   # and kicad-small reuses stable
+@@ -259,7 +259,7 @@ stdenv.mkDerivation rec {
+       KiCad is an open source software suite for Electronic Design Automation.
+       The Programs handle Schematic Capture, and PCB Layout with Gerber output.
+     '';
+-    license = lib.licenses.agpl3;
++    license = lib.licenses.gpl3Plus;
+     # berce seems inactive...
+     maintainers = with lib.maintainers; [ evils kiwi berce ];
+     # kicad is cross platform
