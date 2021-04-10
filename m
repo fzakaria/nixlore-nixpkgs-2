@@ -1,54 +1,21 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: 2021.4.2 -> 2021.4.3
-Date: Sat, 10 Apr 2021 10:30:47 +0000
-Message-ID: <119004.patch.fe3ffe4beba9@nixpkgs.nixlore.dev>
-In-Reply-To: <119004@nixpkgs.nixlore.dev>
-References: <119004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-tools: 1.20.0 -> 1.21.0
+Date: Sat, 10 Apr 2021 10:36:59 +0000
+Message-ID: <118977.c817115019@nixpkgs.nixlore.dev>
+In-Reply-To: <118977@nixpkgs.nixlore.dev>
+References: <118977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119004/commits/fe3ffe4beba95e7caa5171017299aa74627c0f08
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118977#issuecomment-817115019
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- pkgs/servers/home-assistant/default.nix            | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 118977` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 3ba0db4114d7..391352fc797a 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2,7 +2,7 @@
- # Do not edit!
- 
- {
--  version = "2021.4.2";
-+  version = "2021.4.3";
-   components = {
-     "abode" = ps: with ps; [ abodepy ];
-     "accuweather" = ps: with ps; [ accuweather ];
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 5dcc6f463229..e0f7db7a5770 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -95,7 +95,7 @@ let
-   extraBuildInputs = extraPackages py.pkgs;
- 
-   # Don't forget to run parse-requirements.py after updating
--  hassVersion = "2021.4.2";
-+  hassVersion = "2021.4.3";
- 
- in with py.pkgs; buildPythonApplication rec {
-   pname = "homeassistant";
-@@ -114,7 +114,7 @@ in with py.pkgs; buildPythonApplication rec {
-     owner = "home-assistant";
-     repo = "core";
-     rev = version;
--    sha256 = "0z6a5m1yflnz468njp8v7vd189gv5pc63kji14f4fx4nfzbxhqdk";
-+    sha256 = "00jgnk8vssvk7mdnlijwddwaj56hs1hcyw83r1jqhn5nk5qj3b7q";
-   };
- 
-   # leave this in, so users don't have to constantly update their downstream patch handling
+  1 package built:
+
+- cri-tools
+
+Tested `crictl --help` and `critest --help`, works.
