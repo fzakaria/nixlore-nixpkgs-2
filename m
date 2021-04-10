@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nginx: make sslCertificate and sslCertificateKey nullable
-Date: Sat, 10 Apr 2021 14:07:17 +0000
-Message-ID: <119039.rc611049353@nixpkgs.nixlore.dev>
-In-Reply-To: <119039.patch.e7784faee793@nixpkgs.nixlore.dev>
-References: <119039@nixpkgs.nixlore.dev> <119039.patch.e7784faee793@nixpkgs.nixlore.dev>
+Date: Sat, 10 Apr 2021 14:08:34 +0000
+Message-ID: <119039.rc611049521@nixpkgs.nixlore.dev>
+In-Reply-To: <119039.rc611049353@nixpkgs.nixlore.dev>
+References: <119039@nixpkgs.nixlore.dev> <119039.rc611049353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119039#discussion_r611049353
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119039#discussion_r611049521
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 >        example = "/var/host.cert";
 >        description = "Path to server SSL certificate.";
 
-The descriptions need an update.
+Do they? `sslTrustedCertificate` is nullable and its description doesn't mention it.
