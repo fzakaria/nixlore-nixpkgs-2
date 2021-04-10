@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ceph: 15.2.8 -> 15.2.10 and python dependency fix
-Date: Sat, 10 Apr 2021 19:58:36 +0000
-Message-ID: <118724.c817194739@nixpkgs.nixlore.dev>
-In-Reply-To: <118724@nixpkgs.nixlore.dev>
-References: <118724@nixpkgs.nixlore.dev>
+Subject: Re: gitAndTools.git-review fails to build on nixpkgs master
+Date: Sat, 10 Apr 2021 20:00:14 +0000
+Message-ID: <119037.c817194946@nixpkgs.nixlore.dev>
+In-Reply-To: <119037@nixpkgs.nixlore.dev>
+References: <119037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118724#issuecomment-817194739
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119037#issuecomment-817194946
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@srhb presuming the CVE you're referring to is https://nvd.nist.gov/vuln/detail/CVE-2020-25678 ? Edit: just saw the commit message :+1:
+This will be closed by #118942.
