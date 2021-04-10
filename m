@@ -1,38 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-toml: 1.8.1 -> 1.9.0
-Date: Sat, 10 Apr 2021 11:11:17 +0000
-Message-ID: <119013.patch.79ea4d0e0f8b@nixpkgs.nixlore.dev>
-In-Reply-To: <119013@nixpkgs.nixlore.dev>
-References: <119013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cvs: fix cross; clarify license
+Date: Sat, 10 Apr 2021 11:13:29 +0000
+Message-ID: <118930.rc611031843@nixpkgs.nixlore.dev>
+In-Reply-To: <118930.patch.25628c6454b8@nixpkgs.nixlore.dev>
+References: <118930@nixpkgs.nixlore.dev> <118930.patch.25628c6454b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119013/commits/79ea4d0e0f8ba66662cb22e290cf87a445d585ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118930#discussion_r611031843
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/go-toml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/version-management/cvs/default.nix b/pkgs/applications/version-management/cvs/default.nix
+> @@ -28,14 +28,21 @@ stdenv.mkDerivation {
+>      done
+>    '';
+>  
+> -  buildInputs = [ nano ];
+> +  configureFlags = [
+> +    "--with-editor=${nano}/bin/nano"
+> +    "cvs_cv_func_printf_ptr=yes"
 
-diff --git a/pkgs/development/tools/go-toml/default.nix b/pkgs/development/tools/go-toml/default.nix
-index 3d892378133a..9a0fa54fb2d5 100644
---- a/pkgs/development/tools/go-toml/default.nix
-+++ b/pkgs/development/tools/go-toml/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "go-toml";
--  version = "1.8.1";
-+  version = "1.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "pelletier";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1pi1r9ds0vxjza4qrbk52y98wxrzh1ghwzc9c2v1w6i02pdwdcz9";
-+    sha256 = "sha256-m8VgjfNDxSX6fRG2/gEJlVc9hCnua+o79ttrd8P20kU=";
-   };
- 
-   goPackagePath = "github.com/pelletier/go-toml";
+Btw: It might make sense to briefly document why `cvs_cv_func_printf_ptr=yes` is required (e.g. to fix the cross-compilation?) as that isn't obvious to me but I don't really mind.
