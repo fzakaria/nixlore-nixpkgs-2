@@ -1,39 +1,99 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glfw: 3.3.3 -> 3.3.4
-Date: Sat, 10 Apr 2021 10:52:00 +0000
-Message-ID: <119010.patch.9f784a268ffc@nixpkgs.nixlore.dev>
-In-Reply-To: <119010@nixpkgs.nixlore.dev>
-References: <119010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.matplotlib: 3.3.4 -> 3.4.1
+Date: Sat, 10 Apr 2021 10:54:07 +0000
+Message-ID: <119008.c817117325@nixpkgs.nixlore.dev>
+In-Reply-To: <119008@nixpkgs.nixlore.dev>
+References: <119008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119010/commits/9f784a268ffc9b81d6257ddf266ad531f13aa445
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119008#issuecomment-817117325
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/glfw/3.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/glfw/3.x.nix b/pkgs/development/libraries/glfw/3.x.nix
-index 38ef25770aa9..37c15225869f 100644
---- a/pkgs/development/libraries/glfw/3.x.nix
-+++ b/pkgs/development/libraries/glfw/3.x.nix
-@@ -4,14 +4,14 @@
+python2 tests don't work because of some pytest/pluggy incompatibility
+```diff
+diff --git a/pkgs/development/python-modules/matplotlib/2.nix b/pkgs/development/python-modules/matplotlib/2.nix
+index e0879050704..c910a655558 100644
+--- a/pkgs/development/python-modules/matplotlib/2.nix
++++ b/pkgs/development/python-modules/matplotlib/2.nix
+@@ -1,4 +1,6 @@
+-{ lib, stdenv, fetchPypi, writeText, python, buildPythonPackage, pycairo, backports_functools_lru_cache
++{ lib, stdenv, fetchPypi, fetchurl, writeText, python
++, buildPythonPackage, pycairo, pytestCheckHook
++, backports_functools_lru_cache
+ , which, cycler, dateutil, nose, numpy, pyparsing, sphinx, tornado, kiwisolver
+ , freetype, libpng, pkg-config, mock, pytz, pygobject3, gobject-introspection, functools32, subprocess32
+ , fetchpatch
+@@ -8,7 +10,9 @@
+ , enableTk ? !stdenv.isDarwin, tcl ? null, tk ? null, tkinter ? null, libX11 ? null
+ , enableQt ? false, pyqt4
+ , Cocoa
++, enableTests ? false
+ , pythonOlder
++, matplotlib
  }:
  
- stdenv.mkDerivation rec {
--  version = "3.3.3";
-+  version = "3.3.4";
-   pname = "glfw";
+ assert enableGhostscript -> ghostscript != null;
+@@ -46,8 +50,9 @@ buildPythonPackage rec {
+     ++ lib.optional stdenv.isDarwin [ Cocoa ];
  
-   src = fetchFromGitHub {
-     owner = "glfw";
-     repo = "GLFW";
-     rev = version;
--    sha256 = "sha256-NfEPXjpVnFvh3Y70RZm8nDG0QwJbefF9wYNUq0BZTN4=";
-+    sha256 = "sha256-BP4wxjgm0x0E68tNz5eudkVUyBnXkQlP7LY3ppZunhw=";
+   propagatedBuildInputs =
+-    [ cycler dateutil nose numpy pyparsing tornado freetype kiwisolver
+-      libpng mock pytz ]
++    [ cycler dateutil nose numpy pyparsing tornado kiwisolver libpng
++      mock pytz ]
++    ++ lib.optionals (!enableTests) [ freetype ]
+     ++ lib.optional (pythonOlder "3.3") backports_functools_lru_cache
+     ++ lib.optionals enableGtk3 [ cairo pycairo gtk3 gobject-introspection pygobject3 ]
+     ++ lib.optionals enableTk [ tcl tk tkinter libX11 ]
+@@ -56,10 +61,29 @@ buildPythonPackage rec {
+ 
+   passthru.config = {
+     directories = { basedirlist = "."; };
++    test = {
++      local_freetype = enableTests;
++    };
++    packages = {
++      tests = enableTests;
++    };
    };
+   setup_cfg = writeText "setup.cfg" (lib.generators.toINI {} passthru.config);
++
++  # running tests requires a specific version of freetype
++  freetype_src =
++    if enableTests then
++      fetchurl {
++        url = "mirror://sourceforge/project/freetype/freetype2/2.6.1/freetype-2.6.1.tar.gz";
++        sha256 = "053h6qn17r2rav3wisvipyxvlylqdplyhcljwbyfi8bdvbxpsg0a";
++      }
++    else null;
++
+   preBuild = ''
+     cp "$setup_cfg" ./setup.cfg
++  '' + lib.optionalString enableTests ''
++    mkdir build/
++    cp "$freetype_src" build/"$(stripHash "$freetype_src")"
+   '';
  
-   propagatedBuildInputs = [ libGL ];
+   # Matplotlib tries to find Tcl/Tk by opening a Tk window and asking the
+@@ -75,10 +99,14 @@ buildPythonPackage rec {
+     lib.optionalString enableTk
+       "sed -i '/self.tcl_tk_cache = None/s|None|${tcl_tk_cache}|' setupext.py";
+ 
+-  # Matplotlib needs to be built against a specific version of freetype in
+-  # order for all of the tests to pass.
+-  doCheck = false;
++  doCheck = enableTests;
++  checkInputs = [ pytestCheckHook ];
++
++  preCheck = ''
++    cd "$out"
++  '';
+ 
++  passthru.tests = [ (matplotlib.override { enableTests = true; }) ];
+   meta = with lib; {
+     description = "Python plotting library, making publication quality plots";
+     homepage    = "https://matplotlib.org/";
+```
