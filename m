@@ -1,26 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pynvim: 0.4.2 -> 0.4.3
-Date: Sat, 10 Apr 2021 11:05:07 +0000
-Message-ID: <118957.c817118619@nixpkgs.nixlore.dev>
-In-Reply-To: <118957@nixpkgs.nixlore.dev>
-References: <118957@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] github-runner: fix eval
+Date: Sat, 10 Apr 2021 11:05:31 +0000
+Message-ID: <119011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118957#issuecomment-817118619
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119011
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118957` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  8 packages built:
+https://github.com/NixOS/nixpkgs/pull/116775#issuecomment-817117785
 
-- gnvim
-- neovim-qt
-- neovim-remote
-- nvimpager
-- python38Packages.pynvim
-- python39Packages.pynvim
-- termpdfpy
-- vimPlugins.sved
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119011
+base-commit: f4af2f267a4a2e47277078e498b69400b6859478
