@@ -1,37 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obsidian: 0.11.9 -> 0.11.13
-Date: Sat, 10 Apr 2021 16:55:16 +0000
-Message-ID: <119059.patch.ea4b7bdc57c5@nixpkgs.nixlore.dev>
-In-Reply-To: <119059@nixpkgs.nixlore.dev>
-References: <119059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pydanfossair: init at 0.1.0
+Date: Sat, 10 Apr 2021 17:01:29 +0000
+Message-ID: <119060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119059/commits/ea4b7bdc57c57cadcfb7034376c26525be4ae8cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119060
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/obsidian/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Python interface for Danfoss Air HRV systems
 
-diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
-index f35a3f1b71e1..d7906c7dcbdf 100644
---- a/pkgs/applications/misc/obsidian/default.nix
-+++ b/pkgs/applications/misc/obsidian/default.nix
-@@ -30,12 +30,12 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "obsidian";
--  version = "0.11.9";
-+  version = "0.11.13";
- 
-   src = fetchurl {
-     url =
-       "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/obsidian-${version}.tar.gz";
--    sha256 = "XymM3qma8H2dm2tq8Zg+oKxOzb48azqlqn701pN5gdI=";
-+    sha256 = "0QL1rP37pmdIdGM9eHa7PfW1GVrvn2fX4bQPqQ8FOpI=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper graphicsmagick ];
+https://github.com/JonasPed/pydanfoss-air
+
+This is a Home Assistant dependency. The `danfoss_air` integration doesn't have tests.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119060
+base-commit: a73020b2a150322c9832b50baeb0296ba3b13dd7
