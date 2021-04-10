@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cri-tools: 1.20.0 -> 1.21.0
-Date: Sat, 10 Apr 2021 07:36:01 +0000
-Message-ID: <118977.patch.f81bfb5203f0@nixpkgs.nixlore.dev>
-In-Reply-To: <118977@nixpkgs.nixlore.dev>
-References: <118977@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gi-docgen: make DevHelp and index.json ordered
+Date: Sat, 10 Apr 2021 07:41:47 +0000
+Message-ID: <118978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118977/commits/f81bfb5203f0c6ff165b5438d3f58d86252226c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118978
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/cri-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/virtualization/cri-tools/default.nix b/pkgs/tools/virtualization/cri-tools/default.nix
-index 6e29a5a8d833..637ff51317ff 100644
---- a/pkgs/tools/virtualization/cri-tools/default.nix
-+++ b/pkgs/tools/virtualization/cri-tools/default.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "cri-tools";
--  version = "1.20.0";
-+  version = "1.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes-sigs";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-fU3g0m2drUsa2Jyz+QYXi4xWTOLINGsDw3dKcesAkkE=";
-+    sha256 = "sha256-chU7qNapmM4Gm8lYcdUreg1ZP93UM0LpIEk+w5cutlg=";
-   };
- 
-   vendorSha256 = null;
+So the result is bit-by-bit reproducible #118910
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118978
+base-commit: 46440dae4ecd7ca4435c4c1f4136b5f6b6600cab
