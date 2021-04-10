@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qmk: init at 0.0.45
-Date: Sat, 10 Apr 2021 16:31:36 +0000
-Message-ID: <118340.c817162981@nixpkgs.nixlore.dev>
-In-Reply-To: <118340@nixpkgs.nixlore.dev>
-References: <118340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] methane: init at 2.0.1
+Date: Sat, 10 Apr 2021 19:13:23 +0000
+Message-ID: <118377.c817189429@nixpkgs.nixlore.dev>
+In-Reply-To: <118377@nixpkgs.nixlore.dev>
+References: <118377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118340#issuecomment-817162981
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118377#issuecomment-817189429
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@legendofmiracles You are importing stuff from `/home/nix/qmk_firmware/lib/python/qmk`. That's unlikely to work. Instead, someone should package qmk_firmware. See https://github.com/NixOS/nixpkgs/pull/109639.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/501
