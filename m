@@ -1,40 +1,28 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libupnp: 1.14.4 -> 1.14.5
-Date: Sat, 10 Apr 2021 15:15:08 +0000
-Message-ID: <119044.patch.071ba58fa0ed@nixpkgs.nixlore.dev>
-In-Reply-To: <119044@nixpkgs.nixlore.dev>
-References: <119044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spotdl: 3.5.0 -> 3.5.1
+Date: Sat, 10 Apr 2021 15:15:14 +0000
+Message-ID: <119035.rc611056838@nixpkgs.nixlore.dev>
+In-Reply-To: <119035.rc611056490@nixpkgs.nixlore.dev>
+References: <119035@nixpkgs.nixlore.dev> <119035.rc611056490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119044/commits/071ba58fa0ed7bbfe55f43930c3cb4e09bca2c62
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119035#discussion_r611056838
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pupnp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pytest-subprocess/default.nix b/pkgs/development/python-modules/pytest-subprocess/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    repo = "pytest-subprocess";
+> +    rev = version;
+> +    sha256 = "16ghwyv1vy45dd9cysjvcvvpm45958x071id2qrvgaziy2j6yx3j";
+> +  };
+> +
+> +  buildInputs = [
+> +    pytest
+> +  ];
 
-diff --git a/pkgs/development/libraries/pupnp/default.nix b/pkgs/development/libraries/pupnp/default.nix
-index de62bde18771..dd157483485a 100644
---- a/pkgs/development/libraries/pupnp/default.nix
-+++ b/pkgs/development/libraries/pupnp/default.nix
-@@ -6,7 +6,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libupnp";
--  version = "1.14.4";
-+  version = "1.14.5";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-     owner = "mrjimenez";
-     repo = "pupnp";
-     rev = "release-${version}";
--    sha256 = "sha256-4VuTbcEjr9Ffrowb3eOtXFU8zPNu1NXS531EOZpI07A=";
-+    sha256 = "sha256-mwDsI+Tdt7OzpjqYQoZED3t7gdgu8Z95vwleFaVcD88=";
-   };
- 
-   nativeBuildInputs = [
+It's in `install_requires`.
+But we support different versions of `pytest`.
