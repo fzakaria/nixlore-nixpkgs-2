@@ -1,88 +1,39 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.ptyprocess: fix stuck tests on darwin
-Date: Sat, 10 Apr 2021 02:54:50 +0000
-Message-ID: <118948.c817067301@nixpkgs.nixlore.dev>
-In-Reply-To: <118948@nixpkgs.nixlore.dev>
-References: <118948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beam-packages: init elixir_ls 0.7.0
+Date: Sat, 10 Apr 2021 03:03:21 +0000
+Message-ID: <118950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118948#issuecomment-817067301
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118950
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118948` at ec0e1f0e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  168 packages marked as broken and skipped:
+add elixir_ls to nixpkgs
 
-- agdaPackages.iowa-stdlib
-- apostrophe
-- aqemu
-- awsebcli
-- bareos
-- bonfire
-- cassandra_2_1
-- cassandra_2_2
-- couchdb
-- gnome3.gnome-documents
-- ...
+###### Things done
 
-  10484 packages skipped due to time constraints:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- DisnixWebService
-- EBTKS
-- Fabric (python38Packages.Fabric)
-- R
-- abcl
-- acd-cli
-- acousticbrainz-client
-- actdiag (python38Packages.actdiag)
-- adafruit-ampy
-- adapta-gtk-theme
-- ...
+### additional context
 
-  29 packages built successfully:
+This is pretty much copyPasta from https://github.com/hauleth/nix-elixir/blob/master/lib/elixir-ls.nix
 
-- python38Packages.argon2_cffi
-- python38Packages.betamax
-- python38Packages.cachecontrol
-- python38Packages.chardet
-- python38Packages.factory_boy
-- python38Packages.faker
-- python38Packages.flask
-- python38Packages.flask_sqlalchemy
-- python38Packages.hypothesis
-- python38Packages.isort
-- python38Packages.pexpect
-- python38Packages.poetry-core
-- python38Packages.ptyprocess
-- python38Packages.pytest-localserver
-- python38Packages.pytest-timeout
-- python38Packages.requests
-- python38Packages.requests_download
-- python38Packages.responses
-- python38Packages.sphinx
-- python38Packages.terminado
-- python38Packages.validators
-- python38Packages.virtualenv
-- python38Packages.werkzeug
-- python39Packages.ipython
-- python39Packages.jupyter_core
-- python39Packages.pexpect
-- python39Packages.ptyprocess
-- python39Packages.pytest-timeout
-- python39Packages.terminado
+@minijackson @hauleth @NobbZ @afontaine @balsoft @yurrriq @cw789  you might be interested in this
 
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/ptyprocess/default.nix:24:3:
-```
-   |
-24 |   meta = {
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/118950
+base-commit: 20443c348225791ca7ecb2787f403f4be56ab223
