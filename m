@@ -1,19 +1,27 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: make sslCertificate and sslCertificateKey nullable
-Date: Sat, 10 Apr 2021 14:39:01 +0000
-Message-ID: <119039.c817146736@nixpkgs.nixlore.dev>
-In-Reply-To: <119039@nixpkgs.nixlore.dev>
-References: <119039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] hyperpotamus: init at 0.38.2
+Date: Sat, 10 Apr 2021 14:41:49 +0000
+Message-ID: <118992.rc611053048@nixpkgs.nixlore.dev>
+In-Reply-To: <118992.patch.b79b14ac0492@nixpkgs.nixlore.dev>
+References: <118992@nixpkgs.nixlore.dev> <118992.patch.b79b14ac0492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119039#issuecomment-817146736
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118992#discussion_r611053048
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could also instead add a `rejectSSL` option that implements this, with an assertion on the nginx version (`ssl_reject_handshake` was introduced in 1.19.4 but the current stable is 1.18.0). Then the check would be something like `hasSSL -> rejectSSL == true || (sslCertificate != null && sslCertificateKey != null)`.
+> diff --git a/pkgs/tools/networking/hyperpotamus/node-packages.nix b/pkgs/tools/networking/hyperpotamus/node-packages.nix
+> @@ -0,0 +1,1889 @@
+> [...]
+> +      homepage = https://github.com/pmarkert/hyperpotamus/wiki;
+> +      license = "MIT";
+> +    };
+> +    production = true;
+> +    bypassCache = true;
+> +    reconstructLock = true;
+> +  };
+> +}
 
-It looks like this would match the internal check performed by nginx:
-
-https://github.com/nginx/nginx/blob/eb52de83114e8d98722cd17ec8435c47956b6315/src/http/modules/ngx_http_ssl_module.c#L1366-L1374
+Missing final newline.
