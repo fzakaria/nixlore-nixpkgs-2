@@ -1,80 +1,79 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python{2,3}Packages.matplotlib: remove pointless asserts
-Date: Sat, 10 Apr 2021 10:46:44 +0000
-Message-ID: <119008.patch.72a1c0cbc46a@nixpkgs.nixlore.dev>
-In-Reply-To: <119008@nixpkgs.nixlore.dev>
-References: <119008@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.snitun: disable failing test on darwin
+Date: Sat, 10 Apr 2021 10:48:19 +0000
+Message-ID: <119009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119008/commits/72a1c0cbc46acbb1e5f2678373a19373de924ac3
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119009
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/matplotlib/2.nix   | 12 ++----------
- .../python-modules/matplotlib/default.nix          | 14 +++-----------
- 2 files changed, 5 insertions(+), 21 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/matplotlib/2.nix b/pkgs/development/python-modules/matplotlib/2.nix
-index e0879050704d..a6ee1a3bade7 100644
---- a/pkgs/development/python-modules/matplotlib/2.nix
-+++ b/pkgs/development/python-modules/matplotlib/2.nix
-@@ -2,23 +2,15 @@
- , which, cycler, dateutil, nose, numpy, pyparsing, sphinx, tornado, kiwisolver
- , freetype, libpng, pkg-config, mock, pytz, pygobject3, gobject-introspection, functools32, subprocess32
- , fetchpatch
--, enableGhostscript ? false, ghostscript ? null, gtk3
-+, enableGhostscript ? false, ghostscript, gtk3
- , enableGtk3 ? false, cairo
- # darwin has its own "MacOSX" backend
--, enableTk ? !stdenv.isDarwin, tcl ? null, tk ? null, tkinter ? null, libX11 ? null
-+, enableTk ? !stdenv.isDarwin, tcl, tk, tkinter, libX11
- , enableQt ? false, pyqt4
- , Cocoa
- , pythonOlder
- }:
- 
--assert enableGhostscript -> ghostscript != null;
--assert enableTk -> (tcl != null)
--                && (tk != null)
--                && (tkinter != null)
--                && (libX11 != null)
--                ;
--assert enableQt -> pyqt4 != null;
--
- buildPythonPackage rec {
-   version = "2.2.3";
-   pname = "matplotlib";
-diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-index e6e8183e999e..7364920cba22 100644
---- a/pkgs/development/python-modules/matplotlib/default.nix
-+++ b/pkgs/development/python-modules/matplotlib/default.nix
-@@ -2,23 +2,15 @@
- , which, cycler, dateutil, nose, numpy, pyparsing, sphinx, tornado, kiwisolver
- , freetype, qhull, libpng, pkg-config, mock, pytz, pygobject3, gobject-introspection
- , certifi, pillow
--, enableGhostscript ? true, ghostscript ? null, gtk3
-+, enableGhostscript ? true, ghostscript, gtk3
- , enableGtk3 ? false, cairo
- # darwin has its own "MacOSX" backend
--, enableTk ? !stdenv.isDarwin, tcl ? null, tk ? null, tkinter ? null, libX11 ? null
--, enableQt ? false, pyqt5 ? null
-+, enableTk ? !stdenv.isDarwin, tcl, tk, tkinter, libX11
-+, enableQt ? false, pyqt5
- , Cocoa
- , pythonOlder
- }:
- 
--assert enableGhostscript -> ghostscript != null;
--assert enableTk -> (tcl != null)
--                && (tk != null)
--                && (tkinter != null)
--                && (libX11 != null)
--                ;
--assert enableQt -> pyqt5 != null;
--
- buildPythonPackage rec {
-   version = "3.4.1";
-   pname = "matplotlib";
+https://hydra.nixos.org/job/nixpkgs/trunk/python38Packages.snitun.x86_64-darwin
+
+The upstream advertises this package as "OS independent", but from
+issues it is clear they cannot test it on MacOS. So we simply disable
+this test.
+```
+______________________ test_peer_listener_timeout[pyloop] ______________________
+
+raise_timeout = None
+peer_manager = <snitun.server.peer_manager.PeerManager object at 0x10a4a6df0>
+peer_listener = <snitun.server.listener_peer.PeerListener object at 0x10a4a6a30>
+test_client_peer = Client(reader=<StreamReader exception=ConnectionResetError(54, 'Connection reset by peer') transport=<_SelectorSocketT...by peer') transport=<_SelectorSocketTransport closed fd=19>>>, close=<asyncio.locks.Event object at 0x10909ee50 [set]>)
+
+    async def test_peer_listener_timeout(
+        raise_timeout, peer_manager, peer_listener, test_client_peer
+    ):
+        """Run a full flow of with a peer."""
+        valid = datetime.utcnow() + timedelta(days=1)
+        aes_key = os.urandom(32)
+        aes_iv = os.urandom(16)
+        hostname = "localhost"
+        fernet_token = create_peer_config(valid.timestamp(), hostname, aes_key, aes_iv)
+
+        crypto = CryptoTransport(aes_key, aes_iv)
+
+        test_client_peer.writer.write(fernet_token)
+        await test_client_peer.writer.drain()
+
+        with pytest.raises(asyncio.IncompleteReadError):
+>           token = await test_client_peer.reader.readexactly(32)
+
+tests/server/test_listener_peer.py:110:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+/nix/store/dpa7p7v00xvr26dv2myh3k5p1zkagqsm-python3-3.8.5/lib/python3.8/asyncio/streams.py:723: in readexactly
+    await self._wait_for_data('readexactly')
+/nix/store/dpa7p7v00xvr26dv2myh3k5p1zkagqsm-python3-3.8.5/lib/python3.8/asyncio/streams.py:517: in _wait_for_data
+    await self._waiter
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <_SelectorSocketTransport closed fd=19>
+
+    def _read_ready__data_received(self):
+        if self._conn_lost:
+            return
+        try:
+>           data = self._sock.recv(self.max_size)
+E           ConnectionResetError: [Errno 54] Connection reset by peer
+```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119009
+base-commit: f4af2f267a4a2e47277078e498b69400b6859478
