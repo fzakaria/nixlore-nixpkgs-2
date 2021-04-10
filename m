@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octant: 0.18.0 -> 0.19.0
-Date: Sat, 10 Apr 2021 17:26:01 +0000
-Message-ID: <118994.reopened.1618075561@nixpkgs.nixlore.dev>
-In-Reply-To: <118994@nixpkgs.nixlore.dev>
-References: <118994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-nuke: 0.1.27 -> 0.1.28
+Date: Sat, 10 Apr 2021 17:31:55 +0000
+Message-ID: <118972.merged.1618075915@nixpkgs.nixlore.dev>
+In-Reply-To: <118972@nixpkgs.nixlore.dev>
+References: <118972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118994
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118972
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 27d7c671af091aea5049fa2605d540e63e3e9fe6.
