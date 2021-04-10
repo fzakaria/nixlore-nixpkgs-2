@@ -1,32 +1,23 @@
-From: "necessarily-equal" <necessarily-equal@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unvanquished: init at 0.52.0
-Date: Sat, 10 Apr 2021 09:33:15 +0000
-Message-ID: <118921.rc611022280@nixpkgs.nixlore.dev>
-In-Reply-To: <118921.rc611005644@nixpkgs.nixlore.dev>
-References: <118921@nixpkgs.nixlore.dev> <118921.rc611005644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/spacenavd: run as user service
+Date: Sat, 10 Apr 2021 09:34:23 +0000
+Message-ID: <118617.c817108021@nixpkgs.nixlore.dev>
+In-Reply-To: <118617@nixpkgs.nixlore.dev>
+References: <118617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118921#discussion_r611022280
-X-GitHub-Login: necessarily-equal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118617#issuecomment-817108021
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/unvanquished/default.nix b/pkgs/games/unvanquished/default.nix
-> @@ -0,0 +1,156 @@
-> [...]
-> +  installPhase = ''
-> +    for f in daemon daemon-tty daemonded nacl_loader nacl_helper_bootstrap; do
-> +      install -Dm0755 -t $out/lib/ $f
-> +    done
-> +    install -Dm0644 -t $out/lib/ irt_core-x86_64.nexe
-> +
-> +    mkdir $out/bin/
-> +    cat > $out/bin/daemon-unwrapped <<-EOT
+I've just tried running freecad and it works fine with the system-wide daemon.
 
-For the record, this is now
-```
-bin/unvanquished -> lib/daemon-wrapper -> lib/daemon
-bin/unvanquished-server -> lib/daemonded-wrapper ->lib/daemonded
-bin/unvanquished-tty -> lib/daemon-tty-wrapper -> lib/daemon-tty
-```
+> Huuh, yeah, this won't work editing files in the nix store, and running as setuid root isn't even required on user services.
+
+@flokli The `/etc/spnavrc` file is not in the nix store, it's a regular file in `/etc` and can be modified by root.  Configuring the daemon "works" at the moment, but you need to run `sudo spnavcfg`.
+
+>  I could of course also patch spnavcfg accordingly. What do you think?
+
+If we're already patching spacenavd and co., then I think we should really do this.  I don't have a strong opinion about whether the daemon should be a user service or not, but I'd really like to run spnavcfg without sudo.
