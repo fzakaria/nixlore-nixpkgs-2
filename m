@@ -1,27 +1,19 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: "afontaine" <afontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kicad: include desktop, icon and mime files
-Date: Sat, 10 Apr 2021 16:56:45 +0000
-Message-ID: <119055.rc611067807@nixpkgs.nixlore.dev>
-In-Reply-To: <119055.rc611066008@nixpkgs.nixlore.dev>
-References: <119055@nixpkgs.nixlore.dev> <119055.rc611066008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beam-packages: init elixir_ls 0.7.0
+Date: Sat, 10 Apr 2021 16:59:14 +0000
+Message-ID: <118950.c817170987@nixpkgs.nixlore.dev>
+In-Reply-To: <118950@nixpkgs.nixlore.dev>
+References: <118950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119055#discussion_r611067807
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118950#issuecomment-817170987
+X-GitHub-Login: afontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
-> @@ -227,10 +229,19 @@ stdenv.mkDerivation rec {
-> [...]
-> +
-> +        "runHook postInstall"
->        ])
->      )
->    ;
->  
-> +  postInstall = ''
-> +    install -d $out/share
+Result of `nixpkgs-review pr 118950` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changed
+  1 package built:
+
+- elixir_ls
