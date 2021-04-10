@@ -1,26 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] apkid: init at 2.1.1, python3Packages.yara-python: init at 4.0.5
-Date: Fri, 09 Apr 2021 20:52:53 +0000
-Message-ID: <117873.c816965432@nixpkgs.nixlore.dev>
-In-Reply-To: <117873@nixpkgs.nixlore.dev>
-References: <117873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.manhole: 1.6.0 -> 1.7.0
+Date: Sat, 10 Apr 2021 03:53:03 +0000
+Message-ID: <117700.merged.1618026783@nixpkgs.nixlore.dev>
+In-Reply-To: <117700@nixpkgs.nixlore.dev>
+References: <117700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117873#issuecomment-816965432
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117700
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117873` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- python39Packages.apkid
-
-  4 packages built:
-
-- apkid (python38Packages.apkid)
-- python38Packages.yara-python
-- python39Packages.yara-python
-- yara
+Merged into master as 9d426701347054f9468cf0a542f6d269b3adf6c6.
