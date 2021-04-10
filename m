@@ -1,31 +1,31 @@
 From: "Holger Peters" <holger.peters@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Add pyramid_tm to toplevel
-Date: Sat, 10 Apr 2021 10:42:30 +0000
-Message-ID: <119007.patch.ecaac9efc2c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Fix sha256
+Date: Sat, 10 Apr 2021 10:42:31 +0000
+Message-ID: <119007.patch.31edfb4d2e08@nixpkgs.nixlore.dev>
 In-Reply-To: <119007@nixpkgs.nixlore.dev>
 References: <119007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119007/commits/ecaac9efc2c2e7b8e0860a3164e36cc84a274882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119007/commits/31edfb4d2e08056e38ba62ade48d102ad47e6f5d
 X-GitHub-Login: HolgerPeters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/pyramid_tm/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 486a1b2c21ed..060bc4bc1067 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6234,6 +6234,8 @@ in {
+diff --git a/pkgs/development/python-modules/pyramid_tm/default.nix b/pkgs/development/python-modules/pyramid_tm/default.nix
+index 8d263dfec0e0..1350c9f1d5cf 100644
+--- a/pkgs/development/python-modules/pyramid_tm/default.nix
++++ b/pkgs/development/python-modules/pyramid_tm/default.nix
+@@ -12,7 +12,7 @@ buildPythonPackage rec {
  
-   pyramid_multiauth = callPackage ../development/python-modules/pyramid_multiauth { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "d176792a50eb015d7865b44bd9b24a7bd0489fa9a5cebbd17b9e05048cef9014";
++    sha256 = "5fd6d4ac9181a65ec54e5b280229ed6d8b3ed6a8f5a0bcff05c572751f086533";
+   };
  
-+  pyramid_tm = callPackage ../development/python-modules/pyramid_tm { };
-+
-   pyreadability = callPackage ../development/python-modules/pyreadability { };
- 
-   pyrealsense2 = toPythonModule (pkgs.librealsense.override {
+   propagatedBuildInputs = [ pyramid transaction setuptools ];
