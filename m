@@ -1,23 +1,23 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcpdump: 4.9.3 -> 4.99.0
-Date: Sat, 10 Apr 2021 11:56:29 +0000
-Message-ID: <119005.rc611036055@nixpkgs.nixlore.dev>
-In-Reply-To: <119005.rc611030587@nixpkgs.nixlore.dev>
-References: <119005@nixpkgs.nixlore.dev> <119005.rc611030587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gerbera: 1.7.0 -> 1.8.0
+Date: Sat, 10 Apr 2021 11:58:07 +0000
+Message-ID: <119000.c817125396@nixpkgs.nixlore.dev>
+In-Reply-To: <119000@nixpkgs.nixlore.dev>
+References: <119000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119005#discussion_r611036055
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119000#issuecomment-817125396
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/tcpdump/default.nix b/pkgs/tools/networking/tcpdump/default.nix
-> @@ -2,21 +2,13 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "tcpdump";
-> -  version = "4.9.3";
-> +  version = "4.9.99";
+Result of `nixpkgs-review pr 119000` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Hum yes I wanted to pull the 4.99.0 release not the non existing 4.9.99 :/
+  1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  1 package built:
+
+- gerbera
