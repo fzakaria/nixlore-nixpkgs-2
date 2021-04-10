@@ -1,20 +1,50 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sss123next" <sss123next@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioemonitor: init at 1.0.5
-Date: Sat, 10 Apr 2021 19:15:20 +0000
-Message-ID: <119074.c817189671@nixpkgs.nixlore.dev>
-In-Reply-To: <119074@nixpkgs.nixlore.dev>
-References: <119074@nixpkgs.nixlore.dev>
+Subject: nixpkgs-unstable broken on freebsd
+Date: Sat, 10 Apr 2021 19:20:21 +0000
+Message-ID: <119075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119074#issuecomment-817189671
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119075
+X-GitHub-Login: sss123next
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119074` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Describe the bug**
+nixpkgs-unstable broken on freebsd
+**To Reproduce**
+```
+nix-channel --add https://nixos.org/channels/nixpkgs-unstable
 
-  2 packages built:
+nix-channel --update                                          
+unpacking channels...
+created 1 symlinks in user environment
 
-- python38Packages.aioemonitor
-- python39Packages.aioemonitor
+nix-env -u
+error: attribute 'override' missing, at /nix/store/4s7yf9rm9mvlshn9akzhial01a7l92dg-nixpkgs-21.05pre281594.6fc2b7ecc2a/nixpkgs/pkgs/top-level/all-packages.nix:12380:5
+
+```
+**Expected behavior**
+usual nix operations
+
+**Additional context**
+nix built from ports tree
+```
+nix --version
+nix (Nix) 2.3.10
+
+nix-instantiate --eval --strict -E builtins.currentSystem
+"x86_64-freebsd"
+
+```
+**Notify maintainers**
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+nix-shell -p nix-info --run "nix-info -m"
+error: file 'nixpkgs' was not found in the Nix search path (add it using $NIX_PATH or -I), at (string):1:13
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/119075
