@@ -1,32 +1,55 @@
-From: "Joe Hermaszewski" <git@monoid.al>
+From: "colinxs" <colinxs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] services.postgresql: Improve example clarity
-Date: Sat, 10 Apr 2021 03:13:07 +0000
-Message-ID: <118952.patch.580d88efa0b0@nixpkgs.nixlore.dev>
-In-Reply-To: <118952@nixpkgs.nixlore.dev>
-References: <118952@nixpkgs.nixlore.dev>
+Subject: Generated neovim config breaks plugins (shouldn't enable filetype detection nor syntax highlighting)
+Date: Sat, 10 Apr 2021 03:19:08 +0000
+Message-ID: <118953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118952/commits/580d88efa0b0591d370f8204f462d2c40f84eb22
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118953
+X-GitHub-Login: colinxs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Although the quotes here aren't necessary, they may be if a user cargo-cults this example with a database name with hyphens (or other "unusual" characters).
----
- nixos/modules/services/databases/postgresql.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Describe the bug**
+The neovim module currently creates a config file containing `filetype indent plugin on | syn on` at the top, before any user config. This breaks the configuration of ftplugins like this:
+```
+" How it should be:
+let g:polyglot_disabled = ['sensible', 'nix']
+filetype indent plugin on | syn on
 
-diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-index 900185fbbdf7..ee8cdf2d285f 100644
---- a/nixos/modules/services/databases/postgresql.nix
-+++ b/nixos/modules/services/databases/postgresql.nix
-@@ -163,7 +163,7 @@ in
-               '';
-               example = literalExample ''
-                 {
--                  "DATABASE nextcloud" = "ALL PRIVILEGES";
-+                  "DATABASE \"nextcloud\"" = "ALL PRIVILEGES";
-                   "ALL TABLES IN SCHEMA public" = "ALL PRIVILEGES";
-                 }
-               '';
+" The current broken behavior (plugin loaded before config, so config is ignored)
+filetype indent plugin on | syn on
+let g:polyglot_disabled = ['sensible', 'nix']
+```
+
+**Expected behavior**
+I feel like the modules in home-manager shouldn't modify default program behavior when possible. That means removing the `filetype indent plugin on | syn on` line alogether and letting the user set it.
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+@manveru @rvolosatovs @ma27
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.8.0-7642-generic, Pop!_OS, 20.10`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(root): `"nixpkgs-21.05pre278688.c0e88185200"`
+ - nixpkgs: `/home/colinxs/.nix-defexpr/nixpkgs`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/118953
