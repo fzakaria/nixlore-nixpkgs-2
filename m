@@ -1,31 +1,75 @@
-From: "HolgerPeters" <HolgerPeters@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pyramid_tm: init at 2.4
-Date: Sat, 10 Apr 2021 10:42:27 +0000
-Message-ID: <119007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pikchr: init at unstable-2021-04-07
+Date: Sat, 10 Apr 2021 10:42:28 +0000
+Message-ID: <119006.patch.b1708d4cb512@nixpkgs.nixlore.dev>
+In-Reply-To: <119006@nixpkgs.nixlore.dev>
+References: <119006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119007
-X-GitHub-Login: HolgerPeters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119006/commits/b1708d4cb512e5cedcdfbafe30db5f1f19b0da8c
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119007
-base-commit: f4af2f267a4a2e47277078e498b69400b6859478
+ pkgs/tools/graphics/pikchr/default.nix | 36 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/tools/graphics/pikchr/default.nix
+
+diff --git a/pkgs/tools/graphics/pikchr/default.nix b/pkgs/tools/graphics/pikchr/default.nix
+new file mode 100644
+index 000000000000..9b06d0629138
+--- /dev/null
++++ b/pkgs/tools/graphics/pikchr/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, stdenv
++, fetchurl
++}:
++
++stdenv.mkDerivation {
++  pname = "pikchr";
++  version = "unstable-2021-04-07";
++
++  src = fetchurl {
++    url = "https://pikchr.org/home/tarball/90b6d5b4a3834ff0/pikchr.tar.gz";
++    sha256 = "1cqpnljy12gl82rcbb7mwhgv9szcliwkbwwh67hzdv020h1scxym";
++  };
++
++  # can't open generated html files
++  postPatch = ''
++    substituteInPlace Makefile --replace open "test -f"
++  '';
++
++  installPhase = ''
++    install -Dm755 pikchr $out/bin/pikchr
++    install -Dm755 pikchr.out $out/lib/pikchr.o
++    install -Dm644 pikchr.h $out/include/pikchr.h
++  '';
++
++  doCheck = true;
++  checkTarget = "test";
++
++  meta = with lib; {
++    description = "A PIC-like markup language for diagrams in technical documentation";
++    homepage = "https://pikchr.org";
++    license = licenses.bsd0;
++    maintainers = with maintainers; [ fgaz ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 74ec2651b48f..53b582769513 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -859,6 +859,8 @@ in
+ 
+   nimmm = callPackage ../applications/terminal-emulators/nimmm { };
+ 
++  pikchr = callPackage ../tools/graphics/pikchr { };
++
+   roxterm = callPackage ../applications/terminal-emulators/roxterm { };
+ 
+   rxvt = callPackage ../applications/terminal-emulators/rxvt { };
