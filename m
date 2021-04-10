@@ -1,38 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coordgenlibs: 2.0.2 -> 2.0.3
-Date: Sat, 10 Apr 2021 07:21:23 +0000
-Message-ID: <118973.patch.f8b50175c6d9@nixpkgs.nixlore.dev>
-In-Reply-To: <118973@nixpkgs.nixlore.dev>
-References: <118973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox/wrapper.nix: Fixed issue #118860
+Date: Sat, 10 Apr 2021 07:22:12 +0000
+Message-ID: <118900.c817093064@nixpkgs.nixlore.dev>
+In-Reply-To: <118900@nixpkgs.nixlore.dev>
+References: <118900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118973/commits/f8b50175c6d9e186b67409fbd0cba062993ae62f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118900#issuecomment-817093064
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/coordgenlibs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> So semantically this looks good to me, but I find the indentation a bit confusing as is. Could you improve that maybe while touching the file?
 
-diff --git a/pkgs/development/libraries/coordgenlibs/default.nix b/pkgs/development/libraries/coordgenlibs/default.nix
-index 3121741ca024..9dcfb79f3e3b 100644
---- a/pkgs/development/libraries/coordgenlibs/default.nix
-+++ b/pkgs/development/libraries/coordgenlibs/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "coordgenlibs";
--  version = "2.0.2";
-+  version = "2.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "schrodinger";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-BcDqrOotqRPMnzvfjzbeCf8gT3yQzKihywKrpah1D7w=";
-+    sha256 = "sha256-uperQnJ1Q+s15pAlg/f4XR5VJI484ygZ0F6pMvcVDv8=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+How do you think it could be improved? I was about to merge this.
