@@ -1,31 +1,84 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] spotdl: 3.5.0 -> 3.5.1
-Date: Sat, 10 Apr 2021 13:43:27 +0000
-Message-ID: <119035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pytest-subprocess: init at 1.0.1
+Date: Sat, 10 Apr 2021 13:43:28 +0000
+Message-ID: <119035.patch.c69e6e52e8e9@nixpkgs.nixlore.dev>
+In-Reply-To: <119035@nixpkgs.nixlore.dev>
+References: <119035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119035/commits/c69e6e52e8e9be2ae5f2de85c9698e030ca2d70a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119035
-base-commit: b596339ee05d1191e9ccdce3f3dd41de01334103
+ .../pytest-subprocess/default.nix             | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-subprocess/default.nix
+
+diff --git a/pkgs/development/python-modules/pytest-subprocess/default.nix b/pkgs/development/python-modules/pytest-subprocess/default.nix
+new file mode 100644
+index 000000000000..d0c54c1acfb4
+--- /dev/null
++++ b/pkgs/development/python-modules/pytest-subprocess/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, pytest
++, pytestCheckHook
++, docutils
++, pygments
++}:
++
++buildPythonPackage rec {
++  pname = "pytest-subprocess";
++  version = "1.0.1";
++
++  disabled = pythonOlder "3.4";
++
++  src = fetchFromGitHub {
++    owner = "aklajnert";
++    repo = "pytest-subprocess";
++    rev = version;
++    sha256 = "16ghwyv1vy45dd9cysjvcvvpm45958x071id2qrvgaziy2j6yx3j";
++  };
++
++  buildInputs = [
++    pytest
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    docutils
++    pygments
++  ];
++
++  disabledTests = [
++    "test_multiple_wait" # https://github.com/aklajnert/pytest-subprocess/issues/36
++  ];
++
++  meta = with lib; {
++    description = "A plugin to fake subprocess for pytest";
++    homepage = "https://github.com/aklajnert/pytest-subprocess";
++    changelog = "https://github.com/aklajnert/pytest-subprocess/blob/${version}/HISTORY.rst";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9010d78e57c6..7166c715d545 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5198,6 +5198,8 @@ in {
+ 
+   pyshark = callPackage ../development/python-modules/pyshark { };
+ 
++  pytest-subprocess = callPackage ../development/python-modules/pytest-subprocess { };
++
+   python-codon-tables = callPackage ../development/python-modules/python-codon-tables { };
+ 
+   python-csxcad = callPackage ../development/python-modules/python-csxcad { };
