@@ -1,38 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdu: 4.9.1 -> 4.10.0
-Date: Sat, 10 Apr 2021 09:47:21 +0000
-Message-ID: <118999.patch.4ff6c83f2d4d@nixpkgs.nixlore.dev>
-In-Reply-To: <118999@nixpkgs.nixlore.dev>
-References: <118999@nixpkgs.nixlore.dev>
+Subject: Re: chromium fails to build on nixpkgs master
+Date: Sat, 10 Apr 2021 09:48:24 +0000
+Message-ID: <118931.c817109646@nixpkgs.nixlore.dev>
+In-Reply-To: <118931@nixpkgs.nixlore.dev>
+References: <118931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118999/commits/4ff6c83f2d4d73853afd36c8d57e39aa9a2a449b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118931#issuecomment-817109646
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/gdu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for the report! Yes, https://github.com/NixOS/nixpkgs/commit/780fa5556a686076196e66aea0df62be0254f44d should've caused this as libva 2.11.0 added the "LibVA Protected Content API" (DRM :o). Not sure how this slipped through staging-next (don't we have the `tested` jobset there as well?).
 
-diff --git a/pkgs/tools/system/gdu/default.nix b/pkgs/tools/system/gdu/default.nix
-index 839c48c320a4..c9479dca9065 100644
---- a/pkgs/tools/system/gdu/default.nix
-+++ b/pkgs/tools/system/gdu/default.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "gdu";
--  version = "4.9.1";
-+  version = "4.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "dundee";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-blvnwsmcHf0yH2C/NUCsVQECIH4SI0BTNiMzCuNd0H0=";
-+    sha256 = "sha256-qYxWjvXGaygoe88muQmQWlDJfM04wqxHy8+l7KO688U=";
-   };
- 
-   vendorSha256 = "sha256-QiO5p0x8kmIN6f0uYS0IR2MlWtRYTHeZpW6Nmupjias=";
+Anyway, I see the following options:
+- Override libva for Chromium to keep using 2.10.0 until Chromium M90 is released in a few days (I think https://github.com/chromium/chromium/commit/e0b362edd9b49143b89fc76c4a31dd5603b6fbd0 should fix it for M90)
+- Use the following patch from Arch Linux: https://github.com/archlinux/svntogit-packages/blob/61b0ab526d2aa3c62fa20bb756461ca9a482f6c6/trunk/chromium-fix-libva-redef.patch
