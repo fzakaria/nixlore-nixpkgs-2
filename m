@@ -1,42 +1,35 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octant-desktop: 0.18.0 -> 0.19.0
-Date: Sun, 11 Apr 2021 09:28:30 +0000
-Message-ID: <119118.patch.2ae947c401ec@nixpkgs.nixlore.dev>
-In-Reply-To: <119118@nixpkgs.nixlore.dev>
-References: <119118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mozjpeg: 3.3.1 -> 4.0.3
+Date: Sun, 11 Apr 2021 09:30:48 +0000
+Message-ID: <119117.c817277843@nixpkgs.nixlore.dev>
+In-Reply-To: <119117@nixpkgs.nixlore.dev>
+References: <119117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119118/commits/2ae947c401ece12823ef26f86af68c4e60e84939
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119117#issuecomment-817277843
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/octant/desktop.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 119117` at 7c0db9fb run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/octant/desktop.nix b/pkgs/applications/networking/cluster/octant/desktop.nix
-index 0f43e29e6283..5917d9ce0335 100644
---- a/pkgs/applications/networking/cluster/octant/desktop.nix
-+++ b/pkgs/applications/networking/cluster/octant/desktop.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "octant-desktop";
--  version = "0.18.0";
-+  version = "0.19.0";
-   name = "${pname}-${version}";
- 
-   inherit (stdenv.hostPlatform) system;
-@@ -15,8 +15,8 @@ let
-   src = fetchurl {
-     url = "https://github.com/vmware-tanzu/octant/releases/download/v${version}/Octant-${version}.${suffix}";
-     sha256 = {
--      x86_64-linux = "sha256-sQxplTJ3xfHELepx+t7FtMpPTxTDoqTAL8oUz4sLaW0=";
--      x86_64-darwin = "sha256-ov9j+SgGXCwUjQaX3eCxVvPwPgUIwtHJ6Lmx2crOfIM=";
-+      x86_64-linux = "sha256-1XFb0zuyOy8XEUd9hoexItjq4assuWlWIzqw7pZxHx0=";
-+      x86_64-darwin = "sha256-e3v5BFX7wnx4sAQrOq+dBIDVPJYzQZKKvKjSX+dis2U=";
-     }.${system};
-   };
- 
+  3 packages built successfully:
+
+- avocode
+- jpeg-archive
+- mozjpeg
+
+--------
+
+Result of `nixpkgs-review pr 119117` at 7c0db9fb run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- image_optim
+
+  3 packages built successfully:
+
+- avocode
+- jpeg-archive
+- mozjpeg
