@@ -1,36 +1,82 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.nexia: init at 0.9.6
-Date: Sun, 11 Apr 2021 13:43:58 +0000
-Message-ID: <119139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.nexia: init at 0.9.6
+Date: Sun, 11 Apr 2021 13:43:59 +0000
+Message-ID: <119139.patch.a9dc1be62f02@nixpkgs.nixlore.dev>
+In-Reply-To: <119139@nixpkgs.nixlore.dev>
+References: <119139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119139/commits/a9dc1be62f02910641f165b7fd54f6f3522c6e7e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python module for Nexia thermostats
-
-https://github.com/bdraco/nexia
-
-This is a future Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119139
-base-commit: 7e736eb80c2430d29e8b6c15898f1eedae0615dc
+ .../python-modules/nexia/default.nix          | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/nexia/default.nix
+
+diff --git a/pkgs/development/python-modules/nexia/default.nix b/pkgs/development/python-modules/nexia/default.nix
+new file mode 100644
+index 000000000000..dbd1c798a3f7
+--- /dev/null
++++ b/pkgs/development/python-modules/nexia/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++, pythonOlder
++, requests
++, requests-mock
++}:
++
++buildPythonPackage rec {
++  pname = "nexia";
++  version = "0.9.6";
++  disabled = pythonOlder "3.5";
++
++  src = fetchFromGitHub {
++    owner = "bdraco";
++    repo = pname;
++    rev = version;
++    sha256 = "1k8h1p2zqm8gghff03jh8q3zik7jw2l686cyyg36r3qrgz6zi19q";
++  };
++
++  propagatedBuildInputs = [
++    requests
++  ];
++
++  checkInputs = [
++    requests-mock
++    pytestCheckHook
++  ];
++
++  postPatch = ''
++    substituteInPlace setup.py --replace '"pytest-runner",' ""
++  '';
++
++  pythonImportsCheck = [ "nexia" ];
++
++  meta = with lib; {
++    description = "Python module for Nexia thermostats";
++    homepage = "https://github.com/bdraco/nexia";
++    license = with licenses; [ asl20 ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 68832d87e9bf..0f554126ad07 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4608,6 +4608,8 @@ in {
+ 
+   nevow = callPackage ../development/python-modules/nevow { };
+ 
++  nexia = callPackage ../development/python-modules/nexia { };
++
+   nghttp2 = (toPythonModule (pkgs.nghttp2.override {
+     inherit (self) python cython setuptools;
+     inherit (pkgs) ncurses;
