@@ -1,33 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.pytest-randomly: 3.5.0 -> 3.6.0
-Date: Sun, 11 Apr 2021 21:11:28 +0000
-Message-ID: <118588.rc611246649@nixpkgs.nixlore.dev>
-In-Reply-To: <118588.rc610066935@nixpkgs.nixlore.dev>
-References: <118588@nixpkgs.nixlore.dev> <118588.rc610066935@nixpkgs.nixlore.dev>
+Date: Sun, 11 Apr 2021 21:12:03 +0000
+Message-ID: <118588.r633054040@nixpkgs.nixlore.dev>
+In-Reply-To: <118588@nixpkgs.nixlore.dev>
+References: <118588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118588#discussion_r611246649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118588#pullrequestreview-633054040
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/backports-entry-points-selectable/default.nix b/pkgs/development/python-modules/backports-entry-points-selectable/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    importlib-metadata
-> +  ];
-> +
-> +  checkInputs = [
-> +    pytestCheckHook
-> +  ];
-> +
-> +  meta = with lib; {
+Changes requested.
 
-> pkgutil is a standard library?
-
-not in nixos.
-
-> Also this has an enabled test suite.
-
-Adding a pythonImportsCheck doesn't hurt and could show a missing setuptools.
+~~Package is missing setuptools which is not part of the default python.~~
