@@ -1,41 +1,47 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] irssi: 1.2.2 -> 1.2.3
-Date: Sun, 11 Apr 2021 18:00:06 +0000
-Message-ID: <119173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] irssi: 1.2.2 -> 1.2.3
+Date: Sun, 11 Apr 2021 18:00:07 +0000
+Message-ID: <119173.patch.4227c6c9d8a6@nixpkgs.nixlore.dev>
+In-Reply-To: <119173@nixpkgs.nixlore.dev>
+References: <119173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119173/commits/4227c6c9d8a6449755dad1aef54cf9337378e8bf
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Release notes:
 https://github.com/irssi/irssi/releases/tag/1.2.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- irssi
-- irssi_fish
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119173
-base-commit: a6558e810fcd5e8a8deaeccee7ecb7281f29c345
+ pkgs/applications/networking/irc/irssi/default.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/networking/irc/irssi/default.nix b/pkgs/applications/networking/irc/irssi/default.nix
+index 7c9714b3555a..7a4fc703dd77 100644
+--- a/pkgs/applications/networking/irc/irssi/default.nix
++++ b/pkgs/applications/networking/irc/irssi/default.nix
+@@ -1,19 +1,12 @@
+-{ lib, stdenv, fetchurl, fetchpatch, pkg-config, ncurses, glib, openssl, perl, libintl, libgcrypt, libotr }:
++{ lib, stdenv, fetchurl, pkg-config, ncurses, glib, openssl, perl, libintl, libgcrypt, libotr }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "irssi";
+-  version = "1.2.2";
++  version = "1.2.3";
+ 
+   src = fetchurl {
+     url = "https://github.com/irssi/irssi/releases/download/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "0g2nxazn4lszmd6mf1s36x5ablk4999g1qx7byrnvgnjsihjh62k";
+-  };
+-
+-  # Fix irssi on GLib >2.62 input being stuck after entering a NUL byte
+-  # See https://github.com/irssi/irssi/issues/1180 - remove after next update.
+-  patches = fetchpatch {
+-    url = "https://github.com/irssi/irssi/releases/download/1.2.2/glib-2-63.patch";
+-    sha256 = "1ad1p7395n8dfmv97wrf751wwzgncqfh9fp27kq5kfdvh661da1i";
++    sha256 = "09cwz5ff1i5lp35qhhmw6kbw5dwcn9pl16gpzkc92xg5sx3bgjr9";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
