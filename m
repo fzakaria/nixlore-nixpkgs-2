@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pythonegardia: init at 1.0.40
-Date: Sun, 11 Apr 2021 21:10:30 +0000
-Message-ID: <119131.merged.1618175430@nixpkgs.nixlore.dev>
-In-Reply-To: <119131@nixpkgs.nixlore.dev>
-References: <119131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: add option rejectSSL exposing ssl_reject_handshake
+Date: Sun, 11 Apr 2021 21:12:44 +0000
+Message-ID: <119186.rc611246756@nixpkgs.nixlore.dev>
+In-Reply-To: <119186.rc611245638@nixpkgs.nixlore.dev>
+References: <119186@nixpkgs.nixlore.dev> <119186.rc611245638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119131
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119186#discussion_r611246756
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4c333baa481fd0c039d3bff6c90ec6ff2448339.
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -745,20 +748,28 @@ in
+> [...]
+> 
+>        {
+> -        assertion = all (conf: with conf;
+> -          !(addSSL && (onlySSL || enableSSL)) &&
+> -          !(forceSSL && (onlySSL || enableSSL)) &&
+> -          !(addSSL && forceSSL)
+> +        assertion = all (host: with host;
+> +          count id [ addSSL (onlySSL || enableSSL) forceSSL rejectSSL ] <= 1
+
+Actually not sure I agree with this one. Did you really mean to merge the first two lines but not the third?
