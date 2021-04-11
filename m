@@ -1,83 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pycognito: 0.1.5 -> 2021.03.1
-Date: Sun, 11 Apr 2021 08:15:47 +0000
-Message-ID: <119109.patch.c1f31aaf22d7@nixpkgs.nixlore.dev>
-In-Reply-To: <119109@nixpkgs.nixlore.dev>
-References: <119109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nixos/peertube: init service
+Date: Sun, 11 Apr 2021 08:16:28 +0000
+Message-ID: <119110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119109/commits/c1f31aaf22d75dd6e2b1cfa3d82bcce8b9ad5d00
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pycognito/default.nix      | 23 +++++++++----------
- 1 file changed, 11 insertions(+), 12 deletions(-)
+###### Motivation for this change
+Add only peertube service without package.
+Updating service configuration from this PR - https://github.com/NixOS/nixpkgs/pull/106492
 
-diff --git a/pkgs/development/python-modules/pycognito/default.nix b/pkgs/development/python-modules/pycognito/default.nix
-index 511df9f07f55..797da43352df 100644
---- a/pkgs/development/python-modules/pycognito/default.nix
-+++ b/pkgs/development/python-modules/pycognito/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , boto3
- , buildPythonPackage
--, cryptography
- , envs
- , fetchFromGitHub
- , isPy27
-@@ -13,20 +12,16 @@
- 
- buildPythonPackage rec {
-   pname = "pycognito";
--  version = "0.1.5";
-+  version = "2021.03.1";
-+  disabled = isPy27;
- 
-   src = fetchFromGitHub {
-     owner = "pvizeli";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-RJeHPCTuaLN+zB0N0FGt4qrTI6++1ks5iBn64Cx0Psc=";
-+    sha256 = "sha256-V3R6i1/FZrjcfRqJhczjURr/+x++iCvZ3aCK9wdEL1A=";
-   };
- 
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace 'python-jose[cryptography]' 'python-jose'
--  '';
--
-   propagatedBuildInputs = [
-     boto3
-     envs
-@@ -34,20 +29,24 @@ buildPythonPackage rec {
-     requests
-   ];
- 
--  disabled = isPy27;
--
-   checkInputs = [
-     mock
-     pytestCheckHook
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace 'python-jose[cryptography]' 'python-jose'
-+  '';
-+
-   pytestFlagsArray = [ "tests.py" ];
-+
-   pythonImportsCheck = [ "pycognito" ];
- 
-   meta = with lib; {
-     description = "Python class to integrate Boto3's Cognito client so it is easy to login users. With SRP support";
--    homepage = "https://GitHub.com/pvizeli/pycognito";
-+    homepage = "https://github.com/pvizeli/pycognito";
-     license = licenses.asl20;
--    maintainers = [ maintainers.mic92 ];
-+    maintainers = with maintainers; [ mic92 ];
-   };
- }
+cc @stevenroose @mohe2015 @matthiasbeyer @aanderse @Mic92
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119110
+base-commit: 10b4ad0f72c1bbfff52f43181793d0370fd75601
