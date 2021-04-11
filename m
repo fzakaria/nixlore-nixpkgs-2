@@ -1,27 +1,33 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/peertube: init service
-Date: Sun, 11 Apr 2021 18:15:38 +0000
-Message-ID: <119110.rc611226122@nixpkgs.nixlore.dev>
-In-Reply-To: <119110.rc611217462@nixpkgs.nixlore.dev>
-References: <119110@nixpkgs.nixlore.dev> <119110.rc611217462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ccache: 4.2 -> 4.2.1
+Date: Sun, 11 Apr 2021 18:15:41 +0000
+Message-ID: <119176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#discussion_r611226122
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119176
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
-> @@ -0,0 +1,355 @@
-> [...]
-> +          cat > /var/lib/peertube/config/local.yaml <<EOF
-> +          ${lib.optionalString ((!databaseActuallyCreateLocally) && (cfg.database.passwordFile != null)) ''
-> +          database:
-> +            password: '$(cat ${cfg.database.passwordFile})'
-> +          ''}
-> +          ${lib.optionalString ((redisActuallyCreateLocally) && (cfg.redis.passwordFile == null)) ''
-> +          redis:
-> +            hostname:
+###### Motivation for this change
+Update to the latest version: https://github.com/ccache/ccache/releases/tag/v4.2.1
 
-The default value `hostname: 'localhost'` has a higher priority than `socket: '/run/redis/redis.sock'`. The value `hostname:` need to clear.
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+@r-burns @veprbl
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119176
+base-commit: df57532baf20c5cff73411f56d47befb51834866
