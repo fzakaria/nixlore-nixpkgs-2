@@ -1,31 +1,48 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] anki-bin: 2.1.40 -> 2.1.43
-Date: Sun, 11 Apr 2021 12:45:47 +0000
-Message-ID: <119134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anki-bin: 2.1.40 -> 2.1.43
+Date: Sun, 11 Apr 2021 12:45:48 +0000
+Message-ID: <119134.patch.45ad2b290f06@nixpkgs.nixlore.dev>
+In-Reply-To: <119134@nixpkgs.nixlore.dev>
+References: <119134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119134/commits/45ad2b290f06732b137d5a7371ce5032357efa57
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119134
-base-commit: 7e736eb80c2430d29e8b6c15898f1eedae0615dc
+ pkgs/games/anki/bin.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/games/anki/bin.nix b/pkgs/games/anki/bin.nix
+index f5677b142e28..54e1646fcae5 100644
+--- a/pkgs/games/anki/bin.nix
++++ b/pkgs/games/anki/bin.nix
+@@ -3,14 +3,14 @@
+ let
+   pname = "anki-bin";
+   # Update hashes for both Linux and Darwin!
+-  version = "2.1.40";
++  version = "2.1.43";
+ 
+   unpacked = stdenv.mkDerivation {
+     inherit pname version;
+ 
+     src = fetchurl {
+       url = "https://github.com/ankitects/anki/releases/download/${version}/anki-${version}-linux.tar.bz2";
+-      sha256 = "0zcvjm0dv3mjln2npv415yfaa1fykif738qkis52x3pq1by2aiam";
++      sha256 = "0kadv3fxi76h7xxmb4lckkgcwiv0b7cn630l62dxa2abxibans29";
+     };
+ 
+     installPhase = ''
+@@ -49,7 +49,7 @@ if stdenv.isLinux then buildFHSUserEnv (appimageTools.defaultFhsEnvArgs // {
+ 
+   src = fetchurl {
+     url = "https://github.com/ankitects/anki/releases/download/${version}/anki-${version}-mac.dmg";
+-    sha256 = "14f0sp9h963qix4wa0kg7z8a2nhch9aybv736rm55aqk6mady6vi";
++    sha256 = "0vvgiybq1ygq7cly1r4ircgzg2cpprindr7nnlbnrmandjy2kw49";
+   };
+ 
+   nativeBuildInputs = [ undmg ];
