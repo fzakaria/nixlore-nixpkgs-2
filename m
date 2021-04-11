@@ -1,60 +1,31 @@
-From: "Matthieu Coudron" <mcoudron@hotmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] addressing reviews
-Date: Sun, 11 Apr 2021 19:03:46 +0000
-Message-ID: <119182.patch.bb72b1c9e600@nixpkgs.nixlore.dev>
-In-Reply-To: <119182@nixpkgs.nixlore.dev>
-References: <119182@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_cudatext:_1.129.3_=E2=86=92_1.131.0?=
+Date: Sun, 11 Apr 2021 19:04:43 +0000
+Message-ID: <119183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119182/commits/bb72b1c9e600b61878d8b3f1a20459affb798c2c
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119183
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/scripts/pluginupdate.py | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+###### Motivation for this change
+[Changelog](https://cudatext.github.io/history.txt)
 
-diff --git a/maintainers/scripts/pluginupdate.py b/maintainers/scripts/pluginupdate.py
-index 4b68b41c8949..e7a183952b08 100644
---- a/maintainers/scripts/pluginupdate.py
-+++ b/maintainers/scripts/pluginupdate.py
-@@ -461,9 +461,8 @@ def parse_args(editor: Editor):
-         help="Number of concurrent processes to spawn.",
-     )
-     parser.add_argument(
--        "--no-commit", "-n", action="store_false", default=True,
--        dest="autocommit",
--        help="Wether to autocommit"
-+        "--no-commit", "-n", action="store_true", default=False,
-+        help="Whether to autocommit changes"
-     )
-     return parser.parse_args()
- 
-@@ -510,12 +509,14 @@ def update_plugins(editor: Editor):
-     redirects = update()
-     rewrite_input(args.input_file, editor.deprecated, redirects)
- 
--    if args.autocommit:
-+    autocommit = not args.no_commit
-+
-+    if autocommit:
-         commit(nixpkgs_repo, f"{editor.name}Plugins: update", [args.outfile])
- 
-     if redirects:
-         update()
--        if args.autocommit:
-+        if autocommit:
-             commit(
-                 nixpkgs_repo,
-                 f"{editor.name}Plugins: resolve github repository redirects",
-@@ -526,7 +527,7 @@ def update_plugins(editor: Editor):
-         rewrite_input(args.input_file, editor.deprecated, append=(plugin_line + "\n",))
-         update()
-         plugin = fetch_plugin_from_pluginline(plugin_line)
--        if args.autocommit:
-+        if autocommit:
-             commit(
-                 nixpkgs_repo,
-                 "{editor}Plugins.{name}: init at {version}".format(
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119183
+base-commit: df57532baf20c5cff73411f56d47befb51834866
