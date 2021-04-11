@@ -1,61 +1,254 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libselinux: fix build without python
-Date: Sun, 11 Apr 2021 02:37:04 +0000
-Message-ID: <119090.c817237123@nixpkgs.nixlore.dev>
-In-Reply-To: <119090@nixpkgs.nixlore.dev>
-References: <119090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.poetry: 1.1.4 -> 1.1.5
+Date: Sun, 11 Apr 2021 02:38:21 +0000
+Message-ID: <119091.c817237254@nixpkgs.nixlore.dev>
+In-Reply-To: <119091@nixpkgs.nixlore.dev>
+References: <119091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119090#issuecomment-817237123
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119091#issuecomment-817237254
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119090` at c04482ce run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 119091` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  796 packages marked as broken and skipped:
+  8 packages marked as broken and skipped:
 
-- adobe-reader
-- adoptopenjdk-hotspot-bin-13
-- adoptopenjdk-hotspot-bin-14
-- adoptopenjdk-jre-hotspot-bin-13
-- adoptopenjdk-jre-hotspot-bin-14
-- adoptopenjdk-jre-openj9-bin-13
-- adoptopenjdk-jre-openj9-bin-14
-- adoptopenjdk-openj9-bin-13
-- adoptopenjdk-openj9-bin-14
-- agdaPackages.iowa-stdlib
-- ...
+- python38Packages.optuna
+- python38Packages.pymc3
+- python38Packages.shap
+- python38Packages.skorch
+- python38Packages.textacy
+- python39Packages.optuna
+- python39Packages.skorch
+- python39Packages.textacy
 
-  11177 packages skipped due to time constraints:
+  5 packages failed to build:
 
-- AusweisApp2
-- DisnixWebService
-- EBTKS
-- EmptyEpsilon
-- Fabric (python38Packages.Fabric)
-- MIDIVisualizer
-- MMA
-- OSCAR
-- OVMF
-- OVMF-CSM
-- ...
+- apache-airflow
+- python38Packages.pywick
+- python38Packages.transformers
+- python39Packages.pywick
+- python39Packages.transformers
 
-  2 packages built successfully:
+  217 packages built:
 
-- python38Packages.libselinux
-- python39Packages.libselinux
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/os-specific/linux/libsepol/default.nix:37:5:
-```
-   |
-37 |     license = lib.licenses.gpl2;
-   |     ^
-```
+- aiodnsbrute
+- ansible-lint (python38Packages.ansible-lint)
+- archivy
+- backblaze-b2
+- check_systemd
+- checkov
+- cmake-language-server
+- conan
+- deja-dup
+- dpt-rp1-py
+- duplicity
+- duply
+- evdevremapkeys
+- evillimiter
+- ffmpeg-normalize
+- gdown (python38Packages.gdown)
+- gnome-keysign
+- home-assistant
+- jellyfin-mpv-shim
+- jrnl
+- kaggle (python38Packages.kaggle)
+- keepkey_agent (python38Packages.keepkey_agent)
+- ldeep
+- ledger_agent (python38Packages.ledger_agent)
+- lexicon
+- lieer
+- luigi
+- magic-wormhole (python38Packages.magic-wormhole)
+- manim
+- mathlibtools (python38Packages.mathlibtools)
+- mnemosyne
+- noto-fonts-emoji
+- nrfutil
+- ocrmypdf
+- papis (python38Packages.papis)
+- past-time
+- piston-cli
+- plex-mpv-shim
+- python38Packages.afdko
+- python38Packages.aioeafm
+- python38Packages.aioguardian
+- python38Packages.aiohomekit
+- python38Packages.aiosmb
+- python38Packages.aioswitcher
+- python38Packages.ansible-kernel
+- python38Packages.ansible-runner
+- python38Packages.aria2p
+- python38Packages.b2sdk
+- python38Packages.backoff
+- python38Packages.baselines
+- python38Packages.censys
+- python38Packages.cirq
+- python38Packages.datasets
+- python38Packages.datashader
+- python38Packages.dipy
+- python38Packages.dnachisel
+- python38Packages.enrich
+- python38Packages.genome-collector
+- python38Packages.gradient
+- python38Packages.gradient-utils
+- python38Packages.graphtage
+- python38Packages.gtts
+- python38Packages.holoviews
+- python38Packages.huggingface-hub
+- python38Packages.hvplot
+- python38Packages.hyperopt
+- python38Packages.hypothesis-auto
+- python38Packages.ignite
+- python38Packages.intake
+- python38Packages.internetarchive
+- python38Packages.labelbox
+- python38Packages.libagent
+- python38Packages.lsassy
+- python38Packages.mesa
+- python38Packages.moviepy
+- python38Packages.msldap
+- python38Packages.myfitnesspal
+- python38Packages.myjwt
+- python38Packages.nagiosplugin
+- python38Packages.nbsmoke
+- python38Packages.ndjson
+- python38Packages.nltk
+- python38Packages.nototools
+- python38Packages.panel
+- python38Packages.papermill
+- python38Packages.parfive
+- python38Packages.perfplot
+- python38Packages.plexapi
+- python38Packages.poetry
+- python38Packages.proglog
+- python38Packages.pyairnow
+- python38Packages.pyppeteer
+- python38Packages.pypykatz
+- python38Packages.pyro-ppl
+- python38Packages.pysnow
+- python38Packages.python-daemon
+- python38Packages.python-miio
+- python38Packages.python-mpv-jsonipc
+- python38Packages.pytorch-lightning
+- python38Packages.pytorch-metric-learning
+- python38Packages.questionary
+- python38Packages.rbtools
+- python38Packages.rich
+- python38Packages.rising
+- python38Packages.roombapy
+- python38Packages.sacremoses
+- python38Packages.salmon-mail
+- python38Packages.spacy
+- staticjinja (python38Packages.staticjinja)
+- python38Packages.sunpy
+- python38Packages.surepy
+- python38Packages.teslajsonpy
+- python38Packages.thinc
+- python38Packages.tinydb
+- python38Packages.toggl-cli
+- python38Packages.toonapi
+- python38Packages.tqdm
+- trezor_agent (python38Packages.trezor_agent)
+- python38Packages.tubeup
+- python38Packages.twine
+- python38Packages.url-normalize
+- python38Packages.wled
+- python39Packages.afdko
+- python39Packages.aioeafm
+- python39Packages.aiosmb
+- python39Packages.aioswitcher
+- python39Packages.ansible-kernel
+- python39Packages.ansible-lint
+- python39Packages.ansible-runner
+- python39Packages.b2sdk
+- python39Packages.backoff
+- python39Packages.baselines
+- python39Packages.censys
+- python39Packages.cirq
+- python39Packages.datasets
+- python39Packages.dipy
+- python39Packages.dnachisel
+- python39Packages.enrich
+- python39Packages.gdown
+- python39Packages.genome-collector
+- python39Packages.gradient
+- python39Packages.gradient-utils
+- python39Packages.graphtage
+- python39Packages.gtts
+- python39Packages.holoviews
+- python39Packages.huggingface-hub
+- python39Packages.hvplot
+- python39Packages.hyperopt
+- python39Packages.hypothesis-auto
+- python39Packages.ignite
+- python39Packages.intake
+- python39Packages.internetarchive
+- python39Packages.kaggle
+- python39Packages.keepkey_agent
+- python39Packages.labelbox
+- python39Packages.ledger_agent
+- python39Packages.libagent
+- python39Packages.lsassy
+- python39Packages.magic-wormhole
+- python39Packages.mathlibtools
+- python39Packages.mesa
+- python39Packages.moviepy
+- python39Packages.msldap
+- python39Packages.myfitnesspal
+- python39Packages.myjwt
+- python39Packages.nagiosplugin
+- python39Packages.nbsmoke
+- python39Packages.ndjson
+- python39Packages.nltk
+- python39Packages.nototools
+- python39Packages.panel
+- python39Packages.papermill
+- python39Packages.papis
+- python39Packages.parfive
+- python39Packages.perfplot
+- python39Packages.plexapi
+- python39Packages.poetry
+- python39Packages.proglog
+- python39Packages.pyairnow
+- python39Packages.pyppeteer
+- python39Packages.pypykatz
+- python39Packages.pyro-ppl
+- python39Packages.pysnow
+- python39Packages.python-daemon
+- python39Packages.python-miio
+- python39Packages.python-mpv-jsonipc
+- python39Packages.pytorch-lightning
+- python39Packages.pytorch-metric-learning
+- python39Packages.questionary
+- python39Packages.rbtools
+- python39Packages.rich
+- python39Packages.rising
+- python39Packages.sacremoses
+- python39Packages.salmon-mail
+- python39Packages.spacy
+- python39Packages.staticjinja
+- python39Packages.sunpy
+- python39Packages.surepy
+- python39Packages.teslajsonpy
+- python39Packages.thinc
+- python39Packages.tinydb
+- python39Packages.toonapi
+- python39Packages.tqdm
+- python39Packages.trezor_agent
+- python39Packages.tubeup
+- python39Packages.twine
+- python39Packages.url-normalize
+- python39Packages.wled
+- r128gain
+- sacad
+- spotdl
+- tartube
+- theharvester
+- tinyprog
+- tts
+- twitter-color-emoji
+- urlwatch
