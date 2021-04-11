@@ -1,104 +1,74 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.cartopy: Use updated proj, fix tests and mark unbroken
-Date: Sun, 11 Apr 2021 17:05:39 +0000
-Message-ID: <119168.patch.fcacfa03dfca@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] proj_5: drop
+Date: Sun, 11 Apr 2021 17:05:40 +0000
+Message-ID: <119168.patch.6f9b4f5a2771@nixpkgs.nixlore.dev>
 In-Reply-To: <119168@nixpkgs.nixlore.dev>
 References: <119168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119168/commits/fcacfa03dfcac74abe6ffcf1842d0998bd901132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119168/commits/6f9b4f5a277196758b27f4b20736451f2c2184b6
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This outdated version of proj is not used anymore in the codebase. Drop
+it.
 ---
- .../python-modules/cartopy/default.nix        | 55 ++++++++++---------
- 1 file changed, 29 insertions(+), 26 deletions(-)
+ pkgs/development/libraries/proj/5.2.nix | 20 --------------------
+ pkgs/top-level/aliases.nix              |  1 +
+ pkgs/top-level/all-packages.nix         |  2 --
+ 3 files changed, 1 insertion(+), 22 deletions(-)
+ delete mode 100644 pkgs/development/libraries/proj/5.2.nix
 
-diff --git a/pkgs/development/python-modules/cartopy/default.nix b/pkgs/development/python-modules/cartopy/default.nix
-index 7e3e32067577..87eafc265501 100644
---- a/pkgs/development/python-modules/cartopy/default.nix
-+++ b/pkgs/development/python-modules/cartopy/default.nix
-@@ -1,10 +1,9 @@
--{ buildPythonPackage, lib, fetchPypi
--, pytest_4, filelock, mock, pep8
--, cython, isPy27
-+{ buildPythonPackage, lib, fetchPypi, fetchpatch
-+, pytestCheckHook, filelock, mock, pep8
-+, cython
- , six, pyshp, shapely, geos, numpy
- , gdal, pillow, matplotlib, pyepsg, pykdtree, scipy, owslib, fiona
--, xvfb_run
--, proj_5 # see https://github.com/SciTools/cartopy/pull/1252 for status on proj 6 support
-+, proj
- }:
- 
- buildPythonPackage rec {
-@@ -17,28 +16,16 @@ buildPythonPackage rec {
-     sha256 = "0d24fk0cbp29gmkysrwq05vry13swmwi3vx3cpcy04c0ixz33ykz";
-   };
- 
--  checkInputs = [ filelock mock pytest_4 pep8 ];
+diff --git a/pkgs/development/libraries/proj/5.2.nix b/pkgs/development/libraries/proj/5.2.nix
+deleted file mode 100644
+index ee76c668716c..000000000000
+--- a/pkgs/development/libraries/proj/5.2.nix
++++ /dev/null
+@@ -1,20 +0,0 @@
+-{ lib, stdenv, fetchurl }:
 -
--  # several tests require network connectivity: we disable them.
--  # also py2.7's tk is over-eager in trying to open an x display,
--  # so give it xvfb
--  checkPhase = let
--    maybeXvfbRun = lib.optionalString isPy27 "${xvfb_run}/bin/xvfb-run";
--  in ''
--    export HOME=$(mktemp -d)
--    ${maybeXvfbRun} pytest --pyargs cartopy \
--      -m "not network and not natural_earth" \
--      -k "not test_nightshade_image and not background_img"
--  '';
+-stdenv.mkDerivation {
+-  name = "proj-5.2.0";
 -
--  nativeBuildInputs = [
--    cython
--    geos # for geos-config
--    proj_5
-+  patches = [
-+    # Fix numpy-1.20 compatibility.  Will be part of 0.19.
-+    (fetchpatch {
-+      url = "https://github.com/SciTools/cartopy/commit/e663bbbef07989a5f8484a8f36ea9c07e61d14ce.patch";
-+      sha256 = "061kbjgzkc3apaz6sxy00pkgy3n9dxcgps5wzj4rglb5iy86n2kq";
-+    })
-   ];
+-  src = fetchurl {
+-    url = "https://download.osgeo.org/proj/proj-5.2.0.tar.gz";
+-    sha256 = "0q3ydh2j8qhwlxmnac72pg69rw2znbi5b6k5wama8qmwzycr94gg";
+-  };
+-
+-  doCheck = stdenv.is64bit;
+-
+-  meta = with lib; {
+-    description = "Cartographic Projections Library";
+-    homepage = "https://proj4.org";
+-    license = licenses.mit;
+-    platforms = platforms.linux ++ platforms.darwin;
+-    maintainers = with maintainers; [ vbgl ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 720d2dcdd9e2..0bc2c3248048 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -577,6 +577,7 @@ mapAliases ({
+   ppl-address-book = throw "ppl-address-book deprecated on 2019-05-02: abandoned by upstream.";
+   processing3 = processing; # added 2019-08-16
+   procps-ng = procps; # added 2018-06-08
++  proj_5 = throw "Proj-5 has been removed from nixpkgs, use proj instead."; # added 2021-04-12
+   prometheus-cups-exporter = throw "outdated and broken by design; removed by developer."; # added 2021-03-16
+   pygmentex = texlive.bin.pygmentex; # added 2019-12-15
+   pyload = throw "pyload has been removed from nixpkgs, as it was unmaintained."; # added 2021-03-21
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 32c6eb4ee80b..5795aff96edb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16843,8 +16843,6 @@ in
  
-   buildInputs = [
--    geos proj_5
-+    geos proj
-   ];
+   proj = callPackage ../development/libraries/proj { };
  
-   propagatedBuildInputs = [
-@@ -49,12 +36,28 @@ buildPythonPackage rec {
-     gdal pillow matplotlib pyepsg pykdtree scipy fiona owslib
-   ];
+-  proj_5 = callPackage ../development/libraries/proj/5.2.nix { };
+-
+   proj-datumgrid = callPackage ../development/libraries/proj-datumgrid { };
  
-+  checkInputs = [ pytestCheckHook filelock mock pep8 ];
-+
-+  pytestFlagsArray = [
-+    "--pyargs" "cartopy"
-+    "-m" "'not network and not natural_earth'"
-+  ];
-+
-+  disabledTests = [
-+    "test_nightshade_image"
-+    "background_img"
-+  ];
-+
-+  nativeBuildInputs = [
-+    cython
-+    geos # for geos-config
-+    proj
-+  ];
-+
-   meta = with lib; {
-     description = "Process geospatial data to create maps and perform analyses";
-     license = licenses.lgpl3;
-     homepage = "https://scitools.org.uk/cartopy/docs/latest/";
-     maintainers = with maintainers; [ mredaelli ];
--    # following tests fail: test_eccentric_globe and test_ellipse_globe
--    broken = true;
-   };
- }
+   proselint = callPackage ../tools/text/proselint {
