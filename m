@@ -1,19 +1,27 @@
-From: "ishan9299" <ishan9299@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS has issues with performace on btrfs filesystem.
-Date: Sun, 11 Apr 2021 10:18:00 +0000
-Message-ID: <119100.c817283414@nixpkgs.nixlore.dev>
-In-Reply-To: <119100@nixpkgs.nixlore.dev>
-References: <119100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdevd: init at 0.1.3.0
+Date: Sun, 11 Apr 2021 10:19:19 +0000
+Message-ID: <119093.rc611165112@nixpkgs.nixlore.dev>
+In-Reply-To: <119093.rc611159561@nixpkgs.nixlore.dev>
+References: <119093@nixpkgs.nixlore.dev> <119093.rc611159561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119100#issuecomment-817283414
-X-GitHub-Login: ishan9299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119093#discussion_r611165112
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My entire drive was formatted with btrfs, so yes the home directory was also btrfs.
-My drive is rotating(HDD). 
-Kernel Version is :- 
-`Linux X542URR 5.11.11 #1-NixOS SMP Tue Mar 30 12:30:31 UTC 2021 x86_64 GNU/Linux`
-There was an issue which made btrfs slower in 5.10 I think but this issue was experienced even in the lts(5.4 at the time) and 5.11.
+> diff --git a/pkgs/os-specific/linux/mdevd/default.nix b/pkgs/os-specific/linux/mdevd/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  pname = "mdevd";
+> +  version = "0.1.3.0";
+> +  sha256 = "0spvw27xxd0m6j8bl8xysmgsx18fl769smr6dsh25s2d5h3sp2dy";
+> +
+> +  description = "mdev-compatible Linux hotplug manager daemon";
+> +  platforms = lib.platforms.linux;
+> +
+> +  outputs = [ "bin" "out" "dev" "doc" ];
+
+Ah yeah, makes sense, was just a bit confused by the empty output since I expected at least nix-support to end up there and the generic Makefile of mdevd.
