@@ -1,38 +1,87 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.karton-classifier: init at 1.0.0
-Date: Sun, 11 Apr 2021 15:23:20 +0000
-Message-ID: <119157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.karton-classifier: init at 1.0.0
+Date: Sun, 11 Apr 2021 15:23:21 +0000
+Message-ID: <119157.patch.efc1197dd6a7@nixpkgs.nixlore.dev>
+In-Reply-To: <119157@nixpkgs.nixlore.dev>
+References: <119157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119157/commits/efc1197dd6a74e1c7db7cb6bdc13e0bb7737f765
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-File type classifier for the Karton framework
-
-https://github.com/CERT-Polska/karton-classifier
-
-Related to #81418
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-@chivay, perhaps you could give it a try?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119157
-base-commit: 20443c348225791ca7ecb2787f403f4be56ab223
+ .../karton-classifier/default.nix             | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/karton-classifier/default.nix
+
+diff --git a/pkgs/development/python-modules/karton-classifier/default.nix b/pkgs/development/python-modules/karton-classifier/default.nix
+new file mode 100644
+index 000000000000..a623486f03cf
+--- /dev/null
++++ b/pkgs/development/python-modules/karton-classifier/default.nix
+@@ -0,0 +1,48 @@
++{ lib
++, buildPythonPackage
++, chardet
++, fetchFromGitHub
++, karton-core
++, python
++, python_magic
++}:
++
++buildPythonPackage rec {
++  pname = "karton-classifier";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "CERT-Polska";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "05pxv0smrzgmljykc6yx0rx8b85ck7fa09xjkjw0dd7lb6bb19a6";
++  };
++
++  propagatedBuildInputs = [
++    chardet
++    karton-core
++    python_magic
++  ];
++
++  postPatch = ''
++    substituteInPlace requirements.txt \
++      --replace "chardet==3.0.4" "chardet" \
++      --replace "karton-core==4.0.4" "karton-core" \
++      --replace "python-magic==0.4.18" "python-magic"
++  '';
++
++  checkPhase = ''
++    runHook preCheck
++    ${python.interpreter} -m unittest discover
++    runHook postCheck
++  '';
++
++  pythonImportsCheck = [ "karton.classifier" ];
++
++  meta = with lib; {
++    description = "File type classifier for the Karton framework";
++    homepage = "https://github.com/CERT-Polska/karton-classifier";
++    license = with licenses; [ bsd3 ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3c440c9f0b2b..c07bd711a35e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3667,6 +3667,8 @@ in {
+ 
+   kaptan = callPackage ../development/python-modules/kaptan { };
+ 
++  karton-classifier = callPackage ../development/python-modules/karton-classifier { };
++
+   karton-core = callPackage ../development/python-modules/karton-core { };
+ 
+   kazoo = callPackage ../development/python-modules/kazoo { };
