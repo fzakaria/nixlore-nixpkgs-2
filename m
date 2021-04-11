@@ -1,27 +1,26 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/redis: enable sandbox mode
-Date: Sun, 11 Apr 2021 21:35:05 +0000
-Message-ID: <118961.rc611249076@nixpkgs.nixlore.dev>
-In-Reply-To: <118961.rc611202967@nixpkgs.nixlore.dev>
-References: <118961@nixpkgs.nixlore.dev> <118961.rc611202967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.urwid-readline: 0.12 -> 0.13
+Date: Sun, 11 Apr 2021 22:17:05 +0000
+Message-ID: <118888.rc611253365@nixpkgs.nixlore.dev>
+In-Reply-To: <118888.rc610476061@nixpkgs.nixlore.dev>
+References: <118888@nixpkgs.nixlore.dev> <118888.rc610476061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118961#discussion_r611249076
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118888#discussion_r611253365
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
-> @@ -295,6 +295,32 @@ in
-> [...]
-> +        LockPersonality = true;
-> +        MemoryDenyWriteExecute = true;
-> +        RestrictRealtime = true;
-> +        RestrictSUIDSGID = true;
-> +        PrivateMounts = true;
-> +        # System Call Filtering
-> +        SystemCallArchitectures = "native";
-> +        SystemCallFilter = "~@clock @cpu-emulation @debug @keyring @memlock @module @mount @obsolete @privileged @raw-io @reboot @resources @setuid @swap";
+> diff --git a/pkgs/development/python-modules/zulip/default.nix b/pkgs/development/python-modules/zulip/default.nix
+> @@ -26,12 +29,22 @@ buildPythonPackage rec {
+>      requests
+>      matrix-client
+>      distro
+> +
+> +    # from requests[security]
+> +    cryptography
+> +    pyopenssl
 
-You can also run redis with strace from commandline without systemd. Systemd kills strace because `SystemCallFilter` disables `@debug`, which includes ptrace(2) as used by strace. Maybe `serviceConfig.LimitNOFILE = 680032;` in the systemd service could be set to shut up the message?
+If anything we could add those packages to requests' `propagatedBuildInputs`.
+But I don't see what's wrong with doing it for every package. Requests is used a lot so it's advantageous if it has a smaller closure size.
