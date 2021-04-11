@@ -1,19 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fava: update maintainers
-Date: Sun, 11 Apr 2021 16:17:47 +0000
-Message-ID: <119144.c817332753@nixpkgs.nixlore.dev>
-In-Reply-To: <119144@nixpkgs.nixlore.dev>
-References: <119144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkadot: fix invalid cargoSha256
+Date: Sun, 11 Apr 2021 16:18:08 +0000
+Message-ID: <119148.c817332798@nixpkgs.nixlore.dev>
+In-Reply-To: <119148@nixpkgs.nixlore.dev>
+References: <119148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119144#issuecomment-817332753
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119148#issuecomment-817332798
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119144` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@andresilva could you repro this? Or was the SHA copied from the Hydra error?
 
-  1 package built:
+Cause I tried both:
 
-- fava
+- building polkadot on master (07102206f191b8c47c308cfd93c56353502c7d43)
+- `nix build github:Nixos/nixpkgs/c1c617ff8dcb42c05e4e8a20ddc0dde1a50b3dd3#polkadot` (the commit hydra built)
+
+And they both built fine, on `x86_64-linux`.
