@@ -1,31 +1,77 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cutter: 2.0.0 -> 2.0.1
-Date: Sun, 11 Apr 2021 11:06:47 +0000
-Message-ID: <119124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rizin: 0.1.2 -> 0.2.0
+Date: Sun, 11 Apr 2021 11:06:48 +0000
+Message-ID: <119124.patch.7dbe49ed1ad6@nixpkgs.nixlore.dev>
+In-Reply-To: <119124@nixpkgs.nixlore.dev>
+References: <119124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119124/commits/7dbe49ed1ad660ad36c35b56069ee98eb16f8955
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119124
-base-commit: 9e9527b1b4bc632f89039be243fdd285a153cb21
+ .../tools/analysis/rizin/default.nix          | 37 +++++++++++++------
+ 1 file changed, 25 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/rizin/default.nix b/pkgs/development/tools/analysis/rizin/default.nix
+index fdc8da7b5f80..20184ac53a15 100644
+--- a/pkgs/development/tools/analysis/rizin/default.nix
++++ b/pkgs/development/tools/analysis/rizin/default.nix
+@@ -18,29 +18,42 @@
+ , ninja
+ , capstone
+ , tree-sitter
++, python3
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "rizin";
+-  version = "0.1.2";
++  version = "0.2.0";
+ 
+   src = fetchurl {
+-    url = "https://github.com/rizinorg/rizin/releases/download/v${version}/rizin-src-${version}.tar.xz";
+-    sha256 = "sha256-npUp8wJiKAaQKSigXtndhJLTJ4+pyFqa0FwDLBqR/sE=";
++    url = "https://github.com/rizinorg/rizin/releases/download/v${version}/rizin-src-v${version}.tar.xz";
++    sha256 = "sha256-CGHeo247syha+rVtiAQz0XkEYK9p4DHTnLK2FhBOvE8=";
+   };
+ 
+   mesonFlags = [
+-    "-Duse_sys_capstone=true"
+-    "-Duse_sys_magic=true"
+-    "-Duse_sys_libzip=true"
+-    "-Duse_sys_zlib=true"
+-    "-Duse_sys_xxhash=true"
+-    "-Duse_sys_lz4=true"
+-    "-Duse_sys_openssl=true"
+-    "-Duse_sys_tree_sitter=true"
++    "-Duse_sys_capstone=enabled"
++    "-Duse_sys_magic=enabled"
++    "-Duse_sys_libzip=enabled"
++    "-Duse_sys_zlib=enabled"
++    "-Duse_sys_xxhash=enabled"
++    "-Duse_sys_lz4=enabled"
++    "-Duse_sys_openssl=enabled"
++    "-Duse_sys_tree_sitter=enabled"
+   ];
+ 
+-  nativeBuildInputs = [ pkg-config meson ninja cmake ];
++  nativeBuildInputs = [ pkg-config meson ninja cmake (python3.withPackages (ps: [ ps.setuptools ])) ];
++
++  # meson's find_library seems to not use our compiler wrapper if static paraemter
++  # is either true/false... We work around by also providing LIBRARY_PATH
++  preConfigure = ''
++    LIBRARY_PATH=""
++    for b in ${toString (map lib.getLib buildInputs)}; do
++      if [[ -d "$b/lib" ]]; then
++        LIBRARY_PATH="$b/lib''${LIBRARY_PATH:+:}$LIBRARY_PATH"
++      fi
++    done
++    export LIBRARY_PATH
++  '';
+ 
+   buildInputs = [
+     file
