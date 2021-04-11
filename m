@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27: fix CVE-2021-23336
-Date: Sun, 11 Apr 2021 17:51:23 +0000
-Message-ID: <118403.c817345679@nixpkgs.nixlore.dev>
-In-Reply-To: <118403@nixpkgs.nixlore.dev>
-References: <118403@nixpkgs.nixlore.dev>
+Subject: Re: python-modules/cartopy: globe tests fail
+Date: Sun, 11 Apr 2021 19:36:40 +0000
+Message-ID: <118449.c817360824@nixpkgs.nixlore.dev>
+In-Reply-To: <118449@nixpkgs.nixlore.dev>
+References: <118449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118403#issuecomment-817345679
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118449#issuecomment-817360824
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream only applied this patch to versions of Python that are still supported. Python 2.7 is not.
+Those tests fail because `numpy` adds some new `warnings`. Those tests actually count the warning during certain operations, and the new `numpy` warnings mess with the count.
+
+I have a PR that disables those tests (#119168) for the time being. I have also reported the issue upstream.
