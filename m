@@ -1,15 +1,44 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kanashimia" <kanashimia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.aiolip: init at 1.1.4, python3Packages.pylutron-caseta: init at 0.9.0
-Date: Sun, 11 Apr 2021 21:35:28 +0000
-Message-ID: <119138.merged.1618176928@nixpkgs.nixlore.dev>
-In-Reply-To: <119138@nixpkgs.nixlore.dev>
-References: <119138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xscreensaver: 5.44 -> 6.00
+Date: Sun, 11 Apr 2021 21:50:17 +0000
+Message-ID: <119189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119138
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119189
+X-GitHub-Login: kanashimia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62ce5aa19ad18897e5eefcf57fb7d74842c8dcfc.
+###### Motivation for this change
+https://www.jwz.org/blog/2021/04/xscreensaver-6-00-out-now
+mirror of the README:
+https://github.com/Zygo/xscreensaver/blob/master/README
+
+###### Notes from the author
+
+I removed a lot of the flags from the `configureFlags` because they seem to be set by default.
+`--with-x-app-defaults` is now `--with-app-defaults` for some reason, even tho comment still mentions `--with-x-app-defaults`
+
+`--with-proc-interrupt` was removed because there's no `/proc/interrupts` under the sandboxing, and other distros don't set this as i see.
+If this isn't satisfactory we can set `HAVE_PROC_INTERRUPTS` depending on the `stdenv.linux`
+
+`buildInputs` were recreated as the README says.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119189
+base-commit: bafbdc140c2adb62f4742618be35b8639ffe2cf4
