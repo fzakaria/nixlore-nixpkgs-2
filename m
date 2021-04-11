@@ -1,31 +1,75 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mdevd: init at 0.1.3.0
-Date: Sun, 11 Apr 2021 00:26:33 +0000
-Message-ID: <119093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mdevd: init at 0.1.3.0
+Date: Sun, 11 Apr 2021 00:26:34 +0000
+Message-ID: <119093.patch.aff9de6c3a78@nixpkgs.nixlore.dev>
+In-Reply-To: <119093@nixpkgs.nixlore.dev>
+References: <119093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119093/commits/aff9de6c3a789e0d1f2f397f207bc30db77f8f07
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119093
-base-commit: d45fc07bc29c1a3d0e1eac61666d020c5b0e3a47
+ pkgs/os-specific/linux/mdevd/default.nix | 28 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  3 +++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/mdevd/default.nix
+
+diff --git a/pkgs/os-specific/linux/mdevd/default.nix b/pkgs/os-specific/linux/mdevd/default.nix
+new file mode 100644
+index 000000000000..b88e3ad1e6f0
+--- /dev/null
++++ b/pkgs/os-specific/linux/mdevd/default.nix
+@@ -0,0 +1,28 @@
++{ lib, skawarePackages }:
++
++with skawarePackages;
++
++buildPackage {
++  pname = "mdevd";
++  version = "0.1.3.0";
++  sha256 = "0spvw27xxd0m6j8bl8xysmgsx18fl769smr6dsh25s2d5h3sp2dy";
++
++  description = "mdev-compatible Linux hotplug manager daemon";
++  platforms = lib.platforms.linux;
++
++  outputs = [ "bin" "out" "dev" "doc" ];
++
++  configureFlags = [
++    "--with-sysdeps=${skalibs.lib}/lib/skalibs/sysdeps"
++    "--with-include=${skalibs.dev}/include"
++    "--with-lib=${skalibs.lib}/lib"
++  ];
++
++  postInstall = ''
++    # remove all mdevd executables from build directory
++    rm $(find -type f -mindepth 1 -maxdepth 1 -executable)
++
++    mv doc $doc/share/doc/mdevd/html
++    mv examples $doc/share/doc/mdevd/examples
++  '';
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 32c6eb4ee80b..06742aa4a1c3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17270,6 +17270,7 @@ in
+     s6-portable-utils = callPackage ../tools/misc/s6-portable-utils { };
+     s6-rc = callPackage ../tools/system/s6-rc { };
+ 
++    mdevd = callPackage ../os-specific/linux/mdevd { };
+     nsss = callPackage ../development/libraries/nsss { };
+     utmps = callPackage ../development/libraries/utmps { };
+     sdnotify-wrapper = callPackage ../os-specific/linux/sdnotify-wrapper { };
+@@ -20263,6 +20264,8 @@ in
+   mdadm = mdadm4;
+   mdadm4 = callPackage ../os-specific/linux/mdadm { };
+ 
++  inherit (skawarePackages) mdevd;
++
+   metastore = callPackage ../os-specific/linux/metastore { };
+ 
+   mingetty = callPackage ../os-specific/linux/mingetty { };
