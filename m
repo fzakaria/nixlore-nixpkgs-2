@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pythonegardia: init at 1.0.40
-Date: Sun, 11 Apr 2021 12:07:57 +0000
-Message-ID: <119131.c817296834@nixpkgs.nixlore.dev>
-In-Reply-To: <119131@nixpkgs.nixlore.dev>
-References: <119131@nixpkgs.nixlore.dev>
+Subject: Re: NixOS has issues with performace on btrfs filesystem.
+Date: Sun, 11 Apr 2021 12:10:27 +0000
+Message-ID: <119100.c817297185@nixpkgs.nixlore.dev>
+In-Reply-To: <119100@nixpkgs.nixlore.dev>
+References: <119100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119131#issuecomment-817296834
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119100#issuecomment-817297185
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119131` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python38Packages.pythonegardia
-- python39Packages.pythonegardia
+I use btrfs. It works fine but some files do get heavily fragmented overtime, such as sqlite databases and the systemd journal. I have a systemd timer which runs a btrfs defrag on such files. The job runs about 10 minutes after booting and it keeps fragmentation under control. With an SSD fragmentation isn't as big of an issue, in my experience. But, it does consume metadata, thus I still use the aforementioned defrag job.
