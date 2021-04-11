@@ -1,38 +1,15 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_lagrange:_1.3.0_=E2=86=92_1.3.2?=
-Date: Sun, 11 Apr 2021 17:31:36 +0000
-Message-ID: <119170.patch.f82b01c0d917@nixpkgs.nixlore.dev>
-In-Reply-To: <119170@nixpkgs.nixlore.dev>
-References: <119170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Update kbd, add tests
+Date: Sun, 11 Apr 2021 17:32:13 +0000
+Message-ID: <119096.c817343122@nixpkgs.nixlore.dev>
+In-Reply-To: <119096@nixpkgs.nixlore.dev>
+References: <119096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119170/commits/f82b01c0d91740a10d68e80d60491477270cca49
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119096#issuecomment-817343122
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/lagrange/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/lagrange/default.nix b/pkgs/applications/networking/browsers/lagrange/default.nix
-index 30e154e5222c..abb0bd15515a 100644
---- a/pkgs/applications/networking/browsers/lagrange/default.nix
-+++ b/pkgs/applications/networking/browsers/lagrange/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lagrange";
--  version = "1.3.0";
-+  version = "1.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "skyjake";
-     repo = "lagrange";
-     rev = "v${version}";
--    sha256 = "sha256-85KshJEL7ri10mSm/KgcT03WLEwRMMTGczb6mGx66Jw=";
-+    sha256 = "sha256-90MN7JH84h10dSXt5Kwc2V3FKVutQ7AmNcR4TK2bpBY=";
-     fetchSubmodules = true;
-   };
- 
+The package and tests build successful, see https://github.com/NixOS/nixpkgs/pull/119096/checks?check_run_id=2316173120
