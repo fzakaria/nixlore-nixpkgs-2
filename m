@@ -1,27 +1,21 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "futile" <futile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rust-analyzer: 2021-03-22 -> 2021-04-05
-Date: Sun, 11 Apr 2021 17:58:53 +0000
-Message-ID: <118833.rc611224168@nixpkgs.nixlore.dev>
-In-Reply-To: <118833.rc609997915@nixpkgs.nixlore.dev>
-References: <118833@nixpkgs.nixlore.dev> <118833.rc609997915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] rustup: 1.22.1 -> 1.23.1
+Date: Sun, 11 Apr 2021 18:03:11 +0000
+Message-ID: <118897.c817347403@nixpkgs.nixlore.dev>
+In-Reply-To: <118897@nixpkgs.nixlore.dev>
+References: <118897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118833#discussion_r611224168
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118897#issuecomment-817347403
+X-GitHub-Login: futile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/rust-analyzer/generic.nix b/pkgs/development/tools/rust/rust-analyzer/generic.nix
-> @@ -17,6 +17,24 @@ rustPlatform.buildRustPackage {
-> [...]
-> +      url = "https://github.com/rust-analyzer/rust-analyzer/commit/bc5c86543b1bf384555471415dee770888a1781d.patch";
-> +      sha256 = "sha256-IfPe8dx2UQO+zMZ8u3qzVqDeyfcMhq46ZKEMQvDCzXA=";
-> +    })
-> +    (fetchpatch { # Use arrayvec 0.6
-> +      url = "https://github.com/rust-analyzer/rust-analyzer/commit/9787bddac577a6aa24388fb91286474a7a8cf0bc.patch";
-> +      sha256 = "sha256-pypbzMNJ8ywUp4pA+UQ3dsqrg2tVf0bNt4CE22w7aVk=";
-> +    })
-> +  ];
+> I was going by @SuperSandro2000 's approval. We don't _tend_ to backport to stable for new features, unless it's particularly painful to do without them.
 
-They are now removed for rustc 1.51.0 in master.
+Ah okay, didn't know that, thanks for explaining it! Maybe I'll send a PR that adds this info to `CONTRIBUTING.md`, might prevent this in the future (because that was what I found before opening the PR). Then I would be fine with closing this issue and I'll just pick rustup from `unstable` or somewhere else.
+
+> FWIW I did a bisect and it's [rust-lang/rustup@1b6ff17](https://github.com/rust-lang/rustup/commit/1b6ff176d54de66b9580393985658c6c416d7464) that introduces the issue. Which of course is still a big haystack.
+
+Yeah, that looks like it doesn't help much. Is the version from unstable or master compiling on your machine?
