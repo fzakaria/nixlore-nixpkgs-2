@@ -1,31 +1,36 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librsync: 2.3.1 -> 2.3.2
-Date: Sun, 11 Apr 2021 11:39:27 +0000
-Message-ID: <119125.c817293167@nixpkgs.nixlore.dev>
-In-Reply-To: <119125@nixpkgs.nixlore.dev>
-References: <119125@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitea: 1.13.7 -> 1.14.0
+Date: Sun, 11 Apr 2021 11:43:17 +0000
+Message-ID: <119127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119125#issuecomment-817293167
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119127
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119125` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+###### Motivation for this change
 
-- dar
+ChangeLog: https://github.com/go-gitea/gitea/releases/tag/v1.14.0
 
-  5 packages built:
+According to the changelog this also has some new security fixes, so we should discuss whether we want to backport it to 20.09.
 
-- burp
-- duplicity
-- duply
-- librsync
-- rdiff-backup
+###### Things done
 
-`dar` fails because `libthreadar` is broken on Darwin. (Also the case on Hydra trunk.)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Not sure if it's a problem that there is no maintainer listed for this package?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119127
+base-commit: 9e9527b1b4bc632f89039be243fdd285a153cb21
