@@ -1,42 +1,50 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-commenter: 0.8.0 -> 0.9.0
-Date: Sun, 11 Apr 2021 09:10:02 +0000
-Message-ID: <119116.patch.9430cc2da074@nixpkgs.nixlore.dev>
-In-Reply-To: <119116@nixpkgs.nixlore.dev>
-References: <119116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluent-bit: 1.7.2 -> 1.7.3
+Date: Sun, 11 Apr 2021 09:14:40 +0000
+Message-ID: <119115.c817275817@nixpkgs.nixlore.dev>
+In-Reply-To: <119115@nixpkgs.nixlore.dev>
+References: <119115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119116/commits/9430cc2da074f26f2267465b2146f8aa518c6f55
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119115#issuecomment-817275817
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/github-commenter/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 119115` at 64290497 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/github-commenter/default.nix b/pkgs/development/tools/github-commenter/default.nix
-index 05784c47eff1..b1c247c70f97 100644
---- a/pkgs/development/tools/github-commenter/default.nix
-+++ b/pkgs/development/tools/github-commenter/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "github-commenter";
--  version = "0.8.0";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "cloudposse";
-     repo = pname;
-     rev = version;
--    sha256 = "HgiCgyig+49g275G6zZ0kGTxt1TSfFK8kt+SOf4ei74=";
-+    sha256 = "sha256-IBo4FAoYX1FmrmQ9mlyyu1TGLY7dlH7pWalBoRb2puE=";
-   };
- 
--  vendorSha256 = "Gw+cR5sA5MGuclcvur8olmRtK04LDP5vKJ5k7yZO3B0=";
-+  vendorSha256 = "sha256-H1SnNG+/ALYs7h/oT8zWBhAXOuCFY0Sto2ATBBZg2ek=";
- 
-   meta = with lib; {
-     description = "Command line utility for creating GitHub comments on Commits, Pull Request Reviews or Issues";
+  1 package built successfully:
+
+- fluent-bit
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/tools/misc/fluent-bit/default.nix:16:45:
+```
+   |
+16 |   patches = lib.optionals stdenv.isDarwin [ ./fix-luajit-darwin.patch ];
+   |                                             ^
+```
+--------
+
+Result of `nixpkgs-review pr 119115` at 64290497 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- fluent-bit
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/tools/misc/fluent-bit/default.nix:16:45:
+```
+   |
+16 |   patches = lib.optionals stdenv.isDarwin [ ./fix-luajit-darwin.patch ];
+   |                                             ^
+```
