@@ -1,35 +1,54 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.rpclib:_8.0.0_=E2=86=92_8.1.0?=
-Date: Sun, 11 Apr 2021 08:15:38 +0000
-Message-ID: <119108@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.rpclib:_8.0.0_=E2=86=92_8.1.0?=
+Date: Sun, 11 Apr 2021 08:15:39 +0000
+Message-ID: <119108.patch.00d82b85b9d5@nixpkgs.nixlore.dev>
+In-Reply-To: <119108@nixpkgs.nixlore.dev>
+References: <119108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119108/commits/00d82b85b9d539cd62c3e2c128ede10dae6905b1
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support for OCaml 4.12.
-
-cc maintainer @vyorkin.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119108
-base-commit: 0062afc0506491c2989a17eadf7239b5a7b38338
+ pkgs/development/ocaml-modules/rpclib/default.nix | 4 ++--
+ pkgs/top-level/ocaml-packages.nix                 | 4 +---
+ 2 files changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/rpclib/default.nix b/pkgs/development/ocaml-modules/rpclib/default.nix
+index 53b559257bec..311c4caaadae 100644
+--- a/pkgs/development/ocaml-modules/rpclib/default.nix
++++ b/pkgs/development/ocaml-modules/rpclib/default.nix
+@@ -5,13 +5,13 @@
+ 
+ buildDunePackage rec {
+   pname = "rpclib";
+-  version = "8.0.0";
++  version = "8.1.0";
+ 
+   useDune2 = true;
+ 
+   src = fetchurl {
+     url = "https://github.com/mirage/ocaml-rpc/releases/download/v${version}/rpclib-v${version}.tbz";
+-    sha256 = "1kqbixk4d9y15ns566fiyzid5jszkamm1kv7iks71invv33v7krz";
++    sha256 = "0fbajg8wq8hjhkvvfnq68br0m0pa8zf2qzadhfgi2nnr9713rada";
+   };
+ 
+   buildInputs = [ cmdliner yojson ];
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 87d4d52d3884..b3e851db3c1a 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1048,9 +1048,7 @@ let
+ 
+     ppx_deriving_protobuf = callPackage ../development/ocaml-modules/ppx_deriving_protobuf {};
+ 
+-    ppx_deriving_rpc = callPackage ../development/ocaml-modules/ppx_deriving_rpc {
+-      ppxlib = ppxlib.override { version = "0.15.0"; };
+-   };
++    ppx_deriving_rpc = callPackage ../development/ocaml-modules/ppx_deriving_rpc { };
+ 
+     ppx_deriving_yojson = callPackage ../development/ocaml-modules/ppx_deriving_yojson {};
+ 
