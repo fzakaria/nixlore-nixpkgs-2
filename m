@@ -1,28 +1,29 @@
-From: "waxlamp" <waxlamp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add a fourth hint for `nix run`
-Date: Sun, 11 Apr 2021 20:56:23 +0000
-Message-ID: <117842.rc611244956@nixpkgs.nixlore.dev>
-In-Reply-To: <117842.rc602805607@nixpkgs.nixlore.dev>
-References: <117842@nixpkgs.nixlore.dev> <117842.rc602805607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] innernet: init at 1.0.0
+Date: Sun, 11 Apr 2021 23:30:57 +0000
+Message-ID: <118007.rc611261551@nixpkgs.nixlore.dev>
+In-Reply-To: <118007.rc604304456@nixpkgs.nixlore.dev>
+References: <118007@nixpkgs.nixlore.dev> <118007.rc604304456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117842#discussion_r611244956
-X-GitHub-Login: waxlamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118007#discussion_r611261551
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -133,6 +133,9 @@ let
->        c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
->          { allow${allow_attr} = true; }
->        to ~/.config/nixpkgs/config.nix.
+> diff --git a/pkgs/tools/networking/innernet/default.nix b/pkgs/tools/networking/innernet/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  buildInputs = [ sqlite ];
+> +  cargoSha256 = "sha256-9Uv1F/o8gKhigmCp2xjdSCTLpvK66fKfkBQfWzY+KPk=";
 > +
-> +      d) If you are using `nix run`, in addition to one of the fixes above, you
-> +      may need to use the `--impure` flag as well.
+> +  meta = with lib; {
+> +    description = "A private network system that uses WireGuard under the hood.";
+> +    homepage = "https://github.com/tonarino/innernet";
+> +    license = licenses.mit;
+> +    maintainers = [ maintainers.tomberek ];
 
-Sorry for the delay, @Pacman99, and thank you for the review.
-
-I tried to make the information more comprehensive (ade15a5), but I also don't know the answer to @SuperSandro2000's question, so am not totally sure how best to phrase it. Please take a look at my update and let me know what you think.
-
-Thanks!
+```suggestion
+    maintainers = with maintainers; [ _0x4A6F tomberek ];
+```
