@@ -1,22 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy: allow overriding in mopidyPackages scope
-Date: Sun, 11 Apr 2021 21:15:53 +0000
-Message-ID: <118478.rc611247070@nixpkgs.nixlore.dev>
-In-Reply-To: <118478.rc609658372@nixpkgs.nixlore.dev>
-References: <118478@nixpkgs.nixlore.dev> <118478.rc609658372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pmbootstrap: init at 1.30.0
+Date: Sun, 11 Apr 2021 21:17:02 +0000
+Message-ID: <118444.rc611247191@nixpkgs.nixlore.dev>
+In-Reply-To: <118444.patch.ea3137a66b37@nixpkgs.nixlore.dev>
+References: <118444@nixpkgs.nixlore.dev> <118444.patch.ea3137a66b37@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118478#discussion_r611247070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118444#discussion_r611247191
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/mopidy/default.nix b/pkgs/applications/audio/mopidy/default.nix
-> @@ -1,46 +1,39 @@
-> -{ newScope, python }:
-> +{ lib, pkgs, python }:
+> diff --git a/pkgs/tools/misc/pmbootstrap/default.nix b/pkgs/tools/misc/pmbootstrap/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  checkInputs = [ pytest ];
+> +
+> +  makeWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [ git openssl ]}" ];
+> +
+> +  meta = with lib; {
+> +    description = ''
+> +      Sophisticated chroot/build/flash tool to develop and install postmarketOS
+> +    '';
 
 ```suggestion
-{ lib, newScope, python }:
+    description = "Sophisticated chroot/build/flash tool to develop and install postmarketOS";
 ```
