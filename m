@@ -1,38 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sd-local: 1.0.30 -> 1.0.31
-Date: Sun, 11 Apr 2021 15:38:46 +0000
-Message-ID: <119158.patch.a8dbef1d8429@nixpkgs.nixlore.dev>
-In-Reply-To: <119158@nixpkgs.nixlore.dev>
-References: <119158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubepug: init at 1.1.3
+Date: Sun, 11 Apr 2021 15:39:21 +0000
+Message-ID: <119159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119158/commits/a8dbef1d842922508ccc972f4e05619e9f171e30
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119159
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/sd-local/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/sd-local/default.nix b/pkgs/development/tools/sd-local/default.nix
-index 65f825dc3b2e..1df8c2717859 100644
---- a/pkgs/development/tools/sd-local/default.nix
-+++ b/pkgs/development/tools/sd-local/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "sd-local";
--  version = "1.0.30";
-+  version = "1.0.31";
- 
-   src = fetchFromGitHub {
-     owner = "screwdriver-cd";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Ha0E0e9CPR8dnApw0cR4A7Tzi3shYVtSeaQ+6I80qcU=";
-+    sha256 = "sha256-2EhXhgSm6rCCXNBCf0BH+MzHeU7n/XAXYXosCjRGEbo=";
-   };
- 
-   vendorSha256 = "sha256-4xuWehRrmVdS2F6r00LZLKq/oHlWqCTQ/jYUKeIJ6DI=";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119159
+base-commit: 65a40ca5473fdb0943556ae548110bc7a347da57
