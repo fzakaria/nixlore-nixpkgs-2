@@ -1,36 +1,71 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.sleepyq: init at 0.8.1
-Date: Sun, 11 Apr 2021 18:24:19 +0000
-Message-ID: <119179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.sleepyq: init at 0.8.1
+Date: Sun, 11 Apr 2021 18:24:20 +0000
+Message-ID: <119179.patch.b3fe64070ffc@nixpkgs.nixlore.dev>
+In-Reply-To: <119179@nixpkgs.nixlore.dev>
+References: <119179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119179/commits/b3fe64070ffc79c5c523ab56a645f7be0034ae92
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python module for SleepIQ API
-
-https://github.com/technicalpickles/sleepyq
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119179
-base-commit: df57532baf20c5cff73411f56d47befb51834866
+ .../python-modules/sleepyq/default.nix        | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sleepyq/default.nix
+
+diff --git a/pkgs/development/python-modules/sleepyq/default.nix b/pkgs/development/python-modules/sleepyq/default.nix
+new file mode 100644
+index 000000000000..0a335de3177f
+--- /dev/null
++++ b/pkgs/development/python-modules/sleepyq/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, inflection
++, requests
++}:
++
++buildPythonPackage rec {
++  pname = "sleepyq";
++  version = "0.8.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1bhzrxpzglfw4qbqfzyxr7dmmavzq4pq0h90jh0aa8vdw7iy7g7v";
++  };
++
++  propagatedBuildInputs = [
++    inflection
++    requests
++  ];
++
++  # Project has no tests
++  doCheck = false;
++  pythonImportsCheck = [ "sleepyq" ];
++
++  meta = with lib; {
++    description = "Python module for SleepIQ API";
++    homepage = "https://github.com/technicalpickles/sleepyq";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 68832d87e9bf..130e06cb253c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7786,6 +7786,8 @@ in {
+ 
+   sleekxmpp = callPackage ../development/python-modules/sleekxmpp { };
+ 
++  sleepyq = callPackage ../development/python-modules/sleepyq { };
++
+   slicedimage = callPackage ../development/python-modules/slicedimage { };
+ 
+   slicer = callPackage ../development/python-modules/slicer { };
