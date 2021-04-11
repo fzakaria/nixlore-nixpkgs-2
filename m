@@ -1,30 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] home-assistant: enable lutron_caseta tests
-Date: Sun, 11 Apr 2021 13:25:54 +0000
-Message-ID: <119138.patch.24079ff7e8e3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.aiolip: init at 1.1.4, python3Packages.pylutron-caseta: init at 0.9.0
+Date: Sun, 11 Apr 2021 13:30:02 +0000
+Message-ID: <119138.c817308454@nixpkgs.nixlore.dev>
 In-Reply-To: <119138@nixpkgs.nixlore.dev>
 References: <119138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119138/commits/24079ff7e8e36c6519ce03ec20a8f6bd5001888a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119138#issuecomment-817308454
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 119138` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index e0f7db7a5770..87227c8fd37d 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -269,6 +269,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "logentries"
-     "logger"
-     "lovelace"
-+    "lutron_caseta"
-     "manual"
-     "manual_mqtt"
-     "mazda"
+  5 packages built:
+
+- home-assistant
+- python38Packages.aiolip
+- python38Packages.pylutron-caseta
+- python39Packages.aiolip
+- python39Packages.pylutron-caseta
