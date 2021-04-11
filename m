@@ -1,31 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] home-assistant: update component-packages
-Date: Sun, 11 Apr 2021 13:25:53 +0000
-Message-ID: <119138.patch.f66278d07467@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] home-assistant: enable lutron_caseta tests
+Date: Sun, 11 Apr 2021 13:25:54 +0000
+Message-ID: <119138.patch.24079ff7e8e3@nixpkgs.nixlore.dev>
 In-Reply-To: <119138@nixpkgs.nixlore.dev>
 References: <119138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119138/commits/f66278d07467bfe9eb7b45e9c501454434464b6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119138/commits/24079ff7e8e36c6519ce03ec20a8f6bd5001888a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/home-assistant/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 0a801fa2c2f9..59c7bfc7d5c4 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -467,7 +467,7 @@
-     "luftdaten" = ps: with ps; [ luftdaten ];
-     "lupusec" = ps: with ps; [ ]; # missing inputs: lupupy
-     "lutron" = ps: with ps; [ pylutron ];
--    "lutron_caseta" = ps: with ps; [ ]; # missing inputs: aiolip pylutron-caseta
-+    "lutron_caseta" = ps: with ps; [ aiolip pylutron-caseta ];
-     "lw12wifi" = ps: with ps; [ ]; # missing inputs: lw12
-     "lyft" = ps: with ps; [ ]; # missing inputs: lyft_rides
-     "lyric" = ps: with ps; [ aiohttp-cors aiolyric ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index e0f7db7a5770..87227c8fd37d 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -269,6 +269,7 @@ in with py.pkgs; buildPythonApplication rec {
+     "logentries"
+     "logger"
+     "lovelace"
++    "lutron_caseta"
+     "manual"
+     "manual_mqtt"
+     "mazda"
