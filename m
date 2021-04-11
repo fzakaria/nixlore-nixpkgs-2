@@ -1,33 +1,50 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant: pin pyruckus==0.12 and enable ruckus_unleashed tests
-Date: Sun, 11 Apr 2021 23:51:25 +0000
-Message-ID: <119196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant: pin pyruckus==0.12 and enable ruckus_unleashed tests
+Date: Sun, 11 Apr 2021 23:51:26 +0000
+Message-ID: <119196.patch.7dd22ac8bdd1@nixpkgs.nixlore.dev>
+In-Reply-To: <119196@nixpkgs.nixlore.dev>
+References: <119196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119196/commits/7dd22ac8bdd19ff95be6ae1cf0327550e469d83f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The component only works with an older `pyruckus` version, as the tests have indicated.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119196
-base-commit: c21f0a2653a38fa1f60de1dcdf245b81e697d01f
+ pkgs/servers/home-assistant/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index ff890629c3f5..535e1c6ce83d 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -62,6 +62,19 @@ let
+     (mkOverride "ring-doorbell" "0.6.2"
+       "fbd537722a27b3b854c26506d894b7399bb8dc57ff36083285971227a2d46560")
+ 
++    # Pinned due to API changes in pyruckus>0.12
++    (self: super: {
++      pyruckus = super.pyruckus.overridePythonAttrs (oldAttrs: rec {
++        version = "0.12";
++        src = fetchFromGitHub {
++          owner = "gabe565";
++          repo = "pyruckus";
++          rev = version;
++          sha256 = "0ykv6r6blbj3fg9fplk9i7xclkv5d93rwvx0fm5s8ms9f2s9ih8z";
++        };
++      });
++    })
++
+     # hass-frontend does not exist in python3.pkgs
+     (self: super: {
+       hass-frontend = self.callPackage ./frontend.nix { };
+@@ -308,6 +321,7 @@ in with py.pkgs; buildPythonApplication rec {
+     "rituals_perfume_genie"
+     "rmvtransport"
+     "rss_feed_template"
++    "ruckus_unleashed"
+     "safe_mode"
+     "scene"
+     "screenlogic"
