@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SamirTalwar" <SamirTalwar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Init Mobilizon
-Date: Sun, 11 Apr 2021 17:38:24 +0000
-Message-ID: <119132.c817343947@nixpkgs.nixlore.dev>
-In-Reply-To: <119132@nixpkgs.nixlore.dev>
-References: <119132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] geckodriver: 0.26.0 -> 0.29.1
+Date: Sun, 11 Apr 2021 17:41:54 +0000
+Message-ID: <119164.c817344401@nixpkgs.nixlore.dev>
+In-Reply-To: <119164@nixpkgs.nixlore.dev>
+References: <119164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#issuecomment-817343947
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119164#issuecomment-817344401
+X-GitHub-Login: SamirTalwar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I'm really not sure why this works locally for me but gets a hash mismatch on the Cargo build in CI.
 
-https://discourse.nixos.org/t/announcing-mixnix-build-elixir-projects-with-nix/2444/20
+```
+hash mismatch in fixed-output derivation '/nix/store/gjzq1djpxxvl0l737cshglpkkl3af48i-geckodriver-0.29.1-vendor.tar.gz':
+  wanted: sha256:1fxm4jgg95igqadi97dzhrw7bhi5hfh7ww81c3z4yk0lznbzv6mx
+  got:    sha256:1vajlcpyk77v6nvhs737yi8hs7ids9kz0sbwy29rm1vmmfjp2b27
+```
