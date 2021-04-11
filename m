@@ -1,489 +1,165 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/peertube: init service
-Date: Sun, 11 Apr 2021 08:16:31 +0000
-Message-ID: <119110.patch.1bdb503184ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/tests: add peertube test
+Date: Sun, 11 Apr 2021 08:16:32 +0000
+Message-ID: <119110.patch.1ac643e44209@nixpkgs.nixlore.dev>
 In-Reply-To: <119110@nixpkgs.nixlore.dev>
 References: <119110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110/commits/1bdb503184baf777cf45b5b6631637f83a1a342e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110/commits/1ac643e44209c884605f3380e4ade21572e30d01
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Moritz Hedtke <Moritz.Hedtke@t-online.de>
-Co-authored-by: Steven Roose <steven@stevenroose.org>
-Co-authored-by: Matthias Beyer <mail@beyermatthias.de>
-Co-authored-by: Ismaël Bouya <ismael.bouya@normalesup.org>
 ---
- nixos/modules/module-list.nix                |   1 +
- nixos/modules/services/web-apps/peertube.nix | 447 +++++++++++++++++++
- 2 files changed, 448 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/peertube.nix
+ nixos/tests/all-tests.nix         |   1 +
+ nixos/tests/web-apps/peertube.nix | 127 ++++++++++++++++++++++++++++++
+ 2 files changed, 128 insertions(+)
+ create mode 100644 nixos/tests/web-apps/peertube.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 16a2906cda31..d4aaa7ebd221 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -999,6 +999,7 @@
-   ./services/web-apps/nexus.nix
-   ./services/web-apps/node-red.nix
-   ./services/web-apps/pict-rs.nix
-+  ./services/web-apps/peertube.nix
-   ./services/web-apps/plantuml-server.nix
-   ./services/web-apps/plausible.nix
-   ./services/web-apps/pgpkeyserver-lite.nix
-diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 3cd5ba067356..3cfdbc72915a 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -344,6 +344,7 @@ in
+   parsedmarc = handleTest ./parsedmarc {};
+   pdns-recursor = handleTest ./pdns-recursor.nix {};
+   peerflix = handleTest ./peerflix.nix {};
++  peertube = handleTestOn ["x86_64-linux"] ./web-apps/peertube.nix {};
+   pgjwt = handleTest ./pgjwt.nix {};
+   pgmanage = handleTest ./pgmanage.nix {};
+   php = handleTest ./php {};
+diff --git a/nixos/tests/web-apps/peertube.nix b/nixos/tests/web-apps/peertube.nix
 new file mode 100644
-index 000000000000..362a3358b793
+index 000000000000..38b31f6c3325
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/peertube.nix
-@@ -0,0 +1,447 @@
-+{ lib, pkgs, config, ... }:
++++ b/nixos/tests/web-apps/peertube.nix
+@@ -0,0 +1,127 @@
++import ../make-test-python.nix ({pkgs, ...}:
++{
++  name = "peertube";
++  meta.maintainers = with pkgs.lib.maintainers; [ izorkin ];
 +
-+let
-+  cfg = config.services.peertube;
-+
-+  settingsFormat = pkgs.formats.json {};
-+  configFile = settingsFormat.generate "production.json" cfg.settings;
-+
-+  env = {
-+    NODE_CONFIG_DIR = "/var/lib/peertube/config";
-+    NODE_ENV = "production";
-+    NODE_EXTRA_CA_CERTS = "/etc/ssl/certs/ca-certificates.crt";
-+    NPM_CONFIG_PREFIX = cfg.package;
-+    HOME = cfg.package;
-+  };
-+
-+  systemCallsList = [ "@cpu-emulation" "@debug" "@keyring" "@ipc" "@memlock" "@mount" "@obsolete" "@privileged" "@setuid" ];
-+
-+  cfgService = {
-+    # Proc filesystem
-+    ProcSubset = "pid";
-+    ProtectProc = "invisible";
-+    # Access write directories
-+    UMask = "0027";
-+    # Capabilities
-+    CapabilityBoundingSet = "";
-+    # Security
-+    NoNewPrivileges = true;
-+    # Sandboxing
-+    ProtectSystem = "strict";
-+    ProtectHome = true;
-+    PrivateTmp = true;
-+    PrivateDevices = true;
-+    PrivateUsers = true;
-+    ProtectClock = true;
-+    ProtectHostname = true;
-+    ProtectKernelLogs = true;
-+    ProtectKernelModules = true;
-+    ProtectKernelTunables = true;
-+    ProtectControlGroups = true;
-+    RestrictNamespaces = true;
-+    LockPersonality = true;
-+    RestrictRealtime = true;
-+    RestrictSUIDSGID = true;
-+    RemoveIPC = true;
-+    PrivateMounts = true;
-+    # System Call Filtering
-+    SystemCallArchitectures = "native";
-+  };
-+
-+  envFile = pkgs.writeText "peertube.env" (lib.concatMapStrings (s: s + "\n") (
-+    (lib.concatLists (lib.mapAttrsToList (name: value:
-+      if value != null then [
-+        "${name}=\"${toString value}\""
-+      ] else []
-+    ) env))));
-+
-+  peertubeEnv = pkgs.writeShellScriptBin "peertube-env" ''
-+    set -a
-+    source "${envFile}"
-+    eval -- "\$@"
-+  '';
-+
-+  peertubeCli = pkgs.writeShellScriptBin "peertube" ''
-+    node ~/dist/server/tools/peertube.js $@
-+  '';
-+
-+in {
-+  options.services.peertube = {
-+    enable = lib.mkEnableOption "Enable Peertube’s service";
-+
-+    user = lib.mkOption {
-+      type = lib.types.str;
-+      default = "peertube";
-+      description = "User account under which Peertube runs.";
-+    };
-+
-+    group = lib.mkOption {
-+      type = lib.types.str;
-+      default = "peertube";
-+      description = "Group under which Peertube runs.";
-+    };
-+
-+    localDomain = lib.mkOption {
-+      type = lib.types.str;
-+      example = "peertube.example.com";
-+      description = "The domain serving your PeerTube instance.";
-+    };
-+
-+    listenHttp = lib.mkOption {
-+      type = lib.types.int;
-+      default = 9000;
-+      description = "listen port for HTTP server.";
-+    };
-+
-+    listenWeb = lib.mkOption {
-+      type = lib.types.int;
-+      default = 9000;
-+      description = "listen port for WEB server.";
-+    };
-+
-+    enableWebHttps = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = "Enable or disable HTTPS protocol.";
-+    };
-+
-+    dataDirs = lib.mkOption {
-+      type = lib.types.listOf lib.types.path;
-+      default = [ ];
-+      example = [ "/opt/peertube/storage" "/var/cache/peertube" ];
-+      description = "Allow access to custom data locations.";
-+    };
-+
-+    serviceEnvironmentFile = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-+      default = null;
-+      example = "/run/keys/peertube/password-init-root";
-+      description = ''
-+        Set environment variables for the service. Mainly useful for setting the initial root password.
-+        For example write to file:
-+        PT_INITIAL_ROOT_PASSWORD=changeme
-+      '';
-+    };
-+
-+    settings = lib.mkOption {
-+      type = settingsFormat.type;
-+      example = lib.literalExpression ''
-+        {
-+          listen = {
-+            hostname = "0.0.0.0";
-+          };
-+          log = {
-+            level = "debug";
-+          };
-+          storage = {
-+            tmp = "/opt/data/peertube/storage/tmp/";
-+            logs = "/opt/data/peertube/storage/logs/";
-+            cache = "/opt/data/peertube/storage/cache/";
-+          };
-+        }
-+      '';
-+      description = "Configuration for peertube.";
-+    };
-+
++  nodes = {
 +    database = {
-+      createLocally = lib.mkOption {
-+        type = lib.types.bool;
-+        default = false;
-+        description = "Configure local PostgreSQL database server for PeerTube.";
++      networking = {
++       interfaces.eth1 = {
++          ipv4.addresses = [
++            { address = "192.168.2.10"; prefixLength = 24; }
++          ];
++        };
++        firewall.allowedTCPPorts = [ 5432 6379 ];
 +      };
 +
-+      host = lib.mkOption {
-+        type = lib.types.str;
-+        default = if cfg.database.createLocally then "/run/postgresql" else null;
-+        example = "192.168.15.47";
-+        description = "Database host address or unix socket.";
-+      };
-+
-+      port = lib.mkOption {
-+        type = lib.types.int;
-+        default = 5432;
-+        description = "Database host port.";
-+      };
-+
-+      name = lib.mkOption {
-+        type = lib.types.str;
-+        default = "peertube";
-+        description = "Database name.";
-+      };
-+
-+      user = lib.mkOption {
-+        type = lib.types.str;
-+        default = "peertube";
-+        description = "Database user.";
-+      };
-+
-+      passwordFile = lib.mkOption {
-+        type = lib.types.nullOr lib.types.path;
-+        default = null;
-+        example = "/run/keys/peertube/password-posgressql-db";
-+        description = "Password for PostgreSQL database.";
-+      };
-+    };
-+
-+    redis = {
-+      createLocally = lib.mkOption {
-+        type = lib.types.bool;
-+        default = false;
-+        description = "Configure local Redis server for PeerTube.";
-+      };
-+
-+      host = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-+        default = if cfg.redis.createLocally && !cfg.redis.enableUnixSocket then "127.0.0.1" else null;
-+        description = "Redis host.";
-+      };
-+
-+      port = lib.mkOption {
-+        type = lib.types.nullOr lib.types.port;
-+        default = if cfg.redis.createLocally && cfg.redis.enableUnixSocket then null else 6379;
-+        description = "Redis port.";
-+      };
-+
-+      passwordFile = lib.mkOption {
-+        type = lib.types.nullOr lib.types.path;
-+        default = null;
-+        example = "/run/keys/peertube/password-redis-db";
-+        description = "Password for redis database.";
-+      };
-+
-+      enableUnixSocket = lib.mkOption {
-+        type = lib.types.bool;
-+        default = cfg.redis.createLocally;
-+        description = "Use Unix socket.";
-+      };
-+    };
-+
-+    smtp = {
-+      createLocally = lib.mkOption {
-+        type = lib.types.bool;
-+        default = false;
-+        description = "Configure local Postfix SMTP server for PeerTube.";
-+      };
-+
-+      passwordFile = lib.mkOption {
-+        type = lib.types.nullOr lib.types.path;
-+        default = null;
-+        example = "/run/keys/peertube/password-smtp";
-+        description = "Password for smtp server.";
-+      };
-+    };
-+
-+    package = lib.mkOption {
-+      type = lib.types.package;
-+      default = pkgs.peertube;
-+      description = "Peertube package to use.";
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    assertions = [
-+      { assertion = cfg.serviceEnvironmentFile == null || !lib.hasPrefix builtins.storeDir cfg.serviceEnvironmentFile;
-+          message = ''
-+            <option>services.peertube.serviceEnvironmentFile</option> points to
-+            a file in the Nix store. You should use a quoted absolute path to
-+            prevent this.
-+          '';
-+      }
-+      { assertion = !(cfg.redis.enableUnixSocket && (cfg.redis.host != null || cfg.redis.port != null));
-+          message = ''
-+            <option>services.peertube.redis.createLocally</option> and redis network connection (<option>services.peertube.redis.host</option> or <option>services.peertube.redis.port</option>) enabled. Disable either of them.
++      services.postgresql = {
++        enable = true;
++        enableTCPIP = true;
++        authentication = ''
++          hostnossl peertube_local peertube_test 192.168.2.11/32 md5
 +        '';
-+      }
-+      { assertion = cfg.redis.enableUnixSocket || (cfg.redis.host != null && cfg.redis.port != null);
-+          message = ''
-+            <option>services.peertube.redis.host</option> and <option>services.peertube.redis.port</option> needs to be set if <option>services.peertube.redis.enableUnixSocket</option> is not enabled.
-+        '';
-+      }
-+      { assertion = cfg.redis.passwordFile == null || !lib.hasPrefix builtins.storeDir cfg.redis.passwordFile;
-+          message = ''
-+            <option>services.peertube.redis.passwordFile</option> points to
-+            a file in the Nix store. You should use a quoted absolute path to
-+            prevent this.
-+          '';
-+      }
-+      { assertion = cfg.database.passwordFile == null || !lib.hasPrefix builtins.storeDir cfg.database.passwordFile;
-+          message = ''
-+            <option>services.peertube.database.passwordFile</option> points to
-+            a file in the Nix store. You should use a quoted absolute path to
-+            prevent this.
-+          '';
-+      }
-+      { assertion = cfg.smtp.passwordFile == null || !lib.hasPrefix builtins.storeDir cfg.smtp.passwordFile;
-+          message = ''
-+            <option>services.peertube.smtp.passwordFile</option> points to
-+            a file in the Nix store. You should use a quoted absolute path to
-+            prevent this.
-+          '';
-+      }
-+    ];
-+
-+    services.peertube.settings = lib.mkMerge [
-+      {
-+        listen = {
-+          port = cfg.listenHttp;
-+        };
-+        webserver = {
-+          https = (if cfg.enableWebHttps then true else false);
-+          hostname = "${cfg.localDomain}";
-+          port = cfg.listenWeb;
-+        };
-+        database = {
-+          hostname = "${cfg.database.host}";
-+          port = cfg.database.port;
-+          name = "${cfg.database.name}";
-+          username = "${cfg.database.user}";
-+        };
-+        redis = {
-+          hostname = "${toString cfg.redis.host}";
-+          port = (if cfg.redis.port == null then "" else cfg.redis.port);
-+        };
-+        storage = {
-+          tmp = lib.mkDefault "/var/lib/peertube/storage/tmp/";
-+          avatars = lib.mkDefault "/var/lib/peertube/storage/avatars/";
-+          videos = lib.mkDefault "/var/lib/peertube/storage/videos/";
-+          streaming_playlists = lib.mkDefault "/var/lib/peertube/storage/streaming-playlists/";
-+          redundancy = lib.mkDefault "/var/lib/peertube/storage/redundancy/";
-+          logs = lib.mkDefault "/var/lib/peertube/storage/logs/";
-+          previews = lib.mkDefault "/var/lib/peertube/storage/previews/";
-+          thumbnails = lib.mkDefault "/var/lib/peertube/storage/thumbnails/";
-+          torrents = lib.mkDefault "/var/lib/peertube/storage/torrents/";
-+          captions = lib.mkDefault "/var/lib/peertube/storage/captions/";
-+          cache = lib.mkDefault "/var/lib/peertube/storage/cache/";
-+          plugins = lib.mkDefault "/var/lib/peertube/storage/plugins/";
-+          client_overrides = lib.mkDefault "/var/lib/peertube/storage/client-overrides/";
-+        };
-+      }
-+      (lib.mkIf cfg.redis.enableUnixSocket { redis = { socket = "/run/redis/redis.sock"; }; })
-+    ];
-+
-+    systemd.tmpfiles.rules = [
-+      "d '/var/lib/peertube/config' 0700 ${cfg.user} ${cfg.group} - -"
-+      "z '/var/lib/peertube/config' 0700 ${cfg.user} ${cfg.group} - -"
-+    ];
-+
-+    systemd.services.peertube-init-db = lib.mkIf cfg.database.createLocally {
-+      description = "Initialization database for PeerTube daemon";
-+      after = [ "network.target" "postgresql.service" ];
-+      wantedBy = [ "multi-user.target" ];
-+
-+      script = let
-+        psqlSetupCommands = pkgs.writeText "peertube-init.sql" ''
-+          SELECT 'CREATE USER "${cfg.database.user}"' WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname = '${cfg.database.user}')\gexec
-+          SELECT 'CREATE DATABASE "${cfg.database.name}" OWNER "${cfg.database.user}" TEMPLATE template0 ENCODING UTF8' WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = '${cfg.database.name}')\gexec
-+          \c '${cfg.database.name}'
++        initialScript = pkgs.writeText "postgresql_init.sql" ''
++          CREATE ROLE peertube_test LOGIN PASSWORD '0gUN0C1mgST6czvjZ8T9';
++          CREATE DATABASE peertube_local TEMPLATE template0 ENCODING UTF8;
++          GRANT ALL PRIVILEGES ON DATABASE peertube_local TO peertube_test;
++          \connect peertube_local
 +          CREATE EXTENSION IF NOT EXISTS pg_trgm;
 +          CREATE EXTENSION IF NOT EXISTS unaccent;
 +        '';
-+      in "${config.services.postgresql.package}/bin/psql -f ${psqlSetupCommands}";
++      };
 +
-+      serviceConfig = {
-+        Type = "oneshot";
-+        WorkingDirectory = cfg.package;
-+        # User and group
-+        User = "postgres";
-+        Group = "postgres";
-+        # Sandboxing
-+        RestrictAddressFamilies = [ "AF_UNIX" ];
-+        MemoryDenyWriteExecute = true;
-+        # System Call Filtering
-+        SystemCallFilter = "~" + lib.concatStringsSep " " (systemCallsList ++ [ "@resources" ]);
-+      } // cfgService;
-+    };
-+
-+    systemd.services.peertube = {
-+      description = "PeerTube daemon";
-+      after = [ "network.target" ]
-+        ++ lib.optionals cfg.redis.createLocally [ "redis.service" ]
-+        ++ lib.optionals cfg.database.createLocally [ "postgresql.service" "peertube-init-db.service" ];
-+      wantedBy = [ "multi-user.target" ];
-+
-+      environment = env;
-+
-+      path = with pkgs; [ bashInteractive ffmpeg nodejs-16_x openssl yarn youtube-dl ];
-+
-+      script = ''
-+        #!/bin/sh
-+        umask 077
-+        cat > /var/lib/peertube/config/local.yaml <<EOF
-+        ${lib.optionalString ((!cfg.database.createLocally) && (cfg.database.passwordFile != null)) ''
-+        database:
-+          password: '$(cat ${cfg.database.passwordFile})'
-+        ''}
-+        ${lib.optionalString (cfg.redis.passwordFile != null) ''
-+        redis:
-+          auth: '$(cat ${cfg.redis.passwordFile})'
-+        ''}
-+        ${lib.optionalString (cfg.smtp.passwordFile != null) ''
-+        smtp:
-+          password: '$(cat ${cfg.smtp.passwordFile})'
-+        ''}
-+        EOF
-+        ln -sf ${cfg.package}/config/default.yaml /var/lib/peertube/config/default.yaml
-+        ln -sf ${configFile} /var/lib/peertube/config/production.json
-+        npm start
-+      '';
-+      serviceConfig = {
-+        Type = "simple";
-+        Restart = "always";
-+        RestartSec = 20;
-+        TimeoutSec = 60;
-+        WorkingDirectory = cfg.package;
-+        # User and group
-+        User = cfg.user;
-+        Group = cfg.group;
-+        # State directory and mode
-+        StateDirectory = "peertube";
-+        StateDirectoryMode = "0750";
-+        # Access write directories
-+        ReadWritePaths = cfg.dataDirs;
-+        # Environment
-+        EnvironmentFile = cfg.serviceEnvironmentFile;
-+        # Sandboxing
-+        RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" "AF_NETLINK" ];
-+        MemoryDenyWriteExecute = false;
-+        # System Call Filtering
-+        SystemCallFilter = [ ("~" + lib.concatStringsSep " " systemCallsList) "pipe" "pipe2" ];
-+      } // cfgService;
-+    };
-+
-+    services.postgresql = lib.mkIf cfg.database.createLocally {
-+      enable = true;
-+    };
-+
-+    services.redis = lib.mkMerge [
-+      (lib.mkIf cfg.redis.createLocally {
++      services.redis = {
 +        enable = true;
-+      })
-+      (lib.mkIf (cfg.redis.createLocally && cfg.redis.enableUnixSocket) {
-+        unixSocket = "/run/redis/redis.sock";
-+        unixSocketPerm = 770;
-+      })
-+    ];
-+
-+    services.postfix = lib.mkIf cfg.smtp.createLocally {
-+      enable = true;
-+      hostname = lib.mkDefault "${cfg.localDomain}";
++        bind = "0.0.0.0";
++        requirePass = "turrQfaQwnanGbcsdhxy";
++      };
 +    };
 +
-+    users.users = lib.mkMerge [
-+      (lib.mkIf (cfg.user == "peertube") {
-+        peertube = {
-+          isSystemUser = true;
-+          group = cfg.group;
-+          home = cfg.package;
++    server = { pkgs, ... }: {
++      environment = {
++        etc = {
++          "peertube/password-posgressql-db".text = ''
++            0gUN0C1mgST6czvjZ8T9
++          '';
++          "peertube/password-redis-db".text = ''
++            turrQfaQwnanGbcsdhxy
++          '';
 +        };
-+      })
-+      (lib.attrsets.setAttrByPath [ cfg.user "packages" ] [ cfg.package peertubeEnv peertubeCli pkgs.ffmpeg pkgs.nodejs-16_x pkgs.yarn ])
-+      (lib.mkIf cfg.redis.enableUnixSocket {${config.services.peertube.user}.extraGroups = [ "redis" ];})
-+    ];
++      };
 +
-+    users.groups = lib.optionalAttrs (cfg.group == "peertube") {
-+      peertube = { };
++      networking = {
++        interfaces.eth1 = {
++          ipv4.addresses = [
++            { address = "192.168.2.11"; prefixLength = 24; }
++          ];
++        };
++        extraHosts = ''
++          192.168.2.11 peertube.local
++        '';
++        firewall.allowedTCPPorts = [ 9000 ];
++      };
++
++      services.peertube = {
++        enable = true;
++        localDomain = "peertube.local";
++        enableWebHttps = false;
++
++        database = {
++          host = "192.168.2.10";
++          name = "peertube_local";
++          user = "peertube_test";
++          passwordFile = "/etc/peertube/password-posgressql-db";
++        };
++
++        redis = {
++          host = "192.168.2.10";
++          passwordFile = "/etc/peertube/password-redis-db";
++        };
++
++        settings = {
++          listen = {
++            hostname = "0.0.0.0";
++          };
++          instance = {
++            name = "PeerTube Test Server";
++          };
++        };
++      };
 +    };
++
++    client = {
++      environment.systemPackages = [ pkgs.jq ];
++      networking = {
++       interfaces.eth1 = {
++          ipv4.addresses = [
++            { address = "192.168.2.12"; prefixLength = 24; }
++          ];
++        };
++        extraHosts = ''
++          192.168.2.11 peertube.local
++        '';
++      };
++    };
++
 +  };
-+}
++
++  testScript = ''
++    start_all()
++
++    database.wait_for_unit("postgresql.service")
++    database.wait_for_unit("redis.service")
++
++    database.wait_for_open_port(5432)
++    database.wait_for_open_port(6379)
++
++    server.wait_for_unit("peertube.service")
++    server.wait_for_open_port(9000)
++
++    # Check if PeerTube is running
++    client.succeed("curl --fail http://peertube.local:9000/api/v1/config/about | jq -r '.instance.name' | grep 'PeerTube\ Test\ Server'")
++
++    client.shutdown()
++    server.shutdown()
++    database.shutdown()
++  '';
++})
