@@ -1,27 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "mofrim" <mofrim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/peertube: init service
-Date: Sun, 11 Apr 2021 16:12:22 +0000
-Message-ID: <119110.rc611210840@nixpkgs.nixlore.dev>
-In-Reply-To: <119110.rc611197812@nixpkgs.nixlore.dev>
-References: <119110@nixpkgs.nixlore.dev> <119110.rc611197812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] googleearth-pro: init at 7.3.3.7786
+Date: Sun, 11 Apr 2021 16:14:42 +0000
+Message-ID: <119095.rc611211068@nixpkgs.nixlore.dev>
+In-Reply-To: <119095.rc611195852@nixpkgs.nixlore.dev>
+References: <119095@nixpkgs.nixlore.dev> <119095.rc611195852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#discussion_r611210840
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119095#discussion_r611211068
+X-GitHub-Login: mofrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
-> @@ -0,0 +1,357 @@
+> diff --git a/pkgs/applications/misc/googleearth-pro/default.nix b/pkgs/applications/misc/googleearth-pro/default.nix
+> @@ -0,0 +1,106 @@
 > [...]
-> +        default = "127.0.0.1";
-> +        description = "Redis host.";
-> +      };
+> +  pname = "googleearth-pro";
+> +  inherit version;
+> +  src = fetchurl {
+> +    url = "https://dl.google.com/linux/earth/deb/pool/main/g/google-earth-pro-stable/google-earth-pro-stable_${version}-r0_${arch}.deb";
+> +    inherit sha256;
+> +  };
 > +
-> +      port = lib.mkOption {
-> +        type = lib.types.port;
-> +        default = 6379;
-> +        description = "Redis port.";
+> +  phases = [ "unpackPhase" "installPhase" "checkPhase" ];
 
-The socket is specified by the parameter `redis.enableUnixSocket`. Used by default.
+Hello Sandro First of all, thx for your review! Unfortunately I don't understand what you mean by disabling the phases causing issues when run. AFAIK package builds successfully. Do i need to perform additional tests?
