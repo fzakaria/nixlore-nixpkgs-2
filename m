@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioemonitor: init at 1.0.5
-Date: Sun, 11 Apr 2021 14:03:14 +0000
-Message-ID: <119074.merged.1618149794@nixpkgs.nixlore.dev>
-In-Reply-To: <119074@nixpkgs.nixlore.dev>
-References: <119074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.13.7 -> 1.14.0
+Date: Sun, 11 Apr 2021 14:03:25 +0000
+Message-ID: <119127.c817313045@nixpkgs.nixlore.dev>
+In-Reply-To: <119127@nixpkgs.nixlore.dev>
+References: <119127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119074
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119127#issuecomment-817313045
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7cc6af39559c4b5cc073e462ef7f062a4a51ce84.
+Result of `nixpkgs-review pr 119127` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- gitea
