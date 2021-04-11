@@ -1,30 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: enable sleepiq tests
-Date: Sun, 11 Apr 2021 18:24:22 +0000
-Message-ID: <119179.patch.423c23c7a3df@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.sleepyq: init at 0.8.1
+Date: Sun, 11 Apr 2021 18:26:25 +0000
+Message-ID: <119179.c817351293@nixpkgs.nixlore.dev>
 In-Reply-To: <119179@nixpkgs.nixlore.dev>
 References: <119179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119179/commits/423c23c7a3df161e0ace5dbd344391049ebfb049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119179#issuecomment-817351293
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 119179` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index e0f7db7a5770..f71a5018291a 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -315,6 +315,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "shopping_list"
-     "simplisafe"
-     "simulated"
-+    "sleepiq"
-     "sma"
-     "sensor"
-     "smarttub"
+  3 packages built:
+
+- home-assistant
+- python38Packages.sleepyq
+- python39Packages.sleepyq
