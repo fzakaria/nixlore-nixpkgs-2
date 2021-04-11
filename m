@@ -1,15 +1,18 @@
-From: "futile" <futile@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] rustup: 1.22.1 -> 1.23.1
-Date: Sun, 11 Apr 2021 15:52:02 +0000
-Message-ID: <118897.c817329065@nixpkgs.nixlore.dev>
-In-Reply-To: <118897@nixpkgs.nixlore.dev>
-References: <118897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beam-packages: init elixir_ls 0.7.0
+Date: Sun, 11 Apr 2021 15:56:44 +0000
+Message-ID: <118950.c817329714@nixpkgs.nixlore.dev>
+In-Reply-To: <118950@nixpkgs.nixlore.dev>
+References: <118950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118897#issuecomment-817329065
-X-GitHub-Login: futile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118950#issuecomment-817329714
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 rustup 1.23.1 supports the new `toml`-format for the `rust-toolchain` file ([link to book](https://rust-lang.github.io/rustup/overrides.html#the-toolchain-file)), and 20.09 is still at 1.22.1, which does not support it. That was my motivation for the backport (maybe @risicle has another?), I'm new to nix and assumed that this would be an OK reason for a backport, but please correct me if I'm wrong! Thank you!
+@hauleth thanks for your feedback! Btw I'm going to leave the erlang_ls, if you are interested in adding it, I'm sure @balsoft would be happy to help you merge it.
+I've added the attribution, plus a little sentence of mine :-)
+
+@balsoft let me know if you feels it needs anything else.
