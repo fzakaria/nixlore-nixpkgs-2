@@ -1,29 +1,20 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mftrace: init at 1.2.20
-Date: Sun, 11 Apr 2021 07:11:57 +0000
-Message-ID: <118660.rc611143274@nixpkgs.nixlore.dev>
-In-Reply-To: <118660.patch.69fefe9d376d@nixpkgs.nixlore.dev>
-References: <118660@nixpkgs.nixlore.dev> <118660.patch.69fefe9d376d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beam-packages: init elixir_ls 0.7.0
+Date: Sun, 11 Apr 2021 07:24:04 +0000
+Message-ID: <118950.c817262933@nixpkgs.nixlore.dev>
+In-Reply-To: <118950@nixpkgs.nixlore.dev>
+References: <118950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118660#discussion_r611143274
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118950#issuecomment-817262933
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/mftrace/default.nix b/pkgs/tools/typesetting/tex/mftrace/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +    description = "Scalable PostScript Fonts for MetaFont";
-> +    longDescription = ''
-> +      mftrace is a small Python program that lets you trace a TeX bitmap
-> +      font into a PFA or PFB font (A PostScript Type1 Scalable Font) or
-> +      TTF (TrueType) font.
-> +    '';
-> +    homepage = "https://lilypond.org/mftrace/";
-> +    license = with licenses; [ gpl2Only free ];
-
-```suggestion
-    license = with licenses; [ gpl2Only mit ];
+Regarding contribution, if I added a message in the commit saying something like
 ```
+taken from code written by github.com/hauleth
+```
+Would that work for you @balsoft ?
+Or perhaps including the full source of the code?
