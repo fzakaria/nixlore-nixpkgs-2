@@ -1,26 +1,33 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] proj: 6.3.1 -> 7.2.1 and related updates
-Date: Sun, 11 Apr 2021 23:47:42 +0000
-Message-ID: <119168.rc611263725@nixpkgs.nixlore.dev>
-In-Reply-To: <119168.rc611243664@nixpkgs.nixlore.dev>
-References: <119168@nixpkgs.nixlore.dev> <119168.rc611243664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant: pin pyruckus==0.12 and enable ruckus_unleashed tests
+Date: Sun, 11 Apr 2021 23:51:25 +0000
+Message-ID: <119196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119168#discussion_r611263725
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119196
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cartopy/default.nix b/pkgs/development/python-modules/cartopy/default.nix
-> @@ -28,17 +30,17 @@ buildPythonPackage rec {
->      export HOME=$(mktemp -d)
->      ${maybeXvfbRun} pytest --pyargs cartopy \
->        -m "not network and not natural_earth" \
-> -      -k "not test_nightshade_image and not background_img"
-> +      -k "not test_nightshade_image and not background_img and not test_eccentric_globe and not test_ellipse_globe"
->    '';
+###### Motivation for this change
 
-I was afraid thus would not work with the `xvfb-run` wrapper, but since this is py2.7 only, and that cartopy is py-3+ only, I just drop that alltogether and migrated to `pytestCheckHook`.
+The component only works with an older `pyruckus` version, as the tests have indicated.
 
-Thanks!
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119196
+base-commit: c21f0a2653a38fa1f60de1dcdf245b81e697d01f
