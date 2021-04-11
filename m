@@ -1,17 +1,23 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS has issues with performace on btrfs filesystem.
-Date: Sun, 11 Apr 2021 12:47:12 +0000
-Message-ID: <119100.c817302393@nixpkgs.nixlore.dev>
-In-Reply-To: <119100@nixpkgs.nixlore.dev>
-References: <119100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.PyF: un mark as broken
+Date: Sun, 11 Apr 2021 12:49:23 +0000
+Message-ID: <119130.c817302721@nixpkgs.nixlore.dev>
+In-Reply-To: <119130@nixpkgs.nixlore.dev>
+References: <119130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119100#issuecomment-817302393
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119130#issuecomment-817302721
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was referring to sqlite databases in general. But more broadly, I defrag files I know get fragmented due to many random writes.
+Thanks for fixing this up!
 
-In some cases that's not enough. For example, for VMs I have a dedicated LVM volume group. For my bitcoin lightning node (clightning), it put its data files on ext4.
+> notifying package author / maintainer that their package is broken?
+
+You can add yourself as a maintainer for packages in `configuration-hackage2nix.yaml`. This will at least let ppl now who to ping in GitHub issues. You can also get notifications from Hydra then (as far as I know), but it won't notify you about your package being marked as broken unfortunately.
+
+> automatically purging the list of broken packages?
+
+This is probably very time consuming as it'd require a lot of building, but is probably something we should invest more time and effort in. I was meaning to check where we're at currently and tracking the haskellPackages size to broken packages size ratio over time.
