@@ -1,27 +1,19 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bisq: init at 1.7.0
-Date: Sun, 11 Apr 2021 01:48:39 +0000
-Message-ID: <119038.rc611116389@nixpkgs.nixlore.dev>
-In-Reply-To: <119038.rc611049089@nixpkgs.nixlore.dev>
-References: <119038@nixpkgs.nixlore.dev> <119038.rc611049089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-review: 1.28.0 -> 2.0.0
+Date: Sun, 11 Apr 2021 03:00:52 +0000
+Message-ID: <118942.r632968123@nixpkgs.nixlore.dev>
+In-Reply-To: <118942@nixpkgs.nixlore.dev>
+References: <118942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119038#discussion_r611116389
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118942#pullrequestreview-632968123
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/bisq-desktop/common.nix b/pkgs/applications/blockchains/bisq-desktop/common.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  });
-> +
-> +  # We use a modified JDK package due to an issue with libcrypto.
-> +  # See https://github.com/NixOS/nixpkgs/issues/73246
-> +  jdk = openjdk11.overrideAttrs (oldAttrs: rec {
-> +    buildInputs = lib.remove gnome2.gnome_vfs oldAttrs.buildInputs;
-> +    NIX_LDFLAGS = builtins.replaceStrings [ "-lgnomevfs-2" ] [ "" ] oldAttrs.NIX_LDFLAGS;
-> +  });
+Approved.
 
-The solution implemented in this PR was written by the author of #73407
+Thanks
+
+Reviewed-by: kira-bruneau <kira-bruneau@users.noreply.github.com>
