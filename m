@@ -1,31 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Sun, 11 Apr 2021 11:45:34 +0000
-Message-ID: <119128.patch.d7e919c60ff5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyemby: init at 1.7
+Date: Sun, 11 Apr 2021 11:47:44 +0000
+Message-ID: <119128.c817294245@nixpkgs.nixlore.dev>
 In-Reply-To: <119128@nixpkgs.nixlore.dev>
 References: <119128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119128/commits/d7e919c60ff5e1a6b9b483e28e8a656f6a04c1c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119128#issuecomment-817294245
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 119128` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 0a801fa2c2f9..dad656d16383 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -215,7 +215,7 @@
-     "eliqonline" = ps: with ps; [ ]; # missing inputs: eliqonline
-     "elkm1" = ps: with ps; [ ]; # missing inputs: elkm1-lib
-     "elv" = ps: with ps; [ ]; # missing inputs: pypca
--    "emby" = ps: with ps; [ ]; # missing inputs: pyemby
-+    "emby" = ps: with ps; [ pyemby ];
-     "emoncms" = ps: with ps; [ ];
-     "emoncms_history" = ps: with ps; [ ];
-     "emulated_hue" = ps: with ps; [ aiohttp-cors ];
+  2 packages built:
+
+- python38Packages.pyemby
+- python39Packages.pyemby
