@@ -1,19 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rssguard: 3.9.0 -> 3.9.1
-Date: Sun, 11 Apr 2021 16:11:13 +0000
-Message-ID: <119149.c817331804@nixpkgs.nixlore.dev>
-In-Reply-To: <119149@nixpkgs.nixlore.dev>
-References: <119149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/peertube: init service
+Date: Sun, 11 Apr 2021 16:12:22 +0000
+Message-ID: <119110.rc611210840@nixpkgs.nixlore.dev>
+In-Reply-To: <119110.rc611197812@nixpkgs.nixlore.dev>
+References: <119110@nixpkgs.nixlore.dev> <119110.rc611197812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119149#issuecomment-817331804
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#discussion_r611210840
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119149` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
+> @@ -0,0 +1,357 @@
+> [...]
+> +        default = "127.0.0.1";
+> +        description = "Redis host.";
+> +      };
+> +
+> +      port = lib.mkOption {
+> +        type = lib.types.port;
+> +        default = 6379;
+> +        description = "Redis port.";
 
-  1 package built:
-
-- rssguard
+The socket is specified by the parameter `redis.enableUnixSocket`. Used by default.
