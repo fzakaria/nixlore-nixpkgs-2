@@ -1,29 +1,40 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] proj: 6.3.1 -> 7.2.1 and related updates
-Date: Sun, 11 Apr 2021 21:23:53 +0000
-Message-ID: <119168.c817374956@nixpkgs.nixlore.dev>
-In-Reply-To: <119168@nixpkgs.nixlore.dev>
-References: <119168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rink: 0.5.1 -> 0.6.0
+Date: Sun, 11 Apr 2021 21:24:00 +0000
+Message-ID: <119146.r633054944@nixpkgs.nixlore.dev>
+In-Reply-To: <119146@nixpkgs.nixlore.dev>
+References: <119146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119168#issuecomment-817374956
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119146#pullrequestreview-633054944
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only failure on macos 10.14 is `merkaartor` and i'm not sure it's related:
+Approved.
 
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/119146#issuecomment-817374730)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+```bash
+...ew/pr-119146]$ ./results/rink/bin/rink 
+
+   0: Failed to load currency data
+   1: Failed to fetch currency.json
+   2: Failed to write to cache dir
+   3: failed to persist temporary file: Invalid cross-device link (os error 18)
+   4: Invalid cross-device link (os error 18)
+
+Backtrace omitted.
+Run with RUST_BACKTRACE=1 environment variable to display it.
+Run with RUST_BACKTRACE=full to include source snippets.
+> 4*3
+12  (dimensionless)
+[...]
 ```
-builder for '/nix/store/sb5vaq0g1qkj0ka62v4q5flmyjcvcb52-merkaartor-0.18.4.drv' failed with exit code 2; last 10 log lines:
-  make[2]: [Makefile.Release:6243: install_target] Error 3 (ignored)
-  strip /Applications/merkaartor.app/Contents/MacOS/merkaartor
-  error: strip: can't open file: /Applications/merkaartor.app/Contents/MacOS/merkaartor (No such file or directory)
-  make[2]: [Makefile.Release:6244: install_target] Error 1 (ignored)
-  mkdir: cannot create directory '/Applications/merkaartor.app': Permission denied
-  make[2]: *** [Makefile.Release:6252: install_translations] Error 1
-  make[2]: Leaving directory '/private/tmp/nix-build-merkaartor-0.18.4.drv-0/source/src'
-  make[1]: *** [Makefile:55: release-install] Error 2
-  make[1]: Leaving directory '/private/tmp/nix-build-merkaartor-0.18.4.drv-0/source/src'
-  make: *** [Makefile:63: sub-src-install_subtargets] Error 2
-```
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
