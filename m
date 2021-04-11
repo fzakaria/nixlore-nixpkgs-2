@@ -1,50 +1,41 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluent-bit: 1.7.2 -> 1.7.3
-Date: Sun, 11 Apr 2021 09:14:40 +0000
-Message-ID: <119115.c817275817@nixpkgs.nixlore.dev>
-In-Reply-To: <119115@nixpkgs.nixlore.dev>
-References: <119115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mozjpeg: 3.3.1 -> 4.0.3
+Date: Sun, 11 Apr 2021 09:15:40 +0000
+Message-ID: <119117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119115#issuecomment-817275817
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119117
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119115` at 64290497 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built successfully:
+Fixes CVE-2018-14498 (#90906).
 
-- fluent-bit
+###### Things done
 
-  1 suggestion:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/tools/misc/fluent-bit/default.nix:16:45:
-```
-   |
-16 |   patches = lib.optionals stdenv.isDarwin [ ./fix-luajit-darwin.patch ];
-   |                                             ^
-```
---------
+  3 packages built:
 
-Result of `nixpkgs-review pr 119115` at 64290497 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- avocode
+- jpeg-archive
+- mozjpeg
 
-  1 package built successfully:
-
-- fluent-bit
-
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/tools/misc/fluent-bit/default.nix:16:45:
-```
-   |
-16 |   patches = lib.optionals stdenv.isDarwin [ ./fix-luajit-darwin.patch ];
-   |                                             ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119117
+base-commit: cd5b07f01ea09697138e0b3890ad4d9d2d500628
