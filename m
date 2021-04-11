@@ -1,165 +1,51 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/tests: add peertube test
-Date: Sun, 11 Apr 2021 08:16:32 +0000
-Message-ID: <119110.patch.1ac643e44209@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/peertube:add release notes
+Date: Sun, 11 Apr 2021 08:16:33 +0000
+Message-ID: <119110.patch.60466988a102@nixpkgs.nixlore.dev>
 In-Reply-To: <119110@nixpkgs.nixlore.dev>
 References: <119110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110/commits/1ac643e44209c884605f3380e4ade21572e30d01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110/commits/60466988a102cfb1e99138355b61826017ad3ca0
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix         |   1 +
- nixos/tests/web-apps/peertube.nix | 127 ++++++++++++++++++++++++++++++
- 2 files changed, 128 insertions(+)
- create mode 100644 nixos/tests/web-apps/peertube.nix
+ .../doc/manual/from_md/release-notes/rl-2111.section.xml  | 8 ++++++++
+ nixos/doc/manual/release-notes/rl-2111.section.md         | 2 ++
+ 2 files changed, 10 insertions(+)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 3cd5ba067356..3cfdbc72915a 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -344,6 +344,7 @@ in
-   parsedmarc = handleTest ./parsedmarc {};
-   pdns-recursor = handleTest ./pdns-recursor.nix {};
-   peerflix = handleTest ./peerflix.nix {};
-+  peertube = handleTestOn ["x86_64-linux"] ./web-apps/peertube.nix {};
-   pgjwt = handleTest ./pgjwt.nix {};
-   pgmanage = handleTest ./pgmanage.nix {};
-   php = handleTest ./php {};
-diff --git a/nixos/tests/web-apps/peertube.nix b/nixos/tests/web-apps/peertube.nix
-new file mode 100644
-index 000000000000..38b31f6c3325
---- /dev/null
-+++ b/nixos/tests/web-apps/peertube.nix
-@@ -0,0 +1,127 @@
-+import ../make-test-python.nix ({pkgs, ...}:
-+{
-+  name = "peertube";
-+  meta.maintainers = with pkgs.lib.maintainers; [ izorkin ];
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+index d60a100a2f22..afe509027316 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+@@ -144,6 +144,14 @@
+           <link xlink:href="options.html#opt-services.owncast">services.owncast</link>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <link xlink:href="https://joinpeertube.org/">PeerTube</link>,
++          developed by Framasoft, is the free and decentralized
++          alternative to video platforms. Available at
++          <link xlink:href="options.html#opt-services.peertube">services.peertube</link>.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           <link xlink:href="https://sr.ht">sourcehut</link>, a
+diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+index a8ca755d611f..bda2c40ef1ae 100644
+--- a/nixos/doc/manual/release-notes/rl-2111.section.md
++++ b/nixos/doc/manual/release-notes/rl-2111.section.md
+@@ -47,6 +47,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - [owncast](https://owncast.online/), self-hosted video live streaming solution. Available at [services.owncast](options.html#opt-services.owncast).
+ 
++- [PeerTube](https://joinpeertube.org/), developed by Framasoft, is the free and decentralized alternative to video platforms. Available at [services.peertube](options.html#opt-services.peertube).
 +
-+  nodes = {
-+    database = {
-+      networking = {
-+       interfaces.eth1 = {
-+          ipv4.addresses = [
-+            { address = "192.168.2.10"; prefixLength = 24; }
-+          ];
-+        };
-+        firewall.allowedTCPPorts = [ 5432 6379 ];
-+      };
-+
-+      services.postgresql = {
-+        enable = true;
-+        enableTCPIP = true;
-+        authentication = ''
-+          hostnossl peertube_local peertube_test 192.168.2.11/32 md5
-+        '';
-+        initialScript = pkgs.writeText "postgresql_init.sql" ''
-+          CREATE ROLE peertube_test LOGIN PASSWORD '0gUN0C1mgST6czvjZ8T9';
-+          CREATE DATABASE peertube_local TEMPLATE template0 ENCODING UTF8;
-+          GRANT ALL PRIVILEGES ON DATABASE peertube_local TO peertube_test;
-+          \connect peertube_local
-+          CREATE EXTENSION IF NOT EXISTS pg_trgm;
-+          CREATE EXTENSION IF NOT EXISTS unaccent;
-+        '';
-+      };
-+
-+      services.redis = {
-+        enable = true;
-+        bind = "0.0.0.0";
-+        requirePass = "turrQfaQwnanGbcsdhxy";
-+      };
-+    };
-+
-+    server = { pkgs, ... }: {
-+      environment = {
-+        etc = {
-+          "peertube/password-posgressql-db".text = ''
-+            0gUN0C1mgST6czvjZ8T9
-+          '';
-+          "peertube/password-redis-db".text = ''
-+            turrQfaQwnanGbcsdhxy
-+          '';
-+        };
-+      };
-+
-+      networking = {
-+        interfaces.eth1 = {
-+          ipv4.addresses = [
-+            { address = "192.168.2.11"; prefixLength = 24; }
-+          ];
-+        };
-+        extraHosts = ''
-+          192.168.2.11 peertube.local
-+        '';
-+        firewall.allowedTCPPorts = [ 9000 ];
-+      };
-+
-+      services.peertube = {
-+        enable = true;
-+        localDomain = "peertube.local";
-+        enableWebHttps = false;
-+
-+        database = {
-+          host = "192.168.2.10";
-+          name = "peertube_local";
-+          user = "peertube_test";
-+          passwordFile = "/etc/peertube/password-posgressql-db";
-+        };
-+
-+        redis = {
-+          host = "192.168.2.10";
-+          passwordFile = "/etc/peertube/password-redis-db";
-+        };
-+
-+        settings = {
-+          listen = {
-+            hostname = "0.0.0.0";
-+          };
-+          instance = {
-+            name = "PeerTube Test Server";
-+          };
-+        };
-+      };
-+    };
-+
-+    client = {
-+      environment.systemPackages = [ pkgs.jq ];
-+      networking = {
-+       interfaces.eth1 = {
-+          ipv4.addresses = [
-+            { address = "192.168.2.12"; prefixLength = 24; }
-+          ];
-+        };
-+        extraHosts = ''
-+          192.168.2.11 peertube.local
-+        '';
-+      };
-+    };
-+
-+  };
-+
-+  testScript = ''
-+    start_all()
-+
-+    database.wait_for_unit("postgresql.service")
-+    database.wait_for_unit("redis.service")
-+
-+    database.wait_for_open_port(5432)
-+    database.wait_for_open_port(6379)
-+
-+    server.wait_for_unit("peertube.service")
-+    server.wait_for_open_port(9000)
-+
-+    # Check if PeerTube is running
-+    client.succeed("curl --fail http://peertube.local:9000/api/v1/config/about | jq -r '.instance.name' | grep 'PeerTube\ Test\ Server'")
-+
-+    client.shutdown()
-+    server.shutdown()
-+    database.shutdown()
-+  '';
-+})
+ - [sourcehut](https://sr.ht), a collection of tools useful for software development. Available as [services.sourcehut](options.html#opt-services.sourcehut.enable).
+ 
+ - [ucarp](https://download.pureftpd.org/pub/ucarp/README), an userspace implementation of the Common Address Redundancy Protocol (CARP). Available as [networking.ucarp](options.html#opt-networking.ucarp.enable).
