@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "00-matt" <00-matt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] apkid: init at 2.1.1, python3Packages.yara-python: init at 4.0.5
-Date: Sun, 11 Apr 2021 09:00:48 +0000
-Message-ID: <117873.c817274097@nixpkgs.nixlore.dev>
-In-Reply-To: <117873@nixpkgs.nixlore.dev>
-References: <117873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wownero: 0.8.0.1 -> 0.9.2.2
+Date: Sun, 11 Apr 2021 09:18:36 +0000
+Message-ID: <117868.c817276331@nixpkgs.nixlore.dev>
+In-Reply-To: <117868@nixpkgs.nixlore.dev>
+References: <117868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117873#issuecomment-817274097
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117868#issuecomment-817276331
+X-GitHub-Login: 00-matt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why was apkid packaged as a Python module before? I don't see an official API.
+If this package can't be updated it should be dropped.
+
+Old versions contain a DoS vulnerability and also cannot connect to the new network, which will be very confusing to users.
