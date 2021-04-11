@@ -1,27 +1,27 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: add option rejectSSL exposing ssl_reject_handshake
-Date: Sun, 11 Apr 2021 21:12:44 +0000
-Message-ID: <119186.rc611246756@nixpkgs.nixlore.dev>
-In-Reply-To: <119186.rc611245638@nixpkgs.nixlore.dev>
-References: <119186@nixpkgs.nixlore.dev> <119186.rc611245638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kooha: init at 1.1.1
+Date: Sun, 11 Apr 2021 21:17:43 +0000
+Message-ID: <119102.rc611247294@nixpkgs.nixlore.dev>
+In-Reply-To: <119102.rc611197146@nixpkgs.nixlore.dev>
+References: <119102@nixpkgs.nixlore.dev> <119102.rc611197146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119186#discussion_r611246756
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119102#discussion_r611247294
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -745,20 +748,28 @@ in
+> diff --git a/pkgs/applications/video/kooha/default.nix b/pkgs/applications/video/kooha/default.nix
+> @@ -0,0 +1,61 @@
 > [...]
-> 
->        {
-> -        assertion = all (conf: with conf;
-> -          !(addSSL && (onlySSL || enableSSL)) &&
-> -          !(forceSSL && (onlySSL || enableSSL)) &&
-> -          !(addSSL && forceSSL)
-> +        assertion = all (host: with host;
-> +          count id [ addSSL (onlySSL || enableSSL) forceSSL rejectSSL ] <= 1
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    appstream-glib
+> +    desktop-file-utils
+> +    gst_all_1.gstreamer
+> +    gst_all_1.gst-plugins-base
+> +    gobject-introspection
 
-Actually not sure I agree with this one. Did you really mean to merge the first two lines but not the third?
+Apparently they aren't. So just leftover of me throwing the kitchen sink at trying to get it to work. Removed.
