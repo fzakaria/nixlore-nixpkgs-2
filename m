@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-telegram-bot: 13.3 -> 13.4.1
-Date: Sun, 11 Apr 2021 14:10:57 +0000
-Message-ID: <119140.c817314317@nixpkgs.nixlore.dev>
-In-Reply-To: <119140@nixpkgs.nixlore.dev>
-References: <119140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hfinger: init at 0.2.0
+Date: Sun, 11 Apr 2021 14:13:06 +0000
+Message-ID: <119086.merged.1618150386@nixpkgs.nixlore.dev>
+In-Reply-To: <119086@nixpkgs.nixlore.dev>
+References: <119086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119140#issuecomment-817314317
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119086
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119140` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python38Packages.python-telegram-bot
-- python39Packages.python-telegram-bot
+Merged into master as 9ca28714c8b3dcd874ea5b5971e2eac244832d19.
