@@ -1,30 +1,65 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update kbd, add tests
-Date: Sun, 11 Apr 2021 22:52:04 +0000
-Message-ID: <119096.rc611257019@nixpkgs.nixlore.dev>
-In-Reply-To: <119096.patch.77c103298c81@nixpkgs.nixlore.dev>
-References: <119096@nixpkgs.nixlore.dev> <119096.patch.77c103298c81@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xscreensaver: 5.44 -> 6.00
+Date: Sun, 11 Apr 2021 22:54:07 +0000
+Message-ID: <119189.c817386741@nixpkgs.nixlore.dev>
+In-Reply-To: <119189@nixpkgs.nixlore.dev>
+References: <119189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119096#discussion_r611257019
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119189#issuecomment-817386741
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kbd/default.nix b/pkgs/os-specific/linux/kbd/default.nix
-> @@ -57,16 +39,16 @@ stdenv.mkDerivation rec {
->      done
->    '';
->  
-> -
->    buildInputs = [ check pam ];
->    nativeBuildInputs = [ autoreconfHook pkg-config flex ];
->  
-> -  makeFlags = [ "setowner=" ];
+Result of `nixpkgs-review pr 119189` at 138d7423 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I just removed the line `makeFlags = [ "setowner=" ];` because it seem to work without it. Is there any reason why it might be needed?
+  4 packages built successfully:
 
-cc @abbradar who added it in https://github.com/NixOS/nixpkgs/commit/853018124668d83bc17815da52d0e68b1a163eb7
+- caffeine-ng
+- lumina.lumina
+- xscreensaver
+- xsecurelock
 
-That's the last bit where i'm unsure, the rest of the PR seems good to me now.
+  3 suggestions:
+
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+intltool is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/misc/screensavers/xscreensaver/default.nix:19:3:
+```
+   |
+19 |   buildInputs = [
+   |   ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+pkg-config is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/misc/screensavers/xscreensaver/default.nix:19:3:
+```
+   |
+19 |   buildInputs = [
+   |   ^
+```
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near pkgs/misc/screensavers/xscreensaver/default.nix:44:3:
+```
+   |
+44 |   meta = {
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 119189` at 138d7423 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built successfully:
+
+- caffeine-ng
+- lumina.lumina
+- xscreensaver
+- xsecurelock
