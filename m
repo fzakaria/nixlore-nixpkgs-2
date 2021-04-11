@@ -1,23 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Gonzih" <Gonzih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update kbd, add tests
-Date: Sun, 11 Apr 2021 14:24:07 +0000
-Message-ID: <119096.rc611196375@nixpkgs.nixlore.dev>
-In-Reply-To: <119096.patch.fabdd4650344@nixpkgs.nixlore.dev>
-References: <119096@nixpkgs.nixlore.dev> <119096.patch.fabdd4650344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] air: 1.15.1 -> 1.25
+Date: Sun, 11 Apr 2021 14:24:42 +0000
+Message-ID: <119099.r633018876@nixpkgs.nixlore.dev>
+In-Reply-To: <119099@nixpkgs.nixlore.dev>
+References: <119099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119096#discussion_r611196375
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119099#pullrequestreview-633018876
+X-GitHub-Login: Gonzih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/console.nix b/nixos/modules/config/console.nix
-> @@ -82,8 +82,7 @@ in
->  
->      packages = mkOption {
->        type = types.listOf types.package;
-> -      default = with pkgs.kbdKeymaps; [ dvp neo ];
-> -      defaultText = "with pkgs.kbdKeymaps; [ dvp neo ]";
+Approved.
 
-Why did you remove them?
+:+1:
+
+Reviewed-by: Gonzih <Gonzih@users.noreply.github.com>
