@@ -1,60 +1,91 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.pycairo: requires Python 3.6+
-Date: Sun, 11 Apr 2021 19:33:44 +0000
-Message-ID: <119185.patch.e5eb701c6e15@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python2Packages.pycairo: init at 1.18.2
+Date: Sun, 11 Apr 2021 19:33:45 +0000
+Message-ID: <119185.patch.7f0e7c858611@nixpkgs.nixlore.dev>
 In-Reply-To: <119185@nixpkgs.nixlore.dev>
 References: <119185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119185/commits/e5eb701c6e154e4510df09ee02e4f09d6b5f1e43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119185/commits/7f0e7c858611890bf6fa36a4274467a1c7fccd1e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://pycairo.readthedocs.io/en/latest/changelog.html#v1-20-0.
+Required for e.g. gimp.
 ---
- pkgs/development/python-modules/pycairo/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ .../python-modules/pycairo/1.18.nix           | 49 +++++++++++++++++++
+ pkgs/top-level/python2-packages.nix           |  4 ++
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pycairo/1.18.nix
 
-diff --git a/pkgs/development/python-modules/pycairo/default.nix b/pkgs/development/python-modules/pycairo/default.nix
-index 1188b499302d..c8df65c2b7e1 100644
---- a/pkgs/development/python-modules/pycairo/default.nix
-+++ b/pkgs/development/python-modules/pycairo/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, pythonOlder
- , fetchFromGitHub
- , meson
- , ninja
-@@ -6,13 +7,15 @@
- , pytestCheckHook
- , pkg-config
- , cairo
--, isPy3k
+diff --git a/pkgs/development/python-modules/pycairo/1.18.nix b/pkgs/development/python-modules/pycairo/1.18.nix
+new file mode 100644
+index 000000000000..0a51c78c584d
+--- /dev/null
++++ b/pkgs/development/python-modules/pycairo/1.18.nix
+@@ -0,0 +1,49 @@
++{ lib
++, fetchFromGitHub
++, meson
++, ninja
++, buildPythonPackage
++, pytestCheckHook
++, pkg-config
++, cairo
 +, python
- }:
- 
- buildPythonPackage rec {
-   pname = "pycairo";
-   version = "1.20.0";
- 
-+  disabled = pythonOlder "3.6";
++}:
 +
-   format = "other";
- 
-   src = fetchFromGitHub {
-@@ -37,11 +40,11 @@ buildPythonPackage rec {
-   ];
- 
-   mesonFlags = [
--    "-Dpython=${if isPy3k then "python3" else "python"}"
++buildPythonPackage rec {
++  pname = "pycairo";
++  version = "1.18.2";
++
++  format = "other";
++
++  src = fetchFromGitHub {
++    owner = "pygobject";
++    repo = "pycairo";
++    rev = "v${version}";
++    sha256 = "142145a2whvlk92jijrbf3i2bqrzmspwpysj0bfypw0krzi0aa6j";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [
++    cairo
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  mesonFlags = [
 +    "-Dpython=${python.interpreter}"
-   ];
++  ];
++
++  meta = with lib; {
++    description = "Python 2 bindings for cairo";
++    homepage = "https://pycairo.readthedocs.io/";
++    license = with licenses; [ lgpl21Only mpl11 ];
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++  };
++}
+diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
+index b6f4aa99f518..474d3c2f9510 100644
+--- a/pkgs/top-level/python2-packages.nix
++++ b/pkgs/top-level/python2-packages.nix
+@@ -391,6 +391,10 @@ with self; with super; {
  
-   meta = with lib; {
--    description = "Python 2/3 bindings for cairo";
-+    description = "Python 3 bindings for cairo";
-     homepage = "https://pycairo.readthedocs.io/";
-     license = with licenses; [ lgpl21Only mpl11 ];
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+   pyblosxom = callPackage ../development/python-modules/pyblosxom { };
+ 
++  pycairo = callPackage ../development/python-modules/pycairo/1.18.nix {
++    inherit (pkgs) meson;
++  };
++
+   pycangjie = disabled pycangjie;
+ 
+   pycarddav = callPackage ../development/python-modules/pycarddav { };
