@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "lypanov" <lypanov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nfs: fix permissions
-Date: Wed, 07 Apr 2021 02:54:20 +0000
-Message-ID: <97656.c814563206@nixpkgs.nixlore.dev>
-In-Reply-To: <97656@nixpkgs.nixlore.dev>
-References: <97656@nixpkgs.nixlore.dev>
+Subject: Re: Tilix / aarch64
+Date: Sun, 11 Apr 2021 20:22:02 +0000
+Message-ID: <97905.c817366895@nixpkgs.nixlore.dev>
+In-Reply-To: <97905@nixpkgs.nixlore.dev>
+References: <97905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97656#issuecomment-814563206
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97905#issuecomment-817366895
+X-GitHub-Login: lypanov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closing. No longer interested in nix.
