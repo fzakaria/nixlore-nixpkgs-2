@@ -1,42 +1,82 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdfcpu: 0.3.9 -> 0.3.11
-Date: Sun, 11 Apr 2021 13:15:09 +0000
-Message-ID: <119137.patch.9396e1b2f0d9@nixpkgs.nixlore.dev>
-In-Reply-To: <119137@nixpkgs.nixlore.dev>
-References: <119137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql: fix building on Apple Silicon
+Date: Sun, 11 Apr 2021 13:17:27 +0000
+Message-ID: <119133.c817306637@nixpkgs.nixlore.dev>
+In-Reply-To: <119133@nixpkgs.nixlore.dev>
+References: <119133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119137/commits/9396e1b2f0d927e222e50c8dae0ce567e15c34f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119133#issuecomment-817306637
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/pdfcpu/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 119133` at 024f87a4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/graphics/pdfcpu/default.nix b/pkgs/applications/graphics/pdfcpu/default.nix
-index 96df57d71981..19d3c63ab3e4 100644
---- a/pkgs/applications/graphics/pdfcpu/default.nix
-+++ b/pkgs/applications/graphics/pdfcpu/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "pdfcpu";
--  version = "0.3.9";
-+  version = "0.3.11";
- 
-   src = fetchFromGitHub {
-     owner = "pdfcpu";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-btkGn/67KVFB272j7u5MKZCeby2fyRthLLeXj8VgX7s=";
-+    sha256 = "sha256-kLRxZW89Bm2N/KxFYetIq+auPBW/vFoUnB8uaEcM8Yo=";
-   };
- 
--  vendorSha256 = "sha256-/SsDDFveovJfuEdnOkxHAWccS8PJW5k9IHSxSJAgHMQ=";
-+  vendorSha256 = "sha256-p/2Bu5h2P3ebgvSC12jdR2Zpd27xCFwtB/KZV0AULAM=";
- 
-   # No tests
-   doCheck = false;
+  2 packages skipped due to time constraints:
+
+- amarok (amarok-kf5)
+- mysql-workbench
+
+  3 packages built successfully:
+
+- cqrlog
+- mysql57
+- powerdns
+
+  4 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/servers/sql/mysql/5.7.x.nix:79:3:
+```
+   |
+79 |   meta = with lib; {
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/servers/sql/mysql/5.7.x.nix:83:5:
+```
+   |
+83 |     license = with licenses; [
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl2` is a deprecated license, please check if project uses `lgpl2Plus` or `lgpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/servers/sql/mysql/5.7.x.nix:83:5:
+```
+   |
+83 |     license = with licenses; [
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
+
+Near pkgs/servers/sql/mysql/5.7.x.nix:83:5:
+```
+   |
+83 |     license = with licenses; [
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 119133` at 024f87a4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package skipped due to time constraints:
+
+- mysql-workbench
+
+  3 packages built successfully:
+
+- cqrlog
+- mysql57
+- powerdns
