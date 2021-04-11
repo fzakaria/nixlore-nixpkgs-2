@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haxe: add 4.1 and 4.0 compiler versions
-Date: Sun, 11 Apr 2021 09:35:42 +0000
-Message-ID: <118112.c817278410@nixpkgs.nixlore.dev>
-In-Reply-To: <118112@nixpkgs.nixlore.dev>
-References: <118112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27: fix CVE-2021-23336
+Date: Sun, 11 Apr 2021 15:52:03 +0000
+Message-ID: <118403.c817329070@nixpkgs.nixlore.dev>
+In-Reply-To: <118403@nixpkgs.nixlore.dev>
+References: <118403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118112#issuecomment-817278410
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118403#issuecomment-817329070
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the late response! Tested `haxe_4_1` and `haxe_4_0` with a game project, both worked fine.
+IF the upstream merged this, can we get the upstream version then, instead of a specific distro patch?
