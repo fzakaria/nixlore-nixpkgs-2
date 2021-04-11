@@ -1,36 +1,69 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pythonegardia: init at 1.0.40
-Date: Sun, 11 Apr 2021 12:05:46 +0000
-Message-ID: <119131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pythonegardia: init at 1.0.40
+Date: Sun, 11 Apr 2021 12:05:47 +0000
+Message-ID: <119131.patch.7875699b7edb@nixpkgs.nixlore.dev>
+In-Reply-To: <119131@nixpkgs.nixlore.dev>
+References: <119131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119131/commits/7875699b7edbc35be7700290e673cc3f082606dc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python interface with Egardia/Woonveilig alarms
-
-https://github.com/jeroenterheerdt/python-egardia
-
-This is a Home Assistant dependency. There are no tests for the `egardia` integration.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119131
-base-commit: 7e736eb80c2430d29e8b6c15898f1eedae0615dc
+ .../python-modules/pythonegardia/default.nix  | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pythonegardia/default.nix
+
+diff --git a/pkgs/development/python-modules/pythonegardia/default.nix b/pkgs/development/python-modules/pythonegardia/default.nix
+new file mode 100644
+index 000000000000..4c2394421fb0
+--- /dev/null
++++ b/pkgs/development/python-modules/pythonegardia/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, requests
++}:
++
++buildPythonPackage rec {
++  pname = "pythonegardia";
++  version = "1.0.40";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1rv6m5zaflf3nanpl1xmfmfcpg8kzcnmniq1hhgrybsspkc7mvry";
++  };
++
++  propagatedBuildInputs = [
++    requests
++  ];
++
++  # Project has no tests, only two test file for manual interaction
++  doCheck = false;
++  pythonImportsCheck = [ "pythonegardia" ];
++
++  meta = with lib; {
++    description = "Python interface with Egardia/Woonveilig alarms";
++    homepage = "https://github.com/jeroenterheerdt/python-egardia";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 68832d87e9bf..735d5f40a007 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6732,6 +6732,8 @@ in {
+ 
+   pythonefl = callPackage ../development/python-modules/python-efl { };
+ 
++  pythonegardia = callPackage ../development/python-modules/pythonegardia { };
++
+   python-engineio = callPackage ../development/python-modules/python-engineio { };
+ 
+   python-engineio_3 = callPackage ../development/python-modules/python-engineio/3.nix { };
