@@ -1,15 +1,21 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update kbd, add tests
-Date: Sun, 11 Apr 2021 05:49:17 +0000
-Message-ID: <119096.c817253534@nixpkgs.nixlore.dev>
-In-Reply-To: <119096@nixpkgs.nixlore.dev>
-References: <119096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadowsocks-rust: 1.10.3 -> 1.10.5
+Date: Sun, 11 Apr 2021 06:23:59 +0000
+Message-ID: <119098.c817257188@nixpkgs.nixlore.dev>
+In-Reply-To: <119098@nixpkgs.nixlore.dev>
+References: <119098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119096#issuecomment-817253534
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119098#issuecomment-817257188
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`-Werror` is not in `src/Makefile.am` anymore
+Result of `nixpkgs-review pr 119098` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- shadowsocks-rust
+
+Tried `ssserver --help`, works.
