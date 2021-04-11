@@ -1,356 +1,236 @@
 From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/trafficserver: init
-Date: Sun, 11 Apr 2021 17:49:28 +0000
-Message-ID: <119172.patch.28e608f84b99@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/tests/trafficserver: init
+Date: Sun, 11 Apr 2021 17:49:29 +0000
+Message-ID: <119172.patch.5bfb427b1594@nixpkgs.nixlore.dev>
 In-Reply-To: <119172@nixpkgs.nixlore.dev>
 References: <119172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119172/commits/28e608f84b9957d392a7d80db67fad27bc756de9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119172/commits/5bfb427b15940db242aa04354b49deb7d86f451c
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |   1 +
- .../services/web-servers/trafficserver.nix    | 318 ++++++++++++++++++
- 2 files changed, 319 insertions(+)
- create mode 100644 nixos/modules/services/web-servers/trafficserver.nix
+ nixos/tests/all-tests.nix                   |   1 +
+ nixos/tests/trafficserver.nix               | 176 ++++++++++++++++++++
+ pkgs/servers/http/trafficserver/default.nix |   3 +
+ 3 files changed, 180 insertions(+)
+ create mode 100644 nixos/tests/trafficserver.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 22f1fde43eaf..567fbe9c0b6a 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -964,6 +964,7 @@
-   ./services/web-servers/shellinabox.nix
-   ./services/web-servers/tomcat.nix
-   ./services/web-servers/traefik.nix
-+  ./services/web-servers/trafficserver.nix
-   ./services/web-servers/ttyd.nix
-   ./services/web-servers/uwsgi.nix
-   ./services/web-servers/varnish/default.nix
-diff --git a/nixos/modules/services/web-servers/trafficserver.nix b/nixos/modules/services/web-servers/trafficserver.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 2b6012c1aff3..9a2ffe4ff375 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -410,6 +410,7 @@ in
+   # traefik test relies on docker-containers
+   trac = handleTest ./trac.nix {};
+   traefik = handleTestOn ["x86_64-linux"] ./traefik.nix {};
++  trafficserver = handleTest ./trafficserver.nix {};
+   transmission = handleTest ./transmission.nix {};
+   trezord = handleTest ./trezord.nix {};
+   trickster = handleTest ./trickster.nix {};
+diff --git a/nixos/tests/trafficserver.nix b/nixos/tests/trafficserver.nix
 new file mode 100644
-index 000000000000..db0e2ac0bd05
+index 000000000000..3979a1b4a482
 --- /dev/null
-+++ b/nixos/modules/services/web-servers/trafficserver.nix
-@@ -0,0 +1,318 @@
-+{ config, lib, pkgs, ... }:
++++ b/nixos/tests/trafficserver.nix
+@@ -0,0 +1,176 @@
++# verifies:
++#   1. Traffic Server is able to start
++#   2. Traffic Server spawns traffic_crashlog upon startup
++#   3. Traffic Server proxies HTTP requests according to URL remapping rules
++#      in 'services.trafficserver.remap'
++#   4. Traffic Server applies per-map settings specified with the conf_remap
++#      plugin
++#   5. Traffic Server caches HTTP responses
++#   6. Traffic Server processes HTTP PUSH requests
++#   7. Traffic Server can load the healthchecks plugin
++#   8. Traffic Server logs HTTP traffic as configured
++#
++# uses:
++#   - bin/traffic_manager
++#   - bin/traffic_server
++#   - bin/traffic_crashlog
++#   - bin/traffic_cache_tool
++#   - bin/traffic_ctl
++#   - bin/traffic_logcat
++#   - bin/traffic_logstats
++#   - bin/tspush
++import ./make-test-python.nix ({ pkgs, ... }: {
++  name = "trafficserver";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ midchildan ];
++  };
 +
-+with lib;
-+
-+let
-+  cfg = config.services.trafficserver;
-+  user = config.users.users.trafficserver.name;
-+  group = config.users.groups.trafficserver.name;
-+
-+  getManualUrl = name: "https://docs.trafficserver.apache.org/en/latest/admin-guide/files/${name}.en.html";
-+  getConfPath = name: "${pkgs.trafficserver}/etc/trafficserver/${name}";
-+
-+  yaml = pkgs.formats.yaml { };
-+
-+  fromYAML = f:
-+    let
-+      jsonFile = pkgs.runCommand "in.json"
-+        {
-+          nativeBuildInputs = [ pkgs.remarshal ];
-+        } ''
-+        yaml2json < "${f}" > "$out"
++  nodes = {
++    ats = { pkgs, lib, config, ... }: let
++      user = config.users.users.trafficserver.name;
++      group = config.users.groups.trafficserver.name;
++      healthchecks = pkgs.writeText "healthchecks.conf" ''
++        /status /tmp/ats.status text/plain 200 500
 +      '';
-+    in
-+    builtins.fromJSON (builtins.readFile jsonFile);
++    in {
++      services.trafficserver.enable = true;
 +
-+  mkYamlConf = name: cfg:
-+    if cfg != null then {
-+      "trafficserver/${name}.yaml".source = yaml.generate "${name}.yaml" cfg;
-+    } else {
-+      "trafficserver/${name}.yaml".text = "";
-+    };
++      services.trafficserver.records = {
++        proxy.config.http.server_ports = "80 80:ipv6";
++        proxy.config.hostdb.host_file.path = "/etc/hosts";
++        proxy.config.log.max_space_mb_headroom = 0;
++        proxy.config.http.push_method_enabled = 1;
 +
-+  mkRecordLines = path: value:
-+    if isAttrs value then
-+      lib.mapAttrsToList (n: v: mkRecordLines (path ++ [ n ]) v) value
-+    else if isInt value then
-+      "CONFIG ${concatStringsSep "." path} INT ${toString value}"
-+    else if isFloat value then
-+      "CONFIG ${concatStringsSep "." path} FLOAT ${toString value}"
-+    else
-+      "CONFIG ${concatStringsSep "." path} STRING ${toString value}";
-+
-+  mkRecordsConfig = cfg: concatStringsSep "\n" (flatten (mkRecordLines [ ] cfg));
-+  mkPluginConfig = cfg: concatStringsSep "\n" (map (p: "${p.path} ${p.arg}") cfg);
-+in
-+{
-+  options.services.trafficserver = {
-+    enable = mkEnableOption "Apache Traffic Server";
-+
-+    cache = mkOption {
-+      type = types.lines;
-+      default = "";
-+      example = "dest_domain=example.com suffix=js action=never-cache";
-+      description = ''
-+        Caching rules that overrule the origin's caching policy.
-+
-+        Consult the <link xlink:href="${getManualUrl "cache.config"}">upstream
-+        documentation</link> for more details.
-+      '';
-+    };
-+
-+    hosting = mkOption {
-+      type = types.lines;
-+      default = "";
-+      example = "domain=example.com volume=1";
-+      description = ''
-+        Partition the cache according to origin server or domain
-+
-+        Consult the <link xlink:href="${getManualUrl "hosting.config"}">
-+        upstream documentation</link> for more details.
-+      '';
-+    };
-+
-+    ipAllow = mkOption {
-+      type = types.nullOr yaml.type;
-+      default = fromYAML (getConfPath "ip_allow.yaml");
-+      defaultText = "upstream defaults";
-+      example = literalExample {
-+        ip_allow = [{
-+          apply = "in";
-+          ip_addrs = "127.0.0.1";
-+          action = "allow";
-+          methods = "ALL";
-+        }];
++        # check that cache storage is usable before accepting traffic
++        proxy.config.http.wait_for_cache = 2;
 +      };
-+      description = ''
-+        Control client access to Traffic Server and Traffic Server connections
-+        to upstream servers.
 +
-+        Consult the <link xlink:href="${getManualUrl "ip_allow.yaml"}">upstream
-+        documentation</link> for more details.
++      services.trafficserver.plugins = [
++        { path = "healthchecks.so"; arg = toString healthchecks; }
++        { path = "xdebug.so"; }
++      ];
++
++      services.trafficserver.remap = ''
++        map http://httpbin.test http://httpbin
++        map http://pristine-host-hdr.test http://httpbin \
++          @plugin=conf_remap.so \
++          @pparam=proxy.config.url_remap.pristine_host_hdr=1
++        map http://ats/tspush http://httpbin/cache \
++          @plugin=conf_remap.so \
++          @pparam=proxy.config.http.cache.required_headers=0
++      '';
++
++      services.trafficserver.storage = ''
++        /dev/vdb volume=1
++      '';
++
++      networking.firewall.allowedTCPPorts = [ 80 ];
++      virtualisation.emptyDiskImages = [ 256 ];
++      services.udev.extraRules = ''
++        KERNEL=="vdb", OWNER="${user}", GROUP="${group}"
 +      '';
 +    };
 +
-+    logging = mkOption {
-+      type = types.nullOr yaml.type;
-+      default = fromYAML (getConfPath "logging.yaml");
-+      defaultText = "upstream defaults";
-+      example = literalExample { };
-+      description = ''
-+        Configure logs.
-+
-+        Consult the <link xlink:href="${getManualUrl "logging.yaml"}">upstream
-+        documentation</link> for more details.
-+      '';
-+    };
-+
-+    parent = mkOption {
-+      type = types.lines;
-+      default = "";
-+      example = ''
-+        dest_domain=. method=get parent="p1.example:8080; p2.example:8080" round_robin=true
-+      '';
-+      description = ''
-+        Identify the parent proxies used in an cache hierarchy.
-+
-+        Consult the <link xlink:href="${getManualUrl "parent.config"}">upstream
-+        documentation</link> for more details.
-+      '';
-+    };
-+
-+    plugins = mkOption {
-+      default = [ ];
-+
-+      description = ''
-+        Controls run-time loadable plugins available to Traffic Server, as
-+        well as their configuration.
-+
-+        Consult the <link xlink:href="${getManualUrl "plugin.config"}">upstream
-+        documentation</link> for more details.
-+      '';
-+
-+      type = with types;
-+        listOf (submodule {
-+          options.path = mkOption {
-+            type = str;
-+            example = "xdebug.so";
-+            description = ''
-+              Path to plugin. The path can either be absolute, or relative to
-+              the plugin directory.
-+            '';
-+          };
-+          options.arg = mkOption {
-+            type = str;
-+            default = "";
-+            example = "--header=ATS-My-Debug";
-+            description = "arguments to pass to the plugin";
-+          };
-+        });
-+    };
-+
-+    records = mkOption {
-+      type = with types;
-+        let valueType = (attrsOf (oneOf [ int float str valueType ])) // {
-+          description = "Traffic Server records value";
++    httpbin = { pkgs, lib, ... }: let
++      python = pkgs.python3.withPackages
++        (ps: with ps; [ httpbin gunicorn gevent ]);
++    in {
++      systemd.services.httpbin = {
++        enable = true;
++        after = [ "network.target" ];
++        wantedBy = [ "multi-user.target" ];
++        serviceConfig = {
++          ExecStart = "${python}/bin/gunicorn -b 0.0.0.0:80 httpbin:app -k gevent";
 +        };
-+        in
-+        valueType;
-+      default = { };
-+      example = literalExample { proxy.config.proxy_name = "my_server"; };
-+      description = ''
-+        List of configurable variables used by Traffic Server.
-+
-+        Consult the <link xlink:href="${getManualUrl "records.config"}">
-+        upstream documentation</link> for more details.
-+      '';
-+    };
-+
-+    remap = mkOption {
-+      type = types.lines;
-+      default = "";
-+      example = "map http://from.example http://origin.example";
-+      description = ''
-+        URL remapping rules used by Traffic Server.
-+
-+        Consult the <link xlink:href="${getManualUrl "remap.config"}">
-+        upstream documentation</link> for more details.
-+      '';
-+    };
-+
-+    splitDns = mkOption {
-+      type = types.lines;
-+      default = "";
-+      example = ''
-+        dest_domain=internal.corp.example named="255.255.255.255:212 255.255.255.254" def_domain=corp.example search_list="corp.example corp1.example"
-+        dest_domain=!internal.corp.example named=255.255.255.253
-+      '';
-+      description = ''
-+        Specify the DNS server that Traffic Server should use under specific
-+        conditions.
-+
-+        Consult the <link xlink:href="${getManualUrl "splitdns.config"}">
-+        upstream documentation</link> for more details.
-+      '';
-+    };
-+
-+    sslMulticert = mkOption {
-+      type = types.lines;
-+      default = "";
-+      example = "dest_ip=* ssl_cert_name=default.pem";
-+      description = ''
-+        Configure SSL server certificates to terminate the SSL sessions.
-+
-+        Consult the <link xlink:href="${getManualUrl "ssl_multicert.config"}">
-+        upstream documentation</link> for more details.
-+      '';
-+    };
-+
-+    sni = mkOption {
-+      type = types.nullOr yaml.type;
-+      default = null;
-+      example = literalExample {
-+        sni = [{
-+          fqdn = "no-http2.example.com";
-+          https = "off";
-+        }];
 +      };
-+      description = ''
-+        Configure aspects of TLS connection handling for both inbound and
-+        outbound connections.
 +
-+        Consult the <link xlink:href="${getManualUrl "sni.yaml"}">upstream
-+        documentation</link> for more details.
-+      '';
++      networking.firewall.allowedTCPPorts = [ 80 ];
 +    };
 +
-+    storage = mkOption {
-+      type = types.lines;
-+      default = "/var/cache/trafficserver 256M";
-+      example = "/dev/disk/by-id/XXXXX volume=1";
-+      description = ''
-+        List all the storage that make up the Traffic Server cache.
-+
-+        Consult the <link xlink:href="${getManualUrl "storage.config"}">
-+        upstream documentation</link> for more details.
-+      '';
-+    };
-+
-+    strategies = mkOption {
-+      type = types.nullOr yaml.type;
-+      default = null;
-+      description = ''
-+        Specify the next hop proxies used in an cache hierarchy and the
-+        algorithms used to select the next proxy.
-+
-+        Consult the <link xlink:href="${getManualUrl "strategies.yaml"}">
-+        upstream documentation</link> for more details.
-+      '';
-+    };
-+
-+    volume = mkOption {
-+      type = types.nullOr yaml.type;
-+      default = "";
-+      example = "volume=1 scheme=http size=20%";
-+      description = ''
-+        Manage cache space more efficiently and restrict disk usage by
-+        creating cache volumes of different sizes.
-+
-+        Consult the <link xlink:href="${getManualUrl "volume.config"}">
-+        upstream documentation</link> for more details.
-+      '';
++    client = { pkgs, lib, ... }: {
++      environment.systemPackages = with pkgs; [ curl ];
 +    };
 +  };
 +
-+  config = mkIf cfg.enable {
-+    environment.etc = {
-+      "trafficserver/cache.config".text = cfg.cache;
-+      "trafficserver/hosting.config".text = cfg.hosting;
-+      "trafficserver/parent.config".text = cfg.parent;
-+      "trafficserver/plugin.config".text = mkPluginConfig cfg.plugins;
-+      "trafficserver/records.config".text = mkRecordsConfig cfg.records;
-+      "trafficserver/remap.config".text = cfg.remap;
-+      "trafficserver/splitdns.config".text = cfg.splitDns;
-+      "trafficserver/ssl_multicert.config".text = cfg.sslMulticert;
-+      "trafficserver/storage.config".text = cfg.storage;
-+      "trafficserver/volume.config".text = cfg.volume;
-+    } // (mkYamlConf "ip_allow" cfg.ipAllow)
-+    // (mkYamlConf "logging" cfg.logging)
-+    // (mkYamlConf "sni" cfg.sni)
-+    // (mkYamlConf "strategies" cfg.strategies);
++  testScript = { nodes, ... }: let
++    sampleFile = pkgs.writeText "sample.txt" ''
++      It's the season of White Album.
++    '';
++  in ''
++    import json
++    import re
 +
-+    environment.systemPackages = [ pkgs.trafficserver ];
-+    systemd.packages = [ pkgs.trafficserver ];
++    ats.wait_for_unit("trafficserver")
++    ats.wait_for_open_port(80)
++    httpbin.wait_for_unit("httpbin")
++    httpbin.wait_for_open_port(80)
 +
-+    # Traffic Server does privilege handling independently of systemd, and
-+    # therefore should be started as root
-+    systemd.services.trafficserver = {
-+      enable = true;
-+      wantedBy = [ "multi-user.target" ];
-+    };
++    with subtest("Traffic Server is running"):
++        out = ats.succeed("traffic_ctl server status")
++        assert out.strip() == "Proxy -- on"
 +
-+    # These directories can't be created by systemd because:
-+    #
-+    #   1. Traffic Servers starts as root and switches to an unprivileged user
-+    #      afterwards. The runtime directories defined below are assumed to be
-+    #      owned by that user.
-+    #   2. The bin/trafficserver script assumes these directories exist.
-+    systemd.tmpfiles.rules = [
-+      "d '/run/trafficserver' - ${user} ${group} - -"
-+      "d '/var/cache/trafficserver' - ${user} ${group} - -"
-+      "d '/var/lib/trafficserver' - ${user} ${group} - -"
-+      "d '/var/log/trafficserver' - ${user} ${group} - -"
-+    ];
++    with subtest("traffic_crashlog is running"):
++        ats.succeed("pgrep -f traffic_crashlog")
 +
-+    services.trafficserver = {
-+      records.proxy.config.admin.user_id = user;
-+      records.proxy.config.body_factory.template_sets_dir =
-+        "${pkgs.trafficserver}/etc/trafficserver/body_factory";
-+    };
++    with subtest("basic remapping works"):
++        out = client.succeed("curl -vv -H 'Host: httpbin.test' http://ats/headers")
++        assert json.loads(out)["headers"]["Host"] == "httpbin"
 +
-+    users.users.trafficserver = {
-+      description = "Apache Traffic Server";
-+      isSystemUser = true;
-+      inherit group;
-+    };
-+    users.groups.trafficserver = { };
-+  };
-+}
++    with subtest("conf_remap plugin works"):
++        out = client.succeed(
++            "curl -vv -H 'Host: pristine-host-hdr.test' http://ats/headers"
++        )
++        assert json.loads(out)["headers"]["Host"] == "pristine-host-hdr.test"
++
++    with subtest("caching works"):
++        out = client.succeed(
++            "curl -vv -D - -H 'Host: httpbin.test' -H 'X-Debug: X-Cache' http://ats/cache/60 -o /dev/null"
++        )
++        assert "X-Cache: miss" in out
++
++        out = client.succeed(
++            "curl -vv -D - -H 'Host: httpbin.test' -H 'X-Debug: X-Cache' http://ats/cache/60 -o /dev/null"
++        )
++        assert "X-Cache: hit-fresh" in out
++
++    with subtest("pushing to cache works"):
++        url = "http://ats/tspush"
++
++        ats.succeed(f"echo {url} > /tmp/urls.txt")
++        out = ats.succeed(
++            f"tspush -f '${sampleFile}' -u {url}"
++        )
++        assert "HTTP/1.0 201 Created" in out, "cache push failed"
++
++        out = ats.succeed(
++            "traffic_cache_tool --spans /etc/trafficserver/storage.config find --input /tmp/urls.txt"
++        )
++        assert "Span: /dev/vdb" in out, "cache not stored on disk"
++
++        out = client.succeed(f"curl {url}").strip()
++        expected = (
++            open("${sampleFile}").read().strip()
++        )
++        assert out == expected, "cache content mismatch"
++
++    with subtest("healthcheck plugin works"):
++        out = client.succeed("curl -vv http://ats/status -o /dev/null -w '%{http_code}'")
++        assert out.strip() == "500"
++
++        ats.succeed("touch /tmp/ats.status")
++
++        out = client.succeed("curl -vv http://ats/status -o /dev/null -w '%{http_code}'")
++        assert out.strip() == "200"
++
++    with subtest("logging works"):
++        access_log_path = "/var/log/trafficserver/squid.blog"
++        ats.wait_for_file(access_log_path)
++
++        out = ats.succeed(f"traffic_logcat {access_log_path}").split("\n")[0]
++        expected = "^\S+ \S+ \S+ TCP_MISS/200 \S+ GET http://httpbin/headers - DIRECT/httpbin application/json$"
++        assert re.fullmatch(expected, out) is not None, "no matching logs"
++
++        out = json.loads(ats.succeed(f"traffic_logstats -jf {access_log_path}"))
++        assert out["total"]["error.total"]["req"] == "0", "unexpected log stat"
++  '';
++})
+diff --git a/pkgs/servers/http/trafficserver/default.nix b/pkgs/servers/http/trafficserver/default.nix
+index 539b4bfc4171..4a7f9854d183 100644
+--- a/pkgs/servers/http/trafficserver/default.nix
++++ b/pkgs/servers/http/trafficserver/default.nix
+@@ -3,6 +3,7 @@
+ , fetchurl
+ , fetchpatch
+ , makeWrapper
++, nixosTests
+ , pkg-config
+ , file
+ , linuxHeaders
+@@ -184,6 +185,8 @@ stdenv.mkDerivation rec {
+   doInstallCheck = true;
+   enableParallelBuilding = true;
+ 
++  passthru.tests = { inherit (nixosTests) trafficserver; };
++
+   meta = with lib; {
+     homepage = "https://trafficserver.apache.org";
+     changelog = "https://raw.githubusercontent.com/apache/trafficserver/${version}/CHANGELOG-${version}";
