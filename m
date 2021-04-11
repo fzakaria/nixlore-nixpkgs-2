@@ -1,25 +1,15 @@
-From: "Riey" <Riey@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kime: init at 2.5.2
-Date: Sun, 11 Apr 2021 13:50:34 +0000
-Message-ID: <119058.rc611191815@nixpkgs.nixlore.dev>
-In-Reply-To: <119058.rc611085335@nixpkgs.nixlore.dev>
-References: <119058@nixpkgs.nixlore.dev> <119058.rc611085335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfcpu: 0.3.9 -> 0.3.11
+Date: Sun, 11 Apr 2021 13:59:00 +0000
+Message-ID: <119137.c817312318@nixpkgs.nixlore.dev>
+In-Reply-To: <119137@nixpkgs.nixlore.dev>
+References: <119137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119058#discussion_r611191815
-X-GitHub-Login: Riey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119137#issuecomment-817312318
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/kime/default.nix b/pkgs/tools/inputmethods/kime/default.nix
-> @@ -0,0 +1,120 @@
-> +{ lib, stdenv, rustPlatform, rustc, cargo, fetchFromGitHub, pkg-config, cmake, extra-cmake-modules, llvmPackages, bash
-> +, withWayland ? true
-> +, withIndicator ? true, dbus ? null, dbus_libs ? null, libdbusmenu ? null
-> +, withXim ? true, xorg ? null, xlibs ? null, cairo ? null
-> +, withGtk2 ? true, gtk2 ? null
-> +, withGtk3 ? true, gtk3 ? null
-> +, withQt5 ? true, qt5 ? null
-
-How can I test build correctly? I tried with `nix-build -A kime` and it succeed but CI was failed
+Thanks @fabaff .
