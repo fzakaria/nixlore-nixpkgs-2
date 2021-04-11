@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-table-extra: 5.0.2 -> 5.0.3
-Date: Sun, 11 Apr 2021 19:12:06 +0000
-Message-ID: <117313.c817357471@nixpkgs.nixlore.dev>
-In-Reply-To: <117313@nixpkgs.nixlore.dev>
-References: <117313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: use unix socket for redis
+Date: Sun, 11 Apr 2021 22:30:41 +0000
+Message-ID: <117501.c817383380@nixpkgs.nixlore.dev>
+In-Reply-To: <117501@nixpkgs.nixlore.dev>
+References: <117501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117313#issuecomment-817357471
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117501#issuecomment-817383380
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it's kinda strange how https://github.com/NixOS/nixpkgs/pull/117313 seems to take this version into account, I guess the version diff is computed from  your local checkout which was containing this commit already. I think we should close this and regenerate https://github.com/NixOS/nixpkgs/pull/117316 for 5.0.2 -> 5.0.4 for the sake of limiting the number of commits. (or take it into account in the future) else I can merge both consecutively.
+Unfortunately this is not easy to test for me, as I run 20.09 and this change requires the unstable option `services.redis.unixSocketPerm`.
+
+I'm currently working on the NixOS tests for Mastodon. If they pass for this PR, I'll merge it. But it's still a bit of work to do and my studies make time management difficult rn.
