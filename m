@@ -1,109 +1,104 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_xanmod: 5.11.12 -> 5.11.13
-Date: Sun, 11 Apr 2021 00:52:38 +0000
-Message-ID: <119080.c817225108@nixpkgs.nixlore.dev>
-In-Reply-To: <119080@nixpkgs.nixlore.dev>
-References: <119080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_2-dev: 2020-12-08 -> 2021-03-22
+Date: Sun, 11 Apr 2021 00:53:00 +0000
+Message-ID: <119088.c817225141@nixpkgs.nixlore.dev>
+In-Reply-To: <119088@nixpkgs.nixlore.dev>
+References: <119088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119080#issuecomment-817225108
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119088#issuecomment-817225141
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119080` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 119088` at 4eebd55b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  10 packages marked as broken and skipped:
+  1 package built successfully:
 
-- linuxPackages_xanmod.isgx
-- linuxPackages_xanmod.ixgbevf
-- linuxPackages_xanmod.lttng-modules
-- linuxPackages_xanmod.ndiswrapper
-- linuxPackages_xanmod.nvidia_x11_legacy304
-- linuxPackages_xanmod.phc-intel
-- linuxPackages_xanmod.r8125
-- linuxPackages_xanmod.rtl8723bs
-- linuxPackages_xanmod.sch_cake
-- linuxPackages_xanmod.tbs
+- go_2-dev
 
-  24 packages failed to build:
+  4 suggestions:
 
-- linuxPackages_xanmod.amdgpu-pro
-- linuxPackages_xanmod.anbox
-- linuxPackages_xanmod.ati_drivers_x11
-- linuxPackages_xanmod.chipsec
-- linuxPackages_xanmod.cryptodev
-- linuxPackages_xanmod.dpdk
-- linuxPackages_xanmod.ena
-- linuxPackages_xanmod.evdi
-- linuxPackages_xanmod.mbp2018-bridge-drv
-- linuxPackages_xanmod.mwprocapture
-- linuxPackages_xanmod.mxu11x0
-- linuxPackages_xanmod.nvidia_x11_beta
-- linuxPackages_xanmod.nvidia_x11_legacy340
-- linuxPackages_xanmod.nvidia_x11_legacy390
-- linuxPackages_xanmod.nvidia_x11_vulkan_beta
-- linuxPackages_xanmod.openafs_1_9
-- linuxPackages_xanmod.perf
-- linuxPackages_xanmod.rtl8192eu
-- linuxPackages_xanmod.rtl8812au
-- linuxPackages_xanmod.rtl8814au
-- linuxPackages_xanmod.rtl8821au
-- linuxPackages_xanmod.rtl88x2bu
-- linuxPackages_xanmod.rtl88xxau-aircrack
-- linuxPackages_xanmod.virtualboxGuestAdditions
+- warning: no-uri-literals <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-uri-literals.md>
 
-  51 packages built:
+URI literals are deprecated.
+Near pkgs/development/compilers/go/2-dev.nix:45:11:
+```
+   |
+45 |     url = https://go.googlesource.com/go;
+   |           ^
+```
+- warning: unused-argument
 
-- linuxPackages_xanmod.acpi_call
-- linuxPackages_xanmod.akvcam
-- linuxPackages_xanmod.asus-wmi-sensors
-- linuxPackages_xanmod.batman_adv
-- linuxPackages_xanmod.bbswitch
-- linuxPackages_xanmod.bcc
-- linuxPackages_xanmod.bpftrace
-- linuxPackages_xanmod.broadcom_sta
-- linuxPackages_xanmod.can-isotp
-- linuxPackages_xanmod.cpupower
-- linuxPackages_xanmod.ddcci-driver
-- linuxPackages_xanmod.digimend
-- linuxPackages_xanmod.facetimehd
-- linuxPackages_xanmod.fwts-efi-runtime
-- linuxPackages_xanmod.gcadapter-oc-kmod
-- linuxPackages_xanmod.hyperv-daemons
-- linuxPackages_xanmod.intel-speed-select
-- linuxPackages_xanmod.it87
-- linuxPackages_xanmod.jool
-- linuxPackages_xanmod.kernel
-- linuxPackages_xanmod.mba6x_bl
-- linuxPackages_xanmod.netatop
-- linuxPackages_xanmod.nvidia_x11
-- linuxPackages_xanmod.nvidiabl
-- linuxPackages_xanmod.oci-seccomp-bpf-hook
-- linuxPackages_xanmod.openafs
-- linuxPackages_xanmod.openrazer
-- linuxPackages_xanmod.ply
-- linuxPackages_xanmod.r8168
-- linuxPackages_xanmod.rtl8821ce
-- linuxPackages_xanmod.rtl8821cu
-- linuxPackages_xanmod.rtlwifi_new
-- linuxPackages_xanmod.sysdig
-- linuxPackages_xanmod.system76
-- linuxPackages_xanmod.system76-acpi
-- linuxPackages_xanmod.system76-io
-- linuxPackages_xanmod.systemtap
-- linuxPackages_xanmod.tmon
-- linuxPackages_xanmod.tp_smapi
-- linuxPackages_xanmod.turbostat
-- linuxPackages_xanmod.tuxedo-keyboard
-- linuxPackages_xanmod.usbip
-- linuxPackages_xanmod.v4l2loopback
-- linuxPackages_xanmod.v86d
-- linuxPackages_xanmod.vendor-reset
-- linuxPackages_xanmod.vhba
-- linuxPackages_xanmod.virtualbox
-- linuxPackages_xanmod.x86_energy_perf_policy
-- linuxPackages_xanmod.xpadneo
-- linuxPackages_xanmod.zenpower
-- linuxPackages_xanmod.zfs (linuxPackages_xanmod.zfsUnstable)
+Unused argument: `fetchpatch`.
+Near pkgs/development/compilers/go/2-dev.nix:6:3:
+```
+  |
+6 | , fetchpatch
+  |   ^
+```
+- warning: unused-argument
+
+Unused argument: `fetchurl`.
+Near pkgs/development/compilers/go/2-dev.nix:1:22:
+```
+  |
+1 | { pkgs, lib, stdenv, fetchurl, fetchgit, tzdata, iana-etc, runCommand
+  |                      ^
+```
+- warning: unused-argument
+
+Unused argument: `pkgs`.
+Near pkgs/development/compilers/go/2-dev.nix:1:3:
+```
+  |
+1 | { pkgs, lib, stdenv, fetchurl, fetchgit, tzdata, iana-etc, runCommand
+  |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 119088` at 4eebd55b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- go_2-dev
+
+  4 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `fetchurl`.
+Near pkgs/development/compilers/go/2-dev.nix:1:22:
+```
+  |
+1 | { pkgs, lib, stdenv, fetchurl, fetchgit, tzdata, iana-etc, runCommand
+  |                      ^
+```
+- warning: unused-argument
+
+Unused argument: `pkgs`.
+Near pkgs/development/compilers/go/2-dev.nix:1:3:
+```
+  |
+1 | { pkgs, lib, stdenv, fetchurl, fetchgit, tzdata, iana-etc, runCommand
+  |   ^
+```
+- warning: no-uri-literals <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-uri-literals.md>
+
+URI literals are deprecated.
+Near pkgs/development/compilers/go/2-dev.nix:45:11:
+```
+   |
+45 |     url = https://go.googlesource.com/go;
+   |           ^
+```
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/development/compilers/go/2-dev.nix:6:3:
+```
+  |
+6 | , fetchpatch
+  |   ^
+```
