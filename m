@@ -1,32 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chez-matchable: typo fix in the description value
-Date: Sun, 11 Apr 2021 23:30:17 +0000
-Message-ID: <119195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chez-matchable: typo fix in the description value
+Date: Sun, 11 Apr 2021 23:30:18 +0000
+Message-ID: <119195.patch.d8c6dda74bd1@nixpkgs.nixlore.dev>
+In-Reply-To: <119195@nixpkgs.nixlore.dev>
+References: <119195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119195/commits/d8c6dda74bd187e645848ad7ec981def6ba30a41
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Closes #119188
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119195
-base-commit: c8eefd1766114c7d207882e1a04a67525f82163f
+ pkgs/development/chez-modules/chez-matchable/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/chez-modules/chez-matchable/default.nix b/pkgs/development/chez-modules/chez-matchable/default.nix
+index d66f6133fb7d..738d4b06aeee 100644
+--- a/pkgs/development/chez-modules/chez-matchable/default.nix
++++ b/pkgs/development/chez-modules/chez-matchable/default.nix
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+   doCheck = false;
+ 
+   meta = with lib; {
+-    description = "This is a Library for ChezScheme providing the protable hygenic pattern matcher by Alex Shinn";
++    description = "This is a Library for ChezScheme providing the portable hygenic pattern matcher by Alex Shinn";
+     homepage = "https://github.com/fedeinthemix/chez-matchable/";
+     maintainers = [ maintainers.jitwit ];
+     license = licenses.publicDomain;
