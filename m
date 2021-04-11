@@ -1,27 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/redis: enable sandbox mode
-Date: Sun, 11 Apr 2021 20:16:47 +0000
-Message-ID: <118961.rc611240508@nixpkgs.nixlore.dev>
-In-Reply-To: <118961.rc611202967@nixpkgs.nixlore.dev>
-References: <118961@nixpkgs.nixlore.dev> <118961.rc611202967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yapesdl: init at 0.70.2
+Date: Sun, 11 Apr 2021 20:30:54 +0000
+Message-ID: <118922.rc611242221@nixpkgs.nixlore.dev>
+In-Reply-To: <118922.rc610866003@nixpkgs.nixlore.dev>
+References: <118922@nixpkgs.nixlore.dev> <118922.rc610866003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118961#discussion_r611240508
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118922#discussion_r611242221
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
-> @@ -295,6 +295,32 @@ in
+> diff --git a/pkgs/misc/emulators/yapesdl/default.nix b/pkgs/misc/emulators/yapesdl/default.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> +        LockPersonality = true;
-> +        MemoryDenyWriteExecute = true;
-> +        RestrictRealtime = true;
-> +        RestrictSUIDSGID = true;
-> +        PrivateMounts = true;
-> +        # System Call Filtering
-> +        SystemCallArchitectures = "native";
-> +        SystemCallFilter = "~@clock @cpu-emulation @debug @keyring @memlock @module @mount @obsolete @privileged @raw-io @reboot @resources @setuid @swap";
+> +    SDL2
+> +  ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install --directory $out/bin $out/share/doc/$pname
+> +    install yapesdl $out/bin/
+> +    install README.SDL $out/share/doc/$pname/
 
-https://github.com/redis/redis/blob/6.2.1/src/server.c#L2899-L2972 - It seems that this check?
+Because it is shorter and install has a feature to create directories. Why not use it? Its very commonly used all across unix. Sure we can engineer something but thats not necessary.
