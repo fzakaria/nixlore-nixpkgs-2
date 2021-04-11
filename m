@@ -1,78 +1,32 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] syncthing: add patch for CVE-2021-21404
-Date: Sun, 11 Apr 2021 17:02:16 +0000
-Message-ID: <119167.c817338984@nixpkgs.nixlore.dev>
-In-Reply-To: <119167@nixpkgs.nixlore.dev>
-References: <119167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qdirstat: 1.7 -> 1.7.1
+Date: Sun, 11 Apr 2021 17:04:12 +0000
+Message-ID: <119143.c817339263@nixpkgs.nixlore.dev>
+In-Reply-To: <119143@nixpkgs.nixlore.dev>
+References: <119143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119167#issuecomment-817338984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119143#issuecomment-817339263
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119167` at 597cc4b6 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 119143` at 48629237 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages built successfully:
+  1 package built successfully:
 
-- qsyncthingtray
-- syncthing
-- syncthing-cli
-- syncthing-discovery
-- syncthing-gtk
-- syncthing-relay
+- qdirstat
 
-  2 suggestions:
+  1 suggestion:
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/applications/networking/syncthing/default.nix:21:9:
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/misc/qdirstat/default.nix:53:5:
 ```
    |
-21 |         ./add-stcli-target.patch
-   |         ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/applications/networking/syncthing/default.nix:22:9:
-```
-   |
-22 |         (fetchpatch {
-   |         ^
-```
---------
-
-Result of `nixpkgs-review pr 119167` at 597cc4b6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built successfully:
-
-- qsyncthingtray
-- syncthing
-- syncthing-cli
-- syncthing-discovery
-- syncthing-gtk
-- syncthing-relay
-
-  2 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/applications/networking/syncthing/default.nix:21:9:
-```
-   |
-21 |         ./add-stcli-target.patch
-   |         ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/applications/networking/syncthing/default.nix:22:9:
-```
-   |
-22 |         (fetchpatch {
-   |         ^
+53 |     license = licenses.gpl2;
+   |     ^
 ```
