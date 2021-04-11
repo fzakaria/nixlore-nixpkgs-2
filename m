@@ -1,29 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mailman-web-unstable: 2019-09-29 -> 2021-04-10
-Date: Sun, 11 Apr 2021 15:03:20 +0000
-Message-ID: <119135.rc611201705@nixpkgs.nixlore.dev>
-In-Reply-To: <119135.patch.b2db99771a3b@nixpkgs.nixlore.dev>
-References: <119135@nixpkgs.nixlore.dev> <119135.patch.b2db99771a3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aws-workspaces: 3.1.3.925 -> 3.1.5.1105
+Date: Sun, 11 Apr 2021 15:03:22 +0000
+Message-ID: <119151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119135#discussion_r611201705
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119151
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mail/mailman/web.nix b/pkgs/servers/mail/mailman/web.nix
-> @@ -1,16 +1,16 @@
-> [...]
-> -, git, makeWrapper, sassc, hyperkitty, postorius, whoosh
-> +, git, makeWrapper, sassc, hyperkitty, postorius, whoosh, setuptools-scm
->  }:
->  
->  buildPythonPackage rec {
->    pname = "mailman-web-unstable";
-> -  version = "2019-09-29";
-> +  version = "2021-04-10";
+###### Motivation for this change
 
-```suggestion
-  version = "unstable-2021-04-10";
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119151
+base-commit: 6f300dae22ec8c41781ae6d7eb0d90a059d25cb0
