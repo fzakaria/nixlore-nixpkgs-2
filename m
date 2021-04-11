@@ -1,24 +1,17 @@
 From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] proj: 6.3.1 -> 7.2.1 and related updates
-Date: Sun, 11 Apr 2021 23:52:29 +0000
-Message-ID: <119168.rc611264331@nixpkgs.nixlore.dev>
-In-Reply-To: <119168.rc611243754@nixpkgs.nixlore.dev>
-References: <119168@nixpkgs.nixlore.dev> <119168.rc611243754@nixpkgs.nixlore.dev>
+Date: Sun, 11 Apr 2021 23:53:38 +0000
+Message-ID: <119168.r633067371@nixpkgs.nixlore.dev>
+In-Reply-To: <119168@nixpkgs.nixlore.dev>
+References: <119168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119168#discussion_r611264331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119168#pullrequestreview-633067371
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyproj/default.nix b/pkgs/development/python-modules/pyproj/default.nix
-> @@ -28,33 +36,59 @@ buildPythonPackage rec {
->      })
->    ];
->  
-> -  buildInputs = [ cython pkgs.proj ];
-> +  nativeBuildInputs = [ cython pkgs.tree ];
-> +  buildInputs = [ pkgs.proj ];
+All done.
 
-Done.
+Thanks @SuperSandro2000 for the review!
