@@ -1,15 +1,27 @@
-From: "drodriguez" <drodriguez@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: Fix Darwin SDK module
-Date: Sun, 11 Apr 2021 17:57:28 +0000
-Message-ID: <118781.c817346583@nixpkgs.nixlore.dev>
-In-Reply-To: <118781@nixpkgs.nixlore.dev>
-References: <118781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rust-analyzer: 2021-03-22 -> 2021-04-05
+Date: Sun, 11 Apr 2021 17:58:53 +0000
+Message-ID: <118833.rc611224168@nixpkgs.nixlore.dev>
+In-Reply-To: <118833.rc609997915@nixpkgs.nixlore.dev>
+References: <118833@nixpkgs.nixlore.dev> <118833.rc609997915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118781#issuecomment-817346583
-X-GitHub-Login: drodriguez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118833#discussion_r611224168
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl: I am not trying to build any specific Nix package. I am trying to use Cmake to build my own projects (which relate to iOS). The modifications done by Nix makes very complicated to use Apple SDKs for buildings those projects. These modifications should not modify any Cmake behaviour that is used by other Nix packages.
+> diff --git a/pkgs/development/tools/rust/rust-analyzer/generic.nix b/pkgs/development/tools/rust/rust-analyzer/generic.nix
+> @@ -17,6 +17,24 @@ rustPlatform.buildRustPackage {
+> [...]
+> +      url = "https://github.com/rust-analyzer/rust-analyzer/commit/bc5c86543b1bf384555471415dee770888a1781d.patch";
+> +      sha256 = "sha256-IfPe8dx2UQO+zMZ8u3qzVqDeyfcMhq46ZKEMQvDCzXA=";
+> +    })
+> +    (fetchpatch { # Use arrayvec 0.6
+> +      url = "https://github.com/rust-analyzer/rust-analyzer/commit/9787bddac577a6aa24388fb91286474a7a8cf0bc.patch";
+> +      sha256 = "sha256-pypbzMNJ8ywUp4pA+UQ3dsqrg2tVf0bNt4CE22w7aVk=";
+> +    })
+> +  ];
+
+They are now removed for rustc 1.51.0 in master.
