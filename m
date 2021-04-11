@@ -1,21 +1,15 @@
-From: "SamirTalwar" <SamirTalwar@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] geckodriver: 0.26.0 -> 0.29.1
-Date: Sun, 11 Apr 2021 17:41:54 +0000
-Message-ID: <119164.c817344401@nixpkgs.nixlore.dev>
-In-Reply-To: <119164@nixpkgs.nixlore.dev>
-References: <119164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.httplib2: 0.19.0 -> 0.19.1
+Date: Sun, 11 Apr 2021 17:43:03 +0000
+Message-ID: <119111.c817344548@nixpkgs.nixlore.dev>
+In-Reply-To: <119111@nixpkgs.nixlore.dev>
+References: <119111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119164#issuecomment-817344401
-X-GitHub-Login: SamirTalwar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119111#issuecomment-817344548
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm really not sure why this works locally for me but gets a hash mismatch on the Cargo build in CI.
-
-```
-hash mismatch in fixed-output derivation '/nix/store/gjzq1djpxxvl0l737cshglpkkl3af48i-geckodriver-0.29.1-vendor.tar.gz':
-  wanted: sha256:1fxm4jgg95igqadi97dzhrw7bhi5hfh7ww81c3z4yk0lznbzv6mx
-  got:    sha256:1vajlcpyk77v6nvhs737yi8hs7ids9kz0sbwy29rm1vmmfjp2b27
-```
+Successfully rebuilt `httpretty`, `ansible`, `launchpadlib`, `mailmanclient` for both python 3.8 & 2.9, nixos x86_64.
