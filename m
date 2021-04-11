@@ -1,38 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] r2mod_cli: 1.0.6 -> 1.0.7
-Date: Sun, 11 Apr 2021 14:35:58 +0000
-Message-ID: <119145.patch.a8c517aa0fb4@nixpkgs.nixlore.dev>
-In-Reply-To: <119145@nixpkgs.nixlore.dev>
-References: <119145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scummvm: support darwin
+Date: Sun, 11 Apr 2021 14:36:23 +0000
+Message-ID: <119112.rc611198018@nixpkgs.nixlore.dev>
+In-Reply-To: <119112.patch.3ac4604a5232@nixpkgs.nixlore.dev>
+References: <119112@nixpkgs.nixlore.dev> <119112.patch.3ac4604a5232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119145/commits/a8c517aa0fb45bc2ed6c710e12e1f8b0b7e86e42
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119112#discussion_r611198018
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/r2mod_cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/games/scummvm/default.nix b/pkgs/games/scummvm/default.nix
+> @@ -30,13 +35,15 @@ stdenv.mkDerivation rec {
+>    # They use 'install -s', that calls the native strip instead of the cross
+>    postConfigure = ''
+>      sed -i "s/-c -s/-c -s --strip-program=''${STRIP@Q}/" ports.mk
+> +  '' + lib.optionalString stdenv.isDarwin ''
+> +    sed -i -e 's,x86_64-apple-darwin-ranlib,${cctools}/bin/ranlib,g' config.mk
 
-diff --git a/pkgs/games/r2mod_cli/default.nix b/pkgs/games/r2mod_cli/default.nix
-index f45dd3948626..bd04cd951b1e 100644
---- a/pkgs/games/r2mod_cli/default.nix
-+++ b/pkgs/games/r2mod_cli/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "r2mod_cli";
--  version = "1.0.6";
-+  version = "1.0.7";
- 
-   src = fetchFromGitHub {
-     owner = "Foldex";
-     repo = "r2mod_cli";
-     rev = "v${version}";
--    sha256 = "0as3nl9qiyf9daf2n78lyish319qclf2gbhr20mdd5wnqmxpk276";
-+    sha256 = "sha256-iCA8/LrNM15xDci2yrgia0iQWOoDAU9MthCtp1/ywo4=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Cna we use substituteInPlace here?
