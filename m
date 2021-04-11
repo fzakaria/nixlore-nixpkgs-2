@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fava: update maintainers
-Date: Sun, 11 Apr 2021 16:20:03 +0000
-Message-ID: <119144.merged.1618158003@nixpkgs.nixlore.dev>
-In-Reply-To: <119144@nixpkgs.nixlore.dev>
-References: <119144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] promscale: 0.2.1 -> 0.3.0
+Date: Sun, 11 Apr 2021 16:23:11 +0000
+Message-ID: <119141.r633030548@nixpkgs.nixlore.dev>
+In-Reply-To: <119141@nixpkgs.nixlore.dev>
+References: <119141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119144
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119141#pullrequestreview-633030548
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d6f57f4595255d689aa1875305da36382c2a317.
+Approved.
+
+`nixpkgs-review` happy for me, binary executes, nixos x86_64 & macos 10.14, maintainer approval.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
