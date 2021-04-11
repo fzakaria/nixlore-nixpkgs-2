@@ -1,25 +1,31 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update kbd, add tests
-Date: Sun, 11 Apr 2021 17:29:07 +0000
-Message-ID: <119096.rc611220529@nixpkgs.nixlore.dev>
-In-Reply-To: <119096.rc611196375@nixpkgs.nixlore.dev>
-References: <119096@nixpkgs.nixlore.dev> <119096.rc611196375@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_lagrange:_1.3.0_=E2=86=92_1.3.2?=
+Date: Sun, 11 Apr 2021 17:31:35 +0000
+Message-ID: <119170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119096#discussion_r611220529
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119170
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/console.nix b/nixos/modules/config/console.nix
-> @@ -82,8 +82,7 @@ in
->  
->      packages = mkOption {
->        type = types.listOf types.package;
-> -      default = with pkgs.kbdKeymaps; [ dvp neo ];
-> -      defaultText = "with pkgs.kbdKeymaps; [ dvp neo ]";
+###### Motivation for this change
+[Changelog](https://github.com/skyjake/lagrange/releases)
 
-as written in the pr description, they are included in the new version of kbd
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-you can see that the tests still works
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119170
+base-commit: a6558e810fcd5e8a8deaeccee7ecb7281f29c345
