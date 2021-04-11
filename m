@@ -1,15 +1,16 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdf5: 1.10.7 -> 1.12.0
-Date: Sun, 11 Apr 2021 15:57:59 +0000
-Message-ID: <117584.c817329866@nixpkgs.nixlore.dev>
-In-Reply-To: <117584@nixpkgs.nixlore.dev>
-References: <117584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chipsec: 1.5.1 -> 1.6.1
+Date: Sun, 11 Apr 2021 16:05:54 +0000
+Message-ID: <117624.c817331033@nixpkgs.nixlore.dev>
+In-Reply-To: <117624@nixpkgs.nixlore.dev>
+References: <117624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117584#issuecomment-817329866
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117624#issuecomment-817331033
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, this broke lots of stuff.  FreeCAD is another victim: #119156.  It would have been good to run `nixpkgs-review` on this PR.
+Hmm, not sure why ofBorg is having an issue.
+Well it's better than before, let's merge it.
