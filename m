@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyemby: init at 1.7
-Date: Sun, 11 Apr 2021 21:07:11 +0000
-Message-ID: <119128.merged.1618175231@nixpkgs.nixlore.dev>
-In-Reply-To: <119128@nixpkgs.nixlore.dev>
-References: <119128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pythonegardia: init at 1.0.40
+Date: Sun, 11 Apr 2021 21:10:30 +0000
+Message-ID: <119131.merged.1618175430@nixpkgs.nixlore.dev>
+In-Reply-To: <119131@nixpkgs.nixlore.dev>
+References: <119131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119131
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0ab35fae4d1dfba5c98b390cee2fe6c04284276.
+Merged into master as b4c333baa481fd0c039d3bff6c90ec6ff2448339.
