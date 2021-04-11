@@ -1,26 +1,34 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update kbd, add tests
-Date: Sun, 11 Apr 2021 17:45:33 +0000
-Message-ID: <119096.rc611222473@nixpkgs.nixlore.dev>
-In-Reply-To: <119096.patch.513143fe4ef0@nixpkgs.nixlore.dev>
-References: <119096@nixpkgs.nixlore.dev> <119096.patch.513143fe4ef0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nixos/trafficserver: init
+Date: Sun, 11 Apr 2021 17:49:25 +0000
+Message-ID: <119172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119096#discussion_r611222473
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119172
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/keymap.nix b/nixos/tests/keymap.nix
-> @@ -142,6 +161,7 @@ in pkgs.lib.mapAttrs mkKeyboardTest {
->        symbols.expect = [ "&" "[" "{" "}" "(" "=" "*" ")" "+" "]" "!" ];
->      };
->  
-> +    extraConfig.console.keyMap = "dvorak-programmer";
->      extraConfig.services.xserver.layout = "us";
->      extraConfig.services.xserver.xkbVariant = "dvp";
+###### Motivation for this change
+Adds the Apache Traffic Server package, module, and tests. I've also submitted an upstream PR for Nix support in https://github.com/apache/trafficserver/pull/7697.
 
-I don't understand why i have do use `dvp` in one place and `dvorak-programmer` in the other. Where does dvp come from?
+I realized that #114116 also packages Traffic Server, but is still a work in progress and requires more work to get it to a functioning state. Since the diff between this change and the aforementioned PR is huge, I felt that this merited a separate PR. I've added @heroku-miraheze to `meta.maintainers`.
 
-The actual file is called https://github.com/legionus/kbd/blob/master/data/keymaps/i386/dvorak/dvorak-programmer.map and in the whole repo is no mention of dvp.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119172
+base-commit: 9d1141f77a45f3412ea9b3d19ff8e851701692ca
