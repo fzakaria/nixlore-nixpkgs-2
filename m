@@ -1,32 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qdirstat: 1.7 -> 1.7.1
-Date: Sun, 11 Apr 2021 17:04:12 +0000
-Message-ID: <119143.c817339263@nixpkgs.nixlore.dev>
-In-Reply-To: <119143@nixpkgs.nixlore.dev>
-References: <119143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/peertube: init service
+Date: Sun, 11 Apr 2021 17:04:42 +0000
+Message-ID: <119110.rc611217462@nixpkgs.nixlore.dev>
+In-Reply-To: <119110.patch.1bdb503184ba@nixpkgs.nixlore.dev>
+References: <119110@nixpkgs.nixlore.dev> <119110.patch.1bdb503184ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119143#issuecomment-817339263
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#discussion_r611217462
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119143` at 48629237 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
+> @@ -0,0 +1,355 @@
+> [...]
+> +          cat > /var/lib/peertube/config/local.yaml <<EOF
+> +          ${lib.optionalString ((!databaseActuallyCreateLocally) && (cfg.database.passwordFile != null)) ''
+> +          database:
+> +            password: '$(cat ${cfg.database.passwordFile})'
+> +          ''}
+> +          ${lib.optionalString ((redisActuallyCreateLocally) && (cfg.redis.passwordFile == null)) ''
+> +          redis:
+> +            hostname:
 
-  1 package built successfully:
-
-- qdirstat
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/misc/qdirstat/default.nix:53:5:
-```
-   |
-53 |     license = licenses.gpl2;
-   |     ^
-```
+what about setting the values in redis.host, redis.port, redis.socket conditionally on createLocally? Then this could be simplified to just check for passwordFile (and maybe password and auth could be set unconditionally but I don't know if that works)?
