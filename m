@@ -1,17 +1,17 @@
-From: "00-matt" <00-matt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wownero: 0.8.0.1 -> 0.9.2.2
-Date: Sun, 11 Apr 2021 09:18:36 +0000
-Message-ID: <117868.c817276331@nixpkgs.nixlore.dev>
-In-Reply-To: <117868@nixpkgs.nixlore.dev>
-References: <117868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] apkid: init at 2.1.1, python3Packages.yara-python: init at 4.0.5
+Date: Sun, 11 Apr 2021 10:36:54 +0000
+Message-ID: <117873.c817285546@nixpkgs.nixlore.dev>
+In-Reply-To: <117873@nixpkgs.nixlore.dev>
+References: <117873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117868#issuecomment-817276331
-X-GitHub-Login: 00-matt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117873#issuecomment-817285546
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this package can't be updated it should be dropped.
+> Why was apkid packaged as a Python module before? I don't see an official API.
 
-Old versions contain a DoS vulnerability and also cannot connect to the new network, which will be very confusing to users.
+I guess that it made sense when I started packaging it. But it's a tool and not a module at least at the moment.
