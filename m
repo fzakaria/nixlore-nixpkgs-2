@@ -1,27 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Infnoise: init at master
-Date: Sun, 11 Apr 2021 14:08:26 +0000
-Message-ID: <119081.rc611194230@nixpkgs.nixlore.dev>
-In-Reply-To: <119081.patch.dca0aec9b820@nixpkgs.nixlore.dev>
-References: <119081@nixpkgs.nixlore.dev> <119081.patch.dca0aec9b820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tf2pulumi: init at 0.10.0
+Date: Sun, 11 Apr 2021 14:08:28 +0000
+Message-ID: <119142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119081#discussion_r611194230
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119142
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/infnoise/default.nix b/pkgs/misc/drivers/infnoise/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  name = "infnoise";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "13-37-org";
-> +    repo = "${name}";
-> +    rev = "132683d4b5ce0902468b666cba63baea36e97f0c";
-> +    sha256 = "0r8kk8zwy4a4mwfwbq68hq23w88x5v2sf4zkyjizv9kb943mxs08";
-> +    leaveDotGit = true;
+###### Motivation for this change
 
-Why is this required?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119142
+base-commit: df61c055c7b38b4d1b7275adea8d929b9bd0cb9b
