@@ -1,31 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] home-assistant: update component-packages
-Date: Sun, 11 Apr 2021 11:28:37 +0000
-Message-ID: <119126.patch.f87c12b6890b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] home-assistant: enable comfoconnect tests
+Date: Sun, 11 Apr 2021 11:28:38 +0000
+Message-ID: <119126.patch.e9a0be7040e7@nixpkgs.nixlore.dev>
 In-Reply-To: <119126@nixpkgs.nixlore.dev>
 References: <119126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119126/commits/f87c12b6890ba1be555d8da799c737bd13950207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119126/commits/e9a0be7040e74080f9931b2fcc3f6fb560256417
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/home-assistant/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 0a801fa2c2f9..9ccc4e45be28 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -131,7 +131,7 @@
-     "coinbase" = ps: with ps; [ ]; # missing inputs: coinbase
-     "color_extractor" = ps: with ps; [ ]; # missing inputs: colorthief
-     "comed_hourly_pricing" = ps: with ps; [ ];
--    "comfoconnect" = ps: with ps; [ ]; # missing inputs: pycomfoconnect
-+    "comfoconnect" = ps: with ps; [ pycomfoconnect ];
-     "command_line" = ps: with ps; [ ];
-     "concord232" = ps: with ps; [ ]; # missing inputs: concord232
-     "config" = ps: with ps; [ aiohttp-cors ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index e0f7db7a5770..d02cc41ea28a 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -197,6 +197,7 @@ in with py.pkgs; buildPythonApplication rec {
+     "cast"
+     "climate"
+     "cloud"
++    "comfoconnect"
+     "command_line"
+     "config"
+     "configurator"
