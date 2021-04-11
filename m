@@ -1,17 +1,25 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ccache: 4.2 -> 4.2.1
-Date: Sun, 11 Apr 2021 18:17:08 +0000
-Message-ID: <119176.c817349715@nixpkgs.nixlore.dev>
-In-Reply-To: <119176@nixpkgs.nixlore.dev>
-References: <119176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/peertube: init service
+Date: Sun, 11 Apr 2021 18:19:02 +0000
+Message-ID: <119110.rc611226615@nixpkgs.nixlore.dev>
+In-Reply-To: <119110.rc611190216@nixpkgs.nixlore.dev>
+References: <119110@nixpkgs.nixlore.dev> <119110.rc611190216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119176#issuecomment-817349715
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#discussion_r611226615
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've created an upstream pull request for `env-instead-of-compgen.patch`: https://github.com/ccache/ccache/pull/835.
+> diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
+> @@ -0,0 +1,357 @@
+> +{ lib, pkgs, config, ... }:
+> +
+> +let
+> +  cfg = config.services.peertube;
+> +  # We only want to create a redis and database if we're actually going to connect to it.
+> +  redisActuallyCreateLocally = cfg.redis.createLocally && cfg.redis.host == "127.0.0.1";
+> +  databaseActuallyCreateLocally = cfg.database.createLocally && cfg.database.host == "/run/postgresql";
 
-@r-burns It looks like the `compgen` error wasn't the cause of the test failures. It was actually an error on every test, even on Linux, but the tests still passed so it didn't get printed.
+I tested with different combinations of parameters - it works correctly in all cases.
