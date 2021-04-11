@@ -1,29 +1,24 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/libraries/aws-c-common/default.nix
-Date: Sun, 11 Apr 2021 20:14:48 +0000
-Message-ID: <119187.patch.0f2b10cbb63a@nixpkgs.nixlore.dev>
-In-Reply-To: <119187@nixpkgs.nixlore.dev>
-References: <119187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Update kbd, add tests
+Date: Sun, 11 Apr 2021 20:15:13 +0000
+Message-ID: <119096.rc611240349@nixpkgs.nixlore.dev>
+In-Reply-To: <119096.rc611222473@nixpkgs.nixlore.dev>
+References: <119096@nixpkgs.nixlore.dev> <119096.rc611222473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119187/commits/0f2b10cbb63a83f2ecd8b54ee0026d28ccefe275
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119096#discussion_r611240349
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/aws-c-common/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/nixos/tests/keymap.nix b/nixos/tests/keymap.nix
+> @@ -142,6 +161,7 @@ in pkgs.lib.mapAttrs mkKeyboardTest {
+>        symbols.expect = [ "&" "[" "{" "}" "(" "=" "*" ")" "+" "]" "!" ];
+>      };
+>  
+> +    extraConfig.console.keyMap = "dvorak-programmer";
+>      extraConfig.services.xserver.layout = "us";
+>      extraConfig.services.xserver.xkbVariant = "dvp";
 
-diff --git a/pkgs/development/libraries/aws-c-common/default.nix b/pkgs/development/libraries/aws-c-common/default.nix
-index c453022199d9..988a27a58789 100644
---- a/pkgs/development/libraries/aws-c-common/default.nix
-+++ b/pkgs/development/libraries/aws-c-common/default.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , fetchFromGitHub
- , cmake
- }:
+dvp is the name of the layout in [xkeyboard-config](https://github.com/freedesktop/xkeyboard-config/blob/master/symbols/us#L555) and thus has to be used to configure the layout of the xorg display server. Note that the test checks the keyboard layouts for both the linux console and the xorg server.
