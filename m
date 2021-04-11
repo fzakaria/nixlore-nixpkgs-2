@@ -1,20 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irssi: 1.2.2 -> 1.2.3
-Date: Sun, 11 Apr 2021 18:31:49 +0000
-Message-ID: <119173.c817352167@nixpkgs.nixlore.dev>
-In-Reply-To: <119173@nixpkgs.nixlore.dev>
-References: <119173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/peertube: init service
+Date: Sun, 11 Apr 2021 18:32:14 +0000
+Message-ID: <119110.rc611228128@nixpkgs.nixlore.dev>
+In-Reply-To: <119110.patch.1bdb503184ba@nixpkgs.nixlore.dev>
+References: <119110@nixpkgs.nixlore.dev> <119110.patch.1bdb503184ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119173#issuecomment-817352167
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#discussion_r611228128
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119173` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
+> @@ -0,0 +1,354 @@
+> [...]
+> +      enable = true;
+> +    };
+> +
+> +    services.redis = lib.mkMerge [
+> +      (lib.mkIf redisActuallyCreateLocally {
+> +        enable = true;
+> +      })
+> +      (lib.mkIf cfg.redis.enableUnixSocket {
 
-  2 packages built:
-
-- irssi
-- irssi_fish
+```suggestion
+      (lib.mkIf redisActuallyCreateLocally && cfg.redis.enableUnixSocket {
+```
