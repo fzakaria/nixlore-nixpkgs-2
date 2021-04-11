@@ -1,19 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.matplotlib: 3.3.4 -> 3.4.1
-Date: Sun, 11 Apr 2021 10:40:07 +0000
-Message-ID: <119008.c817285870@nixpkgs.nixlore.dev>
-In-Reply-To: <119008@nixpkgs.nixlore.dev>
-References: <119008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mftrace: init at 1.2.20
+Date: Sun, 11 Apr 2021 10:43:29 +0000
+Message-ID: <118660.rc611168028@nixpkgs.nixlore.dev>
+In-Reply-To: <118660.rc611143274@nixpkgs.nixlore.dev>
+References: <118660@nixpkgs.nixlore.dev> <118660.rc611143274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119008#issuecomment-817285870
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118660#discussion_r611168028
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Those ? null only hide missing packages as they can't actually be ever null.
+> diff --git a/pkgs/tools/typesetting/tex/mftrace/default.nix b/pkgs/tools/typesetting/tex/mftrace/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    description = "Scalable PostScript Fonts for MetaFont";
+> +    longDescription = ''
+> +      mftrace is a small Python program that lets you trace a TeX bitmap
+> +      font into a PFA or PFB font (A PostScript Type1 Scalable Font) or
+> +      TTF (TrueType) font.
+> +    '';
+> +    homepage = "https://lilypond.org/mftrace/";
+> +    license = with licenses; [ gpl2Only free ];
 
-Why can't they ever be null? If I call the expression *without* passing that parameter, it will be null. This needs to be undone, because now, calling the expression when you do not want tk, does require you to pass in tk or at least something for tk, even though it will be unused. That's why they have `? null`.
-
-These asserts are also not pointless. They perform an actual test. You may not like them (e.g. because of how they impact overriding) but they are not pointless.
+Good catch. For the record, texlive lists xdvi (the origin of the piece of code in mftrace) as "Free license not otherwise listed", but indeed the text matches MIT word for word except for "the authors". I didn't know that.
