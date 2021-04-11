@@ -1,48 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.karton-core: init at 4.2.0
-Date: Sun, 11 Apr 2021 14:51:12 +0000
-Message-ID: <119082.r633021652@nixpkgs.nixlore.dev>
-In-Reply-To: <119082@nixpkgs.nixlore.dev>
-References: <119082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulumi-bin: 2.23.2 -> 2.24.1
+Date: Sun, 11 Apr 2021 14:53:31 +0000
+Message-ID: <119147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119082#pullrequestreview-633021652
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119147
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-- [x] package path fits guidelines
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] `meta.description` is set and fits guidelines
-- [x] `meta.license` fits upstream license
-- [x] `meta.maintainers` is set
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/119082#issuecomment-817318897)
-- [ ] all depending packages build
-- [x] tested on x86_64
+###### Things done
 
-```bash
-...ew/pr-119082/results/python38Packages.karton-core/lib/python3.8/site-packages]$ python
-Python 3.8.8 (default, Feb 19 2021, 11:04:50) 
-[GCC 10.2.0] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> from karton.core import Producer, Task
->>> if __name__ == "__main__":
-...     foo_producer = Producer(identity="foobar-producer")
-...     for i in range(5):
-...         task = Task(headers={"type": "foobar"}, payload={"n": i})
-...         foo_producer.send_task(task)
-... 
-Traceback (most recent call last):
-[...]
-  File "/nix/store/z7hcf0c5s91nynci7xn61l35jkgp75z8-python3.8-karton-core-4.2.0/lib/python3.8/site-packages/karton/core/config.py", line 43, in __init__
-    raise RuntimeError("Missing MinIO configuration")
-RuntimeError: Missing MinIO configuration
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119147
+base-commit: 798c2369a567327429bbfff7a6e49a303649a040
