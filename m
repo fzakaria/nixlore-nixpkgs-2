@@ -1,52 +1,27 @@
-From: "midchildan" <git@midchildan.org>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] maintainers: add joaquinito2051
-Date: Sun, 11 Apr 2021 17:49:30 +0000
-Message-ID: <119172.patch.da69e884b8d1@nixpkgs.nixlore.dev>
-In-Reply-To: <119172@nixpkgs.nixlore.dev>
-References: <119172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/peertube: init service
+Date: Sun, 11 Apr 2021 17:50:47 +0000
+Message-ID: <119110.rc611223237@nixpkgs.nixlore.dev>
+In-Reply-To: <119110.rc611190558@nixpkgs.nixlore.dev>
+References: <119110@nixpkgs.nixlore.dev> <119110.rc611190558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119172/commits/da69e884b8d19835958a04b53cf8148ba8866e66
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#discussion_r611223237
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From #114116
+> diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
+> @@ -0,0 +1,357 @@
+> [...]
+> +    RestrictNamespaces = true;
+> +    LockPersonality = true;
+> +    RestrictRealtime = true;
+> +    RestrictSUIDSGID = true;
+> +    PrivateMounts = true;
+> +    # System Call Filtering
+> +    SystemCallArchitectures = "native";
+> +  };
 
-Co-authored-by: heroku-miraheze <61781343+heroku-miraheze@users.noreply.github.com>
----
- maintainers/maintainer-list.nix             | 6 ++++++
- pkgs/servers/http/trafficserver/default.nix | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6190de79b7af..66f9bfe329e7 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4623,6 +4623,12 @@
-     githubId = 1102396;
-     name = "Jussi Maki";
-   };
-+  joaquinito2051 = {
-+    email = "joaquinito2051@gmail.com";
-+    github = "heroku-miraheze";
-+    githubId = 61781343;
-+    name = "Joaquín Rufo Gutierrez";
-+  };
-   jobojeha = {
-     email = "jobojeha@jeppener.de";
-     github = "jobojeha";
-diff --git a/pkgs/servers/http/trafficserver/default.nix b/pkgs/servers/http/trafficserver/default.nix
-index 4a7f9854d183..05eb9a17c8e8 100644
---- a/pkgs/servers/http/trafficserver/default.nix
-+++ b/pkgs/servers/http/trafficserver/default.nix
-@@ -201,7 +201,7 @@ stdenv.mkDerivation rec {
-       large intranets by maximizing existing and available bandwidth.
-     '';
-     license = licenses.asl20;
--    maintainers = with maintainers; [ midchildan ];
-+    maintainers = with maintainers; [ midchildan joaquinito2051 ];
-     platforms = platforms.unix;
-   };
- }
+Checked on a test virtual machine. I did not notice any errors in my work.
