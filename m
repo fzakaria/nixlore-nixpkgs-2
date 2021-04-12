@@ -1,32 +1,30 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "yanganto" <yanganto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/tools/typesetting/htmldoc/default.nix
-Date: Mon, 12 Apr 2021 13:12:48 +0000
-Message-ID: <119226.patch.db8813af52b9@nixpkgs.nixlore.dev>
-In-Reply-To: <119226@nixpkgs.nixlore.dev>
-References: <119226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitui: 0.13.0 -> 0.14.0
+Date: Mon, 12 Apr 2021 13:13:45 +0000
+Message-ID: <119227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119226/commits/db8813af52b9e0c30344cb4843c16646c8e7002f
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119227
+X-GitHub-Login: yanganto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/htmldoc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/typesetting/htmldoc/default.nix b/pkgs/tools/typesetting/htmldoc/default.nix
-index c87cc5459b50..740d16c73df3 100644
---- a/pkgs/tools/typesetting/htmldoc/default.nix
-+++ b/pkgs/tools/typesetting/htmldoc/default.nix
-@@ -1,8 +1,8 @@
- { lib, stdenv, fetchFromGitHub, zlib, libpng, SystemConfiguration, Foundation }:
- 
- stdenv.mkDerivation rec {
--  version = "1.9.11";
-   pname = "htmldoc";
-+  version = "1.9.11";
-   src = fetchFromGitHub {
-     owner = "michaelrsweet";
-     repo = "htmldoc";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119227
+base-commit: 56d3864ef57d7afc2fe3a8fcd16e8ed9df824245
