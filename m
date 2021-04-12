@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cypress: 6.6.0 -> 7.0.0
-Date: Mon, 12 Apr 2021 23:13:20 +0000
-Message-ID: <118902.merged.1618269200@nixpkgs.nixlore.dev>
-In-Reply-To: <118902@nixpkgs.nixlore.dev>
-References: <118902@nixpkgs.nixlore.dev>
+Subject: Re: python38Packages.weasyprint: broken tests
+Date: Mon, 12 Apr 2021 23:14:45 +0000
+Message-ID: <118625.c818303050@nixpkgs.nixlore.dev>
+In-Reply-To: <118625@nixpkgs.nixlore.dev>
+References: <118625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118902
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118625#issuecomment-818303050
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40175efacf1ea5821d42f8ea6e14d804f92987f0.
+I think it's likely we're hitting this: https://github.com/Kozea/WeasyPrint/issues/1333
+
+Locally I tried using the `52.x` branch with the Nix package and while it doesn't fully work yet it's past the point I was at before where it stopped during testing and just uses increasingly more memory.
