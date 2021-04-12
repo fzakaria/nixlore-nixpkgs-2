@@ -1,35 +1,37 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] element: 1.7.24 -> 1.7.25
-Date: Mon, 12 Apr 2021 15:12:38 +0000
-Message-ID: <119233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] element-web: 1.7.24 -> 1.7.25
+Date: Mon, 12 Apr 2021 15:12:39 +0000
+Message-ID: <119233.patch.c1ebd28029ec@nixpkgs.nixlore.dev>
+In-Reply-To: <119233@nixpkgs.nixlore.dev>
+References: <119233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119233/commits/c1ebd28029ec54f85cd77d1b2e2b0a328d52ff5f
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ChangeLogs:
-* https://github.com/vector-im/element-web/releases/tag/v1.7.25
-* https://github.com/vector-im/element-desktop/releases/tag/v1.7.25
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+ChangeLog: https://github.com/vector-im/element-web/releases/tag/v1.7.25
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119233
-base-commit: d9de27d666314202e3969a8b7ed4a9f075efad95
+ .../networking/instant-messengers/element/element-web.nix     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-web.nix b/pkgs/applications/networking/instant-messengers/element/element-web.nix
+index 1b6d83bd3542..624ba46b8e8b 100644
+--- a/pkgs/applications/networking/instant-messengers/element/element-web.nix
++++ b/pkgs/applications/networking/instant-messengers/element/element-web.nix
+@@ -12,11 +12,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "element-web";
+-  version = "1.7.24";
++  version = "1.7.25";
+ 
+   src = fetchurl {
+     url = "https://github.com/vector-im/element-web/releases/download/v${version}/element-v${version}.tar.gz";
+-    sha256 = "sha256-u6mcO+MMjrr2YujVVcsaA7qsruirmHJz3o8nAPOecSU=";
++    sha256 = "sha256-T4lsGVSUHkw4R7tSeTKPifbhwaTf/YF2vVAakFSrt9k=";
+   };
+ 
+   installPhase = ''
