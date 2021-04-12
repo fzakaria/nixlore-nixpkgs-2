@@ -1,15 +1,17 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cvxpy: 1.1.11 -> 1.1.12
-Date: Mon, 12 Apr 2021 15:43:28 +0000
-Message-ID: <119225.c817918074@nixpkgs.nixlore.dev>
-In-Reply-To: <119225@nixpkgs.nixlore.dev>
-References: <119225@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.jsonrpc:_1.4.1_=E2=86=92_1.5.0?=
+Date: Mon, 12 Apr 2021 15:43:32 +0000
+Message-ID: <119209.r633694373@nixpkgs.nixlore.dev>
+In-Reply-To: <119209@nixpkgs.nixlore.dev>
+References: <119209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119225#issuecomment-817918074
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119209#pullrequestreview-633694373
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rmcgibbo It was easier than expected to add OpenMP, folded into this PR.
+Approved.
+
+Reviewed-by: symphorien <symphorien@users.noreply.github.com>
