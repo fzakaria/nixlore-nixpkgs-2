@@ -1,39 +1,40 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python3Packages.habanero: 0.6.0 -> 0.7.4
-Date: Mon, 12 Apr 2021 18:27:33 +0000
-Message-ID: <119253.patch.abd15fed80a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python3Packages.hyppo: 0.1.3 -> 0.2.1
+Date: Mon, 12 Apr 2021 18:27:34 +0000
+Message-ID: <119253.patch.1fe16b6e4d54@nixpkgs.nixlore.dev>
 In-Reply-To: <119253@nixpkgs.nixlore.dev>
 References: <119253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119253/commits/abd15fed80a24a38a021cccbcb4266c2bca9ea6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119253/commits/1fe16b6e4d54f4fd3446952a42571f049e7c21ea
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/habanero/default.nix | 4 ++--
+ pkgs/development/python-modules/hyppo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/habanero/default.nix b/pkgs/development/python-modules/habanero/default.nix
-index a7ec358ffd7b..cf3f80d7ed41 100644
---- a/pkgs/development/python-modules/habanero/default.nix
-+++ b/pkgs/development/python-modules/habanero/default.nix
-@@ -5,14 +5,14 @@
+diff --git a/pkgs/development/python-modules/hyppo/default.nix b/pkgs/development/python-modules/hyppo/default.nix
+index 5b2869e10d19..86b43465fb64 100644
+--- a/pkgs/development/python-modules/hyppo/default.nix
++++ b/pkgs/development/python-modules/hyppo/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "habanero";
--  version = "0.6.0";
-+  version = "0.7.4";
+   pname = "hyppo";
+-  version = "0.1.3";
++  version = "0.2.1";
  
-   # Install from Pypi is failing because of a missing file (Changelog.rst)
-   src = fetchFromGitHub {
-     owner = "sckott";
+   disabled = isPy27;
+ 
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "neurodata";
      repo = pname;
      rev = "v${version}";
--    sha256 = "1l2cgl6iiq8jff2w2pib6w8dwaj8344crhwsni2zzq0p44dwi13d";
-+    sha256 = "1d8yj9xz5qabcj57rpjzvg0jcscvzrpb0739mll29nijbsaimfr1";
+-    sha256 = "0qdnb1l4hz4dgwhapz1fp9sb2vxxvr8h2ngsbvyf50h3kapcn19r";
++    sha256 = "0izjc68rb6sr3x55c3zzraakzspgzh80qykfax9zj868zypfm365";
    };
  
-   propagatedBuildInputs = [ requests ];
+   propagatedBuildInputs = [
