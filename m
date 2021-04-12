@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.rtl88x2bu: 2020-08-20 -> 2021-01-21
-Date: Mon, 12 Apr 2021 00:55:14 +0000
-Message-ID: <118792.merged.1618188914@nixpkgs.nixlore.dev>
-In-Reply-To: <118792@nixpkgs.nixlore.dev>
-References: <118792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] materialize: init at 0.7.1
+Date: Mon, 12 Apr 2021 01:09:03 +0000
+Message-ID: <118685.rc611275664@nixpkgs.nixlore.dev>
+In-Reply-To: <118685.patch.f8c1312e955a@nixpkgs.nixlore.dev>
+References: <118685@nixpkgs.nixlore.dev> <118685.patch.f8c1312e955a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118685#discussion_r611275664
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fefa426782e96e45d55b9e2a45192f0b2a089cf.
+> diff --git a/pkgs/servers/sql/materialize/default.nix b/pkgs/servers/sql/materialize/default.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +
+> +  cargoSha256 = "0gfpv3rqmr18lbja1hl1iipn20fnnxslcwr3l2yb2k06sp19pcz9";
+> +
+> +  nativeBuildInputs = [ cmake perl pkg-config ]
+> +    # Provides the mig command used by the krb5-src build script
+> +    ++ lib.optional stdenv.isDarwin bootstrap_cmds;
+> +
+> +  buildInputs = [ openssl ]
+
+Is openssl required for darwin?
