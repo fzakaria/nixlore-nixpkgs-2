@@ -1,48 +1,27 @@
-From: "Josh Holland" <josh@inv.alid.pw>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitAndTools.stgit: 0.23 -> 1.0
-Date: Mon, 12 Apr 2021 07:22:45 +0000
-Message-ID: <119212.patch.248a6da7f6f5@nixpkgs.nixlore.dev>
-In-Reply-To: <119212@nixpkgs.nixlore.dev>
-References: <119212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lorri: 1.3.1 -> 1.4.0
+Date: Mon, 12 Apr 2021 07:38:19 +0000
+Message-ID: <119114.rc611394389@nixpkgs.nixlore.dev>
+In-Reply-To: <119114.rc611198259@nixpkgs.nixlore.dev>
+References: <119114@nixpkgs.nixlore.dev> <119114.rc611198259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119212/commits/248a6da7f6f50c10ab5ee8822d7cfbfad3d19f15
-X-GitHub-Login: jshholland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119114#discussion_r611394389
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/stgit/default.nix    | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/tools/misc/lorri/default.nix b/pkgs/tools/misc/lorri/default.nix
+> @@ -12,10 +12,10 @@
+> [...]
+>  let
+>    # Run `eval $(nix-build -A lorri.updater)` after updating the revision!
+> -  version = "1.3.1";
+> -  gitRev = "df83b9b175fecc8ec8b02096c5cfe2db3d00b92e";
+> -  sha256 = "1df6p0b482vhymw3z7gimc441jr7aix9lhdbcm5wjvw9f276016f";
+> -  cargoSha256 = "1f9b2h3zakw7qmlnc4rqhxnw80sl5h4mj8cghr82iacxwqz499ql";
+> +  version = "1.4.0";
+> +  gitRev = "fee4ffac9ee16fc921d413789cc059b043f2db3d";
 
-diff --git a/pkgs/applications/version-management/git-and-tools/stgit/default.nix b/pkgs/applications/version-management/git-and-tools/stgit/default.nix
-index 4ee92c1d5e6a..b8584f5a5339 100644
---- a/pkgs/applications/version-management/git-and-tools/stgit/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/stgit/default.nix
-@@ -2,13 +2,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "stgit";
--  version = "0.23";
-+  version = "1.0";
- 
-   src = fetchFromGitHub {
--    owner = "ctmarinas";
-+    owner = "stacked-git";
-     repo = "stgit";
-     rev = "v${version}";
--    sha256 = "1r9y8qnl6kdvq61788pnfhhgyv2xrnyrizbhy4qz4l1bpqkwfr2r";
-+    sha256 = "16q8994widg040n1ag4m82kbn3r02n39ah7dvwa7aixhw5y35vlm";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
-@@ -23,7 +23,7 @@ python3Packages.buildPythonApplication rec {
- 
-   meta = with lib; {
-     description = "A patch manager implemented on top of Git";
--    homepage = "http://procode.org/stgit/";
-+    homepage = "https://stacked-git.github.io/";
-     license = licenses.gpl2;
-     platforms = platforms.unix;
-   };
+`lorri` doesn't currently build and upgrading fixes that. Since this is mostly a stylistic issue, I think we can ignore it for now in preference of fixing the build.
