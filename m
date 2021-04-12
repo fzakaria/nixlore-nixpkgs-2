@@ -1,17 +1,15 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] Support more FUSE packages on Darwin
-Date: Mon, 12 Apr 2021 16:49:09 +0000
-Message-ID: <118269.c817964956@nixpkgs.nixlore.dev>
-In-Reply-To: <118269@nixpkgs.nixlore.dev>
-References: <118269@nixpkgs.nixlore.dev>
+Subject: Re: QLCPlus build failed
+Date: Mon, 12 Apr 2021 17:51:08 +0000
+Message-ID: <118174.closed.1618249868@nixpkgs.nixlore.dev>
+In-Reply-To: <118174@nixpkgs.nixlore.dev>
+References: <118174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118269#issuecomment-817964956
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118174
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The securefs breakage seems to have been  caused by the switch from an in-tree patch to `fetchPatch` from the upstream PR. I forgot some parts of the PR didn't apply to the current release.
-
-It's fixed now.
+Closed.
