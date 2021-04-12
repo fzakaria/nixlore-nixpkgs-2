@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rust-analyzer: 2021-04-05 -> 2021-04-12
-Date: Mon, 12 Apr 2021 13:30:40 +0000
-Message-ID: <119211.rc611630223@nixpkgs.nixlore.dev>
+Date: Mon, 12 Apr 2021 13:30:52 +0000
+Message-ID: <119211.rc611630382@nixpkgs.nixlore.dev>
 In-Reply-To: <119211.patch.62b44d8dfaf6@nixpkgs.nixlore.dev>
 References: <119211@nixpkgs.nixlore.dev> <119211.patch.62b44d8dfaf6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119211#discussion_r611630223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119211#discussion_r611630382
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,6 +17,12 @@ Content-Transfer-Encoding: 8bit
 >  }:
 >  
 >  let
+> -  rev = "2021-04-05";
+> +  rev = "2021-04-12";
+>  in
+>  
+>  rustPlatform.buildRustPackage {
 
 ```suggestion
+rustPlatform.buildRustPackage rec {
 ```
