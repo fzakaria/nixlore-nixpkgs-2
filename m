@@ -1,25 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.urwid-readline: 0.12 -> 0.13
-Date: Mon, 12 Apr 2021 09:27:13 +0000
-Message-ID: <118888.rc611469304@nixpkgs.nixlore.dev>
-In-Reply-To: <118888.rc610476061@nixpkgs.nixlore.dev>
-References: <118888@nixpkgs.nixlore.dev> <118888.rc610476061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add Elixir configuration settings format
+Date: Mon, 12 Apr 2021 09:36:40 +0000
+Message-ID: <119049.r633331962@nixpkgs.nixlore.dev>
+In-Reply-To: <119049@nixpkgs.nixlore.dev>
+References: <119049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118888#discussion_r611469304
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119049#pullrequestreview-633331962
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/zulip/default.nix b/pkgs/development/python-modules/zulip/default.nix
-> @@ -26,12 +29,22 @@ buildPythonPackage rec {
->      requests
->      matrix-client
->      distro
-> +
-> +    # from requests[security]
-> +    cryptography
-> +    pyopenssl
+Approved.
 
-If you notice anything else breaking, let me know.
+I think this is a good first pass at the problem. We can probably improve it later.
+@balsoft sorry to bother you with this, but if you have a moment, I think we can merge this.
+
+Reviewed-by: happysalada <happysalada@users.noreply.github.com>
