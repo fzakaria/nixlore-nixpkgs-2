@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gibo: 1.0.6 -> 2.2.4
-Date: Mon, 12 Apr 2021 15:26:12 +0000
-Message-ID: <118380.r633674001@nixpkgs.nixlore.dev>
-In-Reply-To: <118380@nixpkgs.nixlore.dev>
-References: <118380@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs-review darwin build fails on master
+Date: Mon, 12 Apr 2021 16:06:36 +0000
+Message-ID: <118227.c817934834@nixpkgs.nixlore.dev>
+In-Reply-To: <118227@nixpkgs.nixlore.dev>
+References: <118227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118380#pullrequestreview-633674001
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118227#issuecomment-817934834
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+That's a transient bug in the build of Nix. Restarting it would help, let me know about what hydra job and I'll do it.
