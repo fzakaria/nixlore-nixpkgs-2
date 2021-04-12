@@ -1,51 +1,33 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sublime-music: use poetry-core
-Date: Mon, 12 Apr 2021 04:00:37 +0000
-Message-ID: <119204.patch.46548fdf6a03@nixpkgs.nixlore.dev>
-In-Reply-To: <119204@nixpkgs.nixlore.dev>
-References: <119204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mutter: fix build
+Date: Mon, 12 Apr 2021 04:09:16 +0000
+Message-ID: <119205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119204/commits/46548fdf6a03cc6ab4b3c5e87514760ed7254566
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119205
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pulling in the patch from https://gitlab.com/sublime-music/sublime-music/-/merge_requests/60
-to use poetry-core instead of poetry
----
- pkgs/applications/audio/sublime-music/default.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/sublime-music/default.nix b/pkgs/applications/audio/sublime-music/default.nix
-index 7e59aaeadda8..15963faf06b4 100644
---- a/pkgs/applications/audio/sublime-music/default.nix
-+++ b/pkgs/applications/audio/sublime-music/default.nix
-@@ -1,4 +1,5 @@
- { fetchFromGitLab
-+, fetchpatch
- , lib
- , python3Packages
- , gobject-introspection
-@@ -25,9 +26,19 @@ python3Packages.buildPythonApplication rec {
-     sha256 = "sha256-r4Tn/7CGDny8Aa4kF4PM5ZKMYthMJ7801X3zPdvXh4Q=";
-   };
- 
-+  patches = [
-+    # Switch to poetry-core:
-+    # https://gitlab.com/sublime-music/sublime-music/-/merge_requests/60
-+    (fetchpatch {
-+      name = "use-poetry-core.patch";
-+      url = "https://gitlab.com/sublime-music/sublime-music/-/commit/9b0af19dbdfdcc5a0fa23e73bb34c7135a8c2855.patch";
-+      sha256 = "sha256-cXG0RvrnBpme6yKWM0nfqMqoK0qPT6spflJ9AaaslVg=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     gobject-introspection
--    python3Packages.poetry
-+    python3Packages.poetry-core
-     wrapGAppsHook
-   ];
- 
+Fixes https://github.com/NixOS/nixpkgs/issues/119202
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119205
+base-commit: 8c3fc3abfbed6f4975f4d5318035f606a153b042
