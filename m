@@ -1,30 +1,36 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Abdillah" <Abdillah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Init Mobilizon
-Date: Mon, 12 Apr 2021 00:57:05 +0000
-Message-ID: <119132.rc611273600@nixpkgs.nixlore.dev>
-In-Reply-To: <119132.patch.8c32950d01c5@nixpkgs.nixlore.dev>
-References: <119132@nixpkgs.nixlore.dev> <119132.patch.8c32950d01c5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_fixup!_gpaste:_3.38.5_=E2=86=92_3.40.1?=
+Date: Mon, 12 Apr 2021 01:16:08 +0000
+Message-ID: <119198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#discussion_r611273600
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119198
+X-GitHub-Login: Abdillah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mobilizon.nix b/nixos/modules/services/web-apps/mobilizon.nix
-> @@ -0,0 +1,353 @@
-> [...]
-> +  group = "mobilizon";
-> +
-> +  settingsFormat = pkgs.formats.elixirConf { };
-> +
-> +  configFile = settingsFormat.generate "mobilizon-config.exs" cfg.settings;
-> +
-> +  # Make a package containing launchers with the correct envirenment, instead of
-> +  # setting it systemd services, so that the user can also use them without troubles
+###### Motivation for this change
+Update [GPaste](https://github.com/Keruspe/GPaste) from 3.38.5 to 3.40.1.
 
-instead of setting it WITH systemd services (is what I think you meant)
+This fixes `meson.build:40:2: ERROR: Dependency "mutter-clutter-7" not found, tried pkgconfig` error on GNOME 40 build (as instructed in the draft PR below).
 
-So the idea behind the laucher is that the user can start the program on their own, correct? I don't have an opinion on that per se, but do you foresee a use case where the user will have to do this?
-I thought that the purpose of the service was to abstract that away from the user. So that he would only have to do systemctl start/stop. Just curious if you had something in mind that I don't see here.
+For #117081.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119198
+base-commit: adc88da2d8390f229e59ce7d9aa9b2d968dbd9b3
