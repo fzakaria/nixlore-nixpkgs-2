@@ -1,26 +1,30 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/peertube: init service
+Subject: [PATCH 041/100] home-assistant: enable econet tests
 Date: Mon, 12 Apr 2021 18:48:32 +0000
-Message-ID: <119110.c818046507@nixpkgs.nixlore.dev>
-In-Reply-To: <119110@nixpkgs.nixlore.dev>
-References: <119110@nixpkgs.nixlore.dev>
+Message-ID: <119255.patch.ca7c3c7377c2@nixpkgs.nixlore.dev>
+In-Reply-To: <119255@nixpkgs.nixlore.dev>
+References: <119255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#issuecomment-818046507
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119255/commits/ca7c3c7377c20d8c8f39a28bd3c1039def511e3c
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think there is also the problem how we want interpret the options. In my opinion
+---
+ pkgs/servers/home-assistant/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-redis.createLocally decides whether redis is enabled locally.
-
-enableUnixSocket decides whether a socket connection is used (independent of createLocally)
-
-otherwise (enableUnixSocket == false) we connect using host and port
-
-passwordFile is always used if it is set.
-
-
-Then I think my changes are correct and easier to read (although there may be something strange with how peertube reads the configuration - I don't know)
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index c2987c19e6f1..1ea912c8b8bd 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -213,6 +213,7 @@ in with py.pkgs; buildPythonApplication rec {
+     "devolo_home_control"
+     "dhcp"
+     "discovery"
++    "econet"
+     "emulated_hue"
+     "esphome"
+     "fan"
