@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rmlint: darwin.support
-Date: Sun, 11 Apr 2021 22:56:29 +0000
-Message-ID: <118461.merged.1618181789@nixpkgs.nixlore.dev>
-In-Reply-To: <118461@nixpkgs.nixlore.dev>
-References: <118461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mopidy: allow overriding in mopidyPackages scope
+Date: Mon, 12 Apr 2021 00:24:31 +0000
+Message-ID: <118478.r633072078@nixpkgs.nixlore.dev>
+In-Reply-To: <118478@nixpkgs.nixlore.dev>
+References: <118478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118478#pullrequestreview-633072078
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e95d213c88bb9149e7e1de1d6478f8e8f88e2c6.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
