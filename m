@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scream: 3.4 -> 3.6
-Date: Mon, 12 Apr 2021 23:55:52 +0000
-Message-ID: <99414.rc612026543@nixpkgs.nixlore.dev>
-In-Reply-To: <99414.rc611259197@nixpkgs.nixlore.dev>
-References: <99414@nixpkgs.nixlore.dev> <99414.rc611259197@nixpkgs.nixlore.dev>
+Date: Mon, 12 Apr 2021 23:56:30 +0000
+Message-ID: <99414.rc612026785@nixpkgs.nixlore.dev>
+In-Reply-To: <99414.rc611259217@nixpkgs.nixlore.dev>
+References: <99414@nixpkgs.nixlore.dev> <99414.rc611259217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99414#discussion_r612026543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99414#discussion_r612026785
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,10 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/audio/scream/default.nix b/pkgs/applications/audio/scream/default.nix
 > @@ -0,0 +1,44 @@
-> +{ stdenv, lib, fetchFromGitHub, cmake, pkg-config
-> +, alsaSupport ? true, alsaLib
-> +, pulseSupport ? false, libpulseaudio
+> [...]
+> +    owner = "duncanthrax";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "01k2zhfb781gfj3apmcjqbm5m05m6pvnh7fb5k81zwvqibai000v";
+> +  };
+> +
+> +  buildInputs = lib.optional pulseSupport libpulseaudio
+> +    ++ lib.optional alsaSupport alsaLib;
 
-Looking at more packages define it in the package itself: https://search.nix.gsc.io/?q=config.pulseaudio&i=nope&files=&repos=
-
-It makes it clear when the option changes without changing files.
+optional accepts any datatype. optionals only accepts lists and is supposed to be used in conjunction with lists.
