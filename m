@@ -1,26 +1,26 @@
 From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/37] Support more FUSE packages on Darwin
-Date: Mon, 12 Apr 2021 16:44:03 +0000
-Message-ID: <118269.rc611790969@nixpkgs.nixlore.dev>
-In-Reply-To: <118269.rc605848513@nixpkgs.nixlore.dev>
-References: <118269@nixpkgs.nixlore.dev> <118269.rc605848513@nixpkgs.nixlore.dev>
+Date: Mon, 12 Apr 2021 16:44:29 +0000
+Message-ID: <118269.rc611791230@nixpkgs.nixlore.dev>
+In-Reply-To: <118269.rc611710906@nixpkgs.nixlore.dev>
+References: <118269@nixpkgs.nixlore.dev> <118269.rc611710906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118269#discussion_r611790969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118269#discussion_r611791230
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/s3backer/default.nix b/pkgs/tools/filesystems/s3backer/default.nix
-> @@ -16,6 +16,11 @@ stdenv.mkDerivation rec {
->    nativeBuildInputs = [ autoreconfHook pkg-config ];
->    buildInputs = [ fuse curl expat ];
+> diff --git a/pkgs/tools/filesystems/9pfs/default.nix b/pkgs/tools/filesystems/9pfs/default.nix
+> @@ -10,6 +10,13 @@ stdenv.mkDerivation {
+>      sha256 = "007s2idsn6bspmfxv1qabj39ggkgvn6gwdbhczwn04lb4c6gh3xc";
+>    };
 >  
-> +  postPatch = lib.optionalString stdenv.cc.isClang ''
-> +    substituteInPlace configure.ac --replace \
-> +      'AC_CHECK_DECLS(fdatasync)' ""
-> +  '';
-> +
+> +  # Upstream development has stopped and is no longer accepting patches
+> +  # https://github.com/mischief/9pfs/pull/3
+> +  postPatch = lib.optionalString stdenv.isDarwin ''
+> +    sed -i '1s/^/typedef unsigned long ulong;\n/' libc.h
+> +    substituteInPlace 9pfs.c --replace 'MSIZE' 'MSIZE_9P'
 
-Added.
+Fixed.
