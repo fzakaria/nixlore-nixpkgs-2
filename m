@@ -1,43 +1,68 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python3Packages.construct: fix build and tests
-Date: Mon, 12 Apr 2021 18:28:29 +0000
-Message-ID: <119253.patch.4835808d40fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python3Packages.jupyter-packaging: fix src and build
+Date: Mon, 12 Apr 2021 18:28:30 +0000
+Message-ID: <119253.patch.d0a5a05377f1@nixpkgs.nixlore.dev>
 In-Reply-To: <119253@nixpkgs.nixlore.dev>
 References: <119253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119253/commits/4835808d40fe67c03626af530ae7dec4edc70965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119253/commits/d0a5a05377f18bbd769b945bcde1777ffe980e8e
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/construct/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ .../jupyter-packaging/default.nix             | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/construct/default.nix b/pkgs/development/python-modules/construct/default.nix
-index 6b52af604041..3a3a3d327189 100644
---- a/pkgs/development/python-modules/construct/default.nix
-+++ b/pkgs/development/python-modules/construct/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv, buildPythonPackage, fetchFromGitHub, pythonOlder
- , six, pytestCheckHook, pytest-benchmark, numpy, arrow, ruamel_yaml
-+, lz4, cloudpickle
+diff --git a/pkgs/development/python-modules/jupyter-packaging/default.nix b/pkgs/development/python-modules/jupyter-packaging/default.nix
+index 3a65fb7620b1..60077e5bcf07 100644
+--- a/pkgs/development/python-modules/jupyter-packaging/default.nix
++++ b/pkgs/development/python-modules/jupyter-packaging/default.nix
+@@ -1,9 +1,11 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, deprecation
+ , pythonOlder
+ , packaging
+ , pytestCheckHook
++, tomlkit
  }:
  
  buildPythonPackage rec {
-@@ -16,7 +17,12 @@ buildPythonPackage rec {
-     sha256 = "0dnj815qdxrn0q6bpwsmkca2jy02gjy6d3amqg4y6gha1kc1mymv";
+@@ -12,11 +14,12 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+-    inherit pname version;
++    pname = "jupyter_packaging";
++    inherit version;
+     sha256 = "276c9f884286695f6ab57a017f4bb9dd4df4f5e232b783050d2aa55b6b9ed650";
    };
  
--  checkInputs = [ pytestCheckHook pytest-benchmark numpy arrow ruamel_yaml ];
-+  # not an explicit dependency, but it's imported by an entrypoint
-+  propagatedBuildInputs = [
-+    lz4
-+  ];
-+
-+  checkInputs = [ pytestCheckHook pytest-benchmark numpy arrow ruamel_yaml cloudpickle ];
+-  propagatedBuildInputs = [ packaging ];
++  propagatedBuildInputs = [ deprecation packaging tomlkit ];
  
-   disabledTests = lib.optionals stdenv.isDarwin [ "test_multiprocessing" ];
+   checkInputs = [ pytestCheckHook ];
+ 
+@@ -24,8 +27,16 @@ buildPythonPackage rec {
+     export HOME=$(mktemp -d)
+   '';
+ 
+-  # disable tests depending on network connection
+-  disabledTests = [ "test_develop" "test_install" ];
++  disabledTests = [
++    # disable tests depending on network connection
++    "test_develop"
++    "test_install"
++    # Avoid unmainted "mocker" fixture library, and calls to dependent "build" module
++    "test_build"
++    "test_npm_build"
++    "test_create_cmdclass"
++    "test_ensure_with_skip_npm"
++  ];
+ 
+   pythonImportsCheck = [ "jupyter_packaging" ];
  
