@@ -1,27 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.jpylyzer: 1.18.0 -> 2.0.0
-Date: Sun, 21 Mar 2021 20:33:55 +0000
-Message-ID: <94098.rc598333803@nixpkgs.nixlore.dev>
-In-Reply-To: <94098.rc598331308@nixpkgs.nixlore.dev>
-References: <94098@nixpkgs.nixlore.dev> <94098.rc598331308@nixpkgs.nixlore.dev>
+Date: Mon, 12 Apr 2021 14:56:11 +0000
+Message-ID: <94098.c817881278@nixpkgs.nixlore.dev>
+In-Reply-To: <94098@nixpkgs.nixlore.dev>
+References: <94098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94098#discussion_r598333803
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94098#issuecomment-817881278
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jpylyzer/default.nix b/pkgs/development/python-modules/jpylyzer/default.nix
-> @@ -2,24 +2,28 @@
-> [...]
->    };
->  
->    propagatedBuildInputs = [ six ];
->  
-> -  # there don't appear to be any in-tree tests as such, but the builder's automatic
-> -  # runner seems to be upset by the project layout
-> -  doCheck = false;
-> +  checkInputs = [ pytest ];
-
-Done & rebased too.
+@ofborg eval
