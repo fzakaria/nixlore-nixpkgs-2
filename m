@@ -1,34 +1,74 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.amiibo-py: init at unstable-2021-01-16
-Date: Mon, 12 Apr 2021 20:37:30 +0000
-Message-ID: <119263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.amiibo-py: init at unstable-2021-01-16
+Date: Mon, 12 Apr 2021 20:37:31 +0000
+Message-ID: <119263.patch.5c88d2563005@nixpkgs.nixlore.dev>
+In-Reply-To: <119263@nixpkgs.nixlore.dev>
+References: <119263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119263/commits/5c88d25630054cfd067219f704ed79969c7696a7
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fairly interesting python module I'd love to have available in nixpkgs.
-
-Note that I am fetching from Github instead of pypy because the build pushed onto there fails, as it cannot find `requirements.txt`. The latest commit on Github did not have this issue, so I just used that.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119263
-base-commit: 0c896e754d968655826d4eeb319dde68cfb33b39
+ .../python-modules/amiibo-py/default.nix      | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/amiibo-py/default.nix
+
+diff --git a/pkgs/development/python-modules/amiibo-py/default.nix b/pkgs/development/python-modules/amiibo-py/default.nix
+new file mode 100644
+index 000000000000..5fb70397fa71
+--- /dev/null
++++ b/pkgs/development/python-modules/amiibo-py/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, aiohttp
++, requests
++}:
++
++buildPythonPackage rec {
++  pname = "amiibo-py";
++  version = "unstable-2021-01-16";
++  disabled = pythonOlder "3.5.3"; # Older versions are not supported upstream
++
++  src = fetchFromGitHub {
++    owner = "XiehCanCode";
++    repo = "amiibo.py";
++    rev = "4766037530f41ad11368240e994888d196783b83";
++    sha256 = "0ln8ykaws8c5fvzlzccn60mpbdbvxlhkp3nsvs2xqdbsqp270yv2";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++    requests
++  ];
++
++  doCheck = false; # No tests are available upstream
++  pythonImportsCheck = [ "amiibo" ];
++
++  meta = with lib; {
++    description = "API Wrapper for amiiboapi.com";
++    homepage = "https://github.com/XiehCanCode/amiibo.py";
++    license = licenses.mit;
++    maintainers = [ maintainers.ivar ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 04f95fb3d642..9e4dd92903e5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -379,6 +379,8 @@ in {
+ 
+   amcrest = callPackage ../development/python-modules/amcrest { };
+ 
++  amiibo-py = callPackage ../development/python-modules/amiibo-py { };
++
+   amply = callPackage ../development/python-modules/amply { };
+ 
+   amqp = callPackage ../development/python-modules/amqp { };
