@@ -1,15 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Foxit Reader
-Date: Sun, 11 Apr 2021 23:44:26 +0000
-Message-ID: <110839.closed.1618184666@nixpkgs.nixlore.dev>
-In-Reply-To: <110839@nixpkgs.nixlore.dev>
-References: <110839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hg-git: 0.8.12 -> 0.9.0
+Date: Mon, 12 Apr 2021 02:09:56 +0000
+Message-ID: <110832.rc611288166@nixpkgs.nixlore.dev>
+In-Reply-To: <110832.patch.77a6477b9d74@nixpkgs.nixlore.dev>
+References: <110832@nixpkgs.nixlore.dev> <110832.patch.77a6477b9d74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110832#discussion_r611288166
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/hg-git/default.nix b/pkgs/development/python-modules/hg-git/default.nix
+> @@ -4,33 +4,28 @@
+>  , dulwich
+>  , isPy3k
+>  , fetchpatch
+
+```suggestion
+```
+
+this is now unused.
