@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] civetweb: 1.13 -> 1.14
-Date: Mon, 12 Apr 2021 23:19:16 +0000
-Message-ID: <118970.merged.1618269556@nixpkgs.nixlore.dev>
-In-Reply-To: <118970@nixpkgs.nixlore.dev>
-References: <118970@nixpkgs.nixlore.dev>
+Subject: Re: python38Packages.weasyprint: broken tests
+Date: Mon, 12 Apr 2021 23:20:17 +0000
+Message-ID: <118625.c818305157@nixpkgs.nixlore.dev>
+In-Reply-To: <118625@nixpkgs.nixlore.dev>
+References: <118625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118970
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118625#issuecomment-818305157
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 427525b15b9e946c7f31b23c8ff7a6fe59ab099e.
+Tried the linked patch instead and that seems to fix it. I'll get a PR going.
