@@ -1,27 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] e16: init at 1.0.23
-Date: Mon, 12 Apr 2021 19:28:29 +0000
-Message-ID: <119259.rc611897216@nixpkgs.nixlore.dev>
-In-Reply-To: <119259.rc611888500@nixpkgs.nixlore.dev>
-References: <119259@nixpkgs.nixlore.dev> <119259.rc611888500@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_oh-my-zsh:_2021-04-07_=E2=86=92_2021-04-11?=
+Date: Mon, 12 Apr 2021 19:28:52 +0000
+Message-ID: <119250.merged.1618255732@nixpkgs.nixlore.dev>
+In-Reply-To: <119250@nixpkgs.nixlore.dev>
+References: <119250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119259#discussion_r611897216
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119250
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/e16/default.nix b/pkgs/applications/window-managers/e16/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +    libXfixes
-> +    libXft
-> +    libXinerama
-> +    libXrandr
-> +    libpulseaudio
-> +    libsndfile
-> +    pango
-> +    perl
-
-It is a runtime dependency. The script used to generate the menu (`$out/share/e16/scripts/e_gen_menu`) is written in Perl.
+Merged into master as f985147a5fc12f14d92c3c6f654c4aa1a9882c08.
