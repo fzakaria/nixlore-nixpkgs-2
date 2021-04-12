@@ -1,35 +1,38 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdfarranger: 1.7.0 -> 1.7.1
-Date: Mon, 12 Apr 2021 16:30:15 +0000
-Message-ID: <119237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdfarranger: 1.7.0 -> 1.7.1
+Date: Mon, 12 Apr 2021 16:30:16 +0000
+Message-ID: <119237.patch.176735899e53@nixpkgs.nixlore.dev>
+In-Reply-To: <119237@nixpkgs.nixlore.dev>
+References: <119237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119237/commits/176735899e5399579ffb1ff0449e28e9ba51e569
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-update
-
-changelog: https://github.com/pdfarranger/pdfarranger/releases/tag/1.7.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119237
-base-commit: 48a6e63797117d68ff75d8bd653721c229fcfa76
+ pkgs/applications/misc/pdfarranger/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/pdfarranger/default.nix b/pkgs/applications/misc/pdfarranger/default.nix
+index 27a5934e4838..235d14b4cdad 100644
+--- a/pkgs/applications/misc/pdfarranger/default.nix
++++ b/pkgs/applications/misc/pdfarranger/default.nix
+@@ -5,13 +5,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "pdfarranger";
+-  version = "1.7.0";
++  version = "1.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = version;
+-    sha256 = "0dmgmvpghsm938iznalbg8h8k17a5h3q466yfc67mcll428n4nx3";
++    sha256 = "1c2mafnz8pv32wzkc2wx4q8y2x7xffpn6ag12dj7ga5n772fb6s3";
+   };
+ 
+   nativeBuildInputs = [
