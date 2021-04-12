@@ -1,27 +1,27 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] e16: init at 1.0.23
-Date: Mon, 12 Apr 2021 19:32:53 +0000
-Message-ID: <119259.rc611899729@nixpkgs.nixlore.dev>
-In-Reply-To: <119259.rc611888604@nixpkgs.nixlore.dev>
-References: <119259@nixpkgs.nixlore.dev> <119259.rc611888604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helm-secrets: 3.5.0 -> 3.6.1
+Date: Mon, 12 Apr 2021 19:34:08 +0000
+Message-ID: <119257.r633897083@nixpkgs.nixlore.dev>
+In-Reply-To: <119257@nixpkgs.nixlore.dev>
+References: <119257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119259#discussion_r611899729
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119257#pullrequestreview-633897083
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/e16/default.nix b/pkgs/applications/window-managers/e16/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "e16";
-> +  version = "1.0.23";
-> +
-> +  src = fetchurl {
-> +    url = "http://downloads.sourceforge.net/sourceforge/enlightenment/e16-${version}.tar.xz";
+Changes requested.
 
-Done.
+* [x] Diff LGTM
+* [x] Commits LGTM
+* [x] Should it also install hashicorp-vault? Or even include sops? The changelog v3.6.0 implies that it's compatible with either, maybe add them as an argument to ``helm-secrets``? E.g. ``withSops ? true, withHashicorpVault? true,``
+* [x] Nothing builds via ``nix-review`` on x86-64-linux: Not sure of exact attribute path to use.
+
+```
+Nothing to be built.
+
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/119257
+```
