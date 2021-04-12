@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sqlalchemy: 1.3.23 -> 1.4.7
-Date: Mon, 12 Apr 2021 15:24:38 +0000
-Message-ID: <119232.rc611728693@nixpkgs.nixlore.dev>
-In-Reply-To: <119232.patch.b56b10fc2369@nixpkgs.nixlore.dev>
-References: <119232@nixpkgs.nixlore.dev> <119232.patch.b56b10fc2369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.isbnlib: clarify license
+Date: Mon, 12 Apr 2021 15:25:00 +0000
+Message-ID: <119230.rc611729025@nixpkgs.nixlore.dev>
+In-Reply-To: <119230.patch.01a8cc220f21@nixpkgs.nixlore.dev>
+References: <119230@nixpkgs.nixlore.dev> <119230.patch.01a8cc220f21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119232#discussion_r611728693
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119230#discussion_r611729025
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
-> @@ -30,14 +25,16 @@ buildPythonPackage rec {
-> [...]
->      sed -e 's:--max-worker-restart=5::g' -i setup.cfg
->    '';
->  
->    dontUseSetuptoolsCheck = true;
->  
->    # disable mem-usage tests on mac, has trouble serializing pickle files
-> -  disabledTests = lib.optionals isPy35 [ "exception_persistent_flush_py3k "]
-> +  disabledTests = lib.optionals isPy3k [ "exception_persistent_flush_py3k "]
+> diff --git a/pkgs/development/python-modules/isbnlib/default.nix b/pkgs/development/python-modules/isbnlib/default.nix
+> @@ -27,7 +27,7 @@ buildPythonPackage rec {
+>    meta = with lib; {
+>      description = "Extract, clean, transform, hyphenate and metadata for ISBNs";
+>      homepage = "https://github.com/xlcnd/isbnlib";
+> -    license = licenses.lgpl3;
+> +    license = licenses.lgpl3Only;
+
+It looks like `LGPLv3+` to me ([COPYRIGHT.txt](https://github.com/xlcnd/isbnlib/blob/dev/COPYRIGHT.txt#L5-L8) and in the file headers, e.g., [here](https://github.com/xlcnd/isbnlib/blob/dev/isbnlib/_core.py#L5-L10)). To be `LGPLv3`, the license statement doesn't have to contain "..., or (at your option) any later version". 
 
 ```suggestion
-  disabledTests = [ "exception_persistent_flush_py3k "]
+    license = licenses.lgpl3Plus;
 ```
