@@ -1,27 +1,27 @@
-From: "Riey" <Riey@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kime: init at 2.5.2
-Date: Mon, 12 Apr 2021 15:10:51 +0000
-Message-ID: <119058.rc611717140@nixpkgs.nixlore.dev>
-In-Reply-To: <119058.rc611085277@nixpkgs.nixlore.dev>
-References: <119058@nixpkgs.nixlore.dev> <119058.rc611085277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/trafficserver: init
+Date: Mon, 12 Apr 2021 15:11:37 +0000
+Message-ID: <119172.rc611717753@nixpkgs.nixlore.dev>
+In-Reply-To: <119172.rc611290837@nixpkgs.nixlore.dev>
+References: <119172@nixpkgs.nixlore.dev> <119172.rc611290837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119058#discussion_r611717140
-X-GitHub-Login: Riey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119172#discussion_r611717753
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/i18n/input-method/kime.nix b/nixos/modules/i18n/input-method/kime.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/nixos/modules/services/web-servers/trafficserver.nix b/nixos/modules/services/web-servers/trafficserver.nix
+> @@ -0,0 +1,317 @@
 > [...]
-> +        };
-> +        example = literalExample ''
-> +          {
-> +            modules = ["Xim" "Wayland"];
-> +          }
-> +        '';
-> +        description = ''
-> +          kime daemon.yaml
+> +      serviceConfig = {
+> +        ExecStopPost = "";
+> +        PIDFile = "/run/trafficserver/manager.lock";
+> +      };
+> +      wantedBy = [ "multi-user.target" ];
+> +    };
+> +
+> +    systemd.tmpfiles.rules = [
 
-I just update version and many documents
+Thanks for the comment. Sorry I missed the `root` part originally.
