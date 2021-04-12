@@ -1,35 +1,80 @@
 From: "wunderbrick" <wunderbrick@lambdafuzz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] maintainers: add wunderbrick
-Date: Mon, 12 Apr 2021 18:49:20 +0000
-Message-ID: <119255.patch.32d7db5e70b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] juniper: init at 2.3.0
+Date: Mon, 12 Apr 2021 18:49:21 +0000
+Message-ID: <119255.patch.ddb3399c3ab9@nixpkgs.nixlore.dev>
 In-Reply-To: <119255@nixpkgs.nixlore.dev>
 References: <119255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119255/commits/32d7db5e70b05bd1c1de052a8649f2447154a744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119255/commits/ddb3399c3ab9f8c2ad9cdfbbf33287e7dde90fa2
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../development/compilers/juniper/default.nix | 41 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/compilers/juniper/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 9efca53200f9..64c71a1087e2 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10300,6 +10300,12 @@
-     githubId = 13378502;
-     name = "Wulfsta";
-   };
-+  wunderbrick = {
-+    name = "Andrew Phipps";
-+    email = "lambdafuzz@tutanota.com";
-+    github = "wunderbrick";
-+    githubId = 52174714;
+diff --git a/pkgs/development/compilers/juniper/default.nix b/pkgs/development/compilers/juniper/default.nix
+new file mode 100644
+index 000000000000..3db60dc17bcf
+--- /dev/null
++++ b/pkgs/development/compilers/juniper/default.nix
+@@ -0,0 +1,41 @@
++{ lib, stdenv, fetchzip, makeWrapper, mono }:
++
++stdenv.mkDerivation rec {
++  pname = "juniper";
++  version = "2.3.0";
++
++  src = fetchzip {
++    url = "http://www.juniper-lang.org/installers/Juniper-${version}.zip";
++    sha256 = "10am6fribyl7742yk6ag0da4rld924jphxja30gynzqysly8j0vg";
++    stripRoot = false;
 +  };
-   wyvie = {
-     email = "elijahrum@gmail.com";
-     github = "wyvie";
++
++  doCheck = true;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  buildInputs = [ mono ];
++
++  installPhase = ''
++    runHook preInstall
++    rm juniper # original script with regular Linux assumptions
++    mkdir -p $out/bin
++    cp -r ./* $out
++    makeWrapper ${mono}/bin/mono $out/bin/juniper \
++      --add-flags "$out/Juniper.exe \$@"
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Functional reactive programming language for programming Arduino";
++    longDescription = ''
++      Juniper targets Arduino and supports many features typical of functional programming languages, including algebraic data types, tuples, records,
++      pattern matching, immutable data structures, parametric polymorphic functions, and anonymous functions (lambdas).
++      Some imperative programming concepts are also present in Juniper, such as for, while and do while loops, the ability to mark variables as mutable, and mutable references.
++    '';
++    homepage = "https://www.juniper-lang.org/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ wunderbrick ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5a9aac69c6cb..66f4fc93cf05 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10560,6 +10560,8 @@ in
+ 
+   javacard-devkit = pkgsi686Linux.callPackage ../development/compilers/javacard-devkit { };
+ 
++  juniper = callPackage ../development/compilers/juniper/default.nix { };
++
+   julia_10 = callPackage ../development/compilers/julia/1.0.nix {
+     gmp = gmp6;
+     inherit (darwin.apple_sdk.frameworks) CoreServices ApplicationServices;
