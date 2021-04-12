@@ -1,53 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python3Packages.python-smarttub: pin pyjwt at 1.7.1
-Date: Mon, 12 Apr 2021 18:28:49 +0000
-Message-ID: <119253.patch.4e9c5151b993@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] home-assistant: pin pyjwt==1.7.1, pykmtronic==0.0.3
+Date: Mon, 12 Apr 2021 18:28:50 +0000
+Message-ID: <119253.patch.53198a47d14a@nixpkgs.nixlore.dev>
 In-Reply-To: <119253@nixpkgs.nixlore.dev>
 References: <119253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119253/commits/4e9c5151b9932d6b6035e9a0e5b9bad637531f35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119253/commits/53198a47d14a8bd75a6d0bec8ffbc6b5f479812a
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream does not yet support pyjwt>=2.0 and this package is only used
-in the home-assistant context, which also pins 1.7.1.
-
-https://github.com/mdz/python-smarttub/issues/10
 ---
- .../python-modules/python-smarttub/default.nix      | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ pkgs/servers/home-assistant/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/python-modules/python-smarttub/default.nix b/pkgs/development/python-modules/python-smarttub/default.nix
-index 3e5889b93560..ec71448fe1d7 100644
---- a/pkgs/development/python-modules/python-smarttub/default.nix
-+++ b/pkgs/development/python-modules/python-smarttub/default.nix
-@@ -11,6 +11,17 @@
- , pythonOlder
- }:
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 88dde650e5af..07d50d6a64f9 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -43,6 +43,14 @@ let
+       });
+     })
  
-+let
-+  # https://github.com/mdz/python-smarttub/issues/10
-+  pyjwt' = pyjwt.overridePythonAttrs (oldAttrs: rec {
-+    version = "1.7.1";
-+    src = oldAttrs.src.override {
-+      inherit version;
-+      sha256 = "8d59a976fb773f3e6a39c85636357c4f0e242707394cadadd9814f5cbaa20e96";
-+    };
-+  });
-+in
++    # Pinned due to API changes in pyjwt>=2.0
++    (mkOverride "pyjwt" "1.7.1"
++      "15hflax5qkw1v6nssk1r0wkj83jgghskcmn875m3wgvpzdvajncd")
 +
- buildPythonPackage rec {
-   pname = "python-smarttub";
-   version = "0.0.19";
-@@ -26,7 +37,7 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     aiohttp
-     inflection
--    pyjwt
-+    pyjwt'
-     python-dateutil
-   ];
- 
++    # Pinned due to API changes in pykmtronic>=0.2.0
++    (mkOverride "pykmtronic" "0.0.3"
++      "sha256-8bxn27DU1XUQUxQFJklEge29DHx1DMu7pJG4hVE1jDU=")
++
+     # Pinned due to bug in ring-doorbell 0.7.0
+     # https://github.com/tchellomello/python-ring-doorbell/issues/240
+     (mkOverride "ring-doorbell" "0.6.2"
