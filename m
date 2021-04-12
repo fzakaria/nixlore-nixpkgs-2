@@ -1,15 +1,39 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mutter fails to build
-Date: Mon, 12 Apr 2021 03:18:27 +0000
-Message-ID: <119202.c817450686@nixpkgs.nixlore.dev>
-In-Reply-To: <119202@nixpkgs.nixlore.dev>
-References: <119202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sublime-music: 0.11.10 -> 0.11.11
+Date: Mon, 12 Apr 2021 04:00:35 +0000
+Message-ID: <119204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119202#issuecomment-817450686
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119204
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It probably helps to add https://search.nixos.org/packages?channel=unstable&show=xorg.libXdamage&from=0&size=50&sort=relevance&query=xdamage
+This upgrade includes a switch from setuptools to poetry for the build. It also converts to using the test suite provided by the Sublime Music upstream project rather than just the import check.
+
+###### Motivation for this change
+
+https://gitlab.com/sublime-music/sublime-music/-/releases/v0.11.11
+
+###### Things done
+```
+$ nix-shell -p nixpkgs-review --run "nixpkgs-review rev ad6389e618987a29371cb5e506208400248868b9"
+...
+[nix-shell ...] $ sublime-music
+```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119204
+base-commit: d89513b96aa5c08ed5e18688e2a001cf0b5b2500
