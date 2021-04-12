@@ -1,17 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] materialize: init at 0.7.1
-Date: Mon, 12 Apr 2021 15:15:12 +0000
-Message-ID: <118685.c817896425@nixpkgs.nixlore.dev>
-In-Reply-To: <118685@nixpkgs.nixlore.dev>
-References: <118685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wezterm: unstable-2020-11-22 -> 20210407-nightly
+Date: Mon, 12 Apr 2021 15:18:10 +0000
+Message-ID: <118712.c817898639@nixpkgs.nixlore.dev>
+In-Reply-To: <118712@nixpkgs.nixlore.dev>
+References: <118712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118685#issuecomment-817896425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118712#issuecomment-817898639
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you explain the motivation though? Is it a purely stylistic change or is there a more substantial difference in the behaviour?
+> I can confirm this PR works: wezterm builds and runs correctly. You might want to reopen the PR.
 
-Otherwise you can't overwrite them easily.
+The rebase action closed it and if you didn't block me I could also quote your post without copying it.
