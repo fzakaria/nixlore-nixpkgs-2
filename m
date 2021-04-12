@@ -1,15 +1,37 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sqlalchemy: 1.3.23 -> 1.4.7
-Date: Mon, 12 Apr 2021 18:31:48 +0000
-Message-ID: <119232.c818033992@nixpkgs.nixlore.dev>
-In-Reply-To: <119232@nixpkgs.nixlore.dev>
-References: <119232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/peertube: init service
+Date: Mon, 12 Apr 2021 18:35:06 +0000
+Message-ID: <119110.c818037008@nixpkgs.nixlore.dev>
+In-Reply-To: <119110@nixpkgs.nixlore.dev>
+References: <119110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119232#issuecomment-818033992
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#issuecomment-818037008
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've went ahead and did that for you. Apologies, I forgot to mention that you need to do an interactive rebase and drop every commit except the one you are trying to get merged (not sure if there is a more convenient way for doing this).
+> With
+>
+> ```
+>   createLocally = true;
+>   enableUnixSocket = false;
+> ```
+>
+> and
+>
+> ```
+>   createLocally = true;
+>   enableUnixSocket = false;
+>   port = 1234;
+> ```
+>
+> Output error:
+>
+> ```
+> Failed assertions:
+> - <option>services.peertube.redis.host</option> and <option>services.peertube.redis.port</option> needs to be set if <option>services.peertube.redis.enableUnixSocket</option> is not enabled.
+> ```
+You would need to use all of my `default`s in
+https://github.com/Izorkin/nixpkgs/commit/b6cde492b74ac4b39a01b6f6e148c71c5618d8d6 then it **should** work.
