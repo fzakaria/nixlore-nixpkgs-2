@@ -1,29 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-cli: 0.9.1 -> 0.9.3; python3Packages.jsonpath-ng: fix build
-Date: Mon, 12 Apr 2021 15:08:27 +0000
-Message-ID: <119231.r633655064@nixpkgs.nixlore.dev>
-In-Reply-To: <119231@nixpkgs.nixlore.dev>
-References: <119231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/trafficserver: init
+Date: Mon, 12 Apr 2021 15:10:21 +0000
+Message-ID: <119172.rc611716679@nixpkgs.nixlore.dev>
+In-Reply-To: <119172.rc611244641@nixpkgs.nixlore.dev>
+References: <119172@nixpkgs.nixlore.dev> <119172.rc611244641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119231#pullrequestreview-633655064
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119172#discussion_r611716679
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-servers/trafficserver.nix b/nixos/modules/services/web-servers/trafficserver.nix
+> @@ -0,0 +1,317 @@
+> [...]
+> +        });
+> +    };
+> +
+> +    records = mkOption {
+> +      type = with types;
+> +        let valueType = oneOf [ int float str (attrsOf valueType) ];
+> +        in
+> +        attrsOf valueType // {
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/119231#issuecomment-817885336)
-- [ ] all depending packages build
-- [x] tested on x86_64
+`services.trafficserver.records` is an attribute set that can be nested any levels deep, and therefore has to be defined recursively. So it's not possible to get rid of the assignment to `valueType` because it needs a way to reference itself. This uses a pattern similar to how the JSON type is defined in nixpkgs. https://github.com/NixOS/nixpkgs/blob/ec2157bc327f1b8843f4020cafa8cefc8b99cf1f/pkgs/pkgs-lib/formats.nix#L27-L38
 
-```bash
-...ew/pr-119231]$ ./results/home-assistant-cli/bin/hass-cli -s http://192.168.112.20:8123 --token eyJ0e...d4fM info
-BASE_URL                    LOCATION    REQUIRES_API_PASSWORD    VERSION
-http://192.168.112.20:8123  Home        True                     2021.4.0
-```
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+I tried making the type definition slightly more simpler with the recent commit.
