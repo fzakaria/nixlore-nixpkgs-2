@@ -1,37 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] home-assistant: pin pyjwt==1.7.1, pykmtronic==0.0.3
-Date: Mon, 12 Apr 2021 18:28:50 +0000
-Message-ID: <119253.patch.53198a47d14a@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] python3Packages.eth-hash: break circular dependency
+Date: Mon, 12 Apr 2021 18:28:51 +0000
+Message-ID: <119253.patch.9004e0dac3a4@nixpkgs.nixlore.dev>
 In-Reply-To: <119253@nixpkgs.nixlore.dev>
 References: <119253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119253/commits/53198a47d14a8bd75a6d0bec8ffbc6b5f479812a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119253/commits/9004e0dac3a45d0085281219198ae638108182d5
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/python-modules/eth-hash/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 88dde650e5af..07d50d6a64f9 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -43,6 +43,14 @@ let
-       });
-     })
+diff --git a/pkgs/development/python-modules/eth-hash/default.nix b/pkgs/development/python-modules/eth-hash/default.nix
+index 0f3f5f1a6452..da57aa50e07c 100644
+--- a/pkgs/development/python-modules/eth-hash/default.nix
++++ b/pkgs/development/python-modules/eth-hash/default.nix
+@@ -15,12 +15,16 @@ buildPythonPackage rec {
+   checkInputs = [ pytest ];
  
-+    # Pinned due to API changes in pyjwt>=2.0
-+    (mkOverride "pyjwt" "1.7.1"
-+      "15hflax5qkw1v6nssk1r0wkj83jgghskcmn875m3wgvpzdvajncd")
+   propagatedBuildInputs = [
+-    eth-utils
+     pysha3
+     pycrypto
+     pycryptodome
+   ];
+ 
++  pipInstallFlags = [
++    # Circular dependency on eth-utils
++    "--no-dependencies"
++  ];
 +
-+    # Pinned due to API changes in pykmtronic>=0.2.0
-+    (mkOverride "pykmtronic" "0.0.3"
-+      "sha256-8bxn27DU1XUQUxQFJklEge29DHx1DMu7pJG4hVE1jDU=")
-+
-     # Pinned due to bug in ring-doorbell 0.7.0
-     # https://github.com/tchellomello/python-ring-doorbell/issues/240
-     (mkOverride "ring-doorbell" "0.6.2"
+   # setuptools-markdown uses pypandoc which is broken at the moment
+   preConfigure = ''
+     substituteInPlace setup.py --replace \'setuptools-markdown\' ""
