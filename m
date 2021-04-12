@@ -1,37 +1,179 @@
-From: "Reed" <mrnitsuj1@gmail.com>
+From: "Thiago Franco de Moraes" <totonixsame@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] r2mod_cli: use bashInteractive as interpreter
-Date: Mon, 12 Apr 2021 18:49:25 +0000
-Message-ID: <119255.patch.2a3ff386807b@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] python3-openvino: init at 2021.2
+Date: Mon, 12 Apr 2021 18:49:26 +0000
+Message-ID: <119255.patch.2d25c6fbf2d0@nixpkgs.nixlore.dev>
 In-Reply-To: <119255@nixpkgs.nixlore.dev>
 References: <119255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119255/commits/2a3ff386807b5f642b5e05599149c1409461597b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119255/commits/2d25c6fbf2d067dc66374b2d4d1950060ea330b2
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/r2mod_cli/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../libraries/openvino/default.nix            | 121 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   4 +
+ pkgs/top-level/python-packages.nix            |   5 +
+ 3 files changed, 130 insertions(+)
+ create mode 100644 pkgs/development/libraries/openvino/default.nix
 
-diff --git a/pkgs/games/r2mod_cli/default.nix b/pkgs/games/r2mod_cli/default.nix
-index a966731725d3..42485732d79e 100644
---- a/pkgs/games/r2mod_cli/default.nix
-+++ b/pkgs/games/r2mod_cli/default.nix
-@@ -1,4 +1,5 @@
- { fetchFromGitHub
-+, bashInteractive
- , jq
- , makeWrapper
- , p7zip
-@@ -16,6 +17,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0as3nl9qiyf9daf2n78lyish319qclf2gbhr20mdd5wnqmxpk276";
-   };
- 
-+  buildInputs = [ bashInteractive ];
+diff --git a/pkgs/development/libraries/openvino/default.nix b/pkgs/development/libraries/openvino/default.nix
+new file mode 100644
+index 000000000000..a083c06a334f
+--- /dev/null
++++ b/pkgs/development/libraries/openvino/default.nix
+@@ -0,0 +1,121 @@
++{ lib
++, addOpenGLRunpath
++, autoPatchelfHook
++, stdenv
++, fetchFromGitHub
++, cmake
++, git
++, protobuf
++, tbb
++, opencv
++, unzip
++, shellcheck
++, python
++, enablePython ? false
++}:
 +
-   nativeBuildInputs = [ makeWrapper ];
++let
++
++  onnx_src = fetchFromGitHub {
++    owner = "onnx";
++    repo = "onnx";
++    rev = "v1.8.1";
++    sha256 = "+1zNnZ4lAyVYRptfk0PV7koIX9FqcfD1Ah33qj/G2rA=";
++  };
++
++in
++stdenv.mkDerivation rec {
++  pname = "openvino";
++  version = "2021.2";
++
++  src = fetchFromGitHub {
++    owner = "openvinotoolkit";
++    repo = "openvino";
++    rev = version;
++    sha256 = "pv4WTfY1U5GbA9Yj07UOLQifvVH3oDfWptxxYW5IwVQ=";
++    fetchSubmodules = true;
++  };
++
++  dontUseCmakeBuildDir = true;
++
++  cmakeFlags = [
++    "-DNGRAPH_USE_SYSTEM_PROTOBUF:BOOL=ON"
++    "-DFETCHCONTENT_FULLY_DISCONNECTED:BOOL=ON"
++    "-DFETCHCONTENT_SOURCE_DIR_EXT_ONNX:STRING=${onnx_src}"
++    "-DENABLE_VPU:BOOL=OFF"
++    "-DTBB_DIR:STRING=${tbb}"
++    "-DENABLE_OPENCV:BOOL=ON"
++    "-DOPENCV:STRING=${opencv}"
++    "-DENABLE_GNA:BOOL=OFF"
++    "-DENABLE_SPEECH_DEMO:BOOL=OFF"
++    "-DBUILD_TESTING:BOOL=OFF"
++    "-DENABLE_CLDNN_TESTS:BOOL=OFF"
++    "-DNGRAPH_INTERPRETER_ENABLE:BOOL=ON"
++    "-DNGRAPH_TEST_UTIL_ENABLE:BOOL=OFF"
++    "-DNGRAPH_UNIT_TEST_ENABLE:BOOL=OFF"
++    "-DENABLE_SAMPLES:BOOL=OFF"
++    "-DENABLE_CPPLINT:BOOL=OFF"
++  ] ++ lib.optional enablePython [
++    "-DENABLE_PYTHON:BOOL=ON"
++  ];
++
++  preConfigure = ''
++    # To make install openvino inside /lib instead of /python
++    substituteInPlace inference-engine/ie_bridges/python/CMakeLists.txt \
++      --replace 'DESTINATION python/''${PYTHON_VERSION}/openvino' 'DESTINATION lib/''${PYTHON_VERSION}/site-packages/openvino' \
++      --replace 'DESTINATION python/''${PYTHON_VERSION}' 'DESTINATION lib/''${PYTHON_VERSION}/site-packages/openvino'
++    substituteInPlace inference-engine/ie_bridges/python/src/openvino/inference_engine/CMakeLists.txt \
++      --replace 'python/''${PYTHON_VERSION}/openvino/inference_engine' 'lib/''${PYTHON_VERSION}/site-packages/openvino/inference_engine'
++
++    # Used to download OpenCV based on Linux Distro and make it use system OpenCV
++    substituteInPlace inference-engine/cmake/dependencies.cmake \
++        --replace 'include(linux_name)' ' ' \
++        --replace 'if (ENABLE_OPENCV)' 'if (ENABLE_OPENCV AND NOT DEFINED OPENCV)'
++
++    cmakeDir=$PWD
++    mkdir ../build
++    cd ../build
++  '';
++
++  autoPatchelfIgnoreMissingDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    autoPatchelfHook
++    addOpenGLRunpath
++  ];
++
++  buildInputs = [
++    git
++    protobuf
++    opencv
++    unzip
++    python
++    tbb
++    shellcheck
++  ] ++ lib.optional enablePython (with python.pkgs; [
++    cython
++    pybind11
++  ]);
++
++  postFixup = ''
++    # Link to OpenCL
++    find $out -type f \( -name '*.so' -or -name '*.so.*' \) | while read lib; do
++      addOpenGLRunpath "$lib"
++    done
++  '';
++
++  meta = with lib; {
++    description = "OpenVINO™ Toolkit repository";
++    longDescription = ''
++      This toolkit allows developers to deploy pre-trained deep learning models through a high-level C++ Inference Engine API integrated with application logic.
++
++      This open source version includes several components: namely Model Optimizer, nGraph and Inference Engine, as well as CPU, GPU, MYRIAD,
++      multi device and heterogeneous plugins to accelerate deep learning inferencing on Intel® CPUs and Intel® Processor Graphics.
++      It supports pre-trained models from the Open Model Zoo, along with 100+ open source and public models in popular formats such as Caffe*, TensorFlow*, MXNet* and ONNX*.
++    '';
++    homepage = "https://docs.openvinotoolkit.org/";
++    license = with licenses; [ asl20 ];
++    maintainers = with maintainers; [ tfmoraes ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3870915745e4..245025f7b3a2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30595,6 +30595,10 @@ in
  
-   makeFlags = [ "PREFIX=$(out)" ];
+   openring = callPackage ../applications/misc/openring { };
+ 
++  openvino = callPackage ../development/libraries/openvino {
++    python = python3;
++  };
++
+   phonetisaurus = callPackage ../development/libraries/phonetisaurus {};
+ 
+   duti = callPackage ../os-specific/darwin/duti {
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ae06f4348b31..2f94e2cb6670 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4821,6 +4821,11 @@ in {
+ 
+   opentracing = callPackage ../development/python-modules/opentracing { };
+ 
++  openvino = disabledIf isPy27 (toPythonModule (pkgs.openvino.override {
++    inherit (self) python;
++    enablePython = true;
++  }));
++
+   openwebifpy = callPackage ../development/python-modules/openwebifpy { };
+ 
+   openwrt-luci-rpc = disabledIf (!isPy3k) (callPackage ../development/python-modules/openwrt-luci-rpc { });
