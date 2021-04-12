@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] materialize: init at 0.7.1
-Date: Mon, 12 Apr 2021 01:09:03 +0000
-Message-ID: <118685.rc611275664@nixpkgs.nixlore.dev>
-In-Reply-To: <118685.patch.f8c1312e955a@nixpkgs.nixlore.dev>
-References: <118685@nixpkgs.nixlore.dev> <118685.patch.f8c1312e955a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] macs2: init at 2.2.6
+Date: Mon, 12 Apr 2021 01:15:21 +0000
+Message-ID: <118610.rc611276702@nixpkgs.nixlore.dev>
+In-Reply-To: <118610.patch.b7763a828730@nixpkgs.nixlore.dev>
+References: <118610@nixpkgs.nixlore.dev> <118610.patch.b7763a828730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118685#discussion_r611275664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118610#discussion_r611276702
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/materialize/default.nix b/pkgs/servers/sql/materialize/default.nix
-> @@ -0,0 +1,90 @@
+> diff --git a/pkgs/applications/science/biology/MACS2/default.nix b/pkgs/applications/science/biology/MACS2/default.nix
+> @@ -0,0 +1,25 @@
 > [...]
+> +    pythonImportsCheck = [ "MACS2" ];
 > +
-> +  cargoSha256 = "0gfpv3rqmr18lbja1hl1iipn20fnnxslcwr3l2yb2k06sp19pcz9";
-> +
-> +  nativeBuildInputs = [ cmake perl pkg-config ]
-> +    # Provides the mig command used by the krb5-src build script
-> +    ++ lib.optional stdenv.isDarwin bootstrap_cmds;
-> +
-> +  buildInputs = [ openssl ]
+> +    meta = with lib; {
+> +      description = "Model-based Analysis for ChIP-Seq";
+> +      license = licenses.bsd3;
+> +      maintainers = with maintainers; [ gschwartz ];
+> +      platforms = platforms.linux;
+> +  };
 
-Is openssl required for darwin?
+Please intent with 2 spaces per level like the editor config suggests.
