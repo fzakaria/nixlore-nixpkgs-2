@@ -1,52 +1,66 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] electron: keep v11 as default
-Date: Mon, 12 Apr 2021 16:55:08 +0000
-Message-ID: <119241.patch.f313cc1b8589@nixpkgs.nixlore.dev>
-In-Reply-To: <119241@nixpkgs.nixlore.dev>
-References: <119241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add vim plugins
+Date: Mon, 12 Apr 2021 16:57:56 +0000
+Message-ID: <119235.c817971369@nixpkgs.nixlore.dev>
+In-Reply-To: <119235@nixpkgs.nixlore.dev>
+References: <119235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119241/commits/f313cc1b8589343b0a87188f4222ce16915a05a1
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119235#issuecomment-817971369
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/element/element-desktop.nix  | 3 ++-
- pkgs/development/tools/electron/default.nix                    | 2 +-
- 2 files changed, 3 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 119235` at ee74b8ed run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-index cec336dbeafb..95f2cb045399 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchFromGitHub
- , makeWrapper, makeDesktopItem, mkYarnPackage
--, electron, element-web
-+, electron_12, element-web
- }:
- # Notes for maintainers:
- # * versions of `element-web` and `element-desktop` should be kept in sync.
-@@ -15,6 +15,7 @@ let
-     rev = "v${version}";
-     sha256 = "sha256-q8hVmTLt/GdLc6NSldLggogObQcPFp+lAeS3wmO0qPo=";
-   };
-+  electron = electron_12;
- 
- in mkYarnPackage rec {
-   name = "element-desktop-${version}";
-diff --git a/pkgs/development/tools/electron/default.nix b/pkgs/development/tools/electron/default.nix
-index 744504d73caf..73da13073b97 100644
---- a/pkgs/development/tools/electron/default.nix
-+++ b/pkgs/development/tools/electron/default.nix
-@@ -22,7 +22,7 @@ let
- in
- rec {
- 
--  electron = electron_12;
-+  electron = electron_11;
- 
-   electron_3 = mkElectron "3.1.13" {
-     x86_64-linux = "1psmbplz6jhnnf6hmfhxbmmhn4n1dpnhzbc12pxn645xhfpk9ark";
+  25 packages built successfully:
+
+- spacevim
+- vimPlugins.LeaderF
+- vimPlugins.ale
+- vimPlugins.chadtree
+- vimPlugins.coc-explorer
+- vimPlugins.compe-tabnine
+- vimPlugins.deol-nvim
+- vimPlugins.git-blame-nvim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.lf-vim
+- vimPlugins.lualine-nvim
+- vimPlugins.nvim-compe
+- vimPlugins.nvim-dap
+- vimPlugins.registers-nvim
+- vimPlugins.rust-tools-nvim
+- vimPlugins.suda-vim
+- vimPlugins.vim-android
+- vimPlugins.vim-floaterm
+- vimPlugins.vim-lsp
+- vimPlugins.vim-matchup
+- vimPlugins.vim-rooter
+- vimPlugins.vim-snippets
+- vimPlugins.vim-terraform-completion
+- vimPlugins.vimspector
+- vimPlugins.wildfire-vim
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
+
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
+```
+   |
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
+```
+   |
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
+```
