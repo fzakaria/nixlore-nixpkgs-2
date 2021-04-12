@@ -1,21 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] courier-prime: init at unstable-2019-12-05
-Date: Mon, 12 Apr 2021 23:47:53 +0000
-Message-ID: <119190.rc612024000@nixpkgs.nixlore.dev>
-In-Reply-To: <119190.rc611621152@nixpkgs.nixlore.dev>
-References: <119190@nixpkgs.nixlore.dev> <119190.rc611621152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubepug: init at 1.1.3
+Date: Mon, 12 Apr 2021 23:52:53 +0000
+Message-ID: <119159.merged.1618271573@nixpkgs.nixlore.dev>
+In-Reply-To: <119159@nixpkgs.nixlore.dev>
+References: <119159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119190#discussion_r612024000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119159
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/courier-prime/default.nix b/pkgs/data/fonts/courier-prime/default.nix
-> @@ -0,0 +1,26 @@
-> +{ lib, stdenv, fetchFromGitHub }:
-> +
-> +stdenv.mkDerivation rec {
-
-Like https://github.com/NixOS/nixpkgs/blob/master/pkgs/data/fonts/amiri/default.nix does it.
+Merged into master as b059086181c81e56238a0021d5cfc4af46d01133.
