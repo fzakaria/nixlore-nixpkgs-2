@@ -1,17 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Riey" <Riey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sqlalchemy: 1.3.23 -> 1.4.7
-Date: Mon, 12 Apr 2021 17:58:12 +0000
-Message-ID: <119232.c818010809@nixpkgs.nixlore.dev>
-In-Reply-To: <119232@nixpkgs.nixlore.dev>
-References: <119232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer: 2021-04-05 -> 2021-04-12
+Date: Mon, 12 Apr 2021 17:58:39 +0000
+Message-ID: <119211.c818011100@nixpkgs.nixlore.dev>
+In-Reply-To: <119211@nixpkgs.nixlore.dev>
+References: <119211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119232#issuecomment-818010809
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119211#issuecomment-818011100
+X-GitHub-Login: Riey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This needs to go to staging because it causes a lot of rebuilds which would prevent the `nixos-unstable` channel from advancing. We use staging to stabilize big rebuilds before merging it into master to prevent this. This allows us to for example quickly get critical security fixes into the channels our users depend on.
-
-<https://nixos.org/manual/nixpkgs/stable/#submitting-changes-staging-branch>
+@oxalica should I also squash that patch into version up commit?
