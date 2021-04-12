@@ -1,22 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud-client segmentation fault on nixos-unstable
-Date: Mon, 12 Apr 2021 19:29:37 +0000
-Message-ID: <119029.c818075417@nixpkgs.nixlore.dev>
-In-Reply-To: <119029@nixpkgs.nixlore.dev>
-References: <119029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kustomize-sops: 2.5.1 -> 2.5.2
+Date: Mon, 12 Apr 2021 19:34:23 +0000
+Message-ID: <119031.r633897254@nixpkgs.nixlore.dev>
+In-Reply-To: <119031@nixpkgs.nixlore.dev>
+References: <119031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119029#issuecomment-818075417
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119031#pullrequestreview-633897254
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there a way to prevent a nix-shell from accessing /run?
+Approved.
 
-I think that's okay, and probably not affect the behavior.
-
-> Or force rebuilding of all dependencies?
-
-`nix-build -E 'import <nixpkgs> {}; pkgs.nextcloud-client' --check`  for nix <2.4
-`nix build .#nextclout-client --rebuild` nix >=2.4
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
