@@ -1,15 +1,25 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] proj: 6.3.1 -> 7.2.1 and related updates
-Date: Mon, 12 Apr 2021 00:05:36 +0000
-Message-ID: <119168.c817397628@nixpkgs.nixlore.dev>
-In-Reply-To: <119168@nixpkgs.nixlore.dev>
-References: <119168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kime: init at 2.5.2
+Date: Mon, 12 Apr 2021 00:09:17 +0000
+Message-ID: <119058.rc611266614@nixpkgs.nixlore.dev>
+In-Reply-To: <119058.rc611085335@nixpkgs.nixlore.dev>
+References: <119058@nixpkgs.nixlore.dev> <119058.rc611085335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119168#issuecomment-817397628
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119058#discussion_r611266614
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@risicle I just pushed minor updates, nothing much, but nixpkgs-review might want to run again (only to pyproj and cartopy, rebuilding should not be too long).
+> diff --git a/pkgs/tools/inputmethods/kime/default.nix b/pkgs/tools/inputmethods/kime/default.nix
+> @@ -0,0 +1,120 @@
+> +{ lib, stdenv, rustPlatform, rustc, cargo, fetchFromGitHub, pkg-config, cmake, extra-cmake-modules, llvmPackages, bash
+> +, withWayland ? true
+> +, withIndicator ? true, dbus ? null, dbus_libs ? null, libdbusmenu ? null
+> +, withXim ? true, xorg ? null, xlibs ? null, cairo ? null
+> +, withGtk2 ? true, gtk2 ? null
+> +, withGtk3 ? true, gtk3 ? null
+> +, withQt5 ? true, qt5 ? null
+
+xlib is an alias which is not allowed to be used in nixpkgs.
