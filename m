@@ -1,47 +1,24 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] z88dk: 2.0 -> 2.1
-Date: Mon, 12 Apr 2021 16:45:31 +0000
-Message-ID: <119240.patch.191f50f66956@nixpkgs.nixlore.dev>
-In-Reply-To: <119240@nixpkgs.nixlore.dev>
-References: <119240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cvxpy: 1.1.11 -> 1.1.12
+Date: Mon, 12 Apr 2021 16:46:12 +0000
+Message-ID: <119225.rc611792563@nixpkgs.nixlore.dev>
+In-Reply-To: <119225@nixpkgs.nixlore.dev>
+References: <119225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119240/commits/191f50f6695691784ef7d25e133077cbf9873a81
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119225#discussion_r611792563
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/z88dk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -1652,7 +1652,9 @@ in {
+>  
+>    cvxopt = callPackage ../development/python-modules/cvxopt { };
+>  
+> -  cvxpy = callPackage ../development/python-modules/cvxpy { };
+> +  cvxpy = callPackage ../development/python-modules/cvxpy {
+> +    inherit (pkgs.llvmPackages) openmp;
 
-diff --git a/pkgs/development/compilers/z88dk/default.nix b/pkgs/development/compilers/z88dk/default.nix
-index 026a205cd26d..b825af6a202e 100644
---- a/pkgs/development/compilers/z88dk/default.nix
-+++ b/pkgs/development/compilers/z88dk/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "z88dk";
--  version = "2.0";
-+  version = "2.1";
- 
-   src = fetchFromGitHub {
-     owner = "z88dk";
-     repo = "z88dk";
-     rev = "v${version}";
--    sha256 = "14r9bjw6lgz85a59a4ajspvg12swiqxi17zicl8r7p29pi9lsibp";
-+    sha256 = "sha256-NgO8rbM31IX4nrJRU0p1DUafHPagMQepKLLoOLuGlT8=";
-     fetchSubmodules = true;
-   };
- 
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
-   makeFlags = [
-     "git_rev=${short_rev}"
-     "version=${version}"
--    "prefix=$(out)"
-+    "DESTDIR=$(out)"
-     "git_count=0"
-   ];
- 
+Does this mean that we're using the clang OpenMP even if the package is built with gcc?
