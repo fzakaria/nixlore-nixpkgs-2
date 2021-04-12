@@ -1,41 +1,35 @@
-From: "Konrad Borowski" <konrad@borowski.pw>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "nixos/systemd: provide libidn2 for systemd-resolved"
-Date: Mon, 12 Apr 2021 16:38:18 +0000
-Message-ID: <119238.patch.66b2aaf2ebb9@nixpkgs.nixlore.dev>
-In-Reply-To: <119238@nixpkgs.nixlore.dev>
-References: <119238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.cxxfilt: init at 0.2.2
+Date: Mon, 12 Apr 2021 16:41:33 +0000
+Message-ID: <119239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119238/commits/66b2aaf2ebb91cbaf9f90d71af27cb7558659fc2
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119239
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch is no longer necessary with systemd v247.3.
+Adds the cxxfilt Python package for demangling C++ symbols in
+Python (interfacing to abi::__cxa_demangle).
 
-This reverts commit c674a51382ce556f98c76f270275ecece3a4936a.
+It appears to work with both Python 2 and Python 3, although I could
+only test it using Python 3.
+
+The package uses its own mechanism on top of ctypes for discovering a
+C++ standard library. With Nix this does not seem to work though, and
+hence the absolute path of the shared object is specified
+instead. This should also make Nix pick up this library as a runtime
+dependency of the package. A simple substituteInPlace of the
+respective Python method invocation seems fine here, as using a proper
+patch would've required a substitution for the path anyways.
+
+Signed-off-by: Leon Schuermann <leon@is.currently.online>
+Reviewed-by: William Casarin <jb55@jb55.com>
+Tested-by: William Casarin <jb55@jb55.com>
+Reviewed-by: Matthias Beyer <mail@beyermatthias.de>
+Link: https://lists.sr.ht/~andir/nixpkgs-dev/%3C20210410113406.349-1-leon@is.currently.online%3E
+
 ---
- nixos/modules/system/boot/resolved.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
-
-diff --git a/nixos/modules/system/boot/resolved.nix b/nixos/modules/system/boot/resolved.nix
-index 7fe8f4dfb7e3..84bc9b78076c 100644
---- a/nixos/modules/system/boot/resolved.nix
-+++ b/nixos/modules/system/boot/resolved.nix
-@@ -1,4 +1,4 @@
--{ config, pkgs, lib, ... }:
-+{ config, lib, ... }:
- 
- with lib;
- let
-@@ -150,9 +150,6 @@ in
-       wantedBy = [ "multi-user.target" ];
-       aliases = [ "dbus-org.freedesktop.resolve1.service" ];
-       restartTriggers = [ config.environment.etc."systemd/resolved.conf".source ];
--      # Upstream bug: https://github.com/systemd/systemd/issues/18078
--      # systemd-resolved without libidn2 is broken
--      environment.LD_LIBRARY_PATH = "${lib.getLib pkgs.libidn2}/lib";
-     };
- 
-     environment.etc = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/119239
+base-commit: 48a6e63797117d68ff75d8bd653721c229fcfa76
