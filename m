@@ -1,28 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "slightknack" <slightknack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] civetweb: 1.13 -> 1.14
-Date: Mon, 12 Apr 2021 07:25:32 +0000
-Message-ID: <118970.r633213780@nixpkgs.nixlore.dev>
-In-Reply-To: <118970@nixpkgs.nixlore.dev>
-References: <118970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passerine: init at 0.9.2
+Date: Mon, 12 Apr 2021 07:34:06 +0000
+Message-ID: <119054.c817564145@nixpkgs.nixlore.dev>
+In-Reply-To: <119054@nixpkgs.nixlore.dev>
+References: <119054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118970#pullrequestreview-633213780
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119054#issuecomment-817564145
+X-GitHub-Login: slightknack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Builds but doesn't seem to produce any binaries in ./result
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/118970#issuecomment-817557429)
-- [ ] all depending packages build
-- [x] tested on x86_64
+[`passerine`](https://github.com/vrtbl/passerine) is just the compiler / vm library. [`aspen`](https://github.com/vrtbl/aspen) acts as a CLI and implements a runtime for Passerine using the `passerine` library, if that makes sense. Currently, passerine is included in aspen using a path dependency, but in the next release I'll switch this to a crates.io dep.
 
-```bash
-...ew/pr-118970]$ ./results/civetweb/bin/civetweb 
-CivetWeb V1.14 started on port(s) 8080 with web root [/nix/store/jm5fg0lpvqjcnymx1xdmk95k094mm4gv-civetweb-1.14/bin]
-```
+> The Cargo.lock file says that the version is 0.9.1, but the Cargo.toml says it's 0.9.2
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+That's my bad, I'll bump the version. Right now releasing a new language version is done manually; I'm setting up a GA to do this automatically.
