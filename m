@@ -1,41 +1,42 @@
-From: "Mauricio Scheffer" <mauricioscheffer@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] aws-workspaces: 3.1.3.925 -> 3.1.5.1105
-Date: Mon, 12 Apr 2021 18:48:52 +0000
-Message-ID: <119255.patch.caf96de66731@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] rtsp-simple-server: 0.15.3 -> 0.15.4
+Date: Mon, 12 Apr 2021 18:48:53 +0000
+Message-ID: <119255.patch.33ac5ff09b35@nixpkgs.nixlore.dev>
 In-Reply-To: <119255@nixpkgs.nixlore.dev>
 References: <119255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119255/commits/caf96de667310ec968d85e97502d8fe3529890bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119255/commits/33ac5ff09b354507a965b0fdfaadb69745f86b23
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/remote/aws-workspaces/default.nix            | 6 +++---
+ pkgs/servers/rtsp-simple-server/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/remote/aws-workspaces/default.nix b/pkgs/applications/networking/remote/aws-workspaces/default.nix
-index 96c66f054e25..3451cbb129f0 100644
---- a/pkgs/applications/networking/remote/aws-workspaces/default.nix
-+++ b/pkgs/applications/networking/remote/aws-workspaces/default.nix
-@@ -5,15 +5,15 @@
+diff --git a/pkgs/servers/rtsp-simple-server/default.nix b/pkgs/servers/rtsp-simple-server/default.nix
+index 76ddcf3346e4..baf364cfece8 100644
+--- a/pkgs/servers/rtsp-simple-server/default.nix
++++ b/pkgs/servers/rtsp-simple-server/default.nix
+@@ -5,16 +5,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "aws-workspaces";
--  version = "3.1.3.925";
-+  version = "3.1.5.1105";
+ buildGoModule rec {
+   pname = "rtsp-simple-server";
+-  version = "0.15.3";
++  version = "0.15.4";
  
-   src = fetchurl {
-     # ref https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/bionic/main/binary-amd64/Packages
-     urls = [
-       "https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/bionic/main/binary-amd64/workspacesclient_${version}_amd64.deb"
--      "https://web.archive.org/web/20210307233836/https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/bionic/main/binary-amd64/workspacesclient_${version}_amd64.deb"
-+      "https://web.archive.org/web/20210411145948/https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/bionic/main/binary-amd64/workspacesclient_${version}_amd64.deb"
-     ];
--    sha256 = "5b57edb4f6f8c950164fd8104bf62df4c452ab5b16cb65d48db3636959a0f0ad";
-+    sha256 = "08c8912502d27e61cc2399bf99947e26c1daa1f317d5aa8cc7348d7bf8734e1b";
+   src = fetchFromGitHub {
+     owner = "aler9";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-eY3XtGmHp7TM+lXC9tdd51x7sLuuZfBDJxTZ79Ye0Qs=";
++    sha256 = "sha256-6XdX4HEjDRt9WtqyHIv/NLt7IytNDeJLgCeTHTGybRI=";
    };
  
-   nativeBuildInputs = [
+-  vendorSha256 = "sha256-SiWcOI1XxrwwTAzp8HC5zOO5e2oSWBMFRYsW2RwPA5I=";
++  vendorSha256 = "sha256-T5LWbxYsKnG5eaYLR/rms6+2DXv2lV9o39BvF7HapZY=";
+ 
+   # Tests need docker
+   doCheck = false;
