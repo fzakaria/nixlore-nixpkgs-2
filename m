@@ -1,21 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vanzef" <vanzef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-cli: 0.9.1 -> 0.9.3; python3Packages.jsonpath-ng: fix build
-Date: Mon, 12 Apr 2021 15:01:23 +0000
-Message-ID: <119231.c817885336@nixpkgs.nixlore.dev>
-In-Reply-To: <119231@nixpkgs.nixlore.dev>
-References: <119231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.sqlalchemy: 1.3.23 -> 1.4.7
+Date: Mon, 12 Apr 2021 15:01:36 +0000
+Message-ID: <119232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119231#issuecomment-817885336
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119232
+X-GitHub-Login: vanzef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119231` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  3 packages built:
+Update since 1.3.* is in maintenance mode
 
-- home-assistant-cli
-- python38Packages.jsonpath-ng
-- python39Packages.jsonpath-ng
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119232
+base-commit: 82ca81cd62c785b81bf530837c05babcb9cde8a5
