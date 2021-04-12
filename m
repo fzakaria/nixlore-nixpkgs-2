@@ -1,23 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] medfile: use HDF5 1.12
-Date: Mon, 12 Apr 2021 07:50:30 +0000
-Message-ID: <119171.rc611402037@nixpkgs.nixlore.dev>
-In-Reply-To: <119171.rc611244112@nixpkgs.nixlore.dev>
-References: <119171@nixpkgs.nixlore.dev> <119171.rc611244112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxd: 4.12 -> 4.13
+Date: Mon, 12 Apr 2021 07:56:27 +0000
+Message-ID: <119207.c817579770@nixpkgs.nixlore.dev>
+In-Reply-To: <119207@nixpkgs.nixlore.dev>
+References: <119207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119171#discussion_r611402037
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119207#issuecomment-817579770
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/medfile/default.nix b/pkgs/development/libraries/medfile/default.nix
-> @@ -9,6 +9,10 @@ stdenv.mkDerivation rec {
->      sha256 = "1khzclkrd1yn9mz3g14ndgpsbj8j50v8dsjarcj6kkn9zgbbazc4";
->    };
->  
-> +  patches = [
-> +    ./hdf5-1.12.patch
-
-I built it from scratch so unfortunately no.  Where and how the development of medfile/medfichier happens is a bit unclear how we can work with upstream on this :disappointed:
+LGTM. Evaluates fine on NixOS. I did not test a real deployment though.
