@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.rpclib:_8.0.0_=E2=86=92_8.1.0?=
-Date: Mon, 12 Apr 2021 19:37:58 +0000
-Message-ID: <119108.merged.1618256278@nixpkgs.nixlore.dev>
-In-Reply-To: <119108@nixpkgs.nixlore.dev>
-References: <119108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Merge staging-next into staging
+Date: Mon, 12 Apr 2021 19:46:09 +0000
+Message-ID: <119255.c818089999@nixpkgs.nixlore.dev>
+In-Reply-To: <119255@nixpkgs.nixlore.dev>
+References: <119255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119108
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119255#issuecomment-818089999
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7db1853f5c14c2a2008b3ef8e3d733017040f04d.
+I'm not sure about some of the conflicts, say `fetchpypi` vs. `fetchFromGitHub` (a few cases), but none of them seems important.
