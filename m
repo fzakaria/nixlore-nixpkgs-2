@@ -1,32 +1,37 @@
-From: "karthikiyengar" <karthikiyengar@users.noreply.github.com>
+From: "Karthik Iyengar" <hello@kiyengar.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unipicker: unstable-2018-07-10 -> 2.0.1
-Date: Mon, 12 Apr 2021 21:42:33 +0000
-Message-ID: <119266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unipicker: unstable-2018-07-10 -> 2.0.1
+Date: Mon, 12 Apr 2021 21:42:34 +0000
+Message-ID: <119266.patch.89f7a2a5aa4d@nixpkgs.nixlore.dev>
+In-Reply-To: <119266@nixpkgs.nixlore.dev>
+References: <119266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119266/commits/89f7a2a5aa4d21ec1a677549ce5bd01417a82d72
 X-GitHub-Login: karthikiyengar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Package Update
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119266
-base-commit: afad6c45c49e883ce0b2ee3af5683fa28faa4df6
+ pkgs/applications/misc/unipicker/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/unipicker/default.nix b/pkgs/applications/misc/unipicker/default.nix
+index fc47a872848f..7ec284f402d1 100644
+--- a/pkgs/applications/misc/unipicker/default.nix
++++ b/pkgs/applications/misc/unipicker/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+    pname = "unipicker";
+-   version = "unstable-2018-07-10";
++   version = "2.0.1";
+ 
+    src = fetchFromGitHub {
+       owner = "jeremija";
+       repo = pname;
+-      rev = "767571c87cdb1e654408d19fc4db98e5e6725c04";
++      rev = "v${version}";
+       sha256 = "1k4v53pm3xivwg9vq2kndpcmah0yn4679r5jzxvg38bbkfdk86c1";
+    };
+ 
