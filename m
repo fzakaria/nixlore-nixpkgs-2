@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pytrainer: 2.0.1 -> 2.0.2
-Date: Mon, 12 Apr 2021 14:18:06 +0000
-Message-ID: <117500.c817852059@nixpkgs.nixlore.dev>
-In-Reply-To: <117500@nixpkgs.nixlore.dev>
-References: <117500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: Add Loop Hero dependencies
+Date: Mon, 12 Apr 2021 14:50:50 +0000
+Message-ID: <117287.c817877261@nixpkgs.nixlore.dev>
+In-Reply-To: <117287@nixpkgs.nixlore.dev>
+References: <117287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117500#issuecomment-817852059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117287#issuecomment-817877261
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
