@@ -1,20 +1,27 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-du: 0.3.3 -> 0.3.4
-Date: Mon, 12 Apr 2021 19:30:19 +0000
-Message-ID: <119243.rc611898325@nixpkgs.nixlore.dev>
-In-Reply-To: <119243.rc611844201@nixpkgs.nixlore.dev>
-References: <119243@nixpkgs.nixlore.dev> <119243.rc611844201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] e16: init at 1.0.23
+Date: Mon, 12 Apr 2021 19:32:53 +0000
+Message-ID: <119259.rc611899729@nixpkgs.nixlore.dev>
+In-Reply-To: <119259.rc611888604@nixpkgs.nixlore.dev>
+References: <119259@nixpkgs.nixlore.dev> <119259.rc611888604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119243#discussion_r611898325
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119259#discussion_r611899729
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix-du/default.nix b/pkgs/tools/package-management/nix-du/default.nix
-> @@ -21,10 +21,12 @@ rustPlatform.buildRustPackage rec {
->      nix
->    ] ++ lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
+> diff --git a/pkgs/applications/window-managers/e16/default.nix b/pkgs/applications/window-managers/e16/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "e16";
+> +  version = "1.0.23";
+> +
+> +  src = fetchurl {
+> +    url = "http://downloads.sourceforge.net/sourceforge/enlightenment/e16-${version}.tar.xz";
 
-done
+Done.
