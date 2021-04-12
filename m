@@ -1,28 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/peertube: init service
-Date: Mon, 12 Apr 2021 13:36:57 +0000
-Message-ID: <119110.c817818393@nixpkgs.nixlore.dev>
-In-Reply-To: <119110@nixpkgs.nixlore.dev>
-References: <119110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc10: 10.2 -> 10.3
+Date: Mon, 12 Apr 2021 13:37:05 +0000
+Message-ID: <119219.c817818482@nixpkgs.nixlore.dev>
+In-Reply-To: <119219@nixpkgs.nixlore.dev>
+References: <119219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#issuecomment-817818393
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119219#issuecomment-817818482
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mohe2015 With `install -d -m 0700 /var/lib/peertube/config` Such an error is possible;
-```
-апр 12 16:32:05 tech 3psh6fqih1n7k4q0fas997k995z3hm67-peertube-pre-start.sh[19089]: /nix/store/3psh6fqih1n7k4q0fas997k995z3hm67-peertube-pre-start.sh: строка 4: /var/lib/peertube/config/local.yaml: Permission denied
-апр 12 16:32:05 tech 3psh6fqih1n7k4q0fas997k995z3hm67-peertube-pre-start.sh[19090]: ln: failed to access '/var/lib/peertube/config/default.yaml': Permission denied
-апр 12 16:32:05 tech 3psh6fqih1n7k4q0fas997k995z3hm67-peertube-pre-start.sh[19091]: ln: failed to access '/var/lib/peertube/config/production.yaml': Permission denied
-```
-For example, if someone changed the permissions on a directory or file.
-
-Are these options to be disabled by default?:
-```
-    redis.createLocally = false;
-    database.createLocally = false;
-    smtp.createLocally = false;
-```
+Is such an update still allowed before 21.05?
