@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sqlalchemy: 1.3.23 -> 1.4.7
-Date: Mon, 12 Apr 2021 15:39:32 +0000
-Message-ID: <119232.c817915052@nixpkgs.nixlore.dev>
-In-Reply-To: <119232@nixpkgs.nixlore.dev>
-References: <119232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc10: 10.2 -> 10.3
+Date: Mon, 12 Apr 2021 15:41:10 +0000
+Message-ID: <119219.c817916336@nixpkgs.nixlore.dev>
+In-Reply-To: <119219@nixpkgs.nixlore.dev>
+References: <119219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119232#issuecomment-817915052
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119219#issuecomment-817916336
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vanzef can you resolve the merge conflict?
+> Is such an update still allowed before 21.05?
+
+Idk. It is a bug-fix release, so I figured it might be okay.
