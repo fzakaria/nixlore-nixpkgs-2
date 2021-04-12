@@ -1,12 +1,12 @@
-From: "hoppla20" <hoppla20@users.noreply.github.com>
+From: "Vincent Cui" <wenvincent.cui@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] vimPlugins.vim-helm: init at 2020-01-02
-Date: Mon, 12 Apr 2021 16:06:04 +0000
-Message-ID: <119235.patch.12ece3309846@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] vimPlugins.lazygit-nvim: init at 2021-03-25
+Date: Mon, 12 Apr 2021 16:06:05 +0000
+Message-ID: <119235.patch.7b0b4c048a2e@nixpkgs.nixlore.dev>
 In-Reply-To: <119235@nixpkgs.nixlore.dev>
 References: <119235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119235/commits/12ece3309846609807429d414ee630600dced644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119235/commits/7b0b4c048a2ef1f719e1e196e6b5786411643a68
 X-GitHub-Login: hoppla20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index c80a42366dee..3264ed2c891f 100644
+index 3264ed2c891f..651515c3150d 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -6314,6 +6314,18 @@ let
-     meta.homepage = "https://github.com/bitc/vim-hdevtools/";
+@@ -2170,6 +2170,18 @@ let
+     meta.homepage = "https://github.com/latex-box-team/latex-box/";
    };
  
-+  vim-helm = buildVimPluginFrom2Nix {
-+    pname = "vim-helm";
-+    version = "2020-01-02";
++  lazygit-nvim = buildVimPluginFrom2Nix {
++    pname = "lazygit-nvim";
++    version = "2021-03-25";
 +    src = fetchFromGitHub {
-+      owner = "towolf";
-+      repo = "vim-helm";
-+      rev = "2c2e2e936607ed93f8f75de2066d04feff0e8e81";
-+      sha256 = "1vlaqcxxsbys0ybk2x7ri1flyx412ak0dmanqg1cdig6xzhna2kc";
++      owner = "kdheepak";
++      repo = "lazygit.nvim";
++      rev = "fb5ab7d26ac414a7e7bfff6b89f69e2dd2fd3884";
++      sha256 = "1nn6zhjqfk88jmavl9y8li4y08v3wb2m2kskq9yf36hadw29im30";
 +    };
-+    meta.homepage = "https://github.com/towolf/vim-helm/";
++    meta.homepage = "https://github.com/kdheepak/lazygit.nvim/";
 +  };
 +
-   vim-hexokinase = buildVimPluginFrom2Nix {
-     pname = "vim-hexokinase";
-     version = "2021-03-31";
+   LeaderF = buildVimPluginFrom2Nix {
+     pname = "LeaderF";
+     version = "2021-04-16";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 856b10428984..08f73590e3f2 100644
+index 08f73590e3f2..ecaa316c465c 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -626,6 +626,7 @@ tommcdo/vim-ninja-feet
- tomtom/tcomment_vim
- tomtom/tlib_vim
- tools-life/taskwiki
-+towolf/vim-helm
- tpope/vim-abolish
- tpope/vim-capslock
- tpope/vim-commentary
+@@ -269,6 +269,7 @@ kana/vim-textobj-user
+ kassio/neoterm
+ kbenzie/vim-spirv
+ kchmck/vim-coffee-script
++kdheepak/lazygit.nvim
+ KeitaNakamura/neodark.vim
+ keith/investigate.vim
+ keith/rspec.vim
