@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailman: reenable tests, add necessary deps
-Date: Mon, 12 Apr 2021 15:26:43 +0000
-Message-ID: <118879.c817905305@nixpkgs.nixlore.dev>
-In-Reply-To: <118879@nixpkgs.nixlore.dev>
-References: <118879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geonkick: 2.6.1 -> 2.8.0
+Date: Mon, 12 Apr 2021 17:10:16 +0000
+Message-ID: <118927.rc611809104@nixpkgs.nixlore.dev>
+In-Reply-To: <118927.rc610900005@nixpkgs.nixlore.dev>
+References: <118927@nixpkgs.nixlore.dev> <118927.rc610900005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118879#issuecomment-817905305
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118927#discussion_r611809104
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @lheckemann
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -17107,8 +17107,6 @@ in
+>  
+>    randomx = callPackage ../development/libraries/randomx { };
+>  
+> -  redkite = callPackage ../development/libraries/redkite { };
+
+Here you go! :)
