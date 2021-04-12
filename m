@@ -1,29 +1,27 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "Riey" <Riey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/trafficserver: init
-Date: Mon, 12 Apr 2021 15:10:21 +0000
-Message-ID: <119172.rc611716679@nixpkgs.nixlore.dev>
-In-Reply-To: <119172.rc611244641@nixpkgs.nixlore.dev>
-References: <119172@nixpkgs.nixlore.dev> <119172.rc611244641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kime: init at 2.5.2
+Date: Mon, 12 Apr 2021 15:10:51 +0000
+Message-ID: <119058.rc611717140@nixpkgs.nixlore.dev>
+In-Reply-To: <119058.rc611085277@nixpkgs.nixlore.dev>
+References: <119058@nixpkgs.nixlore.dev> <119058.rc611085277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119172#discussion_r611716679
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119058#discussion_r611717140
+X-GitHub-Login: Riey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/trafficserver.nix b/nixos/modules/services/web-servers/trafficserver.nix
-> @@ -0,0 +1,317 @@
+> diff --git a/nixos/modules/i18n/input-method/kime.nix b/nixos/modules/i18n/input-method/kime.nix
+> @@ -0,0 +1,52 @@
 > [...]
-> +        });
-> +    };
-> +
-> +    records = mkOption {
-> +      type = with types;
-> +        let valueType = oneOf [ int float str (attrsOf valueType) ];
-> +        in
-> +        attrsOf valueType // {
+> +        };
+> +        example = literalExample ''
+> +          {
+> +            modules = ["Xim" "Wayland"];
+> +          }
+> +        '';
+> +        description = ''
+> +          kime daemon.yaml
 
-`services.trafficserver.records` is an attribute set that can be nested any levels deep, and therefore has to be defined recursively. So it's not possible to get rid of the assignment to `valueType` because it needs a way to reference itself. This uses a pattern similar to how the JSON type is defined in nixpkgs. https://github.com/NixOS/nixpkgs/blob/ec2157bc327f1b8843f4020cafa8cefc8b99cf1f/pkgs/pkgs-lib/formats.nix#L27-L38
-
-I tried making the type definition slightly more simpler with the recent commit.
+I just update version and many documents
