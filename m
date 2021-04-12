@@ -1,20 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud-client segmentation fault on nixos-unstable
-Date: Mon, 12 Apr 2021 18:30:41 +0000
-Message-ID: <119029.c818033225@nixpkgs.nixlore.dev>
-In-Reply-To: <119029@nixpkgs.nixlore.dev>
-References: <119029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] rustup: 1.22.1 -> 1.23.1
+Date: Mon, 12 Apr 2021 18:48:10 +0000
+Message-ID: <118897.c818046296@nixpkgs.nixlore.dev>
+In-Reply-To: <118897@nixpkgs.nixlore.dev>
+References: <118897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119029#issuecomment-818033225
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118897#issuecomment-818046296
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm able to run this on unstable, and have the gui launch. I did notice
-```
-/run/current-system/sw/bin/nextcloud
-```
+> If someone already created a backport PR with something reasonable we can merge it. We are not Debian.
 
-You are likely running nextcloud from your system, and not from nix-shell, try `nix-shell --pure -p nextcloud-client --run nextcloud`
+Oh good then can someone approve my backport of golang 1.16 to 20.09 #116665
