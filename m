@@ -1,111 +1,55 @@
 From: "Hedtke, Moritz" <Moritz.Hedtke@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] Migrate database options
-Date: Mon, 12 Apr 2021 20:34:51 +0000
-Message-ID: <119262.patch.162e371eab1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] Make them default values
+Date: Mon, 12 Apr 2021 20:34:52 +0000
+Message-ID: <119262.patch.33c064934439@nixpkgs.nixlore.dev>
 In-Reply-To: <119262@nixpkgs.nixlore.dev>
 References: <119262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119262/commits/162e371eab1ace1a1318e80e36c7e90c1da0ea01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119262/commits/33c0649344391b6400a8ea4ceab974d79386e667
 X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/peertube.nix | 61 +++++++++-----------
- 1 file changed, 27 insertions(+), 34 deletions(-)
+ nixos/modules/services/web-apps/peertube.nix | 26 ++++++++++----------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
-index ac1213a04681..63708a9e00a5 100644
+index 63708a9e00a5..7971d3d54a92 100644
 --- a/nixos/modules/services/web-apps/peertube.nix
 +++ b/nixos/modules/services/web-apps/peertube.nix
-@@ -95,6 +95,30 @@ in {
-             description = "Use Unix socket";
-           };
-         };
-+
-+        options.database = {
-+          hostname = lib.mkOption {
-+            type = lib.types.str;
-+            default = if cfg.database.createLocally then "/run/postgresql" else null;
-+            example = "192.168.15.47";
-+            description = "Database host address or unix socket";
-+          };
-+          port = lib.mkOption {
-+            type = lib.types.port;
-+            default = 5432;
-+            description = "Database host port";
-+          };
-+          name = lib.mkOption {
-+            type = lib.types.str;
-+            default = "peertube";
-+            description = "Database name";
-+          };
-+          username = lib.mkOption {
-+            type = lib.types.str;
-+            default = "peertube";
-+            description = "Database user";
-+          };
-+        };
-       };
-       default = {};
-       description = ''
-@@ -135,31 +159,6 @@ in {
-         description = "Configure local PostgreSQL database server for PeerTube";
-       };
- 
--      host = lib.mkOption {
--        type = lib.types.str;
--        default = if cfg.database.createLocally then "/run/postgresql" else null;
--        example = "192.168.15.47";
--        description = "Database host address or unix socket";
--      };
--
--      port = lib.mkOption {
--        type = lib.types.int;
--        default = 5432;
--        description = "Database host port";
--      };
--
--      name = lib.mkOption {
--        type = lib.types.str;
--        default = "peertube";
--        description = "Database name";
--      };
--
--      user = lib.mkOption {
--        type = lib.types.str;
--        default = "peertube";
--        description = "Database user";
--      };
--
-       passwordFile = lib.mkOption {
-         type = lib.types.nullOr lib.types.path;
-         default = null;
-@@ -219,12 +218,6 @@ in {
-     ];
+@@ -219,19 +219,19 @@ in {
  
      services.peertube.settings = {
--      database = {
--        hostname = cfg.database.host;
--        port = cfg.database.port;
--        name = cfg.database.name;
--        username = cfg.database.user;
--      };
        storage = {
-         tmp = "/var/lib/peertube/storage/tmp/";
-         avatars = "/var/lib/peertube/storage/avatars/";
-@@ -256,9 +249,9 @@ in {
+-        tmp = "/var/lib/peertube/storage/tmp/";
+-        avatars = "/var/lib/peertube/storage/avatars/";
+-        videos = "/var/lib/peertube/storage/videos/";
+-        streaming_playlists = "/var/lib/peertube/storage/streaming-playlists/";
+-        redundancy = "/var/lib/peertube/storage/redundancy/";
+-        logs = "/var/lib/peertube/storage/logs/";
+-        previews = "/var/lib/peertube/storage/previews/";
+-        thumbnails = "/var/lib/peertube/storage/thumbnails/";
+-        torrents = "/var/lib/peertube/storage/torrents/";
+-        captions = "/var/lib/peertube/storage/captions/";
+-        cache = "/var/lib/peertube/storage/cache/";
+-        plugins = "/var/lib/peertube/storage/plugins/";
+-        client_overrides = "/var/lib/peertube/storage/client-overrides/";
++        tmp = lib.mkDefault "/var/lib/peertube/storage/tmp/";
++        avatars = lib.mkDefault "/var/lib/peertube/storage/avatars/";
++        videos = lib.mkDefault "/var/lib/peertube/storage/videos/";
++        streaming_playlists = lib.mkDefault "/var/lib/peertube/storage/streaming-playlists/";
++        redundancy = lib.mkDefault "/var/lib/peertube/storage/redundancy/";
++        logs = lib.mkDefault "/var/lib/peertube/storage/logs/";
++        previews = lib.mkDefault "/var/lib/peertube/storage/previews/";
++        thumbnails = lib.mkDefault "/var/lib/peertube/storage/thumbnails/";
++        torrents = lib.mkDefault "/var/lib/peertube/storage/torrents/";
++        captions = lib.mkDefault "/var/lib/peertube/storage/captions/";
++        cache = lib.mkDefault "/var/lib/peertube/storage/cache/";
++        plugins = lib.mkDefault "/var/lib/peertube/storage/plugins/";
++        client_overrides = lib.mkDefault "/var/lib/peertube/storage/client-overrides/";
+       };
+     };
  
-       script = let
-         psqlSetupCommands = pkgs.writeText "peertube-init.sql" ''
--          SELECT 'CREATE USER "${cfg.database.user}"' WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname = '${cfg.database.user}')\gexec
--          SELECT 'CREATE DATABASE "${cfg.database.name}" OWNER "${cfg.database.user}" TEMPLATE template0 ENCODING UTF8' WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = '${cfg.database.name}')\gexec
--          \c '${cfg.database.name}'
-+          SELECT 'CREATE USER "${cfg.settings.database.username}"' WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname = '${cfg.settings.database.username}')\gexec
-+          SELECT 'CREATE DATABASE "${cfg.settings.database.name}" OWNER "${cfg.settings.database.username}" TEMPLATE template0 ENCODING UTF8' WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = '${cfg.settings.database.name}')\gexec
-+          \c '${cfg.settings.database.name}'
-           CREATE EXTENSION IF NOT EXISTS pg_trgm;
-           CREATE EXTENSION IF NOT EXISTS unaccent;
-         '';
