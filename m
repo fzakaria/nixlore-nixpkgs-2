@@ -1,245 +1,283 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] nixos/mattermost: add preferNixConfig option and tests
-Date: Mon, 12 Apr 2021 01:34:16 +0000
-Message-ID: <119200.patch.68f7aab9ab1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] nixos/mattermost: Support declarative Mattermost plugins
+Date: Mon, 12 Apr 2021 01:34:17 +0000
+Message-ID: <119200.patch.8576b5924f95@nixpkgs.nixlore.dev>
 In-Reply-To: <119200@nixpkgs.nixlore.dev>
 References: <119200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119200/commits/68f7aab9ab1a0942bf2713f0cb903a6115e40e1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119200/commits/8576b5924f9540a0b9da6bcfa9c0f643514b9a35
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One use case for Mattermost configuration is doing a "mostly
-mutable" configuration where NixOS module options take priority
-over Mattermost's config JSON.
-
-Add a preferNixConfig option that prefers configured Nix options
-over what's configured in Mattermost config if mutableConfig is set.
-
-Remove the reliance on readFile (it's flake incompatible) and use
-jq instead.
-
-Merge Mattermost configs together on Mattermost startup, depending
-on configured module options.
-
-Write tests for mutable, mostly mutable, and immutable configurations.
 ---
- .../modules/services/web-apps/mattermost.nix  |  42 ++++---
- nixos/tests/all-tests.nix                     |   1 +
- nixos/tests/mattermost.nix                    | 116 ++++++++++++++++++
- 3 files changed, 143 insertions(+), 16 deletions(-)
- create mode 100644 nixos/tests/mattermost.nix
+ .../modules/services/web-apps/mattermost.nix  | 173 ++++++++++++++++--
+ nixos/tests/mattermost.nix                    |   8 +
+ 2 files changed, 162 insertions(+), 19 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/mattermost.nix b/nixos/modules/services/web-apps/mattermost.nix
-index f5c2c356afce..a3127aed6925 100644
+index a3127aed6925..9a9c695f9d20 100644
 --- a/nixos/modules/services/web-apps/mattermost.nix
 +++ b/nixos/modules/services/web-apps/mattermost.nix
-@@ -6,23 +6,18 @@ let
+@@ -8,7 +8,112 @@ let
  
-   cfg = config.services.mattermost;
- 
--  defaultConfig = builtins.fromJSON (builtins.replaceStrings [ "\\u0026" ] [ "&" ]
--    (readFile "${pkgs.mattermost}/config/config.json")
--  );
--
    database = "postgres://${cfg.localDatabaseUser}:${cfg.localDatabasePassword}@localhost:5432/${cfg.localDatabaseName}?sslmode=disable&connect_timeout=10";
  
--  mattermostConf = foldl recursiveUpdate defaultConfig
--    [ { ServiceSettings.SiteURL = cfg.siteUrl;
--        ServiceSettings.ListenAddress = cfg.listenAddress;
--        TeamSettings.SiteName = cfg.siteName;
--        SqlSettings.DriverName = "postgres";
--        SqlSettings.DataSource = database;
--      }
--      cfg.extraConfig
--    ];
-+  mattermostConf = recursiveUpdate
-+    { ServiceSettings.SiteURL = cfg.siteUrl;
-+      ServiceSettings.ListenAddress = cfg.listenAddress;
-+      TeamSettings.SiteName = cfg.siteName;
-+      SqlSettings.DriverName = "postgres";
-+      SqlSettings.DataSource = database;
-+    }
-+    cfg.extraConfig;
+-  mattermostConf = recursiveUpdate
++  postgresPackage = config.services.postgresql.package;
++
++  createDb = {
++    statePath ? cfg.statePath,
++    localDatabaseUser ? cfg.localDatabaseUser,
++    localDatabasePassword ? cfg.localDatabasePassword,
++    localDatabaseName ? cfg.localDatabaseName,
++    useSudo ? true
++  }: ''
++    if ! test -e "${statePath}/.db-created"; then
++      ${lib.optionalString useSudo "${pkgs.sudo}/bin/sudo -u ${config.services.postgresql.superUser} \\"}
++        ${postgresPackage}/bin/psql postgres -c \
++          "CREATE ROLE ${localDatabaseUser} WITH LOGIN NOCREATEDB NOCREATEROLE ENCRYPTED PASSWORD '${localDatabasePassword}'"
++      ${lib.optionalString useSudo "${pkgs.sudo}/bin/sudo -u ${config.services.postgresql.superUser} \\"}
++        ${postgresPackage}/bin/createdb \
++          --owner ${localDatabaseUser} ${localDatabaseName}
++      touch ${statePath}/.db-created
++    fi
++  '';
++
++  mattermostPluginDerivations = with pkgs;
++    if cfg.plugins == null then null
++    else map (plugin: stdenv.mkDerivation {
++      name = "mattermost-plugin";
++      installPhase = ''
++        mkdir -p $out/share
++        cp ${plugin} $out/share/plugin.tar.gz
++      '';
++      dontUnpack = true;
++      dontPatch = true;
++      dontConfigure = true;
++      dontBuild = true;
++      preferLocalBuild = true;
++    }) cfg.plugins;
++
++  mattermostPlugins = with pkgs;
++    if cfg.plugins == null then null
++    else stdenv.mkDerivation {
++      name = "${cfg.package.name}-plugins";
++      nativeBuildInputs = [
++        autoPatchelfHook
++        postgresPackage
++      ] ++ mattermostPluginDerivations;
++      buildInputs = [
++        cfg.package
++      ];
++      installPhase = ''
++        # Create a temporary Mattermost install to unpack plugins
++        ln -sf ${cfg.package}/{bin,fonts,i18n,templates,client} .
++        mkdir -p ./{data,logs}
++
++        # Create the database
++        db_dir="$(pwd)/db"
++        db_socket_dir="$db_dir/run"
++        initdb --no-locale --encoding=utf8 --pgdata="$db_dir"
++        mkdir -p "$db_socket_dir"
++        echo "unix_socket_directories = '$db_socket_dir'" >> db/postgresql.conf
++        echo "listen_addresses = '''" >> db/postgresql.conf
++
++        # Start it
++        pg_ctl start --pgdata="$db_dir"
++        cleanup() {
++          pg_ctl stop --pgdata="$db_dir"
++        }
++        trap cleanup EXIT
++
++        # Create the Mattermost user
++        export PGHOST="$db_socket_dir"
++        ${createDb {
++          statePath = ".";
++          localDatabaseUser = "mattermost";
++          localDatabasePassword = "mattermost";
++          localDatabaseName = "mattermost";
++          useSudo = false;
++        }}
++
++        # Create destination paths for client and server plugins
++        mkdir -p $out/client $out/server
++
++        # Create the Mattermost config
++        ${jq}/bin/jq -s \
++          --arg serverPlugins $out/server \
++          --arg clientPlugins $out/client \
++          --arg socketDir "$db_socket_dir" \ '
++          .[0] |
++          .PluginSettings.Directory = $serverPlugins |
++          .PluginSettings.ClientDirectory = $clientPlugins |
++          .SqlSettings.DriverName = "postgres" |
++          .SqlSettings.DataSource = "postgres://mattermost:mattermost@/mattermost?host=" + $socketDir
++        ' ${cfg.package}/config/config.json > $out/config.json
++
++        # Add the plugins
++        plugins=(${escapeShellArgs (map (plugin: "${plugin}/share/plugin.tar.gz") mattermostPluginDerivations)})
++        if [ ''${#plugins[@]} -gt 0 ]; then
++          mattermost plugin add "''${plugins[@]}" --config $out/config.json
++        fi
++      '';
++
++      dontUnpack = true;
++      dontPatch = true;
++      dontConfigure = true;
++      dontBuild = true;
++      preferLocalBuild = true;
++    };
++
++  mattermostConfWithoutPlugins = recursiveUpdate
+     { ServiceSettings.SiteURL = cfg.siteUrl;
+       ServiceSettings.ListenAddress = cfg.listenAddress;
+       TeamSettings.SiteName = cfg.siteName;
+@@ -17,6 +122,20 @@ let
+     }
+     cfg.extraConfig;
  
--  mattermostConfJSON = pkgs.writeText "mattermost-config-raw.json" (builtins.toJSON mattermostConf);
-+  mattermostConfJSON = pkgs.writeText "mattermost-config.json" (builtins.toJSON mattermostConf);
++  mattermostConf = recursiveUpdate
++    mattermostConfWithoutPlugins
++    (
++      if mattermostPlugins == null then {}
++      else {
++        PluginSettings = {
++          Enable = true;
++          EnableUploads = false;
++          Directory = "${mattermostPlugins}/server";
++          ClientDirectory = "${mattermostPlugins}/client";
++        };
++      }
++    );
++
+   mattermostConfJSON = pkgs.writeText "mattermost-config.json" (builtins.toJSON mattermostConf);
  
  in
+@@ -26,6 +145,13 @@ in
+     services.mattermost = {
+       enable = mkEnableOption "Mattermost chat server";
  
-@@ -77,6 +72,16 @@ in
++      package = mkOption {
++        type = types.package;
++        default = pkgs.mattermost;
++        defaultText = "pkgs.mattermost";
++        description = "Mattermost derivation to use.";
++      };
++
+       statePath = mkOption {
+         type = types.str;
+         default = "/var/lib/mattermost";
+@@ -90,6 +216,17 @@ in
          '';
        };
  
-+      preferNixConfig = mkOption {
-+        type = types.bool;
-+        default = false;
++      plugins = mkOption {
++        type = types.nullOr (types.listOf (types.oneOf [types.path types.package]));
++        default = null;
++        example = "[ ./com.github.moussetc.mattermost.plugin.giphy-2.0.0.tar.gz ]";
 +        description = ''
-+          If both mutableConfig and this option are set, the Nix configuration
-+          will take precedence over any settings configured in the server
-+          console.
++          Plugins to add to the configuration. Overrides any installed if non-null.
++          This is a list of paths to .tar.gz files or derivations evaluating to
++          .tar.gz files. All entries will be passed to `mattermost plugin add`.
 +        '';
 +      };
 +
-       extraConfig = mkOption {
-         type = types.attrs;
-         default = { };
-@@ -180,14 +185,19 @@ in
-           ln -sf ${pkgs.mattermost}/{bin,fonts,i18n,templates,client} ${cfg.statePath}
+       localDatabaseCreate = mkOption {
+         type = types.bool;
+         default = true;
+@@ -140,6 +277,12 @@ in
+ 
+       matterircd = {
+         enable = mkEnableOption "Mattermost IRC bridge";
++        package = mkOption {
++          type = types.package;
++          default = pkgs.matterircd;
++          defaultText = "pkgs.matterircd";
++          description = "matterircd derivation to use.";
++        };
+         parameters = mkOption {
+           type = types.listOf types.str;
+           default = [ ];
+@@ -182,15 +325,15 @@ in
+ 
+         preStart = ''
+           mkdir -p ${cfg.statePath}/{data,config,logs}
+-          ln -sf ${pkgs.mattermost}/{bin,fonts,i18n,templates,client} ${cfg.statePath}
++          ln -sf ${cfg.package}/{bin,fonts,i18n,templates,client} ${cfg.statePath}
          '' + lib.optionalString (!cfg.mutableConfig) ''
            rm -f ${cfg.statePath}/config/config.json
--          cp ${mattermostConfJSON} ${cfg.statePath}/config/config.json
-+          ${pkgs.jq}/bin/jq -s '.[0] * .[1]' ${pkgs.mattermost}/config/config.json ${mattermostConfJSON} > ${cfg.statePath}/config/config.json
-           ${pkgs.mattermost}/bin/mattermost config migrate ${cfg.statePath}/config/config.json ${database}
+-          ${pkgs.jq}/bin/jq -s '.[0] * .[1]' ${pkgs.mattermost}/config/config.json ${mattermostConfJSON} > ${cfg.statePath}/config/config.json
+-          ${pkgs.mattermost}/bin/mattermost config migrate ${cfg.statePath}/config/config.json ${database}
++          ${pkgs.jq}/bin/jq -s '.[0] * .[1]' ${cfg.package}/config/config.json ${mattermostConfJSON} > ${cfg.statePath}/config/config.json
++          ${cfg.package}/bin/mattermost config migrate ${cfg.statePath}/config/config.json ${database}
          '' + lib.optionalString cfg.mutableConfig ''
            if ! test -e "${cfg.statePath}/config/.initial-created"; then
              rm -f ${cfg.statePath}/config/config.json
--            cp ${mattermostConfJSON} ${cfg.statePath}/config/config.json
-+            ${pkgs.jq}/bin/jq -s '.[0] * .[1]' ${pkgs.mattermost}/config/config.json ${mattermostConfJSON} > ${cfg.statePath}/config/config.json
+-            ${pkgs.jq}/bin/jq -s '.[0] * .[1]' ${pkgs.mattermost}/config/config.json ${mattermostConfJSON} > ${cfg.statePath}/config/config.json
++            ${pkgs.jq}/bin/jq -s '.[0] * .[1]' ${cfg.package}/config/config.json ${mattermostConfJSON} > ${cfg.statePath}/config/config.json
              touch ${cfg.statePath}/config/.initial-created
            fi
-+        '' + lib.optionalString (cfg.mutableConfig && cfg.preferNixConfig) ''
-+          newConfig="$(${pkgs.jq}/bin/jq -s '.[0] * .[1]' ${cfg.statePath}/config/config.json ${mattermostConfJSON})"
-+
-+          rm -f ${cfg.statePath}/config/config.json
-+          echo "$newConfig" > ${cfg.statePath}/config/config.json
-         '' + lib.optionalString cfg.localDatabaseCreate ''
-           if ! test -e "${cfg.statePath}/.db-created"; then
-             ${pkgs.sudo}/bin/sudo -u ${config.services.postgresql.superUser} \
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 63a990d3d810..81498c57a6d3 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -260,6 +260,7 @@ in
-   matomo = handleTest ./matomo.nix {};
-   matrix-appservice-irc = handleTest ./matrix-appservice-irc.nix {};
-   matrix-synapse = handleTest ./matrix-synapse.nix {};
-+  mattermost = handleTest ./mattermost.nix {};
-   mediawiki = handleTest ./mediawiki.nix {};
-   meilisearch = handleTest ./meilisearch.nix {};
-   memcached = handleTest ./memcached.nix {};
+         '' + lib.optionalString (cfg.mutableConfig && cfg.preferNixConfig) ''
+@@ -198,17 +341,7 @@ in
+ 
+           rm -f ${cfg.statePath}/config/config.json
+           echo "$newConfig" > ${cfg.statePath}/config/config.json
+-        '' + lib.optionalString cfg.localDatabaseCreate ''
+-          if ! test -e "${cfg.statePath}/.db-created"; then
+-            ${pkgs.sudo}/bin/sudo -u ${config.services.postgresql.superUser} \
+-              ${config.services.postgresql.package}/bin/psql postgres -c \
+-                "CREATE ROLE ${cfg.localDatabaseUser} WITH LOGIN NOCREATEDB NOCREATEROLE ENCRYPTED PASSWORD '${cfg.localDatabasePassword}'"
+-            ${pkgs.sudo}/bin/sudo -u ${config.services.postgresql.superUser} \
+-              ${config.services.postgresql.package}/bin/createdb \
+-                --owner ${cfg.localDatabaseUser} ${cfg.localDatabaseName}
+-            touch ${cfg.statePath}/.db-created
+-          fi
+-        '' + ''
++        '' + lib.optionalString cfg.localDatabaseCreate (createDb {}) + ''
+           chown ${cfg.user}:${cfg.group} -R ${cfg.statePath}
+           chmod u+rw,g+r,o-rwx -R ${cfg.statePath}
+         '';
+@@ -217,8 +350,10 @@ in
+           PermissionsStartOnly = true;
+           User = cfg.user;
+           Group = cfg.group;
+-          ExecStart = "${pkgs.mattermost}/bin/mattermost" +
+-            (lib.optionalString (!cfg.mutableConfig) " -c ${database}");
++          ExecStart = "${cfg.package}/bin/mattermost " + (
++            escapeShellArgs
++            (lib.optionals (!cfg.mutableConfig) ["-c" database])
++          );
+           WorkingDirectory = "${cfg.statePath}";
+           Restart = "always";
+           RestartSec = "10";
+@@ -234,7 +369,7 @@ in
+         serviceConfig = {
+           User = "nobody";
+           Group = "nogroup";
+-          ExecStart = "${pkgs.matterircd}/bin/matterircd ${concatStringsSep " " cfg.matterircd.parameters}";
++          ExecStart = "${cfg.matterircd.package}/bin/matterircd ${escapeShellArgs cfg.matterircd.parameters}";
+           WorkingDirectory = "/tmp";
+           PrivateTmp = true;
+           Restart = "always";
 diff --git a/nixos/tests/mattermost.nix b/nixos/tests/mattermost.nix
-new file mode 100644
-index 000000000000..116d15e1315e
---- /dev/null
+index 116d15e1315e..49b418d9fff7 100644
+--- a/nixos/tests/mattermost.nix
 +++ b/nixos/tests/mattermost.nix
-@@ -0,0 +1,116 @@
-+import ./make-test-python.nix ({ pkgs, lib, ... }:
-+let
-+  host = "smoke.test";
-+  port = "8065";
-+  url = "http://${host}:${port}";
-+  siteName = "NixOS Smoke Tests, Inc.";
-+
-+  makeMattermost = mattermostConfig:
-+    { config, ... }: {
-+      environment.systemPackages = [
-+        pkgs.mattermost
-+        pkgs.curl
-+        pkgs.jq
-+      ];
-+      networking.hosts = {
-+        "127.0.0.1" = [ host ];
-+      };
-+      services.mattermost = lib.recursiveUpdate {
-+        enable = true;
-+        inherit siteName;
-+        listenAddress = "0.0.0.0:${port}";
-+        siteUrl = url;
-+        extraConfig = {
-+          SupportSettings.AboutLink = "https://nixos.org";
+@@ -37,6 +37,14 @@ in
+     mostlyMutable = makeMattermost {
+       mutableConfig = true;
+       preferNixConfig = true;
++      plugins = let
++        mattermostDemoPlugin = pkgs.fetchurl {
++          url = "https://github.com/mattermost/mattermost-plugin-demo/releases/download/v0.9.0/com.mattermost.demo-plugin-0.9.0.tar.gz";
++          sha256 = "1h4qi34gcxcx63z8wiqcf2aaywmvv8lys5g8gvsk13kkqhlmag25";
 +        };
-+      } mattermostConfig;
-+    };
-+in
-+{
-+  name = "mattermost";
-+
-+  nodes = {
-+    mutable = makeMattermost {
-+      mutableConfig = true;
-+      extraConfig.SupportSettings.HelpLink = "https://search.nixos.org";
-+    };
-+    mostlyMutable = makeMattermost {
-+      mutableConfig = true;
-+      preferNixConfig = true;
-+    };
-+    immutable = makeMattermost {
-+      mutableConfig = false;
-+      extraConfig.SupportSettings.HelpLink = "https://search.nixos.org";
-+    };
-+  };
-+
-+  testScript = let
-+    expectConfig = jqExpression: pkgs.writeShellScript "expect-config" ''
-+      set -euo pipefail
-+      echo "Expecting config to match: "${lib.escapeShellArg jqExpression} >&2
-+      curl ${lib.escapeShellArg url} >/dev/null
-+      config="$(curl ${lib.escapeShellArg "${url}/api/v4/config/client?format=old"})"
-+      echo "Config: $(echo "$config" | ${pkgs.jq}/bin/jq)" >&2
-+      [[ "$(echo "$config" | ${pkgs.jq}/bin/jq -r ${lib.escapeShellArg ".SiteName == $siteName and .Version == ($mattermostName / $sep)[-1] and (${jqExpression})"} --arg siteName ${lib.escapeShellArg siteName} --arg mattermostName ${lib.escapeShellArg pkgs.mattermost.name} --arg sep '-')" = "true" ]]
-+    '';
-+
-+    setConfig = jqExpression: pkgs.writeShellScript "set-config" ''
-+      set -euo pipefail
-+      mattermostConfig=/var/lib/mattermost/config/config.json
-+      newConfig="$(${pkgs.jq}/bin/jq -r ${lib.escapeShellArg jqExpression} $mattermostConfig)"
-+      rm -f $mattermostConfig
-+      echo "$newConfig" > "$mattermostConfig"
-+    '';
-+  in
-+  ''
-+    start_all()
-+
-+    ## Mutable node tests ##
-+    mutable.wait_for_unit("mattermost.service")
-+    mutable.wait_for_open_port(8065)
-+
-+    # Get the initial config
-+    mutable.succeed("${expectConfig ''.AboutLink == "https://nixos.org" and .HelpLink == "https://search.nixos.org"''}")
-+
-+    # Edit the config
-+    mutable.succeed("${setConfig ''.SupportSettings.AboutLink = "https://mattermost.com"''}")
-+    mutable.succeed("${setConfig ''.SupportSettings.HelpLink = "https://nixos.org/nixos/manual"''}")
-+    mutable.systemctl("restart mattermost.service")
-+    mutable.wait_for_open_port(8065)
-+
-+    # AboutLink and HelpLink should be changed
-+    mutable.succeed("${expectConfig ''.AboutLink == "https://mattermost.com" and .HelpLink == "https://nixos.org/nixos/manual"''}")
-+
-+    ## Mostly mutable node tests ##
-+    mostlyMutable.wait_for_unit("mattermost.service")
-+    mostlyMutable.wait_for_open_port(8065)
-+
-+    # Get the initial config
-+    mostlyMutable.succeed("${expectConfig ''.AboutLink == "https://nixos.org"''}")
-+
-+    # Edit the config
-+    mostlyMutable.succeed("${setConfig ''.SupportSettings.AboutLink = "https://mattermost.com"''}")
-+    mostlyMutable.succeed("${setConfig ''.SupportSettings.HelpLink = "https://nixos.org/nixos/manual"''}")
-+    mostlyMutable.systemctl("restart mattermost.service")
-+    mostlyMutable.wait_for_open_port(8065)
-+
-+    # AboutLink should be overridden by NixOS configuration; HelpLink should be what we set above
-+    mostlyMutable.succeed("${expectConfig ''.AboutLink == "https://nixos.org" and .HelpLink == "https://nixos.org/nixos/manual"''}")
-+
-+    ## Immutable node tests ##
-+    immutable.wait_for_unit("mattermost.service")
-+    immutable.wait_for_open_port(8065)
-+
-+    # Get the initial config
-+    immutable.succeed("${expectConfig ''.AboutLink == "https://nixos.org" and .HelpLink == "https://search.nixos.org"''}")
-+
-+    # Edit the config
-+    immutable.succeed("${setConfig ''.SupportSettings.AboutLink = "https://mattermost.com"''}")
-+    immutable.succeed("${setConfig ''.SupportSettings.HelpLink = "https://nixos.org/nixos/manual"''}")
-+    immutable.systemctl("restart mattermost.service")
-+    immutable.wait_for_open_port(8065)
-+
-+    # Our edits should be ignored on restart
-+    immutable.succeed("${expectConfig ''.AboutLink == "https://nixos.org" and .HelpLink == "https://search.nixos.org"''}")
-+  '';
-+})
++      in [
++        mattermostDemoPlugin
++      ];
+     };
+     immutable = makeMattermost {
+       mutableConfig = false;
