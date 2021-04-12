@@ -1,17 +1,26 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.13.7 -> 1.14.0
-Date: Mon, 12 Apr 2021 16:10:35 +0000
-Message-ID: <119127.c817937611@nixpkgs.nixlore.dev>
-In-Reply-To: <119127@nixpkgs.nixlore.dev>
-References: <119127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sublime-music: 0.11.10 -> 0.11.11
+Date: Mon, 12 Apr 2021 16:12:06 +0000
+Message-ID: <119204.rc611767531@nixpkgs.nixlore.dev>
+In-Reply-To: <119204.rc611627392@nixpkgs.nixlore.dev>
+References: <119204@nixpkgs.nixlore.dev> <119204.rc611627392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119127#issuecomment-817937611
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119204#discussion_r611767531
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @Ma27! I always appreciate your efforts on this :smile: 
+> diff --git a/pkgs/applications/audio/sublime-music/default.nix b/pkgs/applications/audio/sublime-music/default.nix
+> @@ -53,9 +61,12 @@ python3Packages.buildPythonApplication rec {
+>    # https://github.com/NixOS/nixpkgs/issues/56943
+>    strictDeps = false;
+>  
+> -  # no tests
+> -  doCheck = false;
+> -  pythonImportsCheck = [ "sublime_music" ];
 
-I agree that `.enable` seems to be the most visible place. It might make sense to copy the text into the packages `longDescription` as well... but that might be a bit much.
+I am now using the upstream unit tests directly, rather than relying on the imports check. https://nixos.org/manual/nixpkgs/unstable/#using-pythonimportscheck says that it's "highly preferred" to use unit tests over the `pythonImportsCheck`.
+
+If you want I can add it back, but it's redundant considering that the unit tests import the module and much more.
