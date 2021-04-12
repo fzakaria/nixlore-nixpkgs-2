@@ -1,15 +1,15 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/peertube: init service
-Date: Mon, 12 Apr 2021 18:36:38 +0000
-Message-ID: <119110.c818038196@nixpkgs.nixlore.dev>
-In-Reply-To: <119110@nixpkgs.nixlore.dev>
-References: <119110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vsc-leetcode-cli: init at 2.8.0
+Date: Mon, 12 Apr 2021 18:38:32 +0000
+Message-ID: <119246.c818039567@nixpkgs.nixlore.dev>
+In-Reply-To: <119246@nixpkgs.nixlore.dev>
+References: <119246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#issuecomment-818038196
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119246#issuecomment-818039567
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh I see, nevermind I will look for a fix
+cc @SuperSandro2000
