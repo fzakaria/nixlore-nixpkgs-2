@@ -1,39 +1,40 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python3Packages.rich: 9.10.0 -> 9.13.0
-Date: Mon, 12 Apr 2021 18:28:11 +0000
-Message-ID: <119253.patch.41b0e97e7066@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] python3Packages.robotframework-seleniumlibrary: 3.3.1 -> 5.1.3
+Date: Mon, 12 Apr 2021 18:28:12 +0000
+Message-ID: <119253.patch.0b50a85af453@nixpkgs.nixlore.dev>
 In-Reply-To: <119253@nixpkgs.nixlore.dev>
 References: <119253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119253/commits/41b0e97e706637e8e3b95980c2f9d09aeeeec35a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119253/commits/0b50a85af453f5d824afa25e70722d6349cad578
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rich/default.nix | 4 ++--
+ .../python-modules/robotframework-seleniumlibrary/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rich/default.nix b/pkgs/development/python-modules/rich/default.nix
-index 64739b3c65c6..52bef42f270f 100644
---- a/pkgs/development/python-modules/rich/default.nix
-+++ b/pkgs/development/python-modules/rich/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix b/pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix
+index fbb8cb034a51..ed2ba7155c7e 100644
+--- a/pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix
++++ b/pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix
+@@ -1,7 +1,7 @@
+ { lib, buildPythonPackage, fetchFromGitHub, python, robotframework, selenium, mockito, robotstatuschecker, approvaltests }:
  
  buildPythonPackage rec {
-   pname = "rich";
--  version = "9.10.0";
-+  version = "9.13.0";
+-  version = "3.3.1";
++  version = "5.1.3";
+   pname = "robotframework-seleniumlibrary";
  
-   # tests not included in pypi tarball
-   src = fetchFromGitHub {
-     owner = "willmcgugan";
-     repo = pname;
+   # no tests included in PyPI tarball
+@@ -9,7 +9,7 @@ buildPythonPackage rec {
+     owner = "robotframework";
+     repo = "SeleniumLibrary";
      rev = "v${version}";
--    sha256 = "1m1rswg16r4pxv7504nk7lpyxrwf16xw4w55rs3jisryx14ccic6";
-+    sha256 = "0si3rzhg8wfxw4aakkp8sr6nbzfa54rl0w92macd1338q90ha4ly";
+-    sha256 = "0dabc5dwx0pwsyiy74d7wj97k72yl28a17sasjzrdq819pyc3dvq";
++    sha256 = "1djlrbrgd7v15xk5w90xk7iy98cr1p2g57k614gvbd298dmnf2wd";
    };
-   format = "pyproject";
  
+   propagatedBuildInputs = [ robotframework selenium ];
