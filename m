@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] rustup: 1.22.1 -> 1.23.1
-Date: Mon, 12 Apr 2021 18:48:10 +0000
-Message-ID: <118897.c818046296@nixpkgs.nixlore.dev>
-In-Reply-To: <118897@nixpkgs.nixlore.dev>
-References: <118897@nixpkgs.nixlore.dev>
+Subject: Re: Streamlit is out of date
+Date: Mon, 12 Apr 2021 18:50:20 +0000
+Message-ID: <118764.c818047654@nixpkgs.nixlore.dev>
+In-Reply-To: <118764@nixpkgs.nixlore.dev>
+References: <118764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118897#issuecomment-818046296
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118764#issuecomment-818047654
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If someone already created a backport PR with something reasonable we can merge it. We are not Debian.
-
-Oh good then can someone approve my backport of golang 1.16 to 20.09 #116665
+You'll have to package pydeck as well https://github.com/streamlit/streamlit/blob/develop/lib/Pipfile
