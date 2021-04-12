@@ -1,31 +1,33 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] quodlibet: remove pyobjc as dependency
-Date: Mon, 12 Apr 2021 18:28:59 +0000
-Message-ID: <119253.patch.a55da781d756@nixpkgs.nixlore.dev>
-In-Reply-To: <119253@nixpkgs.nixlore.dev>
-References: <119253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.hcloud: 1.11.0 -> 1.12.0
+Date: Mon, 12 Apr 2021 18:30:22 +0000
+Message-ID: <119254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119253/commits/a55da781d756cf64a9995ac3e603eb77a6901bba
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119254
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-because its python 2 only and quodlibet uses python3
----
- pkgs/applications/audio/quodlibet/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/quodlibet/default.nix b/pkgs/applications/audio/quodlibet/default.nix
-index 571097ad4786..2110a0deb242 100644
---- a/pkgs/applications/audio/quodlibet/default.nix
-+++ b/pkgs/applications/audio/quodlibet/default.nix
-@@ -30,7 +30,6 @@ python3.pkgs.buildPythonApplication rec {
-       ++ optionals withDbusPython [ dbus-python ]
-       ++ optionals withPyInotify [ pyinotify ]
-       ++ optionals withMusicBrainzNgs [ musicbrainzngs ]
--      ++ optionals stdenv.isDarwin [ pyobjc ]
-       ++ optionals withPahoMqtt [ paho-mqtt ];
- 
-   LC_ALL = "en_US.UTF-8";
+Version [1.12.0 was released](https://github.com/hetznercloud/hcloud-python/releases/tag/v1.12.0).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119254
+base-commit: 311ceed827f531f88f46222920cd1ebb2c101f73
