@@ -1,80 +1,90 @@
-From: "wunderbrick" <wunderbrick@lambdafuzz.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] juniper: init at 2.3.0
-Date: Mon, 12 Apr 2021 18:49:21 +0000
-Message-ID: <119255.patch.ddb3399c3ab9@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_091/100]_cudatext:_1.129.3_=E2=86=92_1.131.0?=
+Date: Mon, 12 Apr 2021 18:49:22 +0000
+Message-ID: <119255.patch.620137afca9f@nixpkgs.nixlore.dev>
 In-Reply-To: <119255@nixpkgs.nixlore.dev>
 References: <119255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119255/commits/ddb3399c3ab9f8c2ad9cdfbbf33287e7dde90fa2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119255/commits/620137afca9f6ef103cf80b06bb2efb1dbcf6c4d
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/compilers/juniper/default.nix | 41 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/compilers/juniper/default.nix
+ pkgs/applications/editors/cudatext/default.nix |  8 ++++----
+ pkgs/applications/editors/cudatext/deps.json   | 16 ++++++++--------
+ 2 files changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/compilers/juniper/default.nix b/pkgs/development/compilers/juniper/default.nix
-new file mode 100644
-index 000000000000..3db60dc17bcf
---- /dev/null
-+++ b/pkgs/development/compilers/juniper/default.nix
-@@ -0,0 +1,41 @@
-+{ lib, stdenv, fetchzip, makeWrapper, mono }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "juniper";
-+  version = "2.3.0";
-+
-+  src = fetchzip {
-+    url = "http://www.juniper-lang.org/installers/Juniper-${version}.zip";
-+    sha256 = "10am6fribyl7742yk6ag0da4rld924jphxja30gynzqysly8j0vg";
-+    stripRoot = false;
-+  };
-+
-+  doCheck = true;
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  buildInputs = [ mono ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    rm juniper # original script with regular Linux assumptions
-+    mkdir -p $out/bin
-+    cp -r ./* $out
-+    makeWrapper ${mono}/bin/mono $out/bin/juniper \
-+      --add-flags "$out/Juniper.exe \$@"
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Functional reactive programming language for programming Arduino";
-+    longDescription = ''
-+      Juniper targets Arduino and supports many features typical of functional programming languages, including algebraic data types, tuples, records,
-+      pattern matching, immutable data structures, parametric polymorphic functions, and anonymous functions (lambdas).
-+      Some imperative programming concepts are also present in Juniper, such as for, while and do while loops, the ability to mark variables as mutable, and mutable references.
-+    '';
-+    homepage = "https://www.juniper-lang.org/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ wunderbrick ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5a9aac69c6cb..66f4fc93cf05 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10560,6 +10560,8 @@ in
+diff --git a/pkgs/applications/editors/cudatext/default.nix b/pkgs/applications/editors/cudatext/default.nix
+index efb3adaaa28a..cdf327441482 100644
+--- a/pkgs/applications/editors/cudatext/default.nix
++++ b/pkgs/applications/editors/cudatext/default.nix
+@@ -38,13 +38,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "cudatext";
+-  version = "1.129.3";
++  version = "1.131.0";
  
-   javacard-devkit = pkgsi686Linux.callPackage ../development/compilers/javacard-devkit { };
+   src = fetchFromGitHub {
+     owner = "Alexey-T";
+     repo = "CudaText";
+     rev = version;
+-    sha256 = "1sg9wg6w3w0phrnnzpj7h2g22y0x7a3dl57djzydayxmg8fnn2ys";
++    sha256 = "1zq17yi5zn4hdgrrn3c3cdk6s38fv36r66dl0dqz2z8jjd6vy4p3";
+   };
  
-+  juniper = callPackage ../development/compilers/juniper/default.nix { };
-+
-   julia_10 = callPackage ../development/compilers/julia/1.0.nix {
-     gmp = gmp6;
-     inherit (darwin.apple_sdk.frameworks) CoreServices ApplicationServices;
+   postPatch = ''
+@@ -106,8 +106,8 @@ stdenv.mkDerivation rec {
+       Config system in JSON files. Multi-carets and multi-selections.
+       Search and replace with RegEx. Extendable by Python plugins and themes.
+     '';
+-    homepage = "http://www.uvviewsoft.com/cudatext/";
+-    changelog = "http://uvviewsoft.com/cudatext/history.txt";
++    homepage = "https://cudatext.github.io/";
++    changelog = "https://cudatext.github.io/history.txt";
+     license = licenses.mpl20;
+     maintainers = with maintainers; [ sikmir ];
+     platforms = platforms.linux;
+diff --git a/pkgs/applications/editors/cudatext/deps.json b/pkgs/applications/editors/cudatext/deps.json
+index a0044aaf833a..05490b9d6fc4 100644
+--- a/pkgs/applications/editors/cudatext/deps.json
++++ b/pkgs/applications/editors/cudatext/deps.json
+@@ -11,18 +11,18 @@
+   },
+   "ATFlatControls": {
+     "owner": "Alexey-T",
+-    "rev": "2021.03.05",
+-    "sha256": "1p2pzha5dd4p23j2bv6jxphj596dlb5v8ixjzg4x2zglz2hir6yz"
++    "rev": "2021.04.01",
++    "sha256": "12sncivsv6pvwflzzy12rpn1fjiq64n2n3bcj7630xxlrbygkhxb"
+   },
+   "ATSynEdit": {
+     "owner": "Alexey-T",
+-    "rev": "2021.03.16",
+-    "sha256": "1sq9j2zaif019gl6nf391lyp8k9s38f5s6ci7k3z5v90hkz1dcql"
++    "rev": "2021.04.09",
++    "sha256": "1ldr2z88zywn0ccgs17vfhq55ibihjcmfjjxcqsjifrbm0y6wipp"
+   },
+   "ATSynEdit_Cmp": {
+     "owner": "Alexey-T",
+-    "rev": "2021.03.08",
+-    "sha256": "0xvnvx4qzp6nxi912i4zlnal91k6vbcsyfbz05ib73sz68xqd5qv"
++    "rev": "2021.04.01",
++    "sha256": "1g6zp9d7vwjisad3y1mfnk1jcbjqxp3yimm0sh1655al6qwn886m"
+   },
+   "EControl": {
+     "owner": "Alexey-T",
+@@ -31,8 +31,8 @@
+   },
+   "ATSynEdit_Ex": {
+     "owner": "Alexey-T",
+-    "rev": "2021.03.16",
+-    "sha256": "1a4mxcwjm9naxh4piqm5y93w2xd5rgl0vcn108wy1pkr221agg2q"
++    "rev": "2021.04.01",
++    "sha256": "1hq9hbv81mcymjcms97wcwcfqfpxis6h6v5m0syyih4r53khv0az"
+   },
+   "Python-for-Lazarus": {
+     "owner": "Alexey-T",
