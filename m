@@ -1,31 +1,31 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python2Packages.convertdate: fix attribute name
-Date: Mon, 12 Apr 2021 18:28:42 +0000
-Message-ID: <119253.patch.7b5b57f283e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] gcalcli: fix eval
+Date: Mon, 12 Apr 2021 18:28:43 +0000
+Message-ID: <119253.patch.302e6a751287@nixpkgs.nixlore.dev>
 In-Reply-To: <119253@nixpkgs.nixlore.dev>
 References: <119253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119253/commits/7b5b57f283e756b92b3613db95845aaeb071d9f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119253/commits/302e6a75128760a13527bc07b18f70ebc2f60c56
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python2-packages.nix | 2 +-
+ pkgs/applications/misc/gcalcli/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index 7fedf700d11e..9240c8f67b20 100644
---- a/pkgs/top-level/python2-packages.nix
-+++ b/pkgs/top-level/python2-packages.nix
-@@ -66,7 +66,7 @@ with self; with super; {
+diff --git a/pkgs/applications/misc/gcalcli/default.nix b/pkgs/applications/misc/gcalcli/default.nix
+index e19e89ec6c0b..392e2c312f7d 100644
+--- a/pkgs/applications/misc/gcalcli/default.nix
++++ b/pkgs/applications/misc/gcalcli/default.nix
+@@ -23,7 +23,7 @@ buildPythonApplication rec {
+     dateutil gflags httplib2 parsedatetime six vobject
+     google-api-python-client oauth2client uritemplate
+     libnotify
+-  ] ++ lib.optional (!isPy3k) futures;
++  ];
  
-   construct = callPackage ../development/python-modules/construct/2.10.54.nix { };
- 
--  convertdata = callPackage ../development/python-modules/convertdate/2.2.x.nix { };
-+  convertdate = callPackage ../development/python-modules/convertdate/2.2.x.nix { };
- 
-   cryptography = callPackage ../development/python-modules/cryptography/3.3.nix { };
- 
+   # There are no tests as of 4.0.0a4
+   doCheck = false;
