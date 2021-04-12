@@ -1,21 +1,16 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] courier-prime: init at unstable-2019-12-05
-Date: Mon, 12 Apr 2021 15:33:41 +0000
-Message-ID: <119190.rc611736622@nixpkgs.nixlore.dev>
-In-Reply-To: <119190.rc611621152@nixpkgs.nixlore.dev>
-References: <119190@nixpkgs.nixlore.dev> <119190.rc611621152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/peertube: init service
+Date: Mon, 12 Apr 2021 15:33:56 +0000
+Message-ID: <119110.c817910796@nixpkgs.nixlore.dev>
+In-Reply-To: <119110@nixpkgs.nixlore.dev>
+References: <119110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119190#discussion_r611736622
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#issuecomment-817910796
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/courier-prime/default.nix b/pkgs/data/fonts/courier-prime/default.nix
-> @@ -0,0 +1,26 @@
-> +{ lib, stdenv, fetchFromGitHub }:
-> +
-> +stdenv.mkDerivation rec {
-
-I don't understand what you mean.
+@mohe2015 update PR without add assertions.
+Don't need rename `enableUnixSocket` to `unixSocket`. The value `/run/redis/redis.sock` is always fixed.
