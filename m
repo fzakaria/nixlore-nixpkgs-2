@@ -1,35 +1,40 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc10: 10.2 -> 10.3
-Date: Mon, 12 Apr 2021 10:28:40 +0000
-Message-ID: <119219@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc10: 10.2 -> 10.3
+Date: Mon, 12 Apr 2021 10:28:41 +0000
+Message-ID: <119219.patch.d09936ea84ad@nixpkgs.nixlore.dev>
+In-Reply-To: <119219@nixpkgs.nixlore.dev>
+References: <119219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119219/commits/d09936ea84adc87dcdc47a952c0dba53b4407fa7
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://gcc.gnu.org/pipermail/gcc-announce/2021/000165.html
-
-###### Things done
-
-Not tested yet.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119219
-base-commit: 8c3fc3abfbed6f4975f4d5318035f606a153b042
+ pkgs/development/compilers/gcc/10/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/gcc/10/default.nix b/pkgs/development/compilers/gcc/10/default.nix
+index 1502b09cca6a..01f2767793f1 100644
+--- a/pkgs/development/compilers/gcc/10/default.nix
++++ b/pkgs/development/compilers/gcc/10/default.nix
+@@ -52,7 +52,7 @@ with lib;
+ with builtins;
+ 
+ let majorVersion = "10";
+-    version = "${majorVersion}.2.0";
++    version = "${majorVersion}.3.0";
+ 
+     inherit (stdenv) buildPlatform hostPlatform targetPlatform;
+ 
+@@ -85,7 +85,7 @@ stdenv.mkDerivation ({
+ 
+   src = fetchurl {
+     url = "mirror://gcc/releases/gcc-${version}/gcc-${version}.tar.xz";
+-    sha256 = "130xdkhmz1bc2kzx061s3sfwk36xah1fw5w332c0nzwwpdl47pdq";
++    sha256 = "0i6378ig6h397zkhd7m4ccwjx5alvzrf2hm27p1pzwjhlv0h9x34";
+   };
+ 
+   inherit patches;
