@@ -1,31 +1,27 @@
-From: "axb21" <axb21@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: There isn't a clear canonical way to refer to a specific package version.
-Date: Mon, 12 Apr 2021 13:27:53 +0000
-Message-ID: <93327.c817811473@nixpkgs.nixlore.dev>
-In-Reply-To: <93327@nixpkgs.nixlore.dev>
-References: <93327@nixpkgs.nixlore.dev>
+Subject: Re: AX200 Bluetooth doesn't work on NixOS
+Date: Mon, 12 Apr 2021 15:01:08 +0000
+Message-ID: <93452.c817885155@nixpkgs.nixlore.dev>
+In-Reply-To: <93452@nixpkgs.nixlore.dev>
+References: <93452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93327#issuecomment-817811473
-X-GitHub-Login: axb21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93452#issuecomment-817885155
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe this is a naive question but: how does `nix-env -q` do it, and why is that not a satisficing solution?
+I have an Intel AX201 network card on my new laptop. The bluetooth device is unable to be detected when booting from the NixOS 20.09 Plasma5 Desktop live image built against recent releases-20.09 (a7ff7a57c96).
+Result of `nix-info -m` in the live session:
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.100, NixOS, 20.09.3418.89a06218ca0 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(root): `"nixos-20.09.3418.89a06218ca0"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
-When I run that command on my machine, I see:
-
-```
-me@machine:~$ nix-env -q
-coursier-2.0.16
-joe-4.6
-nix-2.3.10
-openjdk-15.0.1-ga-jre
-sbt-1.4.9
-scala-2.13.5
-```
-
-i.e., packages with the sorts of version numbers you expect to see for those packages. If those version numbers "violate the nix philosophy" (lol, come on), why are they being displayed by one of the workhorse tools of nix? Why is there so much angst and tribulation about finding these numbers and using them to control which packages are installed, when `nix-env` is supplying them? Why is it not possible for me to express, using nix, "hey, I know you really want to install `scala-2.13.5` for some reason, but I prefer `scala-2.12.11`" without forcing me to search around for hashes that nobody but a computer wants to know about? Humans should not be doing things, like searching for and copy-pasting hash strings, that computers are much better, faster, and more reliable at doing.
-
-This is such a common and important use case it's remarkable it hasn't been addressed somehow.  How does `nix-env -q` do it?
+**Update**
+I have just found out that bluetooth service is not even enabled in the live images.
+Bluetooth works on my machine.
