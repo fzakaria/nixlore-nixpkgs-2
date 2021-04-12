@@ -1,52 +1,26 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mslink: fix darwin build
-Date: Mon, 12 Apr 2021 14:04:44 +0000
-Message-ID: <119228.c817840259@nixpkgs.nixlore.dev>
-In-Reply-To: <119228@nixpkgs.nixlore.dev>
-References: <119228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/peertube: init service
+Date: Mon, 12 Apr 2021 14:08:43 +0000
+Message-ID: <119110.c817843398@nixpkgs.nixlore.dev>
+In-Reply-To: <119110@nixpkgs.nixlore.dev>
+References: <119110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119228#issuecomment-817840259
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#issuecomment-817843398
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119228` at 381f4a97 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> What about running ExecStartPre as root (with the `+`) and using
 
-  1 package built successfully:
+Better not to give root rights.
+`systemd.tmpfiles.rules` automatically monitors directory permissions, and automatically fixes.
 
-- mslink
+> What about [6f4bc2d](https://github.com/NixOS/nixpkgs/commit/6f4bc2d4724ecbe42b28eda4bb7f63ea3bbc43b5) combined with the other parts?
 
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/tools/misc/mslink/default.nix:19:3:
+And needed return:
 ```
-   |
-19 |   installPhase = ''
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 119228` at 381f4a97 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- mslink
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/tools/misc/mslink/default.nix:19:3:
-```
-   |
-19 |   installPhase = ''
-   |   ^
+          redis:
+            auth: '$(cat ${cfg.redis.passwordFile})'
 ```
