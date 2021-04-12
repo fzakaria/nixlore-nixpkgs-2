@@ -1,20 +1,29 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.amiibo-py: init at unstable-2021-01-16
-Date: Mon, 12 Apr 2021 20:43:53 +0000
-Message-ID: <119263.c818210484@nixpkgs.nixlore.dev>
-In-Reply-To: <119263@nixpkgs.nixlore.dev>
-References: <119263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.sqlalchemy: 1.3.23 -> 1.4.7
+Date: Mon, 12 Apr 2021 20:45:35 +0000
+Message-ID: <119232.rc611942233@nixpkgs.nixlore.dev>
+In-Reply-To: <119232.rc611728261@nixpkgs.nixlore.dev>
+References: <119232@nixpkgs.nixlore.dev> <119232.rc611728261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119263#issuecomment-818210484
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119232#discussion_r611942233
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119263` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
+> @@ -1,27 +1,22 @@
+> [...]
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "SQLAlchemy";
+> -  version = "1.3.23";
+> +  version = "1.4.7";
+> +
+> +  disabled = !(isPy27 || pythonAtLeast "3.6");
 
-  2 packages built:
+python-2.7 is still supported by sqlalchemy-1.4. Only versions before 3.6 in the 3 series are not (i.e between 2.7 excluded to 3.5 included).
 
-- python38Packages.amiibo-py
-- python39Packages.amiibo-py
+Considering we do not ship any python3 release before 3.6 in nixpkgs, it looks like this all line could be dropped altogether. I admit having the requirement explicitly stated are good, and do not mind if they are kept.
