@@ -1,39 +1,40 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python3Packages.python-snap7: 0.11 -> 1.0
-Date: Mon, 12 Apr 2021 18:28:08 +0000
-Message-ID: <119253.patch.75b3912c4714@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python3Packages.pytorch-metric-learning: 0.9.95 -> 0.9.97
+Date: Mon, 12 Apr 2021 18:28:09 +0000
+Message-ID: <119253.patch.a2793a4edccb@nixpkgs.nixlore.dev>
 In-Reply-To: <119253@nixpkgs.nixlore.dev>
 References: <119253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119253/commits/75b3912c47145d63b8412ffbeaaf6125f376f8f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119253/commits/a2793a4edccb7c7d665854056abbfbb4f61f32cb
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-snap7/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/pytorch-metric-learning/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-snap7/default.nix b/pkgs/development/python-modules/python-snap7/default.nix
-index 06e1185e3430..05d804bc6770 100644
---- a/pkgs/development/python-modules/python-snap7/default.nix
-+++ b/pkgs/development/python-modules/python-snap7/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/pytorch-metric-learning/default.nix b/pkgs/development/python-modules/pytorch-metric-learning/default.nix
+index 0430ab37a682..285602bce4a8 100644
+--- a/pkgs/development/python-modules/pytorch-metric-learning/default.nix
++++ b/pkgs/development/python-modules/pytorch-metric-learning/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "python-snap7";
--  version = "0.11";
-+  version = "1.0";
+   pname   = "pytorch-metric-learning";
+-  version = "0.9.95";
++  version = "0.9.97";
  
-   src = fetchFromGitHub {
-     owner = "gijzelaerr";
-     repo = "python-snap7";
--    rev = "899a94c6eeca76fb9b18afd5056e5003646d7f94";
--    sha256 = "169zd1nxq86nmi6132vxl1f6wxm9w3waihq2wn14kkmld1vkmvfd";
-+    rev = version;
-+    sha256 = "103drdwf4v3yqvd7sscxx154mmmshb6x19v9yqmkj2lj76m0619s";
+   disabled = isPy27;
+ 
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "KevinMusgrave";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1msvs1j3n47762ahm21bnkk2qqabxw8diiyi7s420x4zg24mr23g";
++    sha256 = "1hipby54swwpfw50wlxzgbphzqkk1fbs5x44smz4rrngqpsp3g67";
    };
  
-   propagatedBuildInputs = [ setuptools six ];
+   propagatedBuildInputs = [
