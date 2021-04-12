@@ -1,32 +1,32 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.twilio: remove myself as maintainer
-Date: Mon, 12 Apr 2021 22:16:04 +0000
-Message-ID: <119268.patch.214e7a888b9a@nixpkgs.nixlore.dev>
-In-Reply-To: <119268@nixpkgs.nixlore.dev>
-References: <119268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitkraken: 7.5.4 -> 7.5.5
+Date: Mon, 12 Apr 2021 22:26:31 +0000
+Message-ID: <119269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119268/commits/214e7a888b9a9597b364b9ede1785168131e186d
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119269
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't really use this software anymay, and so far r-ryantm has done
-great mainainership.
----
- pkgs/development/python-modules/twilio/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/twilio/default.nix b/pkgs/development/python-modules/twilio/default.nix
-index a010c43e21e2..367117e17e83 100644
---- a/pkgs/development/python-modules/twilio/default.nix
-+++ b/pkgs/development/python-modules/twilio/default.nix
-@@ -41,6 +41,6 @@ buildPythonPackage rec {
-     description = "Twilio API client and TwiML generator";
-     homepage = "https://github.com/twilio/twilio-python/";
-     license = licenses.mit;
--    maintainers = with maintainers; [ flokli ];
-+    maintainers = with maintainers; [ ];
-   };
- }
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119269
+base-commit: d9d60d273d6859d9f09b97f556dd5857a23dd13b
