@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xscreensaver: 5.44 -> 6.00
-Date: Mon, 12 Apr 2021 23:43:31 +0000
-Message-ID: <119189.merged.1618271011@nixpkgs.nixlore.dev>
-In-Reply-To: <119189@nixpkgs.nixlore.dev>
-References: <119189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.sqlalchemy: 1.3.23 -> 1.4.7
+Date: Mon, 12 Apr 2021 23:46:07 +0000
+Message-ID: <119232.c818314268@nixpkgs.nixlore.dev>
+In-Reply-To: <119232@nixpkgs.nixlore.dev>
+References: <119232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119189
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119232#issuecomment-818314268
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 951996e9a42cdb014d825e06b5b04e337e86b1fc.
+> @sternenseemann I did as you suggested, but didn't get any conflicts and it seems that everything is back to mess.
+> 
+> P.S. Is there a way to fix all this without pinging everyone each time?
+
+Using the rebase action I used and you reverted :)
