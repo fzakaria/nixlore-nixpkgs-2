@@ -1,34 +1,54 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.cvxpy: 1.1.11 -> 1.1.12
-Date: Mon, 12 Apr 2021 13:04:54 +0000
-Message-ID: <119225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.cvxpy: 1.1.11 -> 1.1.12
+Date: Mon, 12 Apr 2021 13:04:55 +0000
+Message-ID: <119225.patch.23e399366c8e@nixpkgs.nixlore.dev>
+In-Reply-To: <119225@nixpkgs.nixlore.dev>
+References: <119225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119225/commits/23e399366c8e4e78b00c9f1cd13030085629865f
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/cvxgrp/cvxpy/compare/v1.1.11...v1.1.12
-
-Add support for openmp multithreading when solving convex optimization expressions.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119225
-base-commit: 48a6e63797117d68ff75d8bd653721c229fcfa76
+ pkgs/development/python-modules/cvxpy/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cvxpy/default.nix b/pkgs/development/python-modules/cvxpy/default.nix
+index eca28633aaf4..fab4ee0fc274 100644
+--- a/pkgs/development/python-modules/cvxpy/default.nix
++++ b/pkgs/development/python-modules/cvxpy/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, stdenv
+ , pythonOlder
+ , buildPythonPackage
+ , fetchPypi
+@@ -14,13 +15,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "cvxpy";
+-  version = "1.1.11";
++  version = "1.1.12";
++  format = "pyproject";
+ 
+   disabled = pythonOlder "3.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-W4qly+g07Q1iYJ76/tGZNkBPa+oavhTDUYRQ3cZ+s1I=";
++    hash = "sha256-tJnr+uT8ZF6VI2IVc//LHFtoVKG1wM4dZqippFhgWAc=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -38,6 +40,8 @@ buildPythonPackage rec {
+   disabledTests = [
+     "test_tv_inpainting"
+     "test_diffcp_sdp_example"
++  ] ++ lib.optionals stdenv.isAarch64 [
++    "test_ecos_bb_mi_lp_2" # https://github.com/cvxgrp/cvxpy/issues/1241#issuecomment-780912155
+   ];
+ 
+   meta = with lib; {
