@@ -1,38 +1,74 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] cutter: 2.0.0 -> 2.0.1
-Date: Mon, 12 Apr 2021 18:47:59 +0000
-Message-ID: <119255.patch.f381fecfd5b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] python3Packages.pyemby: init at 1.7
+Date: Mon, 12 Apr 2021 18:48:00 +0000
+Message-ID: <119255.patch.c17a2151bbdd@nixpkgs.nixlore.dev>
 In-Reply-To: <119255@nixpkgs.nixlore.dev>
 References: <119255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119255/commits/f381fecfd5b73509c67990ccfefbdabd8b87f748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119255/commits/c17a2151bbddf9f73ec322b7b319d8246c6487da
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/analysis/rizin/cutter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pyemby/default.nix         | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyemby/default.nix
 
-diff --git a/pkgs/development/tools/analysis/rizin/cutter.nix b/pkgs/development/tools/analysis/rizin/cutter.nix
-index 55795b9830cd..a4c2d0d45c1f 100644
---- a/pkgs/development/tools/analysis/rizin/cutter.nix
-+++ b/pkgs/development/tools/analysis/rizin/cutter.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/development/python-modules/pyemby/default.nix b/pkgs/development/python-modules/pyemby/default.nix
+new file mode 100644
+index 000000000000..81c015df35cb
+--- /dev/null
++++ b/pkgs/development/python-modules/pyemby/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, aiohttp
++, async-timeout
++, buildPythonPackage
++, fetchFromGitHub
++}:
++
++buildPythonPackage rec {
++  pname = "pyemby";
++  version = "1.7";
++
++  src = fetchFromGitHub {
++    owner = "mezz64";
++    repo = pname;
++    rev = version;
++    sha256 = "04fvpv3fz4q160s4ikldwxflxl1zbxgfgy9qs6grgpnd23p0ylk8";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++    async-timeout
++  ];
++
++  # Project has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "pyemby" ];
++
++  meta = with lib; {
++    description = "Python library to interface with the Emby API";
++    homepage = "https://github.com/mezz64/pyemby";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 68832d87e9bf..b59c818189b6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5710,6 +5710,8 @@ in {
  
- mkDerivation rec {
-   pname = "cutter";
--  version = "2.0.0";
-+  version = "2.0.1";
+   pyelftools = callPackage ../development/python-modules/pyelftools { };
  
-   src = fetchFromGitHub {
-     owner = "rizinorg";
-     repo = "cutter";
-     rev = "v${version}";
--    sha256 = "sha256-uIN/NR+swu9Ie0wP2aBhw5WBvTe9NDmzSs+lQMCeavc=";
-+    sha256 = "sha256-IQCJOUgefSdMSa27E6I/CL35Kx5pHq/u+5Q0FHUAR1E=";
-     fetchSubmodules = true;
-   };
++  pyemby = callPackage ../development/python-modules/pyemby { };
++
+   pyemd = callPackage ../development/python-modules/pyemd { };
  
+   pyenchant = callPackage ../development/python-modules/pyenchant {
