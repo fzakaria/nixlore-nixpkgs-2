@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vsc-leetcode-cli: init at 2.8.0
-Date: Mon, 12 Apr 2021 21:24:57 +0000
-Message-ID: <119246.merged.1618262697@nixpkgs.nixlore.dev>
-In-Reply-To: <119246@nixpkgs.nixlore.dev>
-References: <119246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.amiibo-py: init at unstable-2021-01-16
+Date: Mon, 12 Apr 2021 21:25:22 +0000
+Message-ID: <119263.merged.1618262722@nixpkgs.nixlore.dev>
+In-Reply-To: <119263@nixpkgs.nixlore.dev>
+References: <119263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119263
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4690d2e48af7add226a80699b45ef1e101da149c.
+Merged into master as 336ead9bdd91eae3051d2aa5b1a99bdc30ec20b4.
