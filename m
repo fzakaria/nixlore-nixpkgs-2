@@ -1,31 +1,36 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/tools/package-management/nix-du/default.nix
-Date: Mon, 12 Apr 2021 17:13:23 +0000
-Message-ID: <119243.patch.6abb253811af@nixpkgs.nixlore.dev>
-In-Reply-To: <119243@nixpkgs.nixlore.dev>
-References: <119243@nixpkgs.nixlore.dev>
+Subject: Module request: config.zswap
+Date: Mon, 12 Apr 2021 17:19:49 +0000
+Message-ID: <119244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119243/commits/6abb253811af7694cdf97a5dafddb116e1958d4c
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119244
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nix-du/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Issue description
+There is currently no specific modules for zswap, and people configure it semi-manually using `boot.kernelParams` and `boot.initrd.kernelModules`.
+Having a NixOS module that enables and configures `zswap` would be convenient to users, and it would also make configuration more structural.
 
-diff --git a/pkgs/tools/package-management/nix-du/default.nix b/pkgs/tools/package-management/nix-du/default.nix
-index 38d9cb0c1eb5..75de1caa2db9 100644
---- a/pkgs/tools/package-management/nix-du/default.nix
-+++ b/pkgs/tools/package-management/nix-du/default.nix
-@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [
-     boost
-     nix
--  ] ++ lib.optional stdenv.isDarwin Security;
-+  ] ++ lib.optionals stdenv.isDarwin [ Security ];
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+
+## Technical details
+The current way to enable the `zswap` kernel feature is specifying the needed kernel parameters and kernel modules.
+The following example is borrowed from #44901 by @ikervagyok :
+```Nix
+{config, pkgs, ...}:
+{
+  boot.kernelParams = [ "zswap.enabled=1" "zswap.compressor=lz4" "zswap.zpool=z3fold" ];
+  boot.initrd.kernelModules = [ "lz4" "z3fold" ];
+  # ...
+}
+```
+The options may include
+ - `zswap.enable`
+ - `zswap.compressor`
+ - `zswap.zpool`
+ - etc.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/119244
