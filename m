@@ -1,17 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.jsonrpc:_1.4.1_=E2=86=92_1.5.0?=
-Date: Mon, 12 Apr 2021 15:43:32 +0000
-Message-ID: <119209.r633694373@nixpkgs.nixlore.dev>
-In-Reply-To: <119209@nixpkgs.nixlore.dev>
-References: <119209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.13.7 -> 1.14.0
+Date: Mon, 12 Apr 2021 15:46:19 +0000
+Message-ID: <119127.merged.1618242379@nixpkgs.nixlore.dev>
+In-Reply-To: <119127@nixpkgs.nixlore.dev>
+References: <119127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119209#pullrequestreview-633694373
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119127
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: symphorien <symphorien@users.noreply.github.com>
+Merged into master as db47ed4382c907d77a94b7d49b575699e290a964.
