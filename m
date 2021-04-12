@@ -1,26 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beam-packages: init elixir_ls 0.7.0
-Date: Mon, 12 Apr 2021 02:21:10 +0000
-Message-ID: <118950.rc611290561@nixpkgs.nixlore.dev>
-In-Reply-To: <118950.rc611050015@nixpkgs.nixlore.dev>
-References: <118950@nixpkgs.nixlore.dev> <118950.rc611050015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libtransmission: init at 3.00
+Date: Mon, 12 Apr 2021 02:21:17 +0000
+Message-ID: <118998.rc611290592@nixpkgs.nixlore.dev>
+In-Reply-To: <118998.patch.0666544982f4@nixpkgs.nixlore.dev>
+References: <118998@nixpkgs.nixlore.dev> <118998.patch.0666544982f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118950#discussion_r611290561
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118998#discussion_r611290592
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -11586,7 +11586,8 @@ in
->    inherit (beam.interpreters)
->      erlang erlangR23 erlangR22 erlangR21 erlangR20 erlangR19 erlangR18
->      erlang_odbc erlang_javac erlang_odbc_javac erlang_basho_R16B02
-> -    elixir elixir_1_11 elixir_1_10 elixir_1_9 elixir_1_8 elixir_1_7;
-> +    elixir elixir_1_11 elixir_1_10 elixir_1_9 elixir_1_8 elixir_1_7
-> +    elixir_ls;
+> diff --git a/pkgs/development/libraries/libtransmission/default.nix b/pkgs/development/libraries/libtransmission/default.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +    '';
+> +    homepage = "http://www.transmissionbt.com/";
+> +    license = with licenses; [ gpl2Only mit ];
+> +    platforms = lib.platforms.unix;
+> +    maintainers = with maintainers; [ onny ];
+> +  };
+> +}
+> +
 
-I have opened a separate issue for this
-https://github.com/NixOS/nixpkgs/issues/119201
-just so that it doesn't block this PR.
+One final new line to much.
