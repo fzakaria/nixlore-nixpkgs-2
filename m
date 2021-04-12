@@ -1,27 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: add option rejectSSL exposing ssl_reject_handshake
-Date: Mon, 12 Apr 2021 13:36:32 +0000
-Message-ID: <119186.rc611634987@nixpkgs.nixlore.dev>
-In-Reply-To: <119186.rc611619212@nixpkgs.nixlore.dev>
-References: <119186@nixpkgs.nixlore.dev> <119186.rc611619212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux: remove unused makeWrapper input
+Date: Mon, 12 Apr 2021 13:36:43 +0000
+Message-ID: <119218.merged.1618234603@nixpkgs.nixlore.dev>
+In-Reply-To: <119218@nixpkgs.nixlore.dev>
+References: <119218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119186#discussion_r611634987
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119218
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -745,20 +748,27 @@ in
-> [...]
->        {
-> -        assertion = all (conf: with conf;
-> -          !(addSSL && (onlySSL || enableSSL)) &&
-> -          !(forceSSL && (onlySSL || enableSSL)) &&
-> -          !(addSSL && forceSSL)
-> +        assertion = all (host: with host;
-> +          count id [ addSSL (onlySSL || enableSSL) forceSSL rejectSSL ] <= 1
->          ) (attrValues virtualHosts);
-
-No.
+Merged into master as bafbdc140c2adb62f4742618be35b8639ffe2cf4.
