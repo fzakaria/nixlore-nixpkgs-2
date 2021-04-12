@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] materialize: init at 0.7.1
-Date: Mon, 12 Apr 2021 18:18:02 +0000
-Message-ID: <118685.rc611853229@nixpkgs.nixlore.dev>
-In-Reply-To: <118685.patch.f8c1312e955a@nixpkgs.nixlore.dev>
-References: <118685@nixpkgs.nixlore.dev> <118685.patch.f8c1312e955a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkmanager: add missing kernel module for wpa authentication
+Date: Mon, 12 Apr 2021 18:18:32 +0000
+Message-ID: <118658.merged.1618251512@nixpkgs.nixlore.dev>
+In-Reply-To: <118658@nixpkgs.nixlore.dev>
+References: <118658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118685#discussion_r611853229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118658
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/materialize/default.nix b/pkgs/servers/sql/materialize/default.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "MaterializeInc";
-> +    repo = pname;
-> +    inherit rev;
-> +    sha256 = "01fhqjzzz9p0gpdbvkfz0p6422akyx5qfqgj3a78mgwiy83jfypj";
-> +  };
-> +
-> +  cargoSha256 = "0gfpv3rqmr18lbja1hl1iipn20fnnxslcwr3l2yb2k06sp19pcz9";
-
-```suggestion
-  cargoSha256 = "sha256-5slgICqLZFqxPymgHvq98BtcD70hfJMr36pvAoQKEJ4=";
-```
+Merged into master as 000af0d8bfb61e728a997ada4ae9465388f3744f.
