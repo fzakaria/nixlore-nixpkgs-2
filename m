@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.httplib2: 0.19.0 -> 0.19.1
-Date: Mon, 12 Apr 2021 00:44:44 +0000
-Message-ID: <119111.merged.1618188284@nixpkgs.nixlore.dev>
-In-Reply-To: <119111@nixpkgs.nixlore.dev>
-References: <119111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Init Mobilizon
+Date: Mon, 12 Apr 2021 00:44:59 +0000
+Message-ID: <119132.rc611271676@nixpkgs.nixlore.dev>
+In-Reply-To: <119132.patch.8c32950d01c5@nixpkgs.nixlore.dev>
+References: <119132@nixpkgs.nixlore.dev> <119132.patch.8c32950d01c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119111
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#discussion_r611271676
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ee6b9d3162a30728c81606f6b068ddaa3618f646.
+> diff --git a/nixos/modules/services/web-apps/mobilizon.nix b/nixos/modules/services/web-apps/mobilizon.nix
+> @@ -0,0 +1,353 @@
+> [...]
+> +  };
+> +
+> +  repoSettings = cfg.settings.":mobilizon"."Mobilizon.Storage.Repo";
+> +  instanceSettings = cfg.settings.":mobilizon".":instance";
+> +
+> +  isLocalPostgres = repoSettings.socket_dir != null;
+> +
+> +  dbuser =
+
+this is really a nit, but I would name this variable dbUser
