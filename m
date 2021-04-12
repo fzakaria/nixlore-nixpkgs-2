@@ -1,36 +1,69 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] python3Packages.pytest: fix tests
-Date: Mon, 12 Apr 2021 18:28:34 +0000
-Message-ID: <119253.patch.43769c051c90@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] python3Packages.jaraco_itertools: remove patch
+Date: Mon, 12 Apr 2021 18:28:35 +0000
+Message-ID: <119253.patch.c57d51f1abf8@nixpkgs.nixlore.dev>
 In-Reply-To: <119253@nixpkgs.nixlore.dev>
 References: <119253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119253/commits/43769c051c90cffb1eb7a3f7d4c7da52df332fc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119253/commits/c57d51f1abf82b694b22529aaef24001706576ee
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+No longer applies and we don't test anymore anyway.
 ---
- pkgs/development/python-modules/pytest/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ ...t-run-flake8-checks-during-the-build.patch | 27 -------------------
+ .../jaraco_itertools/default.nix              |  4 ---
+ 2 files changed, 31 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/jaraco_itertools/0001-Don-t-run-flake8-checks-during-the-build.patch
 
-diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
-index 579cfe1271f3..4c6d76833ed3 100644
---- a/pkgs/development/python-modules/pytest/default.nix
-+++ b/pkgs/development/python-modules/pytest/default.nix
-@@ -56,9 +56,12 @@ buildPythonPackage rec {
-   '';
+diff --git a/pkgs/development/python-modules/jaraco_itertools/0001-Don-t-run-flake8-checks-during-the-build.patch b/pkgs/development/python-modules/jaraco_itertools/0001-Don-t-run-flake8-checks-during-the-build.patch
+deleted file mode 100644
+index 2dcf7d648626..000000000000
+--- a/pkgs/development/python-modules/jaraco_itertools/0001-Don-t-run-flake8-checks-during-the-build.patch
++++ /dev/null
+@@ -1,27 +0,0 @@
+-From fd56b0d85393d684bd3bf99f33d8638da884282f Mon Sep 17 00:00:00 2001
+-From: =?UTF-8?q?J=C3=B6rg=20Thalheim?= <joerg@thalheim.io>
+-Date: Thu, 25 Jun 2020 09:52:11 +0100
+-Subject: [PATCH] disable flake8/black8/coverage from tests
+-MIME-Version: 1.0
+-Content-Type: text/plain; charset=UTF-8
+-Content-Transfer-Encoding: 8bit
+-
+-Signed-off-by: Jörg Thalheim <joerg@thalheim.io>
+----
+- pytest.ini | 2 +-
+- 1 file changed, 1 insertion(+), 1 deletion(-)
+-
+-diff --git a/pytest.ini b/pytest.ini
+-index 5027d34..4e2a2d2 100644
+---- a/pytest.ini
+-+++ b/pytest.ini
+-@@ -1,5 +1,5 @@
+- [pytest]
+- norecursedirs=dist build .tox .eggs
+--addopts=--doctest-modules --flake8 --black --cov
+-+addopts=--doctest-modules
+- doctest_optionflags=ALLOW_UNICODE ELLIPSIS ALLOW_BYTES
+- filterwarnings=
+--- 
+-2.27.0
+-
+diff --git a/pkgs/development/python-modules/jaraco_itertools/default.nix b/pkgs/development/python-modules/jaraco_itertools/default.nix
+index 0ece2527a875..91bb83fdb5a4 100644
+--- a/pkgs/development/python-modules/jaraco_itertools/default.nix
++++ b/pkgs/development/python-modules/jaraco_itertools/default.nix
+@@ -15,10 +15,6 @@ buildPythonPackage rec {
  
-   # Ignored file https://github.com/pytest-dev/pytest/pull/5605#issuecomment-522243929
-+  # test_missing_required_plugins will emit deprecation warning which is treated as error
-   checkPhase = ''
-     runHook preCheck
--    $out/bin/py.test -x testing/ -k "not test_collect_pyargs_with_testpaths" --ignore=testing/test_junitxml.py
-+    $out/bin/py.test -x testing/ \
-+      --ignore=testing/test_junitxml.py \
-+      -k "not test_collect_pyargs_with_testpaths and not test_missing_required_plugins"
+   nativeBuildInputs = [ setuptools_scm ];
  
-     # tests leave behind unreproducible pytest binaries in the output directory, remove:
-     find $out/lib -name "*-pytest-${version}.pyc" -delete
+-  patches = [
+-    ./0001-Don-t-run-flake8-checks-during-the-build.patch
+-  ];
+-
+   propagatedBuildInputs = [ inflect more-itertools six ];
+   checkInputs = [ pytest ];
+ 
