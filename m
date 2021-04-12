@@ -1,27 +1,23 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/trafficserver: init
-Date: Mon, 12 Apr 2021 15:15:15 +0000
-Message-ID: <119172.rc611720781@nixpkgs.nixlore.dev>
-In-Reply-To: <119172.rc611290837@nixpkgs.nixlore.dev>
-References: <119172@nixpkgs.nixlore.dev> <119172.rc611290837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.13.7 -> 1.14.0
+Date: Mon, 12 Apr 2021 15:17:08 +0000
+Message-ID: <119127.r633664723@nixpkgs.nixlore.dev>
+In-Reply-To: <119127@nixpkgs.nixlore.dev>
+References: <119127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119172#discussion_r611720781
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119127#pullrequestreview-633664723
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/trafficserver.nix b/nixos/modules/services/web-servers/trafficserver.nix
-> @@ -0,0 +1,317 @@
-> [...]
-> +      serviceConfig = {
-> +        ExecStopPost = "";
-> +        PIDFile = "/run/trafficserver/manager.lock";
-> +      };
-> +      wantedBy = [ "multi-user.target" ];
-> +    };
-> +
-> +    systemd.tmpfiles.rules = [
+Approved.
 
-I guess I should've added that comment. I would've thought the same myself.
+I read through the changelog and this LGTM :+1: 
+
+I think we need to backport this, but continue to suggest that upstream should mention this isn't "stable" software and shouldn't be treated as such (ie. don't expect constant backports of security fixes, be prepared to continually update). We should likely mention this in the module system or something... The (not very good) alternative would be to suggest people stick to nixpkgs unstable for this package.
+
+In conclusion I support backporting this ASAP.
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
