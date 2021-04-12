@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Chili-Man" <Chili-Man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mftrace: init at 1.2.20
-Date: Mon, 12 Apr 2021 03:28:45 +0000
-Message-ID: <118660.merged.1618198125@nixpkgs.nixlore.dev>
-In-Reply-To: <118660@nixpkgs.nixlore.dev>
-References: <118660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minikube: 1.18.1 -> 1.19.0
+Date: Mon, 12 Apr 2021 04:54:30 +0000
+Message-ID: <119050.r633136985@nixpkgs.nixlore.dev>
+In-Reply-To: <119050@nixpkgs.nixlore.dev>
+References: <119050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118660
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119050#pullrequestreview-633136985
+X-GitHub-Login: Chili-Man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61886ca7b264a83dad1bcdf10d1a6965aab6556f.
+Approved.
+
+Reviewed-by: Chili-Man <Chili-Man@users.noreply.github.com>
