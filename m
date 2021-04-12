@@ -1,23 +1,31 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cvxpy: 1.1.11 -> 1.1.12
-Date: Mon, 12 Apr 2021 14:38:11 +0000
-Message-ID: <119225.c817867489@nixpkgs.nixlore.dev>
-In-Reply-To: <119225@nixpkgs.nixlore.dev>
-References: <119225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.isbnlib: clarify license
+Date: Mon, 12 Apr 2021 14:42:30 +0000
+Message-ID: <119230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119225#issuecomment-817867489
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119230
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 
-> 
-> I think on balance given the response from upstream ([cvxgrp/cvxpy#1241 (comment)](https://github.com/cvxgrp/cvxpy/issues/1241#issuecomment-780912155)) we should disable the ECOS_BB test that's failing on aarch64 in cvxpy.
+###### Motivation for this change
 
-Done in the last force-push.
+###### Things done
 
-> It looks like they recently added some OpenMP based parallelization. We may want to update the expression to compile that in? https://github.com/cvxgrp/cvxpy/releases/tag/v1.1.11
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I have no objection to doing this, but it'll take some more time. How about I prototype that in my NUR repo, and upstream it to ``nixpkgs`` once I get the OpenMP parallelization working in a separate PR?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119230
+base-commit: a1db6dd4c49e044aacd47ab56495e7af6ed7e379
