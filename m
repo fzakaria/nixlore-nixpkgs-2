@@ -1,38 +1,34 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant-cli: 0.9.1 -> 0.9.3; python3Packages.jsonpath-ng: fix build
-Date: Mon, 12 Apr 2021 14:47:12 +0000
-Message-ID: <119231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.jsonpath-ng: fix build
+Date: Mon, 12 Apr 2021 14:47:13 +0000
+Message-ID: <119231.patch.8811817e3e17@nixpkgs.nixlore.dev>
+In-Reply-To: <119231@nixpkgs.nixlore.dev>
+References: <119231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119231/commits/8811817e3e1735223d0ce799d13fed4ef7ffb816
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/home-assistant-ecosystem/home-assistant-cli/releases/tag/0.9.3
-https://github.com/home-assistant-ecosystem/home-assistant-cli/releases/tag/0.9.2
-
-Noticed jsonpath-ng was still using disabledTestFiles, which broke the tests.
-
-It would be awesome if we could test hass-cli in nixosTests.home-assistant, but I'm not sure how we would go about creating a long-lived token in there.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The package was still using `disabledTestFiles` which should have been
+migrated to `disabledTestPaths`, which led to reinclusion of a test file
+that requires a dependency (oslotest), which we have not packaged yet.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119231
-base-commit: 0cdd2d69e35478a5e536347a0383bafde5a45a82
+ pkgs/development/python-modules/jsonpath-ng/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/jsonpath-ng/default.nix b/pkgs/development/python-modules/jsonpath-ng/default.nix
+index a623c859e168..da3a03c2a3e0 100644
+--- a/pkgs/development/python-modules/jsonpath-ng/default.nix
++++ b/pkgs/development/python-modules/jsonpath-ng/default.nix
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+ 
+   checkInputs = [ pytestCheckHook ];
+ 
+-  disabledTestFiles = [
++  disabledTestPaths = [
+     # Exclude tests that require oslotest
+     "tests/test_jsonpath_rw_ext.py"
+   ];
