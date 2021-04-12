@@ -1,18 +1,16 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/networking: use one line per IP in /etc/hosts
-Date: Mon, 12 Apr 2021 16:07:24 +0000
-Message-ID: <119236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/networking: use one line per IP in /etc/hosts
+Date: Mon, 12 Apr 2021 16:07:25 +0000
+Message-ID: <119236.patch.0cc33edc9a93@nixpkgs.nixlore.dev>
+In-Reply-To: <119236@nixpkgs.nixlore.dev>
+References: <119236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119236/commits/0cc33edc9a93389b87b437107215e2a601efa6ec
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-﻿
-
-###### Motivation for this change
 
 From hosts(5) (emphasis mine):
 
@@ -36,56 +34,76 @@ Having multiple lines for the same IP breaks glibc's gethostbyaddr.
 The easiest way to demonstrate this is with Python, but a simplified C
 program is provided at the end of this message too.
 
-  $ python3 -c 'import socket; print(socket.gethostbyaddr("::1"))'
-  ('localhost', [], ['::1'])
+	$ python3 -c 'import socket; print(socket.gethostbyaddr("::1"))'
+	('localhost', [], ['::1'])
 
 With this fix applied:
 
-  $ python3 -c 'import socket; print(socket.gethostbyaddr("::1"))'
-  ('localhost', ['atuin.qyliss.net', 'atuin'], ['::1'])
+	$ python3 -c 'import socket; print(socket.gethostbyaddr("::1"))'
+	('localhost', ['atuin.qyliss.net', 'atuin'], ['::1'])
 
 As a higher level example, socket.getfqdn() will return 'localhost'
 without this change, and 'atuin.qyliss.net' with it.  This was
 responsible for my Mailman instance sending mail with @localhost in
 the Message-Id.
 
-But!  This exposes a problem.  After this change, hostname -f will
-return localhost.  Worse, this won't be caught by the "hostname" NixOS
-test, because that installs inetutils, which comes with its own hostname
-implementation that will override the default one.
+C program:
 
-So I'm not sure what to do here.  It's important we make this change so
-that /etc/hosts is actually valid, but we need to make hostname -f work
-as well.
+#include <err.h>
+#include <netdb.h>
+#include <sysexits.h>
+#include <stdio.h>
 
-Our options as I see it are:
+int main(void)
+{
+        struct in6_addr addr = { 0 };
+        addr.s6_addr[sizeof addr.s6_addr - 1] = 1; // ::1
 
-* Try to debug and fix hostname (the default one is from net_utils).
-* Switch to using inetutils for hostname.
+        struct hostent *host = gethostbyaddr(&addr, sizeof addr, AF_INET6);
+        if (!host)
+                err(EX_OSERR, "gethostbyaddr: %s", hstrerror(h_errno));
 
-Either way, we should make sure the hostname test actually uses the
-hostname implementation that NixOS uses by default.
+        printf("name: %s\n", host->h_name);
 
-Maybe there's something else? cc @primeos @flokli, who fixed hostname -f
-before.
+        size_t n;
+        for (n = 0; host->h_aliases[n]; n++);
 
-###### Things done
+        printf("aliases (%zu):", n);
 
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+        for (size_t i = 0; i < n; i++)
+                printf(" %s", host->h_aliases[i]);
 
-Also CCing the people who helped me debug this: @puckipedia
-@leahneukirchen.
-
+        printf("\n");
+}
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119236
-base-commit: 48a6e63797117d68ff75d8bd653721c229fcfa76
+ nixos/modules/config/networking.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/config/networking.nix b/nixos/modules/config/networking.nix
+index dba8977e482c..c1fe9d9763b6 100644
+--- a/nixos/modules/config/networking.nix
++++ b/nixos/modules/config/networking.nix
+@@ -170,17 +170,17 @@ in
+       # resolves back to "localhost" (as some applications assume) instead of
+       # the FQDN! By default "networking.hosts" also contains entries for the
+       # FQDN so that e.g. "hostname -f" works correctly.
+-      localhostHosts = pkgs.writeText "localhost-hosts" ''
+-        127.0.0.1 localhost
+-        ${optionalString cfg.enableIPv6 "::1 localhost"}
+-      '';
++      hosts = foldAttrs (a: e: a ++ e) [] ([ { "127.0.0.1" = [ "localhost" ]; } ]
++        ++ optional cfg.enableIPv6 { "::1" = [ "localhost" ]; }
++        ++ [ cfg.hosts ]);
++
+       stringHosts =
+         let
+           oneToString = set: ip: ip + " " + concatStringsSep " " set.${ip} + "\n";
+           allToString = set: concatMapStrings (oneToString set) (attrNames set);
+-        in pkgs.writeText "string-hosts" (allToString (filterAttrs (_: v: v != []) cfg.hosts));
++        in pkgs.writeText "string-hosts" (allToString (filterAttrs (_: v: v != []) hosts));
+       extraHosts = pkgs.writeText "extra-hosts" cfg.extraHosts;
+-    in mkBefore [ localhostHosts stringHosts extraHosts ];
++    in mkBefore [ stringHosts extraHosts ];
+ 
+     environment.etc =
+       { # /etc/services: TCP/UDP port assignments.
