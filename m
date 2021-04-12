@@ -1,15 +1,37 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scummvm: support darwin
-Date: Mon, 12 Apr 2021 06:23:13 +0000
-Message-ID: <119112.c817520420@nixpkgs.nixlore.dev>
-In-Reply-To: <119112@nixpkgs.nixlore.dev>
-References: <119112@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.jsonrpc:_1.4.1_=E2=86=92_1.5.0?=
+Date: Mon, 12 Apr 2021 06:24:10 +0000
+Message-ID: <119209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119112#issuecomment-817520420
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119209
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Made the suggested edits, thanks!
+###### Motivation for this change
+
+Support for OCaml 4.12.
+
+cc maintainers @marsam @symphorien
+
+Closes #116810
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119209
+base-commit: 61886ca7b264a83dad1bcdf10d1a6965aab6556f
