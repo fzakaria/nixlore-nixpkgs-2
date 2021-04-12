@@ -1,27 +1,15 @@
-From: "oneingan" <oneingan@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bisq: init at 1.7.0
-Date: Mon, 12 Apr 2021 11:55:05 +0000
-Message-ID: <119038.rc611562916@nixpkgs.nixlore.dev>
-In-Reply-To: <119038.rc611049089@nixpkgs.nixlore.dev>
-References: <119038@nixpkgs.nixlore.dev> <119038.rc611049089@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.stdpp:_1.4.0_=E2=86=92_1.5.0;_coqPa?= =?utf-8?q?ckages.iris:_3.3.0_=E2=86=92_3.4.0?=
+Date: Mon, 12 Apr 2021 11:58:31 +0000
+Message-ID: <118599.merged.1618228711@nixpkgs.nixlore.dev>
+In-Reply-To: <118599@nixpkgs.nixlore.dev>
+References: <118599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119038#discussion_r611562916
-X-GitHub-Login: oneingan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118599
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/bisq-desktop/common.nix b/pkgs/applications/blockchains/bisq-desktop/common.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  });
-> +
-> +  # We use a modified JDK package due to an issue with libcrypto.
-> +  # See https://github.com/NixOS/nixpkgs/issues/73246
-> +  jdk = openjdk11.overrideAttrs (oldAttrs: rec {
-> +    buildInputs = lib.remove gnome2.gnome_vfs oldAttrs.buildInputs;
-> +    NIX_LDFLAGS = builtins.replaceStrings [ "-lgnomevfs-2" ] [ "" ] oldAttrs.NIX_LDFLAGS;
-> +  });
-
-Hi, this was a workaround for a jre crash when Bisq ask for wallet password. Bug is not there anymore in last nixpkgs commits. So you can go with vanilla `openjdk11`.
+Merged into master as c87714a0404511cb13a156ec8eda1b455fe754c1.
