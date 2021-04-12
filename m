@@ -1,37 +1,27 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "tomcur" <tomcur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/peertube: init service
-Date: Mon, 12 Apr 2021 18:35:06 +0000
-Message-ID: <119110.c818037008@nixpkgs.nixlore.dev>
-In-Reply-To: <119110@nixpkgs.nixlore.dev>
-References: <119110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distrho-ports: fix rpath, simplify dependencies
+Date: Mon, 12 Apr 2021 18:35:48 +0000
+Message-ID: <119229.rc611864308@nixpkgs.nixlore.dev>
+In-Reply-To: <119229.rc611686845@nixpkgs.nixlore.dev>
+References: <119229@nixpkgs.nixlore.dev> <119229.rc611686845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#issuecomment-818037008
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119229#discussion_r611864308
+X-GitHub-Login: tomcur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> With
->
-> ```
->   createLocally = true;
->   enableUnixSocket = false;
-> ```
->
-> and
->
-> ```
->   createLocally = true;
->   enableUnixSocket = false;
->   port = 1234;
-> ```
->
-> Output error:
->
-> ```
-> Failed assertions:
-> - <option>services.peertube.redis.host</option> and <option>services.peertube.redis.port</option> needs to be set if <option>services.peertube.redis.enableUnixSocket</option> is not enabled.
-> ```
-You would need to use all of my `default`s in
-https://github.com/Izorkin/nixpkgs/commit/b6cde492b74ac4b39a01b6f6e148c71c5618d8d6 then it **should** work.
+> diff --git a/pkgs/applications/audio/distrho/default.nix b/pkgs/applications/audio/distrho/default.nix
+> @@ -34,31 +31,34 @@ stdenv.mkDerivation rec {
+> [...]
+> -    libsecret
+>    ];
+>  
+> +  postFixup = ''
+> +    for file in \
+> +      "$out/lib/lv2/vitalium.lv2/vitalium.so" \
+> +      "$out/lib/vst/vitalium.so" \
+> +      "$out/lib/vst3/vitalium.vst3/Contents/x86_64-linux/vitalium.so"
+
+Done, thank you.
