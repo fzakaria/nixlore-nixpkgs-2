@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] GH Action: merge staging(-next) periodically
-Date: Sun, 11 Apr 2021 18:12:32 +0000
-Message-ID: <105153.c817348894@nixpkgs.nixlore.dev>
-In-Reply-To: <105153@nixpkgs.nixlore.dev>
-References: <105153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srb2: init at 2.2.8
+Date: Mon, 12 Apr 2021 00:13:18 +0000
+Message-ID: <105087.c817399373@nixpkgs.nixlore.dev>
+In-Reply-To: <105087@nixpkgs.nixlore.dev>
+References: <105087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-817348894
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105087#issuecomment-817399373
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An automatic merge [failed](https://github.com/NixOS/nixpkgs/actions/runs/738781128).
+> `postPatchPhase` wouldn't work for me.
+
+The name of the phase is postPatch or prePatch.
