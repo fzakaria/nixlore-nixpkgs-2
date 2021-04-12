@@ -1,33 +1,38 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.backports-entry-points-selectable: 1.0.3 -> 1.0.4
-Date: Mon, 12 Apr 2021 12:47:49 +0000
-Message-ID: <119223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.backports-entry-points-selectable: 1.0.3 -> 1.0.4
+Date: Mon, 12 Apr 2021 12:47:50 +0000
+Message-ID: <119223.patch.1df5d16cf943@nixpkgs.nixlore.dev>
+In-Reply-To: <119223@nixpkgs.nixlore.dev>
+References: <119223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119223/commits/1df5d16cf943b59c5799d110ae105b1fd9750554
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-<https://github.com/jaraco/backports.entry_points_selectable/releases/tag/v1.0.4>, only changes in auxiliary files
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119223
-base-commit: 4e90ff6e618054e2a4447994668ece919f91743b
+ .../backports-entry-points-selectable/default.nix             | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/backports-entry-points-selectable/default.nix b/pkgs/development/python-modules/backports-entry-points-selectable/default.nix
+index a14d1fa920da..02117f7282e3 100644
+--- a/pkgs/development/python-modules/backports-entry-points-selectable/default.nix
++++ b/pkgs/development/python-modules/backports-entry-points-selectable/default.nix
+@@ -8,13 +8,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "backports.entry-points-selectable";
+-  version = "1.0.3";
++  version = "1.0.4";
+ 
+   src = fetchPypi {
+     inherit version;
+     # pypi project name and tarball name differ
+     pname = builtins.replaceStrings [ "-" ] [ "_" ] pname;
+-    sha256 = "f30bcd19c5e2728ac93821d2b6ae0a325597e0ca12324fd91a39fa80e1cd0dd8";
++    sha256 = "4acda84d96855beece3bf9aad9a1030aceb5f744b8ce9af7d5ee6dd672cdd3bd";
+   };
+ 
+   format = "pyproject";
