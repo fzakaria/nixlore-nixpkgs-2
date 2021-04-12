@@ -1,21 +1,15 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.weasyprint: fix failing build
-Date: Mon, 12 Apr 2021 23:42:02 +0000
-Message-ID: <119270.c818312879@nixpkgs.nixlore.dev>
-In-Reply-To: <119270@nixpkgs.nixlore.dev>
-References: <119270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xscreensaver: 5.44 -> 6.00
+Date: Mon, 12 Apr 2021 23:43:31 +0000
+Message-ID: <119189.merged.1618271011@nixpkgs.nixlore.dev>
+In-Reply-To: <119189@nixpkgs.nixlore.dev>
+References: <119189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119270#issuecomment-818312879
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119189
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119270` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- python38Packages.weasyprint
-- xml2rfc (python38Packages.xml2rfc)
-- sourcehut.metasrht
+Merged into master as 951996e9a42cdb014d825e06b5b04e337e86b1fc.
