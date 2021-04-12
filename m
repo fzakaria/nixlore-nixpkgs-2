@@ -1,15 +1,17 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python38Packages.weasyprint: broken tests
-Date: Mon, 12 Apr 2021 23:20:17 +0000
-Message-ID: <118625.c818305157@nixpkgs.nixlore.dev>
-In-Reply-To: <118625@nixpkgs.nixlore.dev>
-References: <118625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv: add option to change make command
+Date: Mon, 12 Apr 2021 23:31:44 +0000
+Message-ID: <118932.c818309337@nixpkgs.nixlore.dev>
+In-Reply-To: <118932@nixpkgs.nixlore.dev>
+References: <118932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118625#issuecomment-818305157
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118932#issuecomment-818309337
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried the linked patch instead and that seems to fix it. I'll get a PR going.
+Hmm, so we'd have to modify buildPhase to not add that flag if a custom make is in use, and then we'd probably also want to do something about it checking for GNUmakefile instead of BSDmakefile.
+
+I think this is probably not a good idea after all.  It would be better to write a setup-hook for bmake that replaces the default buildPhase with a bmake-specific one.
