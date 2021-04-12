@@ -1,30 +1,38 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_coq=5F8=5F13:_8.13.1_=E2=86=92_8.13.2?=
-Date: Mon, 12 Apr 2021 19:58:08 +0000
-Message-ID: <119260.patch.fad1c933d2cb@nixpkgs.nixlore.dev>
-In-Reply-To: <119260@nixpkgs.nixlore.dev>
-References: <119260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [20.09] element: 1.7.24 -> 1.7.25
+Date: Mon, 12 Apr 2021 20:01:05 +0000
+Message-ID: <119241.r633917430@nixpkgs.nixlore.dev>
+In-Reply-To: <119241@nixpkgs.nixlore.dev>
+References: <119241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119260/commits/fad1c933d2cbcd2a3604a43401ba6f9d66a3e0f7
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119241#pullrequestreview-633917430
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/coq/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
-index 560e8dd733af..20a17b11221a 100644
---- a/pkgs/applications/science/logic/coq/default.nix
-+++ b/pkgs/applications/science/logic/coq/default.nix
-@@ -43,6 +43,7 @@ let
-    "8.12.2".sha256     = "18gscfm039pqhq4msq01nraig5dm9ab98bjca94zldf8jvdv0x2n";
-    "8.13.0".sha256     = "0sjbqmz6qcvnz0hv87xha80qbhvmmyd675wyc5z4rgr34j2l1ymd";
-    "8.13.1".sha256     = "0xx2ns84mlip9bg2mkahy3pmc5zfcgrjxsviq9yijbzy1r95wf0n";
-+   "8.13.2".sha256     = "1884vbmwmqwn9ngibax6dhnqh4cc02l0s2ajc6jb1xgr0i60whjk";
-   };
-   releaseRev = v: "V${v}";
-   fetched = import ../../../../build-support/coq/meta-fetch/default.nix
+* [x] Diff LGTM
+* [x] Commits LGTM
+* [x] Builds via ``nix-review`` on x86-64-linux:
+
+```
+1 package built:
+element-desktop
+
+[nix-shell:~/.cache/nixpkgs-review/pr-119241]$ element-desktop --help
+Keytar isn't installed; secure key storage is disabled.
+Seshat isn't installed, event indexing is disabled.
+Options:
+  --profile-dir {path}: Path to where to store the profile.
+  --profile {name}:     Name of alternate profile to use, allows for running multiple accounts.
+  --devtools:           Install and use react-devtools and react-perf.
+  --no-update:          Disable automatic updating.
+  --hidden:             Start the application hidden in the system tray.
+  --help:               Displays this help message.
+And more such as --proxy, see:https://electronjs.org/docs/api/command-line-switches
+```
+
+Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
