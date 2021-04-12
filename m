@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "critbase" <critbase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openimagedenoise: 1.2.2 -> 1.3.0
-Date: Mon, 12 Apr 2021 23:11:56 +0000
-Message-ID: <118419.merged.1618269116@nixpkgs.nixlore.dev>
-In-Reply-To: <118419@nixpkgs.nixlore.dev>
-References: <118419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kotlin-language-server: init at 1.1.1
+Date: Mon, 12 Apr 2021 23:58:25 +0000
+Message-ID: <118348.c818318688@nixpkgs.nixlore.dev>
+In-Reply-To: <118348@nixpkgs.nixlore.dev>
+References: <118348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118419
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118348#issuecomment-818318688
+X-GitHub-Login: critbase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8312d9773b0e629634dbc22506cc6d89c59cbf0b.
+alright, done.
