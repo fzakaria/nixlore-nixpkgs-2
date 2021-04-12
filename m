@@ -1,22 +1,17 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geonkick: 2.6.1 -> 2.8.0
-Date: Mon, 12 Apr 2021 17:10:16 +0000
-Message-ID: <118927.rc611809104@nixpkgs.nixlore.dev>
-In-Reply-To: <118927.rc610900005@nixpkgs.nixlore.dev>
-References: <118927@nixpkgs.nixlore.dev> <118927.rc610900005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix qtPrepareTool function
+Date: Mon, 12 Apr 2021 17:11:05 +0000
+Message-ID: <118904.c817980268@nixpkgs.nixlore.dev>
+In-Reply-To: <118904@nixpkgs.nixlore.dev>
+References: <118904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118927#discussion_r611809104
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118904#issuecomment-817980268
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -17107,8 +17107,6 @@ in
->  
->    randomx = callPackage ../development/libraries/randomx { };
->  
-> -  redkite = callPackage ../development/libraries/redkite { };
+> (Unsure about the Darwin one, I don't think application bundles are usually found on the PATH? Maybe the Darwin conditional one shouldn't be part of that elseif and should instead be looked up earlier, with the extensionless fallback still functional)
 
-Here you go! :)
+Confirmed that this fails to find `moc` on Darwin. Will restructure the patches to do `$${2} -> $${2}.pl -> platform-specific stuff`.
