@@ -1,25 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openimagedenoise: 1.2.2 -> 1.3.0
-Date: Mon, 12 Apr 2021 01:17:28 +0000
-Message-ID: <118419.rc611277178@nixpkgs.nixlore.dev>
-In-Reply-To: <118419.patch.0e31f60cad79@nixpkgs.nixlore.dev>
-References: <118419@nixpkgs.nixlore.dev> <118419.patch.0e31f60cad79@nixpkgs.nixlore.dev>
+Date: Mon, 12 Apr 2021 01:17:32 +0000
+Message-ID: <118419.c817417443@nixpkgs.nixlore.dev>
+In-Reply-To: <118419@nixpkgs.nixlore.dev>
+References: <118419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118419#discussion_r611277178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118419#issuecomment-817417443
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6346,7 +6346,9 @@ in
->  
->    lzip = callPackage ../tools/compression/lzip { };
->  
-> -  luxcorerender = callPackage ../tools/graphics/luxcorerender { };
-> +  luxcorerender = callPackage ../tools/graphics/luxcorerender {
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-```suggestion
-  luxcorerender = callPackage ../tools/graphics/luxcorerender {
-```
+Result of `nixpkgs-review pr 118419` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+4 packages built:
+
+- blender
+- luxcorerender
+- openimagedenoise
+- openimagedenoise_1_2_x
