@@ -1,37 +1,44 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker: move makeWrapper to nativeBuildInputs
-Date: Mon, 12 Apr 2021 17:07:38 +0000
-Message-ID: <119242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker: move makeWrapper to nativeBuildInputs
+Date: Mon, 12 Apr 2021 17:07:39 +0000
+Message-ID: <119242.patch.b126d5436a6b@nixpkgs.nixlore.dev>
+In-Reply-To: <119242@nixpkgs.nixlore.dev>
+References: <119242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119242/commits/b126d5436a6be950c8a8ee6f8721d7634b1634a5
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This fixes evaluation of docker when cross compiling. Reproducer:
+
 ```
 nix-repl> (import ./. { crossOverlays = [ (_: _: {}) ]; }).docker
 ```
+
 Fails on master, resolved with this PR.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119242
-base-commit: 48a6e63797117d68ff75d8bd653721c229fcfa76
+ pkgs/applications/virtualization/docker/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+index a6f64444f871..f3d5572750fe 100644
+--- a/pkgs/applications/virtualization/docker/default.nix
++++ b/pkgs/applications/virtualization/docker/default.nix
+@@ -132,10 +132,10 @@ rec {
+ 
+     goPackagePath = "github.com/docker/cli";
+ 
+-    nativeBuildInputs = [ pkg-config go-md2man go libtool installShellFiles ];
+-    buildInputs = [
+-      makeWrapper
+-    ] ++ optionals (stdenv.isLinux) [
++    nativeBuildInputs = [
++      makeWrapper pkg-config go-md2man go libtool installShellFiles
++    ];
++    buildInputs = optionals (stdenv.isLinux) [
+       sqlite lvm2 btrfs-progs systemd libseccomp
+     ] ++ optionals (buildxSupport) [ docker-buildx ];
+ 
