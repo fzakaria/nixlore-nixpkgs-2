@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyflunearyou: switch to disabledTestPaths
-Date: Mon, 12 Apr 2021 15:03:05 +0000
-Message-ID: <117075.c817886652@nixpkgs.nixlore.dev>
-In-Reply-To: <117075@nixpkgs.nixlore.dev>
-References: <117075@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_3.38_=E2=86=92_40?=
+Date: Mon, 12 Apr 2021 23:29:39 +0000
+Message-ID: <117081.c818308555@nixpkgs.nixlore.dev>
+In-Reply-To: <117081@nixpkgs.nixlore.dev>
+References: <117081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117075#issuecomment-817886652
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081#issuecomment-818308555
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff Can you push the override?
+Updated few more packages and rebased to resolve the conflicts.
