@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] proj: 6.3.1 -> 7.2.1 and related updates
-Date: Mon, 12 Apr 2021 23:01:20 +0000
-Message-ID: <119168.merged.1618268480@nixpkgs.nixlore.dev>
-In-Reply-To: <119168@nixpkgs.nixlore.dev>
-References: <119168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] navi: 2.14.0 -> 2.15.0
+Date: Mon, 12 Apr 2021 23:04:07 +0000
+Message-ID: <119056.c818298840@nixpkgs.nixlore.dev>
+In-Reply-To: <119056@nixpkgs.nixlore.dev>
+References: <119056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119056#issuecomment-818298840
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4a849d23f17d7af430735818ad7693365abc493.
+> would it be possible to include a commit that adds iconv to build inputs for Darwin in this PR or should I submit it separately?
+
+Just create a PR which includes the commit from this PR.
