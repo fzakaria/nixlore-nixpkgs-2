@@ -1,149 +1,47 @@
-From: "oxalica" <oxalicc@pm.me>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] rust-analyzer: rename nix file
-Date: Mon, 12 Apr 2021 18:49:14 +0000
-Message-ID: <119255.patch.501284ea42d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] irssi: 1.2.2 -> 1.2.3
+Date: Mon, 12 Apr 2021 18:49:15 +0000
+Message-ID: <119255.patch.4227c6c9d8a6@nixpkgs.nixlore.dev>
 In-Reply-To: <119255@nixpkgs.nixlore.dev>
 References: <119255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119255/commits/501284ea42d909ecd5bd8e0ca82482a2fc6afb61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119255/commits/4227c6c9d8a6449755dad1aef54cf9337378e8bf
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Release notes:
+https://github.com/irssi/irssi/releases/tag/1.2.3
 ---
- .../tools/rust/rust-analyzer/default.nix      | 58 +++++++++++++++++++
- .../tools/rust/rust-analyzer/generic.nix      | 58 -------------------
- 2 files changed, 58 insertions(+), 58 deletions(-)
- create mode 100644 pkgs/development/tools/rust/rust-analyzer/default.nix
- delete mode 100644 pkgs/development/tools/rust/rust-analyzer/generic.nix
+ pkgs/applications/networking/irc/irssi/default.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/rust-analyzer/default.nix b/pkgs/development/tools/rust/rust-analyzer/default.nix
-new file mode 100644
-index 000000000000..cb10b8196aa9
---- /dev/null
-+++ b/pkgs/development/tools/rust/rust-analyzer/default.nix
-@@ -0,0 +1,58 @@
-+{ lib, stdenv, fetchFromGitHub, rustPlatform, CoreServices, cmake
-+, libiconv
-+, useMimalloc ? false
-+, doCheck ? true
-+}:
-+
-+let
-+  rev = "2021-04-05";
-+in
-+
-+rustPlatform.buildRustPackage {
-+  pname = "rust-analyzer-unwrapped";
-+  version = "unstable-${rev}";
-+  cargoSha256 = "sha256-kDwdKa08E0h24lOOa7ALeNqHlMjMry/ru1qwCIyKmuE=";
-+
-+  src = fetchFromGitHub {
-+    owner = "rust-analyzer";
-+    repo = "rust-analyzer";
-+    inherit rev;
-+    sha256 = "sha256-ZDxy87F3uz8bTF1/2LIy5r4Nv/M3xe97F7mwJNEFcUs=";
-+  };
-+
-+  buildAndTestSubdir = "crates/rust-analyzer";
-+
-+  cargoBuildFlags = lib.optional useMimalloc "--features=mimalloc";
-+
-+  nativeBuildInputs = lib.optional useMimalloc cmake;
-+
-+  buildInputs = lib.optionals stdenv.isDarwin [
-+    CoreServices
-+    libiconv
-+  ];
-+
-+  RUST_ANALYZER_REV = rev;
-+
-+  inherit doCheck;
-+  preCheck = lib.optionalString doCheck ''
-+    export RUST_SRC_PATH=${rustPlatform.rustLibSrc}
-+  '';
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    versionOutput="$($out/bin/rust-analyzer --version)"
-+    echo "'rust-analyzer --version' returns: $versionOutput"
-+    [[ "$versionOutput" == "rust-analyzer ${rev}" ]]
-+    runHook postInstallCheck
-+  '';
-+
-+  passthru.updateScript = ./update.sh;
-+
-+  meta = with lib; {
-+    description = "An experimental modular compiler frontend for the Rust language";
-+    homepage = "https://github.com/rust-analyzer/rust-analyzer";
-+    license = with licenses; [ mit asl20 ];
-+    maintainers = with maintainers; [ oxalica ];
-+  };
-+}
-diff --git a/pkgs/development/tools/rust/rust-analyzer/generic.nix b/pkgs/development/tools/rust/rust-analyzer/generic.nix
-deleted file mode 100644
-index cb10b8196aa9..000000000000
---- a/pkgs/development/tools/rust/rust-analyzer/generic.nix
-+++ /dev/null
-@@ -1,58 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, rustPlatform, CoreServices, cmake
--, libiconv
--, useMimalloc ? false
--, doCheck ? true
--}:
--
--let
--  rev = "2021-04-05";
--in
--
--rustPlatform.buildRustPackage {
--  pname = "rust-analyzer-unwrapped";
--  version = "unstable-${rev}";
--  cargoSha256 = "sha256-kDwdKa08E0h24lOOa7ALeNqHlMjMry/ru1qwCIyKmuE=";
--
--  src = fetchFromGitHub {
--    owner = "rust-analyzer";
--    repo = "rust-analyzer";
--    inherit rev;
--    sha256 = "sha256-ZDxy87F3uz8bTF1/2LIy5r4Nv/M3xe97F7mwJNEFcUs=";
+diff --git a/pkgs/applications/networking/irc/irssi/default.nix b/pkgs/applications/networking/irc/irssi/default.nix
+index 7c9714b3555a..7a4fc703dd77 100644
+--- a/pkgs/applications/networking/irc/irssi/default.nix
++++ b/pkgs/applications/networking/irc/irssi/default.nix
+@@ -1,19 +1,12 @@
+-{ lib, stdenv, fetchurl, fetchpatch, pkg-config, ncurses, glib, openssl, perl, libintl, libgcrypt, libotr }:
++{ lib, stdenv, fetchurl, pkg-config, ncurses, glib, openssl, perl, libintl, libgcrypt, libotr }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "irssi";
+-  version = "1.2.2";
++  version = "1.2.3";
+ 
+   src = fetchurl {
+     url = "https://github.com/irssi/irssi/releases/download/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "0g2nxazn4lszmd6mf1s36x5ablk4999g1qx7byrnvgnjsihjh62k";
 -  };
 -
--  buildAndTestSubdir = "crates/rust-analyzer";
--
--  cargoBuildFlags = lib.optional useMimalloc "--features=mimalloc";
--
--  nativeBuildInputs = lib.optional useMimalloc cmake;
--
--  buildInputs = lib.optionals stdenv.isDarwin [
--    CoreServices
--    libiconv
--  ];
--
--  RUST_ANALYZER_REV = rev;
--
--  inherit doCheck;
--  preCheck = lib.optionalString doCheck ''
--    export RUST_SRC_PATH=${rustPlatform.rustLibSrc}
--  '';
--
--  doInstallCheck = true;
--  installCheckPhase = ''
--    runHook preInstallCheck
--    versionOutput="$($out/bin/rust-analyzer --version)"
--    echo "'rust-analyzer --version' returns: $versionOutput"
--    [[ "$versionOutput" == "rust-analyzer ${rev}" ]]
--    runHook postInstallCheck
--  '';
--
--  passthru.updateScript = ./update.sh;
--
--  meta = with lib; {
--    description = "An experimental modular compiler frontend for the Rust language";
--    homepage = "https://github.com/rust-analyzer/rust-analyzer";
--    license = with licenses; [ mit asl20 ];
--    maintainers = with maintainers; [ oxalica ];
--  };
--}
+-  # Fix irssi on GLib >2.62 input being stuck after entering a NUL byte
+-  # See https://github.com/irssi/irssi/issues/1180 - remove after next update.
+-  patches = fetchpatch {
+-    url = "https://github.com/irssi/irssi/releases/download/1.2.2/glib-2-63.patch";
+-    sha256 = "1ad1p7395n8dfmv97wrf751wwzgncqfh9fp27kq5kfdvh661da1i";
++    sha256 = "09cwz5ff1i5lp35qhhmw6kbw5dwcn9pl16gpzkc92xg5sx3bgjr9";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
