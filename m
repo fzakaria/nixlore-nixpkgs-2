@@ -1,31 +1,38 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <milan@petabyte.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmux: remove unused makeWrapper input
-Date: Mon, 12 Apr 2021 09:25:45 +0000
-Message-ID: <119218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmux: remove unused makeWrapper input
+Date: Mon, 12 Apr 2021 09:25:46 +0000
+Message-ID: <119218.patch.c6f6e589fecf@nixpkgs.nixlore.dev>
+In-Reply-To: <119218@nixpkgs.nixlore.dev>
+References: <119218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119218/commits/c6f6e589fecf9693bbb6f894cc9d82c9b9d86995
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119218
-base-commit: a1c0d6ddbcb6d307d44b158d1056d15ad2bd05d0
+ pkgs/tools/misc/tmux/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/tmux/default.nix b/pkgs/tools/misc/tmux/default.nix
+index 2043cfe10118..534fe54bc187 100644
+--- a/pkgs/tools/misc/tmux/default.nix
++++ b/pkgs/tools/misc/tmux/default.nix
+@@ -2,7 +2,6 @@
+ , fetchFromGitHub
+ , autoreconfHook
+ , pkg-config
+-, makeWrapper
+ , bison
+ , ncurses
+ , libevent
+@@ -41,7 +40,6 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     ncurses
+     libevent
+-    makeWrapper
+   ];
+ 
+   configureFlags = [
