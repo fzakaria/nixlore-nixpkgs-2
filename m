@@ -1,38 +1,67 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mauricio Scheffer" <mauricioscheffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] libsForQt5.mlt: 6.24.0 -> 6.24.0
-Date: Mon, 12 Apr 2021 18:48:04 +0000
-Message-ID: <119255.patch.6667b38ed9b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] tf2pulumi: init at 0.10.0
+Date: Mon, 12 Apr 2021 18:48:05 +0000
+Message-ID: <119255.patch.5fbed8bc85e7@nixpkgs.nixlore.dev>
 In-Reply-To: <119255@nixpkgs.nixlore.dev>
 References: <119255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119255/commits/6667b38ed9b9edbf0762454b57ffc16deeee6eb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119255/commits/5fbed8bc85e71d3581d641555327faab3e38ef08
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mlt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/tf2pulumi/default.nix | 28 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/tools/tf2pulumi/default.nix
 
-diff --git a/pkgs/development/libraries/mlt/default.nix b/pkgs/development/libraries/mlt/default.nix
-index b45c2d92b2f8..021dc1c3d95f 100644
---- a/pkgs/development/libraries/mlt/default.nix
-+++ b/pkgs/development/libraries/mlt/default.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/development/tools/tf2pulumi/default.nix b/pkgs/development/tools/tf2pulumi/default.nix
+new file mode 100644
+index 000000000000..9dc40913771b
+--- /dev/null
++++ b/pkgs/development/tools/tf2pulumi/default.nix
+@@ -0,0 +1,28 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "tf2pulumi";
++  version = "0.10.0";
++
++  src = fetchFromGitHub {
++    owner = "pulumi";
++    repo = "tf2pulumi";
++    rev = "v${version}";
++    sha256 = "199c4hd236mfz9c44rpzpbr3w3fjj8pbw656jd9k3v2igzw942c7";
++  };
++
++  vendorSha256 = "1cwyag67q0361szfjv1cyi51cg1bbmkpy34y33hn53aa55pkm1fw";
++
++  buildFlagsArray = ''
++    -ldflags=-s -w -X=github.com/pulumi/tf2pulumi/version.Version=${src.rev}
++  '';
++
++  subPackages = [ "." ];
++
++  meta = with lib; {
++    description = "Convert Terraform projects to Pulumi TypeScript programs";
++    homepage = "https://www.pulumi.com/tf2pulumi/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ mausch ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 06742aa4a1c3..45d7f97332f9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8663,6 +8663,8 @@ in
  
- stdenv.mkDerivation rec {
-   pname = "mlt";
--  version = "6.24.0";
-+  version = "6.26.0";
+   tex-match = callPackage ../tools/typesetting/tex/tex-match { };
  
-   src = fetchFromGitHub {
-     owner = "mltframework";
-     repo = "mlt";
-     rev = "v${version}";
--    sha256 = "1my43ica2qax2622307dv4gn3w8hkchy643i9pq8r9yh2hd4pvs9";
-+    sha256 = "FPXROiX7A6oB1VMipw3slyhk7q4fO6m9amohnC67lnA=";
-   };
++  tf2pulumi = callPackage ../development/tools/tf2pulumi { };
++
+   thc-hydra = callPackage ../tools/security/thc-hydra { };
  
-   buildInputs = [
+   thc-ipv6 = callPackage ../tools/security/thc-ipv6 { };
