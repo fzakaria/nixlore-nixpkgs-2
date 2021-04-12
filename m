@@ -1,40 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] python3Packages.keyring: fix build
-Date: Mon, 12 Apr 2021 18:28:31 +0000
-Message-ID: <119253.patch.29696c3dbdbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] azure-cli: fix build
+Date: Mon, 12 Apr 2021 18:28:32 +0000
+Message-ID: <119253.patch.8d45a968d094@nixpkgs.nixlore.dev>
 In-Reply-To: <119253@nixpkgs.nixlore.dev>
 References: <119253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119253/commits/29696c3dbdbd02ff5f903929ae0b7a496fa35e18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119253/commits/8d45a968d094d2f0a2ffcd44297531c3360585af
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/keyring/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/tools/admin/azure-cli/python-packages.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/python-modules/keyring/default.nix b/pkgs/development/python-modules/keyring/default.nix
-index df538a40c958..ed224ec09038 100644
---- a/pkgs/development/python-modules/keyring/default.nix
-+++ b/pkgs/development/python-modules/keyring/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, buildPythonPackage, fetchPypi, isPy27, pythonOlder
-+{ lib, stdenv, buildPythonPackage, fetchPypi, isPy27
- , dbus-python
- , entrypoints
- , importlib-metadata
-@@ -26,9 +26,8 @@ buildPythonPackage rec {
+diff --git a/pkgs/tools/admin/azure-cli/python-packages.nix b/pkgs/tools/admin/azure-cli/python-packages.nix
+index e81815b065cc..5c3382392921 100644
+--- a/pkgs/tools/admin/azure-cli/python-packages.nix
++++ b/pkgs/tools/admin/azure-cli/python-packages.nix
+@@ -427,6 +427,15 @@ let
+         };
+       });
  
-   checkInputs = [ pytest pytest-flake8 ];
++      pyjwt = super.pyjwt.overridePythonAttrs(oldAttrs: rec {
++        version = "1.7.1";
++
++        src = super.fetchPypi {
++          inherit (oldAttrs) pname;
++          inherit version;
++          sha256 = "15hflax5qkw1v6nssk1r0wkj83jgghskcmn875m3wgvpzdvajncd";
++        };
++      });
  
--  propagatedBuildInputs = [ dbus-python entrypoints ]
--  ++ lib.optional stdenv.isLinux secretstorage
--  ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
-+  propagatedBuildInputs = [ dbus-python entrypoints importlib-metadata ]
-+  ++ lib.optional stdenv.isLinux secretstorage;
- 
-   # checks try to access a darwin path on linux
-   doCheck = false;
+       knack = super.knack.overridePythonAttrs(oldAttrs: rec {
+         version = "0.8.0rc2";
