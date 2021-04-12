@@ -1,38 +1,48 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] azure-cli: fix build
-Date: Mon, 12 Apr 2021 18:28:32 +0000
-Message-ID: <119253.patch.8d45a968d094@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python3Packages.poetry: 1.1.14 -> 1.1.15, fix build
+Date: Mon, 12 Apr 2021 18:28:33 +0000
+Message-ID: <119253.patch.5869be510301@nixpkgs.nixlore.dev>
 In-Reply-To: <119253@nixpkgs.nixlore.dev>
 References: <119253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119253/commits/8d45a968d094d2f0a2ffcd44297531c3360585af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119253/commits/5869be510301d2ffef7621c03e27897a026bee56
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/azure-cli/python-packages.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/python-modules/poetry/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/admin/azure-cli/python-packages.nix b/pkgs/tools/admin/azure-cli/python-packages.nix
-index e81815b065cc..5c3382392921 100644
---- a/pkgs/tools/admin/azure-cli/python-packages.nix
-+++ b/pkgs/tools/admin/azure-cli/python-packages.nix
-@@ -427,6 +427,15 @@ let
-         };
-       });
+diff --git a/pkgs/development/python-modules/poetry/default.nix b/pkgs/development/python-modules/poetry/default.nix
+index 1519187d174b..29c9698ec288 100644
+--- a/pkgs/development/python-modules/poetry/default.nix
++++ b/pkgs/development/python-modules/poetry/default.nix
+@@ -24,7 +24,7 @@
  
-+      pyjwt = super.pyjwt.overridePythonAttrs(oldAttrs: rec {
-+        version = "1.7.1";
-+
-+        src = super.fetchPypi {
-+          inherit (oldAttrs) pname;
-+          inherit version;
-+          sha256 = "15hflax5qkw1v6nssk1r0wkj83jgghskcmn875m3wgvpzdvajncd";
-+        };
-+      });
+ buildPythonPackage rec {
+   pname = "poetry";
+-  version = "1.1.4";
++  version = "1.1.5";
+   format = "pyproject";
+   disabled = isPy27;
  
-       knack = super.knack.overridePythonAttrs(oldAttrs: rec {
-         version = "0.8.0rc2";
+@@ -32,13 +32,14 @@ buildPythonPackage rec {
+     owner = "python-poetry";
+     repo = pname;
+     rev = version;
+-    sha256 = "0lx3qpz5dad0is7ki5a4vxphvc8cm8fnv4bmrx226a6nvvaj6ahs";
++    sha256 = "sha256-DgIDtwL7R/oipcU7BMt31+ImgiQ9/9noNVNdpm+OZi8=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+      --replace 'importlib-metadata = {version = "^1.6.0", python = "<3.8"}' \
+-       'importlib-metadata = {version = ">=1.6,<2", python = "<3.8"}'
++       'importlib-metadata = {version = ">=1.6,<2", python = "<3.8"}' \
++     --replace 'version = "^21.2.0"' 'version = ">=21.2"'
+   '';
+ 
+   nativeBuildInputs = [ intreehooks ];
