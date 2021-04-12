@@ -1,27 +1,15 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubepug: init at 1.1.3
-Date: Mon, 12 Apr 2021 13:22:10 +0000
-Message-ID: <119159.rc611623150@nixpkgs.nixlore.dev>
-In-Reply-To: <119159.rc611243160@nixpkgs.nixlore.dev>
-References: <119159@nixpkgs.nixlore.dev> <119159.rc611243160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dasel: 1.13.6 -> 1.14.0
+Date: Mon, 12 Apr 2021 13:25:51 +0000
+Message-ID: <119192.merged.1618233951@nixpkgs.nixlore.dev>
+In-Reply-To: <119192@nixpkgs.nixlore.dev>
+References: <119192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119159#discussion_r611623150
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119192
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/kubepug/default.nix b/pkgs/development/tools/kubepug/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  meta = with lib; {
-> +    description = "Checks a Kubernetes cluster for objects using deprecated API versions";
-> +    homepage = "https://github.com/rikatz/kubepug";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ mausch ];
-> +  };
-> +}
-> +
-
-Fixed in 81ddd516d3a5540f1a4b1bafeed97ace4c280dc1
+Merged into master as 52034d0393b67c75de1c0e04d644922ad00e71ce.
